@@ -171,6 +171,20 @@ describe('the host list', () => {
     expect(() => resolveFrontDoorSettings({ ...plusForgejo, ...extra }, '/data')).toThrow(message);
   });
 
+  it('accepts plain http for the API address only to a container name on the same Docker network', () => {
+    const settings = resolveFrontDoorSettings(
+      { ...plusForgejo, GITQUIRE_HOST_FORGEJO_API_URL: 'http://forgejo:3000/api/v1' },
+      '/data',
+    );
+    expect(hostByKey(settings.hosts, 'forgejo')?.apiUrl).toBe('http://forgejo:3000/api/v1');
+    expect(() =>
+      resolveFrontDoorSettings(
+        { ...plusForgejo, GITQUIRE_HOST_FORGEJO_URL: 'http://forgejo:3000' },
+        '/data',
+      ),
+    ).toThrow(/must start with https:\/\//);
+  });
+
   it('sends tokens only over https and wants the root address of a Forgejo', () => {
     expect(() =>
       resolveFrontDoorSettings(

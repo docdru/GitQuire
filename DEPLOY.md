@@ -35,7 +35,8 @@ wiki name.
 
 To keep the settings in a file, use [`deploy/compose.yaml`](./deploy/compose.yaml). Put it in a
 folder with `gitquire.env` (start from
-[`deploy/gitquire.env.example`](./deploy/gitquire.env.example), one `NAME=value` per line) and, for
+[`deploy/gitquire.env.example`](./deploy/gitquire.env.example), one `NAME=value` per line; it leaves
+`GITQUIRE_SESSION_SECRET` empty on purpose, so fill in the output of `openssl rand -hex 32`) and, for
 GitHub, the GitHub App's private key as `app.pem` (for Forgejo alone, delete the `app.pem` line
 from `compose.yaml`, and add the Forgejo settings from [Forgejo](#forgejo) to `gitquire.env`).
 Then:
@@ -87,8 +88,9 @@ in time stay on the volume and are pushed by the next sync after the restart.
 ## Describe your Git hosts
 
 `GITQUIRE_HOSTS` lists the keys of every host, separated by commas; each host is described by its
-own variables, `GITQUIRE_HOST_<KEY>_…`. There is no first host, and the order of the list means
-nothing. A key that is `github` or `forgejo` is also the kind:
+own variables, `GITQUIRE_HOST_<KEY>_…`. There is no first host in the settings: keys, addresses and
+data do not depend on the order. Only where a page names no host (the sign-in link of an address
+outside any wiki, for example) the first listed host is the default. A key that is `github` or `forgejo` is also the kind:
 
 ```env
 GITQUIRE_HOSTS=github,forgejo
@@ -112,7 +114,7 @@ GITQUIRE_HOST_FORGEJO_ADMINS=alice
 | --- | --- |
 | `GITQUIRE_HOSTS` | The keys of the hosts. A key is lower-case letters, digits and dashes, starting with a letter; it appears in addresses (`/w/<key>/…`, `/mcp/<key>`, `/auth/<key>/callback`) and in person ids, so do not change it later. |
 | `GITQUIRE_HOST_<KEY>_KIND` | `github` or `forgejo`; may be left out when the key is the kind. |
-| `GITQUIRE_HOST_<KEY>_URL`, `_API_URL` | The host's https address (plain http only to `127.0.0.1` or `localhost`). For GitHub the default is `https://github.com` (then the API is `https://api.github.com`, otherwise `<url>/api/v3`); for Forgejo the address is required and the API defaults to `<url>/api/v1`. `_API_URL` may point elsewhere for GitQuire's own API calls, for example over the Docker network (`http://forgejo:3000/api/v1`). |
+| `GITQUIRE_HOST_<KEY>_URL`, `_API_URL` | The host's https address (plain http only to `127.0.0.1` or `localhost`). For GitHub the default is `https://github.com` (then the API is `https://api.github.com`, otherwise `<url>/api/v3`); for Forgejo the address is required and the API defaults to `<url>/api/v1`. `_API_URL` may point elsewhere for GitQuire's own API calls, for example over the Docker network: plain `http://` is accepted there also to a container name without a dot (`http://forgejo:3000/api/v1`). |
 | `GITQUIRE_HOST_<KEY>_CLIENT_ID`, `_CLIENT_SECRET` | The host's sign-in application. Its callback is `<GITQUIRE_EXTERNAL_URL>/auth/<key>/callback`. |
 | GitHub: `GITQUIRE_HOST_<KEY>_APP_ID`, `_APP_PRIVATE_KEY_FILE` (or `_APP_PRIVATE_KEY`) | The GitHub App, see [GitHub](#github). |
 | Forgejo: `GITQUIRE_HOST_<KEY>_TOKEN` | The bot's unlimited token, see [Forgejo](#forgejo). |
@@ -184,7 +186,8 @@ Set up once, as a Forgejo administrator:
    at sign-in, uses the token once to see who signed in and whether they may write, and does not
    keep it.
 4. Set `GITQUIRE_HOST_FORGEJO_URL`, `_CLIENT_ID`, `_CLIENT_SECRET`, `_TOKEN_FILE` and
-   `_ALLOWED_OWNERS`, as in the example above. `_URL` is the server's public address, `https://`
+   `_ALLOWED_OWNERS`, as in the example above (and `_API_URL` if GitQuire reaches Forgejo over the
+   Docker network). `_URL` is the server's public address, `https://`
    only (Git sends the token only over https), with a port if it is not 443; a server under a path
    (`https://example.org/git`) is not supported yet.
 
@@ -532,8 +535,9 @@ sharing**, or restart the container.
 
 ## How a wiki's process is reached
 
-Each wiki's editor process listens on a Unix socket in a private folder and answers only requests
-that carry its internal secret, which the front door passes to it when it starts it; started any
+Each wiki's editor process listens on a Unix socket in a private folder and on a port bound to
+`127.0.0.1` inside the container, and answers only requests that carry its internal secret (`/healthz`
+and `/readyz` excepted), which the front door passes to it when it starts it; started any
 other way, `gitquire start` refuses to run (exit code 78). The process takes the person from the
 front door and never reads the session cookie, sets no cookies, has no agent tokens or sign-in of
 its own, and gets no host credentials: it asks the front door for a token limited to its own
@@ -601,6 +605,9 @@ longer reads is set, even to an empty value, and names the new one (exit code 78
 | `GITQUIRE_BRANCH` | removed: a wiki follows its repository's default branch |
 | `GITQUIRE_SYNC_MODE`, `GITQUIRE_DRAFTS_DIR`, `GITQUIRE_ALLOW_EXTERNAL` | removed |
 | `GITQUIRE_FILE_WATCHER_BACKEND` | removed: GitQuire no longer watches files; use **Re-read files** |
+| `GITQUIRE_IDLE_SHUTDOWN`, `GITQUIRE_MCP_AUTOSTART` | removed: the front door puts idle wikis to sleep (`GITQUIRE_WIKI_IDLE_MINUTES`) and starts them for AI agents |
+| `GITQUIRE_PORT` | `PORT` |
+| Any `OK_*` | `GITQUIRE_*` with the same rest of the name |
 
 ### From a several-wikis volume
 
@@ -608,7 +615,11 @@ A volume made with `GITQUIRE_WIKIS=on` by an earlier image starts with only the 
 as in the table above: every wiki, Forgejo token, agent token, per-person file and draft is found
 again, and nothing on the volume is moved. Keys, addresses and folders stay as they were: the first
 host's key is its kind (`github` or `forgejo`), so list it under that key in `GITQUIRE_HOSTS`, and
-a further host keeps the key it had.
+a further host keeps the key it had. If a key is missing from `GITQUIRE_HOSTS`, its wikis cannot be
+opened and the start log names the key and how many wikis it has: add the key, do not add those
+repositories again under another one (their data would stay behind under the old key). A volume
+that also has `.gitquire` or `.ok` at its top (left by a `gitquire init`) is taken as long as it has
+`server/wikis.json` and no `.git`.
 
 ### Upgrading from a single wiki
 
@@ -625,8 +636,8 @@ personal settings, saved AI keys, AI chats, agent tokens and connector approvals
 
 ### Old names
 
-`OK_*` environment variables, the `ok` and `open-knowledge` commands and the `.ok/` data folder of
-OpenKnowledge are no longer read. Rename `OK_*` variables to `GITQUIRE_*`
+The `ok` and `open-knowledge` commands and the `.ok/` data folder of OpenKnowledge are no longer
+read, and an `OK_*` environment variable stops the start like the other old settings. Rename `OK_*` variables to `GITQUIRE_*`
 (`sed -i 's/^OK_/GITQUIRE_/' gitquire.env`), and rename a repository's `.ok/` folders to
 `.gitquire/` in Git before you add it as a wiki.
 

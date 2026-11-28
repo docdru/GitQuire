@@ -190,7 +190,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
 
   const store = createDraftStore(draftsStatePath(deps.projectDir));
   const instances = createDraftInstances({
-    baseDir: draftsDir(deps.projectDir, deps.env),
+    baseDir: draftsDir(deps.projectDir),
     projectName: basename(resolve(deps.projectDir)),
     cli: deps.cli,
     env: deps.env,
