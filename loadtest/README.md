@@ -19,7 +19,7 @@ fake in `.github/prototypes/github-fake.mjs`.
 | s1 | One page, many editors | 2, 5, 10, 20, 40 people typing in one page |
 | s2 | One wiki, normal day | 10, 25, 50, 100 people; a fifth typing, the rest reading, searching, opening backlinks |
 | s3 | Big wiki | 1,000 / 5,000 / 20,000 pages with as many commits; rename of a page with 200+ backlinks |
-| s4 | Many wikis | 1, 5, 10, 20, 40 wikis open, three people each |
+| s4 | Many wikis | 1, 5, 10, 20, 40 wikis open, three people each; a level `{"wikis":9,"active":3}` keeps only the three newest in use and the others idle |
 | s5 | Drafts | 1, 5, 10, 20 drafts in use, one person typing in each, five people on the live wiki; then a publish |
 | s6 | Git under load | 25 people while the host answers after 0, 0.5 and 3 s, and while it is down for two minutes |
 | s9 | Soak | 20 people for five hours |
@@ -68,5 +68,9 @@ s10 needs Playwright: `npm install playwright` in `/tmp/pw` (or `LOADTEST_PLAYWR
 
 `--quick` runs the first levels only. `LOADTEST_SERVER_ENV` (a JSON object, the workflow's
 `server_env` input) adds server settings to a run, for example
-`{"GITQUIRE_PROCESS_HEAP_MB":"192"}`; the report names them. `LOADTEST_TARGET=local` runs `gitquire front-door` from the
+`{"GITQUIRE_PROCESS_HEAP_MB":"192"}`; the report names them. `LOADTEST_SERVER_ENV_BASE` (the
+`baseline_env` input) gives the baseline runs other settings; without a baseline image it compares
+two settings of the same image, alternated on the same runner. The workflow's `machine` input
+`M` runs the container with 4 vCPU / 8 GB instead of 2 / 4; the runner has 4 CPUs, so the load
+generator then shares them with the server. `LOADTEST_TARGET=local` runs `gitquire front-door` from the
 built CLI instead of the image, for working on the harness itself; its numbers are not comparable.

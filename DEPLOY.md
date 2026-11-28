@@ -553,10 +553,13 @@ Measured with the load test (`loadtest/`) on 2 vCPU / 4 GB, November 2026:
 
 Before starting another wiki or draft above 80 % of the container's memory, the front door first
 puts the longest-idle one to sleep, and otherwise answers "This server is busy. Try again in a
-minute.". In 4 GB that is about ten small wikis or 18 drafts. The heap limit keeps running
+minute.". While memory stays above 80 %, it also puts wikis nobody has used for a minute to sleep,
+every 15 seconds. In 4 GB that is about ten small wikis or 18 drafts. The heap limit keeps running
 processes from growing into the container's limit, but on 2 vCPU it costs speed once several
 wikis are busy (garbage collection): with five busy wikis, edits reach the server in about 1.5 s
-instead of 0.5 s. With few wikis and more memory, `GITQUIRE_PROCESS_HEAP_MB=0` is faster.
+instead of 0.5 s. On 4 vCPU / 8 GB five busy wikis stay well within limits with it (0.2–0.3 s, 0.1 s without), and
+without it processes are killed at 20 busy wikis. For one big wiki on a roomy machine,
+`GITQUIRE_PROCESS_HEAP_MB=0` is faster.
 
 ## How a wiki's process is reached
 
