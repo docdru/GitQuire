@@ -115,7 +115,7 @@ interface ReadState {
   recipients?: Record<string, string[]>;
 }
 
-export interface MailSubscriber {
+interface MailSubscriber {
   id: number;
   login: string;
   email: string;

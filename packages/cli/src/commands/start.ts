@@ -22,6 +22,7 @@ import {
   type PinoLogger,
   type ServerExitDetail,
   type ServerExitReason,
+  startedByFrontDoor,
 } from '@gitquire/server';
 import { Command, InvalidArgumentError, Option } from 'commander';
 import { makeLazyEmbeddingsKeyStore } from '../auth/embeddings-key-store.ts';
@@ -321,7 +322,14 @@ export function formatShutdownNotice(signal: NodeJS.Signals): string[] {
   return lines;
 }
 
+export const FRONT_DOOR_ONLY_MESSAGE =
+  'gitquire start runs only as a wiki process of the front door, which starts it with GITQUIRE_INTERNAL_SECRET. Start GitQuire with gitquire front-door (the Docker image does this).';
+
 export async function runStartCommand(config: Config, opts: StartCommandOptions): Promise<void> {
+  if (!startedByFrontDoor()) {
+    console.error(FRONT_DOOR_ONLY_MESSAGE);
+    process.exit(78);
+  }
   const startConsoleLevel = resolveStartConsoleLevel(process.env);
   if (startConsoleLevel !== null) process.env.GITQUIRE_CONSOLE_LEVEL = startConsoleLevel;
 

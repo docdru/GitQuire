@@ -1,11 +1,10 @@
 import { request } from 'node:http';
 import { GitHubUnavailableError } from './github-app.ts';
-import { parseGitHubRepo } from './github-auth-config.ts';
 import { parseHostKind } from './host/names.ts';
 import type { HostKind, HostRepo } from './host/types.ts';
 import { internalRequestHeaders } from './internal-request.ts';
 import { parseRepoId, REPO_ID_ENV } from './repo-pin.ts';
-import { behindFrontDoorFromEnv } from './request-person.ts';
+import { parseGitHubRepo } from './repo-ref.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
 
@@ -39,7 +38,6 @@ function stripTrailingSlash(url: string): string {
 }
 
 export function resolveDoorSyncConfig(env: Env): DoorSyncConfig | undefined {
-  if (!behindFrontDoorFromEnv(env)) return undefined;
   const socket = nonEmpty(env[DOOR_TOKEN_SOCKET_ENV]);
   const repo = parseGitHubRepo(env.GITQUIRE_REPO);
   if (socket === undefined || repo === undefined) return undefined;

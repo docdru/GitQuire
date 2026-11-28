@@ -36,10 +36,6 @@ export function frontDoorPeopleRoot(dataDir: string): string {
   return join(dataDir, 'server', 'people');
 }
 
-export function singleWikiPeopleRoot(projectDir: string): string {
-  return join(projectDir, '.gitquire', 'local', 'gitquire', 'people');
-}
-
 export interface PeopleStore {
   readonly root: string;
   readJson: <T>(person: string, file: PersonFile, parse: (raw: unknown) => T) => T;

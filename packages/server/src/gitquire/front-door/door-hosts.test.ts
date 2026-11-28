@@ -140,11 +140,9 @@ describe('a wiki process of a further host', () => {
     expect(hostNamesFromEnv(env).idPrefix).toBe('github-');
   });
 
-  it('reads the key only behind the front door', () => {
-    expect(hostNamesFromEnv({ GITQUIRE_HOST_KEY: 'lab' }).idPrefix).toBe('github-');
-    expect(() =>
-      hostNamesFromEnv({ GITQUIRE_BEHIND_FRONT_DOOR: 'on', GITQUIRE_HOST_KEY: 'Bad key' }),
-    ).toThrow(/not a host key/);
+  it('reads the key the front door passes', () => {
+    expect(hostNamesFromEnv({ GITQUIRE_HOST_KEY: 'lab' }).idPrefix).toBe('lab-');
+    expect(() => hostNamesFromEnv({ GITQUIRE_HOST_KEY: 'Bad key' })).toThrow(/not a host key/);
   });
 });
 

@@ -349,8 +349,6 @@ export function movePeopleData(
   return report;
 }
 
-export const SINGLE_WIKI_KEY = 'wiki';
-
 export function writeMovedFile(store: PeopleStore): (moved: Moved) => void {
   return (moved) => {
     mkdirSync(store.root, { recursive: true, mode: 0o700 });

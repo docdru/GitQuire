@@ -6,7 +6,7 @@ import type { AgentFocusBroadcaster } from './agent-focus.ts';
 import type { AgentPresenceBroadcaster } from './agent-presence.ts';
 import type { AgentSessionManager } from './agent-sessions.ts';
 import { createCollaborationHost } from './collaboration-host.ts';
-import type { AccessGate } from './gitquire/index.ts';
+import type { GitQuireHttp } from './gitquire/index.ts';
 import { createContentDispatch } from './http/content-dispatch.ts';
 import { errorResponse } from './http/error-response.ts';
 import {
@@ -43,7 +43,7 @@ export interface MountMcpAndApiOptions {
   health?: HealthProvider;
   nativeApi: NativeApiHandle | undefined;
   ingressPolicy?: IngressPolicy;
-  accessGate?: AccessGate;
+  accessGate?: Pick<GitQuireHttp, 'handleRequest' | 'admitUpgrade' | 'routeUpgrade'>;
 }
 
 export interface MountMcpAndApiHandle {
@@ -145,7 +145,7 @@ export function mountMcpAndApi(opts: MountMcpAndApiOptions): MountMcpAndApiHandl
       ? onUpgrade
       : (req: IncomingMessage, socket: Duplex, head: Buffer): void => {
           if (!accessGate.admitUpgrade(req, socket)) return;
-          if (accessGate.routeUpgrade?.(req, socket, head) === true) return;
+          if (accessGate.routeUpgrade(req, socket, head)) return;
           onUpgrade(req, socket, head);
         };
   httpServer.on('request', gatedRequestListener);

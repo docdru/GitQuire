@@ -6,7 +6,6 @@ import type { RepoCollaborator } from './github-pulls.ts';
 export const COLLABORATOR_CACHE_MS = 10 * 60 * 1000;
 const REMEMBER_GAP_MS = 24 * 60 * 60 * 1000;
 const MAX_PEOPLE = 500;
-const LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
 
 interface Person {
   login: string;
@@ -29,7 +28,6 @@ interface PeopleState {
 
 export interface PeopleDirectoryDeps {
   stateFile: string;
-  allowedLogins?: readonly string[];
   collaborators?: () => Promise<RepoCollaborator[]>;
   now?: () => number;
   onError?: (err: unknown) => void;
@@ -42,14 +40,6 @@ export interface PeopleDirectory {
 
 export function peopleStatePath(projectDir: string): string {
   return join(projectDir, '.gitquire', 'local', 'gitquire', 'people.json');
-}
-
-export function allowedLoginsFrom(raw: string | undefined): string[] {
-  if (raw === undefined) return [];
-  return raw
-    .split(',')
-    .map((login) => login.trim())
-    .filter((login) => LOGIN_RE.test(login));
 }
 
 function readState(file: string): PeopleState {
@@ -157,7 +147,6 @@ export function createPeopleDirectory(deps: PeopleDirectoryDeps): PeopleDirector
       for (const collaborator of await collaborators()) {
         add({ login: collaborator.login, avatarUrl: collaborator.avatarUrl });
       }
-      for (const login of deps.allowedLogins ?? []) add({ login });
       return [...byLogin.values()].sort((a, b) =>
         (a.name ?? a.login).localeCompare(b.name ?? b.login, 'en', { sensitivity: 'base' }),
       );

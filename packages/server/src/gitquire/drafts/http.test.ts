@@ -85,6 +85,8 @@ function fakeRequest(
   }) as unknown as IncomingMessage;
 }
 
+const VIEW_PLAN = { ...internalRequestHeaders(), [FORWARDED_VIEW_HEADER]: 'plan' };
+
 let repos: TestRepos;
 let service: DraftService;
 let http: DraftsHttp;
@@ -138,7 +140,6 @@ beforeEach(async () => {
     instances,
     sessionUser: () => signedIn,
     agentOwner: () => agent,
-    secure: false,
     log: silentLog,
   });
 });
@@ -165,8 +166,8 @@ describe('drafts HTTP', () => {
   it('creates a draft and opens it for the person who made it', async () => {
     const out = await call('/api/gitquire/drafts', { method: 'POST', body: { title: 'Plan' } });
     expect(out.status).toBe(201);
-    expect(out.headers['Set-Cookie']).toContain('gq_view=plan');
-    const list = await call('/api/gitquire/drafts', { headers: { cookie: 'gq_view=plan' } });
+    expect(out.headers[FORWARDED_VIEW_HEADER]).toBe('plan');
+    const list = await call('/api/gitquire/drafts', { headers: { ...VIEW_PLAN } });
     expect(list.json()).toMatchObject({ enabled: true, me: 'alice', viewing: 'plan' });
   });
 
@@ -184,27 +185,27 @@ describe('drafts HTTP', () => {
     const out = await call('/notes?draft=plan&x=1', { headers: { accept: 'text/html' } });
     expect(out.status).toBe(302);
     expect(out.headers.Location).toBe('/notes?x=1');
-    expect(out.headers['Set-Cookie']).toContain('gq_view=plan');
+    expect(out.headers[FORWARDED_VIEW_HEADER]).toBe('plan');
     const live = await call('/?draft=live', { headers: { accept: 'text/html' } });
-    expect(live.headers['Set-Cookie']).toContain('gq_view=; Max-Age=0');
+    expect(live.headers[FORWARDED_VIEW_HEADER]).toBe('');
   });
 
   it('leaves the live wiki alone when no draft is open', async () => {
     expect((await call('/api/documents')).handled).toBe(false);
-    expect((await call('/auth/me', { headers: { cookie: 'gq_view=plan' } })).handled).toBe(false);
+    expect((await call('/auth/me', { headers: { ...VIEW_PLAN } })).handled).toBe(false);
   });
 
   it('never lets a closed draft fall through to the live wiki', async () => {
     const draft = await service.create(ALICE, 'Plan');
     await service.discard(draft.slug, ALICE);
-    const api = await call('/api/documents', { headers: { cookie: 'gq_view=plan' } });
+    const api = await call('/api/documents', { headers: { ...VIEW_PLAN } });
     expect(api.status).toBe(409);
     expect(api.json()).toMatchObject({ error: 'draft-closed' });
-    const page = await call('/notes', { headers: { cookie: 'gq_view=plan', accept: 'text/html' } });
+    const page = await call('/notes', { headers: { ...VIEW_PLAN, accept: 'text/html' } });
     expect(page.status).toBe(302);
-    expect(page.headers['Set-Cookie']).toContain('Max-Age=0');
+    expect(page.headers[FORWARDED_VIEW_HEADER]).toBe('');
     const current = await call('/api/gitquire/drafts/current', {
-      headers: { cookie: 'gq_view=plan' },
+      headers: { ...VIEW_PLAN },
     });
     expect(current.json()).toMatchObject({
       viewing: null,
@@ -216,7 +217,7 @@ describe('drafts HTTP', () => {
     const draft = await service.create(ALICE, 'Plan');
     await service.discard(draft.slug, ALICE);
     const out = await call('//evil.example/x?y=1', {
-      headers: { cookie: 'gq_view=plan', accept: 'text/html' },
+      headers: { ...VIEW_PLAN, accept: 'text/html' },
     });
     expect(out.status).toBe(302);
     expect(out.headers.Location).toBe('/x?y=1');
@@ -224,13 +225,13 @@ describe('drafts HTTP', () => {
 
   it('says a draft is closing while it is being published, and turns away new editors', async () => {
     const draft = await service.create(ALICE, 'Plan');
-    await call('/api/documents', { headers: { cookie: 'gq_view=plan' } });
+    await call('/api/documents', { headers: { ...VIEW_PLAN } });
     const { promise, resolve } = Promise.withResolvers<void>();
     haltGate = promise;
     const publishing = service.publish(draft.slug, ALICE).catch(() => undefined);
     await new Promise((settle) => setTimeout(settle, 20));
     const current = await call('/api/gitquire/drafts/current', {
-      headers: { cookie: 'gq_view=plan' },
+      headers: { ...VIEW_PLAN },
     });
     expect(current.json()).toMatchObject({ viewing: { slug: 'plan' }, closing: true });
 
@@ -246,7 +247,7 @@ describe('drafts HTTP', () => {
       return true;
     }) as typeof socket.write;
     const handled = http.handleUpgrade(
-      fakeRequest('/collab', { headers: { cookie: 'gq_view=plan', upgrade: 'websocket' } }),
+      fakeRequest('/collab', { headers: { ...VIEW_PLAN, upgrade: 'websocket' } }),
       socket,
       Buffer.alloc(0),
     );
@@ -256,7 +257,7 @@ describe('drafts HTTP', () => {
     resolve();
     await publishing;
     const after = await call('/api/gitquire/drafts/current', {
-      headers: { cookie: 'gq_view=plan' },
+      headers: { ...VIEW_PLAN },
     });
     expect(after.json()).toMatchObject({ closing: false });
   });
@@ -264,22 +265,17 @@ describe('drafts HTTP', () => {
   it('says an open draft that nobody is closing is not closing', async () => {
     await service.create(ALICE, 'Plan');
     const current = await call('/api/gitquire/drafts/current', {
-      headers: { cookie: 'gq_view=plan' },
+      headers: { ...VIEW_PLAN },
     });
     expect(current.json()).toMatchObject({ viewing: { slug: 'plan' }, closing: false });
   });
 
-  it('keeps the agent setting per person', async () => {
+  it('leaves the agent setting to the front door', async () => {
     const put = await call('/api/gitquire/drafts/agent-mode', {
       method: 'PUT',
       body: { mode: 'draft' },
     });
-    expect(put.json()).toEqual({ mode: 'draft' });
-    const bad = await call('/api/gitquire/drafts/agent-mode', {
-      method: 'PUT',
-      body: { mode: 'x' },
-    });
-    expect(bad.status).toBe(400);
+    expect([put.status, put.json().error]).toEqual([404, 'served-by-front-door']);
   });
 
   it('reports a clear error code for a draft without changes', async () => {
@@ -307,7 +303,7 @@ describe('drafts HTTP', () => {
   it('sends a new assistant session into the draft its person has open', async () => {
     agent = ALICE;
     await service.create(ALICE, 'Plan');
-    await call('/api/gitquire/drafts', { headers: { cookie: 'gq_view=plan' } });
+    await call('/api/gitquire/drafts', { headers: { ...VIEW_PLAN } });
     const out = await call('/mcp', { method: 'POST' });
     expect(out.handled).toBe(true);
     expect(out.body).toBe('draft instance saw /mcp');
@@ -316,7 +312,7 @@ describe('drafts HTTP', () => {
   it('keeps a session where it started when its person looks elsewhere', async () => {
     agent = ALICE;
     await service.create(ALICE, 'Plan');
-    await call('/api/gitquire/drafts', { headers: { cookie: 'gq_view=plan' } });
+    await call('/api/gitquire/drafts', { headers: { ...VIEW_PLAN } });
     await call('/mcp', { method: 'POST' });
     await call('/api/gitquire/drafts');
     const inDraft = await call('/mcp', {
@@ -325,7 +321,7 @@ describe('drafts HTTP', () => {
     });
     expect(inDraft.body).toBe('draft instance saw /mcp');
 
-    await call('/api/gitquire/drafts', { headers: { cookie: 'gq_view=plan' } });
+    await call('/api/gitquire/drafts', { headers: { ...VIEW_PLAN } });
     const startedLive = await call('/mcp', {
       method: 'POST',
       headers: { 'mcp-session-id': 'session-in-live' },
@@ -336,7 +332,7 @@ describe('drafts HTTP', () => {
   it('follows the AI chat when it asks for the live wiki, even with a draft open', async () => {
     agent = ALICE;
     await service.create(ALICE, 'Plan');
-    await call('/api/gitquire/drafts', { headers: { cookie: 'gq_view=plan' } });
+    await call('/api/gitquire/drafts', { headers: { ...VIEW_PLAN } });
     const out = await call('/mcp', {
       method: 'POST',
       headers: { ...internalRequestHeaders(), 'x-gitquire-edits': 'live' },
@@ -358,7 +354,7 @@ describe('drafts HTTP', () => {
   it('puts the AI chat into the draft its person has open when it asks for a draft', async () => {
     agent = ALICE;
     await service.create(ALICE, 'Plan');
-    await call('/api/gitquire/drafts', { headers: { cookie: 'gq_view=plan' } });
+    await call('/api/gitquire/drafts', { headers: { ...VIEW_PLAN } });
     const out = await call('/mcp', {
       method: 'POST',
       headers: { ...internalRequestHeaders(), 'x-gitquire-edits': 'draft' },
@@ -429,8 +425,10 @@ describe('drafts HTTP', () => {
 
   it('puts a new session into the assistant draft when asked from the live wiki', async () => {
     agent = ALICE;
-    await call('/api/gitquire/drafts/agent-mode', { method: 'PUT', body: { mode: 'draft' } });
-    const out = await call('/mcp', { method: 'POST' });
+    const out = await call('/mcp', {
+      method: 'POST',
+      headers: { ...internalRequestHeaders(), 'x-gitquire-edits': 'draft' },
+    });
     expect(out.handled).toBe(true);
     expect(service.list().some((draft) => draft.agent)).toBe(true);
   });
@@ -453,8 +451,6 @@ describe('drafts HTTP behind the front door', () => {
       },
       sessionUser: proxiedUser,
       agentOwner: proxiedUser,
-      secure: true,
-      behindFrontDoor: true,
       log: silentLog,
     });
   });

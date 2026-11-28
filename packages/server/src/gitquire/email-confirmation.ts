@@ -1,6 +1,4 @@
-import { createHmac, randomBytes, randomInt } from 'node:crypto';
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { createHmac, randomInt } from 'node:crypto';
 import type { MailConfig, MailMessage } from './mail.ts';
 
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -13,31 +11,6 @@ export const MAX_CONFIRMATIONS_PER_PERSON_PER_DAY = 5;
 export const MAX_CONFIRMATIONS_PER_HOUR = 30;
 export const MAX_CONFIRMATIONS_PER_DAY = 100;
 export const MAX_CONFIRMATIONS_PER_ADDRESS_PER_DAY = 3;
-
-export function confirmationKeyPath(projectDir: string): string {
-  return join(projectDir, '.gitquire', 'local', 'gitquire', 'mail-code-key');
-}
-
-function storedKey(file: string): string | undefined {
-  try {
-    const key = readFileSync(file, 'utf8').trim();
-    return /^[0-9a-f]{64}$/.test(key) ? key : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-export function confirmationKey(secret: string | undefined, keyFile: string): string {
-  if (secret !== undefined && secret.trim() !== '') return secret;
-  const existing = storedKey(keyFile);
-  if (existing !== undefined) return existing;
-  const fresh = randomBytes(32).toString('hex');
-  mkdirSync(dirname(keyFile), { recursive: true });
-  const temporary = `${keyFile}.${process.pid}.tmp`;
-  writeFileSync(temporary, `${fresh}\n`, { mode: 0o600 });
-  renameSync(temporary, keyFile);
-  return fresh;
-}
 
 export function newConfirmationCode(): string {
   let code = '';

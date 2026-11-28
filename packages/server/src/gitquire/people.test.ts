@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import { allowedLoginsFrom, COLLABORATOR_CACHE_MS, createPeopleDirectory } from './people.ts';
+import { COLLABORATOR_CACHE_MS, createPeopleDirectory } from './people.ts';
 
 let dir: string;
 
@@ -14,19 +14,11 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-describe('allowedLoginsFrom', () => {
-  test('keeps valid GitHub usernames', () => {
-    expect(allowedLoginsFrom(' alice, bob-b ,, -bad, x y')).toEqual(['alice', 'bob-b']);
-    expect(allowedLoginsFrom(undefined)).toEqual([]);
-  });
-});
-
 describe('createPeopleDirectory', () => {
-  test('merges signed-in people, collaborators and allowed users without duplicates', async () => {
+  test('merges signed-in people and collaborators without duplicates', async () => {
     const stateFile = join(dir, 'people.json');
     const directory = createPeopleDirectory({
       stateFile,
-      allowedLogins: ['Carol', 'alice'],
       collaborators: async () => [
         { id: 1, login: 'alice', avatarUrl: 'https://a/1' },
         { id: 2, login: 'bob', avatarUrl: 'https://a/2' },
@@ -36,7 +28,6 @@ describe('createPeopleDirectory', () => {
     expect(await directory.list()).toEqual([
       { login: 'alice', name: 'Alice Archer', avatarUrl: 'https://a/1' },
       { login: 'bob', avatarUrl: 'https://a/2' },
-      { login: 'Carol' },
     ]);
 
     const reopened = createPeopleDirectory({ stateFile });

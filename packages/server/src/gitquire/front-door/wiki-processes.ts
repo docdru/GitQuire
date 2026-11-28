@@ -116,7 +116,6 @@ export function wikiEnv(
   if (options.host !== undefined) Object.assign(env, hostEnv(options.host));
   return {
     ...env,
-    GITQUIRE_BEHIND_FRONT_DOOR: 'on',
     GITQUIRE_REPO: `${wiki.owner}/${wiki.name}`,
     [WIKI_NAME_ENV]: wikiName(wiki),
     [REPO_ID_ENV]: String(wiki.id),

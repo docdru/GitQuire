@@ -16,7 +16,7 @@ const fingerprints = new Map([
   ['forgejo', hostFingerprint({ kind: 'forgejo', webUrl: 'https://forgejo.example' })],
   ['lab', hostFingerprint({ kind: 'forgejo', webUrl: 'https://lab.example' })],
 ]);
-const hostsFor = (primaryKey = 'github') => ({ primaryKey, fingerprints });
+const hostsFor = () => ({ fingerprints });
 const person = (id: number, login: string) => ({ id, login, name: login, avatarUrl: '' });
 
 function payloadOf(cookie: string): Record<string, unknown> {
@@ -26,26 +26,26 @@ function payloadOf(cookie: string): Record<string, unknown> {
   >;
 }
 
-function read(raw: string, nowSeconds = 0, primaryKey = 'github') {
-  return readDoorSession(SECRET, raw, { ...hostsFor(primaryKey), nowSeconds });
+function read(raw: string, nowSeconds = 0) {
+  return readDoorSession(SECRET, raw, { ...hostsFor(), nowSeconds });
 }
 
 describe('the session cookie', () => {
-  it('writes the one-host form while only the first host is signed in, and reads it back', () => {
+  it('has one form for any number of accounts, and drops the retired one-account form (C8)', () => {
     const one = new Map([['github', { person: person(11, 'alice'), exp: 2000 }]]);
     const raw = writeDoorSession(SECRET, one, hostsFor());
     expect(decodeSigned(SECRET, raw)).toEqual({
+      v: 2,
+      a: { github: [11, 'alice', 'alice', '', 2000, fingerprints.get('github')] },
+    });
+    expect(read(raw, 1000).get('github')).toEqual({ person: person(11, 'alice'), exp: 2000 });
+    const retired = encodeSigned(SECRET, {
       v: 1,
-      id: 11,
-      login: 'alice',
-      name: 'alice',
-      avatarUrl: '',
+      ...person(11, 'alice'),
       exp: 2000,
       h: fingerprints.get('github'),
     });
-    expect(read(raw, 1000).get('github')).toEqual({ person: person(11, 'alice'), exp: 2000 });
-    const before = encodeSigned(SECRET, { v: 1, ...person(11, 'alice'), exp: 2000 });
-    expect(read(before, 1000).get('github')?.person.login).toBe('alice');
+    expect(read(retired, 1000).size).toBe(0);
   });
 
   it('holds one account per host, drops expired and unconfigured ones (S6)', () => {
@@ -81,9 +81,6 @@ describe('the session cookie', () => {
   });
 
   it('drops an account whose key now names another server, so ids never cross hosts (S1)', () => {
-    const one = new Map([['github', { person: person(11, 'alice'), exp: 2000 }]]);
-    const v1 = writeDoorSession(SECRET, one, hostsFor());
-    expect(read(v1, 0, 'forgejo').size).toBe(0);
     const two = new Map([
       ['github', { person: person(11, 'alice'), exp: 2000 }],
       ['forgejo', { person: person(12, 'bob'), exp: 2000 }],
@@ -92,7 +89,6 @@ describe('the session cookie', () => {
     const moved = new Map(fingerprints);
     moved.set('forgejo', hostFingerprint({ kind: 'forgejo', webUrl: 'https://elsewhere.example' }));
     const after = readDoorSession(SECRET, v2, {
-      primaryKey: 'github',
       fingerprints: moved,
       nowSeconds: 0,
     });
@@ -126,7 +122,7 @@ describe('signing in with two hosts', () => {
   it('keeps both accounts in one session, as two people with the same login (S1)', async () => {
     const r = await twoHostRig();
     const github = await r.signIn('github', 'alice');
-    expect(payloadOf(github).v).toBe(1);
+    expect(payloadOf(github).v).toBe(2);
     const both = await r.signIn('forgejo', 'alice', github);
     expect(payloadOf(both).v).toBe(2);
     const me = (await (await r.get('/auth/me', both)).json()) as Record<string, unknown>;
@@ -225,7 +221,7 @@ describe('signing in with two hosts', () => {
     const one = await post(both, 'host=forgejo');
     expect(await one.text()).toContain('Still signed in with GitHub');
     const left = one.headers.getSetCookie()[0]?.split(';')[0] ?? '';
-    expect(payloadOf(left)).toMatchObject({ v: 1, login: 'alice' });
+    expect(Object.keys((payloadOf(left).a ?? {}) as object)).toEqual(['github']);
     const all = await post(both, '');
     expect(all.headers.getSetCookie()[0]).toMatch(/^gq_session=;/);
   });
@@ -244,7 +240,7 @@ describe('one host (S8)', () => {
       'Max-Age=3600',
     );
     const session = await r.signIn('github', 'alice');
-    expect(payloadOf(session).v).toBe(1);
+    expect(payloadOf(session).v).toBe(2);
     const me = (await (await r.get('/auth/me', session)).json()) as Record<string, unknown>;
     expect(me.accounts).toBeUndefined();
     expect(await (await r.get('/auth/logout', session)).text()).not.toContain('name="host"');

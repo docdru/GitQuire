@@ -2,16 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { resolveDoorSyncConfig } from './door-token.ts';
 
 describe('token from the front door', () => {
-  it('is used only behind the front door with a token socket and a repository', () => {
-    expect(
-      resolveDoorSyncConfig({ GITQUIRE_REPO: 'team/wiki', GITQUIRE_DOOR_TOKEN_SOCKET: '/s' }),
-    ).toBeUndefined();
-    expect(
-      resolveDoorSyncConfig({ GITQUIRE_BEHIND_FRONT_DOOR: 'on', GITQUIRE_REPO: 'team/wiki' }),
-    ).toBeUndefined();
+  it('is used only with a token socket and a repository', () => {
+    expect(resolveDoorSyncConfig({ GITQUIRE_REPO: 'team/wiki' })).toBeUndefined();
     expect(
       resolveDoorSyncConfig({
-        GITQUIRE_BEHIND_FRONT_DOOR: 'on',
         GITQUIRE_REPO: 'team/wiki',
         GITQUIRE_DOOR_TOKEN_SOCKET: '/s',
       }),
@@ -30,7 +24,6 @@ describe('token from the front door', () => {
   it('reads the repository id the front door passes', () => {
     expect(
       resolveDoorSyncConfig({
-        GITQUIRE_BEHIND_FRONT_DOOR: 'on',
         GITQUIRE_REPO: 'team/wiki',
         GITQUIRE_REPO_ID: '42',
         GITQUIRE_DOOR_TOKEN_SOCKET: '/s',
@@ -41,7 +34,6 @@ describe('token from the front door', () => {
   it('reads the Forgejo addresses', () => {
     expect(
       resolveDoorSyncConfig({
-        GITQUIRE_BEHIND_FRONT_DOOR: 'on',
         GITQUIRE_HOST: 'forgejo',
         GITQUIRE_HOST_URL: 'https://code.example.org/',
         GITQUIRE_REPO: 'team/wiki',

@@ -22,6 +22,7 @@ import {
   type BootedStartServer,
   bootStartServer,
   deriveServerProcessTitle,
+  FRONT_DOOR_ONLY_MESSAGE,
   formatServerReuseNotice,
   formatShutdownNotice,
   GqDirMissingError,
@@ -1296,5 +1297,11 @@ describe('start messages name the running channel command', () => {
     expect(formatServerReuseNotice({ url: 'u', pid: 7, servesUi: true })[2]).toBe(
       'Leaving it running — run `gq-beta stop` first if you want a fresh server.',
     );
+  });
+});
+
+describe('gitquire start only behind the front door (O5)', () => {
+  test('names the front door when it refuses to run', () => {
+    expect(FRONT_DOOR_ONLY_MESSAGE).toContain('gitquire front-door');
   });
 });

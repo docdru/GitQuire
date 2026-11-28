@@ -10,10 +10,10 @@ import {
   refuseForPerson,
 } from './access-gate.ts';
 import { DOOR_TOKEN_SOCKET_ENV } from './door-token.ts';
-import { loginSet, parseGitHubRepo } from './github-auth-config.ts';
 import { pathOf, sendJson } from './http-util.ts';
 import { isInternalRequest } from './internal-request.ts';
 import { bindRequestPrincipal } from './principal-directory.ts';
+import { loginSet, parseGitHubRepo } from './repo-ref.ts';
 import {
   bindRequestPrefix,
   createRequestPerson,
@@ -65,7 +65,7 @@ export function createBehindFrontDoorGate(
   deps: { log: GateLogger; now?: () => number },
 ): AccessGate {
   const now = deps.now ?? Date.now;
-  const person = createRequestPerson({ behindFrontDoor: true });
+  const person = createRequestPerson();
 
   function handleRequest(req: IncomingMessage, res: ServerResponse): boolean {
     const { path } = pathOf(req);
@@ -83,7 +83,7 @@ export function createBehindFrontDoorGate(
       sendJson(res, 403, { error: 'front-door-only' });
       return true;
     }
-    bindRequestPrefix(req, forwardedPrefix(req, true));
+    bindRequestPrefix(req, forwardedPrefix(req));
     if (isPublicAsset(path, req.method)) return false;
     const user = person.sessionUser(req);
     if (path.startsWith('/auth/')) {
@@ -101,8 +101,8 @@ export function createBehindFrontDoorGate(
             repo: settings.repo,
             features: {
               aiChat: settings.aiChat,
-              ...forwardedAgentFeatures(req, true),
-              ...forwardedAgentPaths(req, true),
+              ...forwardedAgentFeatures(req),
+              ...forwardedAgentPaths(req),
             },
           }),
         );

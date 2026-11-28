@@ -133,7 +133,7 @@ def key_of(name):
 def editors():
     out = h.docker("exec", NAME, "sh", "-c",
                    "for p in /proc/[0-9]*; do e=$(tr '\\0' '\\n' < $p/environ 2>/dev/null) || continue; "
-                   "echo \"$e\" | grep -q '^GITQUIRE_BEHIND_FRONT_DOOR=on' || continue; "
+                   "echo \"$e\" | grep -q '^GITQUIRE_WIKI_NAME=' || continue; "
                    "echo \"$e\" | grep -q '^GITQUIRE_DRAFT' && continue; "
                    "echo \"$e\" | grep '^GITQUIRE_REPO=' | cut -d= -f2; done | sort -u", check_ok=False)
     return out.stdout.split()

@@ -97,7 +97,6 @@ describe('wiki process environment (R12)', () => {
       LC_ALL: 'C.UTF-8',
       HTTPS_PROXY: 'http://proxy:3128',
       GITQUIRE_AI_CHAT: 'off',
-      GITQUIRE_BEHIND_FRONT_DOOR: 'on',
       GITQUIRE_REPO: 'team/wiki',
       GITQUIRE_WIKI_NAME: 'github/team/wiki',
       GITQUIRE_REPO_ID: '5',

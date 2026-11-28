@@ -1,11 +1,8 @@
-import { behindFrontDoorFromEnv } from './request-person.ts';
-
 type Env = Readonly<Record<string, string | undefined>>;
 
 export const WIKI_NAME_ENV = 'GITQUIRE_WIKI_NAME';
 
 export function wikiNameFromEnv(env: Env): string | undefined {
-  if (!behindFrontDoorFromEnv(env)) return undefined;
   const named = env[WIKI_NAME_ENV]?.trim() ?? '';
   const parts = named.split('/');
   if (
