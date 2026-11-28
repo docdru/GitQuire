@@ -1,6 +1,6 @@
 import type { ChildProcess, StdioOptions } from 'node:child_process';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { closeSync, readFileSync } from 'node:fs';
+import { closeSync, fstatSync, readFileSync } from 'node:fs';
 import type { IncomingMessage } from 'node:http';
 
 export const INTERNAL_REQUEST_HEADER = 'x-gitquire-internal';
@@ -9,39 +9,60 @@ const SECRET_FD = 3;
 
 const MIN_INTERNAL_SECRET_LENGTH = 32;
 
-function readHandedSecret(): string | undefined {
-  const fd = process.env[INTERNAL_SECRET_FD_ENV];
-  delete process.env[INTERNAL_SECRET_FD_ENV];
-  if (fd !== String(SECRET_FD)) return undefined;
-  let value: string | undefined;
+const handedOnFd = process.env[INTERNAL_SECRET_FD_ENV] === String(SECRET_FD);
+delete process.env[INTERNAL_SECRET_FD_ENV];
+
+function closeQuietly(fd: number): void {
   try {
-    value = readFileSync(SECRET_FD, 'utf8').trim();
-    closeSync(SECRET_FD);
+    closeSync(fd);
   } catch {
-    value = undefined;
+    return;
   }
-  return value;
+}
+
+function readHandedSecret(): string | undefined {
+  if (!handedOnFd) return undefined;
+  try {
+    const kind = fstatSync(SECRET_FD);
+    if (!kind.isFIFO() && !kind.isSocket()) return undefined;
+    return readFileSync(SECRET_FD, 'utf8').trim();
+  } catch {
+    return undefined;
+  } finally {
+    closeQuietly(SECRET_FD);
+  }
 }
 
 const inherited = readHandedSecret();
-const given = inherited !== undefined && inherited.length >= MIN_INTERNAL_SECRET_LENGTH;
-const secret = Buffer.from(given ? (inherited as string) : randomBytes(32).toString('hex'));
+const held = {
+  given: inherited !== undefined && inherited.length >= MIN_INTERNAL_SECRET_LENGTH,
+  secret: Buffer.from(
+    inherited !== undefined && inherited.length >= MIN_INTERNAL_SECRET_LENGTH
+      ? inherited
+      : randomBytes(32).toString('hex'),
+  ),
+};
+
+function handed(): { given: boolean; secret: Buffer } {
+  return held;
+}
 
 export function startedByFrontDoor(): boolean {
-  return given;
+  return handed().given;
 }
 
 export function internalSecret(): string {
-  return secret.toString();
+  return handed().secret.toString();
 }
 
 export function internalRequestHeaders(): Record<string, string> {
-  return { [INTERNAL_REQUEST_HEADER]: secret.toString() };
+  return { [INTERNAL_REQUEST_HEADER]: internalSecret() };
 }
 
 export function isInternalRequest(req: Pick<IncomingMessage, 'headers'>): boolean {
   const value = req.headers[INTERNAL_REQUEST_HEADER];
   if (typeof value !== 'string') return false;
+  const secret = handed().secret;
   const given = Buffer.from(value);
   return given.length === secret.length && timingSafeEqual(given, secret);
 }

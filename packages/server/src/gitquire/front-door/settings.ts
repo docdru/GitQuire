@@ -68,7 +68,12 @@ function nonEmpty(value: string | undefined): string | undefined {
   return trimmed === undefined || trimmed === '' ? undefined : trimmed;
 }
 
-const SECRETS_ALSO_AS_FILES = ['GITQUIRE_SESSION_SECRET', 'GITQUIRE_SMTP_URL'] as const;
+const SECRETS_ALSO_AS_FILES = [
+  'GITQUIRE_SESSION_SECRET',
+  'GITQUIRE_SMTP_URL',
+  'GITQUIRE_EMBEDDINGS_API_KEY',
+  'GITQUIRE_CHAT_WEBHOOK_URL',
+] as const;
 
 export function withSecretFiles(
   env: Env,
@@ -89,7 +94,9 @@ export function withSecretFiles(
         `Could not read ${fileName} (${path}): ${err instanceof Error ? err.message : String(err)}`,
       );
     }
-    delete out[fileName];
+    if (out[name] === '') {
+      throw new FrontDoorConfigError(`${fileName} (${path}) is empty.`);
+    }
   }
   return out;
 }

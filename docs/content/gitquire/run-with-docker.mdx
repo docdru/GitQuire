@@ -34,6 +34,10 @@ their own: a value that ends in `# …` is refused.
 | `GITQUIRE_MAIL_DOMAINS` | unset | Optional domains mention email may go to |
 | `GITQUIRE_CHAT_WEBHOOK_URL`, `GITQUIRE_CHAT_FORMAT` | unset | Post new mentions to a team chat ([mentions](./mentions.mdx#team-chat)) |
 
+Every secret can also come from a file: add `_FILE` to its name (for example
+`GITQUIRE_SESSION_SECRET_FILE=/run/secrets/session`, `GITQUIRE_SMTP_URL_FILE`, or a host's
+`GITQUIRE_HOST_GITHUB_CLIENT_SECRET_FILE`). Setting both forms of one setting stops the start.
+
 A setting from an older version (for example `GITQUIRE_REPO`, `GITHUB_APP_CLIENT_ID` or
 `GITQUIRE_ALLOWED_USERS`) stops the start and names its replacement; `DEPLOY.md` has the full
 table. Every setting is described in `DEPLOY.md`.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { oldSettingsIn } from './old-settings.ts';
+import { oldSettingsIn, refuseTrailingComments } from './old-settings.ts';
 import {
   FrontDoorConfigError,
   FrontDoorSetupNeeded,
@@ -264,6 +264,8 @@ describe('the session secret and the mail server URL as files', () => {
   const files: Record<string, string> = {
     '/run/s': ' s3cret-from-a-file \n',
     '/run/m': 'smtps://u:p@mail:465\n',
+    '/run/empty': '  \n',
+    '/run/hash': 'abc # not a comment here\n',
   };
   const read = (path: string) => {
     const text = files[path];
@@ -279,7 +281,9 @@ describe('the session secret and the mail server URL as files', () => {
       ),
     ).toEqual({
       GITQUIRE_SESSION_SECRET: 's3cret-from-a-file',
+      GITQUIRE_SESSION_SECRET_FILE: '/run/s',
       GITQUIRE_SMTP_URL: 'smtps://u:p@mail:465',
+      GITQUIRE_SMTP_URL_FILE: '/run/m',
       PATH: '/bin',
     });
   });
@@ -294,5 +298,13 @@ describe('the session secret and the mail server URL as files', () => {
     expect(() => withSecretFiles({ GITQUIRE_SMTP_URL_FILE: '/run/none' }, read)).toThrow(
       /Could not read GITQUIRE_SMTP_URL_FILE \(\/run\/none\)/,
     );
+    expect(() => withSecretFiles({ GITQUIRE_EMBEDDINGS_API_KEY_FILE: '/run/empty' }, read)).toThrow(
+      'GITQUIRE_EMBEDDINGS_API_KEY_FILE (/run/empty) is empty.',
+    );
+  });
+
+  it('does not read a value from a file as a trailing comment', () => {
+    const env = withSecretFiles({ GITQUIRE_CHAT_WEBHOOK_URL_FILE: '/run/hash' }, read);
+    expect(() => refuseTrailingComments(env)).not.toThrow();
   });
 });

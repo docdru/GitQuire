@@ -132,26 +132,9 @@ function hostOfOldPins(state: TableFile): string | undefined {
   return (byName ?? unkeyed.find((wiki) => pins.some(([, id]) => wiki.ownerId === id)))?.host;
 }
 
-function hostAllowingOldPins(
-  state: TableFile,
-  hosts: ReadonlyArray<{ key: string; allowedOwners: ReadonlySet<string> }>,
-): string | undefined {
-  const names = Object.keys(state.owners);
-  if (names.length === 0) return undefined;
-  const allowing = hosts.filter(
-    (host) =>
-      state.hostOwners?.[host.key] === undefined &&
-      names.every((name) => [...host.allowedOwners].some((owner) => owner.toLowerCase() === name)),
-  );
-  return allowing.length === 1 ? allowing[0]?.key : undefined;
-}
-
-export function openWikiTable(
-  file: string,
-  hostsAllowing: ReadonlyArray<{ key: string; allowedOwners: ReadonlySet<string> }> = [],
-): WikiTable {
+export function openWikiTable(file: string): WikiTable {
   const state = load(file);
-  const ownersKey = hostOfOldPins(state) ?? hostAllowingOldPins(state, hostsAllowing);
+  const ownersKey = hostOfOldPins(state);
 
   function save(): void {
     mkdirSync(dirname(file), { recursive: true, mode: 0o700 });

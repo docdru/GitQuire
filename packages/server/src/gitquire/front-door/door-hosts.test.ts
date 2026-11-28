@@ -250,24 +250,4 @@ describe('the wiki table with several hosts', () => {
     expect(again.pinsOn('github').pinned()).toEqual({ docs: 8 });
     expect(again.pinsOn('forgejo').pinned()).toEqual({});
   });
-
-  it('hands pins of main with no wiki left to the one host whose allowed owners list them (O1)', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'gq-table-'));
-    dirs.push(dir);
-    const file = join(dir, 'wikis.json');
-    const old = JSON.stringify({ version: 1, wikis: [], owners: { team: 7 }, hostOwners: {} });
-    writeFileSync(file, old);
-    const hosts = [
-      { key: 'forgejo', allowedOwners: new Set(['Team']) },
-      { key: 'github', allowedOwners: new Set(['other']) },
-    ];
-    expect(openWikiTable(file, hosts).pinsOn('forgejo').pinned()).toEqual({ team: 7 });
-    expect(openWikiTable(file, hosts).pinsOn('github').pinned()).toEqual({});
-    const both = [
-      { key: 'forgejo', allowedOwners: new Set(['team']) },
-      { key: 'github', allowedOwners: new Set(['team']) },
-    ];
-    expect(openWikiTable(file, both).pinsOn('forgejo').pinned()).toEqual({});
-    expect(openWikiTable(file, both).pinsOn('github').pinned()).toEqual({});
-  });
 });
