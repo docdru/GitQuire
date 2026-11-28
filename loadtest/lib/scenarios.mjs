@@ -143,6 +143,7 @@ export const scenarios = {
         wikis: [{ name: 'idle', seedBare }],
         persons: 1,
         open: false,
+        serverEnv: { GITQUIRE_WIKI_IDLE_MINUTES: '0.5' },
       });
       sampler.start();
       sampler.mark('no-wiki-open');
@@ -150,6 +151,17 @@ export const scenarios = {
       sampler.mark('one-wiki-open');
       const openMs = await openWiki(world.admin, world.wikis[0].path);
       await wait(Math.min(hold, 60_000));
+      sampler.mark('asleep');
+      await world.admin.call('POST', `${world.wikis[0].path}api/sync/trigger`, {});
+      const key = `wiki:github-${world.wikis[0].id}`;
+      const sleepStarted = Date.now();
+      while (Date.now() - sleepStarted < 240_000) {
+        const sample = sampler.take();
+        if (sample !== undefined && sample.groups[key] === undefined) break;
+        await wait(2000);
+      }
+      const asleep = Date.now() - sleepStarted < 240_000;
+      const wakeMs = asleep ? await openWiki(world.admin, world.wikis[0].path) : null;
       const samples = sampler.stop();
       await teardown();
       return {
@@ -157,6 +169,7 @@ export const scenarios = {
         startMs: world.startMs,
         addMs: world.addMs[0],
         firstOpenMs: openMs,
+        wakeMs,
         memoryNoWiki: memorySummary(samples, 'no-wiki-open'),
         memory: memorySummary(samples, 'one-wiki-open'),
         ...recorder.result(),
@@ -371,9 +384,17 @@ export const scenarios = {
       for (const count of levels) {
         recorder = new Recorder();
         sampler.mark(`wikis-${count}`);
+        let busy = false;
         while (open.length < count) {
           const wiki = world.wikis[open.length];
-          recorder.add('wiki.coldOpen', await openWiki(world.admin, wiki.path));
+          try {
+            recorder.add('wiki.coldOpen', await openWiki(world.admin, wiki.path));
+          } catch (err) {
+            if (!err.busy) throw err;
+            recorder.count('wiki.busy');
+            busy = true;
+            break;
+          }
           open.push(wiki);
           const sessions = await signInMany(3, nextLogin);
           nextLogin += 3;
@@ -396,7 +417,13 @@ export const scenarios = {
         recorder.count(`door.wikiList.status.${list.status}`);
         await Promise.all(started.map((s) => s.done()));
         const memory = memorySummary(sampler.samples, `wikis-${count}`);
-        results.push({ level: { wikis: count }, memory, ...recorder.result() });
+        results.push({
+          level: { wikis: count },
+          wikisOpen: open.length,
+          memory,
+          ...recorder.result(),
+        });
+        if (busy) break;
         if (memory !== null && memory.peakMb > 0.95 * parseMemory(settings.memory)) break;
       }
       await stopProbes();
@@ -426,6 +453,7 @@ export const scenarios = {
       );
       const liveSessions = await signInMany(5, 2);
       const drafters = [];
+      let draftsBusy = false;
       let nextLogin = 7;
       const results = sink;
       for (const count of levels) {
@@ -468,7 +496,16 @@ export const scenarios = {
             seed: seed + typists.length,
           });
           const opened = performance.now();
-          await t.open();
+          try {
+            await t.open();
+          } catch (err) {
+            const probe = await d.session.call('GET', `${wiki.path}api/documents`);
+            t.close();
+            if (probe.status !== 503) throw err;
+            recorder.count('draft.busy');
+            draftsBusy = true;
+            break;
+          }
           recorder.add('draft.open', performance.now() - opened);
           typists.push(t);
         }
@@ -477,7 +514,13 @@ export const scenarios = {
         await wait(3000);
         for (const t of typists) t.close();
         const memory = memorySummary(sampler.samples, `drafts-${count}`);
-        results.push({ level: { drafts: count }, memory, ...recorder.result() });
+        results.push({
+          level: { drafts: count },
+          draftsInUse: typists.length,
+          memory,
+          ...recorder.result(),
+        });
+        if (draftsBusy) break;
         if (memory !== null && memory.peakMb > 0.95 * parseMemory(settings.memory)) break;
       }
       const recorderPublish = recorder;

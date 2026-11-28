@@ -15,6 +15,7 @@ import { createPersonRoutes, emailRoutes, settingsRoutes } from '../people/perso
 import { personSettings } from '../people/settings.ts';
 import { createPeopleStore, frontDoorPeopleRoot } from '../people/store.ts';
 import { createPersonTickets } from '../people/ticket.ts';
+import { ProcessHeapSettingError, processHeapMb } from '../process-pool/pool.ts';
 import { singleWikiMarker } from '../volume-markers.ts';
 import { createWikiAccess } from './access.ts';
 import { accountAddressReader } from './account-addresses.ts';
@@ -126,6 +127,15 @@ async function startSetupPage(
   };
 }
 
+function processHeapSetting(env: Env): number | undefined {
+  try {
+    return processHeapMb(env);
+  } catch (err) {
+    if (err instanceof ProcessHeapSettingError) throw new FrontDoorConfigError(err.message);
+    throw err;
+  }
+}
+
 export async function startFrontDoor(
   dataDir: string,
   env: Env,
@@ -140,6 +150,7 @@ export async function startFrontDoor(
     if (!(err instanceof FrontDoorSetupNeeded)) throw err;
     return startSetupPage(err, env, log);
   }
+  const heapMb = processHeapSetting(env);
   mkdirSync(join(settings.dataDir, 'server'), { recursive: true, mode: 0o700 });
   chmodSync(join(settings.dataDir, 'server'), 0o700);
   mkdirSync(join(settings.dataDir, 'wikis'), { recursive: true });
@@ -408,6 +419,7 @@ export async function startFrontDoor(
     table,
     tokenSocket: () => tokenSocketPath,
     idleMs: settings.wikiIdleMs,
+    heapMb,
     log,
   });
   later.check = (wiki) => {
