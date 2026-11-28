@@ -9,6 +9,11 @@ import type { HostKind } from '../host/types.ts';
 import { internalRequestHeaders, internalSecret } from '../internal-request.ts';
 import { migrateLegacyDataFolders } from '../legacy-data-folder.ts';
 import {
+  DEFAULT_PROCESS_HEAP_MB,
+  ProcessHeapSettingError,
+  processHeapMb,
+} from '../process-pool/pool.ts';
+import {
   authHeaderEnv,
   ensureAutoSyncMode,
   parseAutoSyncMode,
@@ -88,6 +93,32 @@ function rereadLiveSoon(env: Env, live: LiveServerHandle | undefined): void {
     headers: { ...internalRequestHeaders(), 'Content-Type': 'application/json' },
     body: '{}',
   }).catch(() => undefined);
+}
+
+export const DRAFT_IDLE_ENV = 'GITQUIRE_DRAFT_IDLE_MINUTES';
+const DEFAULT_DRAFT_IDLE_MINUTES = 30;
+const DRAFT_CLOSED_IDLE_MINUTES = 10;
+
+export function draftIdle(env: Env, log: GateLogger): { idleMs: number; closedIdleMs: number } {
+  const raw = env[DRAFT_IDLE_ENV]?.trim();
+  let minutes = DEFAULT_DRAFT_IDLE_MINUTES;
+  if (raw !== undefined && raw !== '') {
+    const value = Number(raw);
+    if (Number.isFinite(value) && value >= 0.01 && value <= 1440) minutes = value;
+    else log.warn({ value: raw }, `[gitquire-drafts] ${DRAFT_IDLE_ENV} refused, using 30`);
+  }
+  const idleMs = Math.round(minutes * 60_000);
+  return { idleMs, closedIdleMs: Math.min(idleMs, DRAFT_CLOSED_IDLE_MINUTES * 60_000) };
+}
+
+export function draftHeapMb(env: Env, log: GateLogger): number | undefined {
+  try {
+    return processHeapMb(env);
+  } catch (err) {
+    if (!(err instanceof ProcessHeapSettingError)) throw err;
+    log.warn({ err }, '[gitquire-drafts] heap setting refused, using the default');
+    return DEFAULT_PROCESS_HEAP_MB;
+  }
 }
 
 export function isDraftInstance(env: Env): boolean {
@@ -208,6 +239,8 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     internalSecret: internalSecret(),
     log: deps.log,
     behindFrontDoor: deps.behindFrontDoor,
+    heapMb: draftHeapMb(deps.env, deps.log),
+    ...draftIdle(deps.env, deps.log),
     prepare,
     stillOpen: (slug) => {
       const draft = store.get(slug);
