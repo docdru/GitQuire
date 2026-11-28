@@ -58,5 +58,9 @@ build with `minify: false` in `packages/cli/tsdown.config.ts` to read them.
 
 `--quick` runs the first levels only. `LOADTEST_SERVER_ENV` (a JSON object, the workflow's
 `server_env` input) adds server settings to a run, for example
-`{"GITQUIRE_PROCESS_HEAP_MB":"192"}`; the report names them. `LOADTEST_TARGET=local` runs `gitquire front-door` from the
+`{"GITQUIRE_PROCESS_HEAP_MB":"192"}`; the report names them. `LOADTEST_SERVER_ENV_BASE` (the
+`baseline_env` input) gives the baseline runs other settings; without a baseline image it compares
+two settings of the same image, alternated on the same runner. The workflow's `machine` input
+`M` runs the container with 4 vCPU / 8 GB instead of 2 / 4; the runner has 4 CPUs, so the load
+generator then shares them with the server. `LOADTEST_TARGET=local` runs `gitquire front-door` from the
 built CLI instead of the image, for working on the harness itself; its numbers are not comparable.
