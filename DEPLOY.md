@@ -313,8 +313,12 @@ requests: read and write** and **Contents: read and write**.
 
 For each draft in use, the wiki starts one more editor process, with its own working copy, and
 forwards the people who opened that draft to it over a Unix socket in a private folder under
-`/tmp`. A process needs about 250 MB of memory, starts in a few seconds, and stops after 30 minutes
-without anyone in the draft.
+`/tmp`. A process needs about 230 MB of memory, starts in a few seconds, and stops 10 minutes after
+the last person closed the draft (30 minutes when only an AI assistant uses it).
+
+| Variable | Meaning |
+| --- | --- |
+| `GITQUIRE_DRAFT_IDLE_MINUTES` | How long a draft's process keeps running without use, default 30; once nobody has the draft open, at most 10. |
 
 ## Mention emails
 
@@ -515,7 +519,7 @@ sharing**, or restart the container.
 ## Known limits
 
 - Accounts on two hosts are not linked, and an AI connection reaches one host.
-- About 250 MB of memory per wiki in use, and the same per draft in use.
+- Memory: see [Sizing](#sizing).
 - All wikis share one browser origin and one container user; the separation is the front door's
   access check and one process, folder and token per wiki.
 - On Forgejo, only server administrators add wikis, each needs its own limited token made while
@@ -532,6 +536,24 @@ sharing**, or restart the container.
 | `GITQUIRE_ACCESS_CHECK_SECONDS` | How long the front door keeps a person's access answer before asking the host again, 1 to 3600, default 300. Open live-editing connections are checked every minute, or at this interval when it is shorter, so a person who loses access is cut off within this time plus a minute. Shorter means more host calls. |
 | `GITQUIRE_WIKI_IDLE_MINUTES` | How long a wiki's process keeps running without use, default 30. It stops only once it is pushed and clean, and starts again on the next request. |
 | `GITQUIRE_BRANCH_WATCH_SECONDS` | How often the front door asks the host whether a sleeping wiki's branch moved, at least 10, default 600. After a failed check a wiki is asked again after twice the time, up to two hours. |
+| `GITQUIRE_PROCESS_HEAP_MB` | Heap limit in MB for each wiki and draft process (Node's `--max-old-space-size`), 64 to 65536, default 256; `0` for no limit. Without a limit each process sizes its heap from the whole machine's memory and keeps garbage it has not collected yet. |
+
+## Sizing
+
+Measured with the load test (`loadtest/`) on 2 vCPU / 4 GB, November 2026:
+
+| Part | Plan for |
+| --- | --- |
+| Front door | 250 MB |
+| Each open wiki | 400 MB with the default heap limit (`GITQUIRE_PROCESS_HEAP_MB=256`), 650 MB at 5,000 pages; about 550 MB without the limit |
+| Each draft in use | 230 MB |
+
+Before starting another wiki or draft above 80 % of the container's memory, the front door first
+puts the longest-idle one to sleep, and otherwise answers "This server is busy. Try again in a
+minute.". In 4 GB that is about ten small wikis or 18 drafts. The heap limit keeps running
+processes from growing into the container's limit, but on 2 vCPU it costs speed once several
+wikis are busy (garbage collection): with five busy wikis, edits reach the server in about 1.5 s
+instead of 0.5 s. With few wikis and more memory, `GITQUIRE_PROCESS_HEAP_MB=0` is faster.
 
 ## How a wiki's process is reached
 
@@ -654,7 +676,8 @@ read, and an `OK_*` environment variable stops the start like the other old sett
 | `GITQUIRE_AI_CHAT`, `GITQUIRE_ANTHROPIC_BASE_URL`, `GITQUIRE_MISTRAL_BASE_URL` | [AI chat](#ai-chat) |
 | `GITQUIRE_SEMANTIC_SEARCH`, `GITQUIRE_EMBEDDINGS_API_KEY`, `GITQUIRE_EMBEDDINGS_URL`, `GITQUIRE_EMBEDDINGS_MODEL` | [Search by meaning](#search-by-meaning) |
 | `GITQUIRE_NAMING` | [Wiki administration](#wiki-administration) |
-| `GITQUIRE_ACCESS_CHECK_SECONDS`, `GITQUIRE_WIKI_IDLE_MINUTES`, `GITQUIRE_BRANCH_WATCH_SECONDS` | [Known limits](#known-limits) |
+| `GITQUIRE_ACCESS_CHECK_SECONDS`, `GITQUIRE_WIKI_IDLE_MINUTES`, `GITQUIRE_BRANCH_WATCH_SECONDS`, `GITQUIRE_PROCESS_HEAP_MB` | [Known limits](#known-limits) |
+| `GITQUIRE_DRAFT_IDLE_MINUTES` | [Drafts](#drafts) |
 | `GITQUIRE_LANG`, `GITQUIRE_LOG_LEVEL`, `GITQUIRE_FILE_LEVEL`, `GITQUIRE_LOG_FILE`, `GITQUIRE_GIT_TIMEOUT_MS`, `GITQUIRE_SEARCH_MAX_ENTRIES`, `GITQUIRE_SHOWALL_MAX_ENTRIES` | [Logging and limits](#logging-and-limits) |
 | Old settings | [Settings that are refused](#settings-that-are-refused) |
 

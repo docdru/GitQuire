@@ -152,6 +152,10 @@ One Docker container with a `/data` volume serves any number of wikis from GitHu
 server, or both. Everyone signs in with their account on the host; whoever can write to a wiki's
 repository can use the wiki, and loses access when they lose repository access.
 
+Load-tested on 2 vCPU / 4 GB (November 2026): 20 people typing in one page, 25 people in one
+wiki, a wiki of 1,000 pages and 10 drafts in use, with no edit lost; above about ten open wikis
+the server answers "busy" instead of running out of memory. Details and sizing: [DEPLOY.md](./DEPLOY.md#sizing).
+
 ## Quick start
 
 ```bash

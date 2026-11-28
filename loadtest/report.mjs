@@ -159,6 +159,7 @@ function summarise(data) {
       ),
       extra: {
         firstOpenMs: metric(r, (x) => x.firstOpenMs),
+        wakeMs: metric(r, (x) => x.wakeMs),
         backlinksReadyMs: metric(r, (x) => x.backlinksReadyMs),
         renameHubMs: metric(r, (x) => x.renameHubMs),
         backlinksAfterRenameMs: metric(r, (x) => x.backlinksAfterRenameMs),
@@ -188,7 +189,7 @@ lines.push('# GitQuire load test');
 lines.push('');
 if (anyMachine) {
   lines.push(
-    `Machine: GitQuire container limited to **${anyMachine.limits.cpus} CPUs / ${anyMachine.limits.memory.toUpperCase()}B** (${anyMachine.target}) on a host with ${anyMachine.hostCpus} CPUs (${(anyMachine.cpuModel ?? '').trim()}); commit \`${(anyMachine.commit ?? '').slice(0, 7)}\`. Hold per level: ${Object.values(current)[0]?.hold} s, repeats: ${Object.values(current)[0]?.repeats}.`,
+    `Machine: GitQuire container limited to **${anyMachine.limits.cpus} CPUs / ${anyMachine.limits.memory.toUpperCase()}B** (${anyMachine.target}) on a host with ${anyMachine.hostCpus} CPUs (${(anyMachine.cpuModel ?? '').trim()}); commit \`${(anyMachine.commit ?? '').slice(0, 7)}\`. Hold per level: ${Object.values(current)[0]?.hold} s, repeats: ${Object.values(current)[0]?.repeats}.${Object.keys(anyMachine.serverEnv ?? {}).length > 0 ? ` Extra server settings: \`${JSON.stringify(anyMachine.serverEnv)}\`.` : ''}`,
   );
   lines.push('');
 }
@@ -224,6 +225,8 @@ for (const name of Object.keys(current).sort()) {
       parts.push(`front door alone ${fmt(row.extra.noWikiMb, ' MB')}`);
     if (row.extra.firstOpenMs !== null)
       parts.push(`first open of the wiki ${fmt(row.extra.firstOpenMs, ' ms')}`);
+    if (row.extra.wakeMs !== null)
+      parts.push(`wake after sleep ${fmt(row.extra.wakeMs, ' ms')}`);
     if (row.extra.backlinksReadyMs !== null)
       parts.push(`backlinks ready ${fmt(row.extra.backlinksReadyMs, ' ms')}`);
     if (row.extra.renameHubMs !== null)
