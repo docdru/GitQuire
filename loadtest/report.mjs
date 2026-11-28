@@ -17,7 +17,8 @@ const LEVEL_LABEL = {
   s1: (l) => `${l.editors} on one page`,
   s2: (l) => `${l.people} people`,
   s3: (l) => `${l.pages} pages, ${l.commits} commits`,
-  s4: (l) => `${l.wikis} ${l.wikis === 1 ? 'wiki' : 'wikis'} open`,
+  s4: (l) =>
+    `${l.wikis} ${l.wikis === 1 ? 'wiki' : 'wikis'} open${l.active === undefined ? '' : `, ${l.active} in use`}`,
   s5: (l) => `${l.drafts} ${l.drafts === 1 ? 'draft' : 'drafts'} in use`,
   s6: (l) => l.phase,
   s9: (l) => `${l.people} people, ${l.minutes} min`,
