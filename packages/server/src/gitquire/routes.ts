@@ -245,7 +245,7 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
       throw new HttpError(
         501,
         'github-not-configured',
-        'Pull requests need the GitHub App (GITHUB_APP_ID and its private key).',
+        "Pull requests need GitQuire's token for this wiki's repository, which the front door hands out.",
       );
     }
     return deps.pulls;

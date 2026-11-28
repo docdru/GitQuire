@@ -92,6 +92,7 @@ C1 start summary per host in the log (never a secret). C2 administrators and all
 | B4 | Remove the single-wiki paths; C8; O4 and O5 by reading every route | yes | #290 | merged |
 | B6 | Old names and unused settings; C5, C6, C7 | | #291 | merged |
 | B7 | Docs; C4, C9; release notes; version bump left open | | this pull request | |
+| — | Whole-branch review findings | | this pull request | |
 | — | `one-mode` → `main`, whole-branch review | yes | | |
 
 ## Stage 0 findings (B0)
@@ -181,6 +182,9 @@ No. Two points shape how it is built:
 29. **`_FILE` (B7):** DEPLOY.md says what is built: a host's secrets (`_CLIENT_SECRET`, `_TOKEN`, `_APP_PRIVATE_KEY`) can be given as files. `GITQUIRE_SESSION_SECRET_FILE` and `GITQUIRE_SMTP_URL_FILE` do not exist; adding them is a feature, not a doc change, and is left for later (noted in the final pull request).
 30. **Docs site (B7):** the inherited "Remote control" section (a server exposed without sign-in behind a tunnel, oauth2-proxy, `GITQUIRE_ALLOW_EXTERNAL`) is deleted; its links now go to Connect AI. `reference/cli.mdx` loses its "Remote Control" part; the rest of the CLI and `config.yml` reference describes the editor inside the image and stays. `deploy/gitquire.env.example` (C4) is GitHub only and has no comments, because a trailing comment is refused and the docs explain every line.
 31. **Version (B7):** the last release tag is `v1.0.0` (the packages still say `0.1.0`); the next middle number is `1.1.0`. The version-bump pull request goes into `main` after `one-mode` and is left open.
+
+32. **Whole-branch review (separate agent), what was changed:** `_API_URL` accepts plain `http://` also to a container name without a dot (`http://forgejo:3000/api/v1`), because `main` took it and its DEPLOY.md recommended it (O1); `_URL` stays https or loopback. `.gitquire` and `.ok` at the top of a volume mark a single wiki only without `server/wikis.json`; `.git` and the move marks always do (O1, O2). Every `OK_*` variable is refused with its `GITQUIRE_*` name, and `GITQUIRE_IDLE_SHUTDOWN`, `GITQUIRE_PORT` and `GITQUIRE_MCP_AUTOSTART` with theirs (O3). The start log names a host key that has wikis on the volume but is not in `GITQUIRE_HOSTS`, with their count. `deploy/gitquire.env.example` leaves the session secret empty, so a copied file shows the set-up page instead of a known secret. The editor's "EXTERNAL ACCESS ENABLED — no server-side authentication" start warning is gone (the editor is always behind the front door). `GITQUIRE_DRAFTS_DIR` is no longer read anywhere. Docs: the editor's loopback port, the first listed host as the default where no host is named, and the reference pages on `gq start`, `config.yml` and MCP.
+33. **Whole-branch review, kept:** without a gate an editor counts every request as an administrator (`index.ts`); in the image there is always a gate, and in-process tests rely on it. A checkout left at sync mode `follow` by `main` keeps it (Wiki administration still offers the mode). The internal secret is readable in `/proc/<pid>/environ` by the container's own user, like every other process's environment. Editors answer `/healthz` and `/readyz` without the secret. Old owner pins with no wiki left under the owner are not carried over (as on `main`).
 
 ## Release notes for 1.1.0
 

@@ -4,7 +4,11 @@ icon: LuTerminal
 description: Install the gq CLI and run the GitQuire web app in your browser.
 ---
 
-GitQuire normally runs as a server in Docker (see [Run with Docker](/docs/gitquire/run-with-docker)). For local work, install the `gq` CLI (also installed as `gitquire`) and run the editor as a web app in your browser.
+GitQuire runs only as a server in Docker (see [Run with Docker](/docs/gitquire/run-with-docker)).
+
+<Callout type="warn" title="Inside the image only">
+  The image starts `gitquire front-door`, which starts `gitquire start` for each wiki; `gitquire start` refuses to run on its own (exit code 78), and there is no supported install outside the image. The other commands on this page are run inside the container, for example `docker compose exec gitquire gitquire reread` in a wiki's folder. This page is kept as a reference for them; the install steps below describe the CLI's development setup.
+</Callout>
 
 <Callout type="info" title="Prerequisites — Verify Node and Git are installed">
 Open a terminal and run:

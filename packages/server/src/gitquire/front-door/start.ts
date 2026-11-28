@@ -31,7 +31,7 @@ import {
 } from './door-hosts.ts';
 import { createForgejoTokenScopeCheck } from './forgejo-token-check.ts';
 import { checkHosts, hostSummary, warnUnknownNames } from './host-checks.ts';
-import type { HostSettings } from './hosts.ts';
+import { type HostSettings, hostKeyOf } from './hosts.ts';
 import { createMentionCounts } from './mention-counts.ts';
 import { createPersonSocketHandler } from './person-socket.ts';
 import { openRepoTokenFile, repoTokenKey, repoTokensFile } from './repo-tokens.ts';
@@ -69,6 +69,19 @@ interface RunningFrontDoor {
   server: Server;
   port: number;
   stop: () => Promise<void>;
+}
+
+export function unlistedHostKeys(
+  wikis: readonly WikiRecord[],
+  listed: readonly string[],
+): Map<string, number> {
+  const known = new Set(listed);
+  const counts = new Map<string, number>();
+  for (const wiki of wikis) {
+    const key = hostKeyOf(wiki);
+    if (!known.has(key)) counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return counts;
 }
 
 export function refuseSingleWikiVolume(dataDir: string): void {
@@ -211,6 +224,15 @@ export async function startFrontDoor(
   }
   await checkHosts(hosts.list(), log);
   void warnUnknownNames(hosts.list(), log);
+  for (const [key, count] of unlistedHostKeys(
+    table.list(),
+    settings.hosts.map((host) => host.key),
+  )) {
+    log.warn(
+      { key, wikis: count },
+      `[gitquire-door] ${count} wiki(s) on this volume belong to the host key "${key}", which GITQUIRE_HOSTS does not list: nobody can open them. A server started with an older image lists its first host under its kind (github or forgejo); add "${key}" to GITQUIRE_HOSTS with its GITQUIRE_HOST_${key.toUpperCase().replaceAll('-', '_')}_… settings`,
+    );
+  }
 
   const tickets = createPersonTickets();
   const people = createPeopleStore(frontDoorPeopleRoot(settings.dataDir));

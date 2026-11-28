@@ -207,6 +207,22 @@ describe('old settings (O3)', () => {
     ]);
   });
 
+  it('refuses the old OpenKnowledge names and the settings of a server started on its own', () => {
+    expect(
+      oldSettingsIn({
+        OK_LOG_LEVEL: 'debug',
+        GITQUIRE_IDLE_SHUTDOWN: '30m',
+        GITQUIRE_PORT: '9000',
+        GITQUIRE_MCP_AUTOSTART: '0',
+      }),
+    ).toEqual([
+      'OK_LOG_LEVEL → GITQUIRE_LOG_LEVEL (the old name is no longer read)',
+      'GITQUIRE_IDLE_SHUTDOWN → removed: the front door puts idle wikis to sleep (GITQUIRE_WIKI_IDLE_MINUTES)',
+      'GITQUIRE_PORT → PORT',
+      'GITQUIRE_MCP_AUTOSTART → removed: AI agents connect to the front door',
+    ]);
+  });
+
   it('refuses an old setting even when it is empty, so a half-renamed file is noticed', () => {
     expect(() => resolveFrontDoorSettings({ ...github, GITQUIRE_REPO: '' }, '/data')).toThrow(
       /GITQUIRE_REPO → removed/,

@@ -390,24 +390,6 @@ export async function runStartCommand(config: Config, opts: StartCommandOptions)
     }) as Config,
   );
 
-  if (runtime.allowExternal && (!runtime.loopbackOnly || runtime.externalUrl)) {
-    const reach = runtime.externalUrl ?? runtime.bind.join(', ');
-    console.warn(
-      warning(
-        [
-          '',
-          '⚠  EXTERNAL ACCESS ENABLED (server.allowExternal) — no server-side authentication.',
-          `   This server is reachable beyond this machine (${reach}). Anyone who can`,
-          '   reach it has FULL control of this knowledge base — sync, publishing, GitHub',
-          '   credentials, and local operations (clone, sign-in, repo spawn).',
-          '   Restrict who can reach it at the edge: a Tailscale ACL, a reverse proxy with',
-          '   auth (Cloudflare Access, oauth2-proxy), or a firewall.',
-          '',
-        ].join('\n'),
-      ),
-    );
-  }
-
   const portFromCli = opts.port !== undefined ? Number(opts.port) : undefined;
   const portFromEnv = envLayer.overrides.find((o) => o.envVar === 'PORT')?.value as
     | number

@@ -918,11 +918,15 @@
   "packages/server/src/github-reference/fetch-reference.test.ts": {
     "ok-folder": 5
   },
+  "packages/server/src/gitquire/front-door/settings.test.ts": {
+    "open-knowledge": 1,
+    "ok-env": 2
+  },
   "packages/server/src/gitquire/front-door/setup-page.test.ts": {
     "ok-folder": 1
   },
   "packages/server/src/gitquire/front-door/volume.test.ts": {
-    "ok-folder": 1
+    "ok-folder": 2
   },
   "packages/server/src/gitquire/principal-directory.test.ts": {
     "open-knowledge": 1

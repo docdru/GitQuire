@@ -2,7 +2,8 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { refuseSingleWikiVolume, startFrontDoor } from './start.ts';
+import { refuseSingleWikiVolume, startFrontDoor, unlistedHostKeys } from './start.ts';
+import type { WikiRecord } from './wiki-table.ts';
 
 const dirs: string[] = [];
 afterEach(() => {
@@ -37,6 +38,17 @@ describe('one volume, one mode', () => {
     },
   );
 
+  it('takes a several-wikis volume whose top also has .gitquire or .ok, but never one with .git (O1)', () => {
+    const dir = volume();
+    mkdirSync(join(dir, 'server'));
+    writeFileSync(join(dir, 'server', 'wikis.json'), '{"wikis":[]}');
+    mkdirSync(join(dir, '.gitquire'));
+    mkdirSync(join(dir, '.ok'));
+    expect(() => refuseSingleWikiVolume(dir)).not.toThrow();
+    mkdirSync(join(dir, '.git'));
+    expect(() => refuseSingleWikiVolume(dir)).toThrow('it has .git');
+  });
+
   it('startFrontDoor stops on a single-wiki volume before it writes anything (O2)', async () => {
     const dir = volume();
     mkdirSync(join(dir, '.git'));
@@ -57,5 +69,24 @@ describe('one volume, one mode', () => {
       /volume of the single-wiki mode/,
     );
     expect(readdirSync(dir).sort()).toEqual(before);
+  });
+
+  it('counts the wikis of a host key that GITQUIRE_HOSTS does not list, so the start can name it', () => {
+    const wiki = (host: 'github' | 'forgejo', id: number, hostKey?: string): WikiRecord => ({
+      host,
+      id,
+      owner: 'team',
+      ownerId: 1,
+      name: `w${id}`,
+      ...(hostKey === undefined ? {} : { hostKey }),
+      key: `${hostKey ?? host}-${id}`,
+      state: 'on',
+      formerNames: [],
+      addedBy: 'a',
+      addedAt: '',
+    });
+    const wikis = [wiki('forgejo', 1), wiki('forgejo', 2), wiki('github', 3, 'gh')];
+    expect([...unlistedHostKeys(wikis, ['forgejo', 'gh'])]).toEqual([]);
+    expect([...unlistedHostKeys(wikis, ['git', 'gh'])]).toEqual([['forgejo', 2]]);
   });
 });

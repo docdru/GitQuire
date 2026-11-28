@@ -101,7 +101,7 @@ function stripTrailingSlash(url: string): string {
   return url.replace(/\/+$/, '');
 }
 
-function httpsBase(raw: string, name: string): string {
+function httpsBase(raw: string, name: string, sameNetwork = false): string {
   let url: URL;
   try {
     url = new URL(raw);
@@ -109,9 +109,12 @@ function httpsBase(raw: string, name: string): string {
     throw new HostListError(`${name} is not a valid URL: "${raw}".`);
   }
   const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
-  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && loopback)) {
+  const container = sameNetwork && /^[a-z0-9][a-z0-9_-]*$/i.test(url.hostname);
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && (loopback || container))) {
     throw new HostListError(
-      `${name} must start with https://: GitQuire only sends a host's tokens over https (plain http only to this machine, 127.0.0.1 or localhost).`,
+      sameNetwork
+        ? `${name} must start with https://: GitQuire only sends a host's tokens over https (plain http only to this machine, 127.0.0.1 or localhost, or to a container name without a dot on the same Docker network, such as http://forgejo:3000/api/v1).`
+        : `${name} must start with https://: GitQuire only sends a host's tokens over https (plain http only to this machine, 127.0.0.1 or localhost).`,
     );
   }
   if (url.username !== '' || url.password !== '' || url.search !== '' || url.hash !== '') {
@@ -233,7 +236,7 @@ function hostFromEnv(
     const givenApi = nonEmpty(env[name('API_URL')]);
     apiUrl =
       givenApi !== undefined
-        ? httpsBase(givenApi, name('API_URL'))
+        ? httpsBase(givenApi, name('API_URL'), true)
         : webUrl === 'https://github.com'
           ? 'https://api.github.com'
           : `${webUrl}/api/v3`;
@@ -264,7 +267,7 @@ function hostFromEnv(
     apiUrl =
       nonEmpty(env[name('API_URL')]) === undefined
         ? `${webUrl}/api/v1`
-        : httpsBase(nonEmpty(env[name('API_URL')]) as string, name('API_URL'));
+        : httpsBase(nonEmpty(env[name('API_URL')]) as string, name('API_URL'), true);
     forgejoBotToken = secret(env, name('TOKEN'), readFile);
     if (forgejoBotToken === undefined) missing.push(`${name('TOKEN')} (or _FILE)`);
   }

@@ -85,7 +85,15 @@ const OLD_SETTINGS: readonly OldSetting[] = [
     name: 'GITQUIRE_FILE_WATCHER_BACKEND',
     instead: removed('GitQuire no longer watches files; use Re-read files after changing them'),
   },
+  {
+    name: 'GITQUIRE_IDLE_SHUTDOWN',
+    instead: removed('the front door puts idle wikis to sleep (GITQUIRE_WIKI_IDLE_MINUTES)'),
+  },
+  { name: 'GITQUIRE_PORT', instead: () => 'PORT' },
+  { name: 'GITQUIRE_MCP_AUTOSTART', instead: removed('AI agents connect to the front door') },
 ];
+
+const OLD_PREFIX = 'OK_';
 
 function hostKeyHint(env: Env): string {
   const kind = env.GITQUIRE_HOST?.trim().toLowerCase();
@@ -94,9 +102,19 @@ function hostKeyHint(env: Env): string {
 
 export function oldSettingsIn(env: Env): string[] {
   const key = hostKeyHint(env);
-  return OLD_SETTINGS.filter((old) => env[old.name] !== undefined).map(
-    (old) => `${old.name} → ${old.instead(key)}`,
-  );
+  const renamed = Object.keys(env)
+    .filter((name) => name.startsWith(OLD_PREFIX) && env[name] !== undefined)
+    .sort()
+    .map(
+      (name) =>
+        `${name} → GITQUIRE_${name.slice(OLD_PREFIX.length)} (the old name is no longer read)`,
+    );
+  return [
+    ...renamed,
+    ...OLD_SETTINGS.filter((old) => env[old.name] !== undefined).map(
+      (old) => `${old.name} → ${old.instead(key)}`,
+    ),
+  ];
 }
 
 export function refuseOldSettings(env: Env): void {
