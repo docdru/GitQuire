@@ -9,7 +9,11 @@ import { type AddressInfo, connect } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { collabUrlFromRequestHeaders } from '../collab-bootstrap-url.ts';
 import type { AccessGate, SessionUser } from './access-gate.ts';
-import { createAccessGateFromEnv } from './index.ts';
+import {
+  createBehindFrontDoorGate,
+  resolveBehindFrontDoorSettings,
+} from './behind-front-door-gate.ts';
+import { installRequestPerson } from './index.ts';
 import { INTERNAL_REQUEST_HEADER, internalRequestHeaders } from './internal-request.ts';
 import { sessionPrincipal, setSessionPrincipalResolver } from './principal-directory.ts';
 import {
@@ -145,16 +149,11 @@ function upgrade(port: number, path: string, headers: Record<string, string>): P
 }
 
 beforeAll(async () => {
-  gate = createAccessGateFromEnv(
-    {
-      GITQUIRE_BEHIND_FRONT_DOOR: '1',
-      GITQUIRE_REPO: 'team/wiki',
-      GITQUIRE_ADMINS: 'boss',
-      GITHUB_APP_CLIENT_ID: 'Iv1.client',
-    },
-    { externalUrl: undefined },
-    silentLog,
-  ) as AccessGate;
+  gate = createBehindFrontDoorGate(
+    resolveBehindFrontDoorSettings({ GITQUIRE_REPO: 'team/wiki', GITQUIRE_ADMINS: 'boss' }),
+    { log: silentLog },
+  );
+  installRequestPerson(gate);
   editor = createServer(editorHandler);
   editor.on('upgrade', (req: IncomingMessage, socket) => {
     if (!gate.admitUpgrade(req, socket)) return;

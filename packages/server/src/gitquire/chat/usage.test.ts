@@ -1,15 +1,19 @@
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
-import { createChatUsageStore } from './usage.ts';
+import { describe, expect, it } from 'vitest';
+import { CHAT_RETENTION_DAYS } from './history.ts';
+import { type UsageEntry, usageReport, withUsage } from './usage.ts';
 
-let dir: string | undefined;
-
-afterEach(() => {
-  if (dir !== undefined) rmSync(dir, { recursive: true, force: true });
-  dir = undefined;
-});
+function memoryUsage(retentionDays = CHAT_RETENTION_DAYS) {
+  const byPerson = new Map<number, UsageEntry[]>();
+  return {
+    add(person: number, entry: UsageEntry) {
+      const next = withUsage(byPerson.get(person) ?? [], entry);
+      if (next !== undefined) byPerson.set(person, next);
+    },
+    report(person: number, now: Date) {
+      return usageReport(byPerson.get(person) ?? [], now, retentionDays);
+    },
+  };
+}
 
 const chatA = 'aaaaaaaaaaaaaaaa';
 const chatB = 'bbbbbbbbbbbbbbbb';
@@ -28,8 +32,7 @@ function entry(day: string, chatId: string, input: number, output: number, title
 
 describe('token usage per person', () => {
   it('adds up per day and per chat, newest first, and keeps people apart', () => {
-    dir = mkdtempSync(join(tmpdir(), 'gq-usage-'));
-    const store = createChatUsageStore(dir);
+    const store = memoryUsage();
     store.add(1, entry('2026-11-14', chatA, 100, 10));
     store.add(1, entry('2026-11-14', chatA, 50, 5, 'Plan renamed'));
     store.add(1, entry('2026-11-15', chatA, 20, 2, 'Plan renamed'));
@@ -49,19 +52,15 @@ describe('token usage per person', () => {
   });
 
   it('forgets days older than the retention period', () => {
-    dir = mkdtempSync(join(tmpdir(), 'gq-usage-'));
-    const store = createChatUsageStore(dir, 90);
+    const store = memoryUsage(90);
     store.add(1, entry('2026-08-01', chatA, 100, 10));
     store.add(1, entry('2026-11-01', chatA, 1, 1));
     const now = new Date('2026-11-16T00:00:00Z');
     expect(store.report(1, now).total).toEqual({ inputTokens: 1, outputTokens: 1 });
-    expect(store.purgeExpired(now)).toBe(1);
-    expect(store.purgeExpired(now)).toBe(0);
   });
 
   it('ignores negative or broken counts', () => {
-    dir = mkdtempSync(join(tmpdir(), 'gq-usage-'));
-    const store = createChatUsageStore(dir);
+    const store = memoryUsage();
     store.add(1, entry('2026-11-14', chatA, -5, Number.NaN));
     expect(store.report(1, new Date('2026-11-15T00:00:00Z')).days).toEqual([]);
   });

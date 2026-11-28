@@ -4,11 +4,9 @@ import {
   isPagePath,
   isSlug,
   parseNameStatus,
-  readCookie,
   servedByLive,
   slugify,
   uniqueSlug,
-  viewCookie,
 } from './model.ts';
 
 describe('draft names', () => {
@@ -30,21 +28,6 @@ describe('draft names', () => {
     expect(isSlug('kick-off')).toBe(true);
     expect(isSlug('../etc')).toBe(false);
     expect(isSlug('Upper')).toBe(false);
-  });
-});
-
-describe('view cookie', () => {
-  it('reads the view cookie among others', () => {
-    expect(readCookie('a=1; gq_view=plan; b=2', 'gq_view')).toBe('plan');
-    expect(readCookie('a=1', 'gq_view')).toBeUndefined();
-    expect(readCookie(undefined, 'gq_view')).toBeUndefined();
-  });
-
-  it('sets and clears the cookie', () => {
-    expect(viewCookie('plan', true)).toBe(
-      'gq_view=plan; Max-Age=31536000; Path=/; HttpOnly; SameSite=Lax; Secure',
-    );
-    expect(viewCookie(null, false)).toBe('gq_view=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax');
   });
 });
 

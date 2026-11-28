@@ -1,5 +1,4 @@
 export const DRAFT_BRANCH_PREFIX = 'draft/';
-export const VIEW_COOKIE = 'gq_view';
 export const EDITS_HEADER = 'x-gitquire-edits';
 export const EDITS_DRAFT_HEADER = 'x-gitquire-edits-draft';
 const MAX_DRAFT_TITLE = 120;
@@ -83,27 +82,6 @@ export function cleanTitle(value: unknown): string | undefined {
   const title = value.replace(/\s+/g, ' ').trim();
   if (title === '' || title.length > MAX_DRAFT_TITLE) return undefined;
   return title;
-}
-
-export function readCookie(header: string | undefined, name: string): string | undefined {
-  if (header === undefined) return undefined;
-  for (const part of header.split(';')) {
-    const eq = part.indexOf('=');
-    if (eq === -1) continue;
-    if (part.slice(0, eq).trim() !== name) continue;
-    try {
-      return decodeURIComponent(part.slice(eq + 1).trim());
-    } catch {
-      return undefined;
-    }
-  }
-  return undefined;
-}
-
-export function viewCookie(slug: string | null, secure: boolean): string {
-  const flags = `Path=/; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`;
-  if (slug === null) return `${VIEW_COOKIE}=; Max-Age=0; ${flags}`;
-  return `${VIEW_COOKIE}=${encodeURIComponent(slug)}; Max-Age=31536000; ${flags}`;
 }
 
 const LIVE_ONLY_PREFIXES = [

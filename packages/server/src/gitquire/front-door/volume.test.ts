@@ -2,7 +2,6 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { refuseFrontDoorVolume } from '../index.ts';
 import { refuseSingleWikiVolume, startFrontDoor } from './start.ts';
 
 const dirs: string[] = [];
@@ -37,22 +36,6 @@ describe('one volume, one mode', () => {
       expect(readdirSync(dir).sort()).toEqual(before);
     },
   );
-
-  it('a single wiki refuses a volume of the front door', () => {
-    const dir = volume();
-    expect(() => refuseFrontDoorVolume(dir)).not.toThrow();
-    mkdirSync(join(dir, 'server'));
-    writeFileSync(join(dir, 'server', 'wikis.json'), '{}');
-    expect(() => refuseFrontDoorVolume(dir)).toThrow(/Start it with GITQUIRE_WIKIS=on/);
-  });
-
-  it('a single wiki whose own repository has a top-level server/wikis.json still starts', () => {
-    const dir = volume();
-    mkdirSync(join(dir, '.git'));
-    mkdirSync(join(dir, 'server'));
-    writeFileSync(join(dir, 'server', 'wikis.json'), '{}');
-    expect(() => refuseFrontDoorVolume(dir)).not.toThrow();
-  });
 
   it('startFrontDoor stops on a single-wiki volume before it writes anything (O2)', async () => {
     const dir = volume();

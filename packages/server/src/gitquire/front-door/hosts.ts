@@ -1,6 +1,6 @@
-import { loginSet } from '../github-auth-config.ts';
 import { emailFromFormat, parseEmailFormat } from '../host/names.ts';
 import type { HostKind, HostNames } from '../host/types.ts';
+import { loginSet } from '../repo-ref.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
 

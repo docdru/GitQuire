@@ -51,7 +51,6 @@ import {
   migrateLegacyDataFolders,
 } from './gitquire/legacy-data-folder.ts';
 import { listenOnUnixSocket, unixSocketFromEnv } from './gitquire/process-pool/socket-listener.ts';
-import { behindFrontDoorFromEnv } from './gitquire/request-person.ts';
 import { stopWikiAndDrafts } from './gitquire/stop-order.ts';
 import { createShellHeaderSetter } from './http/shell-csp.ts';
 import {
@@ -131,7 +130,6 @@ const DESTROY_STEP_TIMEOUT_MS = Number(process.env.GITQUIRE_DESTROY_STEP_TIMEOUT
 const FINAL_PUSH_MAX_MS = 15_000;
 const STOP_DEADLINE_MS = 50_000;
 const STOP_RESERVE_MS = 5_000;
-const NORMAL_CHILDREN_STOP_BUDGET_MS = 25_000;
 
 function stopDeadlineMsFromEnv(env: NodeJS.ProcessEnv): number {
   const value = Number(env.GITQUIRE_STOP_DEADLINE_MS);
@@ -309,14 +307,12 @@ async function bootServerInner(
   const ingressPolicy = buildIngressPolicy({ serverRuntime });
   const unixSocket = unixSocketFromEnv(process.env);
   const tcpPort = unixSocket === undefined ? opts.port : undefined;
-  const behindFrontDoor = behindFrontDoorFromEnv(process.env);
   const stopDeadlineMs = stopDeadlineMsFromEnv(process.env);
   let stopDeadline = Number.POSITIVE_INFINITY;
   const timeLeftToStop = (): number => Math.max(0, stopDeadline - Date.now());
-  const finalPushTimeoutMs = behindFrontDoor
-    ? () => Math.min(FINAL_PUSH_MAX_MS, Math.max(0, timeLeftToStop() - STOP_RESERVE_MS))
-    : 0;
-  configureHostFromEnv(process.env, opts.projectDir ?? opts.contentDir);
+  const finalPushTimeoutMs = () =>
+    Math.min(FINAL_PUSH_MAX_MS, Math.max(0, timeLeftToStop() - STOP_RESERVE_MS));
+  configureHostFromEnv(process.env);
   const gitHubAppTokens = await startGitHubAppTokensFromEnv(process.env, log);
   const repoPin = doorSyncPinFromEnv(
     process.env,
@@ -324,10 +320,7 @@ async function bootServerInner(
     opts.projectDir ?? opts.contentDir,
     log,
   );
-  const accessGate = createAccessGateFromEnv(process.env, serverRuntime, log, {
-    projectDir: opts.projectDir ?? opts.contentDir,
-    tokens: gitHubAppTokens,
-  });
+  const accessGate = createAccessGateFromEnv(process.env, log);
   const liveServer: LiveServerHandle = {};
   const gitquireHttp = createGitQuireHttp(process.env, {
     liveServer,
@@ -813,21 +806,16 @@ async function bootServerInner(
           );
         }),
     );
-    await stopWikiAndDrafts(behindFrontDoor, {
+    await stopWikiAndDrafts({
       stopDrafts: () =>
         runStep(
           'gitquire.stopChildren',
           () => gitquireHttp.stopChildren(),
           undefined,
-          behindFrontDoor ? timeLeftToStop() : NORMAL_CHILDREN_STOP_BUDGET_MS,
+          timeLeftToStop(),
         ),
       flushWiki: () =>
-        runStep(
-          'destroyHocuspocus',
-          () => destroyHocuspocus(),
-          hocuspocus,
-          behindFrontDoor ? timeLeftToStop() : 0,
-        ),
+        runStep('destroyHocuspocus', () => destroyHocuspocus(), hocuspocus, timeLeftToStop()),
     });
     await runStep('shutdownTelemetry', () => shutdownTelemetry());
     await runStep('teardownToleranceTelemetry', () => teardownToleranceTelemetryWriter());

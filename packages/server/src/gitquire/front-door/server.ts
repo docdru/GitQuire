@@ -296,7 +296,6 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     serializeCookie(name, value, { maxAgeSeconds, secure });
 
   const sessionHosts = {
-    primaryKey: primary.key,
     fingerprints: new Map(
       hosts.list().map((entry) => [entry.key, hostFingerprint(entry.settings)]),
     ),

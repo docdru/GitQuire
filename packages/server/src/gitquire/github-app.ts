@@ -1,5 +1,4 @@
 import { createSign } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { normalizeGitHostname } from '@gitquire/core/constants/github';
 import type {
   CheckPushPermissionOptions,
@@ -7,7 +6,7 @@ import type {
   PushPermission,
 } from '../github-permissions.ts';
 import type { GateLogger } from './access-gate.ts';
-import { type GitHubRepoRef, parseGitHubRepo } from './github-auth-config.ts';
+import type { GitHubRepoRef } from './repo-ref.ts';
 
 const GITHUB_API_VERSION = '2022-11-28';
 const REFRESH_BEFORE_EXPIRY_MS = 10 * 60 * 1000;
@@ -34,82 +33,6 @@ export class GitHubAppConfigError extends Error {
   constructor(message: string) {
     super(message);
     this.name = 'GitHubAppConfigError';
-  }
-}
-
-function nonEmpty(value: string | undefined): string | undefined {
-  const trimmed = value?.trim();
-  return trimmed === undefined || trimmed === '' ? undefined : trimmed;
-}
-
-export function resolveGitHubAppConfig(
-  env: Readonly<Record<string, string | undefined>>,
-  readFile: (path: string) => string = (path) => readFileSync(path, 'utf8'),
-): GitHubAppConfig | undefined {
-  const appId = nonEmpty(env.GITHUB_APP_ID);
-  const inlineKey = nonEmpty(env.GITHUB_APP_PRIVATE_KEY);
-  const keyFile = nonEmpty(env.GITHUB_APP_PRIVATE_KEY_FILE);
-  if (appId === undefined && inlineKey === undefined && keyFile === undefined) return undefined;
-
-  const missing: string[] = [];
-  if (appId === undefined) missing.push('GITHUB_APP_ID');
-  if (inlineKey === undefined && keyFile === undefined) {
-    missing.push('GITHUB_APP_PRIVATE_KEY_FILE (or GITHUB_APP_PRIVATE_KEY)');
-  }
-  if (nonEmpty(env.GITQUIRE_REPO) === undefined) missing.push('GITQUIRE_REPO');
-  if (appId === undefined || missing.length > 0) {
-    throw new GitHubAppConfigError(
-      `GitHub repository sync is enabled but these settings are missing: ${missing.join(', ')}.`,
-    );
-  }
-
-  let privateKeyPem: string;
-  if (inlineKey !== undefined) {
-    privateKeyPem = inlineKey.replace(/\\n/g, '\n');
-  } else {
-    try {
-      privateKeyPem = readFile(keyFile as string);
-    } catch (err) {
-      throw new GitHubAppConfigError(
-        `Could not read GITHUB_APP_PRIVATE_KEY_FILE (${keyFile}): ${err instanceof Error ? err.message : String(err)}`,
-      );
-    }
-  }
-  if (!privateKeyPem.includes('PRIVATE KEY-----')) {
-    throw new GitHubAppConfigError(
-      'The GitHub App private key is not a PEM file. Download it from the app settings page.',
-    );
-  }
-
-  const repo = parseGitHubRepo(env.GITQUIRE_REPO);
-  if (repo === undefined) {
-    throw new GitHubAppConfigError('GITQUIRE_REPO is required for repository sync.');
-  }
-
-  return {
-    appId,
-    privateKeyPem,
-    repo,
-    branch: nonEmpty(env.GITQUIRE_BRANCH),
-    githubApiUrl: (nonEmpty(env.GITQUIRE_GITHUB_API_URL) ?? 'https://api.github.com').replace(
-      /\/+$/,
-      '',
-    ),
-    githubWebUrl: (nonEmpty(env.GITQUIRE_GITHUB_WEB_URL) ?? 'https://github.com').replace(
-      /\/+$/,
-      '',
-    ),
-    gitHost: gitHostFrom(env.GITQUIRE_GITHUB_WEB_URL),
-  };
-}
-
-function gitHostFrom(webUrl: string | undefined): string {
-  const raw = nonEmpty(webUrl);
-  if (raw === undefined) return 'github.com';
-  try {
-    return new URL(raw).host;
-  } catch {
-    throw new GitHubAppConfigError(`GITQUIRE_GITHUB_WEB_URL is not a valid URL: "${raw}".`);
   }
 }
 

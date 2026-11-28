@@ -6,22 +6,19 @@ import {
   type AgentTokenStore,
   cleanLabel,
 } from './agent-tokens.ts';
-import type { GitHubAuthConfig } from './github-auth-config.ts';
-import { hostNames, signInPath } from './host/names.ts';
 import { escapeHtml, isSameOriginRequest, readForm, redirect, sendHtml } from './http-util.ts';
 
 export const AGENTS_PAGE_PATH = '/auth/agents';
 
 export interface AgentPagesDeps {
-  host?: { label: string; signInPath: string };
-  config: Pick<GitHubAuthConfig, 'externalUrl' | 'agentTokenDays' | 'admins'>;
+  host: { label: string; signInPath: string };
+  config: { externalUrl: URL; agentTokenDays: number; admins: ReadonlySet<string> };
   store: AgentTokenStore;
   log: GateLogger;
   sessionUser: (req: IncomingMessage) => SessionUser | undefined;
   connectorsEnabled: boolean;
-  severalWikis?: boolean;
-  pagePath?: string;
-  mcpPath?: string;
+  pagePath: string;
+  mcpPath: string;
   otherHosts?: readonly { label: string; path: string }[];
   now?: () => number;
 }
@@ -30,11 +27,11 @@ function day(ms: number): string {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
-function mcpUrl(externalUrl: URL, mcpPath = '/mcp'): string {
+function mcpUrl(externalUrl: URL, mcpPath: string): string {
   return new URL(mcpPath, externalUrl).toString();
 }
 
-export function claudeCodeCommand(externalUrl: URL, token: string, mcpPath = '/mcp'): string {
+function claudeCodeCommand(externalUrl: URL, token: string, mcpPath: string): string {
   const header = `--header "Authorization: Bearer ${token}"`;
   return `claude mcp add --transport http gitquire ${mcpUrl(externalUrl, mcpPath)} ${header}`;
 }
@@ -63,11 +60,9 @@ function claudeDesktopConfig(externalUrl: URL, token: string, mcpPath: string): 
 export function createAgentPages(deps: AgentPagesDeps) {
   const now = deps.now ?? Date.now;
   const isAdmin = (user: SessionUser) => deps.config.admins.has(user.login.toLowerCase());
-  const several = deps.severalWikis === true;
-  const theWiki = several ? 'your wikis' : 'the wiki';
-  const pagePath = deps.pagePath ?? AGENTS_PAGE_PATH;
-  const mcpPath = deps.mcpPath ?? '/mcp';
-  const hostLabel = deps.host?.label ?? hostNames().label;
+  const pagePath = deps.pagePath;
+  const mcpPath = deps.mcpPath;
+  const hostLabel = deps.host.label;
 
   function row(record: AgentTokenRecord, showOwner: boolean): string {
     const kind = record.kind === 'connector' ? 'Connector' : 'Token';
@@ -105,8 +100,8 @@ export function createAgentPages(deps: AgentPagesDeps) {
       res,
       status,
       'AI agent access',
-      `<p>Signed in as <strong>@${escapeHtml(user.login)}</strong>${onHost}. <a href="/">${several ? 'Your wikis' : 'Back to the wiki'}</a></p>
-<p>An agent token lets your own AI agent, such as Claude Code or the Claude desktop app, read and edit ${theWiki} as you. Its edits are credited to you, and each token can be revoked on its own.${several ? ` One address and one token reach every wiki you can open${otherHosts.length > 0 ? ` on ${escapeHtml(hostLabel)}` : ''}; the agent names the wiki in each call.` : ''}</p>
+      `<p>Signed in as <strong>@${escapeHtml(user.login)}</strong>${onHost}. <a href="/">Your wikis</a></p>
+<p>An agent token lets your own AI agent, such as Claude Code or the Claude desktop app, read and edit your wikis as you. Its edits are credited to you, and each token can be revoked on its own. One address and one token reach every wiki you can open${otherHosts.length > 0 ? ` on ${escapeHtml(hostLabel)}` : ''}; the agent names the wiki in each call.</p>
 ${otherHostsNote}
 ${notice}
 <h2>Create a token</h2>
@@ -152,7 +147,7 @@ ${adminSection}`,
         res,
         user,
         ok
-          ? `<p><strong>Revoked.</strong> That agent can no longer reach ${theWiki}.</p>`
+          ? `<p><strong>Revoked.</strong> That agent can no longer reach your wikis.</p>`
           : '<p><strong>Nothing revoked.</strong> The token was already gone.</p>',
       );
       return;
@@ -177,10 +172,7 @@ ${adminSection}`,
     if (path !== pagePath && path !== `${pagePath}/revoke`) return false;
     const user = deps.sessionUser(req);
     if (user === undefined) {
-      redirect(
-        res,
-        `${deps.host?.signInPath ?? signInPath()}?next=${encodeURIComponent(pagePath)}`,
-      );
+      redirect(res, `${deps.host.signInPath}?next=${encodeURIComponent(pagePath)}`);
       return true;
     }
     if (req.method === 'POST') {
