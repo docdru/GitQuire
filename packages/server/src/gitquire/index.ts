@@ -35,10 +35,6 @@ import { createForgejoRepoClient } from './host/forgejo-repo.ts';
 import { hostNamesFromEnv, setHostNames } from './host/names.ts';
 import type { HostNames } from './host/types.ts';
 import { startedByFrontDoor } from './internal-request.ts';
-import {
-  describeLegacyDataFolderMigration,
-  migrateLegacyDataFolders,
-} from './legacy-data-folder.ts';
 import type { ScanFilter } from './page-scan.ts';
 import { setSessionPrincipalResolver } from './principal-directory.ts';
 import { createStopStateRoute, projectStopState } from './process-pool/stop-state.ts';
@@ -86,7 +82,7 @@ function doorRepoClient(door: DoorSyncConfig, retry?: RetryOptions): GitHubAppCl
 }
 
 export { HostConfigError } from './host/names.ts';
-export { GitHubAuthConfigError } from './repo-ref.ts';
+export { RepoNameError } from './repo-ref.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
 
@@ -199,7 +195,6 @@ export async function runGitQuireBootstrap(
   });
   const outcome = await bootstrapRepository(dir, door, client);
   runGitSync(['config', 'fetch.prune', 'true'], dir);
-  for (const line of describeLegacyDataFolderMigration(migrateLegacyDataFolders(dir))) warn(line);
   if (!existsSync(join(dir, '.gitquire'))) initProject(dir);
   configureHostFromEnv(env);
   ensureAutoSyncMode(dir);

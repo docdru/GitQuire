@@ -135,7 +135,7 @@ function graphqlEndpoint(host: string): string {
 }
 
 function requestHeaders(token: string | null, accept: string): Record<string, string> {
-  const headers: Record<string, string> = { 'User-Agent': 'open-knowledge-server', Accept: accept };
+  const headers: Record<string, string> = { 'User-Agent': 'gitquire-server', Accept: accept };
   if (token !== null) headers.Authorization = `Bearer ${token}`;
   return headers;
 }

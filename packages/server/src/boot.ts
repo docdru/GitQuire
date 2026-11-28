@@ -47,10 +47,6 @@ import {
   withGitHubAppToken,
 } from './gitquire/index.ts';
 import { startedByFrontDoor } from './gitquire/internal-request.ts';
-import {
-  describeLegacyDataFolderMigration,
-  migrateLegacyDataFolders,
-} from './gitquire/legacy-data-folder.ts';
 import { listenOnUnixSocket, unixSocketFromEnv } from './gitquire/process-pool/socket-listener.ts';
 import { stopWikiAndDrafts } from './gitquire/stop-order.ts';
 import { createShellHeaderSetter } from './http/shell-csp.ts';
@@ -376,9 +372,6 @@ async function bootServerInner(
   }
 
   const projectDir = opts.projectDir ?? opts.contentDir;
-  for (const line of describeLegacyDataFolderMigration(migrateLegacyDataFolders(projectDir))) {
-    getLogger('boot').warn({ projectDir }, line);
-  }
   const okDir = resolve(projectDir, GQ_DIR);
   const configPath = resolve(okDir, 'config.yml');
   if (!existsSync(configPath)) {

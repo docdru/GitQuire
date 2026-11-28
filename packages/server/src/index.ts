@@ -222,19 +222,13 @@ export { FrontDoorConfigError } from './gitquire/front-door/settings.ts';
 export { startFrontDoor } from './gitquire/front-door/start.ts';
 export {
   GitHubAppConfigError,
-  GitHubAuthConfigError,
   GitHubUnavailableError,
   HostConfigError,
   initProjectWithCli,
+  RepoNameError,
   runGitQuireBootstrap,
 } from './gitquire/index.ts';
 export { startedByFrontDoor } from './gitquire/internal-request.ts';
-export {
-  describeLegacyDataFolderMigration,
-  findLegacyProjectRoot,
-  migrateLegacyDataFolders,
-  migrateLegacyHomeFolder,
-} from './gitquire/legacy-data-folder.ts';
 export {
   assertSafeProjectRoot,
   canonicalizeForCompare,

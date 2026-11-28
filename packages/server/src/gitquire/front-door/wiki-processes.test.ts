@@ -109,6 +109,17 @@ describe('wiki process environment (R12)', () => {
   });
 });
 
+describe('wiki settings the operator sets once for all wikis', () => {
+  it('passes the AGENTS.md switch to each wiki, where the file is written', () => {
+    const env = wikiEnv({ PATH: '/bin', GITQUIRE_AGENTS_FILE: 'off' }, record(), {
+      externalUrl: new URL('https://wiki.example.org'),
+      secret: 's'.repeat(64),
+      tokenSocket: '/tmp/d/door.sock',
+    });
+    expect(env.GITQUIRE_AGENTS_FILE).toBe('off');
+  });
+});
+
 describe('AI chat key inside a wiki', () => {
   const base = { PATH: '/bin', GITQUIRE_SESSION_SECRET: 'x'.repeat(40) };
   const options = {

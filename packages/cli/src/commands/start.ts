@@ -119,7 +119,7 @@ export function deriveServerProcessTitle(cwd: string): string {
     .trim()
     .slice(0, PROCESS_TITLE_PROJECT_NAME_MAX);
   const projectName = sanitized.length > 0 ? sanitized : 'unknown';
-  return `open-knowledge-server ${projectName}`;
+  return `gitquire-server ${projectName}`;
 }
 
 export class GqDirMissingError extends Error {
@@ -458,7 +458,7 @@ export async function runStartCommand(config: Config, opts: StartCommandOptions)
 
     if (
       err instanceof serverModule.ExposureConsentError ||
-      err instanceof serverModule.GitHubAuthConfigError ||
+      err instanceof serverModule.RepoNameError ||
       err instanceof serverModule.GitHubAppConfigError ||
       err instanceof serverModule.HostConfigError
     ) {
@@ -547,7 +547,7 @@ export async function runStartCommand(config: Config, opts: StartCommandOptions)
 
   console.log(
     renderBanner({
-      name: 'open-knowledge',
+      name: 'gitquire',
       version: PACKAGE_VERSION,
       localUrl,
       networkUrl,

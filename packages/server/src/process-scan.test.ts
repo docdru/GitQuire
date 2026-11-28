@@ -327,7 +327,7 @@ describe('discoverLockDirs', () => {
     spawnSyncSpy
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: 'PID COMMAND\n77 /usr/local/bin/ok ui\n',
+          stdout: 'PID COMMAND\n77 /usr/local/bin/gitquire ui\n',
           status: 0,
         }),
       )
@@ -428,7 +428,7 @@ describe('discoverLockDirs', () => {
       .mockReturnValueOnce(
         makeSpawnResult({
           stdout:
-            'PID COMMAND\n11 /usr/local/bin/ok start\n' +
+            'PID COMMAND\n11 /usr/local/bin/gitquire start\n' +
             '22 /Applications/OpenKnowledge.app/Contents/Frameworks/OpenKnowledge Helper.app/Contents/MacOS/OpenKnowledge Helper --type=utility --utility-sub-type=node.mojom.NodeService\n',
           status: 0,
         }),
@@ -472,7 +472,7 @@ describe('discoverLockDirs', () => {
       .mockImplementation(() => makeSpawnResult({ error: enoent as NodeJS.ErrnoException }))
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: 'PID COMMAND\n55 /usr/local/bin/ok start\n',
+          stdout: 'PID COMMAND\n55 /usr/local/bin/gitquire start\n',
           status: 0,
         }),
       );
@@ -480,7 +480,7 @@ describe('discoverLockDirs', () => {
     existsSyncSpy.mockImplementation(realFs.existsSync);
 
     try {
-      cwdSpy.mockReturnValue('/nonexistent-open-knowledge-test-root');
+      cwdSpy.mockReturnValue('/nonexistent-gitquire-test-root');
       const dirs = await discoverLockDirs();
       expect(dirs).toHaveLength(0);
     } finally {
@@ -561,7 +561,7 @@ describe('lock recovery process evidence', () => {
     spawnSyncMock
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: `PID COMMAND\n${process.pid} open-knowledge-server notes\n`,
+          stdout: `PID COMMAND\n${process.pid} gitquire-server notes\n`,
         }),
       )
       .mockReturnValueOnce(makeSpawnResult({ status: 1 }))
@@ -576,7 +576,7 @@ describe('lock recovery process evidence', () => {
     spawnSyncMock
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: `PID COMMAND\n${process.pid} open-knowledge-server notes\n`,
+          stdout: `PID COMMAND\n${process.pid} gitquire-server notes\n`,
         }),
       )
       .mockReturnValueOnce(makeSpawnResult({ status: 1 }))
@@ -593,7 +593,7 @@ describe('lock recovery process evidence', () => {
     spawnSyncMock
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: `PID COMMAND\n${process.pid} open-knowledge-server notes\n`,
+          stdout: `PID COMMAND\n${process.pid} gitquire-server notes\n`,
         }),
       )
       .mockReturnValueOnce(makeSpawnResult({ status: 1 }))
@@ -622,7 +622,7 @@ describe('lock recovery process evidence', () => {
     spawnSyncMock
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: `PID COMMAND\n${process.pid} open-knowledge-server notes\n`,
+          stdout: `PID COMMAND\n${process.pid} gitquire-server notes\n`,
         }),
       )
       .mockReturnValueOnce(makeSpawnResult({ status: 1 }))
@@ -648,7 +648,7 @@ describe('lock recovery process evidence', () => {
     spawnSyncMock
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: `PID COMMAND\n${process.pid} open-knowledge-server notes\n`,
+          stdout: `PID COMMAND\n${process.pid} gitquire-server notes\n`,
         }),
       )
       .mockReturnValueOnce(makeSpawnResult({ status: 1 }))
@@ -674,7 +674,7 @@ describe('lock recovery process evidence', () => {
     spawnSyncMock
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: `PID COMMAND\n${process.pid} open-knowledge-server notes\n`,
+          stdout: `PID COMMAND\n${process.pid} gitquire-server notes\n`,
         }),
       )
       .mockReturnValueOnce(makeSpawnResult({ status: 1 }))
@@ -696,7 +696,7 @@ describe('lock recovery process evidence', () => {
     spawnSyncMock
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: `PID COMMAND\n${process.pid} open-knowledge-server notes\n`,
+          stdout: `PID COMMAND\n${process.pid} gitquire-server notes\n`,
         }),
       )
       .mockReturnValueOnce(makeSpawnResult({ status: 1 }))
@@ -719,7 +719,7 @@ describe('lock recovery process evidence', () => {
     spawnSyncMock
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: `PID COMMAND\n${process.pid} open-knowledge-server notes\n${process.pid} node cli.mjs --gq-project-path=/notes\n`,
+          stdout: `PID COMMAND\n${process.pid} gitquire-server notes\n${process.pid} node cli.mjs --gq-project-path=/notes\n`,
         }),
       )
       .mockReturnValueOnce(makeSpawnResult({ status: 1 }))
@@ -742,7 +742,7 @@ describe('lock recovery process evidence', () => {
     spawnSyncMock
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: `PID COMMAND\n${process.pid} open-knowledge-server notes\n`,
+          stdout: `PID COMMAND\n${process.pid} gitquire-server notes\n`,
         }),
       )
       .mockReturnValueOnce(makeSpawnResult({ status: 1 }))
@@ -756,7 +756,7 @@ describe('lock recovery process evidence', () => {
     spawnSyncMock
       .mockReturnValueOnce(
         makeSpawnResult({
-          stdout: `PID COMMAND\n${pids.map((pid) => `${pid} open-knowledge-server notes`).join('\n')}`,
+          stdout: `PID COMMAND\n${pids.map((pid) => `${pid} gitquire-server notes`).join('\n')}`,
         }),
       )
       .mockReturnValueOnce(makeSpawnResult({ status: 1 }))

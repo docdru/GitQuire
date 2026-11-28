@@ -265,17 +265,7 @@ function defaultReadCheckpointRefs(contentDir: string): string | null {
 }
 
 export function defaultReadDesktopEnv(): DesktopMetadata | null {
-  const electronVersion = process.env.GITQUIRE_DESKTOP_VERSION;
-  const packagedRaw = process.env.GITQUIRE_DESKTOP_PACKAGED;
-  const channel = process.env.GITQUIRE_DESKTOP_CHANNEL;
-  if (electronVersion === undefined || packagedRaw === undefined || channel === undefined) {
-    return null;
-  }
-  return {
-    electronVersion,
-    packaged: packagedRaw === '1' || packagedRaw.toLowerCase() === 'true',
-    channel,
-  };
+  return null;
 }
 
 function defaultReadRuntime(): { nodeVersion: string; platform: string; arch: string } {

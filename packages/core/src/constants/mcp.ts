@@ -25,11 +25,3 @@ export const OPEN_KNOWLEDGE_MCP_TOOLS = [
   'checkpoint',
   'restore_version',
 ] as const;
-
-export const GQ_HOSTED_AGENT_ENV = 'GITQUIRE_HOSTED_AGENT';
-
-export const GQ_DESKTOP_TERMINAL_ENV = 'GITQUIRE_DESKTOP_TERMINAL';
-
-export function resolveIsHostedAgent(env: Record<string, string | undefined>): boolean {
-  return env[GQ_DESKTOP_TERMINAL_ENV] === '1' || env[GQ_HOSTED_AGENT_ENV] === '1';
-}

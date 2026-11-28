@@ -168,6 +168,7 @@ describe('old settings (O3)', () => {
     GITQUIRE_AUTH: 'off',
     GITQUIRE_BRANCH: 'wiki',
     GITQUIRE_SYNC_MODE: 'follow',
+    GITQUIRE_FILE_WATCHER_BACKEND: 'polling',
     GITQUIRE_COMMIT_EMAIL_FORMAT: '{login}@example.org',
   };
 
