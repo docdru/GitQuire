@@ -52,7 +52,7 @@ When you create a new file, the **New file** dialog shows a **Start from** picke
 
 A template body may use two placeholders, filled in automatically when a document is created:
 
-- `{{date}}`: today's date in the time zone of the computer running GitQuire, in `YYYY-MM-DD` form. A self-hosted server uses its [`TZ` environment variable](/docs/remote-control/methods/docker#the-environment-surface).
+- `{{date}}`: today's date in the time zone of the computer running GitQuire, in `YYYY-MM-DD` form. A server uses the container's `TZ` environment variable.
 - `{{user}}`: the display name of the person or agent creating the document.
 
 ```md title=".gitquire/templates/standup.md"

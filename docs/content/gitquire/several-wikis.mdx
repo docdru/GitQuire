@@ -4,23 +4,17 @@ icon: LuLibrary
 description: Run several wikis in one GitQuire container behind one front door.
 ---
 
-With `GITQUIRE_WIKIS=on`, one GitQuire container serves several wikis. Each wiki is a repository on
-your Git host (GitHub or Forgejo) and opens at `/w/<host>/<owner>/<repo>/`, for example
-`/w/github/team/handbook/`. Everyone signs in at the front door and sees only the wikis whose
-repository they can write to. There are no addresses without the host. This is new; try it on a
-copy of your volume first.
+One GitQuire container serves any number of wikis. Each wiki is a repository on a Git host (GitHub
+or Forgejo) and opens at `/w/<host>/<owner>/<repo>/`, for example `/w/github/team/handbook/`.
+Everyone signs in at the front door and sees only the wikis whose repository they can write to.
+There are no addresses without the host.
 
-## Turn it on
+## Who may add wikis
 
 | Setting | Meaning |
 | --- | --- |
-| `GITQUIRE_WIKIS=on` | Several wikis behind one front door. Off or empty: one wiki, as before. |
-| `GITQUIRE_ALLOWED_OWNERS` | Users or organisations whose repositories may become wikis, separated by commas. Empty means the owner of `GITQUIRE_REPO`. |
-| `GITQUIRE_ADMINS` | Server administrators. On Forgejo only they add wikis. |
-
-The sign-in settings, `GITQUIRE_SESSION_SECRET`, `GITQUIRE_EXTERNAL_URL` (the root address) and
-GitQuire's own access to the host are needed as for one wiki. `GITQUIRE_ALLOWED_USERS` and
-`GITQUIRE_MCP_TOKEN` cannot be used with several wikis: both would open every wiki.
+| `GITQUIRE_HOST_<KEY>_ALLOWED_OWNERS` | Required for every host: users or organisations whose repositories may become wikis, separated by commas. |
+| `GITQUIRE_HOST_<KEY>_ADMINS` | Server administrators of that host. On Forgejo only they add wikis. |
 
 ## Add a wiki
 
@@ -52,9 +46,9 @@ with one wiki may leave out. See [Connect AI](./connect-ai.mdx).
 
 ## GitHub and Forgejo on one server
 
-The host you configure as usual is the first host; further hosts are listed in `GITQUIRE_HOSTS`
-and each has its own `GITQUIRE_HOST_<KEY>_…` settings (sign-in application, GitHub App or Forgejo
-bot token, allowed owners, administrators). One GitHub plus one Forgejo is tested.
+List every host in `GITQUIRE_HOSTS` (for example `GITQUIRE_HOSTS=github,forgejo`); each has its
+own `GITQUIRE_HOST_<KEY>_…` settings (sign-in application, GitHub App or Forgejo bot token, allowed
+owners, administrators). There is no first host. One GitHub plus one Forgejo is tested.
 
 - People sign in once per host and can be signed in with both at once. Accounts are never linked:
   the same login on two hosts is two people.
@@ -64,10 +58,12 @@ bot token, allowed owners, administrators). One GitHub plus one Forgejo is teste
   `/auth/<key>/agents`. A connection reaches only its host's wikis.
 
 The settings are in
-[DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#two-git-hosts-on-one-server).
+[DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#describe-your-git-hosts).
 
-## Coming from a single wiki
+## Coming from an older version
 
-A volume of the single-wiki mode is refused at start and left unchanged. The pages are in the Git
-repository: start on a new, empty volume and add the wiki in the app. The steps are in
-[DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#upgrading-from-a-single-wiki).
+A volume that an older image made with `GITQUIRE_WIKIS=on` starts with only the settings renamed:
+every wiki, token and draft is found again. A volume of the older single-wiki mode is refused at
+start and left unchanged. The pages are in the Git repository: start on a new, empty volume and add
+the wiki in the app. The steps are in
+[DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades).
