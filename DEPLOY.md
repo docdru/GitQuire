@@ -484,9 +484,8 @@ them again, or restart the container:
 - in the app, under **Wiki administration** → **Sync & sharing**, choose **Re-read files**, or
 - run `gitquire reread` inside the container.
 
-Older versions watched the folder. `GITQUIRE_FILE_WATCHER_BACKEND` is now ignored; if your
-`gitquire.env` still sets it, the log says so once at start and you can delete the line. Nothing else
-changes when you upgrade.
+Older versions watched the folder. `GITQUIRE_FILE_WATCHER_BACKEND` is now refused at start like the
+other [old settings](#two-git-hosts-on-one-server); delete the line from `gitquire.env`.
 
 ## Behind GitQuire's front door
 

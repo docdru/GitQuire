@@ -81,6 +81,10 @@ const OLD_SETTINGS: readonly OldSetting[] = [
   { name: 'GITQUIRE_BRANCH', instead: removed("a wiki follows its repository's default branch") },
   { name: 'GITQUIRE_SYNC_MODE', instead: removed('every wiki syncs both ways') },
   { name: 'GITQUIRE_AUTO_SYNC_MODE', instead: removed('every wiki syncs both ways') },
+  {
+    name: 'GITQUIRE_FILE_WATCHER_BACKEND',
+    instead: removed('GitQuire no longer watches files; use Re-read files after changing them'),
+  },
 ];
 
 function hostKeyHint(env: Env): string {
