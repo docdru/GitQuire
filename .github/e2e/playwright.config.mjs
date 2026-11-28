@@ -12,6 +12,7 @@ export default defineConfig({
   outputDir: 'results',
   use: {
     baseURL: process.env.GITQUIRE_URL ?? 'http://127.0.0.1:8080',
+    storageState: process.env.GITQUIRE_STATE,
     viewport: { width: 1280, height: 800 },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

@@ -84,12 +84,12 @@ C1 start summary per host in the log (never a secret). C2 administrators and all
 
 | # | Block | Review | Pull request | State |
 | --- | --- | --- | --- | --- |
-| B0 | Branch and stage 0 (this file) | | | |
-| B3 | Remove moving over (done before B1, see Assumptions) | | | |
-| B1 | Host list and refusals; C1, C2, C3 | yes | | |
-| B2 | Always the front door; set-up page; one volume | yes | | |
+| B0 | Branch and stage 0 (this file) | | #273 | merged |
+| B3 | Remove moving over (done before B1, see Assumptions) | | #275 | merged |
+| B1 | Host list and refusals; C1, C2, C3 | yes | #278 | merged |
+| B2 | Always the front door; set-up page; one volume | yes | #281 | merged |
+| B5 | Tests on the front door only (done before B4, Assumption 14) | | this pull request | |
 | B4 | Remove the single-wiki paths; C8; O4 and O5 by reading every route | yes | | |
-| B5 | Tests on the front door only | | | |
 | B6 | Old names and unused settings; C5, C6, C7 | | | |
 | B7 | Docs; C4, C9; release notes; version bump left open | | | |
 | — | `one-mode` → `main`, whole-branch review | yes | | |
@@ -163,3 +163,10 @@ No. Two points shape how it is built:
 11. **Unknown names (C2)** are asked after the start, never delaying it: GitHub `GET /users/<name>` without a token (users and organisations; at most 60 calls an hour per address, plenty for a start), Forgejo `GET /users/<name>`, then `/orgs/<name>`, with the bot token. Only a clear 404 warns.
 12. **Bridges until B5 (B2):** with the entrypoint always the front door, the CI jobs that test the single-wiki server (the Docker job's browser suite and layout screenshots, the stage 0 rows and the single-wiki `forgejo-h5` rows) start it with an explicit `--entrypoint` running `gitquire start` (after `init` or `gitquire-bootstrap`, as the old entrypoint did). B5 moves them to the front door; B4 removes `gitquire start` as a public server. The nightly sync test (`sync-e2e.sh`) is left for B5 as it is; it needs the test GitHub App, which has never been set up.
 13. **Set-up page (B2):** shown when anything required is missing (`GITQUIRE_EXTERNAL_URL`, `GITQUIRE_SESSION_SECRET`, `GITQUIRE_HOSTS`, a host's own settings). A value that is present but wrong (an address with a path, a short secret, a bad host key, http to another machine) and any old setting still stop the start, because the page could not say which value is wrong without showing it. Every address answers 503 with the page; it is not a wiki and not ready.
+14. **Order B5 before B4:** B2 left CI bridges (the Docker job's browser suite and layout screenshots, the stage 0 P rows, the single-wiki `forgejo-h5` rows) that start the single-wiki server through an explicit `--entrypoint`, and B4 removes what they use. B5 moves them first; the remaining order is B4, B6, B7.
+15. **Nightly sync test removed (B5):** `sync-nightly.yml` and `.github/scripts/sync-e2e.sh` tested a single wiki on a throwaway branch (`GITQUIRE_BRANCH`, dropped by decision) through a test GitHub App that was never set up, and adding a wiki now needs a person's sign-in on GitHub. The same rows (pull, push, both sides, restart) run in CI on the GitHub fake and on the real Forgejo; a real GitHub stays the owner's hand test. The section in CONTRIBUTING.md goes with it.
+16. **Stage 0 P rows removed (B5):** the `gitquire-rows` job (two single-wiki servers behind the prototype `front-proxy.mjs`, P1–P4) is covered by the front door's own rows (`h5_two_wikis.py`), the browser suite under `/w/…` and the load test (stop, kill, memory); `front-proxy.mjs`, `p_rows.mjs` and `forgejo_setup.py` are deleted. The F rows (`forgejo-rows`, Forgejo only) stay.
+17. **R17 on the front door (B5):** the single-wiki start check "the bot must be an administrator of the repository" is, behind the front door, the Add a wiki refusal: the repository is offered as blocked (`bot-not-admin`) and Make this a wiki answers 409 until the bot is an administrator. The `forgejo-h5` row checks that instead of a start that stops.
+18. **"Today's main image" (B5):** the O1 and O2 rows pull `ghcr.io/docdru/gitquire:latest` and print its digest. Once `one-mode` is merged into `main`, `latest` is this branch's own image and the rows test nothing new; they are removed then (listed under "Later").
+19. **Push row (B5):** `gitquire push` inside the container needed the single-wiki server; the H5 push row commits in the wiki's folder and asks the wiki's sync through `POST /w/…/api/sync/trigger` as alice.
+20. **Agent token after access removal (B5):** an agent token belongs to a person on a host, not to a wiki, so removing bob from one repository no longer revokes it (as the single wiki did); the row checks that his agent then reaches no wiki (`list_wikis` empty) and that `/w/…` answers 404.

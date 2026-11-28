@@ -126,7 +126,11 @@ export async function startServer(extra = {}) {
     rmSync(data, { recursive: true, force: true });
     mkdirSync(data, { recursive: true });
     const localEnv = { ...env, GITQUIRE_BIND: '127.0.0.1' };
-    for (const key of ['NODE_EXTRA_CA_CERTS', 'GIT_SSL_CAINFO', 'GITHUB_APP_PRIVATE_KEY_FILE']) {
+    for (const key of [
+      'NODE_EXTRA_CA_CERTS',
+      'GIT_SSL_CAINFO',
+      'GITQUIRE_HOST_GITHUB_APP_PRIVATE_KEY_FILE',
+    ]) {
       localEnv[key] = localEnv[key].replace('/ca/', `${settings.ca}/`);
     }
     local = spawn('gitquire', ['front-door', data], {
