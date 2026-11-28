@@ -46,6 +46,7 @@ import {
   withGitHubAppPushCheck,
   withGitHubAppToken,
 } from './gitquire/index.ts';
+import { startedByFrontDoor } from './gitquire/internal-request.ts';
 import {
   describeLegacyDataFolderMigration,
   migrateLegacyDataFolders,
@@ -130,6 +131,7 @@ const DESTROY_STEP_TIMEOUT_MS = Number(process.env.GITQUIRE_DESTROY_STEP_TIMEOUT
 const FINAL_PUSH_MAX_MS = 15_000;
 const STOP_DEADLINE_MS = 50_000;
 const STOP_RESERVE_MS = 5_000;
+const NORMAL_CHILDREN_STOP_BUDGET_MS = 25_000;
 
 function stopDeadlineMsFromEnv(env: NodeJS.ProcessEnv): number {
   const value = Number(env.GITQUIRE_STOP_DEADLINE_MS);
@@ -310,8 +312,9 @@ async function bootServerInner(
   const stopDeadlineMs = stopDeadlineMsFromEnv(process.env);
   let stopDeadline = Number.POSITIVE_INFINITY;
   const timeLeftToStop = (): number => Math.max(0, stopDeadline - Date.now());
-  const finalPushTimeoutMs = () =>
-    Math.min(FINAL_PUSH_MAX_MS, Math.max(0, timeLeftToStop() - STOP_RESERVE_MS));
+  const finalPushTimeoutMs = startedByFrontDoor()
+    ? () => Math.min(FINAL_PUSH_MAX_MS, Math.max(0, timeLeftToStop() - STOP_RESERVE_MS))
+    : 0;
   configureHostFromEnv(process.env);
   const gitHubAppTokens = await startGitHubAppTokensFromEnv(process.env, log);
   const repoPin = doorSyncPinFromEnv(
@@ -812,10 +815,15 @@ async function bootServerInner(
           'gitquire.stopChildren',
           () => gitquireHttp.stopChildren(),
           undefined,
-          timeLeftToStop(),
+          startedByFrontDoor() ? timeLeftToStop() : NORMAL_CHILDREN_STOP_BUDGET_MS,
         ),
       flushWiki: () =>
-        runStep('destroyHocuspocus', () => destroyHocuspocus(), hocuspocus, timeLeftToStop()),
+        runStep(
+          'destroyHocuspocus',
+          () => destroyHocuspocus(),
+          hocuspocus,
+          startedByFrontDoor() ? timeLeftToStop() : 0,
+        ),
     });
     await runStep('shutdownTelemetry', () => shutdownTelemetry());
     await runStep('teardownToleranceTelemetry', () => teardownToleranceTelemetryWriter());
