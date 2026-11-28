@@ -392,7 +392,8 @@ export const scenarios = {
     cumulative: true,
     levels: (quick) => (quick ? [1, 5] : [1, 5, 10, 20, 40]),
     async runAll(levels, { hold, seed, sink }) {
-      const max = Math.max(...levels);
+      const shape = (level) => (typeof level === 'number' ? { wikis: level } : level);
+      const max = Math.max(...levels.map((level) => shape(level).wikis));
       const seedBare = seedRepo(200, 200);
       const wikis = Array.from({ length: max }, (_, i) => ({
         name: `wiki${String(i + 1).padStart(2, '0')}`,
@@ -402,18 +403,21 @@ export const scenarios = {
       const sampler = new Sampler();
       sampler.start();
       const open = [];
+      let probed = [];
       let recorder = new Recorder();
       const stopProbes = probes(
         () => recorder,
         world.admin,
-        () => open.map((w) => w.path),
+        () => probed.map((w) => w.path),
       );
       const results = sink;
       const loads = [];
       let nextLogin = 2;
-      for (const count of levels) {
+      for (const level of levels) {
+        const { wikis: count, active } = shape(level);
+        const name = active === undefined ? `wikis-${count}` : `wikis-${count}-active-${active}`;
         recorder = new Recorder();
-        sampler.mark(`wikis-${count}`);
+        sampler.mark(name);
         let busy = false;
         while (open.length < count) {
           const wiki = world.wikis[open.length];
@@ -433,9 +437,11 @@ export const scenarios = {
             sessions,
           });
         }
+        const inUse = active === undefined ? loads : loads.slice(-active);
+        probed = inUse.map((load) => load.wiki);
         const until = Date.now() + hold;
         const running = [];
-        for (const { wiki, sessions } of loads) {
+        for (const { wiki, sessions } of inUse) {
           running.push(
             mixedLoad({ world, wiki, sessions, recorder, until, editorShare: 0.34, seed }),
           );
@@ -446,9 +452,9 @@ export const scenarios = {
         recorder.add('door.wikiList', performance.now() - listStarted);
         recorder.count(`door.wikiList.status.${list.status}`);
         await Promise.all(started.map((s) => s.done()));
-        const memory = memorySummary(sampler.samples, `wikis-${count}`);
+        const memory = memorySummary(sampler.samples, name);
         results.push({
-          level: { wikis: count },
+          level: active === undefined ? { wikis: count } : { wikis: count, active },
           wikisOpen: open.length,
           memory,
           ...recorder.result(),

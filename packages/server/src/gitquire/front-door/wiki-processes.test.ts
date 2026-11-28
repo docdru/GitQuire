@@ -244,6 +244,52 @@ describe('wiki processes', () => {
     expect(processes.isRunning('github-7')).toBe(true);
   });
 
+  it('puts running wikis idle for a minute to sleep while memory stays above 80 %', async () => {
+    const use = { usedBytes: 0, limitBytes: 1000 };
+    const { wiki, processes, advance, another } = setup({
+      memory: () => ({
+        ...use,
+        usedBytes: use.usedBytes - (processes.isRunning('github-5') ? 0 : 200),
+      }),
+    });
+    const second = another(6);
+    const third = another(7);
+    await processes.ensure(wiki);
+    await processes.ensure(second);
+    await processes.ensure(third);
+    const release = processes.hold('github-7');
+    use.usedBytes = 900;
+    await processes.relieveMemory();
+    expect(processes.isRunning('github-5')).toBe(true);
+
+    advance(MIN_IDLE_BEFORE_MAKING_ROOM_MS);
+    await processes.ensure(second);
+    await processes.relieveMemory();
+    expect(processes.isRunning('github-5')).toBe(false);
+    expect(processes.isRunning('github-6')).toBe(true);
+    expect(processes.isRunning('github-7')).toBe(true);
+    release();
+  });
+
+  it('leaves running wikis alone while memory is below 80 % or every wiki is in use', async () => {
+    const use = { usedBytes: 700, limitBytes: 1000 };
+    const { wiki, processes, advance, another } = setup({ memory: () => use });
+    const second = another(6);
+    await processes.ensure(wiki);
+    await processes.ensure(second);
+    advance(MIN_IDLE_BEFORE_MAKING_ROOM_MS);
+    await processes.relieveMemory();
+    expect(processes.isRunning('github-5')).toBe(true);
+    expect(processes.isRunning('github-6')).toBe(true);
+
+    const releases = [processes.hold('github-5'), processes.hold('github-6')];
+    use.usedBytes = 950;
+    await processes.relieveMemory();
+    expect(processes.isRunning('github-5')).toBe(true);
+    expect(processes.isRunning('github-6')).toBe(true);
+    for (const release of releases) release();
+  });
+
   it('answers busy instead of starting a wiki when no idle wiki can make room', async () => {
     const use = { usedBytes: 0, limitBytes: 1000 };
     const { wiki, processes, advance, another } = setup({ memory: () => use });

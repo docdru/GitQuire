@@ -7,7 +7,13 @@ import { HOST_KEY_ENV, HOST_LABEL_ENV } from '../host/names.ts';
 import { repoChange } from '../host/renames.ts';
 import type { DoorHost, Refusal } from '../host/types.ts';
 import { INTERNAL_REQUEST_HEADER, INTERNAL_SECRET_ENV } from '../internal-request.ts';
-import { containerMemory, makeRoom, type ReadMemory } from '../process-pool/memory.ts';
+import {
+  containerMemory,
+  freeMemory,
+  makeRoom,
+  type ReadMemory,
+  type Sleeper,
+} from '../process-pool/memory.ts';
 import {
   createProcessPool,
   type ProcessPool,
@@ -28,6 +34,7 @@ type Env = Readonly<Record<string, string | undefined>>;
 export const WIKI_IDLE_MS = 30 * 60 * 1000;
 const WIKI_STOP_GRACE_MS = 55_000;
 const SWEEP_MS = 60_000;
+export const MEMORY_CHECK_MS = 15_000;
 
 const PASSED_SETTINGS = new Set([
   'GITQUIRE_GIT_NAME',
@@ -163,6 +170,7 @@ export interface WikiProcesses {
   hold: (key: string) => () => void;
   isRunning: (key: string) => boolean;
   sweep: () => Promise<void>;
+  relieveMemory: () => Promise<void>;
   stopAll: () => Promise<void>;
   retire: (key: string) => Promise<void>;
 }
@@ -317,6 +325,37 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     return [...owners.names].some((name) => pinned[name] === wiki.ownerId);
   }
 
+  function sleepers(except?: string): Sleeper[] {
+    return pool
+      .running()
+      .filter((key) => key !== except && (holds.get(key) ?? 0) === 0)
+      .map((key) => ({ id: key, idleSinceMs: lastUsed.get(key) ?? 0 }));
+  }
+
+  let relieving: Promise<void> | undefined;
+
+  function relieveMemory(): Promise<void> {
+    relieving ??= freeMemory({
+      memory,
+      candidates: () => sleepers(),
+      sleep: (key) => stopIfStoppable(key, 'memory is tight'),
+      now,
+      onSlept: (key, use) =>
+        deps.log.info(
+          { wiki: key, usedMb: Math.round(use.usedBytes / 1048576) },
+          '[gitquire-wikis] memory is tight: put an idle wiki to sleep',
+        ),
+    })
+      .then(() => undefined)
+      .catch((err: unknown) =>
+        deps.log.warn({ err }, '[gitquire-wikis] making room while running failed'),
+      )
+      .finally(() => {
+        relieving = undefined;
+      });
+    return relieving;
+  }
+
   function ensure(wiki: WikiRecord): Promise<string> {
     lastUsed.set(wiki.key, now());
     return pool.ensure(wiki.key, async () => {
@@ -331,11 +370,7 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       }
       await makeRoom({
         memory,
-        candidates: () =>
-          pool
-            .running()
-            .filter((key) => key !== wiki.key && (holds.get(key) ?? 0) === 0)
-            .map((key) => ({ id: key, idleSinceMs: lastUsed.get(key) ?? 0 })),
+        candidates: () => sleepers(wiki.key),
         sleep: (key) => stopIfStoppable(key, 'making room'),
         now,
         onSlept: (key, use) =>
@@ -404,6 +439,10 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     Math.min(SWEEP_MS, idleMs),
   );
   timer.unref();
+  const memoryTimer = setInterval(() => {
+    void relieveMemory();
+  }, MEMORY_CHECK_MS);
+  memoryTimer.unref();
 
   return {
     ensure,
@@ -430,8 +469,10 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     },
     isRunning: pool.isRunning,
     sweep,
+    relieveMemory,
     stopAll: async () => {
       clearInterval(timer);
+      clearInterval(memoryTimer);
       await pool.stopAll();
     },
     retire: async (key) => {
