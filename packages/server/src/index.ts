@@ -228,6 +228,7 @@ export {
   initProjectWithCli,
   runGitQuireBootstrap,
 } from './gitquire/index.ts';
+export { startedByFrontDoor } from './gitquire/internal-request.ts';
 export {
   describeLegacyDataFolderMigration,
   findLegacyProjectRoot,

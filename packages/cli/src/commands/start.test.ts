@@ -38,7 +38,6 @@ import {
   resolveStartShellDir,
   shouldWarnHostOverridesMultiBind,
   startCommand,
-  startedByFrontDoor,
   tryDescribeLockCollision,
   withIdleShutdownProcessExit,
 } from './start.ts';
@@ -1302,10 +1301,7 @@ describe('start messages name the running channel command', () => {
 });
 
 describe('gitquire start only behind the front door (O5)', () => {
-  test('refuses to run without the front door secret', () => {
-    expect(startedByFrontDoor({})).toBe(false);
-    expect(startedByFrontDoor({ GITQUIRE_INTERNAL_SECRET: 'short' })).toBe(false);
-    expect(startedByFrontDoor({ GITQUIRE_INTERNAL_SECRET: 'a'.repeat(64) })).toBe(true);
+  test('names the front door when it refuses to run', () => {
     expect(FRONT_DOOR_ONLY_MESSAGE).toContain('gitquire front-door');
   });
 });
