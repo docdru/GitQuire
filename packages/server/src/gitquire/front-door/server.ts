@@ -580,8 +580,11 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
 
   function signOutPage(req: IncomingMessage, res: ServerResponse): void {
     const accounts = sessionAccounts(req);
+    const agentsPath = deps.agents?.pathsFor(primary.key)?.agents;
     const agentsLink =
-      deps.agents === undefined ? '' : '<p><a href="/auth/agents">AI agent access</a></p>';
+      agentsPath === undefined
+        ? ''
+        : `<p><a href="${escapeHtml(agentsPath)}">AI agent access</a></p>`;
     if (!severalHosts) {
       const user = accounts.get(primary.key)?.person;
       const who = user === undefined ? '' : ` as <strong>@${escapeHtml(user.login)}</strong>`;

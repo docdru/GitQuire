@@ -42,6 +42,7 @@ import {
   type FrontDoorSettings,
   FrontDoorSetupNeeded,
   resolveFrontDoorSettings,
+  withSecretFiles,
 } from './settings.ts';
 import { createSetupServer } from './setup-page.ts';
 import { listenTokenSocket } from './token-socket.ts';
@@ -138,11 +139,12 @@ function processHeapSetting(env: Env): number | undefined {
 
 export async function startFrontDoor(
   dataDir: string,
-  env: Env,
+  givenEnv: Env,
   options: { log: GateLogger; cli: readonly string[] },
 ): Promise<RunningFrontDoor> {
   const log = options.log;
   refuseSingleWikiVolume(resolve(dataDir));
+  const env = withSecretFiles(givenEnv);
   let settings: FrontDoorSettings;
   try {
     settings = resolveFrontDoorSettings(env, dataDir);
@@ -154,7 +156,22 @@ export async function startFrontDoor(
   mkdirSync(join(settings.dataDir, 'server'), { recursive: true, mode: 0o700 });
   chmodSync(join(settings.dataDir, 'server'), 0o700);
   mkdirSync(join(settings.dataDir, 'wikis'), { recursive: true });
-  const table = openWikiTable(wikiTableFile(settings.dataDir));
+  const table = openWikiTable(wikiTableFile(settings.dataDir), settings.hosts);
+  const unlisted = [
+    ...unlistedHostKeys(
+      table.list(),
+      settings.hosts.map((host) => host.key),
+    ),
+  ];
+  if (unlisted.length > 0) {
+    throw new FrontDoorConfigError(
+      `Wikis on this volume belong to host keys that GITQUIRE_HOSTS does not list: ${unlisted
+        .map(([key, count]) => `"${key}" (${count} wiki${count === 1 ? '' : 's'})`)
+        .join(
+          ', ',
+        )}. Add each key to GITQUIRE_HOSTS with its GITQUIRE_HOST_<KEY>_… settings; a server started with an older image lists its first host under its kind (github or forgejo). Do not add these repositories again under another key: their data would stay behind.`,
+    );
+  }
   const tokenFile = openRepoTokenFile(repoTokensFile(settings.dataDir));
   const later = { check: (_wiki: WikiRecord): void => {} };
 
@@ -235,15 +252,6 @@ export async function startFrontDoor(
   }
   await checkHosts(hosts.list(), log);
   void warnUnknownNames(hosts.list(), log);
-  for (const [key, count] of unlistedHostKeys(
-    table.list(),
-    settings.hosts.map((host) => host.key),
-  )) {
-    log.warn(
-      { key, wikis: count },
-      `[gitquire-door] ${count} wiki(s) on this volume belong to the host key "${key}", which GITQUIRE_HOSTS does not list: nobody can open them. A server started with an older image lists its first host under its kind (github or forgejo); add "${key}" to GITQUIRE_HOSTS with its GITQUIRE_HOST_${key.toUpperCase().replaceAll('-', '_')}_… settings`,
-    );
-  }
 
   const tickets = createPersonTickets();
   const people = createPeopleStore(frontDoorPeopleRoot(settings.dataDir));

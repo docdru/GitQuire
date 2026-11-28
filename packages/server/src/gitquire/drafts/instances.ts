@@ -1,7 +1,6 @@
 import { existsSync, rmSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { GateLogger } from '../access-gate.ts';
-import { INTERNAL_SECRET_ENV } from '../internal-request.ts';
 import { containerMemory, makeRoom, type ReadMemory } from '../process-pool/memory.ts';
 import {
   createProcessPool,
@@ -116,9 +115,9 @@ export function createDraftInstances(deps: DraftInstancesDeps): DraftInstances {
           [DRAFT_INSTANCE_ENV]: draft.slug,
           [DRAFT_TITLE_ENV]: draft.title,
           [DRAFT_BASE_ENV]: draft.base,
-          [INTERNAL_SECRET_ENV]: deps.internalSecret,
           [STOP_DEADLINE_ENV]: String(DRAFT_STOP_DEADLINE_MS),
         },
+        secret: deps.internalSecret,
       };
     });
   }

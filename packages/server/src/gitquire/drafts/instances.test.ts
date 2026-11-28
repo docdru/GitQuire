@@ -112,9 +112,10 @@ describe('draft editors', () => {
       GITQUIRE_BIND: '127.0.0.1',
       GITQUIRE_DRAFT: 'plan',
       GITQUIRE_BRANCH: 'draft/plan',
-      GITQUIRE_INTERNAL_SECRET: 's'.repeat(64),
     });
     expect(spawned[0]?.env).not.toHaveProperty('PORT');
+    expect(spawned[0]?.env).not.toHaveProperty('GITQUIRE_INTERNAL_SECRET');
+    expect(spawned[0]?.env.GITQUIRE_INTERNAL_SECRET_FD).toBe('3');
     expect(spawned[0]?.env.GITQUIRE_HOST_TOKEN).toBeUndefined();
     expect(spawned[0]?.env.GITQUIRE_HOST_TOKEN_FILE).toBeUndefined();
     expect(instances.isRunning('plan')).toBe(true);

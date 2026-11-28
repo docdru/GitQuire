@@ -4,6 +4,7 @@ import {
   FrontDoorConfigError,
   FrontDoorSetupNeeded,
   resolveFrontDoorSettings,
+  withSecretFiles,
 } from './settings.ts';
 
 const PEM = '-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n';
@@ -256,5 +257,42 @@ describe('trailing comments (C3)', () => {
       '/data',
     );
     expect(settings.hosts).toHaveLength(1);
+  });
+});
+
+describe('the session secret and the mail server URL as files', () => {
+  const files: Record<string, string> = {
+    '/run/s': ' s3cret-from-a-file \n',
+    '/run/m': 'smtps://u:p@mail:465\n',
+  };
+  const read = (path: string) => {
+    const text = files[path];
+    if (text === undefined) throw new Error('no such file');
+    return text;
+  };
+
+  it('reads GITQUIRE_SESSION_SECRET_FILE and GITQUIRE_SMTP_URL_FILE', () => {
+    expect(
+      withSecretFiles(
+        { GITQUIRE_SESSION_SECRET_FILE: '/run/s', GITQUIRE_SMTP_URL_FILE: '/run/m', PATH: '/bin' },
+        read,
+      ),
+    ).toEqual({
+      GITQUIRE_SESSION_SECRET: 's3cret-from-a-file',
+      GITQUIRE_SMTP_URL: 'smtps://u:p@mail:465',
+      PATH: '/bin',
+    });
+  });
+
+  it('refuses both forms at once and an unreadable file', () => {
+    expect(() =>
+      withSecretFiles(
+        { GITQUIRE_SESSION_SECRET: 'x', GITQUIRE_SESSION_SECRET_FILE: '/run/s' },
+        read,
+      ),
+    ).toThrow('Set either GITQUIRE_SESSION_SECRET or GITQUIRE_SESSION_SECRET_FILE, not both.');
+    expect(() => withSecretFiles({ GITQUIRE_SMTP_URL_FILE: '/run/none' }, read)).toThrow(
+      /Could not read GITQUIRE_SMTP_URL_FILE \(\/run\/none\)/,
+    );
   });
 });

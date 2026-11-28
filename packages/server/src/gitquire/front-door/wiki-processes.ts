@@ -6,7 +6,12 @@ import { DOOR_TOKEN_SOCKET_ENV } from '../door-token.ts';
 import { HOST_KEY_ENV, HOST_LABEL_ENV } from '../host/names.ts';
 import { repoChange } from '../host/renames.ts';
 import type { DoorHost, Refusal } from '../host/types.ts';
-import { INTERNAL_REQUEST_HEADER, INTERNAL_SECRET_ENV } from '../internal-request.ts';
+import {
+  handSecret,
+  INTERNAL_REQUEST_HEADER,
+  SECRET_PIPE_STDIO,
+  secretPipeEnv,
+} from '../internal-request.ts';
 import { containerMemory, makeRoom, type ReadMemory } from '../process-pool/memory.ts';
 import {
   createProcessPool,
@@ -108,7 +113,7 @@ function hostEnv(host: HostSettings): Record<string, string> {
 export function wikiEnv(
   base: Env,
   wiki: WikiRecord,
-  options: { externalUrl: URL; secret: string; tokenSocket: string; host?: HostSettings },
+  options: { externalUrl: URL; tokenSocket: string; host?: HostSettings },
 ): Record<string, string> {
   const env: Record<string, string> = {};
   for (const [name, value] of Object.entries(base)) {
@@ -124,7 +129,6 @@ export function wikiEnv(
     GITQUIRE_EXTERNAL_URL: `${options.externalUrl.origin}${wikiPrefix(wiki)}`,
     GITQUIRE_ALLOW_EXTERNAL: '1',
     GITQUIRE_BIND: '127.0.0.1',
-    [INTERNAL_SECRET_ENV]: options.secret,
     [DOOR_TOKEN_SOCKET_ENV]: options.tokenSocket,
   };
 }
@@ -161,7 +165,7 @@ export interface WikiProcessesDeps {
   log: GateLogger;
   spawn?: SpawnFn;
   get?: (socket: string, path: string, headers: Record<string, string>) => Promise<SocketAnswer>;
-  bootstrap?: (dir: string, env: Record<string, string>) => Promise<void>;
+  bootstrap?: (dir: string, env: Record<string, string>, secret: string) => Promise<void>;
   socketDir?: string;
   idleMs?: number;
   heapMb?: number;
@@ -178,8 +182,8 @@ export class WikiClosedError extends Error {
 
 function runBootstrap(
   cli: readonly string[],
-): (dir: string, env: Record<string, string>) => Promise<void> {
-  return (dir, env) =>
+): (dir: string, env: Record<string, string>, secret: string) => Promise<void> {
+  return (dir, env, secret) =>
     new Promise((resolve, reject) => {
       const [command, ...args] = cli;
       if (command === undefined) {
@@ -188,9 +192,10 @@ function runBootstrap(
       }
       const child: ChildProcess = nodeSpawn(command, [...args, 'gitquire-bootstrap', dir], {
         cwd: dir,
-        env,
-        stdio: 'inherit',
+        env: secretPipeEnv(env),
+        stdio: SECRET_PIPE_STDIO,
       });
+      handSecret(child, secret);
       child.once('error', reject);
       child.once('exit', (code) => {
         if (code === 0) resolve();
@@ -330,7 +335,9 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     });
   }
 
-  async function prepare(wiki: WikiRecord): Promise<{ cwd: string; env: Record<string, string> }> {
+  async function prepare(
+    wiki: WikiRecord,
+  ): Promise<{ cwd: string; env: Record<string, string>; secret: string }> {
     const dir = wikiDir(deps.dataDir, wiki);
     mkdirSync(dir, { recursive: true });
     const secret = randomBytes(32).toString('hex');
@@ -338,13 +345,12 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     bySocket.set(pool.socketPath(wiki.key), wiki.key);
     const env = wikiEnv(deps.env, wiki, {
       externalUrl: deps.externalUrl,
-      secret,
       tokenSocket: deps.tokenSocket(),
       host: deps.hostOf(wiki)?.settings,
     });
-    await bootstrap(dir, env);
+    await bootstrap(dir, env, secret);
     startedAs.set(wiki.key, `${wiki.owner}/${wiki.name}`);
-    return { cwd: dir, env };
+    return { cwd: dir, env, secret };
   }
 
   async function stopIfStoppable(key: string, why: string): Promise<boolean> {

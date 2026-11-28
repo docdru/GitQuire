@@ -89,4 +89,39 @@ describe('one volume, one mode', () => {
     expect([...unlistedHostKeys(wikis, ['forgejo', 'gh'])]).toEqual([]);
     expect([...unlistedHostKeys(wikis, ['git', 'gh'])]).toEqual([['forgejo', 2]]);
   });
+
+  it('refuses to start, before asking any host, when wikis belong to a host key GITQUIRE_HOSTS lacks', async () => {
+    const dir = volume();
+    mkdirSync(join(dir, 'server'));
+    const wiki = {
+      host: 'github',
+      id: 3,
+      owner: 'team',
+      ownerId: 1,
+      name: 'w',
+      key: 'github-3',
+      state: 'on',
+      formerNames: [],
+      addedBy: 'a',
+      addedAt: '',
+    };
+    writeFileSync(
+      join(dir, 'server', 'wikis.json'),
+      JSON.stringify({ version: 1, wikis: [wiki], owners: {} }),
+    );
+    const env = {
+      GITQUIRE_HOSTS: 'forgejo',
+      GITQUIRE_HOST_FORGEJO_URL: 'https://127.0.0.1:1',
+      GITQUIRE_HOST_FORGEJO_CLIENT_ID: 'id',
+      GITQUIRE_HOST_FORGEJO_CLIENT_SECRET: 'secret',
+      GITQUIRE_HOST_FORGEJO_TOKEN: 'bot',
+      GITQUIRE_HOST_FORGEJO_ALLOWED_OWNERS: 'team',
+      GITQUIRE_SESSION_SECRET: '0123456789abcdef0123456789abcdef',
+      GITQUIRE_EXTERNAL_URL: 'https://wiki.example.org',
+    };
+    const log = { info: () => {}, warn: () => {}, error: () => {} };
+    await expect(startFrontDoor(dir, env, { log, cli: [] })).rejects.toThrow(
+      /host keys that GITQUIRE_HOSTS does not list: "github" \(1 wiki\)/,
+    );
+  });
 });

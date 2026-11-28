@@ -52,13 +52,15 @@ Then:
 Put comments in `gitquire.env` on lines of their own: `docker run --env-file` and compose pass a
 trailing `# …` as part of the value, and GitQuire refuses such a value.
 
-A host's secrets (`_CLIENT_SECRET`, `_TOKEN`, `_APP_PRIVATE_KEY`) can also be given as a file, by
-adding `_FILE` to the name (for example `GITQUIRE_HOST_FORGEJO_TOKEN_FILE=/run/secrets/forgejo-bot`).
+Every secret can also be given as a file, by adding `_FILE` to its name: a host's `_CLIENT_SECRET`,
+`_TOKEN` and `_APP_PRIVATE_KEY`, `GITQUIRE_SESSION_SECRET_FILE` and `GITQUIRE_SMTP_URL_FILE` (for
+example `GITQUIRE_HOST_FORGEJO_TOKEN_FILE=/run/secrets/forgejo-bot`). Setting both forms of one
+setting stops the start.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `GITQUIRE_EXTERNAL_URL` | required | The address people open, without a path, for example `https://wiki.example.org` |
-| `GITQUIRE_SESSION_SECRET` | required | At least 32 random characters (`openssl rand -hex 32`); signs the session cookie and seals saved AI keys |
+| `GITQUIRE_SESSION_SECRET` | required | At least 32 random characters (`openssl rand -hex 32`); signs the session cookie and seals saved AI keys. Or `GITQUIRE_SESSION_SECRET_FILE` |
 | `GITQUIRE_SESSION_DAYS` | `7` | How long a sign-in lasts |
 | `GITQUIRE_HOSTS` | required | The Git hosts, see [Describe your Git hosts](#describe-your-git-hosts) |
 | `PORT` | `8080` | Listen port |
@@ -345,7 +347,7 @@ mailed. Each mail names the wiki and links into it.
 
 | Variable | Meaning |
 | --- | --- |
-| `GITQUIRE_SMTP_URL` | `smtps://user:password@host:465` or `smtp://user:password@host:587`. Without it, email is off. |
+| `GITQUIRE_SMTP_URL` | `smtps://user:password@host:465` or `smtp://user:password@host:587`. Without it, email is off. Or `GITQUIRE_SMTP_URL_FILE`, since it holds the password. |
 | `GITQUIRE_MAIL_FROM` | Sender address. Required; without a valid one, email stays off and a warning is logged. |
 | `GITQUIRE_MAIL_DOMAINS` | Optional comma-separated domains mail may go to, for example `acme.com`, for the account address and another address alike. Without it, any address is accepted. |
 
@@ -558,8 +560,9 @@ instead of 0.5 s. With few wikis and more memory, `GITQUIRE_PROCESS_HEAP_MB=0` i
 ## How a wiki's process is reached
 
 Each wiki's editor process listens on a Unix socket in a private folder and on a port bound to
-`127.0.0.1` inside the container, and answers only requests that carry its internal secret (`/healthz`
-and `/readyz` excepted), which the front door passes to it when it starts it; started any
+`127.0.0.1` inside the container, and answers only requests that carry its internal secret, health
+checks included. The front door hands the secret over a pipe when it starts the process, never in
+its environment; started any
 other way, `gitquire start` refuses to run (exit code 78). The process takes the person from the
 front door and never reads the session cookie, sets no cookies, has no agent tokens or sign-in of
 its own, and gets no host credentials: it asks the front door for a token limited to its own
@@ -637,9 +640,10 @@ A volume made with `GITQUIRE_WIKIS=on` by an earlier image starts with only the 
 as in the table above: every wiki, Forgejo token, agent token, per-person file and draft is found
 again, and nothing on the volume is moved. Keys, addresses and folders stay as they were: the first
 host's key is its kind (`github` or `forgejo`), so list it under that key in `GITQUIRE_HOSTS`, and
-a further host keeps the key it had. If a key is missing from `GITQUIRE_HOSTS`, its wikis cannot be
-opened and the start log names the key and how many wikis it has: add the key, do not add those
-repositories again under another one (their data would stay behind under the old key). A volume
+a further host keeps the key it had. If a key with wikis on the volume is missing from
+`GITQUIRE_HOSTS`, the start stops (exit code 78) and names the key and how many wikis it has: add
+the key rather than adding those repositories again under another one. Owners that `main` pinned
+when no wiki under them is left are kept for the one host whose allowed owners list them. A volume
 that also has `.gitquire` or `.ok` at its top (left by a `gitquire init`) is taken as long as it has
 `server/wikis.json` and no `.git`.
 

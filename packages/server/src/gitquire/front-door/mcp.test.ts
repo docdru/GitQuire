@@ -26,6 +26,7 @@ const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
 
 const CHILD = `
 const http = require('node:http');
+const handed = process.env.GITQUIRE_INTERNAL_SECRET_FD === '3' ? require('node:fs').readFileSync(3, 'utf8') : undefined;
 const sessions = new Set();
 let count = 0;
 function send(res, status, body, headers = {}) {
@@ -34,7 +35,7 @@ function send(res, status, body, headers = {}) {
 }
 const server = http.createServer((req, res) => {
   if (req.url === '/readyz') { res.writeHead(200); res.end('ok'); return; }
-  if (req.headers['x-gitquire-internal'] !== process.env.GITQUIRE_INTERNAL_SECRET) {
+  if (handed === undefined || req.headers['x-gitquire-internal'] !== handed) {
     send(res, 403, { error: 'front-door-only' });
     return;
   }

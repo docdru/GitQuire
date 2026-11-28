@@ -68,6 +68,32 @@ function nonEmpty(value: string | undefined): string | undefined {
   return trimmed === undefined || trimmed === '' ? undefined : trimmed;
 }
 
+const SECRETS_ALSO_AS_FILES = ['GITQUIRE_SESSION_SECRET', 'GITQUIRE_SMTP_URL'] as const;
+
+export function withSecretFiles(
+  env: Env,
+  readFile: (path: string) => string = (path) => readFileSync(path, 'utf8'),
+): Env {
+  const out: Record<string, string | undefined> = { ...env };
+  for (const name of SECRETS_ALSO_AS_FILES) {
+    const fileName = `${name}_FILE`;
+    const path = nonEmpty(env[fileName]);
+    if (path === undefined) continue;
+    if (nonEmpty(env[name]) !== undefined) {
+      throw new FrontDoorConfigError(`Set either ${name} or ${fileName}, not both.`);
+    }
+    try {
+      out[name] = readFile(path).trim();
+    } catch (err) {
+      throw new FrontDoorConfigError(
+        `Could not read ${fileName} (${path}): ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+    delete out[fileName];
+  }
+  return out;
+}
+
 export function resolveFrontDoorSettings(
   env: Env,
   dataDir: string,
