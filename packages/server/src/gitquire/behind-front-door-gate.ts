@@ -70,7 +70,6 @@ export function createBehindFrontDoorGate(
   function handleRequest(req: IncomingMessage, res: ServerResponse): boolean {
     const { path } = pathOf(req);
     const raw = rawPathOf(req);
-    if (HEALTH_PATHS.has(raw)) return false;
     if (isAmbiguousCollabPath(raw, path)) {
       sendJson(res, 400, { error: 'ambiguous-path' });
       return true;
@@ -83,6 +82,7 @@ export function createBehindFrontDoorGate(
       sendJson(res, 403, { error: 'front-door-only' });
       return true;
     }
+    if (HEALTH_PATHS.has(raw)) return false;
     bindRequestPrefix(req, forwardedPrefix(req));
     if (isPublicAsset(path, req.method)) return false;
     const user = person.sessionUser(req);

@@ -20,6 +20,9 @@ const { values } = parseArgs({
 
 const names = values.scenario ?? Object.keys(scenarios);
 const baseImage = process.env.LOADTEST_IMAGE_BASE?.trim() ?? '';
+const baseEnvText = process.env.LOADTEST_SERVER_ENV_BASE?.trim() ?? '';
+const baseEnv = baseEnvText === '' ? undefined : JSON.parse(baseEnvText);
+const compare = baseImage !== '' || baseEnv !== undefined;
 
 function imageId(image) {
   if (settings.target !== 'docker') return null;
@@ -80,10 +83,12 @@ for (const name of names) {
   const runs = [];
   const baseRuns = [];
   const underTest = settings.image;
+  const underTestEnv = settings.serverEnv;
   for (let repeat = 0; repeat < repeats; repeat++) {
-    const base = baseImage !== '' && repeat % 2 === 0;
-    settings.image = base ? baseImage : underTest;
-    const seed = Number(values.seed) + (baseImage === '' ? repeat : Math.floor(repeat / 2));
+    const base = compare && repeat % 2 === 0;
+    settings.image = base && baseImage !== '' ? baseImage : underTest;
+    settings.serverEnv = base && baseEnv !== undefined ? baseEnv : underTestEnv;
+    const seed = Number(values.seed) + (compare ? Math.floor(repeat / 2) : repeat);
     const results = [];
     console.log(
       `[loadtest] ${name} repeat ${repeat + 1}/${repeats} image ${base ? 'base' : 'test'} levels ${JSON.stringify(levels)}`,
@@ -113,14 +118,20 @@ for (const name of names) {
     (base ? baseRuns : runs).push(results);
   }
   settings.image = underTest;
-  const write = (file, list, image) => {
+  settings.serverEnv = underTestEnv;
+  const write = (file, list, image, serverEnv) => {
     writeFileSync(
       file,
-      `${JSON.stringify({ scenario: name, title: scenario.title, startedAt, machine: { ...machine(), image }, hold: values.hold, repeats: list.length, runs: list }, null, 2)}\n`,
+      `${JSON.stringify({ scenario: name, title: scenario.title, startedAt, machine: { ...machine(), image, serverEnv }, hold: values.hold, repeats: list.length, runs: list }, null, 2)}\n`,
     );
     console.log(`[loadtest] wrote ${file}`);
   };
-  write(join(values.out, `${name}.json`), runs, imageId(underTest));
-  if (baseImage !== '')
-    write(join(values.out, `${name}-baseline.json`), baseRuns, imageId(baseImage));
+  write(join(values.out, `${name}.json`), runs, imageId(underTest), underTestEnv);
+  if (compare)
+    write(
+      join(values.out, `${name}-baseline.json`),
+      baseRuns,
+      imageId(baseImage === '' ? underTest : baseImage),
+      baseEnv ?? underTestEnv,
+    );
 }

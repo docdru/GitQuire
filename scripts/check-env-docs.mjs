@@ -14,7 +14,10 @@ export const INTERNAL = new Map([
   ['GITQUIRE_DRAFT_BASE', 'set by an editor for its draft processes'],
   ['GITQUIRE_DRAFT_TITLE', 'set by an editor for its draft processes'],
   ['GITQUIRE_STOP_DEADLINE_MS', 'set by the front door and editors for the processes they start'],
-  ['GITQUIRE_INTERNAL_SECRET', 'set by the front door for the processes it starts'],
+  [
+    'GITQUIRE_INTERNAL_SECRET_FD',
+    'set by the front door for the processes it starts: the pipe that carries their secret',
+  ],
   ['GITQUIRE_DOOR_TOKEN_SOCKET', 'set by the front door for the processes it starts'],
   ['GITQUIRE_PERSON_SOCKET', 'set by the front door for the processes it starts'],
   ['GITQUIRE_SOCKET', 'set by the front door and editors for the processes they start'],

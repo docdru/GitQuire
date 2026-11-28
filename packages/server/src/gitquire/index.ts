@@ -338,9 +338,6 @@ export function createGitQuireHttp(
       routes.handle(req, res),
     admitUpgrade: (req, socket) => gate?.admitUpgrade(req, socket) ?? true,
     routeUpgrade: (req, socket, head) => drafts?.http.handleUpgrade(req, socket, head) ?? false,
-    sessionUser: (req) => gate?.sessionUser(req),
-    isAdminRequest: (req) => gate?.isAdminRequest(req) ?? true,
-    agentOwner: (req) => gate?.agentOwner(req),
     useContentFilter: (filter) => {
       contentFilter = filter;
     },
@@ -350,7 +347,7 @@ export function createGitQuireHttp(
   };
 }
 
-export interface GitQuireHttp extends AccessGate {
+export interface GitQuireHttp extends Pick<AccessGate, 'handleRequest' | 'admitUpgrade'> {
   routeUpgrade: (req: IncomingMessage, socket: Duplex, head: Buffer) => boolean;
   useContentFilter: (filter: ScanFilter) => void;
   stopChildren: () => Promise<void>;

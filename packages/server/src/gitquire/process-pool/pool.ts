@@ -1,10 +1,15 @@
-import { type ChildProcess, spawn as nodeSpawn } from 'node:child_process';
+import { type ChildProcess, spawn as nodeSpawn, type StdioOptions } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { GateLogger } from '../access-gate.ts';
-import { internalRequestHeaders } from '../internal-request.ts';
+import {
+  handSecret,
+  internalRequestHeaders,
+  SECRET_PIPE_STDIO,
+  secretPipeEnv,
+} from '../internal-request.ts';
 
 type Env = Record<string, string | undefined>;
 
@@ -24,7 +29,7 @@ const ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 export type SpawnFn = (
   command: string,
   args: readonly string[],
-  options: { cwd: string; env: Env; stdio: 'inherit' },
+  options: { cwd: string; env: Env; stdio: StdioOptions },
 ) => ChildProcess;
 
 export interface SocketAnswer {
@@ -37,6 +42,7 @@ export type SocketGet = (socketPath: string, path: string) => Promise<SocketAnsw
 export interface ChildSpec {
   cwd: string;
   env: Env;
+  secret?: string;
 }
 
 export interface ProcessPoolDeps {
@@ -226,19 +232,21 @@ export function createProcessPool(deps: ProcessPoolDeps): ProcessPool {
   async function start(id: string, spec: () => Promise<ChildSpec>): Promise<string> {
     refuseWhenClosing(id);
     const socket = socketFor(id);
-    const { cwd, env } = await spec();
+    const { cwd, env, secret } = await spec();
     refuseWhenClosing(id);
     const [command, ...args] = deps.cli;
     if (command === undefined)
       throw new Error(`GitQuire does not know how to start a ${deps.label} process.`);
     rmSync(socket, { force: true });
-    const childEnv: Env = { ...env, [SOCKET_ENV]: socket };
-    delete childEnv.PORT;
+    const plainEnv: Env = { ...env, [SOCKET_ENV]: socket };
+    delete plainEnv.PORT;
+    const childEnv = secret === undefined ? plainEnv : secretPipeEnv(plainEnv);
     const child = spawn(command, [...heapArgs(deps.heapMb), ...args, 'start'], {
       cwd,
       env: childEnv,
-      stdio: 'inherit',
+      stdio: secret === undefined ? 'inherit' : SECRET_PIPE_STDIO,
     });
+    if (secret !== undefined) handSecret(child, secret);
     const exited = new Promise<void>((resolve) => {
       child.once('exit', () => resolve());
       child.once('error', () => resolve());

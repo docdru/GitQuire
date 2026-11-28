@@ -323,7 +323,7 @@ export function formatShutdownNotice(signal: NodeJS.Signals): string[] {
 }
 
 export const FRONT_DOOR_ONLY_MESSAGE =
-  'gitquire start runs only as a wiki process of the front door, which starts it with GITQUIRE_INTERNAL_SECRET. Start GitQuire with gitquire front-door (the Docker image does this).';
+  'gitquire start runs only as a wiki process of the front door, which hands it its internal secret over a pipe. Start GitQuire with gitquire front-door (the Docker image does this).';
 
 export async function runStartCommand(config: Config, opts: StartCommandOptions): Promise<void> {
   if (!startedByFrontDoor()) {

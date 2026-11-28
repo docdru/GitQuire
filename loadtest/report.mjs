@@ -17,7 +17,8 @@ const LEVEL_LABEL = {
   s1: (l) => `${l.editors} on one page`,
   s2: (l) => `${l.people} people`,
   s3: (l) => `${l.pages} pages, ${l.commits} commits`,
-  s4: (l) => `${l.wikis} ${l.wikis === 1 ? 'wiki' : 'wikis'} open`,
+  s4: (l) =>
+    `${l.wikis} ${l.wikis === 1 ? 'wiki' : 'wikis'} open${l.active === undefined ? '' : `, ${l.active} in use`}`,
   s5: (l) => `${l.drafts} ${l.drafts === 1 ? 'draft' : 'drafts'} in use`,
   s6: (l) => l.phase,
   s9: (l) => `${l.people} people, ${l.minutes} min`,
@@ -195,6 +196,13 @@ if (anyMachine) {
   lines.push(
     `Machine: GitQuire container limited to **${anyMachine.limits.cpus} CPUs / ${anyMachine.limits.memory.toUpperCase()}B** (${anyMachine.target}) on a host with ${anyMachine.hostCpus} CPUs (${(anyMachine.cpuModel ?? '').trim()}); commit \`${(anyMachine.commit ?? '').slice(0, 7)}\`. Hold per level: ${Object.values(current)[0]?.hold} s, repeats: ${Object.values(current)[0]?.repeats}.${Object.keys(anyMachine.serverEnv ?? {}).length > 0 ? ` Extra server settings: \`${JSON.stringify(anyMachine.serverEnv)}\`.` : ''}`,
   );
+  const baseMachine = sameRunner ? Object.values(inRunBaseline)[0]?.machine : undefined;
+  if (baseMachine !== undefined) {
+    const sameImage = baseMachine.image !== null && baseMachine.image === anyMachine.image;
+    lines.push(
+      `Baseline on the same runner: ${sameImage ? 'the same image' : `image \`${(baseMachine.image ?? '').slice(7, 19)}\``}, server settings \`${JSON.stringify(baseMachine.serverEnv ?? {})}\`.`,
+    );
+  }
   lines.push('');
 }
 
@@ -323,8 +331,8 @@ if (claims.length > 0 && anyMachine) {
 if (Object.keys(baseline).length > 0) {
   head.push(
     regressions.length === 0
-      ? `**Against ${sameRunner ? 'the baseline image, alternated on the same runners' : 'the last run'}:** no regression above the threshold.`
-      : `**Regressions against ${sameRunner ? 'the baseline image, alternated on the same runners' : 'the last run'}:**`,
+      ? `**Against ${sameRunner ? 'the baseline, alternated on the same runners' : 'the last run'}:** no regression above the threshold.`
+      : `**Regressions against ${sameRunner ? 'the baseline, alternated on the same runners' : 'the last run'}:**`,
   );
   for (const r of regressions) head.push(`- ${r}`);
   head.push('');

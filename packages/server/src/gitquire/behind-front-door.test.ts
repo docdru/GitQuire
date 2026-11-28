@@ -183,9 +183,10 @@ afterAll(async () => {
 });
 
 describe('an editor process behind the front door', () => {
-  it('answers health checks without the secret', async () => {
-    expect((await get(editorPort, '/healthz')).status).toBe(200);
-    expect((await get(editorPort, '/readyz')).status).toBe(200);
+  it('answers health checks only with the secret, like everything else', async () => {
+    expect((await get(editorPort, '/healthz')).status).toBe(403);
+    expect((await get(editorPort, '/readyz')).status).toBe(403);
+    expect((await get(editorPort, '/healthz', internalRequestHeaders())).status).toBe(200);
   });
 
   it('refuses everything else that does not come through the front door, cookie or not', async () => {
@@ -203,9 +204,9 @@ describe('an editor process behind the front door', () => {
   });
 
   it('passes health checks only at their exact address', async () => {
-    expect((await get(editorPort, '/healthz?x=1')).status).toBe(200);
+    expect((await get(editorPort, '/healthz?x=1', internalRequestHeaders())).status).toBe(200);
     for (const path of ['//x/healthz', '/a/../healthz', '/healthz/']) {
-      const out = await rawRequest(editorPort, path, {});
+      const out = await rawRequest(editorPort, path, internalRequestHeaders());
       expect(out).not.toContain('200');
     }
   });

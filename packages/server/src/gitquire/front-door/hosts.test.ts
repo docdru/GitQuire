@@ -281,6 +281,18 @@ describe('the host list', () => {
     ).toThrow('Could not read GITQUIRE_HOST_FORGEJO_TOKEN_FILE (/run/missing): ENOENT');
   });
 
+  it('refuses a host secret given both inline and as a file', () => {
+    expect(() =>
+      resolveFrontDoorSettings(
+        { ...plusForgejo, GITQUIRE_HOST_FORGEJO_TOKEN_FILE: '/run/token' },
+        '/data',
+        read({ '/run/token': 'bot' }),
+      ),
+    ).toThrow(
+      'Set either GITQUIRE_HOST_FORGEJO_TOKEN or GITQUIRE_HOST_FORGEJO_TOKEN_FILE, not both.',
+    );
+  });
+
   it('names variables and record keys by the host key', () => {
     expect(hostVariable('lab-2', 'URL')).toBe('GITQUIRE_HOST_LAB_2_URL');
     expect(hostKeyOf({ host: 'forgejo' })).toBe('forgejo');

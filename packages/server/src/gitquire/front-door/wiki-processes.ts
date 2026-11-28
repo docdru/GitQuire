@@ -6,8 +6,19 @@ import { DOOR_TOKEN_SOCKET_ENV } from '../door-token.ts';
 import { HOST_KEY_ENV, HOST_LABEL_ENV } from '../host/names.ts';
 import { repoChange } from '../host/renames.ts';
 import type { DoorHost, Refusal } from '../host/types.ts';
-import { INTERNAL_REQUEST_HEADER, INTERNAL_SECRET_ENV } from '../internal-request.ts';
-import { containerMemory, makeRoom, type ReadMemory } from '../process-pool/memory.ts';
+import {
+  handSecret,
+  INTERNAL_REQUEST_HEADER,
+  SECRET_PIPE_STDIO,
+  secretPipeEnv,
+} from '../internal-request.ts';
+import {
+  containerMemory,
+  freeMemory,
+  makeRoom,
+  type ReadMemory,
+  type Sleeper,
+} from '../process-pool/memory.ts';
 import {
   createProcessPool,
   type ProcessPool,
@@ -28,6 +39,7 @@ type Env = Readonly<Record<string, string | undefined>>;
 export const WIKI_IDLE_MS = 30 * 60 * 1000;
 const WIKI_STOP_GRACE_MS = 55_000;
 const SWEEP_MS = 60_000;
+export const MEMORY_CHECK_MS = 15_000;
 
 const PASSED_SETTINGS = new Set([
   'GITQUIRE_GIT_NAME',
@@ -108,7 +120,7 @@ function hostEnv(host: HostSettings): Record<string, string> {
 export function wikiEnv(
   base: Env,
   wiki: WikiRecord,
-  options: { externalUrl: URL; secret: string; tokenSocket: string; host?: HostSettings },
+  options: { externalUrl: URL; tokenSocket: string; host?: HostSettings },
 ): Record<string, string> {
   const env: Record<string, string> = {};
   for (const [name, value] of Object.entries(base)) {
@@ -124,7 +136,6 @@ export function wikiEnv(
     GITQUIRE_EXTERNAL_URL: `${options.externalUrl.origin}${wikiPrefix(wiki)}`,
     GITQUIRE_ALLOW_EXTERNAL: '1',
     GITQUIRE_BIND: '127.0.0.1',
-    [INTERNAL_SECRET_ENV]: options.secret,
     [DOOR_TOKEN_SOCKET_ENV]: options.tokenSocket,
   };
 }
@@ -140,6 +151,7 @@ export interface WikiProcesses {
   hold: (key: string) => () => void;
   isRunning: (key: string) => boolean;
   sweep: () => Promise<void>;
+  relieveMemory: () => Promise<void>;
   stopAll: () => Promise<void>;
   retire: (key: string) => Promise<void>;
 }
@@ -161,7 +173,7 @@ export interface WikiProcessesDeps {
   log: GateLogger;
   spawn?: SpawnFn;
   get?: (socket: string, path: string, headers: Record<string, string>) => Promise<SocketAnswer>;
-  bootstrap?: (dir: string, env: Record<string, string>) => Promise<void>;
+  bootstrap?: (dir: string, env: Record<string, string>, secret: string) => Promise<void>;
   socketDir?: string;
   idleMs?: number;
   heapMb?: number;
@@ -178,8 +190,8 @@ export class WikiClosedError extends Error {
 
 function runBootstrap(
   cli: readonly string[],
-): (dir: string, env: Record<string, string>) => Promise<void> {
-  return (dir, env) =>
+): (dir: string, env: Record<string, string>, secret: string) => Promise<void> {
+  return (dir, env, secret) =>
     new Promise((resolve, reject) => {
       const [command, ...args] = cli;
       if (command === undefined) {
@@ -188,9 +200,10 @@ function runBootstrap(
       }
       const child: ChildProcess = nodeSpawn(command, [...args, 'gitquire-bootstrap', dir], {
         cwd: dir,
-        env,
-        stdio: 'inherit',
+        env: secretPipeEnv(env),
+        stdio: SECRET_PIPE_STDIO,
       });
+      handSecret(child, secret);
       child.once('error', reject);
       child.once('exit', (code) => {
         if (code === 0) resolve();
@@ -294,6 +307,37 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     return [...owners.names].some((name) => pinned[name] === wiki.ownerId);
   }
 
+  function sleepers(except?: string): Sleeper[] {
+    return pool
+      .running()
+      .filter((key) => key !== except && (holds.get(key) ?? 0) === 0)
+      .map((key) => ({ id: key, idleSinceMs: lastUsed.get(key) ?? 0 }));
+  }
+
+  let relieving: Promise<void> | undefined;
+
+  function relieveMemory(): Promise<void> {
+    relieving ??= freeMemory({
+      memory,
+      candidates: () => sleepers(),
+      sleep: (key) => stopIfStoppable(key, 'memory is tight'),
+      now,
+      onSlept: (key, use) =>
+        deps.log.info(
+          { wiki: key, usedMb: Math.round(use.usedBytes / 1048576) },
+          '[gitquire-wikis] memory is tight: put an idle wiki to sleep',
+        ),
+    })
+      .then(() => undefined)
+      .catch((err: unknown) =>
+        deps.log.warn({ err }, '[gitquire-wikis] making room while running failed'),
+      )
+      .finally(() => {
+        relieving = undefined;
+      });
+    return relieving;
+  }
+
   function ensure(wiki: WikiRecord): Promise<string> {
     lastUsed.set(wiki.key, now());
     return pool.ensure(wiki.key, async () => {
@@ -308,11 +352,7 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       }
       await makeRoom({
         memory,
-        candidates: () =>
-          pool
-            .running()
-            .filter((key) => key !== wiki.key && (holds.get(key) ?? 0) === 0)
-            .map((key) => ({ id: key, idleSinceMs: lastUsed.get(key) ?? 0 })),
+        candidates: () => sleepers(wiki.key),
         sleep: (key) => stopIfStoppable(key, 'making room'),
         now,
         onSlept: (key, use) =>
@@ -330,7 +370,9 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     });
   }
 
-  async function prepare(wiki: WikiRecord): Promise<{ cwd: string; env: Record<string, string> }> {
+  async function prepare(
+    wiki: WikiRecord,
+  ): Promise<{ cwd: string; env: Record<string, string>; secret: string }> {
     const dir = wikiDir(deps.dataDir, wiki);
     mkdirSync(dir, { recursive: true });
     const secret = randomBytes(32).toString('hex');
@@ -338,13 +380,12 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     bySocket.set(pool.socketPath(wiki.key), wiki.key);
     const env = wikiEnv(deps.env, wiki, {
       externalUrl: deps.externalUrl,
-      secret,
       tokenSocket: deps.tokenSocket(),
       host: deps.hostOf(wiki)?.settings,
     });
-    await bootstrap(dir, env);
+    await bootstrap(dir, env, secret);
     startedAs.set(wiki.key, `${wiki.owner}/${wiki.name}`);
-    return { cwd: dir, env };
+    return { cwd: dir, env, secret };
   }
 
   async function stopIfStoppable(key: string, why: string): Promise<boolean> {
@@ -381,6 +422,10 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     Math.min(SWEEP_MS, idleMs),
   );
   timer.unref();
+  const memoryTimer = setInterval(() => {
+    void relieveMemory();
+  }, MEMORY_CHECK_MS);
+  memoryTimer.unref();
 
   return {
     ensure,
@@ -407,8 +452,10 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     },
     isRunning: pool.isRunning,
     sweep,
+    relieveMemory,
     stopAll: async () => {
       clearInterval(timer);
+      clearInterval(memoryTimer);
       await pool.stopAll();
     },
     retire: async (key) => {

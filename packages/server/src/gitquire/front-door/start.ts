@@ -6,6 +6,7 @@ import { deriveChatKeySecret, derivePeopleKeySecret } from '../chat/key-secret.t
 import { createAppJwt } from '../github-app.ts';
 import type { DoorHost, HostPerson } from '../host/types.ts';
 import { isSameOriginRequest } from '../http-util.ts';
+import { startedByFrontDoor } from '../internal-request.ts';
 import { resolveMailConfig, sendMail } from '../mail.ts';
 import { personChatData, personKeyStore } from '../people/chat-data.ts';
 import { createEmailService } from '../people/email-service.ts';
@@ -42,6 +43,7 @@ import {
   type FrontDoorSettings,
   FrontDoorSetupNeeded,
   resolveFrontDoorSettings,
+  withSecretFiles,
 } from './settings.ts';
 import { createSetupServer } from './setup-page.ts';
 import { listenTokenSocket } from './token-socket.ts';
@@ -138,11 +140,17 @@ function processHeapSetting(env: Env): number | undefined {
 
 export async function startFrontDoor(
   dataDir: string,
-  env: Env,
+  givenEnv: Env,
   options: { log: GateLogger; cli: readonly string[] },
 ): Promise<RunningFrontDoor> {
   const log = options.log;
+  if (startedByFrontDoor()) {
+    throw new FrontDoorConfigError(
+      'GITQUIRE_INTERNAL_SECRET_FD is set: GitQuire sets it only for the processes the front door starts. Remove it.',
+    );
+  }
   refuseSingleWikiVolume(resolve(dataDir));
+  const env = withSecretFiles(givenEnv);
   let settings: FrontDoorSettings;
   try {
     settings = resolveFrontDoorSettings(env, dataDir);
@@ -155,6 +163,31 @@ export async function startFrontDoor(
   chmodSync(join(settings.dataDir, 'server'), 0o700);
   mkdirSync(join(settings.dataDir, 'wikis'), { recursive: true });
   const table = openWikiTable(wikiTableFile(settings.dataDir));
+  const listedKeys = settings.hosts.map((host) => host.key);
+  const unlisted = [
+    ...unlistedHostKeys(
+      table.list().filter((wiki) => wiki.state === 'on'),
+      listedKeys,
+    ),
+  ];
+  for (const [key, count] of unlistedHostKeys(
+    table.list().filter((wiki) => wiki.state !== 'on'),
+    listedKeys,
+  )) {
+    log.warn(
+      { key, wikis: count },
+      `[gitquire-door] ${count} disconnected wiki(s) belong to the host key "${key}", which GITQUIRE_HOSTS does not list; they stay on the volume`,
+    );
+  }
+  if (unlisted.length > 0) {
+    throw new FrontDoorConfigError(
+      `Wikis on this volume belong to host keys that GITQUIRE_HOSTS does not list: ${unlisted
+        .map(([key, count]) => `"${key}" (${count} wiki${count === 1 ? '' : 's'})`)
+        .join(
+          ', ',
+        )}. Add each key to GITQUIRE_HOSTS with its GITQUIRE_HOST_<KEY>_… settings; a server started with an older image lists its first host under its kind (github or forgejo). Do not add these repositories again under another key: their data would stay behind. To retire a host, keep it listed until its wikis are disconnected (take GitQuire's access to their repositories away on the host) or removed on the wiki list; disconnected wikis of an unlisted key do not stop the start.`,
+    );
+  }
   const tokenFile = openRepoTokenFile(repoTokensFile(settings.dataDir));
   const later = { check: (_wiki: WikiRecord): void => {} };
 
@@ -235,15 +268,6 @@ export async function startFrontDoor(
   }
   await checkHosts(hosts.list(), log);
   void warnUnknownNames(hosts.list(), log);
-  for (const [key, count] of unlistedHostKeys(
-    table.list(),
-    settings.hosts.map((host) => host.key),
-  )) {
-    log.warn(
-      { key, wikis: count },
-      `[gitquire-door] ${count} wiki(s) on this volume belong to the host key "${key}", which GITQUIRE_HOSTS does not list: nobody can open them. A server started with an older image lists its first host under its kind (github or forgejo); add "${key}" to GITQUIRE_HOSTS with its GITQUIRE_HOST_${key.toUpperCase().replaceAll('-', '_')}_… settings`,
-    );
-  }
 
   const tickets = createPersonTickets();
   const people = createPeopleStore(frontDoorPeopleRoot(settings.dataDir));

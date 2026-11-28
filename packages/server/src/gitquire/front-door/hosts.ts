@@ -188,8 +188,11 @@ function secret(
   keep: (text: string) => string | undefined = nonEmpty,
 ): string | undefined {
   const inline = nonEmpty(env[name]);
-  if (inline !== undefined) return inline;
   const file = nonEmpty(env[fileName]);
+  if (inline !== undefined && file !== undefined && name !== '') {
+    throw new HostListError(`Set either ${name} or ${fileName}, not both.`);
+  }
+  if (inline !== undefined) return inline;
   if (file === undefined) return undefined;
   try {
     return keep(readFile(file));
@@ -242,6 +245,11 @@ function hostFromEnv(
           : `${webUrl}/api/v3`;
     const appId = nonEmpty(env[name('APP_ID')]);
     const inlinePem = nonEmpty(env[name('APP_PRIVATE_KEY')])?.replace(/\\n/g, '\n');
+    if (inlinePem !== undefined && nonEmpty(env[name('APP_PRIVATE_KEY_FILE')]) !== undefined) {
+      throw new HostListError(
+        `Set either ${name('APP_PRIVATE_KEY')} or ${name('APP_PRIVATE_KEY_FILE')}, not both.`,
+      );
+    }
     const pem =
       inlinePem ??
       secret(env, '', readFile, name('APP_PRIVATE_KEY_FILE'), (text) =>

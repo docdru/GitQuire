@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   containerMemory,
+  freeMemory,
   MIN_IDLE_BEFORE_MAKING_ROOM_MS,
   makeRoom,
   memoryTight,
@@ -84,5 +85,21 @@ describe('making room', () => {
       }),
     ).rejects.toBeInstanceOf(ServerBusyError);
     expect(slept).toEqual(['dirty']);
+  });
+
+  it('says whether it made room without being busy, for the check while running', async () => {
+    let used = 950;
+    const room = {
+      memory: () => ({ usedBytes: used, limitBytes: 1000 }),
+      candidates: () => [{ id: 'a', idleSinceMs: idle }],
+      sleep: async () => {
+        used = 500;
+        return true;
+      },
+      now,
+    };
+    await expect(freeMemory(room)).resolves.toBe(true);
+    used = 950;
+    await expect(freeMemory({ ...room, candidates: () => [] })).resolves.toBe(false);
   });
 });

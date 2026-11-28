@@ -131,6 +131,7 @@ export function refuseTrailingComments(env: Env): void {
       ([name, value]) =>
         name.startsWith('GITQUIRE_') &&
         !name.startsWith('GITQUIRE_TEST_') &&
+        env[`${name}_FILE`] === undefined &&
         value !== undefined &&
         /\s#(\s|$)/.test(value),
     )
