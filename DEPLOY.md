@@ -890,7 +890,9 @@ puts the longest-idle one to sleep, and otherwise answers "This server is busy. 
 minute.". In 4 GB that is about ten small wikis or 18 drafts. The heap limit keeps running
 processes from growing into the container's limit, but on 2 vCPU it costs speed once several
 wikis are busy (garbage collection): with five busy wikis, edits reach the server in about 1.5 s
-instead of 0.5 s. With few wikis and more memory, `GITQUIRE_PROCESS_HEAP_MB=0` is faster.
+instead of 0.5 s. On 4 vCPU / 8 GB five busy wikis are as fast with the limit (0.2–0.3 s), and
+without it processes are killed at 20 busy wikis. For one big wiki on a roomy machine,
+`GITQUIRE_PROCESS_HEAP_MB=0` is faster.
 
 ## Build the image yourself
 
