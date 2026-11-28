@@ -88,9 +88,9 @@ C1 start summary per host in the log (never a secret). C2 administrators and all
 | B3 | Remove moving over (done before B1, see Assumptions) | | #275 | merged |
 | B1 | Host list and refusals; C1, C2, C3 | yes | #278 | merged |
 | B2 | Always the front door; set-up page; one volume | yes | #281 | merged |
-| B5 | Tests on the front door only (done before B4, Assumption 14) | | this pull request | |
-| B4 | Remove the single-wiki paths; C8; O4 and O5 by reading every route | yes | next pull request | |
-| B6 | Old names and unused settings; C5, C6, C7 | | | |
+| B5 | Tests on the front door only (done before B4, Assumption 14) | | #289 | merged |
+| B4 | Remove the single-wiki paths; C8; O4 and O5 by reading every route | yes | #290 | merged |
+| B6 | Old names and unused settings; C5, C6, C7 | | this pull request | |
 | B7 | Docs; C4, C9; release notes; version bump left open | | | |
 | — | `one-mode` → `main`, whole-branch review | yes | | |
 
@@ -174,3 +174,5 @@ No. Two points shape how it is built:
 22. **Single-wiki sign-in removed (B4, O4):** the single wiki's GitHub sign-in gate (`createAccessGate`), its settings reader (`resolveGitHubAuthConfig`: `GITQUIRE_ALLOWED_USERS`, `GITQUIRE_MCP_TOKEN`, `GITQUIRE_AUTH`), its agent-token store and access sweep in the editor, its per-wiki people store and mailer (`people/single-wiki.ts`, `createMentionMailer`), the editor's own GitHub App and Forgejo token readers (`resolveGitHubAppConfig`, `resolveForgejoRepoConfig`), the data-folder host record (`host/data-folder.ts`) and the unkeyed OAuth and agent-page addresses are deleted. An editor gets its host token only from the front door. `repo-ref.ts` keeps the three small helpers the rest still uses.
 23. **Kept, not part of the single-wiki paths:** the per-wiki `mentions.json` keeps its old email fields and their reader, because the per-person move of #267 still reads them on the test server's volume ("Later"); the drafts' own agent-mode store stays (the front door sends the choice with each call, so it is only a default); `primary` (the first host listed) stays as the default host of the sign-in page and the Add a wiki round, not for the cookie.
 24. **One session cookie form (C8):** the front door always writes the per-host form (`v: 2`); a cookie in the old one-account form is not read, so a person signed in only with the first host signs in once more after the upgrade.
+25. **Old names (B6, C6, C7):** `OK_*` variables, the `ok` and `open-knowledge` commands and the `.ok/` to `.gitquire/` move are gone; a repository that still has `.ok/` folders is renamed in Git by hand before it is added. The process title, User-Agent and telemetry service names are `gitquire-server`, `gitquire-cli` and `gitquire-app`. The ignore file keeps its name `.okignore`: it lives in people's repositories, and renaming it is a change of the wiki format, not of a leftover name; only its template text no longer says OpenKnowledge. The `.git/ok` shadow folder and the app's `open-knowledge:` browser event names stay (internal, never shown). `GitHubAuthConfigError` is `RepoNameError`.
+26. **Environment variables (B6, C5):** `scripts/check-env-docs.mjs` runs in CI: every `GITQUIRE_` name in the source (tests left out) is in DEPLOY.md, refused by `old-settings.ts`, or listed in the script as internal with a reason (set by GitQuire for the processes it starts; developer diagnostics; the evaluation script). Removed: `GITQUIRE_HOSTED_AGENT`, `GITQUIRE_DESKTOP_*`, and passing `GITQUIRE_ASK_AI` and `GITQUIRE_EMBEDDINGS_BASE_URL` to editors. `GITQUIRE_IDLE_SHUTDOWN` stays readable but is listed as unused in the image; `GITQUIRE_PORT` and `GITQUIRE_AUTO_SYNC_MODE` are only named by refusals; `GITQUIRE_FILE_WATCHER_BACKEND` is no longer read anywhere.

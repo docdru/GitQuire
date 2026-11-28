@@ -3,10 +3,10 @@ export interface GitHubRepoRef {
   name: string;
 }
 
-export class GitHubAuthConfigError extends Error {
+export class RepoNameError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = 'GitHubAuthConfigError';
+    this.name = 'RepoNameError';
   }
 }
 
@@ -25,7 +25,7 @@ export function parseGitHubRepo(value: string | undefined): GitHubRepoRef | unde
   if (raw === undefined || raw === '') return undefined;
   const match = REPO_RE.exec(raw.replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, ''));
   if (match === null) {
-    throw new GitHubAuthConfigError(
+    throw new RepoNameError(
       `GITQUIRE_REPO must look like owner/name or https://github.com/owner/name, got "${raw}".`,
     );
   }

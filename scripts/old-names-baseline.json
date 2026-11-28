@@ -412,17 +412,8 @@
   "packages/app/src/lib/install-stale-tab-reload-prompt.ts": {
     "open-knowledge": 1
   },
-  "packages/app/src/lib/language-telemetry.ts": {
-    "open-knowledge": 1
-  },
-  "packages/app/src/lib/perf/otel-spans.ts": {
-    "open-knowledge": 1
-  },
   "packages/app/src/lib/saved-themes-client.ts": {
     "ok-folder": 1
-  },
-  "packages/app/src/lib/saved-themes-telemetry.ts": {
-    "open-knowledge": 1
   },
   "packages/app/src/lib/share/clipboard-adapter.test.ts": {
     "open-knowledge": 10
@@ -431,9 +422,6 @@
     "open-knowledge": 17
   },
   "packages/app/src/lib/sidebar-drag.ts": {
-    "open-knowledge": 1
-  },
-  "packages/app/src/lib/slides-telemetry.ts": {
     "open-knowledge": 1
   },
   "packages/app/src/lib/transports/auth-transport.test.ts": {
@@ -453,9 +441,6 @@
   },
   "packages/app/src/server/hocuspocus-plugin.ts": {
     "open-knowledge": 1
-  },
-  "packages/app/src/telemetry-impl.ts": {
-    "open-knowledge": 2
   },
   "packages/app/tests/foundation/fixtures/network-loopback.fixture.ts": {
     "ok-folder": 1
@@ -713,7 +698,7 @@
     "open-knowledge": 1
   },
   "packages/cli/package.json": {
-    "open-knowledge": 3
+    "open-knowledge": 2
   },
   "packages/cli/README.md": {
     "open-knowledge": 3
@@ -736,9 +721,6 @@
   "packages/cli/src/commands/auth/git-credential-helper.test.ts": {
     "open-knowledge": 1
   },
-  "packages/cli/src/commands/auth/login.ts": {
-    "open-knowledge": 1
-  },
   "packages/cli/src/commands/clean.ts": {
     "open-knowledge": 1
   },
@@ -758,7 +740,7 @@
     "open-knowledge": 1
   },
   "packages/cli/src/commands/ps.test.ts": {
-    "open-knowledge": 19
+    "open-knowledge": 16
   },
   "packages/cli/src/commands/ps.ts": {
     "open-knowledge": 2
@@ -767,10 +749,7 @@
     "open-knowledge": 2
   },
   "packages/cli/src/commands/start.test.ts": {
-    "open-knowledge": 11
-  },
-  "packages/cli/src/commands/start.ts": {
-    "open-knowledge": 2
+    "open-knowledge": 1
   },
   "packages/cli/src/commands/stop.test.ts": {
     "open-knowledge": 8
@@ -791,10 +770,7 @@
     "open-knowledge": 15
   },
   "packages/cli/src/github/visibility.test.ts": {
-    "open-knowledge": 3
-  },
-  "packages/cli/src/github/visibility.ts": {
-    "open-knowledge": 1
+    "open-knowledge": 2
   },
   "packages/cli/src/project-anchor.test.ts": {
     "open-knowledge": 2
@@ -937,16 +913,10 @@
     "open-knowledge": 4
   },
   "packages/server/src/github-permissions.test.ts": {
-    "open-knowledge": 23
-  },
-  "packages/server/src/github-permissions.ts": {
-    "open-knowledge": 1
+    "open-knowledge": 22
   },
   "packages/server/src/github-reference/fetch-reference.test.ts": {
     "ok-folder": 5
-  },
-  "packages/server/src/github-reference/fetch-reference.ts": {
-    "open-knowledge": 1
   },
   "packages/server/src/gitquire/front-door/setup-page.test.ts": {
     "ok-folder": 1
@@ -981,7 +951,7 @@
   },
   "packages/server/src/init-project.ts": {
     "inkeep-scope": 1,
-    "open-knowledge": 11
+    "open-knowledge": 10
   },
   "packages/server/src/local-ops/auth-query.test.ts": {
     "open-knowledge": 1
@@ -1036,17 +1006,8 @@
   "packages/server/src/principal.ts": {
     "open-knowledge": 2
   },
-  "packages/server/src/process-scan-collectors.test.ts": {
-    "open-knowledge": 4
-  },
-  "packages/server/src/process-scan-enumeration.test.ts": {
-    "open-knowledge": 2
-  },
   "packages/server/src/process-scan.test.ts": {
-    "open-knowledge": 29
-  },
-  "packages/server/src/process-scan.ts": {
-    "open-knowledge": 3
+    "open-knowledge": 18
   },
   "packages/server/src/project-git.test.ts": {
     "open-knowledge": 1
@@ -1113,18 +1074,14 @@
     "open-knowledge": 1
   },
   "packages/server/src/sync-engine.test.ts": {
-    "open-knowledge": 15,
-    "ok-folder": 11
-  },
-  "packages/server/src/telemetry.ts": {
-    "open-knowledge": 2
+    "open-knowledge": 15
   },
   "packages/server/src/timeline-query.test.ts": {
     "open-knowledge": 4
   },
   "plans/one-mode.md": {
-    "open-knowledge": 3,
-    "ok-folder": 2
+    "open-knowledge": 6,
+    "ok-folder": 4
   },
   "plans/review-map.md": {
     "ok-folder": 1

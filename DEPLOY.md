@@ -840,41 +840,12 @@ to GitHub stay there.
 `docker compose exec gitquire gitquire --version` prints the version a running server has. An
 image built from `main` between two releases reports the version of the last release.
 
-## Upgrading from the old names
+## Old names
 
-Older versions read `OK_*` environment variables (`OK_ALLOW_EXTERNAL`, `OK_EXTERNAL_URL`,
-`OK_BIND`, `OK_FILE_WATCHER_BACKEND`, …). They are now `GITQUIRE_*` with the same rest of the name.
-The old names still work for now: at start, each `OK_*` variable whose `GITQUIRE_*` twin is not set
-is used under the new name, and the log shows one line per variable, for example
-`The environment variable OK_ALLOW_EXTERNAL is now GITQUIRE_ALLOW_EXTERNAL.` When both are set, the
-`GITQUIRE_*` value wins.
-
-To upgrade, rename the variables in your `gitquire.env` or compose file and restart:
-
-```bash
-sed -i 's/^OK_/GITQUIRE_/' gitquire.env
-```
-
-One case needs this rename before the old name takes effect: the image itself sets
-`GITQUIRE_BIND=0.0.0.0`, so an `OK_BIND` of your own is ignored. Rename it to `GITQUIRE_BIND`.
-
-The `ok` and `open-knowledge` commands are now `gq` and `gitquire`; the old commands still work and
-print a notice.
-
-The data folder `.ok/` is now `.gitquire/` (in the project, in every folder that has its own
-templates or settings, and `~/.ok` in the home folder). Nothing to do by hand: on the first start
-after the upgrade, GitQuire moves each `.ok/` to `.gitquire/`, updates `.ok` lines in
-`.git/info/exclude`, and logs one line per move. With GitHub sync on, the next sync commits the
-move as a rename (`.ok/config.yml` → `.gitquire/config.yml`, templates and schemas likewise);
-`.gitquire/local` stays out of Git as before. Before and after:
-
-- **Back up the volume first** (`docker run --rm -v gitquire-data:/data -v "$PWD":/b alpine tar czf
-  /b/gitquire-data.tgz -C /data .`). The move is a plain rename and can be undone by renaming back,
-  but only before the next sync.
-- If a folder has both `.ok/` and `.gitquire/`, GitQuire uses `.gitquire/`, leaves `.ok/` (on disk
-  and in Git) in place and says so in the log; merge what you need by hand.
-- Other copies of the wiki still running an older GitQuire stop finding their settings once the
-  rename arrives through Git. Upgrade them too.
+`OK_*` environment variables, the `ok` and `open-knowledge` commands and the `.ok/` data folder of
+OpenKnowledge are no longer read. Rename `OK_*` variables to `GITQUIRE_*`
+(`sed -i 's/^OK_/GITQUIRE_/' gitquire.env`), and rename a repository's `.ok/` folders to
+`.gitquire/` in Git before you add it as a wiki.
 
 ## Environment variable reference
 
@@ -899,3 +870,13 @@ move as a rename (`.ok/config.yml` → `.gitquire/config.yml`, templates and sch
 | `GITQUIRE_WIKIS`, `GITQUIRE_ALLOWED_OWNERS` | [Several wikis](#several-wikis) |
 | `GITQUIRE_HOSTS`, `GITQUIRE_HOST_<KEY>_…` | [Two Git hosts on one server](#two-git-hosts-on-one-server) |
 | `GITQUIRE_ACCESS_CHECK_SECONDS`, `GITQUIRE_WIKI_IDLE_MINUTES`, `GITQUIRE_BRANCH_WATCH_SECONDS` | [Several wikis](#timing-of-access-checks-and-stops) |
+| `GITQUIRE_LANG`, `GITQUIRE_LOG_LEVEL`, `GITQUIRE_FILE_LEVEL`, `GITQUIRE_LOG_FILE`, `GITQUIRE_GIT_TIMEOUT_MS`, `GITQUIRE_SEARCH_MAX_ENTRIES`, `GITQUIRE_SHOWALL_MAX_ENTRIES` | [Logging and limits](#logging-and-limits) |
+
+### Logging and limits
+
+- `GITQUIRE_LANG`: the language of server messages (default: the container's locale, then English).
+- `GITQUIRE_LOG_LEVEL`: how much the container log shows (`debug`, `info`, `warn`, `error`; default `info`). `GITQUIRE_FILE_LEVEL` does the same for the log files under `/data`, and `GITQUIRE_LOG_FILE` names an extra file for the AI agents' log.
+- `GITQUIRE_GIT_TIMEOUT_MS`: how long one Git call inside GitQuire may take before it is stopped.
+- `GITQUIRE_SEARCH_MAX_ENTRIES`, `GITQUIRE_SHOWALL_MAX_ENTRIES`: how many files search and "show all files" look at in a very large wiki.
+
+Variables set by GitQuire for the processes it starts, and developer diagnostics, are listed with a reason in `scripts/check-env-docs.mjs`; CI checks that every `GITQUIRE_` variable the code reads is here or there.

@@ -13,9 +13,9 @@ const GQ_LOCK_DIR_ARG_PREFIX = '--gq-lock-dir-b64=';
 const GQ_PROJECT_PATH_ARG_PREFIX = '--gq-project-path=';
 const LISTENER_QUERY_ARGS = ['-iTCP', '-sTCP:LISTEN', '-nP'];
 const GQ_PROCESS_PATTERNS: RegExp[] = [
-  /^open-knowledge-server(?:\s|$)/,
+  /^gitquire-server(?:\s|$)/,
   /cli\.mjs/,
-  /(^|[\s/])(open-knowledge|ok)\s+(start|mcp|ui)(\s|$)/,
+  /(^|[\s/])(gitquire|gq)\s+(start|mcp|ui)(\s|$)/,
   /Open ?Knowledge(?:\.app| Helper)/,
   /(^|[\s/])bun([\s/]).*?(run dev|packages\/app|vite|hocuspocus)/,
   /(^|[\s/])node([\s/]).*?(packages\/(cli|app)|vite|hocuspocus)/,
@@ -197,7 +197,7 @@ export function extractOkBinaryPath(command: string): string | null {
   for (const token of tokens) {
     if (token.startsWith('@')) continue;
     const base = basename(token);
-    if (base === 'open-knowledge' || base === 'ok') return token;
+    if (base === 'gitquire' || base === 'gq') return token;
     if (
       token.endsWith('/packages/cli/src/cli.ts') ||
       token.endsWith('/packages/cli/dist/cli.mjs')

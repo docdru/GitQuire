@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 
-import './adopt-legacy-env.ts';
-
 if (process.argv.includes('--no-color')) {
   process.env.NO_COLOR = '1';
   delete process.env.FORCE_COLOR;
@@ -12,22 +10,13 @@ if (process.argv.includes('--no-color')) {
 
 trustSystemCertificates();
 
-import { homedir } from 'node:os';
 import {
   currentCliCommandName,
   currentDesktopProduct,
   formatIgnoredCommittedKey,
   humanFormat,
 } from '@gitquire/core';
-import {
-  type Config,
-  describeLegacyDataFolderMigration,
-  findLegacyProjectRoot,
-  loggerFactory,
-  migrateLegacyDataFolders,
-  migrateLegacyHomeFolder,
-  trustSystemCertificates,
-} from '@gitquire/server';
+import { type Config, loggerFactory, trustSystemCertificates } from '@gitquire/server';
 import { Command } from 'commander';
 import { getCliLogger, initCliLogger } from './cli-logger.ts';
 import { auditCommand } from './commands/audit.ts';
@@ -59,12 +48,8 @@ import { syncCommand } from './commands/sync.ts';
 import { writesFilesForARunningServer } from './commands/writes-files.ts';
 import { PACKAGE_VERSION } from './constants.ts';
 import { loadConfig } from './index.ts';
-import { legacyCommandNotice } from './legacy-command-name.ts';
 import { recordInvocationCwd, resolveProjectAnchor } from './project-anchor.ts';
 import { buildVersionNotice } from './version-notice.ts';
-
-const legacyNotice = legacyCommandNotice(process.argv[1]);
-if (legacyNotice !== null) process.stderr.write(legacyNotice);
 
 const program = new Command();
 
@@ -123,14 +108,6 @@ program
     }
 
     const subcommandName = thisCommand.args?.[0];
-    const legacyRoot = findLegacyProjectRoot(process.cwd());
-    const migrations = [
-      migrateLegacyHomeFolder(homedir()),
-      ...(legacyRoot === null ? [] : [migrateLegacyDataFolders(legacyRoot)]),
-    ];
-    for (const line of migrations.flatMap(describeLegacyDataFolderMigration)) {
-      console.error(`[gitquire] ${line}`);
-    }
     const anchorRoot = resolveProjectAnchor(subcommandName, process.cwd());
     if (anchorRoot !== null) {
       recordInvocationCwd(process.cwd());

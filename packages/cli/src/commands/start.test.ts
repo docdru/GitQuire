@@ -108,41 +108,39 @@ describe('resolveStartConsoleLevel', () => {
 });
 
 describe('deriveServerProcessTitle', () => {
-  test('returns "open-knowledge-server <basename>" for a typical project path', () => {
+  test('returns "gitquire-server <basename>" for a typical project path', () => {
     expect(deriveServerProcessTitle('/Users/alice/projects/my-notes')).toBe(
-      'open-knowledge-server my-notes',
+      'gitquire-server my-notes',
     );
   });
 
   test('strips non-printable bytes from the project name', () => {
-    expect(deriveServerProcessTitle('/path/to/bad\x07name\x7F')).toBe(
-      'open-knowledge-server badname',
-    );
+    expect(deriveServerProcessTitle('/path/to/bad\x07name\x7F')).toBe('gitquire-server badname');
   });
 
   test('falls back to "unknown" when basename is empty or all non-printable', () => {
-    expect(deriveServerProcessTitle('/')).toBe('open-knowledge-server unknown');
-    expect(deriveServerProcessTitle('/path/to/\x00\x01\x02')).toBe('open-knowledge-server unknown');
+    expect(deriveServerProcessTitle('/')).toBe('gitquire-server unknown');
+    expect(deriveServerProcessTitle('/path/to/\x00\x01\x02')).toBe('gitquire-server unknown');
   });
 
   test('truncates long project names to keep ps lines readable', () => {
     const longName = 'a'.repeat(200);
     const result = deriveServerProcessTitle(`/parent/${longName}`);
-    expect(result.length).toBeLessThanOrEqual(86);
-    expect(result.startsWith('open-knowledge-server ')).toBe(true);
-    expect(result.length).toBe(22 + 64);
+    expect(result.length).toBeLessThanOrEqual(80);
+    expect(result.startsWith('gitquire-server ')).toBe(true);
+    expect(result.length).toBe(16 + 64);
   });
 
   test('trims leading/trailing whitespace from the project name', () => {
     expect(deriveServerProcessTitle('/parent/   leading-trailing   ')).toBe(
-      'open-knowledge-server leading-trailing',
+      'gitquire-server leading-trailing',
     );
   });
 
   test('preserves typical kebab-case, snake_case, and dotted names', () => {
-    expect(deriveServerProcessTitle('/x/my-project')).toBe('open-knowledge-server my-project');
-    expect(deriveServerProcessTitle('/x/my_project')).toBe('open-knowledge-server my_project');
-    expect(deriveServerProcessTitle('/x/v1.2.3')).toBe('open-knowledge-server v1.2.3');
+    expect(deriveServerProcessTitle('/x/my-project')).toBe('gitquire-server my-project');
+    expect(deriveServerProcessTitle('/x/my_project')).toBe('gitquire-server my_project');
+    expect(deriveServerProcessTitle('/x/v1.2.3')).toBe('gitquire-server v1.2.3');
   });
 });
 

@@ -598,7 +598,7 @@ describe('checkPushPermission — request shape', () => {
     expect(calls).toHaveLength(1);
     expect(calls[0]?.url).toBe('https://api.github.com/repos/inkeep/open-knowledge');
     const headers = calls[0]?.init?.headers as Record<string, string> | undefined;
-    expect(headers?.['User-Agent']).toBe('open-knowledge-server');
+    expect(headers?.['User-Agent']).toBe('gitquire-server');
     expect(headers?.Accept).toBe('application/vnd.github+json');
   });
 
