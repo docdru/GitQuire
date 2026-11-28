@@ -16,6 +16,7 @@ os.environ["HOSTS_CONTAINER"] = os.environ.get("O1_CONTAINER", "gq-o1")
 import forgejo_rows as f
 import h5_forgejo as h
 import h5_hosts as hh
+import pp_rows as pp
 
 NAME = os.environ["HOSTS_CONTAINER"]
 VOLUME = "gq-o1"
@@ -55,6 +56,9 @@ def main_env(client_id, client_secret):
         "NODE_EXTRA_CA_CERTS": "/ca/cert.pem", "GIT_SSL_CAINFO": "/ca/cert.pem",
         "PORT": str(PORT), "GITQUIRE_EXTERNAL_URL": O1,
         "GITQUIRE_SESSION_SECRET": "0123456789abcdef0123456789abcdef",
+        "GITQUIRE_SMTP_URL": "smtp://127.0.0.1:2525?starttls=off",
+        "GITQUIRE_MAIL_FROM": "wiki@example.org",
+        "GITQUIRE_ANTHROPIC_BASE_URL": f"http://127.0.0.1:{pp.FAKE_AI_PORT}",
         "GITQUIRE_WIKIS": "on",
         "GITQUIRE_HOST": "forgejo",
         "GITQUIRE_HOST_URL": os.environ["FORGEJO_URL"],
@@ -175,7 +179,7 @@ def made_by_main(repo_token):
           f"alice switches mention mail on (per-person file) -> {status} {on}")
     key = "sk-ant-api03-" + "o" * 40
     status, saved, _ = hh.door_call("PUT", "/w/github/team/gamma/api/gitquire/chat/keys/claude", alice, {"key": key})
-    check("O1 main", status == 200, f"alice saves an AI key (sealed per-person file) -> {status}")
+    check("O1 main", status == 200, f"alice saves an AI key (sealed per-person file) -> {status} {saved}")
     status, created, _ = hh.door_call("POST", "/w/forgejo/team/o1/api/gitquire/drafts", alice,
                                       {"title": "O1 draft", "open": False})
     slug = created.get("draft", {}).get("slug") if isinstance(created, dict) else None
@@ -225,6 +229,7 @@ def found_by_branch(tokens, slug, forgejo_key, before):
 
 
 def main():
+    pp.fake_anthropic()
     repo_token, client_id, client_secret = prepare()
     h.docker("volume", "rm", "-f", VOLUME, check_ok=False)
     old = main_env(client_id, client_secret)
