@@ -90,8 +90,8 @@ C1 start summary per host in the log (never a secret). C2 administrators and all
 | B2 | Always the front door; set-up page; one volume | yes | #281 | merged |
 | B5 | Tests on the front door only (done before B4, Assumption 14) | | #289 | merged |
 | B4 | Remove the single-wiki paths; C8; O4 and O5 by reading every route | yes | #290 | merged |
-| B6 | Old names and unused settings; C5, C6, C7 | | this pull request | |
-| B7 | Docs; C4, C9; release notes; version bump left open | | | |
+| B6 | Old names and unused settings; C5, C6, C7 | | #291 | |
+| B7 | Docs; C4, C9; release notes; version bump left open | | this pull request | |
 | — | `one-mode` → `main`, whole-branch review | yes | | |
 
 ## Stage 0 findings (B0)
@@ -176,3 +176,20 @@ No. Two points shape how it is built:
 24. **One session cookie form (C8):** the front door always writes the per-host form (`v: 2`); a cookie in the old one-account form is not read, so a person signed in only with the first host signs in once more after the upgrade.
 25. **Old names (B6, C6, C7):** `OK_*` variables, the `ok` and `open-knowledge` commands and the `.ok/` to `.gitquire/` move are gone; a repository that still has `.ok/` folders is renamed in Git by hand before it is added. The process title, User-Agent and telemetry service names are `gitquire-server`, `gitquire-cli` and `gitquire-app`. The ignore file keeps its name `.okignore`: it lives in people's repositories, and renaming it is a change of the wiki format, not of a leftover name; only its template text no longer says OpenKnowledge. The `.git/ok` shadow folder and the app's `open-knowledge:` browser event names stay (internal, never shown). `GitHubAuthConfigError` is `RepoNameError`.
 26. **Environment variables (B6, C5):** `scripts/check-env-docs.mjs` runs in CI: every `GITQUIRE_` name in the source (tests left out) is in DEPLOY.md, refused by `old-settings.ts`, or listed in the script as internal with a reason (set by GitQuire for the processes it starts; developer diagnostics; the evaluation script). Removed: `GITQUIRE_HOSTED_AGENT`, `GITQUIRE_DESKTOP_*`, and passing `GITQUIRE_ASK_AI` and `GITQUIRE_EMBEDDINGS_BASE_URL` to editors. `GITQUIRE_IDLE_SHUTDOWN` stays readable but is listed as unused in the image; `GITQUIRE_PORT` and `GITQUIRE_AUTO_SYNC_MODE` are only named by refusals; `GITQUIRE_FILE_WATCHER_BACKEND` is no longer read anywhere.
+27. **Two settings found while writing the docs (B6):** `GITQUIRE_AGENTS_FILE` is read by the editor process that writes `AGENTS.md`, but the front door did not pass it on, so `off` was silently ignored; it is passed now. `GITQUIRE_FILE_WATCHER_BACKEND` only produced a warning inside the editor process, which never receives it; it is refused at start with the other old settings.
+28. **DEPLOY.md as one path (B7, C9):** start the container, describe the hosts, add a wiki; then the features; then upgrades (refused settings, a several-wikis volume, a single-wiki volume, old names) and the reference. Section names that messages quote ("Quick start", "Upgrading from a single wiki") are kept. The section on how an editor process is reached replaces "Behind GitQuire's front door" (which described `GITQUIRE_BEHIND_FRONT_DOOR`, gone in B4).
+29. **`_FILE` (B7):** DEPLOY.md says what is built: a host's secrets (`_CLIENT_SECRET`, `_TOKEN`, `_APP_PRIVATE_KEY`) can be given as files. `GITQUIRE_SESSION_SECRET_FILE` and `GITQUIRE_SMTP_URL_FILE` do not exist; adding them is a feature, not a doc change, and is left for later (noted in the final pull request).
+30. **Docs site (B7):** the inherited "Remote control" section (a server exposed without sign-in behind a tunnel, oauth2-proxy, `GITQUIRE_ALLOW_EXTERNAL`) is deleted; its links now go to Connect AI. `reference/cli.mdx` loses its "Remote Control" part; the rest of the CLI and `config.yml` reference describes the editor inside the image and stays. `deploy/gitquire.env.example` (C4) is GitHub only and has no comments, because a trailing comment is refused and the docs explain every line.
+31. **Version (B7):** the last release tag is `v1.0.0` (the packages still say `0.1.0`); the next middle number is `1.1.0`. The version-bump pull request goes into `main` after `one-mode` and is left open.
+
+## Release notes for 1.1.0
+
+**Manual step: the settings are renamed, and a single-wiki volume is not taken over.**
+
+- GitQuire now always runs as the front door for several wikis; `GITQUIRE_WIKIS` is gone. Every Git host is listed in `GITQUIRE_HOSTS` and described by `GITQUIRE_HOST_<KEY>_…`; wikis are added in the app with **Add a wiki**.
+- Old settings stop the start and name their replacement (DEPLOY.md, "Settings that are refused"). Rename them in `gitquire.env` before upgrading: for a server that ran with `GITQUIRE_WIKIS=on`, that is all; every wiki, token, agent token, per-person file and draft is found again.
+- A volume of the single-wiki mode is refused and left unchanged. Let the old image push, publish or discard drafts, then start on a new, empty volume and add the wiki in the app (DEPLOY.md, "Upgrading from a single wiki"). Read marks, mail switches, personal settings, saved AI keys, chats and agent tokens of that volume are not carried over.
+- Without a configured host, the server shows a set-up page that names what is missing. Running without sign-in, `GITQUIRE_ALLOWED_USERS`, `GITQUIRE_MCP_TOKEN`, `GITQUIRE_AUTH`, `GITQUIRE_ALLOW_EXTERNAL`, `GITQUIRE_BRANCH`, `GITQUIRE_SYNC_MODE`, `GITQUIRE_DRAFTS_DIR` and `GITQUIRE_FILE_WATCHER_BACKEND` are gone; the second volume for drafts in `deploy/compose.yaml` is no longer used.
+- The old OpenKnowledge names (`OK_*`, the `ok` and `open-knowledge` commands, `.ok/`) are no longer read.
+- `GITQUIRE_AGENTS_FILE=off` now works with several wikis.
+

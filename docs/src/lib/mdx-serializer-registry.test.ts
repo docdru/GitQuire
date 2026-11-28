@@ -257,7 +257,7 @@ describe('components whose content lives in their own module', () => {
   test('the MCP install block names the editor it was given and keeps its guide link absolute', () => {
     const md = serialize('<McpInstall editor="Cursor" />');
     expect(md).toContain('so Cursor connects to it as a remote MCP server');
-    expect(md).toContain('](https://openknowledge.ai/docs/remote-control/connecting-agents)');
+    expect(md).toContain('](https://openknowledge.ai/docs/gitquire/connect-ai)');
   });
 
   test('an MCP install block keeps the editor-specific notes nested inside it', () => {

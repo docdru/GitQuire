@@ -1,50 +1,51 @@
 ---
 title: GitHub sign-in
 icon: LuLogIn
-description: Create a GitHub App and let only the people who can write to your repository in.
+description: Create a GitHub App, describe GitHub as a host, and let only the people who can write to a wiki's repository in.
 ---
 
-With sign-in on, every page, API call and live-editing connection needs a GitHub session. People
-with write access to `GITQUIRE_REPO`, or listed in `GITQUIRE_ALLOWED_USERS`, can sign in.
+Every page, API call and live-editing connection needs a session with a Git host. With GitHub as a
+host, people sign in with their GitHub account and see a wiki only while they can write to its
+repository. The same GitHub App signs people in and gives GitQuire short-lived tokens, each limited
+to one wiki's repository, for Git and drafts.
 
 ## Create the GitHub App
 
 1. Go to **GitHub → Settings → Developer settings → GitHub Apps → New GitHub App**.
 2. **Callback URL:** your `GITQUIRE_EXTERNAL_URL` plus `/auth/github/callback`, for example
-   `https://brain.example.com/auth/github/callback`. Add
-   `http://localhost:8080/auth/github/callback` too if you also run it locally.
+   `https://wiki.example.org/auth/github/callback` (with the host's key in place of `github` if you
+   chose another). Add `http://localhost:8080/auth/github/callback` too if you also run it locally.
 3. **Repository permissions:** Contents *read and write*, Pull requests *read and write*, Metadata
-   *read*.
+   *read*. **Account permissions:** Email addresses *read*, for [mention email](./mentions.mdx).
 4. Untick **Webhook → Active**.
-5. Create the app, **install** it on the content repository, and generate a **client secret**.
+5. Create the app, note its **App ID** and **Client ID**, generate a **client secret** and a
+   **private key**, and **install** it on the repositories that will become wikis.
 
-## Start GitQuire with sign-in
+## Describe GitHub as a host
 
-```bash
-docker run -d --name gitquire -p 8080:8080 \
-  -e GITQUIRE_ALLOW_EXTERNAL=1 \
-  -e GITQUIRE_EXTERNAL_URL=https://brain.example.com \
-  -e GITHUB_APP_CLIENT_ID=Iv1.xxxxxxxx \
-  -e GITHUB_APP_CLIENT_SECRET=xxxxxxxx \
-  -e GITQUIRE_SESSION_SECRET="$(openssl rand -hex 32)" \
-  -e GITQUIRE_REPO=acme/team-notes \
-  -v gitquire-data:/data \
-  ghcr.io/docdru/gitquire:latest
+```env
+GITQUIRE_EXTERNAL_URL=https://wiki.example.org
+GITQUIRE_SESSION_SECRET=…
+GITQUIRE_HOSTS=github
+GITQUIRE_HOST_GITHUB_CLIENT_ID=Iv1.xxxxxxxx
+GITQUIRE_HOST_GITHUB_CLIENT_SECRET=xxxxxxxx
+GITQUIRE_HOST_GITHUB_APP_ID=123456
+GITQUIRE_HOST_GITHUB_APP_PRIVATE_KEY_FILE=/run/secrets/app.pem
+GITQUIRE_HOST_GITHUB_ALLOWED_OWNERS=acme
+GITQUIRE_HOST_GITHUB_ADMINS=alice
 ```
 
 | Variable | Meaning |
 | --- | --- |
-| `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET` | From the GitHub App. Setting the client ID turns sign-in on. |
-| `GITQUIRE_SESSION_SECRET` | At least 32 random characters; signs the session cookie. |
-| `GITQUIRE_REPO` | `owner/name`. Anyone with write access to it may sign in. |
-| `GITQUIRE_ALLOWED_USERS` | Optional comma-separated GitHub logins allowed in addition. |
-| `GITQUIRE_ADMINS` | Optional logins allowed to use server administration routes. |
-| `GITQUIRE_MCP_TOKEN` | Optional bearer token for AI agents on `/mcp`; without it `/mcp` is closed. |
-| `GITQUIRE_SESSION_DAYS` | Session length in days, default 7. |
-| `GITQUIRE_AUTH` | `off` disables sign-in even when a client ID is set. |
+| `GITQUIRE_HOST_GITHUB_CLIENT_ID`, `_CLIENT_SECRET` (or `_CLIENT_SECRET_FILE`) | From the GitHub App, for sign-in. |
+| `GITQUIRE_HOST_GITHUB_APP_ID`, `_APP_PRIVATE_KEY_FILE` (or `_APP_PRIVATE_KEY`) | From the GitHub App, for Git and drafts. |
+| `GITQUIRE_HOST_GITHUB_ALLOWED_OWNERS` | Required: the users or organisations whose repositories may become wikis. |
+| `GITQUIRE_HOST_GITHUB_ADMINS` | Optional: server administrators, who see disconnected wikis and can revoke anyone's agent tokens. |
+| `GITQUIRE_HOST_GITHUB_URL`, `_API_URL` | Optional, for GitHub Enterprise Server. |
+| `GITQUIRE_HOST_GITHUB_COMMIT_EMAIL_FORMAT` | Optional: the address commits are authored with, default `{id}+{login}@users.noreply.github.com`. |
 
-If a required setting is missing, the container stops right away with exit code 78 and names the
-missing variables.
+If a required setting is missing, the set-up page names it; a wrong setting stops the container with
+exit code 78 and a message saying what to fix. Then sign in and [add a wiki](./several-wikis.mdx).
 
-Sign out at `/auth/logout`. `/auth/me` returns the signed-in user as JSON. The web app manifest and
-icons are the only files served without a session, so the app can be installed to a home screen.
+Sign out with **Sign out…** in the wiki menu or at `/auth/logout`. The web app manifest and icons
+are the only files served without a session, so the app can be installed to a home screen.
