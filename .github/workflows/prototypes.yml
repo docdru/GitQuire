@@ -148,15 +148,15 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8200/readyz
 
+      - name: Repos and tokens for the door host calls (the bot also reaches other repositories, so a limited token can be told apart)
+        run: python3 -I .github/prototypes/h5_forgejo.py door
+
       - name: A repository the bot only writes to cannot become a wiki until the bot is its administrator (R17)
         run: python3 -I .github/prototypes/h5_forgejo.py admin
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
-
-      - name: Repos and tokens for the door host calls
-        run: python3 -I .github/prototypes/h5_forgejo.py door
 
       - name: Door host calls for several wikis (addableRepos, repoById, renames, health, tokenFor)
         env:
@@ -189,7 +189,7 @@ jobs:
             -e GITQUIRE_HOST_CLIENT_ID="$OAUTH_CLIENT_ID" -e GITQUIRE_HOST_CLIENT_SECRET="$OAUTH_CLIENT_SECRET" \
             -e GITQUIRE_HOST_TOKEN="$BOT_TOKEN" -e GITQUIRE_HOST_REPO_TOKEN="$REPO_TOKEN" \
             -e GITQUIRE_REPO=team/wiki -e GITQUIRE_SESSION_SECRET=0123456789abcdef0123456789abcdef \
-            "$MAIN_IMAGE" >/dev/null
+            -e GITQUIRE_ALLOW_EXTERNAL=1 "$MAIN_IMAGE" >/dev/null
           ready=no
           for i in $(seq 1 180); do
             if curl -fsS http://127.0.0.1:8201/readyz >/dev/null 2>&1; then ready=yes; break; fi

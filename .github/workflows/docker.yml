@@ -274,7 +274,7 @@ jobs:
           docker pull -q "$MAIN_IMAGE"
           docker image inspect -f 'main image {{index .RepoDigests 0}} created {{.Created}}' "$MAIN_IMAGE"
           docker volume create gq-main-single >/dev/null
-          docker run -d --name gq-main-single -v gq-main-single:/data "$MAIN_IMAGE" >/dev/null
+          docker run -d --name gq-main-single -v gq-main-single:/data -e GITQUIRE_ALLOW_EXTERNAL=1 "$MAIN_IMAGE" >/dev/null
           ready=no
           for i in $(seq 1 90); do
             if docker exec gq-main-single curl -fsS http://127.0.0.1:8080/readyz >/dev/null 2>&1; then ready=yes; break; fi
