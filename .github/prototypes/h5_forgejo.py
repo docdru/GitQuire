@@ -269,7 +269,7 @@ def run_tests():
     cut = False
     for _ in range(30):
         status, names = listed_wikis(token) if token else (0, None)
-        if names == [] or status == 401:
+        if names == [] or status in (401, 403):
             cut = True
             break
         time.sleep(3)
@@ -292,10 +292,13 @@ def run_tests():
             break
         time.sleep(2)
 
-    holders = docker("exec", CONTAINER, "sh", "-c",
-                     "for p in /proc/[0-9]*; do tr '\\0' '\\n' < $p/environ 2>/dev/null | grep -q '^GITQUIRE_HOST_FORGEJO_TOKEN=' && echo $p; done",
-                     check_ok=False).stdout.split()
-    check("H5 R12", len(holders) <= 1, f"processes holding the bot token (the front door only): {holders}")
+    seen = docker("exec", CONTAINER, "sh", "-c",
+                  "for p in /proc/[0-9]*; do e=$(tr '\\0' '\\n' < $p/environ 2>/dev/null) || continue; "
+                  "echo \"$e\" | grep -q '^GITQUIRE_WIKI_NAME=' || continue; "
+                  "echo \"$e\" | grep -Eq '^(GITQUIRE_HOST_FORGEJO_[A-Z_]*|GITQUIRE_SESSION_SECRET)=' && echo leak; "
+                  "echo editor; done", check_ok=False).stdout.split()
+    check("H5 R12", seen.count("editor") >= 1 and "leak" not in seen,
+          f"editor processes: {seen.count('editor')}, holding the bot token or the session secret: {seen.count('leak')}")
 
 
 def door_setup():

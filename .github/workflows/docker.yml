@@ -126,10 +126,15 @@ jobs:
           path: /tmp/image-content.txt
           retention-days: 14
 
-      - name: Seed a sample page
+      - name: Seed the browser tests' page and a sample page
         run: |
           set -eu
           docker exec -i gq-e2e sh -c "cat > $GITQUIRE_DATA_DIR/welcome.md" <<'MD'
+          # Welcome
+
+          A page for the browser tests.
+          MD
+          docker exec -i gq-e2e sh -c "cat > $GITQUIRE_DATA_DIR/sample.md" <<'MD'
           # Welcome to GitQuire
 
           This page is a **sample** used for layout screenshots. It links to [[Meeting notes]] and has a list:
@@ -171,7 +176,7 @@ jobs:
           set -eu
           cd /tmp/pw
           cp "$GITHUB_WORKSPACE/.github/scripts/screenshots.mjs" .
-          SCREENSHOT_DIR=/tmp/pw/shots SCREENSHOT_LOG=1 node screenshots.mjs
+          SCREENSHOT_DOC=sample SCREENSHOT_DIR=/tmp/pw/shots SCREENSHOT_LOG=1 node screenshots.mjs
 
       - name: Upload layout screenshots
         if: always()
