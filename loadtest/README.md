@@ -60,5 +60,7 @@ node loadtest/report.mjs
 s10 needs Playwright: `npm install playwright` in `/tmp/pw` (or `LOADTEST_PLAYWRIGHT_DIR`) and
 `npx playwright install chromium`, or point `LOADTEST_CHROME` at an installed Chrome.
 
-`--quick` runs the first levels only. `LOADTEST_TARGET=local` runs `gitquire front-door` from the
+`--quick` runs the first levels only. `LOADTEST_SERVER_ENV` (a JSON object, the workflow's
+`server_env` input) adds server settings to a run, for example
+`{"GITQUIRE_PROCESS_HEAP_MB":"192"}`; the report names them. `LOADTEST_TARGET=local` runs `gitquire front-door` from the
 built CLI instead of the image, for working on the harness itself; its numbers are not comparable.
