@@ -70,25 +70,31 @@ export interface Sleeper {
   idleSinceMs: number;
 }
 
-export async function makeRoom(deps: {
+export interface RoomDeps {
   memory: ReadMemory;
   candidates: () => readonly Sleeper[];
   sleep: (id: string) => Promise<boolean>;
   now: () => number;
   onSlept?: (id: string, use: MemoryUse) => void;
-}): Promise<void> {
+}
+
+export async function freeMemory(deps: RoomDeps): Promise<boolean> {
   const tried = new Set<string>();
   for (;;) {
     const use = deps.memory();
-    if (!memoryTight(use)) return;
+    if (!memoryTight(use)) return true;
     const next = deps
       .candidates()
       .filter(
         (c) => !tried.has(c.id) && deps.now() - c.idleSinceMs >= MIN_IDLE_BEFORE_MAKING_ROOM_MS,
       )
       .sort((a, b) => a.idleSinceMs - b.idleSinceMs)[0];
-    if (next === undefined) throw new ServerBusyError();
+    if (next === undefined) return false;
     tried.add(next.id);
     if ((await deps.sleep(next.id)) && use !== undefined) deps.onSlept?.(next.id, use);
   }
+}
+
+export async function makeRoom(deps: RoomDeps): Promise<void> {
+  if (!(await freeMemory(deps))) throw new ServerBusyError();
 }
