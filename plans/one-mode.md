@@ -90,7 +90,7 @@ C1 start summary per host in the log (never a secret). C2 administrators and all
 | B2 | Always the front door; set-up page; one volume | yes | #281 | merged |
 | B5 | Tests on the front door only (done before B4, Assumption 14) | | #289 | merged |
 | B4 | Remove the single-wiki paths; C8; O4 and O5 by reading every route | yes | #290 | merged |
-| B6 | Old names and unused settings; C5, C6, C7 | | #291 | |
+| B6 | Old names and unused settings; C5, C6, C7 | | #291 | merged |
 | B7 | Docs; C4, C9; release notes; version bump left open | | this pull request | |
 | — | `one-mode` → `main`, whole-branch review | yes | | |
 
