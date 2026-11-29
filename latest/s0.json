@@ -1,0 +1,371 @@
+{
+  "scenario": "s0",
+  "title": "Idle footprint",
+  "startedAt": "2026-11-29T10:30:27.800Z",
+  "machine": {
+    "target": "docker",
+    "limits": {
+      "cpus": "2",
+      "memory": "4g"
+    },
+    "serverEnv": {},
+    "hostCpus": "4",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "hostMemory": "16366632",
+    "image": "sha256:3fd3e07f0958cae59de5e967ec4a73fc8299a824489986f88e3fd7988d78aabb",
+    "commit": "0cbc88eafaaaad14bb64687e66f17e4ffe3fd83c",
+    "runner": "GitHub Actions 1000015498"
+  },
+  "hold": "180",
+  "repeats": 3,
+  "runs": [
+    [
+      {
+        "level": {
+          "pages": 100
+        },
+        "startMs": 793,
+        "addMs": 6.662364000000707,
+        "firstOpenMs": 3347.3602120000032,
+        "wakeMs": 1894.7957790000073,
+        "memoryNoWiki": {
+          "peakMb": 113,
+          "endMb": 113,
+          "slopeMbPerMin": 5.4,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "processes": 1,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 162,
+              "cpuCores": 0,
+              "count": 1
+            }
+          }
+        },
+        "memory": {
+          "peakMb": 288,
+          "endMb": 287,
+          "slopeMbPerMin": 0,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 0.1,
+            "max": 0.1
+          },
+          "processes": 2,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 163,
+              "cpuCores": 0,
+              "count": 1
+            },
+            "wiki:github-700": {
+              "rssMb": 228,
+              "cpuCores": 0,
+              "count": 1
+            }
+          }
+        },
+        "timings": {},
+        "counts": {},
+        "wallMs": 128620
+      },
+      {
+        "level": {
+          "pages": 5000
+        },
+        "startMs": 765,
+        "addMs": 5.578295999992406,
+        "firstOpenMs": 10908.498309999995,
+        "wakeMs": 5800.302473999996,
+        "memoryNoWiki": {
+          "peakMb": 114,
+          "endMb": 113,
+          "slopeMbPerMin": 4.4,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "processes": 1,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 163,
+              "cpuCores": 0,
+              "count": 1
+            }
+          }
+        },
+        "memory": {
+          "peakMb": 522,
+          "endMb": 521,
+          "slopeMbPerMin": 2.2,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 1.4,
+            "max": 1.4
+          },
+          "processes": 2,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 165,
+              "cpuCores": 0,
+              "count": 1
+            },
+            "wiki:github-700": {
+              "rssMb": 446,
+              "cpuCores": 0,
+              "count": 1
+            }
+          }
+        },
+        "timings": {},
+        "counts": {},
+        "wallMs": 136785
+      }
+    ],
+    [
+      {
+        "level": {
+          "pages": 100
+        },
+        "startMs": 760,
+        "addMs": 5.2015920000267215,
+        "firstOpenMs": 3277.0584570000065,
+        "wakeMs": 1895.316036000033,
+        "memoryNoWiki": {
+          "peakMb": 113,
+          "endMb": 113,
+          "slopeMbPerMin": -1.4,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "processes": 1,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 162,
+              "cpuCores": 0,
+              "count": 1
+            }
+          }
+        },
+        "memory": {
+          "peakMb": 286,
+          "endMb": 286,
+          "slopeMbPerMin": 1.9,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 0.1,
+            "max": 0.1
+          },
+          "processes": 2,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 163,
+              "cpuCores": 0,
+              "count": 1
+            },
+            "wiki:github-700": {
+              "rssMb": 226,
+              "cpuCores": 0.01,
+              "count": 1
+            }
+          }
+        },
+        "timings": {},
+        "counts": {},
+        "wallMs": 125460
+      },
+      {
+        "level": {
+          "pages": 5000
+        },
+        "startMs": 759,
+        "addMs": 6.0271629999624565,
+        "firstOpenMs": 10901.10863100004,
+        "wakeMs": 5675.94060099998,
+        "memoryNoWiki": {
+          "peakMb": 113,
+          "endMb": 113,
+          "slopeMbPerMin": 8.6,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "processes": 1,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 162,
+              "cpuCores": 0,
+              "count": 1
+            }
+          }
+        },
+        "memory": {
+          "peakMb": 519,
+          "endMb": 519,
+          "slopeMbPerMin": 6.3,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 1.4,
+            "max": 1.4
+          },
+          "processes": 2,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 163,
+              "cpuCores": 0,
+              "count": 1
+            },
+            "wiki:github-700": {
+              "rssMb": 446,
+              "cpuCores": 0.272,
+              "count": 1
+            }
+          }
+        },
+        "timings": {},
+        "counts": {},
+        "wallMs": 134646
+      }
+    ],
+    [
+      {
+        "level": {
+          "pages": 100
+        },
+        "startMs": 760,
+        "addMs": 4.6100619999924675,
+        "firstOpenMs": 3271.1483269999735,
+        "wakeMs": 1898.3414699999848,
+        "memoryNoWiki": {
+          "peakMb": 112,
+          "endMb": 112,
+          "slopeMbPerMin": 3.8,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "processes": 1,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 161,
+              "cpuCores": 0,
+              "count": 1
+            }
+          }
+        },
+        "memory": {
+          "peakMb": 285,
+          "endMb": 284,
+          "slopeMbPerMin": 0.2,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "processes": 2,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 163,
+              "cpuCores": 0,
+              "count": 1
+            },
+            "wiki:github-700": {
+              "rssMb": 224,
+              "cpuCores": 0,
+              "count": 1
+            }
+          }
+        },
+        "timings": {},
+        "counts": {},
+        "wallMs": 125450
+      },
+      {
+        "level": {
+          "pages": 5000
+        },
+        "startMs": 758,
+        "addMs": 4.702770999982022,
+        "firstOpenMs": 10957.634453000035,
+        "wakeMs": 5674.270601000055,
+        "memoryNoWiki": {
+          "peakMb": 112,
+          "endMb": 112,
+          "slopeMbPerMin": 0.5,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "processes": 1,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 162,
+              "cpuCores": 0,
+              "count": 1
+            }
+          }
+        },
+        "memory": {
+          "peakMb": 538,
+          "endMb": 538,
+          "slopeMbPerMin": 57.4,
+          "cpuCores": {
+            "p50": 0,
+            "p95": 1.4,
+            "max": 1.4
+          },
+          "processes": 2,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 164,
+              "cpuCores": 0,
+              "count": 1
+            },
+            "wiki:github-700": {
+              "rssMb": 464,
+              "cpuCores": 0.075,
+              "count": 1
+            }
+          }
+        },
+        "timings": {},
+        "counts": {},
+        "wallMs": 134655
+      }
+    ]
+  ]
+}

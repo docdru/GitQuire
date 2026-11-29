@@ -1,0 +1,1559 @@
+{
+  "scenario": "s5",
+  "title": "Drafts",
+  "startedAt": "2026-11-29T10:30:28.000Z",
+  "machine": {
+    "target": "docker",
+    "limits": {
+      "cpus": "2",
+      "memory": "4g"
+    },
+    "serverEnv": {},
+    "hostCpus": "4",
+    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+    "hostMemory": "16077520",
+    "image": "sha256:3fd3e07f0958cae59de5e967ec4a73fc8299a824489986f88e3fd7988d78aabb",
+    "commit": "0cbc88eafaaaad14bb64687e66f17e4ffe3fd83c",
+    "runner": "GitHub Actions 1000015496"
+  },
+  "hold": "180",
+  "repeats": 3,
+  "runs": [
+    [
+      {
+        "level": {
+          "drafts": 1
+        },
+        "draftsInUse": 1,
+        "memory": {
+          "peakMb": 620,
+          "endMb": 594,
+          "slopeMbPerMin": 3.9,
+          "cpuCores": {
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 0.3
+          },
+          "processes": 3,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 149,
+              "cpuCores": 0.004,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 237,
+              "cpuCores": 0.004,
+              "count": 1
+            },
+            "wiki:github-700": {
+              "rssMb": 359,
+              "cpuCores": 0.002,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "client.lag": {
+            "n": 9357,
+            "p50": 0.1,
+            "p95": 1.2,
+            "p99": 1.5,
+            "max": 69.5
+          },
+          "draft.create": {
+            "n": 1,
+            "p50": 34.4,
+            "p95": 34.4,
+            "p99": 34.4,
+            "max": 34.4
+          },
+          "undefined": {
+            "n": 4,
+            "p50": 104.6,
+            "p95": 2028.1,
+            "p99": 2028.1,
+            "max": 2028.1
+          },
+          "probe.door": {
+            "n": 95,
+            "p50": 1,
+            "p95": 1.3,
+            "p99": 1.4,
+            "max": 1.4
+          },
+          "probe.wiki": {
+            "n": 95,
+            "p50": 2.9,
+            "p95": 10.9,
+            "p99": 20.7,
+            "max": 20.7
+          },
+          "draft.open": {
+            "n": 1,
+            "p50": 2028.3,
+            "p95": 2028.3,
+            "p99": 2028.3,
+            "max": 2028.3
+          },
+          "edit.ack": {
+            "n": 804,
+            "p50": 8,
+            "p95": 35.1,
+            "p99": 52.8,
+            "max": 83.4
+          },
+          "page.open": {
+            "n": 19,
+            "p50": 9.3,
+            "p95": 65.8,
+            "p99": 65.8,
+            "max": 65.8
+          },
+          "api.backlinks": {
+            "n": 20,
+            "p50": 2.6,
+            "p95": 22.3,
+            "p99": 23.3,
+            "max": 23.3
+          },
+          "api.search": {
+            "n": 7,
+            "p50": 3.9,
+            "p95": 6.6,
+            "p99": 6.6,
+            "max": 6.6
+          },
+          "api.documents": {
+            "n": 5,
+            "p50": 2.6,
+            "p95": 3.2,
+            "p99": 3.2,
+            "max": 3.2
+          },
+          "api.linkgraph": {
+            "n": 1,
+            "p50": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "api.mentions": {
+            "n": 3,
+            "p50": 7.6,
+            "p95": 24.4,
+            "p99": 24.4,
+            "max": 24.4
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 804,
+          "requests": 36,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 0
+        }
+      },
+      {
+        "level": {
+          "drafts": 5
+        },
+        "draftsInUse": 5,
+        "memory": {
+          "peakMb": 1394,
+          "endMb": 1277,
+          "slopeMbPerMin": -114.7,
+          "cpuCores": {
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 0.4
+          },
+          "processes": 7,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 153,
+              "cpuCores": 0.002,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 1126,
+              "cpuCores": 0.004,
+              "count": 5
+            },
+            "wiki:github-700": {
+              "rssMb": 366,
+              "cpuCores": 0.004,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "client.lag": {
+            "n": 9349,
+            "p50": 0.1,
+            "p95": 1.1,
+            "p99": 1.4,
+            "max": 64.5
+          },
+          "draft.create": {
+            "n": 4,
+            "p50": 26,
+            "p95": 35.4,
+            "p99": 35.4,
+            "max": 35.4
+          },
+          "undefined": {
+            "n": 8,
+            "p50": 47.2,
+            "p95": 2238.1,
+            "p99": 2238.1,
+            "max": 2238.1
+          },
+          "draft.open": {
+            "n": 5,
+            "p50": 2098.7,
+            "p95": 2238.2,
+            "p99": 2238.2,
+            "max": 2238.2
+          },
+          "probe.door": {
+            "n": 95,
+            "p50": 1,
+            "p95": 1.3,
+            "p99": 1.6,
+            "max": 1.6
+          },
+          "probe.wiki": {
+            "n": 95,
+            "p50": 2.9,
+            "p95": 20.2,
+            "p99": 36.7,
+            "max": 36.7
+          },
+          "edit.ack": {
+            "n": 1529,
+            "p50": 5.2,
+            "p95": 33.5,
+            "p99": 52.8,
+            "max": 234.5
+          },
+          "page.open": {
+            "n": 19,
+            "p50": 4.5,
+            "p95": 397.5,
+            "p99": 397.5,
+            "max": 397.5
+          },
+          "api.backlinks": {
+            "n": 20,
+            "p50": 2.8,
+            "p95": 6.4,
+            "p99": 55.1,
+            "max": 55.1
+          },
+          "api.search": {
+            "n": 7,
+            "p50": 3.7,
+            "p95": 11.9,
+            "p99": 11.9,
+            "max": 11.9
+          },
+          "api.documents": {
+            "n": 5,
+            "p50": 3,
+            "p95": 14.6,
+            "p99": 14.6,
+            "max": 14.6
+          },
+          "api.linkgraph": {
+            "n": 1,
+            "p50": 4.3,
+            "p95": 4.3,
+            "p99": 4.3,
+            "max": 4.3
+          },
+          "api.mentions": {
+            "n": 3,
+            "p50": 6.6,
+            "p95": 7.3,
+            "p99": 7.3,
+            "max": 7.3
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 1533,
+          "requests": 36,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 84
+        }
+      },
+      {
+        "level": {
+          "drafts": 10
+        },
+        "draftsInUse": 10,
+        "memory": {
+          "peakMb": 2294,
+          "endMb": 2122,
+          "slopeMbPerMin": 33.4,
+          "cpuCores": {
+            "p50": 0.3,
+            "p95": 0.4,
+            "max": 0.4
+          },
+          "processes": 12,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 154,
+              "cpuCores": 0.004,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 2237,
+              "cpuCores": 0.08,
+              "count": 10
+            },
+            "wiki:github-700": {
+              "rssMb": 367,
+              "cpuCores": 0.008,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "client.lag": {
+            "n": 9304,
+            "p50": 0.1,
+            "p95": 1.2,
+            "p99": 1.6,
+            "max": 94.7
+          },
+          "draft.create": {
+            "n": 5,
+            "p50": 19.3,
+            "p95": 30.1,
+            "p99": 30.1,
+            "max": 30.1
+          },
+          "undefined": {
+            "n": 13,
+            "p50": 33.8,
+            "p95": 2236.7,
+            "p99": 2236.7,
+            "max": 2236.7
+          },
+          "draft.open": {
+            "n": 10,
+            "p50": 32.6,
+            "p95": 2236.8,
+            "p99": 2236.8,
+            "max": 2236.8
+          },
+          "probe.door": {
+            "n": 95,
+            "p50": 0.9,
+            "p95": 1.4,
+            "p99": 5.3,
+            "max": 5.3
+          },
+          "probe.wiki": {
+            "n": 95,
+            "p50": 2.7,
+            "p95": 11.7,
+            "p99": 42.8,
+            "max": 42.8
+          },
+          "edit.ack": {
+            "n": 2485,
+            "p50": 5.6,
+            "p95": 30.6,
+            "p99": 54.2,
+            "max": 601.9
+          },
+          "page.open": {
+            "n": 19,
+            "p50": 4.1,
+            "p95": 74.5,
+            "p99": 74.5,
+            "max": 74.5
+          },
+          "api.backlinks": {
+            "n": 20,
+            "p50": 2.5,
+            "p95": 10.6,
+            "p99": 31.4,
+            "max": 31.4
+          },
+          "api.search": {
+            "n": 7,
+            "p50": 5.1,
+            "p95": 10.2,
+            "p99": 10.2,
+            "max": 10.2
+          },
+          "api.documents": {
+            "n": 5,
+            "p50": 3.3,
+            "p95": 15.2,
+            "p99": 15.2,
+            "max": 15.2
+          },
+          "api.linkgraph": {
+            "n": 1,
+            "p50": 4.7,
+            "p95": 4.7,
+            "p99": 4.7,
+            "max": 4.7
+          },
+          "api.mentions": {
+            "n": 3,
+            "p50": 6.2,
+            "p95": 7.2,
+            "p99": 7.2,
+            "max": 7.2
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 2488,
+          "requests": 36,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 84
+        }
+      },
+      {
+        "level": {
+          "drafts": 20
+        },
+        "draftsInUse": 17,
+        "memory": {
+          "peakMb": 3355,
+          "endMb": 3230,
+          "slopeMbPerMin": 123.8,
+          "cpuCores": {
+            "p50": 0.4,
+            "p95": 0.7,
+            "max": 0.7
+          },
+          "processes": 19,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 155,
+              "cpuCores": 0,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 3720,
+              "cpuCores": 0.068,
+              "count": 17
+            },
+            "wiki:github-700": {
+              "rssMb": 369,
+              "cpuCores": 0.016,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "client.lag": {
+            "n": 9662,
+            "p50": 0.1,
+            "p95": 1.1,
+            "p99": 1.6,
+            "max": 175.3
+          },
+          "draft.create": {
+            "n": 10,
+            "p50": 19.3,
+            "p95": 29.2,
+            "p99": 29.2,
+            "max": 29.2
+          },
+          "undefined": {
+            "n": 21,
+            "p50": 31.1,
+            "p95": 2148.6,
+            "p99": 2558.3,
+            "max": 2558.3
+          },
+          "draft.open": {
+            "n": 17,
+            "p50": 49.8,
+            "p95": 2558.5,
+            "p99": 2558.5,
+            "max": 2558.5
+          },
+          "probe.door": {
+            "n": 98,
+            "p50": 0.9,
+            "p95": 2.2,
+            "p99": 30,
+            "max": 30
+          },
+          "probe.wiki": {
+            "n": 98,
+            "p50": 2.7,
+            "p95": 31,
+            "p99": 128.1,
+            "max": 128.1
+          },
+          "edit.ack": {
+            "n": 3126,
+            "p50": 5.6,
+            "p95": 35.8,
+            "p99": 65,
+            "max": 531.1
+          },
+          "page.open": {
+            "n": 19,
+            "p50": 4,
+            "p95": 592.4,
+            "p99": 592.4,
+            "max": 592.4
+          },
+          "api.backlinks": {
+            "n": 20,
+            "p50": 2.8,
+            "p95": 76.1,
+            "p99": 138.1,
+            "max": 138.1
+          },
+          "api.search": {
+            "n": 7,
+            "p50": 3.2,
+            "p95": 11.1,
+            "p99": 11.1,
+            "max": 11.1
+          },
+          "api.documents": {
+            "n": 5,
+            "p50": 2.8,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "api.linkgraph": {
+            "n": 1,
+            "p50": 6.6,
+            "p95": 6.6,
+            "p99": 6.6,
+            "max": 6.6
+          },
+          "api.mentions": {
+            "n": 3,
+            "p50": 5.5,
+            "p95": 6.1,
+            "p99": 6.1,
+            "max": 6.1
+          },
+          "draft.publish": {
+            "n": 1,
+            "p50": 1233.4,
+            "p95": 1233.4,
+            "p99": 1233.4,
+            "max": 1233.4
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 3139,
+          "requests": 36,
+          "draft.busy": 1,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 84,
+          "draft.publish.status.200": 1,
+          "lost.host": 0
+        }
+      }
+    ],
+    [
+      {
+        "level": {
+          "drafts": 1
+        },
+        "draftsInUse": 1,
+        "memory": {
+          "peakMb": 615,
+          "endMb": 590,
+          "slopeMbPerMin": 3.7,
+          "cpuCores": {
+            "p50": 0.1,
+            "p95": 0.4,
+            "max": 0.4
+          },
+          "processes": 3,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 147,
+              "cpuCores": 0.002,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 239,
+              "cpuCores": 0.002,
+              "count": 1
+            },
+            "wiki:github-700": {
+              "rssMb": 357,
+              "cpuCores": 0.02,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "client.lag": {
+            "n": 9655,
+            "p50": 0.1,
+            "p95": 1.1,
+            "p99": 1.4,
+            "max": 60.2
+          },
+          "draft.create": {
+            "n": 1,
+            "p50": 30.5,
+            "p95": 30.5,
+            "p99": 30.5,
+            "max": 30.5
+          },
+          "undefined": {
+            "n": 4,
+            "p50": 87.9,
+            "p95": 2033.1,
+            "p99": 2033.1,
+            "max": 2033.1
+          },
+          "probe.door": {
+            "n": 98,
+            "p50": 1,
+            "p95": 1.4,
+            "p99": 2.3,
+            "max": 2.3
+          },
+          "probe.wiki": {
+            "n": 98,
+            "p50": 2.9,
+            "p95": 8.9,
+            "p99": 26.3,
+            "max": 26.3
+          },
+          "draft.open": {
+            "n": 1,
+            "p50": 2033.1,
+            "p95": 2033.1,
+            "p99": 2033.1,
+            "max": 2033.1
+          },
+          "edit.ack": {
+            "n": 815,
+            "p50": 22.2,
+            "p95": 35.5,
+            "p99": 53.3,
+            "max": 74
+          },
+          "api.linkgraph": {
+            "n": 2,
+            "p50": 5.3,
+            "p95": 66.5,
+            "p99": 66.5,
+            "max": 66.5
+          },
+          "page.open": {
+            "n": 18,
+            "p50": 9.9,
+            "p95": 68.4,
+            "p99": 68.4,
+            "max": 68.4
+          },
+          "api.backlinks": {
+            "n": 18,
+            "p50": 2.8,
+            "p95": 9.4,
+            "p99": 9.4,
+            "max": 9.4
+          },
+          "api.documents": {
+            "n": 5,
+            "p50": 3.3,
+            "p95": 3.6,
+            "p99": 3.6,
+            "max": 3.6
+          },
+          "api.search": {
+            "n": 3,
+            "p50": 5.1,
+            "p95": 7.1,
+            "p99": 7.1,
+            "max": 7.1
+          },
+          "api.mentions": {
+            "n": 2,
+            "p50": 7.7,
+            "p95": 24.6,
+            "p99": 24.6,
+            "max": 24.6
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 815,
+          "requests": 30,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 0
+        }
+      },
+      {
+        "level": {
+          "drafts": 5
+        },
+        "draftsInUse": 5,
+        "memory": {
+          "peakMb": 1345,
+          "endMb": 1232,
+          "slopeMbPerMin": 17.9,
+          "cpuCores": {
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 0.4
+          },
+          "processes": 7,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 150,
+              "cpuCores": 0.002,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 1085,
+              "cpuCores": 0.06,
+              "count": 5
+            },
+            "wiki:github-700": {
+              "rssMb": 367,
+              "cpuCores": 0.006,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "client.lag": {
+            "n": 9615,
+            "p50": 0.1,
+            "p95": 1.1,
+            "p99": 1.5,
+            "max": 100.1
+          },
+          "draft.create": {
+            "n": 4,
+            "p50": 20.3,
+            "p95": 30,
+            "p99": 30,
+            "max": 30
+          },
+          "undefined": {
+            "n": 8,
+            "p50": 69,
+            "p95": 2236.9,
+            "p99": 2236.9,
+            "max": 2236.9
+          },
+          "draft.open": {
+            "n": 5,
+            "p50": 2066.7,
+            "p95": 2237.1,
+            "p99": 2237.1,
+            "max": 2237.1
+          },
+          "probe.door": {
+            "n": 97,
+            "p50": 0.9,
+            "p95": 1.2,
+            "p99": 1.4,
+            "max": 1.4
+          },
+          "probe.wiki": {
+            "n": 97,
+            "p50": 2.7,
+            "p95": 8.4,
+            "p99": 19.9,
+            "max": 19.9
+          },
+          "edit.ack": {
+            "n": 1569,
+            "p50": 5,
+            "p95": 34.4,
+            "p99": 58.9,
+            "max": 1218.5
+          },
+          "api.linkgraph": {
+            "n": 2,
+            "p50": 4.8,
+            "p95": 35.3,
+            "p99": 35.3,
+            "max": 35.3
+          },
+          "page.open": {
+            "n": 19,
+            "p50": 3.9,
+            "p95": 35.3,
+            "p99": 35.3,
+            "max": 35.3
+          },
+          "api.backlinks": {
+            "n": 19,
+            "p50": 2.6,
+            "p95": 37.7,
+            "p99": 37.7,
+            "max": 37.7
+          },
+          "api.documents": {
+            "n": 5,
+            "p50": 3.2,
+            "p95": 15.6,
+            "p99": 15.6,
+            "max": 15.6
+          },
+          "api.search": {
+            "n": 3,
+            "p50": 4.5,
+            "p95": 12.3,
+            "p99": 12.3,
+            "max": 12.3
+          },
+          "api.mentions": {
+            "n": 2,
+            "p50": 7.1,
+            "p95": 7.6,
+            "p99": 7.6,
+            "max": 7.6
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 1593,
+          "requests": 31,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 79
+        }
+      },
+      {
+        "level": {
+          "drafts": 10
+        },
+        "draftsInUse": 10,
+        "memory": {
+          "peakMb": 2249,
+          "endMb": 2230,
+          "slopeMbPerMin": 11.7,
+          "cpuCores": {
+            "p50": 0.3,
+            "p95": 0.4,
+            "max": 0.5
+          },
+          "processes": 12,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 152,
+              "cpuCores": 0.002,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 2340,
+              "cpuCores": 0.006,
+              "count": 10
+            },
+            "wiki:github-700": {
+              "rssMb": 370,
+              "cpuCores": 0.002,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "probe.door": {
+            "n": 98,
+            "p50": 0.9,
+            "p95": 1.3,
+            "p99": 1.4,
+            "max": 1.4
+          },
+          "client.lag": {
+            "n": 9609,
+            "p50": 0.1,
+            "p95": 1.1,
+            "p99": 1.5,
+            "max": 102.8
+          },
+          "probe.wiki": {
+            "n": 98,
+            "p50": 2.6,
+            "p95": 9.4,
+            "p99": 24.4,
+            "max": 24.4
+          },
+          "draft.create": {
+            "n": 5,
+            "p50": 20,
+            "p95": 30.4,
+            "p99": 30.4,
+            "max": 30.4
+          },
+          "undefined": {
+            "n": 13,
+            "p50": 47.2,
+            "p95": 2204.6,
+            "p99": 2204.6,
+            "max": 2204.6
+          },
+          "draft.open": {
+            "n": 10,
+            "p50": 24.9,
+            "p95": 2204.7,
+            "p99": 2204.7,
+            "max": 2204.7
+          },
+          "edit.ack": {
+            "n": 2496,
+            "p50": 5.5,
+            "p95": 33.2,
+            "p99": 54.1,
+            "max": 1257.5
+          },
+          "api.linkgraph": {
+            "n": 2,
+            "p50": 4.5,
+            "p95": 79.1,
+            "p99": 79.1,
+            "max": 79.1
+          },
+          "page.open": {
+            "n": 18,
+            "p50": 3.8,
+            "p95": 79,
+            "p99": 79,
+            "max": 79
+          },
+          "api.backlinks": {
+            "n": 18,
+            "p50": 2.5,
+            "p95": 547.9,
+            "p99": 547.9,
+            "max": 547.9
+          },
+          "api.documents": {
+            "n": 5,
+            "p50": 3.4,
+            "p95": 11.7,
+            "p99": 11.7,
+            "max": 11.7
+          },
+          "api.search": {
+            "n": 3,
+            "p50": 12.8,
+            "p95": 14.9,
+            "p99": 14.9,
+            "max": 14.9
+          },
+          "api.mentions": {
+            "n": 2,
+            "p50": 6.8,
+            "p95": 6.8,
+            "p99": 6.8,
+            "max": 6.8
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 2520,
+          "requests": 30,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 79
+        }
+      },
+      {
+        "level": {
+          "drafts": 20
+        },
+        "draftsInUse": 18,
+        "memory": {
+          "peakMb": 3507,
+          "endMb": 3276,
+          "slopeMbPerMin": -103.1,
+          "cpuCores": {
+            "p50": 0.4,
+            "p95": 0.6,
+            "max": 0.8
+          },
+          "processes": 20,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 153,
+              "cpuCores": 0.002,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 3822,
+              "cpuCores": 0.062,
+              "count": 18
+            },
+            "wiki:github-700": {
+              "rssMb": 373,
+              "cpuCores": 0.01,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "client.lag": {
+            "n": 9829,
+            "p50": 0.1,
+            "p95": 1.2,
+            "p99": 1.6,
+            "max": 114.2
+          },
+          "draft.create": {
+            "n": 10,
+            "p50": 19.9,
+            "p95": 30.5,
+            "p99": 30.5,
+            "max": 30.5
+          },
+          "probe.door": {
+            "n": 101,
+            "p50": 0.9,
+            "p95": 2.3,
+            "p99": 6.7,
+            "max": 44.5
+          },
+          "probe.wiki": {
+            "n": 101,
+            "p50": 2.7,
+            "p95": 26.8,
+            "p99": 57.2,
+            "max": 157.4
+          },
+          "undefined": {
+            "n": 22,
+            "p50": 30.9,
+            "p95": 2316.6,
+            "p99": 2477.3,
+            "max": 2477.3
+          },
+          "draft.open": {
+            "n": 18,
+            "p50": 48.3,
+            "p95": 2477.5,
+            "p99": 2477.5,
+            "max": 2477.5
+          },
+          "edit.ack": {
+            "n": 3203,
+            "p50": 6.4,
+            "p95": 38.5,
+            "p99": 174.3,
+            "max": 1260.9
+          },
+          "api.linkgraph": {
+            "n": 2,
+            "p50": 4.6,
+            "p95": 44.3,
+            "p99": 44.3,
+            "max": 44.3
+          },
+          "page.open": {
+            "n": 19,
+            "p50": 6,
+            "p95": 42.6,
+            "p99": 42.6,
+            "max": 42.6
+          },
+          "api.backlinks": {
+            "n": 19,
+            "p50": 2.7,
+            "p95": 12.7,
+            "p99": 12.7,
+            "max": 12.7
+          },
+          "api.documents": {
+            "n": 5,
+            "p50": 3.5,
+            "p95": 17.2,
+            "p99": 17.2,
+            "max": 17.2
+          },
+          "api.search": {
+            "n": 3,
+            "p50": 10.3,
+            "p95": 24.4,
+            "p99": 24.4,
+            "max": 24.4
+          },
+          "api.mentions": {
+            "n": 2,
+            "p50": 6.9,
+            "p95": 8.4,
+            "p99": 8.4,
+            "max": 8.4
+          },
+          "draft.publish": {
+            "n": 1,
+            "p50": 1305.3,
+            "p95": 1305.3,
+            "p99": 1305.3,
+            "max": 1305.3
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 3301,
+          "requests": 31,
+          "draft.busy": 1,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 79,
+          "draft.publish.status.200": 1,
+          "lost.host": 0
+        }
+      }
+    ],
+    [
+      {
+        "level": {
+          "drafts": 1
+        },
+        "draftsInUse": 1,
+        "memory": {
+          "peakMb": 633,
+          "endMb": 537,
+          "slopeMbPerMin": 8.2,
+          "cpuCores": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 0.3
+          },
+          "processes": 3,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 146,
+              "cpuCores": 0.002,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 179,
+              "cpuCores": 0.006,
+              "count": 1
+            },
+            "wiki:github-700": {
+              "rssMb": 366,
+              "cpuCores": 0.01,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "client.lag": {
+            "n": 9416,
+            "p50": 0.1,
+            "p95": 1,
+            "p99": 1.4,
+            "max": 51.5
+          },
+          "draft.create": {
+            "n": 1,
+            "p50": 33.1,
+            "p95": 33.1,
+            "p99": 33.1,
+            "max": 33.1
+          },
+          "undefined": {
+            "n": 4,
+            "p50": 91.6,
+            "p95": 2050.1,
+            "p99": 2050.1,
+            "max": 2050.1
+          },
+          "probe.door": {
+            "n": 95,
+            "p50": 1.1,
+            "p95": 1.4,
+            "p99": 1.5,
+            "max": 1.5
+          },
+          "probe.wiki": {
+            "n": 95,
+            "p50": 3.1,
+            "p95": 11,
+            "p99": 66.7,
+            "max": 66.7
+          },
+          "draft.open": {
+            "n": 1,
+            "p50": 2050.3,
+            "p95": 2050.3,
+            "p99": 2050.3,
+            "max": 2050.3
+          },
+          "edit.ack": {
+            "n": 697,
+            "p50": 23.1,
+            "p95": 42.6,
+            "p99": 65,
+            "max": 82.2
+          },
+          "api.search": {
+            "n": 9,
+            "p50": 4.8,
+            "p95": 71.5,
+            "p99": 71.5,
+            "max": 71.5
+          },
+          "api.documents": {
+            "n": 9,
+            "p50": 3.7,
+            "p95": 73.1,
+            "p99": 73.1,
+            "max": 73.1
+          },
+          "api.mentions": {
+            "n": 1,
+            "p50": 25.4,
+            "p95": 25.4,
+            "p99": 25.4,
+            "max": 25.4
+          },
+          "page.open": {
+            "n": 13,
+            "p50": 11.7,
+            "p95": 46.3,
+            "p99": 46.3,
+            "max": 46.3
+          },
+          "api.backlinks": {
+            "n": 15,
+            "p50": 2.9,
+            "p95": 53,
+            "p99": 53,
+            "max": 53
+          },
+          "api.linkgraph": {
+            "n": 2,
+            "p50": 5.4,
+            "p95": 7.9,
+            "p99": 7.9,
+            "max": 7.9
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 697,
+          "requests": 36,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 0
+        }
+      },
+      {
+        "level": {
+          "drafts": 5
+        },
+        "draftsInUse": 5,
+        "memory": {
+          "peakMb": 1336,
+          "endMb": 1336,
+          "slopeMbPerMin": 15.3,
+          "cpuCores": {
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 0.4
+          },
+          "processes": 7,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 151,
+              "cpuCores": 0.002,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 1182,
+              "cpuCores": 0.03,
+              "count": 5
+            },
+            "wiki:github-700": {
+              "rssMb": 369,
+              "cpuCores": 0,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "client.lag": {
+            "n": 9569,
+            "p50": 0.1,
+            "p95": 1.1,
+            "p99": 1.5,
+            "max": 86
+          },
+          "draft.create": {
+            "n": 4,
+            "p50": 21.6,
+            "p95": 32.1,
+            "p99": 32.1,
+            "max": 32.1
+          },
+          "undefined": {
+            "n": 8,
+            "p50": 62.1,
+            "p95": 2135.4,
+            "p99": 2135.4,
+            "max": 2135.4
+          },
+          "draft.open": {
+            "n": 5,
+            "p50": 2069.7,
+            "p95": 2135.5,
+            "p99": 2135.5,
+            "max": 2135.5
+          },
+          "probe.door": {
+            "n": 97,
+            "p50": 0.9,
+            "p95": 1.4,
+            "p99": 4.2,
+            "max": 4.2
+          },
+          "probe.wiki": {
+            "n": 97,
+            "p50": 2.8,
+            "p95": 18,
+            "p99": 104.5,
+            "max": 104.5
+          },
+          "edit.ack": {
+            "n": 1506,
+            "p50": 5.2,
+            "p95": 34.6,
+            "p99": 59.1,
+            "max": 175
+          },
+          "api.documents": {
+            "n": 9,
+            "p50": 3.4,
+            "p95": 76.3,
+            "p99": 76.3,
+            "max": 76.3
+          },
+          "api.search": {
+            "n": 9,
+            "p50": 4,
+            "p95": 91.4,
+            "p99": 91.4,
+            "max": 91.4
+          },
+          "api.mentions": {
+            "n": 1,
+            "p50": 7.3,
+            "p95": 7.3,
+            "p99": 7.3,
+            "max": 7.3
+          },
+          "page.open": {
+            "n": 14,
+            "p50": 4.5,
+            "p95": 13.4,
+            "p99": 13.4,
+            "max": 13.4
+          },
+          "api.backlinks": {
+            "n": 16,
+            "p50": 2.6,
+            "p95": 15.8,
+            "p99": 15.8,
+            "max": 15.8
+          },
+          "api.linkgraph": {
+            "n": 2,
+            "p50": 3.8,
+            "p95": 4.8,
+            "p99": 4.8,
+            "max": 4.8
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 1506,
+          "requests": 37,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 82
+        }
+      },
+      {
+        "level": {
+          "drafts": 10
+        },
+        "draftsInUse": 10,
+        "memory": {
+          "peakMb": 2194,
+          "endMb": 2118,
+          "slopeMbPerMin": 65.3,
+          "cpuCores": {
+            "p50": 0.3,
+            "p95": 0.4,
+            "max": 0.4
+          },
+          "processes": 12,
+          "oomKills": 0,
+          "wikiRestarts": 0,
+          "groups": {
+            "front-door": {
+              "rssMb": 153,
+              "cpuCores": 0,
+              "count": 1
+            },
+            "draft": {
+              "rssMb": 2232,
+              "cpuCores": 0.026,
+              "count": 10
+            },
+            "wiki:github-700": {
+              "rssMb": 369,
+              "cpuCores": 0.01,
+              "count": 1
+            }
+          }
+        },
+        "timings": {
+          "client.lag": {
+            "n": 9546,
+            "p50": 0.1,
+            "p95": 1.1,
+            "p99": 1.6,
+            "max": 88.5
+          },
+          "draft.create": {
+            "n": 5,
+            "p50": 20.1,
+            "p95": 31.4,
+            "p99": 31.4,
+            "max": 31.4
+          },
+          "undefined": {
+            "n": 13,
+            "p50": 27.9,
+            "p95": 2138.6,
+            "p99": 2138.6,
+            "max": 2138.6
+          },
+          "draft.open": {
+            "n": 10,
+            "p50": 8.6,
+            "p95": 2138.7,
+            "p99": 2138.7,
+            "max": 2138.7
+          },
+          "probe.door": {
+            "n": 97,
+            "p50": 0.8,
+            "p95": 1.2,
+            "p99": 3.1,
+            "max": 3.1
+          },
+          "probe.wiki": {
+            "n": 97,
+            "p50": 2.6,
+            "p95": 50.5,
+            "p99": 451.8,
+            "max": 451.8
+          },
+          "edit.ack": {
+            "n": 2460,
+            "p50": 5.4,
+            "p95": 31.7,
+            "p99": 58,
+            "max": 178.3
+          },
+          "api.documents": {
+            "n": 9,
+            "p50": 3.1,
+            "p95": 69.2,
+            "p99": 69.2,
+            "max": 69.2
+          },
+          "api.search": {
+            "n": 9,
+            "p50": 4.4,
+            "p95": 85.6,
+            "p99": 85.6,
+            "max": 85.6
+          },
+          "api.mentions": {
+            "n": 1,
+            "p50": 7.2,
+            "p95": 7.2,
+            "p99": 7.2,
+            "max": 7.2
+          },
+          "page.open": {
+            "n": 14,
+            "p50": 3.8,
+            "p95": 7.3,
+            "p99": 7.3,
+            "max": 7.3
+          },
+          "api.backlinks": {
+            "n": 16,
+            "p50": 2.5,
+            "p95": 4.5,
+            "p99": 4.5,
+            "max": 4.5
+          },
+          "api.linkgraph": {
+            "n": 2,
+            "p50": 4.4,
+            "p95": 4.6,
+            "p99": 4.6,
+            "max": 4.6
+          }
+        },
+        "counts": {
+          "edit.keystrokes": 2462,
+          "requests": 37,
+          "client.reopens": 0,
+          "client.replayed": 0,
+          "lost.server": 0,
+          "doubled.server": 82
+        }
+      },
+      {
+        "error": "sync timeout area-6/Topic 00106"
+      }
+    ]
+  ]
+}
