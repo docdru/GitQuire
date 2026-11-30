@@ -54,6 +54,19 @@ const tokens: ForgejoRepoTokens = {
 };
 
 describe('Forgejo door host for several repositories', () => {
+  it('asks with the bot token whether a user or organisation exists', async () => {
+    const calls: string[] = [];
+    const host = door((path) => {
+      if (path === '/users/alice' || path === '/orgs/team') return { status: 200, body: {} };
+      return { status: 404, body: {} };
+    }, calls);
+    expect(await host.accountExists?.('alice')).toBe('found');
+    expect(await host.accountExists?.('team')).toBe('found');
+    expect(await host.accountExists?.('docdur')).toBe('missing');
+    expect(calls).toContain('/users/alice bot');
+    expect(await door(() => ({ status: 401, body: {} })).accountExists?.('x')).toBe('unknown');
+  });
+
   it('lists the person repos where the person is admin and the bot reaches the repo', async () => {
     const calls: string[] = [];
     const host = door((path, token) => {
@@ -168,25 +181,6 @@ describe('Forgejo door host for several repositories', () => {
       { fetch: (() => Promise.reject(new Error('down'))) as typeof fetch, botToken: () => 'bot' },
     );
     expect(await offline.repoById(1)).toEqual({ state: 'unreachable' });
-  });
-
-  it('looks a repo up by its name with the bot token, for moving a single wiki over', async () => {
-    const host = door((path, token) =>
-      path === '/repos/team/wiki' && token === 'bot'
-        ? { status: 200, body: repoRecord(1, 'team', 7, 'wiki', { admin: true, push: true }) }
-        : { status: 404, body: { message: 'Not Found' } },
-    );
-    expect(await host.repoByName({ owner: 'team', name: 'wiki' })).toEqual({
-      state: 'found',
-      repo: { host: 'forgejo', id: 1, owner: 'team', ownerId: 7, name: 'wiki' },
-    });
-    expect(await host.repoByName({ owner: 'team', name: 'none' })).toEqual({ state: 'gone' });
-    expect(await door(() => ({ status: 401 })).repoByName({ owner: 'team', name: 'wiki' })).toEqual(
-      { state: 'refused', refusal: 'token' },
-    );
-    expect(await door(() => ({ status: 502 })).repoByName({ owner: 'team', name: 'wiki' })).toEqual(
-      { state: 'unreachable' },
-    );
   });
 
   it('hands out the wiki own limited token from the store, never the unlimited one (R12)', async () => {

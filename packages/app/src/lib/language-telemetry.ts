@@ -1,7 +1,7 @@
 import type { LanguagePreference } from '@gitquire/core/i18n/locales';
 import { trace } from '@opentelemetry/api';
 
-const TRACER_NAME = 'open-knowledge-app';
+const TRACER_NAME = 'gitquire-app';
 
 export function recordLanguagePreferenceChanged({
   from,

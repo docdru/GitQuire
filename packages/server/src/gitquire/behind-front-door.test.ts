@@ -9,7 +9,11 @@ import { type AddressInfo, connect } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { collabUrlFromRequestHeaders } from '../collab-bootstrap-url.ts';
 import type { AccessGate, SessionUser } from './access-gate.ts';
-import { createAccessGateFromEnv } from './index.ts';
+import {
+  createBehindFrontDoorGate,
+  resolveBehindFrontDoorSettings,
+} from './behind-front-door-gate.ts';
+import { installRequestPerson } from './index.ts';
 import { INTERNAL_REQUEST_HEADER, internalRequestHeaders } from './internal-request.ts';
 import { sessionPrincipal, setSessionPrincipalResolver } from './principal-directory.ts';
 import {
@@ -145,16 +149,11 @@ function upgrade(port: number, path: string, headers: Record<string, string>): P
 }
 
 beforeAll(async () => {
-  gate = createAccessGateFromEnv(
-    {
-      GITQUIRE_BEHIND_FRONT_DOOR: '1',
-      GITQUIRE_REPO: 'team/wiki',
-      GITQUIRE_ADMINS: 'boss',
-      GITHUB_APP_CLIENT_ID: 'Iv1.client',
-    },
-    { externalUrl: undefined },
-    silentLog,
-  ) as AccessGate;
+  gate = createBehindFrontDoorGate(
+    resolveBehindFrontDoorSettings({ GITQUIRE_REPO: 'team/wiki', GITQUIRE_ADMINS: 'boss' }),
+    { log: silentLog },
+  );
+  installRequestPerson(gate);
   editor = createServer(editorHandler);
   editor.on('upgrade', (req: IncomingMessage, socket) => {
     if (!gate.admitUpgrade(req, socket)) return;
@@ -184,9 +183,10 @@ afterAll(async () => {
 });
 
 describe('an editor process behind the front door', () => {
-  it('answers health checks without the secret', async () => {
-    expect((await get(editorPort, '/healthz')).status).toBe(200);
-    expect((await get(editorPort, '/readyz')).status).toBe(200);
+  it('answers health checks only with the secret, like everything else', async () => {
+    expect((await get(editorPort, '/healthz')).status).toBe(403);
+    expect((await get(editorPort, '/readyz')).status).toBe(403);
+    expect((await get(editorPort, '/healthz', internalRequestHeaders())).status).toBe(200);
   });
 
   it('refuses everything else that does not come through the front door, cookie or not', async () => {
@@ -204,9 +204,9 @@ describe('an editor process behind the front door', () => {
   });
 
   it('passes health checks only at their exact address', async () => {
-    expect((await get(editorPort, '/healthz?x=1')).status).toBe(200);
+    expect((await get(editorPort, '/healthz?x=1', internalRequestHeaders())).status).toBe(200);
     for (const path of ['//x/healthz', '/a/../healthz', '/healthz/']) {
-      const out = await rawRequest(editorPort, path, {});
+      const out = await rawRequest(editorPort, path, internalRequestHeaders());
       expect(out).not.toContain('200');
     }
   });

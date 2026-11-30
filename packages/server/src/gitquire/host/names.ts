@@ -78,13 +78,6 @@ function forgejoDefaultEmailFormat(env: Env): string {
 }
 
 function keyedByFrontDoor(env: Env, names: HostNames): HostNames {
-  if (
-    !['1', 'on', 'true', 'yes'].includes(
-      nonEmpty(env.GITQUIRE_BEHIND_FRONT_DOOR)?.toLowerCase() ?? '',
-    )
-  ) {
-    return names;
-  }
   const key = nonEmpty(env[HOST_KEY_ENV]);
   const label = nonEmpty(env[HOST_LABEL_ENV]);
   if (key !== undefined && !HOST_KEY_RE.test(key)) {

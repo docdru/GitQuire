@@ -63,6 +63,9 @@ jobs:
       - name: No new old names
         run: node scripts/check-old-names.mjs
 
+      - name: Every GITQUIRE_ variable is documented or internal (C5)
+        run: node scripts/check-env-docs.mjs
+
       - name: Show the formatting patch
         if: failure()
         run: |

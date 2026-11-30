@@ -132,7 +132,6 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
       log,
       sessionUser,
       connectorsEnabled: settings.mcpConnectors,
-      severalWikis: true,
       pagePath: paths.agents,
       mcpPath: paths.mcp,
       otherHosts: severalHosts
@@ -158,8 +157,6 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
           host: hostLabel,
           hostKey: entry.key,
           agentsPagePath: paths.agents,
-          severalWikis: true,
-          refuseUnknownAtSignIn: true,
           fetch: deps.fetch,
           now: deps.now,
         })

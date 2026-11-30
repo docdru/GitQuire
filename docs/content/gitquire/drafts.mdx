@@ -79,11 +79,13 @@ every two minutes).
 
 The server runs one extra editor process for each draft that is in use, with its own working copy.
 It starts when someone opens the draft (a few seconds), and stops after 30 minutes without anyone in
-it. Each running draft needs about 250 MB of memory. Working copies live in `GITQUIRE_DRAFTS_DIR`
-(see [DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md)).
+it. Each running draft needs about 250 MB of memory. Working copies live beside the wikis on the
+`/data` volume, in `/data/wikis/.gitquire-drafts/` (see
+[DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md)).
 
-Drafts need GitHub sign-in. Pull requests are opened by the GitHub App, so the App needs **Pull
-requests: read and write** and **Contents: read and write**.
+Pull requests are opened with GitQuire's token for the wiki's repository: on GitHub by the GitHub
+App, which needs **Pull requests: read and write** and **Contents: read and write**; on Forgejo with
+the wiki's limited token.
 
 ## API
 

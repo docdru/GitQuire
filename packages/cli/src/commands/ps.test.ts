@@ -638,12 +638,12 @@ describe('extractOkBinaryPath', () => {
     ).toBe('/Users/mike/src/agents-private/public/open-knowledge/packages/cli/src/cli.ts');
   });
 
-  test('extracts npx-installed open-knowledge bin path', () => {
+  test('extracts an installed gitquire bin path', () => {
     expect(
       extractOkBinaryPath(
-        '/usr/local/bin/node /Users/mike/.npm/_npx/64e3e56af53daa3b/node_modules/.bin/open-knowledge start',
+        '/usr/local/bin/node /Users/mike/.npm/_npx/64e3e56af53daa3b/node_modules/.bin/gitquire start',
       ),
-    ).toBe('/Users/mike/.npm/_npx/64e3e56af53daa3b/node_modules/.bin/open-knowledge');
+    ).toBe('/Users/mike/.npm/_npx/64e3e56af53daa3b/node_modules/.bin/gitquire');
   });
 
   test('ignores package specifier in npm exec parent command', () => {

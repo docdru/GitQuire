@@ -38,12 +38,6 @@ export const ALWAYS_ALLOWED = [
   'scripts/check-old-names.mjs',
   'scripts/check-old-names.test.mjs',
   'scripts/old-names-baseline.json',
-  'packages/cli/src/legacy-command-name.ts',
-  'packages/cli/src/legacy-command-name.test.ts',
-  'packages/cli/src/legacy-env.ts',
-  'packages/cli/src/legacy-env.test.ts',
-  'packages/server/src/gitquire/legacy-data-folder.ts',
-  'packages/server/src/gitquire/legacy-data-folder.test.ts',
 ];
 
 const BINARY = /\.(?:png|jpe?g|gif|webp|ico|woff2?|ttf|otf|zip|gz|tgz|pdf|mp4|webm|wasm)$/i;

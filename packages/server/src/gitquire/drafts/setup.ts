@@ -7,19 +7,12 @@ import type { GitHubAppConfig } from '../github-app.ts';
 import type { GitHubDraftsClient } from '../github-pulls.ts';
 import type { HostKind } from '../host/types.ts';
 import { internalRequestHeaders, internalSecret } from '../internal-request.ts';
-import { migrateLegacyDataFolders } from '../legacy-data-folder.ts';
 import {
   DEFAULT_PROCESS_HEAP_MB,
   ProcessHeapSettingError,
   processHeapMb,
 } from '../process-pool/pool.ts';
-import {
-  authHeaderEnv,
-  ensureAutoSyncMode,
-  parseAutoSyncMode,
-  type RunGit,
-  runGitSync,
-} from '../repo-bootstrap.ts';
+import { authHeaderEnv, ensureAutoSyncMode, type RunGit, runGitSync } from '../repo-bootstrap.ts';
 import { type RepoPin, withGitConfig } from '../repo-pin.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { createDraftInstances, DRAFT_INSTANCE_ENV, type DraftInstances } from './instances.ts';
@@ -41,8 +34,6 @@ export interface DraftsSetupDeps {
   log: GateLogger;
   sessionUser: (req: IncomingMessage) => SessionUser | undefined;
   agentOwner: (req: IncomingMessage) => SessionUser | undefined;
-  secure: boolean;
-  behindFrontDoor?: boolean;
   appConfig: RepoSyncConfig | undefined;
   client: GitHubDraftsClient | undefined;
   token: () => string | undefined;
@@ -186,7 +177,6 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
           })
       : plainGitRemote(deps.projectDir, runGit, authEnv);
   const remote = pin === undefined ? hostRemote : pinnedRemote(hostRemote, beforeRemote);
-  const syncMode = parseAutoSyncMode(deps.env.GITQUIRE_SYNC_MODE);
 
   async function prepare(draft: DraftRecord, dir: string): Promise<void> {
     await beforeRemote();
@@ -210,7 +200,6 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       authEnv(),
     );
     runGit(['config', 'fetch.prune', 'true'], dir);
-    migrateLegacyDataFolders(dir);
     for (const file of PROJECT_FILES) {
       const source = join(deps.projectDir, file);
       const target = join(dir, file);
@@ -221,7 +210,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       appendFileSync(join(dir, '.git', 'info', 'exclude'), `\n/${file}\n`);
     }
     deps.initProject(dir);
-    ensureAutoSyncMode(dir, syncMode);
+    ensureAutoSyncMode(dir);
   }
 
   async function baseBranch(): Promise<string> {
@@ -232,13 +221,12 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
 
   const store = createDraftStore(draftsStatePath(deps.projectDir));
   const instances = createDraftInstances({
-    baseDir: draftsDir(deps.projectDir, deps.env),
+    baseDir: draftsDir(deps.projectDir),
     projectName: basename(resolve(deps.projectDir)),
     cli: deps.cli,
     env: deps.env,
     internalSecret: internalSecret(),
     log: deps.log,
-    behindFrontDoor: deps.behindFrontDoor,
     heapMb: draftHeapMb(deps.env, deps.log),
     ...draftIdle(deps.env, deps.log),
     prepare,
@@ -265,8 +253,6 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     instances,
     sessionUser: deps.sessionUser,
     agentOwner: deps.agentOwner,
-    secure: deps.secure,
-    behindFrontDoor: deps.behindFrontDoor,
     log: deps.log,
   });
   const follow = setInterval(() => {

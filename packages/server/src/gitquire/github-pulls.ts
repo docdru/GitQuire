@@ -1,5 +1,5 @@
 import { GitHubUnavailableError, type RetryOptions, retryWhileUnavailable } from './github-app.ts';
-import type { GitHubRepoRef } from './github-auth-config.ts';
+import type { GitHubRepoRef } from './repo-ref.ts';
 
 const GITHUB_API_VERSION = '2022-11-28';
 

@@ -236,7 +236,7 @@ ${GQ_LEGACY_MACHINE_LOCAL_ROOT_DIRS.map((name) => `${name}/`).join('\n')}
 ${GQ_MACHINE_LOCAL_ROOT_FILES.join('\n')}
 `;
 
-export const GQ_OKIGNORE_TEMPLATE = `# .okignore — paths to exclude from the OpenKnowledge document index.
+export const GQ_OKIGNORE_TEMPLATE = `# .okignore — paths to exclude from the GitQuire document index.
 # Uses gitignore syntax (parsed by the \`ignore\` npm library), evaluated
 # alongside .gitignore in a single ignore-lib instance.
 #

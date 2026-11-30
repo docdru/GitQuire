@@ -8,7 +8,7 @@ import {
   normalizeCommentTimes,
   writeCommentThreads,
 } from '@gitquire/core/gitquire/comment-threads';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
   confirmationMail,
   displayConfirmationCode,
@@ -17,9 +17,8 @@ import {
   normalizeConfirmationCode,
   recipientKey,
 } from './email-confirmation.ts';
-import { forgejoNames, resetHostNames, setHostNames } from './host/names.ts';
-import { type MailConfig, type MailMessage, resolveMailConfig, SmtpError } from './mail.ts';
-import { createMentionMailer, draftLink, mentionMail, pageLink } from './mention-mailer.ts';
+import { type MailConfig, resolveMailConfig } from './mail.ts';
+import { draftLink, mentionMail, pageLink } from './mention-mailer.ts';
 import {
   buildInbox,
   createMentionIndex,
@@ -282,43 +281,8 @@ describe('mention routes', () => {
     }
   });
 
-  const EMAIL_URL = '/api/gitquire/mentions/email';
-
-  function mailRoutes(dir: string, sent: MailMessage[], failing: { on: boolean }) {
-    return createGitQuireRoutes({
-      projectDir: dir,
-      log: silentLog,
-      sessionUser: () => ({ ...alice, name: 'Alice', avatarUrl: '' }),
-      env: {
-        GITQUIRE_SMTP_URL: 'smtps://mail.example.com',
-        GITQUIRE_MAIL_FROM: 'wiki@example.com',
-        GITQUIRE_EXTERNAL_URL: 'https://brain.example.com/',
-      },
-      sendMail: async (_config, message) => {
-        if (failing.on) throw new Error('mail server down');
-        sent.push(message);
-      },
-      mailRoundMs: 3_600_000,
-    });
-  }
-
-  function codeIn(message: MailMessage | undefined): string {
-    const match = /Confirmation code: ([A-Z0-9]{4}-[A-Z0-9]{4})/.exec(message?.text ?? '');
-    if (match === null) throw new Error('expected a confirmation code in the mail');
-    return match[1] as string;
-  }
-
-  function putEmail(routes: ReturnType<typeof createGitQuireRoutes>, body: unknown) {
-    return call(routes, EMAIL_URL, { method: 'PUT', body });
-  }
-
-  function confirmCode(routes: ReturnType<typeof createGitQuireRoutes>, code: unknown) {
-    return call(routes, `${EMAIL_URL}/confirm`, { method: 'POST', body: { code } });
-  }
-
-  it('behind the front door, an editor process neither mails nor reports an address', async () => {
+  it('an editor process neither mails nor reports an address; the front door does', async () => {
     const dir = project();
-    const sent: MailMessage[] = [];
     try {
       createMentionReadStore(mentionStatePath(dir)).setEmail(
         { id: alice.id, login: 'Alice' },
@@ -331,251 +295,23 @@ describe('mention routes', () => {
         log: silentLog,
         sessionUser: () => ({ ...alice, name: 'Alice', avatarUrl: '' }),
         env: {
-          GITQUIRE_BEHIND_FRONT_DOOR: 'on',
           GITQUIRE_SMTP_URL: 'smtps://mail.example.com',
           GITQUIRE_MAIL_FROM: 'wiki@example.com',
         },
-        sendMail: async (_config, message) => {
-          sent.push(message);
-        },
-        mailRoundMs: 3_600_000,
       });
-      expect(await routes.mailRound()).toBe(0);
-      expect(sent).toEqual([]);
       const inbox = await call(routes, '/api/gitquire/mentions');
       expect(inbox.body.email).toBeUndefined();
       expect(JSON.stringify(inbox.body)).not.toContain('alice@example.com');
-      const settings = await call(routes, '/api/gitquire/me/settings', {
-        method: 'PUT',
-        body: { yaml: 'a: 1\n' },
-      });
-      expect([settings.status, settings.body.error]).toEqual([404, 'served-by-front-door']);
-      routes.stop();
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('turns email on only after the code from the confirmation mail is entered', async () => {
-    const dir = project();
-    const sent: MailMessage[] = [];
-    const routes = mailRoutes(dir, sent, { on: false });
-    try {
-      const before = await call(routes, EMAIL_URL);
-      expect(before.body).toMatchObject({ available: true, address: null, pending: null });
-      expect((await putEmail(routes, { address: 'not an address' })).status).toBe(400);
-      const asked = await putEmail(routes, { address: ' alice@example.com ' });
-      const waiting = { available: true, address: null, pending: 'alice@example.com' };
-      expect(asked.body).toMatchObject(waiting);
-      expect(sent).toHaveLength(1);
-      expect(sent[0]?.to).toBe('alice@example.com');
-      expect(sent[0]?.subject).toBe('Confirm your address for GitQuire mentions');
-      expect(sent[0]?.text).toContain('The GitHub user "Alice" asked GitQuire at');
-      expect(await routes.mailRound()).toBe(0);
-
-      const wrong = await confirmCode(routes, 'AAAA-AAAA');
-      expect([wrong.status, wrong.body.error]).toEqual([400, 'wrong-code']);
-      const right = await confirmCode(routes, codeIn(sent[0]).toLowerCase().replace('-', ' '));
-      expect(right.body).toMatchObject({
-        available: true,
-        address: 'alice@example.com',
-        pending: null,
-      });
-      expect(await routes.mailRound()).toBe(0);
-      expect(sent).toHaveLength(1);
-      expect((await confirmCode(routes, codeIn(sent[0]))).status).toBe(409);
-
-      const off = await putEmail(routes, { address: null });
-      expect(off.body).toMatchObject({ available: true, address: null, pending: null });
-    } finally {
-      routes.stop();
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('accepts the code after the wiki process restarted without a session secret', async () => {
-    const dir = project();
-    const sent: MailMessage[] = [];
-    const first = mailRoutes(dir, sent, { on: false });
-    let second: ReturnType<typeof createGitQuireRoutes> | undefined;
-    try {
-      expect((await putEmail(first, { address: 'alice@example.com' })).status).toBe(200);
-      first.stop();
-      second = mailRoutes(dir, sent, { on: false });
-      const right = await confirmCode(second, codeIn(sent[0]));
-      expect(right.body).toMatchObject({
-        available: true,
-        address: 'alice@example.com',
-        pending: null,
-      });
-      expect((await call(second, EMAIL_URL)).body).toMatchObject({
-        address: 'alice@example.com',
-      });
-    } finally {
-      first.stop();
-      second?.stop();
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('names the Git host the person signed in with in the confirmation mail', async () => {
-    const dir = project();
-    const sent: MailMessage[] = [];
-    setHostNames(forgejoNames('{login}@noreply.git.example.org'));
-    const routes = mailRoutes(dir, sent, { on: false });
-    try {
-      await putEmail(routes, { address: 'alice@example.com' });
-      expect(sent[0]?.text).toContain('The Forgejo user "Alice" asked');
-    } finally {
-      resetHostNames();
-      routes.stop();
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('keeps nothing when the confirmation mail fails, but still counts it', async () => {
-    const dir = project();
-    const sent: MailMessage[] = [];
-    const routes = mailRoutes(dir, sent, { on: true });
-    try {
-      const failed = await putEmail(routes, { address: 'alice@example.com' });
-      expect([failed.status, failed.body.error]).toEqual([502, 'mail-failed']);
-      expect((await call(routes, EMAIL_URL)).body).toMatchObject({
-        pending: null,
-      });
-      const tooSoon = await putEmail(routes, { address: 'alice@example.com' });
-      expect([tooSoon.status, tooSoon.body.error]).toEqual([429, 'resend-too-soon']);
-      expect(sent).toHaveLength(0);
-    } finally {
-      routes.stop();
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('allows five tries, and turning email off does not reset the wait', async () => {
-    const dir = project();
-    const sent: MailMessage[] = [];
-    const routes = mailRoutes(dir, sent, { on: false });
-    try {
-      const both = await Promise.all([
-        putEmail(routes, { address: 'alice@example.com' }),
-        putEmail(routes, { address: 'alice@example.com' }),
-      ]);
-      expect(both.map((result) => result.status).sort()).toEqual([200, 429]);
-      expect(sent).toHaveLength(1);
-      for (let attempt = 0; attempt < 4; attempt += 1) {
-        expect((await confirmCode(routes, 'AAAA-AAAA')).body.error).toBe('wrong-code');
+      for (const path of [
+        '/api/gitquire/me/settings',
+        '/api/gitquire/mentions/email',
+        '/api/gitquire/mentions/email/confirm',
+      ]) {
+        const answer = await call(routes, path, { method: 'PUT', body: { yaml: 'a: 1\n' } });
+        expect([answer.status, answer.body.error]).toEqual([404, 'served-by-front-door']);
       }
-      const locked = await confirmCode(routes, 'AAAA-AAAA');
-      expect([locked.status, locked.body.error]).toEqual([429, 'too-many-tries']);
-      expect((await confirmCode(routes, codeIn(sent[0]))).status).toBe(409);
-      expect((await putEmail(routes, { address: null })).status).toBe(200);
-      const afterOff = await putEmail(routes, { address: 'alice@example.com' });
-      expect([afterOff.status, afterOff.body.error]).toEqual([429, 'resend-too-soon']);
-      expect((await putEmail(routes, { cancel: true })).body).toMatchObject({
-        available: true,
-        address: null,
-        pending: null,
-      });
-    } finally {
       routes.stop();
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('answers that mail is not set up when someone tries to subscribe', async () => {
-    const routes = createGitQuireRoutes({
-      projectDir: '/nonexistent',
-      log: silentLog,
-      sessionUser: () => ({ ...alice, name: 'Alice', avatarUrl: '' }),
-      env: {},
-    });
-    const result = await call(routes, '/api/gitquire/mentions/email', {
-      method: 'PUT',
-      body: { address: 'alice@example.com' },
-    });
-    expect(result.status).toBe(409);
-    expect(result.body.error).toBe('mail-not-configured');
-  });
-
-  it('a single wiki offers the account address and mails only while the person can open it (P3)', async () => {
-    const dir = project();
-    const sent: MailMessage[] = [];
-    let verdict: 'allowed' | 'denied' | 'unknown' = 'allowed';
-    const routes = createGitQuireRoutes({
-      projectDir: dir,
-      log: silentLog,
-      sessionUser: () => ({ ...alice, name: 'Alice', avatarUrl: '' }),
-      env: {
-        GITQUIRE_SMTP_URL: 'smtps://mail.example.com',
-        GITQUIRE_MAIL_FROM: 'wiki@example.com',
-      },
-      sendMail: async (_config, message) => {
-        sent.push(message);
-      },
-      mailRoundMs: 3_600_000,
-      canOpen: async () => verdict,
-    });
-    try {
-      routes.recordAddress?.(alice, { state: 'found', address: 'alice@example.org' });
-      expect((await call(routes, EMAIL_URL)).body).toMatchObject({
-        account: { address: 'alice@example.org', why: null },
-        use: null,
-      });
-      expect((await putEmail(routes, { use: 'account' })).body).toMatchObject({
-        address: 'alice@example.org',
-        use: 'account',
-      });
-      expect(sent).toEqual([]);
-      const fresh = comment(
-        'c7',
-        bob,
-        '@alice look here',
-        new Date(Date.now() + 1000).toISOString(),
-        ['alice'],
-      );
-      writeFileSync(join(dir, 'later.md'), page([thread('t7', [fresh])]));
-      await new Promise((resolve) => setTimeout(resolve, 5100));
-      verdict = 'unknown';
-      expect(await routes.mailRound()).toBe(0);
-      verdict = 'denied';
-      expect(await routes.mailRound()).toBe(0);
-      verdict = 'allowed';
-      expect(await routes.mailRound()).toBe(1);
-      expect(sent[0]?.to).toBe('alice@example.org');
     } finally {
-      routes.stop();
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('a single wiki counts opening the inbox as a visit, so a daily reader is not idle', async () => {
-    const dir = project();
-    const routes = createGitQuireRoutes({
-      projectDir: dir,
-      log: silentLog,
-      sessionUser: () => ({ ...alice, name: 'Alice', avatarUrl: '' }),
-      env: {
-        GITQUIRE_SMTP_URL: 'smtps://mail.example.com',
-        GITQUIRE_MAIL_FROM: 'wiki@example.com',
-      },
-      sendMail: async () => {},
-      mailRoundMs: 3_600_000,
-    });
-    try {
-      routes.recordAddress?.(alice, { state: 'found', address: 'alice@example.org' });
-      await putEmail(routes, { use: 'account' });
-      const root = join(dir, '.gitquire', 'local', 'gitquire', 'people');
-      const file = join(root, 'github-1', 'mail.json');
-      const later = Date.now() + 40 * 24 * 60 * 60 * 1000;
-      vi.useFakeTimers({ toFake: ['Date'] });
-      vi.setSystemTime(later);
-      expect((await call(routes, '/api/gitquire/mentions')).status).toBe(200);
-      const seen = JSON.parse(readFileSync(file, 'utf8')).lastSeen as string;
-      expect(Date.parse(seen)).toBe(later);
-    } finally {
-      vi.useRealTimers();
-      routes.stop();
       rmSync(dir, { recursive: true, force: true });
     }
   });
@@ -695,7 +431,7 @@ describe('mention mailer', () => {
     expect(mail.text).toContain('Open the page: https://brain.example.com/#/notes/report');
   });
 
-  it('names the wiki behind the front door, and only there', () => {
+  it('names the wiki', () => {
     const ask = comment('c1', bob, 'Can you check, @alice?', '2026-11-10T09:00:00Z', ['alice']);
     const [mention] = mentionsInMarkdown('notes/report.md', page([thread('t1', [ask])]));
     if (mention === undefined) throw new Error('expected a mention');
@@ -706,132 +442,7 @@ describe('mention mailer', () => {
       GITQUIRE_SMTP_URL: 'smtp://mail.example.com',
       GITQUIRE_MAIL_FROM: 'wiki@example.com',
     };
-    const off = resolveMailConfig({ ...env, GITQUIRE_REPO: 'team/handbook' });
-    const on = resolveMailConfig({
-      ...env,
-      GITQUIRE_REPO: 'team/handbook',
-      GITQUIRE_BEHIND_FRONT_DOOR: 'on',
-    });
-    expect(off.kind === 'on' && off.config.wiki).toBe(undefined);
+    const on = resolveMailConfig({ ...env, GITQUIRE_REPO: 'team/handbook' });
     expect(on.kind === 'on' && on.config.wiki).toBe('team/handbook');
-  });
-
-  function mailerFor(dir: string) {
-    const store = createMentionReadStore(mentionStatePath(dir));
-    const state: { scanClock: number; now: number; failWith: Error | null } = {
-      scanClock: 0,
-      now: Date.parse('2026-11-12T12:00:00Z'),
-      failWith: null,
-    };
-    const sent: MailMessage[] = [];
-    const warnings: unknown[] = [];
-    const mailer = createMentionMailer({
-      index: createMentionIndex(dir, () => state.scanClock),
-      store,
-      config,
-      send: async (_config, message) => {
-        if (state.failWith !== null) throw state.failWith;
-        sent.push(message);
-      },
-      log: {
-        warn: (details: unknown) => {
-          warnings.push(details);
-        },
-      },
-      now: () => state.now,
-      limits: { perPersonPerDay: 3 },
-    });
-    return { store, state, sent, warnings, mailer };
-  }
-
-  const subscribedAt = new Date('2026-11-10T12:00:00Z');
-
-  function addPage(dir: string, name: string, id: string): void {
-    const fresh = comment(`c${id}`, bob, `Number ${id}, @alice`, '2026-11-12T08:00:00Z', ['alice']);
-    writeFileSync(join(dir, name), page([thread(`t${id}`, [fresh])]));
-  }
-
-  it('mails each new unread mention once and retries a failure later', async () => {
-    const dir = project();
-    try {
-      const { store, state, sent, warnings, mailer } = mailerFor(dir);
-      expect(await mailer.round()).toBe(0);
-      store.setEmail(alice, 'alice@example.com', [key('t1', 'c1')], subscribedAt);
-      expect(await mailer.round()).toBe(1);
-      expect(sent.map((mail) => mail.subject)).toEqual(['bob mentioned you in plan']);
-      expect(await mailer.round()).toBe(0);
-
-      addPage(dir, 'new.md', '7');
-      state.scanClock += 60_000;
-      state.failWith = new Error('mail server down');
-      expect(await mailer.round()).toBe(0);
-      expect(warnings).toEqual([{ reason: 'mail server down', login: 'Alice' }]);
-      state.failWith = null;
-      expect(await mailer.round()).toBe(0);
-      state.now += 3 * 60_000;
-      expect(await mailer.round()).toBe(1);
-      expect(sent.map((mail) => mail.to)).toEqual(['alice@example.com', 'alice@example.com']);
-
-      addPage(dir, 'seen.md', '8');
-      state.scanClock += 60_000;
-      store.markRead(alice.id, [key('t8', 'c8')], new Set([key('t8', 'c8')]));
-      expect(await mailer.round()).toBe(0);
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('does not retry a mail the server refused for good', async () => {
-    const dir = project();
-    try {
-      const { store, state, sent, mailer } = mailerFor(dir);
-      store.setEmail(alice, 'alice@example.com', [], subscribedAt);
-      state.failWith = new SmtpError('The mail server refused the recipient: 550', 550);
-      expect(await mailer.round()).toBe(0);
-      state.failWith = null;
-      expect(await mailer.round()).toBe(0);
-      expect(sent).toEqual([]);
-      expect([...store.mailedIds(alice.id)]).toEqual([key('t2', 'c3')]);
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('stops at the daily limit and skips people who have not been seen for a month', async () => {
-    const dir = project();
-    try {
-      const { store, state, sent, mailer } = mailerFor(dir);
-      store.setEmail(alice, 'alice@example.com', [], subscribedAt);
-      for (const id of ['20', '21', '22', '23']) addPage(dir, `page-${id}.md`, id);
-      state.scanClock += 60_000;
-      expect(await mailer.round()).toBe(3);
-      expect(await mailer.round()).toBe(0);
-      state.now += 25 * 60 * 60_000;
-      expect(await mailer.round()).toBe(2);
-      expect(sent).toHaveLength(5);
-
-      addPage(dir, 'late.md', '30');
-      state.scanClock += 60_000;
-      state.now += 40 * 24 * 60 * 60_000;
-      expect(await mailer.round()).toBe(0);
-      store.seen(alice, new Date(state.now));
-      expect(await mailer.round()).toBe(1);
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('ignores mentions older than the subscription that show up later', async () => {
-    const dir = project();
-    try {
-      const { store, state, mailer } = mailerFor(dir);
-      store.setEmail(alice, 'alice@example.com', [key('t1', 'c1'), key('t2', 'c3')], subscribedAt);
-      const old = comment('c40', bob, 'Old, @alice', '2026-10-01T08:00:00Z', ['alice']);
-      writeFileSync(join(dir, 'restored.md'), page([thread('t40', [old])]));
-      state.scanClock += 60_000;
-      expect(await mailer.round()).toBe(0);
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
   });
 });

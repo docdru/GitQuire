@@ -218,24 +218,17 @@ export {
   emitPreflightFailureSpan,
   GIT_PREFLIGHT_FAIL_SPAN_NAME,
 } from './git-preflight-telemetry.ts';
-export { MoveOverError } from './gitquire/front-door/move-over.ts';
-export { moveOverFromEnv } from './gitquire/front-door/move-over-env.ts';
-export { FrontDoorConfigError, wikisModeFromEnv } from './gitquire/front-door/settings.ts';
+export { FrontDoorConfigError } from './gitquire/front-door/settings.ts';
 export { startFrontDoor } from './gitquire/front-door/start.ts';
 export {
   GitHubAppConfigError,
-  GitHubAuthConfigError,
   GitHubUnavailableError,
   HostConfigError,
   initProjectWithCli,
+  RepoNameError,
   runGitQuireBootstrap,
 } from './gitquire/index.ts';
-export {
-  describeLegacyDataFolderMigration,
-  findLegacyProjectRoot,
-  migrateLegacyDataFolders,
-  migrateLegacyHomeFolder,
-} from './gitquire/legacy-data-folder.ts';
+export { startedByFrontDoor } from './gitquire/internal-request.ts';
 export {
   assertSafeProjectRoot,
   canonicalizeForCompare,

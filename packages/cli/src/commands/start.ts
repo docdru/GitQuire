@@ -22,6 +22,7 @@ import {
   type PinoLogger,
   type ServerExitDetail,
   type ServerExitReason,
+  startedByFrontDoor,
 } from '@gitquire/server';
 import { Command, InvalidArgumentError, Option } from 'commander';
 import { makeLazyEmbeddingsKeyStore } from '../auth/embeddings-key-store.ts';
@@ -118,7 +119,7 @@ export function deriveServerProcessTitle(cwd: string): string {
     .trim()
     .slice(0, PROCESS_TITLE_PROJECT_NAME_MAX);
   const projectName = sanitized.length > 0 ? sanitized : 'unknown';
-  return `open-knowledge-server ${projectName}`;
+  return `gitquire-server ${projectName}`;
 }
 
 export class GqDirMissingError extends Error {
@@ -321,7 +322,14 @@ export function formatShutdownNotice(signal: NodeJS.Signals): string[] {
   return lines;
 }
 
+export const FRONT_DOOR_ONLY_MESSAGE =
+  'gitquire start runs only as a wiki process of the front door, which hands it its internal secret over a pipe. Start GitQuire with gitquire front-door (the Docker image does this).';
+
 export async function runStartCommand(config: Config, opts: StartCommandOptions): Promise<void> {
+  if (!startedByFrontDoor()) {
+    console.error(FRONT_DOOR_ONLY_MESSAGE);
+    process.exit(78);
+  }
   const startConsoleLevel = resolveStartConsoleLevel(process.env);
   if (startConsoleLevel !== null) process.env.GITQUIRE_CONSOLE_LEVEL = startConsoleLevel;
 
@@ -382,24 +390,6 @@ export async function runStartCommand(config: Config, opts: StartCommandOptions)
     }) as Config,
   );
 
-  if (runtime.allowExternal && (!runtime.loopbackOnly || runtime.externalUrl)) {
-    const reach = runtime.externalUrl ?? runtime.bind.join(', ');
-    console.warn(
-      warning(
-        [
-          '',
-          '⚠  EXTERNAL ACCESS ENABLED (server.allowExternal) — no server-side authentication.',
-          `   This server is reachable beyond this machine (${reach}). Anyone who can`,
-          '   reach it has FULL control of this knowledge base — sync, publishing, GitHub',
-          '   credentials, and local operations (clone, sign-in, repo spawn).',
-          '   Restrict who can reach it at the edge: a Tailscale ACL, a reverse proxy with',
-          '   auth (Cloudflare Access, oauth2-proxy), or a firewall.',
-          '',
-        ].join('\n'),
-      ),
-    );
-  }
-
   const portFromCli = opts.port !== undefined ? Number(opts.port) : undefined;
   const portFromEnv = envLayer.overrides.find((o) => o.envVar === 'PORT')?.value as
     | number
@@ -450,7 +440,7 @@ export async function runStartCommand(config: Config, opts: StartCommandOptions)
 
     if (
       err instanceof serverModule.ExposureConsentError ||
-      err instanceof serverModule.GitHubAuthConfigError ||
+      err instanceof serverModule.RepoNameError ||
       err instanceof serverModule.GitHubAppConfigError ||
       err instanceof serverModule.HostConfigError
     ) {
@@ -539,7 +529,7 @@ export async function runStartCommand(config: Config, opts: StartCommandOptions)
 
   console.log(
     renderBanner({
-      name: 'open-knowledge',
+      name: 'gitquire',
       version: PACKAGE_VERSION,
       localUrl,
       networkUrl,

@@ -6,7 +6,12 @@ import { DOOR_TOKEN_SOCKET_ENV } from '../door-token.ts';
 import { HOST_KEY_ENV, HOST_LABEL_ENV } from '../host/names.ts';
 import { repoChange } from '../host/renames.ts';
 import type { DoorHost, Refusal } from '../host/types.ts';
-import { INTERNAL_REQUEST_HEADER, INTERNAL_SECRET_ENV } from '../internal-request.ts';
+import {
+  handSecret,
+  INTERNAL_REQUEST_HEADER,
+  SECRET_PIPE_STDIO,
+  secretPipeEnv,
+} from '../internal-request.ts';
 import {
   containerMemory,
   freeMemory,
@@ -40,27 +45,17 @@ const PASSED_SETTINGS = new Set([
   'GITQUIRE_GIT_NAME',
   'GITQUIRE_GIT_EMAIL',
   'GITQUIRE_AI_CHAT',
-  'GITQUIRE_ASK_AI',
   'GITQUIRE_ANTHROPIC_BASE_URL',
   'GITQUIRE_MISTRAL_BASE_URL',
-  'GITQUIRE_ADMINS',
   'GITQUIRE_CHAT_WEBHOOK_URL',
   'GITQUIRE_CHAT_FORMAT',
   'GITQUIRE_SEMANTIC_SEARCH',
   'GITQUIRE_EMBEDDINGS_API_KEY',
   'GITQUIRE_EMBEDDINGS_URL',
-  'GITQUIRE_EMBEDDINGS_BASE_URL',
   'GITQUIRE_EMBEDDINGS_MODEL',
   'GITQUIRE_EMBEDDINGS_DIMENSIONS',
   'GITQUIRE_NAMING',
-  'GITQUIRE_SYNC_MODE',
-  'GITQUIRE_AUTO_SYNC_MODE',
-  'GITQUIRE_COMMIT_EMAIL_FORMAT',
-  'GITQUIRE_HOST',
-  'GITQUIRE_HOST_URL',
-  'GITQUIRE_HOST_API_URL',
-  'GITQUIRE_GITHUB_WEB_URL',
-  'GITQUIRE_GITHUB_API_URL',
+  'GITQUIRE_AGENTS_FILE',
   'GITQUIRE_LANG',
   'GITQUIRE_LOG_LEVEL',
   'GITQUIRE_CONSOLE_LEVEL',
@@ -105,17 +100,7 @@ function isPassed(name: string): boolean {
   return PASSED_SYSTEM.has(upper);
 }
 
-const HOST_SETTINGS = new Set([
-  'GITQUIRE_HOST',
-  'GITQUIRE_HOST_URL',
-  'GITQUIRE_HOST_API_URL',
-  'GITQUIRE_GITHUB_WEB_URL',
-  'GITQUIRE_GITHUB_API_URL',
-  'GITQUIRE_COMMIT_EMAIL_FORMAT',
-  'GITQUIRE_ADMINS',
-]);
-
-function furtherHostEnv(host: HostSettings): Record<string, string> {
+function hostEnv(host: HostSettings): Record<string, string> {
   const addresses: Record<string, string> =
     host.kind === 'forgejo'
       ? { GITQUIRE_HOST_URL: host.webUrl, GITQUIRE_HOST_API_URL: host.apiUrl }
@@ -123,7 +108,7 @@ function furtherHostEnv(host: HostSettings): Record<string, string> {
   return {
     GITQUIRE_HOST: host.kind,
     ...addresses,
-    ...(host.key === host.kind ? {} : { [HOST_KEY_ENV]: host.key }),
+    [HOST_KEY_ENV]: host.key,
     [HOST_LABEL_ENV]: host.label,
     ...(host.commitEmailFormat === undefined
       ? {}
@@ -135,26 +120,22 @@ function furtherHostEnv(host: HostSettings): Record<string, string> {
 export function wikiEnv(
   base: Env,
   wiki: WikiRecord,
-  options: { externalUrl: URL; secret: string; tokenSocket: string; host?: HostSettings },
+  options: { externalUrl: URL; tokenSocket: string; host?: HostSettings },
 ): Record<string, string> {
-  const further = options.host !== undefined && !options.host.primary ? options.host : undefined;
   const env: Record<string, string> = {};
   for (const [name, value] of Object.entries(base)) {
     if (value === undefined || !isPassed(name)) continue;
-    if (further !== undefined && HOST_SETTINGS.has(name.toUpperCase())) continue;
     env[name] = value;
   }
-  if (further !== undefined) Object.assign(env, furtherHostEnv(further));
+  if (options.host !== undefined) Object.assign(env, hostEnv(options.host));
   return {
     ...env,
-    GITQUIRE_BEHIND_FRONT_DOOR: 'on',
     GITQUIRE_REPO: `${wiki.owner}/${wiki.name}`,
     [WIKI_NAME_ENV]: wikiName(wiki),
     [REPO_ID_ENV]: String(wiki.id),
     GITQUIRE_EXTERNAL_URL: `${options.externalUrl.origin}${wikiPrefix(wiki)}`,
     GITQUIRE_ALLOW_EXTERNAL: '1',
     GITQUIRE_BIND: '127.0.0.1',
-    [INTERNAL_SECRET_ENV]: options.secret,
     [DOOR_TOKEN_SOCKET_ENV]: options.tokenSocket,
   };
 }
@@ -192,7 +173,7 @@ export interface WikiProcessesDeps {
   log: GateLogger;
   spawn?: SpawnFn;
   get?: (socket: string, path: string, headers: Record<string, string>) => Promise<SocketAnswer>;
-  bootstrap?: (dir: string, env: Record<string, string>) => Promise<void>;
+  bootstrap?: (dir: string, env: Record<string, string>, secret: string) => Promise<void>;
   socketDir?: string;
   idleMs?: number;
   heapMb?: number;
@@ -209,8 +190,8 @@ export class WikiClosedError extends Error {
 
 function runBootstrap(
   cli: readonly string[],
-): (dir: string, env: Record<string, string>) => Promise<void> {
-  return (dir, env) =>
+): (dir: string, env: Record<string, string>, secret: string) => Promise<void> {
+  return (dir, env, secret) =>
     new Promise((resolve, reject) => {
       const [command, ...args] = cli;
       if (command === undefined) {
@@ -219,9 +200,10 @@ function runBootstrap(
       }
       const child: ChildProcess = nodeSpawn(command, [...args, 'gitquire-bootstrap', dir], {
         cwd: dir,
-        env,
-        stdio: 'inherit',
+        env: secretPipeEnv(env),
+        stdio: SECRET_PIPE_STDIO,
       });
+      handSecret(child, secret);
       child.once('error', reject);
       child.once('exit', (code) => {
         if (code === 0) resolve();
@@ -388,7 +370,9 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     });
   }
 
-  async function prepare(wiki: WikiRecord): Promise<{ cwd: string; env: Record<string, string> }> {
+  async function prepare(
+    wiki: WikiRecord,
+  ): Promise<{ cwd: string; env: Record<string, string>; secret: string }> {
     const dir = wikiDir(deps.dataDir, wiki);
     mkdirSync(dir, { recursive: true });
     const secret = randomBytes(32).toString('hex');
@@ -396,13 +380,12 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     bySocket.set(pool.socketPath(wiki.key), wiki.key);
     const env = wikiEnv(deps.env, wiki, {
       externalUrl: deps.externalUrl,
-      secret,
       tokenSocket: deps.tokenSocket(),
       host: deps.hostOf(wiki)?.settings,
     });
-    await bootstrap(dir, env);
+    await bootstrap(dir, env, secret);
     startedAs.set(wiki.key, `${wiki.owner}/${wiki.name}`);
-    return { cwd: dir, env };
+    return { cwd: dir, env, secret };
   }
 
   async function stopIfStoppable(key: string, why: string): Promise<boolean> {

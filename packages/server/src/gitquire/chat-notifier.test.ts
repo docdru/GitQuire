@@ -139,9 +139,7 @@ describe('chat messages behind the front door', () => {
       GITQUIRE_CHAT_WEBHOOK_URL: 'https://chat.acme.com/hooks/abc',
       GITQUIRE_REPO: 'team/handbook',
     };
-    const off = resolveChatConfig(env);
-    const on = resolveChatConfig({ ...env, GITQUIRE_BEHIND_FRONT_DOOR: 'on' });
-    expect(off.kind === 'on' && off.config.wiki).toBe(undefined);
+    const on = resolveChatConfig(env);
     expect(on.kind === 'on' && on.config.wiki).toBe('team/handbook');
   });
 });

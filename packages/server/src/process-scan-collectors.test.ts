@@ -102,8 +102,8 @@ describe('process listing producers', () => {
         producer === 'procps' || format.includes('args') || format.includes('cmdline');
       const control =
         producer === 'Toybox' && format.includes('args')
-          ? 'open-knowledge-server --fixture-control=notes'
-          : '/opt/open-knowledge-server --fixture-control=notes';
+          ? 'gitquire-server --fixture-control=notes'
+          : '/opt/gitquire-server --fixture-control=notes';
       return {
         stdout: [
           'PID COMMAND\n',
@@ -170,7 +170,7 @@ describe('BusyBox process listing', () => {
     pid: 13579,
     comm: 'MainThread',
     exe: '/usr/local/bin/node',
-    cmdline: '/opt/open-knowledge-server /srv/fixture.cjs --fixture-control=notes',
+    cmdline: '/opt/gitquire-server /srv/fixture.cjs --fixture-control=notes',
   };
 
   function argsColumn({ comm, cmdline }: BusyBoxProcess): string {
@@ -275,7 +275,7 @@ describe('process format failures', () => {
       if (program !== 'ps') return emptyOutput(program);
       if (args.includes('pid,cmdline'))
         return { stdout: ['PID CMDLINE\n'], status: 1, stderr: 'process table unreadable\n' };
-      return { stdout: ['PID ARGS\n13579 open-knowledge-server --fixture-control=notes\n'] };
+      return { stdout: ['PID ARGS\n13579 gitquire-server --fixture-control=notes\n'] };
     });
 
     expect(await findOkProcessPids()).toEqual([]);

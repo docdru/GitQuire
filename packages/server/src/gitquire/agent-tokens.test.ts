@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { createRepoAccessCheck, startAccessSweep } from './agent-access.ts';
+import { startAccessSweep } from './agent-access.ts';
 import {
   AgentTokenLimitError,
   createAgentTokenStore,
@@ -103,52 +103,7 @@ describe('agent token store', () => {
   });
 });
 
-describe('repository access check', () => {
-  const repo = { owner: 'acme', name: 'notes' };
-  const api = 'https://api.github.com';
-
-  function fetchReturning(status: number, body: unknown): typeof fetch {
-    return (async () => new Response(JSON.stringify(body), { status })) as typeof fetch;
-  }
-
-  it('allows listed users without asking GitHub', async () => {
-    const check = createRepoAccessCheck(
-      { allowedUsers: new Set(['alice']), repo, githubApiUrl: api },
-      { fetch: () => Promise.reject(new Error('no network')) },
-    );
-    expect(await check('Alice')).toBe('allowed');
-  });
-
-  it('reads the collaborator role with the app token', async () => {
-    const base = { allowedUsers: new Set<string>(), repo, githubApiUrl: api };
-    const token = () => 'inst-token';
-    expect(
-      await createRepoAccessCheck(base, {
-        installationToken: token,
-        fetch: fetchReturning(200, { permission: 'write', role_name: 'write' }),
-      })('bob'),
-    ).toBe('allowed');
-    expect(
-      await createRepoAccessCheck(base, {
-        installationToken: token,
-        fetch: fetchReturning(200, { permission: 'read', role_name: 'read' }),
-      })('bob'),
-    ).toBe('denied');
-    const withStatus = (status: number) =>
-      createRepoAccessCheck(base, { installationToken: token, fetch: fetchReturning(status, {}) });
-    expect(await withStatus(404)('bob')).toBe('denied');
-    expect(await withStatus(502)('bob')).toBe('unknown');
-    expect(await createRepoAccessCheck(base, {})('bob')).toBe('unknown');
-  });
-
-  it('denies unlisted users when there is no repository', async () => {
-    const check = createRepoAccessCheck(
-      { allowedUsers: new Set(['alice']), repo: undefined, githubApiUrl: api },
-      {},
-    );
-    expect(await check('mallory')).toBe('denied');
-  });
-
+describe('access sweep', () => {
   it('sweeps away tokens of people who lost access', async () => {
     const { store } = makeStore();
     const alice = store.createPersonal(ALICE, 'a', 30);

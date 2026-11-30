@@ -46,12 +46,8 @@ import {
   withGitHubAppPushCheck,
   withGitHubAppToken,
 } from './gitquire/index.ts';
-import {
-  describeLegacyDataFolderMigration,
-  migrateLegacyDataFolders,
-} from './gitquire/legacy-data-folder.ts';
+import { startedByFrontDoor } from './gitquire/internal-request.ts';
 import { listenOnUnixSocket, unixSocketFromEnv } from './gitquire/process-pool/socket-listener.ts';
-import { behindFrontDoorFromEnv } from './gitquire/request-person.ts';
 import { stopWikiAndDrafts } from './gitquire/stop-order.ts';
 import { createShellHeaderSetter } from './http/shell-csp.ts';
 import {
@@ -309,14 +305,13 @@ async function bootServerInner(
   const ingressPolicy = buildIngressPolicy({ serverRuntime });
   const unixSocket = unixSocketFromEnv(process.env);
   const tcpPort = unixSocket === undefined ? opts.port : undefined;
-  const behindFrontDoor = behindFrontDoorFromEnv(process.env);
   const stopDeadlineMs = stopDeadlineMsFromEnv(process.env);
   let stopDeadline = Number.POSITIVE_INFINITY;
   const timeLeftToStop = (): number => Math.max(0, stopDeadline - Date.now());
-  const finalPushTimeoutMs = behindFrontDoor
+  const finalPushTimeoutMs = startedByFrontDoor()
     ? () => Math.min(FINAL_PUSH_MAX_MS, Math.max(0, timeLeftToStop() - STOP_RESERVE_MS))
     : 0;
-  configureHostFromEnv(process.env, opts.projectDir ?? opts.contentDir);
+  configureHostFromEnv(process.env);
   const gitHubAppTokens = await startGitHubAppTokensFromEnv(process.env, log);
   const repoPin = doorSyncPinFromEnv(
     process.env,
@@ -324,10 +319,7 @@ async function bootServerInner(
     opts.projectDir ?? opts.contentDir,
     log,
   );
-  const accessGate = createAccessGateFromEnv(process.env, serverRuntime, log, {
-    projectDir: opts.projectDir ?? opts.contentDir,
-    tokens: gitHubAppTokens,
-  });
+  const accessGate = createAccessGateFromEnv(process.env, log);
   const liveServer: LiveServerHandle = {};
   const gitquireHttp = createGitQuireHttp(process.env, {
     liveServer,
@@ -380,9 +372,6 @@ async function bootServerInner(
   }
 
   const projectDir = opts.projectDir ?? opts.contentDir;
-  for (const line of describeLegacyDataFolderMigration(migrateLegacyDataFolders(projectDir))) {
-    getLogger('boot').warn({ projectDir }, line);
-  }
   const okDir = resolve(projectDir, GQ_DIR);
   const configPath = resolve(okDir, 'config.yml');
   if (!existsSync(configPath)) {
@@ -813,20 +802,20 @@ async function bootServerInner(
           );
         }),
     );
-    await stopWikiAndDrafts(behindFrontDoor, {
+    await stopWikiAndDrafts({
       stopDrafts: () =>
         runStep(
           'gitquire.stopChildren',
           () => gitquireHttp.stopChildren(),
           undefined,
-          behindFrontDoor ? timeLeftToStop() : NORMAL_CHILDREN_STOP_BUDGET_MS,
+          startedByFrontDoor() ? timeLeftToStop() : NORMAL_CHILDREN_STOP_BUDGET_MS,
         ),
       flushWiki: () =>
         runStep(
           'destroyHocuspocus',
           () => destroyHocuspocus(),
           hocuspocus,
-          behindFrontDoor ? timeLeftToStop() : 0,
+          startedByFrontDoor() ? timeLeftToStop() : 0,
         ),
     });
     await runStep('shutdownTelemetry', () => shutdownTelemetry());

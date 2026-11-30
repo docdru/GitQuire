@@ -7,7 +7,6 @@ import {
   createActionItemMentions,
   WRITER_WINDOW_MS,
 } from './action-item-mentions.ts';
-import type { AccessVerdict } from './agent-access.ts';
 import {
   type ChatPost,
   chatStatePath,
@@ -15,10 +14,8 @@ import {
   resolveChatConfig,
 } from './chat-notifier.ts';
 import { GitHubUnavailableError } from './github-app.ts';
-import { parseGitHubRepo } from './github-auth-config.ts';
 import { type GitHubPullsClient, GitHubRequestError } from './github-pulls.ts';
 import { parseHostKind } from './host/names.ts';
-import { type MailConfig, type MailMessage, resolveMailConfig, sendMail } from './mail.ts';
 import {
   buildInbox,
   createMentionReadStore,
@@ -33,11 +30,10 @@ import { namingRuleFromEnv } from './naming.ts';
 import { listPageMentions, type PageMentions, pageMentionsIn } from './page-mentions.ts';
 import { createObjectListCache, type PageFacts, pageFacts } from './page-objects.ts';
 import { createPageScan, docNameForPath, type ScanFilter, type ScannedPage } from './page-scan.ts';
-import { createSingleWikiPeople, type SingleWikiPeople } from './people/single-wiki.ts';
-import { allowedLoginsFrom, createPeopleDirectory, peopleStatePath } from './people.ts';
+import { createPeopleDirectory, peopleStatePath } from './people.ts';
 import { recentDocumentWriter } from './principal-directory.ts';
 import { type RunGit, runGitSync } from './repo-bootstrap.ts';
-import { behindFrontDoorFromEnv } from './request-person.ts';
+import { parseGitHubRepo } from './repo-ref.ts';
 import { createTypedLinkListCache } from './typed-links.ts';
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -56,25 +52,20 @@ export interface GitQuireRoutesDeps {
   mentionStateFile?: string;
   contentDir?: string;
   contentFilter?: () => ScanFilter | undefined;
-  sendMail?: (config: MailConfig, message: MailMessage) => Promise<void>;
-  mailRoundMs?: number;
+  chatRoundMs?: number;
   chatStateFile?: string;
   postToChat?: ChatPost;
   extraMentions?: () => Mention[];
   notify?: boolean;
-  canOpen?: (login: string) => Promise<AccessVerdict>;
 }
 
 export interface GitQuireRoutes {
-  recordAddress?: SingleWikiPeople['recordAddress'];
-  peopleStore?: SingleWikiPeople['store'];
   handle: (req: IncomingMessage, res: ServerResponse) => boolean;
-  mailRound: () => Promise<number>;
   chatRound: () => Promise<number>;
   stop: () => void;
 }
 
-const DEFAULT_MAIL_ROUND_MS = 60_000;
+const DEFAULT_CHAT_ROUND_MS = 60_000;
 
 class HttpError extends Error {
   readonly status: number;
@@ -254,7 +245,7 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
       throw new HttpError(
         501,
         'github-not-configured',
-        'Pull requests need the GitHub App (GITHUB_APP_ID and its private key).',
+        "Pull requests need GitQuire's token for this wiki's repository, which the front door hands out.",
       );
     }
     return deps.pulls;
@@ -402,7 +393,6 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
   }
   const people = createPeopleDirectory({
     stateFile: peopleStatePath(deps.projectDir),
-    allowedLogins: allowedLoginsFrom(deps.env?.GITQUIRE_ALLOWED_USERS),
     ...(deps.pulls?.collaborators === undefined ? {} : { collaborators: deps.pulls.collaborators }),
     onError: (err) => deps.log.warn({ err }, '[gitquire] could not read or save the people list'),
   });
@@ -417,30 +407,10 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
     sendJson(res, 200, { people: await people.list(), me: user.login });
   }
 
-  const behindFrontDoor = behindFrontDoorFromEnv(deps.env ?? process.env);
   const mentionReads = createMentionReadStore(
     deps.mentionStateFile ?? mentionStatePath(deps.projectDir),
   );
 
-  const mail = resolveMailConfig(deps.env ?? process.env);
-  if (mail.kind === 'invalid') {
-    deps.log.warn({ reason: mail.reason }, '[gitquire-mail] email for mentions is off');
-  }
-  const single = behindFrontDoor
-    ? undefined
-    : createSingleWikiPeople({
-        projectDir: deps.projectDir,
-        env: deps.env ?? process.env,
-        log: deps.log,
-        mail,
-        send: deps.sendMail ?? sendMail,
-        mentions: mentionIndex,
-        readIds: (id) => mentionReads.readIds(id),
-        sessionUser: (req) => deps.sessionUser?.(req),
-        sameOrigin: isSameOrigin,
-        ...(deps.canOpen === undefined ? {} : { canOpen: deps.canOpen }),
-      });
-  const mailer = single?.mailer;
   const chat = resolveChatConfig(deps.env ?? process.env);
   if (chat.kind === 'invalid') {
     deps.log.warn({ reason: chat.reason }, '[gitquire-chat] chat notifications are off');
@@ -455,18 +425,15 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
           log: deps.log,
         })
       : undefined;
-  const rounds =
-    deps.notify === false ? [] : [mailer, chatNotifier].filter((job) => job !== undefined);
-
-  function startMailRounds(): NodeJS.Timeout | undefined {
-    if (rounds.length === 0) return undefined;
+  function startChatRounds(): NodeJS.Timeout | undefined {
+    if (deps.notify === false || chatNotifier === undefined) return undefined;
     const timer = setInterval(() => {
-      for (const job of rounds) job.round().catch(() => undefined);
-    }, deps.mailRoundMs ?? DEFAULT_MAIL_ROUND_MS);
+      chatNotifier.round().catch(() => undefined);
+    }, deps.chatRoundMs ?? DEFAULT_CHAT_ROUND_MS);
     timer.unref();
     return timer;
   }
-  const mailTimer = startMailRounds();
+  const chatTimer = startChatRounds();
 
   function listMentions(req: IncomingMessage, res: ServerResponse): void {
     const user = deps.sessionUser?.(req);
@@ -481,7 +448,6 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
       return;
     }
     people.remember(user);
-    single?.seen(user);
     const inbox = buildInbox(user, mentionIndex.all(), mentionReads.readIds(user.id));
     sendJson(res, 200, {
       enabled: true,
@@ -535,10 +501,9 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
     }
     if (path === '/api/gitquire/people' && method === 'GET') return listPeople(req, res);
     if (
-      (path === '/api/gitquire/me/settings' ||
-        path === '/api/gitquire/mentions/email' ||
-        path === '/api/gitquire/mentions/email/confirm') &&
-      single === undefined
+      path === '/api/gitquire/me/settings' ||
+      path === '/api/gitquire/mentions/email' ||
+      path === '/api/gitquire/mentions/email/confirm'
     ) {
       throw new HttpError(404, 'served-by-front-door', 'The front door answers this.');
     }
@@ -551,10 +516,6 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
   function handle(req: IncomingMessage, res: ServerResponse): boolean {
     const path = new URL(req.url ?? '/', 'http://gitquire.invalid').pathname;
     if (!path.startsWith('/api/gitquire/')) return false;
-    if (single?.routes.handles(path, req.method ?? 'GET')) {
-      single.routes.handle(req, res, single.who(req), path);
-      return true;
-    }
     route(req, res, path).catch((err: unknown) => {
       if (res.headersSent) {
         if (!res.writableEnded) res.end();
@@ -579,11 +540,7 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
 
   return {
     handle,
-    ...(single === undefined
-      ? {}
-      : { recordAddress: single.recordAddress, peopleStore: single.store }),
-    mailRound: () => mailer?.round() ?? Promise.resolve(0),
     chatRound: () => chatNotifier?.round() ?? Promise.resolve(0),
-    stop: () => clearInterval(mailTimer),
+    stop: () => clearInterval(chatTimer),
   };
 }

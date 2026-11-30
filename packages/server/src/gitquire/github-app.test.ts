@@ -9,7 +9,6 @@ import {
   type GitHubAppClient,
   type GitHubAppConfig,
   GitHubUnavailableError,
-  resolveGitHubAppConfig,
   retryWhileUnavailable,
   startInstallationTokenManager,
 } from './github-app.ts';
@@ -18,7 +17,6 @@ import {
   basicAuthHeader,
   bootstrapRepository,
   ensureAutoSyncMode,
-  parseAutoSyncMode,
 } from './repo-bootstrap.ts';
 
 const { privateKey, publicKey } = generateKeyPairSync('rsa', {
@@ -43,51 +41,6 @@ const CONFIG: GitHubAppConfig = {
 function decodePart(part: string): Record<string, unknown> {
   return JSON.parse(Buffer.from(part, 'base64url').toString('utf8'));
 }
-
-describe('resolveGitHubAppConfig', () => {
-  it('stays off without any app settings', () => {
-    expect(resolveGitHubAppConfig({})).toBeUndefined();
-  });
-
-  it('names missing settings', () => {
-    expect(() => resolveGitHubAppConfig({ GITHUB_APP_ID: '1' })).toThrow(
-      'GITHUB_APP_PRIVATE_KEY_FILE (or GITHUB_APP_PRIVATE_KEY), GITQUIRE_REPO',
-    );
-  });
-
-  it('accepts an inline key with escaped newlines', () => {
-    const config = resolveGitHubAppConfig({
-      GITHUB_APP_ID: '1',
-      GITHUB_APP_PRIVATE_KEY: privateKey.replace(/\n/g, '\\n'),
-      GITQUIRE_REPO: 'acme/notes',
-      GITQUIRE_BRANCH: 'wiki',
-    });
-    expect(config?.privateKeyPem).toBe(privateKey);
-    expect(config?.branch).toBe('wiki');
-  });
-
-  it('reads the key from a file', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'gq-key-'));
-    const file = join(dir, 'app.pem');
-    writeFileSync(file, privateKey);
-    const config = resolveGitHubAppConfig({
-      GITHUB_APP_ID: '1',
-      GITHUB_APP_PRIVATE_KEY_FILE: file,
-      GITQUIRE_REPO: 'acme/notes',
-    });
-    expect(config?.privateKeyPem).toBe(privateKey);
-  });
-
-  it('rejects something that is not a PEM key', () => {
-    expect(() =>
-      resolveGitHubAppConfig({
-        GITHUB_APP_ID: '1',
-        GITHUB_APP_PRIVATE_KEY: 'not a key',
-        GITQUIRE_REPO: 'acme/notes',
-      }),
-    ).toThrow('not a PEM file');
-  });
-});
 
 describe('createAppJwt', () => {
   it('signs an RS256 app token GitHub accepts', () => {
@@ -446,41 +399,24 @@ describe('retrying while GitHub is unavailable', () => {
     ).rejects.toThrow('down');
     expect(attempts).toBe(3);
   });
-
-  it('derives the git host from GITQUIRE_GITHUB_WEB_URL', () => {
-    const config = resolveGitHubAppConfig({
-      GITHUB_APP_ID: '1',
-      GITHUB_APP_PRIVATE_KEY: privateKey,
-      GITQUIRE_REPO: 'acme/notes',
-      GITQUIRE_GITHUB_WEB_URL: 'https://github.example.com/',
-    });
-    expect(config?.gitHost).toBe('github.example.com');
-    expect(config?.githubWebUrl).toBe('https://github.example.com');
-  });
 });
 
 describe('auto-sync mode', () => {
-  it('parses the mode with full as the default', () => {
-    expect(parseAutoSyncMode(undefined)).toBe('full');
-    expect(parseAutoSyncMode('Follow')).toBe('follow');
-    expect(() => parseAutoSyncMode('sometimes')).toThrow('GITQUIRE_SYNC_MODE');
-  });
-
-  it('writes the mode once and keeps a later choice', () => {
+  it('writes full sync once and keeps a later choice', () => {
     const dir = mkdtempSync(join(tmpdir(), 'gq-sync-'));
     const file = join(dir, '.gitquire', 'local', 'config.yml');
-    expect(ensureAutoSyncMode(dir, 'full')).toBe('written');
+    expect(ensureAutoSyncMode(dir)).toBe('written');
     expect(readFileSync(file, 'utf8')).toBe('autoSync:\n  mode: full\n');
-    expect(ensureAutoSyncMode(dir, 'off')).toBe('kept');
+    expect(ensureAutoSyncMode(dir)).toBe('kept');
     expect(readFileSync(file, 'utf8')).toBe('autoSync:\n  mode: full\n');
   });
 
   it('appends to an existing local config without autoSync', () => {
     const dir = mkdtempSync(join(tmpdir(), 'gq-sync-'));
     const file = join(dir, '.gitquire', 'local', 'config.yml');
-    ensureAutoSyncMode(dir, 'full');
+    ensureAutoSyncMode(dir);
     writeFileSync(file, 'server:\n  port: 8080');
-    expect(ensureAutoSyncMode(dir, 'follow')).toBe('written');
-    expect(readFileSync(file, 'utf8')).toBe('server:\n  port: 8080\nautoSync:\n  mode: follow\n');
+    expect(ensureAutoSyncMode(dir)).toBe('written');
+    expect(readFileSync(file, 'utf8')).toBe('server:\n  port: 8080\nautoSync:\n  mode: full\n');
   });
 });

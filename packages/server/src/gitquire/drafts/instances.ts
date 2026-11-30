@@ -1,7 +1,6 @@
 import { existsSync, rmSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { GateLogger } from '../access-gate.ts';
-import { INTERNAL_SECRET_ENV } from '../internal-request.ts';
 import { containerMemory, makeRoom, type ReadMemory } from '../process-pool/memory.ts';
 import {
   createProcessPool,
@@ -16,10 +15,9 @@ import type { DraftRecord } from './model.ts';
 type Env = Readonly<Record<string, string | undefined>>;
 
 export const DRAFT_INSTANCE_ENV = DRAFT_SLUG_ENV;
-const STOP_GRACE_MS = 20_000;
 export const STOP_DEADLINE_ENV = 'GITQUIRE_STOP_DEADLINE_MS';
-const BEHIND_DRAFT_STOP_DEADLINE_MS = 25_000;
-const BEHIND_DRAFT_STOP_GRACE_MS = 30_000;
+const DRAFT_STOP_DEADLINE_MS = 25_000;
+const DRAFT_STOP_GRACE_MS = 30_000;
 
 export interface DraftInstancesDeps {
   baseDir: string;
@@ -28,7 +26,6 @@ export interface DraftInstancesDeps {
   env: Env;
   internalSecret: string;
   log: GateLogger;
-  behindFrontDoor?: boolean;
   prepare: (draft: DraftRecord, dir: string) => Promise<void>;
   stillOpen?: (slug: string) => boolean;
   spawn?: SpawnFn;
@@ -68,7 +65,7 @@ export function createDraftInstances(deps: DraftInstancesDeps): DraftInstances {
     idleMs: deps.idleMs,
     closedIdleMs: deps.closedIdleMs,
     heapMb: deps.heapMb,
-    stopGraceMs: deps.behindFrontDoor === true ? BEHIND_DRAFT_STOP_GRACE_MS : STOP_GRACE_MS,
+    stopGraceMs: DRAFT_STOP_GRACE_MS,
     now: deps.now,
   });
   const memory = deps.memory ?? (() => containerMemory());
@@ -118,11 +115,9 @@ export function createDraftInstances(deps: DraftInstancesDeps): DraftInstances {
           [DRAFT_INSTANCE_ENV]: draft.slug,
           [DRAFT_TITLE_ENV]: draft.title,
           [DRAFT_BASE_ENV]: draft.base,
-          [INTERNAL_SECRET_ENV]: deps.internalSecret,
-          ...(deps.behindFrontDoor === true
-            ? { [STOP_DEADLINE_ENV]: String(BEHIND_DRAFT_STOP_DEADLINE_MS) }
-            : {}),
+          [STOP_DEADLINE_ENV]: String(DRAFT_STOP_DEADLINE_MS),
         },
+        secret: deps.internalSecret,
       };
     });
   }

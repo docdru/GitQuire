@@ -6,7 +6,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { chatStatePath } from './chat-notifier.ts';
 import { createMentionCounts } from './front-door/mention-counts.ts';
 import type { WikiRecord } from './front-door/wiki-table.ts';
-import type { MailMessage } from './mail.ts';
 import { mentionStatePath } from './mentions.ts';
 import { createGitQuireRoutes } from './routes.ts';
 
@@ -104,7 +103,6 @@ function setUp() {
     chatStatePath(dir),
     JSON.stringify({ version: 1, since: '2020-01-01T00:00:00Z', posted: [] }),
   );
-  const sent: MailMessage[] = [];
   const posted: unknown[] = [];
   const routes = createGitQuireRoutes({
     projectDir: dir,
@@ -112,33 +110,26 @@ function setUp() {
     sessionUser: () => alice,
     notify: false,
     env: {
-      GITQUIRE_SMTP_URL: 'smtps://mail.example.com',
-      GITQUIRE_MAIL_FROM: 'wiki@example.com',
       GITQUIRE_EXTERNAL_URL: 'https://brain.example.com/',
       GITQUIRE_CHAT_WEBHOOK_URL: 'https://hooks.slack.com/services/T/B/X',
-    },
-    sendMail: async (_config, message) => {
-      sent.push(message);
     },
     postToChat: async (_url, payload) => {
       posted.push(payload);
     },
   });
-  return { root, dir, routes, sent, posted };
+  return { root, dir, routes, posted };
 }
 
 describe('a mention in page text', () => {
-  it('never notifies: no inbox entry, no unread count, no mail, no chat message', async () => {
-    const { root, dir, routes, sent, posted } = setUp();
+  it('never notifies: no inbox entry, no unread count, no chat message', async () => {
+    const { root, dir, routes, posted } = setUp();
     try {
       write(join(dir, 'plan.md'), PAGE_ONLY);
       const listed = await call(routes, '/api/gitquire/page-mentions?login=alice');
       expect((listed.body.mentions as unknown[]).length).toBe(2);
       const inbox = await call(routes, '/api/gitquire/mentions');
       expect(inbox.body).toMatchObject({ enabled: true, unread: 0, mentions: [] });
-      expect(await routes.mailRound()).toBe(0);
       expect(await routes.chatRound()).toBe(0);
-      expect(sent).toEqual([]);
       expect(posted).toEqual([]);
       const counts = createMentionCounts(root);
       expect(counts.unread(alice, wikiRecord)).toBe(0);
@@ -148,17 +139,15 @@ describe('a mention in page text', () => {
   });
 
   it('is told apart from a comment mention on the same page, which does notify', async () => {
-    const { dir, routes, sent, posted } = setUp();
+    const { dir, routes, posted } = setUp();
     try {
       write(join(dir, 'plan.md'), WITH_COMMENT);
       const inbox = await call(routes, '/api/gitquire/mentions');
       expect(inbox.body.unread).toBe(1);
       expect((inbox.body.mentions as { kind: string }[]).map((m) => m.kind)).toEqual(['comment']);
-      expect(await routes.mailRound()).toBe(1);
       expect(await routes.chatRound()).toBe(1);
-      expect(sent).toHaveLength(1);
       expect(posted).toHaveLength(1);
-      expect(sent[0]?.text).toContain('please look');
+      expect(JSON.stringify(posted[0])).toContain('please look');
       const listed = await call(routes, '/api/gitquire/page-mentions');
       expect((listed.body.mentions as { snippet: string }[]).map((m) => m.snippet)).toEqual([
         'Ask @alice about the budget.',

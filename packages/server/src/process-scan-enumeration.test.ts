@@ -106,7 +106,7 @@ describe('process enumeration', () => {
   });
 
   it('keeps carriage returns inside a process command', async () => {
-    providePsOutput(['PID COMMAND\n12345 unrelated\r97531 open-knowledge-server notes\n', row]);
+    providePsOutput(['PID COMMAND\n12345 unrelated\r97531 gitquire-server notes\n', row]);
 
     expect(await scanLockProcesses()).toEqual({
       candidates: [{ lockDir, pid: fixturePid, source: 'lock-dir-argument' }],
@@ -127,7 +127,7 @@ describe('process enumeration', () => {
   it('keeps multiline command text within its owning process', async () => {
     providePsOutput([
       'PID COMMAND\n',
-      '13579 unrelated\\01297531 open-knowledge-server notes\n',
+      '13579 unrelated\\01297531 gitquire-server notes\n',
       `${row}\n`,
     ]);
 

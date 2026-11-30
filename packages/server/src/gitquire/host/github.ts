@@ -117,10 +117,10 @@ export function createGitHubDoorHost(
     return { status: response.status, body };
   }
 
-  function apiHeaders(token: string): Record<string, string> {
+  function apiHeaders(token: string | undefined): Record<string, string> {
     return {
       Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${token}`,
+      ...(token === undefined ? {} : { Authorization: `Bearer ${token}` }),
       'User-Agent': 'GitQuire',
       'X-GitHub-Api-Version': GITHUB_API_VERSION,
     };
@@ -128,7 +128,7 @@ export function createGitHubDoorHost(
 
   async function call(
     path: string,
-    token: string,
+    token: string | undefined,
     init: { method?: string; body?: unknown } = {},
   ): Promise<Answer> {
     let response: Response;
@@ -294,28 +294,6 @@ export function createGitHubDoorHost(
     if (answer.status === 403 || answer.status === 404) return { state: 'gone' };
     const repo = answer.status === 200 ? githubRepoRecord(answer.body) : undefined;
     return repo === undefined ? { state: 'unreachable' } : { state: 'found', repo };
-  }
-
-  async function repoByName(repo: HostRepo): Promise<RepoLookup> {
-    let token: string;
-    if (deps.app !== undefined) {
-      const minted = await repoToken(deps.app, { owner: repo.owner, name: repo.name });
-      if (minted.state === 'refused') {
-        return minted.refusal === 'removed' ? { state: 'gone' } : minted;
-      }
-      if (minted.state !== 'ok') return minted;
-      token = minted.token;
-    } else {
-      const installation = deps.installationToken?.();
-      if (installation === undefined) return { state: 'unreachable' };
-      token = installation;
-    }
-    const answer = await call(repoPath(repo), token);
-    if (answer.status === 'unreachable') return { state: 'unreachable' };
-    if (answer.status === 401) return { state: 'refused', refusal: 'token' };
-    if (answer.status === 403 || answer.status === 404) return { state: 'gone' };
-    const found = answer.status === 200 ? githubRepoRecord(answer.body) : undefined;
-    return found === undefined ? { state: 'unreachable' } : { state: 'found', repo: found };
   }
 
   async function health(repo: HostRepoRef): Promise<HostHealth> {
@@ -494,7 +472,6 @@ export function createGitHubDoorHost(
     accessByBot,
     addableRepos,
     repoById,
-    repoByName,
     health,
     tokenFor: async (repo) => {
       if (deps.app !== undefined) {
@@ -507,5 +484,10 @@ export function createGitHubDoorHost(
     },
     contentsOf: (repo) => tokens.get(repoKey(repo))?.contents,
     selfCheck: async () => ({ ok: true }),
+    accountExists: async (name) => {
+      const answer = await call(`/users/${encodeURIComponent(name)}`, undefined);
+      if (answer.status === 200) return 'found';
+      return answer.status === 404 ? 'missing' : 'unknown';
+    },
   };
 }

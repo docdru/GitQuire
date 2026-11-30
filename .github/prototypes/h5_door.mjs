@@ -39,8 +39,7 @@ check(
     byName.notes.ownerId === repos.notes.ownerId &&
     byName.notes.blocked === undefined &&
     byName.writer2?.blocked === 'bot-not-admin' &&
-    byName.hidden === undefined &&
-    byName.wiki === undefined,
+    byName.hidden === undefined,
   `GET /user/repos of alice, kept where she is admin and the bot reaches the repo -> ${JSON.stringify(addable)}`,
 );
 
