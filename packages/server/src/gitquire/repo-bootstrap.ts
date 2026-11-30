@@ -83,28 +83,16 @@ export async function bootstrapRepository(
   return { action: 'cloned', branch };
 }
 
-const AUTO_SYNC_MODES = ['off', 'follow', 'full'] as const;
-export type AutoSyncMode = (typeof AUTO_SYNC_MODES)[number];
-
-export function parseAutoSyncMode(value: string | undefined): AutoSyncMode {
-  const mode = (value ?? '').trim().toLowerCase();
-  if (mode === '') return 'full';
-  if ((AUTO_SYNC_MODES as readonly string[]).includes(mode)) return mode as AutoSyncMode;
-  throw new Error(
-    `GITQUIRE_SYNC_MODE must be one of ${AUTO_SYNC_MODES.join(', ')}, got "${value}".`,
-  );
-}
-
-export function ensureAutoSyncMode(dir: string, mode: AutoSyncMode): 'written' | 'kept' {
+export function ensureAutoSyncMode(dir: string): 'written' | 'kept' {
   const file = join(dir, '.gitquire', 'local', 'config.yml');
   if (existsSync(file)) {
     const current = readFileSync(file, 'utf8');
     if (/^autoSync\s*:/m.test(current)) return 'kept';
     const separator = current === '' || current.endsWith('\n') ? '' : '\n';
-    appendFileSync(file, `${separator}autoSync:\n  mode: ${mode}\n`);
+    appendFileSync(file, `${separator}autoSync:\n  mode: full\n`);
     return 'written';
   }
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, `autoSync:\n  mode: ${mode}\n`);
+  writeFileSync(file, 'autoSync:\n  mode: full\n');
   return 'written';
 }

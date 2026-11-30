@@ -8,14 +8,35 @@ import type { SessionUser } from '../access-gate.ts';
 import { listenOnUnixSocket } from '../process-pool/socket-listener.ts';
 import { createChatHistoryStore } from './history.ts';
 import { createChatKeyStore } from './key-store.ts';
-import { localChatKeys, localChatUsage } from './person-data.ts';
+import type { ChatKeys, ChatUsage } from './person-data.ts';
 import { type ChatProviders, ProviderError, type ProviderTurn } from './providers.ts';
 import { type ChatRoutes, createChatRoutes } from './routes.ts';
-import { createChatUsageStore } from './usage.ts';
+import { type UsageEntry, usageReport, withUsage } from './usage.ts';
 import type { OpenWikiTools } from './wiki-tools.ts';
 
 const ALICE: SessionUser = { id: 7, login: 'alice', name: 'Alice', avatarUrl: '' };
 const BOB: SessionUser = { id: 8, login: 'bob', name: 'Bob', avatarUrl: '' };
+function memoryKeys(store: ReturnType<typeof createChatKeyStore>): ChatKeys {
+  return {
+    info: async (_req, user) => store.info(user.id),
+    get: async (_req, user, provider) => store.get(user.id, provider),
+    set: async (_req, user, provider, key, now) => store.set(user.id, provider, key, now),
+    remove: async (_req, user, provider) => store.remove(user.id, provider),
+  };
+}
+
+function memoryUsage(): ChatUsage {
+  const byPerson = new Map<number, UsageEntry[]>();
+  return {
+    add: async (_req, user, entry) => {
+      const next = withUsage(byPerson.get(user.id) ?? [], entry);
+      if (next !== undefined) byPerson.set(user.id, next);
+    },
+    report: async (_req, user, now) => usageReport(byPerson.get(user.id) ?? [], now, 90),
+    purgeExpired: () => 0,
+  };
+}
+
 const silentLog = { info() {}, warn() {}, error() {} };
 
 interface Harness {
@@ -73,9 +94,9 @@ async function harness(options: {
     async close() {},
   });
   const routes = createChatRoutes({
-    keys: localChatKeys(createChatKeyStore(dir, 's'.repeat(40))),
+    keys: memoryKeys(createChatKeyStore(dir, 's'.repeat(40))),
     history: createChatHistoryStore(dir),
-    usage: localChatUsage(createChatUsageStore(dir)),
+    usage: memoryUsage(),
     providers,
     openTools,
     sessionUser: (req) => {

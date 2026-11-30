@@ -42,7 +42,7 @@ def setup():
     }, auth=f.ADMIN)
     if status not in (201, 409):
         raise RuntimeError(f"create repo: {status} {body}")
-    for user, perm in (("alice", "write"), ("bob", "write"), ("gitquire-bot", "write")):
+    for user, perm in (("alice", "admin"), ("bob", "write"), ("gitquire-bot", "write")):
         f.call("PUT", f"/repos/team/wiki/collaborators/{user}", {"permission": perm}, auth=f.ADMIN)
     status, unlimited = f.make_token("gitquire-bot", "gitquire-checks", ["read:repository", "read:user"])
     if status != 201:
@@ -85,9 +85,9 @@ def gq(method, path, op, body=None, headers=None):
         return err.code, f.parse(err.read()), dict(err.headers)
 
 
-def sign_in(user):
-    op = f.web_login(user)
-    status, _, headers = f.get_html(op, GQ + "/auth/forgejo/login?next=%2F")
+def sign_in(user, start="/auth/forgejo/login?next=%2F", op=None):
+    op = op or f.web_login(user)
+    status, _, headers = f.get_html(op, GQ + start)
     location = headers.get("Location", "")
     if status != 302 or not location.startswith(f.BASE):
         return op, status, f"login answered {status} {location}"
@@ -134,25 +134,73 @@ def main_commits():
     return body if status == 200 and isinstance(body, list) else []
 
 
+WIKI = "/w/forgejo/team/wiki"
+
+
+def gq_agent_token(op, label):
+    req = urllib.request.Request(GQ + "/auth/forgejo/agents", method="POST",
+                                 data=urllib.parse.urlencode({"label": label}).encode(),
+                                 headers={"Content-Type": "application/x-www-form-urlencoded",
+                                          "Accept": "text/html", "Origin": GQ})
+    try:
+        with op.open(req, timeout=60) as resp:
+            status, page = resp.status, resp.read().decode(errors="replace")
+    except urllib.error.HTTPError as err:
+        status, page = err.code, err.read().decode(errors="replace")
+    match = re.search(r"gqa_[0-9a-f]{16}_[A-Za-z0-9_-]{32,}", page)
+    return status, match.group(0) if match else None
+
+
+def listed_wikis(token):
+    agent = Mcp(token, base=GQ)
+    status, _ = agent.start()
+    if status != 200:
+        return status, None
+    _, wikis = agent.call("list_wikis", {})
+    return status, [w.get("wiki") for w in (wikis or {}).get("structuredContent", {}).get("wikis", [])]
+
+
+def add_check():
+    alice, status, detail = sign_in("alice")
+    check("R17", status == 302, f"alice signs in at the front door -> {status} {detail if status != 302 else ''}")
+    sign_in("alice", "/auth/forgejo/add-wiki?next=%2F", alice)
+    status, addable, _ = gq("GET", "/api/front-door/addable", alice)
+    repo = next((r for r in addable.get("repos", []) if r.get("name") == "wiki"), {}) if isinstance(addable, dict) else {}
+    check("R17", repo.get("blocked") == "bot-not-admin",
+          f"with the bot only a writer, team/wiki is offered as blocked -> {status} {repo}")
+    status, refused, _ = gq("POST", "/api/front-door/wikis", alice, {"id": repo.get("id"), "token": os.environ["REPO_TOKEN"]},
+                            headers={"Origin": GQ})
+    check("R17", status == 409 and isinstance(refused, dict) and refused.get("error") == "bot-not-admin",
+          f"Make this a wiki is refused until the bot is an administrator -> {status} {refused}")
+    make_bot_admin()
+    sign_in("alice", "/auth/forgejo/add-wiki?next=%2F", alice)
+    status, made, _ = gq("POST", "/api/front-door/wikis", alice, {"id": repo.get("id"), "token": os.environ["REPO_TOKEN"]},
+                         headers={"Origin": GQ})
+    key = made.get("wiki", {}).get("key") if isinstance(made, dict) else None
+    check("R17", status == 201 and key is not None, f"with the bot an administrator, team/wiki becomes a wiki -> {status} {made}")
+    if key:
+        env_out([f"H5_WIKI_KEY={key}"])
+
+
 def run_tests():
-    logs = docker("logs", CONTAINER, check_ok=False).stdout + docker("logs", CONTAINER, check_ok=False).stderr
-    check("H5 sync", "Cloned team/wiki" in logs or "Using the existing checkout" in logs,
-          "gitquire-bootstrap cloned the repository with the limited token")
+    key = os.environ.get("H5_WIKI_KEY", "")
+    folder = f"/data/wikis/{key}"
+    post = {"Origin": GQ}
 
     alice, status, detail = sign_in("alice")
     check("H5 sign-in", status == 302, f"alice signs in through Forgejo -> {status} {detail if status != 302 else ''}")
-    status, me, _ = gq("GET", "/auth/me", alice)
+    status, me, _ = gq("GET", f"{WIKI}/auth/me", alice)
     alice_id = me.get("id") if isinstance(me, dict) else None
     check("H5 sign-in", status == 200 and isinstance(me, dict) and me.get("login") == "alice"
           and me.get("principalId") == f"forgejo-{alice_id}",
-          f"/auth/me -> {status} login={me.get('login') if isinstance(me, dict) else me} principalId={me.get('principalId') if isinstance(me, dict) else ''}")
+          f"{WIKI}/auth/me -> {status} login={me.get('login') if isinstance(me, dict) else me} principalId={me.get('principalId') if isinstance(me, dict) else ''}")
     check("H3", isinstance(me, dict) and me.get("email") == "alice@noreply.127.0.0.1",
           f"commit email {me.get('email') if isinstance(me, dict) else ''}")
 
-    _, status, page = sign_in("dave")
-    check("H5 sign-in", status == 403 and "does not have write access" in str(page)
-          and "Sign in with Forgejo" in str(page),
-          f"dave (no access) is refused -> {status}")
+    dave, status, _ = sign_in("dave")
+    status, body, _ = gq("GET", f"{WIKI}/auth/me", dave)
+    check("H5 sign-in", status == 404 and isinstance(body, dict) and body.get("error") == "not-a-wiki",
+          f"dave (no access to team/wiki) does not reach it; it looks like no wiki at all -> {status} {body}")
 
     marker = f"pulled-{int(time.time())}"
     status, _, _ = f.call("POST", "/repos/team/wiki/contents/pulled.md", {
@@ -161,26 +209,27 @@ def run_tests():
     }, auth=f.ADMIN)
     pulled = False
     for _ in range(60):
-        proc = docker("exec", CONTAINER, "cat", "/data/pulled.md", check_ok=False)
+        gq("GET", f"{WIKI}/api/config", alice)
+        proc = docker("exec", CONTAINER, "cat", f"{folder}/pulled.md", check_ok=False)
         if marker in proc.stdout:
             pulled = True
             break
         time.sleep(3)
-    check("H5 sync", pulled, "a commit made on Forgejo reaches /data (pull)")
+    check("H5 sync", pulled, f"a commit made on Forgejo reaches {folder} (pull)")
 
     message = f"Pushed from GitQuire {int(time.time())}"
     docker("exec", CONTAINER, "sh", "-c",
-           f"cd /data && echo '{message}' >> pushed.md && git add pushed.md && git commit -q -m '{message}'")
-    push = docker("exec", "-w", "/data", CONTAINER, "gitquire", "push", check_ok=False)
+           f"cd {folder} && echo '{message}' >> pushed.md && git add pushed.md && git commit -q -m '{message}'")
     pushed = False
     for _ in range(30):
+        gq("POST", f"{WIKI}/api/sync/trigger", alice, {"op": "sync"}, post)
         if any(c.get("commit", {}).get("message", "").startswith(message) for c in main_commits()):
             pushed = True
             break
         time.sleep(2)
-    check("H5 sync", pushed, f"a commit made in /data reaches Forgejo (push, exit {push.returncode}: {(push.stdout + push.stderr).strip()[-200:]})")
+    check("H5 sync", pushed, "a commit made in the wiki's folder reaches Forgejo (push, with the wiki's own token)")
 
-    status, created, _ = gq("POST", "/api/gitquire/drafts", alice, {"title": "H5 draft", "open": False})
+    status, created, _ = gq("POST", f"{WIKI}/api/gitquire/drafts", alice, {"title": "H5 draft", "open": False}, post)
     draft = created.get("draft", {}) if isinstance(created, dict) else {}
     slug = draft.get("slug")
     check("H5 drafts", status == 201 and slug is not None, f"create a draft -> {status} {created}")
@@ -193,7 +242,7 @@ def run_tests():
             "content": base64.b64encode(b"# From the draft\n").decode(),
             "message": "Edit in the draft", "branch": branch,
         }, auth=f.ADMIN)
-    status, published, _ = gq("POST", f"/api/gitquire/drafts/{slug}/publish", alice, {})
+    status, published, _ = gq("POST", f"{WIKI}/api/gitquire/drafts/{slug}/publish", alice, {}, post)
     state = published.get("draft", {}).get("status") if isinstance(published, dict) else None
     check("H5 drafts", status == 200 and state == "published", f"publish (squash merge) -> {status} {state} {published if status != 200 else ''}")
     status, pulls, _ = f.call("GET", "/repos/team/wiki/pulls?state=closed", auth=f.ADMIN)
@@ -210,35 +259,27 @@ def run_tests():
     check("H5 drafts", status == 404, f"the draft branch is deleted after publishing -> {status}")
 
     bob, status, _ = sign_in("bob")
-    _, page, _ = f.get_html(bob, GQ + "/auth/agents")
-    form = next((g for g in f.forms_of(page) if g["action"] == "/auth/agents"), None)
-    status, page, _ = f.post_form(bob, GQ + "/auth/agents", {"label": "h5"})
-    match = re.search(r"Your new token\..*?<pre>([^<]+)</pre>", page, re.S)
-    token = match.group(1).strip() if match else None
-    check("H5 access", form is not None and token is not None, f"bob creates an agent token -> {status}")
-    mcp_body = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
-        "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "h5", "version": "1"}}}
-    mcp_headers = {"Authorization": f"Bearer {token}", "Accept": "application/json, text/event-stream"}
-    status, _, _ = gq("POST", "/mcp", f.browser(), mcp_body, mcp_headers)
-    check("H5 access", status != 401, f"the token reaches /mcp while bob has access -> {status}")
+    status, token = gq_agent_token(bob, "h5")
+    check("H5 access", status == 200 and token is not None, f"bob creates an agent token at /auth/forgejo/agents -> {status}")
+    status, names = listed_wikis(token) if token else (0, None)
+    check("H5 access", status == 200 and names == ["forgejo/team/wiki"],
+          f"the token reaches /mcp/forgejo and lists team/wiki while bob has access -> {status} {names}")
     status, _, _ = f.call("DELETE", "/repos/team/wiki/collaborators/bob", auth=f.ADMIN)
     check("H5 access", status == 204, f"bob removed from the repository -> {status}")
-    docker("restart", CONTAINER)
-    check("H5 access", wait_ready(), "GitQuire restarted (the access re-check runs at start)")
-    revoked = False
-    for _ in range(20):
-        status, _, _ = gq("POST", "/mcp", f.browser(), mcp_body, mcp_headers)
-        if status == 401:
-            revoked = True
+    cut = False
+    for _ in range(30):
+        status, names = listed_wikis(token) if token else (0, None)
+        if names == [] or status in (401, 403):
+            cut = True
             break
-        time.sleep(2)
-    check("H5 access", revoked, "bob's agent token is revoked after the re-check with the bot's unlimited token (R9, R15)")
-    _, status, _ = sign_in("bob")
-    check("H5 access", status == 403, f"bob can no longer sign in -> {status}")
+        time.sleep(3)
+    check("H5 access", cut, f"after the access re-check bob's agent reaches no wiki (R9, R15) -> {status} {names}")
+    status, body, _ = gq("GET", f"{WIKI}/auth/me", bob)
+    check("H5 access", status == 404, f"bob can no longer open team/wiki -> {status}")
 
     docker("stop", FORGEJO_CONTAINER)
-    status, me, _ = gq("GET", "/auth/me", alice)
-    check("H5 host down", status == 200, f"alice stays signed in while Forgejo is down (R14) -> {status}")
+    status, me, _ = gq("GET", f"{WIKI}/auth/me", alice)
+    check("H5 host down", status == 200, f"alice stays inside team/wiki while Forgejo is down (R14) -> {status}")
     try:
         with urllib.request.urlopen(GQ + "/readyz", timeout=10) as resp:
             ready = resp.status
@@ -246,11 +287,18 @@ def run_tests():
         ready = str(err)
     check("H5 host down", ready == 200, f"GitQuire stays ready while Forgejo is down -> {ready}")
     docker("start", FORGEJO_CONTAINER)
+    for _ in range(60):
+        if f.call("GET", "/version")[0] == 200:
+            break
+        time.sleep(2)
 
-    container_env = docker("exec", CONTAINER, "sh", "-c",
-                           "for p in $(pgrep -f 'gitquire.*start'); do tr '\\0' '\\n' < /proc/$p/environ | grep -c '^GITQUIRE_HOST_TOKEN=' ; done",
-                           check_ok=False).stdout.split()
-    check("H5 R12", None, f"processes holding GITQUIRE_HOST_TOKEN (main process only expected): {container_env}")
+    seen = docker("exec", CONTAINER, "sh", "-c",
+                  "for p in /proc/[0-9]*; do e=$(tr '\\0' '\\n' < $p/environ 2>/dev/null) || continue; "
+                  "echo \"$e\" | grep -q '^GITQUIRE_WIKI_NAME=' || continue; "
+                  "echo \"$e\" | grep -Eq '^(GITQUIRE_HOST_FORGEJO_[A-Z_]*|GITQUIRE_SESSION_SECRET)=' && echo leak; "
+                  "echo editor; done", check_ok=False).stdout.split()
+    check("H5 R12", seen.count("editor") >= 1 and "leak" not in seen,
+          f"editor processes: {seen.count('editor')}, holding the bot token or the session secret: {seen.count('leak')}")
 
 
 def door_setup():
@@ -387,9 +435,10 @@ def agent_token(op, label, path="/auth/forgejo/agents"):
 
 
 class Mcp:
-    def __init__(self, token, path="/mcp/forgejo"):
+    def __init__(self, token, path="/mcp/forgejo", base=None):
         self.token = token
         self.path = path
+        self.base = base or WIKIS
         self.session = None
         self.next_id = 0
 
@@ -398,7 +447,7 @@ class Mcp:
                 "Accept": "application/json, text/event-stream"}
         if self.session:
             hdrs["Mcp-Session-Id"] = self.session
-        req = urllib.request.Request(WIKIS + self.path, data=json.dumps(message).encode(),
+        req = urllib.request.Request(self.base + self.path, data=json.dumps(message).encode(),
                                      method="POST", headers=hdrs)
         try:
             with urllib.request.urlopen(req, timeout=180) as resp:
@@ -618,19 +667,12 @@ def wikis_test():
         check("Wikis R10", proc.returncode == 0, f"team/{name} is checked out in /data/wikis/{key}/")
     leaks = docker("exec", WIKIS_CONTAINER, "sh", "-c",
                    "for p in /proc/[0-9]*; do e=$(tr '\\0' '\\n' < $p/environ 2>/dev/null) || continue; "
-                   "echo \"$e\" | grep -q '^GITQUIRE_BEHIND_FRONT_DOOR=on' || continue; "
-                   "echo \"$e\" | grep -Eq '^(GITQUIRE_HOST_TOKEN|GITQUIRE_HOST_CLIENT_SECRET|GITQUIRE_SESSION_SECRET)=' && echo leak; "
+                   "echo \"$e\" | grep -q '^GITQUIRE_WIKI_NAME=' || continue; "
+                   "echo \"$e\" | grep -Eq '^(GITQUIRE_HOST_TOKEN|GITQUIRE_HOST_CLIENT_SECRET|GITQUIRE_HOST_FORGEJO_[A-Z_]*|GITQUIRE_SESSION_SECRET)=' && echo leak; "
                    "echo editor; done", check_ok=False).stdout.split()
     check("Wikis R12", leaks.count("editor") >= 2 and "leak" not in leaks,
           f"editor processes: {leaks.count('editor')}, holding the bot token or a secret: {leaks.count('leak')}")
     wikis_mcp(alice, dave)
-
-
-def start_check():
-    out = os.environ.get("START_CHECK_OUTPUT", "")
-    code = os.environ.get("START_CHECK_EXIT", "")
-    check("R17", code == "78" and "must be an administrator" in out,
-          f"start with the bot as writer stops with exit {code}: {out.strip().splitlines()[-1] if out.strip() else ''}")
 
 
 def summary():
@@ -650,8 +692,7 @@ if __name__ == "__main__":
     elif step == "door":
         door_setup()
     elif step == "admin":
-        start_check()
-        make_bot_admin()
+        add_check()
         summary()
     elif step == "test":
         run_tests()

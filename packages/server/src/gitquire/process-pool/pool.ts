@@ -1,14 +1,23 @@
-import { type ChildProcess, spawn as nodeSpawn } from 'node:child_process';
+import { type ChildProcess, spawn as nodeSpawn, type StdioOptions } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { GateLogger } from '../access-gate.ts';
-import { internalRequestHeaders } from '../internal-request.ts';
+import {
+  handSecret,
+  internalRequestHeaders,
+  SECRET_PIPE_STDIO,
+  secretPipeEnv,
+} from '../internal-request.ts';
 
 type Env = Record<string, string | undefined>;
 
 export const SOCKET_ENV = 'GITQUIRE_SOCKET';
+export const PROCESS_HEAP_ENV = 'GITQUIRE_PROCESS_HEAP_MB';
+export const DEFAULT_PROCESS_HEAP_MB = 256;
+const MIN_PROCESS_HEAP_MB = 64;
+const MAX_PROCESS_HEAP_MB = 65_536;
 export const STOP_STATE_PATH = '/api/gitquire/stop-state';
 const READY_TIMEOUT_MS = 120_000;
 const READY_POLL_MS = 300;
@@ -20,7 +29,7 @@ const ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 export type SpawnFn = (
   command: string,
   args: readonly string[],
-  options: { cwd: string; env: Env; stdio: 'inherit' },
+  options: { cwd: string; env: Env; stdio: StdioOptions },
 ) => ChildProcess;
 
 export interface SocketAnswer {
@@ -33,6 +42,7 @@ export type SocketGet = (socketPath: string, path: string) => Promise<SocketAnsw
 export interface ChildSpec {
   cwd: string;
   env: Env;
+  secret?: string;
 }
 
 export interface ProcessPoolDeps {
@@ -44,7 +54,9 @@ export interface ProcessPoolDeps {
   spawn?: SpawnFn;
   get?: SocketGet;
   idleMs?: number;
+  closedIdleMs?: number;
   stopGraceMs?: number;
+  heapMb?: number;
   now?: () => number;
 }
 
@@ -55,6 +67,7 @@ interface Running {
   exited: Promise<void>;
   lastUsed: number;
   holds: number;
+  closedAt: number | undefined;
 }
 
 export interface StopState {
@@ -68,10 +81,12 @@ export interface ProcessPool {
   hold: (id: string) => () => void;
   isRunning: (id: string) => boolean;
   running: () => string[];
+  unheld: () => Array<{ id: string; idleSinceMs: number }>;
   stop: (id: string) => Promise<void>;
   halt: (id: string) => Promise<void>;
   exclusive: <T>(id: string, work: () => Promise<T>) => Promise<T>;
   stopState: (id: string) => Promise<StopState | undefined>;
+  sweep: () => void;
   stopAll: () => Promise<void>;
 }
 
@@ -111,6 +126,30 @@ export function parseStopState(answer: SocketAnswer): StopState | undefined {
   }
 }
 
+export class ProcessHeapSettingError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ProcessHeapSettingError';
+  }
+}
+
+export function processHeapMb(env: Readonly<Env>): number | undefined {
+  const raw = env[PROCESS_HEAP_ENV]?.trim();
+  if (raw === undefined || raw === '') return DEFAULT_PROCESS_HEAP_MB;
+  if (['0', 'off'].includes(raw.toLowerCase())) return undefined;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < MIN_PROCESS_HEAP_MB || value > MAX_PROCESS_HEAP_MB) {
+    throw new ProcessHeapSettingError(
+      `${PROCESS_HEAP_ENV} must be a whole number of megabytes between ${MIN_PROCESS_HEAP_MB} and ${MAX_PROCESS_HEAP_MB}, or 0 for no limit, got "${raw}".`,
+    );
+  }
+  return value;
+}
+
+export function heapArgs(heapMb: number | undefined): string[] {
+  return heapMb === undefined ? [] : [`--max-old-space-size=${heapMb}`];
+}
+
 function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -120,6 +159,7 @@ export function createProcessPool(deps: ProcessPoolDeps): ProcessPool {
     deps.spawn ?? ((command, args, options) => nodeSpawn(command, [...args], options));
   const get = deps.get ?? socketGet;
   const idleMs = deps.idleMs ?? DEFAULT_IDLE_MS;
+  const closedIdleMs = deps.closedIdleMs;
   const stopGraceMs = deps.stopGraceMs ?? DEFAULT_STOP_GRACE_MS;
   const now = deps.now ?? Date.now;
   let socketDir = deps.socketDir;
@@ -192,15 +232,21 @@ export function createProcessPool(deps: ProcessPoolDeps): ProcessPool {
   async function start(id: string, spec: () => Promise<ChildSpec>): Promise<string> {
     refuseWhenClosing(id);
     const socket = socketFor(id);
-    const { cwd, env } = await spec();
+    const { cwd, env, secret } = await spec();
     refuseWhenClosing(id);
     const [command, ...args] = deps.cli;
     if (command === undefined)
       throw new Error(`GitQuire does not know how to start a ${deps.label} process.`);
     rmSync(socket, { force: true });
-    const childEnv: Env = { ...env, [SOCKET_ENV]: socket };
-    delete childEnv.PORT;
-    const child = spawn(command, [...args, 'start'], { cwd, env: childEnv, stdio: 'inherit' });
+    const plainEnv: Env = { ...env, [SOCKET_ENV]: socket };
+    delete plainEnv.PORT;
+    const childEnv = secret === undefined ? plainEnv : secretPipeEnv(plainEnv);
+    const child = spawn(command, [...heapArgs(deps.heapMb), ...args, 'start'], {
+      cwd,
+      env: childEnv,
+      stdio: secret === undefined ? 'inherit' : SECRET_PIPE_STDIO,
+    });
+    if (secret !== undefined) handSecret(child, secret);
     const exited = new Promise<void>((resolve) => {
       child.once('exit', () => resolve());
       child.once('error', () => resolve());
@@ -212,6 +258,7 @@ export function createProcessPool(deps: ProcessPoolDeps): ProcessPool {
       ready: Promise.resolve(socket),
       lastUsed: now(),
       holds: 0,
+      closedAt: undefined,
     };
     entry.ready = waitReady(id, socket, exited);
     entries.set(id, entry);
@@ -275,14 +322,20 @@ export function createProcessPool(deps: ProcessPoolDeps): ProcessPool {
     removeSocketDir();
   });
 
-  const sweep = setInterval(() => {
+  function sweepIdle(): void {
     for (const [id, entry] of entries) {
-      if (entry.holds === 0 && now() - entry.lastUsed > idleMs) {
+      const closedLongEnough =
+        entry.closedAt !== undefined &&
+        closedIdleMs !== undefined &&
+        now() - entry.lastUsed > closedIdleMs;
+      if (entry.holds === 0 && (now() - entry.lastUsed > idleMs || closedLongEnough)) {
         deps.log.info({ id }, `${tag} stopping an idle process`);
         void exclusive(id, () => halt(id));
       }
     }
-  }, SWEEP_MS);
+  }
+
+  const sweep = setInterval(sweepIdle, SWEEP_MS);
   sweep.unref();
 
   return {
@@ -296,20 +349,27 @@ export function createProcessPool(deps: ProcessPoolDeps): ProcessPool {
       const entry = entries.get(id);
       if (entry === undefined) return () => {};
       entry.holds++;
+      entry.closedAt = undefined;
       let released = false;
       return () => {
         if (released) return;
         released = true;
         entry.holds--;
         entry.lastUsed = now();
+        if (entry.holds === 0) entry.closedAt = now();
       };
     },
     isRunning: (id) => entries.has(id),
     running: () => [...entries.keys()],
+    unheld: () =>
+      [...entries]
+        .filter(([, entry]) => entry.holds === 0)
+        .map(([id, entry]) => ({ id, idleSinceMs: entry.lastUsed })),
     stop: (id) => exclusive(id, () => halt(id)),
     halt,
     exclusive,
     stopState,
+    sweep: sweepIdle,
     stopAll: async () => {
       closing = true;
       clearInterval(sweep);

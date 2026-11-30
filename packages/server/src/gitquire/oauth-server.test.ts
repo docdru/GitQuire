@@ -4,17 +4,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { describe, expect, it } from 'vitest';
-import { createAccessGate, SESSION_COOKIE } from './access-gate.ts';
 import type { AccessVerdict } from './agent-access.ts';
 import { type AgentTokenStore, createAgentTokenStore } from './agent-tokens.ts';
-import { resolveGitHubAuthConfig } from './github-auth-config.ts';
 import {
   createOAuthServer,
   isAllowedRedirectUri,
   isMetadataDocumentClientId,
+  type OAuthServer,
   pkceChallenge,
 } from './oauth-server.ts';
-import { encodeSigned } from './signed-cookie.ts';
 
 const SECRET = 'y'.repeat(40);
 const NOW = Date.UTC(2026, 10, 11, 12, 0, 0);
@@ -22,13 +20,7 @@ const EXTERNAL = 'https://wiki.example.com';
 const CALLBACK = 'https://claude.ai/api/mcp/auth_callback';
 const CIMD = 'https://claude.ai/oauth/claude-code-client-metadata';
 const VERIFIER = 'v'.repeat(50);
-const ENV_WITHOUT_CONNECTORS = {
-  GITHUB_APP_CLIENT_ID: 'Iv1.client',
-  GITHUB_APP_CLIENT_SECRET: 'client-secret',
-  GITQUIRE_SESSION_SECRET: SECRET,
-  GITQUIRE_REPO: 'acme/notes',
-};
-const ENV = { ...ENV_WITHOUT_CONNECTORS, GITQUIRE_MCP_CONNECTORS: 'on' };
+const HOST = { label: 'GitHub', signInPath: '/auth/github/login' };
 const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
 const ALICE = { id: 42, login: 'alice', name: 'Alice A', avatarUrl: 'https://a/42' };
 
@@ -75,9 +67,7 @@ function fakeRequest(
   }) as unknown as IncomingMessage;
 }
 
-const cookie = `${SESSION_COOKIE}=${encodeURIComponent(
-  encodeSigned(SECRET, { v: 1, ...ALICE, exp: Math.floor(NOW / 1000) + 3600 }),
-)}`;
+const cookie = 'gq_session=alice';
 
 function metadataFetch(): typeof fetch {
   return (async (input: string | URL | Request) => {
@@ -89,29 +79,37 @@ function metadataFetch(): typeof fetch {
   }) as typeof fetch;
 }
 
-type Gate = Pick<ReturnType<typeof createAccessGate>, 'handleRequest'>;
-
-interface SetupOptions {
-  env?: Record<string, string>;
-  access?: AccessVerdict;
+interface Gate {
+  handleRequest: (req: IncomingMessage, res: ServerResponse) => boolean;
 }
 
-function setup(options: SetupOptions = {}): {
+function setup(options: { access?: AccessVerdict } = {}): {
   store: AgentTokenStore;
-  gate: ReturnType<typeof createAccessGate>;
+  gate: Gate;
+  oauth: OAuthServer;
 } {
   const file = join(mkdtempSync(join(tmpdir(), 'gq-oauth-')), 'tokens.json');
   const store = createAgentTokenStore({ file, log: silentLog, now: () => NOW });
-  const config = resolveGitHubAuthConfig(options.env ?? ENV, { externalUrl: EXTERNAL });
-  if (config === undefined) throw new Error('expected auth');
-  const gate = createAccessGate(config, {
+  const oauth = createOAuthServer({
+    hostKey: 'github',
+    host: HOST,
+    agentsPagePath: '/auth/github/agents',
+    externalUrl: new URL(EXTERNAL),
+    secret: SECRET,
+    store,
     log: silentLog,
-    now: () => NOW,
-    fetch: metadataFetch(),
-    agentTokens: store,
+    sessionUser: (req) => (req.headers.cookie === cookie ? ALICE : undefined),
     checkAccess: async () => options.access ?? 'allowed',
+    fetch: metadataFetch(),
+    now: () => NOW,
   });
-  return { store, gate };
+  const gate: Gate = {
+    handleRequest: (req, res) => {
+      const url = new URL(req.url ?? '/', EXTERNAL);
+      return oauth.handle(req, res, url.pathname, url.search);
+    },
+  };
+  return { store, gate, oauth };
 }
 
 async function send(
@@ -134,12 +132,12 @@ function authorizeQuery(clientId: string): string {
     code_challenge: pkceChallenge(VERIFIER),
     code_challenge_method: 'S256',
     state: 'xyz',
-    resource: `${EXTERNAL}/mcp`,
+    resource: `${EXTERNAL}/mcp/github`,
   }).toString();
 }
 
 async function approve(gate: Gate, clientId: string) {
-  const consent = await send(gate, `/oauth/authorize?${authorizeQuery(clientId)}`, {
+  const consent = await send(gate, `/oauth/github/authorize?${authorizeQuery(clientId)}`, {
     headers: { cookie },
   });
   expect(consent.status).toBe(200);
@@ -147,7 +145,7 @@ async function approve(gate: Gate, clientId: string) {
   const form = new URLSearchParams(authorizeQuery(clientId));
   form.set('csrf', csrf);
   form.set('decision', 'allow');
-  const approved = await send(gate, '/oauth/authorize', {
+  const approved = await send(gate, '/oauth/github/authorize', {
     method: 'POST',
     headers: { cookie, origin: EXTERNAL, 'content-type': 'application/x-www-form-urlencoded' },
     body: form.toString(),
@@ -157,7 +155,7 @@ async function approve(gate: Gate, clientId: string) {
 }
 
 async function exchange(gate: Gate, fields: Record<string, string>): Promise<FakeResponse> {
-  return send(gate, '/oauth/token', {
+  return send(gate, '/oauth/github/token', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(fields).toString(),
@@ -165,36 +163,39 @@ async function exchange(gate: Gate, fields: Record<string, string>): Promise<Fak
 }
 
 describe('OAuth discovery', () => {
-  it('points /mcp callers at the protected-resource metadata', async () => {
-    const { gate } = setup();
-    const res = await send(gate, '/mcp', { method: 'POST' });
-    expect(res.status).toBe(401);
-    expect(res.headers['WWW-Authenticate']).toBe(
-      `Bearer resource_metadata="${EXTERNAL}/.well-known/oauth-protected-resource/mcp"`,
+  it('points /mcp/github callers at the protected-resource metadata', async () => {
+    const { gate, oauth } = setup();
+    expect(oauth.wwwAuthenticate()).toBe(
+      `Bearer resource_metadata="${EXTERNAL}/.well-known/oauth-protected-resource/mcp/github"`,
     );
     const resource = JSON.parse(
-      (await send(gate, '/.well-known/oauth-protected-resource/mcp')).body,
+      (await send(gate, '/.well-known/oauth-protected-resource/mcp/github')).body,
     );
     expect(resource).toMatchObject({
-      resource: `${EXTERNAL}/mcp`,
-      authorization_servers: [EXTERNAL],
+      resource: `${EXTERNAL}/mcp/github`,
+      authorization_servers: [`${EXTERNAL}/oauth/github`],
     });
-    const server = JSON.parse((await send(gate, '/.well-known/oauth-authorization-server')).body);
+    const server = JSON.parse(
+      (await send(gate, '/.well-known/oauth-authorization-server/oauth/github')).body,
+    );
     expect(server).toMatchObject({
-      issuer: EXTERNAL,
-      token_endpoint: `${EXTERNAL}/oauth/token`,
+      issuer: `${EXTERNAL}/oauth/github`,
+      token_endpoint: `${EXTERNAL}/oauth/github/token`,
       code_challenge_methods_supported: ['S256'],
       client_id_metadata_document_supported: true,
     });
   });
 
-  it('stays off unless GITQUIRE_MCP_CONNECTORS is set', async () => {
-    const { gate } = setup({ env: ENV_WITHOUT_CONNECTORS });
-    const res = await send(gate, '/mcp', { method: 'POST' });
-    expect(res.headers['WWW-Authenticate']).toBe('Bearer');
-    const wellKnown = fakeResponse();
-    gate.handleRequest(fakeRequest('/.well-known/oauth-authorization-server'), wellKnown.res);
-    expect(wellKnown.status).not.toBe(200);
+  it('answers nothing for the unkeyed addresses of the retired single wiki', () => {
+    const { gate } = setup();
+    for (const path of [
+      '/.well-known/oauth-authorization-server',
+      '/.well-known/oauth-protected-resource/mcp',
+      '/oauth/authorize',
+      '/oauth/token',
+    ]) {
+      expect(gate.handleRequest(fakeRequest(path), fakeResponse().res)).toBe(false);
+    }
   });
 });
 
@@ -204,7 +205,7 @@ describe('OAuth sign-in for connectors', () => {
     const back = await approve(gate, CIMD);
     expect(back.origin + back.pathname).toBe(CALLBACK);
     expect(back.searchParams.get('state')).toBe('xyz');
-    expect(back.searchParams.get('iss')).toBe(EXTERNAL);
+    expect(back.searchParams.get('iss')).toBe(`${EXTERNAL}/oauth/github`);
     const code = back.searchParams.get('code') ?? '';
 
     const tokens = await exchange(gate, {
@@ -222,16 +223,6 @@ describe('OAuth sign-in for connectors', () => {
       label: 'Claude',
       owner: { login: 'alice' },
     });
-
-    const mcp = fakeResponse();
-    const passed = gate.handleRequest(
-      fakeRequest('/mcp', {
-        method: 'POST',
-        headers: { authorization: `Bearer ${body.access_token}` },
-      }),
-      mcp.res,
-    );
-    expect(passed).toBe(false);
 
     const reused = await exchange(gate, {
       grant_type: 'authorization_code',
@@ -254,7 +245,7 @@ describe('OAuth sign-in for connectors', () => {
 
   it('registers a client dynamically and accepts it', async () => {
     const { gate } = setup();
-    const registered = await send(gate, '/oauth/register', {
+    const registered = await send(gate, '/oauth/github/register', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ client_name: 'Cursor', redirect_uris: [CALLBACK] }),
@@ -267,7 +258,7 @@ describe('OAuth sign-in for connectors', () => {
 
   it('registers a confidential client like Le Chat and checks its secret', async () => {
     const { gate } = setup();
-    const registered = await send(gate, '/oauth/register', {
+    const registered = await send(gate, '/oauth/github/register', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
@@ -307,7 +298,7 @@ describe('OAuth sign-in for connectors', () => {
     });
     expect(wrongSecret.status).toBe(401);
 
-    const tokens = await send(gate, '/oauth/token', {
+    const tokens = await send(gate, '/oauth/github/token', {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded', authorization: basic },
       body: new URLSearchParams(fields).toString(),
@@ -326,7 +317,7 @@ describe('OAuth sign-in for connectors', () => {
 
   it('refuses an unknown token endpoint auth method', async () => {
     const { gate } = setup();
-    const registered = await send(gate, '/oauth/register', {
+    const registered = await send(gate, '/oauth/github/register', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
@@ -363,19 +354,20 @@ describe('OAuth sign-in for connectors', () => {
     expect(JSON.parse(res.body).error).toBe('invalid_grant');
   });
 
-  it('at the front door, refuses a new connection while access is unknown, but renews one', async () => {
+  it('refuses a new connection while access is unknown, but renews one', async () => {
+    let verdict: AccessVerdict = 'unknown';
     const file = join(mkdtempSync(join(tmpdir(), 'gq-oauth-')), 'tokens.json');
     const store = createAgentTokenStore({ file, log: silentLog, now: () => NOW });
-    let verdict: AccessVerdict = 'unknown';
     const oauth = createOAuthServer({
+      hostKey: 'github',
+      host: HOST,
+      agentsPagePath: '/auth/github/agents',
       externalUrl: new URL(EXTERNAL),
       secret: SECRET,
       store,
       log: silentLog,
       sessionUser: (req) => (req.headers.cookie === cookie ? ALICE : undefined),
       checkAccess: async () => verdict,
-      severalWikis: true,
-      refuseUnknownAtSignIn: true,
       fetch: metadataFetch(),
       now: () => NOW,
     });
@@ -415,31 +407,31 @@ describe('OAuth sign-in for connectors', () => {
 
   it('sends signed-out people through GitHub sign-in first', async () => {
     const { gate } = setup();
-    const res = await send(gate, `/oauth/authorize?${authorizeQuery(CIMD)}`);
+    const res = await send(gate, `/oauth/github/authorize?${authorizeQuery(CIMD)}`);
     expect(res.status).toBe(302);
     const location = String(res.headers.Location);
-    expect(location.startsWith('/auth/github/login?next=%2Foauth%2Fauthorize')).toBe(true);
+    expect(location.startsWith('/auth/github/login?next=%2Foauth%2Fgithub%2Fauthorize')).toBe(true);
   });
 
   it('refuses an unregistered redirect URI without redirecting', async () => {
     const { gate } = setup();
     const query = new URLSearchParams(authorizeQuery(CIMD));
     query.set('redirect_uri', 'https://evil.example/callback');
-    const res = await send(gate, `/oauth/authorize?${query}`, { headers: { cookie } });
+    const res = await send(gate, `/oauth/github/authorize?${query}`, { headers: { cookie } });
     expect(res.status).toBe(400);
     expect(res.headers.Location).toBeUndefined();
   });
 
   it('honours Cancel on the consent page', async () => {
     const { gate } = setup();
-    const consent = await send(gate, `/oauth/authorize?${authorizeQuery(CIMD)}`, {
+    const consent = await send(gate, `/oauth/github/authorize?${authorizeQuery(CIMD)}`, {
       headers: { cookie },
     });
     const csrf = /name="csrf" value="([^"]+)"/.exec(consent.body)?.[1] ?? '';
     const form = new URLSearchParams(authorizeQuery(CIMD));
     form.set('csrf', csrf);
     form.set('decision', 'deny');
-    const res = await send(gate, '/oauth/authorize', {
+    const res = await send(gate, '/oauth/github/authorize', {
       method: 'POST',
       headers: { cookie, origin: EXTERNAL },
       body: form.toString(),

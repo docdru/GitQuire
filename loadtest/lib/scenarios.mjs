@@ -3,10 +3,19 @@ import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { setTimeout as wait } from 'node:timers/promises';
 import { converged, onHost, onServer } from './checks.mjs';
-import { fakeControl, hostFile, serverLogs, settings, stopFake, stopServer } from './env.mjs';
+import {
+  fakeControl,
+  hostFile,
+  inServer,
+  serverLogs,
+  settings,
+  stopFake,
+  stopServer,
+} from './env.mjs';
 import { generateBareRepo, pagePath } from './generate.mjs';
 
 const page = (i) => pagePath(i, 10);
+
 import { MarkerBoard, Reader, Typist } from './people.mjs';
 import { Sampler } from './sampler.mjs';
 import { memorySummary, Recorder } from './stats.mjs';
@@ -21,6 +30,13 @@ function seedRepo(pages, commits) {
 
 function probes(target, admin, wikiPaths) {
   let stopped = false;
+  let last = performance.now();
+  const lagTimer = setInterval(() => {
+    const now = performance.now();
+    const recorder = typeof target === 'function' ? target() : target;
+    recorder.add('client.lag', Math.max(0, now - last - 20));
+    last = now;
+  }, 20);
   const loop = async () => {
     while (!stopped) {
       const recorder = typeof target === 'function' ? target() : target;
@@ -42,9 +58,23 @@ function probes(target, admin, wikiPaths) {
   };
   const running = loop();
   return async () => {
+    clearInterval(lagTimer);
     stopped = true;
     await running;
   };
+}
+
+async function startProfiler(wiki) {
+  const { profileWanted, StallProfiler } = await import('./stalls.mjs');
+  if (!profileWanted()) return undefined;
+  const profiler = new StallProfiler({ key: `github-${wiki.id}` });
+  try {
+    await profiler.start();
+    return profiler;
+  } catch (err) {
+    console.log(`[loadtest] stall profile not started: ${err.message ?? err}`);
+    return undefined;
+  }
 }
 
 async function finish(world, sampler, stopProbes) {
@@ -122,9 +152,21 @@ async function mixedLoad({
       for (const t of typists) {
         checks.push(await onServer(world.admin, wiki.path, t.docName, t.markers, 90_000));
       }
+      recorder.count(
+        'client.reopens',
+        typists.reduce((n, t) => n + t.editor.reopens, 0),
+      );
+      recorder.count(
+        'client.replayed',
+        typists.reduce((n, t) => n + t.editor.replayed, 0),
+      );
       for (const t of typists) t.close();
       const lost = checks.filter((c) => !c.ok).reduce((n, c) => n + c.missing, 0);
       recorder.count('lost.server', lost);
+      recorder.count(
+        'doubled.server',
+        checks.reduce((n, c) => n + (c.doubled ?? 0), 0),
+      );
       return { typists, checks };
     },
   };
@@ -142,6 +184,7 @@ export const scenarios = {
         wikis: [{ name: 'idle', seedBare }],
         persons: 1,
         open: false,
+        serverEnv: { GITQUIRE_WIKI_IDLE_MINUTES: '0.5' },
       });
       sampler.start();
       sampler.mark('no-wiki-open');
@@ -149,6 +192,17 @@ export const scenarios = {
       sampler.mark('one-wiki-open');
       const openMs = await openWiki(world.admin, world.wikis[0].path);
       await wait(Math.min(hold, 60_000));
+      sampler.mark('asleep');
+      await world.admin.call('POST', `${world.wikis[0].path}api/sync/trigger`, {});
+      const key = `wiki:github-${world.wikis[0].id}`;
+      const sleepStarted = Date.now();
+      while (Date.now() - sleepStarted < 240_000) {
+        const sample = sampler.take();
+        if (sample !== undefined && sample.groups[key] === undefined) break;
+        await wait(2000);
+      }
+      const asleep = Date.now() - sleepStarted < 240_000;
+      const wakeMs = asleep ? await openWiki(world.admin, world.wikis[0].path) : null;
       const samples = sampler.stop();
       await teardown();
       return {
@@ -156,6 +210,7 @@ export const scenarios = {
         startMs: world.startMs,
         addMs: world.addMs[0],
         firstOpenMs: openMs,
+        wakeMs,
         memoryNoWiki: memorySummary(samples, 'no-wiki-open'),
         memory: memorySummary(samples, 'one-wiki-open'),
         ...recorder.result(),
@@ -216,6 +271,7 @@ export const scenarios = {
       recorder.count('lost.converge', together.ok ? 0 : together.missing);
       recorder.count('diverged.clients', together.ok ? 0 : together.differing);
       recorder.count('lost.server', server.ok ? 0 : server.missing);
+      recorder.count('doubled.server', server.doubled ?? 0);
       recorder.count('lost.host', host.ok ? 0 : host.missing);
       return {
         level: { editors },
@@ -234,6 +290,7 @@ export const scenarios = {
       const seedBare = seedRepo(1000, 1000);
       const world = await setupWorld({ wikis: [{ name: 'team', seedBare }], persons: people + 1 });
       const wiki = world.wikis[0];
+      const profiler = await startProfiler(wiki);
       const sampler = new Sampler();
       sampler.start();
       const stopProbes = probes(recorder, world.admin, () => [wiki.path]);
@@ -248,9 +305,15 @@ export const scenarios = {
         hubs: [0, 1, 2].map(page),
       });
       await load.done();
+      const stalls = await profiler?.stop();
       const samples = await finish(world, sampler, stopProbes);
       await teardown();
-      return { level: { people }, memory: memorySummary(samples), ...recorder.result() };
+      return {
+        level: { people },
+        memory: memorySummary(samples),
+        ...(stalls === undefined ? {} : { stalls }),
+        ...recorder.result(),
+      };
     },
   },
 
@@ -273,6 +336,7 @@ export const scenarios = {
       const world = await setupWorld({ wikis: [{ name: 'big', seedBare }], persons: 11 });
       sampler.start();
       const wiki = world.wikis[0];
+      const profiler = await startProfiler(wiki);
       const hub = page(1);
       const readyStarted = performance.now();
       let backlinksReady = null;
@@ -323,9 +387,11 @@ export const scenarios = {
         }
         await wait(1000);
       }
+      const stalls = await profiler?.stop();
       const samples = await finish(world, sampler, stopProbes);
       await teardown();
       return {
+        ...(stalls === undefined ? {} : { stalls }),
         level: { pages, commits },
         generateMs: Math.round(genMs),
         addMs: world.addMs[0],
@@ -348,7 +414,8 @@ export const scenarios = {
     cumulative: true,
     levels: (quick) => (quick ? [1, 5] : [1, 5, 10, 20, 40]),
     async runAll(levels, { hold, seed, sink }) {
-      const max = Math.max(...levels);
+      const shape = (level) => (typeof level === 'number' ? { wikis: level } : level);
+      const max = Math.max(...levels.map((level) => shape(level).wikis));
       const seedBare = seedRepo(200, 200);
       const wikis = Array.from({ length: max }, (_, i) => ({
         name: `wiki${String(i + 1).padStart(2, '0')}`,
@@ -358,21 +425,32 @@ export const scenarios = {
       const sampler = new Sampler();
       sampler.start();
       const open = [];
+      let probed = [];
       let recorder = new Recorder();
       const stopProbes = probes(
         () => recorder,
         world.admin,
-        () => open.map((w) => w.path),
+        () => probed.map((w) => w.path),
       );
       const results = sink;
       const loads = [];
       let nextLogin = 2;
-      for (const count of levels) {
+      for (const level of levels) {
+        const { wikis: count, active } = shape(level);
+        const name = active === undefined ? `wikis-${count}` : `wikis-${count}-active-${active}`;
         recorder = new Recorder();
-        sampler.mark(`wikis-${count}`);
+        sampler.mark(name);
+        let busy = false;
         while (open.length < count) {
           const wiki = world.wikis[open.length];
-          recorder.add('wiki.coldOpen', await openWiki(world.admin, wiki.path));
+          try {
+            recorder.add('wiki.coldOpen', await openWiki(world.admin, wiki.path));
+          } catch (err) {
+            if (!err.busy) throw err;
+            recorder.count('wiki.busy');
+            busy = true;
+            break;
+          }
           open.push(wiki);
           const sessions = await signInMany(3, nextLogin);
           nextLogin += 3;
@@ -381,9 +459,11 @@ export const scenarios = {
             sessions,
           });
         }
+        const inUse = active === undefined ? loads : loads.slice(-active);
+        probed = inUse.map((load) => load.wiki);
         const until = Date.now() + hold;
         const running = [];
-        for (const { wiki, sessions } of loads) {
+        for (const { wiki, sessions } of inUse) {
           running.push(
             mixedLoad({ world, wiki, sessions, recorder, until, editorShare: 0.34, seed }),
           );
@@ -394,8 +474,14 @@ export const scenarios = {
         recorder.add('door.wikiList', performance.now() - listStarted);
         recorder.count(`door.wikiList.status.${list.status}`);
         await Promise.all(started.map((s) => s.done()));
-        const memory = memorySummary(sampler.samples, `wikis-${count}`);
-        results.push({ level: { wikis: count }, memory, ...recorder.result() });
+        const memory = memorySummary(sampler.samples, name);
+        results.push({
+          level: active === undefined ? { wikis: count } : { wikis: count, active },
+          wikisOpen: open.length,
+          memory,
+          ...recorder.result(),
+        });
+        if (busy) break;
         if (memory !== null && memory.peakMb > 0.95 * parseMemory(settings.memory)) break;
       }
       await stopProbes();
@@ -425,6 +511,7 @@ export const scenarios = {
       );
       const liveSessions = await signInMany(5, 2);
       const drafters = [];
+      let draftsBusy = false;
       let nextLogin = 7;
       const results = sink;
       for (const count of levels) {
@@ -467,7 +554,16 @@ export const scenarios = {
             seed: seed + typists.length,
           });
           const opened = performance.now();
-          await t.open();
+          try {
+            await t.open();
+          } catch (err) {
+            const probe = await d.session.call('GET', `${wiki.path}api/documents`);
+            t.close();
+            if (probe.status !== 503) throw err;
+            recorder.count('draft.busy');
+            draftsBusy = true;
+            break;
+          }
           recorder.add('draft.open', performance.now() - opened);
           typists.push(t);
         }
@@ -476,7 +572,13 @@ export const scenarios = {
         await wait(3000);
         for (const t of typists) t.close();
         const memory = memorySummary(sampler.samples, `drafts-${count}`);
-        results.push({ level: { drafts: count }, memory, ...recorder.result() });
+        results.push({
+          level: { drafts: count },
+          draftsInUse: typists.length,
+          memory,
+          ...recorder.result(),
+        });
+        if (draftsBusy) break;
         if (memory !== null && memory.peakMb > 0.95 * parseMemory(settings.memory)) break;
       }
       const recorderPublish = recorder;
@@ -595,6 +697,116 @@ export const scenarios = {
       sampler.stop();
       await teardown();
       return results;
+    },
+  },
+
+  s10: {
+    title: 'Wiki process killed while typing (real browser)',
+    levels: (quick) =>
+      quick
+        ? [{ kills: 1 }]
+        : [{ kills: 1 }, { kills: 4 }, { kills: 2, everyMs: 150 }, { kills: 1, deleteBefore: true }],
+    async run({ kills, everyMs = 600, deleteBefore = false }, { seed }) {
+      const recorder = new Recorder();
+      const seedBare = seedRepo(100, 100);
+      const world = await setupWorld({ wikis: [{ name: 'killtest', seedBare }], persons: 2 });
+      const wiki = world.wikis[0];
+      const key = `github-${wiki.id}`;
+      const [session] = await signInMany(1);
+      const docName = page(12 + seed);
+      const { editorOf, launchBrowser, signedInPage } = await import('./browser.mjs');
+      const browser = await launchBrowser();
+      const result = { level: { kills, everyMs, deleteBefore } };
+      try {
+        const { page: tab, console: notes } = await signedInPage(browser, session);
+        await tab.goto(`${wiki.path}#/${encodeURIComponent(docName)}`);
+        const area = editorOf(tab);
+        await area.waitFor({ state: 'visible', timeout: 90_000 });
+        await wait(1500);
+        const focusEnd = async () => {
+          await area.click({ timeout: 2000 });
+          await tab.keyboard.press('Control+End');
+        };
+        await focusEnd();
+        await tab.keyboard.press('Enter');
+        const accepted = [];
+        let notAccepted = 0;
+        let n = 0;
+        const firstKillMs = 7000;
+        const betweenKillsMs = 12_000;
+        const typingMs = firstKillMs + (kills - 1) * betweenKillsMs + 15_000;
+        const started = Date.now();
+        let killsDone = 0;
+        let deleted;
+        const killTimes = [];
+        while (Date.now() - started < typingMs) {
+          const elapsed = Date.now() - started;
+          if (killsDone < kills && elapsed >= firstKillMs + killsDone * betweenKillsMs) {
+            const out = inServer(
+              `h=${key.split('-')[0]}; i=${key.split('-')[1]}; for p in /proc/[0-9]*; do c=$(tr '\\0' ' ' < $p/cmdline 2>/dev/null) || continue; case "$c" in *"-server $h-$i"|*"-server $h-$i "*) kill -9 \${p#/proc/} && echo killed;; esac; done; true`,
+            );
+            recorder.count('kill.signals', (out.match(/killed/g) ?? []).length);
+            killsDone++;
+            killTimes.push(elapsed);
+          }
+          if (deleteBefore && !deleted && elapsed >= firstKillMs - 1500 && accepted.length > 2) {
+            const last = accepted.pop();
+            for (let i = 0; i <= last.length; i++) await tab.keyboard.press('Backspace');
+            deleted = last;
+          }
+          const phrase = `zqk${seed}x${n++}q`;
+          try {
+            const focused = await area.evaluate((el) => el.contains(document.activeElement));
+            if (!focused) await focusEnd();
+            await tab.keyboard.insertText(` ${phrase}`);
+            const text = await area.innerText({ timeout: 1000 });
+            if (text.includes(phrase)) accepted.push(phrase);
+            else notAccepted++;
+          } catch {
+            notAccepted++;
+          }
+          await wait(everyMs);
+        }
+        await wait(5000);
+        const server = await onServer(world.admin, wiki.path, docName, accepted, 120_000);
+        const content =
+          (
+            await world.admin.call(
+              'GET',
+              `${wiki.path}api/document?docName=${encodeURIComponent(docName)}`,
+            )
+          ).json?.content ?? '';
+        const doubled = accepted.filter((m) => content.split(m).length > 2).length;
+        const shown = await area.innerText({ timeout: 5000 }).catch(() => '');
+        const missingOnServer = accepted.filter((m) => !content.includes(m));
+        const offered = await tab
+          .getByLabel('Your version of the page')
+          .inputValue({ timeout: 1000 })
+          .catch(() => '');
+        const silent = missingOnServer.filter((m) => !offered.includes(m));
+        recorder.count('lost.silent', silent.length);
+        recorder.count('lost.offered', missingOnServer.length - silent.length);
+        if (deleted !== undefined) recorder.count('deleted.back', content.includes(deleted) ? 1 : 0);
+        recorder.count('phrases.typed', n);
+        recorder.count('phrases.accepted', accepted.length);
+        recorder.count('phrases.notAccepted', notAccepted);
+        recorder.count('lost.notSaved', server.ok ? 0 : server.missing);
+        recorder.count(
+          'lost.shownNotSaved',
+          missingOnServer.filter((m) => shown.includes(m)).length,
+        );
+        recorder.count('doubled.server', doubled);
+        recorder.count('notice.shown', offered.length > 0 ? 1 : 0);
+        Object.assign(result, {
+          killAtMs: killTimes,
+          missing: missingOnServer.slice(0, 40),
+          browserNotes: notes.slice(-30),
+        });
+      } finally {
+        await browser.close();
+        await teardown();
+      }
+      return { ...result, ...recorder.result() };
     },
   },
 

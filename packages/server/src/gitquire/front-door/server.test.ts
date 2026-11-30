@@ -20,7 +20,12 @@ import type { AddableRepo, BotAccess, DoorHost, HostRepo, RepoAccess } from '../
 import { createPersonTickets, type PersonTickets } from '../people/ticket.ts';
 import { ACCESS_TTL_MS, createWikiAccess } from './access.ts';
 import type { AllowedOwners } from './allowed-owners.ts';
-import { entryForTest, hostSettingsForTest, hostsForTest } from './door-hosts.test-helper.ts';
+import {
+  entryForTest,
+  type HostBaseForTest,
+  hostSettingsForTest,
+  hostsForTest,
+} from './door-hosts.test-helper.ts';
 import { createMentionCounts } from './mention-counts.ts';
 import type { ForgejoTokenChecks, FrontDoorDeps } from './server.ts';
 import { createFrontDoor, type FrontDoor } from './server.ts';
@@ -107,6 +112,7 @@ interface Rig {
   bot: { answer: BotAccess | undefined };
   gone: Set<number>;
   forgotten: string[];
+  memory: { usedBytes: number; limitBytes: number };
   advance: (ms: number) => void;
 }
 
@@ -163,24 +169,25 @@ async function rig(
   table.add(repoB, 'alice', time);
   const owners: AllowedOwners = {
     names: new Set(['team']),
-    pinned: table.ownerIds,
-    pin: table.pinOwner,
+    ...table.pinsOn('github'),
   };
-  const settings: FrontDoorSettings = {
+  const hostBase: HostBaseForTest = {
     host: options.host ?? 'github',
-    dataDir: data,
-    externalUrl: new URL('http://127.0.0.1'),
     clientId: 'id',
     clientSecret: 'secret',
-    sessionSecret: '0123456789abcdef0123456789abcdef',
-    sessionMaxAgeSeconds: 3600,
     webUrl: 'https://host.example',
     apiUrl: 'https://host.example/api',
-    defaultWiki: { owner: 'team', name: 'a' },
     allowedOwners: owners.names,
     serverAdmins: new Set(['alice']),
     githubApp: undefined,
     forgejoBotToken: undefined,
+  };
+  const settings: FrontDoorSettings = {
+    dataDir: data,
+    externalUrl: new URL('http://127.0.0.1'),
+    sessionSecret: '0123456789abcdef0123456789abcdef',
+    sessionMaxAgeSeconds: 3600,
+    hosts: [],
   };
   const now = () => time;
   const access = createWikiAccess({
@@ -189,7 +196,9 @@ async function rig(
     refused: (wiki, refusal) => table.disconnect(wiki.key, refusal),
     now,
   });
+  const memory = { usedBytes: 0, limitBytes: 1000 };
   const processes = createWikiProcesses({
+    memory: () => memory,
     dataDir: data,
     externalUrl: settings.externalUrl,
     env: { PATH: process.env.PATH, GITHUB_APP_PRIVATE_KEY: 'key' },
@@ -219,7 +228,7 @@ async function rig(
       : undefined;
   const hosts = hostsForTest(
     entryForTest({
-      settings: hostSettingsForTest(settings),
+      settings: hostSettingsForTest(hostBase),
       host,
       access,
       owners,
@@ -275,6 +284,7 @@ async function rig(
     gone,
     bot,
     forgotten,
+    memory,
     advance: (ms) => {
       time += ms;
     },
@@ -401,6 +411,22 @@ describe('front door', () => {
     expect(principal(b)).toMatchObject({ login: 'alice' });
     expect(principal(b).repoAdmin).toBeUndefined();
     expect(a.headers.cookie).toBeUndefined();
+  });
+
+  it('answers "busy, try again in a minute" instead of waking a wiki when memory is tight', async () => {
+    const session = await signIn(r, 'alice');
+    expect((await get(r, '/w/github/team/a/', session)).status).toBe(200);
+    r.processes.hold('github-1');
+    r.memory.usedBytes = 900;
+    const page = await get(r, '/w/github/team/b/', session, { accept: 'text/html' });
+    expect(page.status).toBe(503);
+    expect(page.headers.get('retry-after')).toBe('60');
+    expect(await page.text()).toContain('This server is busy. Try again in a minute.');
+    const api = await get(r, '/w/github/team/b/api/x', session);
+    expect(api.status).toBe(503);
+    expect(await api.json()).toEqual({ error: 'server-busy' });
+    expect(r.processes.isRunning('github-2')).toBe(false);
+    expect(r.processes.isRunning('github-1')).toBe(true);
   });
 
   it('gives a person with one wiki "no wiki here" for the other, without naming it', async () => {
@@ -669,7 +695,7 @@ describe('front door', () => {
       wiki: { key: 'github-3', address: '/w/github/team/c/', admin: true },
     });
     expect(r.table.byKey('github-3')).toMatchObject({ state: 'on', addedBy: 'alice' });
-    expect(r.table.ownerIds()).toEqual({ team: 7 });
+    expect(r.table.pinsOn('github').pinned()).toEqual({ team: 7 });
     const crossSite = await httpFetch(`${r.base}/api/front-door/wikis`, {
       method: 'POST',
       headers: {

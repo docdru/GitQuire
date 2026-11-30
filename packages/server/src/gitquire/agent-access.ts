@@ -1,43 +1,13 @@
 import type { GateLogger } from './access-gate.ts';
 import type { AgentTokenStore } from './agent-tokens.ts';
-import type { GitHubAuthConfig } from './github-auth-config.ts';
-import { createGitHubDoorHost } from './host/github.ts';
-import type { BotAccess, DoorHost } from './host/types.ts';
+import type { BotAccess } from './host/types.ts';
 
 export type AccessVerdict = 'allowed' | 'denied' | 'unknown';
-
-export interface AccessCheckDeps {
-  installationToken?: () => string | undefined;
-  fetch?: typeof fetch;
-  host?: DoorHost;
-}
 
 export function verdictFor(access: BotAccess): AccessVerdict {
   if (access === 'write' || access === 'admin') return 'allowed';
   if (access === 'none') return 'denied';
   return 'unknown';
-}
-
-export function createRepoAccessCheck(
-  config: Pick<GitHubAuthConfig, 'allowedUsers' | 'repo' | 'githubApiUrl'> &
-    Partial<Pick<GitHubAuthConfig, 'githubWebUrl'>>,
-  deps: AccessCheckDeps,
-): (login: string) => Promise<AccessVerdict> {
-  const host =
-    deps.host ??
-    createGitHubDoorHost(
-      {
-        webUrl: config.githubWebUrl ?? 'https://github.com',
-        apiUrl: config.githubApiUrl,
-        repo: config.repo,
-      },
-      { fetch: deps.fetch, installationToken: deps.installationToken },
-    );
-  return async (login) => {
-    if (config.allowedUsers.has(login.toLowerCase())) return 'allowed';
-    if (config.repo === undefined) return 'denied';
-    return verdictFor(await host.accessByBot(login, config.repo));
-  };
 }
 
 export interface AccessSweep {

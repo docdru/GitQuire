@@ -1,37 +1,25 @@
 ---
 title: Repository sync
 icon: LuRefreshCw
-description: Clone the content repository into the container and keep it in sync with GitHub.
+description: How each wiki keeps its repository on the Git host in sync.
 ---
 
-With a GitHub App configured, GitQuire clones `GITQUIRE_REPO` into `/data` on first start and keeps
-it in sync: it pulls about every 30 seconds and pushes edits about a minute after people stop
-typing. Each commit is authored by the people who made the edits, using their GitHub name and
-no-reply address, with co-authors listed when several people edited together.
+Each wiki is a checkout of its repository's default branch on the Git host, kept in the container's
+`/data` volume. GitQuire clones it when the wiki is [added](./several-wikis.mdx) and keeps it in
+sync: it pulls about every 30 seconds and pushes edits about a minute after people stop typing.
+Each commit is authored by the people who made the edits, using their name and no-reply address on
+the host, with co-authors listed when several people edited together.
 
-Git authenticates with a **short-lived installation token** for that one repository, which GitQuire
-mints and refreshes itself. No personal token is used and the token is never written to disk.
+Git authenticates with a token limited to that one repository: on GitHub a **short-lived
+installation token** of the [GitHub App](./github-sign-in.mdx), which GitQuire mints and refreshes
+itself; on [Forgejo](./forgejo.mdx) the limited token a server administrator entered when adding the
+wiki. No personal token is used, and the token is never written into the repository.
 
-## Set it up
+There is nothing to set up beyond the host: a wiki follows its repository's default branch, and on
+an empty repository GitQuire creates the branch and pushes the first commit. On `docker stop`, each
+wiki pushes what is not pushed yet. A wiki that nobody uses is stopped after 30 minutes and started
+again when someone opens it, or when the front door sees that its branch moved on the host (checked
+every 10 minutes), so mentions pushed through Git still reach people.
 
-Use the same GitHub App as for [sign-in](./github-sign-in.mdx). Note its **App ID**, generate a
-**private key** (`.pem`), and make sure the app is installed on the repository with **Contents: read
-and write**. Then add:
-
-```bash
-  -e GITHUB_APP_ID=123456 \
-  -e GITHUB_APP_PRIVATE_KEY_FILE=/run/secrets/gitquire-app.pem \
-  -v /path/on/host/gitquire-app.pem:/run/secrets/gitquire-app.pem:ro \
-```
-
-| Variable | Meaning |
-| --- | --- |
-| `GITHUB_APP_ID` | Turns repository sync on. |
-| `GITHUB_APP_PRIVATE_KEY_FILE` | Path to the private key inside the container (or put the PEM in `GITHUB_APP_PRIVATE_KEY`). |
-| `GITQUIRE_REPO` | The repository to sync, `owner/name`. |
-| `GITQUIRE_BRANCH` | Branch to start on; defaults to the repository's default branch. |
-| `GITQUIRE_SYNC_MODE` | `full` (pull and push, default), `follow` (pull only) or `off`. Applied on first start. |
-
-If GitHub can't be reached at start, GitQuire retries for about five minutes and then exits with
-code 75, so a restart policy can try again. Configuration problems stop it immediately with code 78.
-On an empty repository, GitQuire creates the branch and pushes the first commit.
+If a host can't be reached at start, GitQuire warns and tries again later; a host whose settings it
+refuses stops the start with exit code 78 and a message saying what to fix.

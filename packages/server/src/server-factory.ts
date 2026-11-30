@@ -383,15 +383,6 @@ interface HandedGitMove {
 
 const HANDED_PATH_RECHECK_LIMIT = 200;
 
-function noteRemovedWatcherSetting(env: NodeJS.ProcessEnv): void {
-  const value = env.GITQUIRE_FILE_WATCHER_BACKEND?.trim().toLowerCase();
-  if (value === undefined || value === '' || value === 'off') return;
-  getLogger('server').warn(
-    { value },
-    '[server] GITQUIRE_FILE_WATCHER_BACKEND is ignored: GitQuire no longer watches files; use Re-read files after changing files on the server',
-  );
-}
-
 function isPlainMarkdownPath(relativePath: string): boolean {
   const segments = relativePath.split(/[\\/]/);
   if (segments.some((segment) => segment.startsWith('.'))) return false;
@@ -650,7 +641,7 @@ export function createServer(options: ServerOptions): ServerInstance {
     projectDir = contentDir,
     quiet = true,
     debounce = 2000,
-    maxDebounce = 10000,
+    maxDebounce = 3000,
     gitEnabled = true,
     commitDebounceMs = 30_000,
     wipRef = 'refs/wip/main',
@@ -682,7 +673,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       : async () => [...(await resolveBaseSyncCredentialConfig()), ...(await extraSyncGitConfig())];
 
   const log = getLogger('server');
-  noteRemovedWatcherSetting(process.env);
   let handedBranch: string | null = null;
   const getStorageBranch = () => handedBranch;
   const getReportedBranch = () => readProjectHeadState(projectDir).branch;

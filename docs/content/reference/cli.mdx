@@ -4,7 +4,11 @@ icon: LuTerminal
 description: Install the gq CLI and run the GitQuire web app in your browser.
 ---
 
-GitQuire normally runs as a server in Docker (see [Run with Docker](/docs/gitquire/run-with-docker)). For local work, install the `gq` CLI (also installed as `gitquire`) and run the editor as a web app in your browser.
+GitQuire runs only as a server in Docker (see [Run with Docker](/docs/gitquire/run-with-docker)).
+
+<Callout type="warn" title="Inside the image only">
+  The image starts `gitquire front-door`, which starts `gitquire start` for each wiki; `gitquire start` refuses to run on its own (exit code 78), and there is no supported install outside the image. The other commands on this page are run inside the container, for example `docker compose exec gitquire gitquire reread` in a wiki's folder. This page is kept as a reference for them; the install steps below describe the CLI's development setup.
+</Callout>
 
 <Callout type="info" title="Prerequisites — Verify Node and Git are installed">
 Open a terminal and run:
@@ -147,14 +151,6 @@ For the first five, confirm that the process the error names is a GitQuire serve
 A lock records a process start, as its `processStart` field, only when the server that wrote it could read its own start. Locks written before that field existed have none, and on Linux a server records one only while `/proc/sys/kernel/random/boot_id` is readable. For a lock without a recorded start, `gq stop` treats the running process as the lock's server only when the lock carries this machine's ID and the process did not start well after the lock's `startedAt`; a lock from this machine whose process started well after it is stale, as described above. It refuses a lock whose `startedAt` is well after the current time, a lock that records no machine ID, and a lock that carries another machine's ID. That ID is read from `~/.gitquire/machine-id` in the home folder of whoever runs the command, so running `gq stop` with a different home folder from the server's (`HOME`, or `USERPROFILE` on Windows) reads its lock as another machine's. Restarting the server on a release that writes `processStart` records its start, after which `gq stop` can confirm it from either home folder. "Well after" means more than 10 seconds on macOS and Windows and more than 5 minutes on Linux, where a process's start time is derived from the boot time and shifts whenever the clock is set forward. So on Linux, a still-running server whose lock has no `processStart` reads as stale once the clock has moved forward by more than 5 minutes since it wrote its lock, as after a long VM or WSL2 pause or a clock set by hand. `gq clean` then removes its lock, and if that server predates the filesystem lease described above, `gq start` can start a second server for the same project. Restart such servers so that their lock records `processStart` to rule this out.
 
 `gq status`, `gq ps`, and the server-lock health check distinguish an unverified owner from a foreign host. `gq status --json` uses `state: "unverified-owner"` and includes the PID, with server liveness reported as unknown. `gq ps --json` uses the same status, `displayStatus: "unverified"`, and `null` for unrecorded host, port, and start time. The directory is the project root for current `.gitquire/local` and legacy `.gitquire` locks; it is `null` when a custom lock location does not establish a project root. Such records are not signal authority for `gq stop`, including with `--force`.
-
-## Remote Control
-
-Serve this project's web UI and `/mcp` endpoint to your other devices through any HTTPS tunnel, both on one URL. See the [Remote Control overview](/docs/remote-control/overview) for the full setup and access-control model. Use [Connect remote agents](/docs/remote-control/connecting-agents) to point agents at the URL.
-
-| Command | What it does |
-| --- | --- |
-| `gq start --external-url <url>` | Declare the canonical external origin clients dial (sets `server.externalUrl` for this run) — its host joins the Host/Origin allowlists and issued URLs. External exposure additionally requires consent (`GITQUIRE_ALLOW_EXTERNAL=1` or `server.allowExternal`). For remote MCP use also set `GITQUIRE_IDLE_SHUTDOWN=off` — the idle timer only counts editor (WS) connections and would stop the server under a live remote agent. Add `--bind <address>` to serve a non-loopback listen address. |
 
 ## More commands
 

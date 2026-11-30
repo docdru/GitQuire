@@ -1,13 +1,4 @@
-import {
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  renameSync,
-  writeFileSync,
-} from 'node:fs';
-import { join } from 'node:path';
-import { CHAT_RETENTION_DAYS, isChatId } from './history.ts';
+import { isChatId } from './history.ts';
 import { type ChatProvider, isChatProvider } from './models.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -21,11 +12,6 @@ export interface UsageEntry {
   model: string;
   inputTokens: number;
   outputTokens: number;
-}
-
-interface UsageFile {
-  version: 1;
-  entries: UsageEntry[];
 }
 
 interface UsageDay {
@@ -51,55 +37,8 @@ export interface UsageReport {
   chats: UsageChat[];
 }
 
-export interface ChatUsageStore {
-  add(userId: number, entry: UsageEntry): void;
-  report(userId: number, now?: Date): UsageReport;
-  purgeExpired(now?: Date): number;
-}
-
-function usageDir(projectDir: string): string {
-  return join(projectDir, '.gitquire', 'local', 'gitquire', 'chat-usage');
-}
-
-function fileFor(projectDir: string, userId: number): string {
-  if (!Number.isSafeInteger(userId) || userId <= 0) {
-    throw new Error(`invalid GitHub user id: ${userId}`);
-  }
-  return join(usageDir(projectDir), `${userId}.json`);
-}
-
 function count(value: unknown): number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? Math.round(value) : 0;
-}
-
-function readEntries(file: string): UsageEntry[] {
-  if (!existsSync(file)) return [];
-  try {
-    const parsed = JSON.parse(readFileSync(file, 'utf8')) as Partial<UsageFile>;
-    if (!Array.isArray(parsed.entries)) return [];
-    return parsed.entries.filter(
-      (entry): entry is UsageEntry =>
-        typeof entry === 'object' &&
-        entry !== null &&
-        DAY_RE.test(String(entry.day)) &&
-        isChatId(entry.chatId),
-    );
-  } catch {
-    return [];
-  }
-}
-
-function writeEntries(file: string, entries: readonly UsageEntry[]): void {
-  mkdirSync(join(file, '..'), { recursive: true, mode: 0o700 });
-  const temporary = `${file}.${process.pid}.tmp`;
-  writeFileSync(
-    temporary,
-    JSON.stringify({ version: 1, entries: [...entries] } satisfies UsageFile),
-    {
-      mode: 0o600,
-    },
-  );
-  renameSync(temporary, file);
 }
 
 export function cutoffDay(now: Date, retentionDays: number): string {
@@ -196,37 +135,5 @@ export function usageEntryOf(raw: unknown): UsageEntry | undefined {
     model: entry.model.slice(0, 100),
     inputTokens: count(entry.inputTokens),
     outputTokens: count(entry.outputTokens),
-  };
-}
-
-export function createChatUsageStore(
-  projectDir: string,
-  retentionDays: number = CHAT_RETENTION_DAYS,
-): ChatUsageStore {
-  return {
-    add(userId, entry) {
-      const file = fileFor(projectDir, userId);
-      const next = withUsage(readEntries(file), entry);
-      if (next !== undefined) writeEntries(file, next);
-    },
-    report(userId, now = new Date()) {
-      return usageReport(readEntries(fileFor(projectDir, userId)), now, retentionDays);
-    },
-    purgeExpired(now = new Date()) {
-      const dir = usageDir(projectDir);
-      if (!existsSync(dir)) return 0;
-      const cutoff = cutoffDay(now, retentionDays);
-      let removed = 0;
-      for (const name of readdirSync(dir)) {
-        if (!/^\d+\.json$/.test(name)) continue;
-        const file = join(dir, name);
-        const entries = readEntries(file);
-        const kept = entries.filter((entry) => entry.day >= cutoff);
-        if (kept.length === entries.length) continue;
-        removed += entries.length - kept.length;
-        writeEntries(file, kept);
-      }
-      return removed;
-    },
   };
 }

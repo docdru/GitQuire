@@ -4,8 +4,8 @@ import { type GateLogger, type SessionUser, safeNextPath } from '../access-gate.
 import { pathOf, redirect, sendJson } from '../http-util.ts';
 import { internalRequestHeaders, isInternalRequest } from '../internal-request.ts';
 import { proxyRequest, proxyUpgrade } from '../process-pool/forward.ts';
+import { ServerBusyError } from '../process-pool/memory.ts';
 import {
-  behindFrontDoorFromEnv,
   encodeProxiedUser,
   FORWARDED_PREFIX_HEADER,
   FORWARDED_VIEW_HEADER,
@@ -24,10 +24,7 @@ import {
   isEditTarget,
   isOpen,
   isSlug,
-  readCookie,
   servedByLive,
-  VIEW_COOKIE,
-  viewCookie,
 } from './model.ts';
 import { DraftError, type DraftService } from './service.ts';
 
@@ -45,8 +42,6 @@ export interface DraftsHttpDeps {
   instances: DraftInstances;
   sessionUser: (req: IncomingMessage) => SessionUser | undefined;
   agentOwner: (req: IncomingMessage) => SessionUser | undefined;
-  secure: boolean;
-  behindFrontDoor?: boolean;
   log: GateLogger;
 }
 
@@ -122,21 +117,18 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
   const lastView = new Map<number, string | null>();
   const sticky = new Map<string, string>();
 
-  const behind = deps.behindFrontDoor === true;
-
   function viewOf(req: IncomingMessage): string | undefined {
-    const value = behind ? forwardedView(req, true) : readCookie(req.headers.cookie, VIEW_COOKIE);
+    const value = forwardedView(req);
     return isSlug(value) ? value : undefined;
   }
 
   function prefixed(req: IncomingMessage, location: string): string {
-    return behind ? `${forwardedPrefix(req, true)}${location}` : location;
+    return `${forwardedPrefix(req)}${location}`;
   }
 
   function childHeaders(req: IncomingMessage): Record<string, string> {
-    if (!behind) return {};
     const user = deps.sessionUser(req);
-    const prefix = forwardedPrefix(req, true);
+    const prefix = forwardedPrefix(req);
     return {
       ...internalRequestHeaders(),
       ...(user === undefined ? {} : { [PROXIED_PRINCIPAL_HEADER]: encodeProxiedUser(user) }),
@@ -157,8 +149,7 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
   }
 
   function viewHeaders(slug: string | null): Record<string, string> {
-    if (behind) return { [FORWARDED_VIEW_HEADER]: slug ?? '' };
-    return { 'Set-Cookie': viewCookie(slug, deps.secure) };
+    return { [FORWARDED_VIEW_HEADER]: slug ?? '' };
   }
 
   function rememberView(req: IncomingMessage, slug: string | null): void {
@@ -241,18 +232,7 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
       return;
     }
     if (path === '/api/gitquire/drafts/agent-mode') {
-      if (behindFrontDoorFromEnv(process.env)) {
-        throw new DraftError(404, 'served-by-front-door', 'The front door answers this.');
-      }
-      if (method === 'PUT') {
-        const body = await readBody(req);
-        if (body.mode !== 'live' && body.mode !== 'draft') {
-          throw new DraftError(400, 'invalid-mode', 'Choose "live" or "draft".');
-        }
-        service.setAgentMode(user.id, body.mode);
-      }
-      sendJson(res, 200, { mode: service.agentMode(user.id) });
-      return;
+      throw new DraftError(404, 'served-by-front-door', 'The front door answers this.');
     }
     if (path === '/api/gitquire/view' && method === 'POST') {
       const body = await readBody(req);
@@ -358,7 +338,13 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
       );
       return;
     }
-    sendJson(res, 503, { error: 'draft-unavailable', message });
+    const busy = err instanceof ServerBusyError;
+    sendJson(
+      res,
+      503,
+      { error: busy ? 'server-busy' : 'draft-unavailable', message },
+      busy ? { 'Retry-After': '60' } : {},
+    );
   }
 
   function chosenTarget(req: IncomingMessage): EditTarget | undefined {

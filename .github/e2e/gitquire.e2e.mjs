@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 
 const container = process.env.GITQUIRE_CONTAINER ?? 'gq-e2e';
-const dataDir = '/data';
+const dataDir = process.env.GITQUIRE_DATA_DIR ?? '/data';
+const state = process.env.GITQUIRE_STATE;
 
 function inContainer(...args) {
   return execFileSync('docker', ['exec', container, ...args], { encoding: 'utf8' });
@@ -44,7 +45,7 @@ function editor(page) {
 }
 
 async function openApp(page, hash = '') {
-  await page.goto(`/${hash}`);
+  await page.goto(hash === '' ? './' : hash);
   await expect(treeItem(page, 'welcome.md')).toBeVisible();
 }
 
@@ -105,8 +106,9 @@ test('a new folder can be named right away', async ({ page }) => {
 });
 
 test('typed text reaches the file and survives a reload', async ({ page }) => {
-  const created = await page.request.post('/api/create-page', {
+  const created = await page.request.post('api/create-page', {
     data: { path: 'saved-text.md' },
+    headers: { origin: new URL(process.env.GITQUIRE_URL ?? 'http://127.0.0.1:8080').origin },
   });
   expect(created.status(), await created.text()).toBe(200);
 
@@ -121,8 +123,8 @@ test('typed text reaches the file and survives a reload', async ({ page }) => {
 });
 
 test('two windows see each other edit live', async ({ browser }) => {
-  const first = await (await browser.newContext()).newPage();
-  const second = await (await browser.newContext()).newPage();
+  const first = await (await browser.newContext({ storageState: state })).newPage();
+  const second = await (await browser.newContext({ storageState: state })).newPage();
   await openApp(first, '#/welcome');
   await openApp(second, '#/welcome');
   await expect(editor(first)).toContainText('Welcome');

@@ -1,7 +1,8 @@
 import { mkdir } from 'node:fs/promises';
 import { chromium, devices } from 'playwright';
 
-const base = process.env.GITQUIRE_URL ?? 'http://127.0.0.1:8080';
+const base = (process.env.GITQUIRE_URL ?? 'http://127.0.0.1:8080').replace(/\/$/, '');
+const storageState = process.env.GITQUIRE_STATE;
 const out = process.env.SCREENSHOT_DIR ?? 'screenshots';
 const doc = process.env.SCREENSHOT_DOC ?? 'welcome';
 
@@ -36,7 +37,7 @@ await mkdir(out, { recursive: true });
 const browser = await chromium.launch();
 const failures = [];
 for (const profile of profiles) {
-  const context = await browser.newContext(profile.options);
+  const context = await browser.newContext({ ...profile.options, storageState });
   const page = await context.newPage();
   page.on('pageerror', (err) => failures.push(`${profile.name}: ${err.message}`));
   try {

@@ -15,8 +15,8 @@ Keep typing a name or username to narrow it, then pick someone with the arrow ke
 click). GitQuire inserts their username, for example `@alice`. Typing the username yourself works
 the same.
 
-The list holds everyone who has signed in to this GitQuire, the repository's collaborators with
-write access, and anyone in `GITQUIRE_ALLOWED_USERS`. Mentions of people on that list are
+The list holds everyone who has signed in to this wiki and the repository's collaborators with
+write access. Mentions of people on that list are
 highlighted; in comments, an `@name` nobody here uses is shown with a dotted underline instead.
 
 ## What notifies and what does not
@@ -114,7 +114,7 @@ service, or a relay on your network.
 
 | Variable | Meaning |
 | --- | --- |
-| `GITQUIRE_SMTP_URL` | `smtps://user:password@host:465` or `smtp://user:password@host:587`. Without it, email is off and the address field is hidden. |
+| `GITQUIRE_SMTP_URL` | `smtps://user:password@host:465` or `smtp://user:password@host:587`. Without it, email is off and the address field is hidden. It holds a password, so `GITQUIRE_SMTP_URL_FILE` can name a file with it instead. |
 | `GITQUIRE_MAIL_FROM` | Sender address, for example `wiki@acme.com`. Required. |
 | `GITQUIRE_MAIL_DOMAINS` | Optional comma-separated domains mail may go to, for example `acme.com`, for account addresses and other addresses alike. |
 | `GITQUIRE_EXTERNAL_URL` | The link in the mails is built from it. Without it, mails have no link. |

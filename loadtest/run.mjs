@@ -12,12 +12,28 @@ const { values } = parseArgs({
     hold: { type: 'string', default: process.env.LOADTEST_HOLD_SECONDS ?? '180' },
     repeats: { type: 'string', default: process.env.LOADTEST_REPEATS ?? '1' },
     quick: { type: 'boolean', default: false },
+    levels: { type: 'string', default: process.env.LOADTEST_LEVELS?.trim() || undefined },
     out: { type: 'string', default: 'loadtest/results' },
     seed: { type: 'string', default: '1' },
   },
 });
 
 const names = values.scenario ?? Object.keys(scenarios);
+const baseImage = process.env.LOADTEST_IMAGE_BASE?.trim() ?? '';
+const baseEnvText = process.env.LOADTEST_SERVER_ENV_BASE?.trim() ?? '';
+const baseEnv = baseEnvText === '' ? undefined : JSON.parse(baseEnvText);
+const compare = baseImage !== '' || baseEnv !== undefined;
+
+function imageId(image) {
+  if (settings.target !== 'docker') return null;
+  try {
+    return execFileSync('docker', ['image', 'inspect', image, '--format', '{{.Id}}'], {
+      encoding: 'utf8',
+    }).trim();
+  } catch {
+    return null;
+  }
+}
 const hold = Number(values.hold) * 1000;
 const repeats = Number(values.repeats);
 
@@ -35,6 +51,7 @@ function machine() {
   return {
     target: settings.target,
     limits: { cpus: settings.cpus, memory: settings.memory },
+    serverEnv: settings.serverEnv,
     hostCpus: read('nproc', []),
     cpuModel: read('sh', ['-c', "grep -m1 'model name' /proc/cpuinfo | cut -d: -f2"]),
     hostMemory: read('sh', ['-c', "grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2"]),
@@ -61,13 +78,20 @@ const startedAt = new Date().toISOString();
 for (const name of names) {
   const scenario = scenarios[name];
   if (scenario === undefined) throw new Error(`unknown scenario ${name}`);
-  const levels = scenario.levels(values.quick);
+  const levels =
+    values.levels === undefined ? scenario.levels(values.quick) : JSON.parse(values.levels);
   const runs = [];
+  const baseRuns = [];
+  const underTest = settings.image;
+  const underTestEnv = settings.serverEnv;
   for (let repeat = 0; repeat < repeats; repeat++) {
-    const seed = Number(values.seed) + repeat;
+    const base = compare && repeat % 2 === 0;
+    settings.image = base && baseImage !== '' ? baseImage : underTest;
+    settings.serverEnv = base && baseEnv !== undefined ? baseEnv : underTestEnv;
+    const seed = Number(values.seed) + (compare ? Math.floor(repeat / 2) : repeat);
     const results = [];
     console.log(
-      `[loadtest] ${name} repeat ${repeat + 1}/${repeats} levels ${JSON.stringify(levels)}`,
+      `[loadtest] ${name} repeat ${repeat + 1}/${repeats} image ${base ? 'base' : 'test'} levels ${JSON.stringify(levels)}`,
     );
     try {
       if (scenario.cumulative) {
@@ -91,12 +115,23 @@ for (const name of names) {
       await stopServer();
       await stopFake();
     }
-    runs.push(results);
+    (base ? baseRuns : runs).push(results);
   }
-  const file = join(values.out, `${name}.json`);
-  writeFileSync(
-    file,
-    `${JSON.stringify({ scenario: name, title: scenario.title, startedAt, machine: machine(), hold: values.hold, repeats, runs }, null, 2)}\n`,
-  );
-  console.log(`[loadtest] wrote ${file}`);
+  settings.image = underTest;
+  settings.serverEnv = underTestEnv;
+  const write = (file, list, image, serverEnv) => {
+    writeFileSync(
+      file,
+      `${JSON.stringify({ scenario: name, title: scenario.title, startedAt, machine: { ...machine(), image, serverEnv }, hold: values.hold, repeats: list.length, runs: list }, null, 2)}\n`,
+    );
+    console.log(`[loadtest] wrote ${file}`);
+  };
+  write(join(values.out, `${name}.json`), runs, imageId(underTest), underTestEnv);
+  if (compare)
+    write(
+      join(values.out, `${name}-baseline.json`),
+      baseRuns,
+      imageId(baseImage === '' ? underTest : baseImage),
+      baseEnv ?? underTestEnv,
+    );
 }

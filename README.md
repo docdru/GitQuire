@@ -146,25 +146,34 @@ adds GitQuire as a connector in Claude on the web and on phones. Agent edits sho
 committed with that person as the author. Agents also see a page's open comment threads, so
 "@claude, tighten this paragraph" in a comment is a request your agent picks up.
 
-### 🔒 Self-hosted and signed in with GitHub
+### 🔒 Self-hosted and signed in with your Git host
 
-One Docker container with a `/data` volume. Everyone signs in with GitHub; whoever can write to
-the content repository can use the wiki, and loses access when they lose repository access.
+One Docker container with a `/data` volume serves any number of wikis from GitHub, a Forgejo
+server, or both. Everyone signs in with their account on the host; whoever can write to a wiki's
+repository can use the wiki, and loses access when they lose repository access.
+
+Load-tested on 2 vCPU / 4 GB (November 2026): 20 people typing in one page, 25 people in one
+wiki, a wiki of 1,000 pages and 10 drafts in use, with no edit lost; above about ten open wikis
+the server answers "busy" instead of running out of memory. Details and sizing: [DEPLOY.md](./DEPLOY.md#sizing).
 
 ## Quick start
 
 ```bash
 docker run --rm -p 8080:8080 \
-  -e GITQUIRE_ALLOW_EXTERNAL=1 \
   -v gitquire-data:/data \
   ghcr.io/docdru/gitquire:latest
-# then open http://localhost:8080
 ```
 
-GitQuire runs only in this Docker image (one Linux container, the wiki in the `/data` volume); it is
-not installed directly on a computer. The command above runs it without sign-in or sync, which is fine for a look around but not for a
-shared server. **[DEPLOY.md](./DEPLOY.md)** covers setting up the GitHub App, sign-in, repository
-sync, email and chat notifications, and AI agent access.
+Open http://localhost:8080. Until a Git host is configured, it shows a set-up page that names the
+settings still missing (`GITQUIRE_EXTERNAL_URL`, `GITQUIRE_SESSION_SECRET`, `GITQUIRE_HOSTS` and the
+host's own `GITQUIRE_HOST_<KEY>_…`) and the callback address to register at the host. Then sign in
+and choose **Add a wiki**. [`deploy/gitquire.env.example`](./deploy/gitquire.env.example) and
+[`deploy/compose.yaml`](./deploy/compose.yaml) are a starting point.
+
+GitQuire runs only in this Docker image (one Linux container, the wikis in the `/data` volume); it
+is not installed directly on a computer. Sign-in with the Git host is always on; there is no mode
+without it. **[DEPLOY.md](./DEPLOY.md)** covers setting up GitHub and Forgejo, adding wikis,
+email and chat notifications, AI agent access and upgrades.
 
 ## Roadmap
 
@@ -184,6 +193,9 @@ Done:
 7. **Pages as objects**: table, board and action items from frontmatter and task lists.
 8. **More views**: a timeline of dated pages, ticking off action items with due dates, and saved
    views as pages.
+9. **Several wikis and Git hosts**: one front door serves any number of wikis from GitHub and a
+   Forgejo server, each person sees only the wikis they can write to, and one AI connection per host
+   reaches all of them.
 
 Next, depending on feedback:
 

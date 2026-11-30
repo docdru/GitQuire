@@ -1,7 +1,7 @@
 ---
 title: Quickstart
 icon: LuZap
-description: Run GitQuire, sign in with GitHub and create your first page.
+description: Run GitQuire, connect a Git host, add a wiki and create your first page.
 ---
 
 <Steps>
@@ -14,31 +14,34 @@ GitQuire ships as one Docker image. On a machine with Docker:
 
 ```bash
 docker run --rm -p 8080:8080 \
-  -e GITQUIRE_ALLOW_EXTERNAL=1 \
   -v gitquire-data:/data \
   ghcr.io/docdru/gitquire:latest
 ```
 
-Then open `http://localhost:8080`. To run it behind your own domain, see
+Then open `http://localhost:8080`. Until a Git host is configured, it shows a set-up page that
+names the settings still missing. To run it behind your own domain, see
 [Run with Docker](../gitquire/run-with-docker.mdx).
 
 </Step>
 
 <Step>
 
-### Turn on GitHub sign-in
+### Connect a Git host
 
-Before anyone else can reach the server, [turn on GitHub sign-in](../gitquire/github-sign-in.mdx).
-Everyone then signs in with their GitHub account, and edits are committed under their name.
+Describe [GitHub](../gitquire/github-sign-in.mdx) or a [Forgejo server](../gitquire/forgejo.mdx)
+in the container's settings. Everyone then signs in with their account on that host, and edits are
+committed under their name.
 
 </Step>
 
 <Step>
 
-### Connect a repository
+### Add a wiki
 
-[Sync a GitHub repository](../gitquire/repository-sync.mdx) so every page is saved as a Markdown
-file in Git and pushed automatically.
+Sign in and choose **Add a wiki**: any repository you administer under an allowed owner can become
+a wiki. Every page is saved as a Markdown file in its repository and
+[pushed automatically](../gitquire/repository-sync.mdx). One server can host
+[several wikis](../gitquire/several-wikis.mdx).
 
 </Step>
 
@@ -66,7 +69,7 @@ notify them. The full feature tour is under [Features](/docs/features/editor).
 ### Connect an AI agent
 
 Agents such as Claude can read and edit the wiki over MCP. See
-[Connecting agents](../remote-control/connecting-agents.mdx).
+[Connect AI](../gitquire/connect-ai.mdx).
 
 <CopyPrompt>Create a knowledge base about Large Language Models. Include an overview page and separate pages for three key concepts.</CopyPrompt>
 

@@ -16,6 +16,7 @@ export const settings = {
   ca: process.env.LOADTEST_CA ?? '/tmp/ca',
   work: process.env.LOADTEST_WORK ?? '/tmp/loadtest',
   container: 'gq-loadtest',
+  serverEnv: JSON.parse(process.env.LOADTEST_SERVER_ENV?.trim() || '{}'),
 };
 
 export const base = () => `http://127.0.0.1:${settings.port}`;
@@ -88,18 +89,18 @@ function serverEnv(extra) {
     NODE_EXTRA_CA_CERTS: '/ca/cert.pem',
     GIT_SSL_CAINFO: '/ca/cert.pem',
     PORT: String(settings.port),
-    GITQUIRE_ALLOW_EXTERNAL: '1',
     GITQUIRE_EXTERNAL_URL: base(),
-    GITQUIRE_WIKIS: 'on',
-    GITQUIRE_ALLOWED_OWNERS: 'team',
-    GITQUIRE_ADMINS: login(1),
-    GITHUB_APP_CLIENT_ID: 'fake-client',
-    GITHUB_APP_CLIENT_SECRET: 'fake-secret',
-    GITHUB_APP_ID: '4242',
-    GITHUB_APP_PRIVATE_KEY_FILE: '/ca/app.pem',
-    GITQUIRE_GITHUB_WEB_URL: fakeBase(),
-    GITQUIRE_GITHUB_API_URL: `${fakeBase()}/api/v3`,
+    GITQUIRE_HOSTS: 'github',
+    GITQUIRE_HOST_GITHUB_ALLOWED_OWNERS: 'team',
+    GITQUIRE_HOST_GITHUB_ADMINS: login(1),
+    GITQUIRE_HOST_GITHUB_CLIENT_ID: 'fake-client',
+    GITQUIRE_HOST_GITHUB_CLIENT_SECRET: 'fake-secret',
+    GITQUIRE_HOST_GITHUB_APP_ID: '4242',
+    GITQUIRE_HOST_GITHUB_APP_PRIVATE_KEY_FILE: '/ca/app.pem',
+    GITQUIRE_HOST_GITHUB_URL: fakeBase(),
+    GITQUIRE_HOST_GITHUB_API_URL: `${fakeBase()}/api/v3`,
     GITQUIRE_SESSION_SECRET: '0123456789abcdef0123456789abcdef',
+    ...settings.serverEnv,
     ...extra,
   };
 }
@@ -127,7 +128,11 @@ export async function startServer(extra = {}) {
     rmSync(data, { recursive: true, force: true });
     mkdirSync(data, { recursive: true });
     const localEnv = { ...env, GITQUIRE_BIND: '127.0.0.1' };
-    for (const key of ['NODE_EXTRA_CA_CERTS', 'GIT_SSL_CAINFO', 'GITHUB_APP_PRIVATE_KEY_FILE']) {
+    for (const key of [
+      'NODE_EXTRA_CA_CERTS',
+      'GIT_SSL_CAINFO',
+      'GITQUIRE_HOST_GITHUB_APP_PRIVATE_KEY_FILE',
+    ]) {
       localEnv[key] = localEnv[key].replace('/ca/', `${settings.ca}/`);
     }
     local = spawn('gitquire', ['front-door', data], {

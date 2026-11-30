@@ -33,20 +33,80 @@ jobs:
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.licenses=GPL-3.0-or-later
 
-      - name: Smoke test
+      - name: Smoke test (the set-up page of an image with no settings)
         run: |
           set -eu
-          docker run -d --name gq -p 8080:8080 -e GITQUIRE_ALLOW_EXTERNAL=1 gitquire:ci
+          docker run -d --name gq -p 8080:8080 gitquire:ci
           for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:8080/readyz >/dev/null 2>&1; then
-              echo "ready after ${i} tries"
+            if curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1; then
+              echo "up after ${i} tries"
               break
             fi
             sleep 2
           done
-          curl -fsS http://127.0.0.1:8080/readyz
-          curl -fsS http://127.0.0.1:8080/ | grep -qi "<html"
-          echo "web app served"
+          curl -fsS http://127.0.0.1:8080/healthz
+          ready=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/readyz)
+          echo "GET /readyz -> $ready"
+          test "$ready" = 503
+          page=$(curl -s http://127.0.0.1:8080/w/github/team/wiki/)
+          echo "$page" | grep -q 'Set up GitQuire'
+          for name in GITQUIRE_EXTERNAL_URL GITQUIRE_SESSION_SECRET GITQUIRE_HOSTS; do
+            echo "$page" | grep -q "$name" || { echo "::error::$name not named on the set-up page"; exit 1; }
+          done
+          echo "set-up page served"
+
+      - name: Test authority and App key for the GitHub fake
+        run: |
+          set -eu
+          mkdir -p /tmp/ca
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=127.0.0.1 \
+            -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" \
+            -keyout /tmp/ca/key.pem -out /tmp/ca/cert.pem 2>/dev/null
+          openssl genrsa -out /tmp/ca/app.pem 2048 2>/dev/null
+          chmod 644 /tmp/ca/key.pem /tmp/ca/cert.pem /tmp/ca/app.pem
+
+      - name: Start the GitHub fake
+        env:
+          GITHUB_FAKE_ROOT: /tmp/github-fake
+          GITHUB_FAKE_PEOPLE: '{"alice":{"id":1001,"login":"alice","name":"Alice"}}'
+          GITHUB_FAKE_LEVELS: '{"alice":{"wiki":"admin"}}'
+          GITHUB_FAKE_REPOS: '[{"id":701,"owner":"team","name":"wiki","readme":"# Team wiki\n"}]'
+        run: |
+          set -eu
+          nohup node .github/prototypes/github-fake.mjs > /tmp/github-fake.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS --cacert /tmp/ca/cert.pem -X POST https://127.0.0.1:3443/_fake/unknown >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          curl -fsS --cacert /tmp/ca/cert.pem -X POST https://127.0.0.1:3443/_fake/unknown
+
+      - name: Front door for the browser suites, a wiki on the GitHub fake
+        env:
+          NODE_EXTRA_CA_CERTS: /tmp/ca/cert.pem
+          GITQUIRE_DOOR_URL: http://127.0.0.1:8082
+          GITQUIRE_STATE: /tmp/pw-state.json
+        run: |
+          set -eu
+          docker run -d --name gq-e2e --network host -v /tmp/ca:/ca:ro \
+            -e NODE_EXTRA_CA_CERTS=/ca/cert.pem -e GIT_SSL_CAINFO=/ca/cert.pem \
+            -e PORT=8082 -e GITQUIRE_EXTERNAL_URL=http://127.0.0.1:8082 \
+            -e GITQUIRE_SESSION_SECRET=0123456789abcdef0123456789abcdef \
+            -e GITQUIRE_HOSTS=github \
+            -e GITQUIRE_HOST_GITHUB_URL=https://127.0.0.1:3443 \
+            -e GITQUIRE_HOST_GITHUB_API_URL=https://127.0.0.1:3443/api/v3 \
+            -e GITQUIRE_HOST_GITHUB_CLIENT_ID=fake-client \
+            -e GITQUIRE_HOST_GITHUB_CLIENT_SECRET=fake-secret \
+            -e GITQUIRE_HOST_GITHUB_APP_ID=4242 \
+            -e GITQUIRE_HOST_GITHUB_APP_PRIVATE_KEY_FILE=/ca/app.pem \
+            -e GITQUIRE_HOST_GITHUB_ALLOWED_OWNERS=team \
+            -e GITQUIRE_HOST_GITHUB_ADMINS=alice \
+            gitquire:ci
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8082/readyz >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8082/readyz
+          node .github/e2e/sign-in.mjs
 
       - name: Image content
         run: |
@@ -66,10 +126,15 @@ jobs:
           path: /tmp/image-content.txt
           retention-days: 14
 
-      - name: Seed a sample page
+      - name: Seed the browser tests' page and a sample page
         run: |
           set -eu
-          docker exec -i gq sh -c 'cat > /data/welcome.md' <<'MD'
+          docker exec -i gq-e2e sh -c "cat > $GITQUIRE_DATA_DIR/welcome.md" <<'MD'
+          # Welcome
+
+          A page for the browser tests.
+          MD
+          docker exec -i gq-e2e sh -c "cat > $GITQUIRE_DATA_DIR/sample.md" <<'MD'
           # Welcome to GitQuire
 
           This page is a **sample** used for layout screenshots. It links to [[Meeting notes]] and has a list:
@@ -111,7 +176,7 @@ jobs:
           set -eu
           cd /tmp/pw
           cp "$GITHUB_WORKSPACE/.github/scripts/screenshots.mjs" .
-          SCREENSHOT_DIR=/tmp/pw/shots SCREENSHOT_LOG=1 node screenshots.mjs
+          SCREENSHOT_DOC=sample SCREENSHOT_DIR=/tmp/pw/shots SCREENSHOT_LOG=1 node screenshots.mjs
 
       - name: Upload layout screenshots
         if: always()
@@ -126,22 +191,9 @@ jobs:
       - name: Browser tests
         run: |
           set -eu
-          docker run -d --name gq-e2e -p 8082:8080 -e GITQUIRE_ALLOW_EXTERNAL=1 gitquire:ci
-          for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:8082/readyz >/dev/null 2>&1; then break; fi
-            sleep 2
-          done
-          curl -fsS http://127.0.0.1:8082/readyz
-          docker exec -i gq-e2e sh -c 'cat > /data/welcome.md' <<'MD'
-          # Welcome
-
-          A page for the browser tests.
-          MD
-          sleep 3
           cd /tmp/pw
-          cp "$GITHUB_WORKSPACE"/.github/e2e/* .
-          GITQUIRE_URL=http://127.0.0.1:8082 GITQUIRE_CONTAINER=gq-e2e \
-            npx playwright test -c playwright.config.mjs
+          cp "$GITHUB_WORKSPACE"/.github/e2e/*.e2e.mjs "$GITHUB_WORKSPACE"/.github/e2e/playwright.config.mjs .
+          GITQUIRE_CONTAINER=gq-e2e npx playwright test -c playwright.config.mjs
 
       - name: Upload browser test report
         if: failure()
@@ -154,50 +206,111 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-      - name: Smoke test with GitHub sign-in enabled
+      - name: Smoke test with GitHub sign-in
         run: |
           set -eu
-          docker run -d --name gq-auth -p 8081:8080 \
-            -e GITQUIRE_ALLOW_EXTERNAL=1 \
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out /tmp/smoke-app.pem 2>/dev/null
+          chmod 644 /tmp/smoke-app.pem
+          docker run -d --name gq-auth -p 8081:8080 -v /tmp/smoke-app.pem:/run/secrets/app.pem:ro \
             -e GITQUIRE_EXTERNAL_URL=http://127.0.0.1:8081 \
-            -e GITHUB_APP_CLIENT_ID=Iv1.smoke \
-            -e GITHUB_APP_CLIENT_SECRET=smoke-secret \
             -e GITQUIRE_SESSION_SECRET=0123456789abcdef0123456789abcdef \
-            -e GITQUIRE_REPO=docdru/GitQuire \
+            -e GITQUIRE_HOSTS=github \
+            -e GITQUIRE_HOST_GITHUB_CLIENT_ID=Iv1.smoke \
+            -e GITQUIRE_HOST_GITHUB_CLIENT_SECRET=smoke-secret \
+            -e GITQUIRE_HOST_GITHUB_APP_ID=1 \
+            -e GITQUIRE_HOST_GITHUB_APP_PRIVATE_KEY_FILE=/run/secrets/app.pem \
+            -e GITQUIRE_HOST_GITHUB_ALLOWED_OWNERS=docdru \
             gitquire:ci
           for i in $(seq 1 60); do
             if curl -fsS http://127.0.0.1:8081/readyz >/dev/null 2>&1; then break; fi
             sleep 2
           done
           curl -fsS http://127.0.0.1:8081/readyz
+          docker logs gq-auth 2>&1 | grep -qF 'http://127.0.0.1:8081/auth/github/callback'
+          if docker logs gq-auth 2>&1 | grep -q 'smoke-secret'; then echo "::error::secret in the log"; exit 1; fi
           page=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Accept: text/html' http://127.0.0.1:8081/)
           echo "GET / -> $page"
-          case "$page" in "302 http://127.0.0.1:8081/auth/github/login?next=%2F") ;; *) exit 1 ;; esac
-          api=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8081/api/config)
-          echo "GET /api/config -> $api"
-          test "$api" = 401
-          manifest=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8081/manifest.webmanifest)
-          echo "GET /manifest.webmanifest -> $manifest"
-          test "$manifest" = 200
+          case "$page" in "302 http://127.0.0.1:8081/auth/github/login"*) ;; *) exit 1 ;; esac
           login=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://127.0.0.1:8081/auth/github/login)
           echo "GET /auth/github/login -> $login"
           case "$login" in "302 https://github.com/login/oauth/authorize?client_id=Iv1.smoke"*) ;; *) exit 1 ;; esac
           ws=$(curl -s -o /dev/null -w '%{http_code}' -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
             -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' \
-            http://127.0.0.1:8081/collab)
-          echo "WS /collab -> $ws"
+            http://127.0.0.1:8081/w/github/docdru/wiki/collab)
+          echo "WS /w/github/docdru/wiki/collab -> $ws"
           test "$ws" = 401
 
-      - name: Misconfigured repository sync fails fast
+      - name: Old settings stop the start and are named (O3)
         run: |
           set +e
-          out=$(docker run --rm -e GITHUB_APP_ID=1 gitquire:ci 2>&1)
+          out=$(docker run --rm -e GITHUB_APP_ID=1 -e GITQUIRE_WIKIS=on -e GITQUIRE_REPO=team/wiki gitquire:ci 2>&1)
           code=$?
           set -e
           echo "$out"
           echo "exit code: $code"
           test "$code" = 78
-          echo "$out" | grep -q "GITHUB_APP_PRIVATE_KEY_FILE (or GITHUB_APP_PRIVATE_KEY), GITQUIRE_REPO"
+          echo "$out" | grep -q "GITHUB_APP_ID → GITQUIRE_HOST_GITHUB_APP_ID"
+          echo "$out" | grep -q "GITQUIRE_WIKIS → removed"
+          echo "$out" | grep -q "GITQUIRE_REPO → removed"
+
+      - name: A single-wiki volume is refused and left unchanged (O2)
+        run: |
+          set -eu
+          docker volume create gq-old >/dev/null
+          docker run --rm -v gq-old:/data alpine sh -c 'mkdir -p /data/.git /data/.gitquire && echo "# Home" > /data/index.md'
+          before=$(docker run --rm -v gq-old:/data alpine sh -c 'cd /data && find . | sort | xargs stat -c "%n %s %Y" | sha256sum')
+          set +e
+          out=$(docker run --rm -v gq-old:/data gitquire:ci 2>&1)
+          code=$?
+          set -e
+          echo "$out" | tail -3
+          test "$code" = 78
+          echo "$out" | grep -q "volume of the single-wiki mode"
+          after=$(docker run --rm -v gq-old:/data alpine sh -c 'cd /data && find . | sort | xargs stat -c "%n %s %Y" | sha256sum')
+          test "$before" = "$after"
+
+      - name: A single-wiki volume made by today's main image is refused and left unchanged (O2)
+        env:
+          MAIN_IMAGE: ghcr.io/${{ github.repository_owner }}/gitquire:latest
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null 2>&1 || true
+          docker pull -q "$MAIN_IMAGE"
+          docker image inspect -f 'main image {{index .RepoDigests 0}} created {{.Created}}' "$MAIN_IMAGE"
+          docker volume create gq-main-single >/dev/null
+          docker run -d --name gq-main-single -v gq-main-single:/data -e GITQUIRE_ALLOW_EXTERNAL=1 "$MAIN_IMAGE" >/dev/null
+          ready=no
+          for i in $(seq 1 90); do
+            if docker exec gq-main-single curl -fsS http://127.0.0.1:8080/readyz >/dev/null 2>&1; then ready=yes; break; fi
+            sleep 2
+          done
+          docker logs gq-main-single 2>&1 | tail -5
+          test "$ready" = yes || { echo "::error::the main image did not start a single wiki"; exit 1; }
+          docker exec -i gq-main-single sh -c 'cat > /data/from-main.md' <<'MD'
+          # Written while the main image ran
+          MD
+          docker stop -t 30 gq-main-single >/dev/null
+          docker rm gq-main-single >/dev/null
+          listing() { docker run --rm -v gq-main-single:/data alpine sh -c 'cd /data && find . -print0 | sort -z | xargs -0 stat -c "%n %s %Y %a" | sha256sum'; }
+          before=$(listing)
+          docker run --rm -v gq-main-single:/data alpine sh -c 'ls -A /data'
+          set +e
+          out=$(timeout 120 docker run --rm -v gq-main-single:/data \
+            -e GITQUIRE_EXTERNAL_URL=http://127.0.0.1:8085 \
+            -e GITQUIRE_SESSION_SECRET=0123456789abcdef0123456789abcdef \
+            -e GITQUIRE_HOSTS=github \
+            -e GITQUIRE_HOST_GITHUB_CLIENT_ID=Iv1.smoke -e GITQUIRE_HOST_GITHUB_CLIENT_SECRET=smoke-secret \
+            -e GITQUIRE_HOST_GITHUB_APP_ID=1 -e GITQUIRE_HOST_GITHUB_APP_PRIVATE_KEY_FILE=/run/secrets/app.pem \
+            -e GITQUIRE_HOST_GITHUB_ALLOWED_OWNERS=docdru \
+            -v /tmp/smoke-app.pem:/run/secrets/app.pem:ro gitquire:ci 2>&1)
+          code=$?
+          set -e
+          echo "$out" | tail -3
+          test "$code" = 78 || { echo "::error::expected exit 78, got $code"; exit 1; }
+          echo "$out" | grep -q "volume of the single-wiki mode" || { echo "::error::no refusal message"; exit 1; }
+          test "$(listing)" = "$before" || { echo "::error::the volume changed"; exit 1; }
+          echo "[O2] PASS: a single-wiki volume made by $MAIN_IMAGE is refused with exit 78 and nothing on it changed"
 
       - name: Log in to GitHub Container Registry
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -222,6 +335,7 @@ jobs:
           docker logs gq || true
           docker logs gq-e2e || true
           docker logs gq-auth || true
+          tail -100 /tmp/github-fake.log || true
 
       - name: Remove containers
         if: always()

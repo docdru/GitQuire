@@ -6,15 +6,17 @@ description: Every file a GitQuire server creates or changes, what is committed 
 ---
 
 GitQuire runs as one Docker image with all of its state in the `/data` volume (see
-[Run with Docker](../gitquire/run-with-docker.mdx)). Your pages are plain Markdown files in a Git
-working copy inside that volume. Next to them, GitQuire keeps a small set of its own files. This
+[Run with Docker](../gitquire/run-with-docker.mdx)). Each wiki's pages are plain Markdown files in a Git
+working copy inside that volume, in `/data/wikis/<host key>-<repository id>/`; the front door's own
+files (the wiki table, agent tokens, Forgejo tokens and each person's data) are in `/data/server/`. Next to them, GitQuire keeps a small set of its own files. This
 page lists them: what each one is, whether it is committed to Git, and what it holds.
 
 <Callout type="info" title="The short version">
-  Everything GitQuire writes stays in the data volume, except the draft copies (their own folder,
-  see below) and the server log inside the container. Committed are your pages, the project
-  settings in `.gitquire/`, `.okignore`, and the GitQuire section of `AGENTS.md`. Personal data (keys,
-  chats, mentions, personal settings) stays in `.gitquire/local/` and is never committed.
+  Everything GitQuire writes stays in the data volume, except the server log inside the container.
+  Draft copies are kept beside the wikis, in `/data/wikis/.gitquire-drafts/`. Committed are your pages, the project
+  settings in `.gitquire/`, `.okignore`, and the GitQuire section of `AGENTS.md`. Personal data (keys, chats,
+  mentions, personal settings) stays in `/data/server/people/` and each wiki's `.gitquire/local/`,
+  and is never committed.
 </Callout>
 
 ## Committed to Git
@@ -67,7 +69,6 @@ can read it through `exec` or the document tools.
 
 | Path | What it is |
 | --- | --- |
-| `GITQUIRE_DRAFTS_DIR` (default `.gitquire-drafts/<folder>` next to the project, `/.gitquire-drafts/data` in the container) | One working copy per open draft. They can be recreated from GitHub, but mount a volume there to keep unpublished drafts across container updates |
 | The container's home folder (`~/.gitquire/logs/`) | Server logs, rotated by size. They are lost when the container is recreated; `docker compose logs` shows the same output |
 
 ## What leaves the server

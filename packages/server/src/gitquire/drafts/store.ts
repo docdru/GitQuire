@@ -22,12 +22,7 @@ export function draftsStatePath(projectDir: string): string {
   return join(projectDir, '.gitquire', 'local', 'gitquire', 'drafts.json');
 }
 
-export function draftsDir(
-  projectDir: string,
-  env: Readonly<Record<string, string | undefined>> = {},
-): string {
-  const override = env.GITQUIRE_DRAFTS_DIR?.trim();
-  if (override !== undefined && override !== '') return resolve(override);
+export function draftsDir(projectDir: string): string {
   const project = resolve(projectDir);
   return join(dirname(project), '.gitquire-drafts', basename(project));
 }

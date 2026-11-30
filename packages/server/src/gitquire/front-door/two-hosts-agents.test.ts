@@ -173,6 +173,14 @@ describe('AI agents with two Git hosts', () => {
     expect(html).toContain('href="/auth/forgejo/agents"');
   });
 
+  it('links the agents page of the only host when signing out, never the unkeyed address', async () => {
+    const rig = await twoHostRig({ agents: true, only: 'forgejo' });
+    const session = await rig.signIn('forgejo', 'alice');
+    const html = await (await rig.get('/auth/logout', session, { accept: 'text/html' })).text();
+    expect(html).toContain('href="/auth/forgejo/agents"');
+    expect(html).not.toContain('href="/auth/agents"');
+  });
+
   it('publishes connector metadata per host', async () => {
     const rig = await twoHostRig({ agents: true, connectors: true });
     const first = (await (

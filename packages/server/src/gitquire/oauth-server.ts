@@ -3,15 +3,11 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { GateLogger, SessionUser } from './access-gate.ts';
 import type { AccessVerdict } from './agent-access.ts';
 import { type AgentTokenStore, cleanLabel, type IssuedConnectorTokens } from './agent-tokens.ts';
-import { hostNames, signInPath } from './host/names.ts';
 import { escapeHtml, isSameOriginRequest, readForm, redirect, sendHtml } from './http-util.ts';
 import { decodeSigned, encodeSigned, safeEqual } from './signed-cookie.ts';
 
 const PROTECTED_RESOURCE_PATH = '/.well-known/oauth-protected-resource';
 const AUTHORIZATION_SERVER_PATH = '/.well-known/oauth-authorization-server';
-const AUTHORIZE_PATH = '/oauth/authorize';
-const TOKEN_PATH = '/oauth/token';
-const REGISTER_PATH = '/oauth/register';
 const CODE_SECONDS = 120;
 const CONSENT_SECONDS = 600;
 const CLIENT_CACHE_MS = 10 * 60 * 1000;
@@ -28,17 +24,15 @@ interface OAuthClient {
 }
 
 export interface OAuthServerDeps {
-  hostKey?: string;
-  host?: { label: string; signInPath: string };
+  hostKey: string;
+  host: { label: string; signInPath: string };
   externalUrl: URL;
   secret: string;
   store: AgentTokenStore;
   log: GateLogger;
   sessionUser: (req: IncomingMessage) => SessionUser | undefined;
   checkAccess?: (login: string, id: number) => Promise<AccessVerdict>;
-  severalWikis?: boolean;
-  agentsPagePath?: string;
-  refuseUnknownAtSignIn?: boolean;
+  agentsPagePath: string;
   fetch?: typeof fetch;
   now?: () => number;
   randomId?: () => string;
@@ -200,31 +194,24 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
   const now = deps.now ?? Date.now;
   const randomId = deps.randomId ?? (() => randomBytes(16).toString('base64url'));
   const keyed = deps.hostKey;
-  const oauthBase = keyed === undefined ? '' : `/oauth/${keyed}`;
-  const authorizePath = keyed === undefined ? AUTHORIZE_PATH : `${oauthBase}/authorize`;
-  const tokenPath = keyed === undefined ? TOKEN_PATH : `${oauthBase}/token`;
-  const registerPath = keyed === undefined ? REGISTER_PATH : `${oauthBase}/register`;
-  const mcpPath = keyed === undefined ? '/mcp' : `/mcp/${keyed}`;
+  const oauthBase = `/oauth/${keyed}`;
+  const authorizePath = `${oauthBase}/authorize`;
+  const tokenPath = `${oauthBase}/token`;
+  const registerPath = `${oauthBase}/register`;
+  const mcpPath = `/mcp/${keyed}`;
   const origin = deps.externalUrl.origin;
   const issuer = `${origin}${oauthBase}`;
   const resource = new URL(mcpPath, deps.externalUrl).toString();
-  const secretFor = (purpose: string): string =>
-    keyed === undefined ? `${deps.secret}:${purpose}` : `${deps.secret}:${purpose}:${keyed}`;
+  const secretFor = (purpose: string): string => `${deps.secret}:${purpose}:${keyed}`;
   const clientSecret = secretFor('oauth-client');
   const codeSecret = secretFor('oauth-code');
   const consentSecret = secretFor('oauth-consent');
-  const resourceMetadataPaths =
-    keyed === undefined
-      ? [PROTECTED_RESOURCE_PATH, `${PROTECTED_RESOURCE_PATH}/mcp`]
-      : [`${PROTECTED_RESOURCE_PATH}${mcpPath}`];
-  const serverMetadataPaths =
-    keyed === undefined
-      ? [AUTHORIZATION_SERVER_PATH, `${AUTHORIZATION_SERVER_PATH}/mcp`]
-      : [
-          `${AUTHORIZATION_SERVER_PATH}${oauthBase}`,
-          `${oauthBase}${AUTHORIZATION_SERVER_PATH}`,
-          `${AUTHORIZATION_SERVER_PATH}${mcpPath}`,
-        ];
+  const resourceMetadataPaths = [`${PROTECTED_RESOURCE_PATH}${mcpPath}`];
+  const serverMetadataPaths = [
+    `${AUTHORIZATION_SERVER_PATH}${oauthBase}`,
+    `${oauthBase}${AUTHORIZATION_SERVER_PATH}`,
+    `${AUTHORIZATION_SERVER_PATH}${mcpPath}`,
+  ];
   const usedCodes = new Map<string, number>();
   const clientCache = new Map<string, { client: OAuthClient; until: number }>();
 
@@ -421,8 +408,8 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
       res,
       200,
       'Connect an AI app',
-      `<p><strong>${escapeHtml(request.client.name)}</strong> wants to read and edit ${deps.severalWikis === true ? (deps.host === undefined || deps.hostKey === undefined ? 'your wikis on this server' : `your wikis from ${escapeHtml(deps.host.label)} on this server`) : 'this wiki'} as <strong>@${escapeHtml(user.login)}</strong>. Its edits will be credited to you.</p>
-<p class="muted">After you allow it, you go back to <code>${escapeHtml(host)}</code>. You can revoke access any time at <a href="${escapeHtml(deps.agentsPagePath ?? '/auth/agents')}">AI agent access</a>.</p>
+      `<p><strong>${escapeHtml(request.client.name)}</strong> wants to read and edit your wikis from ${escapeHtml(deps.host.label)} on this server as <strong>@${escapeHtml(user.login)}</strong>. Its edits will be credited to you.</p>
+<p class="muted">After you allow it, you go back to <code>${escapeHtml(host)}</code>. You can revoke access any time at <a href="${escapeHtml(deps.agentsPagePath)}">AI agent access</a>.</p>
 <form method="post" action="${authorizePath}">${hidden}<input type="hidden" name="csrf" value="${escapeHtml(csrf)}">
 <p><button type="submit" name="decision" value="allow">Allow</button> <button type="submit" name="decision" value="deny">Cancel</button></p>
 </form>`,
@@ -442,10 +429,7 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     const request = await parseAuthorize(params);
     const user = deps.sessionUser(req);
     if (user === undefined) {
-      redirect(
-        res,
-        `${deps.host?.signInPath ?? signInPath()}?next=${encodeURIComponent(authorizePath + search)}`,
-      );
+      redirect(res, `${deps.host.signInPath}?next=${encodeURIComponent(authorizePath + search)}`);
       return;
     }
     consentPage(res, user, request, params);
@@ -503,18 +487,18 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
   ): Promise<void> {
     if (deps.checkAccess === undefined) return;
     const verdict = await deps.checkAccess(person.login, person.id);
-    if (signIn && verdict === 'unknown' && deps.refuseUnknownAtSignIn === true) {
+    if (signIn && verdict === 'unknown') {
       throw new OAuthError(
         503,
         'temporarily_unavailable',
-        `${deps.host?.label ?? hostNames().label} cannot be reached right now, so access cannot be checked. Try again in a moment.`,
+        `${deps.host.label} cannot be reached right now, so access cannot be checked. Try again in a moment.`,
       );
     }
     if (verdict === 'denied') {
       throw new OAuthError(
         400,
         'invalid_grant',
-        `This ${deps.host?.label ?? hostNames().label} account no longer has access.`,
+        `This ${deps.host.label} account no longer has access.`,
       );
     }
   }
@@ -641,7 +625,7 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
       sendOAuthJson(res, 200, authorizationServer);
       return true;
     }
-    if (!path.startsWith(keyed === undefined ? '/oauth/' : `${oauthBase}/`)) return false;
+    if (!path.startsWith(`${oauthBase}/`)) return false;
     if (req.method === 'OPTIONS') {
       res.writeHead(204, {
         'Access-Control-Allow-Origin': '*',
@@ -674,6 +658,6 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
   return {
     handle,
     wwwAuthenticate: () =>
-      `Bearer resource_metadata="${origin}${PROTECTED_RESOURCE_PATH}${keyed === undefined ? '/mcp' : mcpPath}"`,
+      `Bearer resource_metadata="${origin}${PROTECTED_RESOURCE_PATH}${mcpPath}"`,
   };
 }

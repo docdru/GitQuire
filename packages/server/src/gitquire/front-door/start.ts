@@ -1,12 +1,12 @@
-import { chmodSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
-import { hostname } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import type { GateLogger } from '../access-gate.ts';
 import { deriveChatKeySecret, derivePeopleKeySecret } from '../chat/key-secret.ts';
-import { createAppJwt, GitHubUnavailableError, retryWhileUnavailable } from '../github-app.ts';
+import { createAppJwt } from '../github-app.ts';
 import type { DoorHost, HostPerson } from '../host/types.ts';
 import { isSameOriginRequest } from '../http-util.ts';
+import { startedByFrontDoor } from '../internal-request.ts';
 import { resolveMailConfig, sendMail } from '../mail.ts';
 import { personChatData, personKeyStore } from '../people/chat-data.ts';
 import { createEmailService } from '../people/email-service.ts';
@@ -16,7 +16,8 @@ import { createPersonRoutes, emailRoutes, settingsRoutes } from '../people/perso
 import { personSettings } from '../people/settings.ts';
 import { createPeopleStore, frontDoorPeopleRoot } from '../people/store.ts';
 import { createPersonTickets } from '../people/ticket.ts';
-import { FRONT_DOOR_LOCK, interruptedMove } from '../volume-markers.ts';
+import { ProcessHeapSettingError, processHeapMb } from '../process-pool/pool.ts';
+import { singleWikiMarker } from '../volume-markers.ts';
 import { createWikiAccess } from './access.ts';
 import { accountAddressReader } from './account-addresses.ts';
 import { addWikiHelpFor } from './add-wiki-help.ts';
@@ -31,7 +32,8 @@ import {
   trialKey,
 } from './door-hosts.ts';
 import { createForgejoTokenScopeCheck } from './forgejo-token-check.ts';
-import type { HostSettings } from './hosts.ts';
+import { checkHosts, hostSummary, warnUnknownNames } from './host-checks.ts';
+import { type HostSettings, hostKeyOf } from './hosts.ts';
 import { createMentionCounts } from './mention-counts.ts';
 import { createPersonSocketHandler } from './person-socket.ts';
 import { openRepoTokenFile, repoTokenKey, repoTokensFile } from './repo-tokens.ts';
@@ -39,8 +41,11 @@ import { createFrontDoor, type ForgejoTokenChecks, RECHECK_MS } from './server.t
 import {
   FrontDoorConfigError,
   type FrontDoorSettings,
+  FrontDoorSetupNeeded,
   resolveFrontDoorSettings,
+  withSecretFiles,
 } from './settings.ts';
+import { createSetupServer } from './setup-page.ts';
 import { listenTokenSocket } from './token-socket.ts';
 import { createWikiProcesses } from './wiki-processes.ts';
 import {
@@ -69,65 +74,126 @@ interface RunningFrontDoor {
   stop: () => Promise<void>;
 }
 
-export function refuseSingleWikiVolume(dataDir: string): void {
-  const move = interruptedMove(dataDir);
-  if (move !== undefined) {
-    throw new FrontDoorConfigError(
-      `${dataDir} is in the middle of "${move}", which was interrupted. Run "${move}" again to finish it before starting GitQuire.`,
-    );
+export function unlistedHostKeys(
+  wikis: readonly WikiRecord[],
+  listed: readonly string[],
+): Map<string, number> {
+  const known = new Set(listed);
+  const counts = new Map<string, number>();
+  for (const wiki of wikis) {
+    const key = hostKeyOf(wiki);
+    if (!known.has(key)) counts.set(key, (counts.get(key) ?? 0) + 1);
   }
-  if (existsSync(join(dataDir, '.git'))) {
-    throw new FrontDoorConfigError(
-      `${dataDir} holds the checkout of a single wiki (it has .git). Move it into the several-wiki layout first with "gitquire wikis adopt" (see "Moving a single wiki over" in DEPLOY.md), or give the front door a volume of its own.`,
-    );
-  }
+  return counts;
 }
 
-async function checkHost(host: DoorHost, log: GateLogger): Promise<void> {
-  await retryWhileUnavailable(
-    async () => {
-      const result = await host.selfCheck();
-      if (result.ok) return;
-      if (result.unreachable) throw new GitHubUnavailableError(result.problems.join(' '));
-      throw new FrontDoorConfigError(result.problems.join(' '));
-    },
-    {
-      onRetry: (err, attempt, delayMs) =>
-        log.warn({ attempt, delayMs, reason: err.message }, '[gitquire-door] host unavailable'),
-    },
+export function refuseSingleWikiVolume(dataDir: string): void {
+  const marker = singleWikiMarker(dataDir);
+  if (marker === undefined) return;
+  throw new FrontDoorConfigError(
+    `${dataDir} is a volume of the single-wiki mode (it has ${marker}), which no longer exists. Nothing on it was changed. The pages are in the Git repository: start GitQuire with a new, empty volume and add the wiki in the app (see "Upgrading from a single wiki" in DEPLOY.md). Keep this volume aside until you are sure.`,
   );
+}
+
+async function listen(server: Server, env: Env): Promise<number> {
+  const port = Number(env.PORT ?? '') || 8080;
+  const bind = (env.GITQUIRE_BIND ?? '').trim() || '127.0.0.1';
+  await new Promise<void>((done, reject) => {
+    server.once('error', reject);
+    server.listen(port, bind, () => done());
+  });
+  const address = server.address();
+  return typeof address === 'object' && address !== null ? address.port : port;
+}
+
+async function startSetupPage(
+  needed: FrontDoorSetupNeeded,
+  env: Env,
+  log: GateLogger,
+): Promise<RunningFrontDoor> {
+  const server = createSetupServer(needed);
+  const port = await listen(server, env);
+  log.warn(
+    { port, missing: needed.missing },
+    '[gitquire-door] not set up yet: every address shows the set-up page until these settings are given',
+  );
+  return {
+    server,
+    port,
+    stop: async () => {
+      await new Promise<void>((done) => {
+        server.close(() => done());
+        server.closeAllConnections();
+      });
+    },
+  };
+}
+
+function processHeapSetting(env: Env): number | undefined {
+  try {
+    return processHeapMb(env);
+  } catch (err) {
+    if (err instanceof ProcessHeapSettingError) throw new FrontDoorConfigError(err.message);
+    throw err;
+  }
 }
 
 export async function startFrontDoor(
   dataDir: string,
-  env: Env,
+  givenEnv: Env,
   options: { log: GateLogger; cli: readonly string[] },
 ): Promise<RunningFrontDoor> {
   const log = options.log;
-  const settings: FrontDoorSettings = resolveFrontDoorSettings(env, dataDir);
-  if ((env.GITQUIRE_HOST_REPO_TOKEN ?? env.GITQUIRE_HOST_REPO_TOKEN_FILE ?? '').trim() !== '') {
-    log.warn(
-      {},
-      "[gitquire-door] GITQUIRE_HOST_REPO_TOKEN is not used with GITQUIRE_WIKIS=on; a server administrator enters each wiki's token when adding it",
+  if (startedByFrontDoor()) {
+    throw new FrontDoorConfigError(
+      'GITQUIRE_INTERNAL_SECRET_FD is set: GitQuire sets it only for the processes the front door starts. Remove it.',
     );
   }
-  refuseSingleWikiVolume(settings.dataDir);
+  refuseSingleWikiVolume(resolve(dataDir));
+  const env = withSecretFiles(givenEnv);
+  let settings: FrontDoorSettings;
+  try {
+    settings = resolveFrontDoorSettings(env, dataDir);
+  } catch (err) {
+    if (!(err instanceof FrontDoorSetupNeeded)) throw err;
+    return startSetupPage(err, env, log);
+  }
+  const heapMb = processHeapSetting(env);
   mkdirSync(join(settings.dataDir, 'server'), { recursive: true, mode: 0o700 });
   chmodSync(join(settings.dataDir, 'server'), 0o700);
   mkdirSync(join(settings.dataDir, 'wikis'), { recursive: true });
   const table = openWikiTable(wikiTableFile(settings.dataDir));
+  const listedKeys = settings.hosts.map((host) => host.key);
+  const unlisted = [
+    ...unlistedHostKeys(
+      table.list().filter((wiki) => wiki.state === 'on'),
+      listedKeys,
+    ),
+  ];
+  for (const [key, count] of unlistedHostKeys(
+    table.list().filter((wiki) => wiki.state !== 'on'),
+    listedKeys,
+  )) {
+    log.warn(
+      { key, wikis: count },
+      `[gitquire-door] ${count} disconnected wiki(s) belong to the host key "${key}", which GITQUIRE_HOSTS does not list; they stay on the volume`,
+    );
+  }
+  if (unlisted.length > 0) {
+    throw new FrontDoorConfigError(
+      `Wikis on this volume belong to host keys that GITQUIRE_HOSTS does not list: ${unlisted
+        .map(([key, count]) => `"${key}" (${count} wiki${count === 1 ? '' : 's'})`)
+        .join(
+          ', ',
+        )}. Add each key to GITQUIRE_HOSTS with its GITQUIRE_HOST_<KEY>_… settings; a server started with an older image lists its first host under its kind (github or forgejo). Do not add these repositories again under another key: their data would stay behind. To retire a host, keep it listed until its wikis are disconnected (take GitQuire's access to their repositories away on the host) or removed on the wiki list; disconnected wikis of an unlisted key do not stop the start.`,
+    );
+  }
   const tokenFile = openRepoTokenFile(repoTokensFile(settings.dataDir));
   const later = { check: (_wiki: WikiRecord): void => {} };
 
   function entryFor(hostSettings: HostSettings): DoorHostEntry {
     const key = hostSettings.key;
-    const owners: AllowedOwners = hostSettings.primary
-      ? { names: hostSettings.allowedOwners, pinned: table.ownerIds, pin: table.pinOwner }
-      : {
-          names: hostSettings.allowedOwners,
-          pinned: () => table.hostOwnerIds(key),
-          pin: (owner, id) => table.pinHostOwner(key, owner, id),
-        };
+    const owners: AllowedOwners = { names: hostSettings.allowedOwners, ...table.pinsOn(key) };
     const trial = new Map<string, string>();
     const store =
       hostSettings.kind === 'forgejo' ? tokenFile.scoped(repoTokenKey(table, key)) : undefined;
@@ -197,22 +263,11 @@ export async function startFrontDoor(
   }
 
   const hosts = doorHosts(settings.hosts.map(entryFor));
-  await checkHost(hosts.primary.host, log);
-  for (const further of hosts.list().slice(1)) {
-    further.host
-      .selfCheck()
-      .then((result) => {
-        if (!result.ok) {
-          log.warn(
-            { host: further.key, unreachable: result.unreachable, problems: result.problems },
-            '[gitquire-door] a further host did not pass its start check; its wikis stay closed until it does',
-          );
-        }
-      })
-      .catch((err: unknown) =>
-        log.warn({ err, host: further.key }, '[gitquire-door] a further host could not be checked'),
-      );
+  for (const entry of hosts.list()) {
+    log.info(hostSummary(entry, settings.externalUrl), '[gitquire-door] host');
   }
+  await checkHosts(hosts.list(), log);
+  void warnUnknownNames(hosts.list(), log);
 
   const tickets = createPersonTickets();
   const people = createPeopleStore(frontDoorPeopleRoot(settings.dataDir));
@@ -388,6 +443,7 @@ export async function startFrontDoor(
     table,
     tokenSocket: () => tokenSocketPath,
     idleMs: settings.wikiIdleMs,
+    heapMb,
     log,
   });
   later.check = (wiki) => {
@@ -456,20 +512,7 @@ export async function startFrontDoor(
   }
   const server = createServer(door.handleRequest);
   server.on('upgrade', door.handleUpgrade);
-  const port = Number(env.PORT ?? '') || 8080;
-  const bind = (env.GITQUIRE_BIND ?? '').trim() || '127.0.0.1';
-  await new Promise<void>((resolve, reject) => {
-    server.once('error', reject);
-    server.listen(port, bind, () => resolve());
-  });
-  const lockFile = join(settings.dataDir, 'server', FRONT_DOOR_LOCK);
-  writeFileSync(
-    lockFile,
-    `${JSON.stringify({ pid: process.pid, hostname: hostname(), startedAt: new Date().toISOString() })}\n`,
-    { mode: 0o600 },
-  );
-  const address = server.address();
-  const boundPort = typeof address === 'object' && address !== null ? address.port : port;
+  const boundPort = await listen(server, env);
 
   const recheck = setInterval(
     () => {
@@ -499,10 +542,8 @@ export async function startFrontDoor(
   log.info(
     {
       port: boundPort,
-      host: settings.host,
-      ...(hosts.list().length > 1 ? { hosts: hosts.list().map((entry) => entry.key) } : {}),
+      hosts: hosts.list().map((entry) => entry.key),
       wikis: table.list().length,
-      allowedOwners: [...settings.allowedOwners],
     },
     '[gitquire-door] front door started',
   );
@@ -524,7 +565,6 @@ export async function startFrontDoor(
       await agents.close();
       await processes.stopAll();
       await tokenSocket.close();
-      rmSync(lockFile, { force: true });
     },
   };
 }
