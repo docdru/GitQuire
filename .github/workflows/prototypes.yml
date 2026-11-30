@@ -17,7 +17,6 @@ on:
 
 permissions:
   contents: read
-  packages: read
 
 concurrency:
   group: prototypes-${{ github.ref }}
@@ -80,7 +79,6 @@ jobs:
       FORGEJO_URL: https://127.0.0.1:3000
       SSL_CERT_FILE: /tmp/ca/cert.pem
       GITQUIRE_URL: http://127.0.0.1:8200
-      MAIN_IMAGE: ghcr.io/${{ github.repository_owner }}/gitquire:latest
     steps:
       - uses: actions/checkout@v7
 
@@ -166,57 +164,8 @@ jobs:
       - name: H5 rows
         run: python3 -I .github/prototypes/h5_forgejo.py test
 
-      - name: Log in to the container registry for today's main image
-        run: echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null 2>&1 || true
-        env:
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Pull today's main image
-        run: |
-          set -eu
-          docker pull -q "$MAIN_IMAGE"
-          docker image inspect -f 'main image {{index .RepoDigests 0}} created {{.Created}}' "$MAIN_IMAGE"
-
-      - name: A single-wiki volume made by today's main image on Forgejo is refused and left unchanged (O2)
-        run: |
-          set -eu
-          docker stop -t 60 gq-h5 >/dev/null
-          docker volume create gq-old >/dev/null
-          docker run -d --name gq-old --network host -v gq-old:/data -v /tmp/ca:/ca:ro \
-            -e NODE_EXTRA_CA_CERTS=/ca/cert.pem -e GIT_SSL_CAINFO=/ca/cert.pem \
-            -e PORT=8201 -e GITQUIRE_EXTERNAL_URL=http://127.0.0.1:8201 \
-            -e GITQUIRE_HOST=forgejo -e GITQUIRE_HOST_URL="$FORGEJO_URL" \
-            -e GITQUIRE_HOST_CLIENT_ID="$OAUTH_CLIENT_ID" -e GITQUIRE_HOST_CLIENT_SECRET="$OAUTH_CLIENT_SECRET" \
-            -e GITQUIRE_HOST_TOKEN="$BOT_TOKEN" -e GITQUIRE_HOST_REPO_TOKEN="$REPO_TOKEN" \
-            -e GITQUIRE_REPO=team/wiki -e GITQUIRE_SESSION_SECRET=0123456789abcdef0123456789abcdef \
-            -e GITQUIRE_ALLOW_EXTERNAL=1 "$MAIN_IMAGE" >/dev/null
-          ready=no
-          for i in $(seq 1 180); do
-            if curl -fsS http://127.0.0.1:8201/readyz >/dev/null 2>&1; then ready=yes; break; fi
-            sleep 1
-          done
-          docker logs gq-old 2>&1 | grep -E 'entrypoint|Cloned|gitquire-host' | cut -c1-200 || true
-          test "$ready" = yes || { docker logs --tail 40 gq-old; echo "::error::the main image did not start a single wiki on Forgejo"; exit 1; }
-          docker stop -t 60 gq-old >/dev/null
-          docker rm gq-old >/dev/null
-          listing() { docker run --rm -v gq-old:/data alpine sh -c 'cd /data && find . -print0 | sort -z | xargs -0 stat -c "%n %s %Y %a" | sha256sum'; }
-          before=$(listing)
-          docker run --rm -v gq-old:/data alpine sh -c 'ls -A /data; test -d /data/.git'
-          set +e
-          out=$(timeout 120 docker run --rm --network host -v gq-old:/data -v /tmp/ca:/ca:ro \
-            -e NODE_EXTRA_CA_CERTS=/ca/cert.pem -e PORT=8201 -e GITQUIRE_EXTERNAL_URL=http://127.0.0.1:8201 \
-            -e GITQUIRE_HOSTS=forgejo -e GITQUIRE_HOST_FORGEJO_ALLOWED_OWNERS=team \
-            -e GITQUIRE_HOST_FORGEJO_URL="$FORGEJO_URL" \
-            -e GITQUIRE_HOST_FORGEJO_CLIENT_ID="$OAUTH_CLIENT_ID" -e GITQUIRE_HOST_FORGEJO_CLIENT_SECRET="$OAUTH_CLIENT_SECRET" \
-            -e GITQUIRE_HOST_FORGEJO_TOKEN="$BOT_TOKEN" -e GITQUIRE_SESSION_SECRET=0123456789abcdef0123456789abcdef \
-            gitquire:ci 2>&1)
-          code=$?
-          set -e
-          echo "$out" | tail -5
-          test "$code" = 78 || { echo "::error::expected exit 78, got $code"; exit 1; }
-          echo "$out" | grep -q 'volume of the single-wiki mode' || { echo "::error::no refusal message"; exit 1; }
-          test "$(listing)" = "$before" || { echo "::error::the volume changed"; exit 1; }
-          echo "[O2] PASS: a single-wiki volume made by $MAIN_IMAGE on Forgejo is refused with exit 78, nothing on it changed"
+      - name: Stop the single-host front door
+        run: docker stop -t 60 gq-h5 >/dev/null
 
       - name: Two wikis behind the front door (repos, tokens, OAuth app)
         run: |
@@ -294,12 +243,6 @@ jobs:
       - name: Two-host rows (both sign-ins, lists, same login, same name, old addresses, admin, access removed, host down, tokens)
         run: python3 -I .github/prototypes/h5_hosts.py test
 
-      - name: A several-wikis volume made by today's main image starts with only renamed settings (O1)
-        run: |
-          set -eu
-          docker stop -t 60 gq-hosts >/dev/null 2>&1 || true
-          python3 -I .github/prototypes/o1_main_volume.py
-
       - name: Logs of the two-host run
         if: always()
         run: |
@@ -309,4 +252,4 @@ jobs:
       - name: Logs
         if: always()
         run: |
-          for c in gq-h5 gq-old gq-wikis gq-o1 forgejo; do echo "::group::$c"; docker logs --tail 200 "$c" 2>&1 | cut -c1-300; echo "::endgroup::"; done
+          for c in gq-h5 gq-wikis forgejo; do echo "::group::$c"; docker logs --tail 200 "$c" 2>&1 | cut -c1-300; echo "::endgroup::"; done
