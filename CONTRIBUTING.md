@@ -36,8 +36,8 @@ Once a month, a maintainer runs the check:
 
 ## Where GitQuire runs
 
-GitQuire runs only in its Docker image: one Linux (amd64) container with the wiki in the `/data`
-volume. Server and CLI code, tests and docs for other systems (Windows, macOS, a symlinked or
+GitQuire runs only in its Docker image: one Linux container (amd64 or arm64) with the wiki in
+the `/data` volume. Server and CLI code, tests and docs for other systems (Windows, macOS, a symlinked or
 case-aliased content folder, an install on a person's own computer) are not added or kept. The web
 app runs in people's browsers on any system, so browser-side handling (such as `⌘`/`Ctrl`
 shortcuts) stays. You can still develop on a Mac or Windows machine; CI runs on Linux.
@@ -214,7 +214,7 @@ A release is one merged pull request that changes the version.
    four packages, the docs package and `THIRD_PARTY_NOTICES.md`, and refuses a version that is not
    newer than the current one. A pre-release is written as `0.4.0-rc.1`.
 2. Commit as `Release 0.3.1`, open a pull request and merge it when `ci-ok` is green.
-3. The run on `main` builds and smoke-tests the image as for every commit. Its `release` job then
+3. The run on `main` builds and smoke-tests the amd64 and arm64 images as for every commit. Its `release` job then
    sees a version without a tag and
    - tags the tested image as `0.3.1` and `0.3` (a pre-release gets only its own tag),
    - creates the Git tag `v0.3.1` and a GitHub release with generated notes.

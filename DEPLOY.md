@@ -1,6 +1,8 @@
 # Deploying GitQuire
 
 GitQuire ships as one Docker image, `ghcr.io/docdru/gitquire`, with all state in a `/data` volume.
+The image is published for `linux/amd64` and `linux/arm64` (for example a Raspberry Pi 4 or 5 with a
+64-bit OS, an ARM cloud server, or Docker on an Apple silicon Mac); Docker pulls the right one by itself.
 The image is the only supported way to run it: there is no install for running GitQuire directly on
 macOS, Windows or a Linux host. For what GitQuire does, see the [README](./README.md).
 
@@ -583,8 +585,13 @@ check.
 docker build -t gitquire:local .
 ```
 
-CI builds and smoke-tests the image on every pull request and publishes it to
-`ghcr.io/docdru/gitquire` from `main` (see [`.github/workflows/docker.yml`](./.github/workflows/docker.yml)).
+`docker build` makes an image for the machine it runs on, amd64 or arm64.
+
+CI builds and smoke-tests the image on every pull request, for amd64 and for arm64 (each on a native
+runner, the browser tests on amd64 only), and publishes both from `main` as one multi-platform image
+to `ghcr.io/docdru/gitquire` (see [`.github/workflows/docker.yml`](./.github/workflows/docker.yml)).
+Each published commit also has the single-platform tags `sha-<commit>-amd64` and
+`sha-<commit>-arm64`, which the multi-platform tags are made from.
 
 ## Versions and upgrades
 
