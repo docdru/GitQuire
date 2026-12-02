@@ -9,6 +9,7 @@ const IMMUTABLE = 'public, max-age=31536000, immutable';
 const REVALIDATE = 'no-cache';
 const HASHED_NAME = /-[A-Za-z0-9_-]{8,}\.(?!html?$)[A-Za-z0-9]+$/;
 const SHELL_FIRST_FOLDERS = ['/assets/', '/excalidraw-assets/'];
+const MANIFEST = 'precompressed.json';
 const ENCODINGS = [
   { name: 'br', suffix: '.br' },
   { name: 'gzip', suffix: '.gz' },
@@ -103,6 +104,20 @@ function codedEtag(etag: string, coding: Encoding | undefined): string {
   return coding === undefined ? etag : `${etag.slice(0, -1)}-${coding}"`;
 }
 
+function readManifest(path: string): Map<string, string> {
+  try {
+    const parsed = JSON.parse(readFileSync(path, 'utf8')) as unknown;
+    if (parsed === null || typeof parsed !== 'object') return new Map();
+    return new Map(
+      Object.entries(parsed).filter(
+        (entry): entry is [string, string] => typeof entry[1] === 'string',
+      ),
+    );
+  } catch {
+    return new Map();
+  }
+}
+
 export function createAppFiles(
   dir: string,
   onPolicyFailure: (err: unknown, file: string) => void = () => {},
@@ -111,8 +126,10 @@ export function createAppFiles(
   const policyFor = createAppShellPolicies(root, ({ err, file }) => onPolicyFailure(err, file));
   const all = listFiles(root);
   const present = new Set(all);
+  const sources = readManifest(join(root, MANIFEST));
   const files = new Map<string, AppFile>();
   for (const file of all) {
+    if (file === join(root, MANIFEST)) continue;
     if (
       ENCODINGS.some(
         ({ suffix }) => file.endsWith(suffix) && present.has(file.slice(0, -suffix.length)),
@@ -123,14 +140,15 @@ export function createAppFiles(
     const stats = statSync(file);
     const path = webPath(root, file);
     const hashed = path.startsWith('/assets/') && HASHED_NAME.test(path);
+    const fullDigest = createHash('sha256').update(readFileSync(file)).digest('base64url');
+    const digest = fullDigest.slice(0, 27);
     const encoded: AppFile['encoded'] = {};
-    for (const { name, suffix } of ENCODINGS) {
-      if (!present.has(`${file}${suffix}`)) continue;
-      const variant = statSync(`${file}${suffix}`);
-      if (variant.mtimeMs < stats.mtimeMs) continue;
-      encoded[name] = { path: `${file}${suffix}`, size: variant.size };
+    if (sources.get(path.slice(1)) === fullDigest) {
+      for (const { name, suffix } of ENCODINGS) {
+        if (!present.has(`${file}${suffix}`)) continue;
+        encoded[name] = { path: `${file}${suffix}`, size: statSync(`${file}${suffix}`).size };
+      }
     }
-    const digest = createHash('sha256').update(readFileSync(file)).digest('base64url').slice(0, 27);
     files.set(path, {
       path: file,
       size: stats.size,

@@ -1,4 +1,5 @@
-import { mkdirSync, mkdtempSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer, request, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,6 +12,10 @@ const INDEX = `<!doctype html><html><head><script>window.__x = 1;</script><scrip
 const SCRIPT = `console.log(${JSON.stringify('x'.repeat(4000))});`;
 
 let dir: string;
+
+function sha(text: string): string {
+  return createHash('sha256').update(text).digest('base64url');
+}
 let server: Server;
 let base: string;
 
@@ -46,6 +51,10 @@ beforeEach(async () => {
   writeFileSync(join(dir, 'assets', 'preview-frame.html'), '<!doctype html><p>frame</p>');
   writeFileSync(join(dir, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
   writeFileSync(join(dir, 'icons', 'gitquire-192.png'), Buffer.from([137, 80, 78, 71]));
+  writeFileSync(
+    join(dir, 'precompressed.json'),
+    JSON.stringify({ 'index.html': sha(INDEX), 'assets/index-AbCdEf12.js': sha(SCRIPT) }),
+  );
   const files = createAppFiles(dir);
   server = createServer((req, res) => {
     if (!files.serve(req, res, (req.url ?? '/').split('?')[0] ?? '/')) {
@@ -127,9 +136,8 @@ describe('the app files the front door serves', () => {
     ).toBeUndefined();
   });
 
-  it('ignores a compressed copy older than its file', async () => {
-    const past = new Date(Date.now() - 60_000);
-    utimesSync(join(dir, 'assets', 'index-AbCdEf12.js.br'), past, past);
+  it('uses a compressed copy only for the file it was made from', async () => {
+    writeFileSync(join(dir, 'assets', 'index-AbCdEf12.js'), `${SCRIPT};`);
     const files = createAppFiles(dir);
     const local = createServer((req, res) => {
       files.serve(req, res, '/assets/index-AbCdEf12.js');
@@ -157,7 +165,15 @@ describe('the app files the front door serves', () => {
         .end();
     });
     await new Promise<void>((resolve) => local.close(() => resolve()));
-    expect(answer.headers['content-encoding']).toBe('gzip');
+    expect(answer.headers['content-encoding']).toBeUndefined();
+    expect(answer.body.toString()).toBe(`${SCRIPT};`);
+  });
+
+  it('serves no compressed copy without the build manifest, and never the manifest itself', () => {
+    rmSync(join(dir, 'precompressed.json'));
+    const files = createAppFiles(dir);
+    expect(files.has('/precompressed.json')).toBe(false);
+    expect(files.has('/assets/index-AbCdEf12.js')).toBe(true);
   });
 
   it('answers HEAD without a body and refuses other methods', async () => {

@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { extname, join, resolve } from 'node:path';
+import { extname, join, relative, resolve, sep } from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
 const COMPRESSIBLE = new Set([
@@ -18,12 +19,14 @@ const COMPRESSIBLE = new Set([
   '.otf',
 ]);
 const MIN_BYTES = 1024;
+export const MANIFEST = 'precompressed.json';
 
 export function precompress(dir) {
   const root = resolve(dir);
   let written = 0;
   let before = 0;
   let after = 0;
+  const sources = {};
   for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile()) continue;
     const file = join(entry.parentPath, entry.name);
@@ -45,9 +48,15 @@ export function precompress(dir) {
       writeFileSync(`${file}.gz`, gz);
       written++;
     }
+    if (br.length < bytes.length || gz.length < bytes.length) {
+      sources[relative(root, file).split(sep).join('/')] = createHash('sha256')
+        .update(bytes)
+        .digest('base64url');
+    }
     before += bytes.length;
     after += Math.min(br.length, bytes.length);
   }
+  writeFileSync(join(root, MANIFEST), `${JSON.stringify(sources)}\n`);
   return { written, before, after };
 }
 
