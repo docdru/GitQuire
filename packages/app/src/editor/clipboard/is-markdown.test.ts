@@ -104,7 +104,7 @@ describe('isMarkdown — extended signals (D8 + D18)', () => {
     });
 
     test('detects capitalized tag with no attributes', () => {
-      expect(isMarkdown('<Accordion>x</Accordion>')).toBe(true);
+      expect(isMarkdown('<Toggle>x</Toggle>')).toBe(true);
     });
 
     test('rejects lowercase HTML without attributes (does not match capital re)', () => {

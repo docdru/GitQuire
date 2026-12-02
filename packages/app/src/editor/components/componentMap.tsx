@@ -2,7 +2,6 @@
  * Per-Precedent #30 the children of those unregistered components stay editable (wildcard
  * `hasChildren: true`).
  */
-import { Accordion } from './Accordion.tsx';
 import { AlignBlock } from './AlignBlock.tsx';
 import { Audio } from './Audio.tsx';
 import { Callout } from './Callout.tsx';
@@ -17,6 +16,7 @@ import { MirrorSource } from './MirrorSource.tsx';
 import { Pdf } from './Pdf.tsx';
 import { Tab } from './Tab.tsx';
 import { Tabs } from './Tabs.tsx';
+import { Toggle } from './Toggle.tsx';
 import { Video } from './Video.tsx';
 
 function UnregisteredBadgeRender(props: { children?: React.ReactNode }) {
@@ -33,9 +33,7 @@ export const componentMap: Record<string, React.ComponentType<any>> = {
   File,
   Embed,
   Excalidraw: ExcalidrawEmbed,
-  Accordion,
-  // biome-ignore lint/suspicious/noExplicitAny: mirrors componentMap's heterogeneous prop shape
-  Toggle: (props: any) => <Accordion {...props} title={props.title ?? 'Toggle'} />,
+  Toggle,
   HtmlAlignBlock: AlignBlock,
   Tabs,
   Tab,

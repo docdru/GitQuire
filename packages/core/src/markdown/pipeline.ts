@@ -23,7 +23,7 @@ import { calloutTransformerPlugin, REMARK_GITHUB_ALERTS_OPTIONS } from './callou
 import { commentLabelsOf, dropLooseCommentMarks, promoteCommentMarks } from './comment-marks.ts';
 import { commentPromoterPlugin } from './comment-promoter.ts';
 import { dedentBlockJsxClose } from './dedent-block-jsx-close.ts';
-import { detailsAccordionPromoterPlugin } from './details-accordion-promoter.ts';
+import { detailsTogglePromoterPlugin } from './details-toggle-promoter.ts';
 import { divAlignPromoterPlugin } from './div-align-promoter.ts';
 import { materializeDocEdgeBlankRuns } from './doc-edge-blank-runs.ts';
 import { emptyTaskItemUnmintPlugin, mintEmptyTaskItemContent } from './empty-task-item.ts';
@@ -98,7 +98,7 @@ export const ACTIVE_MDAST_PLUGINS = [
   { name: 'void-br-promoter', plugin: voidBrPromoterPlugin },
   { name: 'restore-entity-refs', plugin: restoreEntityRefsPlugin },
   { name: 'restore-backslash-escapes', plugin: restoreBackslashEscapesPlugin },
-  { name: 'details-accordion-promoter', plugin: detailsAccordionPromoterPlugin },
+  { name: 'details-toggle-promoter', plugin: detailsTogglePromoterPlugin },
   { name: 'div-align-promoter', plugin: divAlignPromoterPlugin },
   { name: 'image-promoter', plugin: imagePromoterPlugin },
   { name: 'indented-code-promoter', plugin: indentedCodePromoterPlugin },

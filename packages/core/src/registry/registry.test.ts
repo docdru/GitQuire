@@ -4,10 +4,10 @@ import { builtInComponents, createRegistry, wildcardMeta } from './index.ts';
 import type { JsxComponentMeta } from './types.ts';
 
 describe('createRegistry', () => {
-  test('returns the 17 canonical + 9 compat descriptors + wildcard', () => {
+  test('returns the 16 canonical + 9 compat descriptors + wildcard', () => {
     const registry = createRegistry();
     const entries = [...registry.entries()];
-    expect(entries.length).toBe(27);
+    expect(entries.length).toBe(26);
   });
 
   test('get returns registered component by name', () => {
@@ -71,8 +71,8 @@ describe('createRegistry', () => {
     expect(registry.has('img')).toBe(true);
     expect(registry.has('video')).toBe(true);
     expect(registry.has('audio')).toBe(true);
-    expect(registry.has('Accordion')).toBe(true);
     expect(registry.has('Toggle')).toBe(true);
+    expect(registry.has('Accordion')).toBe(false);
     expect(registry.has('Math')).toBe(true);
     expect(registry.has('MermaidFence')).toBe(true);
     expect(registry.has('Mermaid')).toBe(false);
@@ -93,11 +93,11 @@ describe('createRegistry', () => {
 });
 
 describe('builtInComponents manifest', () => {
-  test('contains 17 canonical + 9 compat entries (5-pack + Math + MermaidFence + Pdf + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle canonicals; source-form preservation + math syntax + wiki-embed compats; Mermaid is fence-only)', () => {
-    expect(builtInComponents.length).toBe(26);
+  test('contains 16 canonical + 9 compat entries (Callout + media + Math + MermaidFence + Pdf + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle canonicals; source-form preservation + math syntax + wiki-embed compats; Mermaid is fence-only)', () => {
+    expect(builtInComponents.length).toBe(25);
     const canonical = builtInComponents.filter((m) => m.surface === 'canonical');
     const compat = builtInComponents.filter((m) => m.surface === 'compat');
-    expect(canonical.length).toBe(17);
+    expect(canonical.length).toBe(16);
     expect(compat.length).toBe(9);
   });
 
@@ -419,48 +419,59 @@ describe('builtInComponents manifest', () => {
     }
   });
 
-  test('Accordion exposes the 6-prop FR-5 surface', () => {
-    const accordion = builtInComponents.find((m) => m.name === 'Accordion');
-    expect(accordion).toBeDefined();
-    if (!accordion) return;
-    const propNames = accordion.props.map((p) => p.name).sort();
-    expect(propNames).toEqual(['title', 'defaultOpen', 'icon', 'description', 'id', 'name'].sort());
+  test('Toggle exposes the 7-prop surface', () => {
+    const toggle = builtInComponents.find((m) => m.name === 'Toggle');
+    expect(toggle).toBeDefined();
+    if (!toggle) return;
+    const propNames = toggle.props.map((p) => p.name).sort();
+    expect(propNames).toEqual(
+      ['title', 'defaultOpen', 'icon', 'description', 'id', 'name', 'heading'].sort(),
+    );
   });
 
-  test('Accordion has `title` as a required string', () => {
-    const accordion = builtInComponents.find((m) => m.name === 'Accordion');
-    const title = accordion?.props.find((p) => p.name === 'title');
+  test('Toggle has `title` as an optional string', () => {
+    const toggle = builtInComponents.find((m) => m.name === 'Toggle');
+    const title = toggle?.props.find((p) => p.name === 'title');
     expect(title).toBeDefined();
     expect(title?.type).toBe('string');
-    expect(title?.required).toBe(true);
+    expect(title?.required).toBe(false);
   });
 
-  test('Accordion has `defaultOpen` as a boolean with `false` default', () => {
-    const accordion = builtInComponents.find((m) => m.name === 'Accordion');
-    const defaultOpen = accordion?.props.find((p) => p.name === 'defaultOpen');
+  test('Toggle has `heading` as an enum that is left out of the markup at its default', () => {
+    const toggle = builtInComponents.find((m) => m.name === 'Toggle');
+    const heading = toggle?.props.find((p) => p.name === 'heading');
+    if (heading?.type !== 'enum') throw new Error('Toggle.heading must be an enum');
+    expect(heading.enumValues).toEqual(['none', '1', '2', '3']);
+    expect(heading.defaultValue).toBe('none');
+    expect(heading.omitOnDefault).toBe(true);
+  });
+
+  test('Toggle has `defaultOpen` as a boolean with `false` default', () => {
+    const toggle = builtInComponents.find((m) => m.name === 'Toggle');
+    const defaultOpen = toggle?.props.find((p) => p.name === 'defaultOpen');
     expect(defaultOpen).toBeDefined();
     if (defaultOpen?.type === 'boolean') {
       expect(defaultOpen.defaultValue).toBe(false);
     } else {
-      throw new Error('Accordion.defaultOpen must be a boolean');
+      throw new Error('Toggle.defaultOpen must be a boolean');
     }
   });
 
-  test('Accordion has `hasChildren: true` and no `isSelfClosing` (FR-5)', () => {
-    const accordion = builtInComponents.find((m) => m.name === 'Accordion');
-    expect(accordion?.hasChildren).toBe(true);
-    expect(accordion?.isSelfClosing).toBeUndefined();
+  test('Toggle has `hasChildren: true` and no `isSelfClosing` (FR-5)', () => {
+    const toggle = builtInComponents.find((m) => m.name === 'Toggle');
+    expect(toggle?.hasChildren).toBe(true);
+    expect(toggle?.isSelfClosing).toBeUndefined();
   });
 
-  test('Accordion has no `variant` prop (D-MF14 — NG30 preserves Notion color-map path)', () => {
-    const accordion = builtInComponents.find((m) => m.name === 'Accordion');
-    const variant = accordion?.props.find((p) => p.name === 'variant');
+  test('Toggle has no `variant` prop (D-MF14 — NG30 preserves Notion color-map path)', () => {
+    const toggle = builtInComponents.find((m) => m.name === 'Toggle');
+    const variant = toggle?.props.find((p) => p.name === 'variant');
     expect(variant).toBeUndefined();
   });
 
-  test('Accordion has no `emptyChildName` (D-MF16 — ships standalone, not compound)', () => {
-    const accordion = builtInComponents.find((m) => m.name === 'Accordion');
-    expect(accordion?.emptyChildName).toBeUndefined();
+  test('Toggle has no `emptyChildName` (D-MF16 — ships standalone, not compound)', () => {
+    const toggle = builtInComponents.find((m) => m.name === 'Toggle');
+    expect(toggle?.emptyChildName).toBeUndefined();
   });
 
   test('Math exposes the 3-prop surface', () => {
@@ -674,8 +685,8 @@ describe('common/advanced split per descriptor', () => {
       common: ['type', 'title'],
       advanced: ['icon', 'color', 'collapsible', 'defaultOpen'],
     },
-    Accordion: {
-      common: ['title', 'defaultOpen'],
+    Toggle: {
+      common: ['title', 'defaultOpen', 'heading'],
       advanced: ['icon', 'description', 'id', 'name'],
     },
     Math: {

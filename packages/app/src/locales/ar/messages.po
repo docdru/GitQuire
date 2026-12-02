@@ -1624,11 +1624,8 @@ msgstr "طيّ كل مجموعات الملفات"
 msgid "Collapse graph"
 msgstr "طيّ الرسم البياني"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "كتلة قابلة للطي، مماثلة لـ Accordion."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "قسم قابل للطي بملخص قابل للنقر."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "كتلة قابلة للطي بعنوان يمكنك النقر عليه لتحريره، كنص أو كعنوان."
 
 msgid "Color theme"
 msgstr "سمة الألوان"
@@ -2891,6 +2888,9 @@ msgstr "الملف {identity} مستبعد. انتقل إلى المرجع."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "الصورة {identity} مستبعدة. انتقل إلى المرجع."
+
+msgid "Expand"
+msgstr "توسيع"
 
 msgid "Expand {keyName}"
 msgstr "توسيع {keyName}"
@@ -7556,6 +7556,9 @@ msgstr "العنوان"
 msgid "Title"
 msgstr "العنوان"
 
+msgid "Title style"
+msgstr "نمط العنوان"
+
 msgid "To do"
 msgstr "للقيام به"
 
@@ -7564,6 +7567,9 @@ msgstr "اليوم"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "كتلة قابلة للطي"
 
 msgid "Toggle a bullet list."
 msgstr "بدّل القائمة النقطية."
@@ -7624,6 +7630,9 @@ msgstr "بدّل لوحة الوكلاء اليمنى، حيث تعيش محاد
 
 msgid "Toggle thumbnails"
 msgstr "تبديل الصور المصغّرة"
+
+msgid "Toggle title"
+msgstr "عنوان الكتلة القابلة للطي"
 
 msgid "Toggle underline formatting."
 msgstr "بدّل تنسيق التسطير."

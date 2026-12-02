@@ -1624,11 +1624,8 @@ msgstr "Zwiń wszystkie grupy plików"
 msgid "Collapse graph"
 msgstr "Zwiń graf"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "Zwijany blok, taki sam jak Accordion."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "Sekcja z możliwością zwijania, z klikalnym podsumowaniem."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "Zwijany blok z tytułem, który edytujesz kliknięciem, jako tekst lub nagłówek."
 
 msgid "Color theme"
 msgstr "Motyw kolorystyczny"
@@ -2891,6 +2888,9 @@ msgstr "Wykluczony plik {identity}. Przejdź do odnośnika."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Wykluczony obraz {identity}. Przejdź do odnośnika."
+
+msgid "Expand"
+msgstr "Rozwiń"
 
 msgid "Expand {keyName}"
 msgstr "Rozwiń {keyName}"
@@ -7556,6 +7556,9 @@ msgstr "tytuł"
 msgid "Title"
 msgstr "Tytuł"
 
+msgid "Title style"
+msgstr "Styl tytułu"
+
 msgid "To do"
 msgstr "Do zrobienia"
 
@@ -7564,6 +7567,9 @@ msgstr "Dzisiaj"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "Blok zwijany"
 
 msgid "Toggle a bullet list."
 msgstr "Przełącz listę punktowaną."
@@ -7624,6 +7630,9 @@ msgstr "Przełącz prawy panel agentów, w którym znajdują się rozmowy z agen
 
 msgid "Toggle thumbnails"
 msgstr "Przełącz miniatury"
+
+msgid "Toggle title"
+msgstr "Tytuł bloku zwijanego"
 
 msgid "Toggle underline formatting."
 msgstr "Przełącz formatowanie podkreślenia."

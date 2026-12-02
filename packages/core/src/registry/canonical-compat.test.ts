@@ -14,11 +14,10 @@ describe('canonical/compat split — registry shape', () => {
     }
   });
 
-  test('exactly 17 canonical descriptors (5-pack + Math + MermaidFence + Pdf + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle)', () => {
-    expect(canonicalDescriptors.length).toBe(17);
+  test('exactly 16 canonical descriptors (Callout + media + Math + MermaidFence + Pdf + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle)', () => {
+    expect(canonicalDescriptors.length).toBe(16);
     expect(canonicalDescriptors.map((m) => m.name).sort()).toEqual(
       [
-        'Accordion',
         'Callout',
         'Embed',
         'Excalidraw',
@@ -45,7 +44,7 @@ describe('canonical/compat split — registry shape', () => {
         'CommonMarkImage',
         'DollarMath',
         'GFMCallout',
-        'HtmlDetailsAccordion',
+        'HtmlDetailsToggle',
         'MathFence',
         'WikiEmbedAudio',
         'WikiEmbedFile',
@@ -73,7 +72,7 @@ describe('compat descriptors — contract invariants', () => {
   });
 
   test('v1 compats (Callout/CommonMarkImage/Details) declare identity `translateProps` (T2)', () => {
-    const v1Names = new Set(['GFMCallout', 'CommonMarkImage', 'HtmlDetailsAccordion']);
+    const v1Names = new Set(['GFMCallout', 'CommonMarkImage', 'HtmlDetailsToggle']);
     const probe = { type: 'note', title: 'X', src: 'foo.png', alt: 'A', collapsible: true };
     for (const meta of compatDescriptors) {
       if (!v1Names.has(meta.name)) continue;
@@ -103,11 +102,11 @@ describe('compat descriptors — prop-set is a subset of canonical', () => {
     }
   });
 
-  test('HtmlDetailsAccordion props are a subset of Accordion props', () => {
-    const accordion = canonicalDescriptors.find((m) => m.name === 'Accordion');
-    const html = compatDescriptors.find((m) => m.name === 'HtmlDetailsAccordion');
-    if (!accordion || !html) throw new Error('Missing descriptor');
-    const canonicalNames = new Set(accordion.props.map((p) => p.name));
+  test('HtmlDetailsToggle props are a subset of Toggle props', () => {
+    const toggle = canonicalDescriptors.find((m) => m.name === 'Toggle');
+    const html = compatDescriptors.find((m) => m.name === 'HtmlDetailsToggle');
+    if (!toggle || !html) throw new Error('Missing descriptor');
+    const canonicalNames = new Set(toggle.props.map((p) => p.name));
     for (const p of html.props) {
       expect(canonicalNames.has(p.name)).toBe(true);
     }

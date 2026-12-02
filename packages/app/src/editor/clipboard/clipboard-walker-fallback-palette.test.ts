@@ -14,13 +14,13 @@ import { nonPortableDescriptorNames } from './non-portable-descriptors.test-help
 describe('PALETTE_DESCRIPTOR_NAMES — registry coverage', () => {
   test('covers every canonical descriptor', () => {
     expect([...PALETTE_DESCRIPTOR_NAMES]).toEqual(
-      expect.arrayContaining(['Callout', 'img', 'video', 'audio', 'Accordion']),
+      expect.arrayContaining(['Callout', 'img', 'video', 'audio', 'Toggle']),
     );
   });
 
   test('covers every compat descriptor', () => {
     expect([...PALETTE_DESCRIPTOR_NAMES]).toEqual(
-      expect.arrayContaining(['GFMCallout', 'CommonMarkImage', 'HtmlDetailsAccordion']),
+      expect.arrayContaining(['GFMCallout', 'CommonMarkImage', 'HtmlDetailsToggle']),
     );
   });
 

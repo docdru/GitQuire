@@ -901,10 +901,10 @@ describe('PropPanel — iconPicker branch', () => {
     expect(html).toContain('data-icon-picker-trigger');
   });
 
-  test('Accordion.icon renders IconPickerInput (shared picker via descriptor opt-in)', () => {
-    const d = findBuiltIn('Accordion');
+  test('Toggle.icon renders IconPickerInput (shared picker via descriptor opt-in)', () => {
+    const d = findBuiltIn('Toggle');
     const html = withFakeStorage(() => {
-      persistAdvancedOpenState('Accordion', true);
+      persistAdvancedOpenState('Toggle', true);
       return renderToString(
         <PropPanel descriptor={d} values={{ title: 'x' }} onChange={() => {}} />,
       );

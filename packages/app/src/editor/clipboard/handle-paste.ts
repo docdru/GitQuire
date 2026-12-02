@@ -5,7 +5,7 @@ import { htmlToMdast, mdastToMarkdown } from '@gitquire/core/markdown/html-to-md
 import { t } from '@lingui/core/macro';
 import type { JSONContent } from '@tiptap/core';
 import { Fragment, type Node as ProseMirrorNode } from '@tiptap/pm/model';
-import { type EditorState, TextSelection, type Transaction } from '@tiptap/pm/state';
+import { type EditorState, NodeSelection, TextSelection, type Transaction } from '@tiptap/pm/state';
 import type { EditorView } from '@tiptap/pm/view';
 import { PREVENT_AUTOLINK_META } from '../gfm-autolink-plugin.ts';
 import { GQ_INTERNAL_CLIPBOARD_MIME } from './comment-scrub.ts';
@@ -53,6 +53,8 @@ function handleDropOrPaste(
       ? (event as ClipboardEvent).clipboardData
       : (event as DragEvent).dataTransfer;
   if (!dt || dt.types.length === 0) return false;
+
+  if (surface === 'paste') adoptVisibleCaret(view);
 
   const start = performance.now();
   const source = detectSource(dt);
@@ -157,6 +159,39 @@ function handleDropOrPaste(
   }
 
   return false;
+}
+
+function visibleCaretPos(view: EditorView): number | null {
+  const root = view.dom as HTMLElement | undefined;
+  if (!root || typeof view.posAtDOM !== 'function') return null;
+  const domSelection = root.ownerDocument.getSelection();
+  if (!domSelection?.isCollapsed || !domSelection.anchorNode) return null;
+  if (!root.contains(domSelection.anchorNode)) return null;
+  let pos: number;
+  try {
+    pos = view.posAtDOM(domSelection.anchorNode, domSelection.anchorOffset);
+  } catch {
+    return null;
+  }
+  if (pos < 0 || pos > view.state.doc.content.size) return null;
+  const $pos = view.state.doc.resolve(pos);
+  if (!$pos.parent.isTextblock || $pos.parent.type.spec.code) return null;
+  return pos;
+}
+
+function adoptVisibleCaret(view: EditorView): void {
+  const { selection } = view.state;
+  const isNodeSelection = selection instanceof NodeSelection;
+  if (!isNodeSelection && !selection.empty) return;
+  const pos = visibleCaretPos(view);
+  if (pos === null) return;
+  const $pos = view.state.doc.resolve(pos);
+  if (isNodeSelection) {
+    if (pos <= selection.from || pos >= selection.to) return;
+  } else if (selection.$head.parent.isTextblock && selection.$head.sameParent($pos)) {
+    return;
+  }
+  view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, pos)));
 }
 
 function isShiftHeldForSurface(

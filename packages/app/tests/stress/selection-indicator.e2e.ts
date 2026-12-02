@@ -306,12 +306,12 @@ test('S1c-U: ArrowUp descends into compound Callout body from below (L2d vertica
   expect(await caretInsideCompound(page)).toBe(true);
 });
 
-test('S1c-ACC: ArrowDown descends into compound Accordion body (L2d type parity)', async ({
+test('S1c-ACC: ArrowDown descends into compound Toggle body (L2d type parity)', async ({
   page,
   api,
 }) => {
-  await setupDoc(page, api, '# Title\n\n<Accordion title="X">\n\nbody content\n\n</Accordion>\n');
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
+  await setupDoc(page, api, '# Title\n\n<Toggle title="X">\n\nbody content\n\n</Toggle>\n');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
   await caretAtTextblock(page, 'Title', 'end');
 
   await page.keyboard.press('ArrowDown');
@@ -336,20 +336,18 @@ test('S2: NodeSelection on a Callout emits data-selected=true on its wrapper', a
   await expect(callout).toHaveAttribute('data-selection-origin', 'pointer');
 });
 
-test('S3: nested Callout/Accordion — only innermost paints halo', async ({ page, api }) => {
-  await setupDoc(page, api, '<Callout type="note">\n\n<Accordion title="Inner" />\n\n</Callout>\n');
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
+test('S3: nested Callout/Toggle — only innermost paints halo', async ({ page, api }) => {
+  await setupDoc(page, api, '<Callout type="note">\n\n<Toggle title="Inner" />\n\n</Callout>\n');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
 
-  await selectFirstJsxComponent(page, 'Accordion');
+  await selectFirstJsxComponent(page, 'Toggle');
 
-  const innerAccordion = page
-    .locator('.jsx-component-wrapper[data-component-type="accordion"]')
-    .first();
+  const innerToggle = page.locator('.jsx-component-wrapper[data-component-type="toggle"]').first();
   const outerCallout = page
     .locator('.jsx-component-wrapper[data-component-type="callout"]')
     .first();
 
-  await expect(innerAccordion).toHaveAttribute('data-selected', 'true', { timeout: 5_000 });
+  await expect(innerToggle).toHaveAttribute('data-selected', 'true', { timeout: 5_000 });
   await expect(outerCallout).toHaveAttribute('data-has-child-selected', 'true');
   const outerDataSelected = await outerCallout.getAttribute('data-selected');
   expect(outerDataSelected).toBeNull();
@@ -357,24 +355,22 @@ test('S3: nested Callout/Accordion — only innermost paints halo', async ({ pag
   await expect(page.locator('[data-selected="true"]')).toHaveCount(1);
 });
 
-test('S3b: outer-NodeSelection on Callout with nested Accordion — only outer paints halo', async ({
+test('S3b: outer-NodeSelection on Callout with nested Toggle — only outer paints halo', async ({
   page,
   api,
 }) => {
-  await setupDoc(page, api, '<Callout type="note">\n\n<Accordion title="Inner" />\n\n</Callout>\n');
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
+  await setupDoc(page, api, '<Callout type="note">\n\n<Toggle title="Inner" />\n\n</Callout>\n');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
 
   await selectFirstJsxComponent(page, 'Callout');
 
   const outerCallout = page
     .locator('.jsx-component-wrapper[data-component-type="callout"]')
     .first();
-  const innerAccordion = page
-    .locator('.jsx-component-wrapper[data-component-type="accordion"]')
-    .first();
+  const innerToggle = page.locator('.jsx-component-wrapper[data-component-type="toggle"]').first();
 
   await expect(outerCallout).toHaveAttribute('data-selected', 'true', { timeout: 5_000 });
-  const innerDataSelected = await innerAccordion.getAttribute('data-selected');
+  const innerDataSelected = await innerToggle.getAttribute('data-selected');
   expect(innerDataSelected).toBeNull();
 
   await expect(page.locator('[data-selected="true"]')).toHaveCount(1);
@@ -427,13 +423,13 @@ test('S6: prefers-reduced-motion:reduce → halo transition-duration is 0s', asy
   expect(transitionDuration === '0s' || transitionDuration === '').toBe(true);
 });
 
-test('S7: selecting a Callout/Accordion renders no breadcrumb chrome', async ({ page, api }) => {
+test('S7: selecting a Callout/Toggle renders no breadcrumb chrome', async ({ page, api }) => {
   await setupDoc(
     page,
     api,
-    '<Callout type="note">\n<Accordion title="Inner">\n\nbody\n\n</Accordion>\n</Callout>\n',
+    '<Callout type="note">\n<Toggle title="Inner">\n\nbody\n\n</Toggle>\n</Callout>\n',
   );
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
 
   await expect(page.locator('.jsx-component-breadcrumb')).toHaveCount(0);
   await expect(page.locator('nav[aria-label="Block ancestor navigation"]')).toHaveCount(0);
@@ -444,8 +440,8 @@ test('S7: selecting a Callout/Accordion renders no breadcrumb chrome', async ({ 
   await expect(page.locator('.jsx-component-breadcrumb')).toHaveCount(0);
   await expect(page.locator('nav[aria-label="Block ancestor navigation"]')).toHaveCount(0);
 
-  await selectFirstJsxComponent(page, 'Accordion');
-  const inner = page.locator('.jsx-component-wrapper[data-component-type="accordion"]').first();
+  await selectFirstJsxComponent(page, 'Toggle');
+  const inner = page.locator('.jsx-component-wrapper[data-component-type="toggle"]').first();
   await expect(inner).toHaveAttribute('data-selected', 'true');
   await expect(page.locator('.jsx-component-breadcrumb')).toHaveCount(0);
   await expect(page.locator('nav[aria-label="Block ancestor navigation"]')).toHaveCount(0);
@@ -455,16 +451,16 @@ test('S8: aria-live textContent announces the selected block', async ({ page, ap
   await setupDoc(
     page,
     api,
-    '<Callout type="note">\n<Accordion title="Inner">\n\nbody\n\n</Accordion>\n</Callout>\n',
+    '<Callout type="note">\n<Toggle title="Inner">\n\nbody\n\n</Toggle>\n</Callout>\n',
   );
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
 
-  await selectFirstJsxComponent(page, 'Accordion');
+  await selectFirstJsxComponent(page, 'Toggle');
 
   const liveRegion = page
     .getByTestId('editor-scroll-container')
     .locator('[role="status"][aria-live="polite"]');
-  await expect(liveRegion).toContainText('Selected: Accordion', { timeout: 2_000 });
+  await expect(liveRegion).toContainText('Selected: Toggle', { timeout: 2_000 });
 });
 
 test('S9: three-axis composition — dragging dominates over selected + needs-config', async ({
@@ -526,8 +522,8 @@ const INSET_CASES: InsetCase[] = [
     componentType: 'callout',
   },
   {
-    fixture: '<Accordion title="X" />\n',
-    componentType: 'accordion',
+    fixture: '<Toggle title="X" />\n',
+    componentType: 'toggle',
   },
   {
     fixture: '<img src="/p.png" alt="Plain" />\n',
@@ -568,7 +564,7 @@ test('S12: halo z-index is -1 and .component-children is fully visible when sele
   await setupDoc(
     page,
     api,
-    '<Callout type="note">\n<Accordion title="Visible">\n\nbody\n\n</Accordion>\n</Callout>\n',
+    '<Callout type="note">\n<Toggle title="Visible">\n\nbody\n\n</Toggle>\n</Callout>\n',
   );
   await page.waitForSelector('.jsx-component-wrapper[data-component-type="callout"]');
 
@@ -681,7 +677,7 @@ test('S16: axe-core — zero critical violations on selection-layer surfaces', a
   await setupDoc(
     page,
     api,
-    '<Callout type="note">\n<Accordion title="A11y">\n\nbody\n\n</Accordion>\n</Callout>\n',
+    '<Callout type="note">\n<Toggle title="A11y">\n\nbody\n\n</Toggle>\n</Callout>\n',
   );
   await page.waitForSelector('.jsx-component-wrapper');
   const selected = await selectFirstJsxComponent(page, 'Callout');

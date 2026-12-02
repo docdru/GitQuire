@@ -29,10 +29,10 @@ export const PALETTE_DESCRIPTOR_NAMES = [
   'img',
   'video',
   'audio',
-  'Accordion',
+  'Toggle',
   'GFMCallout',
   'CommonMarkImage',
-  'HtmlDetailsAccordion',
+  'HtmlDetailsToggle',
   'Math',
   'DollarMath',
   'MathFence',
@@ -57,12 +57,12 @@ function calloutPalette(props: Record<string, unknown>): Element {
   return aside;
 }
 
-function accordionPalette(props: Record<string, unknown>): Element {
+function togglePalette(props: Record<string, unknown>): Element {
   const details = document.createElement('details');
   if (props.defaultOpen === true) details.setAttribute('open', '');
-  details.setAttribute('class', 'accordion');
+  details.setAttribute('class', 'toggle-block');
   const summary = document.createElement('summary');
-  summary.textContent = typeof props.title === 'string' ? props.title : 'Accordion';
+  summary.textContent = typeof props.title === 'string' ? props.title : 'Toggle';
   details.appendChild(summary);
   return details;
 }
@@ -156,9 +156,9 @@ export function paletteFor(node: PmNode): Element | null {
     case 'Callout':
     case 'GFMCallout':
       return calloutPalette(props);
-    case 'Accordion':
-    case 'HtmlDetailsAccordion':
-      return accordionPalette(props);
+    case 'Toggle':
+    case 'HtmlDetailsToggle':
+      return togglePalette(props);
     case 'img':
     case 'CommonMarkImage':
       return imagePalette(props);

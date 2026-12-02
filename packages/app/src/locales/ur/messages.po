@@ -1624,11 +1624,8 @@ msgstr "فائلوں کے تمام گروپ سکیڑیں"
 msgid "Collapse graph"
 msgstr "گراف سکیڑیں"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "سکڑنے والا بلاک، Accordion جیسا ہی۔"
-
-msgid "Collapsible section with a clickable summary."
-msgstr "قابلِ کلک خلاصے کے ساتھ سکڑنے والا سیکشن۔"
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "قابلِ تہہ بلاک جس کے عنوان پر کلک کر کے اس میں ترمیم کی جا سکتی ہے، متن یا سرخی کے طور پر۔"
 
 msgid "Color theme"
 msgstr "رنگ تھیم"
@@ -2891,6 +2888,9 @@ msgstr "خارج شدہ فائل {identity}۔ حوالہ پر جائیں۔"
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "خارج شدہ تصویر {identity}۔ حوالہ پر جائیں۔"
+
+msgid "Expand"
+msgstr "پھیلائیں"
 
 msgid "Expand {keyName}"
 msgstr "{keyName} پھیلائیں"
@@ -7556,6 +7556,9 @@ msgstr "عنوان"
 msgid "Title"
 msgstr "عنوان"
 
+msgid "Title style"
+msgstr "عنوان کا انداز"
+
 msgid "To do"
 msgstr "کرنا ہے"
 
@@ -7564,6 +7567,9 @@ msgstr "آج"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "ٹوگل"
 
 msgid "Toggle a bullet list."
 msgstr "بلٹ فہرست بدلیں۔"
@@ -7624,6 +7630,9 @@ msgstr "دائیں ایجنٹس پینل بدلیں، جہاں ایجنٹس کی
 
 msgid "Toggle thumbnails"
 msgstr "تھمب نیلز بدلیں"
+
+msgid "Toggle title"
+msgstr "ٹوگل کا عنوان"
 
 msgid "Toggle underline formatting."
 msgstr "خطِ تحت کی فارمیٹنگ بدلیں۔"

@@ -3746,9 +3746,9 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
    children don't carry their natural top/bottom prose margins into the
    component chrome. Surviving consumer: the wildcard UnregisteredBadgeRender
    in componentMap.tsx wraps children in <div className="prose-no-margin">,
-   and this file's rawMdxFallback chrome + future DIY Callout/Accordion chrome
+   and this file's rawMdxFallback chrome + future DIY Callout/Toggle chrome
    rely on the same selector shape. Pre-US-004 the fumadocs cherry-pick section
-   (Steps utility classes + Accordion/Collapsible animation keyframes) sat above
+   (Steps utility classes + Toggle/Collapsible animation keyframes) sat above
    this block; removed alongside the per-component CSS-variable token bridge
    in D-MF2. */
 .prose-no-margin > :first-child {
@@ -3840,7 +3840,7 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   opacity: var(--selection-halo-opacity);
   pointer-events: none;
   /* T10: behind-content — halo paints below the wrapper's chrome and its
-     own content, so Card/Accordion/Callout borders don't stack a second
+     own content, so Card/Toggle/Callout borders don't stack a second
      ring. Requires position:relative on the wrapper (set above) + the
      wrapper having a transparent default background (it does). */
   z-index: -1;
@@ -3945,7 +3945,7 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
 /* Audio shrinks the wrapper to the rendered media's actual width so
    the selection halo and chrome bar (positioned at right: 0) hug the
    audio element instead of the full editor column. Text-heavy types
-   (Callout, Accordion, etc.) intentionally fill the column and are
+   (Callout, Toggle, etc.) intentionally fill the column and are
    not listed here.
 
    Image and video are excluded from fit-content for two different
@@ -4215,7 +4215,8 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   --selection-halo-radius: calc(0.625rem + 4px);
 }
 
-.ProseMirror .jsx-component-wrapper[data-component-type="accordion"] {
+.ProseMirror .jsx-component-wrapper[data-component-type="toggle"],
+.ProseMirror .jsx-component-wrapper[data-component-type="htmldetailstoggle"] {
   --selection-halo-radius: calc(0.625rem + 4px);
 }
 
@@ -5195,19 +5196,14 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   background-color: var(--accent);
 }
 
-/* 7d. Accordion (5-pack DIY renderer, US-009 — standalone HTML5 <details>).
+/* 7d. Toggle — a title row over a collapsible body.
  *
- * Standalone <details>/<summary> styled with OK shadcn tokens per D-MF14 +
- * D-MF16 — no parent wrapper required, no Radix animation state machine.
- * Chevron rotation keyed on the [open] attribute; summary is
- * contentEditable=false so PM doesn't mount inside. Exclusive-accordion
- * grouping uses HTML5 `<details name="group">` natively (Chrome 120+,
- * Safari 17.2+, Firefox 130+) — no wrapper component needed.
- *
- * Shadcn tokens: --border / --muted for the container; --foreground /
- * --muted-foreground for text; --ring inherits through the selection halo.
+ * Read-only views render a native <details>/<summary>. The editor renders a
+ * <div data-open> instead, with a chevron <button>, a title <input> and a
+ * style <select> in the row, so no form control sits inside <summary>.
+ * `data-toggle-heading` sizes the title like the document's own h1–h3.
  */
-.accordion {
+.toggle-block {
   border: 1px solid var(--border);
   background: var(--background);
   margin: 0.5rem 0;
@@ -5215,7 +5211,7 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   @apply rounded-lg;
 }
 
-.accordion > summary {
+.toggle-block > .toggle-summary {
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -5227,11 +5223,11 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   line-height: 1.4;
 }
 
-.accordion > summary::-webkit-details-marker {
+.toggle-block > .toggle-summary::-webkit-details-marker {
   display: none;
 }
 
-.accordion-chevron {
+.toggle-chevron {
   flex: none;
   color: var(--muted-foreground);
   margin-top: 0.25rem;
@@ -5239,23 +5235,55 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   transform-origin: 50% 50%;
 }
 
-.accordion[open] > summary > .accordion-chevron {
+.toggle-block[data-toggle-heading="1"] .toggle-chevron {
+  margin-top: 0.55rem;
+}
+.toggle-block[data-toggle-heading="2"] .toggle-chevron {
+  margin-top: 0.4rem;
+}
+.toggle-block[data-toggle-heading="3"] .toggle-chevron {
+  margin-top: 0.3rem;
+}
+
+.toggle-block[open] .toggle-chevron,
+.toggle-block[data-open="true"] .toggle-chevron {
   transform: rotate(90deg);
 }
 
+.toggle-block div.toggle-summary {
+  cursor: default;
+}
+
+.toggle-block .toggle-chevron-button {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.toggle-block .toggle-chevron-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .accordion-chevron {
+  .toggle-chevron {
     transition: transform 180ms var(--ease-out-strong);
   }
 }
 
-.accordion .accordion-icon {
+.toggle-block .toggle-icon {
   flex: none;
   margin-top: 0.125rem;
   color: var(--muted-foreground);
 }
 
-.accordion .accordion-title-group {
+.toggle-block .toggle-title-group {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
@@ -5263,29 +5291,94 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   flex: 1;
 }
 
-.accordion .accordion-title {
+.toggle-block .toggle-title {
   color: var(--foreground);
   font-size: 0.95rem;
   font-weight: 500;
 }
 
-.accordion .accordion-description {
+.toggle-block[data-toggle-heading="1"] .toggle-title {
+  font-size: 1.5em;
+  font-weight: 600;
+  @apply tracking-tighter;
+}
+.toggle-block[data-toggle-heading="2"] .toggle-title {
+  font-size: 1.25em;
+  font-weight: 600;
+  @apply tracking-tight;
+}
+.toggle-block[data-toggle-heading="3"] .toggle-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  @apply tracking-tight;
+}
+
+.toggle-block .toggle-title-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: text;
+  user-select: text;
+  outline: none;
+}
+
+.toggle-block .toggle-title-input::placeholder {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.toggle-block .toggle-style-select {
+  flex: none;
+  align-self: center;
+  height: 1.5rem;
+  padding: 0 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 400;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.toggle-block > .toggle-summary:hover .toggle-style-select,
+.toggle-block > .toggle-summary:focus-within .toggle-style-select {
+  opacity: 1;
+  border-color: var(--border);
+}
+
+@media (hover: none) {
+  .toggle-block .toggle-style-select {
+    opacity: 1;
+  }
+}
+
+.toggle-block .toggle-description {
   color: var(--muted-foreground);
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1.35;
 }
 
-.accordion .accordion-body {
+.toggle-block .toggle-body {
   padding: 0.5rem 0.875rem 0.75rem;
   border-top: 1px solid var(--border);
 }
 
-.accordion .accordion-body > :first-child {
+.toggle-block .toggle-body > :first-child {
   margin-top: 0;
 }
-.accordion .accordion-body > :last-child {
+.toggle-block .toggle-body > :last-child {
   margin-bottom: 0;
+}
+
+.toggle-block[data-open="false"] > .toggle-body {
+  display: none;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -5307,13 +5400,13 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
  * hidden until the rule list widens. Twenty tabs in a single `<Tabs>` is
  * already well outside realistic authoring.
  *
- * Chrome mirrors Accordion's shadcn-token shape (1px --border, --background
+ * Chrome mirrors Toggle's shadcn-token shape (1px --border, --background
  * fill, rounded-lg) so the two canonical containers read as siblings.
  * ─────────────────────────────────────────────────────────────────────────── */
 
 /* Bordered container — single chrome shell, no muted header band. The pill
    strip sits inline at the top of the same surface; the active panel paints
-   directly below it on the same background. Matches Accordion's
+   directly below it on the same background. Matches Toggle's
    shadcn-token shape (border + rounded-lg) so the two canonical containers
    read as siblings.
 

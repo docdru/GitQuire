@@ -21,15 +21,15 @@ const FIXTURES: DescriptorFixture[] = [
     visibleText: 'Caution!',
   },
   {
-    name: 'Accordion',
+    name: 'Toggle',
     surface: 'canonical',
-    html: '<details class="accordion" open><summary class="accordion-summary"><svg class="accordion-chevron"></svg><span class="accordion-title">Section</span></summary><div class="accordion-body"><p>Body</p></div></details>',
+    html: '<details class="toggle-block" open><summary class="toggle-summary"><svg class="toggle-chevron"></svg><span class="toggle-title">Section</span></summary><div class="toggle-body"><p>Body</p></div></details>',
     visibleText: 'Section',
   },
   {
-    name: 'HtmlDetailsAccordion',
+    name: 'HtmlDetailsToggle',
     surface: 'compat',
-    html: '<details class="accordion"><summary class="accordion-summary"><svg class="accordion-chevron"></svg><span class="accordion-title">Q</span></summary><div class="accordion-body">A</div></details>',
+    html: '<details class="toggle-block"><summary class="toggle-summary"><svg class="toggle-chevron"></svg><span class="toggle-title">Q</span></summary><div class="toggle-body">A</div></details>',
     visibleText: 'Q',
   },
   {

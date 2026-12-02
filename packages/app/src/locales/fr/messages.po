@@ -1624,11 +1624,8 @@ msgstr "Réduire tous les groupes de fichiers"
 msgid "Collapse graph"
 msgstr "Réduire le graphe"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "Bloc repliable, identique à Accordion."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "Section repliable avec un résumé cliquable."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "Bloc repliable dont le titre se modifie d'un clic, en texte ou en titre de section."
 
 msgid "Color theme"
 msgstr "Thème de couleurs"
@@ -2891,6 +2888,9 @@ msgstr "Fichier {identity} exclu. Accéder à la référence."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Image {identity} exclue. Accéder à la référence."
+
+msgid "Expand"
+msgstr "Développer"
 
 msgid "Expand {keyName}"
 msgstr "Développer {keyName}"
@@ -7556,6 +7556,9 @@ msgstr "titre"
 msgid "Title"
 msgstr "Titre"
 
+msgid "Title style"
+msgstr "Style du titre"
+
 msgid "To do"
 msgstr "À faire"
 
@@ -7564,6 +7567,9 @@ msgstr "Aujourd’hui"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "Bloc repliable"
 
 msgid "Toggle a bullet list."
 msgstr "Bascule une liste à puces."
@@ -7624,6 +7630,9 @@ msgstr "Affiche ou masque le panneau des agents, à droite, où résident les co
 
 msgid "Toggle thumbnails"
 msgstr "Basculer les miniatures"
+
+msgid "Toggle title"
+msgstr "Titre du bloc repliable"
 
 msgid "Toggle underline formatting."
 msgstr "Bascule la mise en forme soulignée."
