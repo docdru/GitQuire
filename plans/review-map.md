@@ -185,3 +185,4 @@ Plan `plans/perf-code.md`, requirements Q1–Q7. Each block is a pull request in
 | Block | Module | Notes |
 | --- | --- | --- |
 | P0 | `.github/workflows/docker.yml`, `.github/scripts/check-sqlite-fts5.sh` | Test-only. Both image builds check that `node:sqlite` has FTS5 with the `unicode61 remove_diacritics 2` tokenizer (P5 depends on it) |
+| P2 | `file-watcher.ts` (`derivePageMeta`), `api-extension.ts` (`readPageTitleForDocName`, `readFrontmatterMetadataForDocName`) | Cluster, category and tags in the markdown index entry beside the title; link graph, backlinks, forward links and hubs read them from the index, an open page's frontmatter from its live text first; the file only when the entry lacks them
