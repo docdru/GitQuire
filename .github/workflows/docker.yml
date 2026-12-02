@@ -36,6 +36,9 @@ jobs:
       - name: Smoke test (the set-up page of an image with no settings)
         run: .github/scripts/smoke-setup-page.sh gitquire:ci gq 8080
 
+      - name: node:sqlite in the image has FTS5
+        run: .github/scripts/check-sqlite-fts5.sh gitquire:ci
+
       - name: Test authority and App key for the GitHub fake
         run: |
           set -eu
@@ -281,6 +284,9 @@ jobs:
 
       - name: Smoke test (the set-up page of an image with no settings)
         run: .github/scripts/smoke-setup-page.sh gitquire:ci gq 8080
+
+      - name: node:sqlite in the image has FTS5
+        run: .github/scripts/check-sqlite-fts5.sh gitquire:ci
 
       - name: Smoke test with GitHub sign-in
         run: .github/scripts/smoke-sign-in.sh gitquire:ci gq-auth 8081
