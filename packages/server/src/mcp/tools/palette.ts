@@ -7,7 +7,7 @@ import {
   projectFull,
 } from '@gitquire/core';
 import { z } from 'zod';
-import { GITQUIRE_AUTHORING_FORMS } from '../../gitquire/authoring-guide.ts';
+import { PAGE_FEATURE_FORMS } from '../../gitquire/authoring-guide.ts';
 import type { ConfigOrResolver, ServerInstance } from './shared.ts';
 import { outputSchemaWithText, ROUTED_CWD_DESCRIPTION, textPlusStructured } from './shared.ts';
 
@@ -169,7 +169,7 @@ const AUTHORING_FORMS: readonly AuthoringFormSeed[] = [
       '<Tabs>\n  <Tab label="First">First panel content.</Tab>\n  <Tab label="Second">Second panel content.</Tab>\n</Tabs>',
     guidance: 'Tabs has no markdown-native form — write the JSX directly.',
   },
-  ...GITQUIRE_AUTHORING_FORMS,
+  ...PAGE_FEATURE_FORMS,
 ];
 
 interface AuthoringComponent {

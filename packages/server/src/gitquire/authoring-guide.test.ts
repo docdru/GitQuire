@@ -9,7 +9,7 @@ import { AGENTS_SECTION } from './agents-file.ts';
 import {
   agentsFileSections,
   authoringSummary,
-  GITQUIRE_AUTHORING_FORMS,
+  PAGE_FEATURE_FORMS,
   VIEW_SETTINGS,
 } from './authoring-guide.ts';
 import { systemPrompt } from './chat/agent.ts';
@@ -17,7 +17,7 @@ import { systemPrompt } from './chat/agent.ts';
 const USER = { id: 7, login: 'alice', name: 'Alice', avatarUrl: '' };
 
 function form(id: string) {
-  const found = GITQUIRE_AUTHORING_FORMS.find((entry) => entry.id === id);
+  const found = PAGE_FEATURE_FORMS.find((entry) => entry.id === id);
   if (found === undefined) throw new Error(`no form ${id}`);
   return found;
 }
@@ -45,7 +45,7 @@ describe('authoring guide', () => {
 
   test('the summary names every feature in one line each and points to palette', () => {
     const summary = authoringSummary();
-    for (const entry of GITQUIRE_AUTHORING_FORMS) expect(summary).toContain(entry.summary);
+    for (const entry of PAGE_FEATURE_FORMS) expect(summary).toContain(entry.summary);
     expect(summary).toContain('`palette`');
   });
 

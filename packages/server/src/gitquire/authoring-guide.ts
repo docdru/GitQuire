@@ -184,7 +184,7 @@ const MIRROR_FORM: AuthoringForm = {
     '**Mirror** — `<MirrorSource name="pricing-plans">…</MirrorSource>` marks shared content once; `<Mirror src="sales/pricing" name="pricing-plans" />` shows it read-only in other pages.',
 };
 
-export const GITQUIRE_AUTHORING_FORMS: readonly AuthoringForm[] = [
+export const PAGE_FEATURE_FORMS: readonly AuthoringForm[] = [
   PROPERTIES_FORM,
   VIEW_FORM,
   ACTION_ITEM_FORM,
@@ -206,7 +206,7 @@ export const PALETTE_POINTER =
 export function authoringSummary(): string {
   return [
     'GitQuire pages are Markdown with these additions:',
-    ...GITQUIRE_AUTHORING_FORMS.map((form) => `- ${form.summary}`),
+    ...PAGE_FEATURE_FORMS.map((form) => `- ${form.summary}`),
     PALETTE_POINTER,
   ].join('\n');
 }
