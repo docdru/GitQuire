@@ -1,5 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { request } from 'node:http';
 import { expect, test } from '@playwright/test';
 
 const container = process.env.GITQUIRE_CONTAINER ?? 'gq-e2e';
@@ -66,6 +68,19 @@ async function watchNetwork(page) {
   return () => [...seen.values()].filter((entry) => entry.url !== undefined);
 }
 
+function rawGet(url, headers) {
+  const state = JSON.parse(readFileSync(process.env.GITQUIRE_STATE ?? '', 'utf8'));
+  const cookie = state.cookies.map((c) => `${c.name}=${c.value}`).join('; ');
+  return new Promise((resolve, reject) => {
+    request(url, { headers: { cookie, ...headers } }, (res) => {
+      res.resume();
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers }));
+    })
+      .on('error', reject)
+      .end();
+  });
+}
+
 async function loadApp(page) {
   await page.goto(appUrl.toString());
   await expect(page.locator('[data-slot="sidebar-container"]')).toBeVisible();
@@ -101,12 +116,10 @@ test('hashed files are immutable and compressed; index.html keeps its policy', a
   const hashedScript = scripts.find((src) => HASHED.test(new URL(src).pathname));
   expect(hashedScript).toBeDefined();
   for (const encoding of ['br', 'gzip']) {
-    const answer = await page.request.get(hashedScript, {
-      headers: { 'accept-encoding': encoding },
-    });
-    expect(answer.status()).toBe(200);
-    expect(answer.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
-    expect(answer.headers()['content-encoding']).toBe(encoding);
+    const answer = await rawGet(hashedScript, { 'accept-encoding': encoding });
+    expect(answer.status).toBe(200);
+    expect(answer.headers['cache-control']).toBe('public, max-age=31536000, immutable');
+    expect(answer.headers['content-encoding']).toBe(encoding);
   }
   const index = await page.request.get(appUrl.toString(), {
     headers: { 'accept-encoding': 'identity' },
@@ -139,7 +152,10 @@ test('signed out, the app files name no wiki', async ({ browser }) => {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
   try {
     const signedOut = await context.newPage();
-    const index = await signedOut.request.get(appUrl.toString(), { maxRedirects: 0 });
+    const index = await signedOut.request.get(appUrl.toString(), {
+      maxRedirects: 0,
+      headers: { accept: 'text/html' },
+    });
     expect(index.status()).toBe(302);
     expect(index.headers()['location']).toContain('/auth/');
     const signedIn = await browser.newContext({ storageState: process.env.GITQUIRE_STATE });
