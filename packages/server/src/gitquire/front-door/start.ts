@@ -438,7 +438,14 @@ export async function startFrontDoor(
       const entry = hosts.of(wiki);
       return entry === undefined
         ? undefined
-        : { host: entry.host, owners: entry.owners, settings: entry.settings };
+        : {
+            host: entry.host,
+            owners: entry.owners,
+            settings: entry.settings,
+            ...(entry.settings.kind === 'forgejo'
+              ? { botLogin: async () => (await entry.addWikiHelp?.())?.botLogin }
+              : {}),
+          };
     },
     table,
     tokenSocket: () => tokenSocketPath,

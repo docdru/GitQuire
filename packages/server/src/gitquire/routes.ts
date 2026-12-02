@@ -30,7 +30,7 @@ import { namingRuleFromEnv } from './naming.ts';
 import { listPageMentions, type PageMentions, pageMentionsIn } from './page-mentions.ts';
 import { createObjectListCache, type PageFacts, pageFacts } from './page-objects.ts';
 import { createPageScan, docNameForPath, type ScanFilter, type ScannedPage } from './page-scan.ts';
-import { createPeopleDirectory, peopleStatePath } from './people.ts';
+import { createPeopleDirectory, hiddenLoginsFromEnv, peopleStatePath } from './people.ts';
 import { recentDocumentWriter } from './principal-directory.ts';
 import { type RunGit, runGitSync } from './repo-bootstrap.ts';
 import { parseGitHubRepo } from './repo-ref.ts';
@@ -394,6 +394,7 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
   const people = createPeopleDirectory({
     stateFile: peopleStatePath(deps.projectDir),
     ...(deps.pulls?.collaborators === undefined ? {} : { collaborators: deps.pulls.collaborators }),
+    hiddenLogins: hiddenLoginsFromEnv(deps.env ?? process.env),
     onError: (err) => deps.log.warn({ err }, '[gitquire] could not read or save the people list'),
   });
 

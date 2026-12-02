@@ -29,6 +29,7 @@ interface PeopleState {
 export interface PeopleDirectoryDeps {
   stateFile: string;
   collaborators?: () => Promise<RepoCollaborator[]>;
+  hiddenLogins?: readonly string[];
   now?: () => number;
   onError?: (err: unknown) => void;
 }
@@ -36,6 +37,17 @@ export interface PeopleDirectoryDeps {
 export interface PeopleDirectory {
   remember: (user: SessionUser) => void;
   list: () => Promise<Person[]>;
+}
+
+export const BOT_LOGIN_ENV = 'GITQUIRE_HOST_BOT_LOGIN';
+
+export function hiddenLoginsFromEnv(env: Readonly<Record<string, string | undefined>>): string[] {
+  const login = env[BOT_LOGIN_ENV]?.trim();
+  return login === undefined || login === '' ? [] : [login];
+}
+
+function isBotLogin(login: string): boolean {
+  return login.toLowerCase().endsWith('[bot]');
 }
 
 export function peopleStatePath(projectDir: string): string {
@@ -64,6 +76,7 @@ function writeState(file: string, state: PeopleState): void {
 
 export function createPeopleDirectory(deps: PeopleDirectoryDeps): PeopleDirectory {
   const now = deps.now ?? Date.now;
+  const hidden = new Set((deps.hiddenLogins ?? []).map((login) => login.toLowerCase()));
   let state = readState(deps.stateFile);
   let collaboratorCache: { at: number; people: RepoCollaborator[] } | undefined;
   let collaboratorFetch: Promise<RepoCollaborator[]> | undefined;
@@ -132,6 +145,7 @@ export function createPeopleDirectory(deps: PeopleDirectoryDeps): PeopleDirector
       const byLogin = new Map<string, Person>();
       const add = (person: Person) => {
         const key = person.login.toLowerCase();
+        if (hidden.has(key) || isBotLogin(key)) return;
         const existing = byLogin.get(key);
         byLogin.set(key, {
           login: existing?.login ?? person.login,

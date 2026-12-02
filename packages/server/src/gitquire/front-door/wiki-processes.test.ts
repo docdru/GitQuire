@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CHAT_KEY_SECRET_ENV, deriveChatKeySecret } from '../chat/key-secret.ts';
 import type { DoorHost, HostHealth, RepoLookup } from '../host/types.ts';
+import { BOT_LOGIN_ENV } from '../people.ts';
 import {
   type MemoryUse,
   MIN_IDLE_BEFORE_MAKING_ROOM_MS,
@@ -123,6 +124,17 @@ describe('wiki settings the operator sets once for all wikis', () => {
       tokenSocket: '/tmp/d/door.sock',
     });
     expect(env.GITQUIRE_AGENTS_FILE).toBe('off');
+  });
+
+  it("tells each wiki GitQuire's own account, so people cannot mention it", () => {
+    const options = {
+      externalUrl: new URL('https://wiki.example.org'),
+      tokenSocket: '/tmp/d/door.sock',
+    };
+    const told = wikiEnv({ PATH: '/bin' }, record(), { ...options, botLogin: 'gitquire-bot' });
+    expect(told[BOT_LOGIN_ENV]).toBe('gitquire-bot');
+    const passedOn = wikiEnv({ PATH: '/bin', [BOT_LOGIN_ENV]: 'x' }, record(), options);
+    expect(passedOn[BOT_LOGIN_ENV]).toBeUndefined();
   });
 });
 

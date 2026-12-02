@@ -2,7 +2,12 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import { COLLABORATOR_CACHE_MS, createPeopleDirectory } from './people.ts';
+import {
+  BOT_LOGIN_ENV,
+  COLLABORATOR_CACHE_MS,
+  createPeopleDirectory,
+  hiddenLoginsFromEnv,
+} from './people.ts';
 
 let dir: string;
 
@@ -60,5 +65,23 @@ describe('createPeopleDirectory', () => {
     expect((await directory.list()).map((p) => p.login)).toEqual(['bob']);
     expect(calls).toBe(2);
     expect(errors).toHaveLength(1);
+  });
+
+  test("leaves GitQuire's own account and bot accounts out of the people to mention", async () => {
+    const directory = createPeopleDirectory({
+      stateFile: join(dir, 'people.json'),
+      hiddenLogins: hiddenLoginsFromEnv({ [BOT_LOGIN_ENV]: ' GitQuire-Bot ' }),
+      collaborators: async () => [
+        { id: 1, login: 'alice', avatarUrl: '' },
+        { id: 2, login: 'gitquire-bot', avatarUrl: '' },
+        { id: 3, login: 'renovate[bot]', avatarUrl: '' },
+      ],
+    });
+    expect((await directory.list()).map((p) => p.login)).toEqual(['alice']);
+  });
+
+  test('hides nobody when no account for GitQuire is set', () => {
+    expect(hiddenLoginsFromEnv({})).toEqual([]);
+    expect(hiddenLoginsFromEnv({ [BOT_LOGIN_ENV]: '  ' })).toEqual([]);
   });
 });
