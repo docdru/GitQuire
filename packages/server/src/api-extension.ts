@@ -1849,7 +1849,14 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     return filePath;
   }
 
+  function indexedPage(docName: string): FileIndexEntry | undefined {
+    const entry = getFileIndex().get(docName);
+    return entry?.kind === 'markdown' ? entry : undefined;
+  }
+
   function readPageTitleForDocName(docName: string): string {
+    const indexedTitle = indexedPage(docName)?.title;
+    if (indexedTitle !== undefined) return indexedTitle;
     const filePath = resolveDocPath(docName);
     if (!filePath || !existsSync(filePath)) return docName;
     try {
@@ -1891,6 +1898,8 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
         }
       }
     } catch {}
+    const indexedMeta = indexedPage(docName)?.frontmatterMeta;
+    if (indexedMeta !== undefined) return indexedMeta;
     try {
       const filePath = resolveDocPath(docName);
       if (!filePath || !existsSync(filePath)) return EMPTY_METADATA;

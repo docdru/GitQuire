@@ -11,7 +11,11 @@ import {
 } from 'node:fs';
 import { lstat, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { basename, dirname, extname, isAbsolute, join, relative, sep } from 'node:path';
-import { DOCUMENT_OPEN_BYTE_LIMIT, LINKABLE_ASSET_EXTENSIONS } from '@gitquire/core';
+import {
+  DOCUMENT_OPEN_BYTE_LIMIT,
+  LINKABLE_ASSET_EXTENSIONS,
+  stripFrontmatter,
+} from '@gitquire/core';
 import { filesystemIdentity, statMtime } from '@gitquire/core/server';
 import { isConfigDoc, isReservedForUserTree, isSystemDoc } from './cc1-broadcast.ts';
 import type { ContentFilter } from './content-filter.ts';
@@ -36,6 +40,8 @@ import {
   extractPageIcon,
   extractPageTitle,
   extractPageType,
+  type FrontmatterMetadata,
+  parseFrontmatterMetadata,
 } from './page-identity.ts';
 import { toPosix } from './path-utils.ts';
 import { containsConflictMarkers } from './reconciliation.ts';
@@ -129,6 +135,7 @@ export interface FileIndexEntry {
   icon?: string;
   description?: string;
   type?: string;
+  frontmatterMeta?: FrontmatterMetadata;
 }
 
 interface FileIndexEntryMember {
@@ -221,17 +228,35 @@ function derivePageMeta(
   icon: string | undefined;
   description: string | undefined;
   type: string | undefined;
+  frontmatterMeta: FrontmatterMetadata;
 } {
   const icon = extractPageIcon(content);
   const description = extractPageDescription(content);
   const type = extractPageType(content);
+  const { cluster, category, tags } = parseFrontmatterMetadata(
+    stripFrontmatter(content).frontmatter,
+  );
   return {
     title: copyDetachedFromSource(extractPageTitle(content, docName)),
     icon: icon === undefined ? undefined : copyDetachedFromSource(icon),
     description: description === undefined ? undefined : copyDetachedFromSource(description),
     type: type === undefined ? undefined : copyDetachedFromSource(type),
+    frontmatterMeta:
+      cluster === undefined && category === undefined && tags === undefined
+        ? NO_FRONTMATTER_META
+        : {
+            cluster: cluster === undefined ? undefined : copyDetachedFromSource(cluster),
+            category: category === undefined ? undefined : copyDetachedFromSource(category),
+            tags: tags?.map(copyDetachedFromSource),
+          },
   };
 }
+
+const NO_FRONTMATTER_META: FrontmatterMetadata = Object.freeze({
+  cluster: undefined,
+  category: undefined,
+  tags: undefined,
+});
 
 function copyDetachedFromSource(value: string): string {
   return Buffer.from(value, 'utf16le').toString('utf16le');
