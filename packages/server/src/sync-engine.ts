@@ -1,9 +1,12 @@
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   type Dirent,
   existsSync,
+  mkdirSync,
   readdirSync,
   readFileSync,
+  statSync,
   unlinkSync,
   writeFileSync,
 } from 'node:fs';
@@ -20,6 +23,7 @@ import {
   type SyncMode,
   type SyncModeChangeSource,
   type SyncPausedReason,
+  toPathspec,
   tryLineLevelCombine,
 } from '@gitquire/core';
 import { inspectGitRepository } from '@gitquire/core/git-repository';
@@ -106,6 +110,10 @@ const log = getLogger('sync-engine');
 const TRACKED_MCP_CONFIG_TARGET_SET: ReadonlySet<string> = new Set(TRACKED_MCP_CONFIG_TARGETS);
 
 const SHA_HEX_40 = /^[0-9a-f]{40}$/i;
+
+const QUIET_PUSH_SETTLE_MS = 2_000;
+
+const KEPT_INDEX_STAT_CONFIG = ['core.trustctime=true', 'core.checkStat=default'];
 
 const execFileAsync = promisify(execFile);
 
@@ -486,6 +494,9 @@ export class SyncEngine {
   private identityUnresolved = false;
 
   private statePath: string;
+  private readonly pushIndexFolder: string;
+  private quietPushSignature: string | undefined;
+  private pushIndexBase: string | undefined;
   private readonly conflicts: ConflictAuthority;
   private unsubscribeConflicts: (() => void) | null = null;
 
@@ -520,6 +531,7 @@ export class SyncEngine {
     this.tokenStore = options.tokenStore;
     this.checkPushPermissionFn = options.checkPushPermissionFn ?? defaultCheckPushPermission;
     this.statePath = resolve(getLocalDir(this.projectDir), 'sync-state.json');
+    this.pushIndexFolder = resolveGitDir(this.projectDir) ?? getLocalDir(this.projectDir);
     this.conflicts = options.conflicts;
   }
 
@@ -2115,7 +2127,7 @@ export class SyncEngine {
     this.cycleInFlight = 'push';
     this.beginIndexLockWatch('push');
     try {
-      await this.doPushCycle(1);
+      await this.doPushCycle(1, { mayStayQuiet: true });
     } finally {
       this.cycleInFlight = null;
       this.settleIndexLockPause('push');
@@ -2124,21 +2136,47 @@ export class SyncEngine {
     }
   }
 
-  private async doPushCycle(retriesLeft = 0): Promise<void> {
+  private async doPushCycle(
+    retriesLeft = 0,
+    { mayStayQuiet = false }: { mayStayQuiet?: boolean } = {},
+  ): Promise<void> {
     this.pushCycleLanded = false;
+    const contentFiles = this.gatherContentFilesSync();
+    const signature = this.quietPushSignatureOf(contentFiles);
+    if (
+      mayStayQuiet &&
+      signature !== undefined &&
+      this.quietPushSignature !== undefined &&
+      signature.value === this.quietPushSignature
+    ) {
+      log.debug(
+        { contentFileCount: contentFiles.length },
+        '[sync] push cycle: nothing changed since the last cycle that found nothing to push',
+      );
+      this.pushCycleLanded = true;
+      return;
+    }
+    this.quietPushSignature = undefined;
     await this.refreshCredentialConfig();
-    const tmpIndexPath = join(tmpdir(), `ok-sync-idx-${process.pid}-${Date.now()}.idx`);
+    const pushIndexPath = this.pushIndexPath();
     let commitSha: string | null = null;
+    let foundNothingToPush = false;
 
     try {
-      const contentFiles = this.gatherContentFilesSync();
       const promisedPaths = await this.snapshotPromisedPaths();
       const committedPaths = new Set<string>();
       await withParentLock(async () => {
         await this.assertNoGitOperationInProgress();
         this.transitionTo('pushing');
         try {
-          const handle = this.gitHandle(tmpIndexPath);
+          const handle = createGitInstance(this.projectDir, {
+            credentialConfig: [...this.credentialConfig, ...KEPT_INDEX_STAT_CONFIG],
+            gitIndexFile: pushIndexPath,
+            ghToken: this.resolveRelayGhToken() ?? undefined,
+            timeoutMs: GIT_BLOCK_TIMEOUT_MS,
+          });
+          const indexBase = this.pushIndexBase;
+          this.pushIndexBase = undefined;
 
           if (isUnbornHead(this.projectDir)) {
             log.info({}, '[sync] repo has no commits yet — skipping push cycle');
@@ -2168,7 +2206,18 @@ export class SyncEngine {
             return;
           }
 
-          await handle.git.raw(['read-tree', headSha]);
+          if (indexBase !== headSha) {
+            if (existsSync(pushIndexPath)) {
+              try {
+                await handle.git.raw(['read-tree', '-m', headSha]);
+              } catch {
+                unlinkSync(pushIndexPath);
+                await handle.git.raw(['read-tree', headSha]);
+              }
+            } else {
+              await handle.git.raw(['read-tree', headSha]);
+            }
+          }
 
           const headContentSet = await this.listHeadContentPaths(handle, headSha);
 
@@ -2192,11 +2241,13 @@ export class SyncEngine {
               ).trim();
             } catch {}
 
+            this.pushIndexBase = headSha;
             if (upstreamSha === headSha) {
               log.info(
                 { contentFileCount: contentFiles.length, headSha },
                 '[sync] push cycle: nothing to commit (tree unchanged, origin matches HEAD)',
               );
+              foundNothingToPush = promisedPaths.length === 0;
               this.lastPushedSha = headSha;
               this.lastSyncUtc = new Date().toISOString();
               this.pushCycleLanded = true;
@@ -2285,6 +2336,7 @@ export class SyncEngine {
             newCommitSha,
             headSha,
           ]);
+          this.pushIndexBase = newCommitSha;
 
           await this.resetRealIndexForPaths(changedProjectRelPaths, 'push');
           for (const projRelPath of changedProjectRelPaths) committedPaths.add(projRelPath);
@@ -2421,13 +2473,57 @@ export class SyncEngine {
       } else {
         this.handleError(classified, 'push');
       }
-    } finally {
-      try {
-        unlinkSync(tmpIndexPath);
-      } catch {}
     }
 
+    if (foundNothingToPush && signature?.settled === true) {
+      this.quietPushSignature = signature.value;
+    }
     this.scheduleSaveState();
+  }
+
+  private pushIndexPath(): string {
+    return join(this.pushIndexFolder, 'gitquire-push.idx');
+  }
+
+  private quietPushSignatureOf(
+    files: readonly ContentFileEntry[],
+  ): { value: string; settled: boolean } | undefined {
+    const gitDir = resolveGitDir(this.projectDir);
+    if (gitDir === null) return undefined;
+    const hash = createHash('sha256');
+    const now = Date.now();
+    let settled = true;
+    const add = (label: string, path: string, written: 'in-place' | 'by-rename'): boolean => {
+      try {
+        const stats = statSync(path);
+        if (written === 'in-place' && stats.mtimeMs > now - QUIET_PUSH_SETTLE_MS) settled = false;
+        hash.update(`${label}\0${stats.ino}\0${stats.size}\0${stats.mtimeMs}\0${stats.ctimeMs}\n`);
+        return true;
+      } catch (err) {
+        if ((err as NodeJS.ErrnoException).code !== 'ENOENT') return false;
+        hash.update(`${label}\0-\n`);
+        return true;
+      }
+    };
+    const gitFiles = [
+      'HEAD',
+      'index',
+      'packed-refs',
+      'MERGE_HEAD',
+      'REBASE_HEAD',
+      'CHERRY_PICK_HEAD',
+      `refs/heads/${this.currentBranch}`,
+      `refs/remotes/origin/${this.currentBranch}`,
+    ];
+    for (const name of gitFiles) {
+      if (!add(`git:${name}`, join(gitDir, name), 'by-rename')) return undefined;
+    }
+    hash.update(`branch\0${this.currentBranch}\n`);
+    for (const file of files) {
+      const path = join(this.projectDir, file.projectRelPath);
+      if (!add(file.projectRelPath, path, 'in-place')) return undefined;
+    }
+    return { value: hash.digest('hex'), settled };
   }
 
   private async commitDirtyContentFilesToHead(
@@ -2976,24 +3072,24 @@ export class SyncEngine {
     files: ContentFileEntry[],
   ): Promise<ContentFileEntry[]> {
     if (files.length === 0) return files;
-    const BATCH = 100;
     const refused = new Set<string>();
     let probeOk = true;
-    for (let i = 0; i < files.length; i += BATCH) {
-      const batch = files.slice(i, i + BATCH).map((f) => f.projectRelPath);
-      try {
-        const ignored = await listNames(handle.git, [
-          'ls-files',
-          '--others',
-          '--ignored',
-          '--exclude-standard',
-          ...pathspecArgs(batch),
-        ]);
-        for (const p of ignored) refused.add(p);
-      } catch (err) {
-        probeOk = false;
-        log.warn({ err }, '[sync] ignored-path probe failed — staging unfiltered without -f');
+    const listed = new Set(files.map((f) => f.projectRelPath));
+    try {
+      const ignored = await listNames(handle.git, [
+        'ls-files',
+        '--others',
+        '--ignored',
+        '--exclude-standard',
+        '--directory',
+        '--no-empty-directory',
+      ]);
+      for (const p of ignored) {
+        if (p.endsWith('/') || listed.has(p)) refused.add(p);
       }
+    } catch (err) {
+      probeOk = false;
+      log.warn({ err }, '[sync] ignored-path probe failed — staging unfiltered without -f');
     }
     if (refused.size > 0) {
       log.info(
@@ -3011,9 +3107,20 @@ export class SyncEngine {
       [['add'], plain],
       [['add', '-f'], forced],
     ] as const) {
-      for (let i = 0; i < group.length; i += BATCH) {
-        const batch = group.slice(i, i + BATCH).map((f) => f.projectRelPath);
-        await handle.git.raw([...addArgs, ...pathspecArgs(batch)]);
+      if (group.length === 0) continue;
+      const listFile = `${this.pushIndexPath()}.paths`;
+      mkdirSync(this.pushIndexFolder, { recursive: true });
+      writeFileSync(listFile, group.map((f) => `${toPathspec(f.projectRelPath)}\0`).join(''));
+      try {
+        await handle.git.raw([
+          ...addArgs,
+          `--pathspec-from-file=${listFile}`,
+          '--pathspec-file-nul',
+        ]);
+      } finally {
+        try {
+          unlinkSync(listFile);
+        } catch {}
       }
     }
     return stageable;
