@@ -102,4 +102,14 @@ Every server reader goes through the `Y.Text` instance of the page's `Y.Doc` (`t
 
 ## Results
 
-Filled in per block as the pull requests land.
+Gains are judged against the noise of finding 1: a value counts only if every pair beats the noise of that value at that level (for s4, without a noise run of its own, the largest noise of the same value in s1–s3, Assumption 2).
+
+| Block | Pull request | A/B or check | Result |
+| --- | --- | --- | --- |
+| P1 push cycle | #304, closed | s3 at 5,000 (run 46968635389), s4 at 5 and 10 (run 46968640108) | **No measurable gain.** Container and wiki CPU, edit acknowledgement and page open better in every pair in several rows (s4 at 5: CPU p50 −17 to −20 %, edit acknowledged −9 to −25 %), all within the noise. Nothing lost; s4 at 10 doubles edits on both images (known failure of that level on `main`) |
+| P2 link graph | #306, closed | s3 at 5,000 (run 46969570055) | **No measurable gain.** Link graph p95 −53 %, +2 %, −69 %; wiki event-loop lag p95 −30 to −65 % (noise 78 %); edit acknowledged −30 to −34 % (noise 35 %) |
+| P3 app files | #307 | Playwright in the Docker job, every case of the plan | A second load fetches no hashed file over the network and revalidates `index.html`; hashed files immutable with `br`/`gzip`; CSP unchanged; loading the app leaves a sleeping wiki asleep; signed out, nothing names a wiki; a changed image's `index.html` reaches a browser that cached the old one. The load test's client does not load app files, so no load-test A/B |
+| P4 page bridge | #308, closed | equivalence property test, 2,000 seeds | **Does not pass.** Editor-only and agent-write seeds identical; with a source-mode client 307 of 2,000 seeds end differently (239 with other words). Default stays `message` (today's behaviour); the rest of the P4 test list was not run once this failed |
+| P5 search | — | finding 4 | **Not built.** The page text is 19 MB and held once; the in-memory index is ~270 MB at 5,000 pages. The small step can save at most the text and would leave stale hits (the index removes a page by its stored text); the on-disk index changes the ranking, which Q4 forbids without the owner |
+
+The final A/B of the whole branch against `main` (all scenarios on tier S, s3 and s4 on tier M) is in the pull request `perf-code` → `main`.
