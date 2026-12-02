@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { FrontDoorConfigError, getLogger, startFrontDoor } from '@gitquire/server';
 import { Command } from 'commander';
 import { error as errorColor } from '../ui/colors.ts';
+import { resolveBundledReactShellDir } from './start.ts';
 
 export function frontDoorCommand(): Command {
   return new Command('front-door')
@@ -15,6 +16,7 @@ export function frontDoorCommand(): Command {
         const running = await startFrontDoor(target, process.env, {
           log: getLogger('front-door'),
           cli: [process.execPath, process.argv[1] ?? ''],
+          appDir: resolveBundledReactShellDir(),
         });
         let stopping = false;
         const stop = (): void => {
