@@ -1658,6 +1658,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
           if (
             decision.open &&
             match.current &&
+            match.wiki.state === 'on' &&
             match.rest === '/' &&
             match.search === '' &&
             view === undefined &&

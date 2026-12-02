@@ -38,7 +38,6 @@ function restartOn(image) {
   docker('stop', '-t', '60', container);
   docker('rename', container, `${container}-before-update`);
   const args = ['run', '-d', '--name', container, '--network', 'host'];
-  args.push('--volumes-from', `${container}-before-update`);
   for (const bind of binds) args.push('-v', bind);
   for (const entry of env) {
     if (/^(PATH|NODE_VERSION|YARN_VERSION|HOME)=/.test(entry)) continue;

@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { createServer, request, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -76,6 +76,13 @@ describe('the app files the front door serves', () => {
     const gz = await get('/assets/index-AbCdEf12.js', { 'accept-encoding': 'gzip' });
     expect(gz.headers['content-encoding']).toBe('gzip');
     expect(gunzipSync(gz.body).toString()).toBe(SCRIPT);
+    expect(gz.headers.etag).toMatch(/-gzip"$/);
+    expect(br.headers.etag).toMatch(/-br"$/);
+    const revalidated = await get('/assets/index-AbCdEf12.js', {
+      'accept-encoding': 'br',
+      'if-none-match': String(br.headers.etag),
+    });
+    expect(revalidated.status).toBe(304);
 
     const plain = await get('/assets/index-AbCdEf12.js', { 'accept-encoding': 'br;q=0, identity' });
     expect(plain.headers['content-encoding']).toBeUndefined();
@@ -120,6 +127,39 @@ describe('the app files the front door serves', () => {
     ).toBeUndefined();
   });
 
+  it('ignores a compressed copy older than its file', async () => {
+    const past = new Date(Date.now() - 60_000);
+    utimesSync(join(dir, 'assets', 'index-AbCdEf12.js.br'), past, past);
+    const files = createAppFiles(dir);
+    const local = createServer((req, res) => {
+      files.serve(req, res, '/assets/index-AbCdEf12.js');
+    });
+    await new Promise<void>((resolve) => local.listen(0, '127.0.0.1', () => resolve()));
+    const address = local.address();
+    const port = typeof address === 'object' && address !== null ? address.port : 0;
+    const answer = await new Promise<Got>((resolve, reject) => {
+      request(
+        `http://127.0.0.1:${port}/`,
+        { headers: { 'accept-encoding': 'br, gzip' } },
+        (res) => {
+          const chunks: Buffer[] = [];
+          res.on('data', (chunk: Buffer) => chunks.push(chunk));
+          res.on('end', () =>
+            resolve({
+              status: res.statusCode ?? 0,
+              headers: res.headers,
+              body: Buffer.concat(chunks),
+            }),
+          );
+        },
+      )
+        .on('error', reject)
+        .end();
+    });
+    await new Promise<void>((resolve) => local.close(() => resolve()));
+    expect(answer.headers['content-encoding']).toBe('gzip');
+  });
+
   it('answers HEAD without a body and refuses other methods', async () => {
     const head = await get('/assets/index-AbCdEf12.js', {}, 'HEAD');
     expect(head.status).toBe(200);
@@ -148,9 +188,11 @@ describe('the app files the front door serves', () => {
   });
 
   it('reads Accept-Encoding with weights', () => {
-    expect([...acceptedEncodings('gzip;q=0.5, br')]).toEqual(['gzip', 'br']);
-    expect([...acceptedEncodings('br;q=0')]).toEqual([]);
-    expect([...acceptedEncodings(undefined)]).toEqual([]);
-    expect([...acceptedEncodings(['gzip', 'deflate'])]).toEqual(['gzip']);
+    expect(acceptedEncodings('gzip;q=0.5, br')).toEqual(['br', 'gzip']);
+    expect(acceptedEncodings('br;q=0.1, gzip;q=1')).toEqual(['gzip', 'br']);
+    expect(acceptedEncodings('gzip, br')).toEqual(['br', 'gzip']);
+    expect(acceptedEncodings('br;q=0')).toEqual([]);
+    expect(acceptedEncodings(undefined)).toEqual([]);
+    expect(acceptedEncodings(['gzip', 'deflate'])).toEqual(['gzip']);
   });
 });

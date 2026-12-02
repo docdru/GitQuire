@@ -68,7 +68,7 @@ jobs:
           GITQUIRE_STATE: /tmp/pw-state.json
         run: |
           set -eu
-          docker run -d --name gq-e2e --network host -v /tmp/ca:/ca:ro \
+          docker run -d --name gq-e2e --network host -v /tmp/ca:/ca:ro -v gq-e2e-data:/data \
             -e NODE_EXTRA_CA_CERTS=/ca/cert.pem -e GIT_SSL_CAINFO=/ca/cert.pem \
             -e PORT=8082 -e GITQUIRE_EXTERNAL_URL=http://127.0.0.1:8082 \
             -e GITQUIRE_SESSION_SECRET=0123456789abcdef0123456789abcdef \
@@ -245,7 +245,9 @@ jobs:
 
       - name: Remove containers
         if: always()
-        run: docker rm -f gq gq-e2e gq-e2e-before-update gq-auth || true
+        run: |
+          docker rm -f gq gq-e2e gq-e2e-before-update gq-auth || true
+          docker volume rm gq-e2e-data || true
 
   build-arm64:
     runs-on: ubuntu-24.04-arm

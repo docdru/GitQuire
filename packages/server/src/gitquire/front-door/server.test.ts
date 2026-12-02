@@ -1229,7 +1229,7 @@ describe('app files served by the front door', () => {
     expect(page.headers.get('location')).toContain('/auth/github/login');
   });
 
-  it('serves index.html after the access check without starting the wiki or resetting its idle time', async () => {
+  it('serves index.html after the access check without starting the wiki', async () => {
     const session = await signIn(r, 'alice');
     const index = await get(r, '/w/github/team/a/', session);
     expect(index.status).toBe(200);
@@ -1254,6 +1254,14 @@ describe('app files served by the front door', () => {
     expect(unknown.status).toBe(404);
     expect(await refused.text()).toBe(await unknown.text());
     expect(r.processes.isRunning('github-2')).toBe(false);
+  });
+
+  it('leaves a disconnected wiki to its explanation page', async () => {
+    const session = await signIn(r, 'alice');
+    r.table.disconnect('github-1', 'refused:removed');
+    const page = await get(r, '/w/github/team/a/', session, { accept: 'text/html' });
+    expect(page.status).not.toBe(200);
+    expect(await page.text()).not.toContain('GitQuire</body>');
   });
 
   it('leaves draft opening and other wiki pages to the wiki', async () => {

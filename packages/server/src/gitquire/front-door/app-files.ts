@@ -71,24 +71,36 @@ function contentTypeOf(path: string): string {
   return CONTENT_TYPES[extname(path).toLowerCase()] ?? 'application/octet-stream';
 }
 
-export function acceptedEncodings(header: string | string[] | undefined): Set<Encoding> {
-  const accepted = new Set<Encoding>();
+export function acceptedEncodings(header: string | string[] | undefined): Encoding[] {
+  const weighted: Array<{ name: Encoding; q: number; order: number }> = [];
   const text = Array.isArray(header) ? header.join(',') : (header ?? '');
   for (const part of text.split(',')) {
     const [name = '', ...params] = part.trim().toLowerCase().split(';');
-    const q = params.map((p) => p.trim()).find((p) => p.startsWith('q='));
-    if (q !== undefined && !(Number(q.slice(2)) > 0)) continue;
-    if (name === 'br' || name === 'gzip') accepted.add(name);
+    const given = params.map((p) => p.trim()).find((p) => p.startsWith('q='));
+    const q = given === undefined ? 1 : Number(given.slice(2));
+    if (!(q > 0)) continue;
+    if (name === 'br' || name === 'gzip') weighted.push({ name, q, order: weighted.length });
   }
-  return accepted;
+  return weighted
+    .sort((a, b) => b.q - a.q || (a.name === 'br' ? -1 : b.name === 'br' ? 1 : a.order - b.order))
+    .map(({ name }) => name);
 }
 
 function etagMatches(header: string | undefined, etag: string): boolean {
   if (header === undefined) return false;
   return header
     .split(',')
-    .map((tag) => tag.trim().replace(/^W\//, ''))
+    .map((tag) =>
+      tag
+        .trim()
+        .replace(/^W\//, '')
+        .replace(/-(?:br|gzip)"$/, '"'),
+    )
     .some((tag) => tag === etag || tag === '*');
+}
+
+function codedEtag(etag: string, coding: Encoding | undefined): string {
+  return coding === undefined ? etag : `${etag.slice(0, -1)}-${coding}"`;
 }
 
 export function createAppFiles(
@@ -113,9 +125,10 @@ export function createAppFiles(
     const hashed = path.startsWith('/assets/') && HASHED_NAME.test(path);
     const encoded: AppFile['encoded'] = {};
     for (const { name, suffix } of ENCODINGS) {
-      if (present.has(`${file}${suffix}`)) {
-        encoded[name] = { path: `${file}${suffix}`, size: statSync(`${file}${suffix}`).size };
-      }
+      if (!present.has(`${file}${suffix}`)) continue;
+      const variant = statSync(`${file}${suffix}`);
+      if (variant.mtimeMs < stats.mtimeMs) continue;
+      encoded[name] = { path: `${file}${suffix}`, size: variant.size };
     }
     const digest = createHash('sha256').update(readFileSync(file)).digest('base64url').slice(0, 27);
     files.set(path, {
@@ -179,9 +192,11 @@ export function createAppFiles(
         return true;
       }
       const accepted = acceptedEncodings(req.headers['accept-encoding']);
-      const chosen = variants.find(({ name }) => accepted.has(name));
+      const chosenName = accepted.find((name) => file.encoded[name] !== undefined);
+      const chosen = variants.find(({ name }) => name === chosenName);
       const body = chosen === undefined ? undefined : file.encoded[chosen.name];
       if (chosen !== undefined && body !== undefined) {
+        headers.ETag = codedEtag(file.etag, chosen.name);
         headers['Content-Encoding'] = chosen.name;
         headers['Content-Length'] = String(body.size);
       } else {
