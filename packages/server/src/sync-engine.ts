@@ -2141,28 +2141,29 @@ export class SyncEngine {
     { mayStayQuiet = false }: { mayStayQuiet?: boolean } = {},
   ): Promise<void> {
     this.pushCycleLanded = false;
-    const contentFiles = this.gatherContentFilesSync();
-    const signature = this.quietPushSignatureOf(contentFiles);
-    if (
-      mayStayQuiet &&
-      signature !== undefined &&
-      this.quietPushSignature !== undefined &&
-      signature.value === this.quietPushSignature
-    ) {
-      log.debug(
-        { contentFileCount: contentFiles.length },
-        '[sync] push cycle: nothing changed since the last cycle that found nothing to push',
-      );
-      this.pushCycleLanded = true;
-      return;
-    }
-    this.quietPushSignature = undefined;
-    await this.refreshCredentialConfig();
-    const pushIndexPath = this.pushIndexPath();
+    let signature: { value: string; settled: boolean } | undefined;
     let commitSha: string | null = null;
     let foundNothingToPush = false;
 
     try {
+      const contentFiles = this.gatherContentFilesSync();
+      signature = this.quietPushSignatureOf(contentFiles);
+      if (
+        mayStayQuiet &&
+        signature !== undefined &&
+        this.quietPushSignature !== undefined &&
+        signature.value === this.quietPushSignature
+      ) {
+        log.debug(
+          { contentFileCount: contentFiles.length },
+          '[sync] push cycle: nothing changed since the last cycle that found nothing to push',
+        );
+        this.pushCycleLanded = true;
+        return;
+      }
+      this.quietPushSignature = undefined;
+      await this.refreshCredentialConfig();
+      const pushIndexPath = this.pushIndexPath();
       const promisedPaths = await this.snapshotPromisedPaths();
       const committedPaths = new Set<string>();
       await withParentLock(async () => {
