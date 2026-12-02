@@ -158,6 +158,27 @@ describe('palette tool', () => {
     }
   });
 
+  test('components include GitQuire page features, views and mirrors among them', async () => {
+    const handler = captureRegistration();
+    const { structuredContent } = await handler({});
+    const ids = (structuredContent?.components ?? []).map((c) => c.id);
+    for (const id of [
+      'Properties',
+      'View',
+      'ActionItem',
+      'Mention',
+      'TypedLink',
+      'CommentThread',
+      'Mirror',
+    ]) {
+      expect(ids).toContain(id);
+    }
+    expect(new Set(ids).size).toBe(ids.length);
+    const view = structuredContent?.components.find((c) => c.id === 'View');
+    expect(view?.example).toContain('```gitquire-view');
+    expect(getAgentCanonicalDescriptors().some((d) => d.name === 'Mirror')).toBe(true);
+  });
+
   test('embedPatterns expose every starter as a ```html preview fence', async () => {
     const handler = captureRegistration();
     const { structuredContent } = await handler({});

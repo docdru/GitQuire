@@ -54,6 +54,7 @@ import * as gitWorktreeSelectorModelSubpath from '@gitquire/core/git/worktree-se
 import * as gitquireCommentThreadsSubpath from '@gitquire/core/gitquire/comment-threads';
 import * as gitquireNamingSubpath from '@gitquire/core/gitquire/naming';
 import * as gitquireTypedLinksSubpath from '@gitquire/core/gitquire/typed-links';
+import * as gitquireViewBlockSubpath from '@gitquire/core/gitquire/view-block';
 import * as i18nBrowserLocaleProviderSubpath from '@gitquire/core/i18n/browser-locale-provider';
 import * as i18nDirectionSubpath from '@gitquire/core/i18n/direction';
 import * as i18nLocalesSubpath from '@gitquire/core/i18n/locales';
@@ -173,6 +174,7 @@ const MODULE_SUBPATHS: Record<string, object> = {
   './gitquire/comment-threads': gitquireCommentThreadsSubpath,
   './gitquire/naming': gitquireNamingSubpath,
   './gitquire/typed-links': gitquireTypedLinksSubpath,
+  './gitquire/view-block': gitquireViewBlockSubpath,
   './i18n/browser-locale-provider': i18nBrowserLocaleProviderSubpath,
   './i18n/direction': i18nDirectionSubpath,
   './i18n/locales': i18nLocalesSubpath,
