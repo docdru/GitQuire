@@ -23,7 +23,25 @@ Load-test workflow, dispatched from `main`, with `baseline_ref` `main` and `imag
 
 ### (1) Noise floor: `main` against `main`
 
-Runs dispatched 2026-12-02 (s1 at 20 and 40, s2 at 25 and 50, s3 at 5,000 pages; three pairs each). Results are added here when they are in; see "Results" below.
+Runs 46961314968 (s1), 46961319154 (s2), 46961324248 (s3), 2026-12-02: the same `main` image as base and test, alternated on one runner, three pairs each. The noise of a value is the largest relative difference between the two runs of a pair, over the three pairs.
+
+| Value (p95 unless named) | s1 at 20 | s1 at 40 | s2 at 25 | s2 at 50 | s3 at 5,000 |
+| --- | --- | --- | --- | --- | --- |
+| Edit acknowledged | 6 % | 6 % | 35 % | 18 % | 35 % |
+| Page open | | | 48 % | 20 % | 24 % |
+| Search | | | 382 % | 42 % | 74 % |
+| Link graph | | | 17 % | 449 % | 293 % |
+| Backlinks | | | 119 % | 16 % | 750 % |
+| Page list | | | 109 % | 24 % | 50 % |
+| Longest event-loop lag of the wiki (max) | 258 % | 66 % | 205 % | 54 % | 65 % |
+| Event-loop lag of the wiki | 34 % | 35 % | 109 % | 156 % | 78 % |
+| Container CPU | 0 % | 0 % | 0 % | 20 % | 12 % |
+| Wiki CPU | 100 % | 87 % | 100 % | 62 % | 350 % |
+| Memory peak | 6 % | 2 % | 3 % | 1 % | 2 % |
+| Wiki memory | 6 % | 3 % | 4 % | 2 % | 31 % |
+| Rename of the hub page | | | | | 32 % |
+
+**The order matters.** The second run of every pair (the test image) was faster than the first on several values although both images were the same: s3 search −41 %, −51 %, −74 %; s3 page open −24 %, −3 %, −21 %; s1 edit acknowledged −2 % to −6 % at both levels. "Better in every pair" alone would therefore credit any branch with a gain. A gain is claimed only where every pair is better **by more than the noise above** for that value and level. No edit was lost or doubled in any noise run.
 
 ### (2) `measure:observer-a-drain` before any change
 
@@ -76,7 +94,7 @@ Every server reader goes through the `Y.Text` instance of the page's `Y.Doc` (`t
 ## Assumptions
 
 1. "Three repeats" in the A/B protocol means three pairs: the workflow alternates baseline and test runs within its `repeats`, so every A/B run is dispatched with `repeats` 6.
-2. The noise runs cover s1, s2 and s3 as the plan says. For scenarios without a noise run (s0, s4, s5, s10), a gain counts only if it shows in every pair and is larger than the largest relative noise measured in P0 for the same kind of value (latency, memory, CPU).
+2. The noise runs cover s1, s2 and s3 as the plan says; the noise of a value is the largest relative difference within a pair, and a gain must exceed it in every pair (see finding 1 for why). For scenarios without a noise run (s0, s4, s5, s10), a gain counts only if it shows in every pair and is larger than the largest relative noise measured in P0 for the same kind of value (latency, memory, CPU).
 3. Finding (4) is measured on the search code in one process, not on a running server: the server's other memory (file index, link index, open pages) is not part of it.
 4. P0's noise runs are dispatched from `main`'s workflow, which has every input the protocol needs (`image_ref`, `baseline_ref`, `levels`, `baseline_env`); no harness change was needed for them.
 5. Each pull request into `perf-code` carries the `full-ci` label, as on earlier feature branches, so Docker and the browser suite run on it.
