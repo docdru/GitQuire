@@ -519,6 +519,7 @@ async function bootServerInner(
   const reactShellMiddleware = opts.reactShellDistDir
     ? sirv(opts.reactShellDistDir, {
         single: true,
+        gzip: true,
         etag: true,
         dev: true,
         setHeaders: createShellHeaderSetter(opts.reactShellDistDir),

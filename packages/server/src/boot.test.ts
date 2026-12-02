@@ -386,7 +386,7 @@ describe('bootServer — reactShellDistDir + server.lock ui advertisement', () =
           },
         );
         expect(headers['content-security-policy'], path).toContain("script-src 'self'");
-        expect(headers['content-encoding'], path).toBeUndefined();
+        expect(headers['content-encoding'], path).toBe('gzip');
       }
     } finally {
       await booted.destroy();
