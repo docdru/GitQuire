@@ -1,0 +1,201 @@
+import { createHash } from 'node:crypto';
+import { createReadStream, readdirSync, readFileSync, statSync } from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { extname, join, relative, resolve, sep } from 'node:path';
+import { createAppShellPolicies } from '@gitquire/core/server';
+import { isAppIconPath } from '../app-icons.ts';
+
+const IMMUTABLE = 'public, max-age=31536000, immutable';
+const REVALIDATE = 'no-cache';
+const HASHED_NAME = /-[A-Za-z0-9_-]{8,}\.(?!html?$)[A-Za-z0-9]+$/;
+const SHELL_FIRST_FOLDERS = ['/assets/', '/excalidraw-assets/'];
+const ENCODINGS = [
+  { name: 'br', suffix: '.br' },
+  { name: 'gzip', suffix: '.gz' },
+] as const;
+
+type Encoding = (typeof ENCODINGS)[number]['name'];
+
+const CONTENT_TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.map': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
+  '.otf': 'font/otf',
+  '.wasm': 'application/wasm',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+};
+
+interface AppFile {
+  path: string;
+  size: number;
+  mtimeMs: number;
+  etag: string;
+  type: string;
+  cacheControl: string;
+  encoded: Partial<Record<Encoding, { path: string; size: number }>>;
+}
+
+export interface AppFiles {
+  readonly dir: string;
+  isShellFirst(path: string): boolean;
+  has(path: string): boolean;
+  serve(req: IncomingMessage, res: ServerResponse, path: string): boolean;
+}
+
+function listFiles(root: string): string[] {
+  return readdirSync(root, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name));
+}
+
+function webPath(root: string, file: string): string {
+  return `/${relative(root, file).split(sep).join('/')}`;
+}
+
+function contentTypeOf(path: string): string {
+  return CONTENT_TYPES[extname(path).toLowerCase()] ?? 'application/octet-stream';
+}
+
+export function acceptedEncodings(header: string | string[] | undefined): Set<Encoding> {
+  const accepted = new Set<Encoding>();
+  const text = Array.isArray(header) ? header.join(',') : (header ?? '');
+  for (const part of text.split(',')) {
+    const [name = '', ...params] = part.trim().toLowerCase().split(';');
+    const q = params.map((p) => p.trim()).find((p) => p.startsWith('q='));
+    if (q !== undefined && !(Number(q.slice(2)) > 0)) continue;
+    if (name === 'br' || name === 'gzip') accepted.add(name);
+  }
+  return accepted;
+}
+
+function etagMatches(header: string | undefined, etag: string): boolean {
+  if (header === undefined) return false;
+  return header
+    .split(',')
+    .map((tag) => tag.trim().replace(/^W\//, ''))
+    .some((tag) => tag === etag || tag === '*');
+}
+
+export function createAppFiles(
+  dir: string,
+  onPolicyFailure: (err: unknown, file: string) => void = () => {},
+): AppFiles {
+  const root = resolve(dir);
+  const policyFor = createAppShellPolicies(root, ({ err, file }) => onPolicyFailure(err, file));
+  const all = listFiles(root);
+  const present = new Set(all);
+  const files = new Map<string, AppFile>();
+  for (const file of all) {
+    if (
+      ENCODINGS.some(
+        ({ suffix }) => file.endsWith(suffix) && present.has(file.slice(0, -suffix.length)),
+      )
+    ) {
+      continue;
+    }
+    const stats = statSync(file);
+    const path = webPath(root, file);
+    const hashed = path.startsWith('/assets/') && HASHED_NAME.test(path);
+    const encoded: AppFile['encoded'] = {};
+    for (const { name, suffix } of ENCODINGS) {
+      if (present.has(`${file}${suffix}`)) {
+        encoded[name] = { path: `${file}${suffix}`, size: statSync(`${file}${suffix}`).size };
+      }
+    }
+    const digest = createHash('sha256').update(readFileSync(file)).digest('base64url').slice(0, 27);
+    files.set(path, {
+      path: file,
+      size: stats.size,
+      mtimeMs: stats.mtimeMs,
+      etag: `"${digest}"`,
+      type: contentTypeOf(file),
+      cacheControl: hashed ? IMMUTABLE : REVALIDATE,
+      encoded,
+    });
+  }
+  const index = files.get('/index.html');
+  if (index !== undefined) files.set('/', index);
+
+  function lookup(path: string): AppFile | undefined {
+    if (path.includes('\0') || path.includes('\\')) return undefined;
+    return files.get(path);
+  }
+
+  return {
+    dir: root,
+    isShellFirst(path) {
+      return (
+        lookup(path) !== undefined &&
+        (SHELL_FIRST_FOLDERS.some((folder) => path.startsWith(folder)) || isAppIconPath(path))
+      );
+    },
+    has(path) {
+      return lookup(path) !== undefined;
+    },
+    serve(req, res, path) {
+      const file = lookup(path);
+      if (file === undefined) return false;
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.writeHead(405, { Allow: 'GET, HEAD', 'Cache-Control': 'no-store' });
+        res.end();
+        return true;
+      }
+      const headers: Record<string, string> = {
+        'Content-Type': file.type,
+        'Cache-Control': file.cacheControl,
+        ETag: file.etag,
+        'Last-Modified': new Date(file.mtimeMs).toUTCString(),
+        'X-Content-Type-Options': 'nosniff',
+      };
+      if (file.type.startsWith('text/html')) {
+        const policy = policyFor({
+          file: file.path,
+          stats: { size: file.size, mtimeMs: file.mtimeMs },
+        });
+        if (policy !== undefined) headers['Content-Security-Policy'] = policy;
+      }
+      const variants = ENCODINGS.filter(({ name }) => file.encoded[name] !== undefined);
+      if (variants.length > 0) headers.Vary = 'Accept-Encoding';
+      const ifNoneMatch = req.headers['if-none-match'];
+      if (etagMatches(typeof ifNoneMatch === 'string' ? ifNoneMatch : undefined, file.etag)) {
+        const { 'Content-Type': _type, ...notModified } = headers;
+        res.writeHead(304, notModified);
+        res.end();
+        return true;
+      }
+      const accepted = acceptedEncodings(req.headers['accept-encoding']);
+      const chosen = variants.find(({ name }) => accepted.has(name));
+      const body = chosen === undefined ? undefined : file.encoded[chosen.name];
+      if (chosen !== undefined && body !== undefined) {
+        headers['Content-Encoding'] = chosen.name;
+        headers['Content-Length'] = String(body.size);
+      } else {
+        headers['Content-Length'] = String(file.size);
+      }
+      res.writeHead(200, headers);
+      if (req.method === 'HEAD') {
+        res.end();
+        return true;
+      }
+      const stream = createReadStream(body?.path ?? file.path);
+      stream.on('error', () => res.destroy());
+      stream.pipe(res);
+      return true;
+    },
+  };
+}

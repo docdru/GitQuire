@@ -38,6 +38,7 @@ import {
 import type { DoorPerson, OpenDecision } from './access.ts';
 import type { DoorAgents } from './agents.ts';
 import { allowedOwnersSentence, ownerAllowed, pinAllowedOwner } from './allowed-owners.ts';
+import type { AppFiles } from './app-files.ts';
 import { type DoorHostEntry, type DoorHosts, personIdOn } from './door-hosts.ts';
 import {
   type DoorAccount,
@@ -171,6 +172,7 @@ export interface FrontDoorDeps {
   wikiRemoved?: (key: string) => void;
   personRoutes?: PersonRoutes;
   readAccountAddress?: (entry: DoorHostEntry, person: HostPerson, token: string) => Promise<void>;
+  appFiles?: AppFiles;
   log: GateLogger;
   now?: () => number;
   randomState?: () => string;
@@ -1626,6 +1628,10 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
         });
         return;
       }
+      if (deps.appFiles?.isShellFirst(address.rest) === true) {
+        deps.appFiles.serve(req, res, address.rest);
+        return;
+      }
       const match = resolveWiki(address);
       if (!signedIn) {
         needSignIn(req, res, `${rawPath}${search}`);
@@ -1649,6 +1655,18 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
             return undefined;
           }
           if (decision.open && answeredForPerson(req, res, seat, match.rest)) return undefined;
+          if (
+            decision.open &&
+            match.current &&
+            match.rest === '/' &&
+            match.search === '' &&
+            view === undefined &&
+            deps.appFiles?.has('/') === true &&
+            (req.method === 'GET' || req.method === 'HEAD')
+          ) {
+            deps.appFiles.serve(req, res, '/');
+            return undefined;
+          }
           return toWiki(req, res, seat, match.wiki, `${match.rest}${match.search}`, view, decision);
         })
         .catch(fail);
@@ -1672,6 +1690,10 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
         return;
       }
       homePage(res, accounts).catch(fail);
+      return;
+    }
+    if (deps.appFiles?.isShellFirst(rawPath) === true) {
+      deps.appFiles.serve(req, res, rawPath);
       return;
     }
     if (req.method === 'GET' || req.method === 'HEAD') {

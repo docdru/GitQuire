@@ -23,6 +23,7 @@ import { accountAddressReader } from './account-addresses.ts';
 import { addWikiHelpFor } from './add-wiki-help.ts';
 import { createDoorAgents } from './agents.ts';
 import { type AllowedOwners, ownerAllowed } from './allowed-owners.ts';
+import { type AppFiles, createAppFiles } from './app-files.ts';
 import { BRANCH_WATCH_MS, createBranchWatch } from './branch-watch.ts';
 import {
   type DoorHostEntry,
@@ -138,10 +139,22 @@ function processHeapSetting(env: Env): number | undefined {
   }
 }
 
+function appFilesFrom(dir: string | undefined, log: GateLogger): AppFiles | undefined {
+  if (dir === undefined) return undefined;
+  try {
+    return createAppFiles(dir, (err, file) =>
+      log.warn({ err, file }, '[gitquire-door] could not compute the policy of an app page'),
+    );
+  } catch (err) {
+    log.warn({ err, dir }, '[gitquire-door] the app files cannot be served by the front door');
+    return undefined;
+  }
+}
+
 export async function startFrontDoor(
   dataDir: string,
   givenEnv: Env,
-  options: { log: GateLogger; cli: readonly string[] },
+  options: { log: GateLogger; cli: readonly string[]; appDir?: string },
 ): Promise<RunningFrontDoor> {
   const log = options.log;
   if (startedByFrontDoor()) {
@@ -501,6 +514,7 @@ export async function startFrontDoor(
     seen: (person, login) => email.seen({ person, login }),
     wikiRemoved: (key) => forgetWikiMailed(people, key),
     personRoutes,
+    appFiles: appFilesFrom(options.appDir, log),
     log,
   });
   doorSessionUser = door.sessionUser;
