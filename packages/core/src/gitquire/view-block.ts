@@ -62,17 +62,22 @@ function list(words: readonly string[]): string {
   return words.map((word) => `\`${word}\``).join(', ');
 }
 
-function declaredKind(lines: readonly string[]): ViewKind | undefined {
+function declaredKind(lines: readonly string[]): ViewKind | 'unknown' {
+  let declared: ViewKind | 'unknown' = 'table';
   for (const line of lines) {
-    const match = VIEW_LINE_RE.exec(line);
+    const match = VIEW_LINE_RE.exec(line.slice(0, VIEW_BLOCK_MAX_LINE_CHARS));
     if (match === null || (match[1] as string).toLowerCase() !== 'view') continue;
-    const kind = (match[2] as string).toLowerCase();
-    return isKind(kind) ? kind : undefined;
+    const kind = (match[2] as string).slice(0, VIEW_BLOCK_MAX_VALUE_CHARS).toLowerCase();
+    declared = isKind(kind) ? kind : 'unknown';
   }
-  return undefined;
+  return declared;
 }
 
-function valueProblem(kind: ViewKind, key: ViewBlockKey, value: string): string | undefined {
+function valueProblem(
+  kind: ViewKind | 'unknown',
+  key: ViewBlockKey,
+  value: string,
+): string | undefined {
   const lower = value.toLowerCase();
   if (key === 'view') {
     return isKind(lower)
@@ -107,7 +112,7 @@ function valueProblem(kind: ViewKind, key: ViewBlockKey, value: string): string 
 
 export function viewBlockProblems(source: string): ViewBlockProblem[] {
   const lines = source.split('\n');
-  const kind = declaredKind(lines.slice(0, VIEW_BLOCK_MAX_LINES)) ?? 'table';
+  const kind = declaredKind(lines.slice(0, VIEW_BLOCK_MAX_LINES));
   const problems: ViewBlockProblem[] = [];
   const seen = new Set<ViewBlockKey>();
   let sawView = false;
@@ -164,7 +169,7 @@ export function viewBlockProblems(source: string): ViewBlockProblem[] {
       problems.push({ line, code: 'bad-value', message: valueMessage });
       return;
     }
-    if (!KEYS_FOR_KIND[kind].has(key)) {
+    if (kind !== 'unknown' && !KEYS_FOR_KIND[kind].has(key)) {
       problems.push({
         line,
         code: 'unused-key',

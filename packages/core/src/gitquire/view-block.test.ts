@@ -30,6 +30,7 @@ describe('viewBlockProblems', () => {
     const [problem] = viewBlockProblems('view: kanban\ngroup: status');
     expect(problem).toMatchObject({ line: 1, code: 'bad-value' });
     expect(problem?.message).toContain('`board`');
+    expect(codes('view: kanban\ngroup: status\nsort: title')).toEqual(['bad-value']);
   });
 
   test('reports unknown keys and lines that are not settings', () => {
