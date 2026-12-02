@@ -527,7 +527,10 @@ function structParentIsText(
   seen.add(struct);
   const parent = struct.parent as unknown;
   if (typeof parent === 'string') return parent === textRootKey;
-  if (parent instanceof Y.AbstractType) return parent === (ytext as unknown);
+  if (parent instanceof Y.AbstractType) {
+    if (parent === (ytext as unknown)) return true;
+    return parent._item === null && parent.doc !== doc && Y.findRootTypeKey(parent) === textRootKey;
+  }
   const ref = (parent ?? struct.origin ?? struct.rightOrigin) as Y.ID | null;
   if (ref === null) return true;
   const key = `${ref.client}:${ref.clock}`;
@@ -1755,8 +1758,8 @@ export function setupServerObservers(opts: SetupServerObserversOpts): () => void
         dispatchDirty,
       );
     } catch (err) {
-      xmlDirty = xmlDirty || dirtyBefore.xml;
-      textDirty = textDirty || dirtyBefore.text;
+      xmlDirty ||= dirtyBefore.xml;
+      textDirty ||= dirtyBefore.text;
       batchPending = true;
       throw err;
     } finally {
@@ -1873,14 +1876,17 @@ export function setupServerObservers(opts: SetupServerObserversOpts): () => void
     },
   };
   preDrainControllers.set(doc, preDrainController);
-  const releaseAccess = settleMode === 'turn' ? settleOnAccess(doc, ytext, settleBatch, {
-    enter: () => {
-      transactDepth += 1;
-    },
-    leave: () => {
-      transactDepth -= 1;
-    },
-  }) : () => {};
+  const releaseAccess =
+    settleMode === 'turn'
+      ? settleOnAccess(doc, ytext, settleBatch, {
+          enter: () => {
+            transactDepth += 1;
+          },
+          leave: () => {
+            transactDepth -= 1;
+          },
+        })
+      : () => {};
   const textRootKey = Y.findRootTypeKey(ytext);
   bridgeSettleControllers.set(doc, {
     mode: settleMode,
