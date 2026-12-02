@@ -1,9 +1,11 @@
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
+import { request as httpRequest } from 'node:http';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { gzipSync } from 'node:zlib';
 import { emitToleranceFire, GQ_DIR, resolveServerRuntimeConfig } from '@gitquire/core';
 import { context, metrics, propagation, trace } from '@opentelemetry/api';
 import { AsyncLocalStorageContextManager } from '@opentelemetry/context-async-hooks';
@@ -341,6 +343,51 @@ describe('bootServer — reactShellDistDir + server.lock ui advertisement', () =
       expect(parsed.port).toBe(booted.port);
       expect(parsed.pid).toBe(process.pid);
       expect(existsSync(resolve(projectDir, '.gitquire', 'local', 'ui.lock'))).toBe(false);
+    } finally {
+      await booted.destroy();
+    }
+  });
+
+  test('the shell keeps its Content-Security-Policy when a compressed copy sits beside it', async () => {
+    const projectDir = mkdtempSync(resolve(tmpDir, 'fake-repo-shell-gz-'));
+    await execFileAsync('git', ['init', '--initial-branch=main', projectDir]);
+    configureTestGitRepository(projectDir);
+    seedOkScaffold(projectDir);
+    const shellDistDir = mkdtempSync(resolve(tmpDir, 'fake-shell-dist-gz-'));
+    const html = '<html><head><script>window.x = 1;</script></head><body>shell</body></html>';
+    writeFileSync(resolve(shellDistDir, 'index.html'), html, 'utf-8');
+    writeFileSync(resolve(shellDistDir, 'index.html.gz'), gzipSync(html));
+    const booted = await bootServer({
+      host: '127.0.0.1',
+      config: TEST_CONFIG,
+      projectDir,
+      contentDir: projectDir,
+      port: 0,
+      quiet: true,
+      gitEnabled: false,
+      idleShutdownMs: null,
+      reactShellDistDir: shellDistDir,
+    });
+    try {
+      await booted.ready;
+      for (const path of ['/', '/index.html']) {
+        const headers = await new Promise<Record<string, string | string[] | undefined>>(
+          (resolveHeaders, reject) => {
+            httpRequest(
+              `http://127.0.0.1:${booted.port}${path}`,
+              { headers: { 'accept-encoding': 'gzip, br', accept: 'text/html' } },
+              (res) => {
+                res.resume();
+                res.on('end', () => resolveHeaders(res.headers));
+              },
+            )
+              .on('error', reject)
+              .end();
+          },
+        );
+        expect(headers['content-security-policy'], path).toContain("script-src 'self'");
+        expect(headers['content-encoding'], path).toBeUndefined();
+      }
     } finally {
       await booted.destroy();
     }

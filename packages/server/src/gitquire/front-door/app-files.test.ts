@@ -92,6 +92,7 @@ describe('the app files the front door serves', () => {
       'if-none-match': String(br.headers.etag),
     });
     expect(revalidated.status).toBe(304);
+    expect(revalidated.headers.etag).toBe(br.headers.etag);
 
     const plain = await get('/assets/index-AbCdEf12.js', { 'accept-encoding': 'br;q=0, identity' });
     expect(plain.headers['content-encoding']).toBeUndefined();
