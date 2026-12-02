@@ -39,7 +39,7 @@ The script measures one client, one message per turn: P4 cannot change these num
 
 ### (3) FTS5 in the image's Node
 
-`node:sqlite` in the sandbox's Node 22.23.5 (SQLite 3.54.1) has FTS5. The image's Node 24.21.0 is checked on both architectures by a new step in the Docker workflow, `.github/scripts/check-sqlite-fts5.sh` (creates an FTS5 table with the `unicode61 remove_diacritics 2` tokenizer and finds "Café" by "cafe"). Result: see "Results".
+`node:sqlite` in the sandbox's Node 22.23.5 (SQLite 3.54.1) has FTS5. The image's Node 24.21.0 is checked on both architectures by a new step in the Docker workflow, `.github/scripts/check-sqlite-fts5.sh` (creates an FTS5 table with the `unicode61 remove_diacritics 2` tokenizer and finds "Café" by "cafe"). **Result (#303): FTS5 is there on both, Node 24.21.0 with SQLite 3.53.4, amd64 and arm64.** P5's larger step is built.
 
 ### (4) What the search index and `pageDocCache` hold at 5,000 pages
 
