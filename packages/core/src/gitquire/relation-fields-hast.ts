@@ -41,7 +41,7 @@ interface Wrap {
 function classesOf(element: Element): string[] {
   const value = element.properties?.className;
   if (Array.isArray(value)) return value.map(String);
-  return typeof value === 'string' ? value.split(/\s+/) : [];
+  return value === undefined || value === null ? [] : String(value).split(/\s+/);
 }
 
 function isWikiLink(element: Element): boolean {
