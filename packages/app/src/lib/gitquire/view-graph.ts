@@ -15,10 +15,6 @@ import {
 
 const OPEN_FENCE_RE = /^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)[^`]*$/;
 
-/**
- * The bodies of the `gitquire-view` fenced blocks in a page, in order. Only
- * top-level fences count, the way the editor reads them.
- */
 export function viewBlockSources(markdown: string): string[] {
   const lines = markdown.split('\n');
   const sources: string[] = [];
@@ -48,7 +44,6 @@ export function viewBlockSources(markdown: string): string[] {
   return sources;
 }
 
-/** The pages a view lists, in the same way its embed decides them. */
 export function pagesOfView(pages: readonly PageObject[], spec: ViewSpec): PageObject[] {
   if (spec.view === 'table') return filterPages(pages, tableViewOf(spec));
   if (spec.view === 'board') {
@@ -68,7 +63,6 @@ export function pagesOfView(pages: readonly PageObject[], spec: ViewSpec): PageO
   return scoped.filter((page) => wanted.has(page.docName));
 }
 
-/** All pages listed by the view blocks in a page's Markdown, without the page itself. */
 export function viewMembers(
   markdown: string,
   pages: readonly PageObject[],
@@ -100,11 +94,6 @@ function linkKey(link: GraphLink): string {
   return `${link.source}\u0000${link.target}`;
 }
 
-/**
- * The graph of a page with views: its usual neighbourhood, plus every page its
- * views list, joined to it, plus the links between those pages and their
- * links out to the web. Listed pages that link nowhere still show.
- */
 export function viewGraph({
   viewDocName,
   viewTitle,
@@ -163,11 +152,6 @@ function baseName(docName: string): string {
   return docName.slice(docName.lastIndexOf('/') + 1);
 }
 
-/**
- * The graph for a page that holds views, or `null` when the page has no view
- * block (the caller keeps its usual neighbourhood then). Any failure on the way
- * also gives `null`, so a broken view never breaks the graph.
- */
 export async function loadViewGraph(
   viewDocName: string,
   neighbourhood: GraphData,
