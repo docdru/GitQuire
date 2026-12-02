@@ -140,24 +140,31 @@ export function createAppFiles(
     const stats = statSync(file);
     const path = webPath(root, file);
     const hashed = path.startsWith('/assets/') && HASHED_NAME.test(path);
-    const fullDigest = createHash('sha256').update(readFileSync(file)).digest('base64url');
-    const digest = fullDigest.slice(0, 27);
-    const encoded: AppFile['encoded'] = {};
-    if (sources.get(path.slice(1)) === fullDigest) {
-      for (const { name, suffix } of ENCODINGS) {
-        if (!present.has(`${file}${suffix}`)) continue;
-        encoded[name] = { path: `${file}${suffix}`, size: statSync(`${file}${suffix}`).size };
-      }
-    }
     files.set(path, {
       path: file,
       size: stats.size,
       mtimeMs: stats.mtimeMs,
-      etag: `"${digest}"`,
+      etag: '',
       type: contentTypeOf(file),
       cacheControl: hashed ? IMMUTABLE : REVALIDATE,
-      encoded,
+      encoded: {},
     });
+  }
+
+  function settled(file: AppFile): AppFile {
+    if (file.etag !== '') return file;
+    const fullDigest = createHash('sha256').update(readFileSync(file.path)).digest('base64url');
+    file.etag = `"${fullDigest.slice(0, 27)}"`;
+    if (sources.get(webPath(root, file.path).slice(1)) === fullDigest) {
+      for (const { name, suffix } of ENCODINGS) {
+        if (!present.has(`${file.path}${suffix}`)) continue;
+        file.encoded[name] = {
+          path: `${file.path}${suffix}`,
+          size: statSync(`${file.path}${suffix}`).size,
+        };
+      }
+    }
+    return file;
   }
   const index = files.get('/index.html');
   if (index !== undefined) files.set('/', index);
@@ -179,8 +186,9 @@ export function createAppFiles(
       return lookup(path) !== undefined;
     },
     serve(req, res, path) {
-      const file = lookup(path);
-      if (file === undefined) return false;
+      const listed = lookup(path);
+      if (listed === undefined) return false;
+      const file = settled(listed);
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         res.writeHead(405, { Allow: 'GET, HEAD', 'Cache-Control': 'no-store' });
         res.end();
