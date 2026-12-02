@@ -202,6 +202,12 @@ export function createAppFiles(
       }
       const variants = ENCODINGS.filter(({ name }) => file.encoded[name] !== undefined);
       if (variants.length > 0) headers.Vary = 'Accept-Encoding';
+      const accepted = acceptedEncodings(req.headers['accept-encoding']);
+      const chosenName = accepted.find((name) => file.encoded[name] !== undefined);
+      const chosen = variants.find(({ name }) => name === chosenName);
+      const body = chosen === undefined ? undefined : file.encoded[chosen.name];
+      if (chosen !== undefined && body !== undefined)
+        headers.ETag = codedEtag(file.etag, chosen.name);
       const ifNoneMatch = req.headers['if-none-match'];
       if (etagMatches(typeof ifNoneMatch === 'string' ? ifNoneMatch : undefined, file.etag)) {
         const { 'Content-Type': _type, ...notModified } = headers;
@@ -209,12 +215,7 @@ export function createAppFiles(
         res.end();
         return true;
       }
-      const accepted = acceptedEncodings(req.headers['accept-encoding']);
-      const chosenName = accepted.find((name) => file.encoded[name] !== undefined);
-      const chosen = variants.find(({ name }) => name === chosenName);
-      const body = chosen === undefined ? undefined : file.encoded[chosen.name];
       if (chosen !== undefined && body !== undefined) {
-        headers.ETag = codedEtag(file.etag, chosen.name);
         headers['Content-Encoding'] = chosen.name;
         headers['Content-Length'] = String(body.size);
       } else {
