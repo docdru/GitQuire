@@ -24,8 +24,10 @@ for i in $(seq 1 60); do
   sleep 2
 done
 curl -fsS "$base/readyz"
-docker logs "$name" 2>&1 | grep -qF "$base/auth/github/callback"
-if docker logs "$name" 2>&1 | grep -q 'smoke-secret'; then echo "::error::secret in the log"; exit 1; fi
+logs="$(dirname "$key")/container.log"
+docker logs "$name" >"$logs" 2>&1
+grep -qF "$base/auth/github/callback" "$logs"
+if grep -q 'smoke-secret' "$logs"; then echo "::error::secret in the log"; exit 1; fi
 page=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Accept: text/html' "$base/")
 echo "GET / -> $page"
 case "$page" in "302 $base/auth/github/login"*) ;; *) exit 1 ;; esac
