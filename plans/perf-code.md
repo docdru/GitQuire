@@ -98,6 +98,7 @@ Every server reader goes through the `Y.Text` instance of the page's `Y.Doc` (`t
 3. Finding (4) is measured on the search code in one process, not on a running server: the server's other memory (file index, link index, open pages) is not part of it.
 4. P0's noise runs are dispatched from `main`'s workflow, which has every input the protocol needs (`image_ref`, `baseline_ref`, `levels`, `baseline_env`); no harness change was needed for them.
 5. Each pull request into `perf-code` carries the `full-ci` label, as on earlier feature branches, so Docker and the browser suite run on it.
+6. P1: the kept push index lives in the repository's Git folder (`gitquire-push.idx`), not in `.gitquire/local` as the plan says: with the content root at the project root the content walk picked it up and committed it. Its base commit is kept in memory, so after a restart the first cycle runs `read-tree -m` once. A quiet cycle needs every content file to be older than 2 s when the signature is taken.
 
 ## Results
 

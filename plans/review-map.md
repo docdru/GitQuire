@@ -185,3 +185,4 @@ Plan `plans/perf-code.md`, requirements Q1–Q7. Each block is a pull request in
 | Block | Module | Notes |
 | --- | --- | --- |
 | P0 | `.github/workflows/docker.yml`, `.github/scripts/check-sqlite-fts5.sh` | Test-only. Both image builds check that `node:sqlite` has FTS5 with the `unicode61 remove_diacritics 2` tokenizer (P5 depends on it) |
+| P1 | `sync-engine.ts` (`doPushCycle`) | One kept index in the Git folder, `read-tree -m` only when HEAD moved, one ignored-paths probe and one `git add --pathspec-from-file` per group. A timer cycle after one that found nothing runs no Git while a signature of the content files and of HEAD, index, refs and merge heads is unchanged; the stop path never skips. **Seam:** a write that changes neither size, mtime, ctime nor inode is not seen until the next real cycle (Git's own rule)
