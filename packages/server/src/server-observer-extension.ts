@@ -1,5 +1,5 @@
 import type { MarkdownManager } from '@gitquire/core';
-import type { Extension } from '@hocuspocus/server';
+import { type Extension, IncomingMessage, MessageType } from '@hocuspocus/server';
 import type { Schema } from '@tiptap/pm/model';
 import type * as Y from 'yjs';
 import {
@@ -12,7 +12,7 @@ import {
 import { getLogger } from './logger.ts';
 import type { LossCaptureRing } from './loss-capture.ts';
 import { incrementServerObserverError } from './metrics.ts';
-import { setupServerObservers } from './server-observers.ts';
+import { getBridgeSettleController, setupServerObservers } from './server-observers.ts';
 import type { ShadowRef } from './shadow-repo.ts';
 
 const log = getLogger('server-observers');
@@ -32,11 +32,36 @@ export interface ServerObserverExtensionOptions {
   lossRing?: LossCaptureRing;
 }
 
+const SYNC_STEP_2 = 1;
+const SYNC_UPDATE = 2;
+
+function syncUpdateOf(message: Uint8Array): Uint8Array | 'unreadable' | undefined {
+  try {
+    const incoming = new IncomingMessage(message);
+    incoming.readVarString();
+    const type = incoming.readVarUint();
+    if (type !== MessageType.Sync && type !== MessageType.SyncReply) return undefined;
+    const step = incoming.readVarUint();
+    if (step !== SYNC_STEP_2 && step !== SYNC_UPDATE) return undefined;
+    return incoming.readVarUint8Array();
+  } catch {
+    return 'unreadable';
+  }
+}
+
 export function createServerObserverExtension(opts: ServerObserverExtensionOptions): Extension {
   const cleanups = new Map<string, () => void>();
   const pendingRetries = new Map<string, ReturnType<typeof setTimeout>>();
 
   return {
+    async beforeHandleMessage({ document, update }) {
+      const controller = getBridgeSettleController(document as unknown as Y.Doc);
+      if (controller === undefined || !controller.pending()) return;
+      const carried = syncUpdateOf(update);
+      if (carried === 'unreadable') controller.settle();
+      else if (carried !== undefined) controller.beforeIncomingUpdate(carried);
+    },
+
     async afterLoadDocument({ documentName, document }) {
       if (
         isSystemDoc(documentName) ||

@@ -325,6 +325,25 @@ export type ObserverDispatchKind = 'none' | 'a' | 'b';
 
 type ObserverDispatchHook = (kind: ObserverDispatchKind) => void;
 
+export type BridgeSettleMode = 'turn' | 'message';
+
+export function bridgeSettleModeFromEnv(env: NodeJS.ProcessEnv = process.env): BridgeSettleMode {
+  return env.GITQUIRE_BRIDGE_SETTLE === 'message' ? 'message' : 'turn';
+}
+
+export interface BridgeSettleController {
+  readonly mode: BridgeSettleMode;
+  pending(): boolean;
+  settle(): void;
+  beforeIncomingUpdate(update: Uint8Array): void;
+}
+
+const bridgeSettleControllers = new WeakMap<Y.Doc, BridgeSettleController>();
+
+export function getBridgeSettleController(doc: Y.Doc): BridgeSettleController | undefined {
+  return bridgeSettleControllers.get(doc);
+}
+
 export interface SetupServerObserversOpts {
   doc: Y.Doc;
   xmlFragment: Y.XmlFragment;
@@ -343,6 +362,7 @@ export interface SetupServerObserversOpts {
   lossDetectorEnabled?: boolean;
   fixedPointBackstopEnabled?: boolean;
   preDrainEnabled?: boolean;
+  bridgeSettle?: BridgeSettleMode;
   lossRing?: Pick<LossCaptureRing, 'record'>;
   onDeriveTimingDefer?: (snapshot: { canonicalWitness: string; rawWitness: string }) => void;
   onReDeriveBackstop?: (rounds: number) => void;
@@ -432,6 +452,154 @@ export function findRaceDuplicatedSpans(
 }
 
 /** Dispatch (precedent #13(b)): Observer callbacks only flag dirty state. */
+const TEXT_READS = ['toString', 'toJSON', 'toDelta'] as const;
+const TEXT_WRITES = [
+  'insert',
+  'delete',
+  'format',
+  'applyDelta',
+  'insertEmbed',
+  'removeAttribute',
+  'setAttribute',
+] as const;
+
+function settleOnAccess(
+  doc: Y.Doc,
+  ytext: Y.Text,
+  settle: () => void,
+  depth: { enter: () => void; leave: () => void },
+): () => void {
+  const text = ytext as unknown as Record<string, unknown>;
+  const restores: Array<() => void> = [];
+  for (const name of [...TEXT_READS, ...TEXT_WRITES]) {
+    const original = text[name] as (...args: unknown[]) => unknown;
+    const own = Object.hasOwn(text, name);
+    text[name] = function (this: unknown, ...args: unknown[]): unknown {
+      settle();
+      return original.apply(this, args);
+    };
+    restores.push(() => {
+      if (own) text[name] = original;
+      else delete text[name];
+    });
+  }
+  Object.defineProperty(ytext, 'length', {
+    configurable: true,
+    get(this: Y.Text) {
+      settle();
+      return (this as unknown as { _length: number })._length;
+    },
+  });
+  restores.push(() => {
+    delete (ytext as unknown as { length?: number }).length;
+  });
+  const transact = doc.transact;
+  const ownTransact = Object.hasOwn(doc, 'transact');
+  doc.transact = function <T>(this: Y.Doc, f: (tr: Y.Transaction) => T, origin?: unknown): T {
+    const outermost = doc._transaction === null;
+    if (outermost) settle();
+    depth.enter();
+    try {
+      return transact.call(this, f, origin) as T;
+    } finally {
+      depth.leave();
+      if (outermost) settle();
+    }
+  };
+  restores.push(() => {
+    if (ownTransact) doc.transact = transact;
+    else delete (doc as unknown as { transact?: unknown }).transact;
+  });
+  return () => {
+    for (const restore of restores.reverse()) restore();
+  };
+}
+
+function structParentIsText(
+  doc: Y.Doc,
+  ytext: Y.Text,
+  textRootKey: string,
+  struct: Y.Item,
+  inUpdate: ReadonlyMap<string, Y.Item>,
+  seen: Set<Y.Item>,
+): boolean {
+  if (seen.has(struct)) return true;
+  seen.add(struct);
+  const parent = struct.parent as unknown;
+  if (typeof parent === 'string') return parent === textRootKey;
+  if (parent instanceof Y.AbstractType) return parent === (ytext as unknown);
+  const ref = (parent ?? struct.origin ?? struct.rightOrigin) as Y.ID | null;
+  if (ref === null) return true;
+  const key = `${ref.client}:${ref.clock}`;
+  const fromUpdate = inUpdate.get(key);
+  if (fromUpdate !== undefined && fromUpdate !== struct) {
+    if (parent !== null && parent !== undefined) return false;
+    return structParentIsText(doc, ytext, textRootKey, fromUpdate, inUpdate, seen);
+  }
+  const stored = storedStructAt(doc, ref);
+  if (stored === undefined) return true;
+  if (parent !== null && parent !== undefined) return false;
+  if (!(stored instanceof Y.Item)) return true;
+  return stored.parent === (ytext as unknown);
+}
+
+function storedStructAt(doc: Y.Doc, id: Y.ID): Y.Item | Y.GC | undefined {
+  const structs = doc.store.clients.get(id.client);
+  if (structs === undefined || structs.length === 0) return undefined;
+  const last = structs[structs.length - 1];
+  if (last === undefined || id.clock >= last.id.clock + last.length) return undefined;
+  const index = Y.findIndexSS(structs, id.clock);
+  return structs[index] as Y.Item | Y.GC | undefined;
+}
+
+export function updateTouchesText(
+  doc: Y.Doc,
+  ytext: Y.Text,
+  textRootKey: string,
+  update: Uint8Array,
+): boolean {
+  let decoded: ReturnType<typeof Y.decodeUpdate>;
+  try {
+    decoded = Y.decodeUpdate(update);
+  } catch {
+    return true;
+  }
+  const items: Y.Item[] = [];
+  const inUpdate = new Map<string, Y.Item>();
+  for (const struct of decoded.structs) {
+    if (!(struct instanceof Y.Item)) continue;
+    items.push(struct);
+    for (let offset = 0; offset < struct.length; offset++) {
+      inUpdate.set(`${struct.id.client}:${struct.id.clock + offset}`, struct);
+    }
+  }
+  for (const item of items) {
+    if (structParentIsText(doc, ytext, textRootKey, item, inUpdate, new Set())) return true;
+  }
+  for (const [client, deletes] of decoded.ds.clients) {
+    const structs = doc.store.clients.get(client);
+    for (const range of deletes) {
+      if (structs === undefined) return true;
+      const end = range.clock + range.len;
+      for (let clock = range.clock; clock < end; ) {
+        const struct = storedStructAt(doc, Y.createID(client, clock));
+        if (struct === undefined) {
+          const fromUpdate = inUpdate.get(`${client}:${clock}`);
+          if (fromUpdate === undefined) return true;
+          if (structParentIsText(doc, ytext, textRootKey, fromUpdate, inUpdate, new Set())) {
+            return true;
+          }
+          clock = fromUpdate.id.clock + fromUpdate.length;
+          continue;
+        }
+        if (struct instanceof Y.Item && struct.parent === (ytext as unknown)) return true;
+        clock = struct.id.clock + struct.length;
+      }
+    }
+  }
+  return false;
+}
+
 export function setupServerObservers(opts: SetupServerObserversOpts): () => void {
   const { doc, xmlFragment, ytext, mdManager, schema } = opts;
 
@@ -1521,66 +1689,124 @@ export function setupServerObservers(opts: SetupServerObserversOpts): () => void
   };
 
   // ─── Settlement dispatcher (precedent #13(b)) ────────
+  const dispatchDirty = (span: { setAttribute: (key: string, value: string) => unknown }): void => {
+    drainDidCorrectiveWork = false;
+    drainReachedRawFixedPoint = false;
+    drainDeferred = false;
+
+    const ranA = xmlDirty;
+    if (xmlDirty) {
+      xmlDirty = false;
+      opts.onDispatch?.('a');
+      runObserverASync();
+    }
+    const ranB = textDirty;
+    if (textDirty) {
+      textDirty = false;
+      opts.onDispatch?.('b');
+      runObserverBSync();
+    }
+
+    if (fixedPointBackstopEnabled && !drainDeferred) {
+      if (drainReachedRawFixedPoint) {
+        oscillationRun = 0;
+        recentSettledDigests.length = 0;
+        bDirectionFrozen = false;
+      } else if (drainDidCorrectiveWork) {
+        const digest = fnv1aDigest(ytext.toString());
+        if (recentSettledDigests.includes(digest)) {
+          oscillationRun += 1;
+          if (oscillationRun >= MAX_REDERIVE_ROUNDS && !bDirectionFrozen) {
+            tripReDeriveBackstop(oscillationRun);
+          }
+        } else {
+          oscillationRun = 0;
+        }
+        recentSettledDigests.push(digest);
+        if (recentSettledDigests.length > REDERIVE_DIGEST_RING) recentSettledDigests.shift();
+      }
+    }
+
+    span.setAttribute(
+      'observer.dispatch',
+      ranA && ranB ? 'a-then-b' : ranA ? 'a' : ranB ? 'b' : 'none',
+    );
+  };
+
+  const settleMode = opts.bridgeSettle ?? bridgeSettleModeFromEnv();
+  let batchPending = false;
+  let batchTimer: ReturnType<typeof setImmediate> | undefined;
+  let settling = false;
+  let transactDepth = 0;
+
+  const settleBatch = (): void => {
+    if (!batchPending || settling || doc._transaction !== null) return;
+    batchPending = false;
+    if (batchTimer !== undefined) {
+      clearImmediate(batchTimer);
+      batchTimer = undefined;
+    }
+    settling = true;
+    const dirtyBefore = { xml: xmlDirty, text: textDirty };
+    try {
+      withSpanSync(
+        'observer.dispatch',
+        { attributes: { 'doc.name': opts.docName ?? '', 'observer.settle': 'turn' } },
+        dispatchDirty,
+      );
+    } catch (err) {
+      xmlDirty = xmlDirty || dirtyBefore.xml;
+      textDirty = textDirty || dirtyBefore.text;
+      batchPending = true;
+      throw err;
+    } finally {
+      settling = false;
+    }
+  };
+
+  const scheduleBatch = (): void => {
+    batchPending = true;
+    if (batchTimer !== undefined || transactDepth > 0) return;
+    batchTimer = setImmediate(() => {
+      batchTimer = undefined;
+      try {
+        settleBatch();
+      } catch (err) {
+        incrementServerObserverError('a');
+        log.error(
+          { err, docName: opts.docName },
+          '[Server Observer] Settlement of a batch failed; the page stays marked unsettled',
+        );
+      }
+    });
+  };
+
   const afterAll = (_doc: Y.Doc, transactions: Y.Transaction[]): void => {
+    if (!xmlDirty && !textDirty) {
+      opts.onDispatch?.('none');
+      return;
+    }
+    if (transactions.every((t) => t.origin === OBSERVER_SYNC_ORIGIN)) {
+      if (!batchPending) {
+        xmlDirty = false;
+        textDirty = false;
+      }
+      opts.onDispatch?.('none');
+      return;
+    }
+    if (settleMode === 'turn' && !textDirty && !settling) {
+      scheduleBatch();
+      return;
+    }
+    batchPending = false;
+    if (batchTimer !== undefined) {
+      clearImmediate(batchTimer);
+      batchTimer = undefined;
+    }
     withSpanSync(
       'observer.dispatch',
       { attributes: { 'doc.name': opts.docName ?? '' } },
-      (span) => {
-        if (!xmlDirty && !textDirty) {
-          span.setAttribute('observer.dispatch', 'none');
-          opts.onDispatch?.('none');
-          return;
-        }
-        if (transactions.every((t) => t.origin === OBSERVER_SYNC_ORIGIN)) {
-          xmlDirty = false;
-          textDirty = false;
-          span.setAttribute('observer.dispatch', 'none');
-          opts.onDispatch?.('none');
-          return;
-        }
-
-        drainDidCorrectiveWork = false;
-        drainReachedRawFixedPoint = false;
-        drainDeferred = false;
-
-        const ranA = xmlDirty;
-        if (xmlDirty) {
-          xmlDirty = false;
-          opts.onDispatch?.('a');
-          runObserverASync();
-        }
-        const ranB = textDirty;
-        if (textDirty) {
-          textDirty = false;
-          opts.onDispatch?.('b');
-          runObserverBSync();
-        }
-
-        if (fixedPointBackstopEnabled && !drainDeferred) {
-          if (drainReachedRawFixedPoint) {
-            oscillationRun = 0;
-            recentSettledDigests.length = 0;
-            bDirectionFrozen = false;
-          } else if (drainDidCorrectiveWork) {
-            const digest = fnv1aDigest(ytext.toString());
-            if (recentSettledDigests.includes(digest)) {
-              oscillationRun += 1;
-              if (oscillationRun >= MAX_REDERIVE_ROUNDS && !bDirectionFrozen) {
-                tripReDeriveBackstop(oscillationRun);
-              }
-            } else {
-              oscillationRun = 0;
-            }
-            recentSettledDigests.push(digest);
-            if (recentSettledDigests.length > REDERIVE_DIGEST_RING) recentSettledDigests.shift();
-          }
-        }
-
-        span.setAttribute(
-          'observer.dispatch',
-          ranA && ranB ? 'a-then-b' : ranA ? 'a' : ranB ? 'b' : 'none',
-        );
-      },
+      dispatchDirty,
     );
   };
 
@@ -1592,6 +1818,7 @@ export function setupServerObservers(opts: SetupServerObserversOpts): () => void
 
   const preDrainController: PreDrainController = {
     preDrain(op: PreDrainOpInput): PreDrainVerdict {
+      settleBatch();
       if (!preDrainEnabled) return { preDrain: false, reason: 'skip-disabled' };
       if (!fragmentMutatedSinceConverge) return { preDrain: false, reason: 'skip-no-pending' };
 
@@ -1646,12 +1873,43 @@ export function setupServerObservers(opts: SetupServerObserversOpts): () => void
     },
   };
   preDrainControllers.set(doc, preDrainController);
+  const releaseAccess = settleMode === 'turn' ? settleOnAccess(doc, ytext, settleBatch, {
+    enter: () => {
+      transactDepth += 1;
+    },
+    leave: () => {
+      transactDepth -= 1;
+    },
+  }) : () => {};
+  const textRootKey = Y.findRootTypeKey(ytext);
+  bridgeSettleControllers.set(doc, {
+    mode: settleMode,
+    pending: () => batchPending,
+    settle: settleBatch,
+    beforeIncomingUpdate(update) {
+      if (!batchPending) return;
+      if (updateTouchesText(doc, ytext, textRootKey, update)) settleBatch();
+    },
+  });
   convergedFragmentWitnesses.set(doc, () => lastConvergedFragmentMd);
   externalEditorRecencies.set(doc, () =>
     lastExternalEditorChangeMs > 0 ? lastExternalEditorChangeMs : undefined,
   );
 
   return () => {
+    if (doc._transaction === null) {
+      try {
+        settleBatch();
+      } catch (err) {
+        log.error({ err, docName: opts.docName }, '[Server Observer] Settlement at detach failed');
+      }
+    }
+    if (batchTimer !== undefined) {
+      clearImmediate(batchTimer);
+      batchTimer = undefined;
+    }
+    releaseAccess();
+    bridgeSettleControllers.delete(doc);
     unregisterDirtyProbe();
     detachQuiescence();
     preDrainControllers.delete(doc);
