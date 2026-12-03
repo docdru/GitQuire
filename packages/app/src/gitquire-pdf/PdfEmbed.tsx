@@ -1,4 +1,8 @@
-import { type PdfEmbedMode, pdfFileName } from '@gitquire/core/gitquire/pdf-embed';
+import {
+  PDF_EMBED_COMPONENT,
+  type PdfEmbedMode,
+  pdfFileName,
+} from '@gitquire/core/gitquire/pdf-embed';
 import { useLingui } from '@lingui/react/macro';
 import type { Editor } from '@tiptap/core';
 import { Download, ExternalLink, FileText } from 'lucide-react';
@@ -36,7 +40,13 @@ interface PdfEmbedProps {
 
 export function setPdfEmbedMode(editor: Editor, pos: number, mode: PdfEmbedMode): boolean {
   const node = editor.state.doc.nodeAt(pos);
-  if (node?.type.name !== 'jsxComponent' || node.attrs.kind !== 'element') return false;
+  if (
+    node?.type.name !== 'jsxComponent' ||
+    node.attrs.kind !== 'element' ||
+    node.attrs.componentName !== PDF_EMBED_COMPONENT
+  ) {
+    return false;
+  }
   const props = (node.attrs.props as Record<string, unknown>) ?? {};
   if ((props.mode === 'show' ? 'show' : 'thumbnail') === mode) return false;
   editor.view.dispatch(
