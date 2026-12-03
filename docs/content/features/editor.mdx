@@ -13,7 +13,7 @@ A slash command (`/`) opens an insert menu for headings, lists, tables, code blo
 
 When a doc ends in a table, list, or code block, click the empty space below it to start a new paragraph there. A **+** appears in the gutter as you hover, showing where the line will land. On a touch device there is no hover to read, so the **+** stays visible whenever that space is there to use, and on a narrow screen it sits at the left edge of the text rather than out in the gutter. The space is only a click target, so nothing is written to the file until you use it, and a doc that ends in a table stays ending in a table.
 
-A doc written before this behavior may still carry a blank line at the end that nobody typed. GitQuire leaves trailing blank lines alone rather than removing ones it did not write, so clear it with **Auto-fix** in the Problems panel, with `gq lint --fix`, or by hand. See [markdownlint rules](/docs/advanced/content-rules/markdownlint).
+A doc written before this behavior may still carry a blank line at the end that nobody typed. GitQuire leaves trailing blank lines alone rather than removing ones it did not write, so clear it with **Auto-fix** in the Problems panel or by hand. See [markdownlint rules](/docs/advanced/content-rules/markdownlint).
 
 Markdown problems (hard tabs, heading increments, and the rest) are flagged inline as you write, with a **Problems** panel in the document panel for the whole doc or project. See [Content rules](/docs/advanced/content-rules/overview).
 
@@ -21,11 +21,11 @@ Markdown problems (hard tabs, heading increments, and the rest) are flagged inli
 
 This section is about the Markdown source pane only. The visual editor keeps its own undo history, and none of what follows changes it.
 
-Undo in source mode covers the editing you did there. Switching to the visual editor for a look and coming straight back leaves that history intact. But if you leave source mode, by switching to the visual editor or by moving to another tab, and anything writes to the document while you are away, source-mode undo and redo start fresh when you come back. Many things count as a write, not only the obvious ones: your own edits in the visual editor, an agent, a collaborator, a change on disk, a field you change in the **Properties** panel, a fix applied from the **Problems** panel or from the visual editor, or the tail of a large paste you started in source mode that was still landing as you flipped away. Restoring an earlier version from the [Timeline](./timeline-and-recovery.mdx) counts as a write too, so if you restore while you are out of source mode, undo there starts fresh when you come back. Source-mode undo history belongs to the current document session: navigating through enough other documents to evict it, or closing and reopening the app, starts it fresh even if no one rewrote the file.
+Undo in source mode covers the editing you did there. Switching to the visual editor for a look and coming straight back leaves that history intact. But if you leave source mode, by switching to the visual editor or by moving to another tab, and anything writes to the document while you are away, source-mode undo and redo start fresh when you come back. Many things count as a write, not only the obvious ones: your own edits in the visual editor, an agent, a collaborator, a sync that brings in a teammate's commit, a field you change in the **Properties** panel, a fix applied from the **Problems** panel or from the visual editor, or the tail of a large paste you started in source mode that was still landing as you flipped away. Restoring an earlier version from the [Timeline](./timeline-and-recovery.mdx) counts as a write too, so if you restore while you are out of source mode, undo there starts fresh when you come back. Source-mode undo history belongs to the current document session: navigating through enough other documents to evict it, or closing and reopening the app, starts it fresh even if no one rewrote the file.
 
 No text is removed when that happens. One case is still not covered. If a rewrite lands while you are sitting in Markdown source rather than away from it, the history is left as it is, so a single undo can still take back more than you expect.
 
-To go further back, the [Timeline](./timeline-and-recovery.mdx) keeps earlier versions of the whole document. Each entry is a snapshot of the whole document. Agent edits, human edits, and file-system changes are batched into an entry once activity settles. Upstream syncs get their own entry when the sync lands. Restoring an entry brings back that version's content. Restoring is append-only, so the edits you made since then stay on the timeline and you can restore back to them.
+To go further back, the [Timeline](./timeline-and-recovery.mdx) keeps earlier versions of the whole document. Each entry is a snapshot of the whole document. Agent edits and human edits are batched into an entry once activity settles. Upstream syncs get their own entry when the sync lands. Restoring an entry brings back that version's content. Restoring is append-only, so the edits you made since then stay on the timeline and you can restore back to them.
 
 ### Lists
 
@@ -82,7 +82,7 @@ Links work the way they do in the editors you already know:
 - **Paste or drag in a URL.** Pasted (or dropped) on its own, it becomes a link. Pasted over selected text, it links that text instead — the text stays, the URL becomes its destination. `Cmd+Shift+V` pastes plain, with no linking.
 - **Type `[text](url)`.** Closing the parenthesis converts the markdown shorthand into a real link; `Cmd+Z` restores the literal text.
 - **Link to a section.** Append `#` and the heading's slug to a doc link — `[text](./spec.md#data-model-v2)` — and the WYSIWYG editor opens the doc scrolled to that heading (the source editor ignores the fragment and opens at the top). The slug is the heading text in lowercase with accents on Latin, Greek, Cyrillic, Arabic and Hebrew letters dropped (other scripts keep their marks, so `## ガラス` stays `ガラス`), every run of characters that aren't letters or digits replaced by one hyphen, and hyphens trimmed from both ends: `## Data model: v2` becomes `data-model-v2`, `## FAQ:` becomes `faq`, and a second identical heading in the same doc gets `-1`. Agents write the same form in chat, so a reply about one part of a long spec can take you straight to it.
-- **Press `Cmd+K` with text selected.** The link popover opens with the URL field focused, pre-filled from your clipboard when it holds a URL. With the cursor inside an existing link, `Cmd+K` opens that link for editing. With no selection, `Cmd+K` keeps opening the command palette, as everywhere else. To reach the command palette while text is selected, use `Cmd+P` (`Ctrl+P` on Windows / Linux), which always opens it.
+- **Press `Cmd+K` with text selected.** The link popover opens with the URL field focused, pre-filled from your clipboard when it holds a URL. With the cursor inside an existing link, `Cmd+K` opens that link for editing. With no selection, `Cmd+K` keeps opening the command palette, as everywhere else. To reach the command palette while text is selected, use `Cmd+Option+P` (`Ctrl+Alt+P` on Windows / Linux), which always opens it.
 
 For legacy wiki links and ambiguous names, see [how links resolve and what to review after upgrading](../reference/core-concepts.md#review-links-after-upgrading).
 
@@ -104,7 +104,7 @@ A folder can describe itself (its own properties, just like a doc's) and offer t
 
 ## File sidebar
 
-The sidebar lists every file in your project on disk, including files excluded by `.gitignore` / `.okignore`, except dot-prefixed entries and tooling internals (`.git/`, `.gitquire/`, `node_modules/`). Turn on **Show Hidden Files** to reveal the dot-prefixed entries. Folder rows expand and collapse; file rows open in a tab on click. A file with validation problems shows a tinted row and a count badge, and clicking the badge (or tabbing to it and pressing Enter) opens that file with the Problems panel on it, see [Where problems show up](../advanced/content-rules/overview.mdx#where-problems-show-up). The project row at the top of the file list has buttons to create files and folders; search is in the header at the top of the window.
+The sidebar lists every file in the wiki, including files excluded by `.gitignore` / `.okignore`, except dot-prefixed entries and tooling internals (`.git/`, `.gitquire/`, `node_modules/`). Turn on **Show Hidden Files** to reveal the dot-prefixed entries. Folder rows expand and collapse; file rows open in a tab on click. A file with validation problems shows a tinted row and a count badge, and clicking the badge (or tabbing to it and pressing Enter) opens that file with the Problems panel on it, see [Where problems show up](../advanced/content-rules/overview.mdx#where-problems-show-up). The project row at the top of the file list has buttons to create files and folders; search is in the header at the top of the window.
 
 ### Right-click context menus
 
@@ -124,9 +124,9 @@ Right-click anywhere in the sidebar to get a context-aware menu. Three shapes sh
 | Hide folder / Hide this file | no | yes | yes |
 | Delete | no | yes | yes |
 
-Asset rows (images, PDFs, other non-markdown files) suppress Share, Duplicate, and Hide; they keep Reveal, Copy Path, Rename, and Delete.
+Asset rows (images, PDFs, other non-markdown files) suppress Share, Duplicate, and Hide; they keep Copy Path, Rename, and Delete.
 
-Expand all and Collapse all only appear when they have work to do: Expand all is hidden when no folder is collapsed; Collapse all is hidden when no folder is expanded. New from template appears when templates are available for the target folder, and also whenever its folder config has not loaded — if the load failed, the item opens to a disabled "Couldn't load templates" row. A symlink, a plain file, or an unreadable directory under `.gitquire/` can drop a folder's templates (hiding the item); a symlink at the folder's own `.gitquire` fails its config load (the disabled row) — see [where templates are stored](../advanced/folders-and-templates.mdx#where-its-stored). Share appears only when the project has a GitHub remote.
+Expand all and Collapse all only appear when they have work to do: Expand all is hidden when no folder is collapsed; Collapse all is hidden when no folder is expanded. New from template appears when templates are available for the target folder, and also whenever its folder config has not loaded — if the load failed, the item opens to a disabled "Couldn't load templates" row. A symlink, a plain file, or an unreadable directory under `.gitquire/` can drop a folder's templates (hiding the item); a symlink at the folder's own `.gitquire` fails its config load (the disabled row) — see [where templates are stored](../advanced/folders-and-templates.mdx#where-its-stored). Share copies a link to the page or folder; see [Share links](./share.mdx).
 
 ### Creating files and folders
 
@@ -140,7 +140,7 @@ Right-click on empty space drops the new item at the project root. Right-click o
 
 ### Show Hidden Files
 
-The sidebar always lists every file on disk under the content directory (including files excluded by `.gitignore` / `.okignore`), except synthetic system docs. A single **Show Hidden Files** toggle on the empty-space and folder menus controls whether dot-prefixed entries are shown. It persists per-project per-machine in `.gitquire/local/config.yml` under `appearance.sidebar`, and also lives in the **View** menu.
+The sidebar always lists every file in the wiki (including files excluded by `.gitignore` / `.okignore`), except synthetic system docs. A single **Show Hidden Files** toggle on the empty-space and folder menus controls whether dot-prefixed entries are shown. The choice is kept as `appearance.sidebar.showHiddenFiles` and never committed.
 
 | Toggle | Effect |
 | --- | --- |
@@ -154,28 +154,25 @@ Tabs share the main editor header and shrink as the row fills, keeping every ope
 
 To work side by side, drag any document, folder, or **New tab** to the left or right edge of the editor. The blue drop indicator shows where the new vertical pane will open. You can also right-click a tab and choose **Move to new pane left** or **Move to new pane right**; from the keyboard, focus the tab, press `Shift+F10` (or the Menu key), then choose the same command. Drag the divider to resize panes. Each pane keeps its own active tab, while the document panel follows the pane you most recently focused. Moving or closing a pane's last tab removes the pane automatically.
 
-Open tabs, pane order, sizes, and the focused pane are restored with the project after a clean restart. In an editor too narrow for its panes, see [Narrow windows](#narrow-windows).
+Open tabs, pane order, sizes, and the focused pane are restored when you open the wiki again in the same browser. In an editor too narrow for its panes, see [Narrow windows](#narrow-windows).
 
 ## Command palette
 
-`Cmd+K` (`Ctrl+K` on Windows / Linux) opens the command palette, and `Cmd+Option+P` (`Ctrl+Alt+P`) does the same from anywhere, including while text is selected in the visual editor, where `Cmd+K` adds a link instead. Type to jump to any file or folder, run create commands, open the graph or settings, or dispatch to an agent; recently opened entries surface first. In the desktop app it also switches projects and worktrees.
+`Cmd+K` (`Ctrl+K` on Windows / Linux) opens the command palette, and `Cmd+Option+P` (`Ctrl+Alt+P`) does the same from anywhere, including while text is selected in the visual editor, where `Cmd+K` adds a link instead. Type to jump to any file or folder, run create commands, open the graph or settings, or dispatch to an agent; recently opened entries surface first.
 
 GitQuire leaves the browser's own shortcuts alone: `Cmd+P` prints, `Cmd+L` goes to the address bar, and `Cmd+N`, `Cmd+T`, `Ctrl+Tab` and `Cmd+1` to `Cmd+9` open and switch browser windows and tabs. Editor tabs are switched with the mouse.
 
-Remove a recent project from the list by hovering its row and clicking the ×, or right-clicking for a **Remove from recent projects** menu — the same controls are on the **Switch project** dropdown in the header at the top of the window and in the Project Navigator. A recent whose folder was deleted or moved off disk isn't greyed out; it's cleared automatically the next time you open it, with a brief notice, instead of opening a broken window.
-
-Every word you type has to appear somewhere in a command's name or its search terms, but the order does not matter and the words do not have to sit next to each other: `branch switch` and `switch branch` both reach **Switch worktree**. Commands also carry the words people search by rather than only the words in their names, so `delete file` reaches **Move to Trash** and `open settings` reaches **Settings**. Because commands are listed above file results, a query that matches both will highlight the command — arrow down to reach the file, or keep typing to narrow.
+Every word you type has to appear somewhere in a command's name, but the order does not matter and the words do not have to sit next to each other: `sidebar show` and `show sidebar` both reach **Show sidebar**. Because commands are listed above file results, a query that matches both will highlight the command — arrow down to reach the file, or keep typing to narrow.
 
 A `tag:` prefix searches by tag: `tag:` alone lists every tag, `tag:fr` narrows the tag list, and `tag:frontend` lists the docs tagged `#frontend` (including its hierarchy children). When semantic search is enabled and the endpoint has either a stored key or a loopback address that needs none, a **By meaning** pill switches the palette to meaning-based search. Press Enter to run it; typing alone never fires a query.
 
 ## Sidebars and window width
 
-The editor has two sidebars on opposite sides of the document: the file sidebar, on the left by default, and the document panel, on the right by default (Outline, Links, Graph, Timeline, Problems and Comments). To swap them, right-click an empty part of the editor's tab row and choose **Swap file sidebar and document panel**, or search the command palette for it. The choice is remembered, in the desktop app for every project, and each sidebar's show and hide button moves with it, to the side its sidebar opens from. Single-file windows have no file sidebar, so their document panel stays on its default side. Both sidebars adapt to the window:
+The editor has two sidebars on opposite sides of the document: the file sidebar, on the left by default, and the document panel, on the right by default (Outline, Links, Graph, Timeline, Problems and Comments). To swap them, right-click an empty part of the editor's tab row and choose **Swap file sidebar and document panel**, or search the command palette for it. The choice is remembered in your browser, and each sidebar's show and hide button moves with it, to the side its sidebar opens from. Single-file windows have no file sidebar, so their document panel stays on its default side. Both sidebars adapt to the window:
 
 - At comfortable widths (1280px and up) both sidebars open by default.
 - Between 1024px and 1279px the document panel defaults to collapsed so the editor keeps its breathing room; the file sidebar stays open.
 - Below 1024px both default to collapsed so the editor canvas isn't squeezed off-screen.
-- When GitQuire is opened inside an AI editor's webview (Cursor, Codex, Claude Desktop), both sidebars start collapsed regardless of width; the embedded view is for reading the content you were sent, not for file management.
 
 GitQuire remembers your explicit Show / Hide choice for each sidebar across reloads, at every window width. When there is not enough room to dock a sidebar beside a usable document, GitQuire temporarily hides it without changing that choice. Requesting the sidebar while it cannot dock opens it as a full-editor cover. **Back to editor** returns to the document without turning the sidebar off. **Hide panel** in the document panel cover's header, or **Hide Files** in the file sidebar's **Tree view options** menu, closes it explicitly, so widening does not reopen it. As space returns, a sidebar hidden only for fit can dock again.
 
@@ -185,7 +182,7 @@ Keyboard shortcuts (on Windows / Linux, use `Ctrl` in place of `Cmd` and `Alt` i
 | --- | --- |
 | `Cmd+K` | Command palette — or, with text selected in the visual editor, add a link (cursor inside a link edits it). |
 | `Cmd+Option+S` | Show / Hide the file sidebar. Matches Apple's standard sidebar accelerator. |
-| `Cmd+Option+B` | Show / Hide the document panel. Matches VS Code's Secondary Side Bar accelerator. |
+| `Cmd+Option+B` | Show / Hide the document panel. Matches VS Code's Secondary Side Bar accelerator; Chrome on macOS uses the same keys for its bookmark manager. |
 | `Cmd+Option+M` | Toggle between the visual and source editors, keeping your place. |
 | `Cmd+Option+E` | **View in source** — jump from the visual editor to the Markdown for the block at the cursor, centered and highlighted (visual editor only). |
 | `Cmd+Option+P` | Open the [command palette](#command-palette) from anywhere — unlike `Cmd+K`, it opens the palette even while text is selected in the visual editor. |
@@ -200,7 +197,7 @@ Keyboard shortcuts (on Windows / Linux, use `Ctrl` in place of `Cmd` and `Alt` i
 
 ### When the header runs out of room
 
-At any window width, when the header has no room for all of its controls, the presence avatars for agents and collaborators, **Share**, sync, settings and resources move into a **More actions** menu. The menu sits on the right side of the header, just before the **Editor**, **Agents** and **Terminal** buttons, which always stay outside it. Pages that point to those controls on the right of the header mean this menu while it is showing.
+At any window width, when the header has no room for all of its controls, the presence avatars for agents and collaborators, **Share**, sync, settings and resources move into a **More actions** menu. The menu sits on the right side of the header, just before the **✨** button (and **Editor** in a narrow window), which always stay outside it. Pages that point to those controls on the right of the header mean this menu while it is showing.
 
 ## Real-time collaboration
 

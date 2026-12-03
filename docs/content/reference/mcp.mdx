@@ -6,9 +6,9 @@ description: Tools the GitQuire MCP server exposes to AI agents.
 
 The MCP server gives AI agents structured access to your knowledge base. A few tools answer without a running server: `exec` (fs-direct shell reads straight off the disk — only the backlink and forward-link enrichment needs the server; history comes from the shadow repo on disk), plus `config` and `palette`. `preview_url` resolves from the wiki's address.
 
-Every other read tool (`search`, `links`, `history`, etc.) and all write tools route through the wiki's Hocuspocus server, which the front door starts on the first call that needs it. Routed stdio calls use `cwd`, an absolute project or worktree path: it is required until a project is selected unless the client advertises exactly one root. Project-bound HTTP calls may omit `cwd` and stay confined to their configured root. The `exec` tool also uses `cwd` as its read command's directory.
+Every other read tool (`search`, `links`, `history`, etc.) and all write tools route through the wiki's Hocuspocus server, which the front door starts on the first call that needs it. Agents connect to the front door at `/mcp/<host key>`, never to a wiki directly. Besides the wiki tools below, the front door adds `list_wikis`, which lists the wikis the person can open, and every wiki tool takes a `wiki` argument (`github/team/handbook`; a person with exactly one wiki may leave it out) and an optional `workspace` argument (`live`, `draft` or `draft:<name>`). On every call the front door checks that the person may open the wiki, then passes the call to that wiki as that person.
 
-The surface is **17 tools**. The four write verbs — `write`, `edit`, `delete`, `move` — are native CRUD operations polymorphic over a target. `write`, `edit`, and `delete` nest per-target fields inside the address key (`write({ document: { path, content } })`) and take exactly one target per call: `document`, `folder`, or `template` — plus `asset` for `write` and `delete`, and a `documents` batch on `write` that writes several docs in order, each entry carrying its own `summary`. `move` takes flat `from`/`to` paths and auto-detects a document, folder, or asset, with a nested `template` target for templates.
+Each wiki offers **17 tools**. The four write verbs — `write`, `edit`, `delete`, `move` — are native CRUD operations polymorphic over a target. `write`, `edit`, and `delete` nest per-target fields inside the address key (`write({ document: { path, content } })`) and take exactly one target per call: `document`, `folder`, or `template` — plus `asset` for `write` and `delete`, and a `documents` batch on `write` that writes several docs in order, each entry carrying its own `summary`. `move` takes flat `from`/`to` paths and auto-detects a document, folder, or asset, with a nested `template` target for templates.
 
 To point an MCP client at a GitQuire server, see [Connect AI](/docs/gitquire/connect-ai).
 
@@ -206,6 +206,6 @@ Read and write tools return a `previewUrl` for any doc they touched, but **those
 
 ## Refresh agent guidance
 
-Update the GitQuire build that serves your MCP connection: the server image, or the CLI for a standalone installation.
+Update the GitQuire image that serves your MCP connection.
 
 Then reconnect the agent client to load the updated tools.

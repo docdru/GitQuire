@@ -35,6 +35,8 @@ Find highlights shift the other way: `base0A` for every match, and `base0D` for 
 
 Saved themes are plain Tinted Theming YAML files in `~/.gitquire/themes/`, one file per theme, filename as identity. Drop a downloaded scheme file there (`.yaml` or `.yml` only) and it appears in the gallery, since the folder is re-scanned when the Themes page opens. A file that doesn't parse is listed with the reason rather than silently dropped, so it can always be fixed.
 
+On a GitQuire server that folder is in the container's home folder: every person on the server sees the same saved themes, and the folder is not in the `/data` volume, so saved themes are lost when the container is replaced. Keep a theme you want to keep with **Copy as YAML**.
+
 Deleting a theme from its tile deletes the file, with an undo window before it's gone for good.
 
 ## Turn it off
