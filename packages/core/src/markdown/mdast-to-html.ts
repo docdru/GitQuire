@@ -9,6 +9,7 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { type Plugin, unified } from 'unified';
 import { visit } from 'unist-util-visit';
+import { markRelationFields } from '../gitquire/relation-fields-hast.ts';
 import { protectFromMdx, restoreFromMdx } from './autolink-void-html-guard.ts';
 import { encodeBackslashEscapes, restoreBackslashEscapesPlugin } from './backslash-escape-guard.ts';
 import { decodeEntityRefs } from './entity-ref-guard.ts';
@@ -143,13 +144,18 @@ const rehypeSanitizeUrls: Plugin<[], HastRoot> = () => {
   };
 };
 
-export function mdastToHtml(tree: MdastRoot): string {
+export interface MdastToHtmlOptions {
+  relationFields?: boolean;
+}
+
+export function mdastToHtml(tree: MdastRoot, options: MdastToHtmlOptions = {}): string {
   const processor = unified()
     .use(remarkRehype, { handlers: customNodeHandlers })
     .use(rehypeDecodeSourcePreservedAttrs)
     .use(rehypeSanitizeUrls)
     .use(rehypeStringify);
   const hast = processor.runSync(tree) as unknown as HastRoot;
+  if (options.relationFields === true) markRelationFields(hast);
   return String(processor.stringify(hast));
 }
 

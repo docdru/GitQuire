@@ -90,7 +90,7 @@ export function renderMirrorSubtree(node: MdxJsxFlowElementLike): string {
     children: node.children ?? [],
   };
   // biome-ignore lint/suspicious/noExplicitAny: structural type match across the core boundary
-  return mdastToHtml(synthRoot as any);
+  return mdastToHtml(synthRoot as any, { relationFields: true });
 }
 
 function refusedMirrorStatus(
