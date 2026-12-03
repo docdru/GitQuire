@@ -1,0 +1,163 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { Editor } from '@tiptap/core';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { JsxComponentHostProvider } from '@/editor/components/jsx-host-context';
+import { PdfEmbed, setPdfEmbedMode } from './PdfEmbed';
+import { hasBuiltInPdfViewer, pdfTargetFromSrc } from './pdf-urls';
+
+afterEach(() => {
+  cleanup();
+});
+
+function facts(body: unknown, status = 200): typeof fetch {
+  return vi.fn(async () => new Response(JSON.stringify(body), { status })) as typeof fetch;
+}
+
+const ready = { pages: 12, bytes: 1_468_006, thumbnail: true, failed: null };
+
+function fakeEditor(editable = true) {
+  const node = {
+    type: { name: 'jsxComponent' },
+    attrs: {
+      kind: 'element',
+      componentName: 'PdfEmbed',
+      props: { src: 'a.pdf', mode: 'thumbnail' },
+    },
+  };
+  const setNodeMarkup = vi.fn(() => 'tr');
+  const dispatch = vi.fn();
+  const editor = {
+    isEditable: editable,
+    state: { doc: { nodeAt: () => node }, tr: { setNodeMarkup } },
+    view: { dispatch },
+  } as unknown as Editor;
+  return { editor, setNodeMarkup, dispatch };
+}
+
+describe('PdfEmbed', () => {
+  test('a thumbnail shows the first page, page count and size, and loads no PDF (F7)', async () => {
+    const fetchImpl = facts(ready);
+    const { container } = render(
+      <PdfEmbed src="/notes.assets/report.pdf" fetchImpl={fetchImpl} builtInViewer />,
+    );
+    const img = await screen.findByAltText('First page of report.pdf');
+    expect(img.getAttribute('src')).toBe(
+      '/api/gitquire/pdf/thumbnail?path=notes.assets%2Freport.pdf',
+    );
+    expect(img.getAttribute('loading')).toBe('lazy');
+    expect(screen.getByText('12 pages · 1.4 MB')).toBeTruthy();
+    expect(container.querySelector('iframe')).toBeNull();
+    expect(fetchImpl).toHaveBeenCalledWith(
+      '/api/gitquire/pdf/facts?path=notes.assets%2Freport.pdf',
+      expect.anything(),
+    );
+  });
+
+  test('a reader opens a thumbnail for themselves without changing the page', async () => {
+    const { editor, dispatch } = fakeEditor();
+    render(
+      <JsxComponentHostProvider value={{ editor, getPos: () => 3, addChild: null }}>
+        <PdfEmbed src="/r.pdf#page=4" fetchImpl={facts(ready)} builtInViewer />
+      </JsxComponentHostProvider>,
+    );
+    const thumb = await screen.findByTestId('pdf-embed-thumbnail');
+    fireEvent.click(thumb);
+    const frame = screen.getByTestId('pdf-viewer-frame');
+    expect(frame.getAttribute('src')).toBe('/r.pdf#page=4');
+    expect(frame.hasAttribute('sandbox')).toBe(false);
+    expect(thumb.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(thumb);
+    expect(screen.queryByTestId('pdf-viewer-frame')).toBeNull();
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  test('the switch saves the mode into the page', async () => {
+    const { editor, setNodeMarkup, dispatch } = fakeEditor();
+    render(
+      <JsxComponentHostProvider value={{ editor, getPos: () => 7, addChild: null }}>
+        <PdfEmbed src="/r.pdf" fetchImpl={facts(ready)} builtInViewer />
+      </JsxComponentHostProvider>,
+    );
+    const toggle = await screen.findByRole('switch');
+    expect(screen.getByLabelText('Show PDF')).toBe(toggle);
+    fireEvent.click(toggle);
+    expect(setNodeMarkup).toHaveBeenCalledWith(
+      7,
+      null,
+      expect.objectContaining({
+        props: expect.objectContaining({ mode: 'show', src: 'a.pdf' }),
+        sourceDirty: true,
+      }),
+    );
+    expect(dispatch).toHaveBeenCalledWith('tr');
+  });
+
+  test('the switch is off for a reader who cannot edit', async () => {
+    const { editor } = fakeEditor(false);
+    render(
+      <JsxComponentHostProvider value={{ editor, getPos: () => 7, addChild: null }}>
+        <PdfEmbed src="/r.pdf" fetchImpl={facts(ready)} builtInViewer />
+      </JsxComponentHostProvider>,
+    );
+    expect(((await screen.findByRole('switch')) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  test('Show PDF uses the browser viewer, or the large first page with Open on phones', async () => {
+    const { unmount } = render(
+      <PdfEmbed src="/r.pdf" mode="show" fetchImpl={facts(ready)} builtInViewer />,
+    );
+    await waitFor(() => expect(screen.getByTestId('pdf-viewer-frame')).toBeTruthy());
+    unmount();
+    render(<PdfEmbed src="/r.pdf" mode="show" fetchImpl={facts(ready)} builtInViewer={false} />);
+    await waitFor(() => expect(screen.getByTestId('pdf-viewer-fallback')).toBeTruthy());
+    expect(screen.getByAltText('First page of r.pdf').getAttribute('src')).toContain('size=large');
+    expect(screen.getByTestId('pdf-viewer-open').getAttribute('href')).toBe('/r.pdf');
+  });
+
+  test('a PDF without a preview still works as a link', async () => {
+    render(
+      <PdfEmbed
+        src="/broken.pdf"
+        fetchImpl={facts({
+          pages: null,
+          bytes: 10,
+          thumbnail: false,
+          failed: 'damaged or encrypted',
+        })}
+        builtInViewer
+      />,
+    );
+    const link = await screen.findByTestId('pdf-embed-link');
+    expect(link.getAttribute('href')).toBe('/broken.pdf');
+    expect(screen.getByText('No preview for this PDF.')).toBeTruthy();
+  });
+
+  test('the bar has open and download links and is reachable by keyboard', async () => {
+    render(<PdfEmbed src="/a b.pdf" label="Report" fetchImpl={facts(ready)} builtInViewer />);
+    const bar = await screen.findByRole('toolbar');
+    expect(bar.getAttribute('aria-label')).toBe('PDF Report');
+    expect(screen.getByTestId('pdf-embed-open').getAttribute('href')).toBe('/a%20b.pdf');
+    expect(screen.getByTestId('pdf-embed-download').getAttribute('download')).toBe('a b.pdf');
+  });
+});
+
+describe('helpers', () => {
+  test('setPdfEmbedMode does nothing when the mode is already set', () => {
+    const { editor, dispatch } = fakeEditor();
+    expect(setPdfEmbedMode(editor, 1, 'thumbnail')).toBe(false);
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  test('targets', () => {
+    expect(pdfTargetFromSrc('/a/b.pdf#page=2')).toEqual({ path: 'a/b.pdf', page: 2 });
+    expect(pdfTargetFromSrc('./a/my%20b.pdf')).toEqual({ path: 'a/my b.pdf', page: null });
+    expect(pdfTargetFromSrc('../x.pdf')).toBeNull();
+    expect(pdfTargetFromSrc('a.png')).toBeNull();
+  });
+
+  test('a phone has no built-in viewer', () => {
+    expect(hasBuiltInPdfViewer({ pdfViewerEnabled: true }, () => false)).toBe(true);
+    expect(hasBuiltInPdfViewer({ pdfViewerEnabled: true }, () => true)).toBe(false);
+    expect(hasBuiltInPdfViewer({ pdfViewerEnabled: false }, () => false)).toBe(false);
+  });
+});

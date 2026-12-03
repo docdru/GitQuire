@@ -2,6 +2,8 @@
  * Per-Precedent #30 the children of those unregistered components stay editable (wildcard
  * `hasChildren: true`).
  */
+
+import { PdfEmbed } from '@/gitquire-pdf/PdfEmbed';
 import { Accordion } from './Accordion.tsx';
 import { AlignBlock } from './AlignBlock.tsx';
 import { Audio } from './Audio.tsx';
@@ -14,7 +16,6 @@ import { MathView } from './Math.tsx';
 import { MermaidView } from './Mermaid.tsx';
 import { Mirror } from './Mirror.tsx';
 import { MirrorSource } from './MirrorSource.tsx';
-import { Pdf } from './Pdf.tsx';
 import { Tab } from './Tab.tsx';
 import { Tabs } from './Tabs.tsx';
 import { Video } from './Video.tsx';
@@ -29,7 +30,7 @@ export const componentMap: Record<string, React.ComponentType<any>> = {
   img: Image,
   video: Video,
   audio: Audio,
-  Pdf,
+  PdfEmbed,
   File,
   Embed,
   Excalidraw: ExcalidrawEmbed,

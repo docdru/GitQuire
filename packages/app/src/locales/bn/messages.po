@@ -181,6 +181,9 @@ msgstr ""
 msgid "{0} is over {destination}."
 msgstr "{0} {destination}-এর উপরে রয়েছে।"
 
+msgid "{0} pages"
+msgstr ""
+
 msgid "{0} pages changed"
 msgstr ""
 
@@ -600,6 +603,9 @@ msgstr "1 ঘণ্টা"
 msgid "1 minute"
 msgstr "1 মিনিট"
 
+msgid "1 page"
+msgstr ""
+
 msgid "1 page changed"
 msgstr ""
 
@@ -661,6 +667,9 @@ msgid "A newer version may have been deployed since this tab opened."
 msgstr "এই ট্যাব খোলার পর থেকে হয়তো নতুন কোনো সংস্করণ মোতায়েন হয়েছে।"
 
 msgid "A page with that name exists. Choose another name."
+msgstr ""
+
+msgid "A PDF from the wiki as a small thumbnail, with a switch to show it in the page."
 msgstr ""
 
 msgid "A personal color-theme picker — not shared with your project. When on, it appears under Plugins in the sidebar."
@@ -2469,6 +2478,9 @@ msgstr ""
 msgid "Double-click to edit"
 msgstr "সম্পাদনা করতে ডাবল-ক্লিক করুন"
 
+msgid "Download"
+msgstr ""
+
 msgid "Download file"
 msgstr "ফাইল ডাউনলোড করুন"
 
@@ -3038,12 +3050,6 @@ msgstr "পৃষ্ঠা লোড করা যায়নি"
 msgid "Failed to load pages. Press Escape and type [[ again to retry, or continue typing to insert an unresolved link."
 msgstr ""
 
-msgid "Failed to load PDF"
-msgstr "PDF লোড করতে ব্যর্থ"
-
-msgid "Failed to load PDF: {error}"
-msgstr "PDF লোড করতে ব্যর্থ: {error}"
-
 msgid "Failed to load project templates"
 msgstr "প্রকল্পের টেমপ্লেট লোড করতে ব্যর্থ"
 
@@ -3079,9 +3085,6 @@ msgstr "প্রপার্টির নাম বদলাতে ব্যর
 
 msgid "Failed to rename the field"
 msgstr "ফিল্ডের নাম বদলাতে ব্যর্থ"
-
-msgid "Failed to render PDF"
-msgstr "PDF রেন্ডার করতে ব্যর্থ"
 
 msgid "Failed to reorder"
 msgstr "ক্রম বদলাতে ব্যর্থ"
@@ -3236,11 +3239,11 @@ msgstr "প্রথম ফাইলের নাম"
 msgid "First item"
 msgstr "প্রথম আইটেম"
 
-msgid "Fit height"
-msgstr "উচ্চতা অনুযায়ী"
+msgid "First page of {name}"
+msgstr ""
 
-msgid "Fit width"
-msgstr "প্রস্থ অনুযায়ী"
+msgid "First page of {title}"
+msgstr ""
 
 msgid "Fix"
 msgstr "ঠিক করুন"
@@ -3619,9 +3622,6 @@ msgstr "সাইডবার লুকান"
 msgid "Hide this file"
 msgstr "এই ফাইলটি লুকান"
 
-msgid "Hide thumbnails"
-msgstr "থাম্বনেইল লুকান"
-
 msgid "Highlight"
 msgstr "হাইলাইট"
 
@@ -3904,9 +3904,6 @@ msgstr "আইটেম {0}"
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
 
-msgid "Jump to page {pageNumber}"
-msgstr "পাতা {pageNumber}-এ যান"
-
 msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
 msgstr "কার্সরে থাকা ব্লকের markdown সোর্সে যান, মাঝখানে ও হাইলাইট করা অবস্থায়।"
 
@@ -3984,12 +3981,6 @@ msgstr ""
 
 msgid "Latest edit"
 msgstr "সর্বশেষ সম্পাদনা"
-
-msgid "Layout"
-msgstr "বিন্যাস"
-
-msgid "Layout options"
-msgstr "বিন্যাসের বিকল্প"
 
 msgid "Le Chat"
 msgstr ""
@@ -4155,9 +4146,6 @@ msgstr "পাতা লোড হচ্ছে"
 
 msgid "Loading paths…"
 msgstr "পথ লোড হচ্ছে…"
-
-msgid "Loading PDF"
-msgstr "PDF লোড হচ্ছে"
 
 msgid "Loading preview"
 msgstr "প্রাকদর্শন লোড হচ্ছে"
@@ -4546,9 +4534,6 @@ msgstr "টেমপ্লেট সরানো হয়েছে"
 msgid "Moved up."
 msgstr "উপরে সরানো হয়েছে।"
 
-msgid "Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom)."
-msgstr "টুলবার নিয়ন্ত্রণসহ বহু-পাতার PDF দর্শক (থাম্বনেইল, পাতা নেভিগেশন, জুম)।"
-
 msgid "Multiple files use this theme name"
 msgstr "একাধিক ফাইল এই থিমের নাম ব্যবহার করে"
 
@@ -4870,6 +4855,9 @@ msgstr "অর্থের ভিত্তিতে \"{semanticQueryText}\"-এ�
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "এখনও কোনো প্যাটার্ন নেই। ফাইল লুকানো শুরু করতে নিচে একটি ফোল্ডার বা ফাইলের নাম লিখুন।"
 
+msgid "No preview for this PDF."
+msgstr ""
+
 msgid "No problems found — but no lint plugins are enabled, so only links are checked."
 msgstr "কোনো সমস্যা পাওয়া যায়নি — তবে কোনো lint প্লাগইন চালু নেই, তাই শুধু লিংক পরীক্ষা করা হয়েছে।"
 
@@ -5041,9 +5029,6 @@ msgstr "অবজেক্ট"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage}-এর উপস্থিতিগুলি"
 
-msgid "of {totalPages}"
-msgstr "{totalPages}-এর মধ্যে"
-
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5177,6 +5162,9 @@ msgid "Open graph"
 msgstr "গ্রাফ খুলুন"
 
 msgid "Open in Claude"
+msgstr ""
+
+msgid "Open in new tab"
 msgstr ""
 
 msgid "Open Le Chat"
@@ -5317,9 +5305,6 @@ msgstr "মালিক"
 msgid "Page"
 msgstr "পাতা"
 
-msgid "Page {pageNumber}"
-msgstr "পাতা {pageNumber}"
-
 msgid "Page <0>*</0>"
 msgstr "পাতা <0>*</0>"
 
@@ -5340,12 +5325,6 @@ msgstr ""
 
 msgid "Page not found"
 msgstr "পাতা পাওয়া যায়নি"
-
-msgid "Page number"
-msgstr "পাতার সংখ্যা"
-
-msgid "Page thumbnails"
-msgstr "পাতার থাম্বনেইল"
 
 msgid "page-name"
 msgstr "page-name"
@@ -5457,6 +5436,12 @@ msgstr "প্যাটার্নের বাক্যরীতি ত্র�
 
 msgid "Pattern warnings: {summary}"
 msgstr "প্যাটার্নের সতর্কতা: {summary}"
+
+msgid "PDF"
+msgstr ""
+
+msgid "PDF {name}"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -6585,6 +6570,9 @@ msgstr "প্যানেল দেখান"
 msgid "Show panel ({panelShortcutLabel})"
 msgstr "প্যানেল দেখান ({panelShortcutLabel})"
 
+msgid "Show PDF"
+msgstr ""
+
 msgid "Show replace"
 msgstr "বদলানো দেখান"
 
@@ -6593,9 +6581,6 @@ msgstr "সাইডবার দেখান"
 
 msgid "Show source"
 msgstr "সোর্স দেখান"
-
-msgid "Show thumbnails"
-msgstr "থাম্বনেইল দেখান"
 
 msgid "Show where I am mentioned"
 msgstr ""
@@ -6647,9 +6632,6 @@ msgstr "সাইন-ইন স্ট্রিম নিশ্চিতকরণ
 
 msgid "Since this draft started, someone changed the live wiki in the same spots. For each spot, choose what to keep. Everything else was combined automatically."
 msgstr ""
-
-msgid "Single page"
-msgstr "একটি পাতা"
 
 msgid "Size"
 msgstr ""
@@ -7551,9 +7533,6 @@ msgstr ""
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "এই জানালাটি কোনো টোকেন সংরক্ষণ করতে পারে না — মূল অ্যাপ জানালা থেকে Settings খুলুন।"
 
-msgid "Thumbnails"
-msgstr ""
-
 msgid "Timeline"
 msgstr "কালানুক্রম"
 
@@ -7636,9 +7615,6 @@ msgstr "ফাইল সাইডবার চালু বা বন্ধ ক�
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "ডান দিকের এজেন্ট প্যানেল চালু বা বন্ধ করুন, যেখানে এজেন্টের কথোপকথন থাকে।"
 
-msgid "Toggle thumbnails"
-msgstr "থাম্বনেইল চালু বা বন্ধ করুন"
-
 msgid "Toggle underline formatting."
 msgstr "নিম্নরেখার বিন্যাস চালু বা বন্ধ করুন।"
 
@@ -7717,12 +7693,6 @@ msgstr "সূচী রক্ষণাবেক্ষণ বন্ধ করা
 
 msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
 msgstr "সূচী রক্ষণাবেক্ষণ বন্ধ করা যায়নি কারণ প্রকল্প সেটিং সংরক্ষণ করা যায়নি। প্রকল্প ফাইল অনুমতি পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।"
-
-msgid "Two-page (even)"
-msgstr "দুই পাতা (জোড়)"
-
-msgid "Two-page (odd)"
-msgstr "দুই পাতা (বিজোড়)"
 
 msgid "Type"
 msgstr "ধরন"

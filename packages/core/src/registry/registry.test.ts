@@ -76,7 +76,7 @@ describe('createRegistry', () => {
     expect(registry.has('Math')).toBe(true);
     expect(registry.has('MermaidFence')).toBe(true);
     expect(registry.has('Mermaid')).toBe(false);
-    expect(registry.has('Pdf')).toBe(true);
+    expect(registry.has('PdfEmbed')).toBe(true);
     expect(registry.has('File')).toBe(true);
     expect(registry.has('Tabs')).toBe(true);
     expect(registry.has('Tab')).toBe(true);
@@ -93,7 +93,7 @@ describe('createRegistry', () => {
 });
 
 describe('builtInComponents manifest', () => {
-  test('contains 17 canonical + 9 compat entries (5-pack + Math + MermaidFence + Pdf + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle canonicals; source-form preservation + math syntax + wiki-embed compats; Mermaid is fence-only)', () => {
+  test('contains 17 canonical + 9 compat entries (5-pack + Math + MermaidFence + PdfEmbed + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle canonicals; source-form preservation + math syntax + wiki-embed compats; Mermaid is fence-only)', () => {
     expect(builtInComponents.length).toBe(26);
     const canonical = builtInComponents.filter((m) => m.surface === 'canonical');
     const compat = builtInComponents.filter((m) => m.surface === 'compat');
@@ -610,7 +610,7 @@ describe('builtInComponents manifest', () => {
 });
 
 describe('placeholder contract — media descriptor src prop invariants', () => {
-  for (const name of ['img', 'video', 'audio', 'Pdf', 'File', 'Embed'] as const) {
+  for (const name of ['img', 'video', 'audio', 'PdfEmbed', 'File', 'Embed'] as const) {
     test(`${name}.src satisfies the placeholder contract`, () => {
       const meta = builtInComponents.find((m) => m.name === name);
       expect(meta).toBeDefined();
@@ -686,9 +686,18 @@ describe('common/advanced split per descriptor', () => {
       common: ['chart'],
       advanced: [],
     },
-    Pdf: {
-      common: ['src'],
-      advanced: ['title', 'anchor'],
+    PdfEmbed: {
+      common: [
+        'src',
+        'label',
+        'mode',
+        'titleWord',
+        'sourceUrlForm',
+        'sourceTitleMarker',
+        'linkSource',
+        'linkSourceKey',
+      ],
+      advanced: [],
     },
     File: {
       common: ['src'],
@@ -722,7 +731,7 @@ describe('common/advanced split per descriptor', () => {
       'img.src',
       'video.src',
       'audio.src',
-      'Pdf.src',
+      'PdfEmbed.src',
       'File.src',
       'Embed.src',
       'CommonMarkImage.src',

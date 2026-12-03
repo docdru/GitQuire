@@ -71,12 +71,16 @@ describe('normalizeDocRelativeMediaRenderProps', () => {
 
   test('resolves relative PDF src against the current document directory', () => {
     expect(
-      normalizeDocRelativeMediaRenderProps('Pdf', { src: './test.pdf' }, 'notes/today'),
+      normalizeDocRelativeMediaRenderProps('PdfEmbed', { src: './test.pdf' }, 'notes/today'),
     ).toEqual({
       src: '/notes/test.pdf',
     });
     expect(
-      normalizeDocRelativeMediaRenderProps('Pdf', { src: '../test.pdf' }, 'notes/archive/today'),
+      normalizeDocRelativeMediaRenderProps(
+        'PdfEmbed',
+        { src: '../test.pdf' },
+        'notes/archive/today',
+      ),
     ).toEqual({ src: '/notes/test.pdf' });
   });
 

@@ -5,6 +5,13 @@ import {
   ALLOWED_PDF_MIME_TYPES,
   ALLOWED_VIDEO_MIME_TYPES,
 } from '../constants/upload.ts';
+import {
+  linkSourceKey,
+  linkSourceWithMode,
+  PDF_EMBED_COMPONENT,
+  pdfEmbedTitle,
+  pdfFileName,
+} from '../gitquire/pdf-embed.ts';
 import { authoredImageUrl } from '../markdown/resolve-image-url.ts';
 import { emitMdxJsx } from '../markdown/serialize-helpers.ts';
 import { isLoomUrl } from '../utils/loom-embed.ts';
@@ -606,31 +613,85 @@ const fileProps: PropDef[] = [
   },
 ];
 
-const pdfProps: PropDef[] = [
+const pdfEmbedProps: PropDef[] = [
   {
     name: 'src',
     type: 'string',
     required: true,
     defaultValue: '',
-    description: 'PDF source URL',
+    description: 'The PDF file in the wiki; `#page=N` opens at page N',
     accept: ALLOWED_PDF_MIME_TYPES,
     autoFocus: true,
   },
   {
-    name: 'title',
+    name: 'label',
     type: 'string',
     required: false,
-    advanced: true,
-    description: 'Accessible label for the embedded PDF viewer',
+    description: 'The link text, shown beside the thumbnail (the file name when empty)',
   },
   {
-    name: 'anchor',
-    type: 'string',
+    name: 'mode',
+    type: 'enum',
+    enumValues: ['thumbnail', 'show'],
     required: false,
-    advanced: true,
-    description: 'PDF viewer parameters as a single URL-fragment string (e.g. `page=3&height=600`)',
+    defaultValue: 'thumbnail',
+    hidden: true,
   },
+  { name: 'titleWord', type: 'string', required: false, hidden: true },
+  { name: 'sourceUrlForm', type: 'string', required: false, hidden: true },
+  { name: 'sourceTitleMarker', type: 'string', required: false, hidden: true },
+  { name: 'linkSource', type: 'string', required: false, hidden: true },
+  { name: 'linkSourceKey', type: 'string', required: false, hidden: true },
 ];
+
+function serializePdfEmbed(node: { attrs: { props?: unknown } }): MdastNodes {
+  const p = (node.attrs.props ?? {}) as {
+    src?: string;
+    label?: string;
+    mode?: string;
+    titleWord?: string;
+    sourceUrlForm?: string;
+    sourceTitleMarker?: string;
+    linkSource?: string;
+    linkSourceKey?: string;
+  };
+  const src = typeof p.src === 'string' ? p.src : '';
+  const mode = p.mode === 'show' ? 'show' : 'thumbnail';
+  if (
+    typeof p.linkSource === 'string' &&
+    p.linkSourceKey === linkSourceKey(src, typeof p.label === 'string' ? p.label : '')
+  ) {
+    const raw = linkSourceWithMode(p.linkSource, mode);
+    if (raw !== null) {
+      return {
+        type: 'paragraph' as const,
+        children: [{ type: 'html' as const, value: raw }],
+      } as unknown as MdastNodes;
+    }
+  }
+  const label = typeof p.label === 'string' && p.label.length > 0 ? p.label : pdfFileName(src);
+  const data: Record<string, string> = {};
+  if (p.sourceUrlForm === 'angle-bracketed') data.sourceUrlForm = 'angle-bracketed';
+  if (
+    p.sourceTitleMarker === 'single' ||
+    p.sourceTitleMarker === 'double' ||
+    p.sourceTitleMarker === 'paren'
+  ) {
+    data.sourceTitleMarker = p.sourceTitleMarker;
+  }
+  return {
+    type: 'paragraph' as const,
+    children: [
+      {
+        type: 'link' as const,
+        url: src,
+        title: pdfEmbedTitle(mode, p.titleWord),
+        children: [{ type: 'text' as const, value: label }],
+        ...(Object.keys(data).length > 0 ? { data } : {}),
+      },
+    ],
+  } as unknown as MdastNodes;
+}
 
 const excalidrawProps: PropDef[] = [
   {
@@ -801,18 +862,19 @@ export const builtInComponents: JsxComponentMeta[] = [
     serialize: (node, ctx) => emitMdxJsx('audio', node, ctx, htmlAudioProps),
   },
   {
-    name: 'Pdf',
+    name: PDF_EMBED_COMPONENT,
     surface: 'canonical',
     hasChildren: false,
     isSelfClosing: true,
-    props: pdfProps,
+    props: pdfEmbedProps,
     icon: 'FileText',
     category: 'media',
     displayName: 'PDF',
-    description: 'Embedded PDF viewer (`#page=N` to open at page N, `#height=N` for viewer height)',
-    searchTerms: ['pdf', 'document', 'embed', 'pdfjs'],
+    description:
+      'A PDF from the wiki as a thumbnail or shown in the page; written as a link `[name](file.pdf "pdf")`',
+    searchTerms: ['pdf', 'document', 'embed', 'file'],
     placeholder: { label: 'Add a PDF' },
-    serialize: (node, ctx) => emitMdxJsx('Pdf', node, ctx, pdfProps),
+    serialize: serializePdfEmbed,
   },
   {
     name: 'Excalidraw',

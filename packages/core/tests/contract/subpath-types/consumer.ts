@@ -605,7 +605,6 @@ export type {
 } from '@gitquire/core/utils/link-targets';
 export type { localIsoDate } from '@gitquire/core/utils/local-iso-date';
 export type { isLoomUrl, parseLoomUrl } from '@gitquire/core/utils/loom-embed';
-export type { parsePdfAnchor } from '@gitquire/core/utils/pdf-anchor';
 export type { randomUUID } from '@gitquire/core/utils/random-uuid';
 export type { formatRelativeAge } from '@gitquire/core/utils/relative-time';
 export type {

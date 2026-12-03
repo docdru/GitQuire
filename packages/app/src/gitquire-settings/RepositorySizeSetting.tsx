@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
+import { formatBytes } from '@/lib/gitquire/format-bytes';
 
 interface LargeFile {
   path: string;
@@ -9,18 +10,6 @@ interface LargeFile {
 interface RepositorySize {
   bytes: number;
   largest: LargeFile[];
-}
-
-export function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  const units = ['KB', 'MB', 'GB', 'TB'];
-  let value = bytes / 1024;
-  let unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
-    unit += 1;
-  }
-  return `${value >= 10 ? Math.round(value) : value.toFixed(1)} ${units[unit]}`;
 }
 
 function isRepositorySize(value: unknown): value is RepositorySize {

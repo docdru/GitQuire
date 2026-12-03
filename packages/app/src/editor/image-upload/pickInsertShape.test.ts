@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { pickInsertShape } from './index';
+import { buildPdfEmbedNodeData, pickInsertShape } from './index';
 
 describe('pickInsertShape — emit-dispatch by extension', () => {
   test('image extension emits jsx-img (canonical <img> JSX shape)', () => {
@@ -27,8 +27,12 @@ describe('pickInsertShape — emit-dispatch by extension', () => {
     expect(pickInsertShape('vox.opus').kind).toBe('jsx-audio');
   });
 
-  test('FILE_ATTACHMENT extension emits jsx-file (PDF + office docs + archives + structured-text)', () => {
-    expect(pickInsertShape('draft.pdf').kind).toBe('jsx-file');
+  test('a PDF emits the PDF embed, in any case', () => {
+    expect(pickInsertShape('draft.pdf').kind).toBe('pdf-embed');
+    expect(pickInsertShape('DRAFT.PDF').kind).toBe('pdf-embed');
+  });
+
+  test('FILE_ATTACHMENT extension emits jsx-file (office docs + archives + structured-text)', () => {
     expect(pickInsertShape('archive.zip').kind).toBe('jsx-file');
     expect(pickInsertShape('report.docx').kind).toBe('jsx-file');
     expect(pickInsertShape('data.csv').kind).toBe('jsx-file');
@@ -44,7 +48,7 @@ describe('pickInsertShape — emit-dispatch by extension', () => {
     expect(pickInsertShape('PHOTO.PNG').kind).toBe('jsx-img');
     expect(pickInsertShape('Clip.MP4').kind).toBe('jsx-video');
     expect(pickInsertShape('Song.MP3').kind).toBe('jsx-audio');
-    expect(pickInsertShape('DRAFT.PDF').kind).toBe('jsx-file');
+    expect(pickInsertShape('DRAFT.PDF').kind).toBe('pdf-embed');
     expect(pickInsertShape('Archive.ZIP').kind).toBe('jsx-file');
   });
 
@@ -65,5 +69,21 @@ describe('pickInsertShape — emit-dispatch by extension', () => {
 
   test('file without extension emits markdown-link', () => {
     expect(pickInsertShape('README').kind).toBe('markdown-link');
+  });
+});
+
+describe('buildPdfEmbedNodeData', () => {
+  test('a dropped PDF becomes a thumbnail embed of the doc-relative path', () => {
+    expect(buildPdfEmbedNodeData('./notes.assets/r.pdf')).toEqual({
+      type: 'jsxComponent',
+      attrs: {
+        componentName: 'PdfEmbed',
+        kind: 'element',
+        attributes: [],
+        sourceRaw: '',
+        sourceDirty: true,
+        props: { src: './notes.assets/r.pdf', label: '', mode: 'thumbnail' },
+      },
+    });
   });
 });

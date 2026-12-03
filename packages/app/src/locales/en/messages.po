@@ -181,6 +181,9 @@ msgstr "{0} in · {1} out"
 msgid "{0} is over {destination}."
 msgstr "{0} is over {destination}."
 
+msgid "{0} pages"
+msgstr "{0} pages"
+
 msgid "{0} pages changed"
 msgstr "{0} pages changed"
 
@@ -604,6 +607,9 @@ msgstr "1 hour"
 msgid "1 minute"
 msgstr "1 minute"
 
+msgid "1 page"
+msgstr "1 page"
+
 msgid "1 page changed"
 msgstr "1 page changed"
 
@@ -666,6 +672,9 @@ msgstr "A newer version may have been deployed since this tab opened."
 
 msgid "A page with that name exists. Choose another name."
 msgstr "A page with that name exists. Choose another name."
+
+msgid "A PDF from the wiki as a small thumbnail, with a switch to show it in the page."
+msgstr "A PDF from the wiki as a small thumbnail, with a switch to show it in the page."
 
 msgid "A personal color-theme picker — not shared with your project. When on, it appears under Plugins in the sidebar."
 msgstr "A personal color-theme picker — not shared with your project. When on, it appears under Plugins in the sidebar."
@@ -2473,6 +2482,9 @@ msgstr "Done, due earlier"
 msgid "Double-click to edit"
 msgstr "Double-click to edit"
 
+msgid "Download"
+msgstr "Download"
+
 msgid "Download file"
 msgstr "Download file"
 
@@ -3042,12 +3054,6 @@ msgstr "Failed to load pages"
 msgid "Failed to load pages. Press Escape and type [[ again to retry, or continue typing to insert an unresolved link."
 msgstr "Failed to load pages. Press Escape and type [[ again to retry, or continue typing to insert an unresolved link."
 
-msgid "Failed to load PDF"
-msgstr "Failed to load PDF"
-
-msgid "Failed to load PDF: {error}"
-msgstr "Failed to load PDF: {error}"
-
 msgid "Failed to load project templates"
 msgstr "Failed to load project templates"
 
@@ -3083,9 +3089,6 @@ msgstr "Failed to rename property"
 
 msgid "Failed to rename the field"
 msgstr "Failed to rename the field"
-
-msgid "Failed to render PDF"
-msgstr "Failed to render PDF"
 
 msgid "Failed to reorder"
 msgstr "Failed to reorder"
@@ -3240,11 +3243,11 @@ msgstr "First file name"
 msgid "First item"
 msgstr "First item"
 
-msgid "Fit height"
-msgstr "Fit height"
+msgid "First page of {name}"
+msgstr "First page of {name}"
 
-msgid "Fit width"
-msgstr "Fit width"
+msgid "First page of {title}"
+msgstr "First page of {title}"
 
 msgid "Fix"
 msgstr "Fix"
@@ -3623,9 +3626,6 @@ msgstr "Hide sidebar"
 msgid "Hide this file"
 msgstr "Hide this file"
 
-msgid "Hide thumbnails"
-msgstr "Hide thumbnails"
-
 msgid "Highlight"
 msgstr "Highlight"
 
@@ -3908,9 +3908,6 @@ msgstr "Item {0}"
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr "Its changes are thrown away for everyone. The live wiki stays as it is."
 
-msgid "Jump to page {pageNumber}"
-msgstr "Jump to page {pageNumber}"
-
 msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
 msgstr "Jump to the markdown source for the block at the cursor, centered and highlighted."
 
@@ -3988,12 +3985,6 @@ msgstr "Later"
 
 msgid "Latest edit"
 msgstr "Latest edit"
-
-msgid "Layout"
-msgstr "Layout"
-
-msgid "Layout options"
-msgstr "Layout options"
 
 msgid "Le Chat"
 msgstr "Le Chat"
@@ -4159,9 +4150,6 @@ msgstr "Loading pages"
 
 msgid "Loading paths…"
 msgstr "Loading paths…"
-
-msgid "Loading PDF"
-msgstr "Loading PDF"
 
 msgid "Loading preview"
 msgstr "Loading preview"
@@ -4550,9 +4538,6 @@ msgstr "moved template"
 msgid "Moved up."
 msgstr "Moved up."
 
-msgid "Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom)."
-msgstr "Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom)."
-
 msgid "Multiple files use this theme name"
 msgstr "Multiple files use this theme name"
 
@@ -4874,6 +4859,9 @@ msgstr "No pages matched \"{semanticQueryText}\" by meaning."
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "No patterns yet. Type a folder or file name below to start hiding files."
 
+msgid "No preview for this PDF."
+msgstr "No preview for this PDF."
+
 msgid "No problems found — but no lint plugins are enabled, so only links are checked."
 msgstr "No problems found — but no lint plugins are enabled, so only links are checked."
 
@@ -5045,9 +5033,6 @@ msgstr "Object"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "Occurrences of {localizedFirstMessage}"
 
-msgid "of {totalPages}"
-msgstr "of {totalPages}"
-
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr "Off — external links show only their URL. The server sends no requests."
 
@@ -5182,6 +5167,9 @@ msgstr "Open graph"
 
 msgid "Open in Claude"
 msgstr "Open in Claude"
+
+msgid "Open in new tab"
+msgstr "Open in new tab"
 
 msgid "Open Le Chat"
 msgstr "Open Le Chat"
@@ -5321,9 +5309,6 @@ msgstr "Owner"
 msgid "Page"
 msgstr "Page"
 
-msgid "Page {pageNumber}"
-msgstr "Page {pageNumber}"
-
 msgid "Page <0>*</0>"
 msgstr "Page <0>*</0>"
 
@@ -5344,12 +5329,6 @@ msgstr "Page name"
 
 msgid "Page not found"
 msgstr "Page not found"
-
-msgid "Page number"
-msgstr "Page number"
-
-msgid "Page thumbnails"
-msgstr "Page thumbnails"
 
 msgid "page-name"
 msgstr "page-name"
@@ -5461,6 +5440,12 @@ msgstr "Pattern syntax error: {message}"
 
 msgid "Pattern warnings: {summary}"
 msgstr "Pattern warnings: {summary}"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "PDF {name}"
+msgstr "PDF {name}"
 
 msgid "People"
 msgstr "People"
@@ -6589,6 +6574,9 @@ msgstr "Show panel"
 msgid "Show panel ({panelShortcutLabel})"
 msgstr "Show panel ({panelShortcutLabel})"
 
+msgid "Show PDF"
+msgstr "Show PDF"
+
 msgid "Show replace"
 msgstr "Show replace"
 
@@ -6597,9 +6585,6 @@ msgstr "Show sidebar"
 
 msgid "Show source"
 msgstr "Show source"
-
-msgid "Show thumbnails"
-msgstr "Show thumbnails"
 
 msgid "Show where I am mentioned"
 msgstr "Show where I am mentioned"
@@ -6651,9 +6636,6 @@ msgstr "Sign-in stream ended without confirmation — please try again"
 
 msgid "Since this draft started, someone changed the live wiki in the same spots. For each spot, choose what to keep. Everything else was combined automatically."
 msgstr "Since this draft started, someone changed the live wiki in the same spots. For each spot, choose what to keep. Everything else was combined automatically."
-
-msgid "Single page"
-msgstr "Single page"
 
 msgid "Size"
 msgstr "Size"
@@ -7555,9 +7537,6 @@ msgstr "This wiki has more pages than a view can show; the list is cut off."
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "This window can't store a token — open Settings from the main app window."
 
-msgid "Thumbnails"
-msgstr "Thumbnails"
-
 msgid "Timeline"
 msgstr "Timeline"
 
@@ -7640,9 +7619,6 @@ msgstr "Toggle the file sidebar."
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "Toggle the right agents panel, where agent conversations live."
 
-msgid "Toggle thumbnails"
-msgstr "Toggle thumbnails"
-
 msgid "Toggle underline formatting."
 msgstr "Toggle underline formatting."
 
@@ -7721,12 +7697,6 @@ msgstr "Turning off index maintenance failed because the GitQuire section of .gi
 
 msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
 msgstr "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-
-msgid "Two-page (even)"
-msgstr "Two-page (even)"
-
-msgid "Two-page (odd)"
-msgstr "Two-page (odd)"
 
 msgid "Type"
 msgstr "Type"

@@ -978,11 +978,6 @@ Homepage: https://github.com/dcodeIO/long.js
 
 _(LICENSE template present but no copyright line filled in; refer to the package source for canonical attribution.)_
 
-### `pdfjs-dist@6.2.108`
-Homepage: https://mozilla.github.io/pdf.js/
-
-_(LICENSE template present but no copyright line filled in; refer to the package source for canonical attribution.)_
-
 ### `pwacompat@2.0.17`
 Homepage: https://github.com/GoogleChrome/pwacompat
 
@@ -1625,11 +1620,6 @@ Copyright OpenJS Foundation and contributors, https://openjsf.org/
 Homepage: https://modelcontextprotocol.io
 
 Copyright (c) 2024 Anthropic, PBC
-
-### `@napi-rs/canvas@1.0.3`
-Homepage: https://github.com/Brooooooklyn/canvas
-
-Copyright (c) 2020 lynweklm@gmail.com
 
 ### `@nodable/entities@3.1.0`
 Homepage: https://github.com/nodable/val-parsers

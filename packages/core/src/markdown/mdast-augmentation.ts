@@ -196,6 +196,7 @@ declare module 'mdast' {
   interface LinkData {
     sourceStyle?: string;
     sourceRaw?: string;
+    sourceLinkRaw?: string;
     sourceUrlForm?: 'angle-bracketed';
     sourceGuardedDestinationOpen?: true;
     sourceTitleMarker?: 'single' | 'double' | 'paren';
