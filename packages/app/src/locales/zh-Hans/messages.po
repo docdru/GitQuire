@@ -3977,6 +3977,9 @@ msgstr "标签 <0>（可见的链接文本）</0>"
 msgid "Language"
 msgstr "语言"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -5766,6 +5769,9 @@ msgstr "来自另一个文档的 MirrorSource 块的只读副本。在来源处�
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "正在读取工作区"
 
@@ -5984,6 +5990,9 @@ msgstr "找不到仓库——它可能不存在，或所用账户可能没有访
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "找不到仓库。它可能已被重命名、删除或移动。"
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6646,6 +6655,9 @@ msgstr ""
 msgid "Single page"
 msgstr "单页"
 
+msgid "Size"
+msgstr ""
+
 msgid "size limit"
 msgstr "大小限制"
 
@@ -7242,6 +7254,12 @@ msgstr ""
 
 msgid "The re-read did not finish. Try again."
 msgstr "重新读取未完成。请重试。"
+
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
 
 msgid "The same text changed in both places"
 msgstr ""

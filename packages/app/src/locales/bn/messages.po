@@ -3973,6 +3973,9 @@ msgstr "লেবেল <0>(দৃশ্যমান লিংকের লে�
 msgid "Language"
 msgstr "ভাষা"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -5762,6 +5765,9 @@ msgstr "অন্য নথির একটি MirrorSource ব্লকের �
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "ওয়ার্কিং ট্রি পড়া হচ্ছে"
 
@@ -5980,6 +5986,9 @@ msgstr "রিপোজিটরি পাওয়া যায়নি — �
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "রিপোজিটরি পাওয়া যায়নি। হয়তো এর নাম বদলানো হয়েছে, মুছে ফেলা হয়েছে, বা সরানো হয়েছে।"
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6642,6 +6651,9 @@ msgstr ""
 msgid "Single page"
 msgstr "একটি পাতা"
 
+msgid "Size"
+msgstr ""
+
 msgid "size limit"
 msgstr "আকারের সীমা"
 
@@ -7238,6 +7250,12 @@ msgstr ""
 
 msgid "The re-read did not finish. Try again."
 msgstr "আবার পড়া শেষ হয়নি। আবার চেষ্টা করুন।"
+
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
 
 msgid "The same text changed in both places"
 msgstr ""

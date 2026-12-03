@@ -3977,6 +3977,9 @@ msgstr "لیبل <0>(نظر آنے والا لنک متن)</0>"
 msgid "Language"
 msgstr "زبان"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -5766,6 +5769,9 @@ msgstr "کسی دوسری دستاویز کے MirrorSource بلاک کی صرف 
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "ورکنگ ٹری پڑھی جا رہی ہے"
 
@@ -5984,6 +5990,9 @@ msgstr "ریپازٹری نہیں ملی — ہو سکتا ہے وہ موجود 
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "ریپازٹری نہیں ملی۔ ہو سکتا ہے اس کا نام بدل گیا ہو، حذف ہو گئی ہو، یا منتقل ہو گئی ہو۔"
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6646,6 +6655,9 @@ msgstr ""
 msgid "Single page"
 msgstr "ایک صفحہ"
 
+msgid "Size"
+msgstr ""
+
 msgid "size limit"
 msgstr "حجم کی حد"
 
@@ -7242,6 +7254,12 @@ msgstr ""
 
 msgid "The re-read did not finish. Try again."
 msgstr "دوبارہ پڑھنا مکمل نہیں ہوا۔ دوبارہ کوشش کریں۔"
+
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
 
 msgid "The same text changed in both places"
 msgstr ""

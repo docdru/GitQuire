@@ -3973,6 +3973,9 @@ msgstr "लेबल <0>(दिखाई देने वाला लिंक 
 msgid "Language"
 msgstr "भाषा"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -5762,6 +5765,9 @@ msgstr "किसी दूसरे दस्तावेज़ के MirrorSo
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "वर्किंग ट्री पढ़ी जा रही है"
 
@@ -5980,6 +5986,9 @@ msgstr "रिपॉज़िटरी नहीं मिली — हो स�
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "रिपॉज़िटरी नहीं मिली। शायद इसका नाम बदला गया, इसे हटाया गया, या हिलाया गया।"
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6642,6 +6651,9 @@ msgstr ""
 msgid "Single page"
 msgstr "एक पेज"
 
+msgid "Size"
+msgstr ""
+
 msgid "size limit"
 msgstr "आकार सीमा"
 
@@ -7238,6 +7250,12 @@ msgstr ""
 
 msgid "The re-read did not finish. Try again."
 msgstr "दोबारा पढ़ना पूरा नहीं हुआ। फिर से कोशिश करें।"
+
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
 
 msgid "The same text changed in both places"
 msgstr ""

@@ -3977,6 +3977,9 @@ msgstr "Label <0>(visible link text)</0>"
 msgid "Language"
 msgstr "Language"
 
+msgid "Largest files"
+msgstr "Largest files"
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 
@@ -5766,6 +5769,9 @@ msgstr "Read-only copy of a MirrorSource block from another doc. Edit at the sou
 msgid "Read-only settings"
 msgstr "Read-only settings"
 
+msgid "Reading the repository's size…"
+msgstr "Reading the repository's size…"
+
 msgid "Reading working tree"
 msgstr "Reading working tree"
 
@@ -5984,6 +5990,9 @@ msgstr "Repository not found — it may not exist, or the account used may not h
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "Repository not found. It may have been renamed, deleted, or moved."
+
+msgid "Repository size"
+msgstr "Repository size"
 
 msgid "Request failed (HTTP {status})."
 msgstr "Request failed (HTTP {status})."
@@ -6646,6 +6655,9 @@ msgstr "Since this draft started, someone changed the live wiki in the same spot
 msgid "Single page"
 msgstr "Single page"
 
+msgid "Size"
+msgstr "Size"
+
 msgid "size limit"
 msgstr "size limit"
 
@@ -7242,6 +7254,12 @@ msgstr "The quoted text is no longer in the page."
 
 msgid "The re-read did not finish. Try again."
 msgstr "The re-read did not finish. Try again."
+
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+
+msgid "The repository's size could not be read."
+msgstr "The repository's size could not be read."
 
 msgid "The same text changed in both places"
 msgstr "The same text changed in both places"
