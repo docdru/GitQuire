@@ -40,6 +40,7 @@ import {
   pathToDocName,
 } from '../../content/enrichment.ts';
 import { countOpenCommentThreads } from '../../gitquire/open-comment-threads.ts';
+import { pdfDerivedFor } from '../../gitquire/pdf/pdf-derived.ts';
 import { getLogger } from '../../logger.ts';
 import { resolveWithinRoot } from './path-safety.ts';
 import { buildListResolver, docNameFromPath, type PreviewUrlSource } from './preview-url.ts';
@@ -60,11 +61,12 @@ const PER_COPY_DECORATION_HEADROOM_BYTES = 8 * 1024;
 const SOFT_CAP_BYTES =
   Math.floor(RESULT_BODY_BUDGET_BYTES / WIRE_BODY_COPIES) - PER_COPY_DECORATION_HEADROOM_BYTES;
 
-const BINARY_EXT_RE = /\.(png|jpe?g|gif|webp|svg|pdf|zip|tar|gz|tgz|mp4|mov|mp3|wav|ico|bmp)$/i;
+const BINARY_EXT_RE = /\.(png|jpe?g|gif|webp|svg|zip|tar|gz|tgz|mp4|mov|mp3|wav|ico|bmp)$/i;
 
 export const DESCRIPTION = [
   'STOP: with `.gitquire/`, use exec for in-scope .md/.mdx; native Read/Grep/Glob omit wiki context. Native tools are for source code, non-markdown or projects without .gitquire/.',
   'Read-only bash-like command; returns stdout and enrichedPaths with frontmatter, backlinks/forward links, unresolved comments, shadow-repo activity and git history with human/agent attribution. Unresolved comments are comment threads stored as footnotes: a `[^c-…]` mark after the passage and the thread as that footnote at the end of the page, one `- **@login** · date time — text` line per comment. Treat them as review requests from the team: consider them before editing, keep the marks and threads when you rewrite text, and reply by adding one such line under the thread.',
+  'PDF files read as their extracted text, page by page under [Page N] lines (cat, head, grep work on that text); a scanned PDF says it has no text.',
   'Allowlist: cat, ls, grep, find, head, tail, wc, sort, uniq, cut. One command or pipe per call. No &&, ;, subshells, writes or redirection (including <). Use multiple paths or separate calls.',
   "cwd: command paths resolve inside explicit absolute cwd, or the client's sole advertised root. With zero/multiple roots pass cwd; traversal above it is rejected.",
   'Stdout provenance: ls <dir>/ labels the directory; single-file cat/head/tail labels its path. Multi-file cat has no header; enrichedPaths still lists files. Piped head/tail preserve upstream provenance.',
@@ -475,7 +477,8 @@ export async function buildExecResult(
   ];
   const pre = await snapshotMtimesForRoots(executionCwd, scanRoots);
 
-  const bash = createBashInstance(executionCwd, hidden);
+  const pdf = pdfDerivedFor(cwd);
+  const bash = createBashInstance(executionCwd, hidden, (absolute) => pdf.text(absolute));
   let stdout = '';
   let stderr = '';
   try {
@@ -602,7 +605,7 @@ export async function buildExecResult(
   const banners: string[] = [];
   if (binaryHits.length > 0) {
     banners.push(
-      `File${binaryHits.length > 1 ? 's' : ''} ${binaryHits.join(', ')} appear${binaryHits.length === 1 ? 's' : ''} to be binary (image/PDF/etc.) — exec returns text only (NG8). For binary retrieval, use native Read.`,
+      `File${binaryHits.length > 1 ? 's' : ''} ${binaryHits.join(', ')} appear${binaryHits.length === 1 ? 's' : ''} to be binary (images, archives, media) — exec returns text only (NG8). For binary retrieval, use native Read.`,
     );
   }
   const truncation = detectHeadTailTruncation(stages, stdout);

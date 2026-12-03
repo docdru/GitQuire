@@ -408,6 +408,38 @@ describe('fetchWorkspaceSearchEntries', () => {
     expect(semantic).toBeNull();
   });
 
+  test('a PDF hit keeps its snippet and the page of the match', async () => {
+    globalThis.fetch = (async () =>
+      new Response(
+        JSON.stringify({
+          results: [
+            {
+              kind: 'file',
+              path: 'notes.assets/r.pdf',
+              title: 'r.pdf',
+              snippet: 'Second page zebra',
+              score: 3,
+              page: 2,
+            },
+          ],
+        }),
+        { status: 200 },
+      )) as typeof fetch;
+    const { entries } = await fetchWorkspaceSearchEntries('zebra');
+    expect(entries).toEqual([
+      {
+        kind: 'file',
+        path: 'notes.assets/r.pdf',
+        name: 'r.pdf',
+        bodyIndexed: false,
+        title: 'r.pdf',
+        snippet: 'Second page zebra',
+        score: 3,
+        page: 2,
+      },
+    ]);
+  });
+
   test('semantic submit adds semantic:true (keeps full_text + scopes + source:omnibar)', async () => {
     let requestBody: unknown = null;
     globalThis.fetch = (async (_input, init) => {

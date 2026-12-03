@@ -265,6 +265,7 @@ export const SearchResultEntrySchema = z
     score: z.number(),
     signals: z.record(z.string(), z.unknown()),
     snippet: z.string().optional(),
+    page: z.number().int().positive().optional(),
   })
   .loose() satisfies StandardSchemaV1;
 export type SearchResultEntry = z.infer<typeof SearchResultEntrySchema>;

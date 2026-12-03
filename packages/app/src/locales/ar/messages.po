@@ -5312,6 +5312,9 @@ msgstr "المالك"
 msgid "Page"
 msgstr "صفحة"
 
+msgid "Page {page}"
+msgstr ""
+
 msgid "Page <0>*</0>"
 msgstr "الصفحة <0>*</0>"
 

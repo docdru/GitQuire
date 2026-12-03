@@ -5308,6 +5308,9 @@ msgstr "Dono"
 msgid "Page"
 msgstr "Página"
 
+msgid "Page {page}"
+msgstr ""
+
 msgid "Page <0>*</0>"
 msgstr "Página <0>*</0>"
 

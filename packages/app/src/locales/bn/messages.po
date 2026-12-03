@@ -5308,6 +5308,9 @@ msgstr "মালিক"
 msgid "Page"
 msgstr "পাতা"
 
+msgid "Page {page}"
+msgstr ""
+
 msgid "Page <0>*</0>"
 msgstr "পাতা <0>*</0>"
 

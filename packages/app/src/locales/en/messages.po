@@ -5312,6 +5312,9 @@ msgstr "Owner"
 msgid "Page"
 msgstr "Page"
 
+msgid "Page {page}"
+msgstr "Page {page}"
+
 msgid "Page <0>*</0>"
 msgstr "Page <0>*</0>"
 
