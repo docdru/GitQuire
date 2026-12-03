@@ -3,7 +3,13 @@ import type { Editor } from '@tiptap/core';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { JsxComponentHostProvider } from '@/editor/components/jsx-host-context';
 import { PdfEmbed, setPdfEmbedMode } from './PdfEmbed';
-import { hasBuiltInPdfViewer, pdfTargetFromSrc } from './pdf-urls';
+import {
+  hasBuiltInPdfViewer,
+  pdfDownloadUrl,
+  pdfFileUrl,
+  pdfTargetFromSrc,
+  pdfThumbnailUrl,
+} from './pdf-urls';
 
 afterEach(() => {
   cleanup();
@@ -153,6 +159,18 @@ describe('helpers', () => {
     expect(pdfTargetFromSrc('./a/my%20b.pdf')).toEqual({ path: 'a/my b.pdf', page: null });
     expect(pdfTargetFromSrc('../x.pdf')).toBeNull();
     expect(pdfTargetFromSrc('a.png')).toBeNull();
+  });
+
+  test('under the front door every PDF address carries the wiki prefix', () => {
+    const prefix = '/w/github/team/wiki';
+    const target = { path: 'notes.assets/my report.pdf', page: 3 };
+    expect(pdfFileUrl(target, prefix)).toBe(
+      '/w/github/team/wiki/notes.assets/my%20report.pdf#page=3',
+    );
+    expect(pdfDownloadUrl(target, prefix)).toBe('/w/github/team/wiki/notes.assets/my%20report.pdf');
+    expect(pdfThumbnailUrl(target, 'large', prefix)).toBe(
+      '/w/github/team/wiki/api/gitquire/pdf/thumbnail?path=notes.assets%2Fmy%20report.pdf&size=large',
+    );
   });
 
   test('a phone has no built-in viewer', () => {
