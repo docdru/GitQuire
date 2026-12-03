@@ -2068,6 +2068,9 @@ msgstr "服务器重启后无法重新连接"
 msgid "Couldn't rename template: {0}"
 msgstr "无法重命名模板：{0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "无法解决 {filePath} 的冲突。"
 
@@ -5940,6 +5943,9 @@ msgstr "替换当前匹配项"
 msgid "Replace current match from field"
 msgstr "用输入框中的内容替换当前匹配项"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "替换密钥"
 
@@ -5947,6 +5953,9 @@ msgid "Replace the active match from the replace field."
 msgstr "用替换输入框中的内容替换当前匹配项。"
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"

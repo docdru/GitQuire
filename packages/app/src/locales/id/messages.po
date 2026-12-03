@@ -2064,6 +2064,9 @@ msgstr "Tidak bisa tersambung kembali setelah server dimulai ulang"
 msgid "Couldn't rename template: {0}"
 msgstr "Templat tidak bisa diganti namanya: {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "Konflik untuk {filePath} tidak bisa diselesaikan."
 
@@ -5936,6 +5939,9 @@ msgstr "Ganti kecocokan saat ini"
 msgid "Replace current match from field"
 msgstr "Ganti kecocokan saat ini dari bidangnya"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "Ganti kunci"
 
@@ -5943,6 +5949,9 @@ msgid "Replace the active match from the replace field."
 msgstr "Mengganti kecocokan yang aktif dengan isi bidang penggantian."
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"

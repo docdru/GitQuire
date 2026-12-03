@@ -1,12 +1,15 @@
 import { type PdfEmbedMode, pdfFileName } from '@gitquire/core/gitquire/pdf-embed';
 import { useLingui } from '@lingui/react/macro';
 import type { Editor } from '@tiptap/core';
-import { Download, ExternalLink, FileText } from 'lucide-react';
-import { useEffect, useId, useState } from 'react';
+import { Download, ExternalLink, FileText, RefreshCw } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useJsxComponentHost } from '@/editor/components/jsx-host-context';
+import { getEditorDocName } from '@/editor/extensions/doc-context';
 import { formatBytes } from '@/lib/gitquire/format-bytes';
 import { cn } from '@/lib/utils';
 import { PdfViewer } from './PdfViewer';
@@ -17,9 +20,11 @@ import {
   pdfFileUrl,
   pdfTargetFromSrc,
   pdfThumbnailUrl,
+  replacePdf,
 } from './pdf-urls';
 
 export interface PdfFacts {
+  hash?: string;
   pages: number | null;
   bytes: number;
   thumbnail: boolean;
@@ -58,6 +63,7 @@ function isFacts(value: unknown): value is PdfFacts {
 function usePdfFacts(
   target: PdfTarget | null,
   fetchImpl: typeof fetch,
+  version: number,
 ): PdfFacts | 'failed' | null {
   const [facts, setFacts] = useState<PdfFacts | 'failed' | null>(null);
   const path = target?.path ?? null;
@@ -68,7 +74,8 @@ function usePdfFacts(
     }
     let stale = false;
     setFacts(null);
-    fetchImpl(pdfFactsUrl({ path, page: null }), { credentials: 'same-origin' })
+    const url = pdfFactsUrl({ path, page: null });
+    fetchImpl(version === 0 ? url : `${url}&after=${version}`, { credentials: 'same-origin' })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((value: unknown) => {
         if (!stale) setFacts(isFacts(value) ? value : 'failed');
@@ -79,7 +86,7 @@ function usePdfFacts(
     return () => {
       stale = true;
     };
-  }, [path, fetchImpl]);
+  }, [path, fetchImpl, version]);
   return facts;
 }
 
@@ -90,7 +97,10 @@ export function PdfEmbed({ src, label, mode, fetchImpl = fetch, builtInViewer }:
   const target = pdfTargetFromSrc(src);
   const name = label?.trim() || (src ? pdfFileName(src) : '') || t`PDF`;
   const shown: PdfEmbedMode = mode === 'show' ? 'show' : 'thumbnail';
-  const facts = usePdfFacts(target, fetchImpl);
+  const [version, setVersion] = useState(0);
+  const facts = usePdfFacts(target, fetchImpl, version);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [replacing, setReplacing] = useState(false);
   const [openForMe, setOpenForMe] = useState(false);
   const [thumbFailed, setThumbFailed] = useState(false);
   const editable = host?.editor.isEditable === true;
@@ -98,6 +108,22 @@ export function PdfEmbed({ src, label, mode, fetchImpl = fetch, builtInViewer }:
   useEffect(() => {
     if (shown === 'show') setOpenForMe(false);
   }, [shown]);
+
+  const replaceWith = async (file: File | undefined) => {
+    if (!file || !host || target === null) return;
+    const docName = getEditorDocName(host.editor);
+    if (docName === null) return;
+    setReplacing(true);
+    const outcome = await replacePdf(target, file, `${docName}.md`, fetchImpl);
+    setReplacing(false);
+    if (outcome.ok) {
+      setThumbFailed(false);
+      setVersion((v) => v + 1);
+      toast.success(t`Replaced ${name}. The old version stays in the history.`);
+    } else {
+      toast.error(outcome.message ?? t`Couldn't replace the file. Try again.`);
+    }
+  };
 
   const changeMode = (checked: boolean) => {
     if (!host) return;
@@ -167,6 +193,36 @@ export function PdfEmbed({ src, label, mode, fetchImpl = fetch, builtInViewer }:
               <Download className="size-3.5" aria-hidden="true" />
               {t`Download`}
             </a>
+            {editable ? (
+              <>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="h-auto gap-1 px-1 py-0 text-xs font-normal text-muted-foreground"
+                  disabled={replacing}
+                  onClick={() => fileInput.current?.click()}
+                  data-testid="pdf-embed-replace"
+                >
+                  <RefreshCw className="size-3.5" aria-hidden="true" />
+                  {t`Replace file`}
+                </Button>
+                <Input
+                  ref={fileInput}
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  className="hidden"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  data-testid="pdf-embed-replace-input"
+                  onChange={(event) => {
+                    const chosen = event.target.files?.[0];
+                    event.target.value = '';
+                    void replaceWith(chosen);
+                  }}
+                />
+              </>
+            ) : null}
           </>
         ) : null}
       </div>
@@ -205,7 +261,7 @@ export function PdfEmbed({ src, label, mode, fetchImpl = fetch, builtInViewer }:
           >
             {thumbnailReady && target !== null ? (
               <img
-                src={pdfThumbnailUrl(target)}
+                src={pdfThumbnailUrl(target, 'small', undefined, known?.hash)}
                 alt={t`First page of ${name}`}
                 loading="lazy"
                 width={160}

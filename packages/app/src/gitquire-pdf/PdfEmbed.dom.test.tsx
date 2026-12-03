@@ -1,7 +1,12 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Editor } from '@tiptap/core';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+
+const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+vi.mock('sonner', () => ({ toast: toastMock }));
+
 import { JsxComponentHostProvider } from '@/editor/components/jsx-host-context';
+import { setEditorDocName } from '@/editor/extensions/doc-context';
 import { PdfEmbed, setPdfEmbedMode } from './PdfEmbed';
 import {
   hasBuiltInPdfViewer,
@@ -144,6 +149,80 @@ describe('PdfEmbed', () => {
     expect(bar.getAttribute('aria-label')).toBe('PDF Report');
     expect(screen.getByTestId('pdf-embed-open').getAttribute('href')).toBe('/a%20b.pdf');
     expect(screen.getByTestId('pdf-embed-download').getAttribute('download')).toBe('a b.pdf');
+  });
+});
+
+describe('Replace file', () => {
+  test('uploads the new PDF under the same name and shows its new thumbnail', async () => {
+    const { editor } = fakeEditor();
+    setEditorDocName(editor, 'notes');
+    const calls: Array<{ url: string; body?: FormData }> = [];
+    let hash = 'a'.repeat(40);
+    const fetchImpl = vi.fn(async (url: string, init?: RequestInit) => {
+      calls.push({ url, body: init?.body as FormData | undefined });
+      if (url === '/api/upload') {
+        hash = 'b'.repeat(40);
+        return new Response(JSON.stringify({ src: 'r.pdf', path: 'notes.assets/r.pdf' }));
+      }
+      return new Response(JSON.stringify({ ...ready, hash }));
+    }) as unknown as typeof fetch;
+    render(
+      <JsxComponentHostProvider value={{ editor, getPos: () => 1, addChild: null }}>
+        <PdfEmbed src="/notes.assets/r.pdf" fetchImpl={fetchImpl} builtInViewer />
+      </JsxComponentHostProvider>,
+    );
+    const img = await screen.findByAltText('First page of r.pdf');
+    expect(img.getAttribute('src')).toContain(`&v=${'a'.repeat(40)}`);
+    const input = screen.getByTestId('pdf-embed-replace-input') as HTMLInputElement;
+    const file = new File(['%PDF-1.4'], 'new.pdf', { type: 'application/pdf' });
+    fireEvent.change(input, { target: { files: [file] } });
+    await waitFor(() => expect(toastMock.success).toHaveBeenCalled());
+    const upload = calls.find((call) => call.url === '/api/upload');
+    expect(upload?.body?.get('replace')).toBe('notes.assets/r.pdf');
+    expect(upload?.body?.get('parentDocName')).toBe('notes.md');
+    await waitFor(() =>
+      expect(screen.getByAltText('First page of r.pdf').getAttribute('src')).toContain(
+        `&v=${'b'.repeat(40)}`,
+      ),
+    );
+  });
+
+  test("shows the server's reason when the replacement is refused", async () => {
+    const { editor } = fakeEditor();
+    setEditorDocName(editor, 'notes');
+    const fetchImpl = vi.fn(async (url: string) =>
+      url === '/api/upload'
+        ? new Response(
+            JSON.stringify({ title: 'This file is larger than the upload limit of 25 MB.' }),
+            {
+              status: 413,
+            },
+          )
+        : new Response(JSON.stringify(ready)),
+    ) as unknown as typeof fetch;
+    render(
+      <JsxComponentHostProvider value={{ editor, getPos: () => 1, addChild: null }}>
+        <PdfEmbed src="/r.pdf" fetchImpl={fetchImpl} builtInViewer />
+      </JsxComponentHostProvider>,
+    );
+    const input = (await screen.findByTestId('pdf-embed-replace-input')) as HTMLInputElement;
+    fireEvent.change(input, { target: { files: [new File(['x'], 'big.pdf')] } });
+    await waitFor(() =>
+      expect(toastMock.error).toHaveBeenCalledWith(
+        'This file is larger than the upload limit of 25 MB.',
+      ),
+    );
+  });
+
+  test('a reader who cannot edit has no Replace button', async () => {
+    const { editor } = fakeEditor(false);
+    render(
+      <JsxComponentHostProvider value={{ editor, getPos: () => 1, addChild: null }}>
+        <PdfEmbed src="/r.pdf" fetchImpl={facts(ready)} builtInViewer />
+      </JsxComponentHostProvider>,
+    );
+    await screen.findByRole('switch');
+    expect(screen.queryByTestId('pdf-embed-replace')).toBeNull();
   });
 });
 

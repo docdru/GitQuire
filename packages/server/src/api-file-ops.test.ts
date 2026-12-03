@@ -1312,6 +1312,54 @@ describe('file operation API routes', () => {
     expect(body.deletedDocNames).toEqual(['trash-me']);
   });
 
+  test('renames a PDF and rewrites its embeds, keeping each display mode (F6)', async () => {
+    const dir = setupTmpDir();
+    mkdirSync(join(dir, 'docs/media'), { recursive: true });
+    writeFileSync(join(dir, 'docs/media/report.pdf'), '%PDF-1.4\n', 'utf-8');
+    writeFileSync(
+      join(dir, 'docs/guide.md'),
+      [
+        '# Guide',
+        '',
+        '[report.pdf](./media/report.pdf "pdf")',
+        '',
+        "[Quarterly](<media/report.pdf#page=3> 'PDF show')",
+        '',
+        'See [the report](./media/report.pdf) for details.',
+        '',
+      ].join('\n'),
+      'utf-8',
+    );
+    writeFileSync(join(dir, 'other.md'), '[report.pdf](docs/media/report.pdf "pdf")\n', 'utf-8');
+    const contentFilter = createContentFilter({ projectDir: dir, contentDir: dir });
+
+    const result = await callApi(
+      dir,
+      '/api/rename-path',
+      'POST',
+      { kind: 'asset', fromPath: 'docs/media/report.pdf', toPath: 'files/q3 report.pdf' },
+      { contentFilter },
+    );
+
+    expect(result.status).toBe(200);
+    expect(readFileSync(join(dir, 'files/q3 report.pdf'), 'utf-8')).toBe('%PDF-1.4\n');
+    expect(readFileSync(join(dir, 'docs/guide.md'), 'utf-8')).toBe(
+      [
+        '# Guide',
+        '',
+        '[report.pdf](../files/q3%20report.pdf "pdf")',
+        '',
+        "[Quarterly](<../files/q3%20report.pdf#page=3> 'PDF show')",
+        '',
+        'See [the report](../files/q3%20report.pdf) for details.',
+        '',
+      ].join('\n'),
+    );
+    expect(readFileSync(join(dir, 'other.md'), 'utf-8')).toBe(
+      '[report.pdf](files/q3%20report.pdf "pdf")\n',
+    );
+  });
+
   test('renames an asset and rewrites markdown references', async () => {
     const dir = setupTmpDir();
     mkdirSync(join(dir, 'docs/media'), { recursive: true });

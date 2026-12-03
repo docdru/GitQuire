@@ -2064,6 +2064,9 @@ msgstr "সার্ভার পুনরায় চালুর পর আ�
 msgid "Couldn't rename template: {0}"
 msgstr "টেমপ্লেটের নাম বদলানো যায়নি: {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "{filePath}-এর দ্বন্দ্ব মীমাংসা করা যায়নি।"
 
@@ -5936,6 +5939,9 @@ msgstr "বর্তমান মিল বদলান"
 msgid "Replace current match from field"
 msgstr "ফিল্ড থেকে বর্তমান মিল বদলান"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "কী বদলান"
 
@@ -5943,6 +5949,9 @@ msgid "Replace the active match from the replace field."
 msgstr "বদলানোর ফিল্ড থেকে সক্রিয় মিলটি বদলান।"
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"

@@ -2068,6 +2068,9 @@ msgstr "伺服器重新啟動後無法重新連線"
 msgid "Couldn't rename template: {0}"
 msgstr "無法重新命名範本：{0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "無法解決 {filePath} 的衝突。"
 
@@ -5940,6 +5943,9 @@ msgstr "取代目前的相符項"
 msgid "Replace current match from field"
 msgstr "用輸入框中的內容取代目前的相符項"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "更換金鑰"
 
@@ -5947,6 +5953,9 @@ msgid "Replace the active match from the replace field."
 msgstr "用取代輸入框中的內容取代目前的相符項。"
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"
