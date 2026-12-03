@@ -62,6 +62,13 @@ page is renamed or moved. A broken-links list shows every link to a page that do
 where it comes from. Typed links (`supersedes:: [[Decision 9]]`, or a property such as
 `blocks: "[[Task B]]"`) say how pages relate and show up in links, backlinks and the graph.
 
+### 📎 PDFs in pages
+
+Drop a PDF into a page: it is stored in the repository beside the page and shows as a thumbnail
+of its first page, or in full with one click. Search finds words inside PDFs and opens the file at
+the right page, and AI assistants can read them. In the Markdown it stays an ordinary link. See
+[Files and PDFs](./docs/content/features/files-and-pdfs.mdx).
+
 ### 💬 Comments inside the file
 
 Select text and choose **Comment** (or press ⇧⌘M) to start a thread. Reply, `@mention` teammates
@@ -108,7 +115,7 @@ due: 2026-12-01
 - [x] Collect screenshots
 ```
 
-The **Views** button shows them as a filterable **table**, a drag-and-drop **board** grouped by
+The **Views** button shows them as a filterable, sortable **table**, a drag-and-drop **board** grouped by
 any property (moving a card commits the change in your name), and an **action items** list of
 every checkbox across the wiki, grouped by page, due date or person. Ticking an item there writes
 `[x]` into the page, committed in your name, with undo. A due date goes in the item:
@@ -140,7 +147,8 @@ A formatting toolbar above the on-screen keyboard, and installable as a home-scr
 
 Chat with Claude or Mistral in a side pane: it searches and reads the wiki and, when you ask,
 writes or edits pages as you. Each person adds their own API key and pays the provider directly;
-chats stay private to them for 90 days and can be saved as a page.
+chats stay private to them for 90 days and can be saved as a page. It knows GitQuire's page
+features, so it can add a view, a mirror or typed links when you ask.
 
 ### 🤖 Bring your own AI agent
 
@@ -199,6 +207,7 @@ Done:
 9. **Several wikis and Git hosts**: one front door serves any number of wikis from GitHub and a
    Forgejo server, each person sees only the wikis they can write to, and one AI connection per host
    reaches all of them.
+10. **Files and PDFs**: PDFs shown in pages, found by search and read by AI assistants.
 
 Next, depending on feedback:
 

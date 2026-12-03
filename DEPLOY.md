@@ -370,8 +370,10 @@ the logs (only the login) or other people's answers.
 
 Typing `@` in a comment or a page offers the people who use this wiki: everyone who has signed in
 to it and the repository's collaborators with write access (read through the host, cached for ten
-minutes; if the host refuses, only those who signed in are offered). Action items that mention
-someone (`- [ ] … @alice`) notify them like comments do.
+minutes; if the host refuses, only those who signed in are offered). Bot accounts are left out:
+the Forgejo bot account (the owner of `GITQUIRE_HOST_<KEY>_TOKEN`), GitHub collaborators of type
+Bot and any `…[bot]` login. Action items that mention someone (`- [ ] … @alice`) notify them like
+comments do.
 
 ## Chat notifications
 
