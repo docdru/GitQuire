@@ -148,3 +148,12 @@ board in **Views**. In history and diff views the text is always shown, and noth
 | `done: show` | Action items: also show finished ones |
 
 Other GitHub tools show the block as plain code, so the page still reads well there.
+
+## Views made by AI
+
+The [AI chat](./ai-chat.mdx) and [connected AI assistants](./connect-ai.mdx) know the view block and
+can add one to a page or create a saved view in `views/` when you ask, for example *add a timeline
+of this year's decisions to the project page*. They look up which properties the pages use first.
+When a write puts a view block into a page, GitQuire checks it and tells the assistant about any
+line it cannot read, such as an unknown `view:` kind or a `group:` in a table, so the assistant can
+fix it. Agents that work through Git find the same rules in the wiki's `AGENTS.md`.

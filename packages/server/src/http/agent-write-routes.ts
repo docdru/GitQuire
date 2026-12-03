@@ -92,6 +92,7 @@ import {
 } from '../frontmatter-malformed-error.ts';
 import { recordFrontmatterEditSurface } from '../frontmatter-telemetry.ts';
 import { boardWriterIdentity } from '../gitquire/board-identity.ts';
+import { viewBlockWarnings } from '../gitquire/view-block-warnings.ts';
 import type { LinkAdvisoryPolicy, PrepareWriteLinkAdvisory } from '../link-advisory-policy.ts';
 import { getLogger } from '../logger.ts';
 import type { MergeHistoryRecorder } from '../merge-history.ts';
@@ -543,6 +544,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           ...(writeMdWarning ? [writeMdWarning] : []),
           ...(renderWarnings ?? []),
           ...(await computeLintViolations(writtenSource, resolvedDocName, linkPolicy)),
+          ...viewBlockWarnings(writtenSource),
           ...linkAdvisory.warnings,
         ];
         const writeMdBody = {
@@ -1149,6 +1151,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             ...(patchWarning ? [patchWarning] : []),
             ...(renderWarnings ?? []),
             ...(await computeLintViolations(patchedSource, docName, linkPolicy)),
+            ...viewBlockWarnings(patchedSource),
             ...linkAdvisory.warnings,
           ];
           const patchBody = {

@@ -15,6 +15,7 @@ const WIKI_TOOL_NAMES = [
   'write',
   'edit',
   'move',
+  'palette',
 ] as const;
 
 const WORKSPACE_TOOL = 'workspace';

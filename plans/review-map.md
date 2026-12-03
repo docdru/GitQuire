@@ -95,6 +95,8 @@ Sent through `[[related.rules]]` in `.github/ai-review.toml` when a path they go
 
 - `packages/server/src/gitquire/front-door/hosts.ts` (`hosts-one-door` B1), for changes under `front-door/` and `host/`.
 
+- `packages/server/src/gitquire/authoring-guide.ts` (how assistants write GitQuire's page features), for changes to the view block grammar (`core/src/gitquire/view-block.ts`, `app/src/lib/gitquire/view-block.ts`), `agents-file.ts`, the chat prompt (`chat/agent.ts`) and `mcp/tools/palette.ts`: what the guide tells assistants must match what the editor reads.
+
 ## Seams where a mistake leaks or loses work
 
 | Seam | What can go wrong | Requirement |

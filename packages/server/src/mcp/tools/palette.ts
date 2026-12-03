@@ -7,11 +7,13 @@ import {
   projectFull,
 } from '@gitquire/core';
 import { z } from 'zod';
+import { PAGE_FEATURE_FORMS } from '../../gitquire/authoring-guide.ts';
 import type { ConfigOrResolver, ServerInstance } from './shared.ts';
 import { outputSchemaWithText, ROUTED_CWD_DESCRIPTION, textPlusStructured } from './shared.ts';
 
 const DESCRIPTION = [
   'Read the authoring palette: markdown-native components/examples/guidance, themed html preview embedPatterns (charts, stat cards, SVG, interactive controls), and CSS tokens. No running OK server needed. Optional components:[ids] adds full JSX props in componentDetails plus notFound; ids are case-sensitive, max 32. cwd selects project.',
+  "GitQuire's own page features are components too: Properties (frontmatter objects), View (gitquire-view blocks), ActionItem, Mention, TypedLink, CommentThread and Mirror. Read their entry before writing one.",
   'Prefer native forms: > [!NOTE], <details>, mermaid fences, $math$. For interactive HTML/JS/CSS use html preview starters and var(--chart-1)/var(--foreground) tokens for light/dark themes. Inside SVG use style="fill: var(--chart-1)", not a fill presentation attribute.',
   'Delimiters are live even in ordinary prose: ==highlight==, $inline math$/$$block math$$, %%comment%% and <!-- comment --> (HIDES text), ~~strikethrough~~. Keep literal pairs in an inline code span or backslash-escape either delimiter. For ~~ escape BOTH tildes on both sides; one-sided escaping is rewritten on save.',
   'Preview iframes have open network access for external HTTPS resources/fetch/fonts/maps. They are sandboxed null-origin frames and cannot access the knowledge base, cookies or auth.',
@@ -142,7 +144,8 @@ const AUTHORING_FORMS: readonly AuthoringFormSeed[] = [
   {
     id: 'Comment',
     fallbackDisplayName: 'Comment',
-    description: 'Author-only note, hidden from the rendered document.',
+    description:
+      'Author-only note, hidden from the rendered document. Not a GitQuire comment thread (see CommentThread).',
     authoring: 'markdown',
     example: '%%Not shown to readers.%%\n\n<!-- Also not shown to readers. -->',
     guidance:
@@ -164,8 +167,9 @@ const AUTHORING_FORMS: readonly AuthoringFormSeed[] = [
     authoring: 'jsx',
     example:
       '<Tabs>\n  <Tab label="First">First panel content.</Tab>\n  <Tab label="Second">Second panel content.</Tab>\n</Tabs>',
-    guidance: 'Tabs is the one canonical with no markdown-native form — write the JSX directly.',
+    guidance: 'Tabs has no markdown-native form — write the JSX directly.',
   },
+  ...PAGE_FEATURE_FORMS,
 ];
 
 interface AuthoringComponent {
