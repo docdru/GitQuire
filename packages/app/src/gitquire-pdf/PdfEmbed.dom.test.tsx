@@ -233,6 +233,14 @@ describe('helpers', () => {
     expect(dispatch).not.toHaveBeenCalled();
   });
 
+  test('setPdfEmbedMode leaves other components alone', () => {
+    const { editor, dispatch } = fakeEditor();
+    const node = editor.state.doc.nodeAt(1) as unknown as { attrs: Record<string, unknown> };
+    node.attrs.componentName = 'File';
+    expect(setPdfEmbedMode(editor, 1, 'show')).toBe(false);
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
   test('targets', () => {
     expect(pdfTargetFromSrc('/a/b.pdf#page=2')).toEqual({ path: 'a/b.pdf', page: 2 });
     expect(pdfTargetFromSrc('./a/my%20b.pdf')).toEqual({ path: 'a/my b.pdf', page: null });
