@@ -269,8 +269,9 @@ export function createGitHubPullsClient(
     );
     if (status !== 200 || !Array.isArray(body)) fail(status, body, 'Listing collaborators');
     return body.flatMap((raw): RepoCollaborator[] => {
-      const user = raw as { id?: unknown; login?: unknown; avatar_url?: unknown };
+      const user = raw as { id?: unknown; login?: unknown; avatar_url?: unknown; type?: unknown };
       if (typeof user.id !== 'number' || typeof user.login !== 'string') return [];
+      if (user.type === 'Bot') return [];
       return [
         {
           id: user.id,
