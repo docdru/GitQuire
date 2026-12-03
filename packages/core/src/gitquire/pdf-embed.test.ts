@@ -162,24 +162,17 @@ describe('PDF embed in Markdown', () => {
   });
 
   test.each([
-    ['a quote', '> [Report](r.pdf\n> "pdf")\n'],
-    ['a list', '- [Report](r.pdf\n  "pdf")\n'],
-    ['a list in a quote', '> - [Report](r.pdf\n>   "pdf")\n'],
+    ['a quote', '> [Report](r.pdf\n> "pdf")\n', '> [Report](r.pdf "pdf")\n'],
+    ['a list', '- [Report](r.pdf\n  "pdf")\n', '- [Report](r.pdf "pdf")\n'],
+    ['a list in a quote', '> - [Report](r.pdf\n>   "pdf")\n', '> - [Report](r.pdf "pdf")\n'],
   ])(
-    'a link wrapped over two lines in %s stays one embed through saves and toggles',
-    (_, source) => {
-      let page = source;
-      for (let round = 0; round < 3; round++) {
-        page = md.serialize(md.parse(page));
-        expect(embeds(md.parse(page))).toHaveLength(1);
-      }
-      const stable = page;
-      expect(md.serialize(md.parse(stable))).toBe(stable);
-      const shown = md.serialize(withMode(md.parse(stable), 'show'));
-      expect(embeds(md.parse(shown))[0]?.attrs?.props?.mode).toBe('show');
-      const back = md.serialize(withMode(md.parse(shown), 'thumbnail'));
-      expect(back).toBe(stable);
-      expect(back).not.toContain('> >');
+    'a link wrapped over two lines in %s is written on one line and stays one embed',
+    (_, source, written) => {
+      expect(md.serialize(md.parse(source))).toBe(written);
+      expect(embeds(md.parse(written))).toHaveLength(1);
+      const shown = md.serialize(withMode(md.parse(source), 'show'));
+      expect(shown).toBe(written.replace('"pdf"', '"pdf show"'));
+      expect(md.serialize(withMode(md.parse(shown), 'thumbnail'))).toBe(written);
     },
   );
 
