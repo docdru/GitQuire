@@ -33,6 +33,7 @@ export const PALETTE_DESCRIPTOR_NAMES = [
   'GFMCallout',
   'CommonMarkImage',
   'HtmlDetailsToggle',
+  'Accordion',
   'Math',
   'DollarMath',
   'MathFence',
@@ -158,6 +159,7 @@ export function paletteFor(node: PmNode): Element | null {
       return calloutPalette(props);
     case 'Toggle':
     case 'HtmlDetailsToggle':
+    case 'Accordion':
       return togglePalette(props);
     case 'img':
     case 'CommonMarkImage':

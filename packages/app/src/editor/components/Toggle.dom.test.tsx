@@ -62,13 +62,20 @@ function isOpen(block: Element | null): boolean {
   return block?.getAttribute('data-open') === 'true';
 }
 
+const TOGGLE_PROP_NAMES = ['title', 'defaultOpen', 'icon', 'description', 'id', 'name', 'heading'];
+const DETAILS_PROP_NAMES = ['title', 'defaultOpen', 'id', 'name'];
+
 function renderEditable(
   props: Parameters<typeof Toggle>[0],
   editor: Editor = mountEditor([{ type: 'paragraph' }]),
+  propNames: readonly string[] = TOGGLE_PROP_NAMES,
 ) {
   const setProp = vi.fn();
+  const hasProp = (name: string) => propNames.includes(name);
   const view = render(
-    <JsxComponentHostProvider value={{ editor, getPos: () => TOGGLE_POS, addChild: null, setProp }}>
+    <JsxComponentHostProvider
+      value={{ editor, getPos: () => TOGGLE_POS, addChild: null, setProp, hasProp }}
+    >
       <Toggle {...props}>
         <p>body</p>
       </Toggle>
@@ -149,6 +156,45 @@ describe('Toggle in the editor', () => {
 
     fireEvent.change(select, { target: { value: 'none' } });
     expect(setProp).toHaveBeenLastCalledWith('heading', undefined);
+  });
+
+  test('a plain <details> block has no style select, since it cannot save a heading', () => {
+    const editor = mountEditor([{ type: 'paragraph' }]);
+    const { container } = renderEditable({ title: 'Hi' }, editor, DETAILS_PROP_NAMES);
+    expect(container.querySelector('select.toggle-style-select')).toBeNull();
+    expect(container.querySelector('input.toggle-title-input')).not.toBeNull();
+  });
+
+  test('a <details> title holding HTML is shown as text, not edited in place', () => {
+    const editor = mountEditor([{ type: 'paragraph' }]);
+    const { container } = renderEditable(
+      { title: '<strong>Bold</strong> title' },
+      editor,
+      DETAILS_PROP_NAMES,
+    );
+    expect(container.querySelector('input.toggle-title-input')).toBeNull();
+    expect(container.querySelector('.toggle-title')?.textContent).toBe(
+      '<strong>Bold</strong> title',
+    );
+  });
+
+  test('a Toggle title with & stays editable', () => {
+    const { container } = renderEditable({ title: 'A & B' });
+    expect(container.querySelector<HTMLInputElement>('input.toggle-title-input')?.value).toBe(
+      'A & B',
+    );
+  });
+
+  test('Escape leaves the title with a caret, not a selection of the whole block', () => {
+    const { container, editor } = renderEditable({ title: 'Setup' });
+    const input = container.querySelector<HTMLInputElement>('input.toggle-title-input');
+    if (!input) throw new Error('no title input');
+    act(() => {
+      editor.commands.setNodeSelection(TOGGLE_POS);
+    });
+    fireEvent.keyDown(input, { key: 'Escape' });
+    expect(editor.state.selection.empty).toBe(true);
+    expect(editor.state.selection.constructor.name).toBe('TextSelection');
   });
 
   test('a heading title carries its level for styling', () => {

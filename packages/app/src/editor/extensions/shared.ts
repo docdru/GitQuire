@@ -37,6 +37,7 @@ import { TableInsertControls } from './table-insert-controls';
 import { TableRowEnter } from './table-row-enter';
 import { TagClickPlugin } from './tag-click-plugin';
 import { Tag } from './tag-view';
+import { ToggleTitleKeys } from './toggle-title-keys';
 import { TrailingAffordance } from './trailing-affordance';
 import { WikiLink } from './wiki-link';
 import { WikiLinkEmbed } from './wiki-link-embed';
@@ -81,6 +82,7 @@ export const sharedExtensions = [
   SuggestionCompositionEnd,
   FormattingShortcuts,
   TabFocusTrap,
+  ToggleTitleKeys,
   FileHandler.configure({
     onDrop(editor, files, pos) {
       for (const file of files) {
