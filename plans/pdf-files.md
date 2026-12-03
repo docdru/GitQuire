@@ -1,0 +1,134 @@
+# PDF files in a wiki
+
+The owner's plan is the project doc `claude/gitquire-plan-pdf-files.md` (written 2026-12-03 without reading the code). This file holds the plan in short, the stage 0 findings from `main` at `fe8dcf8` (1.1.0 plus the arm64 image), the design as built and the choices made on the owner's behalf. Pull requests go into the feature branch `pdf-files`; the owner merges `pdf-files` into `main`.
+
+## The plan in short
+
+A person drops a PDF into a page. It is stored in the wiki's Git repository like any other file, appears in the page either as a **small thumbnail** or as the **shown PDF**, can be switched between the two with one click, is found by search, and can be read by an AI assistant through the MCP.
+
+### Decided by the owner (2026-12-03)
+
+Every PDF in a page has a toggle between "Show PDF" and a small thumbnail.
+
+### Recommended, not yet confirmed (built as written)
+
+| Point | Built as |
+| --- | --- |
+| Storage | Plain files in the wiki repository, no Git LFS |
+| Upload limit | 25 MB per file, `GITQUIRE_UPLOAD_MAX_MB`, for all uploads |
+| Default display | Thumbnail |
+| Where the choice is kept | In the page's Markdown; a reader can open a thumbnail for themselves without changing the page |
+| Thumbnails | Made on the server from page 1 with `pdftoppm` (poppler-utils), kept under `.gitquire/local/pdf/`, never committed |
+| Shown PDF | The browser's own PDF viewer in a frame; where the browser has none (most phones), a larger first-page image with an "Open" button |
+| Text for search and AI | `pdftotext` on the server into the local search index, never committed |
+| Replacing a PDF | "Replace file" overwrites under the same name |
+| pdf.js | Removed from the browser bundle |
+
+### Requirements
+
+| # | Requirement |
+| --- | --- |
+| F1 | A PDF, its thumbnail and its text are reachable only by people and agents who can open that wiki now |
+| F2 | Nothing derived from a PDF (thumbnail, text) is committed or pushed |
+| F3 | A damaged, encrypted or hostile PDF cannot stall or crash a wiki process: child process, limits, one failure recorded per file hash |
+| F4 | The toggle changes only that embed's option; the surrounding Markdown is byte-for-byte the same |
+| F5 | Outside GitQuire the embed reads as a link to the file |
+| F6 | Renaming or moving a PDF updates every embed and link, in one commit, as for pages |
+| F7 | A page with 20 PDF thumbnails loads no PDF and no PDF code in the browser |
+| F8 | An upload above the limit or not starting with `%PDF-` leaves nothing behind on disk |
+| F9 | Replace keeps the name; the new thumbnail and text appear without a restart |
+
+## Stage 0 findings
+
+### The inherited PDF block and pdf.js
+
+- **Still there.** `packages/app/src/editor/components/Pdf.tsx` (531 lines) and `pdf-layout.ts` render a multi-page viewer with thumbnails, page navigation and zoom on `pdfjs-dist` 6 (`packages/app/package.json`). It is registered as the JSX component `Pdf` in `packages/core/src/registry/built-ins.ts` with the props `src`, `title`, `anchor`, offered in the slash menu ("Multi-page PDF viewer…"), and used a second time by `AssetPreview.tsx`, the viewer for a `.pdf` opened from the file tree.
+- **Markup it writes:** `<Pdf src="./page.assets/report.pdf" />`, optionally with `title` and `anchor="page=3&height=600"`.
+- **What the hosts show for it:** nothing. GitHub drops the unknown element; the paragraph is empty (probe below).
+
+### What the editor does with a dropped PDF today
+
+- `pickInsertShape` (`packages/app/src/editor/image-upload/index.ts`) sends `pdf` to the `jsx-file` branch, because `pdf` is in `FILE_ATTACHMENT_EXTENSIONS`: the editor inserts the compat component `WikiEmbedFile`, which renders as the `File` row (icon, name, size) and is written as **`![[report.pdf]]`** (`serializeWikiEmbed`). The inherited `Pdf` block is never used for a dropped file.
+- An inline `![[x.pdf]]` (`wikiLinkEmbed`) renders as a chip that opens the file.
+- Images are written as `<img src="./page.assets/x.png" />`, videos and audio as `<video>`/`<audio>`.
+
+### Uploads, attachments, limits
+
+- `POST /api/upload` (`packages/server/src/http/file-ops-routes.ts`, `handleUploadAsset`): busboy with `files: 1, fields: 10, fieldSize: 2 KiB`, **no file size limit at all** and no content check; the file streams into a temp file under the project, is hashed, then `AssetService.storeUpload` places it.
+- Placement: `content.attachmentFolderPath`, default `./{{filename}}.assets`, so a PDF dropped on `notes.md` lands in `notes.assets/report.pdf`. Same content in the same folder is reused (dedup by hash); a different file with the same name gets a numbered name.
+- The MCP `write` tool uploads through the same route (`packages/server/src/mcp/tools/write.ts`), so a limit there applies to agents too.
+- The front door forwards the body unchanged; no limit anywhere in front.
+
+### File serving
+
+- Files in the wiki are served at their own path by `sirv` behind `createAssetServeMiddleware` (`packages/server/src/asset-serve-middleware.ts`): `X-Content-Type-Options: nosniff`, `Content-Disposition` `inline` for `INLINE_RENDERABLE_EXTENSIONS` (PDF included), a CSP only for SVG and HTML. `sirv` answers `Range` requests (`206`, `Accept-Ranges: bytes`). Ignored paths and `.gitquire/local` are never served.
+- `GET /api/asset?path=` serves the same with `Cache-Control: no-store`, without range support.
+- Under the front door, the app reaches its wiki through `/w/<host>/<owner>/<repo>/…`; `withWikiPrefix` (`packages/app/src/lib/gitquire/wiki-prefix.ts`) adds it. The editor's `resolvedSrc` for an upload is `/<path>` without the prefix, and only the front door's `Referer` catch-all makes such addresses work. A link opened with `rel="noreferrer"` in a new tab has no `Referer` and gets "not a wiki": **PDF addresses must carry the prefix**, as the plan says.
+
+### Content-Security-Policy and frames
+
+- The app shell's policy (`packages/core/src/app-shell-csp.ts`) sets `script-src`, `worker-src`, `object-src 'none'`, `base-uri`; **no `frame-src` and no `default-src`**, so a same-origin frame is allowed. No `X-Frame-Options` anywhere.
+- **Tried in Chrome 158 (headless, its built-in viewer):** a PDF in a plain `<iframe>` shows; in **any `sandbox`ed iframe** (empty, `allow-scripts`, `allow-scripts allow-same-origin`) Chrome refuses it (grey "blocked" page). A PDF answered with `Content-Security-Policy: frame-ancestors 'self'`, with `sandbox`, or with `sandbox; default-src 'none'; frame-ancestors 'self'` shows.
+- Other browsers, from their bug trackers and Redmine's history (not tried here): Safari does not show a PDF answered with a `sandbox` policy (Redmine dropped `sandbox` for PDFs for that reason, Defect #40647); Firefox's viewer had to be fixed twice for policies on the PDF response (Mozilla bugs 889320, 1582115) and does not show PDFs in sandboxed frames (bug 1724924).
+
+### Search and MCP with files that are not Markdown
+
+- Search (`/api/search`, MCP `search`) indexes every file's name and path; **only Markdown bodies are indexed**, other files are name-only (the MCP description says so).
+- There is **no MCP read tool**: agents read with `exec` (`cat`, `grep` in a sandboxed shell over the wiki). `exec` refuses binary files, a `.pdf` among them, with "exec returns text only". `.gitquire/local` is hidden from `exec`.
+
+### What GitHub and Forgejo render for the candidate markup
+
+Rendered by GitHub itself (a probe file on the unmerged branch `pdf/probe-render`, read back through the contents API as HTML):
+
+| Candidate | GitHub shows |
+| --- | --- |
+| A `![[report.pdf]]` | the literal text `![[report.pdf]]` |
+| B `![[report.pdf\|show]]` | the literal text |
+| C `[report.pdf](docs/report.pdf "pdf")` | a link to the file, tooltip "pdf" |
+| D `[report.pdf](docs/report.pdf#page=3 "pdf show")` | a link to the file at page 3, tooltip "pdf show" |
+| E `![report.pdf](docs/report.pdf)` | a broken image inside a link to the file |
+| F `<Pdf src="docs/report.pdf" />` | nothing |
+
+Forgejo: the "Forgejo tests" workflow's job `forgejo-rows` gets a findings step, `.github/prototypes/pdf_markup.py`, that renders the same text with Forgejo 15 (the `/markdown` API in `gfm` and `file` mode and a real file view) and prints it in the job log. Its result is recorded under "Forgejo's rendering" below once the job has run.
+
+### Other findings
+
+- The editor reads and writes Obsidian wiki links (`[[page]]`) for pages; GitHub shows those as text too, so the plan's "follow the wiki links" would have inherited that. The PDF embed does not follow them (below).
+- `.gitquire/local/` is in the wiki's `.gitignore` written by GitQuire and is skipped by the content filter and by `exec`, so derived files there are never committed (F2) or shown.
+- poppler-utils is not in the image (`Dockerfile`: `git ca-certificates curl procps lsof`).
+
+## Changed design
+
+Three findings change the plan's design.
+
+1. **Markup (F5).** `![[report.pdf]]` reads as literal text on GitHub, and the image form shows a broken image. The one markup is a **Markdown link whose title names the embed**:
+
+   ```markdown
+   [report.pdf](notes.assets/report.pdf "pdf")
+   [report.pdf](notes.assets/report.pdf "pdf show")
+   [Quarterly report](notes.assets/report.pdf#page=3 "pdf show")
+   ```
+
+   - It is an embed only when the link is **alone in its paragraph**, points to a `.pdf` inside the wiki (relative, no scheme) and its title is `pdf` (thumbnail) or `pdf show` (shown PDF), case ignored. Anything else, including the same link inside running text, stays a plain link.
+   - The link text is the label (the file name by default). `#page=N` opens at a page and works in every browser's viewer outside GitQuire too.
+   - Outside GitQuire it is a plain link to the file with a small tooltip (C and D above).
+   - A dropped or inserted PDF is written in this form. `![[report.pdf]]` is still read as the general file row it is today (Obsidian compatibility for all files), and the inherited `<Pdf>` block is removed with no compatibility.
+
+2. **No sandbox on the frame.** Chrome does not show a PDF in a sandboxed frame, and Safari does not show one answered with a `sandbox` policy. The protection is instead: only files that start with `%PDF-` are accepted as PDFs; they are served as `application/pdf` with `nosniff` (never read as HTML), `Content-Disposition: inline` and `Content-Security-Policy: frame-ancestors 'self'`, so only GitQuire's own pages can frame them. The browser's PDF viewer runs PDF content in its own isolated viewer, never with the page's origin.
+
+3. **The MCP "read tool" is `exec`.** `cat`, `head` and the like on a `.pdf` answer its extracted text, page by page, instead of the binary refusal; listing and search include PDFs.
+
+Everything else in the plan stands.
+
+## Assumptions
+
+Choices made where the plan was silent. Change freely.
+
+1. The embed's option lives in the link title (`pdf`, `pdf show`), not in the link text or the address, so the address stays the file's real address and the text stays the reader's label.
+2. A PDF link with the embed title inside running text is a plain link; the title is kept as written.
+3. Thumbnail and text files are named by the Git blob hash of the PDF's bytes (`git hash-object`), computed by the server, so a file that is not committed yet (a draft, a fresh upload) has the same name it will have once committed.
+4. The probe branch `pdf/probe-render` is not merged and can be deleted.
+
+## Forgejo's rendering
+
+To be filled in from the `forgejo-rows` job log of the P0 pull request.
