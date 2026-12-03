@@ -23,6 +23,7 @@ export interface WorkspaceEntry {
 export interface WorkspaceSearchEntry extends WorkspaceEntry {
   snippet?: string;
   score?: number;
+  page?: number;
 }
 
 interface HighlightSegment {
@@ -211,6 +212,7 @@ interface WorkspaceSearchApiResponse {
     title?: string;
     snippet?: string;
     score?: number;
+    page?: number;
   }>;
   truncated?: boolean;
   ready?: boolean;
@@ -243,6 +245,7 @@ function toWorkspaceSearchEntry(
     ...(row.title && { title: row.title }),
     ...(row.snippet && { snippet: row.snippet }),
     ...(typeof row.score === 'number' && { score: row.score }),
+    ...(typeof row.page === 'number' && row.page > 0 && { page: row.page }),
   };
 }
 

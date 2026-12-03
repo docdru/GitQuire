@@ -6,6 +6,7 @@ import { isAbsolute, relative, resolve } from 'node:path';
  * the root. Keep package.json at or above that containment floor.
  */
 import { Bash, OverlayFs } from 'just-bash';
+import { PdfTextFs, type PdfTextReader } from '../gitquire/pdf/pdf-text-fs.ts';
 import { HiddenPathsFs } from './hidden-paths-fs.ts';
 
 const EXEC_HIDDEN_DIRS: readonly string[] = ['.gitquire/local', '.ok/local'];
@@ -52,7 +53,11 @@ export class StdoutOverflowError extends Error {
   }
 }
 
-export function createBashInstance(cwd: string, hidden: readonly string[] = []): Bash {
+export function createBashInstance(
+  cwd: string,
+  hidden: readonly string[] = [],
+  pdfText?: PdfTextReader,
+): Bash {
   if (!isAbsolute(cwd)) {
     throw new Error(`createBashInstance: cwd must be absolute (got: ${cwd})`);
   }
@@ -62,15 +67,19 @@ export function createBashInstance(cwd: string, hidden: readonly string[] = []):
     allowSymlinks: false,
     readOnly: true,
   });
+  const hiddenMounts = hidden.map((rel) => `${PROJECT_MOUNT}/${rel.replace(/\\/g, '/')}`);
   return new Bash({
     cwd: PROJECT_MOUNT,
     fs:
-      hidden.length === 0
-        ? overlay
-        : new HiddenPathsFs(
-            overlay,
-            hidden.map((rel) => `${PROJECT_MOUNT}/${rel.replace(/\\/g, '/')}`),
-          ),
+      pdfText !== undefined
+        ? new PdfTextFs(overlay, hiddenMounts, {
+            mount: PROJECT_MOUNT,
+            root: resolve(cwd),
+            read: pdfText,
+          })
+        : hidden.length === 0
+          ? overlay
+          : new HiddenPathsFs(overlay, hiddenMounts),
   });
 }
 

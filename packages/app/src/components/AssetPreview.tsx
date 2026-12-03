@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { LoadingImage } from '@/components/ui/loading-image';
 import { dispatchAssetClick } from '@/editor/asset-dispatch';
 import { PdfViewer } from '@/gitquire-pdf/PdfViewer';
+import { takePdfPage } from '@/gitquire-pdf/pdf-page-intent';
 import { withWikiPrefix } from '@/lib/gitquire/wiki-prefix';
 
 interface AssetPreviewProps {
@@ -39,6 +40,7 @@ export function AssetPreview({ assetPath, mediaKind }: AssetPreviewProps) {
 
 function AssetPreviewBody({ assetPath, mediaKind }: AssetPreviewProps) {
   const [forceText, setForceText] = useState(false);
+  const [page] = useState(() => (mediaKind === 'pdf' ? takePdfPage(assetPath) : null));
   const src = assetUrl(assetPath);
   const fileName = assetPath.split('/').pop() ?? assetPath;
   const rawExtension = fileName.includes('.') ? (fileName.split('.').pop() ?? '') : '';
@@ -50,7 +52,7 @@ function AssetPreviewBody({ assetPath, mediaKind }: AssetPreviewProps) {
     return (
       <section className="flex h-full min-h-0 flex-col bg-background" aria-label={fileName}>
         <div className="min-h-0 flex-1 overflow-hidden">
-          <PdfViewer target={{ path: assetPath, page: null }} title={fileName} fillContainer />
+          <PdfViewer target={{ path: assetPath, page }} title={fileName} fillContainer />
         </div>
       </section>
     );

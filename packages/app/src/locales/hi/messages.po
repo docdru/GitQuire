@@ -5308,6 +5308,9 @@ msgstr "स्वामी"
 msgid "Page"
 msgstr "पेज"
 
+msgid "Page {page}"
+msgstr ""
+
 msgid "Page <0>*</0>"
 msgstr "पेज <0>*</0>"
 

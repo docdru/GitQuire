@@ -5308,6 +5308,9 @@ msgstr "Pemilik"
 msgid "Page"
 msgstr "Halaman"
 
+msgid "Page {page}"
+msgstr ""
+
 msgid "Page <0>*</0>"
 msgstr "Halaman <0>*</0>"
 

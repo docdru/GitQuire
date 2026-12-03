@@ -5312,6 +5312,9 @@ msgstr "مالک"
 msgid "Page"
 msgstr "صفحہ"
 
+msgid "Page {page}"
+msgstr ""
+
 msgid "Page <0>*</0>"
 msgstr "صفحہ <0>*</0>"
 

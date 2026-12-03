@@ -27,6 +27,8 @@ import {
   type FileIndexEntry,
   fileIndexEntryMembers,
 } from '../file-watcher.ts';
+import { pdfDerivedFor } from '../gitquire/pdf/pdf-derived.ts';
+import { isPdfFileName } from '../gitquire/upload-limit.ts';
 import { getLogger } from '../logger.ts';
 import { extractPageTitle } from '../page-identity.ts';
 import { getMeter } from '../telemetry.ts';
@@ -99,6 +101,18 @@ function buildSearchSnippet(content: string, query: string): string | undefined 
   );
 }
 
+export function pdfPageOfMatch(content: string, query: string): number | undefined {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery || !content) return undefined;
+  const index = content.toLowerCase().indexOf(normalizedQuery);
+  if (index < 0) return undefined;
+  let page = 1;
+  for (let i = content.indexOf('\f'); i >= 0 && i < index; i = content.indexOf('\f', i + 1)) {
+    page += 1;
+  }
+  return page;
+}
+
 function toSearchResultEntry(
   result: ReturnType<typeof searchWorkspaceCorpus>[number],
   query: string,
@@ -109,7 +123,13 @@ function toSearchResultEntry(
   score: number;
   signals: WorkspaceSearchResult['signals'];
   snippet?: string;
+  page?: number;
 } {
+  const pdfWithText =
+    result.document.kind === 'file' &&
+    result.document.content !== '' &&
+    isPdfFileName(result.document.path);
+  const page = pdfWithText ? pdfPageOfMatch(result.document.content, query) : undefined;
   return {
     kind: result.document.kind,
     path: result.document.path,
@@ -117,9 +137,10 @@ function toSearchResultEntry(
     score: result.score,
     signals: result.signals,
     snippet:
-      result.document.kind === 'page'
+      result.document.kind === 'page' || pdfWithText
         ? buildSearchSnippet(result.document.content, query)
         : undefined,
+    ...(page === undefined ? {} : { page }),
   };
 }
 
@@ -243,6 +264,36 @@ export function createSearchService(deps: SearchServiceDeps): SearchService {
   }
 
   const pageDocCache = new Map<string, { key: string; doc: WorkspaceSearchDocument }>();
+  const pdfDocCache = new Map<string, { key: string; doc: WorkspaceSearchDocument }>();
+  const pdf = projectDir === undefined ? undefined : pdfDerivedFor(projectDir);
+  let pdfTextVersion = 0;
+  pdf?.onTextReady(() => {
+    pdfTextVersion += 1;
+  });
+
+  async function pdfSearchDocument(
+    docName: string,
+    entry: FileIndexEntry,
+  ): Promise<WorkspaceSearchDocument> {
+    const entryKey = entrySearchKey(contentDir, docName, entry);
+    const cached = pdfDocCache.get(docName);
+    if (cached && cached.key === entryKey) return cached.doc;
+    let content: string | null = null;
+    try {
+      content = (await pdf?.searchText(entry.canonicalPath)) ?? null;
+    } catch (err) {
+      log.warn({ docName, err }, `[search] Failed to read the text of ${docName}`);
+    }
+    const doc = createWorkspaceSearchDocument({
+      kind: 'file',
+      path: docName,
+      content: content ?? '',
+      modifiedTs: Date.parse(entry.modified),
+      aliases: entrySearchAliases(contentDir, docName, entry),
+    });
+    if (content !== null) pdfDocCache.set(docName, { key: entryKey, doc });
+    return doc;
+  }
 
   async function buildWorkspaceSearchDocumentsFromIndex(): Promise<{
     documents: WorkspaceSearchDocument[];
@@ -255,6 +306,10 @@ export function createSearchService(deps: SearchServiceDeps): SearchService {
       if (isSystemDoc(docName) || isConfigDoc(docName)) continue;
       if (docName.startsWith('.gitquire/skills/')) continue;
       if (entry.kind === 'file') {
+        if (pdf !== undefined && isPdfFileName(docName)) {
+          files.push(await pdfSearchDocument(docName, entry));
+          continue;
+        }
         files.push(
           createWorkspaceSearchDocument({
             kind: 'file',
@@ -302,6 +357,10 @@ export function createSearchService(deps: SearchServiceDeps): SearchService {
     for (const docName of pageDocCache.keys()) {
       if (!seenPages.has(docName)) pageDocCache.delete(docName);
     }
+    const seenFiles = new Set(files.map((file) => file.path));
+    for (const docName of pdfDocCache.keys()) {
+      if (!seenFiles.has(docName)) pdfDocCache.delete(docName);
+    }
     const maxFiles = deps.getSearchMaxEntries();
     let admittedFiles = files;
     let truncated = false;
@@ -334,13 +393,13 @@ export function createSearchService(deps: SearchServiceDeps): SearchService {
 
   function workspaceSearchFingerprint(): string {
     if (getFileIndexGeneration) {
-      return `gen:${getFileIndexGeneration()}`;
+      return `gen:${getFileIndexGeneration()}:pdf:${pdfTextVersion}`;
     }
     return `${[...getAllFilesIndex()]
       .filter(([docName]) => !isSystemDoc(docName) && !isConfigDoc(docName))
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([docName, entry]) => `${docName}\0${entrySearchKey(contentDir, docName, entry)}`)
-      .join('')}`;
+      .join('')}\0pdf:${pdfTextVersion}`;
   }
 
   let bootIndexReady = ready === undefined;

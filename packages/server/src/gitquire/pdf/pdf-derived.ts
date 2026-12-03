@@ -46,6 +46,8 @@ export interface PdfDerived {
   thumbnail(absolutePath: string, size: ThumbnailSize): Promise<string | null>;
   text(absolutePath: string): Promise<PdfText>;
   prepare(absolutePath: string): void;
+  searchText(absolutePath: string): Promise<string | null>;
+  onTextReady(listener: () => void): () => void;
   sweep(now?: number): number;
   stop(): void;
 }
@@ -93,6 +95,8 @@ export function createPdfDerived(options: {
   const dir = join(options.projectDir, '.gitquire', 'local', 'pdf');
   const run = options.run ?? runTool;
   const inFlight = new Map<string, Promise<unknown>>();
+  const textListeners = new Set<() => void>();
+  const waitingForText = new Set<string>();
   let queue: Promise<unknown> = Promise.resolve();
 
   const ensureDir = () => mkdirSync(dir, { recursive: true });
@@ -254,6 +258,7 @@ export function createPdfDerived(options: {
         const value = outcome.stdout.toString('utf8');
         ensureDir();
         await writeAtomic(textPath(hash), value);
+        for (const listener of textListeners) listener();
         return value;
       }));
     if (raw === undefined) {
@@ -276,6 +281,38 @@ export function createPdfDerived(options: {
     })().catch((err: unknown) =>
       options.log?.warn({ err }, '[gitquire-pdf] preparing a PDF failed'),
     );
+  }
+
+  async function searchText(absolutePath: string): Promise<string | null> {
+    const { hash } = await blobHashOf(absolutePath);
+    const cached = await readFile(textPath(hash), 'utf8').catch(() => undefined);
+    if (cached !== undefined) {
+      const now = new Date();
+      await utimes(recordPath(hash), now, now).catch(() => undefined);
+      return splitPages(cached).join('\f');
+    }
+    const record = await readRecord(hash);
+    if (
+      record !== undefined &&
+      (record.textFailed !== null || (record.failed !== null && record.pages === null))
+    ) {
+      return '';
+    }
+    if (!waitingForText.has(hash)) {
+      waitingForText.add(hash);
+      void text(absolutePath)
+        .catch(() => undefined)
+        .finally(() => {
+          waitingForText.delete(hash);
+          for (const listener of textListeners) listener();
+        });
+    }
+    return null;
+  }
+
+  function onTextReady(listener: () => void): () => void {
+    textListeners.add(listener);
+    return () => textListeners.delete(listener);
   }
 
   function sweep(now: number = Date.now()): number {
@@ -322,6 +359,8 @@ export function createPdfDerived(options: {
     thumbnail,
     text,
     prepare,
+    searchText,
+    onTextReady,
     sweep,
     stop: () => clearInterval(timer),
   };
