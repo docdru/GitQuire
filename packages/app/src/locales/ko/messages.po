@@ -3596,8 +3596,8 @@ msgstr "{0} 편집기 숨기기"
 msgid "Hide advanced"
 msgstr "고급 설정 숨기기"
 
-msgid "Hide Agents"
-msgstr "에이전트 가리기"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "문서 패널 가리기"
@@ -4448,17 +4448,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "에이전트를 창 아래쪽 가장자리로 이동"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "에이전트를 창 왼쪽 가장자리로 이동"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "에이전트를 창 오른쪽 가장자리로 이동"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "에이전트를 창 위쪽 가장자리로 이동"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "표 셀 사이를 이동합니다."
@@ -5194,6 +5194,9 @@ msgstr "링크 열기"
 
 msgid "Open link in new tab"
 msgstr "새 탭에서 링크 열기"
+
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
 
 msgid "Open or close visual-editor find."
 msgstr "비주얼 편집기 찾기를 열거나 닫습니다."
@@ -6544,8 +6547,8 @@ msgstr "편집기의 외부 링크나 에이전트 채팅의 GitHub 풀 리퀘�
 msgid "Show advanced"
 msgstr "고급 설정 보기"
 
-msgid "Show Agents"
-msgstr "에이전트 표시"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6583,8 +6586,8 @@ msgstr "적게 보기"
 msgid "Show only markdown files"
 msgstr "Markdown 파일만 보기"
 
-msgid "Show or hide agents"
-msgstr "에이전트 표시 또는 숨기기"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "문서 패널 표시 또는 숨기기"
@@ -7669,9 +7672,6 @@ msgstr "문서 패널 전환"
 
 msgid "Toggle the file sidebar."
 msgstr "파일 사이드바 전환"
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "에이전트 대화가 표시되는 오른쪽 에이전트 패널 전환"
 
 msgid "Toggle title"
 msgstr "토글 제목"

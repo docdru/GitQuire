@@ -3596,8 +3596,8 @@ msgstr "Ukryj edytor {0}"
 msgid "Hide advanced"
 msgstr "Ukryj zaawansowane"
 
-msgid "Hide Agents"
-msgstr "Ukryj agentów"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "Ukryj panel dokumentu"
@@ -4448,17 +4448,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "Przenieś agentów do dolnej krawędzi okna"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "Przenieś agentów do lewej krawędzi okna"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "Przenieś agentów do prawej krawędzi okna"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "Przenieś agentów do górnej krawędzi okna"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "Przenoszenie między komórkami tabeli"
@@ -5194,6 +5194,9 @@ msgstr "Otwórz link"
 
 msgid "Open link in new tab"
 msgstr "Otwórz link w nowej karcie"
+
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
 
 msgid "Open or close visual-editor find."
 msgstr "Otwórz lub zamknij wyszukiwanie w edytorze wizualnym."
@@ -6544,8 +6547,8 @@ msgstr "Pokazuj kartę podglądu po najechaniu na zewnętrzny link w edytorze al
 msgid "Show advanced"
 msgstr "Pokaż zaawansowane"
 
-msgid "Show Agents"
-msgstr "Pokaż agentów"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6583,8 +6586,8 @@ msgstr "Pokaż mniej"
 msgid "Show only markdown files"
 msgstr "Pokazuj tylko pliki markdown"
 
-msgid "Show or hide agents"
-msgstr "Pokaż lub ukryj agentów"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "Pokaż lub ukryj panel dokumentu"
@@ -7669,9 +7672,6 @@ msgstr "Przełącz panel dokumentu."
 
 msgid "Toggle the file sidebar."
 msgstr "Przełącz panel plików."
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "Przełącz prawy panel agentów, w którym znajdują się rozmowy z agentami."
 
 msgid "Toggle title"
 msgstr "Tytuł bloku zwijanego"

@@ -3592,8 +3592,8 @@ msgstr "Ocultar editor de {0}"
 msgid "Hide advanced"
 msgstr "Ocultar as opções avançadas"
 
-msgid "Hide Agents"
-msgstr "Ocultar Agentes"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "Ocultar o painel do documento"
@@ -4444,17 +4444,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "Mover Agentes para a borda inferior da janela"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "Mover Agentes para a borda esquerda da janela"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "Mover Agentes para a borda direita da janela"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "Mover Agentes para a borda superior da janela"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "Mover entre as células da tabela"
@@ -5190,6 +5190,9 @@ msgstr "Abrir o link"
 
 msgid "Open link in new tab"
 msgstr "Abrir o link em uma nova aba"
+
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
 
 msgid "Open or close visual-editor find."
 msgstr "Abre ou fecha a busca do editor visual."
@@ -6540,8 +6543,8 @@ msgstr "Mostra um cartão de pré-visualização quando você passa o cursor sob
 msgid "Show advanced"
 msgstr "Mostrar as opções avançadas"
 
-msgid "Show Agents"
-msgstr "Mostrar Agentes"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6579,8 +6582,8 @@ msgstr "Mostrar menos"
 msgid "Show only markdown files"
 msgstr "Mostrar somente arquivos markdown"
 
-msgid "Show or hide agents"
-msgstr "Mostrar ou ocultar os agentes"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "Mostrar ou ocultar o painel do documento"
@@ -7665,9 +7668,6 @@ msgstr "Mostra ou oculta o painel do documento."
 
 msgid "Toggle the file sidebar."
 msgstr "Mostra ou oculta a barra lateral de arquivos."
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "Mostra ou oculta o painel direito de agentes, onde ficam as conversas com agentes."
 
 msgid "Toggle title"
 msgstr "Título do bloco recolhível"
