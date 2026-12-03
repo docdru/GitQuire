@@ -129,6 +129,9 @@ group: status
 ```
 ````
 
+On a page with a view, the graph in the side pane shows the pages the view lists, joined to the
+page, with the links between them.
+
 ### 📱 Phones and tablets
 
 A formatting toolbar above the on-screen keyboard, and installable as a home-screen app.

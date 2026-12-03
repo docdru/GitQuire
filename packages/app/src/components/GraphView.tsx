@@ -12,6 +12,7 @@ import { hashFromDocName } from '@/lib/doc-hash';
 import { subscribeToDocumentsChanged } from '@/lib/documents-events';
 import { openExternalUrl } from '@/lib/external-link';
 import { useTypedLinks } from '@/lib/gitquire/typed-links';
+import { loadViewGraph } from '@/lib/gitquire/view-graph';
 import { cn } from '@/lib/utils';
 import {
   drawGraphLinkRelation,
@@ -589,7 +590,8 @@ export function GraphView({
     async function load(countGrowth: boolean) {
       try {
         const params = new URLSearchParams();
-        if (!showcase && !isExpanded && activeDocName && !growthMode) {
+        const neighbourhoodOnly = !showcase && !isExpanded && activeDocName !== '' && !growthMode;
+        if (neighbourhoodOnly) {
           params.set('docName', activeDocName);
           params.set('degrees', '2');
         }
@@ -610,8 +612,19 @@ export function GraphView({
           setLoading(false);
           return;
         }
-        const nextNodes = success.data.nodes as GraphNode[];
-        const nextLinks = success.data.links as GraphLink[];
+        let nextNodes = success.data.nodes as GraphNode[];
+        let nextLinks = success.data.links as GraphLink[];
+        if (neighbourhoodOnly) {
+          const withViews = await loadViewGraph(activeDocName, {
+            nodes: nextNodes,
+            links: nextLinks,
+          });
+          if (cancelled) return;
+          if (withViews !== null) {
+            nextNodes = withViews.nodes;
+            nextLinks = withViews.links;
+          }
+        }
         const nextNodeSig = buildGraphNodeSignature(nextNodes);
         const nextLinkSig = buildGraphLinkSignature(nextLinks);
         if (nextNodeSig !== lastSigRef.current.nodes || nextLinkSig !== lastSigRef.current.links) {
