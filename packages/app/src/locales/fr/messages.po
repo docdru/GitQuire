@@ -784,6 +784,12 @@ msgstr "Ajouter une clé"
 msgid "Add a property"
 msgstr "Ajouter une propriété"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "Ajouter un pack de démarrage"
 
@@ -1068,6 +1074,9 @@ msgstr "Voulez-vous vraiment supprimer {itemName} ? Cette action est irréversib
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Voulez-vous vraiment supprimer les {targetCount} éléments sélectionnés ? Les dossiers et tous les fichiers qu'ils contiennent seront supprimés. Cette action est irréversible."
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "Demander"
@@ -2322,6 +2331,9 @@ msgstr "modèle supprimé"
 
 msgid "Deleting"
 msgstr "Suppression"
+
+msgid "Descending"
+msgstr ""
 
 msgid "description"
 msgstr "description"
@@ -5883,6 +5895,9 @@ msgstr "Retirer le lien"
 msgid "Remove property"
 msgstr "Retirer la propriété"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "Supprimez la barre oblique à la fin du chemin."
 
@@ -6712,6 +6727,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "Une erreur s'est produite. Veuillez réessayer."
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "Source"
 
@@ -7317,6 +7350,9 @@ msgstr "aperçu thématisé"
 
 msgid "Themes"
 msgstr "Thèmes"
+
+msgid "then"
+msgstr ""
 
 msgid "There is no address waiting for a code."
 msgstr ""

@@ -780,6 +780,12 @@ msgstr "Tambahkan kunci"
 msgid "Add a property"
 msgstr "Tambahkan properti"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "Tambahkan paket awal"
 
@@ -1064,6 +1070,9 @@ msgstr "Yakin ingin menghapus {itemName}? Tindakan ini tidak bisa dibatalkan."
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Yakin ingin menghapus {targetCount} item terpilih? Folder dan semua berkas di dalamnya akan dihapus. Tindakan ini tidak bisa dibatalkan."
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "Tanya"
@@ -2318,6 +2327,9 @@ msgstr "templat dihapus"
 
 msgid "Deleting"
 msgstr "Menghapus"
+
+msgid "Descending"
+msgstr ""
 
 msgid "description"
 msgstr "deskripsi"
@@ -5879,6 +5891,9 @@ msgstr "Hapus tautan"
 msgid "Remove property"
 msgstr "Hapus properti"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "Hapus garis miring di akhir jalur."
 
@@ -6708,6 +6723,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "Ada yang tidak beres. Silakan coba lagi."
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "Sumber"
 
@@ -7313,6 +7346,9 @@ msgstr "pratinjau bertema"
 
 msgid "Themes"
 msgstr "Tema"
+
+msgid "then"
+msgstr ""
 
 msgid "There is no address waiting for a code."
 msgstr ""

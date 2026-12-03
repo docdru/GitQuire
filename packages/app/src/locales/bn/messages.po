@@ -780,6 +780,12 @@ msgstr "একটি কী যোগ করুন"
 msgid "Add a property"
 msgstr "একটি প্রপার্টি যোগ করুন"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "একটি স্টার্টার প্যাক যোগ করুন"
 
@@ -1064,6 +1070,9 @@ msgstr "আপনি কি নিশ্চিত যে {itemName} মুছে
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "আপনি কি নিশ্চিত যে নির্বাচিত {targetCount}টি আইটেম মুছে ফেলতে চান? ফোল্ডার ও তার ভেতরের সব ফাইল মুছে যাবে। এই কাজ ফেরানো যাবে না।"
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "জিজ্ঞেস করুন"
@@ -2318,6 +2327,9 @@ msgstr "টেমপ্লেট মুছে ফেলা হয়েছে"
 
 msgid "Deleting"
 msgstr "মুছে ফেলা হচ্ছে"
+
+msgid "Descending"
+msgstr ""
 
 msgid "description"
 msgstr "বিবরণ"
@@ -5879,6 +5891,9 @@ msgstr "লিংক সরান"
 msgid "Remove property"
 msgstr "প্রপার্টি সরান"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "পাথের শেষের স্ল্যাশটি সরান।"
 
@@ -6708,6 +6723,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "কিছু একটা ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "উৎস"
 
@@ -7313,6 +7346,9 @@ msgstr "থিমযুক্ত প্রাকদর্শন"
 
 msgid "Themes"
 msgstr "থিম"
+
+msgid "then"
+msgstr ""
 
 msgid "There is no address waiting for a code."
 msgstr ""

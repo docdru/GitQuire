@@ -31,7 +31,10 @@ removes others.
 - Filter by a property and one of its values, for example `type` = `decision`. **No value**
   lists pages that lack the property. List values such as `tags: [web, q4]` match on each item.
 - Search titles, page names and values.
-- Choose a column header to sort; numbers sort by value and empty cells go last.
+- Choose a column header to sort by that column; choose it again to reverse the order.
+- **Sort** sets up to three levels, for example `status`, then `due` newest first. Any property
+  can be a level, also one that is not shown as a column. Numbers sort by value and empty cells go
+  last.
 
 ## Board
 
@@ -138,7 +141,7 @@ board in **Views**. In history and diff views the text is always shown, and noth
 | `filter:` | `property = value`; `property = (none)` for pages without it; only `property` for pages that have it |
 | `search:` | Text the title or values must contain (not used by boards) |
 | `columns:` | Table columns, separated by commas |
-| `sort:` | Table column to sort by, `title` or `changed`, optionally followed by `desc` |
+| `sort:` | Table: up to three properties, `title` or `changed`, separated by commas, each optionally followed by `desc`, for example `sort: status, due desc` |
 | `group:` | Board: the property for the columns. Action items: `page`, `due` or `person` |
 | `date:` | Timeline: the date property to use |
 | `person:` | Action items: `@login` or `nobody` |
