@@ -156,6 +156,26 @@ Choices made where the plan was silent. Change freely.
 30. The MCP has no read tool; `exec` is how agents read files, so `exec` answers PDFs with their text. `grep -r` over a folder reads each PDF's text (made once, then cached by hash).
 31. A search hit opens the PDF at its page in the file viewer; the page is handed over in memory for that one opening, not in the address.
 
+## Tests per requirement
+
+| # | Where |
+| --- | --- |
+| F1 | `pdf-routes.test.ts` (paths outside the wiki, under `.git`/`.gitquire`, hidden, not a PDF); the routes live in the wiki process, behind the front door's access check like every wiki request; `pdf-serving.test.ts` (draft routing) |
+| F2 | `pdf-derived.test.ts` (everything under `.gitquire/local/pdf/`, which the wiki's `.gitignore` leaves out); tried locally: `git status` after drops shows only the PDFs and the page |
+| F3 | `pdf-derived.test.ts` (a timeout recorded once and never retried, single flight, damaged and encrypted samples); `pdf-tools.ts` limits |
+| F4 | `pdf-embed.test.ts` (the toggle changes only the title; the page around it byte for byte; escapes, quotes, spacing and case kept) |
+| F5 | GitHub probe (`pdf/probe-render`) and the Forgejo findings step; `pdf-embed.test.ts` (the written form is a Markdown link) |
+| F6 | `api-file-ops.test.ts` "renames a PDF and rewrites its embeds" |
+| F7 | `PdfEmbed.dom.test.tsx` (no frame in thumbnail mode, lazy image); `pdf.e2e.mjs` (no `.pdf` or pdf.js request); the app build contains no pdf.js |
+| F8 | `upload-limit.integration.test.ts`; `pdf.e2e.mjs` (30 MB refused) |
+| F9 | `pdf-replace.integration.test.ts`; `PdfEmbed.dom.test.tsx` (new thumbnail address after a replace) |
+
+## Tried in a browser
+
+In this session, Chrome 158 headless (its own PDF viewer present, `navigator.pdfViewerEnabled` true) against a local front door built from the branch, with the GitHub fake: the three browser tests of `pdf.e2e.mjs` pass; screenshots checked by eye for the thumbnail, the shown PDF (Chrome's viewer with its page strip) and the two broken PDFs as links.
+
+**Not tried:** a real phone (the fallback is covered by DOM tests only), Firefox and Safari (no browser available; their PDF viewers in a same-origin frame are expected to work without a sandbox, from their bug trackers), a real GitHub or Forgejo wiki, an AI assistant through the connector (the `exec` and `search` paths are covered by tests), a pull bringing new PDFs.
+
 ## Forgejo's rendering
 
 From the `forgejo-rows` job of #318 (Forgejo 15.0.12+gitea-1.22.0):
@@ -181,4 +201,5 @@ The `/markdown` API in `file` mode leaves A and B as text; in `gfm` mode it rend
 | P3 | #321 | The one markup (`packages/core/src/gitquire/pdf-embed.ts`): a link alone in its paragraph with the title `pdf`/`pdf show` is parsed into the component `PdfEmbed`, written back byte for byte (the link's source is kept and only its title is swapped on a toggle, F4); the block (`packages/app/src/gitquire-pdf/`): thumbnail with name, pages and size, the bar (switch **Show PDF**, Open in new tab, Download), per-reader open, the browser's viewer in an unsandboxed frame or the large first page with **Open** where there is none; drop and slash menu insert a thumbnail; the inherited `Pdf` block, `pdf-layout`, `utils/pdf-anchor` and `pdfjs-dist` (with `@napi-rs/canvas`) removed; the file viewer for a `.pdf` uses the same viewer; docs reference page `pdf-embed` |
 | P4 | #322 | PDF responses carry `Content-Security-Policy: frame-ancestors 'self'` besides `application/pdf`, `inline` and `nosniff` (both the file path and `/api/asset`); range requests answer 206 and pass the front door uncompressed; in a draft the file, its facts and thumbnail come from the draft's working copy (`servedByLive` is false for them); every PDF address in the app carries the wiki prefix (tested) |
 | P5 | #323 | Rename and move of a PDF rewrite its embeds and links through the existing asset rename (text level, also in open pages; tested with both modes, angle brackets and a space in the new name, F6); **Replace file** in the bar uploads a PDF over the same path (`/api/upload` with `replace=<path>`, same limit and `%PDF-` check, refused for anything that is not a PDF in the wiki), the derived files follow the new blob hash, and the block shows the new thumbnail at once (F9) |
-| P6 | — | Search indexes a PDF's text (from the cache, extracted on first sight, the index refreshed when a text is ready); a PDF hit carries a snippet and the page of the match (`page`), the palette shows "Page N" and opens the PDF at that page; the MCP `search` passes `page` and says PDFs are searched by text; MCP `exec` reads a `.pdf` as its text, page by page under `[Page N]` lines (`cat`, `head`, `grep` work on it), and says so for a scanned or unreadable PDF; nothing derived goes into Git, and each wiki's process keeps its own cache |
+| P6 | #324 | Search indexes a PDF's text (from the cache, extracted on first sight, the index refreshed when a text is ready); a PDF hit carries a snippet and the page of the match (`page`), the palette shows "Page N" and opens the PDF at that page; the MCP `search` passes `page` and says PDFs are searched by text; MCP `exec` reads a `.pdf` as its text, page by page under `[Page N]` lines (`cat`, `head`, `grep` work on it), and says so for a scanned or unreadable PDF; nothing derived goes into Git, and each wiki's process keeps its own cache |
+| P7 | — | Browser tests in the Docker job (`.github/e2e/pdf.e2e.mjs`): drop a PDF, thumbnail with page count and no PDF or PDF code fetched, Show PDF, saved in the file, kept after a reload, seen in a second window, found by search with its page, served with a range and `frame-ancestors`; a damaged and an encrypted PDF as links; a 30 MB PDF refused with the limit named and nothing written. The PDF smoke step also measures what `poppler-utils` adds to the image. Docs: "Files and PDFs" on the docs site, `DEPLOY.md` (PDFs, `.gitquire/local/pdf/`), the wikis' `AGENTS.md` section on PDFs |

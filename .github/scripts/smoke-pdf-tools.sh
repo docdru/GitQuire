@@ -23,3 +23,11 @@ docker run --rm --entrypoint sh "$image" -c '
   pdftotext "$dir/s.pdf" - | grep -q "smoke words"
   echo "poppler-utils: $(pdftoppm -v 2>&1 | head -1)"
 '
+
+node_version=$(sed -n 's/^ARG NODE_VERSION=//p' Dockerfile)
+docker run --rm --entrypoint sh "node:${node_version}-bookworm-slim" -c '
+  set -eu
+  apt-get update >/dev/null
+  apt-get install -y --no-install-recommends git ca-certificates curl procps lsof >/dev/null
+  apt-get install -y --no-install-recommends poppler-utils | grep "additional disk space" | sed "s/^/poppler-utils adds: /"
+' || echo "poppler-utils adds: could not be measured"
