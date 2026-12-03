@@ -62,6 +62,7 @@ import {
 } from '../fs-safety.ts';
 import { classifyFsPath, normalizeFsPath } from '../fs-traced.ts';
 import { nameRequestedPath, titleSeedFor } from '../gitquire/naming.ts';
+import { pdfDerivedFor } from '../gitquire/pdf/pdf-derived.ts';
 import {
   isPdfFileName,
   NOT_A_PDF_TITLE,
@@ -1519,6 +1520,9 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
     });
     if (outcome.ok) {
       await deps.takeInPaths?.([join(deps.contentDir, outcome.path)]);
+      if (isPdfFileName(outcome.path)) {
+        pdfDerivedFor(projectDir ?? contentDir).prepare(join(deps.contentDir, outcome.path));
+      }
       log.info(
         {
           event: 'upload',

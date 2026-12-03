@@ -133,6 +133,12 @@ Choices made where the plan was silent. Change freely.
 7. The `%PDF-` check applies to names ending in `.pdf` (any case), the name that decides how the file is served. A file that starts with `%PDF-` under another name is not treated as a PDF.
 8. Repository size is shown to everyone who can open the wiki, not only administrators: anyone who can open the wiki can clone the repository and see the same. It counts Git's objects (`git count-objects -v`, packed and loose); the largest files are those of the current commit (`git ls-tree -r -l HEAD`).
 9. The upload limit lives in the environment only (`GITQUIRE_UPLOAD_MAX_MB`), one value for every wiki on the server, like the other server limits.
+10. Two thumbnail sizes: small, 320 px wide (shown at about 160 CSS px, sharp on high-density screens), made with the record; large, 1200 px wide, made on first request (the phone fallback and "Show PDF" without a viewer).
+11. Each tool runs alone per wiki process, with 10 s, 1 GB of address space and 32 MB of output. Text is taken from the first 500 pages with the same 10 s.
+12. After a pull, thumbnails are made on first request and text when search takes the file in (P6), rather than by walking the pulled commits.
+13. A failed `pdfinfo` or `pdftoppm` is recorded in `<hash>.json` and never retried for that hash; a failed text extraction and a failed large image are recorded separately, so a PDF whose text fails still shows its thumbnail.
+14. The thumbnail address is by path, not by hash; it carries `ETag: "<hash>-<size>"` and `Cache-Control: private, no-cache`, so a replaced PDF shows its new thumbnail at once and an unchanged one costs a 304.
+15. Facts and thumbnails are reachable by everyone who can open the wiki (the wiki process's routes are behind the front door's access check for every request, F1). A file the wiki hides (ignore patterns) and anything under `.git` or `.gitquire` is refused.
 
 ## Forgejo's rendering
 
@@ -154,4 +160,5 @@ The `/markdown` API in `file` mode leaves A and B as text; in `gfm` mode it rend
 | Block | Pull request | Content |
 | --- | --- | --- |
 | P0 | #318 | This file, the Forgejo findings step |
-| P1 | — | `GITQUIRE_UPLOAD_MAX_MB` (default 25, refused at start when invalid, passed to every wiki process), busboy's `fileSize` limit with the temp file removed, `%PDF-` check for `.pdf` names (415), the refusal's title names the limit and reaches the editor's and file tree's toast; repository size and ten largest files under Wiki administration → Preferences → Attachments (`GET /api/gitquire/repository/size`, open to everyone who can open the wiki); `DEPLOY.md` "Files and uploads" |
+| P1 | #319 | `GITQUIRE_UPLOAD_MAX_MB` (default 25, refused at start when invalid, passed to every wiki process), busboy's `fileSize` limit with the temp file removed, `%PDF-` check for `.pdf` names (415), the refusal's title names the limit and reaches the editor's and file tree's toast; repository size and ten largest files under Wiki administration → Preferences → Attachments (`GET /api/gitquire/repository/size`, open to everyone who can open the wiki); `DEPLOY.md` "Files and uploads" |
+| P2 | — | `poppler-utils` in the image (both architectures; a smoke step runs `pdfinfo`, `pdftoppm`, `pdftotext` in the built image and prints its size); `packages/server/src/gitquire/pdf/`: tools in a child process (`/bin/sh -c 'ulimit -v …; exec …'`, 10 s, 1 GB, 32 MB output), cache by Git blob hash under `.gitquire/local/pdf/` (`<hash>.json`, `.png`, `-large.png`, `.txt`), one failure record per hash, single-flight per hash and one tool at a time per wiki process, 30-day sweep; `GET /api/gitquire/pdf/facts` and `/thumbnail` (wiki process, behind the front door's access check); made at upload |
