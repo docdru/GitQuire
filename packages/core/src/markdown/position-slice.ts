@@ -471,7 +471,8 @@ export function applyPositionSliceToNode(
       }
       if (node.type === 'link') {
         if (parsePdfEmbedTitle(node.title) !== null) {
-          node.data.sourceLinkRaw = source.slice(startOff, endOff);
+          const linkRaw = source.slice(startOff, endOff);
+          if (isRawLinkWithoutContainerPrefix(linkRaw)) node.data.sourceLinkRaw = linkRaw;
         }
         const first = source[startOff];
         if (first !== '[' && first !== '<' && !node.title) {
@@ -865,4 +866,11 @@ export function relativizeNestedMdxSourceRaw(tree: Root, source: string): void {
     }
   };
   for (const child of tree.children) walk(child, tree);
+}
+
+function isRawLinkWithoutContainerPrefix(raw: string): boolean {
+  return raw
+    .split('\n')
+    .slice(1)
+    .every((line) => line.length > 0 && !/^[\s>]/.test(line));
 }
