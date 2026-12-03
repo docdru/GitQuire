@@ -3977,6 +3977,9 @@ msgstr "Etiqueta <0>(texto visible del enlace)</0>"
 msgid "Language"
 msgstr "Idioma"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -5766,6 +5769,9 @@ msgstr "Copia de solo lectura de un bloque MirrorSource de otro documento. Edít
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "Leyendo el árbol de trabajo"
 
@@ -5984,6 +5990,9 @@ msgstr "No se encontró el repositorio: puede que no exista o que la cuenta util
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "No se encontró el repositorio. Puede que lo hayan renombrado, eliminado o movido."
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6646,6 +6655,9 @@ msgstr ""
 msgid "Single page"
 msgstr "Página única"
 
+msgid "Size"
+msgstr ""
+
 msgid "size limit"
 msgstr "límite de tamaño"
 
@@ -7242,6 +7254,12 @@ msgstr ""
 
 msgid "The re-read did not finish. Try again."
 msgstr "La relectura no terminó. Inténtalo de nuevo."
+
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
 
 msgid "The same text changed in both places"
 msgstr ""

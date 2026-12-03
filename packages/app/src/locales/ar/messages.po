@@ -3977,6 +3977,9 @@ msgstr "التسمية <0>(نص الرابط الظاهر)</0>"
 msgid "Language"
 msgstr "اللغة"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -5766,6 +5769,9 @@ msgstr "نسخة للقراءة فقط من كتلة MirrorSource في مستن�
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "جارٍ قراءة شجرة العمل"
 
@@ -5984,6 +5990,9 @@ msgstr "لم يُعثر على المستودع — ربما لا يكون مو�
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "لم يُعثر على المستودع. ربما أُعيدت تسميته أو حُذف أو نُقل."
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6646,6 +6655,9 @@ msgstr ""
 msgid "Single page"
 msgstr "صفحة واحدة"
 
+msgid "Size"
+msgstr ""
+
 msgid "size limit"
 msgstr "حد الحجم"
 
@@ -7242,6 +7254,12 @@ msgstr ""
 
 msgid "The re-read did not finish. Try again."
 msgstr "لم تكتمل إعادة القراءة. حاول مرة أخرى."
+
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
 
 msgid "The same text changed in both places"
 msgstr ""

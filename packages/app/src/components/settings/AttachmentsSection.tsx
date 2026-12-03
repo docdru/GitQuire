@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Field, FieldError } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { RepositorySizeSetting } from '@/gitquire-settings/RepositorySizeSetting';
 import { useConfigContext } from '@/lib/config-provider';
 import { subscribeToConfigValidationRejected } from '@/lib/config-validation-events';
 import { cn } from '@/lib/utils';
@@ -202,6 +203,7 @@ function AttachmentsSectionBody({ binding, value }: { binding: ConfigBinding; va
           </div>
         </Field>
       </div>
+      <RepositorySizeSetting />
     </section>
   );
 }

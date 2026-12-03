@@ -62,6 +62,13 @@ import {
 } from '../fs-safety.ts';
 import { classifyFsPath, normalizeFsPath } from '../fs-traced.ts';
 import { nameRequestedPath, titleSeedFor } from '../gitquire/naming.ts';
+import {
+  isPdfFileName,
+  NOT_A_PDF_TITLE,
+  startsWithPdfMagic,
+  tooLargeTitle,
+  uploadLimit,
+} from '../gitquire/upload-limit.ts';
 import type { PinoLogger } from '../logger.ts';
 import { createMultipartParser, type MultipartParser } from '../multipart.ts';
 import { isValidRelativeContentPath as isCanonicalRelativePath } from '../relative-content-path.ts';
@@ -153,11 +160,20 @@ interface UploadResult {
   byteLength: number;
 }
 
-function readUploadBody(req: IncomingMessage, projectDir: string): Promise<UploadResult> {
+function readUploadBody(
+  req: IncomingMessage,
+  projectDir: string,
+  limit: { mb: number; bytes: number },
+): Promise<UploadResult> {
   return new Promise((resolveP, reject) => {
     let bb: MultipartParser;
     try {
-      bb = createMultipartParser(req, { files: 1, fields: 10, fieldSize: 2 * 1024 });
+      bb = createMultipartParser(req, {
+        files: 1,
+        fields: 10,
+        fieldSize: 2 * 1024,
+        fileSize: limit.bytes + 1,
+      });
     } catch (err) {
       reject(new UploadWriteError('urn:ok:error:malformed-upload', err));
       return;
@@ -217,10 +233,25 @@ function readUploadBody(req: IncomingMessage, projectDir: string): Promise<Uploa
       tempPath = path;
       const hasher = new HashingPassThrough();
       writeStream = createWriteStream(path);
+      let truncated = false;
+      file.once('limit', () => {
+        truncated = true;
+      });
 
       pipeline(file, hasher, writeStream)
         .then(() => {
           if (settled) return;
+          if (truncated || (file as { truncated?: boolean }).truncated === true) {
+            fail(
+              'urn:ok:error:payload-too-large',
+              new UploadWriteError(
+                'urn:ok:error:payload-too-large',
+                undefined,
+                tooLargeTitle(limit.mb),
+              ),
+            );
+            return;
+          }
           settled = true;
           resolveP({
             filename,
@@ -1373,10 +1404,10 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
 
     let uploadResult: UploadResult | undefined;
     try {
-      uploadResult = await readUploadBody(req, projectDir ?? contentDir);
+      uploadResult = await readUploadBody(req, projectDir ?? contentDir, uploadLimit());
     } catch (e) {
       if (e instanceof UploadWriteError) {
-        errorResponse(res, uploadStatusFor(e.reason), e.reason, uploadTitleFor(e.reason), {
+        errorResponse(res, uploadStatusFor(e.reason), e.reason, e.title, {
           handler: 'upload-asset',
           cause: e,
         });
@@ -1431,6 +1462,14 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
     if (byteLength === 0) {
       cleanupTempfile();
       errorResponse(res, 400, 'urn:ok:error:no-file-received', 'No file received.', {
+        handler: 'upload-asset',
+      });
+      return;
+    }
+
+    if (isPdfFileName(filename) && !startsWithPdfMagic(tempPath)) {
+      cleanupTempfile();
+      errorResponse(res, 415, 'urn:ok:error:unsupported-asset-type', NOT_A_PDF_TITLE, {
         handler: 'upload-asset',
       });
       return;

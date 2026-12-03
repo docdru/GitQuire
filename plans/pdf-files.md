@@ -128,7 +128,30 @@ Choices made where the plan was silent. Change freely.
 2. A PDF link with the embed title inside running text is a plain link; the title is kept as written.
 3. Thumbnail and text files are named by the Git blob hash of the PDF's bytes (`git hash-object`), computed by the server, so a file that is not committed yet (a draft, a fresh upload) has the same name it will have once committed.
 4. The probe branch `pdf/probe-render` is not merged and can be deleted.
+5. The limit is checked in the wiki process, not in the front door: the front door streams bodies without parsing multipart, and the wiki process already owns the temp file. A refused upload is read to its end (busboy discards the rest), so the browser gets the 413 instead of a dropped connection.
+6. A file of exactly the limit is accepted; one byte more is refused.
+7. The `%PDF-` check applies to names ending in `.pdf` (any case), the name that decides how the file is served. A file that starts with `%PDF-` under another name is not treated as a PDF.
+8. Repository size is shown to everyone who can open the wiki, not only administrators: anyone who can open the wiki can clone the repository and see the same. It counts Git's objects (`git count-objects -v`, packed and loose); the largest files are those of the current commit (`git ls-tree -r -l HEAD`).
+9. The upload limit lives in the environment only (`GITQUIRE_UPLOAD_MAX_MB`), one value for every wiki on the server, like the other server limits.
 
 ## Forgejo's rendering
 
-To be filled in from the `forgejo-rows` job log of the P0 pull request.
+From the `forgejo-rows` job of #318 (Forgejo 15.0.12+gitea-1.22.0):
+
+| Candidate | Forgejo file view shows |
+| --- | --- |
+| A `![[report.pdf]]` | "!" followed by a link to `report.pdf` (Forgejo reads wiki links in files) |
+| B `![[report.pdf\|show]]` | "!" followed by a link to a file named `show` |
+| C `[report.pdf](docs/report.pdf "pdf")` | a link to the file, tooltip "pdf" |
+| D `[report.pdf](docs/report.pdf#page=3 "pdf show")` | a link to the file at page 3, tooltip "pdf show" |
+| E `![report.pdf](docs/report.pdf)` | a broken image inside a link to the file |
+| F `<Pdf src="docs/report.pdf" />` | nothing |
+
+The `/markdown` API in `file` mode leaves A and B as text; in `gfm` mode it renders them like the file view. C and D read as plain links on both hosts, so the changed design holds.
+
+## Built
+
+| Block | Pull request | Content |
+| --- | --- | --- |
+| P0 | #318 | This file, the Forgejo findings step |
+| P1 | — | `GITQUIRE_UPLOAD_MAX_MB` (default 25, refused at start when invalid, passed to every wiki process), busboy's `fileSize` limit with the temp file removed, `%PDF-` check for `.pdf` names (415), the refusal's title names the limit and reaches the editor's and file tree's toast; repository size and ten largest files under Wiki administration → Preferences → Attachments (`GET /api/gitquire/repository/size`, open to everyone who can open the wiki); `DEPLOY.md` "Files and uploads" |

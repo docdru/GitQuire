@@ -521,6 +521,21 @@ drafts and AI agents. If you change files in a wiki's folder yourself, for examp
 `docker exec` or a backup restore, choose **Re-read files** under **Wiki administration → Sync &
 sharing**, or restart the container.
 
+## Files and uploads
+
+Files dropped into a page (images, PDFs, other attachments) are committed to the wiki's repository
+like pages, by default into a folder beside the page (`notes.assets/` for `notes.md`). Every
+version of a file stays in the repository's history, so large files make every clone larger.
+
+| Setting | Meaning |
+| --- | --- |
+| `GITQUIRE_UPLOAD_MAX_MB` | Largest file one upload may have, in MB, 1 to 2048, default 25. Applies to every upload, from the editor, the file tree and AI agents. A larger file is refused before anything is written, with a message that names the limit. GitHub warns about files above 50 MB and refuses files above 100 MB. Keep it below a proxy's own limit (`client_max_body_size 50m` in the nginx example). |
+
+A file named `.pdf` is accepted only if its content starts with `%PDF-`.
+
+**Wiki administration → Preferences → Attachments** shows the repository's size on the volume and its ten largest
+files, so a repository that fills up is no surprise.
+
 ## Known limits
 
 - Accounts on two hosts are not linked, and an AI connection reaches one host.
@@ -699,6 +714,7 @@ read, and an `OK_*` environment variable stops the start like the other old sett
 | `GITQUIRE_NAMING` | [Wiki administration](#wiki-administration) |
 | `GITQUIRE_ACCESS_CHECK_SECONDS`, `GITQUIRE_WIKI_IDLE_MINUTES`, `GITQUIRE_BRANCH_WATCH_SECONDS`, `GITQUIRE_PROCESS_HEAP_MB` | [Known limits](#known-limits) |
 | `GITQUIRE_DRAFT_IDLE_MINUTES` | [Drafts](#drafts) |
+| `GITQUIRE_UPLOAD_MAX_MB` | [Files and uploads](#files-and-uploads) |
 | `GITQUIRE_LANG`, `GITQUIRE_LOG_LEVEL`, `GITQUIRE_FILE_LEVEL`, `GITQUIRE_LOG_FILE`, `GITQUIRE_GIT_TIMEOUT_MS`, `GITQUIRE_SEARCH_MAX_ENTRIES`, `GITQUIRE_SHOWALL_MAX_ENTRIES` | [Logging and limits](#logging-and-limits) |
 | Old settings | [Settings that are refused](#settings-that-are-refused) |
 

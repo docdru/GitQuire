@@ -34,6 +34,7 @@ import { createPeopleDirectory, peopleStatePath } from './people.ts';
 import { recentDocumentWriter } from './principal-directory.ts';
 import { type RunGit, runGitSync } from './repo-bootstrap.ts';
 import { parseGitHubRepo } from './repo-ref.ts';
+import { repositorySize } from './repo-size.ts';
 import { createTypedLinkListCache } from './typed-links.ts';
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -487,6 +488,10 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
     }
     if (path === '/api/gitquire/repository' && method === 'GET') {
       sendJson(res, 200, { repository: repositoryFromEnv(deps.env ?? process.env) });
+      return;
+    }
+    if (path === '/api/gitquire/repository/size' && method === 'GET') {
+      sendJson(res, 200, await repositorySize(deps.projectDir));
       return;
     }
     if (path === '/api/gitquire/branches' && method === 'GET') return listBranches(res);
