@@ -536,6 +536,23 @@ A file named `.pdf` is accepted only if its content starts with `%PDF-`.
 **Wiki administration → Preferences → Attachments** shows the repository's size on the volume and its ten largest
 files, so a repository that fills up is no surprise.
 
+### PDFs
+
+A PDF in a page shows as a thumbnail of its first page or as the PDF itself (see the docs page
+"Files and PDFs"). Search finds words inside PDFs and AI agents read their text through `exec`.
+For that the image carries `poppler-utils` (`pdfinfo`, `pdftoppm`, `pdftotext`).
+
+- Thumbnails and extracted text are kept per wiki in `/data/wikis/<wiki>/.gitquire/local/pdf/`,
+  named by the file's Git blob hash: `<hash>.json` (page count, any failure), `<hash>.png`
+  (320 px wide), `<hash>-large.png` (1200 px, made when a phone asks for it) and `<hash>.txt`.
+  They are never committed, are made again when missing, and are removed after 30 days unused.
+  Deleting the folder is safe.
+- Each tool runs in its own process for at most 10 seconds with 1 GB of memory; text is read from
+  the first 500 pages. A PDF that fails (damaged, encrypted with a password, too slow) is recorded
+  once and not tried again until its content changes; the page shows it as a link.
+- PDFs are served with `Content-Security-Policy: frame-ancestors 'self'`, so only GitQuire's own
+  pages can show them in a frame. Behind a proxy, do not strip that header.
+
 ## Known limits
 
 - Accounts on two hosts are not linked, and an AI connection reaches one host.

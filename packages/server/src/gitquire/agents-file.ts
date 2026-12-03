@@ -26,6 +26,17 @@ file. People edit the same files live, so keep changes small and targeted.
 - A relation to another page is a frontmatter property or a line
   \`relation:: [[Page]]\`.
 
+## PDFs and other files
+- A PDF shown in a page is a link alone in its paragraph whose title is
+  \`pdf\` (a small thumbnail) or \`pdf show\` (the PDF shown in the page):
+  \`[Quarterly report](notes.assets/report.pdf "pdf")\`. \`#page=3\` after the
+  file name opens it at page 3. The same link inside a sentence stays a link.
+- To switch a PDF between thumbnail and shown, change only that title.
+- Read a PDF with \`exec cat file.pdf\`: you get its text page by page. A
+  scanned PDF has no text.
+- Files are committed to the repository; do not add large files. GitQuire
+  refuses uploads above its limit (25 MB unless the server says otherwise).
+
 ## Action items
 - \`- [ ] Send draft to Anna 📅 2026-11-20\`. Tick with \`- [x]\`.
 - \`@login\` in an action item or comment notifies that person. Only mention

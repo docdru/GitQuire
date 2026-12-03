@@ -1,0 +1,51 @@
+---
+title: Files and PDFs
+icon: LuFileText
+description: PDFs in a page as a thumbnail or shown in full, stored in Git, found by search and readable by AI assistants.
+---
+
+Drop a PDF into a page, or choose **PDF** in the `/` insert menu. GitQuire stores the file in the wiki's repository beside the page (`notes.assets/report.pdf` for `notes.md`) and shows it as a small thumbnail of its first page, with its name, page count and size.
+
+## Thumbnail or shown
+
+Every PDF block has a bar (on hover, on focus, always on touch screens) with:
+
+- **Show PDF**, a switch between the thumbnail and the PDF shown in the page. The choice is saved in the page, so everyone sees the same.
+- **Open in new tab** and **Download**.
+- **Replace file**, which uploads a new version under the same name. The old version stays in the page's Git history, and links keep working.
+
+Clicking a thumbnail opens the PDF in place for you only; clicking again closes it. Nothing in the page changes.
+
+The shown PDF uses your browser's own PDF viewer. Where the browser has none, which is most phones, GitQuire shows a larger picture of the first page with an **Open** button that hands the file to the phone's viewer.
+
+A PDF that cannot be read (damaged, encrypted with a password) shows an icon and still opens as a link.
+
+## In the Markdown
+
+A PDF block is an ordinary Markdown link, alone in its paragraph, whose title says how to show it:
+
+```md
+[Quarterly report](notes.assets/report.pdf "pdf")
+
+[Quarterly report](notes.assets/report.pdf#page=3 "pdf show")
+```
+
+- `"pdf"` shows a thumbnail, `"pdf show"` the PDF. The switch changes only this title.
+- `#page=3` opens the PDF at page 3.
+- The same link inside a sentence, or without the title, stays a plain link.
+- On GitHub and Forgejo the block reads as a plain link to the file.
+
+Renaming or moving a PDF in the file tree updates every block and link that points to it, in the same commit.
+
+## Search and AI assistants
+
+Search finds words inside PDFs. A hit shows the file, the page and a snippet, and opens the PDF at that page.
+
+AI assistants connected through the MCP read a PDF with `exec` (`cat report.pdf`) and get its text page by page under `[Page N]` lines. Scanned PDFs have no text; GitQuire does not read scanned pages.
+
+## Limits and what is stored where
+
+- Uploads are limited to 25 MB per file by default (`GITQUIRE_UPLOAD_MAX_MB`, see [`DEPLOY.md`](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#files-and-uploads)). A file named `.pdf` is accepted only if it is a PDF.
+- Every version of a file stays in the repository's history. **Wiki administration → Preferences → Attachments** shows the repository's size and its largest files.
+- Thumbnails and extracted text are made on the server and kept in the wiki's `.gitquire/local/pdf/` folder on the server. They are never committed and are made again when needed.
+- Comments cannot be attached inside a PDF.

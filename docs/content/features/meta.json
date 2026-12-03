@@ -4,6 +4,7 @@
   "pages": [
     "editor",
     "assets-and-embeds",
+    "files-and-pdfs",
     "ignore-patterns",
     "timeline-and-recovery",
     "git",
