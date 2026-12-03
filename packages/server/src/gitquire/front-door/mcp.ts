@@ -19,6 +19,7 @@ import {
 import { RUNTIME_VERSION } from '../../version-constants.ts';
 import type { GateLogger } from '../access-gate.ts';
 import type { AgentTokenRecord } from '../agent-tokens.ts';
+import { authoringSummary } from '../authoring-guide.ts';
 import { EDITS_DRAFT_HEADER, EDITS_HEADER } from '../drafts/model.ts';
 import { INTERNAL_REQUEST_HEADER } from '../internal-request.ts';
 import { PERSON_TICKET_HEADER } from '../people/ticket.ts';
@@ -128,7 +129,9 @@ const LIST_WIKIS: Tool = {
   annotations: { readOnlyHint: true, openWorldHint: false },
 };
 
-const INSTRUCTIONS = `One connection reaches every wiki you can open on this server. Call ${LIST_WIKIS_TOOL} first, then name the wiki in the "${WIKI_ARGUMENT}" argument of every other tool.`;
+const INSTRUCTIONS = `One connection reaches every wiki you can open on this server. Call ${LIST_WIKIS_TOOL} first, then name the wiki in the "${WIKI_ARGUMENT}" argument of every other tool.
+
+${authoringSummary()}`;
 
 function headerRecord(init: RequestInit | undefined): Record<string, string> {
   const out: Record<string, string> = {};

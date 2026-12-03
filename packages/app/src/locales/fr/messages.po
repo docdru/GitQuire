@@ -793,6 +793,12 @@ msgstr "Ajouter une clé"
 msgid "Add a property"
 msgstr "Ajouter une propriété"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "Ajouter un pack de démarrage"
 
@@ -1077,6 +1083,9 @@ msgstr "Voulez-vous vraiment supprimer {itemName} ? Cette action est irréversib
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Voulez-vous vraiment supprimer les {targetCount} éléments sélectionnés ? Les dossiers et tous les fichiers qu'ils contiennent seront supprimés. Cette action est irréversible."
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "Demander"
@@ -1633,11 +1642,8 @@ msgstr "Réduire tous les groupes de fichiers"
 msgid "Collapse graph"
 msgstr "Réduire le graphe"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "Bloc repliable, identique à Accordion."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "Section repliable avec un résumé cliquable."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "Bloc repliable dont le titre se modifie d'un clic, en texte ou en titre de section."
 
 msgid "Color theme"
 msgstr "Thème de couleurs"
@@ -2335,6 +2341,9 @@ msgstr "modèle supprimé"
 msgid "Deleting"
 msgstr "Suppression"
 
+msgid "Descending"
+msgstr ""
+
 msgid "description"
 msgstr "description"
 
@@ -2906,6 +2915,9 @@ msgstr "Fichier {identity} exclu. Accéder à la référence."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Image {identity} exclue. Accéder à la référence."
+
+msgid "Expand"
+msgstr "Développer"
 
 msgid "Expand {keyName}"
 msgstr "Développer {keyName}"
@@ -5880,6 +5892,9 @@ msgstr "Retirer le lien"
 msgid "Remove property"
 msgstr "Retirer la propriété"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "Supprimez la barre oblique à la fin du chemin."
 
@@ -6718,6 +6733,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "Une erreur s'est produite. Veuillez réessayer."
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "Source"
 
@@ -7330,6 +7363,9 @@ msgstr "aperçu thématisé"
 msgid "Themes"
 msgstr "Thèmes"
 
+msgid "then"
+msgstr ""
+
 msgid "There is no address waiting for a code."
 msgstr ""
 
@@ -7565,6 +7601,9 @@ msgstr "titre"
 msgid "Title"
 msgstr "Titre"
 
+msgid "Title style"
+msgstr "Style du titre"
+
 msgid "To do"
 msgstr "À faire"
 
@@ -7573,6 +7612,9 @@ msgstr "Aujourd’hui"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "Bloc repliable"
 
 msgid "Toggle a bullet list."
 msgstr "Bascule une liste à puces."
@@ -7630,6 +7672,9 @@ msgstr "Affiche ou masque la barre latérale des fichiers."
 
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "Affiche ou masque le panneau des agents, à droite, où résident les conversations d'agents."
+
+msgid "Toggle title"
+msgstr "Titre du bloc repliable"
 
 msgid "Toggle underline formatting."
 msgstr "Bascule la mise en forme soulignée."

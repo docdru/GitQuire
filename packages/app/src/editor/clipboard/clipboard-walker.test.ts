@@ -250,7 +250,7 @@ describe('glyphForLucide — pure lookup for cross-app icon substitution', () =>
 
   test('handles multi-class strings with the lucide name as prefix', () => {
     expect(glyphForLucide('lucide-info callout-icon')).toBe('ℹ');
-    expect(glyphForLucide('lucide-chevron-right accordion-chevron')).toBe('›');
+    expect(glyphForLucide('lucide-chevron-right toggle-chevron')).toBe('›');
     expect(glyphForLucide('lucide-chevron-down callout-chevron')).toBe('⌄');
   });
 

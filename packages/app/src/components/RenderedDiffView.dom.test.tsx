@@ -239,12 +239,12 @@ describe('RenderedDiffView', () => {
   test('a collapsible block renders open so its changed content is visible', async () => {
     const pane = await mountDiff(
       'Intro.',
-      'Intro.\n\n<Accordion title="Details">\n\nHidden detail.\n\n</Accordion>',
+      'Intro.\n\n<Toggle title="Details">\n\nHidden detail.\n\n</Toggle>',
     );
 
     const details = await waitFor(() => {
-      const el = pane.querySelector<HTMLDetailsElement>('.ok-diff-ins-block details.accordion');
-      if (!el) throw new Error('accordion not rendered');
+      const el = pane.querySelector<HTMLDetailsElement>('.ok-diff-ins-block details.toggle-block');
+      if (!el) throw new Error('toggle not rendered');
       return el;
     });
     expect(details.open).toBe(true);

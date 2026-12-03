@@ -793,6 +793,12 @@ msgstr "添加键"
 msgid "Add a property"
 msgstr "添加属性"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "添加入门包"
 
@@ -1077,6 +1083,9 @@ msgstr "确定要删除 {itemName} 吗？此操作无法撤销。"
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "确定要删除选中的 {targetCount} 个项目吗？文件夹及其中的所有文件都会被删除。此操作无法撤销。"
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "询问"
@@ -1633,11 +1642,8 @@ msgstr "折叠所有文件分组"
 msgid "Collapse graph"
 msgstr "折叠关系图"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "可折叠块，与 Accordion 相同。"
-
-msgid "Collapsible section with a clickable summary."
-msgstr "带可点击摘要的可折叠区块。"
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "可折叠块，点击标题即可编辑，标题可以是普通文本或标题。"
 
 msgid "Color theme"
 msgstr "配色主题"
@@ -2335,6 +2341,9 @@ msgstr "已删除模板"
 msgid "Deleting"
 msgstr "正在删除"
 
+msgid "Descending"
+msgstr ""
+
 msgid "description"
 msgstr "描述"
 
@@ -2906,6 +2915,9 @@ msgstr "已排除的文件 {identity}。转到引用位置。"
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "已排除的图片 {identity}。转到引用位置。"
+
+msgid "Expand"
+msgstr "展开"
 
 msgid "Expand {keyName}"
 msgstr "展开 {keyName}"
@@ -5880,6 +5892,9 @@ msgstr "移除链接"
 msgid "Remove property"
 msgstr "移除属性"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "删除路径末尾的斜杠。"
 
@@ -6718,6 +6733,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "出了点问题。请重试。"
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "源码"
 
@@ -7330,6 +7363,9 @@ msgstr "带主题的预览"
 msgid "Themes"
 msgstr "主题"
 
+msgid "then"
+msgstr ""
+
 msgid "There is no address waiting for a code."
 msgstr ""
 
@@ -7565,6 +7601,9 @@ msgstr "标题"
 msgid "Title"
 msgstr "标题"
 
+msgid "Title style"
+msgstr "标题样式"
+
 msgid "To do"
 msgstr "待办"
 
@@ -7573,6 +7612,9 @@ msgstr "今天"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "折叠块"
 
 msgid "Toggle a bullet list."
 msgstr "切换无序列表。"
@@ -7630,6 +7672,9 @@ msgstr "显示或隐藏文件侧边栏。"
 
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "显示或隐藏右侧的智能体面板，智能体对话就在那里。"
+
+msgid "Toggle title"
+msgstr "折叠块标题"
 
 msgid "Toggle underline formatting."
 msgstr "切换下划线格式。"

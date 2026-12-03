@@ -793,6 +793,12 @@ msgstr "کلید شامل کریں"
 msgid "Add a property"
 msgstr "خصوصیت شامل کریں"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "ابتدائی پیک شامل کریں"
 
@@ -1077,6 +1083,9 @@ msgstr "کیا آپ واقعی {itemName} حذف کرنا چاہتے ہیں؟ ی
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "کیا آپ واقعی {targetCount} منتخب آئٹمز حذف کرنا چاہتے ہیں؟ فولڈرز اور ان کے اندر کی تمام فائلیں حذف ہو جائیں گی۔ یہ عمل واپس نہیں لیا جا سکتا۔"
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "پوچھیں"
@@ -1633,11 +1642,8 @@ msgstr "فائلوں کے تمام گروپ سکیڑیں"
 msgid "Collapse graph"
 msgstr "گراف سکیڑیں"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "سکڑنے والا بلاک، Accordion جیسا ہی۔"
-
-msgid "Collapsible section with a clickable summary."
-msgstr "قابلِ کلک خلاصے کے ساتھ سکڑنے والا سیکشن۔"
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "قابلِ تہہ بلاک جس کے عنوان پر کلک کر کے اس میں ترمیم کی جا سکتی ہے، متن یا سرخی کے طور پر۔"
 
 msgid "Color theme"
 msgstr "رنگ تھیم"
@@ -2335,6 +2341,9 @@ msgstr "ٹیمپلیٹ حذف کیا"
 msgid "Deleting"
 msgstr "حذف کیا جا رہا ہے"
 
+msgid "Descending"
+msgstr ""
+
 msgid "description"
 msgstr "تفصیل"
 
@@ -2906,6 +2915,9 @@ msgstr "خارج شدہ فائل {identity}۔ حوالہ پر جائیں۔"
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "خارج شدہ تصویر {identity}۔ حوالہ پر جائیں۔"
+
+msgid "Expand"
+msgstr "پھیلائیں"
 
 msgid "Expand {keyName}"
 msgstr "{keyName} پھیلائیں"
@@ -5880,6 +5892,9 @@ msgstr "لنک ہٹائیں"
 msgid "Remove property"
 msgstr "خصوصیت ہٹائیں"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "راستے کے آخر سے سلیش ہٹا دیں۔"
 
@@ -6718,6 +6733,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔"
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "ماخذ"
 
@@ -7330,6 +7363,9 @@ msgstr "تھیم والا پیش منظر"
 msgid "Themes"
 msgstr "تھیمز"
 
+msgid "then"
+msgstr ""
+
 msgid "There is no address waiting for a code."
 msgstr ""
 
@@ -7565,6 +7601,9 @@ msgstr "عنوان"
 msgid "Title"
 msgstr "عنوان"
 
+msgid "Title style"
+msgstr "عنوان کا انداز"
+
 msgid "To do"
 msgstr "کرنا ہے"
 
@@ -7573,6 +7612,9 @@ msgstr "آج"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "ٹوگل"
 
 msgid "Toggle a bullet list."
 msgstr "بلٹ فہرست بدلیں۔"
@@ -7630,6 +7672,9 @@ msgstr "فائل سائیڈ بار بدلیں۔"
 
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "دائیں ایجنٹس پینل بدلیں، جہاں ایجنٹس کی گفتگو رہتی ہے۔"
+
+msgid "Toggle title"
+msgstr "ٹوگل کا عنوان"
 
 msgid "Toggle underline formatting."
 msgstr "خطِ تحت کی فارمیٹنگ بدلیں۔"

@@ -1183,7 +1183,7 @@ test.describe('Clipboard component contract — OK→OK descriptor identity (US-
     }).toPass({ timeout: 5_000 });
   });
 
-  test('CB-CONTRACT-3: <details> paste preserves HtmlDetailsAccordion compat (BUG class 3)', async ({
+  test('CB-CONTRACT-3: <details> paste preserves HtmlDetailsToggle compat (BUG class 3)', async ({
     page,
   }) => {
     await pasteWithMimes(page, {

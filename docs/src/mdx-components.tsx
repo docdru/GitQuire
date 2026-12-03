@@ -15,7 +15,6 @@ import { HtmlPreview } from '@/components/html-preview';
 import { McpInstall } from '@/components/mcp-install';
 import { Mermaid } from '@/components/mermaid';
 import { LayerStack, WhereToStart } from '@/components/overview-blocks';
-import { AccordionPreview } from '@/components/previews/accordion-preview';
 import { CalloutPreview } from '@/components/previews/callout-preview';
 import { FilePreview } from '@/components/previews/file-preview';
 import { MathPreview } from '@/components/previews/math-preview';
@@ -28,6 +27,7 @@ import {
 } from '@/components/previews/media-previews';
 import { MirrorPreview, MirrorSourcePreview } from '@/components/previews/mirror-previews';
 import { TabPreview, TabsPreview } from '@/components/previews/tabs-preview';
+import { TogglePreview } from '@/components/previews/toggle-preview';
 import { Tab, Tabs } from '@/components/tabs';
 import { VerifyExec } from '@/components/verify-exec';
 import { withBasePath } from '@/lib/base-path';
@@ -51,7 +51,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
     ...defaultMdxComponents,
     Accordion,
-    AccordionPreview,
+    TogglePreview,
     Accordions,
     AgentIcons,
     AudioPreview,

@@ -793,6 +793,12 @@ msgstr "إضافة مفتاح"
 msgid "Add a property"
 msgstr "إضافة خاصية"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "إضافة حزمة بداية"
 
@@ -1077,6 +1083,9 @@ msgstr "هل أنت متأكد أنك تريد حذف {itemName}؟ لا يمكن
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "هل أنت متأكد أنك تريد حذف {targetCount} عنصرًا محددًا؟ ستُحذف المجلدات وكل الملفات بداخلها. لا يمكن التراجع عن هذا الإجراء."
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "اسأل"
@@ -1633,11 +1642,8 @@ msgstr "طيّ كل مجموعات الملفات"
 msgid "Collapse graph"
 msgstr "طيّ الرسم البياني"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "كتلة قابلة للطي، مماثلة لـ Accordion."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "قسم قابل للطي بملخص قابل للنقر."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "كتلة قابلة للطي بعنوان يمكنك النقر عليه لتحريره، كنص أو كعنوان."
 
 msgid "Color theme"
 msgstr "سمة الألوان"
@@ -2335,6 +2341,9 @@ msgstr "حذف قالبًا"
 msgid "Deleting"
 msgstr "يجري الحذف"
 
+msgid "Descending"
+msgstr ""
+
 msgid "description"
 msgstr "وصف"
 
@@ -2906,6 +2915,9 @@ msgstr "الملف {identity} مستبعد. انتقل إلى المرجع."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "الصورة {identity} مستبعدة. انتقل إلى المرجع."
+
+msgid "Expand"
+msgstr "توسيع"
 
 msgid "Expand {keyName}"
 msgstr "توسيع {keyName}"
@@ -5880,6 +5892,9 @@ msgstr "إزالة الرابط"
 msgid "Remove property"
 msgstr "إزالة الخاصية"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "احذف الشرطة المائلة في نهاية المسار."
 
@@ -6718,6 +6733,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "المصدر"
 
@@ -7330,6 +7363,9 @@ msgstr "معاينة بالسمة"
 msgid "Themes"
 msgstr "السمات"
 
+msgid "then"
+msgstr ""
+
 msgid "There is no address waiting for a code."
 msgstr ""
 
@@ -7565,6 +7601,9 @@ msgstr "العنوان"
 msgid "Title"
 msgstr "العنوان"
 
+msgid "Title style"
+msgstr "نمط العنوان"
+
 msgid "To do"
 msgstr "للقيام به"
 
@@ -7573,6 +7612,9 @@ msgstr "اليوم"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "كتلة قابلة للطي"
 
 msgid "Toggle a bullet list."
 msgstr "بدّل القائمة النقطية."
@@ -7630,6 +7672,9 @@ msgstr "بدّل شريط الملفات الجانبي."
 
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "بدّل لوحة الوكلاء اليمنى، حيث تعيش محادثات الوكلاء."
+
+msgid "Toggle title"
+msgstr "عنوان الكتلة القابلة للطي"
 
 msgid "Toggle underline formatting."
 msgstr "بدّل تنسيق التسطير."

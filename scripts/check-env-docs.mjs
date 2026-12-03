@@ -28,6 +28,7 @@ export const INTERNAL = new Map([
   ['GITQUIRE_HOST_URL', 'set by the front door for each editor'],
   ['GITQUIRE_HOST_API_URL', 'set by the front door for each editor'],
   ['GITQUIRE_HOST_KEY', 'set by the front door for each editor'],
+  ['GITQUIRE_HOST_BOT_LOGIN', 'set by the front door for each editor'],
   ['GITQUIRE_HOST_LABEL', 'set by the front door for each editor'],
   ['GITQUIRE_GITHUB_WEB_URL', 'set by the front door for each editor'],
   ['GITQUIRE_GITHUB_API_URL', 'set by the front door for each editor'],

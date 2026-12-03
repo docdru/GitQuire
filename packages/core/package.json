@@ -35,6 +35,12 @@
       "types": "./dist/gitquire-typed-links.d.mts",
       "default": "./dist/gitquire-typed-links.mjs"
     },
+    "./gitquire/view-block": {
+      "@gitquire/source": "./src/gitquire/view-block.ts",
+      "development": "./src/gitquire/view-block.ts",
+      "types": "./dist/gitquire-view-block.d.mts",
+      "default": "./dist/gitquire-view-block.mjs"
+    },
     "./gitquire/naming": {
       "@gitquire/source": "./src/gitquire/naming.ts",
       "development": "./src/gitquire/naming.ts",

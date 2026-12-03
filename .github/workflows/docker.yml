@@ -39,6 +39,9 @@ jobs:
       - name: Smoke test (the set-up page of an image with no settings)
         run: .github/scripts/smoke-setup-page.sh gitquire:ci gq 8080
 
+      - name: node:sqlite in the image has FTS5
+        run: .github/scripts/check-sqlite-fts5.sh gitquire:ci
+
       - name: Test authority and App key for the GitHub fake
         run: |
           set -eu
@@ -71,7 +74,7 @@ jobs:
           GITQUIRE_STATE: /tmp/pw-state.json
         run: |
           set -eu
-          docker run -d --name gq-e2e --network host -v /tmp/ca:/ca:ro \
+          docker run -d --name gq-e2e --network host -v /tmp/ca:/ca:ro -v gq-e2e-data:/data \
             -e NODE_EXTRA_CA_CERTS=/ca/cert.pem -e GIT_SSL_CAINFO=/ca/cert.pem \
             -e PORT=8082 -e GITQUIRE_EXTERNAL_URL=http://127.0.0.1:8082 \
             -e GITQUIRE_SESSION_SECRET=0123456789abcdef0123456789abcdef \
@@ -241,13 +244,16 @@ jobs:
         if: always()
         run: |
           docker logs gq || true
+          docker logs gq-e2e-before-update || true
           docker logs gq-e2e || true
           docker logs gq-auth || true
           tail -100 /tmp/github-fake.log || true
 
       - name: Remove containers
         if: always()
-        run: docker rm -f gq gq-e2e gq-auth || true
+        run: |
+          docker rm -f gq gq-e2e gq-e2e-before-update gq-auth || true
+          docker volume rm gq-e2e-data || true
 
   build-arm64:
     runs-on: ubuntu-24.04-arm
@@ -284,6 +290,9 @@ jobs:
 
       - name: Smoke test (the set-up page of an image with no settings)
         run: .github/scripts/smoke-setup-page.sh gitquire:ci gq 8080
+
+      - name: node:sqlite in the image has FTS5
+        run: .github/scripts/check-sqlite-fts5.sh gitquire:ci
 
       - name: Smoke test with GitHub sign-in
         run: .github/scripts/smoke-sign-in.sh gitquire:ci gq-auth 8081

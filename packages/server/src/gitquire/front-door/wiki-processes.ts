@@ -12,6 +12,7 @@ import {
   SECRET_PIPE_STDIO,
   secretPipeEnv,
 } from '../internal-request.ts';
+import { BOT_LOGIN_ENV } from '../people.ts';
 import {
   containerMemory,
   freeMemory,
@@ -121,7 +122,7 @@ function hostEnv(host: HostSettings): Record<string, string> {
 export function wikiEnv(
   base: Env,
   wiki: WikiRecord,
-  options: { externalUrl: URL; tokenSocket: string; host?: HostSettings },
+  options: { externalUrl: URL; tokenSocket: string; host?: HostSettings; botLogin?: string },
 ): Record<string, string> {
   const env: Record<string, string> = {};
   for (const [name, value] of Object.entries(base)) {
@@ -138,6 +139,7 @@ export function wikiEnv(
     GITQUIRE_ALLOW_EXTERNAL: '1',
     GITQUIRE_BIND: '127.0.0.1',
     [DOOR_TOKEN_SOCKET_ENV]: options.tokenSocket,
+    ...(options.botLogin === undefined ? {} : { [BOT_LOGIN_ENV]: options.botLogin }),
   };
 }
 
@@ -161,6 +163,7 @@ export interface WikiHost {
   host: Pick<DoorHost, 'repoById' | 'health'>;
   owners: AllowedOwners;
   settings?: HostSettings;
+  botLogin?: () => Promise<string | undefined>;
 }
 
 export interface WikiProcessesDeps {
@@ -379,10 +382,19 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     const secret = randomBytes(32).toString('hex');
     secrets.set(wiki.key, secret);
     bySocket.set(pool.socketPath(wiki.key), wiki.key);
+    const host = deps.hostOf(wiki);
+    const botLogin = await host?.botLogin?.().catch((err: unknown) => {
+      deps.log.warn(
+        { err, wiki: wiki.key },
+        "[gitquire-wikis] could not look up GitQuire's account",
+      );
+      return undefined;
+    });
     const env = wikiEnv(deps.env, wiki, {
       externalUrl: deps.externalUrl,
       tokenSocket: deps.tokenSocket(),
-      host: deps.hostOf(wiki)?.settings,
+      host: host?.settings,
+      ...(botLogin === undefined ? {} : { botLogin }),
     });
     await bootstrap(dir, env, secret);
     startedAs.set(wiki.key, `${wiki.owner}/${wiki.name}`);

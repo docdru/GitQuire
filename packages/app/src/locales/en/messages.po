@@ -793,6 +793,12 @@ msgstr "Add a key"
 msgid "Add a property"
 msgstr "Add a property"
 
+msgid "Add a sort"
+msgstr "Add a sort"
+
+msgid "Add a sort level"
+msgstr "Add a sort level"
+
 msgid "Add a starter pack"
 msgstr "Add a starter pack"
 
@@ -1077,6 +1083,9 @@ msgstr "Are you sure you want to delete {itemName}? This action cannot be undone
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
+
+msgid "Ascending"
+msgstr "Ascending"
 
 msgid "Ask"
 msgstr "Ask"
@@ -1633,11 +1642,8 @@ msgstr "Collapse all file groups"
 msgid "Collapse graph"
 msgstr "Collapse graph"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "Collapsible block, the same as Accordion."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "Collapsible section with a clickable summary."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "Collapsible block with a title you can click to edit, as text or a heading."
 
 msgid "Color theme"
 msgstr "Color theme"
@@ -2335,6 +2341,9 @@ msgstr "deleted template"
 msgid "Deleting"
 msgstr "Deleting"
 
+msgid "Descending"
+msgstr "Descending"
+
 msgid "description"
 msgstr "description"
 
@@ -2906,6 +2915,9 @@ msgstr "Excluded file {identity}. Go to reference."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Excluded image {identity}. Go to reference."
+
+msgid "Expand"
+msgstr "Expand"
 
 msgid "Expand {keyName}"
 msgstr "Expand {keyName}"
@@ -5880,6 +5892,9 @@ msgstr "Remove link"
 msgid "Remove property"
 msgstr "Remove property"
 
+msgid "Remove sort level {level}"
+msgstr "Remove sort level {level}"
+
 msgid "Remove the slash at the end of the path."
 msgstr "Remove the slash at the end of the path."
 
@@ -6718,6 +6733,24 @@ msgstr "Something went wrong."
 msgid "Something went wrong. Please try again."
 msgstr "Something went wrong. Please try again."
 
+msgid "Sort"
+msgstr "Sort"
+
+msgid "Sort ({count})"
+msgstr "Sort ({count})"
+
+msgid "Sort by"
+msgstr "Sort by"
+
+msgid "Sort level {level}: direction"
+msgstr "Sort level {level}: direction"
+
+msgid "Sort level {level}: property"
+msgstr "Sort level {level}: property"
+
+msgid "Sorted by page title, A to Z."
+msgstr "Sorted by page title, A to Z."
+
 msgid "Source"
 msgstr "Source"
 
@@ -7330,6 +7363,9 @@ msgstr "themed preview"
 msgid "Themes"
 msgstr "Themes"
 
+msgid "then"
+msgstr "then"
+
 msgid "There is no address waiting for a code."
 msgstr "There is no address waiting for a code."
 
@@ -7565,6 +7601,9 @@ msgstr "title"
 msgid "Title"
 msgstr "Title"
 
+msgid "Title style"
+msgstr "Title style"
+
 msgid "To do"
 msgstr "To do"
 
@@ -7573,6 +7612,9 @@ msgstr "Today"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr "Today's meeting note already exists. It was opened."
+
+msgid "Toggle"
+msgstr "Toggle"
 
 msgid "Toggle a bullet list."
 msgstr "Toggle a bullet list."
@@ -7630,6 +7672,9 @@ msgstr "Toggle the file sidebar."
 
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "Toggle the right agents panel, where agent conversations live."
+
+msgid "Toggle title"
+msgstr "Toggle title"
 
 msgid "Toggle underline formatting."
 msgstr "Toggle underline formatting."

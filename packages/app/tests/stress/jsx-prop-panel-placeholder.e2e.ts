@@ -61,21 +61,14 @@ test('placeholder hides when Callout prop panel opens; restores on close', async
     .toContain("Type '/' for commands");
 });
 
-test('placeholder hides when Accordion prop panel opens; restores on close', async ({
-  page,
-  api,
-}) => {
-  await setupDocWithTrailingEmptyParagraph(
-    page,
-    api,
-    '<Accordion title="A">\n\nbody\n\n</Accordion>',
-  );
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
+test('placeholder hides when Toggle prop panel opens; restores on close', async ({ page, api }) => {
+  await setupDocWithTrailingEmptyParagraph(page, api, '<Toggle title="A">\n\nbody\n\n</Toggle>');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
 
   const baseline = await placeholderContent(page);
   expect(baseline).toContain("Type '/' for commands");
 
-  const wrapper = page.locator('.jsx-component-wrapper[data-component-type="accordion"]').first();
+  const wrapper = page.locator('.jsx-component-wrapper[data-component-type="toggle"]').first();
   await wrapper.hover();
   const gear = wrapper.locator('button[aria-label*="properties"]').first();
   await gear.waitFor({ state: 'visible', timeout: 5000 });

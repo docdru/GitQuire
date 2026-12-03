@@ -149,24 +149,24 @@ test('AC22: grip click NodeSelects a Callout (composite)', async ({ page, api })
   await expect(wrapper).toHaveAttribute('data-selected', 'true');
 });
 
-test('AC22: grip click NodeSelects an Accordion (composite)', async ({ page, api }) => {
-  await setupDoc(page, api, '<Accordion title="X">\n\nbody\n\n</Accordion>\n\nafter\n');
+test('AC22: grip click NodeSelects an Toggle (composite)', async ({ page, api }) => {
+  await setupDoc(page, api, '<Toggle title="X">\n\nbody\n\n</Toggle>\n\nafter\n');
   await resetSelectionToDocStart(page);
 
   const gripBox = await hoverBlockAndGetGripBox(
     page,
-    '.jsx-component-wrapper[data-component-type="accordion"]',
+    '.jsx-component-wrapper[data-component-type="toggle"]',
   );
   await page.mouse.click(gripBox.x + gripBox.width / 2, gripBox.y + gripBox.height / 2);
 
   const expectedPos = await firstNodePos(page, {
     type: 'jsxComponent',
-    componentName: 'Accordion',
+    componentName: 'Toggle',
   });
   await expect.poll(() => selectionType(page), { timeout: 2_000 }).toBe('NodeSelection');
   expect(await selectionFrom(page)).toBe(expectedPos);
 
-  const wrapper = page.locator('.jsx-component-wrapper[data-component-type="accordion"]').first();
+  const wrapper = page.locator('.jsx-component-wrapper[data-component-type="toggle"]').first();
   await expect(wrapper).toHaveAttribute('data-selected', 'true');
 });
 

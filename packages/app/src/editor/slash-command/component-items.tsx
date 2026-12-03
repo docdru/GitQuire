@@ -4,6 +4,7 @@ import { Trans } from '@lingui/react/macro';
 import type { Editor } from '@tiptap/react';
 import { CopyPlus, ExternalLink, FileUp, Hash, Link2 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { TOGGLE_FOCUS_TITLE_EVENT } from '../components/Toggle.tsx';
 import { setPendingLinkEdit } from '../extensions/link-edit-autoopen';
 import { findMarkIdAt } from '../extensions/mark-identity';
 import { uploadAndInsert } from '../image-upload/index.ts';
@@ -29,13 +30,8 @@ const PREVIEW_CONFIG: Record<string, PreviewConfig> = {
     props: () => ({ type: 'note', title: t`Heads up` }),
     children: () => t`Callouts draw attention to key information.`,
   },
-  Accordion: {
-    description: msg`Collapsible section with a clickable summary.`,
-    props: () => ({ title: t`Click to expand`, defaultOpen: true }),
-    children: () => t`Hidden content goes here.`,
-  },
   Toggle: {
-    description: msg`Collapsible block, the same as Accordion.`,
+    description: msg`Collapsible block with a title you can click to edit, as text or a heading.`,
     props: () => ({ title: t`Click to expand`, defaultOpen: true }),
     children: () => t`Hidden content goes here.`,
   },
@@ -340,6 +336,11 @@ export function focusInsertedComponent(
     (p) => !('hidden' in p && p.hidden) && p.type !== 'reactnode',
   );
 
+  if (descriptor.name === 'Toggle') {
+    focusToggleTitle(editor, insertPos);
+    return;
+  }
+
   if (hasEditableProps) {
     setPendingAutoOpen(insertPos);
     requestAnimationFrame(() => {
@@ -354,6 +355,20 @@ export function focusInsertedComponent(
       editor.commands.setNodeSelection(insertPos);
     });
   }
+}
+
+function focusToggleTitle(editor: Editor, insertPos: number, attempt = 0): void {
+  requestAnimationFrame(() => {
+    if (editor.isDestroyed) return;
+    const dom = editor.view.nodeDOM(insertPos);
+    const block =
+      dom instanceof HTMLElement ? dom.querySelector<HTMLElement>('.toggle-block') : null;
+    if (block) {
+      block.dispatchEvent(new CustomEvent(TOGGLE_FOCUS_TITLE_EVENT));
+      return;
+    }
+    if (attempt < 5) focusToggleTitle(editor, insertPos, attempt + 1);
+  });
 }
 
 function createInsertCommand(

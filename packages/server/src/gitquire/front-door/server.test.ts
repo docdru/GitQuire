@@ -20,6 +20,7 @@ import type { AddableRepo, BotAccess, DoorHost, HostRepo, RepoAccess } from '../
 import { createPersonTickets, type PersonTickets } from '../people/ticket.ts';
 import { ACCESS_TTL_MS, createWikiAccess } from './access.ts';
 import type { AllowedOwners } from './allowed-owners.ts';
+import { createAppFiles } from './app-files.ts';
 import {
   entryForTest,
   type HostBaseForTest,
@@ -128,6 +129,7 @@ async function rig(
     readAccountAddress?: FrontDoorDeps['readAccountAddress'];
     seen?: FrontDoorDeps['seen'];
     personRoutes?: FrontDoorDeps['personRoutes'];
+    appFiles?: FrontDoorDeps['appFiles'];
   } = {},
 ): Promise<Rig> {
   const data = tempDir();
@@ -253,6 +255,7 @@ async function rig(
       ? {}
       : { readAccountAddress: options.readAccountAddress }),
     ...(options.seen === undefined ? {} : { seen: options.seen }),
+    ...(options.appFiles === undefined ? {} : { appFiles: options.appFiles }),
     wikiRemoved: (key) => forgotten.push(key),
     log: silentLog,
     now,
@@ -1189,5 +1192,92 @@ describe('personal settings at the front door', () => {
     expect(forged.status).toBe(403);
     expect(r.processes.isRunning('github-1')).toBe(false);
     expect(store.people()).toEqual(['github-11']);
+  });
+});
+
+describe('app files served by the front door', () => {
+  let r: Rig;
+  beforeEach(async () => {
+    const app = tempDir();
+    mkdirSync(join(app, 'assets'), { recursive: true });
+    writeFileSync(
+      join(app, 'index.html'),
+      '<!doctype html><html><head><script>window.__x = 1;</script></head><body>GitQuire</body></html>',
+    );
+    writeFileSync(join(app, 'assets', 'index-AbCdEf12.js'), 'console.log(1);');
+    writeFileSync(join(app, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+    r = await rig({ appFiles: createAppFiles(app) });
+  });
+
+  it('serves the app files of any wiki address and at the root without naming a wiki, signed out too', async () => {
+    for (const path of [
+      '/w/github/team/a/assets/index-AbCdEf12.js',
+      '/w/github/nobody/nothing/assets/index-AbCdEf12.js',
+      '/assets/index-AbCdEf12.js',
+      '/w/github/team/a/favicon.svg',
+    ]) {
+      const answer = await get(r, path, '');
+      expect(answer.status, path).toBe(200);
+      const text = await answer.text();
+      expect(text, path).not.toContain('team');
+      expect(answer.headers.get('set-cookie'), path).toBeNull();
+      expect(JSON.stringify(answer.headers), path).not.toContain('team/a');
+    }
+    expect(r.processes.isRunning('github-1')).toBe(false);
+    const page = await get(r, '/w/github/team/a/', '', { accept: 'text/html' });
+    expect(page.status).toBe(302);
+    expect(page.headers.get('location')).toContain('/auth/github/login');
+  });
+
+  it('serves index.html after the access check without starting the wiki', async () => {
+    const session = await signIn(r, 'alice');
+    const index = await get(r, '/w/github/team/a/', session);
+    expect(index.status).toBe(200);
+    expect(await index.text()).toContain('GitQuire');
+    expect(index.headers.get('cache-control')).toBe('no-cache');
+    expect(index.headers.get('content-security-policy')).toContain("script-src 'self'");
+    expect(r.processes.isRunning('github-1')).toBe(false);
+    const script = await get(r, '/w/github/team/a/assets/index-AbCdEf12.js', session);
+    expect(script.headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
+    expect(r.processes.isRunning('github-1')).toBe(false);
+
+    const api = (await (await get(r, '/w/github/team/a/api/x', session)).json()) as { url: string };
+    expect(api.url).toBe('/api/x');
+    expect(r.processes.isRunning('github-1')).toBe(true);
+  });
+
+  it('still keeps a person out of a wiki they cannot open, with the same answer as an unknown address', async () => {
+    const session = await signIn(r, 'bob');
+    const refused = await get(r, '/w/github/team/b/', session, { accept: 'text/html' });
+    const unknown = await get(r, '/w/github/team/zzz/', session, { accept: 'text/html' });
+    expect(refused.status).toBe(404);
+    expect(unknown.status).toBe(404);
+    expect(await refused.text()).toBe(await unknown.text());
+    expect(r.processes.isRunning('github-2')).toBe(false);
+  });
+
+  it('leaves a disconnected wiki to its explanation page', async () => {
+    const session = await signIn(r, 'alice');
+    r.table.disconnect('github-1', 'refused:removed');
+    const page = await get(r, '/w/github/team/a/', session, { accept: 'text/html' });
+    expect(page.status).not.toBe(200);
+    expect(await page.text()).not.toContain('GitQuire</body>');
+  });
+
+  it('leaves draft opening and other wiki pages to the wiki', async () => {
+    const session = await signIn(r, 'alice');
+    const opening = (await (await get(r, '/w/github/team/a/?draft=d1', session)).json()) as {
+      url: string;
+    };
+    expect(opening.url).toBe('/?draft=d1');
+    const inDraft = (await (
+      await get(r, '/w/github/team/a/', `${session}; gq_view_github-1=d1`)
+    ).json()) as { url: string; headers: Record<string, string> };
+    expect(inDraft.url).toBe('/');
+    expect(inDraft.headers['x-gitquire-view']).toBe('d1');
+    const page = (await (await get(r, '/w/github/team/a/docs/page', session)).json()) as {
+      url: string;
+    };
+    expect(page.url).toBe('/docs/page');
   });
 });

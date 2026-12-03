@@ -793,6 +793,12 @@ msgstr "Dodaj klucz"
 msgid "Add a property"
 msgstr "Dodaj właściwość"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "Dodaj pakiet startowy"
 
@@ -1077,6 +1083,9 @@ msgstr "Czy na pewno chcesz usunąć {itemName}? Tej akcji nie można cofnąć."
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Czy na pewno chcesz usunąć {targetCount} zaznaczonych elementów? Foldery i wszystkie pliki w nich zostaną usunięte. Tej akcji nie można cofnąć."
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "Zapytaj"
@@ -1633,11 +1642,8 @@ msgstr "Zwiń wszystkie grupy plików"
 msgid "Collapse graph"
 msgstr "Zwiń graf"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "Zwijany blok, taki sam jak Accordion."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "Sekcja z możliwością zwijania, z klikalnym podsumowaniem."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "Zwijany blok z tytułem, który edytujesz kliknięciem, jako tekst lub nagłówek."
 
 msgid "Color theme"
 msgstr "Motyw kolorystyczny"
@@ -2335,6 +2341,9 @@ msgstr "usunięty szablon"
 msgid "Deleting"
 msgstr "Usuwanie"
 
+msgid "Descending"
+msgstr ""
+
 msgid "description"
 msgstr "opis"
 
@@ -2906,6 +2915,9 @@ msgstr "Wykluczony plik {identity}. Przejdź do odnośnika."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Wykluczony obraz {identity}. Przejdź do odnośnika."
+
+msgid "Expand"
+msgstr "Rozwiń"
 
 msgid "Expand {keyName}"
 msgstr "Rozwiń {keyName}"
@@ -5880,6 +5892,9 @@ msgstr "Usuń link"
 msgid "Remove property"
 msgstr "Usuń właściwość"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "Usuń ukośnik na końcu ścieżki."
 
@@ -6718,6 +6733,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "Coś poszło nie tak. Spróbuj ponownie."
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "Źródło"
 
@@ -7330,6 +7363,9 @@ msgstr "podgląd w motywie"
 msgid "Themes"
 msgstr "Motywy"
 
+msgid "then"
+msgstr ""
+
 msgid "There is no address waiting for a code."
 msgstr ""
 
@@ -7565,6 +7601,9 @@ msgstr "tytuł"
 msgid "Title"
 msgstr "Tytuł"
 
+msgid "Title style"
+msgstr "Styl tytułu"
+
 msgid "To do"
 msgstr "Do zrobienia"
 
@@ -7573,6 +7612,9 @@ msgstr "Dzisiaj"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "Blok zwijany"
 
 msgid "Toggle a bullet list."
 msgstr "Przełącz listę punktowaną."
@@ -7630,6 +7672,9 @@ msgstr "Przełącz panel plików."
 
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "Przełącz prawy panel agentów, w którym znajdują się rozmowy z agentami."
+
+msgid "Toggle title"
+msgstr "Tytuł bloku zwijanego"
 
 msgid "Toggle underline formatting."
 msgstr "Przełącz formatowanie podkreślenia."

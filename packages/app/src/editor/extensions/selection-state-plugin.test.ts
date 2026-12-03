@@ -297,8 +297,8 @@ describe('rangeEncompassedBlockIds (range-encompass soft halo derivation)', () =
 
   test('TextSelection covering multiple jsxComponents populates the set', () => {
     const callout = jsx('Callout', [p('b')]);
-    const accordion = jsx('Accordion', [p('d')]);
-    const doc = schema.node('doc', null, [p('a'), callout, p('c'), accordion, p('e')]);
+    const toggle = jsx('Toggle', [p('d')]);
+    const doc = schema.node('doc', null, [p('a'), callout, p('c'), toggle, p('e')]);
     const state = makeStateWithBridgeIds(doc);
     const sel = deriveBlockSelection(state, EMPTY, { origin: 'programmatic' });
     expect(sel.rangeEncompassedBlockIds.size).toBe(0);

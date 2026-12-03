@@ -95,6 +95,8 @@ Sent through `[[related.rules]]` in `.github/ai-review.toml` when a path they go
 
 - `packages/server/src/gitquire/front-door/hosts.ts` (`hosts-one-door` B1), for changes under `front-door/` and `host/`.
 
+- `packages/server/src/gitquire/authoring-guide.ts` (how assistants write GitQuire's page features), for changes to the view block grammar (`core/src/gitquire/view-block.ts`, `app/src/lib/gitquire/view-block.ts`), `agents-file.ts`, the chat prompt (`chat/agent.ts`) and `mcp/tools/palette.ts`: what the guide tells assistants must match what the editor reads.
+
 ## Seams where a mistake leaks or loses work
 
 | Seam | What can go wrong | Requirement |
@@ -177,3 +179,12 @@ Plan `plans/one-mode.md`, requirements O1–O9. There is no "off" any more: the 
 | B4 | `access-gate.ts`, `oauth-server.ts`, `agent-pages.ts`, `agent-access.ts`, `routes.ts`, `chat/setup.ts`, `drafts/http.ts` | The single wiki's sign-in gate, agent tokens, unkeyed OAuth addresses, allowed users, per-wiki people store, mailer and personal settings are deleted; the editor answers `/api/gitquire/me/settings`, `/mentions/email*` and `/drafts/agent-mode` with 404 `served-by-front-door`; AI keys and usage only through the front door's person socket; the open draft only from the forwarded header. O4: every editor route is behind the gate, every person comes from the front door |
 | B4 | `index.ts` (`startGitHubAppTokensFromEnv`, `runGitQuireBootstrap`, `repoSyncFromEnv`), `door-token.ts` | An editor's Git token comes only from the front door's token socket; the editor reads no App key or bot token of its own (`resolveGitHubAppConfig`, `resolveForgejoRepoConfig` and `host/data-folder.ts` deleted). Every wiki syncs both ways |
 | B4 | `front-door/door-session.ts` | C8: one session cookie form (`v: 2`, one entry per host key with the host's fingerprint); the one-account form is no longer read |
+
+## Performance changes from the code analysis (`perf-code` branch)
+
+Plan `plans/perf-code.md`, requirements Q1–Q7. Each block is a pull request into `perf-code` with an A/B load test against `main`. Rows are added by the pull request that changes the module.
+
+| Block | Module | Notes |
+| --- | --- | --- |
+| P0 | `.github/workflows/docker.yml`, `.github/scripts/check-sqlite-fts5.sh` | Test-only. Both image builds check that `node:sqlite` has FTS5 with the `unicode61 remove_diacritics 2` tokenizer (P5 depends on it) |
+| P3 | `front-door/app-files.ts`, `front-door/server.ts`, `cli front-door`, `packages/app/scripts/precompress-dist.mjs` | **Contract.** The front door serves the built app: hashed files immutable for a year, the rest `no-cache` with a strong ETag per coding, `br`/`gzip` by q, HTML with the CSP of `createAppShellPolicies`. Exact built paths only. **Seam:** `index.html` is served without starting the wiki, after `decide()`, only for a connected wiki and a plain load

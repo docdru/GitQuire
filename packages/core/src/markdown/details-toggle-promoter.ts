@@ -34,7 +34,7 @@ function parseDetailsAttrs(rawAttrs: string | undefined): {
   return { defaultOpen, name, id };
 }
 
-function buildAccordionAttrs(opts: {
+function buildToggleAttrs(opts: {
   title: string | null;
   defaultOpen: boolean;
   name: string | null;
@@ -84,8 +84,8 @@ function promoteSingleLineParagraph(paragraph: Paragraph): MdxJsxFlowElement | n
 
   return {
     type: 'mdxJsxFlowElement',
-    name: 'HtmlDetailsAccordion',
-    attributes: buildAccordionAttrs({ title, defaultOpen, name, id }),
+    name: 'HtmlDetailsToggle',
+    attributes: buildToggleAttrs({ title, defaultOpen, name, id }),
     children,
     position: paragraph.position,
   };
@@ -150,8 +150,8 @@ function promoteInParent(parent: Parent): void {
         const closerPos = closer.position;
         const replacement: MdxJsxFlowElement = {
           type: 'mdxJsxFlowElement',
-          name: 'HtmlDetailsAccordion',
-          attributes: buildAccordionAttrs(match),
+          name: 'HtmlDetailsToggle',
+          attributes: buildToggleAttrs(match),
           children: body,
           position:
             openerPos && closerPos
@@ -173,7 +173,7 @@ function promoteInParent(parent: Parent): void {
   }
 }
 
-export function detailsAccordionPromoterPlugin() {
+export function detailsTogglePromoterPlugin() {
   return (tree: Root) => {
     visit(tree, (node) => {
       if ('children' in node && Array.isArray((node as Parent).children)) {

@@ -11,7 +11,6 @@ const OUT_DIR = path.resolve(HERE, '../content/reference/components');
 
 const PAGE_ORDER = [
   'Callout',
-  'Accordion',
   'Toggle',
   'HtmlAlignBlock',
   'Tabs',
@@ -37,6 +36,8 @@ const COMPOSITION_CHILD_NAMES = new Set(Object.values(COMPOSITION_CHILDREN));
 const AUTHORING_NOTES: Partial<Record<string, string>> = {
   PdfEmbed:
     'A PDF is a Markdown link alone in its paragraph whose title is `pdf` (a small thumbnail) or `pdf show` (the PDF shown in the page). Outside GitQuire it reads as a plain link to the file. The switch **Show PDF** on the block changes only that title; `#page=N` opens the PDF at a page. Dropping a PDF into a page inserts it as a thumbnail. See [Files and PDFs](/docs/features/files-and-pdfs).',
+  Toggle:
+    'In the editor, click the title to edit it in place and press Enter to move into the body. The small menu at the end of the title row switches the title between plain text and heading 1, 2 or 3; that choice is stored as `heading="1"`, `"2"` or `"3"` and left out for plain text. A plain HTML `<details>` block written by hand or by another tool also shows as a toggle and stays `<details>` in the file.',
   Mirror:
     "A Mirror Source inserted from the slash menu takes its name from the nearest heading above it, as a slug of at most 40 characters cut at a word: `## Pricing Plans` gives `pricing-plans`. With no heading above it the name is `source`, and `-1`, `-2` and so on are added when another Mirror Source in the doc already has that name. In a Mirror's Properties panel, `src` suggests documents and `name` suggests the Mirror Source names in the chosen document.",
 };
@@ -216,19 +217,12 @@ const PREVIEWS: Partial<Record<string, string>> = {
     background context. The icon and accent color track the type automatically.
   </CalloutPreview>
 </ComponentPreview>`,
-  Accordion: `<ComponentPreview>
-  <AccordionPreview title="Show me the details" description="Click to expand" icon="lucide:BookOpen">
-    Native \`<details>\` under the hood — same substrate as the app render.
-    Pass a shared \`name\` to sibling accordions and the browser will keep
-    only one open at a time.
-  </AccordionPreview>
-</ComponentPreview>`,
   Toggle: `<ComponentPreview>
-  <AccordionPreview title="Show me the details" description="Click to expand" icon="lucide:BookOpen">
+  <TogglePreview title="Show me the details" description="Click to expand" icon="lucide:BookOpen">
     Native \`<details>\` under the hood — same substrate as the app render.
     Pass a shared \`name\` to sibling toggles and the browser will keep
     only one open at a time.
-  </AccordionPreview>
+  </TogglePreview>
 </ComponentPreview>`,
   Tabs: `<ComponentPreview>
   <TabsPreview>
@@ -316,7 +310,7 @@ function placeholderBody(name: string): string {
   if (name === 'Tabs')
     return '<Tab label="First">First panel</Tab>\n  <Tab label="Second">Second panel</Tab>';
   if (name === 'Tab') return 'Panel body content.';
-  if (name === 'Accordion') return 'Body content — hidden until the summary is clicked.';
+  if (name === 'Toggle') return 'Body content — hidden until the summary is clicked.';
   if (name === 'Callout') return 'Content of the callout goes here.';
   if (name === 'MirrorSource') return 'The canonical content this block owns.';
   return 'Content goes here.';

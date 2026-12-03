@@ -789,6 +789,12 @@ msgstr "একটি কী যোগ করুন"
 msgid "Add a property"
 msgstr "একটি প্রপার্টি যোগ করুন"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "একটি স্টার্টার প্যাক যোগ করুন"
 
@@ -1073,6 +1079,9 @@ msgstr "আপনি কি নিশ্চিত যে {itemName} মুছে
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "আপনি কি নিশ্চিত যে নির্বাচিত {targetCount}টি আইটেম মুছে ফেলতে চান? ফোল্ডার ও তার ভেতরের সব ফাইল মুছে যাবে। এই কাজ ফেরানো যাবে না।"
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "জিজ্ঞেস করুন"
@@ -1629,11 +1638,8 @@ msgstr "সব ফাইল গোষ্ঠী গুটিয়ে নিন"
 msgid "Collapse graph"
 msgstr "গ্রাফ গুটিয়ে নিন"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "সংকোচনযোগ্য ব্লক, Accordion-এর মতোই।"
-
-msgid "Collapsible section with a clickable summary."
-msgstr "ক্লিকযোগ্য সারাংশসহ গুটিয়ে নেওয়া যায় এমন বিভাগ।"
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "ভাঁজযোগ্য ব্লক, যার শিরোনামে ক্লিক করে সম্পাদনা করা যায়, লেখা বা শিরোনাম হিসেবে।"
 
 msgid "Color theme"
 msgstr "রঙের থিম"
@@ -2331,6 +2337,9 @@ msgstr "টেমপ্লেট মুছে ফেলা হয়েছে"
 msgid "Deleting"
 msgstr "মুছে ফেলা হচ্ছে"
 
+msgid "Descending"
+msgstr ""
+
 msgid "description"
 msgstr "বিবরণ"
 
@@ -2902,6 +2911,9 @@ msgstr "বাদ দেওয়া ফাইল {identity}। রেফার�
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "বাদ দেওয়া ছবি {identity}। রেফারেন্সে যান।"
+
+msgid "Expand"
+msgstr "প্রসারিত করুন"
 
 msgid "Expand {keyName}"
 msgstr "{keyName} মেলে ধরুন"
@@ -5876,6 +5888,9 @@ msgstr "লিংক সরান"
 msgid "Remove property"
 msgstr "প্রপার্টি সরান"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "পাথের শেষের স্ল্যাশটি সরান।"
 
@@ -6714,6 +6729,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "কিছু একটা ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "উৎস"
 
@@ -7326,6 +7359,9 @@ msgstr "থিমযুক্ত প্রাকদর্শন"
 msgid "Themes"
 msgstr "থিম"
 
+msgid "then"
+msgstr ""
+
 msgid "There is no address waiting for a code."
 msgstr ""
 
@@ -7561,6 +7597,9 @@ msgstr "শিরোনাম"
 msgid "Title"
 msgstr "শিরোনাম"
 
+msgid "Title style"
+msgstr "শিরোনামের শৈলী"
+
 msgid "To do"
 msgstr "করণীয়"
 
@@ -7569,6 +7608,9 @@ msgstr "আজ"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "টগল"
 
 msgid "Toggle a bullet list."
 msgstr "বুলেট তালিকা চালু বা বন্ধ করুন।"
@@ -7626,6 +7668,9 @@ msgstr "ফাইল সাইডবার চালু বা বন্ধ ক�
 
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "ডান দিকের এজেন্ট প্যানেল চালু বা বন্ধ করুন, যেখানে এজেন্টের কথোপকথন থাকে।"
+
+msgid "Toggle title"
+msgstr "টগলের শিরোনাম"
 
 msgid "Toggle underline formatting."
 msgstr "নিম্নরেখার বিন্যাস চালু বা বন্ধ করুন।"

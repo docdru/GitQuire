@@ -5,6 +5,8 @@ interface JsxComponentHost {
   editor: Editor;
   getPos: () => number | undefined;
   addChild: (() => void) | null;
+  setProp: ((name: string, value: unknown) => void) | null;
+  hasProp: (name: string) => boolean;
 }
 
 const JsxComponentHostContext = createContext<JsxComponentHost | null>(null);

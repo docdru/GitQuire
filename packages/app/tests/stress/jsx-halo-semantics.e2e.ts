@@ -108,29 +108,27 @@ test('AC25: grip-click on a Callout sets data-selected=true and the halo paints 
     .toBeGreaterThan(0);
 });
 
-test('AC26 forward: nested Callout>Accordion, NodeSelect inner Accordion → outer Callout has data-has-child-selected and not data-selected', async ({
+test('AC26 forward: nested Callout>Toggle, NodeSelect inner Toggle → outer Callout has data-has-child-selected and not data-selected', async ({
   page,
   api,
 }) => {
   await setupDoc(
     page,
     api,
-    '<Callout type="note">\n\n<Accordion title="Inner">\n\nbody\n\n</Accordion>\n\n</Callout>\n',
+    '<Callout type="note">\n\n<Toggle title="Inner">\n\nbody\n\n</Toggle>\n\n</Callout>\n',
   );
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
 
-  await nodeSelectFirstJsx(page, 'Accordion');
-  const innerAccordion = page
-    .locator('.jsx-component-wrapper[data-component-type="accordion"]')
-    .first();
+  await nodeSelectFirstJsx(page, 'Toggle');
+  const innerToggle = page.locator('.jsx-component-wrapper[data-component-type="toggle"]').first();
   const outerCallout = page
     .locator('.jsx-component-wrapper[data-component-type="callout"]')
     .first();
 
-  await expect(innerAccordion).toHaveAttribute('data-selected', 'true', { timeout: 5_000 });
+  await expect(innerToggle).toHaveAttribute('data-selected', 'true', { timeout: 5_000 });
   await expect(outerCallout).toHaveAttribute('data-has-child-selected', 'true');
   expect(await outerCallout.getAttribute('data-selected')).toBeNull();
-  expect(await innerAccordion.getAttribute('data-has-child-selected')).toBeNull();
+  expect(await innerToggle.getAttribute('data-has-child-selected')).toBeNull();
 });
 
 test('AC26 inverse: TextSelection inside Callout body — chain-leaf Callout has no data-has-child-selected', async ({

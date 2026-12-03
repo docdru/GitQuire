@@ -789,6 +789,12 @@ msgstr "Tambahkan kunci"
 msgid "Add a property"
 msgstr "Tambahkan properti"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "Tambahkan paket awal"
 
@@ -1073,6 +1079,9 @@ msgstr "Yakin ingin menghapus {itemName}? Tindakan ini tidak bisa dibatalkan."
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Yakin ingin menghapus {targetCount} item terpilih? Folder dan semua berkas di dalamnya akan dihapus. Tindakan ini tidak bisa dibatalkan."
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "Tanya"
@@ -1629,11 +1638,8 @@ msgstr "Ciutkan semua grup berkas"
 msgid "Collapse graph"
 msgstr "Ciutkan graf"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "Blok yang dapat dilipat, sama seperti Accordion."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "Bagian yang bisa diciutkan dengan ringkasan yang bisa diklik."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "Blok yang dapat diciutkan dengan judul yang bisa diedit dengan mengekliknya, sebagai teks atau judul."
 
 msgid "Color theme"
 msgstr "Tema warna"
@@ -2331,6 +2337,9 @@ msgstr "templat dihapus"
 msgid "Deleting"
 msgstr "Menghapus"
 
+msgid "Descending"
+msgstr ""
+
 msgid "description"
 msgstr "deskripsi"
 
@@ -2902,6 +2911,9 @@ msgstr "File {identity} dikecualikan. Buka referensi."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Gambar {identity} dikecualikan. Buka referensi."
+
+msgid "Expand"
+msgstr "Bentangkan"
 
 msgid "Expand {keyName}"
 msgstr "Bentangkan {keyName}"
@@ -5876,6 +5888,9 @@ msgstr "Hapus tautan"
 msgid "Remove property"
 msgstr "Hapus properti"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "Hapus garis miring di akhir jalur."
 
@@ -6714,6 +6729,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "Ada yang tidak beres. Silakan coba lagi."
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "Sumber"
 
@@ -7326,6 +7359,9 @@ msgstr "pratinjau bertema"
 msgid "Themes"
 msgstr "Tema"
 
+msgid "then"
+msgstr ""
+
 msgid "There is no address waiting for a code."
 msgstr ""
 
@@ -7561,6 +7597,9 @@ msgstr "judul"
 msgid "Title"
 msgstr "Judul"
 
+msgid "Title style"
+msgstr "Gaya judul"
+
 msgid "To do"
 msgstr "Akan dikerjakan"
 
@@ -7569,6 +7608,9 @@ msgstr "Hari ini"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "Blok lipat"
 
 msgid "Toggle a bullet list."
 msgstr "Menyalakan atau mematikan daftar berpoin."
@@ -7626,6 +7668,9 @@ msgstr "Menampilkan atau menyembunyikan bilah sisi berkas."
 
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "Menampilkan atau menyembunyikan panel agen di kanan, tempat percakapan dengan agen berada."
+
+msgid "Toggle title"
+msgstr "Judul blok lipat"
 
 msgid "Toggle underline formatting."
 msgstr "Menyalakan atau mematikan format garis bawah."

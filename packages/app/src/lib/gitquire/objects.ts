@@ -99,12 +99,18 @@ export const TITLE_COLUMN = '@title';
 export const MODIFIED_COLUMN = '@modified';
 export const NO_VALUE = '@none';
 
+export const MAX_SORT_RULES = 3;
+
+export interface SortRule {
+  key: string;
+  descending: boolean;
+}
+
 export interface TableView {
   filterKey: string;
   filterValue: string;
   search: string;
-  sortKey: string;
-  descending: boolean;
+  sort: SortRule[];
   columns: string[] | null;
 }
 
@@ -112,10 +118,34 @@ export const EMPTY_TABLE_VIEW: TableView = {
   filterKey: '',
   filterValue: '',
   search: '',
-  sortKey: TITLE_COLUMN,
-  descending: false,
+  sort: [],
   columns: null,
 };
+
+export function cleanSortRules(rules: readonly SortRule[]): SortRule[] {
+  const seen = new Set<string>();
+  const kept: SortRule[] = [];
+  for (const rule of rules) {
+    if (rule.key === '' || seen.has(rule.key)) continue;
+    seen.add(rule.key);
+    kept.push({ key: rule.key, descending: rule.descending });
+    if (kept.length === MAX_SORT_RULES) break;
+  }
+  if (kept.length === 1 && kept[0]?.key === TITLE_COLUMN && !kept[0].descending) return [];
+  return kept;
+}
+
+export function sortByColumn(rules: readonly SortRule[], column: string): SortRule[] {
+  const first = rules[0];
+  const effectiveFirst = first ?? { key: TITLE_COLUMN, descending: false };
+  if (effectiveFirst.key === column) {
+    return cleanSortRules([
+      { key: column, descending: !effectiveFirst.descending },
+      ...rules.slice(1),
+    ]);
+  }
+  return cleanSortRules([{ key: column, descending: false }]);
+}
 
 export function hasFields(page: PageObject): boolean {
   return Object.keys(page.fields).some((key) => fieldChoices(fieldOf(page, key)).length > 0);
@@ -163,22 +193,25 @@ function sortValue(page: PageObject, column: string): FieldValue | undefined {
   return fieldOf(page, column);
 }
 
+function compareBy(a: PageObject, b: PageObject, rule: SortRule): number {
+  const direction = rule.descending ? -1 : 1;
+  const left = sortValue(a, rule.key);
+  const right = sortValue(b, rule.key);
+  const leftText = fieldText(left);
+  const rightText = fieldText(right);
+  if (leftText === '' || rightText === '') return compareCells(leftText, rightText);
+  if (typeof left === 'number' && typeof right === 'number') return direction * (left - right);
+  return direction * compareCells(leftText, rightText);
+}
+
 export function sortPages(pages: readonly PageObject[], view: TableView): PageObject[] {
-  const direction = view.descending ? -1 : 1;
+  const rules = view.sort.length === 0 ? [{ key: TITLE_COLUMN, descending: false }] : view.sort;
   return [...pages].sort((a, b) => {
-    const left = sortValue(a, view.sortKey);
-    const right = sortValue(b, view.sortKey);
-    const leftText = fieldText(left);
-    const rightText = fieldText(right);
-    let order: number;
-    if (leftText === '' || rightText === '') {
-      order = compareCells(leftText, rightText);
-    } else if (typeof left === 'number' && typeof right === 'number') {
-      order = direction * (left - right);
-    } else {
-      order = direction * compareCells(leftText, rightText);
+    for (const rule of rules) {
+      const order = compareBy(a, b, rule);
+      if (order !== 0) return order;
     }
-    return order || a.docName.localeCompare(b.docName);
+    return a.docName.localeCompare(b.docName);
   });
 }
 
@@ -201,14 +234,30 @@ export function normalizeTableView(pages: readonly PageObject[], view: TableView
   const values = new Set(summarizeChoices(pages, filterKey).map((choice) => choice.value));
   const knownValue = view.filterValue === NO_VALUE || values.has(view.filterValue);
   const keepValue = filterKey !== '' && knownValue;
-  const columns = tableColumns(pages, view);
-  const sortable = view.sortKey === TITLE_COLUMN || view.sortKey === MODIFIED_COLUMN;
+  const sortable = (key: string) =>
+    key === TITLE_COLUMN || key === MODIFIED_COLUMN || known.has(key);
   return {
     ...view,
     filterKey,
     filterValue: keepValue ? view.filterValue : '',
-    sortKey: sortable || columns.includes(view.sortKey) ? view.sortKey : TITLE_COLUMN,
+    sort: cleanSortRules(view.sort.filter((rule) => sortable(rule.key))),
   };
+}
+
+function readSortRules(saved: Record<string, unknown>): SortRule[] {
+  if (Array.isArray(saved.sort)) {
+    return cleanSortRules(
+      saved.sort.flatMap((rule: unknown) => {
+        if (typeof rule !== 'object' || rule === null) return [];
+        const { key, descending } = rule as Record<string, unknown>;
+        return typeof key === 'string' ? [{ key, descending: descending === true }] : [];
+      }),
+    );
+  }
+  if (typeof saved.sortKey === 'string') {
+    return cleanSortRules([{ key: saved.sortKey, descending: saved.descending === true }]);
+  }
+  return [];
 }
 
 export function readTableView(raw: string | null): TableView {
@@ -223,8 +272,7 @@ export function readTableView(raw: string | null): TableView {
       filterKey: text(saved.filterKey, ''),
       filterValue: text(saved.filterValue, ''),
       search: '',
-      sortKey: text(saved.sortKey, TITLE_COLUMN),
-      descending: saved.descending === true,
+      sort: readSortRules(saved),
       columns: Array.isArray(saved.columns)
         ? saved.columns.filter((column): column is string => typeof column === 'string')
         : null,

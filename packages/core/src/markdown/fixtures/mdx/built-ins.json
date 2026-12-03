@@ -30,18 +30,18 @@
     "notes": "US-012 / FR-1 widened: color hex override (Mintlify generic-Callout parity)"
   },
   {
-    "componentName": "Accordion-title-only",
-    "blockForm": "<Accordion title=\"FAQ\">\n\nAnswer text\n\n</Accordion>\n",
-    "notes": "US-012: standalone Accordion per D-MF16 (no <Accordions> wrapper required); FR-5 minimal shape"
+    "componentName": "Toggle-title-only",
+    "blockForm": "<Toggle title=\"FAQ\">\n\nAnswer text\n\n</Toggle>\n",
+    "notes": "US-012: standalone Toggle per D-MF16 (no <Toggles> wrapper required); FR-5 minimal shape"
   },
   {
-    "componentName": "Accordion-name-grouping",
-    "blockForm": "<Accordion title=\"One\" name=\"grp\">\n\nBody text\n\n</Accordion>\n",
-    "notes": "US-012 / FR-5: HTML5 `name` attr for exclusive-accordion grouping (native <details name=> substrate, Chrome 120+/Safari 17.2+/Firefox 130+)"
+    "componentName": "Toggle-name-grouping",
+    "blockForm": "<Toggle title=\"One\" name=\"grp\">\n\nBody text\n\n</Toggle>\n",
+    "notes": "US-012 / FR-5: HTML5 `name` attr for exclusive-toggle grouping (native <details name=> substrate, Chrome 120+/Safari 17.2+/Firefox 130+)"
   },
   {
-    "componentName": "Accordion-defaultOpen-id",
-    "blockForm": "<Accordion title=\"Advanced\" defaultOpen id=\"advanced\">\n\nBody\n\n</Accordion>\n",
+    "componentName": "Toggle-defaultOpen-id",
+    "blockForm": "<Toggle title=\"Advanced\" defaultOpen id=\"advanced\">\n\nBody\n\n</Toggle>\n",
     "notes": "US-012 / FR-5: defaultOpen boolean shorthand + id attr for deep-linking"
   },
   {
@@ -75,19 +75,19 @@
     "notes": "HTML-attr lowercase autoplay + loop + preload enum; controls={false} would be the chrome-less opt-out"
   },
   {
-    "componentName": "Nested-Callout-Accordion",
-    "blockForm": "<Callout type=\"note\">\n\nIntro text\n\n<Accordion title=\"Details\">\n\nMore info\n\n</Accordion>\n\n</Callout>\n",
-    "notes": "US-012 / D-MF18: nested composition — Callout containing Accordion; exercises I16 hasDirtyDescendant walk across 5-pack compositions"
+    "componentName": "Nested-Callout-Toggle",
+    "blockForm": "<Callout type=\"note\">\n\nIntro text\n\n<Toggle title=\"Details\">\n\nMore info\n\n</Toggle>\n\n</Callout>\n",
+    "notes": "US-012 / D-MF18: nested composition — Callout containing Toggle; exercises I16 hasDirtyDescendant walk across 5-pack compositions"
   },
   {
-    "componentName": "Nested-Accordion-Callout",
-    "blockForm": "<Accordion title=\"Outer\">\n\nOpening\n\n<Callout type=\"tip\">\n\nInside\n\n</Callout>\n\n</Accordion>\n",
-    "notes": "US-012 / D-MF18: nested composition — Accordion containing Callout; reverse-nesting exercises I16"
+    "componentName": "Nested-Toggle-Callout",
+    "blockForm": "<Toggle title=\"Outer\">\n\nOpening\n\n<Callout type=\"tip\">\n\nInside\n\n</Callout>\n\n</Toggle>\n",
+    "notes": "US-012 / D-MF18: nested composition — Toggle containing Callout; reverse-nesting exercises I16"
   },
   {
-    "componentName": "Nested-Accordion-Accordion",
-    "blockForm": "<Accordion title=\"Outer\">\n\nOpening\n\n<Accordion title=\"Inner\">\n\nDeep content\n\n</Accordion>\n\n</Accordion>\n",
-    "notes": "US-012 / D-MF18: same-type nesting — Accordion inside Accordion"
+    "componentName": "Nested-Toggle-Toggle",
+    "blockForm": "<Toggle title=\"Outer\">\n\nOpening\n\n<Toggle title=\"Inner\">\n\nDeep content\n\n</Toggle>\n\n</Toggle>\n",
+    "notes": "US-012 / D-MF18: same-type nesting — Toggle inside Toggle"
   },
   {
     "componentName": "Nested-Callout-Callout",
@@ -95,9 +95,9 @@
     "notes": "US-012 / D-MF18: same-type nesting — Callout inside Callout"
   },
   {
-    "componentName": "Nested-Callout-collapsible-Accordion",
-    "blockForm": "<Callout type=\"warning\" collapsible defaultOpen>\n\nFoldable Callout intro\n\n<Accordion title=\"Details\">\n\nDeep body\n\n</Accordion>\n\n</Callout>\n",
-    "notes": "US-012 / D-MF18: foldable Callout wrapping nested Accordion — exercises I16 under the collapsible-Callout shape introduced in D-MF17"
+    "componentName": "Nested-Callout-collapsible-Toggle",
+    "blockForm": "<Callout type=\"warning\" collapsible defaultOpen>\n\nFoldable Callout intro\n\n<Toggle title=\"Details\">\n\nDeep body\n\n</Toggle>\n\n</Callout>\n",
+    "notes": "US-012 / D-MF18: foldable Callout wrapping nested Toggle — exercises I16 under the collapsible-Callout shape introduced in D-MF17"
   },
   {
     "componentName": "Unregistered-CustomThing",
@@ -165,24 +165,24 @@
     "notes": "US-010 / D-MF17: Obsidian `+` marker → collapsible + defaultOpen=true; γ preserves the `+` on pristine save"
   },
   {
-    "componentName": "Accordion-details-single-line",
+    "componentName": "Toggle-details-single-line",
     "blockForm": "<details><summary>Details</summary>Body text</details>\n",
-    "notes": "US-011 / FR-8: HTML5 <details> single-line → Accordion mdxJsxFlowElement; γ pristine preserves the <details> bytes verbatim"
+    "notes": "US-011 / FR-8: HTML5 <details> single-line → Toggle mdxJsxFlowElement; γ pristine preserves the <details> bytes verbatim"
   },
   {
-    "componentName": "Accordion-details-open-attr",
+    "componentName": "Toggle-details-open-attr",
     "blockForm": "<details open><summary>Show details</summary>\n\nBody\n\n</details>\n",
-    "notes": "US-011: HTML5 <details open> → Accordion with defaultOpen; multi-paragraph body form"
+    "notes": "US-011: HTML5 <details open> → Toggle with defaultOpen; multi-paragraph body form"
   },
   {
-    "componentName": "Accordion-details-name-attr",
+    "componentName": "Toggle-details-name-attr",
     "blockForm": "<details name=\"grp\"><summary>One</summary>Body</details>\n",
-    "notes": "US-011: HTML5 <details name> → Accordion with name (exclusive-accordion grouping via native <details name=>)"
+    "notes": "US-011: HTML5 <details name> → Toggle with name (exclusive-toggle grouping via native <details name=>)"
   },
   {
-    "componentName": "Accordion-details-id-attr",
+    "componentName": "Toggle-details-id-attr",
     "blockForm": "<details id=\"anchor\" open><summary>Named</summary>Body</details>\n",
-    "notes": "US-011: HTML5 <details id+open> → Accordion with id + defaultOpen for deep-linking"
+    "notes": "US-011: HTML5 <details id+open> → Toggle with id + defaultOpen for deep-linking"
   },
   {
     "componentName": "Math-basic",

@@ -36,9 +36,22 @@ describe('saved view blocks', () => {
       filterKey: 'owner',
       filterValue: NO_VALUE,
       columns: ['status', 'owner'],
-      sortKey: MODIFIED_COLUMN,
-      descending: true,
+      sort: [{ key: MODIFIED_COLUMN, descending: true }],
     });
+  });
+
+  test('read and write several sort levels', () => {
+    const spec = parseViewBlock('view: table\nsort: status, due desc, Title , status desc');
+    expect(spec.sort).toEqual([
+      { key: 'status', descending: false },
+      { key: 'due', descending: true },
+      { key: TITLE_COLUMN, descending: false },
+    ]);
+    expect(writeViewBlock(spec)).toBe('view: table\nsort: status, due desc, title');
+    expect(parseViewBlock(writeViewBlock(spec))).toEqual(spec);
+    expect(parseViewBlock('view: table\nsort: a, b, c, d').sort).toHaveLength(3);
+    expect(parseViewBlock('view: table\nsort: title').sort).toEqual([]);
+    expect(parseViewBlock('view: table\nsort: , ,').sort).toEqual([]);
   });
 
   test('read a timeline and action items', () => {
@@ -71,8 +84,7 @@ describe('saved view blocks', () => {
       filterKey: 'owner',
       filterValue: NO_VALUE,
       search: '',
-      sortKey: TITLE_COLUMN,
-      descending: true,
+      sort: [{ key: TITLE_COLUMN, descending: true }],
       columns: ['status'],
     });
     expect(writeViewBlock(table)).toBe(

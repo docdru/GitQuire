@@ -7,6 +7,7 @@ const entry = {
   'gitquire-naming': 'src/gitquire/naming.ts',
   'gitquire-pdf-embed': 'src/gitquire/pdf-embed.ts',
   'gitquire-typed-links': 'src/gitquire/typed-links.ts',
+  'gitquire-view-block': 'src/gitquire/view-block.ts',
   'shadow-repo-layout': 'src/shadow-repo-layout.ts',
   server: 'src/server.ts',
   keepalive: 'src/keepalive/keepalive.ts',

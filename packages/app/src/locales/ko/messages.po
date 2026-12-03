@@ -793,6 +793,12 @@ msgstr "키 추가"
 msgid "Add a property"
 msgstr "속성 추가"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "스타터 팩 추가"
 
@@ -1077,6 +1083,9 @@ msgstr "{itemName}을 삭제하시겠습니까? 이 작업은 취소할 수 없�
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "선택한 {targetCount}개 항목을 삭제하시겠습니까? 폴더와 내부의 모든 파일도 삭제됩니다. 이 작업은 취소할 수 없습니다."
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "질문"
@@ -1633,11 +1642,8 @@ msgstr "모든 파일 그룹 접기"
 msgid "Collapse graph"
 msgstr "그래프 접기"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "Accordion과 같은 접을 수 있는 블록입니다."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "클릭할 수 있는 요약이 있는 접을 수 있는 섹션입니다."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "제목을 클릭해 바로 편집할 수 있는 접기 블록으로, 제목은 텍스트나 제목 스타일로 표시할 수 있습니다."
 
 msgid "Color theme"
 msgstr "색상 테마"
@@ -2335,6 +2341,9 @@ msgstr "템플릿 삭제됨"
 msgid "Deleting"
 msgstr "삭제 중"
 
+msgid "Descending"
+msgstr ""
+
 msgid "description"
 msgstr "설명"
 
@@ -2906,6 +2915,9 @@ msgstr "제외된 파일 {identity}. 참조로 이동합니다."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "제외된 이미지 {identity}. 참조로 이동합니다."
+
+msgid "Expand"
+msgstr "펼치기"
 
 msgid "Expand {keyName}"
 msgstr "{keyName} 펼치기"
@@ -5880,6 +5892,9 @@ msgstr "링크 제거"
 msgid "Remove property"
 msgstr "속성 제거"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "경로 끝의 슬래시를 지우세요."
 
@@ -6718,6 +6733,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "문제가 발생했습니다. 다시 시도하세요."
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "소스"
 
@@ -7330,6 +7363,9 @@ msgstr "테마 적용 미리보기"
 msgid "Themes"
 msgstr "테마"
 
+msgid "then"
+msgstr ""
+
 msgid "There is no address waiting for a code."
 msgstr ""
 
@@ -7565,6 +7601,9 @@ msgstr "제목"
 msgid "Title"
 msgstr "제목"
 
+msgid "Title style"
+msgstr "제목 스타일"
+
 msgid "To do"
 msgstr "할 일"
 
@@ -7573,6 +7612,9 @@ msgstr "오늘"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "토글"
 
 msgid "Toggle a bullet list."
 msgstr "글머리 기호 목록을 전환합니다."
@@ -7630,6 +7672,9 @@ msgstr "파일 사이드바 전환"
 
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "에이전트 대화가 표시되는 오른쪽 에이전트 패널 전환"
+
+msgid "Toggle title"
+msgstr "토글 제목"
 
 msgid "Toggle underline formatting."
 msgstr "밑줄 서식을 전환합니다."

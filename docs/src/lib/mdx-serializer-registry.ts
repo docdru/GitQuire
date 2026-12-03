@@ -248,7 +248,6 @@ function heading(depth: number): ComponentDisposition {
 
 export const DOCS_SERIALIZER_REGISTRY: SerializerRegistry = {
   Accordion: accordion,
-  AccordionPreview: accordion,
   AgentIcons: agentIcons,
   Callout: callout,
   CalloutPreview: callout,
@@ -276,6 +275,7 @@ export const DOCS_SERIALIZER_REGISTRY: SerializerRegistry = {
   TabPreview: tabPanel,
   Tabs: tabs('Tab'),
   TabsPreview: tabs('TabPreview'),
+  TogglePreview: accordion,
   TypeTable: typeTable,
   VerifyExec: (node, api) =>
     verifyExecMarkdown(escapeInlineProse(api.attribute(node, 'subject') ?? 'The agent')),

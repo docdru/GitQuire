@@ -1,3 +1,18 @@
+import {
+  ACTION_GROUPINGS,
+  SAVED_VIEW_FOLDER,
+  VIEW_BLOCK_LANGUAGE,
+  VIEW_BLOCK_MAX_LINE_CHARS,
+  VIEW_BLOCK_MAX_LINES,
+  VIEW_BLOCK_MAX_VALUE_CHARS,
+  VIEW_DONE_WORDS,
+  VIEW_FILTER_RE,
+  VIEW_KINDS,
+  VIEW_LINE_RE,
+  VIEW_NONE_WORD,
+  VIEW_SORT_RE,
+  type ViewKind,
+} from '@gitquire/core/gitquire/view-block';
 import { toWikiLinkSlug } from '@gitquire/core/utils/slug';
 import {
   type ActionFilter,
@@ -8,28 +23,17 @@ import {
 } from './board';
 import { type ApiDeps, GitQuireApiError, gitquireRequest } from './branch-api';
 import {
+  cleanSortRules,
   EMPTY_TABLE_VIEW,
   MODIFIED_COLUMN,
   NO_VALUE,
+  type SortRule,
   type TableView,
   TITLE_COLUMN,
 } from './objects';
 import type { TimelineView } from './timeline';
 
-export const VIEW_BLOCK_LANGUAGE = 'gitquire-view';
-const SAVED_VIEW_FOLDER = 'views';
-
-type ViewKind = 'table' | 'board' | 'timeline' | 'actions';
-
-const KINDS: readonly ViewKind[] = ['table', 'board', 'timeline', 'actions'];
-const GROUPINGS: readonly ActionGrouping[] = ['page', 'due', 'person'];
-const NONE_WORD = '(none)';
-const MAX_LINES = 50;
-const MAX_VALUE_CHARS = 200;
-const MAX_LINE_CHARS = 256;
-const LINE_RE = /^\s*([A-Za-z]+)\s*:\s*(.*?)\s*$/;
-const FILTER_RE = /^(.+?)\s*=\s*(.*)$/;
-const SORT_RE = /^(.*?)(?:\s+(asc|desc))?$/i;
+export { VIEW_BLOCK_LANGUAGE };
 
 export interface ViewSpec {
   view: ViewKind;
@@ -37,8 +41,7 @@ export interface ViewSpec {
   filterValue: string;
   search: string;
   columns: string[] | null;
-  sortKey: string;
-  descending: boolean;
+  sort: SortRule[];
   group: string;
   dateKey: string;
   person: string;
@@ -51,8 +54,7 @@ export const DEFAULT_VIEW_SPEC: ViewSpec = {
   filterValue: '',
   search: '',
   columns: null,
-  sortKey: TITLE_COLUMN,
-  descending: false,
+  sort: [],
   group: '',
   dateKey: '',
   person: '',
@@ -72,6 +74,27 @@ function sortWord(key: string): string {
   return key;
 }
 
+function parseSortRules(value: string): SortRule[] {
+  return cleanSortRules(
+    value.split(',').flatMap((part) => {
+      const sort = VIEW_SORT_RE.exec(part.trim());
+      const word = (sort?.[1] ?? '').trim();
+      if (word === '' && sort?.[2] === undefined) return [];
+      return [{ key: sortKeyFrom(word), descending: sort?.[2]?.toLowerCase() === 'desc' }];
+    }),
+  );
+}
+
+function sortLine(rules: readonly SortRule[]): string | undefined {
+  const kept = cleanSortRules(rules);
+  if (kept.length === 0) return undefined;
+  const parts = kept.map(
+    (rule) =>
+      `${oneLine(sortWord(rule.key)).replaceAll(',', ' ')}${rule.descending ? ' desc' : ''}`,
+  );
+  return `sort: ${parts.join(', ')}`;
+}
+
 function personFrom(word: string): string {
   const lower = word.toLowerCase();
   if (lower === 'nobody') return UNASSIGNED;
@@ -80,20 +103,20 @@ function personFrom(word: string): string {
 
 export function parseViewBlock(source: string): ViewSpec {
   const spec: ViewSpec = { ...DEFAULT_VIEW_SPEC };
-  for (const line of source.split('\n').slice(0, MAX_LINES)) {
-    const match = LINE_RE.exec(line.slice(0, MAX_LINE_CHARS));
+  for (const line of source.split('\n').slice(0, VIEW_BLOCK_MAX_LINES)) {
+    const match = VIEW_LINE_RE.exec(line.slice(0, VIEW_BLOCK_MAX_LINE_CHARS));
     if (match === null) continue;
     const key = (match[1] as string).toLowerCase();
-    const value = (match[2] as string).slice(0, MAX_VALUE_CHARS);
+    const value = (match[2] as string).slice(0, VIEW_BLOCK_MAX_VALUE_CHARS);
     if (key === 'view') {
       const kind = value.toLowerCase();
-      if ((KINDS as readonly string[]).includes(kind)) spec.view = kind as ViewKind;
+      if ((VIEW_KINDS as readonly string[]).includes(kind)) spec.view = kind as ViewKind;
     } else if (key === 'filter') {
-      const filter = FILTER_RE.exec(value);
+      const filter = VIEW_FILTER_RE.exec(value);
       if (filter !== null) {
         spec.filterKey = (filter[1] as string).trim();
         const wanted = (filter[2] as string).trim();
-        spec.filterValue = wanted === NONE_WORD ? NO_VALUE : wanted;
+        spec.filterValue = wanted === VIEW_NONE_WORD ? NO_VALUE : wanted;
       } else {
         spec.filterKey = value;
       }
@@ -106,9 +129,7 @@ export function parseViewBlock(source: string): ViewSpec {
         .filter((column) => column !== '');
       spec.columns = columns.length === 0 ? null : columns;
     } else if (key === 'sort') {
-      const sort = SORT_RE.exec(value);
-      spec.sortKey = sortKeyFrom((sort?.[1] ?? '').trim());
-      spec.descending = sort?.[2]?.toLowerCase() === 'desc';
+      spec.sort = parseSortRules(value);
     } else if (key === 'group') {
       spec.group = spec.view === 'actions' ? value.toLowerCase() : value;
     } else if (key === 'date') {
@@ -116,7 +137,7 @@ export function parseViewBlock(source: string): ViewSpec {
     } else if (key === 'person') {
       spec.person = personFrom(value);
     } else if (key === 'done') {
-      spec.showDone = ['show', 'yes', 'true'].includes(value.toLowerCase());
+      spec.showDone = (VIEW_DONE_WORDS as readonly string[]).includes(value.toLowerCase());
     }
   }
   return spec;
@@ -125,7 +146,7 @@ export function parseViewBlock(source: string): ViewSpec {
 function filterLine(spec: ViewSpec): string | undefined {
   if (spec.filterKey === '') return undefined;
   if (spec.filterValue === '') return `filter: ${spec.filterKey}`;
-  const value = spec.filterValue === NO_VALUE ? NONE_WORD : spec.filterValue;
+  const value = spec.filterValue === NO_VALUE ? VIEW_NONE_WORD : spec.filterValue;
   return `filter: ${spec.filterKey} = ${value}`;
 }
 
@@ -140,10 +161,8 @@ export function writeViewBlock(spec: ViewSpec): string {
   if (spec.search.trim() !== '') lines.push(`search: ${oneLine(spec.search)}`);
   if (spec.view === 'table') {
     if (spec.columns !== null) lines.push(`columns: ${spec.columns.map(oneLine).join(', ')}`);
-    const direction = spec.descending ? ' desc' : '';
-    if (spec.sortKey !== TITLE_COLUMN || spec.descending) {
-      lines.push(`sort: ${oneLine(sortWord(spec.sortKey))}${direction}`);
-    }
+    const sort = sortLine(spec.sort);
+    if (sort !== undefined) lines.push(sort);
   }
   if ((spec.view === 'board' || spec.view === 'actions') && spec.group !== '') {
     lines.push(`group: ${oneLine(spec.group)}`);
@@ -164,8 +183,7 @@ export function tableViewOf(spec: ViewSpec): TableView {
     filterKey: spec.filterKey,
     filterValue: spec.filterValue,
     search: spec.search,
-    sortKey: spec.sortKey,
-    descending: spec.descending,
+    sort: spec.sort,
     columns: spec.columns,
   };
 }
@@ -184,7 +202,7 @@ export function timelineViewOf(spec: ViewSpec): TimelineView {
 }
 
 export function actionFilterOf(spec: ViewSpec): ActionFilter {
-  const grouping = (GROUPINGS as readonly string[]).includes(spec.group)
+  const grouping = (ACTION_GROUPINGS as readonly string[]).includes(spec.group)
     ? (spec.group as ActionGrouping)
     : 'page';
   return { person: spec.person, showDone: spec.showDone, search: spec.search, grouping };

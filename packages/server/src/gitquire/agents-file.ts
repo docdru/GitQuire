@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { agentsFileSections } from './authoring-guide.ts';
 
 const AGENTS_FILE_NAME = 'AGENTS.md';
 export const AGENTS_SECTION_BEGIN =
@@ -16,7 +17,8 @@ file. People edit the same files live, so keep changes small and targeted.
   or reorder the rest of the file.
 - Edit in place. Never regenerate a whole file from memory.
 - Leave the frontmatter at the top alone unless asked; keep unknown fields.
-- Leave \`gitquire-view\` blocks unchanged; they are saved views, not text.
+- Leave \`gitquire-view\` blocks and \`<Mirror>\` tags as they are unless
+  asked to change them; they are live views and shared content, see below.
 
 ## Names and links
 - File and folder names are lowercase words joined by hyphens:
@@ -65,6 +67,8 @@ Comments are footnotes whose label starts with \`c-\`.
   digits after the passage, and a thread at the end of the file in the form
   above.
 - Real footnotes (labels not starting with \`c-\`) are page content.
+
+${agentsFileSections()}
 
 ## Committing
 - Change pages through GitQuire's MCP tools or through Git (clone, commit,
