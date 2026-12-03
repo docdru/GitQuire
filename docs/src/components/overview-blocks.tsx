@@ -77,7 +77,7 @@ export const PATHS: Path[] = [
   {
     href: '/docs/get-started/quickstart',
     title: 'Try the Quickstart',
-    desc: 'Install the desktop app and get your first agent-driven edit in under five minutes.',
+    desc: 'Run the Docker image, add a wiki and write your first page in a few minutes.',
   },
   {
     href: '/docs/gitquire/connect-ai',

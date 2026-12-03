@@ -8,12 +8,13 @@ This guide will cover exporting your Notion workspace to markdown files so that 
 
 ## Before you start
 
-Have GitQuire running with a synced repository; see the [Quickstart](/docs/get-started/quickstart).
-The cleanup step below uses the [gq CLI](/docs/reference/cli#install) on your own computer; the CLI
-page shows how to install it from a checkout.
+Have GitQuire running with a wiki added; see the [Quickstart](/docs/get-started/quickstart).
+The cleanup step below uses the [gq CLI](/docs/reference/cli) inside the GitQuire container: copy
+the unzipped export into the container (for example with `docker compose cp`) and run the command
+there.
 
-After the cleanup, commit the folder to the repository GitQuire syncs, or copy it into the
-content folder.
+After the cleanup, commit the folder to the wiki's repository and push it; GitQuire picks it up at
+the next sync.
 
 ## Export your workspace from Notion
 
