@@ -1,7 +1,7 @@
 import { formatRelativeAge } from '@gitquire/core/utils/relative-time';
 import { plural } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
-import { ArrowDown, ArrowUp, Columns3, LayoutList, Save } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Columns3, LayoutList, Plus, Save, X } from 'lucide-react';
 import { type Dispatch, type SetStateAction, useEffect, useId, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { ActionItemList, EMPTY_ACTION_FILTER, ObjectBoard } from '@/components/GitQuireBoard';
@@ -25,6 +25,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
   Table,
   TableBody,
@@ -55,17 +56,21 @@ import {
 } from '@/lib/gitquire/board';
 import { GitQuireApiError } from '@/lib/gitquire/branch-api';
 import {
+  cleanSortRules,
   EMPTY_TABLE_VIEW,
   fetchObjects,
   fieldOf,
   fieldText,
   filterPages,
+  MAX_SORT_RULES,
   MODIFIED_COLUMN,
   NO_VALUE,
   normalizeTableView,
   type ObjectList,
   type PageObject,
   readTableView,
+  type SortRule,
+  sortByColumn,
   sortPages,
   summarizeChoices,
   summarizeFields,
@@ -210,6 +215,10 @@ function startToggle(item: ActionItem, done: boolean, undo: boolean, context: To
   );
 }
 
+function effectiveSort(view: TableView): SortRule[] {
+  return view.sort.length === 0 ? [{ key: TITLE_COLUMN, descending: false }] : view.sort;
+}
+
 function SortButton({
   label,
   column,
@@ -221,8 +230,10 @@ function SortButton({
   view: TableView;
   onSort: (column: string) => void;
 }) {
-  const active = view.sortKey === column;
-  const Icon = view.descending ? ArrowDown : ArrowUp;
+  const rules = effectiveSort(view);
+  const level = rules.findIndex((rule) => rule.key === column);
+  const rule = rules[level];
+  const Icon = rule?.descending ? ArrowDown : ArrowUp;
   return (
     <Button
       type="button"
@@ -232,14 +243,135 @@ function SortButton({
       onClick={() => onSort(column)}
     >
       {label}
-      {active && <Icon aria-hidden="true" className="size-3" />}
+      {rule !== undefined && <Icon aria-hidden="true" className="size-3" />}
+      {rule !== undefined && rules.length > 1 && (
+        <span aria-hidden="true" className="text-[10px] text-muted-foreground tabular-nums">
+          {level + 1}
+        </span>
+      )}
     </Button>
   );
 }
 
 function sortState(view: TableView, column: string): 'ascending' | 'descending' | 'none' {
-  if (view.sortKey !== column) return 'none';
-  return view.descending ? 'descending' : 'ascending';
+  const first = effectiveSort(view)[0];
+  if (first?.key !== column) return 'none';
+  return first.descending ? 'descending' : 'ascending';
+}
+
+function SortMenu({
+  view,
+  keys,
+  onChange,
+}: {
+  view: TableView;
+  keys: readonly string[];
+  onChange: (sort: SortRule[]) => void;
+}) {
+  const { t } = useLingui();
+  const rules = view.sort;
+  const count = rules.length;
+  const keyChoices: Choice[] = [
+    { value: TITLE_COLUMN, label: t`Page` },
+    { value: MODIFIED_COLUMN, label: t`Changed` },
+    ...keys.map((key) => ({ value: key, label: key })),
+  ];
+  const directionChoices: Choice[] = [
+    { value: 'asc', label: t`Ascending` },
+    { value: 'desc', label: t`Descending` },
+  ];
+  const unused = [...keys, MODIFIED_COLUMN, TITLE_COLUMN].find(
+    (key) => !rules.some((rule) => rule.key === key),
+  );
+
+  function replace(index: number, next: SortRule) {
+    const changed = rules.map((rule, at) => (at === index ? next : rule));
+    onChange(changed.filter((rule, at) => at === index || rule.key !== next.key));
+  }
+
+  function add() {
+    if (unused === undefined) return;
+    onChange([...rules, { key: unused, descending: false }]);
+  }
+
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button type="button" variant="outline" size="sm" className="ms-auto gap-1.5">
+          <ArrowUpDown aria-hidden="true" />
+          {count === 0 ? t`Sort` : t`Sort (${count})`}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="flex w-auto min-w-72 flex-col gap-2 p-3">
+        {rules.length === 0 ? (
+          <p className="text-muted-foreground text-sm">{t`Sorted by page title, A to Z.`}</p>
+        ) : (
+          <ol className="flex flex-col gap-2">
+            {rules.map((rule, index) => {
+              const level = index + 1;
+              return (
+                <li key={rule.key} className="flex items-center gap-1.5">
+                  <span className="w-10 shrink-0 text-muted-foreground text-xs">
+                    {index === 0 ? t`Sort by` : t`then`}
+                  </span>
+                  <ChoiceSelect
+                    label={t`Sort level ${level}: property`}
+                    value={rule.key}
+                    choices={keyChoices}
+                    className="w-36"
+                    onChange={(key) => replace(index, { ...rule, key })}
+                  />
+                  <ChoiceSelect
+                    label={t`Sort level ${level}: direction`}
+                    value={rule.descending ? 'desc' : 'asc'}
+                    choices={directionChoices}
+                    className="w-32"
+                    onChange={(direction) =>
+                      replace(index, { ...rule, descending: direction === 'desc' })
+                    }
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="size-7"
+                    aria-label={t`Remove sort level ${level}`}
+                    onClick={() => onChange(rules.filter((_, at) => at !== index))}
+                  >
+                    <X aria-hidden="true" />
+                  </Button>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="gap-1.5"
+            disabled={rules.length >= MAX_SORT_RULES || unused === undefined}
+            onClick={add}
+          >
+            <Plus aria-hidden="true" />
+            {rules.length === 0 ? t`Add a sort` : t`Add a sort level`}
+          </Button>
+          {rules.length > 0 && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="ms-auto"
+              onClick={() => onChange([])}
+            >
+              {t`Clear`}
+            </Button>
+          )}
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
 }
 
 function ObjectTable({
@@ -284,8 +416,7 @@ function ObjectTable({
   ];
 
   function sortBy(column: string) {
-    const descending = view.sortKey === column ? !view.descending : false;
-    onChange({ ...view, sortKey: column, descending });
+    onChange({ ...view, sort: sortByColumn(view.sort, column) });
   }
 
   function toggleColumn(column: string, on: boolean) {
@@ -318,9 +449,14 @@ function ObjectTable({
           aria-label={t`Search`}
           onChange={(event) => onChange({ ...view, search: event.target.value })}
         />
+        <SortMenu
+          view={view}
+          keys={fields.map((field) => field.key)}
+          onChange={(sort) => onChange({ ...view, sort: cleanSortRules(sort) })}
+        />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button type="button" variant="outline" size="sm" className="ms-auto gap-1.5">
+            <Button type="button" variant="outline" size="sm" className="gap-1.5">
               <Columns3 aria-hidden="true" />
               {t`Columns`}
             </Button>

@@ -784,6 +784,12 @@ msgstr "Añadir una clave"
 msgid "Add a property"
 msgstr "Añadir una propiedad"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "Añadir un paquete inicial"
 
@@ -1068,6 +1074,9 @@ msgstr "¿Seguro que quieres eliminar {itemName}? Esta acción no se puede desha
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "¿Seguro que quieres eliminar los {targetCount} elementos seleccionados? Se eliminarán las carpetas y todos los archivos que contienen. Esta acción no se puede deshacer."
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "Preguntar"
@@ -2322,6 +2331,9 @@ msgstr "plantilla eliminada"
 
 msgid "Deleting"
 msgstr "Eliminando"
+
+msgid "Descending"
+msgstr ""
 
 msgid "description"
 msgstr "descripción"
@@ -5883,6 +5895,9 @@ msgstr "Quitar el enlace"
 msgid "Remove property"
 msgstr "Quitar la propiedad"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "Quita la barra del final de la ruta."
 
@@ -6712,6 +6727,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "Algo salió mal. Inténtalo de nuevo."
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "Código"
 
@@ -7317,6 +7350,9 @@ msgstr "vista previa con tema"
 
 msgid "Themes"
 msgstr "Temas"
+
+msgid "then"
+msgstr ""
 
 msgid "There is no address waiting for a code."
 msgstr ""

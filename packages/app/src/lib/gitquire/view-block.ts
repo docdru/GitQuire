@@ -23,9 +23,11 @@ import {
 } from './board';
 import { type ApiDeps, GitQuireApiError, gitquireRequest } from './branch-api';
 import {
+  cleanSortRules,
   EMPTY_TABLE_VIEW,
   MODIFIED_COLUMN,
   NO_VALUE,
+  type SortRule,
   type TableView,
   TITLE_COLUMN,
 } from './objects';
@@ -39,8 +41,7 @@ export interface ViewSpec {
   filterValue: string;
   search: string;
   columns: string[] | null;
-  sortKey: string;
-  descending: boolean;
+  sort: SortRule[];
   group: string;
   dateKey: string;
   person: string;
@@ -53,8 +54,7 @@ export const DEFAULT_VIEW_SPEC: ViewSpec = {
   filterValue: '',
   search: '',
   columns: null,
-  sortKey: TITLE_COLUMN,
-  descending: false,
+  sort: [],
   group: '',
   dateKey: '',
   person: '',
@@ -72,6 +72,27 @@ function sortWord(key: string): string {
   if (key === TITLE_COLUMN) return 'title';
   if (key === MODIFIED_COLUMN) return 'changed';
   return key;
+}
+
+function parseSortRules(value: string): SortRule[] {
+  return cleanSortRules(
+    value.split(',').flatMap((part) => {
+      const sort = VIEW_SORT_RE.exec(part.trim());
+      const word = (sort?.[1] ?? '').trim();
+      if (word === '' && sort?.[2] === undefined) return [];
+      return [{ key: sortKeyFrom(word), descending: sort?.[2]?.toLowerCase() === 'desc' }];
+    }),
+  );
+}
+
+function sortLine(rules: readonly SortRule[]): string | undefined {
+  const kept = cleanSortRules(rules);
+  if (kept.length === 0) return undefined;
+  const parts = kept.map(
+    (rule) =>
+      `${oneLine(sortWord(rule.key)).replaceAll(',', ' ')}${rule.descending ? ' desc' : ''}`,
+  );
+  return `sort: ${parts.join(', ')}`;
 }
 
 function personFrom(word: string): string {
@@ -108,9 +129,7 @@ export function parseViewBlock(source: string): ViewSpec {
         .filter((column) => column !== '');
       spec.columns = columns.length === 0 ? null : columns;
     } else if (key === 'sort') {
-      const sort = VIEW_SORT_RE.exec(value);
-      spec.sortKey = sortKeyFrom((sort?.[1] ?? '').trim());
-      spec.descending = sort?.[2]?.toLowerCase() === 'desc';
+      spec.sort = parseSortRules(value);
     } else if (key === 'group') {
       spec.group = spec.view === 'actions' ? value.toLowerCase() : value;
     } else if (key === 'date') {
@@ -142,10 +161,8 @@ export function writeViewBlock(spec: ViewSpec): string {
   if (spec.search.trim() !== '') lines.push(`search: ${oneLine(spec.search)}`);
   if (spec.view === 'table') {
     if (spec.columns !== null) lines.push(`columns: ${spec.columns.map(oneLine).join(', ')}`);
-    const direction = spec.descending ? ' desc' : '';
-    if (spec.sortKey !== TITLE_COLUMN || spec.descending) {
-      lines.push(`sort: ${oneLine(sortWord(spec.sortKey))}${direction}`);
-    }
+    const sort = sortLine(spec.sort);
+    if (sort !== undefined) lines.push(sort);
   }
   if ((spec.view === 'board' || spec.view === 'actions') && spec.group !== '') {
     lines.push(`group: ${oneLine(spec.group)}`);
@@ -166,8 +183,7 @@ export function tableViewOf(spec: ViewSpec): TableView {
     filterKey: spec.filterKey,
     filterValue: spec.filterValue,
     search: spec.search,
-    sortKey: spec.sortKey,
-    descending: spec.descending,
+    sort: spec.sort,
     columns: spec.columns,
   };
 }

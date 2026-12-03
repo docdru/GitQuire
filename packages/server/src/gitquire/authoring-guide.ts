@@ -31,7 +31,10 @@ export const VIEW_SETTINGS: readonly (readonly [string, string])[] = [
   ],
   ['search', 'text the title or values must contain (table, timeline, actions)'],
   ['columns', 'table columns, separated by commas (table)'],
-  ['sort', 'a column, `title` or `changed`, optionally followed by `desc` (table)'],
+  [
+    'sort',
+    'up to three properties (a column or not), `title` or `changed`, separated by commas, each optionally followed by `desc` (table)',
+  ],
   [
     'group',
     `board: the property whose values become the columns, such as \`status\`; actions: ${words(ACTION_GROUPINGS)}`,

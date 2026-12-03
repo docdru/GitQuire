@@ -780,6 +780,12 @@ msgstr "एक कुंजी जोड़ें"
 msgid "Add a property"
 msgstr "एक प्रॉपर्टी जोड़ें"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "एक स्टार्टर पैक जोड़ें"
 
@@ -1064,6 +1070,9 @@ msgstr "क्या आप वाकई {itemName} हटाना चाहत
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "क्या आप वाकई {targetCount} चयनित आइटम हटाना चाहते हैं? फ़ोल्डर और उनके भीतर की सभी फ़ाइलें हट जाएँगी। यह क्रिया वापस नहीं ली जा सकती।"
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "पूछें"
@@ -2318,6 +2327,9 @@ msgstr "टेम्पलेट हटाया गया"
 
 msgid "Deleting"
 msgstr "हटाया जा रहा है"
+
+msgid "Descending"
+msgstr ""
 
 msgid "description"
 msgstr "विवरण"
@@ -5879,6 +5891,9 @@ msgstr "लिंक हटाएँ"
 msgid "Remove property"
 msgstr "प्रॉपर्टी हटाएँ"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "पथ के अंत का स्लैश हटाएँ।"
 
@@ -6708,6 +6723,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "कुछ ग़लत हो गया। कृपया फिर कोशिश करें।"
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "स्रोत"
 
@@ -7313,6 +7346,9 @@ msgstr "थीम वाला पूर्वावलोकन"
 
 msgid "Themes"
 msgstr "थीम"
+
+msgid "then"
+msgstr ""
 
 msgid "There is no address waiting for a code."
 msgstr ""

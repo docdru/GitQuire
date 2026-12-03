@@ -784,6 +784,12 @@ msgstr "Add a key"
 msgid "Add a property"
 msgstr "Add a property"
 
+msgid "Add a sort"
+msgstr "Add a sort"
+
+msgid "Add a sort level"
+msgstr "Add a sort level"
+
 msgid "Add a starter pack"
 msgstr "Add a starter pack"
 
@@ -1068,6 +1074,9 @@ msgstr "Are you sure you want to delete {itemName}? This action cannot be undone
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
+
+msgid "Ascending"
+msgstr "Ascending"
 
 msgid "Ask"
 msgstr "Ask"
@@ -2322,6 +2331,9 @@ msgstr "deleted template"
 
 msgid "Deleting"
 msgstr "Deleting"
+
+msgid "Descending"
+msgstr "Descending"
 
 msgid "description"
 msgstr "description"
@@ -5883,6 +5895,9 @@ msgstr "Remove link"
 msgid "Remove property"
 msgstr "Remove property"
 
+msgid "Remove sort level {level}"
+msgstr "Remove sort level {level}"
+
 msgid "Remove the slash at the end of the path."
 msgstr "Remove the slash at the end of the path."
 
@@ -6712,6 +6727,24 @@ msgstr "Something went wrong."
 msgid "Something went wrong. Please try again."
 msgstr "Something went wrong. Please try again."
 
+msgid "Sort"
+msgstr "Sort"
+
+msgid "Sort ({count})"
+msgstr "Sort ({count})"
+
+msgid "Sort by"
+msgstr "Sort by"
+
+msgid "Sort level {level}: direction"
+msgstr "Sort level {level}: direction"
+
+msgid "Sort level {level}: property"
+msgstr "Sort level {level}: property"
+
+msgid "Sorted by page title, A to Z."
+msgstr "Sorted by page title, A to Z."
+
 msgid "Source"
 msgstr "Source"
 
@@ -7317,6 +7350,9 @@ msgstr "themed preview"
 
 msgid "Themes"
 msgstr "Themes"
+
+msgid "then"
+msgstr "then"
 
 msgid "There is no address waiting for a code."
 msgstr "There is no address waiting for a code."
