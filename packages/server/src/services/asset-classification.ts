@@ -2,6 +2,8 @@ import { extname } from 'node:path';
 import { SANDBOXED_HTML_CSP, SANDBOXED_HTML_EXTENSIONS } from '@gitquire/core';
 import { mimes } from 'mrmime';
 
+export const PDF_CSP = "frame-ancestors 'self'";
+
 export interface AssetDisposition {
   disposition: 'inline' | 'attachment';
   csp: string | null;
@@ -19,7 +21,9 @@ export function classifyAssetDisposition(
       ? "sandbox; default-src 'none'; style-src 'unsafe-inline'"
       : sandboxedHtml
         ? SANDBOXED_HTML_CSP
-        : null;
+        : ext === 'pdf'
+          ? PDF_CSP
+          : null;
   return { disposition, csp, sandboxedHtml };
 }
 

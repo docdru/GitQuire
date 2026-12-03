@@ -79,6 +79,7 @@ import { Kbd } from '@/components/ui/kbd';
 import { Spinner } from '@/components/ui/spinner';
 import { useDocumentContext, useOpenBlobRunner } from '@/editor/DocumentContext';
 import type { TagSummaryEntry } from '@/editor/extensions/tag-suggestion';
+import { rememberPdfPage } from '@/gitquire-pdf/pdf-page-intent';
 import { useSemanticSearchStatus } from '@/hooks/use-semantic-search-status';
 import type { GqMenuAction } from '@/lib/desktop-bridge-types';
 import { hashFromDocName } from '@/lib/doc-hash';
@@ -140,6 +141,7 @@ export function NavigationItem({
   const title =
     'title' in entry && entry.title ? entry.title : (entry.path.split('/').pop() ?? entry.path);
   const snippet = 'snippet' in entry ? entry.snippet : undefined;
+  const page = 'page' in entry ? entry.page : undefined;
   const docExt = 'docExt' in entry ? entry.docExt : undefined;
   const bodyIndexed = 'bodyIndexed' in entry ? entry.bodyIndexed : undefined;
 
@@ -167,6 +169,12 @@ export function NavigationItem({
         </UserText>
         {snippet ? (
           <UserText className="max-h-10 overflow-hidden text-muted-foreground text-xs leading-relaxed">
+            {page !== undefined ? (
+              <span className="font-medium" data-testid="command-palette-pdf-page">
+                <Trans>Page {page}</Trans>
+                {' · '}
+              </span>
+            ) : null}
             <HighlightedText query={query} text={snippet} />
           </UserText>
         ) : null}
@@ -541,6 +549,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   }
 
   function navigateToEntry(entry: WorkspaceEntry | OmnibarRecentEntry) {
+    if ('page' in entry && typeof entry.page === 'number') rememberPdfPage(entry.path, entry.page);
     onOpenChange(false);
     rememberNavigation(entry);
     navigateToDocHash(entry.path);

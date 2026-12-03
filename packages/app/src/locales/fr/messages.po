@@ -181,6 +181,9 @@ msgstr ""
 msgid "{0} is over {destination}."
 msgstr "{0} est au-dessus de {destination}."
 
+msgid "{0} pages"
+msgstr ""
+
 msgid "{0} pages changed"
 msgstr ""
 
@@ -604,6 +607,9 @@ msgstr "1 heure"
 msgid "1 minute"
 msgstr "1 minute"
 
+msgid "1 page"
+msgstr ""
+
 msgid "1 page changed"
 msgstr ""
 
@@ -665,6 +671,9 @@ msgid "A newer version may have been deployed since this tab opened."
 msgstr "Une version plus récente a peut-être été déployée depuis l'ouverture de cet onglet."
 
 msgid "A page with that name exists. Choose another name."
+msgstr ""
+
+msgid "A PDF from the wiki as a small thumbnail, with a switch to show it in the page."
 msgstr ""
 
 msgid "A personal color-theme picker — not shared with your project. When on, it appears under Plugins in the sidebar."
@@ -2065,6 +2074,9 @@ msgstr "Impossible de se reconnecter après le redémarrage du serveur"
 msgid "Couldn't rename template: {0}"
 msgstr "Impossible de renommer le modèle : {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "Impossible de résoudre le conflit pour {filePath}."
 
@@ -2481,6 +2493,9 @@ msgstr ""
 
 msgid "Double-click to edit"
 msgstr "Double-cliquez pour modifier"
+
+msgid "Download"
+msgstr ""
 
 msgid "Download file"
 msgstr "Télécharger le fichier"
@@ -3054,12 +3069,6 @@ msgstr "Échec du chargement des pages"
 msgid "Failed to load pages. Press Escape and type [[ again to retry, or continue typing to insert an unresolved link."
 msgstr ""
 
-msgid "Failed to load PDF"
-msgstr "Échec du chargement du PDF"
-
-msgid "Failed to load PDF: {error}"
-msgstr "Échec du chargement du PDF : {error}"
-
 msgid "Failed to load project templates"
 msgstr "Échec du chargement des modèles du projet"
 
@@ -3095,9 +3104,6 @@ msgstr "Échec du renommage de la propriété"
 
 msgid "Failed to rename the field"
 msgstr "Échec du renommage du champ"
-
-msgid "Failed to render PDF"
-msgstr "Échec du rendu du PDF"
 
 msgid "Failed to reorder"
 msgstr "Échec de la réorganisation"
@@ -3252,11 +3258,11 @@ msgstr "Nom du premier fichier"
 msgid "First item"
 msgstr "Premier élément"
 
-msgid "Fit height"
-msgstr "Ajuster à la hauteur"
+msgid "First page of {name}"
+msgstr ""
 
-msgid "Fit width"
-msgstr "Ajuster à la largeur"
+msgid "First page of {title}"
+msgstr ""
 
 msgid "Fix"
 msgstr "Corriger"
@@ -3635,9 +3641,6 @@ msgstr "Masquer la barre latérale"
 msgid "Hide this file"
 msgstr "Masquer ce fichier"
 
-msgid "Hide thumbnails"
-msgstr "Masquer les miniatures"
-
 msgid "Highlight"
 msgstr "Surlignage"
 
@@ -3920,9 +3923,6 @@ msgstr "Élément {0}"
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
 
-msgid "Jump to page {pageNumber}"
-msgstr "Aller à la page {pageNumber}"
-
 msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
 msgstr "Va à la source markdown du bloc situé au curseur, centrée et mise en évidence."
 
@@ -3989,6 +3989,9 @@ msgstr "Libellé <0>(texte visible du lien)</0>"
 msgid "Language"
 msgstr "Langue"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -3997,12 +4000,6 @@ msgstr ""
 
 msgid "Latest edit"
 msgstr "Dernière modification"
-
-msgid "Layout"
-msgstr "Mise en page"
-
-msgid "Layout options"
-msgstr "Options de mise en page"
 
 msgid "Le Chat"
 msgstr ""
@@ -4168,9 +4165,6 @@ msgstr "Chargement des pages"
 
 msgid "Loading paths…"
 msgstr "Chargement des chemins…"
-
-msgid "Loading PDF"
-msgstr "Chargement du PDF"
 
 msgid "Loading preview"
 msgstr "Chargement de l'aperçu"
@@ -4559,9 +4553,6 @@ msgstr "modèle déplacé"
 msgid "Moved up."
 msgstr "Déplacé vers le haut."
 
-msgid "Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom)."
-msgstr "Visionneuse PDF multipage avec barre d'outils (miniatures, navigation, zoom)."
-
 msgid "Multiple files use this theme name"
 msgstr "Plusieurs fichiers utilisent ce nom de thème"
 
@@ -4883,6 +4874,9 @@ msgstr "Aucune page ne correspond à « {semanticQueryText} » par le sens."
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "Pas encore de motifs. Saisissez un nom de dossier ou de fichier ci-dessous pour commencer à masquer des fichiers."
 
+msgid "No preview for this PDF."
+msgstr ""
+
 msgid "No problems found — but no lint plugins are enabled, so only links are checked."
 msgstr "Aucun problème trouvé — mais aucun plugin de vérification n'est activé, donc seuls les liens sont contrôlés."
 
@@ -5054,9 +5048,6 @@ msgstr "Objet"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "Occurrences de {localizedFirstMessage}"
 
-msgid "of {totalPages}"
-msgstr "sur {totalPages}"
-
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5190,6 +5181,9 @@ msgid "Open graph"
 msgstr "Ouvrir le graphe"
 
 msgid "Open in Claude"
+msgstr ""
+
+msgid "Open in new tab"
 msgstr ""
 
 msgid "Open Le Chat"
@@ -5330,8 +5324,8 @@ msgstr "Propriétaire"
 msgid "Page"
 msgstr "Page"
 
-msgid "Page {pageNumber}"
-msgstr "Page {pageNumber}"
+msgid "Page {page}"
+msgstr ""
 
 msgid "Page <0>*</0>"
 msgstr "Page <0>*</0>"
@@ -5353,12 +5347,6 @@ msgstr ""
 
 msgid "Page not found"
 msgstr "Page introuvable"
-
-msgid "Page number"
-msgstr "Numéro de page"
-
-msgid "Page thumbnails"
-msgstr "Miniatures des pages"
 
 msgid "page-name"
 msgstr "page-name"
@@ -5470,6 +5458,12 @@ msgstr "Erreur de syntaxe du motif : {message}"
 
 msgid "Pattern warnings: {summary}"
 msgstr "Avertissements sur les motifs : {summary}"
+
+msgid "PDF"
+msgstr ""
+
+msgid "PDF {name}"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -5778,6 +5772,9 @@ msgstr "Copie en lecture seule d'un bloc MirrorSource d'un autre document. Modif
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "Lecture de l'arbre de travail"
 
@@ -5964,6 +5961,9 @@ msgstr "Remplacer l'occurrence actuelle"
 msgid "Replace current match from field"
 msgstr "Remplacer l'occurrence actuelle depuis le champ"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "Remplacer la clé"
 
@@ -5971,6 +5971,9 @@ msgid "Replace the active match from the replace field."
 msgstr "Remplace l'occurrence active par le contenu du champ de remplacement."
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"
@@ -5999,6 +6002,9 @@ msgstr "Dépôt introuvable — il n'existe peut-être pas, ou le compte utilis�
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "Dépôt introuvable. Il a peut-être été renommé, supprimé ou déplacé."
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6595,6 +6601,9 @@ msgstr "Afficher le panneau"
 msgid "Show panel ({panelShortcutLabel})"
 msgstr "Afficher le panneau ({panelShortcutLabel})"
 
+msgid "Show PDF"
+msgstr ""
+
 msgid "Show replace"
 msgstr "Afficher le remplacement"
 
@@ -6603,9 +6612,6 @@ msgstr "Afficher la barre latérale"
 
 msgid "Show source"
 msgstr "Afficher la source"
-
-msgid "Show thumbnails"
-msgstr "Afficher les miniatures"
 
 msgid "Show where I am mentioned"
 msgstr ""
@@ -6658,8 +6664,8 @@ msgstr "Le flux de connexion s'est terminé sans confirmation — veuillez rées
 msgid "Since this draft started, someone changed the live wiki in the same spots. For each spot, choose what to keep. Everything else was combined automatically."
 msgstr ""
 
-msgid "Single page"
-msgstr "Page unique"
+msgid "Size"
+msgstr ""
 
 msgid "size limit"
 msgstr "limite de taille"
@@ -7276,6 +7282,12 @@ msgstr ""
 msgid "The re-read did not finish. Try again."
 msgstr "La relecture n'a pas abouti. Réessayez."
 
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
+
 msgid "The same text changed in both places"
 msgstr ""
 
@@ -7573,9 +7585,6 @@ msgstr ""
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "Cette fenêtre ne peut pas stocker de jeton — ouvrez les Paramètres depuis la fenêtre principale de l'application."
 
-msgid "Thumbnails"
-msgstr ""
-
 msgid "Timeline"
 msgstr "Chronologie"
 
@@ -7664,9 +7673,6 @@ msgstr "Affiche ou masque la barre latérale des fichiers."
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "Affiche ou masque le panneau des agents, à droite, où résident les conversations d'agents."
 
-msgid "Toggle thumbnails"
-msgstr "Basculer les miniatures"
-
 msgid "Toggle title"
 msgstr "Titre du bloc repliable"
 
@@ -7748,12 +7754,6 @@ msgstr "Impossible de désactiver la maintenance de l'index, car la section GitQ
 
 msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
 msgstr "Impossible de désactiver la maintenance de l'index, car les paramètres du projet n'ont pas pu être enregistrés. Vérifiez les autorisations du fichier de projet, puis réessayez."
-
-msgid "Two-page (even)"
-msgstr "Deux pages (paires)"
-
-msgid "Two-page (odd)"
-msgstr "Deux pages (impaires)"
 
 msgid "Type"
 msgstr "Type"

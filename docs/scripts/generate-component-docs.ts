@@ -19,7 +19,7 @@ const PAGE_ORDER = [
   'img',
   'video',
   'audio',
-  'Pdf',
+  'PdfEmbed',
   'File',
   'Embed',
   'Excalidraw',
@@ -34,6 +34,8 @@ const COMPOSITION_CHILDREN: Partial<Record<string, string>> = {
 const COMPOSITION_CHILD_NAMES = new Set(Object.values(COMPOSITION_CHILDREN));
 
 const AUTHORING_NOTES: Partial<Record<string, string>> = {
+  PdfEmbed:
+    'A PDF is a Markdown link alone in its paragraph whose title is `pdf` (a small thumbnail) or `pdf show` (the PDF shown in the page). Outside GitQuire it reads as a plain link to the file. The switch **Show PDF** on the block changes only that title; `#page=N` opens the PDF at a page. Dropping a PDF into a page inserts it as a thumbnail. See [Files and PDFs](/docs/features/files-and-pdfs).',
   Toggle:
     'In the editor, click the title to edit it in place and press Enter to move into the body. The small menu at the end of the title row switches the title between plain text and heading 1, 2 or 3; that choice is stored as `heading="1"`, `"2"` or `"3"` and left out for plain text. A plain HTML `<details>` block written by hand or by another tool also shows as a toggle and stays `<details>` in the file.',
   Mirror:
@@ -52,6 +54,12 @@ const CANONICAL_SYNTAX: Partial<Record<string, { language: string; code: string 
     code: `$$
 E = mc^2
 $$`,
+  },
+  PdfEmbed: {
+    language: 'md',
+    code: `[Quarterly report](notes.assets/quarterly-report.pdf "pdf")
+
+[Quarterly report](notes.assets/quarterly-report.pdf#page=3 "pdf show")`,
   },
   MermaidFence: {
     language: 'mermaid',
@@ -272,8 +280,8 @@ const PREVIEWS: Partial<Record<string, string>> = {
     controls
   />
 </ComponentPreview>`,
-  Pdf: `<ComponentPreview>
-  <PdfPreview src="https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" />
+  PdfEmbed: `<ComponentPreview>
+  <FilePreview name="quarterly-report.pdf" size="1.4 MB" />
 </ComponentPreview>`,
   File: `<ComponentPreview>
   <FilePreview name="quarterly-report.pdf" size="124 KB" />

@@ -55,6 +55,7 @@ import {
 } from '../bridge/structural-freshness.ts';
 import type { LinkStyle } from '../extensions/link-fidelity.ts';
 import { isValidSourceLiteralRaw } from '../extensions/source-literal-mark.ts';
+import { PDF_EMBED_COMPONENT, pdfEmbedFromLink } from '../gitquire/pdf-embed.ts';
 import { componentPropsBudgetError, createRegistry, jsxAttributeValue } from '../registry/index.ts';
 import type { PropDef, SerializeContext } from '../registry/types.ts';
 import {
@@ -660,6 +661,20 @@ function buildMdastToPmHandlers(
   if (m.link) {
     const sourceLiteralMark = m.sourceLiteral;
     handlers.link = (node: Link, _parent: MdastParent, state: MdastToPmState) => {
+      const pdfEmbed =
+        n.jsxComponent && registry.has(PDF_EMBED_COMPONENT)
+          ? pdfEmbedFromLink(node, _parent as unknown as { type: string; children?: unknown[] })
+          : null;
+      if (pdfEmbed && n.jsxComponent) {
+        return n.jsxComponent.createAndFill({
+          componentName: PDF_EMBED_COMPONENT,
+          kind: 'element',
+          attributes: [],
+          sourceRaw: '',
+          sourceDirty: false,
+          props: pdfEmbed,
+        });
+      }
       if ((node.children ?? []).length === 0) {
         const raw =
           typeof node.data?.sourceRaw === 'string' ? node.data.sourceRaw : `[](${node.url ?? ''})`;

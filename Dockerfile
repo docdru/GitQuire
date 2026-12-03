@@ -41,8 +41,8 @@ FROM node:${NODE_VERSION}-bookworm-slim
 
 # git is a hard boot requirement: the server runs a git preflight at boot.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git ca-certificates curl procps lsof \
- && command -v ps && command -v lsof \
+ && apt-get install -y --no-install-recommends git ca-certificates curl procps lsof poppler-utils \
+ && command -v ps && command -v lsof && command -v pdftoppm && command -v pdftotext && command -v pdfinfo \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /out/gitquire.tgz /tmp/gitquire.tgz

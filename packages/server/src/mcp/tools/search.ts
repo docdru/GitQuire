@@ -32,7 +32,7 @@ const log = getLogger('mcp:search');
 
 export const DESCRIPTION = [
   'Ranked search across ALL non-ignored files and folders. Requires the Hocuspocus server. All file name/path values are indexed; only markdown bodies are indexed. Run in parallel with exec grep for exhaustive literal content search, especially code/config/data.',
-  'Pass query; intent full_text (default) includes bodies, omnibar searches title/path/folders. scopes: page/folder/file/content; defaults follow intent. limit: 20 default, 100 max. Ranking combines title boost, BM25 and recency; hits include signals, and pages include snippets (other files are name-only).',
+  'Pass query; intent full_text (default) includes bodies, omnibar searches title/path/folders. scopes: page/folder/file/content; defaults follow intent. limit: 20 default, 100 max. Ranking combines title boost, BM25 and recency; hits include signals, and pages include snippets. PDFs are searched by their text too: a PDF hit has a snippet and the page of the match; read it with exec cat. Other files are name-only.',
   'When workspace semantic search is enabled, full_text adds embeddings by default; query and matching content go to the configured provider. Set semantic:false for lexical-only/no embedding egress. Response semantic reports coverage.',
   'ready:false means an incomplete cold index, not an authoritative empty result. Wait 2–3 seconds before retrying; after 2–3 retries use exec grep. If the server is down, follow recovery text; exec grep is the server-free search fallback.',
 ].join('\n');
@@ -84,6 +84,7 @@ const SearchResultRowSchema = z.object({
     vector: z.number().optional(),
   }),
   snippet: z.string().optional(),
+  page: z.number().int().positive().optional(),
   previewUrl: z.string().nullable(),
   previewUrlSource: z.enum(PREVIEW_URL_SOURCES).optional(),
 });
@@ -108,6 +109,7 @@ interface SearchApiRow {
   score?: number;
   signals?: { lexical?: number; fullText?: number; recency?: number; vector?: number };
   snippet?: string;
+  page?: number;
 }
 
 interface SearchApiSemanticStatus {
@@ -138,6 +140,7 @@ interface SearchResultRow {
   score: number;
   signals: { lexical: number; fullText: number; recency: number; vector?: number };
   snippet?: string;
+  page?: number;
   previewUrl: string | null;
   previewUrlSource?: PreviewUrlSource;
 }
@@ -251,7 +254,9 @@ function formatResultsBlock(results: SearchResultRow[]): string {
   for (const r of results) {
     const title = r.title?.trim() || r.path;
     lines.push(`### ${title} (${r.path})`);
-    lines.push(`Score ${r.score.toFixed(2)} — kind: ${r.kind}`);
+    lines.push(
+      `Score ${r.score.toFixed(2)} — kind: ${r.kind}${r.page === undefined ? '' : ` — page ${r.page}`}`,
+    );
     if (r.snippet) lines.push(r.snippet);
     lines.push('');
   }
@@ -330,6 +335,7 @@ export function register(server: ServerInstance, deps: SearchDeps): void {
               score: typeof row.score === 'number' ? row.score : 0,
               signals: normalizeSignals(row.signals),
               ...(row.snippet ? { snippet: row.snippet } : {}),
+              ...(typeof row.page === 'number' ? { page: row.page } : {}),
               previewUrl: resolved?.url ?? null,
               ...(resolved ? { previewUrlSource: resolved.source } : {}),
             },

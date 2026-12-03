@@ -181,6 +181,9 @@ msgstr ""
 msgid "{0} is over {destination}."
 msgstr "{0} berada di atas {destination}."
 
+msgid "{0} pages"
+msgstr ""
+
 msgid "{0} pages changed"
 msgstr ""
 
@@ -600,6 +603,9 @@ msgstr "1 jam"
 msgid "1 minute"
 msgstr "1 menit"
 
+msgid "1 page"
+msgstr ""
+
 msgid "1 page changed"
 msgstr ""
 
@@ -661,6 +667,9 @@ msgid "A newer version may have been deployed since this tab opened."
 msgstr "Versi yang lebih baru mungkin sudah dirilis sejak tab ini dibuka."
 
 msgid "A page with that name exists. Choose another name."
+msgstr ""
+
+msgid "A PDF from the wiki as a small thumbnail, with a switch to show it in the page."
 msgstr ""
 
 msgid "A personal color-theme picker — not shared with your project. When on, it appears under Plugins in the sidebar."
@@ -2061,6 +2070,9 @@ msgstr "Tidak bisa tersambung kembali setelah server dimulai ulang"
 msgid "Couldn't rename template: {0}"
 msgstr "Templat tidak bisa diganti namanya: {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "Konflik untuk {filePath} tidak bisa diselesaikan."
 
@@ -2477,6 +2489,9 @@ msgstr ""
 
 msgid "Double-click to edit"
 msgstr "Klik dua kali untuk menyunting"
+
+msgid "Download"
+msgstr ""
 
 msgid "Download file"
 msgstr "Unduh berkas"
@@ -3050,12 +3065,6 @@ msgstr "Gagal memuat halaman"
 msgid "Failed to load pages. Press Escape and type [[ again to retry, or continue typing to insert an unresolved link."
 msgstr ""
 
-msgid "Failed to load PDF"
-msgstr "Gagal memuat PDF"
-
-msgid "Failed to load PDF: {error}"
-msgstr "Gagal memuat PDF: {error}"
-
 msgid "Failed to load project templates"
 msgstr "Gagal memuat templat proyek"
 
@@ -3091,9 +3100,6 @@ msgstr "Gagal mengganti nama properti"
 
 msgid "Failed to rename the field"
 msgstr "Gagal mengganti nama bidang"
-
-msgid "Failed to render PDF"
-msgstr "Gagal merender PDF"
 
 msgid "Failed to reorder"
 msgstr "Gagal menata ulang"
@@ -3248,11 +3254,11 @@ msgstr "Nama berkas pertama"
 msgid "First item"
 msgstr "Item pertama"
 
-msgid "Fit height"
-msgstr "Sesuaikan tinggi"
+msgid "First page of {name}"
+msgstr ""
 
-msgid "Fit width"
-msgstr "Sesuaikan lebar"
+msgid "First page of {title}"
+msgstr ""
 
 msgid "Fix"
 msgstr "Perbaiki"
@@ -3631,9 +3637,6 @@ msgstr "Sembunyikan bilah sisi"
 msgid "Hide this file"
 msgstr "Sembunyikan berkas ini"
 
-msgid "Hide thumbnails"
-msgstr "Sembunyikan gambar mini"
-
 msgid "Highlight"
 msgstr "Sorotan"
 
@@ -3916,9 +3919,6 @@ msgstr "Item {0}"
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
 
-msgid "Jump to page {pageNumber}"
-msgstr "Lompat ke halaman {pageNumber}"
-
 msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
 msgstr "Lompat ke sumber markdown untuk blok di posisi kursor, terpusat dan tersorot."
 
@@ -3985,6 +3985,9 @@ msgstr "Label <0>(teks tautan yang terlihat)</0>"
 msgid "Language"
 msgstr "Bahasa"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -3993,12 +3996,6 @@ msgstr ""
 
 msgid "Latest edit"
 msgstr "Suntingan terakhir"
-
-msgid "Layout"
-msgstr "Tata letak"
-
-msgid "Layout options"
-msgstr "Opsi tata letak"
 
 msgid "Le Chat"
 msgstr ""
@@ -4164,9 +4161,6 @@ msgstr "Memuat halaman"
 
 msgid "Loading paths…"
 msgstr "Memuat jalur…"
-
-msgid "Loading PDF"
-msgstr "Memuat PDF"
 
 msgid "Loading preview"
 msgstr "Memuat pratinjau"
@@ -4555,9 +4549,6 @@ msgstr "templat dipindahkan"
 msgid "Moved up."
 msgstr "Dipindahkan ke atas."
 
-msgid "Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom)."
-msgstr "Penampil PDF multi-halaman dengan kendali bilah alat (gambar mini, navigasi halaman, zoom)."
-
 msgid "Multiple files use this theme name"
 msgstr "Beberapa berkas menggunakan nama tema ini"
 
@@ -4879,6 +4870,9 @@ msgstr "Tidak ada halaman yang cocok dengan \"{semanticQueryText}\" berdasarkan 
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "Belum ada pola. Ketik nama folder atau berkas di bawah untuk mulai menyembunyikan berkas."
 
+msgid "No preview for this PDF."
+msgstr ""
+
 msgid "No problems found — but no lint plugins are enabled, so only links are checked."
 msgstr "Tidak ada masalah ditemukan — tetapi tidak ada plugin lint yang aktif, jadi hanya tautan yang diperiksa."
 
@@ -5050,9 +5044,6 @@ msgstr "Objek"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "Kemunculan {localizedFirstMessage}"
 
-msgid "of {totalPages}"
-msgstr "dari {totalPages}"
-
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5186,6 +5177,9 @@ msgid "Open graph"
 msgstr "Buka graf"
 
 msgid "Open in Claude"
+msgstr ""
+
+msgid "Open in new tab"
 msgstr ""
 
 msgid "Open Le Chat"
@@ -5326,8 +5320,8 @@ msgstr "Pemilik"
 msgid "Page"
 msgstr "Halaman"
 
-msgid "Page {pageNumber}"
-msgstr "Halaman {pageNumber}"
+msgid "Page {page}"
+msgstr ""
 
 msgid "Page <0>*</0>"
 msgstr "Halaman <0>*</0>"
@@ -5349,12 +5343,6 @@ msgstr ""
 
 msgid "Page not found"
 msgstr "Halaman tidak ditemukan"
-
-msgid "Page number"
-msgstr "Nomor halaman"
-
-msgid "Page thumbnails"
-msgstr "Gambar mini halaman"
 
 msgid "page-name"
 msgstr "nama-halaman"
@@ -5466,6 +5454,12 @@ msgstr "Galat sintaks pola: {message}"
 
 msgid "Pattern warnings: {summary}"
 msgstr "Peringatan pola: {summary}"
+
+msgid "PDF"
+msgstr ""
+
+msgid "PDF {name}"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -5774,6 +5768,9 @@ msgstr "Salinan hanya-baca dari blok MirrorSource di dokumen lain. Sunting di su
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "Membaca working tree"
 
@@ -5960,6 +5957,9 @@ msgstr "Ganti kecocokan saat ini"
 msgid "Replace current match from field"
 msgstr "Ganti kecocokan saat ini dari bidangnya"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "Ganti kunci"
 
@@ -5967,6 +5967,9 @@ msgid "Replace the active match from the replace field."
 msgstr "Mengganti kecocokan yang aktif dengan isi bidang penggantian."
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"
@@ -5995,6 +5998,9 @@ msgstr "Repositori tidak ditemukan — mungkin ia tidak ada, atau akun yang digu
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "Repositori tidak ditemukan. Mungkin ia sudah diganti nama, dihapus, atau dipindahkan."
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6591,6 +6597,9 @@ msgstr "Tampilkan panel"
 msgid "Show panel ({panelShortcutLabel})"
 msgstr "Tampilkan panel ({panelShortcutLabel})"
 
+msgid "Show PDF"
+msgstr ""
+
 msgid "Show replace"
 msgstr "Tampilkan penggantian"
 
@@ -6599,9 +6608,6 @@ msgstr "Tampilkan bilah sisi"
 
 msgid "Show source"
 msgstr "Tampilkan sumber"
-
-msgid "Show thumbnails"
-msgstr "Tampilkan gambar mini"
 
 msgid "Show where I am mentioned"
 msgstr ""
@@ -6654,8 +6660,8 @@ msgstr "Aliran proses masuk berakhir tanpa konfirmasi — silakan coba lagi"
 msgid "Since this draft started, someone changed the live wiki in the same spots. For each spot, choose what to keep. Everything else was combined automatically."
 msgstr ""
 
-msgid "Single page"
-msgstr "Satu halaman"
+msgid "Size"
+msgstr ""
 
 msgid "size limit"
 msgstr "batas ukuran"
@@ -7272,6 +7278,12 @@ msgstr ""
 msgid "The re-read did not finish. Try again."
 msgstr "Pembacaan ulang tidak selesai. Coba lagi."
 
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
+
 msgid "The same text changed in both places"
 msgstr ""
 
@@ -7569,9 +7581,6 @@ msgstr ""
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "Jendela ini tidak bisa menyimpan token — buka Pengaturan dari jendela utama aplikasi."
 
-msgid "Thumbnails"
-msgstr ""
-
 msgid "Timeline"
 msgstr "Lini masa"
 
@@ -7660,9 +7669,6 @@ msgstr "Menampilkan atau menyembunyikan bilah sisi berkas."
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "Menampilkan atau menyembunyikan panel agen di kanan, tempat percakapan dengan agen berada."
 
-msgid "Toggle thumbnails"
-msgstr "Tampilkan atau sembunyikan gambar mini"
-
 msgid "Toggle title"
 msgstr "Judul blok lipat"
 
@@ -7744,12 +7750,6 @@ msgstr "Gagal menonaktifkan pemeliharaan indeks karena bagian GitQuire di .gitat
 
 msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
 msgstr "Gagal menonaktifkan pemeliharaan indeks karena pengaturan proyek tidak dapat disimpan. Periksa izin file proyek, lalu coba lagi."
-
-msgid "Two-page (even)"
-msgstr "Dua halaman (genap)"
-
-msgid "Two-page (odd)"
-msgstr "Dua halaman (ganjil)"
 
 msgid "Type"
 msgstr "Tipe"

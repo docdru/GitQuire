@@ -65,6 +65,9 @@ jobs:
       - name: F1-F9
         run: python3 -I .github/prototypes/forgejo_rows.py
 
+      - name: PDF embed markup as Forgejo renders it (findings only)
+        run: python3 -I .github/prototypes/pdf_markup.py
+
       - name: Forgejo logs
         if: always()
         env:

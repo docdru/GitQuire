@@ -181,6 +181,9 @@ msgstr ""
 msgid "{0} is over {destination}."
 msgstr "{0}이 {destination} 위에 있습니다."
 
+msgid "{0} pages"
+msgstr ""
+
 msgid "{0} pages changed"
 msgstr ""
 
@@ -604,6 +607,9 @@ msgstr "1시간"
 msgid "1 minute"
 msgstr "1분"
 
+msgid "1 page"
+msgstr ""
+
 msgid "1 page changed"
 msgstr ""
 
@@ -665,6 +671,9 @@ msgid "A newer version may have been deployed since this tab opened."
 msgstr "이 탭을 연 후 새 버전이 배포되었을 수 있습니다."
 
 msgid "A page with that name exists. Choose another name."
+msgstr ""
+
+msgid "A PDF from the wiki as a small thumbnail, with a switch to show it in the page."
 msgstr ""
 
 msgid "A personal color-theme picker — not shared with your project. When on, it appears under Plugins in the sidebar."
@@ -2065,6 +2074,9 @@ msgstr "서버를 다시 시작한 후 다시 연결하지 못했습니다"
 msgid "Couldn't rename template: {0}"
 msgstr "템플릿 이름을 바꾸지 못했습니다: {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "{filePath}의 충돌을 해결하지 못했습니다."
 
@@ -2481,6 +2493,9 @@ msgstr ""
 
 msgid "Double-click to edit"
 msgstr "편집하려면 두 번 클릭"
+
+msgid "Download"
+msgstr ""
 
 msgid "Download file"
 msgstr "파일 다운로드"
@@ -3054,12 +3069,6 @@ msgstr "페이지 불러오기 실패"
 msgid "Failed to load pages. Press Escape and type [[ again to retry, or continue typing to insert an unresolved link."
 msgstr ""
 
-msgid "Failed to load PDF"
-msgstr "PDF를 불러오지 못했습니다"
-
-msgid "Failed to load PDF: {error}"
-msgstr "PDF를 불러오지 못했습니다: {error}"
-
 msgid "Failed to load project templates"
 msgstr "프로젝트 템플릿을 불러오지 못했습니다"
 
@@ -3095,9 +3104,6 @@ msgstr "속성 이름 변경 실패"
 
 msgid "Failed to rename the field"
 msgstr "필드 이름을 변경하지 못했습니다"
-
-msgid "Failed to render PDF"
-msgstr "PDF를 렌더링하지 못했습니다"
 
 msgid "Failed to reorder"
 msgstr "순서 변경 실패"
@@ -3252,11 +3258,11 @@ msgstr "첫 파일 이름"
 msgid "First item"
 msgstr "첫 번째 항목"
 
-msgid "Fit height"
-msgstr "높이에 맞추기"
+msgid "First page of {name}"
+msgstr ""
 
-msgid "Fit width"
-msgstr "너비에 맞추기"
+msgid "First page of {title}"
+msgstr ""
 
 msgid "Fix"
 msgstr "수정"
@@ -3635,9 +3641,6 @@ msgstr "사이드바 가리기"
 msgid "Hide this file"
 msgstr "이 파일 가리기"
 
-msgid "Hide thumbnails"
-msgstr "썸네일 숨기기"
-
 msgid "Highlight"
 msgstr "강조 표시"
 
@@ -3920,9 +3923,6 @@ msgstr "항목 {0}"
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
 
-msgid "Jump to page {pageNumber}"
-msgstr "{pageNumber}페이지로 이동"
-
 msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
 msgstr "커서가 있는 블록의 Markdown 소스로 이동해 가운데에 표시하고 강조합니다."
 
@@ -3989,6 +3989,9 @@ msgstr "레이블 <0>(표시되는 링크 텍스트)</0>"
 msgid "Language"
 msgstr "언어"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -3997,12 +4000,6 @@ msgstr ""
 
 msgid "Latest edit"
 msgstr "최신 편집"
-
-msgid "Layout"
-msgstr "레이아웃"
-
-msgid "Layout options"
-msgstr "레이아웃 옵션"
 
 msgid "Le Chat"
 msgstr ""
@@ -4168,9 +4165,6 @@ msgstr "페이지를 불러오는 중"
 
 msgid "Loading paths…"
 msgstr "경로를 불러오는 중…"
-
-msgid "Loading PDF"
-msgstr "PDF를 불러오는 중"
 
 msgid "Loading preview"
 msgstr "미리보기 불러오는 중"
@@ -4559,9 +4553,6 @@ msgstr "템플릿 이동됨"
 msgid "Moved up."
 msgstr "위로 이동했습니다."
 
-msgid "Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom)."
-msgstr "도구 모음 컨트롤이 있는 여러 페이지 PDF 뷰어입니다. 썸네일, 페이지 탐색, 확대/축소를 지원합니다."
-
 msgid "Multiple files use this theme name"
 msgstr "여러 파일이 이 테마 이름을 사용함"
 
@@ -4883,6 +4874,9 @@ msgstr "의미상 “{semanticQueryText}”와 일치하는 페이지가 없습�
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "아직 패턴이 없습니다. 아래에 폴더 또는 파일 이름을 입력하면 파일 숨기기를 시작합니다."
 
+msgid "No preview for this PDF."
+msgstr ""
+
 msgid "No problems found — but no lint plugins are enabled, so only links are checked."
 msgstr "문제를 찾지 못했습니다. 하지만 lint 플러그인이 활성화되지 않아 링크만 확인합니다."
 
@@ -5054,9 +5048,6 @@ msgstr "객체"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} 발생 횟수"
 
-msgid "of {totalPages}"
-msgstr "{totalPages}페이지 중"
-
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5190,6 +5181,9 @@ msgid "Open graph"
 msgstr "그래프 열기"
 
 msgid "Open in Claude"
+msgstr ""
+
+msgid "Open in new tab"
 msgstr ""
 
 msgid "Open Le Chat"
@@ -5330,8 +5324,8 @@ msgstr "소유자"
 msgid "Page"
 msgstr "페이지"
 
-msgid "Page {pageNumber}"
-msgstr "{pageNumber}페이지"
+msgid "Page {page}"
+msgstr ""
 
 msgid "Page <0>*</0>"
 msgstr "페이지 <0>*</0>"
@@ -5353,12 +5347,6 @@ msgstr ""
 
 msgid "Page not found"
 msgstr "페이지를 찾을 수 없습니다"
-
-msgid "Page number"
-msgstr "페이지 번호"
-
-msgid "Page thumbnails"
-msgstr "페이지 썸네일"
 
 msgid "page-name"
 msgstr "page-name"
@@ -5470,6 +5458,12 @@ msgstr "패턴 구문 오류: {message}"
 
 msgid "Pattern warnings: {summary}"
 msgstr "패턴 경고: {summary}"
+
+msgid "PDF"
+msgstr ""
+
+msgid "PDF {name}"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -5778,6 +5772,9 @@ msgstr "다른 문서의 MirrorSource 블록을 읽기 전용으로 복사한 �
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "작업 트리를 읽는 중"
 
@@ -5964,6 +5961,9 @@ msgstr "현재 일치 항목 바꾸기"
 msgid "Replace current match from field"
 msgstr "필드에서 현재 일치 항목 바꾸기"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "키 교체"
 
@@ -5971,6 +5971,9 @@ msgid "Replace the active match from the replace field."
 msgstr "바꾸기 필드에서 활성 일치 항목을 바꿉니다."
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"
@@ -5999,6 +6002,9 @@ msgstr "저장소를 찾을 수 없습니다 — 존재하지 않거나, 사용�
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "저장소 검색 실패. 이름 변경, 삭제 또는 이동됐을 수 있습니다."
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6595,6 +6601,9 @@ msgstr "패널 보기"
 msgid "Show panel ({panelShortcutLabel})"
 msgstr "패널 보기 ({panelShortcutLabel})"
 
+msgid "Show PDF"
+msgstr ""
+
 msgid "Show replace"
 msgstr "바꾸기 표시"
 
@@ -6603,9 +6612,6 @@ msgstr "사이드바 표시"
 
 msgid "Show source"
 msgstr "소스 보기"
-
-msgid "Show thumbnails"
-msgstr "썸네일 표시"
 
 msgid "Show where I am mentioned"
 msgstr ""
@@ -6658,8 +6664,8 @@ msgstr "로그인 스트림이 확인 없이 종료되었습니다. 다시 시�
 msgid "Since this draft started, someone changed the live wiki in the same spots. For each spot, choose what to keep. Everything else was combined automatically."
 msgstr ""
 
-msgid "Single page"
-msgstr "한 페이지"
+msgid "Size"
+msgstr ""
 
 msgid "size limit"
 msgstr "크기 제한"
@@ -7276,6 +7282,12 @@ msgstr ""
 msgid "The re-read did not finish. Try again."
 msgstr "다시 읽기를 마치지 못했습니다. 다시 시도하세요."
 
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
+
 msgid "The same text changed in both places"
 msgstr ""
 
@@ -7573,9 +7585,6 @@ msgstr ""
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "이 창에는 토큰을 저장할 수 없습니다. 기본 앱 창에서 설정을 여세요."
 
-msgid "Thumbnails"
-msgstr ""
-
 msgid "Timeline"
 msgstr "타임라인"
 
@@ -7664,9 +7673,6 @@ msgstr "파일 사이드바 전환"
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "에이전트 대화가 표시되는 오른쪽 에이전트 패널 전환"
 
-msgid "Toggle thumbnails"
-msgstr "썸네일 전환"
-
 msgid "Toggle title"
 msgstr "토글 제목"
 
@@ -7748,12 +7754,6 @@ msgstr ".gitattributes의 GitQuire 섹션이 편집되었거나 불완전하여 
 
 msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
 msgstr "프로젝트 설정을 저장하지 못해 인덱스 유지 관리를 끄지 못했습니다. 프로젝트 파일 권한을 확인한 후 다시 시도합니다."
-
-msgid "Two-page (even)"
-msgstr "두 페이지 (짝수)"
-
-msgid "Two-page (odd)"
-msgstr "두 페이지 (홀수)"
 
 msgid "Type"
 msgstr "유형"

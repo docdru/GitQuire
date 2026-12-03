@@ -1,6 +1,7 @@
 import type { Blockquote, FootnoteDefinition, ListItem, Nodes, Root } from 'mdast';
 import type { MdxFlowExpression, MdxTextExpression } from 'mdast-util-mdx-expression';
 import type { MdxJsxFlowElement, MdxJsxTextElement } from 'mdast-util-mdx-jsx';
+import { parsePdfEmbedTitle } from '../gitquire/pdf-embed.ts';
 import { type EscapeProvenanceEntry, hasEscapeProvenance } from './mdast-augmentation.ts';
 
 const ESCAPABLE_CHARS = new Set('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'.split(''));
@@ -469,6 +470,10 @@ export function applyPositionSliceToNode(
         node.data.sourceRaw = source.slice(startOff, endOff);
       }
       if (node.type === 'link') {
+        if (parsePdfEmbedTitle(node.title) !== null) {
+          const linkRaw = source.slice(startOff, endOff);
+          if (isRawLinkWithoutContainerPrefix(linkRaw)) node.data.sourceLinkRaw = linkRaw;
+        }
         const first = source[startOff];
         if (first !== '[' && first !== '<' && !node.title) {
           node.data.sourceStyle = 'gfm-autolink';
@@ -861,4 +866,11 @@ export function relativizeNestedMdxSourceRaw(tree: Root, source: string): void {
     }
   };
   for (const child of tree.children) walk(child, tree);
+}
+
+function isRawLinkWithoutContainerPrefix(raw: string): boolean {
+  return raw
+    .split('\n')
+    .slice(1)
+    .every((line) => line.length > 0 && !/^[\s>]/.test(line));
 }

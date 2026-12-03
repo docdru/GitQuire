@@ -53,6 +53,7 @@ import * as gitWorktreeInventoryModelSubpath from '@gitquire/core/git/worktree-i
 import * as gitWorktreeSelectorModelSubpath from '@gitquire/core/git/worktree-selector-model';
 import * as gitquireCommentThreadsSubpath from '@gitquire/core/gitquire/comment-threads';
 import * as gitquireNamingSubpath from '@gitquire/core/gitquire/naming';
+import * as gitquirePdfEmbedSubpath from '@gitquire/core/gitquire/pdf-embed';
 import * as gitquireTypedLinksSubpath from '@gitquire/core/gitquire/typed-links';
 import * as gitquireViewBlockSubpath from '@gitquire/core/gitquire/view-block';
 import * as i18nBrowserLocaleProviderSubpath from '@gitquire/core/i18n/browser-locale-provider';
@@ -100,7 +101,6 @@ import * as utilsIdentitySubpath from '@gitquire/core/utils/identity';
 import * as utilsLinkTargetsSubpath from '@gitquire/core/utils/link-targets';
 import * as utilsLocalIsoDateSubpath from '@gitquire/core/utils/local-iso-date';
 import * as utilsLoomEmbedSubpath from '@gitquire/core/utils/loom-embed';
-import * as utilsPdfAnchorSubpath from '@gitquire/core/utils/pdf-anchor';
 import * as utilsRandomUuidSubpath from '@gitquire/core/utils/random-uuid';
 import * as utilsRelativeTimeSubpath from '@gitquire/core/utils/relative-time';
 import * as utilsSlugSubpath from '@gitquire/core/utils/slug';
@@ -173,6 +173,7 @@ const MODULE_SUBPATHS: Record<string, object> = {
   './git/worktree-selector-model': gitWorktreeSelectorModelSubpath,
   './gitquire/comment-threads': gitquireCommentThreadsSubpath,
   './gitquire/naming': gitquireNamingSubpath,
+  './gitquire/pdf-embed': gitquirePdfEmbedSubpath,
   './gitquire/typed-links': gitquireTypedLinksSubpath,
   './gitquire/view-block': gitquireViewBlockSubpath,
   './i18n/browser-locale-provider': i18nBrowserLocaleProviderSubpath,
@@ -218,7 +219,6 @@ const MODULE_SUBPATHS: Record<string, object> = {
   './utils/link-targets': utilsLinkTargetsSubpath,
   './utils/local-iso-date': utilsLocalIsoDateSubpath,
   './utils/loom-embed': utilsLoomEmbedSubpath,
-  './utils/pdf-anchor': utilsPdfAnchorSubpath,
   './utils/random-uuid': utilsRandomUuidSubpath,
   './utils/relative-time': utilsRelativeTimeSubpath,
   './utils/slug': utilsSlugSubpath,

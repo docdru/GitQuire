@@ -181,6 +181,9 @@ msgstr ""
 msgid "{0} is over {destination}."
 msgstr "{0} فوق {destination}."
 
+msgid "{0} pages"
+msgstr ""
+
 msgid "{0} pages changed"
 msgstr ""
 
@@ -604,6 +607,9 @@ msgstr "ساعة واحدة"
 msgid "1 minute"
 msgstr "دقيقة واحدة"
 
+msgid "1 page"
+msgstr ""
+
 msgid "1 page changed"
 msgstr ""
 
@@ -665,6 +671,9 @@ msgid "A newer version may have been deployed since this tab opened."
 msgstr "ربما نُشرت نسخة أحدث منذ فتح هذا التبويب."
 
 msgid "A page with that name exists. Choose another name."
+msgstr ""
+
+msgid "A PDF from the wiki as a small thumbnail, with a switch to show it in the page."
 msgstr ""
 
 msgid "A personal color-theme picker — not shared with your project. When on, it appears under Plugins in the sidebar."
@@ -2065,6 +2074,9 @@ msgstr "تعذّرت إعادة الاتصال بعد إعادة تشغيل ال
 msgid "Couldn't rename template: {0}"
 msgstr "تعذّرت إعادة تسمية القالب: {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "تعذّر حل التعارض في {filePath}."
 
@@ -2481,6 +2493,9 @@ msgstr ""
 
 msgid "Double-click to edit"
 msgstr "انقر نقرًا مزدوجًا للتحرير"
+
+msgid "Download"
+msgstr ""
 
 msgid "Download file"
 msgstr "تنزيل الملف"
@@ -3054,12 +3069,6 @@ msgstr "تعذر تحميل الصفحات"
 msgid "Failed to load pages. Press Escape and type [[ again to retry, or continue typing to insert an unresolved link."
 msgstr ""
 
-msgid "Failed to load PDF"
-msgstr "فشل تحميل ملف PDF"
-
-msgid "Failed to load PDF: {error}"
-msgstr "فشل تحميل ملف PDF: {error}"
-
 msgid "Failed to load project templates"
 msgstr "فشل تحميل قوالب المشروع"
 
@@ -3095,9 +3104,6 @@ msgstr "فشلت إعادة تسمية الخاصية"
 
 msgid "Failed to rename the field"
 msgstr "فشلت إعادة تسمية الحقل"
-
-msgid "Failed to render PDF"
-msgstr "فشل عرض ملف PDF"
 
 msgid "Failed to reorder"
 msgstr "فشلت إعادة الترتيب"
@@ -3252,11 +3258,11 @@ msgstr "اسم الملف الأول"
 msgid "First item"
 msgstr "العنصر الأول"
 
-msgid "Fit height"
-msgstr "ملاءمة الارتفاع"
+msgid "First page of {name}"
+msgstr ""
 
-msgid "Fit width"
-msgstr "ملاءمة العرض"
+msgid "First page of {title}"
+msgstr ""
 
 msgid "Fix"
 msgstr "إصلاح"
@@ -3635,9 +3641,6 @@ msgstr "إخفاء الشريط الجانبي"
 msgid "Hide this file"
 msgstr "إخفاء هذا الملف"
 
-msgid "Hide thumbnails"
-msgstr "إخفاء الصور المصغّرة"
-
 msgid "Highlight"
 msgstr "تظليل"
 
@@ -3920,9 +3923,6 @@ msgstr "العنصر {0}"
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
 
-msgid "Jump to page {pageNumber}"
-msgstr "الانتقال إلى الصفحة {pageNumber}"
-
 msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
 msgstr "انتقل إلى مصدر Markdown للكتلة عند المؤشر، موسّطًا ومظللًا."
 
@@ -3989,6 +3989,9 @@ msgstr "التسمية <0>(نص الرابط الظاهر)</0>"
 msgid "Language"
 msgstr "اللغة"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -3997,12 +4000,6 @@ msgstr ""
 
 msgid "Latest edit"
 msgstr "آخر تعديل"
-
-msgid "Layout"
-msgstr "التخطيط"
-
-msgid "Layout options"
-msgstr "خيارات التخطيط"
 
 msgid "Le Chat"
 msgstr ""
@@ -4168,9 +4165,6 @@ msgstr "يجري تحميل الصفحات"
 
 msgid "Loading paths…"
 msgstr "يجري تحميل المسارات…"
-
-msgid "Loading PDF"
-msgstr "يجري تحميل ملف PDF"
 
 msgid "Loading preview"
 msgstr "يجري تحميل المعاينة"
@@ -4559,9 +4553,6 @@ msgstr "نقل قالبًا"
 msgid "Moved up."
 msgstr "تم النقل إلى أعلى."
 
-msgid "Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom)."
-msgstr "عارض PDF متعدد الصفحات بعناصر تحكم في شريط الأدوات (صور مصغّرة، تنقل بين الصفحات، تكبير)."
-
 msgid "Multiple files use this theme name"
 msgstr "تستخدم ملفات متعددة اسم السمة هذا"
 
@@ -4883,6 +4874,9 @@ msgstr "لم تطابق أي صفحة «{semanticQueryText}» من حيث الم
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "لا توجد أنماط بعد. اكتب اسم مجلد أو ملف أدناه لبدء إخفاء الملفات."
 
+msgid "No preview for this PDF."
+msgstr ""
+
 msgid "No problems found — but no lint plugins are enabled, so only links are checked."
 msgstr "لم يُعثر على مشكلات — لكن لا توجد إضافات فحص مفعّلة، لذا تُفحص الروابط فقط."
 
@@ -5054,9 +5048,6 @@ msgstr "كائن"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "مواضع ظهور {localizedFirstMessage}"
 
-msgid "of {totalPages}"
-msgstr "من {totalPages}"
-
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5190,6 +5181,9 @@ msgid "Open graph"
 msgstr "فتح الرسم البياني"
 
 msgid "Open in Claude"
+msgstr ""
+
+msgid "Open in new tab"
 msgstr ""
 
 msgid "Open Le Chat"
@@ -5330,8 +5324,8 @@ msgstr "المالك"
 msgid "Page"
 msgstr "صفحة"
 
-msgid "Page {pageNumber}"
-msgstr "الصفحة {pageNumber}"
+msgid "Page {page}"
+msgstr ""
 
 msgid "Page <0>*</0>"
 msgstr "الصفحة <0>*</0>"
@@ -5353,12 +5347,6 @@ msgstr ""
 
 msgid "Page not found"
 msgstr "الصفحة غير موجودة"
-
-msgid "Page number"
-msgstr "رقم الصفحة"
-
-msgid "Page thumbnails"
-msgstr "الصور المصغّرة للصفحات"
 
 msgid "page-name"
 msgstr "page-name"
@@ -5470,6 +5458,12 @@ msgstr "خطأ في صيغة النمط: {message}"
 
 msgid "Pattern warnings: {summary}"
 msgstr "تحذيرات النمط: {summary}"
+
+msgid "PDF"
+msgstr ""
+
+msgid "PDF {name}"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -5778,6 +5772,9 @@ msgstr "نسخة للقراءة فقط من كتلة MirrorSource في مستن�
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "جارٍ قراءة شجرة العمل"
 
@@ -5964,6 +5961,9 @@ msgstr "استبدال التطابق الحالي"
 msgid "Replace current match from field"
 msgstr "استبدال التطابق الحالي من الحقل"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "استبدال المفتاح"
 
@@ -5971,6 +5971,9 @@ msgid "Replace the active match from the replace field."
 msgstr "استبدل التطابق النشط من حقل الاستبدال."
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"
@@ -5999,6 +6002,9 @@ msgstr "لم يُعثر على المستودع — ربما لا يكون مو�
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "لم يُعثر على المستودع. ربما أُعيدت تسميته أو حُذف أو نُقل."
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6595,6 +6601,9 @@ msgstr "إظهار اللوحة"
 msgid "Show panel ({panelShortcutLabel})"
 msgstr "إظهار اللوحة ({panelShortcutLabel})"
 
+msgid "Show PDF"
+msgstr ""
+
 msgid "Show replace"
 msgstr "إظهار الاستبدال"
 
@@ -6603,9 +6612,6 @@ msgstr "إظهار الشريط الجانبي"
 
 msgid "Show source"
 msgstr "إظهار المصدر"
-
-msgid "Show thumbnails"
-msgstr "إظهار الصور المصغّرة"
 
 msgid "Show where I am mentioned"
 msgstr ""
@@ -6658,8 +6664,8 @@ msgstr "انتهى بث تسجيل الدخول دون تأكيد — يرجى �
 msgid "Since this draft started, someone changed the live wiki in the same spots. For each spot, choose what to keep. Everything else was combined automatically."
 msgstr ""
 
-msgid "Single page"
-msgstr "صفحة واحدة"
+msgid "Size"
+msgstr ""
 
 msgid "size limit"
 msgstr "حد الحجم"
@@ -7276,6 +7282,12 @@ msgstr ""
 msgid "The re-read did not finish. Try again."
 msgstr "لم تكتمل إعادة القراءة. حاول مرة أخرى."
 
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
+
 msgid "The same text changed in both places"
 msgstr ""
 
@@ -7573,9 +7585,6 @@ msgstr ""
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "لا تستطيع هذه النافذة تخزين رمز — افتح الإعدادات من نافذة التطبيق الرئيسية."
 
-msgid "Thumbnails"
-msgstr ""
-
 msgid "Timeline"
 msgstr "الخط الزمني"
 
@@ -7664,9 +7673,6 @@ msgstr "بدّل شريط الملفات الجانبي."
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "بدّل لوحة الوكلاء اليمنى، حيث تعيش محادثات الوكلاء."
 
-msgid "Toggle thumbnails"
-msgstr "تبديل الصور المصغّرة"
-
 msgid "Toggle title"
 msgstr "عنوان الكتلة القابلة للطي"
 
@@ -7748,12 +7754,6 @@ msgstr "تعذر إيقاف صيانة الفهرس لأن قسم GitQuire في 
 
 msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
 msgstr "تعذر إيقاف صيانة الفهرس بسبب تعذر حفظ إعداد المشروع. تحقق من أذونات ملف المشروع، ثم حاول مرة أخرى."
-
-msgid "Two-page (even)"
-msgstr "صفحتان (زوجي)"
-
-msgid "Two-page (odd)"
-msgstr "صفحتان (فردي)"
 
 msgid "Type"
 msgstr "النوع"

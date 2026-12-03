@@ -17,6 +17,7 @@ import { personSettings } from '../people/settings.ts';
 import { createPeopleStore, frontDoorPeopleRoot } from '../people/store.ts';
 import { createPersonTickets } from '../people/ticket.ts';
 import { ProcessHeapSettingError, processHeapMb } from '../process-pool/pool.ts';
+import { UploadLimitSettingError, uploadMaxMb } from '../upload-limit.ts';
 import { singleWikiMarker } from '../volume-markers.ts';
 import { createWikiAccess } from './access.ts';
 import { accountAddressReader } from './account-addresses.ts';
@@ -130,6 +131,15 @@ async function startSetupPage(
   };
 }
 
+function checkUploadLimit(env: Env): void {
+  try {
+    uploadMaxMb(env);
+  } catch (err) {
+    if (err instanceof UploadLimitSettingError) throw new FrontDoorConfigError(err.message);
+    throw err;
+  }
+}
+
 function processHeapSetting(env: Env): number | undefined {
   try {
     return processHeapMb(env);
@@ -172,6 +182,7 @@ export async function startFrontDoor(
     return startSetupPage(err, env, log);
   }
   const heapMb = processHeapSetting(env);
+  checkUploadLimit(env);
   mkdirSync(join(settings.dataDir, 'server'), { recursive: true, mode: 0o700 });
   chmodSync(join(settings.dataDir, 'server'), 0o700);
   mkdirSync(join(settings.dataDir, 'wikis'), { recursive: true });

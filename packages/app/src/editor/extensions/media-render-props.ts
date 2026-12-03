@@ -5,7 +5,7 @@ export const DOC_RELATIVE_SRC_COMPONENTS = new Set([
   'CommonMarkImage',
   'video',
   'audio',
-  'Pdf',
+  'PdfEmbed',
   'File',
   'Excalidraw',
 ]);

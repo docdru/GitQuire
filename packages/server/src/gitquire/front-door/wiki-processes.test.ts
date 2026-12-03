@@ -91,6 +91,7 @@ describe('wiki process environment (R12)', () => {
         GITQUIRE_COMMIT_EMAIL_FORMAT: '{login}@x.org',
         GITQUIRE_GITHUB_API_URL: 'https://elsewhere.example',
         GITQUIRE_PROCESS_HEAP_MB: '384',
+        GITQUIRE_UPLOAD_MAX_MB: '40',
       },
       record(),
       {
@@ -106,6 +107,7 @@ describe('wiki process environment (R12)', () => {
       HTTPS_PROXY: 'http://proxy:3128',
       GITQUIRE_AI_CHAT: 'off',
       GITQUIRE_PROCESS_HEAP_MB: '384',
+      GITQUIRE_UPLOAD_MAX_MB: '40',
       GITQUIRE_REPO: 'team/wiki',
       GITQUIRE_WIKI_NAME: 'github/team/wiki',
       GITQUIRE_REPO_ID: '5',

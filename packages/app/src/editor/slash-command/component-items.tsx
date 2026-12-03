@@ -109,43 +109,19 @@ const PREVIEW_CONFIG: Record<string, PreviewConfig> = {
       </div>
     ),
   },
-  Pdf: {
-    description: msg`Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom).`,
+  PdfEmbed: {
+    description: msg`A PDF from the wiki as a small thumbnail, with a switch to show it in the page.`,
     render: () => (
-      <div className="flex h-full w-full flex-col overflow-hidden rounded-md border border-border bg-background">
-        <div className="flex items-center gap-1 border-b border-border bg-muted/40 px-1.5 py-1">
-          <svg viewBox="0 0 12 12" className="size-3 text-muted-foreground" aria-hidden="true">
-            <title>
-              <Trans>Thumbnails</Trans>
-            </title>
-            <rect x="1" y="1" width="4" height="4" fill="currentColor" rx="0.5" />
-            <rect x="7" y="1" width="4" height="4" fill="currentColor" rx="0.5" />
-            <rect x="1" y="7" width="4" height="4" fill="currentColor" rx="0.5" />
-            <rect x="7" y="7" width="4" height="4" fill="currentColor" rx="0.5" />
-          </svg>
-          <span className="ml-1 flex items-center gap-1 text-[10px] text-muted-foreground">
-            <span className="rounded-sm bg-background px-1 py-0.5 font-mono">2</span>
-            <span>/ 12</span>
-          </span>
-          <span className="ml-auto flex items-center gap-1 text-[10px] font-mono text-muted-foreground">
-            <span className="rounded-sm bg-background px-1 py-0.5">−</span>
-            <span>100%</span>
-            <span className="rounded-sm bg-background px-1 py-0.5">+</span>
-          </span>
+      <div className="flex h-full w-full items-center gap-2 overflow-hidden rounded-md border border-border bg-background p-2">
+        <div className="flex h-full w-10 shrink-0 flex-col gap-1 rounded-sm border border-border bg-white p-1">
+          <span className="h-1 w-3/4 rounded-sm bg-foreground/50" />
+          <span className="h-1 w-full rounded-sm bg-muted-foreground/30" />
+          <span className="h-1 w-5/6 rounded-sm bg-muted-foreground/30" />
+          <span className="h-1 w-full rounded-sm bg-muted-foreground/30" />
         </div>
-        <div className="flex flex-1 gap-1 p-1.5">
-          <div className="flex w-6 flex-col gap-0.5">
-            <span className="h-3 rounded-sm bg-muted-foreground/20" />
-            <span className="h-3 rounded-sm border border-foreground/60 bg-background" />
-            <span className="h-3 rounded-sm bg-muted-foreground/20" />
-          </div>
-          <div className="flex flex-1 flex-col gap-1 rounded-sm bg-background p-1.5">
-            <span className="h-1.5 w-1/2 rounded-sm bg-foreground/50" />
-            <span className="h-1 w-full rounded-sm bg-muted-foreground/30" />
-            <span className="h-1 w-5/6 rounded-sm bg-muted-foreground/30" />
-            <span className="h-1 w-full rounded-sm bg-muted-foreground/30" />
-            <span className="h-1 w-2/3 rounded-sm bg-muted-foreground/30" />
-          </div>
+        <div className="flex flex-1 flex-col gap-1">
+          <span className="text-[10px] font-medium text-foreground">report.pdf</span>
+          <span className="text-[9px] text-muted-foreground">12 pages · 1.4 MB</span>
         </div>
       </div>
     ),

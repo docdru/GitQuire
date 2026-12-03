@@ -30,10 +30,13 @@ import { namingRuleFromEnv } from './naming.ts';
 import { listPageMentions, type PageMentions, pageMentionsIn } from './page-mentions.ts';
 import { createObjectListCache, type PageFacts, pageFacts } from './page-objects.ts';
 import { createPageScan, docNameForPath, type ScanFilter, type ScannedPage } from './page-scan.ts';
+import { pdfDerivedFor } from './pdf/pdf-derived.ts';
+import { createPdfRoutes, PDF_API } from './pdf/pdf-routes.ts';
 import { createPeopleDirectory, hiddenLoginsFromEnv, peopleStatePath } from './people.ts';
 import { recentDocumentWriter } from './principal-directory.ts';
 import { type RunGit, runGitSync } from './repo-bootstrap.ts';
 import { parseGitHubRepo } from './repo-ref.ts';
+import { repositorySize } from './repo-size.ts';
 import { createTypedLinkListCache } from './typed-links.ts';
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -477,6 +480,12 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
     sendJson(res, 200, { unread: inbox.unread });
   }
 
+  const pdfRoutes = createPdfRoutes({
+    contentDir: deps.contentDir ?? deps.projectDir,
+    derived: () => pdfDerivedFor(deps.projectDir),
+    contentFilter: deps.contentFilter,
+  });
+
   async function route(req: IncomingMessage, res: ServerResponse, path: string): Promise<void> {
     const method = req.method ?? 'GET';
     if (method !== 'GET' && method !== 'HEAD' && !isSameOrigin(req)) {
@@ -488,6 +497,11 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
     }
     if (path === '/api/gitquire/repository' && method === 'GET') {
       sendJson(res, 200, { repository: repositoryFromEnv(deps.env ?? process.env) });
+      return;
+    }
+    if (path.startsWith(`${PDF_API}/`) && (await pdfRoutes.route(req, res, path))) return;
+    if (path === '/api/gitquire/repository/size' && method === 'GET') {
+      sendJson(res, 200, await repositorySize(deps.projectDir));
       return;
     }
     if (path === '/api/gitquire/branches' && method === 'GET') return listBranches(res);

@@ -181,6 +181,9 @@ msgstr ""
 msgid "{0} is over {destination}."
 msgstr "{0} está sobre {destination}."
 
+msgid "{0} pages"
+msgstr ""
+
 msgid "{0} pages changed"
 msgstr ""
 
@@ -604,6 +607,9 @@ msgstr "1 hora"
 msgid "1 minute"
 msgstr "1 minuto"
 
+msgid "1 page"
+msgstr ""
+
 msgid "1 page changed"
 msgstr ""
 
@@ -665,6 +671,9 @@ msgid "A newer version may have been deployed since this tab opened."
 msgstr "Puede que se haya desplegado una versión más reciente desde que se abrió esta pestaña."
 
 msgid "A page with that name exists. Choose another name."
+msgstr ""
+
+msgid "A PDF from the wiki as a small thumbnail, with a switch to show it in the page."
 msgstr ""
 
 msgid "A personal color-theme picker — not shared with your project. When on, it appears under Plugins in the sidebar."
@@ -2065,6 +2074,9 @@ msgstr "No se pudo reconectar tras el reinicio del servidor"
 msgid "Couldn't rename template: {0}"
 msgstr "No se pudo renombrar la plantilla: {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "No se pudo resolver el conflicto de {filePath}."
 
@@ -2481,6 +2493,9 @@ msgstr ""
 
 msgid "Double-click to edit"
 msgstr "Haz doble clic para editar"
+
+msgid "Download"
+msgstr ""
 
 msgid "Download file"
 msgstr "Descargar archivo"
@@ -3054,12 +3069,6 @@ msgstr "No se pudieron cargar las páginas"
 msgid "Failed to load pages. Press Escape and type [[ again to retry, or continue typing to insert an unresolved link."
 msgstr ""
 
-msgid "Failed to load PDF"
-msgstr "No se pudo cargar el PDF"
-
-msgid "Failed to load PDF: {error}"
-msgstr "No se pudo cargar el PDF: {error}"
-
 msgid "Failed to load project templates"
 msgstr "No se pudieron cargar las plantillas del proyecto"
 
@@ -3095,9 +3104,6 @@ msgstr "No se pudo renombrar la propiedad"
 
 msgid "Failed to rename the field"
 msgstr "No se pudo renombrar el campo"
-
-msgid "Failed to render PDF"
-msgstr "No se pudo renderizar el PDF"
 
 msgid "Failed to reorder"
 msgstr "No se pudo reordenar"
@@ -3252,11 +3258,11 @@ msgstr "Nombre del primer archivo"
 msgid "First item"
 msgstr "Primer elemento"
 
-msgid "Fit height"
-msgstr "Ajustar a la altura"
+msgid "First page of {name}"
+msgstr ""
 
-msgid "Fit width"
-msgstr "Ajustar al ancho"
+msgid "First page of {title}"
+msgstr ""
 
 msgid "Fix"
 msgstr "Arreglar"
@@ -3635,9 +3641,6 @@ msgstr "Ocultar la barra lateral"
 msgid "Hide this file"
 msgstr "Ocultar este archivo"
 
-msgid "Hide thumbnails"
-msgstr "Ocultar las miniaturas"
-
 msgid "Highlight"
 msgstr "Resaltado"
 
@@ -3920,9 +3923,6 @@ msgstr "Elemento {0}"
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
 
-msgid "Jump to page {pageNumber}"
-msgstr "Ir a la página {pageNumber}"
-
 msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
 msgstr "Ir al código markdown del bloque donde está el cursor, centrado y resaltado."
 
@@ -3989,6 +3989,9 @@ msgstr "Etiqueta <0>(texto visible del enlace)</0>"
 msgid "Language"
 msgstr "Idioma"
 
+msgid "Largest files"
+msgstr ""
+
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
@@ -3997,12 +4000,6 @@ msgstr ""
 
 msgid "Latest edit"
 msgstr "Última edición"
-
-msgid "Layout"
-msgstr "Diseño"
-
-msgid "Layout options"
-msgstr "Opciones de diseño"
 
 msgid "Le Chat"
 msgstr ""
@@ -4168,9 +4165,6 @@ msgstr "Cargando páginas"
 
 msgid "Loading paths…"
 msgstr "Cargando rutas…"
-
-msgid "Loading PDF"
-msgstr "Cargando el PDF"
 
 msgid "Loading preview"
 msgstr "Cargando la vista previa"
@@ -4559,9 +4553,6 @@ msgstr "plantilla movida"
 msgid "Moved up."
 msgstr "Se movió hacia arriba."
 
-msgid "Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom)."
-msgstr "Visor de PDF de varias páginas con controles en la barra de herramientas (miniaturas, navegación de páginas, zoom)."
-
 msgid "Multiple files use this theme name"
 msgstr "Varios archivos usan este nombre de tema"
 
@@ -4883,6 +4874,9 @@ msgstr "Ninguna página coincidió con \"{semanticQueryText}\" por significado."
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "Todavía no hay patrones. Escribe abajo el nombre de una carpeta o un archivo para empezar a ocultar archivos."
 
+msgid "No preview for this PDF."
+msgstr ""
+
 msgid "No problems found — but no lint plugins are enabled, so only links are checked."
 msgstr "No se encontraron problemas, pero no hay ningún complemento de análisis activado, así que solo se comprueban los enlaces."
 
@@ -5054,9 +5048,6 @@ msgstr "Objeto"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "Apariciones de {localizedFirstMessage}"
 
-msgid "of {totalPages}"
-msgstr "de {totalPages}"
-
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5190,6 +5181,9 @@ msgid "Open graph"
 msgstr "Abrir el grafo"
 
 msgid "Open in Claude"
+msgstr ""
+
+msgid "Open in new tab"
 msgstr ""
 
 msgid "Open Le Chat"
@@ -5330,8 +5324,8 @@ msgstr "Propietario"
 msgid "Page"
 msgstr "Página"
 
-msgid "Page {pageNumber}"
-msgstr "Página {pageNumber}"
+msgid "Page {page}"
+msgstr ""
 
 msgid "Page <0>*</0>"
 msgstr "Página <0>*</0>"
@@ -5353,12 +5347,6 @@ msgstr ""
 
 msgid "Page not found"
 msgstr "No se encontró la página"
-
-msgid "Page number"
-msgstr "Número de página"
-
-msgid "Page thumbnails"
-msgstr "Miniaturas de página"
 
 msgid "page-name"
 msgstr "nombre-de-pagina"
@@ -5470,6 +5458,12 @@ msgstr "Error de sintaxis en el patrón: {message}"
 
 msgid "Pattern warnings: {summary}"
 msgstr "Advertencias del patrón: {summary}"
+
+msgid "PDF"
+msgstr ""
+
+msgid "PDF {name}"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -5778,6 +5772,9 @@ msgstr "Copia de solo lectura de un bloque MirrorSource de otro documento. Edít
 msgid "Read-only settings"
 msgstr ""
 
+msgid "Reading the repository's size…"
+msgstr ""
+
 msgid "Reading working tree"
 msgstr "Leyendo el árbol de trabajo"
 
@@ -5964,6 +5961,9 @@ msgstr "Reemplazar la coincidencia actual"
 msgid "Replace current match from field"
 msgstr "Reemplazar la coincidencia actual desde el campo"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "Reemplazar la clave"
 
@@ -5971,6 +5971,9 @@ msgid "Replace the active match from the replace field."
 msgstr "Reemplaza la coincidencia activa con el contenido del campo de reemplazo."
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"
@@ -5999,6 +6002,9 @@ msgstr "No se encontró el repositorio: puede que no exista o que la cuenta util
 
 msgid "Repository not found. It may have been renamed, deleted, or moved."
 msgstr "No se encontró el repositorio. Puede que lo hayan renombrado, eliminado o movido."
+
+msgid "Repository size"
+msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
@@ -6595,6 +6601,9 @@ msgstr "Mostrar el panel"
 msgid "Show panel ({panelShortcutLabel})"
 msgstr "Mostrar el panel ({panelShortcutLabel})"
 
+msgid "Show PDF"
+msgstr ""
+
 msgid "Show replace"
 msgstr "Mostrar reemplazar"
 
@@ -6603,9 +6612,6 @@ msgstr "Mostrar la barra lateral"
 
 msgid "Show source"
 msgstr "Mostrar el código"
-
-msgid "Show thumbnails"
-msgstr "Mostrar las miniaturas"
 
 msgid "Show where I am mentioned"
 msgstr ""
@@ -6658,8 +6664,8 @@ msgstr "El flujo de inicio de sesión terminó sin confirmación; inténtalo de 
 msgid "Since this draft started, someone changed the live wiki in the same spots. For each spot, choose what to keep. Everything else was combined automatically."
 msgstr ""
 
-msgid "Single page"
-msgstr "Página única"
+msgid "Size"
+msgstr ""
 
 msgid "size limit"
 msgstr "límite de tamaño"
@@ -7276,6 +7282,12 @@ msgstr ""
 msgid "The re-read did not finish. Try again."
 msgstr "La relectura no terminó. Inténtalo de nuevo."
 
+msgid "The repository takes {0} on the server, with its history. Every version of a file stays in the history."
+msgstr ""
+
+msgid "The repository's size could not be read."
+msgstr ""
+
 msgid "The same text changed in both places"
 msgstr ""
 
@@ -7573,9 +7585,6 @@ msgstr ""
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "Esta ventana no puede guardar un token: abre Ajustes desde la ventana principal de la aplicación."
 
-msgid "Thumbnails"
-msgstr ""
-
 msgid "Timeline"
 msgstr "Cronología"
 
@@ -7664,9 +7673,6 @@ msgstr "Muestra u oculta la barra lateral de archivos."
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "Muestra u oculta el panel derecho de agentes, donde viven las conversaciones con agentes."
 
-msgid "Toggle thumbnails"
-msgstr "Mostrar u ocultar las miniaturas"
-
 msgid "Toggle title"
 msgstr "Título del desplegable"
 
@@ -7748,12 +7754,6 @@ msgstr "No se pudo desactivar el mantenimiento del índice porque la sección de
 
 msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
 msgstr "No se pudo desactivar el mantenimiento del índice porque no fue posible guardar la configuración del proyecto. Comprueba los permisos del archivo del proyecto y vuelve a intentarlo."
-
-msgid "Two-page (even)"
-msgstr "Dos páginas (pares)"
-
-msgid "Two-page (odd)"
-msgstr "Dos páginas (impares)"
 
 msgid "Type"
 msgstr "Tipo"

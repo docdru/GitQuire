@@ -4,6 +4,7 @@ import {
   existsSync,
   readdirSync,
   readFileSync,
+  renameSync,
   unlinkSync,
 } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -55,6 +56,7 @@ import {
   stripDocExtension,
 } from '../doc-extensions.ts';
 import { extractActorIdentity } from '../extract-actor-identity.ts';
+import { sanitizeFilename } from '../filename-sanitize.ts';
 import {
   canonicalRelPathForNewTarget,
   isContainmentRejection,
@@ -62,6 +64,15 @@ import {
 } from '../fs-safety.ts';
 import { classifyFsPath, normalizeFsPath } from '../fs-traced.ts';
 import { nameRequestedPath, titleSeedFor } from '../gitquire/naming.ts';
+import { pdfDerivedFor } from '../gitquire/pdf/pdf-derived.ts';
+import { resolveWikiPdf } from '../gitquire/pdf/pdf-routes.ts';
+import {
+  isPdfFileName,
+  NOT_A_PDF_TITLE,
+  startsWithPdfMagic,
+  tooLargeTitle,
+  uploadLimit,
+} from '../gitquire/upload-limit.ts';
 import type { PinoLogger } from '../logger.ts';
 import { createMultipartParser, type MultipartParser } from '../multipart.ts';
 import { isValidRelativeContentPath as isCanonicalRelativePath } from '../relative-content-path.ts';
@@ -148,16 +159,26 @@ interface UploadResult {
   mimeType: string;
   parentDocName: string;
   placement: string;
+  replace: string;
   tempPath: string;
   sha: string;
   byteLength: number;
 }
 
-function readUploadBody(req: IncomingMessage, projectDir: string): Promise<UploadResult> {
+function readUploadBody(
+  req: IncomingMessage,
+  projectDir: string,
+  limit: { mb: number; bytes: number },
+): Promise<UploadResult> {
   return new Promise((resolveP, reject) => {
     let bb: MultipartParser;
     try {
-      bb = createMultipartParser(req, { files: 1, fields: 10, fieldSize: 2 * 1024 });
+      bb = createMultipartParser(req, {
+        files: 1,
+        fields: 10,
+        fieldSize: 2 * 1024,
+        fileSize: limit.bytes + 1,
+      });
     } catch (err) {
       reject(new UploadWriteError('urn:ok:error:malformed-upload', err));
       return;
@@ -168,6 +189,7 @@ function readUploadBody(req: IncomingMessage, projectDir: string): Promise<Uploa
     let mimeType = '';
     let parentDocName = '';
     let placement = '';
+    let replace = '';
     let tempPath: string | undefined;
     let writeStream: ReturnType<typeof createWriteStream> | undefined;
     let pipelineError: unknown;
@@ -198,6 +220,7 @@ function readUploadBody(req: IncomingMessage, projectDir: string): Promise<Uploa
     bb.on('field', (name, val) => {
       if (name === 'parentDocName') parentDocName = val;
       if (name === 'placement') placement = val;
+      if (name === 'replace') replace = val;
     });
 
     bb.on('file', (_fieldname, file, info) => {
@@ -217,16 +240,32 @@ function readUploadBody(req: IncomingMessage, projectDir: string): Promise<Uploa
       tempPath = path;
       const hasher = new HashingPassThrough();
       writeStream = createWriteStream(path);
+      let truncated = false;
+      file.once('limit', () => {
+        truncated = true;
+      });
 
       pipeline(file, hasher, writeStream)
         .then(() => {
           if (settled) return;
+          if (truncated || (file as { truncated?: boolean }).truncated === true) {
+            fail(
+              'urn:ok:error:payload-too-large',
+              new UploadWriteError(
+                'urn:ok:error:payload-too-large',
+                undefined,
+                tooLargeTitle(limit.mb),
+              ),
+            );
+            return;
+          }
           settled = true;
           resolveP({
             filename,
             mimeType,
             parentDocName,
             placement,
+            replace,
             tempPath: path,
             sha: hasher.digest(),
             byteLength: hasher.byteLength(),
@@ -252,6 +291,7 @@ function readUploadBody(req: IncomingMessage, projectDir: string): Promise<Uploa
         mimeType: '',
         parentDocName,
         placement,
+        replace,
         tempPath: '',
         sha: '',
         byteLength: 0,
@@ -276,6 +316,7 @@ export interface FileOpsRouteDeps {
   log: PinoLogger;
   getPrincipal: (() => Principal | null) | undefined;
   contentFilter: ContentFilter | undefined;
+  assertContentPath?: (path: string) => void;
   signalChannel: ((channel: 'files' | 'lint-config' | 'comments') => void) | undefined;
   conflicts: ConflictAuthority;
   commitOkArtifactWrite: (context: string) => Promise<unknown>;
@@ -1373,10 +1414,10 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
 
     let uploadResult: UploadResult | undefined;
     try {
-      uploadResult = await readUploadBody(req, projectDir ?? contentDir);
+      uploadResult = await readUploadBody(req, projectDir ?? contentDir, uploadLimit());
     } catch (e) {
       if (e instanceof UploadWriteError) {
-        errorResponse(res, uploadStatusFor(e.reason), e.reason, uploadTitleFor(e.reason), {
+        errorResponse(res, uploadStatusFor(e.reason), e.reason, e.title, {
           handler: 'upload-asset',
           cause: e,
         });
@@ -1396,6 +1437,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
       byteLength,
       parentDocName: rawParentDocName,
       placement: rawPlacement,
+      replace,
     } = uploadResult;
 
     const cleanupTempfile = () => {
@@ -1436,6 +1478,15 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
       return;
     }
 
+    const pdfUpload = isPdfFileName(filename) || isPdfFileName(sanitizeFilename(filename));
+    if (pdfUpload && !startsWithPdfMagic(tempPath)) {
+      cleanupTempfile();
+      errorResponse(res, 415, 'urn:ok:error:unsupported-asset-type', NOT_A_PDF_TITLE, {
+        handler: 'upload-asset',
+      });
+      return;
+    }
+
     if (
       parentDocName.includes('\x00') ||
       parentDocName.includes('..') ||
@@ -1470,6 +1521,58 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
       return;
     }
 
+    if (replace !== '') {
+      const target = resolveWikiPdf(contentDir, replace, contentFilter);
+      if (!target.ok || !pdfUpload) {
+        cleanupTempfile();
+        errorResponse(
+          res,
+          target.ok ? 415 : target.status,
+          target.ok ? 'urn:ok:error:unsupported-asset-type' : 'urn:ok:error:invalid-request',
+          target.ok ? NOT_A_PDF_TITLE : 'Only a PDF in this wiki can be replaced.',
+          { handler: 'upload-asset' },
+        );
+        return;
+      }
+      try {
+        deps.assertContentPath?.(target.absolute);
+      } catch (err) {
+        cleanupTempfile();
+        throw err;
+      }
+      try {
+        renameSync(tempPath, target.absolute);
+      } catch (err) {
+        cleanupTempfile();
+        errorResponse(res, 500, 'urn:ok:error:storage-error', 'Failed to write upload.', {
+          handler: 'upload-asset',
+          cause: err,
+        });
+        return;
+      }
+      await deps.takeInPaths?.([target.absolute]);
+      pdfDerivedFor(projectDir ?? contentDir).prepare(target.absolute);
+      log.info(
+        {
+          event: 'upload',
+          agentId,
+          agentName,
+          size: byteLength,
+          destPath: target.path,
+          replaced: true,
+        },
+        '[upload] replaced a PDF',
+      );
+      successResponse(
+        res,
+        200,
+        UploadAssetSuccessSchema,
+        { src: target.path, path: target.path, deduped: false },
+        { handler: 'upload-asset' },
+      );
+      return;
+    }
+
     const outcome = await assetService.storeUpload({
       tempPath,
       sha,
@@ -1480,6 +1583,9 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
     });
     if (outcome.ok) {
       await deps.takeInPaths?.([join(deps.contentDir, outcome.path)]);
+      if (isPdfFileName(outcome.path)) {
+        pdfDerivedFor(projectDir ?? contentDir).prepare(join(deps.contentDir, outcome.path));
+      }
       log.info(
         {
           event: 'upload',

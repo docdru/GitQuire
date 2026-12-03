@@ -47,6 +47,12 @@
       "types": "./dist/gitquire-naming.d.mts",
       "default": "./dist/gitquire-naming.mjs"
     },
+    "./gitquire/pdf-embed": {
+      "@gitquire/source": "./src/gitquire/pdf-embed.ts",
+      "development": "./src/gitquire/pdf-embed.ts",
+      "types": "./dist/gitquire-pdf-embed.d.mts",
+      "default": "./dist/gitquire-pdf-embed.mjs"
+    },
     "./server": {
       "@gitquire/source": "./src/server.ts",
       "development": "./src/server.ts",
@@ -640,12 +646,6 @@
       "development": "./src/utils/loom-embed.ts",
       "types": "./dist/utils-loom-embed.d.mts",
       "default": "./dist/utils-loom-embed.mjs"
-    },
-    "./utils/pdf-anchor": {
-      "@gitquire/source": "./src/utils/pdf-anchor.ts",
-      "development": "./src/utils/pdf-anchor.ts",
-      "types": "./dist/utils-pdf-anchor.d.mts",
-      "default": "./dist/utils-pdf-anchor.mjs"
     },
     "./utils/random-uuid": {
       "@gitquire/source": "./src/utils/random-uuid.ts",

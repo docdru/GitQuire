@@ -33,6 +33,9 @@ jobs:
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.licenses=GPL-3.0-or-later
 
+      - name: PDF tools in the image
+        run: .github/scripts/smoke-pdf-tools.sh gitquire:ci
+
       - name: Smoke test (the set-up page of an image with no settings)
         run: .github/scripts/smoke-setup-page.sh gitquire:ci gq 8080
 
@@ -281,6 +284,9 @@ jobs:
           echo "image architecture: $arch"
           test "$arch" = arm64
           test "$(docker run --rm --entrypoint uname gitquire:ci -m)" = aarch64
+
+      - name: PDF tools in the image
+        run: .github/scripts/smoke-pdf-tools.sh gitquire:ci
 
       - name: Smoke test (the set-up page of an image with no settings)
         run: .github/scripts/smoke-setup-page.sh gitquire:ci gq 8080

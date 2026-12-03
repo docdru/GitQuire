@@ -8,15 +8,19 @@ export type UploadWriteReason = Extract<
   | 'urn:ok:error:storage-readonly'
   | 'urn:ok:error:storage-error'
   | 'urn:ok:error:malformed-upload'
+  | 'urn:ok:error:payload-too-large'
+  | 'urn:ok:error:unsupported-asset-type'
 >;
 
 export class UploadWriteError extends Error {
   readonly reason: UploadWriteReason;
+  readonly title: string;
 
-  constructor(reason: UploadWriteReason, cause?: unknown) {
+  constructor(reason: UploadWriteReason, cause?: unknown, title?: string) {
     super(`UploadWriteError: ${reason}`, { cause });
     this.name = 'UploadWriteError';
     this.reason = reason;
+    this.title = title ?? uploadTitleFor(reason);
   }
 }
 
@@ -24,6 +28,10 @@ export function uploadStatusFor(reason: UploadWriteReason): HttpErrorStatus {
   switch (reason) {
     case 'urn:ok:error:malformed-upload':
       return 400;
+    case 'urn:ok:error:payload-too-large':
+      return 413;
+    case 'urn:ok:error:unsupported-asset-type':
+      return 415;
     case 'urn:ok:error:storage-full':
       return 507;
     case 'urn:ok:error:storage-readonly':
@@ -49,6 +57,10 @@ export function uploadTitleFor(reason: UploadWriteReason): string {
   switch (reason) {
     case 'urn:ok:error:malformed-upload':
       return 'Upload payload is malformed.';
+    case 'urn:ok:error:payload-too-large':
+      return 'This file is larger than the upload limit.';
+    case 'urn:ok:error:unsupported-asset-type':
+      return 'This file type is not accepted.';
     case 'urn:ok:error:storage-full':
       return 'Storage is full.';
     case 'urn:ok:error:storage-readonly':

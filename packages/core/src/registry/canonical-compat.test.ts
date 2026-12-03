@@ -14,7 +14,7 @@ describe('canonical/compat split — registry shape', () => {
     }
   });
 
-  test('exactly 16 canonical descriptors (Callout + media + Math + MermaidFence + Pdf + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle)', () => {
+  test('exactly 16 canonical descriptors (Callout + media + Math + MermaidFence + PdfEmbed + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle)', () => {
     expect(canonicalDescriptors.length).toBe(16);
     expect(canonicalDescriptors.map((m) => m.name).sort()).toEqual(
       [
@@ -27,7 +27,7 @@ describe('canonical/compat split — registry shape', () => {
         'MermaidFence',
         'Mirror',
         'MirrorSource',
-        'Pdf',
+        'PdfEmbed',
         'Tab',
         'Tabs',
         'Toggle',

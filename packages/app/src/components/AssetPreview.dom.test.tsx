@@ -25,9 +25,13 @@ vi.doMock('@/lib/config-provider', () => ({
   }),
 }));
 
-vi.doMock('@/editor/components/Pdf', () => ({
-  Pdf: (props: { src?: string; title?: string; fillContainer?: boolean }) => (
-    <div data-testid="pdf-stub" data-src={props.src} data-fill={String(!!props.fillContainer)}>
+vi.doMock('@/gitquire-pdf/PdfViewer', () => ({
+  PdfViewer: (props: { target: { path: string }; title?: string; fillContainer?: boolean }) => (
+    <div
+      data-testid="pdf-stub"
+      data-src={props.target.path}
+      data-fill={String(!!props.fillContainer)}
+    >
       pdf:{props.title ?? ''}
     </div>
   ),
@@ -89,7 +93,7 @@ describe('AssetPreview — image loading-state placeholder (PRD-6638)', () => {
     expect(container.querySelector('a[href]')).toBeNull();
   });
 
-  test('dispatches to <Pdf fillContainer> for mediaKind="pdf"', () => {
+  test('dispatches to <PdfViewer fillContainer> for mediaKind="pdf"', () => {
     const { container } = render(<AssetPreview assetPath="assets/paper.pdf" mediaKind="pdf" />);
     const pdf = container.querySelector('[data-testid="pdf-stub"]') as HTMLElement | null;
     expect(pdf).not.toBeNull();
