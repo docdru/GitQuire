@@ -181,6 +181,9 @@ msgstr ""
 msgid "{0} is over {destination}."
 msgstr "{0} 位於 {destination} 上方。"
 
+msgid "{0} pages"
+msgstr ""
+
 msgid "{0} pages changed"
 msgstr ""
 
@@ -604,6 +607,9 @@ msgstr "1 小時"
 msgid "1 minute"
 msgstr "1 分鐘"
 
+msgid "1 page"
+msgstr ""
+
 msgid "1 page changed"
 msgstr ""
 
@@ -665,6 +671,9 @@ msgid "A newer version may have been deployed since this tab opened."
 msgstr "自這個分頁開啟以來，可能已經部署了更新的版本。"
 
 msgid "A page with that name exists. Choose another name."
+msgstr ""
+
+msgid "A PDF from the wiki as a small thumbnail, with a switch to show it in the page."
 msgstr ""
 
 msgid "A personal color-theme picker — not shared with your project. When on, it appears under Plugins in the sidebar."
@@ -2473,6 +2482,9 @@ msgstr ""
 msgid "Double-click to edit"
 msgstr "按兩下即可編輯"
 
+msgid "Download"
+msgstr ""
+
 msgid "Download file"
 msgstr "下載檔案"
 
@@ -3042,12 +3054,6 @@ msgstr "載入頁面失敗"
 msgid "Failed to load pages. Press Escape and type [[ again to retry, or continue typing to insert an unresolved link."
 msgstr ""
 
-msgid "Failed to load PDF"
-msgstr "載入 PDF 失敗"
-
-msgid "Failed to load PDF: {error}"
-msgstr "載入 PDF 失敗：{error}"
-
 msgid "Failed to load project templates"
 msgstr "載入專案範本失敗"
 
@@ -3083,9 +3089,6 @@ msgstr "重新命名屬性失敗"
 
 msgid "Failed to rename the field"
 msgstr "重新命名欄位失敗"
-
-msgid "Failed to render PDF"
-msgstr "顯示 PDF 失敗"
 
 msgid "Failed to reorder"
 msgstr "重新排序失敗"
@@ -3240,11 +3243,11 @@ msgstr "第一個檔案名稱"
 msgid "First item"
 msgstr "第一項"
 
-msgid "Fit height"
-msgstr "符合高度"
+msgid "First page of {name}"
+msgstr ""
 
-msgid "Fit width"
-msgstr "符合寬度"
+msgid "First page of {title}"
+msgstr ""
 
 msgid "Fix"
 msgstr "修正"
@@ -3623,9 +3626,6 @@ msgstr "隱藏側邊欄"
 msgid "Hide this file"
 msgstr "隱藏這個檔案"
 
-msgid "Hide thumbnails"
-msgstr "隱藏縮圖"
-
 msgid "Highlight"
 msgstr "醒目提示"
 
@@ -3908,9 +3908,6 @@ msgstr "項目 {0}"
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
 
-msgid "Jump to page {pageNumber}"
-msgstr "跳到第 {pageNumber} 頁"
-
 msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
 msgstr "跳到游標所在區塊的 markdown 原始碼，置中並醒目提示。"
 
@@ -3988,12 +3985,6 @@ msgstr ""
 
 msgid "Latest edit"
 msgstr "最近一次編輯"
-
-msgid "Layout"
-msgstr "版面配置"
-
-msgid "Layout options"
-msgstr "版面配置選項"
 
 msgid "Le Chat"
 msgstr ""
@@ -4159,9 +4150,6 @@ msgstr "正在載入頁面"
 
 msgid "Loading paths…"
 msgstr "正在載入路徑…"
-
-msgid "Loading PDF"
-msgstr "正在載入 PDF"
 
 msgid "Loading preview"
 msgstr "正在載入預覽"
@@ -4550,9 +4538,6 @@ msgstr "已移動範本"
 msgid "Moved up."
 msgstr "已向上移動。"
 
-msgid "Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom)."
-msgstr "多頁 PDF 檢視器，附工具列控制項（縮圖、翻頁、縮放）。"
-
 msgid "Multiple files use this theme name"
 msgstr "多個檔案使用這個主題名稱"
 
@@ -4874,6 +4859,9 @@ msgstr "按語意沒有頁面與「{semanticQueryText}」相符。"
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "還沒有任何模式。在下面輸入資料夾或檔案名稱，就能開始隱藏檔案。"
 
+msgid "No preview for this PDF."
+msgstr ""
+
 msgid "No problems found — but no lint plugins are enabled, so only links are checked."
 msgstr "沒有發現問題——但沒有啟用任何檢查外掛，所以只檢查了連結。"
 
@@ -5045,9 +5033,6 @@ msgstr "物件"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} 的出現位置"
 
-msgid "of {totalPages}"
-msgstr "共 {totalPages}"
-
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5181,6 +5166,9 @@ msgid "Open graph"
 msgstr "開啟關係圖"
 
 msgid "Open in Claude"
+msgstr ""
+
+msgid "Open in new tab"
 msgstr ""
 
 msgid "Open Le Chat"
@@ -5321,9 +5309,6 @@ msgstr "擁有者"
 msgid "Page"
 msgstr "頁"
 
-msgid "Page {pageNumber}"
-msgstr "第 {pageNumber} 頁"
-
 msgid "Page <0>*</0>"
 msgstr "頁面 <0>*</0>"
 
@@ -5344,12 +5329,6 @@ msgstr ""
 
 msgid "Page not found"
 msgstr "找不到頁面"
-
-msgid "Page number"
-msgstr "頁碼"
-
-msgid "Page thumbnails"
-msgstr "頁面縮圖"
 
 msgid "page-name"
 msgstr "page-name"
@@ -5461,6 +5440,12 @@ msgstr "模式語法錯誤：{message}"
 
 msgid "Pattern warnings: {summary}"
 msgstr "模式警告：{summary}"
+
+msgid "PDF"
+msgstr ""
+
+msgid "PDF {name}"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -6589,6 +6574,9 @@ msgstr "顯示面板"
 msgid "Show panel ({panelShortcutLabel})"
 msgstr "顯示面板（{panelShortcutLabel}）"
 
+msgid "Show PDF"
+msgstr ""
+
 msgid "Show replace"
 msgstr "顯示取代"
 
@@ -6597,9 +6585,6 @@ msgstr "顯示側邊欄"
 
 msgid "Show source"
 msgstr "顯示原始碼"
-
-msgid "Show thumbnails"
-msgstr "顯示縮圖"
 
 msgid "Show where I am mentioned"
 msgstr ""
@@ -6651,9 +6636,6 @@ msgstr "登入流程還沒確認就結束了——請再試一次"
 
 msgid "Since this draft started, someone changed the live wiki in the same spots. For each spot, choose what to keep. Everything else was combined automatically."
 msgstr ""
-
-msgid "Single page"
-msgstr "單頁"
 
 msgid "Size"
 msgstr ""
@@ -7555,9 +7537,6 @@ msgstr ""
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "這個視窗無法儲存權杖——請從應用程式主視窗開啟「設定」。"
 
-msgid "Thumbnails"
-msgstr ""
-
 msgid "Timeline"
 msgstr "時間軸"
 
@@ -7640,9 +7619,6 @@ msgstr "顯示或隱藏檔案側邊欄。"
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "顯示或隱藏右側的代理面板，代理對話就在那裡。"
 
-msgid "Toggle thumbnails"
-msgstr "切換縮圖"
-
 msgid "Toggle underline formatting."
 msgstr "切換底線格式。"
 
@@ -7721,12 +7697,6 @@ msgstr "關閉索引維護失敗，因為 .gitattributes 中的 GitQuire 區段�
 
 msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
 msgstr "關閉索引維護失敗，因為無法儲存專案設定。檢查專案檔案權限，然後再試一次。"
-
-msgid "Two-page (even)"
-msgstr "雙頁（偶數）"
-
-msgid "Two-page (odd)"
-msgstr "雙頁（奇數）"
 
 msgid "Type"
 msgstr "類型"

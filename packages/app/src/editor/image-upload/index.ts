@@ -7,6 +7,7 @@ import {
   VIDEO_EXTENSIONS,
   WIKI_EMBED_EXTENSIONS,
 } from '@gitquire/core/constants/upload';
+import { PDF_EMBED_COMPONENT } from '@gitquire/core/gitquire/pdf-embed';
 import {
   ProblemDetailsSchema,
   type UploadAssetSuccess,
@@ -154,6 +155,7 @@ interface InsertShape {
     | 'jsx-video'
     | 'jsx-audio'
     | 'jsx-file'
+    | 'pdf-embed'
     | 'markdown-link'
     | 'wiki-link';
   ext: string;
@@ -189,6 +191,30 @@ export function buildMediaJsxNodeData(
   };
 }
 
+export function buildPdfEmbedNodeData(src: string): {
+  type: 'jsxComponent';
+  attrs: {
+    componentName: typeof PDF_EMBED_COMPONENT;
+    kind: 'element';
+    attributes: never[];
+    sourceRaw: '';
+    sourceDirty: true;
+    props: { src: string; label: string; mode: 'thumbnail' };
+  };
+} {
+  return {
+    type: 'jsxComponent',
+    attrs: {
+      componentName: PDF_EMBED_COMPONENT,
+      kind: 'element',
+      attributes: [],
+      sourceRaw: '',
+      sourceDirty: true,
+      props: { src, label: '', mode: 'thumbnail' },
+    },
+  };
+}
+
 export function pickInsertShape(filename: string): InsertShape {
   const ext = extensionOf(filename);
   if (ext === 'md' || ext === 'mdx') {
@@ -202,6 +228,9 @@ export function pickInsertShape(filename: string): InsertShape {
   }
   if (AUDIO_EXTENSIONS.has(ext)) {
     return { kind: 'jsx-audio', ext };
+  }
+  if (ext === 'pdf') {
+    return { kind: 'pdf-embed', ext };
   }
   if (FILE_ATTACHMENT_EXTENSIONS.has(ext)) {
     return { kind: 'jsx-file', ext };
@@ -329,6 +358,24 @@ export async function uploadAndInsert(
   const relPath = shortestImageRef(assetContentPath, parentDocName);
 
   const resolvedSrc = `/${assetContentPath}`;
+
+  if (shape.kind === 'pdf-embed') {
+    if (!state.schema.nodes.jsxComponent) {
+      console.error('[uploadAndInsert] jsxComponent node missing from schema');
+      showError(editor, uploadId);
+      return;
+    }
+    editor
+      .chain()
+      .command(({ tr: chainTr }) => {
+        chainTr.setMeta(uploadPluginKey, { type: 'remove', id: uploadId });
+        return true;
+      })
+      .focus()
+      .insertContentAt(mappedPos, buildPdfEmbedNodeData(relPath))
+      .run();
+    return;
+  }
 
   if (shape.kind === 'jsx-file') {
     const jsxNode = state.schema.nodes.jsxComponent;

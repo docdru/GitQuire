@@ -1,6 +1,7 @@
 import type { Blockquote, FootnoteDefinition, ListItem, Nodes, Root } from 'mdast';
 import type { MdxFlowExpression, MdxTextExpression } from 'mdast-util-mdx-expression';
 import type { MdxJsxFlowElement, MdxJsxTextElement } from 'mdast-util-mdx-jsx';
+import { parsePdfEmbedTitle } from '../gitquire/pdf-embed.ts';
 import { type EscapeProvenanceEntry, hasEscapeProvenance } from './mdast-augmentation.ts';
 
 const ESCAPABLE_CHARS = new Set('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'.split(''));
@@ -469,6 +470,9 @@ export function applyPositionSliceToNode(
         node.data.sourceRaw = source.slice(startOff, endOff);
       }
       if (node.type === 'link') {
+        if (parsePdfEmbedTitle(node.title) !== null) {
+          node.data.sourceLinkRaw = source.slice(startOff, endOff);
+        }
         const first = source[startOff];
         if (first !== '[' && first !== '<' && !node.title) {
           node.data.sourceStyle = 'gfm-autolink';

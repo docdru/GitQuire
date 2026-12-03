@@ -1,6 +1,7 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { formatBytes, RepositorySizeSetting } from './RepositorySizeSetting';
+import { formatBytes } from '@/lib/gitquire/format-bytes';
+import { RepositorySizeSetting } from './RepositorySizeSetting';
 
 afterEach(() => {
   cleanup();

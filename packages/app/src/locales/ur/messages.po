@@ -181,6 +181,9 @@ msgstr ""
 msgid "{0} is over {destination}."
 msgstr "{0} {destination} کے اوپر ہے۔"
 
+msgid "{0} pages"
+msgstr ""
+
 msgid "{0} pages changed"
 msgstr ""
 
@@ -604,6 +607,9 @@ msgstr "1 گھنٹہ"
 msgid "1 minute"
 msgstr "1 منٹ"
 
+msgid "1 page"
+msgstr ""
+
 msgid "1 page changed"
 msgstr ""
 
@@ -665,6 +671,9 @@ msgid "A newer version may have been deployed since this tab opened."
 msgstr "ہو سکتا ہے اس ٹیب کے کھلنے کے بعد کوئی نیا ورژن تعینات ہوا ہو۔"
 
 msgid "A page with that name exists. Choose another name."
+msgstr ""
+
+msgid "A PDF from the wiki as a small thumbnail, with a switch to show it in the page."
 msgstr ""
 
 msgid "A personal color-theme picker — not shared with your project. When on, it appears under Plugins in the sidebar."
@@ -2473,6 +2482,9 @@ msgstr ""
 msgid "Double-click to edit"
 msgstr "ترمیم کے لیے ڈبل کلک کریں"
 
+msgid "Download"
+msgstr ""
+
 msgid "Download file"
 msgstr "فائل ڈاؤن لوڈ کریں"
 
@@ -3042,12 +3054,6 @@ msgstr "صفحات لوڈ نہیں ہو سکے"
 msgid "Failed to load pages. Press Escape and type [[ again to retry, or continue typing to insert an unresolved link."
 msgstr ""
 
-msgid "Failed to load PDF"
-msgstr "PDF لوڈ نہیں ہو سکی"
-
-msgid "Failed to load PDF: {error}"
-msgstr "PDF لوڈ نہیں ہو سکی: {error}"
-
 msgid "Failed to load project templates"
 msgstr "پروجیکٹ کے ٹیمپلیٹس لوڈ نہیں ہو سکے"
 
@@ -3083,9 +3089,6 @@ msgstr "خصوصیت کا نام نہیں بدلا جا سکا"
 
 msgid "Failed to rename the field"
 msgstr "فیلڈ کا نام نہیں بدلا جا سکا"
-
-msgid "Failed to render PDF"
-msgstr "PDF رینڈر نہیں ہو سکی"
 
 msgid "Failed to reorder"
 msgstr "ترتیب نہیں بدلی جا سکی"
@@ -3240,11 +3243,11 @@ msgstr "پہلی فائل کا نام"
 msgid "First item"
 msgstr "پہلا آئٹم"
 
-msgid "Fit height"
-msgstr "اونچائی کے مطابق"
+msgid "First page of {name}"
+msgstr ""
 
-msgid "Fit width"
-msgstr "چوڑائی کے مطابق"
+msgid "First page of {title}"
+msgstr ""
 
 msgid "Fix"
 msgstr "ٹھیک کریں"
@@ -3623,9 +3626,6 @@ msgstr "سائیڈ بار چھپائیں"
 msgid "Hide this file"
 msgstr "یہ فائل چھپائیں"
 
-msgid "Hide thumbnails"
-msgstr "تھمب نیلز چھپائیں"
-
 msgid "Highlight"
 msgstr "نمایاں کریں"
 
@@ -3908,9 +3908,6 @@ msgstr "آئٹم {0}"
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
 
-msgid "Jump to page {pageNumber}"
-msgstr "صفحہ {pageNumber} پر جائیں"
-
 msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
 msgstr "کرسر والے بلاک کے Markdown سورس پر جائیں، بیچ میں اور نمایاں۔"
 
@@ -3988,12 +3985,6 @@ msgstr ""
 
 msgid "Latest edit"
 msgstr "تازہ ترین ترمیم"
-
-msgid "Layout"
-msgstr "خاکہ بندی"
-
-msgid "Layout options"
-msgstr "خاکہ بندی کے آپشنز"
 
 msgid "Le Chat"
 msgstr ""
@@ -4159,9 +4150,6 @@ msgstr "صفحات لوڈ ہو رہے ہیں"
 
 msgid "Loading paths…"
 msgstr "راستے لوڈ ہو رہے ہیں…"
-
-msgid "Loading PDF"
-msgstr "PDF لوڈ ہو رہی ہے"
 
 msgid "Loading preview"
 msgstr "پیش منظر لوڈ ہو رہا ہے"
@@ -4550,9 +4538,6 @@ msgstr "ٹیمپلیٹ منتقل کیا"
 msgid "Moved up."
 msgstr "اوپر منتقل کر دیا گیا۔"
 
-msgid "Multi-page PDF viewer with toolbar controls (thumbnails, page nav, zoom)."
-msgstr "ٹول بار کنٹرولز کے ساتھ کثیر صفحاتی PDF دیکھنے والا (تھمب نیلز، صفحہ نیویگیشن، زوم)۔"
-
 msgid "Multiple files use this theme name"
 msgstr "متعدد فائلیں اس تھیم کا نام استعمال کرتی ہیں"
 
@@ -4874,6 +4859,9 @@ msgstr "«{semanticQueryText}» سے معنی کے لحاظ سے کوئی صفح
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "ابھی کوئی پیٹرن نہیں۔ فائلیں چھپانا شروع کرنے کے لیے نیچے فولڈر یا فائل کا نام لکھیں۔"
 
+msgid "No preview for this PDF."
+msgstr ""
+
 msgid "No problems found — but no lint plugins are enabled, so only links are checked."
 msgstr "کوئی مسئلہ نہیں ملا — مگر کوئی لِنٹ پلگ اِن فعال نہیں، اس لیے صرف لنکس جانچے جاتے ہیں۔"
 
@@ -5045,9 +5033,6 @@ msgstr "آبجیکٹ"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} کے واقعات"
 
-msgid "of {totalPages}"
-msgstr "{totalPages} میں سے"
-
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5181,6 +5166,9 @@ msgid "Open graph"
 msgstr "گراف کھولیں"
 
 msgid "Open in Claude"
+msgstr ""
+
+msgid "Open in new tab"
 msgstr ""
 
 msgid "Open Le Chat"
@@ -5321,9 +5309,6 @@ msgstr "مالک"
 msgid "Page"
 msgstr "صفحہ"
 
-msgid "Page {pageNumber}"
-msgstr "صفحہ {pageNumber}"
-
 msgid "Page <0>*</0>"
 msgstr "صفحہ <0>*</0>"
 
@@ -5344,12 +5329,6 @@ msgstr ""
 
 msgid "Page not found"
 msgstr "صفحہ نہیں ملا"
-
-msgid "Page number"
-msgstr "صفحہ نمبر"
-
-msgid "Page thumbnails"
-msgstr "صفحات کے تھمب نیلز"
 
 msgid "page-name"
 msgstr "page-name"
@@ -5461,6 +5440,12 @@ msgstr "پیٹرن کی ساخت میں خرابی: {message}"
 
 msgid "Pattern warnings: {summary}"
 msgstr "پیٹرن کے انتباہات: {summary}"
+
+msgid "PDF"
+msgstr ""
+
+msgid "PDF {name}"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -6589,6 +6574,9 @@ msgstr "پینل دکھائیں"
 msgid "Show panel ({panelShortcutLabel})"
 msgstr "پینل دکھائیں ({panelShortcutLabel})"
 
+msgid "Show PDF"
+msgstr ""
+
 msgid "Show replace"
 msgstr "تبدیلی دکھائیں"
 
@@ -6597,9 +6585,6 @@ msgstr "سائیڈ بار دکھائیں"
 
 msgid "Show source"
 msgstr "سورس دکھائیں"
-
-msgid "Show thumbnails"
-msgstr "تھمب نیلز دکھائیں"
 
 msgid "Show where I am mentioned"
 msgstr ""
@@ -6651,9 +6636,6 @@ msgstr "سائن اِن کی سٹریم تصدیق کے بغیر ختم ہو گ�
 
 msgid "Since this draft started, someone changed the live wiki in the same spots. For each spot, choose what to keep. Everything else was combined automatically."
 msgstr ""
-
-msgid "Single page"
-msgstr "ایک صفحہ"
 
 msgid "Size"
 msgstr ""
@@ -7555,9 +7537,6 @@ msgstr ""
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "یہ ونڈو ٹوکن محفوظ نہیں کر سکتی — ایپ کی مرکزی ونڈو سے ترتیبات کھولیں۔"
 
-msgid "Thumbnails"
-msgstr ""
-
 msgid "Timeline"
 msgstr "ٹائم لائن"
 
@@ -7640,9 +7619,6 @@ msgstr "فائل سائیڈ بار بدلیں۔"
 msgid "Toggle the right agents panel, where agent conversations live."
 msgstr "دائیں ایجنٹس پینل بدلیں، جہاں ایجنٹس کی گفتگو رہتی ہے۔"
 
-msgid "Toggle thumbnails"
-msgstr "تھمب نیلز بدلیں"
-
 msgid "Toggle underline formatting."
 msgstr "خطِ تحت کی فارمیٹنگ بدلیں۔"
 
@@ -7721,12 +7697,6 @@ msgstr "انڈیکس کی دیکھ بھال بند نہیں ہو سکی کیون
 
 msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
 msgstr "انڈیکس کی دیکھ بھال بند نہیں ہو سکی کیونکہ پروجیکٹ کی ترتیب کو محفوظ نہیں کیا جا سکا۔ پروجیکٹ فائل کی اجازتوں کو چیک کریں، پھر دوبارہ کوشش کریں۔"
-
-msgid "Two-page (even)"
-msgstr "دو صفحے (جفت)"
-
-msgid "Two-page (odd)"
-msgstr "دو صفحے (طاق)"
 
 msgid "Type"
 msgstr "قسم"
