@@ -132,7 +132,8 @@ describe.skipIf(!hasPoppler)('with poppler-utils', () => {
     const facts = await derived.facts(path);
     expect(facts.thumbnail).toBe(false);
     expect(facts.failed).not.toBeNull();
-    expect((await derived.text(path)).ok).toBe(false);
+    const text = await derived.text(path);
+    expect(text.ok).toBe(false);
     derived.stop();
   });
 
