@@ -1,3 +1,15 @@
+import { spawnSync } from 'node:child_process';
+
+export function hasPoppler(tool: 'pdftoppm' | 'pdftotext' = 'pdftotext'): boolean {
+  const found = spawnSync(tool, ['-v']).status === 0;
+  if (!found && process.env.GITQUIRE_REQUIRE_POPPLER === '1') {
+    throw new Error(
+      `${tool} is missing, and GITQUIRE_REQUIRE_POPPLER=1 asks for the real poppler tests`,
+    );
+  }
+  return found;
+}
+
 export function samplePdf(pages: readonly string[]): Buffer {
   const objects: string[] = [];
   const fontId = 3 + pages.length * 2;

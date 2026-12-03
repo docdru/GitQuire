@@ -136,7 +136,7 @@ Choices made where the plan was silent. Change freely.
 10. Two thumbnail sizes: small, 320 px wide (shown at about 160 CSS px, sharp on high-density screens), made with the record; large, 1200 px wide, made on first request (the phone fallback and "Show PDF" without a viewer).
 11. Each tool runs alone per wiki process, with 10 s, 1 GB of address space and 32 MB of output. Text is taken from the first 500 pages with the same 10 s.
 12. After a pull, thumbnails are made on first request and text when search takes the file in (P6), rather than by walking the pulled commits.
-13. A failed `pdfinfo` or `pdftoppm` is recorded in `<hash>.json` and never retried for that hash; a failed text extraction and a failed large image are recorded separately, so a PDF whose text fails still shows its thumbnail.
+13. A failed `pdfinfo` or `pdftoppm` is recorded in `<hash>.json` and never retried for that hash, except a timeout or a missing tool: those are kept in memory only and tried again after 10 minutes (review of #326); a failed text extraction and a failed large image are recorded separately, so a PDF whose text fails still shows its thumbnail.
 14. The thumbnail address is by path, not by hash; it carries `ETag: "<hash>-<size>"` and `Cache-Control: private, no-cache`, so a replaced PDF shows its new thumbnail at once and an unchanged one costs a 304.
 15. Facts and thumbnails are reachable by everyone who can open the wiki (the wiki process's routes are behind the front door's access check for every request, F1). A file the wiki hides (ignore patterns) and anything under `.git` or `.gitquire` is refused.
 16. The block is a JSX component in the editor (`PdfEmbed`) whose `serialize` writes the Markdown link, so the existing machinery (bridge, Y documents, clipboard, slash menu, source mode) carries it without a new node type.
@@ -162,7 +162,7 @@ Choices made where the plan was silent. Change freely.
 | --- | --- |
 | F1 | `pdf-routes.test.ts` (paths outside the wiki, under `.git`/`.gitquire`, hidden, not a PDF); the routes live in the wiki process, behind the front door's access check like every wiki request; `pdf-serving.test.ts` (draft routing) |
 | F2 | `pdf-derived.test.ts` (everything under `.gitquire/local/pdf/`, which the wiki's `.gitignore` leaves out); tried locally: `git status` after drops shows only the PDFs and the page |
-| F3 | `pdf-derived.test.ts` (a timeout recorded once and never retried, single flight, damaged and encrypted samples); `pdf-tools.ts` limits |
+| F3 | `pdf-derived.test.ts` (a timeout or missing tool kept in memory and retried, a damaged file saved, single flight, damaged and encrypted samples); `pdf-tools.ts` limits |
 | F4 | `pdf-embed.test.ts` (the toggle changes only the title; the page around it byte for byte; escapes, quotes, spacing and case kept) |
 | F5 | GitHub probe (`pdf/probe-render`) and the Forgejo findings step; `pdf-embed.test.ts` (the written form is a Markdown link) |
 | F6 | `api-file-ops.test.ts` "renames a PDF and rewrites its embeds" |

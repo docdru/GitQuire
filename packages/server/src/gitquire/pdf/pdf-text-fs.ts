@@ -1,13 +1,16 @@
 import { posix } from 'node:path';
 import type { FsStat, IFileSystem } from 'just-bash';
 import { HiddenPathsFs } from '../../bash/hidden-paths-fs.ts';
-import type { PdfText } from './pdf-derived.ts';
+import { isTransientFailure, type PdfText } from './pdf-derived.ts';
 
 type ReadFileOptions = Parameters<IFileSystem['readFile']>[1];
 
 export type PdfTextReader = (absolutePath: string) => Promise<PdfText>;
 
 export function pdfTextForAgents(text: PdfText): string {
+  if (!text.ok && isTransientFailure(text.reason)) {
+    return `[GitQuire: the text of this PDF could not be read right now (${text.reason}). Try again in a few minutes.]\n`;
+  }
   if (!text.ok) {
     return `[GitQuire: the text of this PDF could not be read (${text.reason}). It may be damaged or encrypted.]\n`;
   }
@@ -25,6 +28,7 @@ export class PdfTextFs extends HiddenPathsFs {
   private readonly root: string;
   private readonly read: PdfTextReader;
   private readonly cache = new Map<string, Promise<string>>();
+  private readonly sizes = new Map<string, number>();
 
   constructor(
     inner: IFileSystem,
@@ -49,9 +53,12 @@ export class PdfTextFs extends HiddenPathsFs {
     if (real === null) return null;
     let text = this.cache.get(real);
     if (text === undefined) {
-      text = this.read(real).then(pdfTextForAgents, () =>
-        pdfTextForAgents({ ok: false, reason: 'failed' }),
-      );
+      text = this.read(real)
+        .then(pdfTextForAgents, () => pdfTextForAgents({ ok: false, reason: 'failed' }))
+        .then((value) => {
+          this.sizes.set(real, new TextEncoder().encode(value).length);
+          return value;
+        });
       this.cache.set(real, text);
     }
     return text;
@@ -71,7 +78,8 @@ export class PdfTextFs extends HiddenPathsFs {
   override async stat(path: string): Promise<FsStat> {
     const stat = await super.stat(path);
     if (!stat.isFile) return stat;
-    const text = await this.textOf(path);
-    return text === null ? stat : { ...stat, size: new TextEncoder().encode(text).length };
+    const real = this.realPath(path);
+    const size = real === null ? undefined : this.sizes.get(real);
+    return size === undefined ? stat : { ...stat, size };
   }
 }

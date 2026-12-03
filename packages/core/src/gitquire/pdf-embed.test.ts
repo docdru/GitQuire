@@ -165,20 +165,23 @@ describe('PDF embed in Markdown', () => {
     ['a quote', '> [Report](r.pdf\n> "pdf")\n'],
     ['a list', '- [Report](r.pdf\n  "pdf")\n'],
     ['a list in a quote', '> - [Report](r.pdf\n>   "pdf")\n'],
-  ])('a link wrapped over two lines in %s stays one embed through saves and toggles', (_, source) => {
-    let page = source;
-    for (let round = 0; round < 3; round++) {
-      page = md.serialize(md.parse(page));
-      expect(embeds(md.parse(page))).toHaveLength(1);
-    }
-    const stable = page;
-    expect(md.serialize(md.parse(stable))).toBe(stable);
-    const shown = md.serialize(withMode(md.parse(stable), 'show'));
-    expect(embeds(md.parse(shown))[0]?.attrs?.props?.mode).toBe('show');
-    const back = md.serialize(withMode(md.parse(shown), 'thumbnail'));
-    expect(back).toBe(stable);
-    expect(back).not.toContain('> >');
-  });
+  ])(
+    'a link wrapped over two lines in %s stays one embed through saves and toggles',
+    (_, source) => {
+      let page = source;
+      for (let round = 0; round < 3; round++) {
+        page = md.serialize(md.parse(page));
+        expect(embeds(md.parse(page))).toHaveLength(1);
+      }
+      const stable = page;
+      expect(md.serialize(md.parse(stable))).toBe(stable);
+      const shown = md.serialize(withMode(md.parse(stable), 'show'));
+      expect(embeds(md.parse(shown))[0]?.attrs?.props?.mode).toBe('show');
+      const back = md.serialize(withMode(md.parse(shown), 'thumbnail'));
+      expect(back).toBe(stable);
+      expect(back).not.toContain('> >');
+    },
+  );
 
   test('a changed address or label writes the link anew', () => {
     const doc = md.parse('[report\\_v2.pdf](./report_v2.pdf "pdf")\n');

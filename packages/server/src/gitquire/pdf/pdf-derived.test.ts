@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import {
   copyFileSync,
   existsSync,
@@ -10,11 +10,11 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, test, vi } from 'vitest';
-import { blobHashOf, createPdfDerived } from './pdf-derived.ts';
-import { samplePdf } from './pdf-sample.test-helper.ts';
+import { blobHashOf, createPdfDerived, RETRY_AFTER_MS } from './pdf-derived.ts';
+import { hasPoppler, samplePdf } from './pdf-sample.test-helper.ts';
 import type { RunTool, ToolOutcome } from './pdf-tools.ts';
 
-const hasPoppler = spawnSync('pdftoppm', ['-v']).status === 0;
+const popplerPresent = hasPoppler('pdftoppm');
 
 function project(): { dir: string; file: (name: string, bytes: Buffer) => string } {
   const dir = mkdtempSync(join(tmpdir(), 'gq-pdf-derived-'));
@@ -28,7 +28,10 @@ function project(): { dir: string; file: (name: string, bytes: Buffer) => string
   };
 }
 
-function fakeTools(answers: Record<string, () => ToolOutcome>): { run: RunTool; calls: string[] } {
+function fakeTools(answers: Record<string, () => ToolOutcome | undefined>): {
+  run: RunTool;
+  calls: string[];
+} {
   const calls: string[] = [];
   const run: RunTool = async (command, args) => {
     calls.push(command);
@@ -67,21 +70,78 @@ describe('derived files under .gitquire/local/pdf (F2, F3)', () => {
     derived.stop();
   });
 
-  test('a timeout is recorded once per hash and never retried', async () => {
+  test('a timeout is kept in memory and retried after a while, never saved', async () => {
     const { dir, file } = project();
+    let slow = true;
     const tools = fakeTools({
-      pdftoppm: () => ({ ok: false, reason: 'timeout', detail: 'slow' }),
+      pdftoppm: () => (slow ? { ok: false, reason: 'timeout', detail: 'slow' } : undefined),
     });
-    const derived = createPdfDerived({ projectDir: dir, run: tools.run });
+    let clock = 1_000_000;
+    const derived = createPdfDerived({ projectDir: dir, run: tools.run, now: () => clock });
     const path = file('slow.pdf', samplePdf(['x']));
-    expect((await derived.facts(path)).failed).toBe('timeout');
+    const first = await derived.facts(path);
+    expect(first.failed).toBe('timeout');
     expect(await derived.thumbnail(path, 'small')).toBeNull();
     expect(await derived.thumbnail(path, 'large')).toBeNull();
-    const again = createPdfDerived({ projectDir: dir, run: tools.run });
-    expect((await again.facts(path)).failed).toBe('timeout');
     expect(tools.calls.filter((c) => c === 'pdftoppm')).toHaveLength(1);
+    expect(existsSync(join(dir, '.gitquire', 'local', 'pdf', `${first.hash}.json`))).toBe(false);
+    slow = false;
+    clock += RETRY_AFTER_MS + 1;
+    expect((await derived.facts(path)).failed).toBeNull();
+    expect(tools.calls.filter((c) => c === 'pdftoppm')).toHaveLength(2);
+    derived.stop();
+  });
+
+  test('a missing tool is not saved, so installing poppler later works', async () => {
+    const { dir, file } = project();
+    let missing = true;
+    const tools = fakeTools({
+      pdfinfo: () => (missing ? { ok: false, reason: 'missing', detail: 'not found' } : undefined),
+      pdftotext: () =>
+        missing ? { ok: false, reason: 'missing', detail: 'not found' } : undefined,
+    });
+    const derived = createPdfDerived({ projectDir: dir, run: tools.run });
+    const path = file('later.pdf', samplePdf(['x']));
+    expect((await derived.facts(path)).failed).toBe('missing');
+    expect(await derived.text(path)).toEqual({ ok: false, reason: 'missing' });
+    derived.stop();
+    missing = false;
+    const again = createPdfDerived({ projectDir: dir, run: tools.run });
+    expect((await again.facts(path)).failed).toBeNull();
+    expect((await again.text(path)).ok).toBe(true);
+    again.stop();
+  });
+
+  test('a damaged file is saved and not retried', async () => {
+    const { dir, file } = project();
+    const tools = fakeTools({
+      pdfinfo: () => ({ ok: false, reason: 'failed', detail: 'bad' }),
+    });
+    const derived = createPdfDerived({ projectDir: dir, run: tools.run });
+    const path = file('bad.pdf', samplePdf(['x']));
+    expect((await derived.facts(path)).failed).toBe('damaged or encrypted');
+    const again = createPdfDerived({ projectDir: dir, run: tools.run });
+    expect((await again.facts(path)).failed).toBe('damaged or encrypted');
+    expect(tools.calls.filter((c) => c === 'pdfinfo')).toHaveLength(1);
     derived.stop();
     again.stop();
+  });
+
+  test('the hash is kept while size, time and inode are unchanged', async () => {
+    const { dir, file } = project();
+    const derived = createPdfDerived({ projectDir: dir, run: fakeTools({}).run });
+    const path = file('same.pdf', Buffer.from('%PDF-aaaa'));
+    const seen = new Date('2026-01-01T00:00:00Z');
+    utimesSync(path, seen, seen);
+    const first = await derived.blobHash(path);
+    writeFileSync(path, Buffer.from('%PDF-bbbb'));
+    utimesSync(path, seen, seen);
+    expect((await derived.blobHash(path)).hash).toBe(first.hash);
+    utimesSync(path, new Date('2026-01-02T00:00:00Z'), new Date('2026-01-02T00:00:00Z'));
+    const after = await derived.blobHash(path);
+    expect(after.hash).not.toBe(first.hash);
+    expect(after).toEqual(await blobHashOf(path));
+    derived.stop();
   });
 
   test('concurrent requests for one file run the tools once', async () => {
@@ -107,7 +167,7 @@ describe('derived files under .gitquire/local/pdf (F2, F3)', () => {
   });
 });
 
-describe.skipIf(!hasPoppler)('with poppler-utils', () => {
+describe.skipIf(!popplerPresent)('with poppler-utils', () => {
   test('makes a thumbnail, the page count and the text page by page', async () => {
     const { dir, file } = project();
     const derived = createPdfDerived({ projectDir: dir });

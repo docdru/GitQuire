@@ -14,6 +14,13 @@ import {
 export const TEXT_PAGE_LIMIT = 500;
 export const UNUSED_DAYS = 30;
 const SWEEP_MS = 24 * 60 * 60 * 1000;
+export const RETRY_AFTER_MS = 10 * 60 * 1000;
+const HASH_CACHE_LIMIT = 4096;
+const TEXT_READY_DELAY_MS = 250;
+
+export function isTransientFailure(reason: string | null): boolean {
+  return reason === 'timeout' || reason === 'missing';
+}
 
 export type ThumbnailSize = 'small' | 'large';
 
@@ -91,13 +98,59 @@ export function createPdfDerived(options: {
   run?: RunTool;
   log?: { warn: (obj: object, msg: string) => void };
   sweepEveryMs?: number;
+  now?: () => number;
 }): PdfDerived {
   const dir = join(options.projectDir, '.gitquire', 'local', 'pdf');
   const run = options.run ?? runTool;
   const inFlight = new Map<string, Promise<unknown>>();
   const textListeners = new Set<() => void>();
   const waitingForText = new Set<string>();
+  const hashes = new Map<
+    string,
+    { size: number; mtimeMs: number; ino: number; hash: string; bytes: number }
+  >();
+  const transientRecords = new Map<string, { record: DerivedRecord; until: number }>();
+  const transientText = new Map<string, { reason: string; until: number }>();
+  const transientLarge = new Map<string, number>();
+  const now = options.now ?? Date.now;
+  let textReadyTimer: ReturnType<typeof setTimeout> | undefined;
   let queue: Promise<unknown> = Promise.resolve();
+
+  function notifyTextReady(): void {
+    if (textReadyTimer !== undefined) return;
+    textReadyTimer = setTimeout(() => {
+      textReadyTimer = undefined;
+      for (const listener of textListeners) listener();
+    }, TEXT_READY_DELAY_MS);
+    textReadyTimer.unref?.();
+  }
+
+  async function blobHash(absolutePath: string): Promise<{ hash: string; bytes: number }> {
+    const info = statSync(absolutePath);
+    const known = hashes.get(absolutePath);
+    if (
+      known !== undefined &&
+      known.size === info.size &&
+      known.mtimeMs === info.mtimeMs &&
+      known.ino === info.ino
+    ) {
+      return { hash: known.hash, bytes: known.bytes };
+    }
+    const result = await blobHashOf(absolutePath);
+    hashes.delete(absolutePath);
+    if (hashes.size >= HASH_CACHE_LIMIT) {
+      const oldest = hashes.keys().next().value;
+      if (oldest !== undefined) hashes.delete(oldest);
+    }
+    hashes.set(absolutePath, {
+      size: info.size,
+      mtimeMs: info.mtimeMs,
+      ino: info.ino,
+      hash: result.hash,
+      bytes: result.bytes,
+    });
+    return result;
+  }
 
   const ensureDir = () => mkdirSync(dir, { recursive: true });
   const recordPath = (hash: string) => join(dir, `${hash}.json`);
@@ -171,6 +224,9 @@ export function createPdfDerived(options: {
   async function makeRecord(absolutePath: string, hash: string): Promise<DerivedRecord> {
     const existing = await readRecord(hash);
     if (existing !== undefined) return existing;
+    const transient = transientRecords.get(hash);
+    if (transient !== undefined && transient.until > now()) return transient.record;
+    transientRecords.delete(hash);
     const info = await run('pdfinfo', [absolutePath], DEFAULT_LIMITS);
     const record: DerivedRecord = {
       pages: null,
@@ -192,6 +248,10 @@ export function createPdfDerived(options: {
       const failed = await render(absolutePath, hash, 'small');
       if (failed !== null) record.failed = failed;
     }
+    if (isTransientFailure(record.failed)) {
+      transientRecords.set(hash, { record, until: now() + RETRY_AFTER_MS });
+      return record;
+    }
     await saveRecord(hash, record);
     return record;
   }
@@ -201,7 +261,7 @@ export function createPdfDerived(options: {
   }
 
   async function facts(absolutePath: string): Promise<PdfFacts> {
-    const { hash, bytes } = await blobHashOf(absolutePath);
+    const { hash, bytes } = await blobHash(absolutePath);
     const record = await recordFor(absolutePath, hash);
     return {
       hash,
@@ -213,17 +273,22 @@ export function createPdfDerived(options: {
   }
 
   async function thumbnail(absolutePath: string, size: ThumbnailSize): Promise<string | null> {
-    const { hash } = await blobHashOf(absolutePath);
+    const { hash } = await blobHash(absolutePath);
     const record = await recordFor(absolutePath, hash);
     if (record.failed !== null) return null;
     if (existsSync(pngPath(hash, size))) return pngPath(hash, size);
     if (size === 'small') return null;
     if (record.largeFailed !== null) return null;
+    if ((transientLarge.get(hash) ?? 0) > now()) return null;
     return serial(`large:${hash}`, async () => {
       if (existsSync(pngPath(hash, 'large'))) return pngPath(hash, 'large');
       const failed = await render(absolutePath, hash, 'large');
       if (failed !== null) {
-        await saveRecord(hash, { ...record, largeFailed: failed });
+        if (isTransientFailure(failed)) {
+          transientLarge.set(hash, now() + RETRY_AFTER_MS);
+        } else {
+          await saveRecord(hash, { ...record, largeFailed: failed });
+        }
         return null;
       }
       return pngPath(hash, 'large');
@@ -231,11 +296,14 @@ export function createPdfDerived(options: {
   }
 
   async function text(absolutePath: string): Promise<PdfText> {
-    const { hash } = await blobHashOf(absolutePath);
+    const { hash } = await blobHash(absolutePath);
     const record = await recordFor(absolutePath, hash);
     if (record.failed !== null && record.pages === null)
       return { ok: false, reason: record.failed };
     if (record.textFailed !== null) return { ok: false, reason: record.textFailed };
+    const waiting = transientText.get(hash);
+    if (waiting !== undefined && waiting.until > now())
+      return { ok: false, reason: waiting.reason };
     const cached = await readFile(textPath(hash), 'utf8').catch(() => undefined);
     const raw =
       cached ??
@@ -248,7 +316,11 @@ export function createPdfDerived(options: {
           DEFAULT_LIMITS,
         );
         if (!outcome.ok) {
-          await saveRecord(hash, { ...record, textFailed: outcome.reason });
+          if (isTransientFailure(outcome.reason)) {
+            transientText.set(hash, { reason: outcome.reason, until: now() + RETRY_AFTER_MS });
+          } else {
+            await saveRecord(hash, { ...record, textFailed: outcome.reason });
+          }
           options.log?.warn(
             { hash, reason: outcome.reason, detail: outcome.detail },
             '[gitquire-pdf] text failed',
@@ -258,12 +330,16 @@ export function createPdfDerived(options: {
         const value = outcome.stdout.toString('utf8');
         ensureDir();
         await writeAtomic(textPath(hash), value);
-        for (const listener of textListeners) listener();
+        transientText.delete(hash);
+        notifyTextReady();
         return value;
       }));
     if (raw === undefined) {
       const latest = await readRecord(hash);
-      return { ok: false, reason: latest?.textFailed ?? 'failed' };
+      return {
+        ok: false,
+        reason: latest?.textFailed ?? transientText.get(hash)?.reason ?? 'failed',
+      };
     }
     const pages = splitPages(raw);
     return {
@@ -284,7 +360,7 @@ export function createPdfDerived(options: {
   }
 
   async function searchText(absolutePath: string): Promise<string | null> {
-    const { hash } = await blobHashOf(absolutePath);
+    const { hash } = await blobHash(absolutePath);
     const cached = await readFile(textPath(hash), 'utf8').catch(() => undefined);
     if (cached !== undefined) {
       const now = new Date();
@@ -298,14 +374,18 @@ export function createPdfDerived(options: {
     ) {
       return '';
     }
+    if ((transientText.get(hash)?.until ?? 0) > now()) return null;
+    if ((transientRecords.get(hash)?.until ?? 0) > now()) return null;
     if (!waitingForText.has(hash)) {
       waitingForText.add(hash);
       void text(absolutePath)
-        .catch(() => undefined)
-        .finally(() => {
-          waitingForText.delete(hash);
-          for (const listener of textListeners) listener();
-        });
+        .then(
+          (result) => {
+            if (!result.ok && !isTransientFailure(result.reason)) notifyTextReady();
+          },
+          () => notifyTextReady(),
+        )
+        .finally(() => waitingForText.delete(hash));
     }
     return null;
   }
@@ -354,7 +434,7 @@ export function createPdfDerived(options: {
 
   return {
     dir,
-    blobHash: blobHashOf,
+    blobHash,
     facts,
     thumbnail,
     text,
@@ -362,7 +442,10 @@ export function createPdfDerived(options: {
     searchText,
     onTextReady,
     sweep,
-    stop: () => clearInterval(timer),
+    stop: () => {
+      clearInterval(timer);
+      if (textReadyTimer !== undefined) clearTimeout(textReadyTimer);
+    },
   };
 }
 
