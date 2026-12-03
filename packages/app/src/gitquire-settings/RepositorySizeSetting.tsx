@@ -42,7 +42,7 @@ export function RepositorySizeSetting({ fetchImpl = fetch }: { fetchImpl?: typeo
 
   return (
     <div className="space-y-2 border-t pt-4 text-sm" data-testid="repository-size">
-      <h3 className="font-medium">{t`Repository size`}</h3>
+      <h5 className="font-medium">{t`Repository size`}</h5>
       {failed ? (
         <p className="text-muted-foreground">{t`The repository's size could not be read.`}</p>
       ) : size === null ? (
