@@ -108,7 +108,8 @@ describe('derived files under .gitquire/local/pdf (F2, F3)', () => {
     missing = false;
     const again = createPdfDerived({ projectDir: dir, run: tools.run });
     expect((await again.facts(path)).failed).toBeNull();
-    expect((await again.text(path)).ok).toBe(true);
+    const text = await again.text(path);
+    expect(text.ok).toBe(true);
     again.stop();
   });
 
