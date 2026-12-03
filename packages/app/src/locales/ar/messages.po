@@ -1645,6 +1645,9 @@ msgstr "طيّ الرسم البياني"
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "كتلة قابلة للطي بعنوان يمكنك النقر عليه لتحريره، كنص أو كعنوان."
 
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
+
 msgid "Color theme"
 msgstr "سمة الألوان"
 
@@ -7639,6 +7642,9 @@ msgstr "تبديل عمود الرأس"
 
 msgid "Toggle header row"
 msgstr "تبديل صف الرأس"
+
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "بدّل مستويات العناوين من 1 إلى 6."

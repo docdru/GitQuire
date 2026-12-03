@@ -1645,6 +1645,9 @@ msgstr "그래프 접기"
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "제목을 클릭해 바로 편집할 수 있는 접기 블록으로, 제목은 텍스트나 제목 스타일로 표시할 수 있습니다."
 
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
+
 msgid "Color theme"
 msgstr "색상 테마"
 
@@ -7639,6 +7642,9 @@ msgstr "헤더 열 전환"
 
 msgid "Toggle header row"
 msgstr "헤더 행 전환"
+
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "제목 수준 1~6을 전환합니다."

@@ -1645,6 +1645,9 @@ msgstr "Zwiń graf"
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "Zwijany blok z tytułem, który edytujesz kliknięciem, jako tekst lub nagłówek."
 
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
+
 msgid "Color theme"
 msgstr "Motyw kolorystyczny"
 
@@ -7639,6 +7642,9 @@ msgstr "Przełącz kolumnę nagłówka"
 
 msgid "Toggle header row"
 msgstr "Przełącz wiersz nagłówka"
+
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Przełącz poziomy nagłówków od 1 do 6."

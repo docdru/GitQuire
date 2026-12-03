@@ -1645,6 +1645,9 @@ msgstr "Contraer el grafo"
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "Bloque plegable con un título que puedes editar con un clic, como texto o como encabezado."
 
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
+
 msgid "Color theme"
 msgstr "Tema de color"
 
@@ -7639,6 +7642,9 @@ msgstr "Alternar columna de encabezado"
 
 msgid "Toggle header row"
 msgstr "Alternar fila de encabezado"
+
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Activa o desactiva los niveles de encabezado del 1 al 6."

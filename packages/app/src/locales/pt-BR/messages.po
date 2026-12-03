@@ -1641,6 +1641,9 @@ msgstr "Recolher o grafo"
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "Bloco recolhível com um título que você edita com um clique, como texto ou título."
 
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
+
 msgid "Color theme"
 msgstr "Tema de cores"
 
@@ -7635,6 +7638,9 @@ msgstr "Alternar coluna de cabeçalho"
 
 msgid "Toggle header row"
 msgstr "Alternar linha de cabeçalho"
+
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Liga ou desliga os níveis de título de 1 a 6."

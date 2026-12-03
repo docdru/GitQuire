@@ -1641,6 +1641,9 @@ msgstr "ग्राफ़ समेटें"
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "संक्षिप्त करने योग्य ब्लॉक, जिसके शीर्षक पर क्लिक करके उसे संपादित किया जा सकता है, पाठ या शीर्षक के रूप में।"
 
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
+
 msgid "Color theme"
 msgstr "रंग थीम"
 
@@ -7635,6 +7638,9 @@ msgstr "हेडर कॉलम टॉगल करें"
 
 msgid "Toggle header row"
 msgstr "हेडर पंक्ति टॉगल करें"
+
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "शीर्षक स्तर 1 से 6 तक चालू या बंद करें।"

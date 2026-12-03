@@ -1645,6 +1645,9 @@ msgstr "折叠关系图"
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "可折叠块，点击标题即可编辑，标题可以是普通文本或标题。"
 
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
+
 msgid "Color theme"
 msgstr "配色主题"
 
@@ -7639,6 +7642,9 @@ msgstr "切换标题列"
 
 msgid "Toggle header row"
 msgstr "切换标题行"
+
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "切换 1 到 6 级标题。"

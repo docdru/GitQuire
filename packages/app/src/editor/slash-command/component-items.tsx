@@ -373,6 +373,7 @@ function focusToggleTitle(editor: Editor, insertPos: number, attempt = 0): void 
 
 function createInsertCommand(
   descriptor: JsxComponentDescriptor,
+  initialProps?: Record<string, unknown>,
 ): (ctx: SlashCommandContext) => void {
   return ({ chain, state, editor, afterCommit }: SlashCommandContext) => {
     const beforeRefs = new WeakSet<object>();
@@ -383,6 +384,13 @@ function createInsertCommand(
     });
 
     const inserted = createChildNode(descriptor.name);
+    if (initialProps) {
+      const insertedAttrs = inserted.attrs as Record<string, unknown>;
+      insertedAttrs.props = {
+        ...(insertedAttrs.props as Record<string, unknown>),
+        ...initialProps,
+      };
+    }
     if (descriptor.name === 'Tabs') {
       const tab1 = createChildNode('Tab');
       const tab2 = createChildNode('Tab');
@@ -420,6 +428,21 @@ function createInsertCommand(
   };
 }
 
+const TOGGLE_HEADING_LEVELS = ['1', '2', '3'] as const;
+
+function getToggleHeadingItems(desc: JsxComponentDescriptor): SlashCommandItem[] {
+  return TOGGLE_HEADING_LEVELS.map((level) => ({
+    name: `component-Toggle-heading${level}`,
+    label: t`Toggle heading ${level}`,
+    icon: resolveIcon(desc.icon),
+    category: desc.category ?? 'content',
+    command: createInsertCommand(desc, { heading: level }),
+    aliases: [`toggle h${level}`, `th${level}`, 'collapsible heading', 'fold heading'],
+    description: t`Collapsible section whose title is a level ${level} heading.`,
+    insertsBlockComponent: true,
+  }));
+}
+
 export const SLASH_HIDDEN_CANONICALS: ReadonlySet<string> = new Set(['File', 'Tab']);
 
 function getCustomBlockComponentItems(): SlashCommandItem[] {
@@ -452,7 +475,7 @@ export function getComponentItems(): SlashCommandItem[] {
     (desc) => desc.surface === 'canonical' && !SLASH_HIDDEN_CANONICALS.has(desc.name),
   );
 
-  const descriptorItems = descriptors.map((desc) => {
+  const descriptorItems = descriptors.flatMap((desc) => {
     const config = PREVIEW_CONFIG[desc.name];
     const Component = desc.Component;
     const preview: SlashCommandItem['preview'] = config
@@ -464,7 +487,7 @@ export function getComponentItems(): SlashCommandItem[] {
         }
       : undefined;
 
-    return {
+    const item: SlashCommandItem = {
       name: `component-${desc.name}`,
       label: desc.displayName ?? desc.name,
       icon: resolveIcon(desc.icon),
@@ -475,6 +498,7 @@ export function getComponentItems(): SlashCommandItem[] {
       insertsBlockComponent: true,
       preview,
     };
+    return desc.name === 'Toggle' ? [item, ...getToggleHeadingItems(desc)] : [item];
   });
 
   return [...descriptorItems, ...getCustomBlockComponentItems()];

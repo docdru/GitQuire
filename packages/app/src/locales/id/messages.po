@@ -1641,6 +1641,9 @@ msgstr "Ciutkan graf"
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "Blok yang dapat diciutkan dengan judul yang bisa diedit dengan mengekliknya, sebagai teks atau judul."
 
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
+
 msgid "Color theme"
 msgstr "Tema warna"
 
@@ -7635,6 +7638,9 @@ msgstr "Alihkan kolom header"
 
 msgid "Toggle header row"
 msgstr "Alihkan baris header"
+
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Menyalakan atau mematikan tingkat judul 1 sampai 6."

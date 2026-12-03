@@ -72,6 +72,7 @@ const calloutProps: PropDef[] = [
     required: false,
     defaultValue: false,
     advanced: true,
+    hideWhen: (values) => values.collapsible !== true,
     description:
       'Render as a foldable `<details>`; in the blockquote form, `> [!TYPE]+` starts open and `> [!TYPE]-` starts closed',
   },
@@ -469,8 +470,6 @@ const gfmCalloutProps: PropDef[] = [
 ];
 
 const commonMarkImageProps: PropDef[] = [htmlImgProps[0], htmlImgProps[1], htmlImgProps[7]];
-
-const accordionCompatProps: PropDef[] = toggleProps.filter((prop) => prop.name !== 'heading');
 
 const htmlDetailsToggleProps: PropDef[] = [
   toggleProps[0],
@@ -940,16 +939,7 @@ export const builtInComponents: JsxComponentMeta[] = [
     displayName: 'Toggle',
     description:
       'Collapsible block: a title row that expands to show the content below it. The title can be plain text or a heading. Group siblings with the `name` prop so only one is open at a time.',
-    searchTerms: [
-      'toggle',
-      'collapsible',
-      'expand',
-      'details',
-      'disclosure',
-      'fold',
-      'accordion',
-      'heading',
-    ],
+    searchTerms: ['toggle', 'collapsible', 'expand', 'details', 'disclosure', 'fold', 'accordion'],
     exampleBody: 'Body content revealed when the toggle is expanded.',
     serialize: (node, ctx) => emitMdxJsx('Toggle', node, ctx, toggleProps),
   },
@@ -1244,20 +1234,6 @@ export const builtInComponents: JsxComponentMeta[] = [
     serialize: serializeWikiEmbed,
   },
 
-  {
-    name: 'Accordion',
-    surface: 'compat',
-    hasChildren: true,
-    props: accordionCompatProps,
-    icon: 'ChevronRight',
-    category: 'content',
-    displayName: 'Accordion',
-    description:
-      '`<Accordion>` written before Toggle replaced it — compat. Renders as a Toggle and keeps the `<Accordion>` tag on round-trip; insert a Toggle block for heading titles.',
-    rendersAs: 'Toggle',
-    translateProps: (props) => props,
-    serialize: (node, ctx) => emitMdxJsx('Accordion', node, ctx, accordionCompatProps),
-  },
   {
     name: 'HtmlDetailsToggle',
     surface: 'compat',

@@ -227,7 +227,7 @@ const PREVIEWS: Partial<Record<string, string>> = {
   Tabs: `<ComponentPreview>
   <TabsPreview>
     <TabPreview label="Install">
-      Run \`npm install @gitquire/cli\` to add the CLI to your project.
+      Run \`pnpm install\` to install the project's dependencies.
     </TabPreview>
     <TabPreview label="Configure">
       Point \`.gitquire/config.yml\` at your content directory. Frontmatter, ignore
@@ -288,8 +288,8 @@ const PREVIEWS: Partial<Record<string, string>> = {
 </ComponentPreview>`,
   Embed: `<ComponentPreview>
   <EmbedPreview
-    src="https://openknowledge.ai/"
-    title="OpenKnowledge marketing site"
+    src="https://docdru.github.io/GitQuire/"
+    title="GitQuire docs"
   />
 </ComponentPreview>`,
   Mirror: `<ComponentPreview>

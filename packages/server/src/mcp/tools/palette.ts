@@ -101,7 +101,7 @@ const AUTHORING_FORMS: readonly AuthoringFormSeed[] = [
     authoring: 'markdown',
     example: '> [!NOTE]\n> Body text. Swap NOTE for TIP, IMPORTANT, WARNING, CAUTION, …',
     guidance:
-      'Write the GFM alert form — OK auto-promotes it to a themed Callout. 15 types; append `+` / `-` (e.g. `> [!NOTE]+`) to make it foldable.',
+      'Write the GFM alert form; GitQuire shows it as a themed Callout. Prefer the five types GitHub also shows (NOTE, TIP, IMPORTANT, WARNING, CAUTION); ABSTRACT, INFO, TODO, SUCCESS, QUESTION, FAILURE, DANGER, BUG, EXAMPLE and QUOTE show only in GitQuire and Obsidian. For a section that folds, use a Toggle, not a foldable callout.',
   },
   {
     id: 'Toggle',
