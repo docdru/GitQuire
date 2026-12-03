@@ -784,6 +784,12 @@ msgstr "添加键"
 msgid "Add a property"
 msgstr "添加属性"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "添加入门包"
 
@@ -1068,6 +1074,9 @@ msgstr "确定要删除 {itemName} 吗？此操作无法撤销。"
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "确定要删除选中的 {targetCount} 个项目吗？文件夹及其中的所有文件都会被删除。此操作无法撤销。"
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "询问"
@@ -2322,6 +2331,9 @@ msgstr "已删除模板"
 
 msgid "Deleting"
 msgstr "正在删除"
+
+msgid "Descending"
+msgstr ""
 
 msgid "description"
 msgstr "描述"
@@ -5883,6 +5895,9 @@ msgstr "移除链接"
 msgid "Remove property"
 msgstr "移除属性"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "删除路径末尾的斜杠。"
 
@@ -6712,6 +6727,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "出了点问题。请重试。"
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "源码"
 
@@ -7317,6 +7350,9 @@ msgstr "带主题的预览"
 
 msgid "Themes"
 msgstr "主题"
+
+msgid "then"
+msgstr ""
 
 msgid "There is no address waiting for a code."
 msgstr ""

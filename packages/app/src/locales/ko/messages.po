@@ -784,6 +784,12 @@ msgstr "키 추가"
 msgid "Add a property"
 msgstr "속성 추가"
 
+msgid "Add a sort"
+msgstr ""
+
+msgid "Add a sort level"
+msgstr ""
+
 msgid "Add a starter pack"
 msgstr "스타터 팩 추가"
 
@@ -1068,6 +1074,9 @@ msgstr "{itemName}을 삭제하시겠습니까? 이 작업은 취소할 수 없�
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "선택한 {targetCount}개 항목을 삭제하시겠습니까? 폴더와 내부의 모든 파일도 삭제됩니다. 이 작업은 취소할 수 없습니다."
+
+msgid "Ascending"
+msgstr ""
 
 msgid "Ask"
 msgstr "질문"
@@ -2322,6 +2331,9 @@ msgstr "템플릿 삭제됨"
 
 msgid "Deleting"
 msgstr "삭제 중"
+
+msgid "Descending"
+msgstr ""
 
 msgid "description"
 msgstr "설명"
@@ -5883,6 +5895,9 @@ msgstr "링크 제거"
 msgid "Remove property"
 msgstr "속성 제거"
 
+msgid "Remove sort level {level}"
+msgstr ""
+
 msgid "Remove the slash at the end of the path."
 msgstr "경로 끝의 슬래시를 지우세요."
 
@@ -6712,6 +6727,24 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "문제가 발생했습니다. 다시 시도하세요."
 
+msgid "Sort"
+msgstr ""
+
+msgid "Sort ({count})"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Sort level {level}: direction"
+msgstr ""
+
+msgid "Sort level {level}: property"
+msgstr ""
+
+msgid "Sorted by page title, A to Z."
+msgstr ""
+
 msgid "Source"
 msgstr "소스"
 
@@ -7317,6 +7350,9 @@ msgstr "테마 적용 미리보기"
 
 msgid "Themes"
 msgstr "테마"
+
+msgid "then"
+msgstr ""
 
 msgid "There is no address waiting for a code."
 msgstr ""
