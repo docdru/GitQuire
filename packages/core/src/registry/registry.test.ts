@@ -4,10 +4,10 @@ import { builtInComponents, createRegistry, wildcardMeta } from './index.ts';
 import type { JsxComponentMeta } from './types.ts';
 
 describe('createRegistry', () => {
-  test('returns the 16 canonical + 9 compat descriptors + wildcard', () => {
+  test('returns the 16 canonical + 10 compat descriptors + wildcard', () => {
     const registry = createRegistry();
     const entries = [...registry.entries()];
-    expect(entries.length).toBe(26);
+    expect(entries.length).toBe(27);
   });
 
   test('get returns registered component by name', () => {
@@ -72,7 +72,8 @@ describe('createRegistry', () => {
     expect(registry.has('video')).toBe(true);
     expect(registry.has('audio')).toBe(true);
     expect(registry.has('Toggle')).toBe(true);
-    expect(registry.has('Accordion')).toBe(false);
+    expect(registry.has('Accordion')).toBe(true);
+    expect(registry.get('Accordion')?.surface).toBe('compat');
     expect(registry.has('Math')).toBe(true);
     expect(registry.has('MermaidFence')).toBe(true);
     expect(registry.has('Mermaid')).toBe(false);
@@ -93,12 +94,12 @@ describe('createRegistry', () => {
 });
 
 describe('builtInComponents manifest', () => {
-  test('contains 16 canonical + 9 compat entries (Callout + media + Math + MermaidFence + Pdf + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle canonicals; source-form preservation + math syntax + wiki-embed compats; Mermaid is fence-only)', () => {
-    expect(builtInComponents.length).toBe(25);
+  test('contains 16 canonical + 10 compat entries (Callout + media + Math + MermaidFence + Pdf + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle canonicals; source-form preservation + math syntax + wiki-embed + Accordion compats; Mermaid is fence-only)', () => {
+    expect(builtInComponents.length).toBe(26);
     const canonical = builtInComponents.filter((m) => m.surface === 'canonical');
     const compat = builtInComponents.filter((m) => m.surface === 'compat');
     expect(canonical.length).toBe(16);
-    expect(compat.length).toBe(9);
+    expect(compat.length).toBe(10);
   });
 
   test('all entries have required fields', () => {

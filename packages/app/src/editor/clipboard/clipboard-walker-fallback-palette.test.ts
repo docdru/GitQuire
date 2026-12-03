@@ -20,7 +20,7 @@ describe('PALETTE_DESCRIPTOR_NAMES — registry coverage', () => {
 
   test('covers every compat descriptor', () => {
     expect([...PALETTE_DESCRIPTOR_NAMES]).toEqual(
-      expect.arrayContaining(['GFMCallout', 'CommonMarkImage', 'HtmlDetailsToggle']),
+      expect.arrayContaining(['GFMCallout', 'CommonMarkImage', 'HtmlDetailsToggle', 'Accordion']),
     );
   });
 
@@ -29,7 +29,7 @@ describe('PALETTE_DESCRIPTOR_NAMES — registry coverage', () => {
   });
 
   test('exact size — adding a name requires intentional update of this list', () => {
-    expect(PALETTE_DESCRIPTOR_NAMES.length).toBe(12);
+    expect(PALETTE_DESCRIPTOR_NAMES.length).toBe(13);
   });
 });
 

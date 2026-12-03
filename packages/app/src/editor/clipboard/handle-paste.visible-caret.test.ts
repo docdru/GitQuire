@@ -147,4 +147,44 @@ describe('paste uses the visible caret when the editor selection is stale', () =
 
     expect(editor.state.doc.firstChild?.textContent).toBe('befXore');
   });
+
+  test('a toggle selected with a range in the page still has its paste replace the block', () => {
+    const editor = mountEditor();
+    const pos = togglePos(editor.state.doc);
+    const size = editor.state.doc.nodeAt(pos)?.nodeSize ?? 0;
+    editor.view.dispatch(editor.state.tr.setSelection(NodeSelection.create(editor.state.doc, pos)));
+    const start = editor.view.domAtPos(pos);
+    const end = editor.view.domAtPos(pos + size);
+    const range = document.createRange();
+    range.setStart(start.node, start.offset);
+    range.setEnd(end.node, end.offset);
+    document.getSelection()?.removeAllRanges();
+    document.getSelection()?.addRange(range);
+
+    expect(pasteMarkdown(editor, 'Pasted')).toBe(true);
+
+    const texts: string[] = [];
+    editor.state.doc.forEach((child) => {
+      texts.push(`${child.type.name}:${child.textContent}`);
+    });
+    expect(texts).toEqual(['paragraph:before', 'paragraph:Pasted', 'paragraph:after']);
+  });
+
+  test('a selected toggle with the visible caret outside it is not moved there', () => {
+    const editor = mountEditor();
+    const pos = togglePos(editor.state.doc);
+    const size = editor.state.doc.nodeAt(pos)?.nodeSize ?? 0;
+    editor.view.dispatch(editor.state.tr.setSelection(NodeSelection.create(editor.state.doc, pos)));
+    placeVisibleCaret(editor, pos + size + 2);
+
+    expect(pasteMarkdown(editor, 'Pasted')).toBe(true);
+
+    expect(editor.state.doc.lastChild?.textContent).toBe('after');
+    let toggles = 0;
+    editor.state.doc.descendants((node) => {
+      if (node.type.name === 'jsxComponent') toggles += 1;
+      return true;
+    });
+    expect(toggles).toBe(0);
+  });
 });

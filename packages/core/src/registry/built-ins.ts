@@ -463,6 +463,8 @@ const gfmCalloutProps: PropDef[] = [
 
 const commonMarkImageProps: PropDef[] = [htmlImgProps[0], htmlImgProps[1], htmlImgProps[7]];
 
+const accordionCompatProps: PropDef[] = toggleProps.filter((prop) => prop.name !== 'heading');
+
 const htmlDetailsToggleProps: PropDef[] = [
   toggleProps[0],
   toggleProps[1],
@@ -1180,6 +1182,20 @@ export const builtInComponents: JsxComponentMeta[] = [
     serialize: serializeWikiEmbed,
   },
 
+  {
+    name: 'Accordion',
+    surface: 'compat',
+    hasChildren: true,
+    props: accordionCompatProps,
+    icon: 'ChevronRight',
+    category: 'content',
+    displayName: 'Accordion',
+    description:
+      '`<Accordion>` written before Toggle replaced it — compat. Renders as a Toggle and keeps the `<Accordion>` tag on round-trip; insert a Toggle block for heading titles.',
+    rendersAs: 'Toggle',
+    translateProps: (props) => props,
+    serialize: (node, ctx) => emitMdxJsx('Accordion', node, ctx, accordionCompatProps),
+  },
   {
     name: 'HtmlDetailsToggle',
     surface: 'compat',

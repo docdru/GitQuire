@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { TextSelection } from '@tiptap/pm/state';
 import { ChevronRight } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useJsxComponentHost } from './jsx-host-context.tsx';
 import { resolveLucideIcon } from './lucide-icon-allowlist.ts';
 
@@ -32,12 +32,15 @@ export function Toggle(props: ToggleProps) {
   const IconOverride = resolveLucideIcon(props.icon);
   const heading = toggleHeading(props.heading);
   const title = props.title ?? '';
+  const canStyleTitle = host?.hasProp('heading') ?? false;
+  const titleIsMarkup = !canStyleTitle && /[<&]/.test(title);
 
   const [open, setOpen] = useState(props.defaultOpen === true);
   const [draft, setDraft] = useState(title);
   const editingRef = useRef(false);
   const [root, setRoot] = useState<HTMLElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const bodyId = useId();
 
   useEffect(() => {
     setOpen(props.defaultOpen === true);
@@ -82,6 +85,24 @@ export function Toggle(props: ToggleProps) {
     setProp?.('title', value === '' ? undefined : value);
   };
 
+  const leaveTitle = () => {
+    inputRef.current?.blur();
+    if (!host) return;
+    const { editor } = host;
+    if (editor.isDestroyed) return;
+    const pos = host.getPos();
+    const node = pos === undefined ? null : editor.state.doc.nodeAt(pos);
+    if (pos === undefined || !node) {
+      editor.view.focus();
+      return;
+    }
+    const after = editor.state.doc.resolve(
+      Math.min(pos + node.nodeSize, editor.state.doc.content.size),
+    );
+    editor.view.dispatch(editor.state.tr.setSelection(TextSelection.near(after)));
+    editor.view.focus();
+  };
+
   const handleTitleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' || e.key === 'ArrowDown') {
       e.preventDefault();
@@ -90,8 +111,7 @@ export function Toggle(props: ToggleProps) {
     }
     if (e.key === 'Escape') {
       e.preventDefault();
-      inputRef.current?.blur();
-      host?.editor.view.focus();
+      leaveTitle();
     }
   };
 
@@ -157,6 +177,7 @@ export function Toggle(props: ToggleProps) {
           type="button"
           className="toggle-chevron-button"
           aria-expanded={open}
+          aria-controls={bodyId}
           aria-label={open ? t`Collapse` : t`Expand`}
           onClick={() => setOpen((value) => !value)}
         >
@@ -164,43 +185,51 @@ export function Toggle(props: ToggleProps) {
         </button>
         {icon}
         <span className="toggle-title-group">
-          <input
-            ref={inputRef}
-            type="text"
-            className="toggle-title toggle-title-input"
-            value={draft}
-            placeholder={t`Toggle title`}
-            aria-label={t`Toggle title`}
-            spellCheck
-            onFocus={() => {
-              editingRef.current = true;
-            }}
-            onBlur={() => {
-              editingRef.current = false;
-              setDraft(title);
-            }}
-            onChange={(e) => commitTitle(e.target.value)}
-            onKeyDown={handleTitleKeyDown}
-          />
+          {titleIsMarkup ? (
+            <span className="toggle-title">{title}</span>
+          ) : (
+            <input
+              ref={inputRef}
+              type="text"
+              className="toggle-title toggle-title-input"
+              value={draft}
+              placeholder={t`Toggle title`}
+              aria-label={t`Toggle title`}
+              spellCheck
+              onFocus={() => {
+                editingRef.current = true;
+              }}
+              onBlur={() => {
+                editingRef.current = false;
+                setDraft(title);
+              }}
+              onChange={(e) => commitTitle(e.target.value)}
+              onKeyDown={handleTitleKeyDown}
+            />
+          )}
           {description}
         </span>
-        <select
-          className="toggle-style-select"
-          aria-label={t`Title style`}
-          value={heading}
-          onChange={(e) => {
-            const next = toggleHeading(e.target.value);
-            setProp('heading', next === 'none' ? undefined : next);
-          }}
-        >
-          {TOGGLE_HEADINGS.map((value) => (
-            <option key={value} value={value}>
-              {headingLabels[value]}
-            </option>
-          ))}
-        </select>
+        {canStyleTitle && (
+          <select
+            className="toggle-style-select"
+            aria-label={t`Title style`}
+            value={heading}
+            onChange={(e) => {
+              const next = toggleHeading(e.target.value);
+              setProp('heading', next === 'none' ? undefined : next);
+            }}
+          >
+            {TOGGLE_HEADINGS.map((value) => (
+              <option key={value} value={value}>
+                {headingLabels[value]}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
-      <div className="toggle-body">{props.children}</div>
+      <div className="toggle-body" id={bodyId}>
+        {props.children}
+      </div>
     </div>
   );
 }

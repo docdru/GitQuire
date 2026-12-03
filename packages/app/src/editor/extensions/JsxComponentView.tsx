@@ -321,7 +321,10 @@ export function JsxComponentView({ node, editor, extension, getPos, selected }: 
     focusInsertedComponent(editor, insertPos, getDescriptor(childName));
   };
 
+  const hasProp = (propName: string) => descriptor.props.some((prop) => prop.name === propName);
+
   const setProp = (propName: string, value: unknown) => {
+    if (!hasProp(propName)) return;
     const target = resolveElementActionTarget('edit-properties');
     if (!target) return;
     const { pos: p, node: curNode } = target;
@@ -922,6 +925,7 @@ export function JsxComponentView({ node, editor, extension, getPos, selected }: 
                           }
                         : null,
                       setProp: editor.isEditable ? setProp : null,
+                      hasProp,
                     }
                   : null
               }
