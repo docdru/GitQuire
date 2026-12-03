@@ -2064,6 +2064,9 @@ msgstr "सर्वर पुनः आरंभ होने के बाद 
 msgid "Couldn't rename template: {0}"
 msgstr "टेम्पलेट का नाम नहीं बदला जा सका: {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "{filePath} का टकराव नहीं सुलझाया जा सका।"
 
@@ -5936,6 +5939,9 @@ msgstr "मौजूदा मेल बदलें"
 msgid "Replace current match from field"
 msgstr "फ़ील्ड से मौजूदा मेल बदलें"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "कुंजी बदलें"
 
@@ -5943,6 +5949,9 @@ msgid "Replace the active match from the replace field."
 msgstr "बदलें फ़ील्ड से सक्रिय मेल बदलें।"
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"

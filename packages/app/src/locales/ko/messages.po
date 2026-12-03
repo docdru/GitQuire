@@ -2068,6 +2068,9 @@ msgstr "서버를 다시 시작한 후 다시 연결하지 못했습니다"
 msgid "Couldn't rename template: {0}"
 msgstr "템플릿 이름을 바꾸지 못했습니다: {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "{filePath}의 충돌을 해결하지 못했습니다."
 
@@ -5940,6 +5943,9 @@ msgstr "현재 일치 항목 바꾸기"
 msgid "Replace current match from field"
 msgstr "필드에서 현재 일치 항목 바꾸기"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "키 교체"
 
@@ -5947,6 +5953,9 @@ msgid "Replace the active match from the replace field."
 msgstr "바꾸기 필드에서 활성 일치 항목을 바꿉니다."
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"

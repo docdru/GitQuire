@@ -4,6 +4,7 @@ import {
   existsSync,
   readdirSync,
   readFileSync,
+  renameSync,
   unlinkSync,
 } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -63,6 +64,7 @@ import {
 import { classifyFsPath, normalizeFsPath } from '../fs-traced.ts';
 import { nameRequestedPath, titleSeedFor } from '../gitquire/naming.ts';
 import { pdfDerivedFor } from '../gitquire/pdf/pdf-derived.ts';
+import { resolveWikiPdf } from '../gitquire/pdf/pdf-routes.ts';
 import {
   isPdfFileName,
   NOT_A_PDF_TITLE,
@@ -156,6 +158,7 @@ interface UploadResult {
   mimeType: string;
   parentDocName: string;
   placement: string;
+  replace: string;
   tempPath: string;
   sha: string;
   byteLength: number;
@@ -185,6 +188,7 @@ function readUploadBody(
     let mimeType = '';
     let parentDocName = '';
     let placement = '';
+    let replace = '';
     let tempPath: string | undefined;
     let writeStream: ReturnType<typeof createWriteStream> | undefined;
     let pipelineError: unknown;
@@ -215,6 +219,7 @@ function readUploadBody(
     bb.on('field', (name, val) => {
       if (name === 'parentDocName') parentDocName = val;
       if (name === 'placement') placement = val;
+      if (name === 'replace') replace = val;
     });
 
     bb.on('file', (_fieldname, file, info) => {
@@ -259,6 +264,7 @@ function readUploadBody(
             mimeType,
             parentDocName,
             placement,
+            replace,
             tempPath: path,
             sha: hasher.digest(),
             byteLength: hasher.byteLength(),
@@ -284,6 +290,7 @@ function readUploadBody(
         mimeType: '',
         parentDocName,
         placement,
+        replace,
         tempPath: '',
         sha: '',
         byteLength: 0,
@@ -1428,6 +1435,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
       byteLength,
       parentDocName: rawParentDocName,
       placement: rawPlacement,
+      replace,
     } = uploadResult;
 
     const cleanupTempfile = () => {
@@ -1505,6 +1513,52 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
         400,
         'urn:ok:error:reserved-doc-name',
         '.gitquire and .git are reserved directories.',
+        { handler: 'upload-asset' },
+      );
+      return;
+    }
+
+    if (replace !== '') {
+      const target = resolveWikiPdf(contentDir, replace);
+      if (!target.ok || !isPdfFileName(filename)) {
+        cleanupTempfile();
+        errorResponse(
+          res,
+          target.ok ? 415 : target.status,
+          target.ok ? 'urn:ok:error:unsupported-asset-type' : 'urn:ok:error:invalid-request',
+          target.ok ? NOT_A_PDF_TITLE : 'Only a PDF in this wiki can be replaced.',
+          { handler: 'upload-asset' },
+        );
+        return;
+      }
+      try {
+        renameSync(tempPath, target.absolute);
+      } catch (err) {
+        cleanupTempfile();
+        errorResponse(res, 500, 'urn:ok:error:storage-error', 'Failed to write upload.', {
+          handler: 'upload-asset',
+          cause: err,
+        });
+        return;
+      }
+      await deps.takeInPaths?.([target.absolute]);
+      pdfDerivedFor(projectDir ?? contentDir).prepare(target.absolute);
+      log.info(
+        {
+          event: 'upload',
+          agentId,
+          agentName,
+          size: byteLength,
+          destPath: target.path,
+          replaced: true,
+        },
+        '[upload] replaced a PDF',
+      );
+      successResponse(
+        res,
+        200,
+        UploadAssetSuccessSchema,
+        { src: target.path, path: target.path, deduped: false },
         { handler: 'upload-asset' },
       );
       return;

@@ -2068,6 +2068,9 @@ msgstr "Nie udało się ponownie połączyć po restarcie serwera"
 msgid "Couldn't rename template: {0}"
 msgstr "Nie udało się zmienić nazwy szablonu: {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "Nie udało się rozwiązać konfliktu dla {filePath}."
 
@@ -5940,6 +5943,9 @@ msgstr "Zamień bieżące wystąpienie"
 msgid "Replace current match from field"
 msgstr "Zamień bieżące wystąpienie zawartością pola"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "Zamień klucz"
 
@@ -5947,6 +5953,9 @@ msgid "Replace the active match from the replace field."
 msgstr "Zamienia aktywne wystąpienie zawartością pola zastępowania."
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"

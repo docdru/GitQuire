@@ -2068,6 +2068,9 @@ msgstr "Impossible de se reconnecter après le redémarrage du serveur"
 msgid "Couldn't rename template: {0}"
 msgstr "Impossible de renommer le modèle : {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr ""
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "Impossible de résoudre le conflit pour {filePath}."
 
@@ -5940,6 +5943,9 @@ msgstr "Remplacer l'occurrence actuelle"
 msgid "Replace current match from field"
 msgstr "Remplacer l'occurrence actuelle depuis le champ"
 
+msgid "Replace file"
+msgstr ""
+
 msgid "Replace key"
 msgstr "Remplacer la clé"
 
@@ -5947,6 +5953,9 @@ msgid "Replace the active match from the replace field."
 msgstr "Remplace l'occurrence active par le contenu du champ de remplacement."
 
 msgid "Replace the API key"
+msgstr ""
+
+msgid "Replaced {name}. The old version stays in the history."
 msgstr ""
 
 msgid "Reply"

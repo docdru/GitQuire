@@ -2068,6 +2068,9 @@ msgstr "Couldn't reconnect after server restart"
 msgid "Couldn't rename template: {0}"
 msgstr "Couldn't rename template: {0}"
 
+msgid "Couldn't replace the file. Try again."
+msgstr "Couldn't replace the file. Try again."
+
 msgid "Couldn't resolve the conflict for {filePath}."
 msgstr "Couldn't resolve the conflict for {filePath}."
 
@@ -5940,6 +5943,9 @@ msgstr "Replace current match"
 msgid "Replace current match from field"
 msgstr "Replace current match from field"
 
+msgid "Replace file"
+msgstr "Replace file"
+
 msgid "Replace key"
 msgstr "Replace key"
 
@@ -5948,6 +5954,9 @@ msgstr "Replace the active match from the replace field."
 
 msgid "Replace the API key"
 msgstr "Replace the API key"
+
+msgid "Replaced {name}. The old version stays in the history."
+msgstr "Replaced {name}. The old version stays in the history."
 
 msgid "Reply"
 msgstr "Reply"

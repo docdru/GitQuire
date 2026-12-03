@@ -32,8 +32,9 @@ export function pdfThumbnailUrl(
   target: PdfTarget,
   size: 'small' | 'large' = 'small',
   prefix?: string,
+  version?: string,
 ): string {
-  const query = `path=${encodeURIComponent(target.path)}${size === 'large' ? '&size=large' : ''}`;
+  const query = `path=${encodeURIComponent(target.path)}${size === 'large' ? '&size=large' : ''}${version ? `&v=${encodeURIComponent(version)}` : ''}`;
   return withWikiPrefix(`/api/gitquire/pdf/thumbnail?${query}`, prefix);
 }
 
@@ -52,4 +53,29 @@ export function hasBuiltInPdfViewer(
 ): boolean {
   if (nav?.pdfViewerEnabled !== true) return false;
   return !(match?.('(hover: none) and (pointer: coarse)') ?? false);
+}
+
+export async function replacePdf(
+  target: PdfTarget,
+  file: File,
+  parentDocName: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<{ ok: true } | { ok: false; message: string | null }> {
+  const form = new FormData();
+  form.append('parentDocName', parentDocName);
+  form.append('replace', target.path);
+  form.append('file', file);
+  let res: Response;
+  try {
+    res = await fetchImpl('/api/upload', { method: 'POST', body: form });
+  } catch {
+    return { ok: false, message: null };
+  }
+  if (res.ok) return { ok: true };
+  try {
+    const body = (await res.json()) as { title?: unknown };
+    return { ok: false, message: typeof body.title === 'string' ? body.title : null };
+  } catch {
+    return { ok: false, message: null };
+  }
 }
