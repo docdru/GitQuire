@@ -540,7 +540,8 @@ files, so a repository that fills up is no surprise.
 
 A PDF in a page shows as a thumbnail of its first page or as the PDF itself (see the docs page
 "Files and PDFs"). Search finds words inside PDFs and AI agents read their text through `exec`.
-For that the image carries `poppler-utils` (`pdfinfo`, `pdftoppm`, `pdftotext`).
+For that the image carries `poppler-utils` (`pdfinfo`, `pdftoppm`, `pdftotext`), which adds about
+28 MB to it.
 
 - Thumbnails and extracted text are kept per wiki in `/data/wikis/<wiki>/.gitquire/local/pdf/`,
   named by the file's Git blob hash: `<hash>.json` (page count, any failure), `<hash>.png`
