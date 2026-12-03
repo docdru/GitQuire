@@ -321,6 +321,25 @@ export function JsxComponentView({ node, editor, extension, getPos, selected }: 
     focusInsertedComponent(editor, insertPos, getDescriptor(childName));
   };
 
+  const hasProp = (propName: string) => descriptor.props.some((prop) => prop.name === propName);
+
+  const setProp = (propName: string, value: unknown) => {
+    if (!hasProp(propName)) return;
+    const target = resolveElementActionTarget('edit-properties');
+    if (!target) return;
+    const { pos: p, node: curNode } = target;
+    const elementAttrs = getElementJsxAttrs(curNode.attrs);
+    if (!elementAttrs) return;
+    editor.view.dispatch(
+      editor.state.tr.setNodeMarkup(
+        p,
+        null,
+        attrsWithChangedProp(elementAttrs, descriptor, propName, value),
+      ),
+    );
+    markUserTyping();
+  };
+
   const needsConversion = descriptor.name === '*' || renderError !== null;
   const convertedRef = useRef(false);
   const attemptCountRef = useRef(0);
@@ -905,6 +924,8 @@ export function JsxComponentView({ node, editor, extension, getPos, selected }: 
                             insertChild(childName);
                           }
                         : null,
+                      setProp: editor.isEditable ? setProp : null,
+                      hasProp,
                     }
                   : null
               }
@@ -1040,21 +1061,7 @@ export function JsxComponentView({ node, editor, extension, getPos, selected }: 
             descriptor={descriptor}
             values={primitiveProps}
             onDismiss={() => setPopoverOpen(false)}
-            onChange={(propName, value) => {
-              const target = resolveElementActionTarget('edit-properties');
-              if (!target) return;
-              const { pos: p, node: curNode } = target;
-              const elementAttrs = getElementJsxAttrs(curNode.attrs);
-              if (!elementAttrs) return;
-              editor.view.dispatch(
-                editor.state.tr.setNodeMarkup(
-                  p,
-                  null,
-                  attrsWithChangedProp(elementAttrs, descriptor, propName, value),
-                ),
-              );
-              markUserTyping();
-            }}
+            onChange={setProp}
           />
           <div className="mt-3 flex justify-end border-t border-border pt-2">
             <Button

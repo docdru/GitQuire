@@ -1629,11 +1629,8 @@ msgstr "Ciutkan semua grup berkas"
 msgid "Collapse graph"
 msgstr "Ciutkan graf"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "Blok yang dapat dilipat, sama seperti Accordion."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "Bagian yang bisa diciutkan dengan ringkasan yang bisa diklik."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "Blok yang dapat diciutkan dengan judul yang bisa diedit dengan mengekliknya, sebagai teks atau judul."
 
 msgid "Color theme"
 msgstr "Tema warna"
@@ -2899,6 +2896,9 @@ msgstr "File {identity} dikecualikan. Buka referensi."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Gambar {identity} dikecualikan. Buka referensi."
+
+msgid "Expand"
+msgstr "Bentangkan"
 
 msgid "Expand {keyName}"
 msgstr "Bentangkan {keyName}"
@@ -7588,6 +7588,9 @@ msgstr "judul"
 msgid "Title"
 msgstr "Judul"
 
+msgid "Title style"
+msgstr "Gaya judul"
+
 msgid "To do"
 msgstr "Akan dikerjakan"
 
@@ -7596,6 +7599,9 @@ msgstr "Hari ini"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "Blok lipat"
 
 msgid "Toggle a bullet list."
 msgstr "Menyalakan atau mematikan daftar berpoin."
@@ -7656,6 +7662,9 @@ msgstr "Menampilkan atau menyembunyikan panel agen di kanan, tempat percakapan d
 
 msgid "Toggle thumbnails"
 msgstr "Tampilkan atau sembunyikan gambar mini"
+
+msgid "Toggle title"
+msgstr "Judul blok lipat"
 
 msgid "Toggle underline formatting."
 msgstr "Menyalakan atau mematikan format garis bawah."

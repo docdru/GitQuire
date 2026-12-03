@@ -399,12 +399,12 @@ const htmlAudioProps: PropDef[] = [
   },
 ];
 
-const accordionProps: PropDef[] = [
+const toggleProps: PropDef[] = [
   {
     name: 'title',
     type: 'string',
-    required: true,
-    description: 'Heading shown inside the <summary>',
+    required: false,
+    description: 'Title shown on the toggle row; click it in the editor to edit',
   },
   {
     name: 'defaultOpen',
@@ -442,6 +442,15 @@ const accordionProps: PropDef[] = [
     advanced: true,
     description: 'HTML5 <details name=> group — siblings with the same name are mutually exclusive',
   },
+  {
+    name: 'heading',
+    type: 'enum',
+    enumValues: ['none', '1', '2', '3'],
+    defaultValue: 'none',
+    required: false,
+    omitOnDefault: true,
+    description: 'Title style: normal text (`none`) or heading level 1, 2 or 3',
+  },
 ];
 
 const gfmCalloutProps: PropDef[] = [
@@ -454,11 +463,13 @@ const gfmCalloutProps: PropDef[] = [
 
 const commonMarkImageProps: PropDef[] = [htmlImgProps[0], htmlImgProps[1], htmlImgProps[7]];
 
-const htmlDetailsAccordionProps: PropDef[] = [
-  accordionProps[0],
-  accordionProps[1],
-  accordionProps[4],
-  accordionProps[5],
+const accordionCompatProps: PropDef[] = toggleProps.filter((prop) => prop.name !== 'heading');
+
+const htmlDetailsToggleProps: PropDef[] = [
+  toggleProps[0],
+  toggleProps[1],
+  toggleProps[4],
+  toggleProps[5],
 ];
 
 const htmlAlignBlockProps: PropDef[] = [
@@ -858,32 +869,27 @@ export const builtInComponents: JsxComponentMeta[] = [
   },
 
   {
-    name: 'Accordion',
-    surface: 'canonical',
-    hasChildren: true,
-    props: accordionProps,
-    icon: 'ChevronRight',
-    category: 'content',
-    displayName: 'Accordion',
-    description:
-      'Standalone expand/collapse via native HTML5 <details>/<summary>. Group siblings with the `name` prop for exclusive-accordion UX.',
-    searchTerms: ['accordion', 'expandable', 'details', 'disclosure', 'collapse', 'fold'],
-    exampleBody: 'Body content revealed when the accordion is expanded.',
-    serialize: (node, ctx) => emitMdxJsx('Accordion', node, ctx, accordionProps),
-  },
-  {
     name: 'Toggle',
     surface: 'canonical',
     hasChildren: true,
-    props: accordionProps,
+    props: toggleProps,
     icon: 'ChevronRight',
     category: 'content',
     displayName: 'Toggle',
     description:
-      'Standalone expand/collapse block. Same render + props as `<Accordion>` under a different tag name; pick whichever name the vault already uses.',
-    searchTerms: ['toggle', 'collapsible', 'expand', 'details', 'disclosure', 'fold'],
+      'Collapsible block: a title row that expands to show the content below it. The title can be plain text or a heading. Group siblings with the `name` prop so only one is open at a time.',
+    searchTerms: [
+      'toggle',
+      'collapsible',
+      'expand',
+      'details',
+      'disclosure',
+      'fold',
+      'accordion',
+      'heading',
+    ],
     exampleBody: 'Body content revealed when the toggle is expanded.',
-    serialize: (node, ctx) => emitMdxJsx('Toggle', node, ctx, accordionProps),
+    serialize: (node, ctx) => emitMdxJsx('Toggle', node, ctx, toggleProps),
   },
   {
     name: 'Tabs',
@@ -1177,16 +1183,30 @@ export const builtInComponents: JsxComponentMeta[] = [
   },
 
   {
-    name: 'HtmlDetailsAccordion',
+    name: 'Accordion',
     surface: 'compat',
     hasChildren: true,
-    props: htmlDetailsAccordionProps,
+    props: accordionCompatProps,
+    icon: 'ChevronRight',
+    category: 'content',
+    displayName: 'Accordion',
+    description:
+      '`<Accordion>` written before Toggle replaced it — compat. Renders as a Toggle and keeps the `<Accordion>` tag on round-trip; insert a Toggle block for heading titles.',
+    rendersAs: 'Toggle',
+    translateProps: (props) => props,
+    serialize: (node, ctx) => emitMdxJsx('Accordion', node, ctx, accordionCompatProps),
+  },
+  {
+    name: 'HtmlDetailsToggle',
+    surface: 'compat',
+    hasChildren: true,
+    props: htmlDetailsToggleProps,
     icon: 'ChevronRight',
     category: 'content',
     displayName: 'HTML5 Details',
     description:
-      'HTML5 `<details><summary>` collapsible — read-only compat. Preserves `<details>` syntax on round-trip; insert a fresh Accordion block for icon / description / group-name props.',
-    rendersAs: 'Accordion',
+      'HTML5 `<details><summary>` collapsible — read-only compat. Preserves `<details>` syntax on round-trip; insert a Toggle block for heading titles, icon and description.',
+    rendersAs: 'Toggle',
     translateProps: (props) => props,
     serialize: (node, ctx) => {
       const p = node.attrs.props as
@@ -1199,7 +1219,7 @@ export const builtInComponents: JsxComponentMeta[] = [
       const summary = trimmedTitle ? `<summary>${escapeHtmlText(trimmedTitle)}</summary>` : '';
       return {
         type: 'mdxJsxFlowElement' as const,
-        name: 'HtmlDetailsAccordion',
+        name: 'HtmlDetailsToggle',
         attributes: [],
         children: ctx.all(node) as never,
         data: {

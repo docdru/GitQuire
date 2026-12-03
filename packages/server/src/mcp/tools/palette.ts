@@ -104,13 +104,14 @@ const AUTHORING_FORMS: readonly AuthoringFormSeed[] = [
       'Write the GFM alert form — OK auto-promotes it to a themed Callout. 15 types; append `+` / `-` (e.g. `> [!NOTE]+`) to make it foldable.',
   },
   {
-    id: 'Accordion',
-    registryName: 'Accordion',
-    fallbackDisplayName: 'Accordion',
-    description: 'Collapsible section with a clickable summary.',
-    authoring: 'markdown',
-    example: '<details>\n<summary>Section title</summary>\n\nHidden body content.\n\n</details>',
-    guidance: 'Write a plain `<details>` — OK auto-promotes it to a themed Accordion.',
+    id: 'Toggle',
+    registryName: 'Toggle',
+    fallbackDisplayName: 'Toggle',
+    description: 'Collapsible block: a title row that expands to show the content below it.',
+    authoring: 'jsx',
+    example: '<Toggle title="Section title">\n\nHidden body content.\n\n</Toggle>',
+    guidance:
+      'Write `<Toggle title="…">` with markdown inside. Add `heading="1"`, `"2"` or `"3"` to show the title as a heading. A plain `<details>` still works and is kept as it is.',
   },
   {
     id: 'Mermaid',

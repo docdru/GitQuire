@@ -1633,11 +1633,8 @@ msgstr "Collapse all file groups"
 msgid "Collapse graph"
 msgstr "Collapse graph"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "Collapsible block, the same as Accordion."
-
-msgid "Collapsible section with a clickable summary."
-msgstr "Collapsible section with a clickable summary."
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "Collapsible block with a title you can click to edit, as text or a heading."
 
 msgid "Color theme"
 msgstr "Color theme"
@@ -2903,6 +2900,9 @@ msgstr "Excluded file {identity}. Go to reference."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Excluded image {identity}. Go to reference."
+
+msgid "Expand"
+msgstr "Expand"
 
 msgid "Expand {keyName}"
 msgstr "Expand {keyName}"
@@ -7592,6 +7592,9 @@ msgstr "title"
 msgid "Title"
 msgstr "Title"
 
+msgid "Title style"
+msgstr "Title style"
+
 msgid "To do"
 msgstr "To do"
 
@@ -7600,6 +7603,9 @@ msgstr "Today"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr "Today's meeting note already exists. It was opened."
+
+msgid "Toggle"
+msgstr "Toggle"
 
 msgid "Toggle a bullet list."
 msgstr "Toggle a bullet list."
@@ -7660,6 +7666,9 @@ msgstr "Toggle the right agents panel, where agent conversations live."
 
 msgid "Toggle thumbnails"
 msgstr "Toggle thumbnails"
+
+msgid "Toggle title"
+msgstr "Toggle title"
 
 msgid "Toggle underline formatting."
 msgstr "Toggle underline formatting."

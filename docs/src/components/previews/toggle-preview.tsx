@@ -2,7 +2,7 @@ import { ChevronDown, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { resolveLucideIcon } from './lucide-lookup';
 
-export function AccordionPreview({
+export function TogglePreview({
   title,
   defaultOpen,
   description,

@@ -1633,11 +1633,8 @@ msgstr "摺疊所有檔案群組"
 msgid "Collapse graph"
 msgstr "摺疊關係圖"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "可摺疊區塊，與 Accordion 相同。"
-
-msgid "Collapsible section with a clickable summary."
-msgstr "帶可點擊摘要的可摺疊區塊。"
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "可摺疊區塊，點擊標題即可編輯，標題可以是一般文字或標題。"
 
 msgid "Color theme"
 msgstr "配色主題"
@@ -2903,6 +2900,9 @@ msgstr "已排除的檔案 {identity}。前往引用位置。"
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "已排除的圖片 {identity}。前往引用位置。"
+
+msgid "Expand"
+msgstr "展開"
 
 msgid "Expand {keyName}"
 msgstr "展開 {keyName}"
@@ -7592,6 +7592,9 @@ msgstr "標題"
 msgid "Title"
 msgstr "標題"
 
+msgid "Title style"
+msgstr "標題樣式"
+
 msgid "To do"
 msgstr "待辦"
 
@@ -7600,6 +7603,9 @@ msgstr "今天"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "摺疊區塊"
 
 msgid "Toggle a bullet list."
 msgstr "切換項目符號清單。"
@@ -7660,6 +7666,9 @@ msgstr "顯示或隱藏右側的代理面板，代理對話就在那裡。"
 
 msgid "Toggle thumbnails"
 msgstr "切換縮圖"
+
+msgid "Toggle title"
+msgstr "摺疊區塊標題"
 
 msgid "Toggle underline formatting."
 msgstr "切換底線格式。"

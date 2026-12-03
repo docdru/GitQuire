@@ -78,9 +78,9 @@ describe('palette tool', () => {
     expect(callout?.authoring).toBe('markdown');
     expect(callout?.example).toContain('[!NOTE]');
 
-    const accordion = byId.get('Accordion');
-    expect(accordion?.authoring).toBe('markdown');
-    expect(accordion?.example).toContain('<details>');
+    const toggle = byId.get('Toggle');
+    expect(toggle?.authoring).toBe('jsx');
+    expect(toggle?.example).toContain('<Toggle title=');
 
     const mermaid = byId.get('Mermaid');
     expect(mermaid?.authoring).toBe('markdown');
@@ -152,7 +152,7 @@ describe('palette tool', () => {
     const handler = captureRegistration();
     const { structuredContent } = await handler({});
     const canonicalNames = new Set(getAgentCanonicalDescriptors().map((d) => d.name));
-    for (const id of ['Callout', 'Accordion', 'Math', 'Tabs']) {
+    for (const id of ['Callout', 'Toggle', 'Math', 'Tabs']) {
       expect(canonicalNames.has(id)).toBe(true);
       expect(structuredContent?.components.some((c) => c.id === id)).toBe(true);
     }

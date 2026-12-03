@@ -329,8 +329,8 @@ describe('sourceFallbackFormFor — fall-through cases', () => {
     }
   });
 
-  test('Accordion / GFMCallout / HtmlDetailsAccordion compat → null', () => {
-    for (const componentName of ['Accordion', 'GFMCallout', 'HtmlDetailsAccordion']) {
+  test('Toggle / GFMCallout / HtmlDetailsToggle compat → null', () => {
+    for (const componentName of ['Toggle', 'GFMCallout', 'HtmlDetailsToggle']) {
       const node = stubPmNode({ typeName: 'jsxComponent', componentName });
       expect(sourceFallbackFormFor(node)).toBeNull();
     }

@@ -77,69 +77,69 @@ async function driftSelectionIntoFirstJsxBody(page: Page, componentName: string)
   }, componentName);
 }
 
-test('AC14: Backspace deletes a NodeSelected Accordion when focus is on <summary>', async ({
+test('AC14: Backspace deletes a NodeSelected Toggle when focus is on its expand button', async ({
   page,
   api,
 }) => {
-  await setupDoc(page, api, '<Accordion title="A">\n\nbody\n\n</Accordion>\n\nafter\n');
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
-  expect(await jsxNodeCount(page, 'Accordion')).toBe(1);
+  await setupDoc(page, api, '<Toggle title="A">\n\nbody\n\n</Toggle>\n\nafter\n');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
+  expect(await jsxNodeCount(page, 'Toggle')).toBe(1);
 
-  await nodeSelectFirstJsx(page, 'Accordion');
+  await nodeSelectFirstJsx(page, 'Toggle');
   expect(await selectionType(page)).toBe('NodeSelection');
 
   await page.evaluate(() => {
-    const summary = document.querySelector(
-      '.jsx-component-wrapper[data-component-type="accordion"] summary',
+    const button = document.querySelector(
+      '.jsx-component-wrapper[data-component-type="toggle"] .toggle-chevron-button',
     ) as HTMLElement | null;
-    if (!summary) throw new Error('summary not found');
-    summary.focus();
-    summary.dispatchEvent(
+    if (!button) throw new Error('expand button not found');
+    button.focus();
+    button.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true }),
     );
   });
 
-  await expect.poll(() => jsxNodeCount(page, 'Accordion'), { timeout: 2_000 }).toBe(0);
+  await expect.poll(() => jsxNodeCount(page, 'Toggle'), { timeout: 2_000 }).toBe(0);
 });
 
-test('AC14: Delete key deletes a NodeSelected Accordion when focus is on <summary>', async ({
+test('AC14: Delete key deletes a NodeSelected Toggle when focus is on its expand button', async ({
   page,
   api,
 }) => {
-  await setupDoc(page, api, '<Accordion title="B">\n\nbody\n\n</Accordion>\n\nafter\n');
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
-  expect(await jsxNodeCount(page, 'Accordion')).toBe(1);
+  await setupDoc(page, api, '<Toggle title="B">\n\nbody\n\n</Toggle>\n\nafter\n');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
+  expect(await jsxNodeCount(page, 'Toggle')).toBe(1);
 
-  await nodeSelectFirstJsx(page, 'Accordion');
+  await nodeSelectFirstJsx(page, 'Toggle');
   await page.evaluate(() => {
-    const summary = document.querySelector(
-      '.jsx-component-wrapper[data-component-type="accordion"] summary',
+    const button = document.querySelector(
+      '.jsx-component-wrapper[data-component-type="toggle"] .toggle-chevron-button',
     );
-    (summary as HTMLElement | null)?.focus();
+    (button as HTMLElement | null)?.focus();
   });
 
   await page.keyboard.press('Delete');
 
-  await expect.poll(() => jsxNodeCount(page, 'Accordion'), { timeout: 2_000 }).toBe(0);
+  await expect.poll(() => jsxNodeCount(page, 'Toggle'), { timeout: 2_000 }).toBe(0);
 });
 
 test('AC15: gear-click → Esc-close restores NodeSelection (FR16 round-trip)', async ({
   page,
   api,
 }) => {
-  await setupDoc(page, api, '<Accordion title="C">\n\nbody\n\n</Accordion>\n\nafter\n');
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
-  expect(await jsxNodeCount(page, 'Accordion')).toBe(1);
+  await setupDoc(page, api, '<Toggle title="C">\n\nbody\n\n</Toggle>\n\nafter\n');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
+  expect(await jsxNodeCount(page, 'Toggle')).toBe(1);
 
-  await nodeSelectFirstJsx(page, 'Accordion');
-  const wrapper = page.locator('.jsx-component-wrapper[data-component-type="accordion"]').first();
+  await nodeSelectFirstJsx(page, 'Toggle');
+  const wrapper = page.locator('.jsx-component-wrapper[data-component-type="toggle"]').first();
   await wrapper.hover();
   const gear = wrapper.locator('button[aria-label*="properties"]').first();
   await gear.waitFor({ state: 'visible', timeout: 5_000 });
   await gear.click({ force: true });
   await page.waitForSelector('[data-slot="popover-trigger"][data-state="open"]');
 
-  await driftSelectionIntoFirstJsxBody(page, 'Accordion');
+  await driftSelectionIntoFirstJsxBody(page, 'Toggle');
   expect(await selectionType(page)).toBe('TextSelection');
 
   await page.keyboard.press('Escape');
@@ -152,18 +152,18 @@ test('AC15: gear-click → Esc-close restores NodeSelection (FR16 round-trip)', 
 });
 
 test('AC16: programmatic close restores NodeSelection on the wrapper', async ({ page, api }) => {
-  await setupDoc(page, api, '<Accordion title="D">\n\nbody\n\n</Accordion>\n\nafter\n');
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
+  await setupDoc(page, api, '<Toggle title="D">\n\nbody\n\n</Toggle>\n\nafter\n');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
 
-  await nodeSelectFirstJsx(page, 'Accordion');
-  const wrapper = page.locator('.jsx-component-wrapper[data-component-type="accordion"]').first();
+  await nodeSelectFirstJsx(page, 'Toggle');
+  const wrapper = page.locator('.jsx-component-wrapper[data-component-type="toggle"]').first();
   await wrapper.hover();
   const gear = wrapper.locator('button[aria-label*="properties"]').first();
   await gear.waitFor({ state: 'visible', timeout: 5_000 });
   await gear.click({ force: true });
   await page.waitForSelector('[data-slot="popover-trigger"][data-state="open"]');
 
-  await driftSelectionIntoFirstJsxBody(page, 'Accordion');
+  await driftSelectionIntoFirstJsxBody(page, 'Toggle');
   expect(await selectionType(page)).toBe('TextSelection');
 
   await gear.click({ force: true });
@@ -182,12 +182,12 @@ test('AC16: selection-still-inside guard does NOT restore when click-outside mov
   await setupDoc(
     page,
     api,
-    'first paragraph\n\n<Accordion title="E">\n\nbody\n\n</Accordion>\n\nafter\n',
+    'first paragraph\n\n<Toggle title="E">\n\nbody\n\n</Toggle>\n\nafter\n',
   );
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
 
-  await nodeSelectFirstJsx(page, 'Accordion');
-  const wrapper = page.locator('.jsx-component-wrapper[data-component-type="accordion"]').first();
+  await nodeSelectFirstJsx(page, 'Toggle');
+  const wrapper = page.locator('.jsx-component-wrapper[data-component-type="toggle"]').first();
   await wrapper.hover();
   const gear = wrapper.locator('button[aria-label*="properties"]').first();
   await gear.waitFor({ state: 'visible', timeout: 5_000 });

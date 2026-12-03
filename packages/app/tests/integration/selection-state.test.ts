@@ -100,12 +100,12 @@ describe('SelectionStatePlugin integration', () => {
     }
   });
 
-  test('T2: nested Callout<Accordion> — ancestorChain reflects outer→inner order', async () => {
+  test('T2: nested Callout<Toggle> — ancestorChain reflects outer→inner order', async () => {
     const client = await createTestClient(server.port);
     try {
       await agentWriteMd(
         server.port,
-        '<Callout type="note">\n  <Accordion title="Inner" />\n</Callout>\n',
+        '<Callout type="note">\n  <Toggle title="Inner" />\n</Callout>\n',
         {
           position: 'replace',
           docName: client.docName,
@@ -114,7 +114,7 @@ describe('SelectionStatePlugin integration', () => {
       await wait(300);
 
       const editorState = fragmentToEditorState(client.fragment);
-      const innerPos = findJsxComponentPos(editorState, 'Accordion');
+      const innerPos = findJsxComponentPos(editorState, 'Toggle');
       expect(innerPos).toBeGreaterThanOrEqual(0);
 
       const withSelection = editorState.apply(
@@ -123,7 +123,7 @@ describe('SelectionStatePlugin integration', () => {
       const sel = selectionStatePluginKey.getState(withSelection);
       expect(sel?.ancestorChain).toHaveLength(2);
       expect(sel?.ancestorChain[0].componentName).toBe('Callout');
-      expect(sel?.ancestorChain[1].componentName).toBe('Accordion');
+      expect(sel?.ancestorChain[1].componentName).toBe('Toggle');
       expect(sel?.selectedBlockId).toBe(sel?.ancestorChain[1].bridgeId);
 
       assertBridgeInvariant(client.ytext, client.fragment);

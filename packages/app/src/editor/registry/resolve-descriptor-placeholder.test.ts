@@ -32,9 +32,9 @@ describe('shouldRenderPlaceholder', () => {
     expect(shouldRenderPlaceholder(callout, { title: '' })).toBe(false);
   });
 
-  test("Accordion with title='' → false (hasChildren=true descriptors are excluded)", () => {
-    const accordion = getDescriptor('Accordion');
-    expect(shouldRenderPlaceholder(accordion, { title: '' })).toBe(false);
+  test("Toggle with title='' → false (hasChildren=true descriptors are excluded)", () => {
+    const toggle = getDescriptor('Toggle');
+    expect(shouldRenderPlaceholder(toggle, { title: '' })).toBe(false);
   });
 
   test('wildcard "*" descriptor → false (no editable props → no autoFocus prop)', () => {

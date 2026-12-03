@@ -184,6 +184,7 @@ export function walkLiveDomToInlineStyledFragment(
 function cloneAndStyle(live: Element, env: WalkerEnv): Element {
   const clone = live.cloneNode(true) as Element;
   walkPair(live, clone, env);
+  restoreToggleDetails(clone);
   unhideErrorSlotImages(clone);
   applyWikiLinkTransform(clone);
   applyNonPortableInlineAtomReplacement(clone);
@@ -289,6 +290,39 @@ function replaceLucideIconsWithGlyphs(root: Element): void {
     span.setAttribute('aria-hidden', 'true');
     span.textContent = glyph;
     svg.replaceWith(span);
+  }
+}
+
+const TOGGLE_HEADING_TAGS: Record<string, string> = { '1': 'h1', '2': 'h2', '3': 'h3' };
+
+export function restoreToggleDetails(root: Element): void {
+  const blocks = Array.from(root.querySelectorAll('div.toggle-block'));
+  if (root.matches('div.toggle-block')) blocks.unshift(root);
+  for (const block of blocks) {
+    if (!block.parentNode) continue;
+    const doc = block.ownerDocument;
+    const details = doc.createElement('details');
+    const className = block.getAttribute('class');
+    if (className) details.setAttribute('class', className);
+    const style = block.getAttribute('style');
+    if (style) details.setAttribute('style', style);
+    if (block.getAttribute('data-open') === 'true') details.setAttribute('open', '');
+    const summary = doc.createElement('summary');
+    const title = block.getAttribute('data-toggle-title') ?? '';
+    const headingTag = TOGGLE_HEADING_TAGS[block.getAttribute('data-toggle-heading') ?? ''];
+    if (headingTag) {
+      const heading = doc.createElement(headingTag);
+      heading.textContent = title;
+      summary.appendChild(heading);
+    } else {
+      summary.textContent = title;
+    }
+    details.appendChild(summary);
+    const body = Array.from(block.children).find((child) =>
+      child.classList.contains('toggle-body'),
+    );
+    if (body) details.appendChild(body);
+    block.replaceWith(details);
   }
 }
 

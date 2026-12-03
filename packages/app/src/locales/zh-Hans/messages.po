@@ -1633,11 +1633,8 @@ msgstr "折叠所有文件分组"
 msgid "Collapse graph"
 msgstr "折叠关系图"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "可折叠块，与 Accordion 相同。"
-
-msgid "Collapsible section with a clickable summary."
-msgstr "带可点击摘要的可折叠区块。"
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "可折叠块，点击标题即可编辑，标题可以是普通文本或标题。"
 
 msgid "Color theme"
 msgstr "配色主题"
@@ -2903,6 +2900,9 @@ msgstr "已排除的文件 {identity}。转到引用位置。"
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "已排除的图片 {identity}。转到引用位置。"
+
+msgid "Expand"
+msgstr "展开"
 
 msgid "Expand {keyName}"
 msgstr "展开 {keyName}"
@@ -7592,6 +7592,9 @@ msgstr "标题"
 msgid "Title"
 msgstr "标题"
 
+msgid "Title style"
+msgstr "标题样式"
+
 msgid "To do"
 msgstr "待办"
 
@@ -7600,6 +7603,9 @@ msgstr "今天"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "折叠块"
 
 msgid "Toggle a bullet list."
 msgstr "切换无序列表。"
@@ -7660,6 +7666,9 @@ msgstr "显示或隐藏右侧的智能体面板，智能体对话就在那里。
 
 msgid "Toggle thumbnails"
 msgstr "切换缩略图"
+
+msgid "Toggle title"
+msgstr "折叠块标题"
 
 msgid "Toggle underline formatting."
 msgstr "切换下划线格式。"

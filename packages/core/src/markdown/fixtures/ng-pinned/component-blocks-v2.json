@@ -47,11 +47,11 @@
   {
     "id": "case-6",
     "name": "flush-left-nested-jsx-container",
-    "input": "<Callout type=\"note\">\n\n<Accordion title=\"Details\">\n\nNested body\n\n</Accordion>\n\n</Callout>\n",
+    "input": "<Callout type=\"note\">\n\n<Toggle title=\"Details\">\n\nNested body\n\n</Toggle>\n\n</Callout>\n",
     "expectedOutput": null,
     "idempotent": true,
     "highlighted": true,
-    "note": "HIGHLIGHTED (US-012 rewrite): nested JSX in a 5-pack composition (Callout > Accordion). Flush-left handler emits consistent blank-line separation between children. Was `<Steps>/<Step>` pre-US-012 rewrite; semantics identical."
+    "note": "HIGHLIGHTED (US-012 rewrite): nested JSX in a 5-pack composition (Callout > Toggle). Flush-left handler emits consistent blank-line separation between children. Was `<Steps>/<Step>` pre-US-012 rewrite; semantics identical."
   },
   {
     "id": "case-7",

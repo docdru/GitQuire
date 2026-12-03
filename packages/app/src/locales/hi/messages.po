@@ -1629,11 +1629,8 @@ msgstr "सभी फ़ाइल समूह समेटें"
 msgid "Collapse graph"
 msgstr "ग्राफ़ समेटें"
 
-msgid "Collapsible block, the same as Accordion."
-msgstr "संक्षिप्त किया जा सकने वाला ब्लॉक, Accordion जैसा ही।"
-
-msgid "Collapsible section with a clickable summary."
-msgstr "क्लिक करने योग्य सारांश वाला समेटा जा सकने वाला अनुभाग।"
+msgid "Collapsible block with a title you can click to edit, as text or a heading."
+msgstr "संक्षिप्त करने योग्य ब्लॉक, जिसके शीर्षक पर क्लिक करके उसे संपादित किया जा सकता है, पाठ या शीर्षक के रूप में।"
 
 msgid "Color theme"
 msgstr "रंग थीम"
@@ -2899,6 +2896,9 @@ msgstr "बहिष्कृत फ़ाइल {identity}। संदर्�
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "बहिष्कृत चित्र {identity}। संदर्भ पर जाएँ।"
+
+msgid "Expand"
+msgstr "विस्तृत करें"
 
 msgid "Expand {keyName}"
 msgstr "{keyName} फैलाएँ"
@@ -7588,6 +7588,9 @@ msgstr "शीर्षक"
 msgid "Title"
 msgstr "शीर्षक"
 
+msgid "Title style"
+msgstr "शीर्षक शैली"
+
 msgid "To do"
 msgstr "करना है"
 
@@ -7596,6 +7599,9 @@ msgstr "आज"
 
 msgid "Today's meeting note already exists. It was opened."
 msgstr ""
+
+msgid "Toggle"
+msgstr "टॉगल"
 
 msgid "Toggle a bullet list."
 msgstr "बुलेट सूची चालू या बंद करें।"
@@ -7656,6 +7662,9 @@ msgstr "दायाँ एजेंट पैनल चालू या बं�
 
 msgid "Toggle thumbnails"
 msgstr "थंबनेल चालू या बंद करें"
+
+msgid "Toggle title"
+msgstr "टॉगल शीर्षक"
 
 msgid "Toggle underline formatting."
 msgstr "रेखांकित फ़ॉर्मैटिंग चालू या बंद करें।"

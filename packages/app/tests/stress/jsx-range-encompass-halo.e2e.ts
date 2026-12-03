@@ -98,10 +98,10 @@ test('AC12: Cmd+A populates data-range-selected on every JSX wrapper in the doc'
   await setupDoc(
     page,
     api,
-    'first\n\n<Callout type="note">\n\nbody\n\n</Callout>\n\nmiddle\n\n<Accordion title="A">\n\nbody\n\n</Accordion>\n\nlast\n',
+    'first\n\n<Callout type="note">\n\nbody\n\n</Callout>\n\nmiddle\n\n<Toggle title="A">\n\nbody\n\n</Toggle>\n\nlast\n',
   );
   await page.waitForSelector('.jsx-component-wrapper[data-component-type="callout"]');
-  await page.waitForSelector('.jsx-component-wrapper[data-component-type="accordion"]');
+  await page.waitForSelector('.jsx-component-wrapper[data-component-type="toggle"]');
 
   await expect(page.locator('.jsx-component-wrapper[data-range-selected="true"]')).toHaveCount(0);
 
@@ -109,11 +109,11 @@ test('AC12: Cmd+A populates data-range-selected on every JSX wrapper in the doc'
 
   await expect(page.locator('.jsx-component-wrapper[data-range-selected="true"]')).toHaveCount(2);
   const callout = page.locator('.jsx-component-wrapper[data-component-type="callout"]').first();
-  const accordion = page.locator('.jsx-component-wrapper[data-component-type="accordion"]').first();
+  const toggle = page.locator('.jsx-component-wrapper[data-component-type="toggle"]').first();
   await expect(callout).toHaveAttribute('data-range-selected', 'true');
-  await expect(accordion).toHaveAttribute('data-range-selected', 'true');
+  await expect(toggle).toHaveAttribute('data-range-selected', 'true');
   expect(await callout.getAttribute('data-selected')).toBeNull();
-  expect(await accordion.getAttribute('data-selected')).toBeNull();
+  expect(await toggle.getAttribute('data-selected')).toBeNull();
 });
 
 test('AC13: soft range halo paints a distinct background from the full ring halo', async ({
