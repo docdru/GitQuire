@@ -154,6 +154,28 @@ describe('PDF embed in Markdown', () => {
     );
   });
 
+  test('a link wrapped over two lines at the top level keeps its bytes', () => {
+    const source = '[Report](r.pdf\n"pdf")\n';
+    const shown = md.serialize(withMode(md.parse(source), 'show'));
+    expect(shown).toBe('[Report](r.pdf\n"pdf show")\n');
+    expect(md.serialize(withMode(md.parse(shown), 'thumbnail'))).toBe(source);
+  });
+
+  test.each([
+    ['a quote', '> [Report](r.pdf\n> "pdf")\n', '> [Report](r.pdf "pdf")\n'],
+    ['a list', '- [Report](r.pdf\n  "pdf")\n', '- [Report](r.pdf "pdf")\n'],
+    ['a list in a quote', '> - [Report](r.pdf\n>   "pdf")\n', '> - [Report](r.pdf "pdf")\n'],
+  ])(
+    'a link wrapped over two lines in %s is written on one line and stays one embed',
+    (_, source, written) => {
+      expect(md.serialize(md.parse(source))).toBe(written);
+      expect(embeds(md.parse(written))).toHaveLength(1);
+      const shown = md.serialize(withMode(md.parse(source), 'show'));
+      expect(shown).toBe(written.replace('"pdf"', '"pdf show"'));
+      expect(md.serialize(withMode(md.parse(shown), 'thumbnail'))).toBe(written);
+    },
+  );
+
   test('a changed address or label writes the link anew', () => {
     const doc = md.parse('[report\\_v2.pdf](./report_v2.pdf "pdf")\n');
     const changed = JSON.parse(

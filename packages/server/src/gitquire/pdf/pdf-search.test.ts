@@ -1,4 +1,3 @@
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -6,9 +5,9 @@ import { filesystemIdentity } from '@gitquire/core/server';
 import { describe, expect, test, vi } from 'vitest';
 import type { FileIndexEntry } from '../../file-watcher.ts';
 import { createSearchService, pdfPageOfMatch } from '../../services/search.ts';
-import { samplePdf } from './pdf-sample.test-helper.ts';
+import { hasPoppler, samplePdf } from './pdf-sample.test-helper.ts';
 
-const hasPoppler = spawnSync('pdftotext', ['-v']).status === 0;
+const popplerPresent = hasPoppler('pdftotext');
 
 function entry(path: string, kind: FileIndexEntry['kind']): FileIndexEntry {
   const stat = statSync(path);
@@ -30,7 +29,7 @@ describe('the page of a match', () => {
   });
 });
 
-describe.skipIf(!hasPoppler)('PDF text in search', () => {
+describe.skipIf(!popplerPresent)('PDF text in search', () => {
   test('finds a word that only occurs inside a PDF, with its page and a snippet', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'gq-pdf-search-'));
     writeFileSync(join(dir, 'notes.md'), '# Notes\n\nNothing here.\n');

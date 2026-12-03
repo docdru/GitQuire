@@ -4722,6 +4722,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     log,
     getPrincipal,
     contentFilter,
+    assertContentPath: options.assertContentPath,
     signalChannel,
     conflicts,
     commitOkArtifactWrite,

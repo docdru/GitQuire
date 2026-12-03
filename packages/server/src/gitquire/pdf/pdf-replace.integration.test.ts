@@ -1,4 +1,3 @@
-import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -7,9 +6,9 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import type { BootedServer } from '../../boot.ts';
 import { bootCompositionRig } from '../../composition-rig.test-helper.ts';
 import { pdfDerivedFor } from './pdf-derived.ts';
-import { samplePdf } from './pdf-sample.test-helper.ts';
+import { hasPoppler, samplePdf } from './pdf-sample.test-helper.ts';
 
-const hasPoppler = spawnSync('pdftotext', ['-v']).status === 0;
+const popplerPresent = hasPoppler('pdftotext');
 
 let tmpRoot: string;
 let contentDir: string;
@@ -29,6 +28,9 @@ beforeAll(async () => {
   mkdirSync(join(contentDir, 'notes.assets'));
   writeFileSync(join(contentDir, 'notes.assets', 'r.pdf'), samplePdf(['old words']));
   writeFileSync(join(contentDir, 'notes.assets', 'a.png'), 'png');
+  writeFileSync(join(contentDir, '.gitignore'), 'hidden/\n');
+  mkdirSync(join(contentDir, 'hidden'));
+  writeFileSync(join(contentDir, 'hidden', 'secret.pdf'), samplePdf(['secret words']));
   server = await bootCompositionRig(contentDir);
   await server.ready;
 }, 60_000);
@@ -56,7 +58,7 @@ describe('Replace file (F9)', () => {
     );
   });
 
-  test.skipIf(!hasPoppler)('the new text appears without a restart', async () => {
+  test.skipIf(!popplerPresent)('the new text appears without a restart', async () => {
     const text = await pdfDerivedFor(contentDir).text(join(contentDir, 'notes.assets', 'r.pdf'));
     expect(text.ok && text.pages.join(' ')).toContain('new words');
   });
@@ -87,5 +89,23 @@ describe('Replace file (F9)', () => {
     );
     expect(outside.status).toBe(400);
     expect(readdirSync(join(contentDir, 'notes.assets')).sort()).toEqual(['a.png', 'r.pdf']);
+  });
+
+  test('refuses a file that is not a PDF behind a trailing dot in its name', async () => {
+    const res = await upload({ parentDocName: 'notes.md' }, 'x.pdf.', Buffer.from('<html>'));
+    expect(res.status).toBe(415);
+    expect(readdirSync(join(contentDir, 'notes.assets')).sort()).toEqual(['a.png', 'r.pdf']);
+  });
+
+  test('does not replace a PDF the wiki excludes', async () => {
+    const res = await upload(
+      { parentDocName: 'notes.md', replace: 'hidden/secret.pdf' },
+      'x.pdf',
+      samplePdf(['overwritten']),
+    );
+    expect(res.status).toBe(404);
+    expect(readFileSync(join(contentDir, 'hidden', 'secret.pdf'), 'latin1')).toContain(
+      'secret words',
+    );
   });
 });

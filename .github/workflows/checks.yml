@@ -127,11 +127,17 @@ jobs:
           turbo-cache: ${{ matrix.cache }}
           playwright: ${{ matrix.playwright || 'false' }}
 
+      - name: Install poppler for the PDF tests
+        if: startsWith(matrix.suite, 'server')
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils
+
       - name: Build
         run: ${{ matrix.build }}
 
       - name: Test
         run: ${{ matrix.run }}
+        env:
+          GITQUIRE_REQUIRE_POPPLER: ${{ startsWith(matrix.suite, 'server') && '1' || '' }}
 
   docker:
     needs: plan

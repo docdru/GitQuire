@@ -56,6 +56,7 @@ import {
   stripDocExtension,
 } from '../doc-extensions.ts';
 import { extractActorIdentity } from '../extract-actor-identity.ts';
+import { sanitizeFilename } from '../filename-sanitize.ts';
 import {
   canonicalRelPathForNewTarget,
   isContainmentRejection,
@@ -315,6 +316,7 @@ export interface FileOpsRouteDeps {
   log: PinoLogger;
   getPrincipal: (() => Principal | null) | undefined;
   contentFilter: ContentFilter | undefined;
+  assertContentPath?: (path: string) => void;
   signalChannel: ((channel: 'files' | 'lint-config' | 'comments') => void) | undefined;
   conflicts: ConflictAuthority;
   commitOkArtifactWrite: (context: string) => Promise<unknown>;
@@ -1476,7 +1478,8 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
       return;
     }
 
-    if (isPdfFileName(filename) && !startsWithPdfMagic(tempPath)) {
+    const pdfUpload = isPdfFileName(filename) || isPdfFileName(sanitizeFilename(filename));
+    if (pdfUpload && !startsWithPdfMagic(tempPath)) {
       cleanupTempfile();
       errorResponse(res, 415, 'urn:ok:error:unsupported-asset-type', NOT_A_PDF_TITLE, {
         handler: 'upload-asset',
@@ -1519,8 +1522,8 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
     }
 
     if (replace !== '') {
-      const target = resolveWikiPdf(contentDir, replace);
-      if (!target.ok || !isPdfFileName(filename)) {
+      const target = resolveWikiPdf(contentDir, replace, contentFilter);
+      if (!target.ok || !pdfUpload) {
         cleanupTempfile();
         errorResponse(
           res,
@@ -1530,6 +1533,12 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           { handler: 'upload-asset' },
         );
         return;
+      }
+      try {
+        deps.assertContentPath?.(target.absolute);
+      } catch (err) {
+        cleanupTempfile();
+        throw err;
       }
       try {
         renameSync(tempPath, target.absolute);
