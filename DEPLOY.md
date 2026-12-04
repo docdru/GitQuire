@@ -634,15 +634,15 @@ The image is published under these tags:
 
 | Tag | What it is | Use it for |
 | --- | --- | --- |
-| `0.3.1` | One released version; never moves | A server people rely on |
-| `0.3` | The newest `0.3.x` release | Taking fixes without reading release notes |
+| `1.2.0` | One released version; never moves | A server people rely on |
+| `1.2` | The newest `1.2.x` release | Taking fixes without reading release notes |
 | `latest` | The newest commit on `main`, released or not | A test server |
 | `sha-<commit>` | One commit on `main` | Going back to an exact build |
 
 Each release is listed with its changes on the
-[releases page](https://github.com/docdru/GitQuire/releases). While the version starts with `0.`,
-a new middle number (`0.3` to `0.4`) means the upgrade may need a manual step, which the release
-notes name; a new last number never does.
+[releases page](https://github.com/docdru/GitQuire/releases). When an upgrade needs a manual step
+(as from 1.0 to 1.1), it is named at the top of the release notes; a new last number never needs
+one.
 
 To upgrade a server that is pinned to a version:
 

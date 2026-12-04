@@ -7,10 +7,10 @@ description: Copy a link to any page or folder and send it to a teammate.
 GitQuire has a **Share** button on the right of the header, or in its
 [**More actions**](/docs/features/editor#when-the-header-runs-out-of-room) menu when the header is
 full. Click it and GitQuire copies a link to the current page or folder on your GitQuire server,
-for example `https://wiki.example.com/#/project-atlas/kick-off-meeting`.
+for example `https://wiki.example.com/w/github/team/handbook/#/project-atlas/kick-off-meeting`.
 
-Everyone works on the same server, so the link opens the same page for anyone who can sign in. A
-folder link opens the folder's overview.
+Everyone works on the same server, so the link opens the same page for anyone who can open the wiki.
+A folder link opens the folder's overview.
 
 ## When the link can't be copied
 
@@ -19,8 +19,9 @@ with **⌘ C** (macOS) or **Ctrl C** (Windows, Linux).
 
 ## Who can open it
 
-The link needs a GitQuire account: anyone who opens it signs in with GitHub first and must be
-allowed on the server. See [GitHub sign-in](/docs/gitquire/github-sign-in).
+Anyone who opens the link signs in with the wiki's Git host first and must be able to write to the
+wiki's repository. Everyone else is told there is no wiki at that address. See
+[Several wikis](/docs/gitquire/several-wikis#who-sees-what).
 
 A link opens the page on the live wiki. To share a page in a draft, add the draft to the link
-(`/?draft=<name>#/page`); see [Drafts](/docs/gitquire/drafts).
+(`…/handbook/?draft=<name>#/page`); see [Drafts](/docs/gitquire/drafts).

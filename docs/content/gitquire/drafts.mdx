@@ -70,16 +70,17 @@ makes ends with a line saying whether it went into a draft (and which) or into t
 
 ## How it works
 
-Each draft is a branch named `draft/<name>` on GitHub. When the draft is ready for review, GitQuire
+Each draft is a branch named `draft/<name>` in the wiki's repository on the Git host. When the draft is ready for review, GitQuire
 opens a pull request for it. Publishing squashes the draft into one commit on the live branch, with
 the person who publishes as its author and everyone else who edited the draft as co-authors
 (`Co-authored-by:`), then closes the pull request and deletes the branch. The pull request therefore
-shows as closed, not merged. A draft merged or closed on GitHub is closed in GitQuire too (checked
+shows as closed, not merged. A draft merged or closed on the host is closed in GitQuire too (checked
 every two minutes).
 
 The server runs one extra editor process for each draft that is in use, with its own working copy.
-It starts when someone opens the draft (a few seconds), and stops after 30 minutes without anyone in
-it. Each running draft needs about 250 MB of memory. Working copies live beside the wikis on the
+It starts when someone opens the draft (a few seconds), and stops 10 minutes after the last person
+closed it (30 minutes when only an AI assistant works in it). Each running draft needs about 230 MB
+of memory. Working copies live beside the wikis on the
 `/data` volume, in `/data/wikis/.gitquire-drafts/` (see
 [DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md)).
 
@@ -88,6 +89,9 @@ App, which needs **Pull requests: read and write** and **Contents: read and writ
 the wiki's limited token.
 
 ## API
+
+The paths are relative to the wiki's address, for example
+`/w/github/team/handbook/api/gitquire/drafts`.
 
 | Endpoint | Purpose |
 | --- | --- |
@@ -105,4 +109,4 @@ the wiki's limited token.
 | `POST /api/gitquire/drafts/<slug>/discard` | Discard |
 | `GET`/`PUT /api/gitquire/drafts/agent-mode` | `{"mode": "live" \| "draft"}` for your AI assistant |
 
-A link to `/?draft=<slug>` opens a draft; `/?draft=live` goes back to the live wiki.
+Adding `?draft=<slug>` to the wiki's address opens a draft; `?draft=live` goes back to the live wiki.

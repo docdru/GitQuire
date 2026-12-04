@@ -46,7 +46,7 @@ const OutputSchema = outputSchemaWithText({
         authoring: z
           .enum(['markdown', 'jsx'])
           .describe(
-            '`markdown` — write the markdown-native form, which GitQuire shows as the block; `jsx` — write the JSX tag directly (no markdown-native form exists).',
+            '`markdown` — write the markdown-native form GitQuire auto-promotes; `jsx` — write the JSX tag directly (no markdown-native form exists).',
           ),
         example: z.string().describe('Copy-ready source for the authoring form.'),
         guidance: z.string().describe('One line on when / how to use this construct.'),
@@ -131,7 +131,7 @@ const AUTHORING_FORMS: readonly AuthoringFormSeed[] = [
     authoring: 'markdown',
     example: 'Inline: $E = mc^2$\n\nBlock:\n\n$$\n\\int_0^1 x^2 \\, dx\n$$',
     guidance:
-      'Write LaTeX in `$…$` (inline) or `$$…$$` (block) ; GitQuire shows it as Math. `$` is live in ordinary prose too, so a currency pair like `Cost $5$ each` parses as math; write `` `$5` `` or `\\$5` to keep a literal dollar sign.',
+      'Write LaTeX in `$…$` (inline) or `$$…$$` (block) — GitQuire auto-promotes it to Math. `$` is live in ordinary prose too, so a currency pair like `Cost $5$ each` parses as math; write `` `$5` `` or `\\$5` to keep a literal dollar sign.',
   },
   {
     id: 'Highlight',
@@ -140,7 +140,7 @@ const AUTHORING_FORMS: readonly AuthoringFormSeed[] = [
     authoring: 'markdown',
     example: 'The ==key phrase== stands out.',
     guidance:
-      'Write `==text==` ; GitQuire shows it as a highlight. GitHub shows the `==` as typed. `==` is live anywhere in prose, so to show a literal pair use an inline code span (`` `==x==` ``) or escape either side (`\\==x\\==`).',
+      'Write `==text==` — GitQuire auto-promotes it to a highlight. `==` is live anywhere in prose, so to show a literal pair use an inline code span (`` `==x==` ``) or escape either side (`\\==x\\==`).',
   },
   {
     id: 'HiddenNote',
@@ -155,10 +155,11 @@ const AUTHORING_FORMS: readonly AuthoringFormSeed[] = [
   {
     id: 'wiki-embed',
     fallbackDisplayName: 'Wiki embed',
-    description: 'Inline another document or an asset by name.',
+    description: 'Embed an asset, or point at another document, by name.',
     authoring: 'markdown',
-    example: '![[document-name]]\n\n![[diagram.png]]',
-    guidance: 'Write a `![[file]]` wiki-embed to inline another doc or an uploaded asset.',
+    example: '![[diagram.png]]\n\n![[document-name]]',
+    guidance:
+      'Write a `![[file]]` wiki-embed to show an uploaded image inline. A `![[document]]` embed of another page shows as a chip that opens it, not as its content; to show shared text in several pages use a mirror.',
   },
   {
     id: 'Tabs',

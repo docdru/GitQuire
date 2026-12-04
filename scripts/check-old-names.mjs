@@ -33,7 +33,6 @@ export const ALWAYS_ALLOWED = [
   'THIRD_PARTY_NOTICES.md',
   '.github/SECURITY.md',
   'DEPLOY.md',
-  'docs/CHANGELOG.md',
   'pnpm-lock.yaml',
   'scripts/check-old-names.mjs',
   'scripts/check-old-names.test.mjs',

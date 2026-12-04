@@ -4,28 +4,31 @@ icon: LuSettings
 description: The .gitquire/config.yml schema and environment variables.
 ---
 
-GitQuire reads YAML config from three places:
+GitQuire reads settings from three places:
 
-- **Project**: `./.gitquire/config.yml` (this project; committed to git only when **Config sharing** is set to **Shared**, otherwise kept on this machine)
-- **User**: `~/.gitquire/global.yml` (every project on your machine)
-- **Project-local**: `./.gitquire/local/config.yml` (this project on this machine; gitignored). Holds per-machine-per-project preferences such as `autoSync.mode`. Maintained by the editor (auto-sync onboarding modal, sync popover, Settings pane Sync section); you don't normally hand-edit it.
+- **Project**: the wiki's `.gitquire/config.yml`, changed under **Wiki administration** in Settings. It is committed to the repository when **Config sharing** is set to **Shared**, otherwise kept on the server.
+- **User**: your personal settings, changed under **User** in Settings and kept with your other data on the server, the same in every wiki you open with that account.
+- **Project-local**: the wiki's `.gitquire/local/config.yml` on the server, never committed. It holds settings of this server's copy, such as `autoSync.mode` and link previews, and is maintained by the editor (sync popover, **Sync & sharing**); you don't normally hand-edit it.
 
-All files are optional; defaults cover everything.
+All of them are optional; defaults cover everything.
 
-You can inspect and edit config three ways:
+You can inspect and edit settings three ways:
 
-- **Settings pane** in the editor: Cmd/Ctrl-, or App menu → Settings…
-- **Your IDE**: `.gitquire/config.yml` ships with a `$schema` magic comment for autocomplete and inline field descriptions
-- **CLI**: `gq config validate` checks the merged result
+- **Settings** in the editor: `Cmd+,` (`Ctrl+,`) or the gear in the header. Only a wiki's administrators can change **Wiki administration**; see [DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#wiki-administration).
+- **Your own editor**: `.gitquire/config.yml` ships with a `$schema` magic comment for autocomplete and inline field descriptions; commit and push the change, and the wiki picks it up at the next sync
+- **CLI**: `gq config validate` checks the merged result (see [CLI](/docs/reference/cli))
 
 Edits made anywhere reflect everywhere; an open Settings pane refreshes live.
 
 ## Schema
 
 The **Scope** column says which file a setting belongs in:
-- **project** → `.gitquire/config.yml` (shared in git)
-- **user** → `~/.gitquire/global.yml` (personal, all projects)
-- **project-local** → `.gitquire/local/config.yml` (this machine only, gitignored)
+- **project** → `.gitquire/config.yml` (shared in Git)
+- **user** → your personal settings (every wiki you open)
+- **project-local** → `.gitquire/local/config.yml` (this server only, never committed)
+
+On a GitQuire server the front door starts each wiki's process with its own address and stops idle
+ones (`GITQUIRE_WIKI_IDLE_MINUTES` in DEPLOY.md), so leave the `server.*` keys unset.
 
 A key set in a file more specific than its scope (a user-scope key in `.gitquire/config.yml`, for example) is ignored.
 
@@ -40,7 +43,7 @@ A key set in a file more specific than its scope (a user-scope key in `.gitquire
 | `validation.suppressLogLinkAdvisories` | boolean | `true` | project | Whether broken internal links in a reserved log are left out of the Problems panel, file sidebar tints and badges, editor diagnostics, `gq audit`, and the advisories a write or edit response hands an agent. On by default, because a log is an append-only history whose entries deliberately reference the past and pages not yet written, and an agent told to repair broken links would otherwise edit that history. It matches the name `log.md` or `log.mdx` at any depth. The stem has to be lowercase, so `LOG.md` and `catalog.md` keep their findings, but the extension's case is not what decides, so `log.MD` is a reserved log too. It matches on the file the link is written in, not the file it points at. Raw link state is untouched either way: the Links panel, the editor's unresolved-link styling, `links({ kind: "dead" })`, and `GET /api/dead-links` still show those links. Toggle it as **Ignore broken links in log.md** under **Settings → Wiki administration → Preferences → Content rules**. |
 | `validation.fileTreeIndicators` | boolean | `true` | project | Whether the file sidebar tints and badges files that have validation problems. The badge is also the row's entry point into the Problems panel, so turning this off removes both the indicator and that shortcut (see [Where problems show up](/docs/advanced/content-rules/overview#where-problems-show-up)). |
 | `appearance.theme` | `"light" \| "dark" \| "system"` | (unset) | user | Editor light/dark theme. |
-| `appearance.language` | `"system" \| "en" \| "zh-Hans" \| "zh-Hant" \| "hi" \| "es" \| "ar" \| "fr" \| "bn" \| "pt-BR" \| "id" \| "ur" \| "ko" \| "pl"` | (unset) | user | Interface language. `system` (the effective value when unset) follows your operating system or browser, and keeps following it. A personal preference, not project-shared — and it applies to the app's own chrome only: your documents, titles, file and folder names, frontmatter values and tags stay in the language you wrote them in. **Settings → Preferences → Language** offers eleven of them (English, 简体中文, 繁體中文, हिन्दी, Español, Français, বাংলা, Português do Brasil, Indonesia, 한국어, polski). Every catalog is complete, but only `es` has been through a Spanish reader; the rest, `zh-Hans` included, are machine-translated and nobody who reads them has checked the wording. Treat it as provisional and [tell us what is wrong](/docs/contribute/translations). `ar` and `ur` are complete translations too, but they stay out of the picker until the interface lays out right to left; set either here by hand to run the app in it, and note the app will not select them from your OS language alone. `GITQUIRE_LANG=<tag>` overrides the desktop app's native menus for a single run; the rest of the interface follows this field. |
+| `appearance.language` | `"system" \| "en" \| "zh-Hans" \| "zh-Hant" \| "hi" \| "es" \| "ar" \| "fr" \| "bn" \| "pt-BR" \| "id" \| "ur" \| "ko" \| "pl"` | (unset) | user | Interface language. `system` (the effective value when unset) follows your operating system or browser, and keeps following it. A personal preference, not project-shared — and it applies to the app's own chrome only: your documents, titles, file and folder names, frontmatter values and tags stay in the language you wrote them in. **Settings → Preferences → Language** offers eleven of them (English, 简体中文, 繁體中文, हिन्दी, Español, Français, বাংলা, Português do Brasil, Indonesia, 한국어, polski). Every catalog is complete, but only `es` has been through a Spanish reader; the rest, `zh-Hans` included, are machine-translated and nobody who reads them has checked the wording. Treat it as provisional and [tell us what is wrong](/docs/contribute/translations). `ar` and `ur` are complete translations too, but they stay out of the picker until the interface lays out right to left; set either here by hand to run the app in it, and note the app will not select them from your OS language alone. (`GITQUIRE_LANG` on the server sets the language of server messages only.) |
 | `appearance.colorThemeLight` | theme id (`[a-z0-9-]`, 1–32 characters) | (unset) | user | IDE color palette applied while the resolved mode is light. Built-in ids include `default`, `dracula`, `catppuccin-frappe`, `catppuccin-latte`, `monokai`, `gruvbox`, `solarized`, and `custom`; saved themes use their generated `saved-*` id. `default` (the effective value when unset or when no available palette matches an explicitly configured id) means no palette — the base stylesheet shows through. `custom` applies `appearance.customTheme`. Pick it in **Settings → Plugins → [Themes](/docs/plugins/themes)** with the tile's sun. |
 | `appearance.colorThemeDark` | theme id (`[a-z0-9-]`, 1–32 characters) | (unset) | user | IDE color palette applied while the resolved mode is dark — the tile's moon. Built-in and saved-theme ids follow the same constrained string grammar. `appearance.theme` chooses between the two; on `system` your OS does, so the palette follows the OS appearance. Any available palette may sit in either slot, and it keeps forcing its own light/dark variant. An explicitly configured id that is not available falls back to `default`. |
 | `appearance.colorTheme` | theme id (`[a-z0-9-]`, 1–32 characters) | (unset) | user | Legacy single-palette field, superseded by `colorThemeLight` / `colorThemeDark` above. A valid available id supplies the palette only for a slot that is truly unset; an explicit unknown per-mode id falls back to `default` instead of reviving this legacy value. Writing either slot from **Settings → Plugins → Themes** removes this key. |
@@ -60,8 +63,8 @@ A key set in a file more specific than its scope (a user-scope key in `.gitquire
 | `server.idleShutdown` | `"off"` or duration (`90s`, `30m`, `2h`) | derived: `30m` loopback-only & unexposed, `off` otherwise | project-local | Shut the server down after this long with no connected editor (WebSocket) clients. Remote MCP sessions are plain HTTP the timer cannot see, so an exposed deployment (`server.allowExternal` + `server.externalUrl`) derives `off` automatically. Set `off` manually only in the residual case the derivation misses — a loopback server reached by remote agents with no `externalUrl` (e.g. behind a same-box reverse proxy) — or it tears down under them mid-session. |
 | `editor.wordWrap` | boolean | `true` | user | Soft-wrap long lines in the source-mode CodeMirror editor. A personal preference, not project-shared. Toggle from the Settings pane. |
 | `editor.previewTabs` | boolean | `true` | user | Reuse one replaceable preview tab for single clicks in the Files tree, so browsing does not accumulate tabs. Double-click the tab title, pin it, or choose **Keep open** from its context menu to make it permanent. Set `false` to open every click in its own tab. Rename transitions still reuse the current tab; back/forward navigation focuses the target's existing tab, or opens a permanent one when it is no longer open. A personal preference; toggle it from **Settings → Preferences → Preview tabs**. |
-| `appearance.preview.autoOpen` | boolean | `true` | user | Whether the agent should open or refresh the GitQuire preview when it edits a doc through the MCP. Default `true` lets the agent route the preview by host capability: the host's in-app browser (Cursor preview pane, Codex's built-in browser, Claude Code Desktop) when one exists, the system browser otherwise. Set `false` to keep the agent's hands off your preview window. This is useful when you're already viewing the doc in OK Desktop, a browser tab on a second display, a non-default browser, or any flow where your extensions / accessibility tooling only work in your own browser. The agent then surfaces the URL on request but does not navigate. The change takes effect on the next preview-related tool call. Toggle from **Settings → Preferences → "Open preview when agent edits"**. |
-| `slides.enabled` | boolean | `false` | user | Whether the [Slidev plugin](/docs/plugins/slidev) appears in **Settings → Plugins**. Off by default. When on, a document whose frontmatter contains `slides: true` gets an **Open in Slidev** action that opens the deck in its own window, rendered by a [Slidev](https://sli.dev/) you install yourself — GitQuire does not download or bundle one. Install it globally (`npm install -g @slidev/cli @slidev/theme-default`) or add those packages to the project (a project-local install takes precedence). Slidev themes ship separately from the CLI and a deck cannot open without the theme it declares. Needs the desktop app, so it has no effect in GitQuire. |
+| `appearance.preview.autoOpen` | boolean | `true` | user | Whether the agent should open or refresh the GitQuire preview when it edits a doc through the MCP. Default `true` lets the agent route the preview by host capability: the host's in-app browser (Cursor preview pane, Codex's built-in browser, Claude Code Desktop) when one exists, the system browser otherwise. Set `false` to keep the agent's hands off your preview window. This is useful when you're already viewing the doc in a browser tab on a second display, a non-default browser, or any flow where your extensions / accessibility tooling only work in your own browser. The agent then surfaces the URL on request but does not navigate. The change takes effect on the next preview-related tool call. Toggle from **Settings → Preferences → "Open preview when agent edits"**. |
+| `slides.enabled` | boolean | `false` | user | Whether the [Slidev plugin](/docs/plugins/slidev) appears in **Settings → Plugins**. It needs a desktop app, which GitQuire does not have, so it has no effect. |
 | `telemetry.localSink.enabled` | boolean | `true` | project | Write per-project diagnostic spans + logs under `~/.gitquire/logs/projects/<project-hash>/` for `gq diagnose bundle` to collect. Files stay local unless shared, including in a support bundle. Set `false` to stop normal span/log writes and their startup cleanup; existing files remain. Fatal-crash records and detached-server startup stderr are separate and remain enabled. |
 | `telemetry.localSink.spans.maxBytes` | number | `52428800` (~50 MB) | project | Max size of the local diagnostic spans file before it rotates. |
 | `telemetry.localSink.logs.maxBytes` | number | `26214400` (~25 MB) | project | Max size of the local diagnostic logs file before it rotates. |
@@ -95,7 +98,7 @@ Path exclusions live in a project-root `.okignore` file using gitignore syntax. 
 
 ## Precedence
 
-CLI flags (when running the bundled `gq` CLI) > environment variables > project-local config > project config > user config > defaults. Leaf values at higher levels override the same leaf below; arrays replace, they don't concatenate.
+Environment variables > project-local config > project config > user config > defaults. Leaf values at higher levels override the same leaf below; arrays replace, they don't concatenate.
 
 ## Environment variables
 
@@ -105,15 +108,16 @@ Most users never set these — the schema settings above cover the common cases.
 
 | Variable | Sets |
 | --- | --- |
-| `HOST` | Server bind host. The `--bind` flag wins over this. |
-| `PORT` | Server bind port. The `--port` flag wins over this. |
+| `PORT`, `GITQUIRE_BIND` | The container's listen port and address (see [Run with Docker](/docs/gitquire/run-with-docker)). |
 | `GITQUIRE_LOG_LEVEL` | Log verbosity (`info`, `debug`, `trace`). Falls back to `LOG_LEVEL` if unset. |
+
+Every server setting, from the Git hosts to mail and AI, is an environment variable described in
+[DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#environment-variable-reference).
 
 **Advanced / operator:**
 
 | Variable | Sets |
 | --- | --- |
-| `OPEN_KNOWLEDGE_GITHUB_CLIENT_ID` | Override the GitHub OAuth App client ID |
 | `GITQUIRE_SHOWALL_MAX_ENTRIES` | Max entries the sidebar's disk-walk listing returns per level before it stops and marks the list truncated (default `50000`) |
 | `GITQUIRE_BRIDGE_TOLERANCE_TELEMETRY` | Set to `1` to record each bridge-tolerance-class fire as a JSONL line in `<project>/.gitquire/local/tolerance-telemetry.jsonl` (opt-in, local-only, off by default; unstable diagnostic for triaging markdown-fidelity incidents). **Records doc paths in cleartext** — independent of `telemetry.localSink`'s `attributeDenylist`, which redacts span/log attributes, not this file. This file is not collected by `gq diagnose bundle`, so its unredacted paths never ship in a bug bundle. |
 | `OTEL_SDK_DISABLED` | OpenTelemetry OTLP push gate. Inverted sense: set to `false` to **enable** push (it is off by default). |

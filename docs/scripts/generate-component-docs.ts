@@ -64,7 +64,7 @@ $$`,
   MermaidFence: {
     language: 'mermaid',
     code: `graph LR
-    Author((Author)) --> Editor[OK Editor]
+    Author((Author)) --> Editor[GitQuire editor]
     Editor -- CRDT --> Server[(Hocuspocus)]
     Server --> Agent{{AI Agent}}
     Agent --> Editor`,
@@ -83,7 +83,7 @@ $$`,
   },
   File: {
     language: 'md',
-    code: `![[quarterly-report.pdf]]`,
+    code: `![[project-plan.docx]]`,
   },
   Mirror: {
     language: 'mdx',
@@ -256,7 +256,7 @@ const PREVIEWS: Partial<Record<string, string>> = {
 </ComponentPreview>`,
   MermaidFence: `<ComponentPreview>
   <Mermaid chart={\`graph LR
-    Author((Author)) --> Editor[OK Editor]
+    Author((Author)) --> Editor[GitQuire editor]
     Editor -- CRDT --> Server[(Hocuspocus)]
     Server --> Agent{{AI Agent}}
     Agent --> Editor\`} />
@@ -284,7 +284,7 @@ const PREVIEWS: Partial<Record<string, string>> = {
   <FilePreview name="quarterly-report.pdf" size="1.4 MB" />
 </ComponentPreview>`,
   File: `<ComponentPreview>
-  <FilePreview name="quarterly-report.pdf" size="124 KB" />
+  <FilePreview name="project-plan.docx" size="124 KB" />
 </ComponentPreview>`,
   Embed: `<ComponentPreview>
   <EmbedPreview
@@ -358,7 +358,7 @@ ${propsTable}
 
 ${childBlock}${searchTermsLine}## Author it
 
-Type \`/${(meta.searchTerms?.[0] ?? meta.name).toLowerCase()}\` in the editor to insert it from the slash menu, or write the tag directly in source mode. The Properties panel on the right of the editor exposes every prop above as a form field once the block is selected.
+Type \`/${(meta.searchTerms?.[0] ?? meta.name).toLowerCase()}\` in the editor to insert it from the slash menu, or write it directly in source mode. The Properties panel on the right of the editor exposes every prop above as a form field once the block is selected.
 ${authoringNoteBlock}`;
 }
 
