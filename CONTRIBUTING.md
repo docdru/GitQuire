@@ -149,7 +149,7 @@ you leave a P0 or P1 as it is.
   (`model`) and, under `[reviewers.anthropic]`, the Claude model; without that table Claude uses
   the action's default. Both reviewers get the same prompt. The action reads that file from the
   pull request's base branch, so a change to it takes effect after it is merged.
-- The workflow pins the action to the commit of its release v1.3.0. Dependabot
+- The workflow pins the action to the commit of its release v1.3.1. Dependabot
   (`.github/dependabot.yml`) opens a monthly pull request when a new release of this or any other
   action is out; it waits seven days after a release, except for `docdru/*` actions. Update the
   version in this line when you merge an upgrade.
