@@ -53,6 +53,13 @@ describe('GitHub-native block forms', () => {
     expect(rewrite(input)).toBe(input);
   });
 
+  test('a callout node with a dropped type keeps its marker on save', () => {
+    const doc = md.parse('> [!WARNING]\n> Some text\n') as JsonNode;
+    const callout = doc.content?.[0];
+    if (callout?.attrs) callout.attrs.props = { ...(callout.attrs.props as object), type: 'quote' };
+    expect(md.serialize(markDirty(doc) as never)).toContain('> [!QUOTE]');
+  });
+
   test('> [!WARNING] stays a callout', () => {
     const node = first('> [!WARNING]\n> Some text\n');
     expect(node.attrs?.componentName).toBe('GFMCallout');
