@@ -176,6 +176,7 @@ import { type OpenTargetOptions, useDocumentContext } from '@/editor/DocumentCon
 import { assetTabId, docTabId, folderTabId, remapPathForFolderRenames } from '@/editor/editor-tabs';
 import { previewOpenDisposition } from '@/editor/preview-open-disposition';
 import { requestPreviewTabPromotionForTab } from '@/editor/preview-tab-promotion';
+import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import { useConflicts } from '@/hooks/use-conflicts';
 import { useFolderConfig } from '@/hooks/use-folder-config';
 import { useGitSyncStatusDetailed } from '@/hooks/use-git-sync-status';
@@ -629,6 +630,16 @@ function FileTreeMenu({
                   onSelect: () => {
                     close();
                     handleShare();
+                  },
+                }
+              : undefined
+          }
+          present={
+            target.kind === 'file' && !isOkRow
+              ? {
+                  onSelect: () => {
+                    close();
+                    openPresentation(target.path);
                   },
                 }
               : undefined

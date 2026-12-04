@@ -58,7 +58,7 @@ describe('detectCommittedProjectLocalKeys', () => {
   });
 
   test('does NOT flag user-scope keys', () => {
-    expect(paths({ slides: { enabled: true } })).toEqual([]);
+    expect(paths({ editor: { wordWrap: false } })).toEqual([]);
   });
 
   test('ignores loose/unknown keys the schema does not register', () => {

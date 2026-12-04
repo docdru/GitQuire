@@ -1852,6 +1852,9 @@ msgstr "تم نسخ {selectedSlot}"
 msgid "Copied full path"
 msgstr "تم نسخ المسار الكامل"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "تم نسخ المسار النسبي"
 
@@ -1888,6 +1891,9 @@ msgstr "نسخ المسار الكامل، لا مساحة عمل"
 msgid "Copy path"
 msgstr "نسخ المسار"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "نسخ الملف أو المجلد المحدد"
 
@@ -1920,6 +1926,9 @@ msgstr "تعذّر نسخ المسار الكامل"
 
 msgid "Could not copy relative path"
 msgstr "تعذّر نسخ المسار النسبي"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "تعذّر تكرار العنصر"
@@ -2401,9 +2410,6 @@ msgstr "تعطيل {id}"
 msgid "Disable semantic search"
 msgstr "تعطيل البحث الدلالي"
 
-msgid "Disable Slidev"
-msgstr "تعطيل Slidev"
-
 msgid "Disable Themes"
 msgstr "تعطيل السمات"
 
@@ -2801,9 +2807,6 @@ msgstr "تفعيل الإضافات"
 msgid "Enable semantic search"
 msgstr "تفعيل البحث الدلالي"
 
-msgid "Enable Slidev"
-msgstr "تمكين Slidev"
-
 msgid "Enable Themes"
 msgstr "تفعيل السمات"
 
@@ -2927,6 +2930,9 @@ msgstr "الملف {identity} مستبعد. انتقل إلى المرجع."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "الصورة {identity} مستبعدة. انتقل إلى المرجع."
+
+msgid "Exit full screen"
+msgstr ""
 
 msgid "Expand"
 msgstr "توسيع"
@@ -3122,9 +3128,6 @@ msgstr "فشلت إعادة الترتيب"
 
 msgid "Failed to save content rules — {0}"
 msgstr "فشل حفظ قواعد المحتوى — {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "تعذّر حفظ إعداد Slidev"
 
 msgid "Failed to save the schema field"
 msgstr "فشل حفظ حقل المخطط"
@@ -3362,6 +3365,9 @@ msgstr "مخططات frontmatter"
 
 msgid "Full path"
 msgstr "المسار الكامل"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "انتهت اللعبة · اضغط <0>مسافة</0> للعب مرة أخرى"
@@ -3617,8 +3623,8 @@ msgstr "إخفاء محرر {0}"
 msgid "Hide advanced"
 msgstr "إخفاء المتقدم"
 
-msgid "Hide Agents"
-msgstr "إخفاء الوكلاء"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "إخفاء لوحة المستند"
@@ -4484,17 +4490,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "نقل الوكلاء إلى الحافة السفلية للنافذة"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "نقل الوكلاء إلى الحافة اليسرى للنافذة"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "نقل الوكلاء إلى الحافة اليمنى للنافذة"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "نقل الوكلاء إلى الحافة العلوية للنافذة"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "التنقل بين خلايا الجدول"
@@ -4716,6 +4722,9 @@ msgid "Next match"
 msgstr "التطابق التالي"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next slide"
 msgstr ""
 
 msgid "Next source diagnostic"
@@ -5237,6 +5246,9 @@ msgstr "فتح الرابط"
 msgid "Open link in new tab"
 msgstr "فتح الرابط في تبويب جديد"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "افتح بحث المحرر المرئي أو أغلقه."
 
@@ -5592,8 +5604,14 @@ msgstr "يجري تحضير البحث"
 msgid "Preparing share URL..."
 msgstr "يجري تحضير رابط المشاركة..."
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "اعرض مستندًا كشرائح تقديمية في نافذة خاصة به. يعمل في تطبيق GitQuire لسطح المكتب فقط، ويتطلّب واجهة Slidev لسطر الأوامر التي تُثبَّت بشكل منفصل. عند التمكين يظهر ضمن Plugins في الشريط الجانبي."
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
 
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "اضغط <0>مسافة</0> أو انقر على الـ blob للبدء"
@@ -5621,6 +5639,9 @@ msgstr "التغيير السابق"
 
 msgid "Previous match"
 msgstr "التطابق السابق"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "خاص"
@@ -6589,8 +6610,8 @@ msgstr "أظهر بطاقة معاينة عند تمرير المؤشر فوق �
 msgid "Show advanced"
 msgstr "إظهار المتقدم"
 
-msgid "Show Agents"
-msgstr "إظهار الوكلاء"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6628,8 +6649,8 @@ msgstr "إظهار أقل"
 msgid "Show only markdown files"
 msgstr "إظهار ملفات Markdown فقط"
 
-msgid "Show or hide agents"
-msgstr "إظهار الوكلاء أو إخفاؤهم"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "إظهار لوحة المستند أو إخفاؤها"
@@ -6726,9 +6747,6 @@ msgstr "اقتراحات أوامر الشرطة المائلة"
 
 msgid "Slash commands"
 msgstr "أوامر الشرطة المائلة"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "عنوان قسم صغير."
@@ -6897,6 +6915,9 @@ msgstr "أوقف الإصلاح. تبقى الملفات المُصلَحة با
 
 msgid "Stop maintaining index.md"
 msgstr "توقف عن صيانة index.md"
+
+msgid "Stop presenting"
+msgstr ""
 
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "توقف الإصلاح. تبقى الملفات المُصلَحة بالفعل كما هي."
@@ -7543,6 +7564,9 @@ msgstr "يحتاج هذا إلى رؤية ملفاتك، وليس فقط الم�
 msgid "This pack is already set up here."
 msgstr "هذه الحزمة مُعدّة هنا بالفعل."
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "هذه الصفحة غير موجودة بعد. افتحها لإنشائها في المحرر وطي الرسم البياني."
 
@@ -7553,6 +7577,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."
@@ -7711,9 +7738,6 @@ msgstr "بدّل لوحة المستند."
 
 msgid "Toggle the file sidebar."
 msgstr "بدّل شريط الملفات الجانبي."
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "بدّل لوحة الوكلاء اليمنى، حيث تعيش محادثات الوكلاء."
 
 msgid "Toggle title"
 msgstr "عنوان الكتلة القابلة للطي"
