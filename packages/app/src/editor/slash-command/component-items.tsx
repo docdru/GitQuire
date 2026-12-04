@@ -444,7 +444,7 @@ function getToggleHeadingItems(desc: JsxComponentDescriptor): SlashCommandItem[]
   }));
 }
 
-export const SLASH_HIDDEN_CANONICALS: ReadonlySet<string> = new Set(['File', 'Tab']);
+export const SLASH_HIDDEN_CANONICALS: ReadonlySet<string> = new Set(['File', 'Tab', 'PdfEmbed']);
 
 function getCustomBlockComponentItems(): SlashCommandItem[] {
   return [
@@ -453,12 +453,22 @@ function getCustomBlockComponentItems(): SlashCommandItem[] {
       label: t`File`,
       icon: FileUp,
       category: 'media',
-      aliases: ['file', 'attachment', 'download', 'upload', 'document', 'doc', 'docx', 'zip'],
-      description: t`Attach a downloadable file (.pdf, .docx, .zip and more).`,
+      aliases: [
+        'file',
+        'attachment',
+        'download',
+        'upload',
+        'document',
+        'doc',
+        'docx',
+        'zip',
+        'pdf',
+      ],
+      description: t`Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row.`,
       insertsBlockComponent: true,
       command: openFilePickerAndUpload,
       preview: {
-        description: t`Inline row for a downloadable file. Drag-drop also works.`,
+        description: t`Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too.`,
         render: () => (
           <div className="flex w-full items-baseline gap-2 rounded-md px-2 py-1.5">
             <FileUp className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

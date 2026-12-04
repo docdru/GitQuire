@@ -1141,7 +1141,7 @@ msgstr "에셋 제안"
 msgid "Asset: {title}"
 msgstr "에셋: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -2527,9 +2527,6 @@ msgstr "{patternText} 드래그로 순서를 변경합니다."
 msgid "Drag item {0} to reorder"
 msgstr "항목 {0}을 드래그하여 순서 변경"
 
-msgid "Drag to adjust"
-msgstr ""
-
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "이미지를 최대 {MAX_ATTACHMENTS}개까지 놓거나 붙여넣거나 첨부하세요."
 
@@ -3874,9 +3871,6 @@ msgstr ""
 
 msgid "Inline math properties"
 msgstr ""
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "다운로드 가능한 파일을 위한 인라인 행입니다. 드래그 앤 드롭도 사용할 수 있습니다."
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
@@ -6127,9 +6121,6 @@ msgstr "사이드바를 클릭할 때 탭 하나를 재사용합니다. 끄면 �
 msgid "Reused if it already exists, created if not."
 msgstr "이미 있으면 재사용하고, 없으면 생성합니다."
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "검토"
 
@@ -7923,6 +7914,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "{keyName} 업로드"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "업로드 실패"
 
@@ -8015,9 +8009,6 @@ msgstr "사용자 플러그인은 이 기기에만 적용됩니다. 여기에서
 
 msgid "Username"
 msgstr "사용자 이름"
-
-msgid "Users"
-msgstr ""
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "GitQuire 외부에서 관리되는 <0>GITQUIRE_EMBEDDINGS_API_KEY</0> 환경 변수를 사용합니다."

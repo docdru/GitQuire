@@ -1141,7 +1141,7 @@ msgstr "اقتراحات الأصول"
 msgid "Asset: {title}"
 msgstr "الأصل: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -2527,9 +2527,6 @@ msgstr "اسحب {patternText} لإعادة الترتيب"
 msgid "Drag item {0} to reorder"
 msgstr "اسحب العنصر {0} لإعادة الترتيب"
 
-msgid "Drag to adjust"
-msgstr ""
-
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "أفلت الصور أو الصقها أو أرفقها، حتى {MAX_ATTACHMENTS} صور."
 
@@ -3874,9 +3871,6 @@ msgstr ""
 
 msgid "Inline math properties"
 msgstr ""
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "صف مضمَّن لملف قابل للتنزيل. السحب والإفلات يعمل أيضًا."
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
@@ -6127,9 +6121,6 @@ msgstr "أعد استخدام تبويب واحد عند التنقل بالنق
 msgid "Reused if it already exists, created if not."
 msgstr "يُعاد استخدامه إن كان موجودًا، ويُنشأ إن لم يكن."
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "مراجعة"
 
@@ -7923,6 +7914,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "رفع {keyName}"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "فشل الرفع"
 
@@ -8015,9 +8009,6 @@ msgstr "إضافات المستخدم خاصة بهذا الجهاز — شغّ�
 
 msgid "Username"
 msgstr "اسم المستخدم"
-
-msgid "Users"
-msgstr ""
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "يُستخدم متغير البيئة <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (مُدار خارج GitQuire)."
