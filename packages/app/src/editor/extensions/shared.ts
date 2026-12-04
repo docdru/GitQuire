@@ -11,6 +11,7 @@ import { LandingFlash } from '../plugins/landing-flash-wysiwyg';
 import { getComponentItems, getInlineComponentItems } from '../slash-command/component-items';
 import { getEmbedStarterItems } from '../slash-command/embed-starter-items';
 import { getSlashCommandItems } from '../slash-command/items';
+import { getObjectItems } from '../slash-command/object-items';
 
 import { BlockMover } from './block-mover';
 import { BridgeIdPlugin } from './bridge-id-plugin';
@@ -18,6 +19,7 @@ import { CellInsertionGate } from './cell-insertion-gate';
 import { chunkWrapperDecorationPlugin } from './chunk-wrapper-decoration';
 import { CodeBlockFidelity } from './code-block';
 import { BlockDragHandle } from './drag-handle';
+import { DueDateTrigger } from './due-date-trigger';
 import { EmojiColonTrigger } from './emoji-colon-trigger';
 import { FootnoteAnchorScroll } from './footnote-anchor-scroll';
 import { FormattingShortcuts } from './formatting-shortcuts';
@@ -48,6 +50,7 @@ export const SLASH_ITEM_SOURCES = [
   getComponentItems,
   getEmbedStarterItems,
   getInlineComponentItems,
+  getObjectItems,
 ] as const;
 
 export const sharedExtensions = [
@@ -75,6 +78,7 @@ export const sharedExtensions = [
   SuggestionCompositionEnd,
   FormattingShortcuts,
   EmojiColonTrigger,
+  DueDateTrigger,
   TabFocusTrap,
   ToggleTitleKeys,
   FileHandler.configure({

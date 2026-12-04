@@ -658,6 +658,9 @@ msgstr "遵循 Google Open Knowledge Format 的知识库，一种整理知识的
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "一行带脚注<0><1>[1]</1></0>的文字，定义显示在下方。"
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -708,6 +711,9 @@ msgstr "{fileName} 的同步更改不是有效的设置，因此保留了你的�
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "{fileName} 的同步更改不是有效的设置，因此保留了你的设置。同步版本的副本已保存到 {backupPath}。"
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "这里已存在名为 <0>{trimmedSlug}</0> 的模板。保存会创建一个本地副本，在这个文件夹中覆盖它。"
@@ -761,6 +767,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1289,6 +1298,9 @@ msgstr ""
 
 msgid "Board controls"
 msgstr "画板控件"
+
+msgid "Board view"
+msgstr ""
 
 msgid "Bold"
 msgstr "粗体"
@@ -2874,6 +2886,9 @@ msgstr "每个概念文档都带有一个非空类型。这是 OKF 的一致性�
 msgid "every doc"
 msgstr "所有文档"
 
+msgid "Every open action item in the wiki, by person."
+msgstr ""
+
 msgid "Everyone"
 msgstr ""
 
@@ -3758,6 +3773,9 @@ msgstr "在日志文档中：条目标题以 ISO YYYY-MM-DD 日期开头，最�
 msgid "In a subfolder"
 msgstr "在子文件夹中"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "在智能体对话中，把鼠标悬停在指向 GitHub 拉取请求或议题的链接上时，会向 GitHub 查询其状态；GitQuire 能使用你的 GitHub 登录时会以你的身份查询。"
 
@@ -3869,11 +3887,20 @@ msgstr ""
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
 
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
+msgstr ""
+
 msgid "Insert a footnote reference + matching definition stub."
 msgstr "插入一个脚注引用及其对应的定义占位。"
 
 msgid "Insert a markdown hard break."
 msgstr "插入一个 markdown 强制换行。"
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "在左侧插入列"
@@ -3889,6 +3916,9 @@ msgstr "在上方插入行"
 
 msgid "Insert row below"
 msgstr "在下方插入行"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -4316,6 +4346,9 @@ msgstr ""
 msgid "Medium section heading."
 msgstr "中号章节标题。"
 
+msgid "Mention a person"
+msgstr ""
+
 msgid "Mention email is stopped."
 msgstr ""
 
@@ -4675,6 +4708,9 @@ msgstr "下一处改动"
 
 msgid "Next match"
 msgstr "下一处匹配"
+
+msgid "Next Monday"
+msgstr ""
 
 msgid "Next source diagnostic"
 msgstr "下一条源码诊断"
@@ -5351,11 +5387,17 @@ msgstr "找不到页面"
 msgid "page-name"
 msgstr "page-name"
 
+msgid "Pages along a date property."
+msgstr ""
+
 msgid "Pages and people"
 msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "页面会在搜索第一次需要它们时生成嵌入向量。"
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "已建立索引的页面：{semanticIndexedCount} / {semanticTotalCount}。"
@@ -5483,6 +5525,9 @@ msgstr "个人访问令牌"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "仅限这台设备。对你在这里打开的每个项目都生效，而且绝不会分享给协作者。"
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "取个名字"
@@ -6988,6 +7033,9 @@ msgstr ""
 msgid "Table"
 msgstr "表格"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "标签"
 
@@ -7579,6 +7627,9 @@ msgstr "这个窗口无法保存令牌——请从应用主窗口打开「设置
 msgid "Timeline"
 msgstr "时间线"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "超时"
@@ -7678,6 +7729,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."

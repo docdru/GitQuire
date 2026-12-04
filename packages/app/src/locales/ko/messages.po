@@ -658,6 +658,9 @@ msgstr "Google의 Open Knowledge Format을 따르는 지식 베이스입니다. 
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "각주<0><1>[1]</1></0>와 아래에 표시되는 정의가 있는 줄입니다."
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -708,6 +711,9 @@ msgstr "{fileName}의 동기화된 변경 사항이 올바른 설정이 아니�
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "{fileName}의 동기화된 변경 사항이 올바른 설정이 아니어서 설정을 유지했습니다. 동기화된 버전의 사본은 {backupPath}에 저장되었습니다."
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "<0>{trimmedSlug}</0>이라는 템플릿이 이미 있습니다. 저장하면 이 폴더에서 해당 템플릿을 덮어쓰는 로컬 복사본이 생성됩니다."
@@ -761,6 +767,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1289,6 +1298,9 @@ msgstr ""
 
 msgid "Board controls"
 msgstr "보드 컨트롤"
+
+msgid "Board view"
+msgstr ""
 
 msgid "Bold"
 msgstr "굵게"
@@ -2874,6 +2886,9 @@ msgstr "모든 개념 문서에는 비어 있지 않은 type이 있습니다. �
 msgid "every doc"
 msgstr "모든 문서"
 
+msgid "Every open action item in the wiki, by person."
+msgstr ""
+
 msgid "Everyone"
 msgstr ""
 
@@ -3758,6 +3773,9 @@ msgstr "로그 문서에서는 항목 제목을 ISO YYYY-MM-DD 날짜로 시작�
 msgid "In a subfolder"
 msgstr "하위 폴더에서"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "에이전트 채팅에서 GitHub 풀 리퀘스트나 이슈 링크 위에 마우스를 올리면 GitHub에 상태를 요청하며, GitQuire가 GitHub 로그인을 사용할 수 있으면 사용자로 로그인한 상태로 요청합니다."
 
@@ -3869,11 +3887,20 @@ msgstr ""
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
 
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
+msgstr ""
+
 msgid "Insert a footnote reference + matching definition stub."
 msgstr "각주 참조와 대응하는 정의 초안을 삽입합니다."
 
 msgid "Insert a markdown hard break."
 msgstr "Markdown 하드 줄바꿈을 삽입합니다."
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "왼쪽에 열 삽입"
@@ -3889,6 +3916,9 @@ msgstr "위에 행 삽입"
 
 msgid "Insert row below"
 msgstr "아래에 행 삽입"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -4316,6 +4346,9 @@ msgstr ""
 msgid "Medium section heading."
 msgstr "중간 크기 섹션 제목입니다."
 
+msgid "Mention a person"
+msgstr ""
+
 msgid "Mention email is stopped."
 msgstr ""
 
@@ -4675,6 +4708,9 @@ msgstr "다음 변경"
 
 msgid "Next match"
 msgstr "다음 일치 항목"
+
+msgid "Next Monday"
+msgstr ""
 
 msgid "Next source diagnostic"
 msgstr "다음 소스 진단으로 이동"
@@ -5351,11 +5387,17 @@ msgstr "페이지를 찾을 수 없습니다"
 msgid "page-name"
 msgstr "page-name"
 
+msgid "Pages along a date property."
+msgstr ""
+
 msgid "Pages and people"
 msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "검색에 필요할 때 페이지를 처음 임베딩합니다."
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "인덱싱된 페이지: {semanticTotalCount}개 중 {semanticIndexedCount}개."
@@ -5483,6 +5525,9 @@ msgstr "개인 액세스 토큰"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "이 기기에만 적용됩니다. 여기에서 여는 모든 프로젝트에 적용되며 협업자와 공유되지 않습니다."
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "이름 선택"
@@ -6988,6 +7033,9 @@ msgstr ""
 msgid "Table"
 msgstr "표"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "태그"
 
@@ -7579,6 +7627,9 @@ msgstr "이 창에는 토큰을 저장할 수 없습니다. 기본 앱 창에서
 msgid "Timeline"
 msgstr "타임라인"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "시간 제한"
@@ -7678,6 +7729,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."

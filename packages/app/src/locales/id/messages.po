@@ -654,6 +654,9 @@ msgstr "Basis pengetahuan yang mengikuti Open Knowledge Format dari Google, cara
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "Sebuah baris dengan catatan kaki<0><1>[1]</1></0> dan definisi yang ditampilkan di bawah."
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -704,6 +707,9 @@ msgstr "Perubahan tersinkron pada {fileName} bukan pengaturan yang valid, jadi p
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "Perubahan tersinkron pada {fileName} bukan pengaturan yang valid, jadi pengaturan Anda dipertahankan. Salinan versi tersinkron disimpan ke {backupPath}."
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "Templat bernama <0>{trimmedSlug}</0> sudah ada di sini. Menyimpan akan membuat salinan lokal yang menimpanya untuk folder ini."
@@ -757,6 +763,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1285,6 +1294,9 @@ msgstr ""
 
 msgid "Board controls"
 msgstr "Kendali papan"
+
+msgid "Board view"
+msgstr ""
 
 msgid "Bold"
 msgstr "Tebal"
@@ -2870,6 +2882,9 @@ msgstr "Setiap dokumen konsep memiliki tipe yang tidak kosong. Ini adalah keselu
 msgid "every doc"
 msgstr "semua dokumen"
 
+msgid "Every open action item in the wiki, by person."
+msgstr ""
+
 msgid "Everyone"
 msgstr ""
 
@@ -3754,6 +3769,9 @@ msgstr "Dalam dokumen log: judul entri diawali dengan tanggal ISO YYYY-MM-DD, te
 msgid "In a subfolder"
 msgstr "Di subfolder"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "Di chat agen, mengarahkan kursor ke tautan pull request atau issue GitHub meminta statusnya dari GitHub, dengan login GitHub Anda jika GitQuire dapat menggunakannya."
 
@@ -3865,11 +3883,20 @@ msgstr ""
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
 
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
+msgstr ""
+
 msgid "Insert a footnote reference + matching definition stub."
 msgstr "Menyisipkan rujukan catatan kaki + kerangka definisi yang sesuai."
 
 msgid "Insert a markdown hard break."
 msgstr "Menyisipkan ganti baris paksa markdown."
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "Sisipkan kolom di kiri"
@@ -3885,6 +3912,9 @@ msgstr "Sisipkan baris di atas"
 
 msgid "Insert row below"
 msgstr "Sisipkan baris di bawah"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -4312,6 +4342,9 @@ msgstr ""
 msgid "Medium section heading."
 msgstr "Judul bagian sedang."
 
+msgid "Mention a person"
+msgstr ""
+
 msgid "Mention email is stopped."
 msgstr ""
 
@@ -4671,6 +4704,9 @@ msgstr "Perubahan berikutnya"
 
 msgid "Next match"
 msgstr "Kecocokan berikutnya"
+
+msgid "Next Monday"
+msgstr ""
 
 msgid "Next source diagnostic"
 msgstr "Diagnostik sumber berikutnya"
@@ -5347,11 +5383,17 @@ msgstr "Halaman tidak ditemukan"
 msgid "page-name"
 msgstr "nama-halaman"
 
+msgid "Pages along a date property."
+msgstr ""
+
 msgid "Pages and people"
 msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "Halaman di-embed pertama kali ketika sebuah pencarian membutuhkannya."
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "Halaman terindeks: {semanticIndexedCount} dari {semanticTotalCount}."
@@ -5479,6 +5521,9 @@ msgstr "Token akses pribadi"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "Pribadi untuk perangkat ini. Berlaku untuk setiap proyek yang Anda buka di sini dan tidak pernah dibagikan ke kolaborator."
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "Pilih sebuah nama"
@@ -6984,6 +7029,9 @@ msgstr ""
 msgid "Table"
 msgstr "Tabel"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "Tag"
 
@@ -7575,6 +7623,9 @@ msgstr "Jendela ini tidak bisa menyimpan token — buka Pengaturan dari jendela 
 msgid "Timeline"
 msgstr "Lini masa"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "batas waktu"
@@ -7674,6 +7725,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."

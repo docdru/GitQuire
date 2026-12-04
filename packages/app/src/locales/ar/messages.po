@@ -658,6 +658,9 @@ msgstr "قاعدة معرفة تتبع تنسيق Google GitQuire، وهو طر�
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "سطر مع حاشية<0><1>[1]</1></0> وتعريف معروض أدناه."
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -708,6 +711,9 @@ msgstr "لم يكن تغيير متزامن في {fileName} إعدادات صا�
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "لم يكن تغيير متزامن في {fileName} إعدادات صالحة، لذلك بقيت إعداداتك. حُفظت نسخة من النسخة المتزامنة في {backupPath}."
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "يوجد بالفعل قالب باسم <0>{trimmedSlug}</0> هنا. الحفظ ينشئ نسخة محلية تتجاوزه في هذا المجلد."
@@ -761,6 +767,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1289,6 +1298,9 @@ msgstr ""
 
 msgid "Board controls"
 msgstr "عناصر تحكم اللوحة"
+
+msgid "Board view"
+msgstr ""
 
 msgid "Bold"
 msgstr "عريض"
@@ -2874,6 +2886,9 @@ msgstr "تحتوي كل وثيقة مفاهيمية على نوع غير فار�
 msgid "every doc"
 msgstr "كل مستند"
 
+msgid "Every open action item in the wiki, by person."
+msgstr ""
+
 msgid "Everyone"
 msgstr ""
 
@@ -3758,6 +3773,9 @@ msgstr "في مستند السجل: تبدأ عناوين الإدخال بتا�
 msgid "In a subfolder"
 msgstr "في مجلد فرعي"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "في محادثة مع وكيل، يؤدي تمرير المؤشر فوق رابط لطلب سحب أو مشكلة على GitHub إلى سؤال GitHub عن حالته، باستخدام تسجيل دخولك إلى GitHub عندما يستطيع GitQuire استخدامه."
 
@@ -3869,11 +3887,20 @@ msgstr ""
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
 
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
+msgstr ""
+
 msgid "Insert a footnote reference + matching definition stub."
 msgstr "أدرج مرجع حاشية مع بذرة تعريف مطابقة."
 
 msgid "Insert a markdown hard break."
 msgstr "أدرج فاصل سطر صريحًا في Markdown."
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "إدراج عمود إلى اليسار"
@@ -3889,6 +3916,9 @@ msgstr "إدراج صف أعلاه"
 
 msgid "Insert row below"
 msgstr "إدراج صف أدناه"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -4316,6 +4346,9 @@ msgstr ""
 msgid "Medium section heading."
 msgstr "عنوان قسم متوسط."
 
+msgid "Mention a person"
+msgstr ""
+
 msgid "Mention email is stopped."
 msgstr ""
 
@@ -4675,6 +4708,9 @@ msgstr "التغيير التالي"
 
 msgid "Next match"
 msgstr "التطابق التالي"
+
+msgid "Next Monday"
+msgstr ""
 
 msgid "Next source diagnostic"
 msgstr "تشخيص المصدر التالي"
@@ -5351,11 +5387,17 @@ msgstr "الصفحة غير موجودة"
 msgid "page-name"
 msgstr "page-name"
 
+msgid "Pages along a date property."
+msgstr ""
+
 msgid "Pages and people"
 msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "تُضمَّن الصفحات أول مرة يحتاجها فيها بحث."
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "الصفحات المفهرسة: {semanticIndexedCount} من {semanticTotalCount}."
@@ -5483,6 +5525,9 @@ msgstr "رمز وصول شخصي"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "خاص بهذا الجهاز. ينطبق على كل مشروع تفتحه هنا ولا يُشارك مع المتعاونين أبدًا."
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "اختر اسمًا"
@@ -6988,6 +7033,9 @@ msgstr ""
 msgid "Table"
 msgstr "جدول"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "وسم"
 
@@ -7579,6 +7627,9 @@ msgstr "لا تستطيع هذه النافذة تخزين رمز — افتح �
 msgid "Timeline"
 msgstr "الخط الزمني"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "مهلة"
@@ -7678,6 +7729,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."
