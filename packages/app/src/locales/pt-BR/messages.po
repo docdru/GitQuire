@@ -1875,6 +1875,9 @@ msgstr "Copie um prompt e cole no seu agente para configurar seu projeto."
 msgid "Copy a prompt for your agent, start a blank file, or scaffold from a template."
 msgstr "Copie um prompt para seu agente, comece com um arquivo em branco ou parta de um modelo."
 
+msgid "Copy as mirror"
+msgstr ""
+
 msgid "Copy as YAML"
 msgstr "Copiar como YAML"
 
@@ -1925,6 +1928,9 @@ msgstr "Não foi possível copiar o caminho completo"
 
 msgid "Could not copy relative path"
 msgstr "Não foi possível copiar o caminho relativo"
+
+msgid "Could not copy to the clipboard."
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "Não foi possível duplicar o item"
@@ -4388,6 +4394,9 @@ msgid "Mermaid flowchart preview"
 msgstr ""
 
 msgid "Message"
+msgstr ""
+
+msgid "Mirror copied. Paste it into another page to show this content there."
 msgstr ""
 
 msgid "Mirror loading <0>{mirrorRef}</0>"

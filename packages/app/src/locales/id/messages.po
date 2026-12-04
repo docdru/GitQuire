@@ -1875,6 +1875,9 @@ msgstr "Salin sebuah prompt dan tempelkan ke agen Anda untuk menyiapkan proyek A
 msgid "Copy a prompt for your agent, start a blank file, or scaffold from a template."
 msgstr "Salin sebuah prompt untuk agen Anda, mulai dari berkas kosong, atau susun dari templat."
 
+msgid "Copy as mirror"
+msgstr ""
+
 msgid "Copy as YAML"
 msgstr "Salin sebagai YAML"
 
@@ -1925,6 +1928,9 @@ msgstr "Jalur lengkap tidak dapat disalin"
 
 msgid "Could not copy relative path"
 msgstr "Jalur relatif tidak dapat disalin"
+
+msgid "Could not copy to the clipboard."
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "Item tidak dapat digandakan"
@@ -4388,6 +4394,9 @@ msgid "Mermaid flowchart preview"
 msgstr ""
 
 msgid "Message"
+msgstr ""
+
+msgid "Mirror copied. Paste it into another page to show this content there."
 msgstr ""
 
 msgid "Mirror loading <0>{mirrorRef}</0>"

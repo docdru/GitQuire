@@ -1879,6 +1879,9 @@ msgstr "複製一段提示，貼給你的代理來設定專案。"
 msgid "Copy a prompt for your agent, start a blank file, or scaffold from a template."
 msgstr "為你的代理複製一段提示、開一個空白檔案，或從範本產生。"
 
+msgid "Copy as mirror"
+msgstr ""
+
 msgid "Copy as YAML"
 msgstr "複製為 YAML"
 
@@ -1929,6 +1932,9 @@ msgstr "無法複製完整路徑"
 
 msgid "Could not copy relative path"
 msgstr "無法複製相對路徑"
+
+msgid "Could not copy to the clipboard."
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "無法複製這個項目"
@@ -4392,6 +4398,9 @@ msgid "Mermaid flowchart preview"
 msgstr ""
 
 msgid "Message"
+msgstr ""
+
+msgid "Mirror copied. Paste it into another page to show this content there."
 msgstr ""
 
 msgid "Mirror loading <0>{mirrorRef}</0>"

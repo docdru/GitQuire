@@ -1875,6 +1875,9 @@ msgstr "अपना प्रोजेक्ट सेट अप करने �
 msgid "Copy a prompt for your agent, start a blank file, or scaffold from a template."
 msgstr "अपने एजेंट के लिए एक प्रॉम्प्ट कॉपी करें, एक खाली फ़ाइल शुरू करें, या किसी टेम्पलेट से ढाँचा बनाएँ।"
 
+msgid "Copy as mirror"
+msgstr ""
+
 msgid "Copy as YAML"
 msgstr "YAML के रूप में कॉपी करें"
 
@@ -1925,6 +1928,9 @@ msgstr "पूरा पथ कॉपी नहीं किया जा सक
 
 msgid "Could not copy relative path"
 msgstr "सापेक्ष पथ कॉपी नहीं किया जा सका"
+
+msgid "Could not copy to the clipboard."
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "आइटम की नकल नहीं बनाई जा सकी"
@@ -4388,6 +4394,9 @@ msgid "Mermaid flowchart preview"
 msgstr ""
 
 msgid "Message"
+msgstr ""
+
+msgid "Mirror copied. Paste it into another page to show this content there."
 msgstr ""
 
 msgid "Mirror loading <0>{mirrorRef}</0>"
