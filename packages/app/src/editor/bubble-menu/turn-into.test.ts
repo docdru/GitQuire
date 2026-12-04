@@ -67,6 +67,13 @@ describe('turnIntoTr', () => {
     expect(out).toContain('See [[Plan]] and **this**');
   });
 
+  test('Toggle heading on several blocks gives a plain toggle, not an empty heading', () => {
+    const out = apply('One\n\nTwo\n', 'toggleHeading', 1, 9);
+    expect(out).not.toContain('<h');
+    expect(out).toContain('One');
+    expect(out).toContain('Two');
+  });
+
   test('a code block stays a code block in the toggle body', () => {
     const out = apply('```js\nconst a = 1;\nconst b = 2;\n```\n', 'toggle', 3);
     expect(reparsed(out)[0].attrs?.props).not.toHaveProperty('title');
