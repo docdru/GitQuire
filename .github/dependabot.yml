@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+      exclude:
+        - docdru/*
+    groups:
+      ai-review:
+        patterns: ["docdru/ai-review"]
+      actions:
+        patterns: ["*"]

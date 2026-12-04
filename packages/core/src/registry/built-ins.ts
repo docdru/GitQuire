@@ -768,6 +768,10 @@ function escapeHtmlText(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+function escapeSummaryText(value: string): string {
+  return escapeHtmlText(value).replace(/\{/g, '&#123;').replace(/\}/g, '&#125;');
+}
+
 function serializeWikiEmbed(node: { attrs: { props?: unknown } }): MdastNodes {
   const p = node.attrs.props as
     | {
@@ -1251,7 +1255,7 @@ export const builtInComponents: JsxComponentMeta[] = [
       const trimmedTitle = p?.title?.trim();
       const level =
         p?.heading === '1' || p?.heading === '2' || p?.heading === '3' ? p.heading : null;
-      const titleHtml = trimmedTitle ? escapeHtmlText(trimmedTitle) : '';
+      const titleHtml = trimmedTitle ? escapeSummaryText(trimmedTitle) : '';
       const summaryBody = level ? `<h${level}>${titleHtml}</h${level}>` : titleHtml;
       const summary = summaryBody ? `<summary>${summaryBody}</summary>` : '';
       return {

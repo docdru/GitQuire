@@ -42,3 +42,7 @@ export function buildMentionItems(
     ...pages.map((page) => ({ kind: 'page' as const, page })),
   ];
 }
+
+export function acceptsOnEnter(item: MentionItem, moved: boolean): boolean {
+  return item.kind === 'person' || moved;
+}

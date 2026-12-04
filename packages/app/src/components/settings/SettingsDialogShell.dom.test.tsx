@@ -222,23 +222,6 @@ describe('SettingsDialogShell userBinding gating (Tier-3 mount)', () => {
     expect(screen.getByText('Themes')).toBeTruthy();
   });
 
-  test('omits the Slides plugin from the sidebar until slides.enabled is true', () => {
-    render(<SettingsDialogShell open={true} onOpenChange={() => {}} />);
-    expect(screen.queryByTestId('settings-sidebar-item-plugin:slides')).toBeNull();
-
-    cleanup();
-    mockMerged = { slides: { enabled: false } };
-    render(<SettingsDialogShell open={true} onOpenChange={() => {}} />);
-    expect(screen.queryByTestId('settings-sidebar-item-plugin:slides')).toBeNull();
-  });
-
-  test('lists the Slidev plugin in the Plugins group once slides.enabled is true', () => {
-    mockMerged = { slides: { enabled: true } };
-    render(<SettingsDialogShell open={true} onOpenChange={() => {}} />);
-    expect(screen.getByTestId('settings-sidebar-item-plugin:slides')).toBeTruthy();
-    expect(screen.getByText('Slidev')).toBeTruthy();
-  });
-
   test('has a Plugins manage item for the project only, with personal plugins listed directly', () => {
     render(<SettingsDialogShell open={true} onOpenChange={() => {}} />);
     expect(screen.queryByTestId('settings-sidebar-item-user-plugins-manage')).toBeNull();

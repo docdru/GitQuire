@@ -9,6 +9,7 @@ import {
   FolderPlus,
   FoldVertical,
   Pencil,
+  Presentation,
   Share2,
   SquarePen,
   Trash2,
@@ -78,6 +79,7 @@ export interface FileTargetMenuItemsProps {
   primitives: FileTargetMenuPrimitives;
   reveal?: RevealAction;
   share?: { onSelect: () => void };
+  present?: { onSelect: () => void };
   onCopyFullPath: () => void;
   onCopyRelativePath: () => void;
   onDelete?: () => void;
@@ -97,6 +99,7 @@ export function FileTargetMenuItems({
   primitives,
   reveal,
   share,
+  present,
   onCopyFullPath,
   onCopyRelativePath,
   onDelete,
@@ -157,6 +160,12 @@ export function FileTargetMenuItems({
           </Item>
         ) : null}
         {openWithAi}
+        {present ? (
+          <Item data-testid="file-tree-menu-present" onSelect={present.onSelect}>
+            <Presentation aria-hidden="true" />
+            <Trans>Present</Trans>
+          </Item>
+        ) : null}
         {share ? (
           <Item data-testid="file-tree-menu-share" onSelect={share.onSelect}>
             <Share2 aria-hidden="true" />
