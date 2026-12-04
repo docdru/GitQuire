@@ -1362,6 +1362,9 @@ msgstr "حسب الوسم"
 msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 msgstr "ترتبط التضمينات المخزَّنة بنقطة النهاية والنموذج اللذين أنتجاها، لذا يعيد هذا بناء الفهرس من الصفر."
 
+msgid "Callout"
+msgstr ""
+
 msgid "Callouts draw attention to key information."
 msgstr "تلفت المربعات التنبيهية الانتباه إلى المعلومات الأساسية."
 
@@ -7681,6 +7684,9 @@ msgstr "بدّل القائمة المرتّبة."
 
 msgid "Toggle bold formatting."
 msgstr "بدّل التنسيق العريض."
+
+msgid "Toggle heading"
+msgstr ""
 
 msgid "Toggle heading {level}"
 msgstr ""

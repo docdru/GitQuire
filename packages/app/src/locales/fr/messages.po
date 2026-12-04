@@ -1362,6 +1362,9 @@ msgstr "Par étiquette"
 msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 msgstr "Les embeddings en cache appartiennent au point de terminaison et au modèle qui les ont produits, donc ceci reconstruit l'index depuis zéro."
 
+msgid "Callout"
+msgstr ""
+
 msgid "Callouts draw attention to key information."
 msgstr "Les encadrés attirent l'attention sur les informations essentielles."
 
@@ -7681,6 +7684,9 @@ msgstr "Bascule une liste numérotée."
 
 msgid "Toggle bold formatting."
 msgstr "Bascule la mise en forme grasse."
+
+msgid "Toggle heading"
+msgstr ""
 
 msgid "Toggle heading {level}"
 msgstr ""

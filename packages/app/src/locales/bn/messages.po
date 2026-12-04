@@ -1358,6 +1358,9 @@ msgstr "ট্যাগ অনুসারে"
 msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 msgstr "ক্যাশ করা এমবেডিং যে এন্ডপয়েন্ট ও মডেল সেগুলো তৈরি করেছে তারই, তাই এটি সূচি একেবারে গোড়া থেকে গড়ে।"
 
+msgid "Callout"
+msgstr ""
+
 msgid "Callouts draw attention to key information."
 msgstr "কলআউট মূল তথ্যের দিকে মনোযোগ আকর্ষণ করে।"
 
@@ -7677,6 +7680,9 @@ msgstr "ক্রমিক তালিকা চালু বা বন্ধ �
 
 msgid "Toggle bold formatting."
 msgstr "গাঢ় বিন্যাস চালু বা বন্ধ করুন।"
+
+msgid "Toggle heading"
+msgstr ""
 
 msgid "Toggle heading {level}"
 msgstr ""

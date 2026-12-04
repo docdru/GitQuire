@@ -1362,6 +1362,9 @@ msgstr "태그순"
 msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 msgstr "캐시된 임베딩은 이를 생성한 엔드포인트와 모델에 속하므로, 인덱스를 처음부터 다시 빌드합니다."
 
+msgid "Callout"
+msgstr ""
+
 msgid "Callouts draw attention to key information."
 msgstr "콜아웃은 중요한 정보에 주의를 집중시킵니다."
 
@@ -7681,6 +7684,9 @@ msgstr "번호 매기기 목록을 전환합니다."
 
 msgid "Toggle bold formatting."
 msgstr "굵게 표시를 전환합니다."
+
+msgid "Toggle heading"
+msgstr ""
 
 msgid "Toggle heading {level}"
 msgstr ""
