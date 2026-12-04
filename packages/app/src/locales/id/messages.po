@@ -3538,6 +3538,9 @@ msgstr ""
 msgid "Heading"
 msgstr ""
 
+msgid "Heading {level}"
+msgstr ""
+
 msgid "Heading 1"
 msgstr "Judul 1"
 

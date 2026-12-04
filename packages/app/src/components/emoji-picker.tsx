@@ -2,6 +2,7 @@
 
 import { Trans, useLingui } from '@lingui/react/macro';
 import { EmojiPicker, type EmojiPickerListComponents } from 'frimousse';
+import { useState } from 'react';
 
 const EMOJI_LIST_COMPONENTS: EmojiPickerListComponents = {
   CategoryHeader: ({ category, ...props }) => (
@@ -28,8 +29,15 @@ const EMOJI_LIST_COMPONENTS: EmojiPickerListComponents = {
   ),
 };
 
-export function FrimousseEmojiPicker({ onSelect }: { onSelect: (emoji: string) => void }) {
+export function FrimousseEmojiPicker({
+  onSelect,
+  initialSearch,
+}: {
+  onSelect: (emoji: string) => void;
+  initialSearch?: string;
+}) {
   const { t } = useLingui();
+  const [search, setSearch] = useState(initialSearch ?? '');
   return (
     <EmojiPicker.Root
       className="isolate flex h-[326px] w-[320px] flex-col bg-popover text-popover-foreground"
@@ -38,6 +46,8 @@ export function FrimousseEmojiPicker({ onSelect }: { onSelect: (emoji: string) =
       <EmojiPicker.Search
         className="z-10 mx-2 mt-2 rounded-md border bg-background px-2.5 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         placeholder={t`Search emoji`}
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
         autoFocus
       />
       <EmojiPicker.Viewport className="relative flex-1 overscroll-contain outline-none">

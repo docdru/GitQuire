@@ -98,7 +98,7 @@ const blockTypes: BlockType[] = [
     label: msg`Code block`,
     icon: SquareCode,
     isActive: (editor) => editor.isActive('codeBlock'),
-    command: (editor) => editor.chain().focus().toggleCodeBlock({ language: 'js' }).run(),
+    command: (editor) => editor.chain().focus().toggleCodeBlock().run(),
   },
 ];
 

@@ -3542,6 +3542,9 @@ msgstr ""
 msgid "Heading"
 msgstr ""
 
+msgid "Heading {level}"
+msgstr ""
+
 msgid "Heading 1"
 msgstr "標題 1"
 

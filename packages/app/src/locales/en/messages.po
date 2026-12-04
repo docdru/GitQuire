@@ -3542,6 +3542,9 @@ msgstr "Header row on/off"
 msgid "Heading"
 msgstr "Heading"
 
+msgid "Heading {level}"
+msgstr "Heading {level}"
+
 msgid "Heading 1"
 msgstr "Heading 1"
 

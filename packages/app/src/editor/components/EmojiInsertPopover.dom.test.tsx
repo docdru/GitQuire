@@ -1,9 +1,14 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { Editor } from '@tiptap/core';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import { emojiColonQueryBefore } from '../extensions/emoji-colon-trigger';
 import { sharedExtensions } from '../extensions/shared';
 import { openEmojiPickerForEditor } from '../slash-command/emoji-picker-event';
-import { EmojiInsertPopover, insertEmojiAtCaret } from './EmojiInsertPopover';
+import {
+  EmojiInsertPopover,
+  insertEmojiAtCaret,
+  replaceColonQueryWithEmoji,
+} from './EmojiInsertPopover';
 
 vi.mock('@/components/emoji-picker', () => ({ FrimousseEmojiPicker: () => null }));
 
@@ -126,6 +131,75 @@ describe('EmojiInsertPopover', () => {
       await waitFor(() => {
         expect(editor.isFocused).toBe(true);
       });
+    } finally {
+      editor.destroy();
+      container.remove();
+    }
+  });
+});
+
+describe(':emoji typing', () => {
+  test('two letters after a colon at a word start are an emoji query', () => {
+    const { editor, container } = mountEditor();
+    try {
+      editor.commands.insertContent({ type: 'text', text: 'hello :sm' });
+      const found = emojiColonQueryBefore(editor.state, editor.state.selection.from);
+      expect(found?.query).toBe('sm');
+      expect(editor.state.doc.textBetween(found?.from ?? 0, editor.state.selection.from)).toBe(
+        ':sm',
+      );
+    } finally {
+      editor.destroy();
+      container.remove();
+    }
+  });
+
+  test.each(['10:30', 'note:ab', 'hello :s', 'hello :smi'])('%s is not an emoji query', (text) => {
+    const { editor, container } = mountEditor();
+    try {
+      editor.commands.insertContent({ type: 'text', text });
+      expect(emojiColonQueryBefore(editor.state, editor.state.selection.from)).toBeNull();
+    } finally {
+      editor.destroy();
+      container.remove();
+    }
+  });
+
+  test('a colon query inside inline code is left alone', () => {
+    const { editor, container } = mountEditor();
+    try {
+      editor.commands.insertContent({
+        type: 'text',
+        text: 'x :sm',
+        marks: [{ type: 'code' }],
+      });
+      expect(emojiColonQueryBefore(editor.state, editor.state.selection.from)).toBeNull();
+    } finally {
+      editor.destroy();
+      container.remove();
+    }
+  });
+
+  test('choosing an emoji replaces the typed :query', () => {
+    const { editor, container } = mountEditor();
+    try {
+      editor.commands.insertContent({ type: 'text', text: 'hi :sm' });
+      const to = editor.state.selection.from;
+      replaceColonQueryWithEmoji(editor, { from: to - 3, to }, 'sm', '😄');
+      expect(editor.state.doc.textContent).toBe('hi 😄');
+    } finally {
+      editor.destroy();
+      container.remove();
+    }
+  });
+
+  test('if the :query text changed meanwhile, the emoji goes in at the caret instead', () => {
+    const { editor, container } = mountEditor();
+    try {
+      editor.commands.insertContent({ type: 'text', text: 'hi :xy' });
+      const to = editor.state.selection.from;
+      replaceColonQueryWithEmoji(editor, { from: to - 3, to }, 'sm', '😄');
+      expect(editor.state.doc.textContent).toBe('hi :xy😄');
     } finally {
       editor.destroy();
       container.remove();

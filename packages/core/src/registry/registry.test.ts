@@ -648,14 +648,13 @@ describe('common/advanced split per descriptor', () => {
   type Split = { common: string[]; advanced: string[] };
   const expected: Record<string, Split> = {
     img: {
-      common: ['src', 'alt', 'align'],
+      common: ['src', 'alt', 'title', 'align'],
       advanced: [
         'width',
         'height',
         'srcset',
         'sizes',
         'loading',
-        'title',
         'decoding',
         'fetchpriority',
         'crossorigin',

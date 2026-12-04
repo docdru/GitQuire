@@ -12,6 +12,22 @@ export function insertEmojiAtCaret(editor: Editor, emoji: string): void {
   editor.chain().focus().insertContent({ type: 'text', text: emoji }).run();
 }
 
+export function replaceColonQueryWithEmoji(
+  editor: Editor,
+  range: { from: number; to: number },
+  query: string,
+  emoji: string,
+): void {
+  const { doc } = editor.state;
+  const fits =
+    range.to <= doc.content.size && doc.textBetween(range.from, range.to) === `:${query}`;
+  if (!fits) {
+    insertEmojiAtCaret(editor, emoji);
+    return;
+  }
+  editor.chain().focus().insertContentAt(range, { type: 'text', text: emoji }).run();
+}
+
 interface CaretCoords {
   left: number;
   top: number;
@@ -30,6 +46,8 @@ function caretCoords(editor: Editor): CaretCoords | null {
 
 interface OpenState extends CaretCoords {
   editor: Editor;
+  query?: string;
+  replaceRange?: { from: number; to: number };
 }
 
 export function EmojiInsertPopover() {
@@ -42,7 +60,12 @@ export function EmojiInsertPopover() {
       if (!detail?.editor || detail.editor.isDestroyed) return;
       const coords = caretCoords(detail.editor);
       if (!coords) return;
-      setState({ editor: detail.editor, ...coords });
+      setState({
+        editor: detail.editor,
+        ...coords,
+        ...(detail.query !== undefined ? { query: detail.query } : {}),
+        ...(detail.replaceRange ? { replaceRange: detail.replaceRange } : {}),
+      });
     }
     document.addEventListener(EMOJI_PICKER_OPEN_EVENT, onOpen);
     return () => document.removeEventListener(EMOJI_PICKER_OPEN_EVENT, onOpen);
@@ -100,10 +123,15 @@ export function EmojiInsertPopover() {
         onInteractOutside={() => close(false)}
       >
         <FrimousseEmojiPicker
+          {...(state.query !== undefined ? { initialSearch: state.query } : {})}
           onSelect={(emoji) => {
-            const editor = state.editor;
+            const { editor, query, replaceRange } = state;
             setState(null);
-            insertEmojiAtCaret(editor, emoji);
+            if (replaceRange && query !== undefined) {
+              replaceColonQueryWithEmoji(editor, replaceRange, query, emoji);
+            } else {
+              insertEmojiAtCaret(editor, emoji);
+            }
           }}
         />
       </PopoverContent>
