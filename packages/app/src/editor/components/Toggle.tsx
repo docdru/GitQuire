@@ -210,7 +210,7 @@ export function Toggle(props: ToggleProps) {
           )}
           {description}
         </span>
-        {canStyleTitle && (
+        {canStyleTitle && !props.summaryHtml && (
           <select
             className="toggle-style-select"
             aria-label={t`Title style`}
