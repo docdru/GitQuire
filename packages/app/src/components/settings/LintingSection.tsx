@@ -186,7 +186,6 @@ export function UserPluginsManageSection({ userBinding }: { userBinding: ConfigB
   const { t } = useLingui();
   const { userConfig } = useConfigContext();
   const themeEnabled = userConfig?.appearance?.colorThemeEnabled !== false;
-  const slidesEnabled = userConfig?.slides?.enabled === true;
 
   return (
     <section
@@ -237,44 +236,6 @@ export function UserPluginsManageSection({ userBinding }: { userBinding: ConfigB
             }}
             aria-label={themeEnabled ? t`Disable Themes` : t`Enable Themes`}
             data-testid="settings-plugin-toggle-theme"
-          />
-        </div>
-        <div className="flex items-center justify-between gap-3 px-3 py-3">
-          <div className="min-w-0">
-            <Label
-              htmlFor="settings-plugin-toggle-slides"
-              className="inline-flex items-center gap-1.5 text-sm font-medium"
-            >
-              <Trans>Slidev</Trans>
-              <PluginBetaBadge />
-            </Label>
-            <p
-              id="settings-plugin-toggle-slides-description"
-              className="text-1sm text-muted-foreground"
-            >
-              <Trans>
-                Present a document as a slide deck in its own window. Works in the GitQuire desktop
-                app only, and needs the Slidev CLI, which you install separately. When on, it
-                appears under Plugins in the sidebar.
-              </Trans>
-            </p>
-          </div>
-          <Switch
-            id="settings-plugin-toggle-slides"
-            aria-describedby="settings-plugin-toggle-slides-description"
-            checked={slidesEnabled}
-            disabled={userBinding === null}
-            onCheckedChange={(next) => {
-              if (!userBinding) return;
-              const result = userBinding.patch({ slides: { enabled: next } });
-              if (!result.ok) {
-                toast.error(t`Failed to save Slidev setting`);
-                return;
-              }
-              if (next) notifyPluginEnabled({ pluginId: 'slides', label: t`Slidev` });
-            }}
-            aria-label={slidesEnabled ? t`Disable Slidev` : t`Enable Slidev`}
-            data-testid="settings-plugin-toggle-slides"
           />
         </div>
       </div>

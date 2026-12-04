@@ -2392,9 +2392,6 @@ msgstr "{id} کو غیر فعال کریں"
 msgid "Disable semantic search"
 msgstr "معنوی تلاش بند کریں"
 
-msgid "Disable Slidev"
-msgstr "Slidev بند کریں"
-
 msgid "Disable Themes"
 msgstr "تھیمز بند کریں"
 
@@ -2792,9 +2789,6 @@ msgstr "پلگ اِنز فعال کریں"
 msgid "Enable semantic search"
 msgstr "معنوی تلاش فعال کریں"
 
-msgid "Enable Slidev"
-msgstr "Slidev فعال کریں"
-
 msgid "Enable Themes"
 msgstr "تھیمز فعال کریں"
 
@@ -3110,9 +3104,6 @@ msgstr "ترتیب نہیں بدلی جا سکی"
 
 msgid "Failed to save content rules — {0}"
 msgstr "مواد کے قواعد محفوظ نہیں ہو سکے — {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "Slidev کی ترتیب محفوظ نہیں ہو سکی"
 
 msgid "Failed to save the schema field"
 msgstr "اسکیما کا فیلڈ محفوظ نہیں ہو سکا"
@@ -5544,9 +5535,6 @@ msgstr "تلاش تیار کی جا رہی ہے"
 msgid "Preparing share URL..."
 msgstr "شیئر URL تیار کیا جا رہا ہے..."
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "کسی دستاویز کو الگ ونڈو میں سلائیڈ ڈیک کے طور پر پیش کریں۔ یہ صرف GitQuire ڈیسک ٹاپ ایپ میں کام کرتا ہے اور اس کے لیے Slidev CLI درکار ہے، جسے آپ الگ سے انسٹال کرتے ہیں۔ فعال ہونے پر یہ سائیڈبار میں Plugins کے نیچے ظاہر ہوتا ہے۔"
-
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "شروع کرنے کے لیے <0>اسپیس</0> دبائیں یا blob پر ٹیپ کریں"
 
@@ -6684,9 +6672,6 @@ msgstr "سلیش کمانڈ کی تجاویز"
 
 msgid "Slash commands"
 msgstr "سلیش کمانڈز"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "چھوٹا سیکشن عنوان۔"

@@ -2392,9 +2392,6 @@ msgstr "تعطيل {id}"
 msgid "Disable semantic search"
 msgstr "تعطيل البحث الدلالي"
 
-msgid "Disable Slidev"
-msgstr "تعطيل Slidev"
-
 msgid "Disable Themes"
 msgstr "تعطيل السمات"
 
@@ -2792,9 +2789,6 @@ msgstr "تفعيل الإضافات"
 msgid "Enable semantic search"
 msgstr "تفعيل البحث الدلالي"
 
-msgid "Enable Slidev"
-msgstr "تمكين Slidev"
-
 msgid "Enable Themes"
 msgstr "تفعيل السمات"
 
@@ -3110,9 +3104,6 @@ msgstr "فشلت إعادة الترتيب"
 
 msgid "Failed to save content rules — {0}"
 msgstr "فشل حفظ قواعد المحتوى — {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "تعذّر حفظ إعداد Slidev"
 
 msgid "Failed to save the schema field"
 msgstr "فشل حفظ حقل المخطط"
@@ -5544,9 +5535,6 @@ msgstr "يجري تحضير البحث"
 msgid "Preparing share URL..."
 msgstr "يجري تحضير رابط المشاركة..."
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "اعرض مستندًا كشرائح تقديمية في نافذة خاصة به. يعمل في تطبيق GitQuire لسطح المكتب فقط، ويتطلّب واجهة Slidev لسطر الأوامر التي تُثبَّت بشكل منفصل. عند التمكين يظهر ضمن Plugins في الشريط الجانبي."
-
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "اضغط <0>مسافة</0> أو انقر على الـ blob للبدء"
 
@@ -6684,9 +6672,6 @@ msgstr "اقتراحات أوامر الشرطة المائلة"
 
 msgid "Slash commands"
 msgstr "أوامر الشرطة المائلة"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "عنوان قسم صغير."

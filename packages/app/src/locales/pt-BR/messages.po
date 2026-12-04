@@ -2388,9 +2388,6 @@ msgstr "Desativar {id}"
 msgid "Disable semantic search"
 msgstr "Desativar a busca semântica"
 
-msgid "Disable Slidev"
-msgstr "Desativar Slidev"
-
 msgid "Disable Themes"
 msgstr "Desativar os temas"
 
@@ -2788,9 +2785,6 @@ msgstr "Ativar os plugins"
 msgid "Enable semantic search"
 msgstr "Ativar a busca semântica"
 
-msgid "Enable Slidev"
-msgstr "Ativar Slidev"
-
 msgid "Enable Themes"
 msgstr "Ativar os temas"
 
@@ -3106,9 +3100,6 @@ msgstr "Falha ao reordenar"
 
 msgid "Failed to save content rules — {0}"
 msgstr "Falha ao salvar as regras de conteúdo — {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "Falha ao salvar a configuração do Slidev"
 
 msgid "Failed to save the schema field"
 msgstr "Falha ao salvar o campo do esquema"
@@ -5540,9 +5531,6 @@ msgstr "Preparando a busca"
 msgid "Preparing share URL..."
 msgstr "Preparando a URL de compartilhamento..."
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "Apresente um documento como slides em uma janela própria. Funciona apenas no aplicativo de desktop do GitQuire e precisa da CLI do Slidev, instalada separadamente. Quando ativado, aparece em Plugins na barra lateral."
-
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "Pressione <0>Espaço</0> ou toque no blob para começar"
 
@@ -6680,9 +6668,6 @@ msgstr "Sugestões de comandos de barra"
 
 msgid "Slash commands"
 msgstr "Comandos de barra"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "Título de seção pequeno."

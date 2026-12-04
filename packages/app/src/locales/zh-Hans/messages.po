@@ -2392,9 +2392,6 @@ msgstr "禁用 {id}"
 msgid "Disable semantic search"
 msgstr "关闭语义搜索"
 
-msgid "Disable Slidev"
-msgstr "禁用 Slidev"
-
 msgid "Disable Themes"
 msgstr "禁用主题"
 
@@ -2792,9 +2789,6 @@ msgstr "启用插件"
 msgid "Enable semantic search"
 msgstr "开启语义搜索"
 
-msgid "Enable Slidev"
-msgstr "启用 Slidev"
-
 msgid "Enable Themes"
 msgstr "启用主题"
 
@@ -3110,9 +3104,6 @@ msgstr "重新排序失败"
 
 msgid "Failed to save content rules — {0}"
 msgstr "保存内容规则失败——{0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "保存 Slidev 设置失败"
 
 msgid "Failed to save the schema field"
 msgstr "保存架构字段失败"
@@ -5544,9 +5535,6 @@ msgstr "正在准备搜索"
 msgid "Preparing share URL..."
 msgstr "正在准备共享 URL…"
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "在独立窗口中将文档演示为幻灯片。仅在 GitQuire 桌面应用中可用，并需要单独安装 Slidev CLI。启用后会显示在侧边栏的 Plugins 下。"
-
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "按<0>空格</0>或点击 blob 开始"
 
@@ -6684,9 +6672,6 @@ msgstr "斜杠命令建议"
 
 msgid "Slash commands"
 msgstr "斜杠命令"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "小号章节标题。"
