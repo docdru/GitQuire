@@ -25,7 +25,7 @@ import { Button } from '@/components/ui/button';
 import { isInLiteralTextContext } from '@/editor/literal-text-context';
 import { anchorFromSelection } from '@/gitquire-comments/editor-threads';
 import { startDraft } from '@/gitquire-comments/ui-store';
-import { slashTriggerText } from './insert-block';
+import { insertSlashTrigger } from './insert-block';
 import { type LinkPickerTarget, TouchLinkPicker } from './TouchLinkPicker';
 import { useCoarsePointer, useKeyboardInset } from './viewport';
 
@@ -107,13 +107,7 @@ export function TouchEditToolbar({ editor, docName }: { editor: Editor; docName:
       label: t`Insert block`,
       icon: Plus,
       disabled: state.literal,
-      run: () => {
-        const { $from } = editor.state.selection;
-        const before = $from.parent.textBetween(0, $from.parentOffset, undefined, '\ufffc');
-        chain()
-          .insertContent({ type: 'text', text: slashTriggerText(before) })
-          .run();
-      },
+      run: () => insertSlashTrigger(editor),
     },
     { key: 'undo', label: t`Undo`, icon: Undo2, run: () => history.undo?.() },
     { key: 'redo', label: t`Redo`, icon: Redo2, run: () => history.redo?.() },
