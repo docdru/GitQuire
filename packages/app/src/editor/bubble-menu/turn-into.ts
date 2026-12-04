@@ -33,6 +33,8 @@ function headingLevelOf(block: PmNode): string {
   return String(Math.min(Math.max(level, 1), 3));
 }
 
+const TITLE_BLOCKS = new Set(['paragraph', 'heading']);
+
 function isPlainText(block: PmNode): boolean {
   let plain = true;
   block.forEach((child) => {
@@ -50,7 +52,9 @@ export function turnIntoTr(state: EditorState, kind: WrapKind): Transaction | nu
   if (blocks.length === 0) return null;
   const { schema } = state;
   const single =
-    blocks.length === 1 && blocks[0].isTextblock && isPlainText(blocks[0]) ? blocks[0] : null;
+    blocks.length === 1 && TITLE_BLOCKS.has(blocks[0].type.name) && isPlainText(blocks[0])
+      ? blocks[0]
+      : null;
 
   let node: PmNode;
   if (kind === 'callout') {

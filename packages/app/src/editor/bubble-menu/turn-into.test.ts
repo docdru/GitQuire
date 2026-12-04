@@ -67,6 +67,12 @@ describe('turnIntoTr', () => {
     expect(out).toContain('See [[Plan]] and **this**');
   });
 
+  test('a code block stays a code block in the toggle body', () => {
+    const out = apply('```js\nconst a = 1;\nconst b = 2;\n```\n', 'toggle', 3);
+    expect(reparsed(out)[0].attrs?.props).not.toHaveProperty('title');
+    expect(out).toContain('```js\nconst a = 1;\nconst b = 2;\n```');
+  });
+
   test('a title with & < > survives a reload', () => {
     const out = apply('Q&A: 1 < 2 > 0\n', 'toggle', 3);
     expect(reparsed(out)[0].attrs?.props).toMatchObject({ title: 'Q&A: 1 < 2 > 0' });

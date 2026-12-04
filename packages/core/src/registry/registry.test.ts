@@ -416,13 +416,22 @@ describe('builtInComponents manifest', () => {
     }
   });
 
-  test('Toggle exposes the 7-prop surface', () => {
+  test('Toggle exposes the 8-prop surface', () => {
     const toggle = builtInComponents.find((m) => m.name === 'Toggle');
     expect(toggle).toBeDefined();
     if (!toggle) return;
     const propNames = toggle.props.map((p) => p.name).sort();
     expect(propNames).toEqual(
-      ['title', 'defaultOpen', 'icon', 'description', 'id', 'name', 'heading'].sort(),
+      [
+        'title',
+        'defaultOpen',
+        'icon',
+        'description',
+        'id',
+        'name',
+        'heading',
+        'summaryHtml',
+      ].sort(),
     );
   });
 
@@ -683,7 +692,7 @@ describe('common/advanced split per descriptor', () => {
     },
     Toggle: {
       common: ['title', 'defaultOpen', 'heading'],
-      advanced: ['icon', 'description', 'id', 'name'],
+      advanced: ['icon', 'description', 'id', 'name', 'summaryHtml'],
     },
     Math: {
       common: ['formula'],
