@@ -3662,9 +3662,6 @@ msgstr "隱藏側邊欄"
 msgid "Hide this file"
 msgstr "隱藏這個檔案"
 
-msgid "Highlight"
-msgstr "醒目提示"
-
 msgid "Highlight tips, warnings, and notes."
 msgstr "凸顯提示、警告和備註。"
 
@@ -3955,9 +3952,6 @@ msgstr "項目 {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "跳到游標所在區塊的 markdown 原始碼，置中並醒目提示。"
 
 msgid "just now"
 msgstr "剛剛"
@@ -6292,7 +6286,7 @@ msgstr "搜尋表情符號"
 msgid "Search failed."
 msgstr "搜尋失敗。"
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -7673,9 +7667,6 @@ msgstr "摺疊區塊"
 msgid "Toggle a bullet list."
 msgstr "切換項目符號清單。"
 
-msgid "Toggle a fenced code block."
-msgstr "切換圍欄程式碼區塊。"
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "透過 CodeMirror 切換原始碼註解。"
 
@@ -7693,9 +7684,6 @@ msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "切換 1 到 6 級標題。"
-
-msgid "Toggle highlight formatting."
-msgstr "切換醒目提示格式。"
 
 msgid "Toggle inline code formatting."
 msgstr "切換行內程式碼格式。"
@@ -8099,9 +8087,6 @@ msgstr "以文字方式檢視"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "檢視 {docName} 第 {burstNumber} 次編輯的差異"
-
-msgid "View in source"
-msgstr "在原始碼中檢視"
 
 msgid "View in source markdown"
 msgstr "在 markdown 原始碼中檢視"

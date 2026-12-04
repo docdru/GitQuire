@@ -595,11 +595,11 @@ test.describe('editor shortcuts show a hidden editor before acting', () => {
   test('the side panel and file list shortcuts show the editor', async ({ page, api }) => {
     await openWeb(page, api, 'panel-shortcuts');
     await hideEditor(page);
-    await page.keyboard.press('ControlOrMeta+Alt+KeyB');
+    await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyO`);
     await expect(headerPaneButton(page, 'editor')).toHaveAttribute('aria-pressed', 'true');
 
     await hideEditor(page);
-    await page.keyboard.press('ControlOrMeta+Alt+KeyS');
+    await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyS`);
     await expect(headerPaneButton(page, 'editor')).toHaveAttribute('aria-pressed', 'true');
   });
 });

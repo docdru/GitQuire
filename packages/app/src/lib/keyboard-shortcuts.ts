@@ -19,7 +19,6 @@ interface ShortcutMatchOptions {
   ctrlKey?: boolean;
   altKey?: boolean;
   shiftKey?: boolean;
-  allowShiftKey?: boolean;
   allowExtraModifiers?: boolean;
 }
 
@@ -85,23 +84,29 @@ export const SHORTCUT_CATEGORY_LABELS: Record<ShortcutCategory, MessageDescripto
 
 export const SHORTCUT_CATEGORY_ORDER = Object.keys(SHORTCUT_CATEGORY_LABELS) as ShortcutCategory[];
 
+function paneBinding(mac: string, code: string, windowsLinux: string): ShortcutBinding {
+  return {
+    mac,
+    windowsLinux,
+    match: {
+      mac: { code, metaKey: true, altKey: true },
+      windowsLinux: { code, altKey: true, shiftKey: true },
+    },
+  };
+}
+
 const KEYBOARD_SHORTCUT_DEFINITIONS = [
   {
     id: 'command-palette',
     category: 'general',
     title: msg`Command palette`,
-    description: msg`Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette.`,
+    description: msg`Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead.`,
     scope: msg`Global`,
     bindings: [
       {
         mac: '⌘ K',
         windowsLinux: 'Ctrl K',
         match: { key: 'k', mod: true },
-      },
-      {
-        mac: '⌥⌘ P',
-        windowsLinux: 'Ctrl Alt P',
-        match: { code: 'KeyP', anyMod: true, altKey: true, allowExtraModifiers: true },
       },
     ],
   },
@@ -119,13 +124,7 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     title: msg`New file`,
     description: msg`Create a file from the current document or folder context.`,
     scope: msg`Global outside text fields`,
-    bindings: [
-      {
-        mac: '⌥⌘ N',
-        windowsLinux: 'Ctrl Alt N',
-        match: { code: 'KeyN', anyMod: true, altKey: true, allowExtraModifiers: true },
-      },
-    ],
+    bindings: [paneBinding('⌥⌘ =', 'Equal', 'Alt Shift =')],
   },
   {
     id: 'toggle-files-sidebar',
@@ -133,13 +132,7 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     title: msg`Show or hide Files`,
     description: msg`Toggle the file sidebar.`,
     scope: msg`Global`,
-    bindings: [
-      {
-        mac: '⌥⌘ S',
-        windowsLinux: 'Ctrl Alt S',
-        match: { code: 'KeyS', anyMod: true, altKey: true, allowExtraModifiers: true },
-      },
-    ],
+    bindings: [paneBinding('⌥⌘ S', 'KeyS', 'Alt Shift S')],
   },
   {
     id: 'toggle-document-panel',
@@ -147,13 +140,7 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     title: msg`Show or hide document panel`,
     description: msg`Toggle the document panel.`,
     scope: msg`Global`,
-    bindings: [
-      {
-        mac: '⌥⌘ B',
-        windowsLinux: 'Ctrl Alt B',
-        match: { code: 'KeyB', anyMod: true, altKey: true, allowExtraModifiers: true },
-      },
-    ],
+    bindings: [paneBinding('⌥⌘ O', 'KeyO', 'Alt Shift O')],
   },
   {
     id: 'toggle-editor-mode',
@@ -161,13 +148,7 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     title: msg`Toggle source view`,
     description: msg`Switch between the visual and source editors, keeping your place.`,
     scope: msg`Editor`,
-    bindings: [
-      {
-        mac: '⌥⌘ M',
-        windowsLinux: 'Ctrl Alt M',
-        match: { code: 'KeyM', anyMod: true, altKey: true, allowExtraModifiers: true },
-      },
-    ],
+    bindings: [paneBinding('⌥⌘ X', 'KeyX', 'Alt Shift X')],
   },
   {
     id: 'toggle-agent-panel',
@@ -175,13 +156,7 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     title: msg`Show or hide agents`,
     description: msg`Toggle the right agents panel, where agent conversations live.`,
     scope: msg`Global`,
-    bindings: [
-      {
-        mac: '⌥⌘ A',
-        windowsLinux: 'Ctrl Alt A',
-        match: { code: 'KeyA', anyMod: true, altKey: true, allowExtraModifiers: true },
-      },
-    ],
+    bindings: [paneBinding('⌥⌘ .', 'Period', 'Alt Shift .')],
   },
   {
     id: 'file-tree-copy',
@@ -229,9 +204,7 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     title: msg`Find`,
     description: msg`Open or close visual-editor find.`,
     scope: msg`Visual editor`,
-    bindings: [
-      { mac: '⌘ F', windowsLinux: 'Ctrl F', match: { key: 'f', mod: true, allowShiftKey: true } },
-    ],
+    bindings: [{ mac: '⌘ F', windowsLinux: 'Ctrl F', match: { key: 'f', mod: true } }],
   },
   {
     id: 'replace',
@@ -241,10 +214,10 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     scope: msg`Visual editor`,
     bindings: [
       {
-        mac: '⌥⌘ F',
+        mac: '⇧⌘ F',
         windowsLinux: 'Ctrl H',
         match: {
-          mac: { key: 'f', mod: true, altKey: true },
+          mac: { key: 'f', mod: true, shiftKey: true },
           windowsLinux: { key: 'h', mod: true },
         },
       },
@@ -329,14 +302,6 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     bindings: [{ mac: '⌘ E', windowsLinux: 'Ctrl E' }],
   },
   {
-    id: 'format-highlight',
-    category: 'wysiwyg',
-    title: msg`Highlight`,
-    description: msg`Toggle highlight formatting.`,
-    scope: msg`Visual editor`,
-    bindings: [{ mac: '⇧⌘ H', windowsLinux: 'Ctrl Shift H' }],
-  },
-  {
     id: 'add-link',
     category: 'wysiwyg',
     title: msg`Add link`,
@@ -356,27 +321,7 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     title: msg`Comment on selection`,
     description: msg`Start a comment thread on the selected text.`,
     scope: msg`Editor selection`,
-    bindings: [
-      {
-        mac: '⇧⌘ M',
-        windowsLinux: 'Ctrl Shift M',
-        match: { key: 'm', mod: true, shiftKey: true },
-      },
-    ],
-  },
-  {
-    id: 'view-source-at-cursor',
-    category: 'wysiwyg',
-    title: msg`View in source`,
-    description: msg`Jump to the markdown source for the block at the cursor, centered and highlighted.`,
-    scope: msg`Visual editor`,
-    bindings: [
-      {
-        mac: '⌥⌘ E',
-        windowsLinux: 'Ctrl Alt E',
-        match: { code: 'KeyE', anyMod: true, altKey: true, allowExtraModifiers: true },
-      },
-    ],
+    bindings: [paneBinding('⌥⌘ Y', 'KeyY', 'Alt Shift Y')],
   },
   {
     id: 'history-undo-redo',
@@ -395,7 +340,7 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     title: msg`Paragraph`,
     description: msg`Convert the current block to a paragraph.`,
     scope: msg`Visual editor`,
-    bindings: [{ mac: '⌥⌘ 0', windowsLinux: 'Ctrl Alt 0' }],
+    bindings: [{ mac: '⌥⌘ 0', windowsLinux: 'Ctrl Shift 0' }],
   },
   {
     id: 'heading-levels',
@@ -403,7 +348,7 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     title: msg`Heading levels`,
     description: msg`Toggle heading levels 1 through 6.`,
     scope: msg`Visual editor`,
-    bindings: [{ mac: '⌥⌘ 1-6', windowsLinux: 'Ctrl Alt 1-6' }],
+    bindings: [{ mac: '⌥⌘ 1-6', windowsLinux: 'Ctrl Shift 1-6' }],
   },
   {
     id: 'list-bullet',
@@ -428,14 +373,6 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     description: msg`Toggle a task list.`,
     scope: msg`Visual editor`,
     bindings: [{ mac: '⇧⌘ 9', windowsLinux: 'Ctrl Shift 9' }],
-  },
-  {
-    id: 'code-block',
-    category: 'wysiwyg',
-    title: msg`Code block`,
-    description: msg`Toggle a fenced code block.`,
-    scope: msg`Visual editor`,
-    bindings: [{ mac: '⌥⌘ C', windowsLinux: 'Ctrl Alt C' }],
   },
   {
     id: 'hard-break',
@@ -745,6 +682,7 @@ const SPOKEN_SHORTCUT_REPLACEMENTS: Array<[RegExp, string]> = [
   [/\[/g, ' Left Bracket '],
   [/\]/g, ' Right Bracket '],
   [/,/g, ' Comma '],
+  [/(^|\s)\.(?=\s|$)/g, ' Period '],
   [/\bCtrl\b/g, ' Control '],
 ];
 
@@ -855,9 +793,5 @@ function matchesBinding(
     ? event.metaKey || event.ctrlKey
     : event.metaKey === expectedMeta && event.ctrlKey === expectedCtrl;
 
-  return (
-    modMatches &&
-    event.altKey === expectedAlt &&
-    (match.allowShiftKey || Boolean(event.shiftKey) === expectedShift)
-  );
+  return modMatches && event.altKey === expectedAlt && Boolean(event.shiftKey) === expectedShift;
 }

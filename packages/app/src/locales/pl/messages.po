@@ -3662,9 +3662,6 @@ msgstr "Ukryj panel boczny"
 msgid "Hide this file"
 msgstr "Ukryj ten plik"
 
-msgid "Highlight"
-msgstr "Podświetlenie"
-
 msgid "Highlight tips, warnings, and notes."
 msgstr "Podświetla wskazówki, ostrzeżenia i uwagi."
 
@@ -3955,9 +3952,6 @@ msgstr "Element {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "Przejdź do źródła Markdown bloku pod kursorem, wyróżniając go i przewijając na środek."
 
 msgid "just now"
 msgstr "przed chwilą"
@@ -6292,7 +6286,7 @@ msgstr "Szukaj emoji"
 msgid "Search failed."
 msgstr "Wyszukiwanie nie powiodło się."
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -7673,9 +7667,6 @@ msgstr "Blok zwijany"
 msgid "Toggle a bullet list."
 msgstr "Przełącz listę punktowaną."
 
-msgid "Toggle a fenced code block."
-msgstr "Przełącz blok kodu z ogrodzeniem."
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "Przełącz komentarz źródłowy w CodeMirrorie."
 
@@ -7693,9 +7684,6 @@ msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Przełącz poziomy nagłówków od 1 do 6."
-
-msgid "Toggle highlight formatting."
-msgstr "Przełącz formatowanie wyróżnienia."
 
 msgid "Toggle inline code formatting."
 msgstr "Przełącz formatowanie kodu liniowego."
@@ -8099,9 +8087,6 @@ msgstr "Wyświetl jako tekst"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "Zobacz różnicę dla edycji {burstNumber} w {docName}"
-
-msgid "View in source"
-msgstr "Zobacz w źródle"
 
 msgid "View in source markdown"
 msgstr "Zobacz w źródle markdown"

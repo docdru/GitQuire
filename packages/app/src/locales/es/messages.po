@@ -3662,9 +3662,6 @@ msgstr "Ocultar la barra lateral"
 msgid "Hide this file"
 msgstr "Ocultar este archivo"
 
-msgid "Highlight"
-msgstr "Resaltado"
-
 msgid "Highlight tips, warnings, and notes."
 msgstr "Resalta consejos, advertencias y notas."
 
@@ -3955,9 +3952,6 @@ msgstr "Elemento {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "Ir al código markdown del bloque donde está el cursor, centrado y resaltado."
 
 msgid "just now"
 msgstr "ahora mismo"
@@ -6292,7 +6286,7 @@ msgstr "Buscar emojis"
 msgid "Search failed."
 msgstr "Falló la búsqueda."
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -7673,9 +7667,6 @@ msgstr "Desplegable"
 msgid "Toggle a bullet list."
 msgstr "Activa o desactiva una lista con viñetas."
 
-msgid "Toggle a fenced code block."
-msgstr "Activa o desactiva un bloque de código delimitado."
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "Activa o desactiva un comentario en el código con CodeMirror."
 
@@ -7693,9 +7684,6 @@ msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Activa o desactiva los niveles de encabezado del 1 al 6."
-
-msgid "Toggle highlight formatting."
-msgstr "Activa o desactiva el resaltado."
 
 msgid "Toggle inline code formatting."
 msgstr "Activa o desactiva el código en línea."
@@ -8099,9 +8087,6 @@ msgstr "Ver como texto"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "Ver las diferencias de la edición {burstNumber} de {docName}"
-
-msgid "View in source"
-msgstr "Ver en el código"
 
 msgid "View in source markdown"
 msgstr "Ver en el markdown de origen"

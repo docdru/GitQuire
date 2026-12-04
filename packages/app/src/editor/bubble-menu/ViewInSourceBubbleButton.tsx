@@ -3,9 +3,7 @@ import type { Editor } from '@tiptap/react';
 import type { ReactNode } from 'react';
 import { Markdown } from '@/components/icons/markdown';
 import { Button } from '@/components/ui/button';
-import { Kbd } from '@/components/ui/kbd';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { formatShortcut, formatShortcutLabel } from '@/lib/keyboard-shortcuts';
 import { getEditorDocName } from '../extensions/doc-context';
 import { requestViewInSource } from '../mode-switch-landing';
 import { getYDoc } from '../utils/get-ydoc';
@@ -46,9 +44,6 @@ export function ViewInSourceBubbleButton({
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={8}>
         <span>{t`View in source markdown`}</span>
-        <Kbd aria-label={formatShortcutLabel('view-source-at-cursor')}>
-          {formatShortcut('view-source-at-cursor')}
-        </Kbd>
       </TooltipContent>
     </Tooltip>
   );

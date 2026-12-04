@@ -17,7 +17,8 @@ describe('keyboard shortcut registry', () => {
 
   test('formats spoken shortcut labels for accessible names', () => {
     expect(formatShortcutLabel('toggle-files-sidebar', 'mac')).toBe('Option Command S');
-    expect(formatShortcutLabel('toggle-files-sidebar', 'windowsLinux')).toBe('Control Alt S');
+    expect(formatShortcutLabel('toggle-files-sidebar', 'windowsLinux')).toBe('Alt Shift S');
+    expect(formatShortcutLabel('toggle-agent-panel', 'mac')).toBe('Option Command Period');
     expect(
       formatShortcutBindingLabel(
         { mac: '⌥⌘ ↑ / ⌥⌘ ↓', windowsLinux: 'Ctrl Alt ↑ / Ctrl Alt ↓' },
@@ -63,86 +64,66 @@ describe('keyboard shortcut registry', () => {
     ).toBe(false);
   });
 
-  test('matches CmdOrCtrl renderer shortcuts regardless of detected platform', () => {
-    expect(
-      matchesKeyboardShortcut(
-        { metaKey: false, ctrlKey: true, altKey: true, key: 's', code: 'KeyS' },
-        'toggle-files-sidebar',
-        'mac',
-      ),
-    ).toBe(true);
-    expect(
-      matchesKeyboardShortcut(
-        { metaKey: false, ctrlKey: false, altKey: true, key: 's', code: 'KeyS' },
-        'toggle-files-sidebar',
-        'mac',
-      ),
-    ).toBe(false);
+  test('pane shortcuts use Cmd+Option on macOS and Alt+Shift elsewhere, never Ctrl+Alt', () => {
+    const panes = [
+      { id: 'toggle-files-sidebar', code: 'KeyS', key: 's' },
+      { id: 'toggle-document-panel', code: 'KeyO', key: 'o' },
+      { id: 'toggle-editor-mode', code: 'KeyX', key: 'x' },
+      { id: 'toggle-agent-panel', code: 'Period', key: '.' },
+      { id: 'new-item', code: 'Equal', key: '=' },
+      { id: 'add-comment', code: 'KeyY', key: 'y' },
+    ] as const;
+    for (const pane of panes) {
+      const mac = { metaKey: true, ctrlKey: false, altKey: true, shiftKey: false, ...pane };
+      const other = { metaKey: false, ctrlKey: false, altKey: true, shiftKey: true, ...pane };
+      const ctrlAlt = { metaKey: false, ctrlKey: true, altKey: true, shiftKey: false, ...pane };
+      for (const shortcut of KEYBOARD_SHORTCUTS) {
+        const id = shortcut.id as KeyboardShortcutId;
+        expect(matchesKeyboardShortcut(mac, id, 'mac')).toBe(id === pane.id);
+        expect(matchesKeyboardShortcut(other, id, 'windowsLinux')).toBe(id === pane.id);
+        expect(matchesKeyboardShortcut(ctrlAlt, id, 'windowsLinux')).toBe(false);
+        expect(matchesKeyboardShortcut(other, id, 'mac')).toBe(false);
+      }
+    }
   });
 
-  test('matches new file on the Alt chord and leaves Cmd/Ctrl+N to the browser', () => {
-    expect(formatShortcut('new-item', 'mac')).toBe('⌥⌘ N');
-    expect(formatShortcut('new-item', 'windowsLinux')).toBe('Ctrl Alt N');
-    expect(
-      matchesKeyboardShortcut(
-        { metaKey: true, ctrlKey: false, altKey: true, key: 'n', code: 'KeyN' },
-        'new-item',
-        'mac',
-      ),
-    ).toBe(true);
-    expect(
-      matchesKeyboardShortcut(
-        { metaKey: false, ctrlKey: true, altKey: true, key: 'n', code: 'KeyN' },
-        'new-item',
-        'windowsLinux',
-      ),
-    ).toBe(true);
-    expect(
-      matchesKeyboardShortcut(
-        { metaKey: true, ctrlKey: false, altKey: false, key: 'n', code: 'KeyN' },
-        'new-item',
-        'mac',
-      ),
-    ).toBe(false);
-    expect(
-      matchesKeyboardShortcut(
-        { metaKey: false, ctrlKey: true, altKey: false, key: 'n', code: 'KeyN' },
-        'new-item',
-        'windowsLinux',
-      ),
-    ).toBe(false);
+  test('leaves Cmd/Ctrl+N and Cmd+Option+N to the browser', () => {
+    expect(formatShortcut('new-item', 'mac')).toBe('⌥⌘ =');
+    expect(formatShortcut('new-item', 'windowsLinux')).toBe('Alt Shift =');
+    for (const altKey of [false, true]) {
+      expect(
+        matchesKeyboardShortcut(
+          { metaKey: true, ctrlKey: false, altKey, key: 'n', code: 'KeyN' },
+          'new-item',
+          'mac',
+        ),
+      ).toBe(false);
+      expect(
+        matchesKeyboardShortcut(
+          { metaKey: false, ctrlKey: true, altKey, key: 'n', code: 'KeyN' },
+          'new-item',
+          'windowsLinux',
+        ),
+      ).toBe(false);
+    }
   });
 
   test('formats the toggle-agent-panel shortcut like the other panel toggles', () => {
-    expect(formatShortcut('toggle-agent-panel', 'mac')).toBe('⌥⌘ A');
-    expect(formatShortcut('toggle-agent-panel', 'windowsLinux')).toBe('Ctrl Alt A');
+    expect(formatShortcut('toggle-agent-panel', 'mac')).toBe('⌥⌘ .');
+    expect(formatShortcut('toggle-agent-panel', 'windowsLinux')).toBe('Alt Shift .');
   });
 
-  test('matches toggle-agent-panel on the Alt chord and leaves Cmd/Ctrl+L to the browser', () => {
+  test('matches toggle-agent-panel by key position and leaves Cmd/Ctrl+L to the browser', () => {
     expect(
       matchesKeyboardShortcut(
-        { metaKey: true, ctrlKey: false, altKey: true, key: 'å', code: 'KeyA' },
+        { metaKey: true, ctrlKey: false, altKey: true, key: '≥', code: 'Period' },
         'toggle-agent-panel',
         'mac',
       ),
     ).toBe(true);
     expect(
       matchesKeyboardShortcut(
-        { metaKey: false, ctrlKey: true, altKey: true, key: 'a', code: 'KeyA' },
-        'toggle-agent-panel',
-        'windowsLinux',
-      ),
-    ).toBe(true);
-    expect(
-      matchesKeyboardShortcut(
-        { metaKey: true, ctrlKey: false, altKey: false, key: 'a', code: 'KeyA' },
-        'toggle-agent-panel',
-        'mac',
-      ),
-    ).toBe(false);
-    expect(
-      matchesKeyboardShortcut(
-        { metaKey: false, ctrlKey: false, altKey: true, key: 'a', code: 'KeyA' },
+        { metaKey: true, ctrlKey: false, altKey: false, key: '.', code: 'Period' },
         'toggle-agent-panel',
         'mac',
       ),
@@ -165,50 +146,24 @@ describe('keyboard shortcut registry', () => {
 
   test('ignores AltGr keystrokes, which Windows reports as Ctrl+Alt', () => {
     const altGraphHeld = (key: string) => key === 'AltGraph';
-    const noAltGraph = () => false;
-    const euroSign = { metaKey: false, ctrlKey: true, altKey: true, key: '€', code: 'KeyE' };
-    expect(
-      matchesKeyboardShortcut(
-        { ...euroSign, getModifierState: altGraphHeld },
-        'view-source-at-cursor',
-        'windowsLinux',
-      ),
-    ).toBe(false);
-    expect(
-      matchesKeyboardShortcut(
-        { ...euroSign, key: 'e', getModifierState: noAltGraph },
-        'view-source-at-cursor',
-        'windowsLinux',
-      ),
-    ).toBe(true);
-    expect(
-      matchesKeyboardShortcut(
-        {
-          metaKey: false,
-          ctrlKey: true,
-          altKey: true,
-          key: 'µ',
-          code: 'KeyM',
-          getModifierState: altGraphHeld,
-        },
-        'toggle-editor-mode',
-        'windowsLinux',
-      ),
-    ).toBe(false);
-    expect(
-      matchesKeyboardShortcut(
-        {
-          metaKey: true,
-          ctrlKey: false,
-          altKey: true,
-          key: '€',
-          code: 'KeyE',
-          getModifierState: altGraphHeld,
-        },
-        'view-source-at-cursor',
-        'mac',
-      ),
-    ).toBe(true);
+    for (const shortcut of KEYBOARD_SHORTCUTS) {
+      const id = shortcut.id as KeyboardShortcutId;
+      expect(
+        matchesKeyboardShortcut(
+          {
+            metaKey: false,
+            ctrlKey: true,
+            altKey: true,
+            shiftKey: true,
+            key: 'Ś',
+            code: 'KeyS',
+            getModifierState: altGraphHeld,
+          },
+          id,
+          'windowsLinux',
+        ),
+      ).toBe(false);
+    }
   });
 
   test('matches command palette on exact Cmd/Ctrl+K only', () => {
@@ -292,18 +247,10 @@ describe('keyboard shortcut registry', () => {
     expect(matchesKeyboardShortcut(exactCmdK, 'command-palette', 'mac')).toBe(true);
   });
 
-  test('opens the command palette on the Alt+P chord, which add-link never claims', () => {
-    const macChord = { metaKey: true, ctrlKey: false, altKey: true, key: 'π', code: 'KeyP' };
-    expect(matchesKeyboardShortcut(macChord, 'command-palette', 'mac')).toBe(true);
-    expect(matchesKeyboardShortcut(macChord, 'add-link', 'mac')).toBe(false);
-
-    const otherChord = { metaKey: false, ctrlKey: true, altKey: true, key: 'p', code: 'KeyP' };
-    expect(matchesKeyboardShortcut(otherChord, 'command-palette', 'windowsLinux')).toBe(true);
-    expect(matchesKeyboardShortcut(otherChord, 'add-link', 'windowsLinux')).toBe(false);
-
+  test('leaves Cmd+Option+P to the browser', () => {
     expect(
       matchesKeyboardShortcut(
-        { metaKey: false, ctrlKey: false, altKey: true, key: 'π', code: 'KeyP' },
+        { metaKey: true, ctrlKey: false, altKey: true, key: 'π', code: 'KeyP' },
         'command-palette',
         'mac',
       ),
@@ -335,11 +282,18 @@ describe('keyboard shortcut registry', () => {
   test('matches source-aware replace shortcuts per platform', () => {
     expect(
       matchesKeyboardShortcut(
-        { metaKey: true, ctrlKey: false, altKey: true, key: 'f' },
+        { metaKey: true, ctrlKey: false, altKey: false, shiftKey: true, key: 'f' },
         'replace',
         'mac',
       ),
     ).toBe(true);
+    expect(
+      matchesKeyboardShortcut(
+        { metaKey: true, ctrlKey: false, altKey: true, key: 'ƒ', code: 'KeyF' },
+        'replace',
+        'mac',
+      ),
+    ).toBe(false);
     expect(
       matchesKeyboardShortcut(
         { metaKey: false, ctrlKey: true, altKey: false, key: 'h' },
@@ -397,14 +351,10 @@ describe('keyboard shortcut registry', () => {
     ).toBe(true);
   });
 
-  test('matches find shortcut with Shift held through allowShiftKey', () => {
-    expect(
-      matchesKeyboardShortcut(
-        { metaKey: true, ctrlKey: false, altKey: false, shiftKey: true, key: 'f' },
-        'find',
-        'mac',
-      ),
-    ).toBe(true);
+  test('find leaves Shift+Cmd+F to replace', () => {
+    const shiftCmdF = { metaKey: true, ctrlKey: false, altKey: false, shiftKey: true, key: 'f' };
+    expect(matchesKeyboardShortcut(shiftCmdF, 'find', 'mac')).toBe(false);
+    expect(matchesKeyboardShortcut(shiftCmdF, 'replace', 'mac')).toBe(true);
   });
 
   test('detects editable shortcut targets', () => {
@@ -414,60 +364,27 @@ describe('keyboard shortcut registry', () => {
     expect(isEditableShortcutTarget({ tagName: 'BUTTON' })).toBe(false);
   });
 
-  test('formats the mode-switch shortcuts per platform', () => {
-    expect(formatShortcut('toggle-editor-mode', 'mac')).toBe('⌥⌘ M');
-    expect(formatShortcut('toggle-editor-mode', 'windowsLinux')).toBe('Ctrl Alt M');
-    expect(formatShortcut('view-source-at-cursor', 'mac')).toBe('⌥⌘ E');
-    expect(formatShortcut('view-source-at-cursor', 'windowsLinux')).toBe('Ctrl Alt E');
+  test('formats the mode-switch shortcut per platform', () => {
+    expect(formatShortcut('toggle-editor-mode', 'mac')).toBe('⌥⌘ X');
+    expect(formatShortcut('toggle-editor-mode', 'windowsLinux')).toBe('Alt Shift X');
   });
 
-  test('registers the mode-switch commands in their shortcut-help categories', () => {
+  test('registers the mode-switch command in the general category', () => {
     const byId = new Map(KEYBOARD_SHORTCUTS.map((shortcut) => [shortcut.id, shortcut]));
     expect(byId.get('toggle-editor-mode')?.category).toBe('general');
-    expect(byId.get('view-source-at-cursor')?.category).toBe('wysiwyg');
   });
 
-  test('the mode-switch chords match only their own id across the whole registry', () => {
-    const chords = [
-      { id: 'toggle-editor-mode', code: 'KeyM', key: 'm' },
-      { id: 'view-source-at-cursor', code: 'KeyE', key: 'e' },
-    ] as const;
-    for (const chord of chords) {
-      const macEvent = {
-        metaKey: true,
-        ctrlKey: false,
-        altKey: true,
-        shiftKey: false,
-        key: chord.key,
-        code: chord.code,
-      };
-      const winEvent = {
-        metaKey: false,
-        ctrlKey: true,
-        altKey: true,
-        shiftKey: false,
-        key: chord.key,
-        code: chord.code,
-      };
-      for (const shortcut of KEYBOARD_SHORTCUTS) {
-        const id = shortcut.id as KeyboardShortcutId;
-        expect(matchesKeyboardShortcut(macEvent, id, 'mac')).toBe(id === chord.id);
-        expect(matchesKeyboardShortcut(winEvent, id, 'windowsLinux')).toBe(id === chord.id);
-      }
-    }
-  });
-
-  test('the mode toggle requires its Alt modifier so it never steals Cmd+M', () => {
+  test('the mode toggle requires its Option modifier so it never steals Cmd+X', () => {
     expect(
       matchesKeyboardShortcut(
-        { metaKey: true, ctrlKey: false, altKey: false, key: 'm', code: 'KeyM' },
+        { metaKey: true, ctrlKey: false, altKey: false, key: 'x', code: 'KeyX' },
         'toggle-editor-mode',
         'mac',
       ),
     ).toBe(false);
     expect(
       matchesKeyboardShortcut(
-        { metaKey: false, ctrlKey: false, altKey: false, key: 'm', code: 'KeyM' },
+        { metaKey: false, ctrlKey: false, altKey: false, key: 'x', code: 'KeyX' },
         'toggle-editor-mode',
         'mac',
       ),

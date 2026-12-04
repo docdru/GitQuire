@@ -337,24 +337,24 @@ test.describe('non-embedded UA', () => {
     await page.goto('/#/qa-017');
     await waitForActiveProviderSynced(page);
     expect(await leftSidebarState(page)).toBe('expanded');
-    await page.keyboard.press('ControlOrMeta+Alt+KeyS');
+    await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyS`);
     await expect(page.locator('[data-sidebar="trigger"]')).toHaveAttribute(
       'aria-expanded',
       'false',
     );
-    await page.keyboard.press('ControlOrMeta+Alt+KeyS');
+    await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyS`);
     await expect(page.locator('[data-sidebar="trigger"]')).toHaveAttribute('aria-expanded', 'true');
   });
 
-  test('QA-018: ⌥⌘B toggles right doc-panel (web, non-Electron)', async ({ page, api }) => {
+  test('QA-018: ⌥⌘O toggles right doc-panel (web, non-Electron)', async ({ page, api }) => {
     await seedDoc(api, 'qa-018');
     await page.setViewportSize(WIDE);
     await page.goto('/#/qa-018');
     await waitForActiveProviderSynced(page);
     expect(await docPanelOpen(page)).toBe(true);
-    await page.keyboard.press('ControlOrMeta+Alt+KeyB');
+    await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyO`);
     await expect(page.locator('[data-doc-panel-toggle]')).toHaveAttribute('aria-expanded', 'false');
-    await page.keyboard.press('ControlOrMeta+Alt+KeyB');
+    await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyO`);
     await expect(page.locator('[data-doc-panel-toggle]')).toHaveAttribute('aria-expanded', 'true');
   });
 
@@ -520,12 +520,12 @@ test.describe('non-embedded UA', () => {
     expect(sizeProbe.width, 'doc-panel width is 0 at first paint').toBe(0);
   });
 
-  test('QA-036: ⌥⌘B in folder view does NOT write a spurious right pin', async ({ page, api }) => {
+  test('QA-036: ⌥⌘O in folder view does NOT write a spurious right pin', async ({ page, api }) => {
     await api.seedDocs([{ name: 'qa-036-folder/qa-036-doc', markdown: '# qa-036\n\nbody' }]);
     await page.setViewportSize(WIDE);
     await page.goto('/#/qa-036-folder');
     await page.waitForLoadState('domcontentloaded');
-    await page.keyboard.press('ControlOrMeta+Alt+KeyB');
+    await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyO`);
     await expect
       .poll(() => readPinsFromPage(page), { timeout: 1000, intervals: [200, 200, 200] })
       .toBeNull();
@@ -547,8 +547,8 @@ test.describe('non-embedded UA', () => {
       'Option Command S',
     );
     const rightLabel = await page.locator('[data-doc-panel-toggle]').getAttribute('aria-label');
-    expect(rightLabel, 'right toggle aria-label includes spoken Option Command B').toContain(
-      'Option Command B',
+    expect(rightLabel, 'right toggle aria-label includes spoken Option Command O').toContain(
+      'Option Command O',
     );
     const leftTitle = await page.locator('[data-sidebar="trigger"]').getAttribute('title');
     expect(leftTitle).toBeNull();

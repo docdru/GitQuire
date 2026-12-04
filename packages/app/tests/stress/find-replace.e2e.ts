@@ -14,7 +14,7 @@ function uniqueDocName(label: string): string {
 }
 
 function replaceShortcut(): string {
-  return process.platform === 'darwin' ? 'Meta+Alt+F' : 'Control+H';
+  return process.platform === 'darwin' ? 'Meta+Shift+F' : 'Control+H';
 }
 
 async function getYText(page: Page): Promise<string> {

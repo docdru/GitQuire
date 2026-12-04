@@ -3662,9 +3662,6 @@ msgstr "Masquer la barre latérale"
 msgid "Hide this file"
 msgstr "Masquer ce fichier"
 
-msgid "Highlight"
-msgstr "Surlignage"
-
 msgid "Highlight tips, warnings, and notes."
 msgstr "Mettez en avant des conseils, des avertissements et des remarques."
 
@@ -3955,9 +3952,6 @@ msgstr "Élément {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "Va à la source markdown du bloc situé au curseur, centrée et mise en évidence."
 
 msgid "just now"
 msgstr "à l'instant"
@@ -6292,7 +6286,7 @@ msgstr "Rechercher un émoji"
 msgid "Search failed."
 msgstr "La recherche a échoué."
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -7673,9 +7667,6 @@ msgstr "Bloc repliable"
 msgid "Toggle a bullet list."
 msgstr "Bascule une liste à puces."
 
-msgid "Toggle a fenced code block."
-msgstr "Bascule un bloc de code délimité."
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "Bascule un commentaire de source via CodeMirror."
 
@@ -7693,9 +7684,6 @@ msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Bascule les niveaux de titre 1 à 6."
-
-msgid "Toggle highlight formatting."
-msgstr "Bascule la mise en forme surlignée."
 
 msgid "Toggle inline code formatting."
 msgstr "Bascule la mise en forme code en ligne."
@@ -8099,9 +8087,6 @@ msgstr "Afficher comme texte"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "Voir les différences de la modification {burstNumber} de {docName}"
-
-msgid "View in source"
-msgstr "Voir dans la source"
 
 msgid "View in source markdown"
 msgstr "Voir dans la source markdown"

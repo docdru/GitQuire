@@ -545,11 +545,10 @@ describe('EditorPane mode switch promotes the preview tab', () => {
     act(() => {
       window.dispatchEvent(
         new KeyboardEvent('keydown', {
-          code: 'KeyM',
-          key: 'm',
+          code: 'KeyX',
+          key: 'x',
           altKey: true,
-          metaKey: true,
-          ctrlKey: true,
+          ...(isMacOS() ? { metaKey: true } : { shiftKey: true }),
           bubbles: true,
         }),
       );
@@ -636,14 +635,14 @@ describe('EditorPane keeps the Agents pane and view-in-source wiring', () => {
     await renderEditorPane();
 
     const init: KeyboardEventInit = {
-      key: 'a',
-      code: 'KeyA',
+      key: '.',
+      code: 'Period',
       altKey: true,
       cancelable: true,
       bubbles: true,
     };
     if (isMacOS()) init.metaKey = true;
-    else init.ctrlKey = true;
+    else init.shiftKey = true;
     const event = new KeyboardEvent('keydown', init);
     act(() => {
       window.dispatchEvent(event);

@@ -3658,9 +3658,6 @@ msgstr "সাইডবার লুকান"
 msgid "Hide this file"
 msgstr "এই ফাইলটি লুকান"
 
-msgid "Highlight"
-msgstr "হাইলাইট"
-
 msgid "Highlight tips, warnings, and notes."
 msgstr "পরামর্শ, সতর্কতা ও নোট হাইলাইট করুন।"
 
@@ -3951,9 +3948,6 @@ msgstr "আইটেম {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "কার্সরে থাকা ব্লকের markdown সোর্সে যান, মাঝখানে ও হাইলাইট করা অবস্থায়।"
 
 msgid "just now"
 msgstr "এইমাত্র"
@@ -6288,7 +6282,7 @@ msgstr "ইমোজি খুঁজুন"
 msgid "Search failed."
 msgstr "অনুসন্ধান ব্যর্থ।"
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -7669,9 +7663,6 @@ msgstr "টগল"
 msgid "Toggle a bullet list."
 msgstr "বুলেট তালিকা চালু বা বন্ধ করুন।"
 
-msgid "Toggle a fenced code block."
-msgstr "বেড়া দেওয়া কোড ব্লক চালু বা বন্ধ করুন।"
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "CodeMirror-এর মাধ্যমে একটি সোর্স মন্তব্য চালু বা বন্ধ করুন।"
 
@@ -7689,9 +7680,6 @@ msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "শিরোনামের স্তর ১ থেকে ৬ চালু বা বন্ধ করুন।"
-
-msgid "Toggle highlight formatting."
-msgstr "হাইলাইট বিন্যাস চালু বা বন্ধ করুন।"
 
 msgid "Toggle inline code formatting."
 msgstr "ইনলাইন কোড বিন্যাস চালু বা বন্ধ করুন।"
@@ -8095,9 +8083,6 @@ msgstr "লেখা হিসেবে দেখুন"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "{docName}-এর সম্পাদনা {burstNumber}-এর পার্থক্য দেখুন"
-
-msgid "View in source"
-msgstr "সোর্সে দেখুন"
 
 msgid "View in source markdown"
 msgstr "সোর্স markdown-এ দেখুন"

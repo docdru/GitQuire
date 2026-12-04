@@ -3662,9 +3662,6 @@ msgstr "سائیڈ بار چھپائیں"
 msgid "Hide this file"
 msgstr "یہ فائل چھپائیں"
 
-msgid "Highlight"
-msgstr "نمایاں کریں"
-
 msgid "Highlight tips, warnings, and notes."
 msgstr "مشورے، انتباہات اور نوٹس نمایاں کریں۔"
 
@@ -3955,9 +3952,6 @@ msgstr "آئٹم {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "کرسر والے بلاک کے Markdown سورس پر جائیں، بیچ میں اور نمایاں۔"
 
 msgid "just now"
 msgstr "ابھی ابھی"
@@ -6292,7 +6286,7 @@ msgstr "ایموجی تلاش کریں"
 msgid "Search failed."
 msgstr "تلاش ناکام رہی۔"
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -7673,9 +7667,6 @@ msgstr "ٹوگل"
 msgid "Toggle a bullet list."
 msgstr "بلٹ فہرست بدلیں۔"
 
-msgid "Toggle a fenced code block."
-msgstr "باڑ والا کوڈ بلاک بدلیں۔"
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "CodeMirror کے ذریعے سورس کا تبصرہ بدلیں۔"
 
@@ -7693,9 +7684,6 @@ msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "عنوان کی سطحیں 1 سے 6 تک بدلیں۔"
-
-msgid "Toggle highlight formatting."
-msgstr "نمایاں کرنے کی فارمیٹنگ بدلیں۔"
 
 msgid "Toggle inline code formatting."
 msgstr "اِن لائن کوڈ کی فارمیٹنگ بدلیں۔"
@@ -8099,9 +8087,6 @@ msgstr "متن کے طور پر دیکھیں"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "{docName} کی ترمیم {burstNumber} کا فرق دیکھیں"
-
-msgid "View in source"
-msgstr "سورس میں دیکھیں"
 
 msgid "View in source markdown"
 msgstr "سورس Markdown میں دیکھیں"
