@@ -228,7 +228,10 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
           update();
         },
         onUpdate(props: SuggestionProps<MentionItem>) {
-          if (props.query !== current?.query) moved = false;
+          if (props.query !== current?.query) {
+            moved = false;
+            selected = 0;
+          }
           current = props;
           selected = Math.min(selected, Math.max(0, props.items.length - 1));
           update();
