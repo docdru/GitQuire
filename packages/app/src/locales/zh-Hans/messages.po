@@ -3569,9 +3569,6 @@ msgstr ""
 msgid "Header row on/off"
 msgstr ""
 
-msgid "Heading"
-msgstr ""
-
 msgid "Heading {level}"
 msgstr ""
 
@@ -3921,6 +3918,9 @@ msgid "Insert a markdown hard break."
 msgstr "插入一个 markdown 强制换行。"
 
 msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
+
+msgid "Insert block"
 msgstr ""
 
 msgid "Insert column left"
