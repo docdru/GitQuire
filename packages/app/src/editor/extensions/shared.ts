@@ -70,14 +70,6 @@ export const sharedExtensions = [
   CellInsertionGate,
   SlashCommand.configure({
     itemsSources: [...SLASH_ITEM_SOURCES],
-    categoryLabels: {
-      skills: 'Skills',
-      content: 'Components',
-      layout: 'Layout',
-      media: 'Media',
-      data: 'Data',
-      embed: 'Embeds',
-    },
   }),
   SuggestionCompositionEnd,
   FormattingShortcuts,

@@ -16,6 +16,7 @@ import type { SlashCommandContext, SlashCommandItem } from './items';
 import { nextMirrorSourceName } from './mirror-source-name.ts';
 import imagePreview from './preview-assets/image-preview.png';
 import videoPreview from './preview-assets/video-preview.png';
+import { slashGroupForDescriptor } from './slash-groups.ts';
 
 interface PreviewConfig {
   description: MessageDescriptor;
@@ -435,7 +436,7 @@ function getToggleHeadingItems(desc: JsxComponentDescriptor): SlashCommandItem[]
     name: `component-Toggle-heading${level}`,
     label: t`Toggle heading ${level}`,
     icon: resolveIcon(desc.icon),
-    category: desc.category ?? 'content',
+    category: slashGroupForDescriptor(desc.name),
     command: createInsertCommand(desc, { heading: level }),
     aliases: [`toggle h${level}`, `th${level}`, 'collapsible heading', 'fold heading'],
     description: t`Collapsible section whose title is a level ${level} heading.`,
@@ -491,7 +492,7 @@ export function getComponentItems(): SlashCommandItem[] {
       name: `component-${desc.name}`,
       label: desc.displayName ?? desc.name,
       icon: resolveIcon(desc.icon),
-      category: desc.category ?? 'content',
+      category: slashGroupForDescriptor(desc.name),
       command: createInsertCommand(desc),
       aliases: desc.searchTerms,
       description: desc.description,
@@ -532,7 +533,7 @@ export function getInlineComponentItems(): SlashCommandItem[] {
       name: 'link',
       label: t`Link`,
       icon: Link2,
-      category: 'insert',
+      category: 'pages',
       aliases: [
         'url',
         'href',
@@ -586,7 +587,7 @@ export function getInlineComponentItems(): SlashCommandItem[] {
       name: 'component-Tag',
       label: t`Tag`,
       icon: Hash,
-      category: 'content',
+      category: 'pages',
       aliases: ['#', 'hashtag', 'label'],
       description: t`Inline tag (#tagname) that links pages with the same tag.`,
       preview: {

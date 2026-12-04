@@ -1338,9 +1338,6 @@ msgstr "ابنِ العالم الذي تدور فيه قصتك وتتبّعه. 
 msgid "Bullet list"
 msgstr "قائمة نقطية"
 
-msgid "Bullet List"
-msgstr "قائمة نقطية"
-
 msgid "Bulleted list"
 msgstr ""
 
@@ -1604,9 +1601,6 @@ msgid "Code"
 msgstr "كود"
 
 msgid "Code block"
-msgstr "كتلة كود"
-
-msgid "Code Block"
 msgstr "كتلة كود"
 
 msgid "Code block language: {currentLabel}. Click to change."
@@ -2433,6 +2427,9 @@ msgstr "تجاهل الإشعار"
 
 msgid "Display text"
 msgstr "نص العرض"
+
+msgid "Divider"
+msgstr ""
 
 msgid "Doc mention suggestions"
 msgstr "اقتراحات ذكر المستندات"
@@ -3539,6 +3536,12 @@ msgstr "فاصل صريح"
 msgid "Hard to use"
 msgstr "صعب الاستخدام"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
 msgstr ""
 
@@ -3866,11 +3869,11 @@ msgstr "وسم مضمَّن للتجميع عبر المستندات."
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "رياضيات LaTeX مضمَّنة تُعرض بواسطة KaTeX."
 
-msgid "Inline Math"
-msgstr "رياضيات مضمَّنة"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "خصائص الرياضيات المضمَّنة"
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline row for a downloadable file. Drag-drop also works."
 msgstr "صف مضمَّن لملف قابل للتنزيل. السحب والإفلات يعمل أيضًا."
@@ -4317,6 +4320,9 @@ msgid "MCP"
 msgstr ""
 
 msgid "Me (@{mine})"
+msgstr ""
+
+msgid "Media and files"
 msgstr ""
 
 msgid "Medium section heading."
@@ -4829,11 +4835,11 @@ msgstr "لا توجد مستودعات مطابقة."
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "لا توجد كتلة مصدر مرآة في {docName} تطابق النص في هذا الحقل. أفرغه لعرضها كلها."
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "لا توجد كتل مصدر المرآة في {docName}"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "لا روابط صادرة"
@@ -5041,6 +5047,9 @@ msgstr ""
 
 msgid "Number"
 msgstr "رقم"
+
+msgid "Numbered list"
+msgstr ""
 
 msgid "Numbered list of items."
 msgstr "قائمة عناصر مرقّمة."
@@ -5267,9 +5276,6 @@ msgstr "أو لاستخدام تسجيل الدخول عبر المتصفح بد
 msgid "Ordered list"
 msgstr "قائمة مرتّبة"
 
-msgid "Ordered List"
-msgstr "قائمة مرتّبة"
-
 msgid "Organization connectors"
 msgstr ""
 
@@ -5353,6 +5359,9 @@ msgstr "الصفحة غير موجودة"
 
 msgid "page-name"
 msgstr "page-name"
+
+msgid "Pages and people"
+msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "تُضمَّن الصفحات أول مرة يحتاجها فيها بحث."
@@ -6412,9 +6421,6 @@ msgstr "يجري الإرسال"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "يُرسل إلى <0>{endpointHost}</0> لتضمين محتواك. يُخزَّن خارج المشروع."
 
-msgid "Separator"
-msgstr "فاصل"
-
 msgid "Server can't open documents"
 msgstr "لا يستطيع الخادم فتح المستندات"
 
@@ -6868,6 +6874,9 @@ msgstr "يُخزَّن في <0>.gitquire/templates/</0> في هذا المشرو
 msgid "Strikethrough"
 msgstr "يتوسطه خط"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "النمط"
 
@@ -7019,9 +7028,6 @@ msgid "Take a piece of writing from a rough idea to a finished draft to somethin
 msgstr "خذ نصًا من فكرة أولية إلى مسودة مكتملة إلى شيء جاهز للمشاركة. مناسب للتدوينات أو المقالات أو أي شيء تريد أن يمر بمراحل واضحة."
 
 msgid "Task list"
-msgstr "قائمة مهام"
-
-msgid "Task List"
 msgstr "قائمة مهام"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7636,12 +7642,6 @@ msgstr "بدّل القائمة المرتّبة."
 
 msgid "Toggle bold formatting."
 msgstr "بدّل التنسيق العريض."
-
-msgid "Toggle header column"
-msgstr "تبديل عمود الرأس"
-
-msgid "Toggle header row"
-msgstr "تبديل صف الرأس"
 
 msgid "Toggle heading {level}"
 msgstr ""

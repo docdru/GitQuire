@@ -198,8 +198,8 @@ describe('emoji item', () => {
     return item;
   };
 
-  test('lives in the insert category and is reachable via the ":" alias', () => {
-    expect(emojiItem().category).toBe('insert');
+  test('lives in the text group and is reachable via the ":" alias', () => {
+    expect(emojiItem().category).toBe('text');
     const result = filterItems(getSlashCommandItems(), ':');
     expect(result.some((i) => i.name === 'emoji')).toBe(true);
   });

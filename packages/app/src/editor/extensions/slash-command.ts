@@ -5,6 +5,7 @@ import Suggestion, { type SuggestionKeyDownProps, type SuggestionProps } from '@
 import { applySlashCommandItem } from '../slash-command/apply-item';
 import { filterItems, getSlashCommandItems, type SlashCommandItem } from '../slash-command/items';
 import { SlashCommandMenu } from '../slash-command/SlashCommandMenu';
+import { SLASH_GROUP_ORDER } from '../slash-command/slash-groups';
 import { isSelectionInTableCell } from '../table-cell-context';
 import { suggestionAllow } from './suggestion-allow';
 import {
@@ -77,10 +78,7 @@ export const SlashCommand = Extension.create<SlashCommandOptions>({
   addOptions() {
     return {
       itemsSources: [getSlashCommandItems],
-      categoryLabels: {
-        basic: 'Basic blocks',
-        insert: 'Insert',
-      },
+      categoryLabels: {},
     };
   },
 
@@ -101,7 +99,7 @@ export const SlashCommand = Extension.create<SlashCommandOptions>({
           buildSlashMenuItems({
             sources: extension.options.itemsSources,
             categoryOrder: [
-              ...new Set(['basic', 'insert', ...Object.keys(extension.options.categoryLabels)]),
+              ...new Set([...SLASH_GROUP_ORDER, ...Object.keys(extension.options.categoryLabels)]),
             ],
             query,
             state: editor.state,

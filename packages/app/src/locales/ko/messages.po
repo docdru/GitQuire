@@ -1338,9 +1338,6 @@ msgstr "이야기 속 세계를 만들고 관리합니다. 캐릭터, 장소, �
 msgid "Bullet list"
 msgstr "글머리 기호 목록"
 
-msgid "Bullet List"
-msgstr "글머리 기호 목록"
-
 msgid "Bulleted list"
 msgstr ""
 
@@ -1604,9 +1601,6 @@ msgid "Code"
 msgstr "코드"
 
 msgid "Code block"
-msgstr "코드 블록"
-
-msgid "Code Block"
 msgstr "코드 블록"
 
 msgid "Code block language: {currentLabel}. Click to change."
@@ -2433,6 +2427,9 @@ msgstr "알림 닫기"
 
 msgid "Display text"
 msgstr "표시 텍스트"
+
+msgid "Divider"
+msgstr ""
 
 msgid "Doc mention suggestions"
 msgstr "문서 멘션 제안"
@@ -3539,6 +3536,12 @@ msgstr "하드 줄바꿈"
 msgid "Hard to use"
 msgstr "사용하기 어려움"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
 msgstr ""
 
@@ -3866,11 +3869,11 @@ msgstr "문서 간 그룹화에 사용하는 인라인 해시태그입니다."
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "KaTeX로 렌더링되는 인라인 LaTeX 수식입니다."
 
-msgid "Inline Math"
-msgstr "인라인 수식"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "인라인 수식 속성"
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline row for a downloadable file. Drag-drop also works."
 msgstr "다운로드 가능한 파일을 위한 인라인 행입니다. 드래그 앤 드롭도 사용할 수 있습니다."
@@ -4317,6 +4320,9 @@ msgid "MCP"
 msgstr ""
 
 msgid "Me (@{mine})"
+msgstr ""
+
+msgid "Media and files"
 msgstr ""
 
 msgid "Medium section heading."
@@ -4829,11 +4835,11 @@ msgstr "일치하는 저장소가 없습니다."
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "{docName}에 이 입력란의 텍스트와 일치하는 미러 소스 블록이 없습니다. 모두 보려면 입력란을 비우세요."
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "{docName}에 미러 소스 블록이 없습니다"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "나가는 링크 없음"
@@ -5041,6 +5047,9 @@ msgstr ""
 
 msgid "Number"
 msgstr "숫자"
+
+msgid "Numbered list"
+msgstr ""
 
 msgid "Numbered list of items."
 msgstr "번호 매기기 목록입니다."
@@ -5267,9 +5276,6 @@ msgstr "또는 브라우저 로그인을 사용하려면:"
 msgid "Ordered list"
 msgstr "번호 매기기 목록"
 
-msgid "Ordered List"
-msgstr "번호 매기기 목록"
-
 msgid "Organization connectors"
 msgstr ""
 
@@ -5353,6 +5359,9 @@ msgstr "페이지를 찾을 수 없습니다"
 
 msgid "page-name"
 msgstr "page-name"
+
+msgid "Pages and people"
+msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "검색에 필요할 때 페이지를 처음 임베딩합니다."
@@ -6412,9 +6421,6 @@ msgstr "보내는 중"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "콘텐츠를 임베딩하기 위해 <0>{endpointHost}</0>로 전송합니다. 프로젝트 외부에 저장합니다."
 
-msgid "Separator"
-msgstr "구분선"
-
 msgid "Server can't open documents"
 msgstr "서버에서 문서를 열 수 없습니다"
 
@@ -6868,6 +6874,9 @@ msgstr "이 프로젝트의 <0>.gitquire/templates/</0>에 저장됩니다. 모�
 msgid "Strikethrough"
 msgstr "취소선"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "스타일"
 
@@ -7020,9 +7029,6 @@ msgstr "글을 거친 아이디어에서 완성된 초안으로, 공유할 준�
 
 msgid "Task list"
 msgstr "작업 목록"
-
-msgid "Task List"
-msgstr "할 일 목록"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
@@ -7636,12 +7642,6 @@ msgstr "번호 매기기 목록을 전환합니다."
 
 msgid "Toggle bold formatting."
 msgstr "굵게 표시를 전환합니다."
-
-msgid "Toggle header column"
-msgstr "헤더 열 전환"
-
-msgid "Toggle header row"
-msgstr "헤더 행 전환"
 
 msgid "Toggle heading {level}"
 msgstr ""

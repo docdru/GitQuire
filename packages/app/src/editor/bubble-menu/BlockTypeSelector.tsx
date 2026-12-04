@@ -62,7 +62,7 @@ const blockTypes: BlockType[] = [
   },
   {
     name: 'bulletList',
-    label: msg`Bullet List`,
+    label: msg`Bulleted list`,
     icon: List,
     isActive: (editor) =>
       editor.isActive('list', { ordered: false }) &&
@@ -72,14 +72,14 @@ const blockTypes: BlockType[] = [
   },
   {
     name: 'orderedList',
-    label: msg`Ordered List`,
+    label: msg`Numbered list`,
     icon: ListOrdered,
     isActive: (editor) => editor.isActive('list', { ordered: true }),
     command: (editor) => editor.chain().focus().toggleOrderedList().run(),
   },
   {
     name: 'taskList',
-    label: msg`Task List`,
+    label: msg`Task list`,
     icon: ListTodo,
     isActive: (editor) =>
       editor.isActive('listItem', { checked: true }) ||
@@ -95,7 +95,7 @@ const blockTypes: BlockType[] = [
   },
   {
     name: 'codeBlock',
-    label: msg`Code Block`,
+    label: msg`Code block`,
     icon: SquareCode,
     isActive: (editor) => editor.isActive('codeBlock'),
     command: (editor) => editor.chain().focus().toggleCodeBlock({ language: 'js' }).run(),

@@ -1,11 +1,12 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useId, useRef } from 'react';
 import type { SlashCommandItem } from './items';
+import { slashGroupLabel } from './slash-groups';
 
 interface SlashCommandMenuProps {
   items: SlashCommandItem[];
   selectedIndex: number;
-  categoryLabels: Record<string, string>;
+  categoryLabels?: Record<string, string>;
   onSelect: (item: SlashCommandItem) => void;
   onHoverIndex?: (index: number) => void;
 }
@@ -25,6 +26,12 @@ export function SlashCommandMenu({
   const containerRef = useRef<HTMLDivElement>(null);
   const listboxId = useId();
   const { t } = useLingui();
+  const groupLabel = (key: string): string => {
+    const override = categoryLabels?.[key];
+    if (override !== undefined) return override;
+    const descriptor = slashGroupLabel(key);
+    return descriptor ? t(descriptor) : key;
+  };
   const activeDescendant =
     selectedIndex >= 0 && selectedIndex < items.length
       ? `${listboxId}-option-${selectedIndex}`
@@ -97,7 +104,7 @@ export function SlashCommandMenu({
               id={`${listboxId}-group-${cat.key}`}
               className="px-2 py-1.5 text-xs font-semibold text-muted-foreground"
             >
-              {categoryLabels[cat.key] ?? cat.key}
+              {groupLabel(cat.key)}
             </div>
             {cat.items.map((item) => {
               const idx = indexMap.get(item) ?? 0;

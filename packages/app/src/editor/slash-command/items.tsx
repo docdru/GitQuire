@@ -65,7 +65,7 @@ export function getSlashCommandItems(): SlashCommandItem[] {
       name: 'heading1',
       label: t`Heading 1`,
       icon: Heading1,
-      category: 'basic',
+      category: 'text',
       command: ({ chain }) => chain().toggleHeading({ level: 1 }).run(),
       aliases: ['h1'],
       preview: {
@@ -81,7 +81,7 @@ export function getSlashCommandItems(): SlashCommandItem[] {
       name: 'heading2',
       label: t`Heading 2`,
       icon: Heading2,
-      category: 'basic',
+      category: 'text',
       command: ({ chain }) => chain().toggleHeading({ level: 2 }).run(),
       aliases: ['h2'],
       preview: {
@@ -97,7 +97,7 @@ export function getSlashCommandItems(): SlashCommandItem[] {
       name: 'heading3',
       label: t`Heading 3`,
       icon: Heading3,
-      category: 'basic',
+      category: 'text',
       command: ({ chain }) => chain().toggleHeading({ level: 3 }).run(),
       aliases: ['h3'],
       preview: {
@@ -111,11 +111,11 @@ export function getSlashCommandItems(): SlashCommandItem[] {
     },
     {
       name: 'bulletList',
-      label: t`Bullet List`,
+      label: t`Bulleted list`,
       icon: List,
-      category: 'basic',
+      category: 'lists',
       command: ({ chain }) => chain().toggleBulletList().run(),
-      aliases: ['ul', 'unordered'],
+      aliases: ['ul', 'unordered', 'bullet'],
       preview: {
         description: t`Unordered list of items.`,
         render: () => (
@@ -132,11 +132,11 @@ export function getSlashCommandItems(): SlashCommandItem[] {
     },
     {
       name: 'orderedList',
-      label: t`Ordered List`,
+      label: t`Numbered list`,
       icon: ListOrdered,
-      category: 'basic',
+      category: 'lists',
       command: ({ chain }) => chain().toggleOrderedList().run(),
-      aliases: ['ol', 'numbered'],
+      aliases: ['ol', 'numbered', 'ordered'],
       preview: {
         description: t`Numbered list of items.`,
         render: () => (
@@ -153,9 +153,9 @@ export function getSlashCommandItems(): SlashCommandItem[] {
     },
     {
       name: 'taskList',
-      label: t`Task List`,
+      label: t`Task list`,
       icon: ListTodo,
-      category: 'basic',
+      category: 'lists',
       command: ({ chain }) => chain().toggleTaskList().run(),
       aliases: ['todo', 'checklist', 'checkbox'],
       preview: {
@@ -182,7 +182,7 @@ export function getSlashCommandItems(): SlashCommandItem[] {
       name: 'blockquote',
       label: t`Quote`,
       icon: Quote,
-      category: 'basic',
+      category: 'text',
       command: ({ chain }) => chain().toggleBlockquote().run(),
       aliases: ['quote'],
       preview: {
@@ -196,9 +196,9 @@ export function getSlashCommandItems(): SlashCommandItem[] {
     },
     {
       name: 'codeBlock',
-      label: t`Code Block`,
+      label: t`Code block`,
       icon: Code2,
-      category: 'basic',
+      category: 'text',
       command: ({ chain }) => chain().toggleCodeBlock({ language: 'js' }).run(),
       aliases: ['code', 'fence'],
       preview: {
@@ -214,7 +214,7 @@ export function getSlashCommandItems(): SlashCommandItem[] {
       name: 'table',
       label: t`Table`,
       icon: Table2,
-      category: 'insert',
+      category: 'structure',
       command: ({ chain }) => chain().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(),
       aliases: ['grid'],
       preview: {
@@ -251,11 +251,11 @@ export function getSlashCommandItems(): SlashCommandItem[] {
     },
     {
       name: 'separator',
-      label: t`Separator`,
+      label: t`Divider`,
       icon: Minus,
-      category: 'insert',
+      category: 'structure',
       command: ({ chain }) => chain().setHorizontalRule().run(),
-      aliases: ['hr', 'divider', 'rule'],
+      aliases: ['hr', 'separator', 'rule', 'horizontal rule'],
       preview: {
         description: t`Horizontal rule that divides sections.`,
         render: () => (
@@ -275,7 +275,7 @@ export function getSlashCommandItems(): SlashCommandItem[] {
       name: 'footnote',
       label: t`Footnote`,
       icon: Superscript,
-      category: 'insert',
+      category: 'advanced',
       command: ({ chain, state }) => {
         const next = nextFootnoteIdentifier(collectFootnoteIdentifiers(state.doc));
         const insertAt = findFootnoteDefinitionInsertPos(state.doc) + 1;
@@ -310,7 +310,7 @@ export function getSlashCommandItems(): SlashCommandItem[] {
       name: 'emoji',
       label: t`Emoji`,
       icon: Smile,
-      category: 'insert',
+      category: 'text',
       command: ({ editor, afterCommit }) => {
         afterCommit(() => openEmojiPickerForEditor({ editor }));
       },
@@ -322,9 +322,9 @@ export function getSlashCommandItems(): SlashCommandItem[] {
     },
     {
       name: 'inlineMath',
-      label: t`Inline Math`,
+      label: t`Inline math`,
       icon: Sigma,
-      category: 'insert',
+      category: 'advanced',
       command: ({ chain, state, editor, afterCommit }) => {
         const insertPos = state.selection.from;
         chain().insertMathInline('').run();

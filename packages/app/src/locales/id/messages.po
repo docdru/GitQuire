@@ -1334,9 +1334,6 @@ msgstr "Bangun dan pantau dunia di balik cerita Anda. Rumah bagi tokoh, tempat, 
 msgid "Bullet list"
 msgstr "Daftar berpoin"
 
-msgid "Bullet List"
-msgstr "Daftar Berpoin"
-
 msgid "Bulleted list"
 msgstr ""
 
@@ -1601,9 +1598,6 @@ msgstr "Kode"
 
 msgid "Code block"
 msgstr "Blok kode"
-
-msgid "Code Block"
-msgstr "Blok Kode"
 
 msgid "Code block language: {currentLabel}. Click to change."
 msgstr "Bahasa blok kode: {currentLabel}. Klik untuk mengubah."
@@ -2429,6 +2423,9 @@ msgstr "Tutup pemberitahuan"
 
 msgid "Display text"
 msgstr "Teks tampilan"
+
+msgid "Divider"
+msgstr ""
 
 msgid "Doc mention suggestions"
 msgstr "Saran penyebutan dokumen"
@@ -3535,6 +3532,12 @@ msgstr "Ganti baris paksa"
 msgid "Hard to use"
 msgstr "Sulit dipakai"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
 msgstr ""
 
@@ -3862,11 +3865,11 @@ msgstr "Tagar sebaris untuk pengelompokan antardokumen."
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "Matematika LaTeX sebaris yang dirender dengan KaTeX."
 
-msgid "Inline Math"
-msgstr "Matematika Sebaris"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "Properti Matematika Sebaris"
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline row for a downloadable file. Drag-drop also works."
 msgstr "Baris sebaris untuk berkas yang bisa diunduh. Seret-lepas juga berfungsi."
@@ -4313,6 +4316,9 @@ msgid "MCP"
 msgstr ""
 
 msgid "Me (@{mine})"
+msgstr ""
+
+msgid "Media and files"
 msgstr ""
 
 msgid "Medium section heading."
@@ -4825,11 +4831,11 @@ msgstr "Tidak ada repositori yang cocok."
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "Tidak ada blok sumber cermin di {docName} yang cocok dengan teks di kolom ini. Kosongkan untuk melihat semuanya."
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "Tidak ada blok sumber cermin di {docName}"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "Tidak Ada Keluar"
@@ -5037,6 +5043,9 @@ msgstr ""
 
 msgid "Number"
 msgstr "Angka"
+
+msgid "Numbered list"
+msgstr ""
 
 msgid "Numbered list of items."
 msgstr "Daftar item bernomor."
@@ -5263,9 +5272,6 @@ msgstr "Atau, untuk memakai proses masuk lewat peramban:"
 msgid "Ordered list"
 msgstr "Daftar berurut"
 
-msgid "Ordered List"
-msgstr "Daftar Berurut"
-
 msgid "Organization connectors"
 msgstr ""
 
@@ -5349,6 +5355,9 @@ msgstr "Halaman tidak ditemukan"
 
 msgid "page-name"
 msgstr "nama-halaman"
+
+msgid "Pages and people"
+msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "Halaman di-embed pertama kali ketika sebuah pencarian membutuhkannya."
@@ -6408,9 +6417,6 @@ msgstr "Mengirim"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "Dikirim ke <0>{endpointHost}</0> untuk meng-embed konten Anda. Disimpan di luar proyek."
 
-msgid "Separator"
-msgstr "Pemisah"
-
 msgid "Server can't open documents"
 msgstr "Server tidak bisa membuka dokumen"
 
@@ -6864,6 +6870,9 @@ msgstr "Disimpan di <0>.gitquire/templates/</0> pada proyek ini. Tersedia di set
 msgid "Strikethrough"
 msgstr "Coret"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "Gaya"
 
@@ -7016,9 +7025,6 @@ msgstr "Bawa sebuah tulisan dari ide kasar menjadi draf jadi lalu menjadi sesuat
 
 msgid "Task list"
 msgstr "Daftar tugas"
-
-msgid "Task List"
-msgstr "Daftar Tugas"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
@@ -7632,12 +7638,6 @@ msgstr "Menyalakan atau mematikan daftar berurut."
 
 msgid "Toggle bold formatting."
 msgstr "Menyalakan atau mematikan format tebal."
-
-msgid "Toggle header column"
-msgstr "Alihkan kolom header"
-
-msgid "Toggle header row"
-msgstr "Alihkan baris header"
 
 msgid "Toggle heading {level}"
 msgstr ""

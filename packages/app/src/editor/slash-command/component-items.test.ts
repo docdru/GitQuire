@@ -32,7 +32,7 @@ describe('getComponentItems (slash menu)', () => {
         'Math',
         'Mermaid',
         'Mirror',
-        'Mirror Source',
+        'Mirror source',
         'PDF',
         'Tabs',
         'Toggle',
@@ -238,7 +238,7 @@ describe('getInlineComponentItems — inline-atom slash entries', () => {
     expect(tag).toBeDefined();
     if (!tag) return;
     expect(tag.label).toBe('Tag');
-    expect(tag.category).toBe('content');
+    expect(tag.category).toBe('pages');
     expect(tag.icon).toBeDefined();
     expect(typeof tag.command).toBe('function');
     expect(tag.aliases).toContain('hashtag');
@@ -250,7 +250,7 @@ describe('getInlineComponentItems — inline-atom slash entries', () => {
     expect(link).toBeDefined();
     if (!link) return;
     expect(link.label).toBe('Link');
-    expect(link.category).toBe('insert');
+    expect(link.category).toBe('pages');
     expect(link.aliases).toContain('url');
     expect(link.aliases).toContain('external');
     expect(link.aliases).toContain('page');
