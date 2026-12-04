@@ -6,8 +6,9 @@ description: Auto-sync changes with your team and resolve conflicts.
 
 import { Cloud } from 'lucide-react';
 
-GitQuire can connect a project to a Git remote repository and keep it synced over time.
-Use Git sync when you want to collaborate with your team on a GitQuire project.
+Each GitQuire wiki is a working copy of its repository's default branch, and Git sync keeps it in
+step with the repository on the Git host. [Repository sync](/docs/gitquire/repository-sync) covers
+the server side; this page covers the sync modes, the sync menu and conflicts.
 
 It helps you:
 
@@ -16,11 +17,9 @@ It helps you:
 
 ## Enable Git sync
 
-When you open a project for the first time, you will be prompted to enable sync. If you have push access to the repository, you will be prompted to enable **Auto (Pull and Push)**. If you have read-only access, you will be prompted to enable **Auto (Pull only)**. You can change the sync mode from the sync popover (the <Cloud role="img" aria-label="Sync" className="inline size-4 align-text-bottom" /> icon) or from **Settings → Sync** at any time.
+A new wiki starts in **Auto (Pull and Push)**. A wiki administrator can change the sync mode from the sync popover (the <Cloud role="img" aria-label="Sync" className="inline size-4 align-text-bottom" /> icon) or from **Wiki administration → Sync & sharing** at any time; the mode applies to everyone in that wiki.
 
-If you want to set a default sync setting for future collaborators, go to the project settings page and navigate to the **Sync** → **Shared default** section. This writes [`autoSync.default`](/docs/reference/configuration), which is one of `off` (Manual), `follow` (Auto, pull only), or `full` (Auto, pull and push), to the project's `.gitquire/config.yml`, pre-answering the enable-sync prompt for everyone who clones the repo. That file is only committed when **Config sharing**, in **Settings → Sync & sharing** (or `gq config-sharing share` from the CLI), is set to **Shared**; with **Only me**, the whole `.gitquire/` folder stays on your computer and teammates never receive the default. [What GitQuire writes](/docs/reference/what-gitquire-writes#committed-to-git) lists what sharing commits. Users can always override this default with their own local auto-sync choice.
-
-Sync needs a Git remote. Until the project has one, **Settings → Sync** shows how to connect the project to GitHub or add an existing remote instead of the sync modes. If auto-sync was already turned on, the page says so and offers **Turn off auto-sync**.
+If you want to set a default sync setting for future collaborators, go to the project settings page and navigate to the **Sync** → **Shared default** section. This writes [`autoSync.default`](/docs/reference/configuration), which is one of `off` (Manual), `follow` (Auto, pull only), or `full` (Auto, pull and push), to the project's `.gitquire/config.yml`, pre-answering the enable-sync prompt for everyone who clones the repo. That file is only committed when **Config sharing**, in **Wiki administration → Sync & sharing**, is set to **Shared**; with **Only me**, the whole `.gitquire/` folder stays on the server and is not committed. [What GitQuire writes](/docs/reference/what-gitquire-writes#committed-to-git) lists what sharing commits. The mode chosen in **Sync & sharing** for this server overrides that default.
 
 ## Sync modes
 
@@ -37,10 +36,10 @@ Nothing runs on a schedule. The sync menu's **Pull**, **Push**, and **Pull and P
 With push-and-pull sync active, GitQuire:
 
 - Fetches commits from the remote
-- Commits your edits locally using the configured Git identity
+- Commits the edits under the name of the people who made them
 - Pushes those commits back to the remote so collaborators see your changes
 
-If your Git identity isn't set, GitQuire commits under a default "**GitQuire**" author; the sync status indicator reminds you to set one so teammates see your name.
+Changes that no signed-in person made are committed as `GITQUIRE_GIT_NAME` / `GITQUIRE_GIT_EMAIL` (default **GitQuire**).
 
 Auto sync pauses when an incoming update conflicts with your edits; open the conflicted file to [choose which version to keep](#resolving-a-conflict). It also pauses when an update would overwrite uncommitted changes to other tracked files, such as configs. The sync menu then lists them under **Changed here and on the remote**, and **Commit and sync** commits them and resumes. See [Conflicts and pending changes](#conflicts-and-pending-changes).
 
@@ -51,11 +50,11 @@ With pull-only sync active, GitQuire:
 - Fetches commits from the remote
 - Never commits or pushes your edits on its own — if you have push access, the manual **Push** button is still there when you want to send something. Collaborators who can't push to the repository don't see it; see [Remote blockers](#remote-blockers).
 
-Your own edits stay on this computer. You can keep editing: when an update arrives, non-overlapping changes combine automatically, and an edit to the same lines the remote changed surfaces in the [conflict view](#resolving-a-conflict) where you choose which side to keep. Your branch always tracks the remote tip and never forks. The same applies to the manual **Pull** button in every mode — a pull never commits your in-progress work.
+Edits stay in the wiki on the server until someone pushes. You can keep editing: when an update arrives, non-overlapping changes combine automatically, and an edit to the same lines the remote changed surfaces in the [conflict view](#resolving-a-conflict) where you choose which side to keep. Your branch always tracks the remote tip and never forks. The same applies to the manual **Pull** button in every mode — a pull never commits your in-progress work.
 
 ### How often sync runs
 
-With Auto mode enabled, GitQuire checks for updates every **30 seconds** and pushes your edits every **60 seconds** by default. Change either one in **Settings → Sync → Advanced** (the disclosure is collapsed by default), under **Check for updates every** and **Push my edits every**. The controls appear only while an automatic mode is active, and **Push my edits every** appears only in Auto (Pull and Push), since no other mode pushes on a schedule. Both accept 30 seconds, 1 minute, 5 minutes, 15 minutes, or 1 hour. Your sync configuration is local only, so it will not be committed to the repository.
+With Auto mode enabled, GitQuire checks for updates every **30 seconds** and pushes your edits every **60 seconds** by default. Change either one in **Settings → Sync → Advanced** (the disclosure is collapsed by default), under **Check for updates every** and **Push my edits every**. The controls appear only while an automatic mode is active, and **Push my edits every** appears only in Auto (Pull and Push), since no other mode pushes on a schedule. Both accept 30 seconds, 1 minute, 5 minutes, 15 minutes, or 1 hour. The sync configuration is kept on the server, so it is not committed to the repository.
 
 After repeated failures, GitQuire slows each direction down independently: 3 failures in a row hold the next attempt for at least 5 minutes, 5 failures for at least 15 minutes, and 8 failures for at least 1 hour. These are floors, not replacements: if your configured interval is already longer, the interval stands. Push failures do not slow down pulls, and pull failures do not slow down pushes. A successful sync in a direction resets that direction's backoff, and a manual trigger from the sync indicator (or clicking **Pull** or **Push**) resets both immediately. If pushes were backing off because the network was unreachable, the next successful update check releases that backoff straight away; a backoff from a rejected push, such as one to a protected branch, is left alone.
 
@@ -81,41 +80,10 @@ Another app can also save an exact older copy over an edit GitQuire already ackn
 
 ## Authentication
 
-GitQuire fetches and pushes changes using plain Git operations, so syncing will work against any remote host. If `git push/pull` works in your terminal, then syncing will work in GitQuire.
-
-<Tabs groupId="ok-git-host" persist items={['GitHub', 'Other Git hosts']}>
-
-<Tab>
-
-If you are logged in with the GitHub CLI, GitQuire will use those credentials for GitHub operations. If not, you can complete device authentication to generate an OAuth token. GitQuire stores this token in `~/.gitquire/auth.yml` inside the container and reuses it for syncing, cloning, and publishing.
-
-Manage the connection from **Settings → Git**. **Connect GitHub** authorizes GitQuire to browse and sync your repositories; **Disconnect** clears GitQuire's GitHub token only. From a terminal, the [`gq auth`](/docs/reference/cli) subcommands manage the same credentials: `gq auth signout` matches **Disconnect**, `gq auth pat` stores a Personal Access Token when device authentication isn't an option, and `--host` targets GitHub Enterprise.
-
-If you are signed into multiple accounts with the GitHub CLI, GitQuire will choose the credential to use for a project in the following order of priority:
-
-| Priority | Declaration | Where it lives | How to set it |
-| --- | --- | --- | --- |
-| 1 | A username in the remote URL — `https://alice@github.com/owner/repo` | that clone's `.git/config` | `git remote set-url origin https://alice@github.com/owner/repo.git` |
-| 2 | A `credential.<url>.username` entry | git config, any scope | `git config --global credential.https://github.com.username alice` |
-| 3 | Neither | the GitHub CLI's active account, or the account connected in GitQuire | — |
-
-The username entries above apply to HTTPS remotes only. SSH projects follow the GitHub CLI's active account (switch it with `gh auth switch`), and that account decides only which identity the push-permission check runs as — the push itself authenticates with your SSH key, chosen by your SSH configuration. To pin an SSH project to a declared account, switch it to an HTTPS remote.
-
-</Tab>
-
-<Tab>
-
-By default sync runs with whatever credentials `git` has access to. If your remote starts with `https:` you can give GitQuire a username and token to override the `git` default:
-
-```bash
-gq auth token --host <hostname> --username <username>
-```
-
-This command asks for the token and stores it in `~/.gitquire/auth.yml` (mode `0600`) inside the container. That folder is not part of the `/data` volume, so the token does not survive replacing the container. The host is matched without regard to case, and `:443` is the same as no port. Once set, GitQuire's sync uses this username and token, ahead of any credential git has saved for that host, in every project whose `https:` remote is on that host. That holds while GitQuire is running (`gq start`); `gq sync`, `gq pull` and `gq push` with no server running keep using git's own credentials. The same configuration is available from **Settings → Git → Other Git hosts**. To remove a token, run `gq auth signout --host <hostname>`.
-
-</Tab>
-
-</Tabs>
+GitQuire never uses a person's own Git credentials. Each wiki pushes and pulls with a token limited
+to its one repository: on GitHub a short-lived installation token of the GitHub App, which GitQuire
+mints and refreshes itself; on Forgejo the limited token a server administrator entered when adding
+the wiki. See [Repository sync](/docs/gitquire/repository-sync).
 
 ## Common failure modes
 
@@ -124,13 +92,13 @@ A few situations stop sync from completing successfully. Most of them change the
 ### Conflicts and pending changes
 
 - **Unresolved conflicts.** If any file has a conflict between your edits and your team's, sync pauses. You can keep working on every other doc; only the conflicted files are frozen until you choose resolution from the diff view. See [Resolving a conflict](#resolving-a-conflict) above.
-- **Local changes would be overwritten by an incoming update.** A teammate's update is ready to pull, but a file it touches has uncommitted local changes. Doc edits are committed automatically before merging, so this usually means other tracked files, like configs. Sync pauses rather than clobbering your work. The sync menu lists every blocked file under **Changed here and on the remote**, and **Commit and sync** commits exactly those files and resumes — nothing else in your working tree is touched. If you would rather stash the changes or throw them away, **Resolve in terminal** (desktop app only) opens a terminal on the project so you can run that yourself. GitQuire never discards uncommitted work for you.
+- **Local changes would be overwritten by an incoming update.** A teammate's update is ready to pull, but a file it touches has uncommitted local changes. Doc edits are committed automatically before merging, so this usually means other tracked files, like configs. Sync pauses rather than clobbering your work. The sync menu lists every blocked file under **Changed here and on the remote**, and **Commit and sync** commits exactly those files and resumes — nothing else in your working tree is touched. GitQuire never discards uncommitted work for you.
 - **A Git operation or unresolved conflicts need attention.** Automatic Git commits pause when the repository has an unfinished merge, rebase, cherry-pick, or unresolved conflicts. The sync indicator and **Settings → Sync** explain the pause. Edits continue to save locally. Finish the operation or resolve the conflicts in your terminal, then retry sync. With automatic sync enabled, it retries on its usual schedule and clears the notice once Git is ready.
 - **Changes on disk are still being taken in.** If a re-read of the files is still running when sync wants to merge, GitQuire waits until it finishes. Usually this clears in a second or two on its own.
 
 ### Project isn't on a normal branch
 
-- **The project is parked on a specific commit, not a branch.** This usually means someone checked out an older commit from the terminal to look around. There's no branch to push to, so sync pauses. Switch back to your normal branch (`main`, your working branch, whichever) and sync resumes.
+- **The project is parked on a specific commit, not a branch.** This usually means someone checked out an older commit in the wiki's folder (with `docker exec`) to look around. There's no branch to push to, so sync pauses. Switch back to your normal branch (`main`, your working branch, whichever) and sync resumes.
 - **Diverged history.** When the remote has been rewritten (force-push, rebase, branch reset) in a way GitQuire can't reconcile automatically, sync stops and shows the error. This one usually needs a fix from the command line. Ask whoever rewrote the history for help, or restore from the [Timeline](/docs/features/timeline-and-recovery).
 
 ### Incoming changes with unsafe symlinks
@@ -160,15 +128,14 @@ If a teammate's update adds, retargets, or removes symlinks in a way that leaves
 
 ### The project has no commits yet
 
-- **The repository has no commits yet.** The project has a remote, but its branch does not exist yet, so there is nothing to send: **Push** stops before it starts and the sync menu says so. Editing a document does not clear this on its own — auto-save writes to GitQuire's own internal ref, never to your branch. Closing and reopening the project (or restarting the app) makes that first commit for you; running `git commit` yourself does the same. Push works from then on.
+- **The repository has no commits yet.** The project has a remote, but its branch does not exist yet, so there is nothing to send: **Push** stops before it starts and the sync menu says so. Editing a document does not clear this on its own — auto-save writes to GitQuire's own internal ref, never to your branch. GitQuire makes that first commit itself when the wiki is added or started again. Push works from then on.
 
 ### Remote blockers
 
-- **Authentication errors.** Your stored credentials expired, were revoked, or don't have access to this repository anymore. Reconnect from the sync indicator (or from **Settings → Git**) to clear the error.
-- **You don't have permission to push to this repo.** Someone shared a project backed by a repo where your account isn't a collaborator (or has read-only access on a private repo). For a GitHub repository, GitQuire checks this up front and offers **Auto (Pull only)** instead. In that mode the manual **Push** and **Pull and Push** buttons are hidden, since GitHub would reject them. Other hosts aren't checked in advance, so a push without permission fails when it reaches the host.
+- **Authentication errors.** GitQuire's own access to the repository was taken away (the GitHub App was uninstalled, the Forgejo token expired or was revoked). The wiki then shows as disconnected; see [Several wikis](/docs/gitquire/several-wikis#who-sees-what).
 - **Protected branches and rejected pushes.** If the target branch requires reviews, signed commits, or status checks, GitHub rejects the push. GitQuire turns sync off automatically so it stops retrying, and it stays off until you turn it back on from the sync indicator or **Settings → Sync**. Switch to a branch you can push to, or use a pull request for the protected branch instead.
 
 ### Temporary problems
 
-- **Network or service hiccups.** Flaky Wi-Fi, a VPN drop, or a brief host outage. GitQuire retries automatically, slowing down progressively as described in [How often sync runs](#how-often-sync-runs). No action needed; a manual trigger from the sync indicator resets the backoff immediately if you want sync to run sooner.
-- **Another program is holding the Git index lock.** Git lets one process at a time write `.git/index`, and it enforces that by creating `.git/index.lock` first. Another tool on your machine — a terminal command, an editor extension, a background indexer — was holding that lock file when sync reached for it. The sync menu names `.git/index.lock` so you know it isn't your work that's wrong. In the automatic modes, sync keeps trying and picks up on its own once the other program lets go. In Manual mode nothing runs unattended, so press Sync again after the other program finishes. If the message persists, look for a git command still open in a terminal.
+- **Network or service hiccups.** A network problem or a brief host outage. GitQuire retries automatically, slowing down progressively as described in [How often sync runs](#how-often-sync-runs). No action needed; a manual trigger from the sync indicator resets the backoff immediately if you want sync to run sooner.
+- **Another program is holding the Git index lock.** Git lets one process at a time write `.git/index`, and it enforces that by creating `.git/index.lock` first. Another process in the container, such as a `git` command started with `docker exec`, was holding that lock file when sync reached for it. The sync menu names `.git/index.lock` so you know it isn't your work that's wrong. In the automatic modes, sync keeps trying and picks up on its own once the other program lets go. In Manual mode nothing runs unattended, so press Sync again after the other program finishes. If the message persists, look for a `git` command still running in the container.

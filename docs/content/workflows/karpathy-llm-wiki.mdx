@@ -68,7 +68,7 @@ You need:
 - **An AI assistant connected over MCP**, such as Claude or Le Chat. See [Connect AI](../gitquire/connect-ai.mdx).
 - **A read of the source pattern.** Andrej Karpathy's [LLM wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) is the canonical description of what we're implementing here. It's a 10-minute read and worth doing first; this guide builds on it directly.
 
-If you're brand new to OK, run the [Quickstart](../get-started/quickstart.mdx) (≤5 minutes to first agent-driven edit) and come back here.
+If you're brand new to GitQuire, run the [Quickstart](../get-started/quickstart.mdx) (≤5 minutes to first agent-driven edit) and come back here.
 
 ## The scenario
 
@@ -102,7 +102,7 @@ your-project/
 
 - **`external-sources/`.** Five `.md` files, each carrying the verbatim source text plus YAML frontmatter with `type: source`, the original URL, fetch date, and author metadata. *Immutable* after capture. The agent reads these but never edits them. (This is Karpathy's raw-sources layer; his gist leaves the folder name open.)
 - **`research/`.** One provisional article synthesizing the five sources into an evaluation. Every claim cites a specific path in `external-sources/`. Status: `draft` (you can change it).
-- **`articles/`.** Still empty. You consolidate to here only when you've actually decided (e.g., "yes we're adopting this framework"). Premature consolidation is how wikis go stale. (Karpathy's gist puts both provisional and canonical pages in a single wiki layer; OK splits them so the promotion step is explicit.)
+- **`articles/`.** Still empty. You consolidate to here only when you've actually decided (e.g., "yes we're adopting this framework"). Premature consolidation is how wikis go stale. (Karpathy's gist puts both provisional and canonical pages in a single wiki layer; GitQuire splits them so the promotion step is explicit.)
 - **`log.md`.** One append-only file at project root recording each ingest, research pass, and consolidation. The audit trail. (Direct from Karpathy's pattern.)
 
 ## The workflow behind it
@@ -263,6 +263,6 @@ This guide is the **source-grounded** posture: bring sources, the LLM curates th
 - **[Claude Code](../gitquire/connect-ai.mdx)**, **[Cursor](../gitquire/connect-ai.mdx)**, **[Codex](../gitquire/connect-ai.mdx)**, **[OpenCode](../gitquire/connect-ai.mdx)**, **[OpenClaw](../gitquire/connect-ai.mdx).** Agent-assistant integrations.
 - **[`STARTER_PACKS` registry](https://github.com/docdru/GitQuire/blob/main/packages/server/src/seed/starter.ts).** Canonical source for the Knowledge base pack content.
 
-### Adjacent OK workflow
+### Adjacent GitQuire workflow
 
 - **[Entity vault (GBrain-compatible) workflow in GitQuire](./entity-vault.mdx).** Entity-vault counterpart, if the source-grounded posture isn't your fit.
