@@ -104,6 +104,14 @@ describe('GitHub-native block forms', () => {
     expect(md.serialize(markDirty(doc) as never)).toContain('<summary>Install</summary>');
   });
 
+  test.each([
+    '<details>\n<summary>T</summary>\nBody with **bold**\n\n</details>\n',
+    '<details><summary>T</summary>\nBody text\n\n</details>\n',
+    '<details>\n<summary>Outer</summary>\n\n<details><summary>In</summary>\nText\n\n</details>\n\nAfter\n\n</details>\n',
+  ])('text on the <summary> lines is never dropped: %j', (input) => {
+    expect(rewrite(input)).toBe(input);
+  });
+
   test('a </details> in inline code in the body does not end the toggle', () => {
     const input =
       '<details>\n<summary>HTML</summary>\n\nUse `</details>` to close it.\n\n</details>\n';
