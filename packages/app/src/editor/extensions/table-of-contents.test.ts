@@ -14,7 +14,9 @@ describe('table of contents', () => {
   test('<!-- toc --> is the marker, another hidden note is not', () => {
     const doc = docFor('<!-- toc -->\n\n<!-- a note -->\n\n%%toc%%\n');
     const markers: boolean[] = [];
-    doc.forEach((node) => markers.push(isTocMarker(node)));
+    doc.forEach((node) => {
+      markers.push(isTocMarker(node));
+    });
     expect(markers).toEqual([true, false, false]);
   });
 
