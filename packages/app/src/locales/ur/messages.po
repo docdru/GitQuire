@@ -658,6 +658,9 @@ msgstr "ایک نالج بیس جو Google کے Open Knowledge Format کی پی�
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "ایک سطر جس میں فٹ نوٹ<0><1>[1]</1></0> اور نیچے دکھائی گئی تعریف ہے۔"
 
+msgid "A live list of this page's headings. Saved as <!-- toc -->, which GitHub hides."
+msgstr ""
+
 msgid "A live table of the pages that have properties."
 msgstr ""
 
@@ -840,6 +843,9 @@ msgstr "فیلڈ شامل کریں"
 
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "فائل یا فولڈر کا پیٹرن شامل کریں، مثلاً guides/**/*"
+
+msgid "Add headings to this page to fill the table of contents."
+msgstr ""
 
 msgid "Add host"
 msgstr "ہوسٹ شامل کریں"
@@ -7050,6 +7056,9 @@ msgstr ""
 
 msgid "Table"
 msgstr "ٹیبل"
+
+msgid "Table of contents"
+msgstr ""
 
 msgid "Table view"
 msgstr ""

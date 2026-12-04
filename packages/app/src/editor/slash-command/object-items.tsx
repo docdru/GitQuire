@@ -7,6 +7,7 @@ import {
   KanbanSquare,
   ListChecks,
   ListTodo,
+  ListTree,
   Table,
 } from 'lucide-react';
 import { dateTextFor, isInTaskItem, isoDate, openDatePickerForEditor } from './date-picker-event';
@@ -54,8 +55,27 @@ function insertMentionTrigger(ctx: SlashCommandContext): void {
   ctx.chain().insertContent({ type: 'text', text }).run();
 }
 
+function insertTableOfContents({ chain }: SlashCommandContext): void {
+  chain()
+    .insertContent({
+      type: 'commentBlock',
+      attrs: { sourceForm: 'html', sourceLayout: 'inline' },
+      content: [{ type: 'paragraph', content: [{ type: 'text', text: 'toc' }] }],
+    })
+    .run();
+}
+
 export function getObjectItems(): SlashCommandItem[] {
   return [
+    {
+      name: 'tableOfContents',
+      label: t`Table of contents`,
+      icon: ListTree,
+      category: 'structure',
+      aliases: ['toc', 'contents', 'outline', 'headings'],
+      description: t`A live list of this page's headings. Saved as <!-- toc -->, which GitHub hides.`,
+      command: insertTableOfContents,
+    },
     {
       name: 'actionItem',
       label: t`Action item`,

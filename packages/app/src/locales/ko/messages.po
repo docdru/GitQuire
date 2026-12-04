@@ -658,6 +658,9 @@ msgstr "Google의 Open Knowledge Format을 따르는 지식 베이스입니다. 
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "각주<0><1>[1]</1></0>와 아래에 표시되는 정의가 있는 줄입니다."
 
+msgid "A live list of this page's headings. Saved as <!-- toc -->, which GitHub hides."
+msgstr ""
+
 msgid "A live table of the pages that have properties."
 msgstr ""
 
@@ -840,6 +843,9 @@ msgstr "필드 추가"
 
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "파일 또는 폴더 패턴 추가, 예: guides/**/*"
+
+msgid "Add headings to this page to fill the table of contents."
+msgstr ""
 
 msgid "Add host"
 msgstr "호스트 추가"
@@ -7050,6 +7056,9 @@ msgstr ""
 
 msgid "Table"
 msgstr "표"
+
+msgid "Table of contents"
+msgstr ""
 
 msgid "Table view"
 msgstr ""

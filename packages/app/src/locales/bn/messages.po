@@ -654,6 +654,9 @@ msgstr "এমন একটি জ্ঞানভাণ্ডার যা Googl
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "একটি পাদটীকা<0><1>[1]</1></0> সহ একটি লাইন এবং নিচে দেখানো একটি সংজ্ঞা।"
 
+msgid "A live list of this page's headings. Saved as <!-- toc -->, which GitHub hides."
+msgstr ""
+
 msgid "A live table of the pages that have properties."
 msgstr ""
 
@@ -836,6 +839,9 @@ msgstr "ফিল্ড যোগ করুন"
 
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "ফাইল বা ফোল্ডার প্যাটার্ন যোগ করুন, যেমন guides/**/*"
+
+msgid "Add headings to this page to fill the table of contents."
+msgstr ""
 
 msgid "Add host"
 msgstr "হোস্ট যোগ করুন"
@@ -7046,6 +7052,9 @@ msgstr ""
 
 msgid "Table"
 msgstr "টেবিল"
+
+msgid "Table of contents"
+msgstr ""
 
 msgid "Table view"
 msgstr ""

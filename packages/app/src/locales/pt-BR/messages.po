@@ -654,6 +654,9 @@ msgstr "Uma base de conhecimento que segue o Open Knowledge Format do Google, um
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "Uma linha com uma nota de rodapé<0><1>[1]</1></0> e uma definição mostrada abaixo."
 
+msgid "A live list of this page's headings. Saved as <!-- toc -->, which GitHub hides."
+msgstr ""
+
 msgid "A live table of the pages that have properties."
 msgstr ""
 
@@ -836,6 +839,9 @@ msgstr "Adicionar campo"
 
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "Adicione um padrão de arquivo ou pasta, ex.: guides/**/*"
+
+msgid "Add headings to this page to fill the table of contents."
+msgstr ""
 
 msgid "Add host"
 msgstr "Adicionar host"
@@ -7046,6 +7052,9 @@ msgstr ""
 
 msgid "Table"
 msgstr "Tabela"
+
+msgid "Table of contents"
+msgstr ""
 
 msgid "Table view"
 msgstr ""
