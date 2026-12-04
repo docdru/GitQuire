@@ -1843,6 +1843,9 @@ msgstr "已复制 {selectedSlot}"
 msgid "Copied full path"
 msgstr "已复制完整路径"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "已复制相对路径"
 
@@ -1879,6 +1882,9 @@ msgstr "复制完整路径，不含工作区"
 msgid "Copy path"
 msgstr "复制路径"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "复制选中的文件或文件夹"
 
@@ -1911,6 +1917,9 @@ msgstr "无法复制完整路径"
 
 msgid "Could not copy relative path"
 msgstr "无法复制相对路径"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "无法复制该项目"
@@ -2910,6 +2919,9 @@ msgstr "已排除的文件 {identity}。转到引用位置。"
 msgid "Excluded image {identity}. Go to reference."
 msgstr "已排除的图片 {identity}。转到引用位置。"
 
+msgid "Exit full screen"
+msgstr ""
+
 msgid "Expand"
 msgstr "展开"
 
@@ -3341,6 +3353,9 @@ msgstr "frontmatter 架构"
 
 msgid "Full path"
 msgstr "完整路径"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "游戏结束 · 按<0>空格</0>再玩一次"
@@ -4670,6 +4685,9 @@ msgstr "下一处改动"
 msgid "Next match"
 msgstr "下一处匹配"
 
+msgid "Next slide"
+msgstr ""
+
 msgid "Next source diagnostic"
 msgstr "下一条源码诊断"
 
@@ -5532,6 +5550,15 @@ msgstr "正在准备搜索"
 msgid "Preparing share URL..."
 msgstr "正在准备共享 URL…"
 
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
+
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "按<0>空格</0>或点击 blob 开始"
 
@@ -5558,6 +5585,9 @@ msgstr "上一处改动"
 
 msgid "Previous match"
 msgstr "上一处匹配"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "私有"
@@ -6838,6 +6868,9 @@ msgstr "停止修复。已修复的文件保持已修复状态。"
 msgid "Stop maintaining index.md"
 msgstr "停止维护 index.md"
 
+msgid "Stop presenting"
+msgstr ""
+
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "已停止修复。已修复的文件保持已修复状态。"
 
@@ -7480,6 +7513,9 @@ msgstr "这个需要查看您的文件，而不仅仅是打开的文档，因此
 msgid "This pack is already set up here."
 msgstr "这个包在这里已经设置好了。"
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "这个页面还不存在。打开它即可在编辑器中创建该页面并折叠关系图。"
 
@@ -7490,6 +7526,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."

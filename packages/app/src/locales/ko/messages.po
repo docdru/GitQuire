@@ -1843,6 +1843,9 @@ msgstr "복사됨 {selectedSlot}"
 msgid "Copied full path"
 msgstr "전체 경로를 복사했습니다"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "상대 경로를 복사했습니다"
 
@@ -1879,6 +1882,9 @@ msgstr "전체 경로 복사, 워크스페이스 없음"
 msgid "Copy path"
 msgstr "경로 복사"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "선택한 파일 또는 폴더 복사"
 
@@ -1911,6 +1917,9 @@ msgstr "전체 경로를 복사하지 못했습니다"
 
 msgid "Could not copy relative path"
 msgstr "상대 경로를 복사하지 못했습니다"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "항목을 복제하지 못했습니다"
@@ -2910,6 +2919,9 @@ msgstr "제외된 파일 {identity}. 참조로 이동합니다."
 msgid "Excluded image {identity}. Go to reference."
 msgstr "제외된 이미지 {identity}. 참조로 이동합니다."
 
+msgid "Exit full screen"
+msgstr ""
+
 msgid "Expand"
 msgstr "펼치기"
 
@@ -3341,6 +3353,9 @@ msgstr "Frontmatter 스키마"
 
 msgid "Full path"
 msgstr "전체 경로"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "게임 종료 · <0>스페이스</0>를 눌러 다시 시작"
@@ -4670,6 +4685,9 @@ msgstr "다음 변경"
 msgid "Next match"
 msgstr "다음 일치 항목"
 
+msgid "Next slide"
+msgstr ""
+
 msgid "Next source diagnostic"
 msgstr "다음 소스 진단으로 이동"
 
@@ -5532,6 +5550,15 @@ msgstr "검색 준비 중"
 msgid "Preparing share URL..."
 msgstr "공유 URL 준비 중…"
 
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
+
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "<0>스페이스</0>를 누르거나 블롭을 탭하여 시작"
 
@@ -5558,6 +5585,9 @@ msgstr "이전 변경"
 
 msgid "Previous match"
 msgstr "이전 일치 항목"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "비공개"
@@ -6838,6 +6868,9 @@ msgstr "수정을 중지합니다. 이미 수정한 파일은 그대로 유지�
 msgid "Stop maintaining index.md"
 msgstr "index.md 유지 관리 중지"
 
+msgid "Stop presenting"
+msgstr ""
+
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "수정을 중지했습니다. 이미 수정된 파일은 그대로 유지됩니다."
 
@@ -7480,6 +7513,9 @@ msgstr "이 규칙은 열린 문서만이 아니라 파일을 확인해야 하�
 msgid "This pack is already set up here."
 msgstr "이 팩은 여기에서 이미 설정되어 있습니다."
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "이 페이지는 아직 존재하지 않습니다. 열어서 편집기에서 페이지를 만들고 그래프를 접습니다."
 
@@ -7490,6 +7526,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."

@@ -1843,6 +1843,9 @@ msgstr "Copied {selectedSlot}"
 msgid "Copied full path"
 msgstr "Copied full path"
 
+msgid "Copied presentation link"
+msgstr "Copied presentation link"
+
 msgid "Copied relative path"
 msgstr "Copied relative path"
 
@@ -1879,6 +1882,9 @@ msgstr "Copy full path, No workspace"
 msgid "Copy path"
 msgstr "Copy path"
 
+msgid "Copy presentation link"
+msgstr "Copy presentation link"
+
 msgid "Copy selected file or folder"
 msgstr "Copy selected file or folder"
 
@@ -1911,6 +1917,9 @@ msgstr "Could not copy full path"
 
 msgid "Could not copy relative path"
 msgstr "Could not copy relative path"
+
+msgid "Could not copy the link"
+msgstr "Could not copy the link"
 
 msgid "Could not duplicate item"
 msgstr "Could not duplicate item"
@@ -2910,6 +2919,9 @@ msgstr "Excluded file {identity}. Go to reference."
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Excluded image {identity}. Go to reference."
 
+msgid "Exit full screen"
+msgstr "Exit full screen"
+
 msgid "Expand"
 msgstr "Expand"
 
@@ -3341,6 +3353,9 @@ msgstr "Frontmatter schemas"
 
 msgid "Full path"
 msgstr "Full path"
+
+msgid "Full screen"
+msgstr "Full screen"
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "Game over · press <0>Space</0> to play again"
@@ -4670,6 +4685,9 @@ msgstr "Next change"
 msgid "Next match"
 msgstr "Next match"
 
+msgid "Next slide"
+msgstr "Next slide"
+
 msgid "Next source diagnostic"
 msgstr "Next source diagnostic"
 
@@ -5532,6 +5550,15 @@ msgstr "Preparing search"
 msgid "Preparing share URL..."
 msgstr "Preparing share URL..."
 
+msgid "Present"
+msgstr "Present"
+
+msgid "Present page"
+msgstr "Present page"
+
+msgid "Presenting {title}"
+msgstr "Presenting {title}"
+
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "Press <0>Space</0> or tap the blob to start"
 
@@ -5558,6 +5585,9 @@ msgstr "Previous change"
 
 msgid "Previous match"
 msgstr "Previous match"
+
+msgid "Previous slide"
+msgstr "Previous slide"
 
 msgid "Private"
 msgstr "Private"
@@ -6838,6 +6868,9 @@ msgstr "Stop fixing. Files already fixed stay fixed."
 msgid "Stop maintaining index.md"
 msgstr "Stop maintaining index.md"
 
+msgid "Stop presenting"
+msgstr "Stop presenting"
+
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "Stopped fixing. Files already fixed stay fixed."
 
@@ -7480,6 +7513,9 @@ msgstr "This one needs to see your files, not just the open document, so it appe
 msgid "This pack is already set up here."
 msgstr "This pack is already set up here."
 
+msgid "This page could not be loaded."
+msgstr "This page could not be loaded."
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 
@@ -7491,6 +7527,9 @@ msgstr "This page has changes in a draft"
 
 msgid "This page has no images or attached files."
 msgstr "This page has no images or attached files."
+
+msgid "This page is empty."
+msgstr "This page is empty."
 
 msgid "This page is no longer at this path."
 msgstr "This page is no longer at this path."
