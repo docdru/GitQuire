@@ -1141,8 +1141,8 @@ msgstr "Asset suggestions"
 msgid "Asset: {title}"
 msgstr "Asset: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
-msgstr "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
+msgstr "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 
 msgid "Attach images"
 msgstr "Attach images"
@@ -2524,9 +2524,6 @@ msgstr "Drag {patternText} to reorder"
 msgid "Drag item {0} to reorder"
 msgstr "Drag item {0} to reorder"
 
-msgid "Drag to adjust"
-msgstr "Drag to adjust"
-
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 
@@ -3865,9 +3862,6 @@ msgstr "Inline math"
 
 msgid "Inline math properties"
 msgstr "Inline math properties"
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "Inline row for a downloadable file. Drag-drop also works."
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr "Inline tag (#tagname) that links pages with the same tag."
@@ -6118,9 +6112,6 @@ msgstr "Reuse one tab when clicking through the sidebars. Off opens every click 
 msgid "Reused if it already exists, created if not."
 msgstr "Reused if it already exists, created if not."
 
-msgid "Revenue"
-msgstr "Revenue"
-
 msgid "Review"
 msgstr "Review"
 
@@ -7908,6 +7899,9 @@ msgstr "Updating…"
 msgid "Upload {keyName}"
 msgstr "Upload {keyName}"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+
 msgid "Upload failed"
 msgstr "Upload failed"
 
@@ -8000,9 +7994,6 @@ msgstr "User plugins are personal to this device — turn them on or off here. E
 
 msgid "Username"
 msgstr "Username"
-
-msgid "Users"
-msgstr "Users"
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."

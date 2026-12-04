@@ -1141,7 +1141,7 @@ msgstr "资源建议"
 msgid "Asset: {title}"
 msgstr "资源：{title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -2524,9 +2524,6 @@ msgstr "拖动 {patternText} 以重新排序"
 msgid "Drag item {0} to reorder"
 msgstr "拖动项目 {0} 以重新排序"
 
-msgid "Drag to adjust"
-msgstr ""
-
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "拖放、粘贴或附加最多 {MAX_ATTACHMENTS} 张图片。"
 
@@ -3865,9 +3862,6 @@ msgstr ""
 
 msgid "Inline math properties"
 msgstr ""
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "用于展示可下载文件的行内一行。也支持拖放。"
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
@@ -6118,9 +6112,6 @@ msgstr "在侧边栏中连续点击时复用同一个标签页。关闭后，每
 msgid "Reused if it already exists, created if not."
 msgstr "如果已存在就复用，否则就新建。"
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "查看"
 
@@ -7908,6 +7899,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "上传 {keyName}"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "上传失败"
 
@@ -8000,9 +7994,6 @@ msgstr "用户插件是这台设备的个人设置——在这里开启或关闭
 
 msgid "Username"
 msgstr "用户名"
-
-msgid "Users"
-msgstr ""
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "正在使用 <0>GITQUIRE_EMBEDDINGS_API_KEY</0> 环境变量（在 GitQuire 之外管理）。"

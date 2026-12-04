@@ -1137,7 +1137,7 @@ msgstr "Saran aset"
 msgid "Asset: {title}"
 msgstr "Aset: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -2520,9 +2520,6 @@ msgstr "Seret {patternText} untuk menata ulang"
 msgid "Drag item {0} to reorder"
 msgstr "Seret item {0} untuk menata ulang"
 
-msgid "Drag to adjust"
-msgstr ""
-
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "Letakkan, tempel, atau lampirkan hingga {MAX_ATTACHMENTS} gambar."
 
@@ -3861,9 +3858,6 @@ msgstr ""
 
 msgid "Inline math properties"
 msgstr ""
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "Baris sebaris untuk berkas yang bisa diunduh. Seret-lepas juga berfungsi."
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
@@ -6114,9 +6108,6 @@ msgstr "Pakai ulang satu tab saat Anda mengeklik lewat bilah sisi. Bila mati, se
 msgid "Reused if it already exists, created if not."
 msgstr "Dipakai ulang jika sudah ada, dibuat jika belum."
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "Tinjau"
 
@@ -7904,6 +7895,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "Unggah {keyName}"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "Unggahan gagal"
 
@@ -7996,9 +7990,6 @@ msgstr "Plugin pengguna bersifat pribadi untuk perangkat ini — nyalakan atau m
 
 msgid "Username"
 msgstr "Nama pengguna"
-
-msgid "Users"
-msgstr ""
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "Memakai variabel lingkungan <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (dikelola di luar GitQuire)."

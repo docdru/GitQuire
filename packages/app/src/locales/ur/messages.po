@@ -1141,7 +1141,7 @@ msgstr "اثاثوں کی تجاویز"
 msgid "Asset: {title}"
 msgstr "اثاثہ: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -2524,9 +2524,6 @@ msgstr "ترتیب بدلنے کے لیے {patternText} کھینچیں"
 msgid "Drag item {0} to reorder"
 msgstr "ترتیب بدلنے کے لیے آئٹم {0} کھینچیں"
 
-msgid "Drag to adjust"
-msgstr ""
-
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "زیادہ سے زیادہ {MAX_ATTACHMENTS} تصاویر چھوڑیں، پیسٹ کریں یا منسلک کریں۔"
 
@@ -3865,9 +3862,6 @@ msgstr ""
 
 msgid "Inline math properties"
 msgstr ""
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "قابلِ ڈاؤن لوڈ فائل کے لیے اِن لائن قطار۔ کھینچ کر چھوڑنا بھی کام کرتا ہے۔"
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
@@ -6118,9 +6112,6 @@ msgstr "سائیڈ بارز میں کلک کرتے وقت ایک ہی ٹیب د�
 msgid "Reused if it already exists, created if not."
 msgstr "اگر پہلے سے موجود ہو تو دوبارہ استعمال ہوتا ہے، ورنہ بن جاتا ہے۔"
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "جائزہ لیں"
 
@@ -7908,6 +7899,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "{keyName} اپ لوڈ کریں"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "اپ لوڈ ناکام"
 
@@ -8000,9 +7994,6 @@ msgstr "صارف کے پلگ اِنز اسی آلے تک محدود ہیں — �
 
 msgid "Username"
 msgstr "صارف نام"
-
-msgid "Users"
-msgstr ""
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "<0>GITQUIRE_EMBEDDINGS_API_KEY</0> ماحولیاتی متغیر استعمال ہو رہا ہے (GitQuire سے باہر سنبھالا جاتا ہے)۔"

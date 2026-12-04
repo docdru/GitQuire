@@ -1141,7 +1141,7 @@ msgstr "Podpowiedzi zasobów"
 msgid "Asset: {title}"
 msgstr "Zasób: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -2524,9 +2524,6 @@ msgstr "Przeciągnij {patternText}, aby zmienić kolejność"
 msgid "Drag item {0} to reorder"
 msgstr "Przeciągnij element {0}, aby zmienić kolejność"
 
-msgid "Drag to adjust"
-msgstr ""
-
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "Upuść, wklej lub dołącz do {MAX_ATTACHMENTS} obrazów."
 
@@ -3865,9 +3862,6 @@ msgstr ""
 
 msgid "Inline math properties"
 msgstr ""
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "Wbudowany wiersz dla pliku do pobrania. Przeciągnij i upuść też działa."
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
@@ -6118,9 +6112,6 @@ msgstr "Używa jednej karty podczas przechodzenia między panelami bocznymi. Wy�
 msgid "Reused if it already exists, created if not."
 msgstr "Wykorzystane, jeśli już istnieje; utworzone w przeciwnym razie."
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "Przejrzyj"
 
@@ -7908,6 +7899,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "Prześlij {keyName}"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "Przesyłanie nie powiodło się"
 
@@ -8000,9 +7994,6 @@ msgstr "Wtyczki użytkownika są prywatne dla tego urządzenia — włączaj i w
 
 msgid "Username"
 msgstr "Nazwa użytkownika"
-
-msgid "Users"
-msgstr ""
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "Z użyciem zmiennej środowiskowej <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (zarządzanej poza GitQuire)."

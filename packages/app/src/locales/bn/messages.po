@@ -1137,7 +1137,7 @@ msgstr "অ্যাসেট পরামর্শ"
 msgid "Asset: {title}"
 msgstr "সম্পদ: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -2520,9 +2520,6 @@ msgstr "ক্রম বদলাতে {patternText} টেনে আনুন"
 msgid "Drag item {0} to reorder"
 msgstr "ক্রম বদলাতে আইটেম {0} টেনে আনুন"
 
-msgid "Drag to adjust"
-msgstr ""
-
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "সর্বোচ্চ {MAX_ATTACHMENTS}টি ছবি ছেড়ে দিন, পেস্ট করুন বা সংযুক্ত করুন।"
 
@@ -3861,9 +3858,6 @@ msgstr ""
 
 msgid "Inline math properties"
 msgstr ""
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "ডাউনলোডযোগ্য ফাইলের জন্য ইনলাইন সারি। টেনে-ফেলাও কাজ করে।"
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
@@ -6114,9 +6108,6 @@ msgstr "সাইডবার ঘুরে ক্লিক করার সম�
 msgid "Reused if it already exists, created if not."
 msgstr "আগে থেকে থাকলে পুনরায় ব্যবহার করা হয়, না থাকলে তৈরি করা হয়।"
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "পর্যালোচনা"
 
@@ -7904,6 +7895,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "{keyName} আপলোড করুন"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "আপলোড ব্যর্থ"
 
@@ -7996,9 +7990,6 @@ msgstr "ব্যবহারকারী প্লাগইন এই যন্
 
 msgid "Username"
 msgstr "ব্যবহারকারীর নাম"
-
-msgid "Users"
-msgstr ""
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "<0>GITQUIRE_EMBEDDINGS_API_KEY</0> পরিবেশ চলক ব্যবহার করা হচ্ছে (GitQuire-এর বাইরে পরিচালিত)।"

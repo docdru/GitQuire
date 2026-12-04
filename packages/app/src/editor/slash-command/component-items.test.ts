@@ -33,7 +33,6 @@ describe('getComponentItems (slash menu)', () => {
         'Mermaid',
         'Mirror',
         'Mirror source',
-        'PDF',
         'Tabs',
         'Toggle',
         'Toggle heading 1',
@@ -203,11 +202,11 @@ describe('agent-surface ↔ slash-menu filter parity', () => {
     expect(divergence).toEqual(new Set(SLASH_HIDDEN_CANONICALS));
   });
 
-  test('intersection covers every canonical NOT in either curation set (12 names today)', () => {
+  test('intersection covers every canonical NOT in either curation set (11 names today)', () => {
     const agent = agentCanonicalSet();
     const slash = slashMenuCanonicalSet();
     const intersection = new Set([...agent].filter((name) => slash.has(name)));
-    expect(intersection.size).toBe(12);
+    expect(intersection.size).toBe(11);
   });
 
   test('agent surface excludes wildcard descriptor', () => {
