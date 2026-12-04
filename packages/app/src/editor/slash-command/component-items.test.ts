@@ -78,7 +78,7 @@ describe('getComponentItems (slash menu)', () => {
     ]);
   });
 
-  test('compat descriptors are absent — fresh inserts are canonical-only', () => {
+  test('compat descriptors are not listed as their own menu items', () => {
     const items = getComponentItems();
     for (const compatName of ['CommonMarkImage', 'GFMCallout', 'HtmlDetailsToggle']) {
       expect(items.some((i) => i.name === `component-${compatName}`)).toBe(false);
