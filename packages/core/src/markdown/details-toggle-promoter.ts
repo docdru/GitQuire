@@ -1,6 +1,8 @@
 import type { Nodes, Paragraph, Parent, Root, Text } from 'mdast';
 import type { MdxJsxAttribute, MdxJsxFlowElement } from 'mdast-util-mdx';
 import { visit } from 'unist-util-visit';
+import type { VFile } from 'vfile';
+import { decodeEntityRefs } from './entity-ref-guard.ts';
 
 type FlowChildren = MdxJsxFlowElement['children'];
 
@@ -39,8 +41,8 @@ const HEADING_SUMMARY_RE = /^<h([1-3])>([\s\S]*?)<\/h\1>$/i;
 function splitSummary(raw: string | undefined): { title: string | null; heading: string | null } {
   const trimmed = raw?.trim() ?? '';
   const m = trimmed.match(HEADING_SUMMARY_RE);
-  if (m) return { title: m[2].trim() || null, heading: m[1] };
-  return { title: trimmed || null, heading: null };
+  if (m) return { title: decodeEntityRefs(m[2].trim()) || null, heading: m[1] };
+  return { title: decodeEntityRefs(trimmed) || null, heading: null };
 }
 
 function buildToggleAttrs(opts: {
@@ -113,12 +115,23 @@ interface OpenerMatch {
   id: string | null;
 }
 
-function findOpenerMatch(children: Nodes[], startIdx: number): OpenerMatch | null {
-  const opener = children[startIdx];
-  if (!isTextOnlyParagraph(opener)) return null;
-  const openerText = textValue(opener);
-  if (!openerText.startsWith('<details')) return null;
-  if (openerText.includes('</details>')) return null;
+function rawParagraphText(node: Nodes, source: string): string | null {
+  if (node.type !== 'paragraph') return null;
+  const start = node.position?.start?.offset;
+  const end = node.position?.end?.offset;
+  if (source && typeof start === 'number' && typeof end === 'number' && end <= source.length) {
+    return source.slice(start, end).replace(/\n[ \t>]*/g, '\n');
+  }
+  return isTextOnlyParagraph(node) ? textValue(node) : null;
+}
+
+function isOpenerText(text: string): boolean {
+  return text.startsWith('<details') && !text.includes('</details>') && OPENER_RE.test(text);
+}
+
+function findOpenerMatch(children: Nodes[], startIdx: number, source: string): OpenerMatch | null {
+  const openerText = rawParagraphText(children[startIdx], source);
+  if (openerText === null || !isOpenerText(openerText)) return null;
 
   const openerMatch = openerText.match(OPENER_RE);
   if (!openerMatch) return null;
@@ -126,33 +139,42 @@ function findOpenerMatch(children: Nodes[], startIdx: number): OpenerMatch | nul
   const { defaultOpen, name, id } = parseDetailsAttrs(openerMatch[1]);
   const { title, heading } = splitSummary(openerMatch[2]);
 
+  let depth = 0;
   for (let j = startIdx + 1; j < children.length; j++) {
     const candidate = children[j];
-    if (!isTextOnlyParagraph(candidate)) continue;
-    const candidateText = textValue(candidate);
-    if (CLOSER_RE.test(candidateText)) {
-      return { closerIdx: j, title, heading, defaultOpen, name, id };
+    const candidateText = rawParagraphText(candidate, source);
+    if (candidateText === null) continue;
+    if (isOpenerText(candidateText)) {
+      depth++;
+      continue;
     }
-    if (candidateText.includes('</details>')) return null;
+    if (CLOSER_RE.test(candidateText)) {
+      if (depth === 0) return { closerIdx: j, title, heading, defaultOpen, name, id };
+      depth--;
+      continue;
+    }
+    if (candidateText.includes('</details>') && !SINGLE_LINE_DETAILS_RE.test(candidateText)) {
+      return null;
+    }
   }
   return null;
 }
 
-function promoteInParent(parent: Parent): void {
+function promoteInParent(parent: Parent, source: string): void {
   const children = parent.children as Nodes[];
   let i = 0;
   while (i < children.length) {
     const child = children[i];
 
-    if (isTextOnlyParagraph(child)) {
-      const single = promoteSingleLineParagraph(child);
+    if (child.type === 'paragraph') {
+      const single = isTextOnlyParagraph(child) ? promoteSingleLineParagraph(child) : null;
       if (single) {
         (children as unknown[])[i] = single;
         i++;
         continue;
       }
 
-      const match = findOpenerMatch(children, i);
+      const match = findOpenerMatch(children, i, source);
       if (match) {
         const opener = child;
         const closer = children[match.closerIdx];
@@ -188,10 +210,11 @@ function promoteInParent(parent: Parent): void {
 }
 
 export function detailsTogglePromoterPlugin() {
-  return (tree: Root) => {
+  return (tree: Root, file?: VFile) => {
+    const source = typeof file?.value === 'string' ? file.value : '';
     visit(tree, (node) => {
       if ('children' in node && Array.isArray((node as Parent).children)) {
-        promoteInParent(node as Parent);
+        promoteInParent(node as Parent, source);
       }
     });
   };

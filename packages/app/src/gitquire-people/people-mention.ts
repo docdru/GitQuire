@@ -21,6 +21,7 @@ import { getEditorDocName } from '../editor/extensions/doc-context';
 import { settledSuggestionRender } from '../editor/extensions/suggestion-settled';
 import { fetchPages } from '../editor/extensions/wiki-link-suggestion';
 import {
+  acceptsOnEnter,
   buildMentionItems,
   type MentionItem,
   type MentionPage,
@@ -178,6 +179,7 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
       let renderer: ReactRenderer<typeof PeopleSuggestionMenu> | null = null;
       let current: SuggestionProps<MentionItem> | null = null;
       let selected = 0;
+      let moved = false;
       const position: SuggestionPositionState = { popup: null, stopAutoUpdate: null };
       let place: (() => void) | null = null;
 
@@ -187,6 +189,7 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
         onSelect: (item: MentionItem) => current?.command(item),
         onHover: (index: number) => {
           selected = index;
+          moved = true;
           update();
         },
       });
@@ -203,6 +206,7 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
         onBeforeStart(props: SuggestionProps<MentionItem>) {
           current = props;
           selected = 0;
+          moved = false;
           const popup = createSuggestionPopup(() => current, 'people-suggestion', {
             clipToEditorPane: true,
           });
@@ -220,9 +224,11 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
         onStart(props: SuggestionProps<MentionItem>) {
           current = props;
           selected = 0;
+          moved = false;
           update();
         },
         onUpdate(props: SuggestionProps<MentionItem>) {
+          if (props.query !== current?.query) moved = false;
           current = props;
           selected = Math.min(selected, Math.max(0, props.items.length - 1));
           update();
@@ -234,12 +240,13 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             const step = event.key === 'ArrowDown' ? 1 : -1;
             selected = (selected + step + items.length) % items.length;
+            moved = true;
             update();
             return true;
           }
           if (event.key === 'Enter' || event.key === 'Tab') {
             const item = items[selected];
-            if (item === undefined) return false;
+            if (item === undefined || !acceptsOnEnter(item, moved)) return false;
             current?.command(item);
             return true;
           }
@@ -252,6 +259,7 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
           current = null;
           place = null;
           selected = 0;
+          moved = false;
         },
       };
     }),

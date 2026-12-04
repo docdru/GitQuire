@@ -199,8 +199,6 @@ function SettingsDialogFrame({
 
   const themeEnabled = merged?.appearance?.colorThemeEnabled !== false;
 
-  const slidesEnabled = merged?.slides?.enabled === true;
-
   const isFileProtocolRenderer = isFileProtocolPage();
 
   const declaredGroups: SidebarGroup[] = [
@@ -344,7 +342,6 @@ function SettingsDialogFrame({
       items: [
         ...(hasProject ? enabledPluginItems : []),
         ...(themeEnabled ? [{ id: 'plugin:theme', label: t`Themes` }] : []),
-        ...(slidesEnabled ? [{ id: 'plugin:slides', label: t`Slidev` }] : []),
       ],
     },
   ];

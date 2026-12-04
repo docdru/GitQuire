@@ -40,7 +40,7 @@ const WIKI_ADMIN_ITEMS = new Set([
   'project-templates',
   'okignore',
 ]);
-const PERSONAL_PLUGIN_ITEMS = new Set(['plugin:theme', 'plugin:slides']);
+const PERSONAL_PLUGIN_ITEMS = new Set(['plugin:theme']);
 
 export function isWikiAdminSetting(itemId: string): boolean {
   if (WIKI_ADMIN_ITEMS.has(itemId)) return true;

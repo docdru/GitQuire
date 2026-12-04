@@ -341,9 +341,6 @@ describe('UserPluginsManageSection', () => {
     expect(describedTextOf('settings-plugin-toggle-theme')).toContain(
       'A personal color-theme picker',
     );
-    expect(describedTextOf('settings-plugin-toggle-slides')).toContain(
-      'Present a document as a slide deck',
-    );
   });
 
   test('the Themes toggle writes the user-scope enabled patch', async () => {
@@ -367,37 +364,6 @@ describe('UserPluginsManageSection', () => {
     expect(successToasts[0]?.message).toBe('Themes enabled');
     successToasts[0]?.action?.onClick();
     expect(window.location.hash).toBe('#settings/plugin:theme');
-  });
-
-  test('lists a user-scope Slides toggle beside Themes and labels Slidev as beta', () => {
-    render(<UserPluginsManageSection userBinding={null} />);
-    expect(screen.getByTestId('settings-plugin-toggle-slides')).toBeDefined();
-    expect(screen.getByTestId('settings-plugin-toggle-theme')).toBeDefined();
-    expect(screen.getByText('Slidev').closest('label')?.textContent).toContain('Beta');
-  });
-
-  test('enabling Slides writes the user-scope enabled patch and offers its panel', async () => {
-    const { binding: userBinding, calls: userCalls } = makeBinding();
-    render(<UserPluginsManageSection userBinding={userBinding} />);
-
-    await userEvent.click(screen.getByTestId('settings-plugin-toggle-slides'));
-
-    expect(userCalls).toContainEqual({ slides: { enabled: true } });
-    expect(successToasts).toHaveLength(1);
-    expect(successToasts[0]?.message).toBe('Slidev enabled');
-    successToasts[0]?.action?.onClick();
-    expect(window.location.hash).toBe('#settings/plugin:slides');
-  });
-
-  test('disabling Slides writes enabled:false and does not offer its panel', async () => {
-    const { binding: userBinding, calls: userCalls } = makeBinding();
-    mockUserConfig = { slides: { enabled: true } } as unknown as Config;
-    render(<UserPluginsManageSection userBinding={userBinding} />);
-
-    await userEvent.click(screen.getByTestId('settings-plugin-toggle-slides'));
-
-    expect(userCalls).toContainEqual({ slides: { enabled: false } });
-    expect(successToasts).toHaveLength(0);
   });
 });
 

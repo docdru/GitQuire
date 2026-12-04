@@ -123,10 +123,10 @@ describe('dock move commands', () => {
     ['move-editor-right', 'Move Editor to the right edge of the window'],
     ['move-editor-top', 'Move Editor to the top edge of the window'],
     ['move-editor-bottom', 'Move Editor to the bottom edge of the window'],
-    ['move-agents-left', 'Move Agents to the left edge of the window'],
-    ['move-agents-right', 'Move Agents to the right edge of the window'],
-    ['move-agents-top', 'Move Agents to the top edge of the window'],
-    ['move-agents-bottom', 'Move Agents to the bottom edge of the window'],
+    ['move-agents-left', 'Move AI chat to the left edge of the window'],
+    ['move-agents-right', 'Move AI chat to the right edge of the window'],
+    ['move-agents-top', 'Move AI chat to the top edge of the window'],
+    ['move-agents-bottom', 'Move AI chat to the bottom edge of the window'],
   ])('%s is labelled "%s"', (id, label) => {
     const identity = COMMAND_IDENTITIES.find((entry) => entry.id === id);
     expect(identity?.labelKey === undefined ? undefined : MENU_LABELS[identity.labelKey]).toBe(

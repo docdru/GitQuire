@@ -1861,6 +1861,9 @@ msgstr "Copie de {selectedSlot} effectuée"
 msgid "Copied full path"
 msgstr "Chemin complet copié"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "Chemin relatif copié"
 
@@ -1897,6 +1900,9 @@ msgstr "Copier le chemin complet, sans espace de travail"
 msgid "Copy path"
 msgstr "Copier le chemin"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "Copier le fichier ou dossier sélectionné"
 
@@ -1929,6 +1935,9 @@ msgstr "Impossible de copier le chemin complet"
 
 msgid "Could not copy relative path"
 msgstr "Impossible de copier le chemin relatif"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "Impossible de dupliquer l'élément"
@@ -2410,9 +2419,6 @@ msgstr "Désactiver {id}"
 msgid "Disable semantic search"
 msgstr "Désactiver la recherche sémantique"
 
-msgid "Disable Slidev"
-msgstr "Désactiver Slidev"
-
 msgid "Disable Themes"
 msgstr "Désactiver les thèmes"
 
@@ -2810,9 +2816,6 @@ msgstr "Activer les plugins"
 msgid "Enable semantic search"
 msgstr "Activer la recherche sémantique"
 
-msgid "Enable Slidev"
-msgstr "Activer Slidev"
-
 msgid "Enable Themes"
 msgstr "Activer les thèmes"
 
@@ -2936,6 +2939,9 @@ msgstr "Fichier {identity} exclu. Accéder à la référence."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Image {identity} exclue. Accéder à la référence."
+
+msgid "Exit full screen"
+msgstr ""
 
 msgid "Expand"
 msgstr "Développer"
@@ -3131,9 +3137,6 @@ msgstr "Échec de la réorganisation"
 
 msgid "Failed to save content rules — {0}"
 msgstr "Échec de l'enregistrement des règles de contenu — {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "Échec de l'enregistrement du paramètre Slidev"
 
 msgid "Failed to save the schema field"
 msgstr "Échec de l'enregistrement du champ de schéma"
@@ -3371,6 +3374,9 @@ msgstr "Schémas de frontmatter"
 
 msgid "Full path"
 msgstr "Chemin complet"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "Partie terminée · appuyez sur <0>Espace</0> pour rejouer"
@@ -3626,8 +3632,8 @@ msgstr "Masquer l’éditeur de {0}"
 msgid "Hide advanced"
 msgstr "Masquer les options avancées"
 
-msgid "Hide Agents"
-msgstr "Masquer les agents"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "Masquer le panneau du document"
@@ -4493,17 +4499,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "Déplacer les agents vers le bord inférieur de la fenêtre"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "Déplacer les agents vers le bord gauche de la fenêtre"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "Déplacer les agents vers le bord droit de la fenêtre"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "Déplacer les agents vers le bord supérieur de la fenêtre"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "Se déplacer entre les cellules du tableau"
@@ -4725,6 +4731,9 @@ msgid "Next match"
 msgstr "Occurrence suivante"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next slide"
 msgstr ""
 
 msgid "Next source diagnostic"
@@ -5246,6 +5255,9 @@ msgstr "Ouvrir le lien"
 msgid "Open link in new tab"
 msgstr "Ouvrir le lien dans un nouvel onglet"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "Ouvre ou ferme la recherche de l'éditeur visuel."
 
@@ -5607,8 +5619,14 @@ msgstr "Préparation de la recherche"
 msgid "Preparing share URL..."
 msgstr "Préparation de l'URL de partage…"
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "Présentez un document sous forme de diaporama dans sa propre fenêtre. Fonctionne uniquement dans l'application de bureau GitQuire et nécessite la CLI Slidev, à installer séparément. Une fois activé, il apparaît sous Plugins dans la barre latérale."
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
 
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "Appuyez sur <0>Espace</0> ou touchez le blob pour commencer"
@@ -5636,6 +5654,9 @@ msgstr "Modification précédente"
 
 msgid "Previous match"
 msgstr "Occurrence précédente"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "Privé"
@@ -6604,8 +6625,8 @@ msgstr "Affiche une carte d'aperçu au survol d'un lien externe dans l'éditeur 
 msgid "Show advanced"
 msgstr "Afficher les options avancées"
 
-msgid "Show Agents"
-msgstr "Afficher les agents"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6643,8 +6664,8 @@ msgstr "Afficher moins"
 msgid "Show only markdown files"
 msgstr "N'afficher que les fichiers markdown"
 
-msgid "Show or hide agents"
-msgstr "Afficher ou masquer les agents"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "Afficher ou masquer le panneau du document"
@@ -6741,9 +6762,6 @@ msgstr "Suggestions de commandes slash"
 
 msgid "Slash commands"
 msgstr "Commandes slash"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "Petit titre de section."
@@ -6912,6 +6930,9 @@ msgstr "Arrêter la correction. Les fichiers déjà corrigés le restent."
 
 msgid "Stop maintaining index.md"
 msgstr "Arrêter de maintenir index.md"
+
+msgid "Stop presenting"
+msgstr ""
 
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "Correction arrêtée. Les fichiers déjà corrigés le restent."
@@ -7561,6 +7582,9 @@ msgstr "Celui-ci doit voir vos fichiers, pas seulement le document ouvert, afin 
 msgid "This pack is already set up here."
 msgstr "Ce pack est déjà configuré ici."
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "Cette page n'existe pas encore. Ouvrez-la pour la créer dans l'éditeur et réduire le graphe."
 
@@ -7571,6 +7595,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."
@@ -7732,9 +7759,6 @@ msgstr "Affiche ou masque le panneau du document."
 
 msgid "Toggle the file sidebar."
 msgstr "Affiche ou masque la barre latérale des fichiers."
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "Affiche ou masque le panneau des agents, à droite, où résident les conversations d'agents."
 
 msgid "Toggle title"
 msgstr "Titre du bloc repliable"
