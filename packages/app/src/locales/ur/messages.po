@@ -3596,8 +3596,8 @@ msgstr "{0} ایڈیٹر چھپائیں"
 msgid "Hide advanced"
 msgstr "اعلیٰ آپشنز چھپائیں"
 
-msgid "Hide Agents"
-msgstr "ایجنٹس چھپائیں"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "دستاویز کا پینل چھپائیں"
@@ -4448,17 +4448,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "ایجنٹس کو ونڈو کے نچلے کنارے پر منتقل کریں"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "ایجنٹس کو ونڈو کے بائیں کنارے پر منتقل کریں"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "ایجنٹس کو ونڈو کے دائیں کنارے پر منتقل کریں"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "ایجنٹس کو ونڈو کے اوپری کنارے پر منتقل کریں"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "ٹیبل کے خانوں کے درمیان جائیں"
@@ -5194,6 +5194,9 @@ msgstr "لنک کھولیں"
 
 msgid "Open link in new tab"
 msgstr "لنک نئے ٹیب میں کھولیں"
+
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
 
 msgid "Open or close visual-editor find."
 msgstr "بصری ایڈیٹر کی تلاش کھولیں یا بند کریں۔"
@@ -6544,8 +6547,8 @@ msgstr "ایڈیٹر میں بیرونی لنک پر یا ایجنٹ چیٹ می
 msgid "Show advanced"
 msgstr "اعلیٰ آپشنز دکھائیں"
 
-msgid "Show Agents"
-msgstr "ایجنٹس دکھائیں"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6583,8 +6586,8 @@ msgstr "کم دکھائیں"
 msgid "Show only markdown files"
 msgstr "صرف Markdown فائلیں دکھائیں"
 
-msgid "Show or hide agents"
-msgstr "ایجنٹس دکھائیں یا چھپائیں"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "دستاویز کا پینل دکھائیں یا چھپائیں"
@@ -7669,9 +7672,6 @@ msgstr "دستاویز پینل بدلیں۔"
 
 msgid "Toggle the file sidebar."
 msgstr "فائل سائیڈ بار بدلیں۔"
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "دائیں ایجنٹس پینل بدلیں، جہاں ایجنٹس کی گفتگو رہتی ہے۔"
 
 msgid "Toggle title"
 msgstr "ٹوگل کا عنوان"

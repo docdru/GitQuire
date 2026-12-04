@@ -3592,8 +3592,8 @@ msgstr "Sembunyikan penyunting {0}"
 msgid "Hide advanced"
 msgstr "Sembunyikan opsi lanjutan"
 
-msgid "Hide Agents"
-msgstr "Sembunyikan Agen"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "Sembunyikan panel dokumen"
@@ -4444,17 +4444,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "Pindahkan Agen ke tepi bawah jendela"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "Pindahkan Agen ke tepi kiri jendela"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "Pindahkan Agen ke tepi kanan jendela"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "Pindahkan Agen ke tepi atas jendela"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "Berpindah antarsel tabel"
@@ -5190,6 +5190,9 @@ msgstr "Buka tautan"
 
 msgid "Open link in new tab"
 msgstr "Buka tautan di tab baru"
+
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
 
 msgid "Open or close visual-editor find."
 msgstr "Membuka atau menutup pencarian penyunting visual."
@@ -6540,8 +6543,8 @@ msgstr "Menampilkan kartu pratinjau saat Anda mengarahkan kursor ke tautan ekste
 msgid "Show advanced"
 msgstr "Tampilkan opsi lanjutan"
 
-msgid "Show Agents"
-msgstr "Tampilkan Agen"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6579,8 +6582,8 @@ msgstr "Tampilkan lebih sedikit"
 msgid "Show only markdown files"
 msgstr "Tampilkan hanya berkas markdown"
 
-msgid "Show or hide agents"
-msgstr "Tampilkan atau sembunyikan agen"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "Tampilkan atau sembunyikan panel dokumen"
@@ -7665,9 +7668,6 @@ msgstr "Menampilkan atau menyembunyikan panel dokumen."
 
 msgid "Toggle the file sidebar."
 msgstr "Menampilkan atau menyembunyikan bilah sisi berkas."
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "Menampilkan atau menyembunyikan panel agen di kanan, tempat percakapan dengan agen berada."
 
 msgid "Toggle title"
 msgstr "Judul blok lipat"

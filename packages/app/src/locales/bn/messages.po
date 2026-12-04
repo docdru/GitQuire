@@ -3592,8 +3592,8 @@ msgstr "{0} সম্পাদক লুকান"
 msgid "Hide advanced"
 msgstr "উন্নত লুকান"
 
-msgid "Hide Agents"
-msgstr "Agents লুকান"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "নথি প্যানেল লুকান"
@@ -4444,17 +4444,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "এজেন্ট উইন্ডোর নিচের প্রান্তে সরান"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "এজেন্ট উইন্ডোর বাম প্রান্তে সরান"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "এজেন্ট উইন্ডোর ডান প্রান্তে সরান"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "এজেন্ট উইন্ডোর উপরের প্রান্তে সরান"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "টেবিলের ঘরগুলোর মধ্যে সরুন"
@@ -5190,6 +5190,9 @@ msgstr "লিংক খুলুন"
 
 msgid "Open link in new tab"
 msgstr "লিংক নতুন ট্যাবে খুলুন"
+
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
 
 msgid "Open or close visual-editor find."
 msgstr "দৃশ্য-সম্পাদকের খোঁজা খুলুন বা বন্ধ করুন।"
@@ -6540,8 +6543,8 @@ msgstr "সম্পাদকে কোনো বাইরের লিংক �
 msgid "Show advanced"
 msgstr "উন্নত দেখান"
 
-msgid "Show Agents"
-msgstr "Agents দেখান"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6579,8 +6582,8 @@ msgstr "কম দেখান"
 msgid "Show only markdown files"
 msgstr "কেবল markdown ফাইল দেখান"
 
-msgid "Show or hide agents"
-msgstr "এজেন্ট দেখান বা লুকান"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "নথি প্যানেল দেখান বা লুকান"
@@ -7665,9 +7668,6 @@ msgstr "নথি প্যানেল চালু বা বন্ধ কর�
 
 msgid "Toggle the file sidebar."
 msgstr "ফাইল সাইডবার চালু বা বন্ধ করুন।"
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "ডান দিকের এজেন্ট প্যানেল চালু বা বন্ধ করুন, যেখানে এজেন্টের কথোপকথন থাকে।"
 
 msgid "Toggle title"
 msgstr "টগলের শিরোনাম"

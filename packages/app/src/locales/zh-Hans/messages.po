@@ -3596,8 +3596,8 @@ msgstr "隐藏 {0} 编辑器"
 msgid "Hide advanced"
 msgstr "隐藏高级选项"
 
-msgid "Hide Agents"
-msgstr "隐藏「智能体」"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "隐藏文档面板"
@@ -4448,17 +4448,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "将「智能体」移到窗口底部边缘"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "将「智能体」移到窗口左边缘"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "将「智能体」移到窗口右边缘"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "将「智能体」移到窗口顶部边缘"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "在表格单元格之间移动"
@@ -5194,6 +5194,9 @@ msgstr "打开链接"
 
 msgid "Open link in new tab"
 msgstr "在新标签页中打开链接"
+
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
 
 msgid "Open or close visual-editor find."
 msgstr "打开或关闭可视化编辑器的查找。"
@@ -6544,8 +6547,8 @@ msgstr "在编辑器中把鼠标悬停在外部链接上，或在智能体对话
 msgid "Show advanced"
 msgstr "显示高级选项"
 
-msgid "Show Agents"
-msgstr "显示「智能体」"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6583,8 +6586,8 @@ msgstr "收起"
 msgid "Show only markdown files"
 msgstr "只显示 markdown 文件"
 
-msgid "Show or hide agents"
-msgstr "显示或隐藏智能体"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "显示或隐藏文档面板"
@@ -7669,9 +7672,6 @@ msgstr "显示或隐藏文档面板。"
 
 msgid "Toggle the file sidebar."
 msgstr "显示或隐藏文件侧边栏。"
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "显示或隐藏右侧的智能体面板，智能体对话就在那里。"
 
 msgid "Toggle title"
 msgstr "折叠块标题"

@@ -3592,8 +3592,8 @@ msgstr "{0} संपादक छिपाएँ"
 msgid "Hide advanced"
 msgstr "उन्नत छिपाएँ"
 
-msgid "Hide Agents"
-msgstr "Agents छिपाएँ"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "दस्तावेज़ पैनल छिपाएँ"
@@ -4444,17 +4444,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "एजेंट को विंडो के निचले किनारे पर ले जाएँ"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "एजेंट को विंडो के बाएँ किनारे पर ले जाएँ"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "एजेंट को विंडो के दाएँ किनारे पर ले जाएँ"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "एजेंट को विंडो के ऊपरी किनारे पर ले जाएँ"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "तालिका की कोशिकाओं के बीच जाएँ"
@@ -5190,6 +5190,9 @@ msgstr "लिंक खोलें"
 
 msgid "Open link in new tab"
 msgstr "लिंक नए टैब में खोलें"
+
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
 
 msgid "Open or close visual-editor find."
 msgstr "दृश्य-संपादक की खोज खोलें या बंद करें।"
@@ -6540,8 +6543,8 @@ msgstr "संपादक में किसी बाहरी लिंक �
 msgid "Show advanced"
 msgstr "उन्नत दिखाएँ"
 
-msgid "Show Agents"
-msgstr "Agents दिखाएँ"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6579,8 +6582,8 @@ msgstr "कम दिखाएँ"
 msgid "Show only markdown files"
 msgstr "केवल markdown फ़ाइलें दिखाएँ"
 
-msgid "Show or hide agents"
-msgstr "एजेंट दिखाएँ या छिपाएँ"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "दस्तावेज़ पैनल दिखाएँ या छिपाएँ"
@@ -7665,9 +7668,6 @@ msgstr "दस्तावेज़ पैनल चालू या बंद �
 
 msgid "Toggle the file sidebar."
 msgstr "फ़ाइल साइडबार चालू या बंद करें।"
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "दायाँ एजेंट पैनल चालू या बंद करें, जहाँ एजेंट की बातचीत रहती है।"
 
 msgid "Toggle title"
 msgstr "टॉगल शीर्षक"

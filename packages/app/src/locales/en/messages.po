@@ -3596,8 +3596,8 @@ msgstr "Hide {0} editor"
 msgid "Hide advanced"
 msgstr "Hide advanced"
 
-msgid "Hide Agents"
-msgstr "Hide Agents"
+msgid "Hide AI chat"
+msgstr "Hide AI chat"
 
 msgid "Hide document panel"
 msgstr "Hide document panel"
@@ -4448,17 +4448,17 @@ msgstr "Most capable, costs more"
 msgid "Move \"{title}\" to"
 msgstr "Move \"{title}\" to"
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "Move Agents to the bottom edge of the window"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr "Move AI chat to the bottom edge of the window"
 
-msgid "Move Agents to the left edge of the window"
-msgstr "Move Agents to the left edge of the window"
+msgid "Move AI chat to the left edge of the window"
+msgstr "Move AI chat to the left edge of the window"
 
-msgid "Move Agents to the right edge of the window"
-msgstr "Move Agents to the right edge of the window"
+msgid "Move AI chat to the right edge of the window"
+msgstr "Move AI chat to the right edge of the window"
 
-msgid "Move Agents to the top edge of the window"
-msgstr "Move Agents to the top edge of the window"
+msgid "Move AI chat to the top edge of the window"
+msgstr "Move AI chat to the top edge of the window"
 
 msgid "Move between table cells"
 msgstr "Move between table cells"
@@ -5194,6 +5194,9 @@ msgstr "Open link"
 
 msgid "Open link in new tab"
 msgstr "Open link in new tab"
+
+msgid "Open or close the AI chat panel on the right."
+msgstr "Open or close the AI chat panel on the right."
 
 msgid "Open or close visual-editor find."
 msgstr "Open or close visual-editor find."
@@ -6544,8 +6547,8 @@ msgstr "Show a preview card when you hover an external link in the editor or a G
 msgid "Show advanced"
 msgstr "Show advanced"
 
-msgid "Show Agents"
-msgstr "Show Agents"
+msgid "Show AI chat"
+msgstr "Show AI chat"
 
 msgid "Show All Files stream failed."
 msgstr "Show All Files stream failed."
@@ -6583,8 +6586,8 @@ msgstr "Show less"
 msgid "Show only markdown files"
 msgstr "Show only markdown files"
 
-msgid "Show or hide agents"
-msgstr "Show or hide agents"
+msgid "Show or hide AI chat"
+msgstr "Show or hide AI chat"
 
 msgid "Show or hide document panel"
 msgstr "Show or hide document panel"
@@ -7669,9 +7672,6 @@ msgstr "Toggle the document panel."
 
 msgid "Toggle the file sidebar."
 msgstr "Toggle the file sidebar."
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "Toggle the right agents panel, where agent conversations live."
 
 msgid "Toggle title"
 msgstr "Toggle title"

@@ -3596,8 +3596,8 @@ msgstr "إخفاء محرر {0}"
 msgid "Hide advanced"
 msgstr "إخفاء المتقدم"
 
-msgid "Hide Agents"
-msgstr "إخفاء الوكلاء"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "إخفاء لوحة المستند"
@@ -4448,17 +4448,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "نقل الوكلاء إلى الحافة السفلية للنافذة"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "نقل الوكلاء إلى الحافة اليسرى للنافذة"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "نقل الوكلاء إلى الحافة اليمنى للنافذة"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "نقل الوكلاء إلى الحافة العلوية للنافذة"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "التنقل بين خلايا الجدول"
@@ -5194,6 +5194,9 @@ msgstr "فتح الرابط"
 
 msgid "Open link in new tab"
 msgstr "فتح الرابط في تبويب جديد"
+
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
 
 msgid "Open or close visual-editor find."
 msgstr "افتح بحث المحرر المرئي أو أغلقه."
@@ -6544,8 +6547,8 @@ msgstr "أظهر بطاقة معاينة عند تمرير المؤشر فوق �
 msgid "Show advanced"
 msgstr "إظهار المتقدم"
 
-msgid "Show Agents"
-msgstr "إظهار الوكلاء"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6583,8 +6586,8 @@ msgstr "إظهار أقل"
 msgid "Show only markdown files"
 msgstr "إظهار ملفات Markdown فقط"
 
-msgid "Show or hide agents"
-msgstr "إظهار الوكلاء أو إخفاؤهم"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "إظهار لوحة المستند أو إخفاؤها"
@@ -7669,9 +7672,6 @@ msgstr "بدّل لوحة المستند."
 
 msgid "Toggle the file sidebar."
 msgstr "بدّل شريط الملفات الجانبي."
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "بدّل لوحة الوكلاء اليمنى، حيث تعيش محادثات الوكلاء."
 
 msgid "Toggle title"
 msgstr "عنوان الكتلة القابلة للطي"
