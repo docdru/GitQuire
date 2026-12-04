@@ -79,7 +79,7 @@ export const PREVIEW_EMBED_STARTERS: readonly PreviewEmbedStarter[] = [
   {
     id: 'chart',
     title: 'Chart',
-    description: 'A bar chart whose series colors track the OK chart palette.',
+    description: 'A bar chart whose series colors follow the theme chart colors.',
     html: CHART_HTML,
   },
   {

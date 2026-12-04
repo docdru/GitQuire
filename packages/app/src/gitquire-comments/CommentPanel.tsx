@@ -50,10 +50,10 @@ import {
   clearDraft,
   clearReveal,
   currentAuthor,
-  getDiscussionUi,
+  getCommentUi,
   setActiveThread,
   showThreadInPane,
-  useDiscussionUi,
+  useCommentUi,
 } from './ui-store';
 
 const QUOTE_CLASS = 'line-clamp-2 border-s-2 ps-2 text-start text-muted-foreground text-xs';
@@ -485,9 +485,9 @@ function placedThreads(editor: Editor, threads: Thread[]): PlacedThread[] {
   return placeThreads(editor.state.doc, [...threads].sort(compareThreads));
 }
 
-export function DiscussionPanel({ editor, docName }: { editor: Editor; docName: string }) {
+export function CommentPanel({ editor, docName }: { editor: Editor; docName: string }) {
   const { t } = useLingui();
-  const ui = useDiscussionUi();
+  const ui = useCommentUi();
   const threads = useThreads(editor);
   const actions = useThreadActions(editor);
   const [draftBody, setDraftBody] = useState('');
@@ -512,7 +512,7 @@ export function DiscussionPanel({ editor, docName }: { editor: Editor; docName: 
 
   useEffect(() => {
     if (orphanThreadId !== null) {
-      showThreadInPane(docName, orphanThreadId, getDiscussionUi().focusReply);
+      showThreadInPane(docName, orphanThreadId, getCommentUi().focusReply);
     }
   }, [orphanThreadId, docName]);
 
@@ -655,7 +655,7 @@ function CommentList({
   onNavigated?: (target?: HTMLElement) => void;
 }) {
   const { t } = useLingui();
-  const ui = useDiscussionUi();
+  const ui = useCommentUi();
   const threads = useThreads(editor);
   const actions = useThreadActions(editor);
   const me = useMe(true);

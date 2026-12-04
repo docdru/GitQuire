@@ -107,7 +107,7 @@ describe('palette tool', () => {
     expect(mermaid?.example).toContain('"Start (label with punctuation)"');
   });
 
-  test('Highlight and Comment entries teach both suppression forms', async () => {
+  test('Highlight and HiddenNote entries teach both suppression forms', async () => {
     const handler = captureRegistration();
     const { structuredContent } = await handler({});
     const byId = new Map((structuredContent?.components ?? []).map((c) => [c.id, c]));
@@ -118,7 +118,7 @@ describe('palette tool', () => {
     expect(highlight?.guidance).toContain('`==x==`');
     expect(highlight?.guidance).toContain('\\==x\\==');
 
-    const comment = byId.get('Comment');
+    const comment = byId.get('HiddenNote');
     expect(comment?.authoring).toBe('markdown');
     expect(comment?.example).toContain('%%');
     expect(comment?.example).toContain('<!--');
@@ -137,8 +137,8 @@ describe('palette tool', () => {
     for (const token of [
       '==highlight==',
       '$inline math$',
-      '%%comment%%',
-      '<!-- comment -->',
+      '%%hidden note%%',
+      '<!-- hidden note -->',
       '~~strikethrough~~',
     ]) {
       expect(description).toContain(token);

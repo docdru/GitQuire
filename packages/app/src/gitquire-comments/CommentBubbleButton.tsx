@@ -49,7 +49,7 @@ export function CommentShortcut({
   return null;
 }
 
-export function DiscussionBubbleButton({ editor, docName }: { editor: Editor; docName: string }) {
+export function CommentBubbleButton({ editor, docName }: { editor: Editor; docName: string }) {
   const { t } = useLingui();
 
   return (

@@ -5,7 +5,7 @@ import { useEditorState } from '@tiptap/react';
 import { BubbleMenu } from '@tiptap/react/menus';
 import { useRef, useState } from 'react';
 import { Separator } from '@/components/ui/separator';
-import { DiscussionBubbleButton } from '@/gitquire-comments/DiscussionBubbleButton';
+import { CommentBubbleButton } from '@/gitquire-comments/CommentBubbleButton';
 import {
   deriveEditorClipOptions,
   deriveEditorShiftOptions,
@@ -140,11 +140,7 @@ export function BubbleMenuBar({
           <FootnoteBubbleButton key={`${tooltipKey}-footnote`} editor={editor} />
           <ViewInSourceBubbleButton key={`${tooltipKey}-view-source`} editor={editor} />
           {docName !== undefined && (
-            <DiscussionBubbleButton
-              key={`${tooltipKey}-discuss`}
-              editor={editor}
-              docName={docName}
-            />
+            <CommentBubbleButton key={`${tooltipKey}-discuss`} editor={editor} docName={docName} />
           )}
         </>
       )}

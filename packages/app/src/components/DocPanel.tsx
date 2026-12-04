@@ -18,7 +18,7 @@ import { useDocumentContext } from '@/editor/DocumentContext';
 import { useDocLintConfig } from '@/editor/lint-config-client';
 import { useDocDiagnostics } from '@/editor/useDocDiagnostics';
 import { useDocLinkFindings } from '@/editor/validation-audit-client';
-import { CommentsPanel, useOpenThreadCount } from '@/gitquire-comments/DiscussionPanel';
+import { CommentsPanel, useOpenThreadCount } from '@/gitquire-comments/CommentPanel';
 import { cn } from '@/lib/utils';
 import { type DocProblemCounts, patchDocValidationSource } from '@/lib/validation-store';
 

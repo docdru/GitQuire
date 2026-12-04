@@ -38,9 +38,9 @@ import {
   OUTLINE_NAV_SETTLED_BREADCRUMB,
   type OutlineNavDetail,
 } from '@/components/OutlinePanel';
-import { CommentShortcut } from '@/gitquire-comments/DiscussionBubbleButton';
-import { DiscussionLayer } from '@/gitquire-comments/DiscussionLayer';
-import { DiscussionPanel } from '@/gitquire-comments/DiscussionPanel';
+import { CommentShortcut } from '@/gitquire-comments/CommentBubbleButton';
+import { CommentLayer } from '@/gitquire-comments/CommentLayer';
+import { CommentPanel } from '@/gitquire-comments/CommentPanel';
 import { GitQuireRelationFields } from '@/gitquire-links/relation-editor';
 import { TouchEditToolbar } from '@/gitquire-mobile/TouchEditToolbar';
 import { PageMentionLayer } from '@/gitquire-people/PageMentionCard';
@@ -1253,12 +1253,12 @@ const TiptapEditorChrome: FC<TiptapEditorChromeProps> = ({
       {!isSourceMode && (
         <CommentShortcut editor={editor} docName={docName} enabled={docName === activeDocName} />
       )}
-      {!isSourceMode && <DiscussionLayer editor={editor} docName={docName} />}
+      {!isSourceMode && <CommentLayer editor={editor} docName={docName} />}
       {!isSourceMode && docName === activeDocName && (
         <TouchEditToolbar editor={editor} docName={docName} />
       )}
       {!isSourceMode && docName === activeDocName && (
-        <DiscussionPanel editor={editor} docName={docName} />
+        <CommentPanel editor={editor} docName={docName} />
       )}
       {!isSourceMode && docName === activeDocName && (
         <PageMentionLayer editor={editor} docName={docName} />

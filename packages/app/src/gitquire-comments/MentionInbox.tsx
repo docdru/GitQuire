@@ -30,7 +30,7 @@ import type { PageMention } from '@/lib/gitquire/page-mentions';
 import { revealEditor } from '@/lib/reveal-editor';
 import { openNotificationSettings } from '@/lib/use-settings-route';
 import { cn } from '@/lib/utils';
-import { revealDiscussion } from './ui-store';
+import { revealComment } from './ui-store';
 
 const POLL_MS = 60_000;
 const FOCUS_RELOAD_MIN_MS = 10_000;
@@ -267,7 +267,7 @@ export function MentionInbox() {
     }
     revealEditor();
     window.location.assign(hashFromDocName(mention.docName));
-    if (mention.kind !== 'task') revealDiscussion(mention.docName, mention.threadId);
+    if (mention.kind !== 'task') revealComment(mention.docName, mention.threadId);
   }
 
   const label =

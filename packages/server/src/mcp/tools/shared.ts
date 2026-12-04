@@ -36,7 +36,7 @@ export function agentIdentityFields(identity: AgentIdentity | undefined): Record
     : {};
 }
 export const ROUTED_CWD_DESCRIPTION =
-  'Absolute OK project/worktree path. Routed stdio: required until set unless one client root exists. Project-bound HTTP: optional, confined to its root.';
+  'Absolute path of the wiki folder. Routed stdio: required until set unless one client root exists. Project-bound HTTP: optional, confined to its root.';
 
 export const CANONICAL_COMPONENT_GUIDANCE = `Canonical ids: ${getAgentCanonicalDescriptors()
   .map((descriptor) => descriptor.name)
