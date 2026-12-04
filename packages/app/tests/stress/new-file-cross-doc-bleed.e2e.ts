@@ -58,8 +58,7 @@ async function newFileViaShortcut(page: Page): Promise<void> {
   await blurToBody(page);
   const beforeHash = await page.evaluate(() => window.location.hash);
 
-  const modKey = process.platform === 'darwin' ? 'Meta' : 'Control';
-  await page.keyboard.press(`${modKey}+Alt+KeyN`);
+  await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+Equal`);
 
   await page.waitForFunction((prev) => window.location.hash !== prev, beforeHash, {
     timeout: 10_000,

@@ -11,6 +11,7 @@ import { LandingFlash } from '../plugins/landing-flash-wysiwyg';
 import { getComponentItems, getInlineComponentItems } from '../slash-command/component-items';
 import { getEmbedStarterItems } from '../slash-command/embed-starter-items';
 import { getSlashCommandItems } from '../slash-command/items';
+import { getObjectItems } from '../slash-command/object-items';
 
 import { BlockMover } from './block-mover';
 import { BridgeIdPlugin } from './bridge-id-plugin';
@@ -18,6 +19,8 @@ import { CellInsertionGate } from './cell-insertion-gate';
 import { chunkWrapperDecorationPlugin } from './chunk-wrapper-decoration';
 import { CodeBlockFidelity } from './code-block';
 import { BlockDragHandle } from './drag-handle';
+import { DueDateTrigger } from './due-date-trigger';
+import { EmojiColonTrigger } from './emoji-colon-trigger';
 import { FootnoteAnchorScroll } from './footnote-anchor-scroll';
 import { FormattingShortcuts } from './formatting-shortcuts';
 import { HeadingAnchors } from './heading-anchors';
@@ -26,6 +29,7 @@ import { ImageReference } from './image-reference';
 import { InternalLink } from './internal-link';
 import { JsxComponent } from './jsx-component';
 import { JsxInline } from './jsx-inline';
+import { withAdjustedKeymap } from './keymap-overrides';
 import { MathInline } from './math-inline';
 import { RawMdxFallback } from './raw-mdx-fallback';
 import { SelectionStatePlugin } from './selection-state-plugin';
@@ -47,40 +51,37 @@ export const SLASH_ITEM_SOURCES = [
   getComponentItems,
   getEmbedStarterItems,
   getInlineComponentItems,
+  getObjectItems,
 ] as const;
 
 export const sharedExtensions = [
-  ...coreExtensions.map((ext) => {
-    if (ext.name === 'jsxComponent') return JsxComponent;
-    if (ext.name === 'jsxInline') return JsxInline;
-    if (ext.name === 'image') {
-      const coreOptions = (ext as unknown as { options?: Record<string, unknown> }).options ?? {};
-      return ImageInlineZoom.configure({ ...coreOptions, inline: true });
-    }
-    if (ext.name === 'imageReference') return ImageReference;
-    if (ext.name === 'rawMdxFallback') return RawMdxFallback;
-    if (ext.name === 'wikiLink') return WikiLink;
-    if (ext.name === 'wikiLinkEmbed') return WikiLinkEmbed;
-    if (ext.name === 'link') return InternalLink;
-    if (ext.name === 'mathInline') return MathInline;
-    if (ext.name === 'tag') return Tag;
-    if (ext.name === 'codeBlock') return CodeBlockFidelity;
-    return ext;
-  }),
+  ...coreExtensions
+    .map((ext) => {
+      if (ext.name === 'jsxComponent') return JsxComponent;
+      if (ext.name === 'jsxInline') return JsxInline;
+      if (ext.name === 'image') {
+        const coreOptions = (ext as unknown as { options?: Record<string, unknown> }).options ?? {};
+        return ImageInlineZoom.configure({ ...coreOptions, inline: true });
+      }
+      if (ext.name === 'imageReference') return ImageReference;
+      if (ext.name === 'rawMdxFallback') return RawMdxFallback;
+      if (ext.name === 'wikiLink') return WikiLink;
+      if (ext.name === 'wikiLinkEmbed') return WikiLinkEmbed;
+      if (ext.name === 'link') return InternalLink;
+      if (ext.name === 'mathInline') return MathInline;
+      if (ext.name === 'tag') return Tag;
+      if (ext.name === 'codeBlock') return CodeBlockFidelity;
+      return ext;
+    })
+    .map(withAdjustedKeymap),
   CellInsertionGate,
   SlashCommand.configure({
     itemsSources: [...SLASH_ITEM_SOURCES],
-    categoryLabels: {
-      skills: 'Skills',
-      content: 'Components',
-      layout: 'Layout',
-      media: 'Media',
-      data: 'Data',
-      embed: 'Embeds',
-    },
   }),
   SuggestionCompositionEnd,
   FormattingShortcuts,
+  EmojiColonTrigger,
+  DueDateTrigger,
   TabFocusTrap,
   ToggleTitleKeys,
   FileHandler.configure({

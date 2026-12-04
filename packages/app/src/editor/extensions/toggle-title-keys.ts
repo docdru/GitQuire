@@ -1,7 +1,7 @@
 import { Extension } from '@tiptap/core';
 import { TOGGLE_FOCUS_TITLE_EVENT } from '../components/Toggle.tsx';
 
-const TOGGLE_NAMES = new Set(['Toggle', 'HtmlDetailsToggle', 'Accordion']);
+const TOGGLE_NAMES = new Set(['Toggle', 'HtmlDetailsToggle']);
 
 export const ToggleTitleKeys = Extension.create({
   name: 'toggleTitleKeys',

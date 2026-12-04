@@ -658,6 +658,9 @@ msgstr "遵循 Google Open Knowledge Format 的知识库，一种整理知识的
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "一行带脚注<0><1>[1]</1></0>的文字，定义显示在下方。"
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -708,6 +711,9 @@ msgstr "{fileName} 的同步更改不是有效的设置，因此保留了你的�
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "{fileName} 的同步更改不是有效的设置，因此保留了你的设置。同步版本的副本已保存到 {backupPath}。"
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "这里已存在名为 <0>{trimmedSlug}</0> 的模板。保存会创建一个本地副本，在这个文件夹中覆盖它。"
@@ -761,6 +767,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1141,7 +1150,7 @@ msgstr "资源建议"
 msgid "Asset: {title}"
 msgstr "资源：{title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -1290,6 +1299,9 @@ msgstr ""
 msgid "Board controls"
 msgstr "画板控件"
 
+msgid "Board view"
+msgstr ""
+
 msgid "Bold"
 msgstr "粗体"
 
@@ -1336,9 +1348,6 @@ msgid "Build and keep track of the world behind your story. A home for your char
 msgstr "构建并梳理你故事背后的世界。一个安放角色、地点、势力以及把它们串联起来的设定的地方，让细节在写作过程中始终自洽。"
 
 msgid "Bullet list"
-msgstr "无序列表"
-
-msgid "Bullet List"
 msgstr "无序列表"
 
 msgid "Bulleted list"
@@ -1606,9 +1615,6 @@ msgstr "代码"
 msgid "Code block"
 msgstr "代码块"
 
-msgid "Code Block"
-msgstr "代码块"
-
 msgid "Code block language: {currentLabel}. Click to change."
 msgstr "代码块语言：{currentLabel}。点击可更改。"
 
@@ -1644,6 +1650,9 @@ msgstr "折叠关系图"
 
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "可折叠块，点击标题即可编辑，标题可以是普通文本或标题。"
+
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
 
 msgid "Color theme"
 msgstr "配色主题"
@@ -2437,6 +2446,9 @@ msgstr "忽略此提示"
 msgid "Display text"
 msgstr "显示文本"
 
+msgid "Divider"
+msgstr ""
+
 msgid "Doc mention suggestions"
 msgstr "文档提及建议"
 
@@ -2532,9 +2544,6 @@ msgstr "拖动 {patternText} 以重新排序"
 
 msgid "Drag item {0} to reorder"
 msgstr "拖动项目 {0} 以重新排序"
-
-msgid "Drag to adjust"
-msgstr ""
 
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "拖放、粘贴或附加最多 {MAX_ATTACHMENTS} 张图片。"
@@ -2885,6 +2894,9 @@ msgstr "每个概念文档都带有一个非空类型。这是 OKF 的一致性�
 
 msgid "every doc"
 msgstr "所有文档"
+
+msgid "Every open action item in the wiki, by person."
+msgstr ""
 
 msgid "Everyone"
 msgstr ""
@@ -3542,7 +3554,16 @@ msgstr "强制换行"
 msgid "Hard to use"
 msgstr "不好用"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
+msgstr ""
+
+msgid "Heading {level}"
 msgstr ""
 
 msgid "Heading 1"
@@ -3602,8 +3623,8 @@ msgstr "隐藏 {0} 编辑器"
 msgid "Hide advanced"
 msgstr "隐藏高级选项"
 
-msgid "Hide Agents"
-msgstr "隐藏「智能体」"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "隐藏文档面板"
@@ -3646,9 +3667,6 @@ msgstr "隐藏侧边栏"
 
 msgid "Hide this file"
 msgstr "隐藏这个文件"
-
-msgid "Highlight"
-msgstr "高亮"
 
 msgid "Highlight tips, warnings, and notes."
 msgstr "突出显示提示、警告和备注。"
@@ -3767,6 +3785,9 @@ msgstr "在日志文档中：条目标题以 ISO YYYY-MM-DD 日期开头，最�
 msgid "In a subfolder"
 msgstr "在子文件夹中"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "在智能体对话中，把鼠标悬停在指向 GitHub 拉取请求或议题的链接上时，会向 GitHub 查询其状态；GitQuire 能使用你的 GitHub 登录时会以你的身份查询。"
 
@@ -3869,16 +3890,19 @@ msgstr "用于跨文档归类的行内话题标签。"
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "由 KaTeX 渲染的行内 LaTeX 公式。"
 
-msgid "Inline Math"
-msgstr "行内公式"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "行内公式属性"
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "用于展示可下载文件的行内一行。也支持拖放。"
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
+msgstr ""
+
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
 msgstr ""
 
 msgid "Insert a footnote reference + matching definition stub."
@@ -3886,6 +3910,9 @@ msgstr "插入一个脚注引用及其对应的定义占位。"
 
 msgid "Insert a markdown hard break."
 msgstr "插入一个 markdown 强制换行。"
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "在左侧插入列"
@@ -3901,6 +3928,9 @@ msgstr "在上方插入行"
 
 msgid "Insert row below"
 msgstr "在下方插入行"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -3928,9 +3958,6 @@ msgstr "项目 {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "跳到光标所在块的 markdown 源码，居中并高亮显示。"
 
 msgid "just now"
 msgstr "刚刚"
@@ -4322,8 +4349,14 @@ msgstr ""
 msgid "Me (@{mine})"
 msgstr ""
 
+msgid "Media and files"
+msgstr ""
+
 msgid "Medium section heading."
 msgstr "中号章节标题。"
+
+msgid "Mention a person"
+msgstr ""
 
 msgid "Mention email is stopped."
 msgstr ""
@@ -4454,17 +4487,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "将「智能体」移到窗口底部边缘"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "将「智能体」移到窗口左边缘"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "将「智能体」移到窗口右边缘"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "将「智能体」移到窗口顶部边缘"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "在表格单元格之间移动"
@@ -4685,6 +4718,9 @@ msgstr "下一处改动"
 msgid "Next match"
 msgstr "下一处匹配"
 
+msgid "Next Monday"
+msgstr ""
+
 msgid "Next slide"
 msgstr ""
 
@@ -4835,11 +4871,11 @@ msgstr "没有匹配的仓库。"
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "{docName} 中没有与此字段文本匹配的镜像来源块。清空此字段即可查看全部。"
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "{docName} 中没有镜像来源块"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "无出链"
@@ -5048,6 +5084,9 @@ msgstr ""
 msgid "Number"
 msgstr "数字"
 
+msgid "Numbered list"
+msgstr ""
+
 msgid "Numbered list of items."
 msgstr "带编号的项目列表。"
 
@@ -5204,6 +5243,9 @@ msgstr "打开链接"
 msgid "Open link in new tab"
 msgstr "在新标签页中打开链接"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "打开或关闭可视化编辑器的查找。"
 
@@ -5271,9 +5313,6 @@ msgid "Or to use browser sign-in instead:"
 msgstr "或者改用浏览器登录："
 
 msgid "Ordered list"
-msgstr "有序列表"
-
-msgid "Ordered List"
 msgstr "有序列表"
 
 msgid "Organization connectors"
@@ -5360,8 +5399,17 @@ msgstr "找不到页面"
 msgid "page-name"
 msgstr "page-name"
 
+msgid "Pages along a date property."
+msgstr ""
+
+msgid "Pages and people"
+msgstr ""
+
 msgid "Pages are embedded the first time a search needs them."
 msgstr "页面会在搜索第一次需要它们时生成嵌入向量。"
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "已建立索引的页面：{semanticIndexedCount} / {semanticTotalCount}。"
@@ -5489,6 +5537,9 @@ msgstr "个人访问令牌"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "仅限这台设备。对你在这里打开的每个项目都生效，而且绝不会分享给协作者。"
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "取个名字"
@@ -6133,9 +6184,6 @@ msgstr "在侧边栏中连续点击时复用同一个标签页。关闭后，每
 msgid "Reused if it already exists, created if not."
 msgstr "如果已存在就复用，否则就新建。"
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "查看"
 
@@ -6259,7 +6307,7 @@ msgstr "搜索表情符号"
 msgid "Search failed."
 msgstr "搜索失败。"
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -6427,9 +6475,6 @@ msgstr "正在发送"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "会发送到 <0>{endpointHost}</0> 以生成你内容的嵌入向量。保存在项目外。"
 
-msgid "Separator"
-msgstr "分隔符"
-
 msgid "Server can't open documents"
 msgstr "服务器无法打开文档"
 
@@ -6562,8 +6607,8 @@ msgstr "在编辑器中把鼠标悬停在外部链接上，或在智能体对话
 msgid "Show advanced"
 msgstr "显示高级选项"
 
-msgid "Show Agents"
-msgstr "显示「智能体」"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6601,8 +6646,8 @@ msgstr "收起"
 msgid "Show only markdown files"
 msgstr "只显示 markdown 文件"
 
-msgid "Show or hide agents"
-msgstr "显示或隐藏智能体"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "显示或隐藏文档面板"
@@ -6883,6 +6928,9 @@ msgstr "保存在这个项目的 <0>.gitquire/templates/</0> 中。在所有文�
 msgid "Strikethrough"
 msgstr "删除线"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "样式"
 
@@ -7012,6 +7060,9 @@ msgstr ""
 msgid "Table"
 msgstr "表格"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "标签"
 
@@ -7034,9 +7085,6 @@ msgid "Take a piece of writing from a rough idea to a finished draft to somethin
 msgstr "把一段文字从粗略的想法带到完成的初稿，再到可以拿出去分享的成品。适合博客文章、随笔，或者任何你想分阶段推进的写作。"
 
 msgid "Task list"
-msgstr "任务清单"
-
-msgid "Task List"
 msgstr "任务清单"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7612,6 +7660,9 @@ msgstr "这个窗口无法保存令牌——请从应用主窗口打开「设置
 msgid "Timeline"
 msgstr "时间线"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "超时"
@@ -7643,9 +7694,6 @@ msgstr "折叠块"
 msgid "Toggle a bullet list."
 msgstr "切换无序列表。"
 
-msgid "Toggle a fenced code block."
-msgstr "切换围栏代码块。"
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "通过 CodeMirror 切换源码注释。"
 
@@ -7658,17 +7706,11 @@ msgstr "切换有序列表。"
 msgid "Toggle bold formatting."
 msgstr "切换粗体格式。"
 
-msgid "Toggle header column"
-msgstr "切换标题列"
-
-msgid "Toggle header row"
-msgstr "切换标题行"
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "切换 1 到 6 级标题。"
-
-msgid "Toggle highlight formatting."
-msgstr "切换高亮格式。"
 
 msgid "Toggle inline code formatting."
 msgstr "切换行内代码格式。"
@@ -7694,9 +7736,6 @@ msgstr "显示或隐藏文档面板。"
 msgid "Toggle the file sidebar."
 msgstr "显示或隐藏文件侧边栏。"
 
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "显示或隐藏右侧的智能体面板，智能体对话就在那里。"
-
 msgid "Toggle title"
 msgstr "折叠块标题"
 
@@ -7717,6 +7756,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."
@@ -7941,6 +7983,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "上传 {keyName}"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "上传失败"
 
@@ -8034,9 +8079,6 @@ msgstr "用户插件是这台设备的个人设置——在这里开启或关闭
 msgid "Username"
 msgstr "用户名"
 
-msgid "Users"
-msgstr ""
-
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "正在使用 <0>GITQUIRE_EMBEDDINGS_API_KEY</0> 环境变量（在 GitQuire 之外管理）。"
 
@@ -8069,9 +8111,6 @@ msgstr "以文本方式查看"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "查看 {docName} 第 {burstNumber} 次编辑的差异"
-
-msgid "View in source"
-msgstr "在源码中查看"
 
 msgid "View in source markdown"
 msgstr "在 markdown 源码中查看"

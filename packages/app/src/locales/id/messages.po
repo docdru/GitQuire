@@ -654,6 +654,9 @@ msgstr "Basis pengetahuan yang mengikuti Open Knowledge Format dari Google, cara
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "Sebuah baris dengan catatan kaki<0><1>[1]</1></0> dan definisi yang ditampilkan di bawah."
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -704,6 +707,9 @@ msgstr "Perubahan tersinkron pada {fileName} bukan pengaturan yang valid, jadi p
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "Perubahan tersinkron pada {fileName} bukan pengaturan yang valid, jadi pengaturan Anda dipertahankan. Salinan versi tersinkron disimpan ke {backupPath}."
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "Templat bernama <0>{trimmedSlug}</0> sudah ada di sini. Menyimpan akan membuat salinan lokal yang menimpanya untuk folder ini."
@@ -757,6 +763,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1137,7 +1146,7 @@ msgstr "Saran aset"
 msgid "Asset: {title}"
 msgstr "Aset: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -1286,6 +1295,9 @@ msgstr ""
 msgid "Board controls"
 msgstr "Kendali papan"
 
+msgid "Board view"
+msgstr ""
+
 msgid "Bold"
 msgstr "Tebal"
 
@@ -1333,9 +1345,6 @@ msgstr "Bangun dan pantau dunia di balik cerita Anda. Rumah bagi tokoh, tempat, 
 
 msgid "Bullet list"
 msgstr "Daftar berpoin"
-
-msgid "Bullet List"
-msgstr "Daftar Berpoin"
 
 msgid "Bulleted list"
 msgstr ""
@@ -1602,9 +1611,6 @@ msgstr "Kode"
 msgid "Code block"
 msgstr "Blok kode"
 
-msgid "Code Block"
-msgstr "Blok Kode"
-
 msgid "Code block language: {currentLabel}. Click to change."
 msgstr "Bahasa blok kode: {currentLabel}. Klik untuk mengubah."
 
@@ -1640,6 +1646,9 @@ msgstr "Ciutkan graf"
 
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "Blok yang dapat diciutkan dengan judul yang bisa diedit dengan mengekliknya, sebagai teks atau judul."
+
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
 
 msgid "Color theme"
 msgstr "Tema warna"
@@ -2433,6 +2442,9 @@ msgstr "Tutup pemberitahuan"
 msgid "Display text"
 msgstr "Teks tampilan"
 
+msgid "Divider"
+msgstr ""
+
 msgid "Doc mention suggestions"
 msgstr "Saran penyebutan dokumen"
 
@@ -2528,9 +2540,6 @@ msgstr "Seret {patternText} untuk menata ulang"
 
 msgid "Drag item {0} to reorder"
 msgstr "Seret item {0} untuk menata ulang"
-
-msgid "Drag to adjust"
-msgstr ""
 
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "Letakkan, tempel, atau lampirkan hingga {MAX_ATTACHMENTS} gambar."
@@ -2881,6 +2890,9 @@ msgstr "Setiap dokumen konsep memiliki tipe yang tidak kosong. Ini adalah keselu
 
 msgid "every doc"
 msgstr "semua dokumen"
+
+msgid "Every open action item in the wiki, by person."
+msgstr ""
 
 msgid "Everyone"
 msgstr ""
@@ -3538,7 +3550,16 @@ msgstr "Ganti baris paksa"
 msgid "Hard to use"
 msgstr "Sulit dipakai"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
+msgstr ""
+
+msgid "Heading {level}"
 msgstr ""
 
 msgid "Heading 1"
@@ -3598,8 +3619,8 @@ msgstr "Sembunyikan penyunting {0}"
 msgid "Hide advanced"
 msgstr "Sembunyikan opsi lanjutan"
 
-msgid "Hide Agents"
-msgstr "Sembunyikan Agen"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "Sembunyikan panel dokumen"
@@ -3642,9 +3663,6 @@ msgstr "Sembunyikan bilah sisi"
 
 msgid "Hide this file"
 msgstr "Sembunyikan berkas ini"
-
-msgid "Highlight"
-msgstr "Sorotan"
 
 msgid "Highlight tips, warnings, and notes."
 msgstr "Menyoroti tip, peringatan, dan catatan."
@@ -3763,6 +3781,9 @@ msgstr "Dalam dokumen log: judul entri diawali dengan tanggal ISO YYYY-MM-DD, te
 msgid "In a subfolder"
 msgstr "Di subfolder"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "Di chat agen, mengarahkan kursor ke tautan pull request atau issue GitHub meminta statusnya dari GitHub, dengan login GitHub Anda jika GitQuire dapat menggunakannya."
 
@@ -3865,16 +3886,19 @@ msgstr "Tagar sebaris untuk pengelompokan antardokumen."
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "Matematika LaTeX sebaris yang dirender dengan KaTeX."
 
-msgid "Inline Math"
-msgstr "Matematika Sebaris"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "Properti Matematika Sebaris"
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "Baris sebaris untuk berkas yang bisa diunduh. Seret-lepas juga berfungsi."
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
+msgstr ""
+
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
 msgstr ""
 
 msgid "Insert a footnote reference + matching definition stub."
@@ -3882,6 +3906,9 @@ msgstr "Menyisipkan rujukan catatan kaki + kerangka definisi yang sesuai."
 
 msgid "Insert a markdown hard break."
 msgstr "Menyisipkan ganti baris paksa markdown."
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "Sisipkan kolom di kiri"
@@ -3897,6 +3924,9 @@ msgstr "Sisipkan baris di atas"
 
 msgid "Insert row below"
 msgstr "Sisipkan baris di bawah"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -3924,9 +3954,6 @@ msgstr "Item {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "Lompat ke sumber markdown untuk blok di posisi kursor, terpusat dan tersorot."
 
 msgid "just now"
 msgstr "baru saja"
@@ -4318,8 +4345,14 @@ msgstr ""
 msgid "Me (@{mine})"
 msgstr ""
 
+msgid "Media and files"
+msgstr ""
+
 msgid "Medium section heading."
 msgstr "Judul bagian sedang."
+
+msgid "Mention a person"
+msgstr ""
 
 msgid "Mention email is stopped."
 msgstr ""
@@ -4450,17 +4483,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "Pindahkan Agen ke tepi bawah jendela"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "Pindahkan Agen ke tepi kiri jendela"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "Pindahkan Agen ke tepi kanan jendela"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "Pindahkan Agen ke tepi atas jendela"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "Berpindah antarsel tabel"
@@ -4681,6 +4714,9 @@ msgstr "Perubahan berikutnya"
 msgid "Next match"
 msgstr "Kecocokan berikutnya"
 
+msgid "Next Monday"
+msgstr ""
+
 msgid "Next slide"
 msgstr ""
 
@@ -4831,11 +4867,11 @@ msgstr "Tidak ada repositori yang cocok."
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "Tidak ada blok sumber cermin di {docName} yang cocok dengan teks di kolom ini. Kosongkan untuk melihat semuanya."
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "Tidak ada blok sumber cermin di {docName}"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "Tidak Ada Keluar"
@@ -5044,6 +5080,9 @@ msgstr ""
 msgid "Number"
 msgstr "Angka"
 
+msgid "Numbered list"
+msgstr ""
+
 msgid "Numbered list of items."
 msgstr "Daftar item bernomor."
 
@@ -5200,6 +5239,9 @@ msgstr "Buka tautan"
 msgid "Open link in new tab"
 msgstr "Buka tautan di tab baru"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "Membuka atau menutup pencarian penyunting visual."
 
@@ -5268,9 +5310,6 @@ msgstr "Atau, untuk memakai proses masuk lewat peramban:"
 
 msgid "Ordered list"
 msgstr "Daftar berurut"
-
-msgid "Ordered List"
-msgstr "Daftar Berurut"
 
 msgid "Organization connectors"
 msgstr ""
@@ -5356,8 +5395,17 @@ msgstr "Halaman tidak ditemukan"
 msgid "page-name"
 msgstr "nama-halaman"
 
+msgid "Pages along a date property."
+msgstr ""
+
+msgid "Pages and people"
+msgstr ""
+
 msgid "Pages are embedded the first time a search needs them."
 msgstr "Halaman di-embed pertama kali ketika sebuah pencarian membutuhkannya."
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "Halaman terindeks: {semanticIndexedCount} dari {semanticTotalCount}."
@@ -5485,6 +5533,9 @@ msgstr "Token akses pribadi"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "Pribadi untuk perangkat ini. Berlaku untuk setiap proyek yang Anda buka di sini dan tidak pernah dibagikan ke kolaborator."
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "Pilih sebuah nama"
@@ -6129,9 +6180,6 @@ msgstr "Pakai ulang satu tab saat Anda mengeklik lewat bilah sisi. Bila mati, se
 msgid "Reused if it already exists, created if not."
 msgstr "Dipakai ulang jika sudah ada, dibuat jika belum."
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "Tinjau"
 
@@ -6255,7 +6303,7 @@ msgstr "Cari emoji"
 msgid "Search failed."
 msgstr "Pencarian gagal."
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -6423,9 +6471,6 @@ msgstr "Mengirim"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "Dikirim ke <0>{endpointHost}</0> untuk meng-embed konten Anda. Disimpan di luar proyek."
 
-msgid "Separator"
-msgstr "Pemisah"
-
 msgid "Server can't open documents"
 msgstr "Server tidak bisa membuka dokumen"
 
@@ -6558,8 +6603,8 @@ msgstr "Menampilkan kartu pratinjau saat Anda mengarahkan kursor ke tautan ekste
 msgid "Show advanced"
 msgstr "Tampilkan opsi lanjutan"
 
-msgid "Show Agents"
-msgstr "Tampilkan Agen"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6597,8 +6642,8 @@ msgstr "Tampilkan lebih sedikit"
 msgid "Show only markdown files"
 msgstr "Tampilkan hanya berkas markdown"
 
-msgid "Show or hide agents"
-msgstr "Tampilkan atau sembunyikan agen"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "Tampilkan atau sembunyikan panel dokumen"
@@ -6879,6 +6924,9 @@ msgstr "Disimpan di <0>.gitquire/templates/</0> pada proyek ini. Tersedia di set
 msgid "Strikethrough"
 msgstr "Coret"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "Gaya"
 
@@ -7008,6 +7056,9 @@ msgstr ""
 msgid "Table"
 msgstr "Tabel"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "Tag"
 
@@ -7031,9 +7082,6 @@ msgstr "Bawa sebuah tulisan dari ide kasar menjadi draf jadi lalu menjadi sesuat
 
 msgid "Task list"
 msgstr "Daftar tugas"
-
-msgid "Task List"
-msgstr "Daftar Tugas"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
@@ -7608,6 +7656,9 @@ msgstr "Jendela ini tidak bisa menyimpan token — buka Pengaturan dari jendela 
 msgid "Timeline"
 msgstr "Lini masa"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "batas waktu"
@@ -7639,9 +7690,6 @@ msgstr "Blok lipat"
 msgid "Toggle a bullet list."
 msgstr "Menyalakan atau mematikan daftar berpoin."
 
-msgid "Toggle a fenced code block."
-msgstr "Menyalakan atau mematikan blok kode berpagar."
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "Menyalakan atau mematikan komentar sumber lewat CodeMirror."
 
@@ -7654,17 +7702,11 @@ msgstr "Menyalakan atau mematikan daftar berurut."
 msgid "Toggle bold formatting."
 msgstr "Menyalakan atau mematikan format tebal."
 
-msgid "Toggle header column"
-msgstr "Alihkan kolom header"
-
-msgid "Toggle header row"
-msgstr "Alihkan baris header"
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Menyalakan atau mematikan tingkat judul 1 sampai 6."
-
-msgid "Toggle highlight formatting."
-msgstr "Menyalakan atau mematikan format sorotan."
 
 msgid "Toggle inline code formatting."
 msgstr "Menyalakan atau mematikan format kode sebaris."
@@ -7690,9 +7732,6 @@ msgstr "Menampilkan atau menyembunyikan panel dokumen."
 msgid "Toggle the file sidebar."
 msgstr "Menampilkan atau menyembunyikan bilah sisi berkas."
 
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "Menampilkan atau menyembunyikan panel agen di kanan, tempat percakapan dengan agen berada."
-
 msgid "Toggle title"
 msgstr "Judul blok lipat"
 
@@ -7713,6 +7752,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."
@@ -7937,6 +7979,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "Unggah {keyName}"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "Unggahan gagal"
 
@@ -8030,9 +8075,6 @@ msgstr "Plugin pengguna bersifat pribadi untuk perangkat ini — nyalakan atau m
 msgid "Username"
 msgstr "Nama pengguna"
 
-msgid "Users"
-msgstr ""
-
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "Memakai variabel lingkungan <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (dikelola di luar GitQuire)."
 
@@ -8065,9 +8107,6 @@ msgstr "Lihat sebagai teks"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "Lihat perbedaan untuk suntingan {burstNumber} pada {docName}"
-
-msgid "View in source"
-msgstr "Lihat di sumber"
 
 msgid "View in source markdown"
 msgstr "Lihat di markdown sumber"

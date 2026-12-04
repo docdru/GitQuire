@@ -41,7 +41,6 @@ describe('canonical/compat split — registry shape', () => {
   test('compat descriptor set covers v1 source-form preservation + WikiEmbed convergence + math syntax', () => {
     expect(compatDescriptors.map((m) => m.name).sort()).toEqual(
       [
-        'Accordion',
         'CommonMarkImage',
         'DollarMath',
         'GFMCallout',
@@ -111,15 +110,6 @@ describe('compat descriptors — prop-set is a subset of canonical', () => {
     for (const p of html.props) {
       expect(canonicalNames.has(p.name)).toBe(true);
     }
-  });
-
-  test('Accordion props are Toggle props without heading', () => {
-    const toggle = canonicalDescriptors.find((m) => m.name === 'Toggle');
-    const accordion = compatDescriptors.find((m) => m.name === 'Accordion');
-    if (!toggle || !accordion) throw new Error('Missing descriptor');
-    expect(accordion.props.map((p) => p.name)).toEqual(
-      toggle.props.map((p) => p.name).filter((name) => name !== 'heading'),
-    );
   });
 
   test('DollarMath props are a subset of Math props', () => {

@@ -51,14 +51,14 @@ const formatActions = [
     icon: Highlighter,
     command: (editor: Editor) => editor.chain().focus().toggleHighlight().run(),
     isActive: (editor: Editor) => editor.isActive('highlight'),
-    shortcutId: 'format-highlight',
+    shortcutId: null,
   },
 ] as const satisfies readonly {
   name: string;
   icon: typeof Bold;
   command: (editor: Editor) => boolean;
   isActive: (editor: Editor) => boolean;
-  shortcutId: KeyboardShortcutId;
+  shortcutId: KeyboardShortcutId | null;
 }[];
 
 export function InlineFormatButtons({ editor }: { editor: Editor }) {
@@ -91,9 +91,11 @@ export function InlineFormatButtons({ editor }: { editor: Editor }) {
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={8}>
               <span className="capitalize">{action.name}</span>
-              <Kbd aria-label={formatShortcutLabel(action.shortcutId)}>
-                {formatShortcut(action.shortcutId)}
-              </Kbd>
+              {action.shortcutId === null ? null : (
+                <Kbd aria-label={formatShortcutLabel(action.shortcutId)}>
+                  {formatShortcut(action.shortcutId)}
+                </Kbd>
+              )}
             </TooltipContent>
           </Tooltip>
         );

@@ -202,11 +202,11 @@ describe('the Mirror property panel', () => {
     const announcement = within(nameField.parentElement as HTMLElement).getByRole('status');
     fireEvent.click(nameField);
     expect(announcement.textContent).toBe('');
-    expect(screen.queryByText(/No Mirror Source blocks/)).toBeNull();
+    expect(screen.queryByText(/No mirror source blocks/)).toBeNull();
 
     serveDoc('pricing', '# Pricing\n\nStarter is free.\n');
-    expect(announcement.textContent).toBe('No Mirror Source blocks in pricing');
-    expect(screen.getByText('No Mirror Source blocks in pricing', { selector: 'p' })).toBeTruthy();
+    expect(announcement.textContent).toBe('No mirror source blocks in pricing');
+    expect(screen.getByText('No mirror source blocks in pricing', { selector: 'p' })).toBeTruthy();
     expect(screen.queryByRole('listbox')).toBeNull();
     expect(nameField.getAttribute('aria-expanded')).toBe('false');
   });
@@ -254,10 +254,10 @@ describe('the Mirror property panel', () => {
 
     await user.pointer({
       keys: '[MouseLeft]',
-      target: screen.getByText('No Mirror Source blocks in pricing', { selector: 'p' }),
+      target: screen.getByText('No mirror source blocks in pricing', { selector: 'p' }),
     });
     expect(document.activeElement).toBe(nameField);
-    expect(screen.getByText('No Mirror Source blocks in pricing', { selector: 'p' })).toBeTruthy();
+    expect(screen.getByText('No mirror source blocks in pricing', { selector: 'p' })).toBeTruthy();
   });
 
   test('says once when the stored name matches none of the document’s Mirror Sources', () => {
@@ -268,7 +268,7 @@ describe('the Mirror property panel', () => {
     fireEvent.click(nameField);
 
     const message =
-      'No Mirror Source block in pricing matches the text in this field. Clear it to see them all.';
+      'No mirror source block in pricing matches the text in this field. Clear it to see them all.';
     expect(announcement.textContent).toBe(message);
     expect(screen.getByText(message, { selector: 'p' })).toBeTruthy();
     expect(screen.queryByRole('listbox')).toBeNull();

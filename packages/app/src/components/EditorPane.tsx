@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import { getEditorForDoc } from '@/editor/active-editor';
+import { DateInsertPopover } from '@/editor/components/DateInsertPopover';
 import { EmojiInsertPopover } from '@/editor/components/EmojiInsertPopover';
 import { TagDialog } from '@/editor/components/TagDialog';
 import { useDocumentContext } from '@/editor/DocumentContext';
@@ -619,12 +620,6 @@ export function EditorPane() {
         if (isOverlayLayerOpen()) return;
         event.preventDefault();
         toggleEditorModeEvent();
-        return;
-      }
-      if (matchesKeyboardShortcut(event, 'view-source-at-cursor')) {
-        if (isOverlayLayerOpen()) return;
-        event.preventDefault();
-        requestViewInSourceEvent();
       }
     }
     window.addEventListener('keydown', handleKeyDown, { capture: true });
@@ -687,6 +682,7 @@ export function EditorPane() {
       />
       <TagDialog />
       <EmojiInsertPopover />
+      <DateInsertPopover />
     </>
   );
 }

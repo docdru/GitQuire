@@ -5,11 +5,11 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { sharedExtensions } from '@/editor/extensions/shared';
 import { commentTo, PageMentionCard } from '@/gitquire-people/PageMentionCard';
 import { mentionRanges } from '@/gitquire-people/page-mention-find';
-import { CommentsPanel, DiscussionPanel } from './DiscussionPanel';
+import { CommentPanel, CommentsPanel } from './CommentPanel';
 import { anchorFromSelection } from './editor-threads';
 import { createThread } from './thread-ops';
 import { writeAndTrack } from './thread-sync';
-import { clearDraft, openThread, revealDiscussion, setActiveThread, startDraft } from './ui-store';
+import { clearDraft, openThread, revealComment, setActiveThread, startDraft } from './ui-store';
 
 const DOC = 'notes/plan';
 const mounted: { editor: Editor; container: HTMLDivElement }[] = [];
@@ -104,7 +104,7 @@ function addThread(editor: Editor, exact: string): string {
 describe('starting a comment puts the cursor in the comment field', () => {
   test('a new comment on a selection can be typed right away', async () => {
     const editor = mount('<p>The budget needs a second look.</p>');
-    render(<DiscussionPanel editor={editor} docName={DOC} />);
+    render(<CommentPanel editor={editor} docName={DOC} />);
     startCommentOn(editor, 'budget');
 
     const field = screen.getByLabelText('Comment');
@@ -115,7 +115,7 @@ describe('starting a comment puts the cursor in the comment field', () => {
 
   test('the card is hidden by opacity, not visibility, until it is placed', () => {
     const editor = mount('<p>The budget needs a second look.</p>');
-    render(<DiscussionPanel editor={editor} docName={DOC} />);
+    render(<CommentPanel editor={editor} docName={DOC} />);
     startCommentOn(editor, 'budget');
     const card = screen.getByTestId('discussion-card');
     expect(card.style.visibility).not.toBe('hidden');
@@ -123,7 +123,7 @@ describe('starting a comment puts the cursor in the comment field', () => {
 
   test('Comment to @name puts the cursor after the name', async () => {
     const editor = mount('<p>Ask @alice about the budget.</p>');
-    render(<DiscussionPanel editor={editor} docName={DOC} />);
+    render(<CommentPanel editor={editor} docName={DOC} />);
     const range = mentionRanges(editor.state.doc)[0];
     if (range === undefined) throw new Error('no mention');
     act(() => {
@@ -151,7 +151,7 @@ describe('starting a comment puts the cursor in the comment field', () => {
 describe('opening a thread to answer puts the cursor in the reply field', () => {
   test('opening a thread by its comment mark focuses Reply', async () => {
     const editor = mount('<p>The budget needs a second look.</p>');
-    render(<DiscussionPanel editor={editor} docName={DOC} />);
+    render(<CommentPanel editor={editor} docName={DOC} />);
     const id = addThread(editor, 'budget');
     act(() => openThread(DOC, id, true));
 
@@ -163,7 +163,7 @@ describe('opening a thread to answer puts the cursor in the reply field', () => 
 
   test('clicking inside commented text opens the thread but leaves the cursor alone', () => {
     const editor = mount('<p>The budget needs a second look.</p>');
-    render(<DiscussionPanel editor={editor} docName={DOC} />);
+    render(<CommentPanel editor={editor} docName={DOC} />);
     const id = addThread(editor, 'budget');
     act(() => openThread(DOC, id));
 
@@ -172,9 +172,9 @@ describe('opening a thread to answer puts the cursor in the reply field', () => 
 
   test('choosing a mention in the @ panel focuses Reply', () => {
     const editor = mount('<p>The budget needs a second look.</p>');
-    render(<DiscussionPanel editor={editor} docName={DOC} />);
+    render(<CommentPanel editor={editor} docName={DOC} />);
     const id = addThread(editor, 'budget');
-    act(() => revealDiscussion(DOC, id));
+    act(() => revealComment(DOC, id));
 
     expect(document.activeElement).toBe(screen.getByLabelText('Reply'));
   });
@@ -183,7 +183,7 @@ describe('opening a thread to answer puts the cursor in the reply field', () => 
     const editor = mount('<p>The budget needs a second look.</p>');
     render(
       <>
-        <DiscussionPanel editor={editor} docName={DOC} />
+        <CommentPanel editor={editor} docName={DOC} />
         <CommentsPanel docName={DOC} />
       </>,
     );
@@ -202,7 +202,7 @@ describe('opening a thread to answer puts the cursor in the reply field', () => 
     const editor = mount('<p>The budget needs a second look.</p>');
     render(
       <>
-        <DiscussionPanel editor={editor} docName={DOC} />
+        <CommentPanel editor={editor} docName={DOC} />
         <CommentsPanel docName={DOC} />
       </>,
     );

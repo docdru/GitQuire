@@ -10,7 +10,7 @@ for (const timing of ['during', 'after']) {
 
     const editor = page.locator('.ProseMirror:not(.composer-prosemirror)');
     await expect(editor).toContainText('needle one needle two.');
-    await page.keyboard.press(process.platform === 'darwin' ? 'Meta+Alt+F' : 'Control+H');
+    await page.keyboard.press(process.platform === 'darwin' ? 'Meta+Shift+F' : 'Control+H');
 
     const bar = page.getByTestId('find-replace-bar');
     const find = bar.getByRole('textbox', { name: 'Find', exact: true });

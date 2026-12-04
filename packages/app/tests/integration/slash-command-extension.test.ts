@@ -6,6 +6,7 @@ import {
   getSlashCommandItems,
   type SlashCommandItem,
 } from '../../src/editor/slash-command/items';
+import { slashGroupLabel } from '../../src/editor/slash-command/slash-groups';
 
 function makeItem(overrides: Partial<SlashCommandItem> = {}): SlashCommandItem {
   return {
@@ -39,7 +40,7 @@ describe('SlashCommand extension configuration', () => {
 
     const categories = new Set(items.map((i) => i.category));
     for (const cat of categories) {
-      expect(typeof opts.categoryLabels[cat]).toBe('string');
+      expect(slashGroupLabel(cat)).toBeDefined();
     }
   });
 
@@ -56,7 +57,7 @@ describe('SlashCommand extension configuration', () => {
     expect(all.length).toBe(getSlashCommandItems().length + 1);
   });
 
-  test('custom category labels coexist with built-in labels', () => {
+  test('custom category labels are kept as overrides; built-in groups label themselves', () => {
     const ext = SlashCommand.configure({
       categoryLabels: { content: 'Content', layout: 'Layout' },
     });
@@ -64,8 +65,8 @@ describe('SlashCommand extension configuration', () => {
 
     expect(opts.categoryLabels.content).toBe('Content');
     expect(opts.categoryLabels.layout).toBe('Layout');
-    expect(opts.categoryLabels.basic).toBe('Basic blocks');
-    expect(opts.categoryLabels.insert).toBe('Insert');
+    expect(slashGroupLabel('text')).toBeDefined();
+    expect(slashGroupLabel('advanced')).toBeDefined();
   });
 
   test('providing only a custom source replaces the built-in items entirely', () => {
@@ -173,7 +174,7 @@ describe('SlashCommand extension configuration', () => {
   test('unlabeled categories fall back to the raw category key', () => {
     const ext = SlashCommand.configure({
       itemsSources: [() => [makeItem({ name: 'orphan', category: 'unlabeled' })]],
-      categoryLabels: { basic: 'Basic blocks' },
+      categoryLabels: { text: 'Text' },
     });
     const opts = optionsOf(ext);
 

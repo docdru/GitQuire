@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { requestDocPanelTab } from '@/components/doc-panel-events';
 import type { Anchor, Author } from './thread-ops';
 
-export interface DiscussionUiState {
+export interface CommentUiState {
   docName: string | null;
   activeThreadId: string | null;
   revealThreadId: string | null;
@@ -10,7 +10,7 @@ export interface DiscussionUiState {
   draft: { anchor: Anchor; from: number; to: number; body?: string } | null;
 }
 
-let state: DiscussionUiState = {
+let state: CommentUiState = {
   docName: null,
   activeThreadId: null,
   revealThreadId: null,
@@ -19,22 +19,22 @@ let state: DiscussionUiState = {
 };
 const listeners = new Set<() => void>();
 
-function emit(next: DiscussionUiState): void {
+function emit(next: CommentUiState): void {
   state = next;
   for (const listener of listeners) listener();
 }
 
-export function getDiscussionUi(): DiscussionUiState {
+export function getCommentUi(): CommentUiState {
   return state;
 }
 
-export function subscribeDiscussionUi(listener: () => void): () => void {
+export function subscribeCommentUi(listener: () => void): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
 
-export function useDiscussionUi(): DiscussionUiState {
-  return useSyncExternalStore(subscribeDiscussionUi, getDiscussionUi, getDiscussionUi);
+export function useCommentUi(): CommentUiState {
+  return useSyncExternalStore(subscribeCommentUi, getCommentUi, getCommentUi);
 }
 
 export function openThread(docName: string, activeThreadId: string, focusReply = false): void {
@@ -54,7 +54,7 @@ export function showThreadInPane(
   openCommentsPane();
 }
 
-export function revealDiscussion(docName: string, threadId: string): void {
+export function revealComment(docName: string, threadId: string): void {
   emit({
     docName,
     activeThreadId: threadId,
@@ -68,7 +68,7 @@ export function clearReveal(): void {
   if (state.revealThreadId !== null) emit({ ...state, revealThreadId: null });
 }
 
-export function startDraft(docName: string, draft: NonNullable<DiscussionUiState['draft']>): void {
+export function startDraft(docName: string, draft: NonNullable<CommentUiState['draft']>): void {
   emit({ docName, activeThreadId: null, revealThreadId: null, focusReply: false, draft });
 }
 

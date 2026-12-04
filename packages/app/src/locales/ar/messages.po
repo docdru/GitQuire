@@ -658,6 +658,9 @@ msgstr "قاعدة معرفة تتبع تنسيق Google GitQuire، وهو طر�
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "سطر مع حاشية<0><1>[1]</1></0> وتعريف معروض أدناه."
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -708,6 +711,9 @@ msgstr "لم يكن تغيير متزامن في {fileName} إعدادات صا�
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "لم يكن تغيير متزامن في {fileName} إعدادات صالحة، لذلك بقيت إعداداتك. حُفظت نسخة من النسخة المتزامنة في {backupPath}."
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "يوجد بالفعل قالب باسم <0>{trimmedSlug}</0> هنا. الحفظ ينشئ نسخة محلية تتجاوزه في هذا المجلد."
@@ -761,6 +767,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1141,7 +1150,7 @@ msgstr "اقتراحات الأصول"
 msgid "Asset: {title}"
 msgstr "الأصل: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -1290,6 +1299,9 @@ msgstr ""
 msgid "Board controls"
 msgstr "عناصر تحكم اللوحة"
 
+msgid "Board view"
+msgstr ""
+
 msgid "Bold"
 msgstr "عريض"
 
@@ -1336,9 +1348,6 @@ msgid "Build and keep track of the world behind your story. A home for your char
 msgstr "ابنِ العالم الذي تدور فيه قصتك وتتبّعه. موطن لشخصياتك وأماكنك وفصائلك والسِّيَر التي تربطها، لتبقى التفاصيل متسقة أثناء كتابتك."
 
 msgid "Bullet list"
-msgstr "قائمة نقطية"
-
-msgid "Bullet List"
 msgstr "قائمة نقطية"
 
 msgid "Bulleted list"
@@ -1606,9 +1615,6 @@ msgstr "كود"
 msgid "Code block"
 msgstr "كتلة كود"
 
-msgid "Code Block"
-msgstr "كتلة كود"
-
 msgid "Code block language: {currentLabel}. Click to change."
 msgstr "لغة كتلة الكود: {currentLabel}. انقر للتغيير."
 
@@ -1644,6 +1650,9 @@ msgstr "طيّ الرسم البياني"
 
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "كتلة قابلة للطي بعنوان يمكنك النقر عليه لتحريره، كنص أو كعنوان."
+
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
 
 msgid "Color theme"
 msgstr "سمة الألوان"
@@ -2437,6 +2446,9 @@ msgstr "تجاهل الإشعار"
 msgid "Display text"
 msgstr "نص العرض"
 
+msgid "Divider"
+msgstr ""
+
 msgid "Doc mention suggestions"
 msgstr "اقتراحات ذكر المستندات"
 
@@ -2532,9 +2544,6 @@ msgstr "اسحب {patternText} لإعادة الترتيب"
 
 msgid "Drag item {0} to reorder"
 msgstr "اسحب العنصر {0} لإعادة الترتيب"
-
-msgid "Drag to adjust"
-msgstr ""
 
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "أفلت الصور أو الصقها أو أرفقها، حتى {MAX_ATTACHMENTS} صور."
@@ -2885,6 +2894,9 @@ msgstr "تحتوي كل وثيقة مفاهيمية على نوع غير فار�
 
 msgid "every doc"
 msgstr "كل مستند"
+
+msgid "Every open action item in the wiki, by person."
+msgstr ""
 
 msgid "Everyone"
 msgstr ""
@@ -3542,7 +3554,16 @@ msgstr "فاصل صريح"
 msgid "Hard to use"
 msgstr "صعب الاستخدام"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
+msgstr ""
+
+msgid "Heading {level}"
 msgstr ""
 
 msgid "Heading 1"
@@ -3602,8 +3623,8 @@ msgstr "إخفاء محرر {0}"
 msgid "Hide advanced"
 msgstr "إخفاء المتقدم"
 
-msgid "Hide Agents"
-msgstr "إخفاء الوكلاء"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "إخفاء لوحة المستند"
@@ -3646,9 +3667,6 @@ msgstr "إخفاء الشريط الجانبي"
 
 msgid "Hide this file"
 msgstr "إخفاء هذا الملف"
-
-msgid "Highlight"
-msgstr "تظليل"
 
 msgid "Highlight tips, warnings, and notes."
 msgstr "أبرِز النصائح والتحذيرات والملاحظات."
@@ -3767,6 +3785,9 @@ msgstr "في مستند السجل: تبدأ عناوين الإدخال بتا�
 msgid "In a subfolder"
 msgstr "في مجلد فرعي"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "في محادثة مع وكيل، يؤدي تمرير المؤشر فوق رابط لطلب سحب أو مشكلة على GitHub إلى سؤال GitHub عن حالته، باستخدام تسجيل دخولك إلى GitHub عندما يستطيع GitQuire استخدامه."
 
@@ -3869,16 +3890,19 @@ msgstr "وسم مضمَّن للتجميع عبر المستندات."
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "رياضيات LaTeX مضمَّنة تُعرض بواسطة KaTeX."
 
-msgid "Inline Math"
-msgstr "رياضيات مضمَّنة"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "خصائص الرياضيات المضمَّنة"
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "صف مضمَّن لملف قابل للتنزيل. السحب والإفلات يعمل أيضًا."
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
+msgstr ""
+
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
 msgstr ""
 
 msgid "Insert a footnote reference + matching definition stub."
@@ -3886,6 +3910,9 @@ msgstr "أدرج مرجع حاشية مع بذرة تعريف مطابقة."
 
 msgid "Insert a markdown hard break."
 msgstr "أدرج فاصل سطر صريحًا في Markdown."
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "إدراج عمود إلى اليسار"
@@ -3901,6 +3928,9 @@ msgstr "إدراج صف أعلاه"
 
 msgid "Insert row below"
 msgstr "إدراج صف أدناه"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -3928,9 +3958,6 @@ msgstr "العنصر {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "انتقل إلى مصدر Markdown للكتلة عند المؤشر، موسّطًا ومظللًا."
 
 msgid "just now"
 msgstr "الآن"
@@ -4322,8 +4349,14 @@ msgstr ""
 msgid "Me (@{mine})"
 msgstr ""
 
+msgid "Media and files"
+msgstr ""
+
 msgid "Medium section heading."
 msgstr "عنوان قسم متوسط."
+
+msgid "Mention a person"
+msgstr ""
 
 msgid "Mention email is stopped."
 msgstr ""
@@ -4454,17 +4487,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "نقل الوكلاء إلى الحافة السفلية للنافذة"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "نقل الوكلاء إلى الحافة اليسرى للنافذة"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "نقل الوكلاء إلى الحافة اليمنى للنافذة"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "نقل الوكلاء إلى الحافة العلوية للنافذة"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "التنقل بين خلايا الجدول"
@@ -4685,6 +4718,9 @@ msgstr "التغيير التالي"
 msgid "Next match"
 msgstr "التطابق التالي"
 
+msgid "Next Monday"
+msgstr ""
+
 msgid "Next slide"
 msgstr ""
 
@@ -4835,11 +4871,11 @@ msgstr "لا توجد مستودعات مطابقة."
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "لا توجد كتلة مصدر مرآة في {docName} تطابق النص في هذا الحقل. أفرغه لعرضها كلها."
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "لا توجد كتل مصدر المرآة في {docName}"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "لا روابط صادرة"
@@ -5048,6 +5084,9 @@ msgstr ""
 msgid "Number"
 msgstr "رقم"
 
+msgid "Numbered list"
+msgstr ""
+
 msgid "Numbered list of items."
 msgstr "قائمة عناصر مرقّمة."
 
@@ -5204,6 +5243,9 @@ msgstr "فتح الرابط"
 msgid "Open link in new tab"
 msgstr "فتح الرابط في تبويب جديد"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "افتح بحث المحرر المرئي أو أغلقه."
 
@@ -5271,9 +5313,6 @@ msgid "Or to use browser sign-in instead:"
 msgstr "أو لاستخدام تسجيل الدخول عبر المتصفح بدلًا من ذلك:"
 
 msgid "Ordered list"
-msgstr "قائمة مرتّبة"
-
-msgid "Ordered List"
 msgstr "قائمة مرتّبة"
 
 msgid "Organization connectors"
@@ -5360,8 +5399,17 @@ msgstr "الصفحة غير موجودة"
 msgid "page-name"
 msgstr "page-name"
 
+msgid "Pages along a date property."
+msgstr ""
+
+msgid "Pages and people"
+msgstr ""
+
 msgid "Pages are embedded the first time a search needs them."
 msgstr "تُضمَّن الصفحات أول مرة يحتاجها فيها بحث."
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "الصفحات المفهرسة: {semanticIndexedCount} من {semanticTotalCount}."
@@ -5489,6 +5537,9 @@ msgstr "رمز وصول شخصي"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "خاص بهذا الجهاز. ينطبق على كل مشروع تفتحه هنا ولا يُشارك مع المتعاونين أبدًا."
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "اختر اسمًا"
@@ -6133,9 +6184,6 @@ msgstr "أعد استخدام تبويب واحد عند التنقل بالنق
 msgid "Reused if it already exists, created if not."
 msgstr "يُعاد استخدامه إن كان موجودًا، ويُنشأ إن لم يكن."
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "مراجعة"
 
@@ -6259,7 +6307,7 @@ msgstr "البحث في الرموز التعبيرية"
 msgid "Search failed."
 msgstr "فشل البحث."
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -6427,9 +6475,6 @@ msgstr "يجري الإرسال"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "يُرسل إلى <0>{endpointHost}</0> لتضمين محتواك. يُخزَّن خارج المشروع."
 
-msgid "Separator"
-msgstr "فاصل"
-
 msgid "Server can't open documents"
 msgstr "لا يستطيع الخادم فتح المستندات"
 
@@ -6562,8 +6607,8 @@ msgstr "أظهر بطاقة معاينة عند تمرير المؤشر فوق �
 msgid "Show advanced"
 msgstr "إظهار المتقدم"
 
-msgid "Show Agents"
-msgstr "إظهار الوكلاء"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6601,8 +6646,8 @@ msgstr "إظهار أقل"
 msgid "Show only markdown files"
 msgstr "إظهار ملفات Markdown فقط"
 
-msgid "Show or hide agents"
-msgstr "إظهار الوكلاء أو إخفاؤهم"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "إظهار لوحة المستند أو إخفاؤها"
@@ -6883,6 +6928,9 @@ msgstr "يُخزَّن في <0>.gitquire/templates/</0> في هذا المشرو
 msgid "Strikethrough"
 msgstr "يتوسطه خط"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "النمط"
 
@@ -7012,6 +7060,9 @@ msgstr ""
 msgid "Table"
 msgstr "جدول"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "وسم"
 
@@ -7034,9 +7085,6 @@ msgid "Take a piece of writing from a rough idea to a finished draft to somethin
 msgstr "خذ نصًا من فكرة أولية إلى مسودة مكتملة إلى شيء جاهز للمشاركة. مناسب للتدوينات أو المقالات أو أي شيء تريد أن يمر بمراحل واضحة."
 
 msgid "Task list"
-msgstr "قائمة مهام"
-
-msgid "Task List"
 msgstr "قائمة مهام"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7612,6 +7660,9 @@ msgstr "لا تستطيع هذه النافذة تخزين رمز — افتح �
 msgid "Timeline"
 msgstr "الخط الزمني"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "مهلة"
@@ -7643,9 +7694,6 @@ msgstr "كتلة قابلة للطي"
 msgid "Toggle a bullet list."
 msgstr "بدّل القائمة النقطية."
 
-msgid "Toggle a fenced code block."
-msgstr "بدّل كتلة الكود المحصورة."
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "بدّل تعليق المصدر عبر CodeMirror."
 
@@ -7658,17 +7706,11 @@ msgstr "بدّل القائمة المرتّبة."
 msgid "Toggle bold formatting."
 msgstr "بدّل التنسيق العريض."
 
-msgid "Toggle header column"
-msgstr "تبديل عمود الرأس"
-
-msgid "Toggle header row"
-msgstr "تبديل صف الرأس"
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "بدّل مستويات العناوين من 1 إلى 6."
-
-msgid "Toggle highlight formatting."
-msgstr "بدّل تنسيق التظليل."
 
 msgid "Toggle inline code formatting."
 msgstr "بدّل تنسيق الكود المضمَّن."
@@ -7694,9 +7736,6 @@ msgstr "بدّل لوحة المستند."
 msgid "Toggle the file sidebar."
 msgstr "بدّل شريط الملفات الجانبي."
 
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "بدّل لوحة الوكلاء اليمنى، حيث تعيش محادثات الوكلاء."
-
 msgid "Toggle title"
 msgstr "عنوان الكتلة القابلة للطي"
 
@@ -7717,6 +7756,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."
@@ -7941,6 +7983,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "رفع {keyName}"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "فشل الرفع"
 
@@ -8034,9 +8079,6 @@ msgstr "إضافات المستخدم خاصة بهذا الجهاز — شغّ�
 msgid "Username"
 msgstr "اسم المستخدم"
 
-msgid "Users"
-msgstr ""
-
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "يُستخدم متغير البيئة <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (مُدار خارج GitQuire)."
 
@@ -8069,9 +8111,6 @@ msgstr "العرض كنص"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "عرض فروق التعديل {burstNumber} في {docName}"
-
-msgid "View in source"
-msgstr "العرض في المصدر"
 
 msgid "View in source markdown"
 msgstr "العرض في مصدر Markdown"

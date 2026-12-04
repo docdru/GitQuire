@@ -658,6 +658,9 @@ msgstr "Google의 Open Knowledge Format을 따르는 지식 베이스입니다. 
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "각주<0><1>[1]</1></0>와 아래에 표시되는 정의가 있는 줄입니다."
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -708,6 +711,9 @@ msgstr "{fileName}의 동기화된 변경 사항이 올바른 설정이 아니�
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "{fileName}의 동기화된 변경 사항이 올바른 설정이 아니어서 설정을 유지했습니다. 동기화된 버전의 사본은 {backupPath}에 저장되었습니다."
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "<0>{trimmedSlug}</0>이라는 템플릿이 이미 있습니다. 저장하면 이 폴더에서 해당 템플릿을 덮어쓰는 로컬 복사본이 생성됩니다."
@@ -761,6 +767,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1141,7 +1150,7 @@ msgstr "에셋 제안"
 msgid "Asset: {title}"
 msgstr "에셋: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -1290,6 +1299,9 @@ msgstr ""
 msgid "Board controls"
 msgstr "보드 컨트롤"
 
+msgid "Board view"
+msgstr ""
+
 msgid "Bold"
 msgstr "굵게"
 
@@ -1336,9 +1348,6 @@ msgid "Build and keep track of the world behind your story. A home for your char
 msgstr "이야기 속 세계를 만들고 관리합니다. 캐릭터, 장소, 세력, 그리고 이들을 연결하는 설정을 한곳에 모아 글을 쓰는 동안 세부 정보가 일관되게 유지되도록 합니다."
 
 msgid "Bullet list"
-msgstr "글머리 기호 목록"
-
-msgid "Bullet List"
 msgstr "글머리 기호 목록"
 
 msgid "Bulleted list"
@@ -1606,9 +1615,6 @@ msgstr "코드"
 msgid "Code block"
 msgstr "코드 블록"
 
-msgid "Code Block"
-msgstr "코드 블록"
-
 msgid "Code block language: {currentLabel}. Click to change."
 msgstr "코드 블록 언어: {currentLabel}. 클릭하여 변경하세요."
 
@@ -1644,6 +1650,9 @@ msgstr "그래프 접기"
 
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "제목을 클릭해 바로 편집할 수 있는 접기 블록으로, 제목은 텍스트나 제목 스타일로 표시할 수 있습니다."
+
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
 
 msgid "Color theme"
 msgstr "색상 테마"
@@ -2437,6 +2446,9 @@ msgstr "알림 닫기"
 msgid "Display text"
 msgstr "표시 텍스트"
 
+msgid "Divider"
+msgstr ""
+
 msgid "Doc mention suggestions"
 msgstr "문서 멘션 제안"
 
@@ -2532,9 +2544,6 @@ msgstr "{patternText} 드래그로 순서를 변경합니다."
 
 msgid "Drag item {0} to reorder"
 msgstr "항목 {0}을 드래그하여 순서 변경"
-
-msgid "Drag to adjust"
-msgstr ""
 
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "이미지를 최대 {MAX_ATTACHMENTS}개까지 놓거나 붙여넣거나 첨부하세요."
@@ -2885,6 +2894,9 @@ msgstr "모든 개념 문서에는 비어 있지 않은 type이 있습니다. �
 
 msgid "every doc"
 msgstr "모든 문서"
+
+msgid "Every open action item in the wiki, by person."
+msgstr ""
 
 msgid "Everyone"
 msgstr ""
@@ -3542,7 +3554,16 @@ msgstr "하드 줄바꿈"
 msgid "Hard to use"
 msgstr "사용하기 어려움"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
+msgstr ""
+
+msgid "Heading {level}"
 msgstr ""
 
 msgid "Heading 1"
@@ -3602,8 +3623,8 @@ msgstr "{0} 편집기 숨기기"
 msgid "Hide advanced"
 msgstr "고급 설정 숨기기"
 
-msgid "Hide Agents"
-msgstr "에이전트 가리기"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "문서 패널 가리기"
@@ -3646,9 +3667,6 @@ msgstr "사이드바 가리기"
 
 msgid "Hide this file"
 msgstr "이 파일 가리기"
-
-msgid "Highlight"
-msgstr "강조 표시"
 
 msgid "Highlight tips, warnings, and notes."
 msgstr "팁, 경고, 노트를 강조합니다."
@@ -3767,6 +3785,9 @@ msgstr "로그 문서에서는 항목 제목을 ISO YYYY-MM-DD 날짜로 시작�
 msgid "In a subfolder"
 msgstr "하위 폴더에서"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "에이전트 채팅에서 GitHub 풀 리퀘스트나 이슈 링크 위에 마우스를 올리면 GitHub에 상태를 요청하며, GitQuire가 GitHub 로그인을 사용할 수 있으면 사용자로 로그인한 상태로 요청합니다."
 
@@ -3869,16 +3890,19 @@ msgstr "문서 간 그룹화에 사용하는 인라인 해시태그입니다."
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "KaTeX로 렌더링되는 인라인 LaTeX 수식입니다."
 
-msgid "Inline Math"
-msgstr "인라인 수식"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "인라인 수식 속성"
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "다운로드 가능한 파일을 위한 인라인 행입니다. 드래그 앤 드롭도 사용할 수 있습니다."
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
+msgstr ""
+
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
 msgstr ""
 
 msgid "Insert a footnote reference + matching definition stub."
@@ -3886,6 +3910,9 @@ msgstr "각주 참조와 대응하는 정의 초안을 삽입합니다."
 
 msgid "Insert a markdown hard break."
 msgstr "Markdown 하드 줄바꿈을 삽입합니다."
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "왼쪽에 열 삽입"
@@ -3901,6 +3928,9 @@ msgstr "위에 행 삽입"
 
 msgid "Insert row below"
 msgstr "아래에 행 삽입"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -3928,9 +3958,6 @@ msgstr "항목 {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "커서가 있는 블록의 Markdown 소스로 이동해 가운데에 표시하고 강조합니다."
 
 msgid "just now"
 msgstr "방금"
@@ -4322,8 +4349,14 @@ msgstr ""
 msgid "Me (@{mine})"
 msgstr ""
 
+msgid "Media and files"
+msgstr ""
+
 msgid "Medium section heading."
 msgstr "중간 크기 섹션 제목입니다."
+
+msgid "Mention a person"
+msgstr ""
 
 msgid "Mention email is stopped."
 msgstr ""
@@ -4454,17 +4487,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "에이전트를 창 아래쪽 가장자리로 이동"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "에이전트를 창 왼쪽 가장자리로 이동"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "에이전트를 창 오른쪽 가장자리로 이동"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "에이전트를 창 위쪽 가장자리로 이동"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "표 셀 사이를 이동합니다."
@@ -4685,6 +4718,9 @@ msgstr "다음 변경"
 msgid "Next match"
 msgstr "다음 일치 항목"
 
+msgid "Next Monday"
+msgstr ""
+
 msgid "Next slide"
 msgstr ""
 
@@ -4835,11 +4871,11 @@ msgstr "일치하는 저장소가 없습니다."
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "{docName}에 이 입력란의 텍스트와 일치하는 미러 소스 블록이 없습니다. 모두 보려면 입력란을 비우세요."
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "{docName}에 미러 소스 블록이 없습니다"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "나가는 링크 없음"
@@ -5048,6 +5084,9 @@ msgstr ""
 msgid "Number"
 msgstr "숫자"
 
+msgid "Numbered list"
+msgstr ""
+
 msgid "Numbered list of items."
 msgstr "번호 매기기 목록입니다."
 
@@ -5204,6 +5243,9 @@ msgstr "링크 열기"
 msgid "Open link in new tab"
 msgstr "새 탭에서 링크 열기"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "비주얼 편집기 찾기를 열거나 닫습니다."
 
@@ -5271,9 +5313,6 @@ msgid "Or to use browser sign-in instead:"
 msgstr "또는 브라우저 로그인을 사용하려면:"
 
 msgid "Ordered list"
-msgstr "번호 매기기 목록"
-
-msgid "Ordered List"
 msgstr "번호 매기기 목록"
 
 msgid "Organization connectors"
@@ -5360,8 +5399,17 @@ msgstr "페이지를 찾을 수 없습니다"
 msgid "page-name"
 msgstr "page-name"
 
+msgid "Pages along a date property."
+msgstr ""
+
+msgid "Pages and people"
+msgstr ""
+
 msgid "Pages are embedded the first time a search needs them."
 msgstr "검색에 필요할 때 페이지를 처음 임베딩합니다."
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "인덱싱된 페이지: {semanticTotalCount}개 중 {semanticIndexedCount}개."
@@ -5489,6 +5537,9 @@ msgstr "개인 액세스 토큰"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "이 기기에만 적용됩니다. 여기에서 여는 모든 프로젝트에 적용되며 협업자와 공유되지 않습니다."
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "이름 선택"
@@ -6133,9 +6184,6 @@ msgstr "사이드바를 클릭할 때 탭 하나를 재사용합니다. 끄면 �
 msgid "Reused if it already exists, created if not."
 msgstr "이미 있으면 재사용하고, 없으면 생성합니다."
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "검토"
 
@@ -6259,7 +6307,7 @@ msgstr "이모지 검색"
 msgid "Search failed."
 msgstr "검색에 실패했습니다."
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -6427,9 +6475,6 @@ msgstr "보내는 중"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "콘텐츠를 임베딩하기 위해 <0>{endpointHost}</0>로 전송합니다. 프로젝트 외부에 저장합니다."
 
-msgid "Separator"
-msgstr "구분선"
-
 msgid "Server can't open documents"
 msgstr "서버에서 문서를 열 수 없습니다"
 
@@ -6562,8 +6607,8 @@ msgstr "편집기의 외부 링크나 에이전트 채팅의 GitHub 풀 리퀘�
 msgid "Show advanced"
 msgstr "고급 설정 보기"
 
-msgid "Show Agents"
-msgstr "에이전트 표시"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6601,8 +6646,8 @@ msgstr "적게 보기"
 msgid "Show only markdown files"
 msgstr "Markdown 파일만 보기"
 
-msgid "Show or hide agents"
-msgstr "에이전트 표시 또는 숨기기"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "문서 패널 표시 또는 숨기기"
@@ -6883,6 +6928,9 @@ msgstr "이 프로젝트의 <0>.gitquire/templates/</0>에 저장됩니다. 모�
 msgid "Strikethrough"
 msgstr "취소선"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "스타일"
 
@@ -7012,6 +7060,9 @@ msgstr ""
 msgid "Table"
 msgstr "표"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "태그"
 
@@ -7035,9 +7086,6 @@ msgstr "글을 거친 아이디어에서 완성된 초안으로, 공유할 준�
 
 msgid "Task list"
 msgstr "작업 목록"
-
-msgid "Task List"
-msgstr "할 일 목록"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
@@ -7612,6 +7660,9 @@ msgstr "이 창에는 토큰을 저장할 수 없습니다. 기본 앱 창에서
 msgid "Timeline"
 msgstr "타임라인"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "시간 제한"
@@ -7643,9 +7694,6 @@ msgstr "토글"
 msgid "Toggle a bullet list."
 msgstr "글머리 기호 목록을 전환합니다."
 
-msgid "Toggle a fenced code block."
-msgstr "펜스 코드 블록을 전환합니다."
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "CodeMirror를 통해 소스 댓글을 전환합니다."
 
@@ -7658,17 +7706,11 @@ msgstr "번호 매기기 목록을 전환합니다."
 msgid "Toggle bold formatting."
 msgstr "굵게 표시를 전환합니다."
 
-msgid "Toggle header column"
-msgstr "헤더 열 전환"
-
-msgid "Toggle header row"
-msgstr "헤더 행 전환"
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "제목 수준 1~6을 전환합니다."
-
-msgid "Toggle highlight formatting."
-msgstr "강조 표시를 전환합니다."
 
 msgid "Toggle inline code formatting."
 msgstr "인라인 코드 서식을 전환합니다."
@@ -7694,9 +7736,6 @@ msgstr "문서 패널 전환"
 msgid "Toggle the file sidebar."
 msgstr "파일 사이드바 전환"
 
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "에이전트 대화가 표시되는 오른쪽 에이전트 패널 전환"
-
 msgid "Toggle title"
 msgstr "토글 제목"
 
@@ -7717,6 +7756,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."
@@ -7941,6 +7983,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "{keyName} 업로드"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "업로드 실패"
 
@@ -8034,9 +8079,6 @@ msgstr "사용자 플러그인은 이 기기에만 적용됩니다. 여기에서
 msgid "Username"
 msgstr "사용자 이름"
 
-msgid "Users"
-msgstr ""
-
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "GitQuire 외부에서 관리되는 <0>GITQUIRE_EMBEDDINGS_API_KEY</0> 환경 변수를 사용합니다."
 
@@ -8069,9 +8111,6 @@ msgstr "텍스트로 보기"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "편집 {burstNumber} 시점의 {docName} 변경 사항 보기"
-
-msgid "View in source"
-msgstr "소스에서 보기"
 
 msgid "View in source markdown"
 msgstr "소스 Markdown에서 보기"

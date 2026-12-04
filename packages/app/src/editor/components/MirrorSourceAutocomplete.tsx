@@ -32,9 +32,9 @@ export function MirrorSourceAutocomplete({
 
   let emptyMessage: string | undefined;
   if (sourceNames.kind === 'ready' && entries.length === 0) {
-    emptyMessage = t`No Mirror Source blocks in ${docName}`;
+    emptyMessage = t`No mirror source blocks in ${docName}`;
   } else if (sourceNames.kind === 'ready' && suggestions.length === 0) {
-    emptyMessage = t`No Mirror Source block in ${docName} matches the text in this field. Clear it to see them all.`;
+    emptyMessage = t`No mirror source block in ${docName} matches the text in this field. Clear it to see them all.`;
   }
 
   return (

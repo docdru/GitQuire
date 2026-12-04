@@ -94,7 +94,7 @@ test('dismissed information covers do not accumulate while four live editors sur
       ).toBeVisible();
       await page.locator('[data-sidebar="trigger"]').click();
       await expect(page.locator('[data-files-cover]')).toBeVisible();
-      await page.keyboard.press('ControlOrMeta+Alt+KeyB');
+      await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyO`);
       await expect(page.locator('[data-doc-panel-cover]')).toBeVisible();
       await page.locator('[data-doc-panel-back]').click();
       await expect(page.locator('[data-doc-panel-cover]')).toHaveCount(0);

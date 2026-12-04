@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { Editor } from '@tiptap/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { sharedExtensions } from '@/editor/extensions/shared';
-import { clearDraft, getDiscussionUi } from '@/gitquire-comments/ui-store';
+import { clearDraft, getCommentUi } from '@/gitquire-comments/ui-store';
 
 const { PageMentionCard, PageMentionLayer } = await import('./PageMentionCard');
 const { GitQuirePeopleMentions } = await import('./people-mention');
@@ -116,8 +116,8 @@ describe('the card on a page mention', () => {
     const before = editor.getHTML();
     const { onClose } = cardFor(editor, 'alice');
     fireEvent.click(screen.getByTestId('page-mention-comment'));
-    const draft = getDiscussionUi().draft;
-    expect(getDiscussionUi().docName).toBe('notes/plan');
+    const draft = getCommentUi().draft;
+    expect(getCommentUi().docName).toBe('notes/plan');
     expect(draft?.body).toBe('@alice ');
     expect(draft?.anchor.exact).toBe('@alice');
     expect(editor.getHTML()).toBe(before);

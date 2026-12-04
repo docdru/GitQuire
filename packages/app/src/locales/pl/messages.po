@@ -658,6 +658,9 @@ msgstr "Baza wiedzy zgodna z Google Open Knowledge Format, wspólnym sposobem or
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "Wiersz z przypisem<0><1>[1]</1></0> i definicją wyświetloną poniżej."
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -708,6 +711,9 @@ msgstr "Zsynchronizowana zmiana w {fileName} nie była poprawnymi ustawieniami, 
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "Zsynchronizowana zmiana w {fileName} nie była poprawnymi ustawieniami, więc Twoje ustawienia zostały. Kopię wersji zsynchronizowanej zapisano w {backupPath}."
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "Szablon o nazwie <0>{trimmedSlug}</0> już tutaj istnieje. Zapisanie utworzy lokalną kopię, która go nadpisze dla tego folderu."
@@ -761,6 +767,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1141,7 +1150,7 @@ msgstr "Podpowiedzi zasobów"
 msgid "Asset: {title}"
 msgstr "Zasób: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -1290,6 +1299,9 @@ msgstr ""
 msgid "Board controls"
 msgstr "Sterowanie tablicą"
 
+msgid "Board view"
+msgstr ""
+
 msgid "Bold"
 msgstr "Pogrubienie"
 
@@ -1336,9 +1348,6 @@ msgid "Build and keep track of the world behind your story. A home for your char
 msgstr "Zbuduj i śledź świat stojący za Twoją historią. Miejsce dla Twoich postaci, miejsc, frakcji i legend, które je spinają, dzięki czemu szczegóły pozostają spójne, gdy piszesz."
 
 msgid "Bullet list"
-msgstr "Lista punktowana"
-
-msgid "Bullet List"
 msgstr "Lista punktowana"
 
 msgid "Bulleted list"
@@ -1606,9 +1615,6 @@ msgstr "Kod"
 msgid "Code block"
 msgstr "Blok kodu"
 
-msgid "Code Block"
-msgstr "Blok kodu"
-
 msgid "Code block language: {currentLabel}. Click to change."
 msgstr "Język bloku kodu: {currentLabel}. Kliknij, aby zmienić."
 
@@ -1644,6 +1650,9 @@ msgstr "Zwiń graf"
 
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "Zwijany blok z tytułem, który edytujesz kliknięciem, jako tekst lub nagłówek."
+
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
 
 msgid "Color theme"
 msgstr "Motyw kolorystyczny"
@@ -2437,6 +2446,9 @@ msgstr "Odrzuć powiadomienie"
 msgid "Display text"
 msgstr "Tekst wyświetlany"
 
+msgid "Divider"
+msgstr ""
+
 msgid "Doc mention suggestions"
 msgstr "Podpowiedzi wspomnień o dokumencie"
 
@@ -2532,9 +2544,6 @@ msgstr "Przeciągnij {patternText}, aby zmienić kolejność"
 
 msgid "Drag item {0} to reorder"
 msgstr "Przeciągnij element {0}, aby zmienić kolejność"
-
-msgid "Drag to adjust"
-msgstr ""
 
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "Upuść, wklej lub dołącz do {MAX_ATTACHMENTS} obrazów."
@@ -2885,6 +2894,9 @@ msgstr "Każdy dokument koncepcji ma niepusty typ. To całość minimalnego wymo
 
 msgid "every doc"
 msgstr "każdy dokument"
+
+msgid "Every open action item in the wiki, by person."
+msgstr ""
 
 msgid "Everyone"
 msgstr ""
@@ -3542,7 +3554,16 @@ msgstr "Twarde przełamanie linii"
 msgid "Hard to use"
 msgstr "Trudne w użyciu"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
+msgstr ""
+
+msgid "Heading {level}"
 msgstr ""
 
 msgid "Heading 1"
@@ -3602,8 +3623,8 @@ msgstr "Ukryj edytor {0}"
 msgid "Hide advanced"
 msgstr "Ukryj zaawansowane"
 
-msgid "Hide Agents"
-msgstr "Ukryj agentów"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "Ukryj panel dokumentu"
@@ -3646,9 +3667,6 @@ msgstr "Ukryj panel boczny"
 
 msgid "Hide this file"
 msgstr "Ukryj ten plik"
-
-msgid "Highlight"
-msgstr "Podświetlenie"
 
 msgid "Highlight tips, warnings, and notes."
 msgstr "Podświetla wskazówki, ostrzeżenia i uwagi."
@@ -3767,6 +3785,9 @@ msgstr "W dokumencie dziennika: nagłówki wpisów zaczynają się od daty w for
 msgid "In a subfolder"
 msgstr "W podfolderze"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "W czacie z agentem najechanie na link do pull requesta lub zgłoszenia GitHub powoduje zapytanie GitHub o jego status, uwierzytelniając jako Ty, gdy GitQuire może korzystać z Twojego logowania do GitHub."
 
@@ -3869,16 +3890,19 @@ msgstr "Hashtag w wierszu do grupowania między dokumentami."
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "Matematyka LaTeX w wierszu renderowana przez KaTeX."
 
-msgid "Inline Math"
-msgstr "Matematyka w wierszu"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "Właściwości matematyki w wierszu"
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "Wbudowany wiersz dla pliku do pobrania. Przeciągnij i upuść też działa."
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
+msgstr ""
+
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
 msgstr ""
 
 msgid "Insert a footnote reference + matching definition stub."
@@ -3886,6 +3910,9 @@ msgstr "Wstawia odnośnik przypisu + pasujący szkic definicji."
 
 msgid "Insert a markdown hard break."
 msgstr "Wstawia twarde zakończenie wiersza w formacie Markdown."
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "Wstaw kolumnę po lewej"
@@ -3901,6 +3928,9 @@ msgstr "Wstaw wiersz powyżej"
 
 msgid "Insert row below"
 msgstr "Wstaw wiersz poniżej"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -3928,9 +3958,6 @@ msgstr "Element {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "Przejdź do źródła Markdown bloku pod kursorem, wyróżniając go i przewijając na środek."
 
 msgid "just now"
 msgstr "przed chwilą"
@@ -4322,8 +4349,14 @@ msgstr ""
 msgid "Me (@{mine})"
 msgstr ""
 
+msgid "Media and files"
+msgstr ""
+
 msgid "Medium section heading."
 msgstr "Średni nagłówek sekcji."
+
+msgid "Mention a person"
+msgstr ""
 
 msgid "Mention email is stopped."
 msgstr ""
@@ -4454,17 +4487,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "Przenieś agentów do dolnej krawędzi okna"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "Przenieś agentów do lewej krawędzi okna"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "Przenieś agentów do prawej krawędzi okna"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "Przenieś agentów do górnej krawędzi okna"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "Przenoszenie między komórkami tabeli"
@@ -4685,6 +4718,9 @@ msgstr "Następna zmiana"
 msgid "Next match"
 msgstr "Następne dopasowanie"
 
+msgid "Next Monday"
+msgstr ""
+
 msgid "Next slide"
 msgstr ""
 
@@ -4835,11 +4871,11 @@ msgstr "Brak pasujących repozytoriów."
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "Żaden blok źródła lustra w {docName} nie pasuje do tekstu w tym polu. Wyczyść je, aby zobaczyć wszystkie."
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "Brak bloków źródła lustra w {docName}"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "Brak wychodzących"
@@ -5048,6 +5084,9 @@ msgstr ""
 msgid "Number"
 msgstr "Liczba"
 
+msgid "Numbered list"
+msgstr ""
+
 msgid "Numbered list of items."
 msgstr "Lista numerowana elementów."
 
@@ -5204,6 +5243,9 @@ msgstr "Otwórz link"
 msgid "Open link in new tab"
 msgstr "Otwórz link w nowej karcie"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "Otwórz lub zamknij wyszukiwanie w edytorze wizualnym."
 
@@ -5271,9 +5313,6 @@ msgid "Or to use browser sign-in instead:"
 msgstr "Aby zamiast tego użyć logowania przez przeglądarkę:"
 
 msgid "Ordered list"
-msgstr "Lista numerowana"
-
-msgid "Ordered List"
 msgstr "Lista numerowana"
 
 msgid "Organization connectors"
@@ -5360,8 +5399,17 @@ msgstr "Nie znaleziono strony"
 msgid "page-name"
 msgstr "nazwa-strony"
 
+msgid "Pages along a date property."
+msgstr ""
+
+msgid "Pages and people"
+msgstr ""
+
 msgid "Pages are embedded the first time a search needs them."
 msgstr "Strony są osadzane za pierwszym razem, gdy potrzebuje ich wyszukiwanie."
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "Indeksowane strony: {semanticIndexedCount} z {semanticTotalCount}."
@@ -5489,6 +5537,9 @@ msgstr "Osobisty token dostępowy"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "Prywatne dla tego urządzenia. Dotyczy każdego projektu otwieranego tutaj i nigdy nie jest udostępniane współpracownikom."
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "Wybierz nazwę"
@@ -6133,9 +6184,6 @@ msgstr "Używa jednej karty podczas przechodzenia między panelami bocznymi. Wy�
 msgid "Reused if it already exists, created if not."
 msgstr "Wykorzystane, jeśli już istnieje; utworzone w przeciwnym razie."
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "Przejrzyj"
 
@@ -6259,7 +6307,7 @@ msgstr "Szukaj emoji"
 msgid "Search failed."
 msgstr "Wyszukiwanie nie powiodło się."
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -6427,9 +6475,6 @@ msgstr "Wysyłanie"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "Wysłane do <0>{endpointHost}</0> w celu osadzenia Twojej treści. Przechowywane poza projektem."
 
-msgid "Separator"
-msgstr "Separator"
-
 msgid "Server can't open documents"
 msgstr "Serwer nie może otworzyć dokumentów"
 
@@ -6562,8 +6607,8 @@ msgstr "Pokazuj kartę podglądu po najechaniu na zewnętrzny link w edytorze al
 msgid "Show advanced"
 msgstr "Pokaż zaawansowane"
 
-msgid "Show Agents"
-msgstr "Pokaż agentów"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6601,8 +6646,8 @@ msgstr "Pokaż mniej"
 msgid "Show only markdown files"
 msgstr "Pokazuj tylko pliki markdown"
 
-msgid "Show or hide agents"
-msgstr "Pokaż lub ukryj agentów"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "Pokaż lub ukryj panel dokumentu"
@@ -6883,6 +6928,9 @@ msgstr "Przechowywane w <0>.gitquire/templates/</0> w tym projekcie. Dostępne w
 msgid "Strikethrough"
 msgstr "Przekreślenie"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "Styl"
 
@@ -7012,6 +7060,9 @@ msgstr ""
 msgid "Table"
 msgstr "Tabela"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "Tag"
 
@@ -7034,9 +7085,6 @@ msgid "Take a piece of writing from a rough idea to a finished draft to somethin
 msgstr "Przeprowadź tekst od szkicu pomysłu do gotowej wersji i momentu, w którym jesteś gotowy go udostępnić. Sprawdza się przy wpisach na blogu, esejach i wszystkim, co chcesz prowadzić przez wyraźne etapy."
 
 msgid "Task list"
-msgstr "Lista zadań"
-
-msgid "Task List"
 msgstr "Lista zadań"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7612,6 +7660,9 @@ msgstr "To okno nie może przechowywać tokena — otwórz Ustawienia z główne
 msgid "Timeline"
 msgstr "Oś czasu"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "limit czasu"
@@ -7643,9 +7694,6 @@ msgstr "Blok zwijany"
 msgid "Toggle a bullet list."
 msgstr "Przełącz listę punktowaną."
 
-msgid "Toggle a fenced code block."
-msgstr "Przełącz blok kodu z ogrodzeniem."
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "Przełącz komentarz źródłowy w CodeMirrorie."
 
@@ -7658,17 +7706,11 @@ msgstr "Przełącz listę numerowaną."
 msgid "Toggle bold formatting."
 msgstr "Przełącz formatowanie pogrubienia."
 
-msgid "Toggle header column"
-msgstr "Przełącz kolumnę nagłówka"
-
-msgid "Toggle header row"
-msgstr "Przełącz wiersz nagłówka"
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Przełącz poziomy nagłówków od 1 do 6."
-
-msgid "Toggle highlight formatting."
-msgstr "Przełącz formatowanie wyróżnienia."
 
 msgid "Toggle inline code formatting."
 msgstr "Przełącz formatowanie kodu liniowego."
@@ -7694,9 +7736,6 @@ msgstr "Przełącz panel dokumentu."
 msgid "Toggle the file sidebar."
 msgstr "Przełącz panel plików."
 
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "Przełącz prawy panel agentów, w którym znajdują się rozmowy z agentami."
-
 msgid "Toggle title"
 msgstr "Tytuł bloku zwijanego"
 
@@ -7717,6 +7756,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."
@@ -7941,6 +7983,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "Prześlij {keyName}"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "Przesyłanie nie powiodło się"
 
@@ -8034,9 +8079,6 @@ msgstr "Wtyczki użytkownika są prywatne dla tego urządzenia — włączaj i w
 msgid "Username"
 msgstr "Nazwa użytkownika"
 
-msgid "Users"
-msgstr ""
-
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "Z użyciem zmiennej środowiskowej <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (zarządzanej poza GitQuire)."
 
@@ -8069,9 +8111,6 @@ msgstr "Wyświetl jako tekst"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "Zobacz różnicę dla edycji {burstNumber} w {docName}"
-
-msgid "View in source"
-msgstr "Zobacz w źródle"
 
 msgid "View in source markdown"
 msgstr "Zobacz w źródle markdown"

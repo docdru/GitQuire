@@ -7,9 +7,11 @@ The editor is where you read, write, and collaborate on your docs, and where AI 
 
 ## Document body
 
-Open any doc from the sidebar. The body renders as WYSIWYG markdown with familiar conventions: bold / italic / headings / lists / tables / code fences / links / images. Toggle to source mode from the editor controls or with `Cmd+Option+M` to edit the raw markdown directly; both views are bound to the same CRDT document, so they stay in sync across users and AI agents. Switching modes keeps your place — the block you were looking at stays in view either way.
+Open any doc from the sidebar. The body renders as WYSIWYG markdown with familiar conventions: bold / italic / headings / lists / tables / code fences / links / images. Toggle to source mode from the editor controls or with `Cmd+Option+X` (`Alt+Shift+X` on Windows and Linux) to edit the raw markdown directly; both views are bound to the same CRDT document, so they stay in sync across users and AI agents. Switching modes keeps your place — the block you were looking at stays in view either way.
 
 A slash command (`/`) opens an insert menu for headings, lists, tables, code blocks, callouts, footnotes, inline math, and the other content shapes the editor supports.
+
+Type a colon and two letters at the start of a word (`:sm`) to open the emoji picker with that search; choosing an emoji replaces what you typed. An image's title shows as a caption under it (set it as **Title** in the Properties panel); GitHub shows the same title as a tooltip.
 
 When a doc ends in a table, list, or code block, click the empty space below it to start a new paragraph there. A **+** appears in the gutter as you hover, showing where the line will land. On a touch device there is no hover to read, so the **+** stays visible whenever that space is there to use, and on a narrow screen it sits at the left edge of the text rather than out in the gutter. The space is only a click target, so nothing is written to the file until you use it, and a doc that ends in a table stays ending in a table.
 
@@ -45,15 +47,15 @@ A `mermaid` code fence renders as a live diagram (the slash menu can insert one)
 
 ### Live HTML embeds
 
-An `html preview` code fence renders its contents live in a sandboxed iframe instead of showing the source. The slash menu's `/embed` group inserts starters — a blank theme-aware page, a chart, stat cards, custom SVG, an interactive control — that open straight into the preview.
+An `html preview` code fence renders its contents live in a sandboxed iframe instead of showing the source. **HTML** in the slash menu's Advanced group inserts a blank theme-aware page that opens straight into the preview. AI assistants can also start from ready-made patterns (a chart, stat cards, custom SVG, an interactive control).
 
 ### Underline
 
 `Cmd+U`, or the Underline button in the selection bubble menu, underlines the selection. Markdown has no underline syntax of its own, so it saves as inline HTML: `<u>underlined</u>`. `<ins>…</ins>` — what Joplin and Logseq write — is read as underline too, whether it arrives on the clipboard or is already sitting in a file you open, and each file keeps the spelling it arrived with instead of being rewritten under you. Both underline in GitQuire and in any renderer that passes inline HTML through. GitHub is the exception worth knowing: it renders `<ins>` underlined but strips `<u>` back to plain text, so the words survive and the underline doesn't.
 
-### Markdown Comments
+### Hidden notes
 
-Notes that stay in the file and out of what a reader sees. (For comment threads attached to a passage, see [Comments](/docs/gitquire/comments).) GitQuire reads two syntaxes. There's no button or shortcut for either — you type them, inline inside a paragraph or as a standalone block spanning several lines:
+Notes that stay in the file and out of what a reader sees. They are not comments: a comment is a discussion thread attached to a passage, see [Comments](/docs/gitquire/comments). GitQuire reads two syntaxes. There's no button or shortcut for either — you type them, inline inside a paragraph or as a standalone block spanning several lines:
 
 | Syntax | Hidden from readers in |
 | --- | --- |
@@ -62,17 +64,17 @@ Notes that stay in the file and out of what a reader sees. (For comment threads 
 
 So: reach for `<!-- -->` when the file will be read outside GitQuire — pushed to GitHub, built into a docs site, opened in another editor. Reach for `%%…%%` when the file round-trips through Obsidian, whose own comment syntax this is. The syntax you type is the syntax that gets saved: GitQuire never converts `<!-- -->` into `%%…%%` or back. Two tidyings happen on save, and only these two. A multi-line `%%` block takes the padded shape, with a blank line after the opening delimiter and before the closing one. And an HTML comment gets one space of inner padding, so `<!--note-->` saves as `<!-- note -->`. The `%%` inline form keeps its body exactly as typed, spaces included.
 
-In the editor, comments stay visible and editable: dimmed and italic under a dashed underline, with a dashed left rail on the block form. The underline is what tells a comment apart from ordinary emphasis without relying on colour. The delimiters themselves aren't drawn, the same way the editor doesn't draw the asterisks around bold — switch to source mode to see or edit them. That means the two forms look identical in the editor: which one a given comment uses is a real decision, per the table above, and source mode is where you check it. The body stays on screen either way, which is deliberate: text you typed should never disappear from the surface you typed it into.
+In the editor, hidden notes stay visible and editable: dimmed and italic under a dashed underline, with a dashed left rail on the block form. The underline is what tells a hidden note apart from ordinary emphasis without relying on colour. The delimiters themselves aren't drawn, the same way the editor doesn't draw the asterisks around bold — switch to source mode to see or edit them. That means the two forms look identical in the editor: which one a given note uses is a real decision, per the table above, and source mode is where you check it. The body stays on screen either way, which is deliberate: text you typed should never disappear from the surface you typed it into.
 
-Two limits are worth knowing. The first applies mid-sentence only: a comment inside a line of prose whose body is *nothing but* a formatted word — `%%**bold**%%` — stays ordinary prose rather than becoming a comment, because there is no way to record whether the emphasis sat inside the comment or the comment inside the emphasis. Give it any plain text alongside (`%%note **bold**%%`) and it is recognized normally. The same comment alone on its own line is recognized either way, as a comment block.
+Two limits are worth knowing. The first applies mid-sentence only: a note inside a line of prose whose body is *nothing but* a formatted word — `%%**bold**%%` — stays ordinary prose rather than becoming a hidden note, because there is no way to record whether the emphasis sat inside the note or the note inside the emphasis. Give it any plain text alongside (`%%note **bold**%%`) and it is recognized normally. The same note alone on its own line is recognized either way, as a block.
 
-The second is a budget: a paragraph, heading, or table cell can carry **one** comment whose body contains formatting. Write two in the same one and neither is recognized — both stay literal `%%`, and worse, the word between them can be claimed as a comment instead and disappear from published output. Split them across separate paragraphs, or keep one of the two bodies plain.
+The second is a budget: a paragraph, heading, or table cell can carry **one** hidden note whose body contains formatting. Write two in the same one and neither is recognized — both stay literal `%%`, and worse, the word between them can be claimed as a note instead and disappear from published output. Split them across separate paragraphs, or keep one of the two bodies plain.
 
-Readers don't see them. Wherever GitQuire renders a doc to HTML rather than to the editor, both forms come out as real HTML comments, which browsers don't display. Copying a passage out of GitQuire leaves the comments behind too, so an annotation can't ride along into an email or a chat message. In-app read-only views — the rendered diff, the skill viewer — do keep showing them dimmed: there the whole point is to show you everything the document contains.
+Readers don't see them. Wherever GitQuire renders a doc to HTML rather than to the editor, both forms come out as real HTML comments, which browsers don't display. Copying a passage out of GitQuire leaves the hidden notes behind too, so an annotation can't ride along into an email or a chat message. In-app read-only views — the rendered diff, the skill viewer — do keep showing them dimmed: there the whole point is to show you everything the document contains.
 
 ### Find and replace
 
-`Cmd+F` opens find in the visual editor; `Cmd+Option+F` (`Ctrl+H` on Windows / Linux) adds the replace controls. `Cmd+G` and `Shift+Cmd+G` step through matches.
+`Cmd+F` opens find in the visual editor; `Shift+Cmd+F` (`Ctrl+H` on Windows / Linux) adds the replace controls. `Cmd+G` and `Shift+Cmd+G` step through matches.
 
 ## Links
 
@@ -82,17 +84,17 @@ Links work the way they do in the editors you already know:
 - **Paste or drag in a URL.** Pasted (or dropped) on its own, it becomes a link. Pasted over selected text, it links that text instead — the text stays, the URL becomes its destination. `Cmd+Shift+V` pastes plain, with no linking.
 - **Type `[text](url)`.** Closing the parenthesis converts the markdown shorthand into a real link; `Cmd+Z` restores the literal text.
 - **Link to a section.** Append `#` and the heading's slug to a doc link — `[text](./spec.md#data-model-v2)` — and the WYSIWYG editor opens the doc scrolled to that heading (the source editor ignores the fragment and opens at the top). The slug is the heading text in lowercase with accents on Latin, Greek, Cyrillic, Arabic and Hebrew letters dropped (other scripts keep their marks, so `## ガラス` stays `ガラス`), every run of characters that aren't letters or digits replaced by one hyphen, and hyphens trimmed from both ends: `## Data model: v2` becomes `data-model-v2`, `## FAQ:` becomes `faq`, and a second identical heading in the same doc gets `-1`. Agents write the same form in chat, so a reply about one part of a long spec can take you straight to it.
-- **Press `Cmd+K` with text selected.** The link popover opens with the URL field focused, pre-filled from your clipboard when it holds a URL. With the cursor inside an existing link, `Cmd+K` opens that link for editing. With no selection, `Cmd+K` keeps opening the command palette, as everywhere else. To reach the command palette while text is selected, use `Cmd+Option+P` (`Ctrl+Alt+P` on Windows / Linux), which always opens it.
+- **Press `Cmd+K` with text selected.** The link popover opens with the URL field focused, pre-filled from your clipboard when it holds a URL. With the cursor inside an existing link, `Cmd+K` opens that link for editing. With no selection, `Cmd+K` keeps opening the command palette, as everywhere else.
 
 For legacy wiki links and ambiguous names, see [how links resolve and what to review after upgrading](../reference/core-concepts.md#review-links-after-upgrading).
 
 ## Comment on a selection
 
-Select text in the WYSIWYG editor and the selection bubble menu shows a **Comment** button alongside the formatting controls. Clicking it — or pressing `Cmd+Shift+M` — starts a [comment thread](/docs/gitquire/comments) on the selection, stored in the page.
+Select text in the WYSIWYG editor and the selection bubble menu shows a **Comment** button alongside the formatting controls. Clicking it — or pressing `Cmd+Option+Y` (`Alt+Shift+Y` on Windows and Linux) — starts a [comment thread](/docs/gitquire/comments) on the selection, stored in the page.
 
 ## Header panes
 
-The **✨** button at the right end of the header shows and hides the AI chat pane; `Cmd+Option+A` on macOS or `Ctrl+Alt+A` on Windows and Linux does the same. See [AI chat](/docs/gitquire/ai-chat). The editor and the pane split the window; drag the gap between them to change their shares. The editor is always shown. In a window narrower than 48rem (768px at the default text size) only one of them is shown at a time: the header then has an **Editor** button next to **✨** to switch back, and opening a document selects the editor.
+The **✨** button at the right end of the header shows and hides the AI chat pane; `Cmd+Option+.` on macOS or `Alt+Shift+.` on Windows and Linux does the same. See [AI chat](/docs/gitquire/ai-chat). The editor and the pane split the window; drag the gap between them to change their shares. The editor is always shown. In a window narrower than 48rem (768px at the default text size) only one of them is shown at a time: the header then has an **Editor** button next to **✨** to switch back, and opening a document selects the editor.
 
 ## Properties
 
@@ -158,7 +160,7 @@ Open tabs, pane order, sizes, and the focused pane are restored when you open th
 
 ## Command palette
 
-`Cmd+K` (`Ctrl+K` on Windows / Linux) opens the command palette, and `Cmd+Option+P` (`Ctrl+Alt+P`) does the same from anywhere, including while text is selected in the visual editor, where `Cmd+K` adds a link instead. Type to jump to any file or folder, run create commands, open the graph or settings, or dispatch to an agent; recently opened entries surface first.
+`Cmd+K` (`Ctrl+K` on Windows / Linux) opens the command palette. While text is selected in the visual editor, `Cmd+K` adds a link instead. Type to jump to any file or folder, run create commands, open the graph or settings, or dispatch to an agent; recently opened entries surface first.
 
 GitQuire leaves the browser's own shortcuts alone: `Cmd+P` prints, `Cmd+L` goes to the address bar, and `Cmd+N`, `Cmd+T`, `Ctrl+Tab` and `Cmd+1` to `Cmd+9` open and switch browser windows and tabs. Editor tabs are switched with the mouse.
 
@@ -176,22 +178,28 @@ The editor has two sidebars on opposite sides of the document: the file sidebar,
 
 GitQuire remembers your explicit Show / Hide choice for each sidebar across reloads, at every window width. When there is not enough room to dock a sidebar beside a usable document, GitQuire temporarily hides it without changing that choice. Requesting the sidebar while it cannot dock opens it as a full-editor cover. **Back to editor** returns to the document without turning the sidebar off. **Hide panel** in the document panel cover's header, or **Hide Files** in the file sidebar's **Tree view options** menu, closes it explicitly, so widening does not reopen it. As space returns, a sidebar hidden only for fit can dock again.
 
-Keyboard shortcuts (on Windows / Linux, use `Ctrl` in place of `Cmd` and `Alt` in place of `Option`; rows that already use `Ctrl` are unchanged):
+Keyboard shortcuts. Panes use `Cmd+Option` on macOS and `Alt+Shift` on Windows and Linux, where `Ctrl+Alt` is the AltGr key on many keyboards and types characters such as `@`, `{` or `€`. The full list is in **Settings → Hotkeys**.
 
-| Shortcut | Action |
-| --- | --- |
-| `Cmd+K` | Command palette — or, with text selected in the visual editor, add a link (cursor inside a link edits it). |
-| `Cmd+Option+S` | Show / Hide the file sidebar. Matches Apple's standard sidebar accelerator. |
-| `Cmd+Option+B` | Show / Hide the document panel. Matches VS Code's Secondary Side Bar accelerator; Chrome on macOS uses the same keys for its bookmark manager. |
-| `Cmd+Option+M` | Toggle between the visual and source editors, keeping your place. |
-| `Cmd+Option+E` | **View in source** — jump from the visual editor to the Markdown for the block at the cursor, centered and highlighted (visual editor only). |
-| `Cmd+Option+P` | Open the [command palette](#command-palette) from anywhere — unlike `Cmd+K`, it opens the palette even while text is selected in the visual editor. |
-| `Cmd+Option+A` | Show / Hide the AI chat pane. |
-| `Cmd+Option+N` | New file. |
-| `Cmd+Shift+M` | [Comment](/docs/gitquire/comments) on the selected text (visual editor). |
-| `Cmd+F` | Find in the visual editor. |
-| `Cmd+Option+F` | Find and replace (`Ctrl+H` on Windows / Linux). |
-| `Cmd+G` / `Shift+Cmd+G` | Next / previous find match. |
+| macOS | Windows / Linux | Action |
+| --- | --- | --- |
+| `Cmd+K` | `Ctrl+K` | Command palette — or, with text selected in the visual editor, add a link (cursor inside a link edits it). |
+| `Cmd+Option+S` | `Alt+Shift+S` | Show / Hide the file sidebar. |
+| `Cmd+Option+O` | `Alt+Shift+O` | Show / Hide the document panel. |
+| `Cmd+Option+X` | `Alt+Shift+X` | Toggle between the visual and source editors, keeping your place. |
+| `Cmd+Option+.` | `Alt+Shift+.` | Show / Hide the AI chat pane. |
+| `Cmd+Option+=` | `Alt+Shift+=` | New file. |
+| `Cmd+Option+Y` | `Alt+Shift+Y` | [Comment](/docs/gitquire/comments) on the selected text (visual editor). |
+| `Cmd+F` | `Ctrl+F` | Find in the visual editor. |
+| `Shift+Cmd+F` | `Ctrl+H` | Find and replace. |
+| `Cmd+G` / `Shift+Cmd+G` | `Ctrl+G` / `Ctrl+Shift+G` | Next / previous find match. |
+| `Cmd+B`, `Cmd+I`, `Cmd+U` | `Ctrl+B`, `Ctrl+I`, `Ctrl+U` | Bold, italic, underline. |
+| `Shift+Cmd+X` | `Ctrl+Shift+X` | Strikethrough. |
+| `Cmd+E` | `Ctrl+E` | Inline code. |
+| `Cmd+Option+1` … `6` | `Ctrl+Shift+1` … `6` | Heading 1 to 6. |
+| `Cmd+Option+0` | `Ctrl+Shift+0` | Back to a paragraph. |
+| `Shift+Cmd+7` / `8` / `9` | `Ctrl+Shift+7` / `8` / `9` | Numbered, bulleted or task list. |
+
+Highlight, quote, code block and **View in source** have no shortcut; use the selection toolbar or the `/` menu.
 
 
 

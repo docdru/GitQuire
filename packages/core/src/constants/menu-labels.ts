@@ -29,16 +29,16 @@ export const MENU_LABELS = {
   swapEditorSidebars: 'Swap file sidebar and document panel',
   chatHistoryMoveLeft: 'Move chat history to the left',
   chatHistoryMoveRight: 'Move chat history to the right',
-  agentPanelShow: 'Show Agents',
-  agentPanelHide: 'Hide Agents',
+  agentPanelShow: 'Show AI chat',
+  agentPanelHide: 'Hide AI chat',
   editorMoveToLeftEdge: 'Move Editor to the left edge of the window',
   editorMoveToRightEdge: 'Move Editor to the right edge of the window',
   editorMoveToTopEdge: 'Move Editor to the top edge of the window',
   editorMoveToBottomEdge: 'Move Editor to the bottom edge of the window',
-  agentsMoveToLeftEdge: 'Move Agents to the left edge of the window',
-  agentsMoveToRightEdge: 'Move Agents to the right edge of the window',
-  agentsMoveToTopEdge: 'Move Agents to the top edge of the window',
-  agentsMoveToBottomEdge: 'Move Agents to the bottom edge of the window',
+  agentsMoveToLeftEdge: 'Move AI chat to the left edge of the window',
+  agentsMoveToRightEdge: 'Move AI chat to the right edge of the window',
+  agentsMoveToTopEdge: 'Move AI chat to the top edge of the window',
+  agentsMoveToBottomEdge: 'Move AI chat to the bottom edge of the window',
 } as const satisfies Record<string, string>;
 
 export type MenuLabelKey = keyof typeof MENU_LABELS;

@@ -11,12 +11,12 @@ function StateProbe() {
 function pressSidebarShortcut() {
   act(() => {
     window.dispatchEvent(
-      new KeyboardEvent('keydown', { altKey: true, metaKey: true, code: 'KeyS' }),
+      new KeyboardEvent('keydown', { altKey: true, shiftKey: true, code: 'KeyS' }),
     );
   });
 }
 
-describe('SidebarProvider ⌥⌘S shortcut', () => {
+describe('SidebarProvider Alt+Shift+S shortcut', () => {
   beforeEach(() => {
     window.innerWidth = 1400;
     window.localStorage.removeItem(SIDEBAR_PINS_KEY);
@@ -27,7 +27,7 @@ describe('SidebarProvider ⌥⌘S shortcut', () => {
     window.localStorage.removeItem(SIDEBAR_PINS_KEY);
   });
 
-  test('⌥⌘S toggles the sidebar', () => {
+  test('Alt+Shift+S toggles the sidebar', () => {
     render(
       <SidebarProvider>
         <StateProbe />
@@ -40,7 +40,7 @@ describe('SidebarProvider ⌥⌘S shortcut', () => {
     expect(screen.getByTestId('sidebar-state').textContent).toBe('collapsed');
   });
 
-  test('⌥⌘S does NOT toggle while an overlay owns the keyboard', async () => {
+  test('Alt+Shift+S does NOT toggle while an overlay owns the keyboard', async () => {
     const { Dialog, DialogContent, DialogDescription, DialogTitle } = await import(
       '@/components/ui/dialog'
     );
@@ -63,7 +63,7 @@ describe('SidebarProvider ⌥⌘S shortcut', () => {
     expect(screen.getByTestId('sidebar-state').textContent).toBe('expanded');
   });
 
-  test('Ctrl+Alt+S also toggles the sidebar', () => {
+  test('Ctrl+Alt+S, which is AltGr on many keyboards, leaves the sidebar alone', () => {
     render(
       <SidebarProvider>
         <StateProbe />
@@ -77,6 +77,6 @@ describe('SidebarProvider ⌥⌘S shortcut', () => {
       );
     });
 
-    expect(screen.getByTestId('sidebar-state').textContent).toBe('collapsed');
+    expect(screen.getByTestId('sidebar-state').textContent).toBe('expanded');
   });
 });

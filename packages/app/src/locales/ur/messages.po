@@ -658,6 +658,9 @@ msgstr "ایک نالج بیس جو Google کے Open Knowledge Format کی پی�
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "ایک سطر جس میں فٹ نوٹ<0><1>[1]</1></0> اور نیچے دکھائی گئی تعریف ہے۔"
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -708,6 +711,9 @@ msgstr "{fileName} میں سنک سے آئی تبدیلی درست ترتیبا�
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "{fileName} میں سنک سے آئی تبدیلی درست ترتیبات نہیں تھی، اس لیے آپ کی ترتیبات برقرار رہیں۔ سنک والے ورژن کی ایک نقل {backupPath} میں محفوظ کی گئی۔"
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "<0>{trimmedSlug}</0> نام کا ٹیمپلیٹ یہاں پہلے سے موجود ہے۔ محفوظ کرنے سے مقامی نقل بنتی ہے جو اس فولڈر کے لیے اسے منسوخ کر دیتی ہے۔"
@@ -761,6 +767,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1141,7 +1150,7 @@ msgstr "اثاثوں کی تجاویز"
 msgid "Asset: {title}"
 msgstr "اثاثہ: {title}"
 
-msgid "Attach a downloadable file (.pdf, .docx, .zip and more)."
+msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
 msgid "Attach images"
@@ -1290,6 +1299,9 @@ msgstr ""
 msgid "Board controls"
 msgstr "بورڈ کے کنٹرولز"
 
+msgid "Board view"
+msgstr ""
+
 msgid "Bold"
 msgstr "جلی"
 
@@ -1336,9 +1348,6 @@ msgid "Build and keep track of the world behind your story. A home for your char
 msgstr "اپنی کہانی کے پس منظر کی دنیا بنائیں اور اس کا حساب رکھیں۔ آپ کے کرداروں، مقامات، دھڑوں اور انہیں باہم جوڑنے والی روایات کا ٹھکانہ، تاکہ لکھتے وقت تفصیلات ہم آہنگ رہیں۔"
 
 msgid "Bullet list"
-msgstr "بلٹ فہرست"
-
-msgid "Bullet List"
 msgstr "بلٹ فہرست"
 
 msgid "Bulleted list"
@@ -1606,9 +1615,6 @@ msgstr "کوڈ"
 msgid "Code block"
 msgstr "کوڈ بلاک"
 
-msgid "Code Block"
-msgstr "کوڈ بلاک"
-
 msgid "Code block language: {currentLabel}. Click to change."
 msgstr "کوڈ بلاک کی زبان: {currentLabel}۔ تبدیل کرنے کے لیے کلک کریں۔"
 
@@ -1644,6 +1650,9 @@ msgstr "گراف سکیڑیں"
 
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "قابلِ تہہ بلاک جس کے عنوان پر کلک کر کے اس میں ترمیم کی جا سکتی ہے، متن یا سرخی کے طور پر۔"
+
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
 
 msgid "Color theme"
 msgstr "رنگ تھیم"
@@ -2437,6 +2446,9 @@ msgstr "اطلاع برخاست کریں"
 msgid "Display text"
 msgstr "ظاہری متن"
 
+msgid "Divider"
+msgstr ""
+
 msgid "Doc mention suggestions"
 msgstr "دستاویز کے ذکر کی تجاویز"
 
@@ -2532,9 +2544,6 @@ msgstr "ترتیب بدلنے کے لیے {patternText} کھینچیں"
 
 msgid "Drag item {0} to reorder"
 msgstr "ترتیب بدلنے کے لیے آئٹم {0} کھینچیں"
-
-msgid "Drag to adjust"
-msgstr ""
 
 msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
 msgstr "زیادہ سے زیادہ {MAX_ATTACHMENTS} تصاویر چھوڑیں، پیسٹ کریں یا منسلک کریں۔"
@@ -2885,6 +2894,9 @@ msgstr "ہر تصوراتی دستاویز میں ایک غیر خالی قسم 
 
 msgid "every doc"
 msgstr "ہر دستاویز"
+
+msgid "Every open action item in the wiki, by person."
+msgstr ""
 
 msgid "Everyone"
 msgstr ""
@@ -3542,7 +3554,16 @@ msgstr "سخت وقفہ"
 msgid "Hard to use"
 msgstr "استعمال میں مشکل"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
+msgstr ""
+
+msgid "Heading {level}"
 msgstr ""
 
 msgid "Heading 1"
@@ -3602,8 +3623,8 @@ msgstr "{0} ایڈیٹر چھپائیں"
 msgid "Hide advanced"
 msgstr "اعلیٰ آپشنز چھپائیں"
 
-msgid "Hide Agents"
-msgstr "ایجنٹس چھپائیں"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "دستاویز کا پینل چھپائیں"
@@ -3646,9 +3667,6 @@ msgstr "سائیڈ بار چھپائیں"
 
 msgid "Hide this file"
 msgstr "یہ فائل چھپائیں"
-
-msgid "Highlight"
-msgstr "نمایاں کریں"
 
 msgid "Highlight tips, warnings, and notes."
 msgstr "مشورے، انتباہات اور نوٹس نمایاں کریں۔"
@@ -3767,6 +3785,9 @@ msgstr "لاگ دستاویز میں: اندراج کی سرخیاں ISO YYYY-MM
 msgid "In a subfolder"
 msgstr "ذیلی فولڈر میں"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "ایجنٹ چیٹ میں کسی GitHub پُل ریکویسٹ یا ایشو کے لنک پر ماؤس لے جانے سے GitHub سے اس کی حالت پوچھی جاتی ہے، اور جب GitQuire آپ کا GitHub سائن اِن استعمال کر سکے تو آپ کے طور پر۔"
 
@@ -3869,16 +3890,19 @@ msgstr "دستاویزات کے آر پار گروپ بندی کے لیے اِن
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "KaTeX سے رینڈر کی گئی اِن لائن LaTeX ریاضی۔"
 
-msgid "Inline Math"
-msgstr "اِن لائن ریاضی"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "اِن لائن ریاضی کی خصوصیات"
-
-msgid "Inline row for a downloadable file. Drag-drop also works."
-msgstr "قابلِ ڈاؤن لوڈ فائل کے لیے اِن لائن قطار۔ کھینچ کر چھوڑنا بھی کام کرتا ہے۔"
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline tag (#tagname) that links pages with the same tag."
+msgstr ""
+
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
 msgstr ""
 
 msgid "Insert a footnote reference + matching definition stub."
@@ -3886,6 +3910,9 @@ msgstr "فٹ نوٹ کا حوالہ + اس سے مماثل تعریف کا خا�
 
 msgid "Insert a markdown hard break."
 msgstr "Markdown کا سخت وقفہ داخل کریں۔"
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "بائیں طرف کالم داخل کریں"
@@ -3901,6 +3928,9 @@ msgstr "اوپر قطار داخل کریں"
 
 msgid "Insert row below"
 msgstr "نیچے قطار داخل کریں"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -3928,9 +3958,6 @@ msgstr "آئٹم {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "کرسر والے بلاک کے Markdown سورس پر جائیں، بیچ میں اور نمایاں۔"
 
 msgid "just now"
 msgstr "ابھی ابھی"
@@ -4322,8 +4349,14 @@ msgstr ""
 msgid "Me (@{mine})"
 msgstr ""
 
+msgid "Media and files"
+msgstr ""
+
 msgid "Medium section heading."
 msgstr "درمیانہ سیکشن عنوان۔"
+
+msgid "Mention a person"
+msgstr ""
 
 msgid "Mention email is stopped."
 msgstr ""
@@ -4454,17 +4487,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "ایجنٹس کو ونڈو کے نچلے کنارے پر منتقل کریں"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "ایجنٹس کو ونڈو کے بائیں کنارے پر منتقل کریں"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "ایجنٹس کو ونڈو کے دائیں کنارے پر منتقل کریں"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "ایجنٹس کو ونڈو کے اوپری کنارے پر منتقل کریں"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "ٹیبل کے خانوں کے درمیان جائیں"
@@ -4685,6 +4718,9 @@ msgstr "اگلی تبدیلی"
 msgid "Next match"
 msgstr "اگلی مماثلت"
 
+msgid "Next Monday"
+msgstr ""
+
 msgid "Next slide"
 msgstr ""
 
@@ -4835,11 +4871,11 @@ msgstr "کوئی مماثل ریپازٹری نہیں۔"
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "{docName} میں اس فیلڈ کے متن سے ملتا ہوا مرر کا کوئی ماخذ بلاک نہیں ہے۔ سب دیکھنے کے لیے اسے خالی کریں۔"
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "{docName} میں مرر کے ماخذ کا کوئی بلاک نہیں ہے"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "کوئی جانے والا نہیں"
@@ -5048,6 +5084,9 @@ msgstr ""
 msgid "Number"
 msgstr "عدد"
 
+msgid "Numbered list"
+msgstr ""
+
 msgid "Numbered list of items."
 msgstr "آئٹمز کی نمبر شدہ فہرست۔"
 
@@ -5204,6 +5243,9 @@ msgstr "لنک کھولیں"
 msgid "Open link in new tab"
 msgstr "لنک نئے ٹیب میں کھولیں"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "بصری ایڈیٹر کی تلاش کھولیں یا بند کریں۔"
 
@@ -5271,9 +5313,6 @@ msgid "Or to use browser sign-in instead:"
 msgstr "یا اس کے بجائے براؤزر سے سائن اِن کرنے کے لیے:"
 
 msgid "Ordered list"
-msgstr "مرتب فہرست"
-
-msgid "Ordered List"
 msgstr "مرتب فہرست"
 
 msgid "Organization connectors"
@@ -5360,8 +5399,17 @@ msgstr "صفحہ نہیں ملا"
 msgid "page-name"
 msgstr "page-name"
 
+msgid "Pages along a date property."
+msgstr ""
+
+msgid "Pages and people"
+msgstr ""
+
 msgid "Pages are embedded the first time a search needs them."
 msgstr "صفحات پہلی بار اسی وقت ایمبیڈ ہوتے ہیں جب کسی تلاش کو ان کی ضرورت پڑے۔"
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "انڈیکس شدہ صفحات: {semanticTotalCount} میں سے {semanticIndexedCount}۔"
@@ -5489,6 +5537,9 @@ msgstr "ذاتی رسائی ٹوکن"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "اسی آلے تک محدود۔ یہاں آپ جو بھی پروجیکٹ کھولیں اس پر لاگو ہوتا ہے اور کبھی ساتھیوں کے ساتھ مشترک نہیں ہوتا۔"
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "کوئی نام منتخب کریں"
@@ -6133,9 +6184,6 @@ msgstr "سائیڈ بارز میں کلک کرتے وقت ایک ہی ٹیب د�
 msgid "Reused if it already exists, created if not."
 msgstr "اگر پہلے سے موجود ہو تو دوبارہ استعمال ہوتا ہے، ورنہ بن جاتا ہے۔"
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Review"
 msgstr "جائزہ لیں"
 
@@ -6259,7 +6307,7 @@ msgstr "ایموجی تلاش کریں"
 msgid "Search failed."
 msgstr "تلاش ناکام رہی۔"
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -6427,9 +6475,6 @@ msgstr "بھیجا جا رہا ہے"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "آپ کا مواد ایمبیڈ کرنے کے لیے <0>{endpointHost}</0> کو بھیجا جاتا ہے۔ پروجیکٹ سے باہر محفوظ ہوتا ہے۔"
 
-msgid "Separator"
-msgstr "علیحدہ کنندہ"
-
 msgid "Server can't open documents"
 msgstr "سرور دستاویزات نہیں کھول سکتا"
 
@@ -6562,8 +6607,8 @@ msgstr "ایڈیٹر میں بیرونی لنک پر یا ایجنٹ چیٹ می
 msgid "Show advanced"
 msgstr "اعلیٰ آپشنز دکھائیں"
 
-msgid "Show Agents"
-msgstr "ایجنٹس دکھائیں"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6601,8 +6646,8 @@ msgstr "کم دکھائیں"
 msgid "Show only markdown files"
 msgstr "صرف Markdown فائلیں دکھائیں"
 
-msgid "Show or hide agents"
-msgstr "ایجنٹس دکھائیں یا چھپائیں"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "دستاویز کا پینل دکھائیں یا چھپائیں"
@@ -6883,6 +6928,9 @@ msgstr "اس پروجیکٹ میں <0>.gitquire/templates/</0> پر محفوظ۔
 msgid "Strikethrough"
 msgstr "درمیان سے کٹا ہوا"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "انداز"
 
@@ -7012,6 +7060,9 @@ msgstr ""
 msgid "Table"
 msgstr "ٹیبل"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "ٹیگ"
 
@@ -7034,9 +7085,6 @@ msgid "Take a piece of writing from a rough idea to a finished draft to somethin
 msgstr "کسی تحریر کو خام خیال سے مکمل مسودے تک اور پھر شیئر کرنے کے قابل چیز تک لے جائیں۔ بلاگ پوسٹس، مضامین، یا کسی بھی ایسی چیز کے لیے مفید جسے آپ واضح مراحل سے گزارنا چاہتے ہیں۔"
 
 msgid "Task list"
-msgstr "کاموں کی فہرست"
-
-msgid "Task List"
 msgstr "کاموں کی فہرست"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7612,6 +7660,9 @@ msgstr "یہ ونڈو ٹوکن محفوظ نہیں کر سکتی — ایپ کی
 msgid "Timeline"
 msgstr "ٹائم لائن"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "وقت کی حد"
@@ -7643,9 +7694,6 @@ msgstr "ٹوگل"
 msgid "Toggle a bullet list."
 msgstr "بلٹ فہرست بدلیں۔"
 
-msgid "Toggle a fenced code block."
-msgstr "باڑ والا کوڈ بلاک بدلیں۔"
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "CodeMirror کے ذریعے سورس کا تبصرہ بدلیں۔"
 
@@ -7658,17 +7706,11 @@ msgstr "مرتب فہرست بدلیں۔"
 msgid "Toggle bold formatting."
 msgstr "جلی فارمیٹنگ بدلیں۔"
 
-msgid "Toggle header column"
-msgstr "ہیڈر کالم ٹوگل کریں"
-
-msgid "Toggle header row"
-msgstr "ہیڈر قطار ٹوگل کریں"
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "عنوان کی سطحیں 1 سے 6 تک بدلیں۔"
-
-msgid "Toggle highlight formatting."
-msgstr "نمایاں کرنے کی فارمیٹنگ بدلیں۔"
 
 msgid "Toggle inline code formatting."
 msgstr "اِن لائن کوڈ کی فارمیٹنگ بدلیں۔"
@@ -7694,9 +7736,6 @@ msgstr "دستاویز پینل بدلیں۔"
 msgid "Toggle the file sidebar."
 msgstr "فائل سائیڈ بار بدلیں۔"
 
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "دائیں ایجنٹس پینل بدلیں، جہاں ایجنٹس کی گفتگو رہتی ہے۔"
-
 msgid "Toggle title"
 msgstr "ٹوگل کا عنوان"
 
@@ -7717,6 +7756,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."
@@ -7941,6 +7983,9 @@ msgstr ""
 msgid "Upload {keyName}"
 msgstr "{keyName} اپ لوڈ کریں"
 
+msgid "Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too."
+msgstr ""
+
 msgid "Upload failed"
 msgstr "اپ لوڈ ناکام"
 
@@ -8034,9 +8079,6 @@ msgstr "صارف کے پلگ اِنز اسی آلے تک محدود ہیں — �
 msgid "Username"
 msgstr "صارف نام"
 
-msgid "Users"
-msgstr ""
-
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "<0>GITQUIRE_EMBEDDINGS_API_KEY</0> ماحولیاتی متغیر استعمال ہو رہا ہے (GitQuire سے باہر سنبھالا جاتا ہے)۔"
 
@@ -8069,9 +8111,6 @@ msgstr "متن کے طور پر دیکھیں"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "{docName} کی ترمیم {burstNumber} کا فرق دیکھیں"
-
-msgid "View in source"
-msgstr "سورس میں دیکھیں"
 
 msgid "View in source markdown"
 msgstr "سورس Markdown میں دیکھیں"

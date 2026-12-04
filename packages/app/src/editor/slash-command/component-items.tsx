@@ -16,6 +16,7 @@ import type { SlashCommandContext, SlashCommandItem } from './items';
 import { nextMirrorSourceName } from './mirror-source-name.ts';
 import imagePreview from './preview-assets/image-preview.png';
 import videoPreview from './preview-assets/video-preview.png';
+import { slashGroupForDescriptor } from './slash-groups.ts';
 
 interface PreviewConfig {
   description: MessageDescriptor;
@@ -373,6 +374,7 @@ function focusToggleTitle(editor: Editor, insertPos: number, attempt = 0): void 
 
 function createInsertCommand(
   descriptor: JsxComponentDescriptor,
+  initialProps?: Record<string, unknown>,
 ): (ctx: SlashCommandContext) => void {
   return ({ chain, state, editor, afterCommit }: SlashCommandContext) => {
     const beforeRefs = new WeakSet<object>();
@@ -383,6 +385,13 @@ function createInsertCommand(
     });
 
     const inserted = createChildNode(descriptor.name);
+    if (initialProps) {
+      const insertedAttrs = inserted.attrs as Record<string, unknown>;
+      insertedAttrs.props = {
+        ...(insertedAttrs.props as Record<string, unknown>),
+        ...initialProps,
+      };
+    }
     if (descriptor.name === 'Tabs') {
       const tab1 = createChildNode('Tab');
       const tab2 = createChildNode('Tab');
@@ -420,7 +429,22 @@ function createInsertCommand(
   };
 }
 
-export const SLASH_HIDDEN_CANONICALS: ReadonlySet<string> = new Set(['File', 'Tab']);
+const TOGGLE_HEADING_LEVELS = ['1', '2', '3'] as const;
+
+function getToggleHeadingItems(desc: JsxComponentDescriptor): SlashCommandItem[] {
+  return TOGGLE_HEADING_LEVELS.map((level) => ({
+    name: `component-Toggle-heading${level}`,
+    label: t`Toggle heading ${level}`,
+    icon: resolveIcon(desc.icon),
+    category: slashGroupForDescriptor(desc.name),
+    command: createInsertCommand(desc, { heading: level }),
+    aliases: [`toggle h${level}`, `th${level}`, 'collapsible heading', 'fold heading'],
+    description: t`Collapsible section whose title is a level ${level} heading.`,
+    insertsBlockComponent: true,
+  }));
+}
+
+export const SLASH_HIDDEN_CANONICALS: ReadonlySet<string> = new Set(['File', 'Tab', 'PdfEmbed']);
 
 function getCustomBlockComponentItems(): SlashCommandItem[] {
   return [
@@ -429,12 +453,22 @@ function getCustomBlockComponentItems(): SlashCommandItem[] {
       label: t`File`,
       icon: FileUp,
       category: 'media',
-      aliases: ['file', 'attachment', 'download', 'upload', 'document', 'doc', 'docx', 'zip'],
-      description: t`Attach a downloadable file (.pdf, .docx, .zip and more).`,
+      aliases: [
+        'file',
+        'attachment',
+        'download',
+        'upload',
+        'document',
+        'doc',
+        'docx',
+        'zip',
+        'pdf',
+      ],
+      description: t`Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row.`,
       insertsBlockComponent: true,
       command: openFilePickerAndUpload,
       preview: {
-        description: t`Inline row for a downloadable file. Drag-drop also works.`,
+        description: t`Upload any file. PDFs get a thumbnail, other files a download row. Dropping a file works too.`,
         render: () => (
           <div className="flex w-full items-baseline gap-2 rounded-md px-2 py-1.5">
             <FileUp className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -452,7 +486,7 @@ export function getComponentItems(): SlashCommandItem[] {
     (desc) => desc.surface === 'canonical' && !SLASH_HIDDEN_CANONICALS.has(desc.name),
   );
 
-  const descriptorItems = descriptors.map((desc) => {
+  const descriptorItems = descriptors.flatMap((desc) => {
     const config = PREVIEW_CONFIG[desc.name];
     const Component = desc.Component;
     const preview: SlashCommandItem['preview'] = config
@@ -464,17 +498,18 @@ export function getComponentItems(): SlashCommandItem[] {
         }
       : undefined;
 
-    return {
+    const item: SlashCommandItem = {
       name: `component-${desc.name}`,
       label: desc.displayName ?? desc.name,
       icon: resolveIcon(desc.icon),
-      category: desc.category ?? 'content',
+      category: slashGroupForDescriptor(desc.name),
       command: createInsertCommand(desc),
       aliases: desc.searchTerms,
       description: desc.description,
       insertsBlockComponent: true,
       preview,
     };
+    return desc.name === 'Toggle' ? [item, ...getToggleHeadingItems(desc)] : [item];
   });
 
   return [...descriptorItems, ...getCustomBlockComponentItems()];
@@ -508,7 +543,7 @@ export function getInlineComponentItems(): SlashCommandItem[] {
       name: 'link',
       label: t`Link`,
       icon: Link2,
-      category: 'insert',
+      category: 'pages',
       aliases: [
         'url',
         'href',
@@ -562,7 +597,7 @@ export function getInlineComponentItems(): SlashCommandItem[] {
       name: 'component-Tag',
       label: t`Tag`,
       icon: Hash,
-      category: 'content',
+      category: 'pages',
       aliases: ['#', 'hashtag', 'label'],
       description: t`Inline tag (#tagname) that links pages with the same tag.`,
       preview: {

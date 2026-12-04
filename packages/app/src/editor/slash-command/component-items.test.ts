@@ -32,10 +32,12 @@ describe('getComponentItems (slash menu)', () => {
         'Math',
         'Mermaid',
         'Mirror',
-        'Mirror Source',
-        'PDF',
+        'Mirror source',
         'Tabs',
         'Toggle',
+        'Toggle heading 1',
+        'Toggle heading 2',
+        'Toggle heading 3',
         'Video',
       ].sort(),
     );
@@ -61,14 +63,19 @@ describe('getComponentItems (slash menu)', () => {
     }
   });
 
-  test('/toggle query resolves to the one Toggle entry', () => {
+  test('/toggle query resolves to Toggle and the three toggle headings', () => {
     const items = getComponentItems();
     const matches = items.filter((i) => {
       const label = i.label.toLowerCase().includes('toggle');
       const alias = (i.aliases ?? []).some((a) => a.toLowerCase().includes('toggle'));
       return label || alias;
     });
-    expect(matches.map((m) => m.label)).toEqual(['Toggle']);
+    expect(matches.map((m) => m.label)).toEqual([
+      'Toggle',
+      'Toggle heading 1',
+      'Toggle heading 2',
+      'Toggle heading 3',
+    ]);
   });
 
   test('compat descriptors are absent — fresh inserts are canonical-only', () => {
@@ -195,11 +202,11 @@ describe('agent-surface ↔ slash-menu filter parity', () => {
     expect(divergence).toEqual(new Set(SLASH_HIDDEN_CANONICALS));
   });
 
-  test('intersection covers every canonical NOT in either curation set (12 names today)', () => {
+  test('intersection covers every canonical NOT in either curation set (11 names today)', () => {
     const agent = agentCanonicalSet();
     const slash = slashMenuCanonicalSet();
     const intersection = new Set([...agent].filter((name) => slash.has(name)));
-    expect(intersection.size).toBe(12);
+    expect(intersection.size).toBe(11);
   });
 
   test('agent surface excludes wildcard descriptor', () => {
@@ -230,7 +237,7 @@ describe('getInlineComponentItems — inline-atom slash entries', () => {
     expect(tag).toBeDefined();
     if (!tag) return;
     expect(tag.label).toBe('Tag');
-    expect(tag.category).toBe('content');
+    expect(tag.category).toBe('pages');
     expect(tag.icon).toBeDefined();
     expect(typeof tag.command).toBe('function');
     expect(tag.aliases).toContain('hashtag');
@@ -242,7 +249,7 @@ describe('getInlineComponentItems — inline-atom slash entries', () => {
     expect(link).toBeDefined();
     if (!link) return;
     expect(link.label).toBe('Link');
-    expect(link.category).toBe('insert');
+    expect(link.category).toBe('pages');
     expect(link.aliases).toContain('url');
     expect(link.aliases).toContain('external');
     expect(link.aliases).toContain('page');
@@ -350,4 +357,32 @@ describe('getInlineComponentItems — inline-atom slash entries', () => {
     expect(insertedValue).toBe('');
     expect(chainFocusCalled).toBe(false);
   });
+});
+
+describe('toggle heading slash items', () => {
+  test.each(['1', '2', '3'])(
+    'Toggle heading %s inserts a Toggle with that heading level',
+    (level) => {
+      const insertedNodes: { attrs: { componentName: string; props: Record<string, unknown> } }[] =
+        [];
+      const ctx = {
+        state: { doc: { descendants: () => undefined }, selection: { from: 0 } },
+        editor: {},
+        afterCommit: () => undefined,
+        chain: () => ({
+          insertContent: (node: (typeof insertedNodes)[number]) => ({
+            run: () => {
+              insertedNodes.push(node);
+            },
+          }),
+        }),
+      };
+      const item = getComponentItems().find((i) => i.name === `component-Toggle-heading${level}`);
+      if (!item) throw new Error('toggle heading entry missing');
+      item.command(ctx as never);
+      expect(insertedNodes).toHaveLength(1);
+      expect(insertedNodes[0]?.attrs.componentName).toBe('Toggle');
+      expect(insertedNodes[0]?.attrs.props.heading).toBe(level);
+    },
+  );
 });

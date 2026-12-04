@@ -162,6 +162,7 @@ describe('composeNewItemPath — kind=folder (composite)', () => {
 
 describe('isNewItemShortcut', () => {
   const base = { metaKey: false, ctrlKey: false, altKey: false, key: 'n', code: 'KeyN' };
+  const chord = { ...base, key: '=', code: 'Equal' };
 
   test('Cmd+N is left to the browser', () => {
     expect(
@@ -189,38 +190,43 @@ describe('isNewItemShortcut', () => {
     ).toBe(false);
   });
 
-  test('Ctrl+Alt+N matches', () => {
+  test('Alt+Shift+= matches on Windows/Linux', () => {
     expect(
-      isNewItemShortcut({
-        ...base,
-        ctrlKey: true,
-        altKey: true,
-        target: { tagName: 'DIV' },
-      }),
+      isNewItemShortcut(
+        { ...chord, altKey: true, shiftKey: true, target: { tagName: 'DIV' } },
+        'windowsLinux',
+      ),
     ).toBe(true);
   });
 
-  test('Cmd+Alt+N matches', () => {
+  test('Cmd+Option+= matches on macOS', () => {
     expect(
-      isNewItemShortcut({
-        ...base,
-        metaKey: true,
-        altKey: true,
-        target: { tagName: 'BODY' },
-      }),
+      isNewItemShortcut(
+        { ...chord, metaKey: true, altKey: true, target: { tagName: 'BODY' } },
+        'mac',
+      ),
     ).toBe(true);
+  });
+
+  test('Ctrl+Alt+N and Cmd+Option+N are left to the browser', () => {
+    expect(
+      isNewItemShortcut(
+        { ...base, ctrlKey: true, altKey: true, target: { tagName: 'DIV' } },
+        'windowsLinux',
+      ),
+    ).toBe(false);
+    expect(
+      isNewItemShortcut(
+        { ...base, metaKey: true, altKey: true, target: { tagName: 'BODY' } },
+        'mac',
+      ),
+    ).toBe(false);
   });
 
   test('matches on the physical key when Option changes the typed character', () => {
     expect(
       isNewItemShortcut(
-        {
-          ...base,
-          metaKey: true,
-          altKey: true,
-          key: 'Dead',
-          target: { tagName: 'BODY' },
-        },
+        { ...chord, metaKey: true, altKey: true, key: '≠', target: { tagName: 'BODY' } },
         'mac',
       ),
     ).toBe(true);
@@ -299,14 +305,9 @@ describe('isNewItemShortcut', () => {
   });
 
   test('tolerates null target', () => {
-    expect(
-      isNewItemShortcut({
-        ...base,
-        metaKey: true,
-        altKey: true,
-        target: null,
-      }),
-    ).toBe(true);
+    expect(isNewItemShortcut({ ...chord, metaKey: true, altKey: true, target: null }, 'mac')).toBe(
+      true,
+    );
   });
 });
 
