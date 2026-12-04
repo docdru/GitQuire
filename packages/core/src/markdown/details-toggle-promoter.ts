@@ -168,7 +168,8 @@ function findOpenerMatch(children: Nodes[], startIdx: number, source: string): O
       depth--;
       continue;
     }
-    if (candidateText.includes('</details>') && !SINGLE_LINE_DETAILS_RE.test(candidateText)) {
+    const withoutCode = candidateText.replace(/`+[^`]*`+/g, '');
+    if (withoutCode.includes('</details>') && !SINGLE_LINE_DETAILS_RE.test(candidateText)) {
       return null;
     }
   }

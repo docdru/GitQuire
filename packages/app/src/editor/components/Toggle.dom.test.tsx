@@ -63,7 +63,7 @@ function isOpen(block: Element | null): boolean {
 }
 
 const TOGGLE_PROP_NAMES = ['title', 'defaultOpen', 'icon', 'description', 'id', 'name', 'heading'];
-const DETAILS_PROP_NAMES = ['title', 'defaultOpen', 'id', 'name'];
+const DETAILS_PROP_NAMES = ['title', 'defaultOpen', 'id', 'name', 'heading', 'summaryHtml'];
 
 function renderEditable(
   props: Parameters<typeof Toggle>[0],
@@ -158,24 +158,23 @@ describe('Toggle in the editor', () => {
     expect(setProp).toHaveBeenLastCalledWith('heading', undefined);
   });
 
-  test('a plain <details> block has no style select, since it cannot save a heading', () => {
+  test('a <details> block can save a heading, so it has a style select', () => {
     const editor = mountEditor([{ type: 'paragraph' }]);
     const { container } = renderEditable({ title: 'Hi' }, editor, DETAILS_PROP_NAMES);
-    expect(container.querySelector('select.toggle-style-select')).toBeNull();
+    expect(container.querySelector('select.toggle-style-select')).not.toBeNull();
     expect(container.querySelector('input.toggle-title-input')).not.toBeNull();
   });
 
-  test('a <details> title holding HTML is shown as text, not edited in place', () => {
+  test('a <details> summary holding HTML is shown as text, with no input or style select', () => {
     const editor = mountEditor([{ type: 'paragraph' }]);
     const { container } = renderEditable(
-      { title: '<strong>Bold</strong> title' },
+      { title: 'Bold title', summaryHtml: '<strong>Bold</strong> title' },
       editor,
       DETAILS_PROP_NAMES,
     );
     expect(container.querySelector('input.toggle-title-input')).toBeNull();
-    expect(container.querySelector('.toggle-title')?.textContent).toBe(
-      '<strong>Bold</strong> title',
-    );
+    expect(container.querySelector('select.toggle-style-select')).toBeNull();
+    expect(container.querySelector('.toggle-title')?.textContent).toBe('Bold title');
   });
 
   test('a Toggle title with & stays editable', () => {

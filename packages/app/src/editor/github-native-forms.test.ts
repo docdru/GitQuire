@@ -95,6 +95,22 @@ describe('GitHub-native block forms', () => {
     expect(rewrite(input)).toBe(input);
   });
 
+  test('a new title replaces a summary that held HTML tags', () => {
+    const doc = md.parse(
+      '<details>\n<summary><b>Setup</b></summary>\n\nBody\n\n</details>\n',
+    ) as JsonNode;
+    const toggle = doc.content?.[0];
+    if (toggle?.attrs) toggle.attrs.props = { ...(toggle.attrs.props as object), title: 'Install' };
+    expect(md.serialize(markDirty(doc) as never)).toContain('<summary>Install</summary>');
+  });
+
+  test('a </details> in inline code in the body does not end the toggle', () => {
+    const input =
+      '<details>\n<summary>HTML</summary>\n\nUse `</details>` to close it.\n\n</details>\n';
+    expect(first(input).attrs?.componentName).toBe('HtmlDetailsToggle');
+    expect(rewrite(input)).toBe(input);
+  });
+
   test.each([
     '<div align="center">\n\nCentered\n\n</div>\n\nAfter\n',
     'Before\n\n\n<div align="center">\n\nCentered\n\n</div>\n\n\nAfter\n',
