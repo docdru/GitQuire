@@ -50,9 +50,19 @@ export function BareImg(props: ImageProps) {
 }
 
 export function Image(props: ImageProps) {
-  return (
+  const zoomable = (
     <Zoom wrapElement="span" zoomMargin={20} zoomImg={{ sizes: undefined }}>
       <BareImg {...props} />
     </Zoom>
+  );
+  const caption = props.title?.trim();
+  if (!caption) return zoomable;
+  return (
+    <span className="gq-image-figure inline-flex max-w-full flex-col items-center">
+      {zoomable}
+      <span className="gq-image-caption mt-1 text-center text-muted-foreground text-sm">
+        {caption}
+      </span>
+    </span>
   );
 }

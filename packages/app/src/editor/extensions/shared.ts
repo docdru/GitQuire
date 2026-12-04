@@ -18,6 +18,7 @@ import { CellInsertionGate } from './cell-insertion-gate';
 import { chunkWrapperDecorationPlugin } from './chunk-wrapper-decoration';
 import { CodeBlockFidelity } from './code-block';
 import { BlockDragHandle } from './drag-handle';
+import { EmojiColonTrigger } from './emoji-colon-trigger';
 import { FootnoteAnchorScroll } from './footnote-anchor-scroll';
 import { FormattingShortcuts } from './formatting-shortcuts';
 import { HeadingAnchors } from './heading-anchors';
@@ -73,6 +74,7 @@ export const sharedExtensions = [
   }),
   SuggestionCompositionEnd,
   FormattingShortcuts,
+  EmojiColonTrigger,
   TabFocusTrap,
   ToggleTitleKeys,
   FileHandler.configure({

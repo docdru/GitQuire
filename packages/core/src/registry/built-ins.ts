@@ -151,8 +151,7 @@ const htmlImgProps: PropDef[] = [
     name: 'title',
     type: 'string',
     required: false,
-    advanced: true,
-    description: 'Native HTML title attribute (tooltip)',
+    description: 'Caption shown under the image (GitHub shows it as a tooltip)',
   },
   {
     name: 'decoding',

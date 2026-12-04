@@ -12,6 +12,9 @@ import {
   Heading1,
   Heading2,
   Heading3,
+  Heading4,
+  Heading5,
+  Heading6,
   List,
   ListOrdered,
   ListTodo,
@@ -109,6 +112,22 @@ export function getSlashCommandItems(): SlashCommandItem[] {
         ),
       },
     },
+    ...(
+      [
+        [4, Heading4],
+        [5, Heading5],
+        [6, Heading6],
+      ] as const
+    ).map(
+      ([level, icon]): SlashCommandItem => ({
+        name: `heading${level}`,
+        label: t`Heading ${level}`,
+        icon,
+        category: 'text',
+        command: ({ chain }) => chain().toggleHeading({ level }).run(),
+        aliases: [`h${level}`],
+      }),
+    ),
     {
       name: 'bulletList',
       label: t`Bulleted list`,
@@ -199,7 +218,7 @@ export function getSlashCommandItems(): SlashCommandItem[] {
       label: t`Code block`,
       icon: Code2,
       category: 'text',
-      command: ({ chain }) => chain().toggleCodeBlock({ language: 'js' }).run(),
+      command: ({ chain }) => chain().toggleCodeBlock().run(),
       aliases: ['code', 'fence'],
       preview: {
         description: t`Fenced code block with monospace text.`,
