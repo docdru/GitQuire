@@ -5389,6 +5389,9 @@ msgstr "पेज नहीं मिला"
 msgid "page-name"
 msgstr "page-name"
 
+msgid "Pages"
+msgstr ""
+
 msgid "Pages along a date property."
 msgstr ""
 
@@ -5513,6 +5516,9 @@ msgid "PDF {name}"
 msgstr ""
 
 msgid "People"
+msgstr ""
+
+msgid "People and pages"
 msgstr ""
 
 msgctxt "settings search keyword"
