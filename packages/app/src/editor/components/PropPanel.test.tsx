@@ -836,7 +836,7 @@ describe('PropPanel — media URL validation', () => {
 });
 
 describe('PropPanel — Callout defaultOpen conditional visibility', () => {
-  test('defaultOpen is hidden when collapsible is explicitly false', () => {
+  test('collapsible and defaultOpen are hidden when collapsible is explicitly false', () => {
     const d = findBuiltIn('Callout');
     const html = withFakeStorage(() => {
       persistAdvancedOpenState('Callout', true);
@@ -848,13 +848,13 @@ describe('PropPanel — Callout defaultOpen conditional visibility', () => {
         />,
       );
     });
-    expect(html).toContain('id="prop-collapsible"');
+    expect(html).not.toContain('id="prop-collapsible"');
     expect(html).toContain('id="prop-icon"');
     expect(html).not.toContain('id="prop-defaultOpen"');
     expect(html).not.toContain('data-prop-name="defaultOpen"');
   });
 
-  test('defaultOpen is hidden when collapsible is absent from values', () => {
+  test('collapsible and defaultOpen are hidden when collapsible is absent from values', () => {
     const d = findBuiltIn('Callout');
     const html = withFakeStorage(() => {
       persistAdvancedOpenState('Callout', true);
@@ -866,7 +866,7 @@ describe('PropPanel — Callout defaultOpen conditional visibility', () => {
         />,
       );
     });
-    expect(html).toContain('id="prop-collapsible"');
+    expect(html).not.toContain('id="prop-collapsible"');
     expect(html).not.toContain('id="prop-defaultOpen"');
     expect(html).not.toContain('data-prop-name="defaultOpen"');
   });
