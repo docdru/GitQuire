@@ -97,21 +97,21 @@ const AUTHORING_FORMS: readonly AuthoringFormSeed[] = [
     id: 'Callout',
     registryName: 'Callout',
     fallbackDisplayName: 'Callout',
-    description: 'Alert / admonition box in one of 15 themed type variants.',
+    description: 'Alert / admonition box in one of 13 themed type variants.',
     authoring: 'markdown',
     example: '> [!NOTE]\n> Body text. Swap NOTE for TIP, IMPORTANT, WARNING, CAUTION, …',
     guidance:
-      'Write the GFM alert form; GitQuire shows it as a themed Callout. Prefer the five types GitHub also shows (NOTE, TIP, IMPORTANT, WARNING, CAUTION); ABSTRACT, INFO, TODO, SUCCESS, QUESTION, FAILURE, DANGER, BUG, EXAMPLE and QUOTE show only in GitQuire and Obsidian. For a section that folds, use a Toggle, not a foldable callout.',
+      'Write the GFM alert form; GitQuire shows it as a themed Callout. Prefer the five types GitHub also shows (NOTE, TIP, IMPORTANT, WARNING, CAUTION); ABSTRACT, INFO, SUCCESS, QUESTION, FAILURE, DANGER, BUG and EXAMPLE show only in GitQuire and Obsidian. Any other type, such as QUOTE or TODO, shows as a plain quote. For a section that folds, use a Toggle, not a foldable callout.',
   },
   {
     id: 'Toggle',
     registryName: 'Toggle',
     fallbackDisplayName: 'Toggle',
     description: 'Collapsible block: a title row that expands to show the content below it.',
-    authoring: 'jsx',
-    example: '<Toggle title="Section title">\n\nHidden body content.\n\n</Toggle>',
+    authoring: 'markdown',
+    example: '<details>\n<summary>Section title</summary>\n\nHidden body content.\n\n</details>',
     guidance:
-      'Write `<Toggle title="…">` with markdown inside. Add `heading="1"`, `"2"` or `"3"` to show the title as a heading. A plain `<details>` still works and is kept as it is.',
+      'Write `<details>` with a `<summary>` and a blank line before the markdown body, so GitHub shows it too. For a heading title write `<summary><h2>Title</h2></summary>` (h1 to h3). Add `open` to start expanded. `<Toggle title="…">` is still read.',
   },
   {
     id: 'Mermaid',

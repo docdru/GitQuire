@@ -4475,6 +4475,9 @@ msgstr "Zablokowano kolejne żądania."
 msgid "More than {0} requests were blocked by the preview's security policy"
 msgstr "Więcej niż {0} żądań zablokowała polityka bezpieczeństwa podglądu"
 
+msgid "More types"
+msgstr ""
+
 msgid "Most capable, costs more"
 msgstr ""
 

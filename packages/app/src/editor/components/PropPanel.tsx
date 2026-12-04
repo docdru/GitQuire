@@ -12,7 +12,10 @@ import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
@@ -467,11 +470,32 @@ function PropControl({
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="z-70">
-              {propDef.enumValues.map((v) => (
-                <SelectItem key={v} value={v}>
-                  {v}
-                </SelectItem>
-              ))}
+              {propDef.enumMoreFrom === undefined ? (
+                propDef.enumValues.map((v) => (
+                  <SelectItem key={v} value={v}>
+                    {v}
+                  </SelectItem>
+                ))
+              ) : (
+                <>
+                  {propDef.enumValues.slice(0, propDef.enumMoreFrom).map((v) => (
+                    <SelectItem key={v} value={v}>
+                      {v}
+                    </SelectItem>
+                  ))}
+                  <SelectSeparator />
+                  <SelectGroup>
+                    <SelectLabel>
+                      <Trans>More types</Trans>
+                    </SelectLabel>
+                    {propDef.enumValues.slice(propDef.enumMoreFrom).map((v) => (
+                      <SelectItem key={v} value={v}>
+                        {v}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </>
+              )}
             </SelectContent>
           </Select>
         </div>

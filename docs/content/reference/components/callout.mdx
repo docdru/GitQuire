@@ -1,7 +1,7 @@
 ---
 title: "Callout"
-description: "Alert / admonition with 15 type variants — 5 GFM (note, tip, important, warning, caution) plus 10 extended (abstract, info, todo, success, question, failure, danger, bug, example, quote)"
-keywords: "note, tip, important, warning, caution, abstract, info, todo, success, question, failure, danger"
+description: "Alert / admonition with 13 type variants — 5 GFM (note, tip, important, warning, caution) plus 8 extended (abstract, info, success, question, failure, danger, bug, example)"
+keywords: "note, tip, important, warning, caution, abstract, info, success, question, failure, danger, bug"
 ---
 
 ## Example
@@ -26,7 +26,7 @@ keywords: "note, tip, important, warning, caution, abstract, info, todo, success
   type={{
   "type": {
     description: "Callout variant",
-    type: "'note' | 'tip' | 'important' | 'warning' | 'caution' | 'abstract' | 'info' | 'todo' | 'success' | 'question' | 'failure' | 'danger' | 'bug' | 'example' | 'quote'",
+    type: "'note' | 'tip' | 'important' | 'warning' | 'caution' | 'abstract' | 'info' | 'success' | 'question' | 'failure' | 'danger' | 'bug' | 'example'",
     required: false,
     default: "note",
   },
@@ -65,8 +65,10 @@ keywords: "note, tip, important, warning, caution, abstract, info, todo, success
 }}
 />
 
-_Also matches:_ `note`, `tip`, `important`, `warning`, `caution`, `abstract`, `info`, `todo`, `success`, `question`, `failure`, `danger`, `bug`, `example`, `quote`, `alert`, `admonition`, `callout`
+_Also matches:_ `note`, `tip`, `important`, `warning`, `caution`, `abstract`, `info`, `success`, `question`, `failure`, `danger`, `bug`, `example`, `alert`, `admonition`, `callout`
 
 ## Author it
 
 Type `/note` in the editor to insert it from the slash menu, or write it directly in source mode. The Properties panel on the right of the editor exposes every prop above as a form field once the block is selected.
+
+The `/` menu writes a callout as a GitHub alert, `> [!NOTE]`. GitHub shows its five types (note, tip, important, warning, caution); the eight others (abstract, info, success, question, failure, danger, bug, example) show as callouts in GitQuire and Obsidian, and as a plain quote on GitHub. Any other type, such as `[!QUOTE]` or `[!TODO]`, is a plain quote. The `<Callout>` form is still read; only it can carry an icon or a color.

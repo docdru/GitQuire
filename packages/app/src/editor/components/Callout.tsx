@@ -17,10 +17,8 @@ import {
   FlaskConical,
   Info,
   Lightbulb,
-  ListTodo,
   type LucideIcon,
   MessageSquareWarning,
-  Quote,
   Zap,
 } from 'lucide-react';
 import { resolveLucideIcon } from './lucide-icon-allowlist.ts';
@@ -33,14 +31,12 @@ const TYPE_ICON: Record<CalloutType, LucideIcon> = {
   caution: AlertOctagon,
   abstract: ClipboardList,
   info: BookOpen,
-  todo: ListTodo,
   success: CircleCheck,
   question: CircleHelp,
   failure: CircleX,
   danger: Zap,
   bug: Bug,
   example: FlaskConical,
-  quote: Quote,
 };
 
 type CalloutType =
@@ -51,14 +47,12 @@ type CalloutType =
   | 'caution'
   | 'abstract'
   | 'info'
-  | 'todo'
   | 'success'
   | 'question'
   | 'failure'
   | 'danger'
   | 'bug'
-  | 'example'
-  | 'quote';
+  | 'example';
 
 interface CalloutProps {
   type?: CalloutType | string;
@@ -82,14 +76,12 @@ const ACCEPTED_TYPES: ReadonlySet<string> = new Set<CalloutType>([
   'caution',
   'abstract',
   'info',
-  'todo',
   'success',
   'question',
   'failure',
   'danger',
   'bug',
   'example',
-  'quote',
 ]);
 
 function normalizeType(raw: CalloutType | string | undefined): CalloutType {

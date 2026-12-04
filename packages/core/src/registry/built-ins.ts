@@ -31,15 +31,14 @@ const calloutProps: PropDef[] = [
       'caution',
       'abstract',
       'info',
-      'todo',
       'success',
       'question',
       'failure',
       'danger',
       'bug',
       'example',
-      'quote',
     ],
+    enumMoreFrom: 5,
     defaultValue: 'note',
     required: false,
     description: 'Callout variant',
@@ -475,6 +474,7 @@ const htmlDetailsToggleProps: PropDef[] = [
   toggleProps[1],
   toggleProps[4],
   toggleProps[5],
+  toggleProps[6],
 ];
 
 const htmlAlignBlockProps: PropDef[] = [
@@ -804,7 +804,7 @@ export const builtInComponents: JsxComponentMeta[] = [
     category: 'content',
     displayName: 'Callout',
     description:
-      'Alert / admonition with 15 type variants — 5 GFM (note, tip, important, warning, caution) plus 10 extended (abstract, info, todo, success, question, failure, danger, bug, example, quote)',
+      'Alert / admonition with 13 type variants — 5 GFM (note, tip, important, warning, caution) plus 8 extended (abstract, info, success, question, failure, danger, bug, example)',
     searchTerms: [
       'note',
       'tip',
@@ -813,14 +813,12 @@ export const builtInComponents: JsxComponentMeta[] = [
       'caution',
       'abstract',
       'info',
-      'todo',
       'success',
       'question',
       'failure',
       'danger',
       'bug',
       'example',
-      'quote',
       'alert',
       'admonition',
       'callout',
@@ -1081,14 +1079,12 @@ export const builtInComponents: JsxComponentMeta[] = [
         'caution',
         'abstract',
         'info',
-        'todo',
         'success',
         'question',
         'failure',
         'danger',
         'bug',
         'example',
-        'quote',
       ]);
       const rawType = props?.type ?? 'note';
       const type = (ACCEPTED_TYPES.has(rawType.toLowerCase()) ? rawType : 'note').toUpperCase();
@@ -1242,18 +1238,22 @@ export const builtInComponents: JsxComponentMeta[] = [
     category: 'content',
     displayName: 'HTML5 Details',
     description:
-      'HTML5 `<details><summary>` collapsible — read-only compat. Preserves `<details>` syntax on round-trip; insert a Toggle block for heading titles, icon and description.',
+      'HTML5 `<details><summary>` collapsible, the form the `/` menu writes for a toggle. A heading title is written as `<summary><h2>Title</h2></summary>`. Renders as a Toggle.',
     rendersAs: 'Toggle',
     translateProps: (props) => props,
     serialize: (node, ctx) => {
       const p = node.attrs.props as
-        | { title?: string; defaultOpen?: boolean; name?: string; id?: string }
+        | { title?: string; defaultOpen?: boolean; name?: string; id?: string; heading?: string }
         | undefined;
       const open = p?.defaultOpen ? ' open' : '';
       const nameAttr = p?.name ? ` name="${escapeHtmlAttr(p.name)}"` : '';
       const idAttr = p?.id ? ` id="${escapeHtmlAttr(p.id)}"` : '';
       const trimmedTitle = p?.title?.trim();
-      const summary = trimmedTitle ? `<summary>${escapeHtmlText(trimmedTitle)}</summary>` : '';
+      const level =
+        p?.heading === '1' || p?.heading === '2' || p?.heading === '3' ? p.heading : null;
+      const titleHtml = trimmedTitle ? escapeHtmlText(trimmedTitle) : '';
+      const summaryBody = level ? `<h${level}>${titleHtml}</h${level}>` : titleHtml;
+      const summary = summaryBody ? `<summary>${summaryBody}</summary>` : '';
       return {
         type: 'mdxJsxFlowElement' as const,
         name: 'HtmlDetailsToggle',

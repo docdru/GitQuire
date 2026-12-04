@@ -79,8 +79,8 @@ describe('palette tool', () => {
     expect(callout?.example).toContain('[!NOTE]');
 
     const toggle = byId.get('Toggle');
-    expect(toggle?.authoring).toBe('jsx');
-    expect(toggle?.example).toContain('<Toggle title=');
+    expect(toggle?.authoring).toBe('markdown');
+    expect(toggle?.example).toContain('<details>');
 
     const mermaid = byId.get('Mermaid');
     expect(mermaid?.authoring).toBe('markdown');

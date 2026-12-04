@@ -359,30 +359,48 @@ describe('getInlineComponentItems — inline-atom slash entries', () => {
   });
 });
 
+type InsertedNode = { attrs: { componentName: string; props: Record<string, unknown> } };
+
+function runSlashItem(name: string): InsertedNode[] {
+  const insertedNodes: InsertedNode[] = [];
+  const ctx = {
+    state: { doc: { descendants: () => undefined }, selection: { from: 0 } },
+    editor: {},
+    afterCommit: () => undefined,
+    chain: () => ({
+      insertContent: (node: InsertedNode) => ({
+        run: () => {
+          insertedNodes.push(node);
+        },
+      }),
+    }),
+  };
+  const item = getComponentItems().find((i) => i.name === name);
+  if (!item) throw new Error(`${name} entry missing`);
+  item.command(ctx as never);
+  return insertedNodes;
+}
+
 describe('toggle heading slash items', () => {
   test.each(['1', '2', '3'])(
-    'Toggle heading %s inserts a Toggle with that heading level',
+    'Toggle heading %s inserts a <details> toggle with that heading level',
     (level) => {
-      const insertedNodes: { attrs: { componentName: string; props: Record<string, unknown> } }[] =
-        [];
-      const ctx = {
-        state: { doc: { descendants: () => undefined }, selection: { from: 0 } },
-        editor: {},
-        afterCommit: () => undefined,
-        chain: () => ({
-          insertContent: (node: (typeof insertedNodes)[number]) => ({
-            run: () => {
-              insertedNodes.push(node);
-            },
-          }),
-        }),
-      };
-      const item = getComponentItems().find((i) => i.name === `component-Toggle-heading${level}`);
-      if (!item) throw new Error('toggle heading entry missing');
-      item.command(ctx as never);
+      const insertedNodes = runSlashItem(`component-Toggle-heading${level}`);
       expect(insertedNodes).toHaveLength(1);
-      expect(insertedNodes[0]?.attrs.componentName).toBe('Toggle');
+      expect(insertedNodes[0]?.attrs.componentName).toBe('HtmlDetailsToggle');
       expect(insertedNodes[0]?.attrs.props.heading).toBe(level);
     },
   );
+});
+
+describe('slash items write the GitHub-native form', () => {
+  test.each([
+    ['component-Toggle', 'HtmlDetailsToggle'],
+    ['component-Callout', 'GFMCallout'],
+    ['component-Math', 'DollarMath'],
+  ])('%s inserts %s', (name, componentName) => {
+    const insertedNodes = runSlashItem(name);
+    expect(insertedNodes).toHaveLength(1);
+    expect(insertedNodes[0]?.attrs.componentName).toBe(componentName);
+  });
 });

@@ -4425,9 +4425,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
 .callout[data-callout-type="info"] {
   --callout-type-color: var(--callout-info-color);
 }
-.callout[data-callout-type="todo"] {
-  --callout-type-color: var(--callout-todo-color);
-}
 .callout[data-callout-type="success"] {
   --callout-type-color: var(--callout-success-color);
 }
@@ -4445,9 +4442,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
 }
 .callout[data-callout-type="example"] {
   --callout-type-color: var(--callout-example-color);
-}
-.callout[data-callout-type="quote"] {
-  --callout-type-color: var(--callout-quote-color);
 }
 
 .callout {

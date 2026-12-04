@@ -34,8 +34,18 @@ function parseDetailsAttrs(rawAttrs: string | undefined): {
   return { defaultOpen, name, id };
 }
 
+const HEADING_SUMMARY_RE = /^<h([1-3])>([\s\S]*?)<\/h\1>$/i;
+
+function splitSummary(raw: string | undefined): { title: string | null; heading: string | null } {
+  const trimmed = raw?.trim() ?? '';
+  const m = trimmed.match(HEADING_SUMMARY_RE);
+  if (m) return { title: m[2].trim() || null, heading: m[1] };
+  return { title: trimmed || null, heading: null };
+}
+
 function buildToggleAttrs(opts: {
   title: string | null;
+  heading: string | null;
   defaultOpen: boolean;
   name: string | null;
   id: string | null;
@@ -43,6 +53,9 @@ function buildToggleAttrs(opts: {
   const attrs: MdxJsxAttribute[] = [];
   if (opts.title !== null) {
     attrs.push({ type: 'mdxJsxAttribute', name: 'title', value: opts.title });
+  }
+  if (opts.heading !== null) {
+    attrs.push({ type: 'mdxJsxAttribute', name: 'heading', value: opts.heading });
   }
   if (opts.defaultOpen) {
     attrs.push({ type: 'mdxJsxAttribute', name: 'defaultOpen', value: null });
@@ -73,7 +86,7 @@ function promoteSingleLineParagraph(paragraph: Paragraph): MdxJsxFlowElement | n
   if (!m) return null;
 
   const { defaultOpen, name, id } = parseDetailsAttrs(m[1]);
-  const title = m[2].trim() || null;
+  const { title, heading } = splitSummary(m[2]);
   const bodyText = m[3].trim();
 
   const children: FlowChildren = bodyText
@@ -85,7 +98,7 @@ function promoteSingleLineParagraph(paragraph: Paragraph): MdxJsxFlowElement | n
   return {
     type: 'mdxJsxFlowElement',
     name: 'HtmlDetailsToggle',
-    attributes: buildToggleAttrs({ title, defaultOpen, name, id }),
+    attributes: buildToggleAttrs({ title, heading, defaultOpen, name, id }),
     children,
     position: paragraph.position,
   };
@@ -94,6 +107,7 @@ function promoteSingleLineParagraph(paragraph: Paragraph): MdxJsxFlowElement | n
 interface OpenerMatch {
   closerIdx: number;
   title: string | null;
+  heading: string | null;
   defaultOpen: boolean;
   name: string | null;
   id: string | null;
@@ -110,14 +124,14 @@ function findOpenerMatch(children: Nodes[], startIdx: number): OpenerMatch | nul
   if (!openerMatch) return null;
 
   const { defaultOpen, name, id } = parseDetailsAttrs(openerMatch[1]);
-  const title = openerMatch[2]?.trim() || null;
+  const { title, heading } = splitSummary(openerMatch[2]);
 
   for (let j = startIdx + 1; j < children.length; j++) {
     const candidate = children[j];
     if (!isTextOnlyParagraph(candidate)) continue;
     const candidateText = textValue(candidate);
     if (CLOSER_RE.test(candidateText)) {
-      return { closerIdx: j, title, defaultOpen, name, id };
+      return { closerIdx: j, title, heading, defaultOpen, name, id };
     }
     if (candidateText.includes('</details>')) return null;
   }

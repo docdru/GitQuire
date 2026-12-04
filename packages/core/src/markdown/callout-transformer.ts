@@ -11,14 +11,12 @@ type CalloutType =
   | 'caution'
   | 'abstract'
   | 'info'
-  | 'todo'
   | 'success'
   | 'question'
   | 'failure'
   | 'danger'
   | 'bug'
-  | 'example'
-  | 'quote';
+  | 'example';
 
 const ACCEPTED_TYPES: ReadonlySet<string> = new Set<CalloutType>([
   'note',
@@ -28,14 +26,12 @@ const ACCEPTED_TYPES: ReadonlySet<string> = new Set<CalloutType>([
   'caution',
   'abstract',
   'info',
-  'todo',
   'success',
   'question',
   'failure',
   'danger',
   'bug',
   'example',
-  'quote',
 ]);
 
 const TYPE_ALIAS_MAP: Readonly<Record<string, CalloutType>> = {
@@ -46,14 +42,12 @@ const TYPE_ALIAS_MAP: Readonly<Record<string, CalloutType>> = {
   caution: 'caution',
   abstract: 'abstract',
   info: 'info',
-  todo: 'todo',
   success: 'success',
   question: 'question',
   failure: 'failure',
   danger: 'danger',
   bug: 'bug',
   example: 'example',
-  quote: 'quote',
   summary: 'abstract',
   tldr: 'abstract',
   check: 'success',
@@ -63,7 +57,6 @@ const TYPE_ALIAS_MAP: Readonly<Record<string, CalloutType>> = {
   fail: 'failure',
   missing: 'failure',
   error: 'danger',
-  cite: 'quote',
   idea: 'tip',
   hint: 'tip',
   warn: 'warning',
@@ -245,7 +238,7 @@ const PLUGIN_ICON_MAP: Readonly<Record<string, string>> = new Proxy({} as Record
 });
 
 export const REMARK_GITHUB_ALERTS_OPTIONS = {
-  markers: '*' as const,
+  markers: Object.keys(TYPE_ALIAS_MAP),
   classPrefix: CALLOUT_CLASS_PREFIX,
   matchCaseSensitive: false,
   icons: PLUGIN_ICON_MAP,

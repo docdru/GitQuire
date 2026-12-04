@@ -37,12 +37,24 @@ const AUTHORING_NOTES: Partial<Record<string, string>> = {
   PdfEmbed:
     'A PDF is a Markdown link alone in its paragraph whose title is `pdf` (a small thumbnail) or `pdf show` (the PDF shown in the page). Outside GitQuire it reads as a plain link to the file. The switch **Show PDF** on the block changes only that title; `#page=N` opens the PDF at a page. Dropping a PDF into a page inserts it as a thumbnail. See [Files and PDFs](/docs/features/files-and-pdfs).',
   Toggle:
-    'In the editor, click the title to edit it in place and press Enter to move into the body. The small menu at the end of the title row switches the title between plain text and heading 1, 2 or 3; that choice is stored as `heading="1"`, `"2"` or `"3"` and left out for plain text. A plain HTML `<details>` block written by hand or by another tool also shows as a toggle and stays `<details>` in the file.',
+    'The `/` menu writes a toggle as HTML `<details>` with a `<summary>`, which GitHub and most Markdown tools show as a collapsible section too. In the editor, click the title to edit it in place and press Enter to move into the body. The small menu at the end of the title row switches the title between plain text and heading 1, 2 or 3; a heading title is written as `<summary><h2>Title</h2></summary>`. `<Toggle title="…">` is still read and kept as it is; only it can carry an icon or a description.',
+  Callout:
+    'The `/` menu writes a callout as a GitHub alert, `> [!NOTE]`. GitHub shows its five types (note, tip, important, warning, caution); the eight others (abstract, info, success, question, failure, danger, bug, example) show as callouts in GitQuire and Obsidian, and as a plain quote on GitHub. Any other type, such as `[!QUOTE]` or `[!TODO]`, is a plain quote. The `<Callout>` form is still read; only it can carry an icon or a color.',
+  Math: 'The `/` menu writes block math as `$$…$$`, which GitHub renders too. `<Math formula="…"/>` is still read.',
   Mirror:
     "A Mirror Source inserted from the slash menu takes its name from the nearest heading above it, as a slug of at most 40 characters cut at a word: `## Pricing Plans` gives `pricing-plans`. With no heading above it the name is `source`, and `-1`, `-2` and so on are added when another Mirror Source in the doc already has that name. In a Mirror's Properties panel, `src` suggests documents and `name` suggests the Mirror Source names in the chosen document.",
 };
 
 const CANONICAL_SYNTAX: Partial<Record<string, { language: string; code: string }>> = {
+  Toggle: {
+    language: 'md',
+    code: `<details>
+<summary>Title</summary>
+
+Body content revealed when the toggle is expanded.
+
+</details>`,
+  },
   Callout: {
     language: 'md',
     code: `> [!TIP]

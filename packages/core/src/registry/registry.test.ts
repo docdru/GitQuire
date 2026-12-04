@@ -168,8 +168,7 @@ describe('builtInComponents manifest', () => {
     expect(idProp?.advanced).toBe(true);
   });
 
-  test('Callout has 15 first-class type enum values (GFM 5 + Obsidian-parity 10)', () => {
-    // Precedent #9 schema-add-only: the enum is widened, never narrowed.
+  test('Callout has 13 first-class type enum values (GFM 5 + Obsidian-parity 8)', () => {
     const callout = builtInComponents.find((m) => m.name === 'Callout');
     expect(callout).toBeDefined();
     if (!callout) return;
@@ -189,10 +188,8 @@ describe('builtInComponents manifest', () => {
           'info',
           'note',
           'question',
-          'quote',
           'success',
           'tip',
-          'todo',
           'warning',
         ].sort(),
       );
