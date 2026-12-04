@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   review:
-    name: AI review (Mistral)
+    name: AI review (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -23,7 +23,17 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) &&
       github.event.pull_request.user.type != 'Bot'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - provider: mistral
+            name: Mistral
+          - provider: anthropic
+            name: Claude
     steps:
-      - uses: docdru/ai-review@f50b672703a25b179a49fd1b0656b179352dba25
+      - uses: docdru/ai-review@526f9340fcb86535662b925aceaa8a3f5e8e8bba
         with:
-          mistral-api-key: ${{ secrets.MISTRAL_API_KEY }}
+          provider: ${{ matrix.provider }}
+          mistral-api-key: ${{ matrix.provider == 'mistral' && secrets.MISTRAL_API_KEY || '' }}
+          anthropic-api-key: ${{ matrix.provider == 'anthropic' && secrets.ANTHROPIC_API_KEY || '' }}
