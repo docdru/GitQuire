@@ -1851,6 +1851,9 @@ msgstr "{selectedSlot} disalin"
 msgid "Copied full path"
 msgstr "Jalur lengkap disalin"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "Jalur relatif disalin"
 
@@ -1887,6 +1890,9 @@ msgstr "Salin jalur lengkap, tanpa ruang kerja"
 msgid "Copy path"
 msgstr "Salin jalur"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "Salin berkas atau folder terpilih"
 
@@ -1919,6 +1925,9 @@ msgstr "Jalur lengkap tidak dapat disalin"
 
 msgid "Could not copy relative path"
 msgstr "Jalur relatif tidak dapat disalin"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "Item tidak dapat digandakan"
@@ -2400,9 +2409,6 @@ msgstr "Nonaktifkan {id}"
 msgid "Disable semantic search"
 msgstr "Nonaktifkan pencarian semantik"
 
-msgid "Disable Slidev"
-msgstr "Nonaktifkan Slidev"
-
 msgid "Disable Themes"
 msgstr "Nonaktifkan Tema"
 
@@ -2800,9 +2806,6 @@ msgstr "Aktifkan plugin"
 msgid "Enable semantic search"
 msgstr "Aktifkan pencarian semantik"
 
-msgid "Enable Slidev"
-msgstr "Aktifkan Slidev"
-
 msgid "Enable Themes"
 msgstr "Aktifkan Tema"
 
@@ -2926,6 +2929,9 @@ msgstr "File {identity} dikecualikan. Buka referensi."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Gambar {identity} dikecualikan. Buka referensi."
+
+msgid "Exit full screen"
+msgstr ""
 
 msgid "Expand"
 msgstr "Bentangkan"
@@ -3121,9 +3127,6 @@ msgstr "Gagal menata ulang"
 
 msgid "Failed to save content rules — {0}"
 msgstr "Gagal menyimpan aturan konten — {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "Gagal menyimpan pengaturan Slidev"
 
 msgid "Failed to save the schema field"
 msgstr "Gagal menyimpan bidang skema"
@@ -3361,6 +3364,9 @@ msgstr "Skema frontmatter"
 
 msgid "Full path"
 msgstr "Jalur lengkap"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "Permainan berakhir · tekan <0>Spasi</0> untuk main lagi"
@@ -3616,8 +3622,8 @@ msgstr "Sembunyikan penyunting {0}"
 msgid "Hide advanced"
 msgstr "Sembunyikan opsi lanjutan"
 
-msgid "Hide Agents"
-msgstr "Sembunyikan Agen"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "Sembunyikan panel dokumen"
@@ -4483,17 +4489,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "Pindahkan Agen ke tepi bawah jendela"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "Pindahkan Agen ke tepi kiri jendela"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "Pindahkan Agen ke tepi kanan jendela"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "Pindahkan Agen ke tepi atas jendela"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "Berpindah antarsel tabel"
@@ -4715,6 +4721,9 @@ msgid "Next match"
 msgstr "Kecocokan berikutnya"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next slide"
 msgstr ""
 
 msgid "Next source diagnostic"
@@ -5236,6 +5245,9 @@ msgstr "Buka tautan"
 msgid "Open link in new tab"
 msgstr "Buka tautan di tab baru"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "Membuka atau menutup pencarian penyunting visual."
 
@@ -5597,8 +5609,14 @@ msgstr "Menyiapkan pencarian"
 msgid "Preparing share URL..."
 msgstr "Menyiapkan URL berbagi..."
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "Tampilkan dokumen sebagai dek slide di jendela tersendiri. Hanya berfungsi di aplikasi desktop GitQuire dan memerlukan CLI Slidev yang dipasang terpisah. Saat aktif, muncul di Plugins pada bilah sisi."
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
 
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "Tekan <0>Spasi</0> atau ketuk blob untuk mulai"
@@ -5626,6 +5644,9 @@ msgstr "Perubahan sebelumnya"
 
 msgid "Previous match"
 msgstr "Kecocokan sebelumnya"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "Pribadi"
@@ -6594,8 +6615,8 @@ msgstr "Menampilkan kartu pratinjau saat Anda mengarahkan kursor ke tautan ekste
 msgid "Show advanced"
 msgstr "Tampilkan opsi lanjutan"
 
-msgid "Show Agents"
-msgstr "Tampilkan Agen"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6633,8 +6654,8 @@ msgstr "Tampilkan lebih sedikit"
 msgid "Show only markdown files"
 msgstr "Tampilkan hanya berkas markdown"
 
-msgid "Show or hide agents"
-msgstr "Tampilkan atau sembunyikan agen"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "Tampilkan atau sembunyikan panel dokumen"
@@ -6731,9 +6752,6 @@ msgstr "Saran perintah garis miring"
 
 msgid "Slash commands"
 msgstr "Perintah garis miring"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "Judul bagian kecil."
@@ -6902,6 +6920,9 @@ msgstr "Berhenti memperbaiki. Berkas yang sudah diperbaiki tetap terperbaiki."
 
 msgid "Stop maintaining index.md"
 msgstr "Berhenti mempertahankan index.md"
+
+msgid "Stop presenting"
+msgstr ""
 
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "Perbaikan dihentikan. Berkas yang sudah diperbaiki tetap terperbaiki."
@@ -7548,6 +7569,9 @@ msgstr "Yang ini perlu melihat file Anda, bukan hanya dokumen yang terbuka, sehi
 msgid "This pack is already set up here."
 msgstr "Paket ini sudah disiapkan di sini."
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "Halaman ini belum ada. Buka untuk membuat halamannya di penyunting dan menciutkan graf."
 
@@ -7558,6 +7582,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."
@@ -7719,9 +7746,6 @@ msgstr "Menampilkan atau menyembunyikan panel dokumen."
 
 msgid "Toggle the file sidebar."
 msgstr "Menampilkan atau menyembunyikan bilah sisi berkas."
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "Menampilkan atau menyembunyikan panel agen di kanan, tempat percakapan dengan agen berada."
 
 msgid "Toggle title"
 msgstr "Judul blok lipat"

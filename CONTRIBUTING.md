@@ -140,16 +140,19 @@ lockfile it produces.
 
 `.github/workflows/ai-review.yml` runs the [`docdru/ai-review`](https://github.com/docdru/ai-review)
 action on every pull request that is not a draft, comes from a branch in this repository and was
-opened by someone with write access. It posts one comment with findings from P0 (blocker) to P3
-(minor) and updates it on every push. The review is advisory: it is not a required check and is
+opened by someone with write access. It runs one job per reviewer, Mistral and Claude, and each
+posts its own comment with findings from P0 (blocker) to P3 (minor) and updates it on every push. The review is advisory: it is not a required check and is
 not part of `ci-ok`. Check each finding before acting on it, and answer in the pull request when
 you leave a P0 or P1 as it is.
 
-- What the reviewer looks for is in `.github/ai-review.toml`, and so is the Mistral model it uses
-  (`model`). The action reads that file from the pull request's base branch, so a change to it
-  takes effect after it is merged.
-- The workflow pins the action to the commit of its release v1.2.0. To upgrade, replace the commit
-  with the one of the new release tag and update the version in this line.
+- What the reviewers look for is in `.github/ai-review.toml`, and so are the Mistral model
+  (`model`) and, under `[reviewers.anthropic]`, the Claude model; without that table Claude uses
+  the action's default. Both reviewers get the same prompt. The action reads that file from the
+  pull request's base branch, so a change to it takes effect after it is merged.
+- The workflow pins the action to the commit of its release v1.3.1. Dependabot
+  (`.github/dependabot.yml`) opens a monthly pull request when a new release of this or any other
+  action is out; it waits seven days after a release, except for `docdru/*` actions. Update the
+  version in this line when you merge an upgrade.
 - Besides the diff, the changed files and the reference docs, the reviewer gets related files
   (`[related]` in the config): the tests of the changed files, the files that import them and the
   files they import (one step, relative imports only), and the names of neighbouring files. For
@@ -159,7 +162,9 @@ you leave a P0 or P1 as it is.
 - The workflow uses plain `pull_request`, never `pull_request_target`, and the action reads the
   pull request through the GitHub API without checking out or running any of it. Pull requests
   from forks and from bots are skipped, so they cannot spend API credit or reach the secret.
-- It needs the repository secret `MISTRAL_API_KEY`. Without it the job fails; nothing else does.
+- The Mistral job needs the repository secret `MISTRAL_API_KEY`, the Claude job
+  `ANTHROPIC_API_KEY`. A job whose secret is not set ends green with a notice and posts nothing, so
+  adding or removing a secret switches that reviewer on or off. An invalid key fails the job.
 - Pull requests with more than 50 changed files get a "review skipped" comment.
 
 ## What CI runs

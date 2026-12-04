@@ -33,6 +33,14 @@ function headingLevelOf(block: PmNode): string {
   return String(Math.min(Math.max(level, 1), 3));
 }
 
+function isPlainText(block: PmNode): boolean {
+  let plain = true;
+  block.forEach((child) => {
+    if (!child.isText || child.marks.length > 0) plain = false;
+  });
+  return plain;
+}
+
 export function turnIntoTr(state: EditorState, kind: WrapKind): Transaction | null {
   const { $from, $to } = state.selection;
   const range = $from.blockRange($to);
@@ -41,7 +49,8 @@ export function turnIntoTr(state: EditorState, kind: WrapKind): Transaction | nu
   for (let i = range.startIndex; i < range.endIndex; i++) blocks.push(range.parent.child(i));
   if (blocks.length === 0) return null;
   const { schema } = state;
-  const single = blocks.length === 1 && blocks[0].isTextblock ? blocks[0] : null;
+  const single =
+    blocks.length === 1 && blocks[0].isTextblock && isPlainText(blocks[0]) ? blocks[0] : null;
 
   let node: PmNode;
   if (kind === 'callout') {

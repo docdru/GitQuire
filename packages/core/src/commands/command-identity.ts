@@ -195,6 +195,13 @@ export const COMMAND_IDENTITIES: readonly CommandIdentity[] = [
     palette: { group: 'commands', visibility: 'always' },
   },
   {
+    id: 'present-page',
+    labelKey: 'presentPage',
+    keywords: ['slides slideshow presentation deck', 'present', 'full screen'],
+    availability: { requiresActiveDoc: true },
+    palette: { group: 'commands', visibility: 'always' },
+  },
+  {
     id: 'initialize-starter-pack',
     labelKey: 'initializeStarterPack',
     keywords: ['scaffold', 'seed', 'pack', 'starter'],

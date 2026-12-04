@@ -31,6 +31,7 @@ import { EditorLifecycleFlush } from '@/editor/EditorLifecycleFlush';
 import { parseEditorTabId, tabIdForNavigationTarget } from '@/editor/editor-tabs';
 import { previewOpenDisposition } from '@/editor/preview-open-disposition';
 import { StaleTabReloadPrompt } from '@/editor/StaleTabReloadPrompt';
+import { PresentationHost } from '@/gitquire-presentation/PresentationHost';
 import { ConflictsProvider } from '@/hooks/use-conflicts';
 import { DocNoticesProvider } from '@/hooks/use-doc-notices';
 import { useFolderConfig } from '@/hooks/use-folder-config';
@@ -445,6 +446,7 @@ function AppBody() {
         <NewItemShortcutHandler />
         <SettingsShortcutHandler />
         <CommandPalette open={commandPaletteOpen} onOpenChange={setCommandPaletteOpen} />
+        <PresentationHost />
         <AppHeader onOpenSearch={() => setCommandPaletteOpen(true)} />
         <SidebarProvider className="h-[calc(100vh-var(--gq-app-header-height,0px))] min-h-[calc(100svh-var(--gq-app-header-height,0px))]">
           <FileListHostProvider fileList={<FileSidebar />}>

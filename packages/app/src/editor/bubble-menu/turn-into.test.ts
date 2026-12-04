@@ -59,11 +59,24 @@ describe('turnIntoTr', () => {
     expect((toggle.content ?? []).map(textOf)).toEqual(['One', 'Two']);
   });
 
+  test('a line with a link or formatting stays in the toggle body', () => {
+    const out = apply('See [[Plan]] and **this**\n', 'toggle', 3);
+    const [toggle] = reparsed(out);
+    expect(toggle.attrs?.componentName).toBe('HtmlDetailsToggle');
+    expect(toggle.attrs?.props).not.toHaveProperty('title');
+    expect(out).toContain('See [[Plan]] and **this**');
+  });
+
+  test('a title with & < > survives a reload', () => {
+    const out = apply('Q&A: 1 < 2 > 0\n', 'toggle', 3);
+    expect(reparsed(out)[0].attrs?.props).toMatchObject({ title: 'Q&A: 1 < 2 > 0' });
+  });
+
   test('a paragraph is wrapped in a note callout', () => {
     const out = apply('Careful here\n', 'callout', 2);
     expect(out.startsWith('> [!NOTE]\n')).toBe(true);
     const [callout] = reparsed(out);
     expect(callout.attrs?.componentName).toBe('GFMCallout');
-    expect((callout.content ?? []).map(textOf).filter(Boolean)).toEqual(['Careful here']);
+    expect((callout.content ?? []).map(textOf)).toEqual(['Careful here']);
   });
 });

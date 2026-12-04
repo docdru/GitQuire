@@ -136,10 +136,10 @@ function buildCalloutElement(
   const rawBody = blockquote.children.slice(1);
   const openerLineNumber = blockquote.position?.start.line;
   const body =
-    title &&
     rawBody.length > 0 &&
     openerLineNumber !== undefined &&
-    isResidualTitleParagraph(rawBody[0], openerLineNumber)
+    isResidualTitleParagraph(rawBody[0], openerLineNumber) &&
+    (title || isEmptyParagraph(rawBody[0]))
       ? rawBody.slice(1)
       : rawBody;
 
@@ -152,6 +152,11 @@ function buildCalloutElement(
   };
 
   return element;
+}
+
+function isEmptyParagraph(node: unknown): boolean {
+  const children = (node as { children?: { type?: string; value?: string }[] }).children ?? [];
+  return children.every((child) => child.type === 'text' && !child.value?.trim());
 }
 
 function isResidualTitleParagraph(node: unknown, openerLineNumber: number): boolean {
@@ -183,11 +188,17 @@ export function calloutTransformerPlugin() {
   return (tree: Root, file: VFile) => {
     const source = typeof file.value === 'string' ? file.value : '';
 
-    visit(tree, 'blockquote', (node, index, parent) => {
-      if (parent === undefined || typeof index !== 'number') return;
+    const found: { node: Blockquote; parent: { children: unknown[] } }[] = [];
+    visit(tree, 'blockquote', (node, _index, parent) => {
+      if (parent !== undefined) found.push({ node, parent: parent as { children: unknown[] } });
+    });
+
+    for (const { node, parent } of found.reverse()) {
+      const index = parent.children.indexOf(node);
+      if (index < 0) continue;
 
       const taggedType = extractTaggedType(node);
-      if (!taggedType) return;
+      if (!taggedType) continue;
 
       let type = normalizeType(taggedType);
 
@@ -216,7 +227,7 @@ export function calloutTransformerPlugin() {
       const authoredAsAlias =
         sourceAuthoredToken.toLowerCase() !== resolvedType ? sourceAuthoredToken : null;
 
-      if (!isPluginTitleParagraph(node.children[0])) return;
+      if (!isPluginTitleParagraph(node.children[0])) continue;
 
       const element = buildCalloutElement(
         node,
@@ -225,8 +236,8 @@ export function calloutTransformerPlugin() {
         foldableMarker,
         authoredAsAlias,
       );
-      (parent.children as unknown[])[index] = element;
-    });
+      parent.children[index] = element;
+    }
   };
 }
 

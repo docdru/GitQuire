@@ -19,6 +19,19 @@ function rewrite(markdown: string): string {
   return md.serialize(markDirty(md.parse(markdown) as JsonNode) as never);
 }
 
+function toggleWithTitle(title: string): string {
+  const doc = md.parse('<details>\n<summary>X</summary>\n\nBody\n\n</details>\n') as JsonNode;
+  const toggle = doc.content?.[0];
+  if (toggle?.attrs) toggle.attrs.props = { ...(toggle.attrs.props as object), title };
+  return md.serialize(markDirty(doc) as never);
+}
+
+function kinds(node: JsonNode): unknown {
+  const name = node.attrs?.componentName ?? (node as { type?: string }).type;
+  const children = (node.content ?? []).map(kinds).filter((child) => child !== 'text');
+  return children.length > 0 ? { [String(name)]: children } : name;
+}
+
 describe('GitHub-native block forms', () => {
   test('a <details> summary heading is read as a toggle heading and written back', () => {
     const input = '<details open>\n<summary><h2>Hi</h2></summary>\n\nBody\n\n</details>\n';
@@ -50,5 +63,73 @@ describe('GitHub-native block forms', () => {
     const input = '$$\nx^2\n$$\n';
     expect(first(input).attrs?.componentName).toBe('DollarMath');
     expect(rewrite(input)).toBe(input);
+  });
+
+  test.each([
+    'Q&A',
+    'a < b > c',
+    'say "hi" & \'yo\'',
+    '&amp;',
+    'Use `npm` here',
+    'a **b** and ~~c~~',
+    'see https://example.com',
+    'go to [[Page]]',
+    'ends with \\',
+    'a \\* b',
+    'a {b} c',
+  ])('a toggle titled %s keeps its title through save and reload', (title) => {
+    const written = toggleWithTitle(title);
+    const read = first(written);
+    expect(read.attrs?.componentName).toBe('HtmlDetailsToggle');
+    expect(read.attrs?.props).toMatchObject({ title });
+    expect(rewrite(written)).toBe(written);
+  });
+
+  test('a toggle inside a toggle stays nested', () => {
+    const input =
+      '<details>\n<summary>Outer</summary>\n\n<details>\n<summary>Inner</summary>\n\nIn\n\n</details>\n\nTail\n\n</details>\n';
+    expect(kinds(first(input))).toEqual({
+      HtmlDetailsToggle: [{ HtmlDetailsToggle: ['paragraph'] }, 'paragraph'],
+    });
+    expect(rewrite(input)).toBe(input);
+  });
+
+  test('a toggle under list item text is written with a blank line before it', () => {
+    const doc = md.parse('- item text\n- next\n') as JsonNode;
+    const toggle = first('<details>\n<summary>T</summary>\n\nBody\n\n</details>\n');
+    doc.content?.[0]?.content?.[0]?.content?.push(toggle);
+    const written = md.serialize(markDirty(doc) as never);
+    expect(written).toContain('- item text\n\n  <details>\n');
+    expect(kinds(first(written))).toEqual({
+      list: [
+        { listItem: ['paragraph', { HtmlDetailsToggle: ['paragraph'] }] },
+        { listItem: ['paragraph'] },
+      ],
+    });
+    expect(rewrite(written)).toBe(written);
+  });
+
+  test('a callout inside a callout keeps both markers', () => {
+    const input = '> [!NOTE]\n>\n> Outer\n>\n> > [!TIP]\n> >\n> > Inner\n';
+    expect(kinds(first(input))).toEqual({
+      GFMCallout: ['paragraph', { GFMCallout: ['paragraph'] }],
+    });
+    expect(rewrite(input)).toBe(input);
+  });
+
+  test('a callout inside a toggle inside a callout keeps its marker and title', () => {
+    const input =
+      '> [!NOTE]\n>\n> <details>\n> <summary>T</summary>\n>\n> > [!TIP] Hey\n> >\n> > In\n>\n> </details>\n';
+    const inner = first(input).content?.[0]?.content?.[0];
+    expect(inner?.attrs?.componentName).toBe('GFMCallout');
+    expect(inner?.attrs?.props).toMatchObject({ type: 'tip', title: 'Hey' });
+    expect(rewrite(input)).toBe(input);
+  });
+
+  test('a callout read back has no empty first paragraph', () => {
+    for (const input of ['> [!NOTE]\n> Body\n', '> [!NOTE]\n>\n> Body\n']) {
+      expect(kinds(first(input))).toEqual({ GFMCallout: ['paragraph'] });
+      expect(first(rewrite(input)).content?.[0]?.content?.[0]).toMatchObject({ text: 'Body' });
+    }
   });
 });

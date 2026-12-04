@@ -1851,6 +1851,9 @@ msgstr "{selectedSlot} कॉपी किया गया"
 msgid "Copied full path"
 msgstr "पूरा पथ कॉपी किया गया"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "सापेक्ष पथ कॉपी किया गया"
 
@@ -1887,6 +1890,9 @@ msgstr "पूरा पथ कॉपी करें, कोई कार्य
 msgid "Copy path"
 msgstr "पथ कॉपी करें"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "चयनित फ़ाइल या फ़ोल्डर कॉपी करें"
 
@@ -1919,6 +1925,9 @@ msgstr "पूरा पथ कॉपी नहीं किया जा सक
 
 msgid "Could not copy relative path"
 msgstr "सापेक्ष पथ कॉपी नहीं किया जा सका"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "आइटम की नकल नहीं बनाई जा सकी"
@@ -2400,9 +2409,6 @@ msgstr "{id} को अक्षम करें"
 msgid "Disable semantic search"
 msgstr "अर्थ-आधारित खोज अक्षम करें"
 
-msgid "Disable Slidev"
-msgstr "Slidev बंद करें"
-
 msgid "Disable Themes"
 msgstr "थीम अक्षम करें"
 
@@ -2800,9 +2806,6 @@ msgstr "प्लगइन सक्षम करें"
 msgid "Enable semantic search"
 msgstr "अर्थ-आधारित खोज सक्षम करें"
 
-msgid "Enable Slidev"
-msgstr "Slidev चालू करें"
-
 msgid "Enable Themes"
 msgstr "थीम सक्षम करें"
 
@@ -2926,6 +2929,9 @@ msgstr "बहिष्कृत फ़ाइल {identity}। संदर्�
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "बहिष्कृत चित्र {identity}। संदर्भ पर जाएँ।"
+
+msgid "Exit full screen"
+msgstr ""
 
 msgid "Expand"
 msgstr "विस्तृत करें"
@@ -3121,9 +3127,6 @@ msgstr "क्रम बदलने में विफल"
 
 msgid "Failed to save content rules — {0}"
 msgstr "सामग्री नियम सहेजने में विफल — {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "Slidev सेटिंग सहेजी नहीं जा सकी"
 
 msgid "Failed to save the schema field"
 msgstr "स्कीमा फ़ील्ड सहेजने में विफल"
@@ -3361,6 +3364,9 @@ msgstr "Frontmatter स्कीमा"
 
 msgid "Full path"
 msgstr "पूरा पथ"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "खेल समाप्त · फिर से खेलने के लिए <0>स्पेस</0> दबाएँ"
@@ -3616,8 +3622,8 @@ msgstr "{0} संपादक छिपाएँ"
 msgid "Hide advanced"
 msgstr "उन्नत छिपाएँ"
 
-msgid "Hide Agents"
-msgstr "Agents छिपाएँ"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "दस्तावेज़ पैनल छिपाएँ"
@@ -4483,17 +4489,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "एजेंट को विंडो के निचले किनारे पर ले जाएँ"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "एजेंट को विंडो के बाएँ किनारे पर ले जाएँ"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "एजेंट को विंडो के दाएँ किनारे पर ले जाएँ"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "एजेंट को विंडो के ऊपरी किनारे पर ले जाएँ"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "तालिका की कोशिकाओं के बीच जाएँ"
@@ -4715,6 +4721,9 @@ msgid "Next match"
 msgstr "अगला मेल"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next slide"
 msgstr ""
 
 msgid "Next source diagnostic"
@@ -5236,6 +5245,9 @@ msgstr "लिंक खोलें"
 msgid "Open link in new tab"
 msgstr "लिंक नए टैब में खोलें"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "दृश्य-संपादक की खोज खोलें या बंद करें।"
 
@@ -5597,8 +5609,14 @@ msgstr "खोज तैयार की जा रही है"
 msgid "Preparing share URL..."
 msgstr "साझा URL तैयार किया जा रहा है…"
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "किसी दस्तावेज़ को अलग विंडो में स्लाइड डेक के रूप में प्रस्तुत करें। यह केवल GitQuire डेस्कटॉप ऐप में काम करता है और इसके लिए Slidev CLI चाहिए, जिसे आप अलग से इंस्टॉल करते हैं। चालू होने पर यह साइडबार में Plugins के अंतर्गत दिखता है।"
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
 
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "शुरू करने के लिए <0>स्पेस</0> दबाएँ या blob पर टैप करें"
@@ -5626,6 +5644,9 @@ msgstr "पिछला बदलाव"
 
 msgid "Previous match"
 msgstr "पिछला मेल"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "निजी"
@@ -6594,8 +6615,8 @@ msgstr "संपादक में किसी बाहरी लिंक �
 msgid "Show advanced"
 msgstr "उन्नत दिखाएँ"
 
-msgid "Show Agents"
-msgstr "Agents दिखाएँ"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6633,8 +6654,8 @@ msgstr "कम दिखाएँ"
 msgid "Show only markdown files"
 msgstr "केवल markdown फ़ाइलें दिखाएँ"
 
-msgid "Show or hide agents"
-msgstr "एजेंट दिखाएँ या छिपाएँ"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "दस्तावेज़ पैनल दिखाएँ या छिपाएँ"
@@ -6731,9 +6752,6 @@ msgstr "स्लैश कमांड सुझाव"
 
 msgid "Slash commands"
 msgstr "स्लैश कमांड"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "छोटा अनुभाग शीर्षक।"
@@ -6902,6 +6920,9 @@ msgstr "ठीक करना रोकें। जो फ़ाइलें �
 
 msgid "Stop maintaining index.md"
 msgstr "index.md बनाए रखना बंद करें"
+
+msgid "Stop presenting"
+msgstr ""
 
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "ठीक करना रोक दिया गया। जो फ़ाइलें पहले ही ठीक हो चुकी हैं वे ठीक ही रहेंगी।"
@@ -7548,6 +7569,9 @@ msgstr "इसे आपकी फ़ाइलों को देखने क�
 msgid "This pack is already set up here."
 msgstr "यह पैक यहाँ पहले से सेट अप है।"
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "यह पेज अभी मौजूद नहीं है। संपादक में यह पेज बनाने और ग्राफ़ समेटने के लिए इसे खोलें।"
 
@@ -7558,6 +7582,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."
@@ -7719,9 +7746,6 @@ msgstr "दस्तावेज़ पैनल चालू या बंद �
 
 msgid "Toggle the file sidebar."
 msgstr "फ़ाइल साइडबार चालू या बंद करें।"
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "दायाँ एजेंट पैनल चालू या बंद करें, जहाँ एजेंट की बातचीत रहती है।"
 
 msgid "Toggle title"
 msgstr "टॉगल शीर्षक"

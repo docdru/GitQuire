@@ -24,3 +24,11 @@ export const positionAwareBlankLineJoin: Join = (left, right) => {
   const gap = rp.start.line - lp.end.line - 1;
   return gap >= 1 ? gap : undefined;
 };
+
+function hasHtmlBoundary(node: FlowNode): boolean {
+  const data = (node as { data?: { htmlBoundary?: unknown } }).data;
+  return data?.htmlBoundary !== undefined;
+}
+
+export const htmlBoundaryBlankLineJoin: Join = (left, right) =>
+  hasHtmlBoundary(left) || hasHtmlBoundary(right) ? 1 : undefined;

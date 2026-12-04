@@ -1855,6 +1855,9 @@ msgstr "복사됨 {selectedSlot}"
 msgid "Copied full path"
 msgstr "전체 경로를 복사했습니다"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "상대 경로를 복사했습니다"
 
@@ -1891,6 +1894,9 @@ msgstr "전체 경로 복사, 워크스페이스 없음"
 msgid "Copy path"
 msgstr "경로 복사"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "선택한 파일 또는 폴더 복사"
 
@@ -1923,6 +1929,9 @@ msgstr "전체 경로를 복사하지 못했습니다"
 
 msgid "Could not copy relative path"
 msgstr "상대 경로를 복사하지 못했습니다"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "항목을 복제하지 못했습니다"
@@ -2404,9 +2413,6 @@ msgstr "{id} 비활성화"
 msgid "Disable semantic search"
 msgstr "의미 기반 검색 사용 안 함"
 
-msgid "Disable Slidev"
-msgstr "Slidev 사용 안 함"
-
 msgid "Disable Themes"
 msgstr "테마 사용 안 함"
 
@@ -2804,9 +2810,6 @@ msgstr "플러그인 활성화"
 msgid "Enable semantic search"
 msgstr "의미 기반 검색 사용"
 
-msgid "Enable Slidev"
-msgstr "Slidev 사용"
-
 msgid "Enable Themes"
 msgstr "테마 사용"
 
@@ -2930,6 +2933,9 @@ msgstr "제외된 파일 {identity}. 참조로 이동합니다."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "제외된 이미지 {identity}. 참조로 이동합니다."
+
+msgid "Exit full screen"
+msgstr ""
 
 msgid "Expand"
 msgstr "펼치기"
@@ -3125,9 +3131,6 @@ msgstr "순서 변경 실패"
 
 msgid "Failed to save content rules — {0}"
 msgstr "콘텐츠 규칙을 저장하지 못했습니다: {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "Slidev 설정을 저장하지 못했습니다"
 
 msgid "Failed to save the schema field"
 msgstr "스키마 필드를 저장하지 못했습니다"
@@ -3365,6 +3368,9 @@ msgstr "Frontmatter 스키마"
 
 msgid "Full path"
 msgstr "전체 경로"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "게임 종료 · <0>스페이스</0>를 눌러 다시 시작"
@@ -3620,8 +3626,8 @@ msgstr "{0} 편집기 숨기기"
 msgid "Hide advanced"
 msgstr "고급 설정 숨기기"
 
-msgid "Hide Agents"
-msgstr "에이전트 가리기"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "문서 패널 가리기"
@@ -4487,17 +4493,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "에이전트를 창 아래쪽 가장자리로 이동"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "에이전트를 창 왼쪽 가장자리로 이동"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "에이전트를 창 오른쪽 가장자리로 이동"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "에이전트를 창 위쪽 가장자리로 이동"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "표 셀 사이를 이동합니다."
@@ -4719,6 +4725,9 @@ msgid "Next match"
 msgstr "다음 일치 항목"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next slide"
 msgstr ""
 
 msgid "Next source diagnostic"
@@ -5240,6 +5249,9 @@ msgstr "링크 열기"
 msgid "Open link in new tab"
 msgstr "새 탭에서 링크 열기"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "비주얼 편집기 찾기를 열거나 닫습니다."
 
@@ -5601,8 +5613,14 @@ msgstr "검색 준비 중"
 msgid "Preparing share URL..."
 msgstr "공유 URL 준비 중…"
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "문서를 별도 창에서 슬라이드 덱으로 표시합니다. GitQuire 데스크톱 앱에서만 작동하며 별도로 설치한 Slidev CLI가 필요합니다. 켜면 사이드바의 플러그인 아래에 나타납니다."
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
 
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "<0>스페이스</0>를 누르거나 블롭을 탭하여 시작"
@@ -5630,6 +5648,9 @@ msgstr "이전 변경"
 
 msgid "Previous match"
 msgstr "이전 일치 항목"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "비공개"
@@ -6598,8 +6619,8 @@ msgstr "편집기의 외부 링크나 에이전트 채팅의 GitHub 풀 리퀘�
 msgid "Show advanced"
 msgstr "고급 설정 보기"
 
-msgid "Show Agents"
-msgstr "에이전트 표시"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6637,8 +6658,8 @@ msgstr "적게 보기"
 msgid "Show only markdown files"
 msgstr "Markdown 파일만 보기"
 
-msgid "Show or hide agents"
-msgstr "에이전트 표시 또는 숨기기"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "문서 패널 표시 또는 숨기기"
@@ -6735,9 +6756,6 @@ msgstr "슬래시 명령 제안"
 
 msgid "Slash commands"
 msgstr "슬래시 명령"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "작은 섹션 제목입니다."
@@ -6906,6 +6924,9 @@ msgstr "수정을 중지합니다. 이미 수정한 파일은 그대로 유지�
 
 msgid "Stop maintaining index.md"
 msgstr "index.md 유지 관리 중지"
+
+msgid "Stop presenting"
+msgstr ""
 
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "수정을 중지했습니다. 이미 수정된 파일은 그대로 유지됩니다."
@@ -7552,6 +7573,9 @@ msgstr "이 규칙은 열린 문서만이 아니라 파일을 확인해야 하�
 msgid "This pack is already set up here."
 msgstr "이 팩은 여기에서 이미 설정되어 있습니다."
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "이 페이지는 아직 존재하지 않습니다. 열어서 편집기에서 페이지를 만들고 그래프를 접습니다."
 
@@ -7562,6 +7586,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."
@@ -7723,9 +7750,6 @@ msgstr "문서 패널 전환"
 
 msgid "Toggle the file sidebar."
 msgstr "파일 사이드바 전환"
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "에이전트 대화가 표시되는 오른쪽 에이전트 패널 전환"
 
 msgid "Toggle title"
 msgstr "토글 제목"
