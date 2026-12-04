@@ -22,6 +22,7 @@ interface ToggleProps {
   id?: string;
   name?: string;
   heading?: string;
+  summaryHtml?: string;
   children?: React.ReactNode;
 }
 
@@ -33,7 +34,7 @@ export function Toggle(props: ToggleProps) {
   const heading = toggleHeading(props.heading);
   const title = props.title ?? '';
   const canStyleTitle = host?.hasProp('heading') ?? false;
-  const titleIsMarkup = !canStyleTitle && /[<&]/.test(title);
+  const titleIsMarkup = Boolean(props.summaryHtml) || (!canStyleTitle && /[<&]/.test(title));
 
   const [open, setOpen] = useState(props.defaultOpen === true);
   const [draft, setDraft] = useState(title);
