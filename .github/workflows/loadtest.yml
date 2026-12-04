@@ -123,10 +123,10 @@ jobs:
           ref: ${{ inputs.baseline_ref }}
           path: baseline
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
       - name: Build image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: under-test
           load: true
@@ -136,7 +136,7 @@ jobs:
 
       - name: Build baseline image
         if: inputs.baseline_ref != ''
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: baseline
           load: true
@@ -154,7 +154,7 @@ jobs:
             docker save gitquire:ci | gzip -1 > /tmp/gitquire-image.tar.gz
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: gitquire-image
           path: /tmp/gitquire-image.tar.gz
@@ -185,7 +185,7 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: gitquire-image
           path: /tmp
@@ -214,7 +214,7 @@ jobs:
       - name: Restore Playwright browsers
         if: matrix.scenario == 's10'
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium
@@ -235,7 +235,7 @@ jobs:
         if: always()
         run: sudo dmesg 2>/dev/null | grep -iE 'out of memory|oom-kill|killed process' | tail -40 || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: loadtest-${{ matrix.scenario }}
@@ -251,7 +251,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: loadtest-*
           path: loadtest/results
@@ -274,7 +274,7 @@ jobs:
           if [ -d /tmp/baseline/latest ]; then base="--baseline /tmp/baseline/latest"; fi
           node loadtest/report.mjs --results loadtest/results --out loadtest/results/report.md $base
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: loadtest-report
           path: loadtest/results
