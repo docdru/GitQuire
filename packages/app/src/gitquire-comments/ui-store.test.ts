@@ -6,10 +6,10 @@ vi.mock('@/components/doc-panel-events', () => ({ requestDocPanelTab }));
 import type { Anchor } from './thread-ops';
 import {
   clearDraft,
-  getDiscussionUi,
+  getCommentUi,
   openCommentsPane,
   openThread,
-  revealDiscussion,
+  revealComment,
   setActiveThread,
   showThreadInPane,
   startDraft,
@@ -26,25 +26,25 @@ beforeEach(() => {
 describe('a thread opens beside its text', () => {
   test('opening a thread does not open the side pane', () => {
     openThread('page', 'thread-1');
-    expect(getDiscussionUi()).toMatchObject({ docName: 'page', activeThreadId: 'thread-1' });
+    expect(getCommentUi()).toMatchObject({ docName: 'page', activeThreadId: 'thread-1' });
     expect(requestDocPanelTab).not.toHaveBeenCalled();
   });
 
   test('opening a thread drops an unsent new comment', () => {
     startDraft('page', { anchor, from: 1, to: 7 });
     openThread('page', 'thread-1');
-    expect(getDiscussionUi()).toMatchObject({ activeThreadId: 'thread-1', draft: null });
+    expect(getCommentUi()).toMatchObject({ activeThreadId: 'thread-1', draft: null });
   });
 
   test('starting a comment does not open the side pane', () => {
     startDraft('page', { anchor, from: 1, to: 7 });
-    expect(getDiscussionUi()).toMatchObject({ activeThreadId: null, draft: { from: 1, to: 7 } });
+    expect(getCommentUi()).toMatchObject({ activeThreadId: null, draft: { from: 1, to: 7 } });
     expect(requestDocPanelTab).not.toHaveBeenCalled();
   });
 
   test('a mention reveals its thread', () => {
-    revealDiscussion('page', 'thread-2');
-    expect(getDiscussionUi()).toMatchObject({
+    revealComment('page', 'thread-2');
+    expect(getCommentUi()).toMatchObject({
       activeThreadId: 'thread-2',
       revealThreadId: 'thread-2',
     });
@@ -60,7 +60,7 @@ describe('the list lives in the side pane', () => {
 
   test('a thread whose text is gone is shown in the pane', () => {
     showThreadInPane('page', 'thread-3');
-    expect(getDiscussionUi()).toMatchObject({ docName: 'page', activeThreadId: 'thread-3' });
+    expect(getCommentUi()).toMatchObject({ docName: 'page', activeThreadId: 'thread-3' });
     expect(requestDocPanelTab).toHaveBeenCalledWith('comments');
   });
 });

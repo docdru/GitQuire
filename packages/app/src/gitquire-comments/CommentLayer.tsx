@@ -6,9 +6,9 @@ import type { Editor } from '@tiptap/react';
 import { useEffect } from 'react';
 import { placeThreads, readThreads } from './editor-threads';
 import { useThreadSync } from './thread-sync';
-import { getDiscussionUi, openThread, subscribeDiscussionUi } from './ui-store';
+import { getCommentUi, openThread, subscribeCommentUi } from './ui-store';
 
-const discussionKey = new PluginKey<DecorationSet>('gitquireDiscussions');
+const commentMarksKey = new PluginKey<DecorationSet>('gitquireCommentMarks');
 
 const ANCHOR_CLASS =
   'gq-discussion-anchor cursor-pointer rounded-sm bg-warning/15 underline decoration-2 decoration-warning/70 underline-offset-4';
@@ -16,7 +16,7 @@ const ACTIVE_CLASS = 'gq-discussion-anchor-active bg-warning/30';
 const DRAFT_CLASS = 'gq-discussion-draft rounded-sm bg-info/20';
 
 function buildDecorations(docName: string, doc: PMNode): DecorationSet {
-  const ui = getDiscussionUi();
+  const ui = getCommentUi();
   const decorations: Decoration[] = [];
   const open = readThreads(doc).filter((thread) => !thread.resolved);
   for (const { thread, range } of placeThreads(doc, open)) {
@@ -36,20 +36,20 @@ function buildDecorations(docName: string, doc: PMNode): DecorationSet {
   return DecorationSet.create(doc, decorations);
 }
 
-function createDiscussionPlugin(docName: string): Plugin<DecorationSet> {
+function createCommentPlugin(docName: string): Plugin<DecorationSet> {
   return new Plugin<DecorationSet>({
-    key: discussionKey,
+    key: commentMarksKey,
     state: {
       init: (_config, state) => buildDecorations(docName, state.doc),
       apply: (tr, previous) => {
-        if (tr.docChanged || tr.getMeta(discussionKey) !== undefined) {
+        if (tr.docChanged || tr.getMeta(commentMarksKey) !== undefined) {
           return buildDecorations(docName, tr.doc);
         }
         return previous;
       },
     },
     props: {
-      decorations: (state) => discussionKey.getState(state),
+      decorations: (state) => commentMarksKey.getState(state),
       handleClickOn: (_view, _pos, node) => {
         if (node.type.name !== GITQUIRE_COMMENT_MARK_NODE) return false;
         openThread(docName, String(node.attrs.id ?? ''), true);
@@ -70,22 +70,22 @@ function createDiscussionPlugin(docName: string): Plugin<DecorationSet> {
   });
 }
 
-export function DiscussionLayer({ editor, docName }: { editor: Editor; docName: string }) {
+export function CommentLayer({ editor, docName }: { editor: Editor; docName: string }) {
   useThreadSync(editor);
   useEffect(() => {
     let disposed = false;
     queueMicrotask(() => {
       if (disposed || editor.isDestroyed) return;
-      editor.registerPlugin(createDiscussionPlugin(docName));
+      editor.registerPlugin(createCommentPlugin(docName));
     });
-    const unsubscribe = subscribeDiscussionUi(() => {
+    const unsubscribe = subscribeCommentUi(() => {
       if (disposed || editor.isDestroyed) return;
-      editor.view.dispatch(editor.state.tr.setMeta(discussionKey, true));
+      editor.view.dispatch(editor.state.tr.setMeta(commentMarksKey, true));
     });
     return () => {
       disposed = true;
       unsubscribe();
-      if (!editor.isDestroyed) editor.unregisterPlugin(discussionKey);
+      if (!editor.isDestroyed) editor.unregisterPlugin(commentMarksKey);
     };
   }, [editor, docName]);
   return null;
