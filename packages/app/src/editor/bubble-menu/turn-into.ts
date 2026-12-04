@@ -61,7 +61,7 @@ export function turnIntoTr(state: EditorState, kind: WrapKind): Transaction | nu
     node = componentNode(schema, COMPONENT_FOR.callout, { type: 'note' }, blocks);
   } else {
     const props: Record<string, unknown> = {};
-    if (kind === 'toggleHeading') props.heading = headingLevelOf(blocks[0]);
+    if (kind === 'toggleHeading' && single) props.heading = headingLevelOf(single);
     if (single) props.title = single.textContent;
     node = componentNode(schema, COMPONENT_FOR[kind], props, single ? [] : blocks);
   }
