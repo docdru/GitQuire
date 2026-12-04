@@ -5,11 +5,11 @@ description: A self-hosted, collaborative WYSIWYG Markdown editor for small team
 ---
 
 GitQuire lets a small team write together in a Notion-like editor while every page stays a plain
-Markdown file in a GitHub repository.
+Markdown file in a Git repository on GitHub or Forgejo.
 
 - **Write together.** Live cursors for meetings, and automatic commits for async work.
 - **Plain Markdown in Git.** Every page is a `.md` file; edits are committed and pushed after a
-  short pause, under the author's own GitHub name.
+  short pause, under the author's own name on the Git host.
 - **[Drafts](./drafts.mdx).** Propose a bigger change in your own copy of the wiki, ask people
   for a review, and publish it when it's ready. Others keep seeing the live wiki meanwhile.
 - **Links that stay correct.** `[[wiki links]]`, backlinks, link-friendly file names, and links
@@ -32,8 +32,10 @@ Markdown file in a GitHub repository.
 ## Where to start
 
 1. [Run GitQuire with Docker](./run-with-docker.mdx).
-2. [Turn on GitHub sign-in](./github-sign-in.mdx) before exposing it to a network.
-3. [Sync a GitHub repository](./repository-sync.mdx) so pages land in Git.
+2. Describe your Git host: [GitHub](./github-sign-in.mdx) or [Forgejo](./forgejo.mdx). Until one is
+   set up, the server shows only a set-up page.
+3. Sign in and [add a wiki](./several-wikis.mdx); its pages are [synced](./repository-sync.mdx) with
+   the repository from then on.
 
 ## About these docs
 
@@ -41,5 +43,4 @@ GitQuire started as a fork of [OpenKnowledge](https://github.com/inkeep/open-kno
 Inkeep, Inc. and is now developed independently under the GPL-3.0-or-later. The **GitQuire** section
 describes the self-hosted server and what GitQuire adds. The other sections are adapted from
 OpenKnowledge's documentation and describe the editor features GitQuire inherits. GitQuire ships
-only the Docker image; the `gq` CLI described in the reference is for working on a copy of the
-content on your own computer.
+only the Docker image; the few `gq` commands in the reference run inside the container.

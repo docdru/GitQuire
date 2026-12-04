@@ -15,7 +15,7 @@ page lists them: what each one is, whether it is committed to Git, and what it h
   Everything GitQuire writes stays in the data volume, except the server log inside the container.
   Draft copies are kept beside the wikis, in `/data/wikis/.gitquire-drafts/`. Committed are your pages, the project
   settings in `.gitquire/`, `.okignore`, and the GitQuire section of `AGENTS.md`. Personal data (keys, chats,
-  mentions, personal settings) stays in `/data/server/people/` and each wiki's `.gitquire/local/`,
+  mentions, personal settings) stays in `/data/server/` and each wiki's `.gitquire/local/`,
   and is never committed.
 </Callout>
 
@@ -35,29 +35,39 @@ These are part of the wiki and travel with the repository.
 Commits made for a signed-in person carry that person as author. Commits not made for anyone use
 `GITQUIRE_GIT_NAME` and `GITQUIRE_GIT_EMAIL`.
 
-## On the server only (`.gitquire/local/`)
+## The front door's files (`/data/server/`)
+
+Never committed, and out of reach of every wiki's tools.
+
+| Path | What it is |
+| --- | --- |
+| `/data/server/wikis.json` | The wikis on this server, with their host, repository and state |
+| `/data/server/agent-tokens-<host key>.json` | Personal agent tokens and connector approvals of that host, stored hashed |
+| `/data/server/repo-tokens.json` | The limited token of each Forgejo wiki (mode 0600) |
+| `/data/server/people/<host key>-<account id>/` | Each person's data: mail setting and addresses, what was mailed, personal settings, AI chat keys (sealed with a key derived from `GITQUIRE_SESSION_SECRET`) and AI token counts |
+
+## Each wiki's server files (`.gitquire/local/`)
 
 `.gitquire/local/` is listed in `.gitquire/.gitignore` and never committed. No `/mcp` client and no AI chat
 can read it through `exec` or the document tools.
 
 | Path | What it is |
 | --- | --- |
-| `.gitquire/local/gitquire/users/<GitHub user id>.yml` | Personal settings of each person |
-| `.gitquire/local/gitquire/people.json` | People who signed in, for mentions and the people list |
-| `.gitquire/local/gitquire/mentions.json` | Read state of mentions and email settings |
-| `.gitquire/local/gitquire/agent-tokens.json` | Personal agent tokens, stored hashed |
-| `.gitquire/local/gitquire/ai-keys/` | Each person's AI chat key, encrypted with a key derived from `GITQUIRE_SESSION_SECRET` |
-| `.gitquire/local/gitquire/chats/<GitHub user id>/` | AI chats, deleted 90 days after their last message |
-| `.gitquire/local/gitquire/chat-usage/<GitHub user id>.json` | Tokens per day and per chat, kept 90 days |
-| `.gitquire/local/gitquire/drafts.json` | The drafts the server knows about |
+| `.gitquire/local/gitquire/people.json` | People who signed in to this wiki, for the @ list |
+| `.gitquire/local/gitquire/mentions.json` | Who has read which mention |
+| `.gitquire/local/gitquire/action-item-mentions.json` | When each action item mention was first seen |
+| `.gitquire/local/gitquire/chat.json` | What the team chat webhook has posted |
+| `.gitquire/local/gitquire/chats/` | AI chats, per person, deleted 90 days after their last message |
+| `.gitquire/local/gitquire/drafts.json` | The drafts the wiki knows about |
 | `.gitquire/local/config.yml` | Settings that belong to this server, such as sync and link previews |
+| `.gitquire/local/pdf/` | PDF thumbnails and text; safe to delete, they are made again |
 | `.gitquire/local/embeddings/`, `.gitquire/local/cache/` | Search-by-meaning index and link, tag and backlink caches; safe to delete, they are rebuilt |
-| `.gitquire/local/sync-state.json` | State of the GitHub sync |
+| `.gitquire/local/sync-state.json` | State of the Git sync |
 | `.gitquire/local/conflicts.json` | Documents held because of an unresolved conflict. A row can contain full copies of a page, so keep the file while a conflict is open |
 | `.gitquire/local/stale-external-writes.json` | Recovery copy of an outside save that was refused because it was out of date |
 | `.gitquire/local/doc-notices.json` | Notices shown on a page after both versions of an edit were kept; names and times, no page text |
-| `.gitquire/local/receipts.jsonl` | A hash, size and modification time per document, used to notice changes made on disk while the server was stopped; no page text |
-| `.gitquire/local/server.lock`, `.gitquire/local/state.json`, `.gitquire/local/last-server-crash.json` | The running server's address, the state format version, and the last crash the server recorded |
+| `.gitquire/local/receipts.jsonl` | A hash, size and modification time per document, used to notice changes made on disk while the wiki was stopped; no page text |
+| `.gitquire/local/server.lock`, `.gitquire/local/state.json`, `.gitquire/local/last-server-crash.json` | The running wiki process's address, the state format version, and the last crash it recorded |
 
 ## Inside `.git/`
 
@@ -75,8 +85,8 @@ can read it through `exec` or the document tools.
 
 | What | When | Where it goes |
 | --- | --- | --- |
-| Git pushes and pulls, pull requests | Sync and drafts, through the GitHub App | GitHub |
-| Sign-in | When someone signs in | GitHub |
+| Git pushes and pulls, pull requests | Sync and drafts, with the wiki's limited token | The wiki's Git host (GitHub or Forgejo) |
+| Sign-in and access checks | When someone signs in, and every few minutes while they use a wiki | The Git host |
 | AI chat messages, with the page text the assistant reads | Only when a person who added their own key chats | `api.anthropic.com` or `api.mistral.ai`, or the gateway set in `GITQUIRE_ANTHROPIC_BASE_URL` / `GITQUIRE_MISTRAL_BASE_URL` |
 | Page text for search by meaning | Only when the operator turns it on with `GITQUIRE_SEMANTIC_SEARCH` | The configured embeddings provider |
 | Mention emails and team chat messages | Only when mail or a chat webhook is configured | Your mail server, your team chat |

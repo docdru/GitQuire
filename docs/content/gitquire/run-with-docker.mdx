@@ -33,6 +33,8 @@ their own: a value that ends in `# …` is refused.
 | `GITQUIRE_SMTP_URL`, `GITQUIRE_MAIL_FROM` | unset | Mail server and sender for mention email ([mentions](./mentions.mdx#set-up-email)) |
 | `GITQUIRE_MAIL_DOMAINS` | unset | Optional domains mention email may go to |
 | `GITQUIRE_CHAT_WEBHOOK_URL`, `GITQUIRE_CHAT_FORMAT` | unset | Post new mentions to a team chat ([mentions](./mentions.mdx#team-chat)) |
+| `GITQUIRE_MCP_CONNECTORS` | unset | `on` lets Claude and Le Chat connect as connectors ([Connect AI](./connect-ai.mdx)) |
+| `GITQUIRE_UPLOAD_MAX_MB` | `25` | Largest file one upload may have ([files and PDFs](../features/files-and-pdfs.mdx)) |
 
 Every secret can also come from a file: add `_FILE` to its name (for example
 `GITQUIRE_SESSION_SECRET_FILE=/run/secrets/session`, `GITQUIRE_SMTP_URL_FILE`, or a host's
@@ -56,6 +58,6 @@ seconds, so allow 60 seconds (`docker stop -t 60`, or `stop_grace_period: 60s` i
 
 The image is published from `main` as `ghcr.io/docdru/gitquire:latest` and
 `ghcr.io/docdru/gitquire:sha-<commit>`, and each release as `ghcr.io/docdru/gitquire:<version>`
-(for example `0.3.1`, and `0.3` for the newest `0.3.x`). Pin a version in production; the
+(for example `1.2.0`, and `1.2` for the newest `1.2.x`). Pin a version in production; the
 [releases page](https://github.com/docdru/GitQuire/releases) lists what changed, and
 "Versions and upgrades" in `DEPLOY.md` has the upgrade steps.
