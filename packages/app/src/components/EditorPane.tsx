@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import { getEditorForDoc } from '@/editor/active-editor';
+import { DateInsertPopover } from '@/editor/components/DateInsertPopover';
 import { EmojiInsertPopover } from '@/editor/components/EmojiInsertPopover';
 import { TagDialog } from '@/editor/components/TagDialog';
 import { useDocumentContext } from '@/editor/DocumentContext';
@@ -687,6 +688,7 @@ export function EditorPane() {
       />
       <TagDialog />
       <EmojiInsertPopover />
+      <DateInsertPopover />
     </>
   );
 }

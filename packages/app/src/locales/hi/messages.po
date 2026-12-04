@@ -654,6 +654,9 @@ msgstr "एक ज्ञान आधार जो Google के Open Knowledge 
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "फ़ुटनोट<0><1>[1]</1></0> वाली एक पंक्ति और नीचे दिखाई गई परिभाषा।"
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -704,6 +707,9 @@ msgstr "{fileName} में सिंक से आया बदलाव म�
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "{fileName} में सिंक से आया बदलाव मान्य सेटिंग नहीं था, इसलिए आपकी सेटिंग बनी रहीं। सिंक वाले संस्करण की एक प्रति {backupPath} में सहेजी गई।"
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "<0>{trimmedSlug}</0> नाम का एक टेम्पलेट यहाँ पहले से मौजूद है। सहेजने पर एक स्थानीय प्रति बनती है जो इस फ़ोल्डर के लिए उसे अधिरोहित कर देती है।"
@@ -757,6 +763,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1285,6 +1294,9 @@ msgstr ""
 
 msgid "Board controls"
 msgstr "बोर्ड नियंत्रण"
+
+msgid "Board view"
+msgstr ""
 
 msgid "Bold"
 msgstr "गाढ़ा"
@@ -2876,6 +2888,9 @@ msgstr "प्रत्येक अवधारणा दस्तावेज�
 msgid "every doc"
 msgstr "हर दस्तावेज़"
 
+msgid "Every open action item in the wiki, by person."
+msgstr ""
+
 msgid "Everyone"
 msgstr ""
 
@@ -3763,6 +3778,9 @@ msgstr "एक लॉग दस्तावेज़ में: प्रवि�
 msgid "In a subfolder"
 msgstr "किसी उप-फ़ोल्डर में"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "एजेंट चैट में, किसी GitHub पुल रिक्वेस्ट या इश्यू के लिंक पर माउस ले जाने पर GitHub से उसकी स्थिति पूछी जाती है, और जब GitQuire आपके GitHub साइन-इन का उपयोग कर सकता है तो आपके रूप में।"
 
@@ -3874,11 +3892,20 @@ msgstr ""
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
 
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
+msgstr ""
+
 msgid "Insert a footnote reference + matching definition stub."
 msgstr "एक फ़ुटनोट संदर्भ + उससे मेल खाती परिभाषा का ढाँचा डालें।"
 
 msgid "Insert a markdown hard break."
 msgstr "एक markdown कठोर विराम डालें।"
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "बाईं ओर कॉलम जोड़ें"
@@ -3894,6 +3921,9 @@ msgstr "ऊपर पंक्ति जोड़ें"
 
 msgid "Insert row below"
 msgstr "नीचे पंक्ति जोड़ें"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -4321,6 +4351,9 @@ msgstr ""
 msgid "Medium section heading."
 msgstr "मध्यम अनुभाग शीर्षक।"
 
+msgid "Mention a person"
+msgstr ""
+
 msgid "Mention email is stopped."
 msgstr ""
 
@@ -4680,6 +4713,9 @@ msgstr "अगला बदलाव"
 
 msgid "Next match"
 msgstr "अगला मेल"
+
+msgid "Next Monday"
+msgstr ""
 
 msgid "Next source diagnostic"
 msgstr "अगला स्रोत निदान"
@@ -5353,11 +5389,17 @@ msgstr "पेज नहीं मिला"
 msgid "page-name"
 msgstr "page-name"
 
+msgid "Pages along a date property."
+msgstr ""
+
 msgid "Pages and people"
 msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "पेज पहली बार तभी एम्बेड होते हैं जब किसी खोज को उनकी ज़रूरत पड़ती है।"
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "इंडेक्स किए गए पेज: {semanticTotalCount} में से {semanticIndexedCount}।"
@@ -5485,6 +5527,9 @@ msgstr "व्यक्तिगत पहुँच टोकन"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "इस डिवाइस तक सीमित। यहाँ आप जो भी प्रोजेक्ट खोलें उस पर लागू होता है और कभी सहयोगियों के साथ साझा नहीं होता।"
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "कोई नाम चुनें"
@@ -6996,6 +7041,9 @@ msgstr ""
 msgid "Table"
 msgstr "तालिका"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "टैग"
 
@@ -7587,6 +7635,9 @@ msgstr "यह विंडो कोई टोकन नहीं सहेज 
 msgid "Timeline"
 msgstr "समयरेखा"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "समय सीमा"
@@ -7689,6 +7740,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."

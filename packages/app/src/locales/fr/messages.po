@@ -658,6 +658,9 @@ msgstr "Une base de connaissances qui suit l'Open Knowledge Format de Google, un
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "Une ligne avec une note de bas de page<0><1>[1]</1></0> et une définition affichée en dessous."
 
+msgid "A live table of the pages that have properties."
+msgstr ""
+
 msgid "A mention in the page text does not notify @{login}."
 msgstr ""
 
@@ -708,6 +711,9 @@ msgstr "Une modification synchronisée de {fileName} n'était pas un réglage va
 
 msgid "A synced change to {fileName} was not valid settings, so your settings stayed. A copy of the synced version was saved to {backupPath}."
 msgstr "Une modification synchronisée de {fileName} n'était pas un réglage valide, vos réglages ont donc été conservés. Une copie de la version synchronisée a été enregistrée dans {backupPath}."
+
+msgid "A task for a person: pick who, then write what. It shows in their Action items view."
+msgstr ""
 
 msgid "A template named <0>{trimmedSlug}</0> already exists here. Saving creates a local copy that overrides it for this folder."
 msgstr "Un modèle nommé <0>{trimmedSlug}</0> existe déjà ici. L'enregistrer crée une copie locale qui le remplace pour ce dossier."
@@ -761,6 +767,9 @@ msgid "Action item"
 msgstr ""
 
 msgid "Action items"
+msgstr ""
+
+msgid "Action items view"
 msgstr ""
 
 msgid "Actions for {label}"
@@ -1289,6 +1298,9 @@ msgstr ""
 
 msgid "Board controls"
 msgstr "Contrôles du tableau"
+
+msgid "Board view"
+msgstr ""
 
 msgid "Bold"
 msgstr "Gras"
@@ -2880,6 +2892,9 @@ msgstr "Chaque document conceptuel porte un type non vide. Il s'agit de l'ensemb
 msgid "every doc"
 msgstr "tous les documents"
 
+msgid "Every open action item in the wiki, by person."
+msgstr ""
+
 msgid "Everyone"
 msgstr ""
 
@@ -3767,6 +3782,9 @@ msgstr "Dans un document de journal : les en-têtes d'entrée commencent par un
 msgid "In a subfolder"
 msgstr "Dans un sous-dossier"
 
+msgid "In a week"
+msgstr ""
+
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "Dans une conversation avec un agent, survoler un lien vers une pull request ou un ticket GitHub demande son statut à GitHub, avec votre connexion GitHub quand GitQuire peut l'utiliser."
 
@@ -3878,11 +3896,20 @@ msgstr ""
 msgid "Inline tag (#tagname) that links pages with the same tag."
 msgstr ""
 
+msgid "Insert"
+msgstr ""
+
+msgid "Insert a date"
+msgstr ""
+
 msgid "Insert a footnote reference + matching definition stub."
 msgstr "Insère une référence de note de bas de page et l'ébauche de définition correspondante."
 
 msgid "Insert a markdown hard break."
 msgstr "Insère un saut de ligne forcé markdown."
+
+msgid "Insert an @mention. In an action item or a comment it notifies the person."
+msgstr ""
 
 msgid "Insert column left"
 msgstr "Insérer une colonne à gauche"
@@ -3898,6 +3925,9 @@ msgstr "Insérer une ligne au-dessus"
 
 msgid "Insert row below"
 msgstr "Insérer une ligne en dessous"
+
+msgid "Insert today's date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Insert unresolved link \"{title}\""
 msgstr ""
@@ -4325,6 +4355,9 @@ msgstr ""
 msgid "Medium section heading."
 msgstr "Titre de section moyen."
 
+msgid "Mention a person"
+msgstr ""
+
 msgid "Mention email is stopped."
 msgstr ""
 
@@ -4684,6 +4717,9 @@ msgstr "Modification suivante"
 
 msgid "Next match"
 msgstr "Occurrence suivante"
+
+msgid "Next Monday"
+msgstr ""
 
 msgid "Next source diagnostic"
 msgstr "Diagnostic de source suivant"
@@ -5357,11 +5393,17 @@ msgstr "Page introuvable"
 msgid "page-name"
 msgstr "page-name"
 
+msgid "Pages along a date property."
+msgstr ""
+
 msgid "Pages and people"
 msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "Les pages reçoivent leur embedding la première fois qu'une recherche en a besoin."
+
+msgid "Pages as cards in columns, by status or another property."
+msgstr ""
 
 msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 msgstr "Pages indexées : {semanticIndexedCount} sur {semanticTotalCount}."
@@ -5489,6 +5531,9 @@ msgstr "Jeton d'accès personnel"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "Propre à cet appareil. S'applique à tous les projets que vous ouvrez ici et n'est jamais partagé avec les collaborateurs."
+
+msgid "Pick a date. In an action item it becomes the due date."
+msgstr ""
 
 msgid "Pick a name"
 msgstr "Choisissez un nom"
@@ -7000,6 +7045,9 @@ msgstr ""
 msgid "Table"
 msgstr "Tableau"
 
+msgid "Table view"
+msgstr ""
+
 msgid "Tag"
 msgstr "Étiquette"
 
@@ -7591,6 +7639,9 @@ msgstr "Cette fenêtre ne peut pas stocker de jeton — ouvrez les Paramètres d
 msgid "Timeline"
 msgstr "Chronologie"
 
+msgid "Timeline view"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "timeout"
 msgstr "délai d’attente"
@@ -7693,6 +7744,9 @@ msgid "Tokens and connected apps"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Too many confirmation mails for now. Try again later."
