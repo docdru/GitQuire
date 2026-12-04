@@ -32,7 +32,7 @@ jobs:
           - provider: anthropic
             name: Claude
     steps:
-      - uses: docdru/ai-review@289baaeab4237d0bd174175ecd563db9fba8d04b
+      - uses: docdru/ai-review@c7651c00f0296dfb66c0c4f44e6e718432cc971a
         with:
           provider: ${{ matrix.provider }}
           mistral-api-key: ${{ secrets.MISTRAL_API_KEY }}
