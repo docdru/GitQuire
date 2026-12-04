@@ -2388,9 +2388,6 @@ msgstr "Nonaktifkan {id}"
 msgid "Disable semantic search"
 msgstr "Nonaktifkan pencarian semantik"
 
-msgid "Disable Slidev"
-msgstr "Nonaktifkan Slidev"
-
 msgid "Disable Themes"
 msgstr "Nonaktifkan Tema"
 
@@ -2788,9 +2785,6 @@ msgstr "Aktifkan plugin"
 msgid "Enable semantic search"
 msgstr "Aktifkan pencarian semantik"
 
-msgid "Enable Slidev"
-msgstr "Aktifkan Slidev"
-
 msgid "Enable Themes"
 msgstr "Aktifkan Tema"
 
@@ -3106,9 +3100,6 @@ msgstr "Gagal menata ulang"
 
 msgid "Failed to save content rules — {0}"
 msgstr "Gagal menyimpan aturan konten — {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "Gagal menyimpan pengaturan Slidev"
 
 msgid "Failed to save the schema field"
 msgstr "Gagal menyimpan bidang skema"
@@ -5537,9 +5528,6 @@ msgstr "Menyiapkan pencarian"
 msgid "Preparing share URL..."
 msgstr "Menyiapkan URL berbagi..."
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "Tampilkan dokumen sebagai dek slide di jendela tersendiri. Hanya berfungsi di aplikasi desktop GitQuire dan memerlukan CLI Slidev yang dipasang terpisah. Saat aktif, muncul di Plugins pada bilah sisi."
-
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "Tekan <0>Spasi</0> atau ketuk blob untuk mulai"
 
@@ -6677,9 +6665,6 @@ msgstr "Saran perintah garis miring"
 
 msgid "Slash commands"
 msgstr "Perintah garis miring"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "Judul bagian kecil."

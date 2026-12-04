@@ -2392,9 +2392,6 @@ msgstr "{id} 비활성화"
 msgid "Disable semantic search"
 msgstr "의미 기반 검색 사용 안 함"
 
-msgid "Disable Slidev"
-msgstr "Slidev 사용 안 함"
-
 msgid "Disable Themes"
 msgstr "테마 사용 안 함"
 
@@ -2792,9 +2789,6 @@ msgstr "플러그인 활성화"
 msgid "Enable semantic search"
 msgstr "의미 기반 검색 사용"
 
-msgid "Enable Slidev"
-msgstr "Slidev 사용"
-
 msgid "Enable Themes"
 msgstr "테마 사용"
 
@@ -3110,9 +3104,6 @@ msgstr "순서 변경 실패"
 
 msgid "Failed to save content rules — {0}"
 msgstr "콘텐츠 규칙을 저장하지 못했습니다: {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "Slidev 설정을 저장하지 못했습니다"
 
 msgid "Failed to save the schema field"
 msgstr "스키마 필드를 저장하지 못했습니다"
@@ -5541,9 +5532,6 @@ msgstr "검색 준비 중"
 msgid "Preparing share URL..."
 msgstr "공유 URL 준비 중…"
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "문서를 별도 창에서 슬라이드 덱으로 표시합니다. GitQuire 데스크톱 앱에서만 작동하며 별도로 설치한 Slidev CLI가 필요합니다. 켜면 사이드바의 플러그인 아래에 나타납니다."
-
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "<0>스페이스</0>를 누르거나 블롭을 탭하여 시작"
 
@@ -6681,9 +6669,6 @@ msgstr "슬래시 명령 제안"
 
 msgid "Slash commands"
 msgstr "슬래시 명령"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "작은 섹션 제목입니다."
