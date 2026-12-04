@@ -9,7 +9,7 @@ type FlowChildren = MdxJsxFlowElement['children'];
 const SINGLE_LINE_DETAILS_RE =
   /^<details(\s[^>]*)?>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>\s*$/;
 
-const OPENER_RE = /^<details(\s[^>]*)?>(?:\s*<summary>([\s\S]*?)<\/summary>)?[\s\S]*$/;
+const OPENER_RE = /^<details(\s[^>]*)?>(?:\s*<summary>([\s\S]*?)<\/summary>)?\s*$/;
 
 const CLOSER_RE = /^\s*<\/details>\s*$/;
 
@@ -159,7 +159,7 @@ function findOpenerMatch(children: Nodes[], startIdx: number, source: string): O
     const candidate = children[j];
     const candidateText = rawParagraphText(candidate, source);
     if (candidateText === null) continue;
-    if (isOpenerText(candidateText)) {
+    if (candidateText.startsWith('<details') && !candidateText.includes('</details>')) {
       depth++;
       continue;
     }
