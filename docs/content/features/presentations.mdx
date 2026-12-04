@@ -1,0 +1,73 @@
+---
+title: Presentations
+icon: LuPresentation
+description: Present any page as full-screen slides in the browser.
+---
+
+Any page can be shown as simple slides, for example in a meeting. Nothing needs to be installed or
+switched on.
+
+## Start presenting
+
+- Open the command palette and choose **Present page**, or
+- right-click the page's tab or its row in the file tree and choose **Present**.
+
+The page opens full screen. If the browser doesn't allow full screen yet (for example when you open
+a presentation link), click the full-screen button at the bottom right or press **F**.
+
+| Key | What it does |
+| --- | --- |
+| **→**, **↓**, **Space**, **Enter**, **Page Down** | Next slide |
+| **←**, **↑**, **Backspace**, **Page Up** | Previous slide |
+| **Home** / **End** | First / last slide |
+| **F** | Full screen on or off |
+| **Esc** | Leave full screen, press again to stop presenting |
+
+A click on the slide also moves forward, and a click on its left third moves back.
+
+## How a page becomes slides
+
+- If the page has `---` lines, each one starts a new slide. Leave an empty line above `---`;
+  without it, Markdown turns the line above into a heading instead.
+- If it has none, each heading of level 1 or 2 (`#`, `##`) starts a new slide.
+- A page with neither is one slide.
+
+The page's properties (its frontmatter) are not shown. A slide that is too tall for the screen is
+shrunk to fit, so keep slides short.
+
+```md
+# Product launch
+
+Where we are and what's next.
+
+---
+
+## Status
+
+- Beta since March
+- 40 teams onboarded
+
+---
+
+## Next steps
+
+- [ ] Pricing page @alice due: 2026-12-15
+```
+
+## Live while you present
+
+The slides show the page as it is now. When someone edits it during the meeting, the slide updates
+within a moment.
+
+## Share a presentation link
+
+The link button at the bottom right copies a link that opens the page straight into presenting. It
+is the page link with `?present` added, for example
+`https://wiki.example.com/w/github/team/handbook/?present#/talks/product-launch`. Anyone who can
+open the wiki can open it.
+
+## What shows on a slide
+
+Text, lists, tables, images, code, callouts, diagrams and math show as they do in the editor.
+Mirrors and live Excalidraw boards show as a reference card naming their source, as they do in the
+page history.

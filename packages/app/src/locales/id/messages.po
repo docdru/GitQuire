@@ -1848,6 +1848,9 @@ msgstr "{selectedSlot} disalin"
 msgid "Copied full path"
 msgstr "Jalur lengkap disalin"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "Jalur relatif disalin"
 
@@ -1884,6 +1887,9 @@ msgstr "Salin jalur lengkap, tanpa ruang kerja"
 msgid "Copy path"
 msgstr "Salin jalur"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "Salin berkas atau folder terpilih"
 
@@ -1916,6 +1922,9 @@ msgstr "Jalur lengkap tidak dapat disalin"
 
 msgid "Could not copy relative path"
 msgstr "Jalur relatif tidak dapat disalin"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "Item tidak dapat digandakan"
@@ -2918,6 +2927,9 @@ msgstr "File {identity} dikecualikan. Buka referensi."
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Gambar {identity} dikecualikan. Buka referensi."
 
+msgid "Exit full screen"
+msgstr ""
+
 msgid "Expand"
 msgstr "Bentangkan"
 
@@ -3349,6 +3361,9 @@ msgstr "Skema frontmatter"
 
 msgid "Full path"
 msgstr "Jalur lengkap"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "Permainan berakhir · tekan <0>Spasi</0> untuk main lagi"
@@ -4702,6 +4717,9 @@ msgstr "Kecocokan berikutnya"
 msgid "Next Monday"
 msgstr ""
 
+msgid "Next slide"
+msgstr ""
+
 msgid "Next source diagnostic"
 msgstr "Diagnostik sumber berikutnya"
 
@@ -5579,6 +5597,15 @@ msgstr "Menyiapkan pencarian"
 msgid "Preparing share URL..."
 msgstr "Menyiapkan URL berbagi..."
 
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
+
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "Tekan <0>Spasi</0> atau ketuk blob untuk mulai"
 
@@ -5605,6 +5632,9 @@ msgstr "Perubahan sebelumnya"
 
 msgid "Previous match"
 msgstr "Kecocokan sebelumnya"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "Pribadi"
@@ -6879,6 +6909,9 @@ msgstr "Berhenti memperbaiki. Berkas yang sudah diperbaiki tetap terperbaiki."
 msgid "Stop maintaining index.md"
 msgstr "Berhenti mempertahankan index.md"
 
+msgid "Stop presenting"
+msgstr ""
+
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "Perbaikan dihentikan. Berkas yang sudah diperbaiki tetap terperbaiki."
 
@@ -7524,6 +7557,9 @@ msgstr "Yang ini perlu melihat file Anda, bukan hanya dokumen yang terbuka, sehi
 msgid "This pack is already set up here."
 msgstr "Paket ini sudah disiapkan di sini."
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "Halaman ini belum ada. Buka untuk membuat halamannya di penyunting dan menciutkan graf."
 
@@ -7534,6 +7570,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."

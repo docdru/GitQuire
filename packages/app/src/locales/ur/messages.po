@@ -1852,6 +1852,9 @@ msgstr "{selectedSlot} کاپی ہو گیا"
 msgid "Copied full path"
 msgstr "مکمل راستہ نقل ہو گیا"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "نسبتی راستہ نقل ہو گیا"
 
@@ -1888,6 +1891,9 @@ msgstr "مکمل راستہ نقل کریں، کوئی ورک اسپیس نہی�
 msgid "Copy path"
 msgstr "راستہ نقل کریں"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "منتخب فائل یا فولڈر نقل کریں"
 
@@ -1920,6 +1926,9 @@ msgstr "مکمل راستہ نقل نہیں ہو سکا"
 
 msgid "Could not copy relative path"
 msgstr "نسبتی راستہ نقل نہیں ہو سکا"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "آئٹم کی نقل نہیں بنائی جا سکی"
@@ -2922,6 +2931,9 @@ msgstr "خارج شدہ فائل {identity}۔ حوالہ پر جائیں۔"
 msgid "Excluded image {identity}. Go to reference."
 msgstr "خارج شدہ تصویر {identity}۔ حوالہ پر جائیں۔"
 
+msgid "Exit full screen"
+msgstr ""
+
 msgid "Expand"
 msgstr "پھیلائیں"
 
@@ -3353,6 +3365,9 @@ msgstr "Frontmatter اسکیماز"
 
 msgid "Full path"
 msgstr "مکمل راستہ"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "کھیل ختم · دوبارہ کھیلنے کے لیے <0>اسپیس</0> دبائیں"
@@ -4706,6 +4721,9 @@ msgstr "اگلی مماثلت"
 msgid "Next Monday"
 msgstr ""
 
+msgid "Next slide"
+msgstr ""
+
 msgid "Next source diagnostic"
 msgstr "اگلی سورس تشخیص"
 
@@ -5583,6 +5601,15 @@ msgstr "تلاش تیار کی جا رہی ہے"
 msgid "Preparing share URL..."
 msgstr "شیئر URL تیار کیا جا رہا ہے..."
 
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
+
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "شروع کرنے کے لیے <0>اسپیس</0> دبائیں یا blob پر ٹیپ کریں"
 
@@ -5609,6 +5636,9 @@ msgstr "پچھلی تبدیلی"
 
 msgid "Previous match"
 msgstr "پچھلی مماثلت"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "نجی"
@@ -6883,6 +6913,9 @@ msgstr "ٹھیک کرنا روکیں۔ جو فائلیں پہلے ہی ٹھیک 
 msgid "Stop maintaining index.md"
 msgstr "برقرار رکھنا بند کریں index.md"
 
+msgid "Stop presenting"
+msgstr ""
+
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "ٹھیک کرنا رک گیا۔ جو فائلیں پہلے ہی ٹھیک ہو چکی ہیں وہ ٹھیک ہی رہیں گی۔"
 
@@ -7528,6 +7561,9 @@ msgstr "اس کو آپ کی فائلوں کو دیکھنے کی ضرورت ہے�
 msgid "This pack is already set up here."
 msgstr "یہ پیک یہاں پہلے سے ترتیب دیا جا چکا ہے۔"
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "یہ صفحہ ابھی موجود نہیں۔ ایڈیٹر میں صفحہ بنانے اور گراف سکیڑنے کے لیے اسے کھولیں۔"
 
@@ -7538,6 +7574,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."

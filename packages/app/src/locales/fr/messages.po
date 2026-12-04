@@ -1852,6 +1852,9 @@ msgstr "Copie de {selectedSlot} effectuée"
 msgid "Copied full path"
 msgstr "Chemin complet copié"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "Chemin relatif copié"
 
@@ -1888,6 +1891,9 @@ msgstr "Copier le chemin complet, sans espace de travail"
 msgid "Copy path"
 msgstr "Copier le chemin"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "Copier le fichier ou dossier sélectionné"
 
@@ -1920,6 +1926,9 @@ msgstr "Impossible de copier le chemin complet"
 
 msgid "Could not copy relative path"
 msgstr "Impossible de copier le chemin relatif"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "Impossible de dupliquer l'élément"
@@ -2922,6 +2931,9 @@ msgstr "Fichier {identity} exclu. Accéder à la référence."
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Image {identity} exclue. Accéder à la référence."
 
+msgid "Exit full screen"
+msgstr ""
+
 msgid "Expand"
 msgstr "Développer"
 
@@ -3353,6 +3365,9 @@ msgstr "Schémas de frontmatter"
 
 msgid "Full path"
 msgstr "Chemin complet"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "Partie terminée · appuyez sur <0>Espace</0> pour rejouer"
@@ -4706,6 +4721,9 @@ msgstr "Occurrence suivante"
 msgid "Next Monday"
 msgstr ""
 
+msgid "Next slide"
+msgstr ""
+
 msgid "Next source diagnostic"
 msgstr "Diagnostic de source suivant"
 
@@ -5583,6 +5601,15 @@ msgstr "Préparation de la recherche"
 msgid "Preparing share URL..."
 msgstr "Préparation de l'URL de partage…"
 
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
+
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "Appuyez sur <0>Espace</0> ou touchez le blob pour commencer"
 
@@ -5609,6 +5636,9 @@ msgstr "Modification précédente"
 
 msgid "Previous match"
 msgstr "Occurrence précédente"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "Privé"
@@ -6883,6 +6913,9 @@ msgstr "Arrêter la correction. Les fichiers déjà corrigés le restent."
 msgid "Stop maintaining index.md"
 msgstr "Arrêter de maintenir index.md"
 
+msgid "Stop presenting"
+msgstr ""
+
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "Correction arrêtée. Les fichiers déjà corrigés le restent."
 
@@ -7528,6 +7561,9 @@ msgstr "Celui-ci doit voir vos fichiers, pas seulement le document ouvert, afin 
 msgid "This pack is already set up here."
 msgstr "Ce pack est déjà configuré ici."
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "Cette page n'existe pas encore. Ouvrez-la pour la créer dans l'éditeur et réduire le graphe."
 
@@ -7538,6 +7574,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."

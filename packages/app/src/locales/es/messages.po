@@ -1852,6 +1852,9 @@ msgstr "Se copió {selectedSlot}"
 msgid "Copied full path"
 msgstr "Ruta completa copiada"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "Ruta relativa copiada"
 
@@ -1888,6 +1891,9 @@ msgstr "Copiar ruta completa, sin espacio de trabajo"
 msgid "Copy path"
 msgstr "Copiar ruta"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "Copiar el archivo o la carpeta seleccionados"
 
@@ -1920,6 +1926,9 @@ msgstr "No se pudo copiar la ruta completa"
 
 msgid "Could not copy relative path"
 msgstr "No se pudo copiar la ruta relativa"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "No se pudo duplicar el elemento"
@@ -2922,6 +2931,9 @@ msgstr "Archivo {identity} excluido. Ir a la referencia."
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Imagen {identity} excluida. Ir a la referencia."
 
+msgid "Exit full screen"
+msgstr ""
+
 msgid "Expand"
 msgstr "Expandir"
 
@@ -3353,6 +3365,9 @@ msgstr "Esquemas de frontmatter"
 
 msgid "Full path"
 msgstr "Ruta completa"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "Fin del juego · pulsa <0>Espacio</0> para jugar de nuevo"
@@ -4706,6 +4721,9 @@ msgstr "Coincidencia siguiente"
 msgid "Next Monday"
 msgstr ""
 
+msgid "Next slide"
+msgstr ""
+
 msgid "Next source diagnostic"
 msgstr "Diagnóstico de código siguiente"
 
@@ -5583,6 +5601,15 @@ msgstr "Preparando la búsqueda"
 msgid "Preparing share URL..."
 msgstr "Preparando la URL para compartir..."
 
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
+
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "Pulsa <0>Espacio</0> o toca el blob para empezar"
 
@@ -5609,6 +5636,9 @@ msgstr "Cambio anterior"
 
 msgid "Previous match"
 msgstr "Coincidencia anterior"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "Privado"
@@ -6883,6 +6913,9 @@ msgstr "Deja de arreglar. Los archivos ya arreglados se quedan como están."
 msgid "Stop maintaining index.md"
 msgstr "Dejar de mantener index.md"
 
+msgid "Stop presenting"
+msgstr ""
+
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "Se dejó de arreglar. Los archivos ya arreglados se quedan como están."
 
@@ -7528,6 +7561,9 @@ msgstr "Esta regla necesita ver tus archivos, no solo el documento abierto, por 
 msgid "This pack is already set up here."
 msgstr "Este paquete ya está configurado aquí."
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "Esta página todavía no existe. Ábrela para crearla en el editor y contraer el grafo."
 
@@ -7538,6 +7574,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."

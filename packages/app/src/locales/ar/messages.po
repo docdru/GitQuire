@@ -1852,6 +1852,9 @@ msgstr "تم نسخ {selectedSlot}"
 msgid "Copied full path"
 msgstr "تم نسخ المسار الكامل"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "تم نسخ المسار النسبي"
 
@@ -1888,6 +1891,9 @@ msgstr "نسخ المسار الكامل، لا مساحة عمل"
 msgid "Copy path"
 msgstr "نسخ المسار"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "نسخ الملف أو المجلد المحدد"
 
@@ -1920,6 +1926,9 @@ msgstr "تعذّر نسخ المسار الكامل"
 
 msgid "Could not copy relative path"
 msgstr "تعذّر نسخ المسار النسبي"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "تعذّر تكرار العنصر"
@@ -2922,6 +2931,9 @@ msgstr "الملف {identity} مستبعد. انتقل إلى المرجع."
 msgid "Excluded image {identity}. Go to reference."
 msgstr "الصورة {identity} مستبعدة. انتقل إلى المرجع."
 
+msgid "Exit full screen"
+msgstr ""
+
 msgid "Expand"
 msgstr "توسيع"
 
@@ -3353,6 +3365,9 @@ msgstr "مخططات frontmatter"
 
 msgid "Full path"
 msgstr "المسار الكامل"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "انتهت اللعبة · اضغط <0>مسافة</0> للعب مرة أخرى"
@@ -4706,6 +4721,9 @@ msgstr "التطابق التالي"
 msgid "Next Monday"
 msgstr ""
 
+msgid "Next slide"
+msgstr ""
+
 msgid "Next source diagnostic"
 msgstr "تشخيص المصدر التالي"
 
@@ -5583,6 +5601,15 @@ msgstr "يجري تحضير البحث"
 msgid "Preparing share URL..."
 msgstr "يجري تحضير رابط المشاركة..."
 
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
+
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "اضغط <0>مسافة</0> أو انقر على الـ blob للبدء"
 
@@ -5609,6 +5636,9 @@ msgstr "التغيير السابق"
 
 msgid "Previous match"
 msgstr "التطابق السابق"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "خاص"
@@ -6883,6 +6913,9 @@ msgstr "أوقف الإصلاح. تبقى الملفات المُصلَحة با
 msgid "Stop maintaining index.md"
 msgstr "توقف عن صيانة index.md"
 
+msgid "Stop presenting"
+msgstr ""
+
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "توقف الإصلاح. تبقى الملفات المُصلَحة بالفعل كما هي."
 
@@ -7528,6 +7561,9 @@ msgstr "يحتاج هذا إلى رؤية ملفاتك، وليس فقط الم�
 msgid "This pack is already set up here."
 msgstr "هذه الحزمة مُعدّة هنا بالفعل."
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "هذه الصفحة غير موجودة بعد. افتحها لإنشائها في المحرر وطي الرسم البياني."
 
@@ -7538,6 +7574,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."

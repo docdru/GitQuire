@@ -19,6 +19,7 @@ export const MENU_LABELS = {
   sendFeedback: 'Send feedback',
   settings: 'Settings',
   openGraph: 'Open graph',
+  presentPage: 'Present page',
   blobRun: 'Blob Run',
   initializeStarterPack: 'Initialize starter pack',
   sidebarShow: 'Show sidebar',

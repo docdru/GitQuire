@@ -30,6 +30,7 @@ import {
   PanelLeft,
   PanelRight,
   PanelTop,
+  Presentation,
   Settings,
   UnfoldVertical,
 } from 'lucide-react';
@@ -38,6 +39,7 @@ import { requestDocPanelTab } from '@/components/doc-panel-events';
 import { GithubIcon } from '@/components/icons/github';
 import type { ResolvedNavigationTarget } from '@/components/navigation-targets';
 import { PANE_ICON } from '@/components/pane-icons';
+import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import type { GqMenuAction } from '@/lib/desktop-bridge-types';
 import { requestDockPaneMove } from '@/lib/dock-move-requests';
 import { i18n } from '@/lib/i18n';
@@ -103,6 +105,7 @@ const PALETTE_COMMAND_LABELS = {
   newFile: msg`New file`,
   newFolder: msg`New folder`,
   openGraph: msg`Open graph`,
+  presentPage: msg`Present page`,
   initializeStarterPack: msg`Initialize starter pack`,
   settings: msg`Settings`,
   sendFeedback: msg`Send feedback`,
@@ -156,6 +159,7 @@ const COMMAND_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   'new-file': FilePlus2,
   'new-folder': FolderPlus,
   'open-graph': Network,
+  'present-page': Presentation,
   'initialize-starter-pack': Package,
   settings: Settings,
   'send-feedback': MessageSquare,
@@ -210,6 +214,10 @@ const COMMAND_DISPATCH: Record<string, (ctx: PaletteCommandContext) => void> = {
   'open-graph': (ctx) => {
     ctx.closePalette();
     requestDocPanelTab('graph');
+  },
+  'present-page': (ctx) => {
+    ctx.closePalette();
+    if (ctx.activeDocName !== null) openPresentation(ctx.activeDocName);
   },
   'initialize-starter-pack': (ctx) => {
     ctx.closePalette();

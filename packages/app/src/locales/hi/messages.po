@@ -1848,6 +1848,9 @@ msgstr "{selectedSlot} कॉपी किया गया"
 msgid "Copied full path"
 msgstr "पूरा पथ कॉपी किया गया"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "सापेक्ष पथ कॉपी किया गया"
 
@@ -1884,6 +1887,9 @@ msgstr "पूरा पथ कॉपी करें, कोई कार्य
 msgid "Copy path"
 msgstr "पथ कॉपी करें"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "चयनित फ़ाइल या फ़ोल्डर कॉपी करें"
 
@@ -1916,6 +1922,9 @@ msgstr "पूरा पथ कॉपी नहीं किया जा सक
 
 msgid "Could not copy relative path"
 msgstr "सापेक्ष पथ कॉपी नहीं किया जा सका"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not duplicate item"
 msgstr "आइटम की नकल नहीं बनाई जा सकी"
@@ -2918,6 +2927,9 @@ msgstr "बहिष्कृत फ़ाइल {identity}। संदर्�
 msgid "Excluded image {identity}. Go to reference."
 msgstr "बहिष्कृत चित्र {identity}। संदर्भ पर जाएँ।"
 
+msgid "Exit full screen"
+msgstr ""
+
 msgid "Expand"
 msgstr "विस्तृत करें"
 
@@ -3349,6 +3361,9 @@ msgstr "Frontmatter स्कीमा"
 
 msgid "Full path"
 msgstr "पूरा पथ"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "खेल समाप्त · फिर से खेलने के लिए <0>स्पेस</0> दबाएँ"
@@ -4702,6 +4717,9 @@ msgstr "अगला मेल"
 msgid "Next Monday"
 msgstr ""
 
+msgid "Next slide"
+msgstr ""
+
 msgid "Next source diagnostic"
 msgstr "अगला स्रोत निदान"
 
@@ -5579,6 +5597,15 @@ msgstr "खोज तैयार की जा रही है"
 msgid "Preparing share URL..."
 msgstr "साझा URL तैयार किया जा रहा है…"
 
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
+
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "शुरू करने के लिए <0>स्पेस</0> दबाएँ या blob पर टैप करें"
 
@@ -5605,6 +5632,9 @@ msgstr "पिछला बदलाव"
 
 msgid "Previous match"
 msgstr "पिछला मेल"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "निजी"
@@ -6879,6 +6909,9 @@ msgstr "ठीक करना रोकें। जो फ़ाइलें �
 msgid "Stop maintaining index.md"
 msgstr "index.md बनाए रखना बंद करें"
 
+msgid "Stop presenting"
+msgstr ""
+
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "ठीक करना रोक दिया गया। जो फ़ाइलें पहले ही ठीक हो चुकी हैं वे ठीक ही रहेंगी।"
 
@@ -7524,6 +7557,9 @@ msgstr "इसे आपकी फ़ाइलों को देखने क�
 msgid "This pack is already set up here."
 msgstr "यह पैक यहाँ पहले से सेट अप है।"
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "यह पेज अभी मौजूद नहीं है। संपादक में यह पेज बनाने और ग्राफ़ समेटने के लिए इसे खोलें।"
 
@@ -7534,6 +7570,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."
