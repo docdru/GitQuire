@@ -49,8 +49,10 @@ describe('table of contents', () => {
     expect(markdown.serialize(json)).toBe('<!-- toc -->\n');
   });
 
-  test('the marker is written back as <!-- toc -->', () => {
-    const md = '<!-- toc -->\n\n## A\n';
-    expect(markdown.serialize(markdown.parse(md))).toBe(md);
+  test('<!-- toc --> is read as an inline html hidden note holding toc', () => {
+    const first = markdown.parse('<!-- toc -->\n\n## A\n').content?.[0];
+    expect(first?.type).toBe('commentBlock');
+    expect(first?.attrs).toMatchObject({ sourceForm: 'html' });
+    expect(first?.content?.[0]?.content?.[0]?.text).toBe('toc');
   });
 });
