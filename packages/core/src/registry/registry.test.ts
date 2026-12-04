@@ -7,7 +7,7 @@ describe('createRegistry', () => {
   test('returns the 16 canonical + 10 compat descriptors + wildcard', () => {
     const registry = createRegistry();
     const entries = [...registry.entries()];
-    expect(entries.length).toBe(27);
+    expect(entries.length).toBe(26);
   });
 
   test('get returns registered component by name', () => {
@@ -72,8 +72,7 @@ describe('createRegistry', () => {
     expect(registry.has('video')).toBe(true);
     expect(registry.has('audio')).toBe(true);
     expect(registry.has('Toggle')).toBe(true);
-    expect(registry.has('Accordion')).toBe(true);
-    expect(registry.get('Accordion')?.surface).toBe('compat');
+    expect(registry.has('Accordion')).toBe(false);
     expect(registry.has('Math')).toBe(true);
     expect(registry.has('MermaidFence')).toBe(true);
     expect(registry.has('Mermaid')).toBe(false);
@@ -94,12 +93,12 @@ describe('createRegistry', () => {
 });
 
 describe('builtInComponents manifest', () => {
-  test('contains 16 canonical + 10 compat entries (Callout + media + Math + MermaidFence + PdfEmbed + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle canonicals; source-form preservation + math syntax + wiki-embed + Accordion compats; Mermaid is fence-only)', () => {
-    expect(builtInComponents.length).toBe(26);
+  test('contains 16 canonical + 9 compat entries (Callout + media + Math + MermaidFence + PdfEmbed + File + Excalidraw + Tabs + Tab + Embed + Mirror + MirrorSource + HtmlAlignBlock + Toggle canonicals; source-form preservation + math syntax + wiki-embed compats; Mermaid is fence-only)', () => {
+    expect(builtInComponents.length).toBe(25);
     const canonical = builtInComponents.filter((m) => m.surface === 'canonical');
     const compat = builtInComponents.filter((m) => m.surface === 'compat');
     expect(canonical.length).toBe(16);
-    expect(compat.length).toBe(10);
+    expect(compat.length).toBe(9);
   });
 
   test('all entries have required fields', () => {
@@ -785,5 +784,16 @@ describe('common/advanced split per descriptor', () => {
       }
     }
     expect(count).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('Callout folding', () => {
+  test('the collapsible switch shows only on a callout that already folds', () => {
+    const callout = builtInComponents.find((m) => m.name === 'Callout');
+    const collapsible = callout?.props.find((p) => p.name === 'collapsible');
+    if (!collapsible?.hideWhen) throw new Error('collapsible prop missing its hideWhen');
+    expect(collapsible.hideWhen({})).toBe(true);
+    expect(collapsible.hideWhen({ collapsible: false })).toBe(true);
+    expect(collapsible.hideWhen({ collapsible: true })).toBe(false);
   });
 });

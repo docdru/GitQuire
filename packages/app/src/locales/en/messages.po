@@ -1645,6 +1645,9 @@ msgstr "Collapse graph"
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "Collapsible block with a title you can click to edit, as text or a heading."
 
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr "Collapsible section whose title is a level {level} heading."
+
 msgid "Color theme"
 msgstr "Color theme"
 
@@ -7627,6 +7630,9 @@ msgstr "Toggle header column"
 
 msgid "Toggle header row"
 msgstr "Toggle header row"
+
+msgid "Toggle heading {level}"
+msgstr "Toggle heading {level}"
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Toggle heading levels 1 through 6."

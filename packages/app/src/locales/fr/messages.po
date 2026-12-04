@@ -1645,6 +1645,9 @@ msgstr "Réduire le graphe"
 msgid "Collapsible block with a title you can click to edit, as text or a heading."
 msgstr "Bloc repliable dont le titre se modifie d'un clic, en texte ou en titre de section."
 
+msgid "Collapsible section whose title is a level {level} heading."
+msgstr ""
+
 msgid "Color theme"
 msgstr "Thème de couleurs"
 
@@ -7627,6 +7630,9 @@ msgstr "Activer/désactiver la colonne d'en-tête"
 
 msgid "Toggle header row"
 msgstr "Activer/désactiver la ligne d'en-tête"
+
+msgid "Toggle heading {level}"
+msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Bascule les niveaux de titre 1 à 6."

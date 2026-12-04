@@ -36,6 +36,9 @@ describe('getComponentItems (slash menu)', () => {
         'PDF',
         'Tabs',
         'Toggle',
+        'Toggle heading 1',
+        'Toggle heading 2',
+        'Toggle heading 3',
         'Video',
       ].sort(),
     );
@@ -61,14 +64,19 @@ describe('getComponentItems (slash menu)', () => {
     }
   });
 
-  test('/toggle query resolves to the one Toggle entry', () => {
+  test('/toggle query resolves to Toggle and the three toggle headings', () => {
     const items = getComponentItems();
     const matches = items.filter((i) => {
       const label = i.label.toLowerCase().includes('toggle');
       const alias = (i.aliases ?? []).some((a) => a.toLowerCase().includes('toggle'));
       return label || alias;
     });
-    expect(matches.map((m) => m.label)).toEqual(['Toggle']);
+    expect(matches.map((m) => m.label)).toEqual([
+      'Toggle',
+      'Toggle heading 1',
+      'Toggle heading 2',
+      'Toggle heading 3',
+    ]);
   });
 
   test('compat descriptors are absent — fresh inserts are canonical-only', () => {
@@ -350,4 +358,32 @@ describe('getInlineComponentItems — inline-atom slash entries', () => {
     expect(insertedValue).toBe('');
     expect(chainFocusCalled).toBe(false);
   });
+});
+
+describe('toggle heading slash items', () => {
+  test.each(['1', '2', '3'])(
+    'Toggle heading %s inserts a Toggle with that heading level',
+    (level) => {
+      const insertedNodes: { attrs: { componentName: string; props: Record<string, unknown> } }[] =
+        [];
+      const ctx = {
+        state: { doc: { descendants: () => undefined }, selection: { from: 0 } },
+        editor: {},
+        afterCommit: () => undefined,
+        chain: () => ({
+          insertContent: (node: (typeof insertedNodes)[number]) => ({
+            run: () => {
+              insertedNodes.push(node);
+            },
+          }),
+        }),
+      };
+      const item = getComponentItems().find((i) => i.name === `component-Toggle-heading${level}`);
+      if (!item) throw new Error('toggle heading entry missing');
+      item.command(ctx as never);
+      expect(insertedNodes).toHaveLength(1);
+      expect(insertedNodes[0]?.attrs.componentName).toBe('Toggle');
+      expect(insertedNodes[0]?.attrs.props.heading).toBe(level);
+    },
+  );
 });
