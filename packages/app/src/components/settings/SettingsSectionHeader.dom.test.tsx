@@ -80,7 +80,7 @@ describe('SettingsSectionHeader', () => {
   });
 
   test('a beta header renders the maturity tag before the scope badge', () => {
-    renderHeader({ titleId: 'settings-beta-title', title: 'Slidev', scope: 'user', beta: true });
+    renderHeader({ titleId: 'settings-beta-title', title: 'Themes', scope: 'user', beta: true });
 
     const beta = screen.getByText('Beta');
     const badge = screen.getByTestId('settings-scope-badge-user');
@@ -89,16 +89,16 @@ describe('SettingsSectionHeader', () => {
   });
 
   test('a header without beta renders no maturity tag', () => {
-    renderHeader({ titleId: 'settings-nobeta-title', title: 'Slidev', scope: 'user' });
+    renderHeader({ titleId: 'settings-nobeta-title', title: 'Themes', scope: 'user' });
     expect(screen.queryByText('Beta')).toBeNull();
   });
 
   test('a ReactNode title falls back to a generic docs-link label', () => {
     renderHeader({
       titleId: 'settings-node-title',
-      title: <span>Slidev</span>,
+      title: <span>Themes</span>,
       scope: 'user',
-      docUrl: 'https://example.test/slidev',
+      docUrl: 'https://example.test/themes',
     });
     expect(screen.getByTestId('settings-node-title-docs-link').getAttribute('aria-label')).toBe(
       'Learn more',
@@ -108,13 +108,13 @@ describe('SettingsSectionHeader', () => {
   test('a docs link names its destination for out-of-context listings', () => {
     renderHeader({
       titleId: 'settings-doc-title',
-      title: 'Slidev',
+      title: 'Themes',
       scope: 'user',
-      docUrl: 'https://example.test/slidev',
+      docUrl: 'https://example.test/themes',
     });
     const link = screen.getByTestId('settings-doc-title-docs-link');
-    expect(link.getAttribute('href')).toBe('https://example.test/slidev');
-    expect(link.getAttribute('aria-label')).toContain('Slidev');
+    expect(link.getAttribute('href')).toBe('https://example.test/themes');
+    expect(link.getAttribute('aria-label')).toContain('Themes');
     expect(link.getAttribute('rel')).toBe('noopener noreferrer');
   });
 });

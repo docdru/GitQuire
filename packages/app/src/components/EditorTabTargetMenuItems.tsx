@@ -21,6 +21,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
 } from '@/components/ui/context-menu';
+import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import { useGitSyncStatusDetailed } from '@/hooks/use-git-sync-status';
 import { useConfigContext } from '@/lib/config-provider';
 import { emitCreateTopLevelFile } from '@/lib/create-file-events';
@@ -167,6 +168,9 @@ export function EditorTabTargetMenuItems({
           : undefined
       }
       share={canShare ? { onSelect: shareTarget } : undefined}
+      present={
+        target.kind === 'doc' ? { onSelect: () => openPresentation(target.docName) } : undefined
+      }
       onCopyFullPath={() => {
         if (!workspace) return;
         copyPath(fullPath, t`Copied full path`, t`Could not copy full path`);

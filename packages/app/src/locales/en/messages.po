@@ -1855,6 +1855,9 @@ msgstr "Copied {selectedSlot}"
 msgid "Copied full path"
 msgstr "Copied full path"
 
+msgid "Copied presentation link"
+msgstr "Copied presentation link"
+
 msgid "Copied relative path"
 msgstr "Copied relative path"
 
@@ -1891,6 +1894,9 @@ msgstr "Copy full path, No workspace"
 msgid "Copy path"
 msgstr "Copy path"
 
+msgid "Copy presentation link"
+msgstr "Copy presentation link"
+
 msgid "Copy selected file or folder"
 msgstr "Copy selected file or folder"
 
@@ -1923,6 +1929,9 @@ msgstr "Could not copy full path"
 
 msgid "Could not copy relative path"
 msgstr "Could not copy relative path"
+
+msgid "Could not copy the link"
+msgstr "Could not copy the link"
 
 msgid "Could not duplicate item"
 msgstr "Could not duplicate item"
@@ -2404,9 +2413,6 @@ msgstr "Disable {id}"
 msgid "Disable semantic search"
 msgstr "Disable semantic search"
 
-msgid "Disable Slidev"
-msgstr "Disable Slidev"
-
 msgid "Disable Themes"
 msgstr "Disable Themes"
 
@@ -2804,9 +2810,6 @@ msgstr "Enable plugins"
 msgid "Enable semantic search"
 msgstr "Enable semantic search"
 
-msgid "Enable Slidev"
-msgstr "Enable Slidev"
-
 msgid "Enable Themes"
 msgstr "Enable Themes"
 
@@ -2930,6 +2933,9 @@ msgstr "Excluded file {identity}. Go to reference."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Excluded image {identity}. Go to reference."
+
+msgid "Exit full screen"
+msgstr "Exit full screen"
 
 msgid "Expand"
 msgstr "Expand"
@@ -3125,9 +3131,6 @@ msgstr "Failed to reorder"
 
 msgid "Failed to save content rules — {0}"
 msgstr "Failed to save content rules — {0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "Failed to save Slidev setting"
 
 msgid "Failed to save the schema field"
 msgstr "Failed to save the schema field"
@@ -3365,6 +3368,9 @@ msgstr "Frontmatter schemas"
 
 msgid "Full path"
 msgstr "Full path"
+
+msgid "Full screen"
+msgstr "Full screen"
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "Game over · press <0>Space</0> to play again"
@@ -3620,8 +3626,8 @@ msgstr "Hide {0} editor"
 msgid "Hide advanced"
 msgstr "Hide advanced"
 
-msgid "Hide Agents"
-msgstr "Hide Agents"
+msgid "Hide AI chat"
+msgstr "Hide AI chat"
 
 msgid "Hide document panel"
 msgstr "Hide document panel"
@@ -4487,17 +4493,17 @@ msgstr "Most capable, costs more"
 msgid "Move \"{title}\" to"
 msgstr "Move \"{title}\" to"
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "Move Agents to the bottom edge of the window"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr "Move AI chat to the bottom edge of the window"
 
-msgid "Move Agents to the left edge of the window"
-msgstr "Move Agents to the left edge of the window"
+msgid "Move AI chat to the left edge of the window"
+msgstr "Move AI chat to the left edge of the window"
 
-msgid "Move Agents to the right edge of the window"
-msgstr "Move Agents to the right edge of the window"
+msgid "Move AI chat to the right edge of the window"
+msgstr "Move AI chat to the right edge of the window"
 
-msgid "Move Agents to the top edge of the window"
-msgstr "Move Agents to the top edge of the window"
+msgid "Move AI chat to the top edge of the window"
+msgstr "Move AI chat to the top edge of the window"
 
 msgid "Move between table cells"
 msgstr "Move between table cells"
@@ -4720,6 +4726,9 @@ msgstr "Next match"
 
 msgid "Next Monday"
 msgstr "Next Monday"
+
+msgid "Next slide"
+msgstr "Next slide"
 
 msgid "Next source diagnostic"
 msgstr "Next source diagnostic"
@@ -5240,6 +5249,9 @@ msgstr "Open link"
 msgid "Open link in new tab"
 msgstr "Open link in new tab"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr "Open or close the AI chat panel on the right."
+
 msgid "Open or close visual-editor find."
 msgstr "Open or close visual-editor find."
 
@@ -5595,8 +5607,14 @@ msgstr "Preparing search"
 msgid "Preparing share URL..."
 msgstr "Preparing share URL..."
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
+msgid "Present"
+msgstr "Present"
+
+msgid "Present page"
+msgstr "Present page"
+
+msgid "Presenting {title}"
+msgstr "Presenting {title}"
 
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "Press <0>Space</0> or tap the blob to start"
@@ -5624,6 +5642,9 @@ msgstr "Previous change"
 
 msgid "Previous match"
 msgstr "Previous match"
+
+msgid "Previous slide"
+msgstr "Previous slide"
 
 msgid "Private"
 msgstr "Private"
@@ -6592,8 +6613,8 @@ msgstr "Show a preview card when you hover an external link in the editor or a G
 msgid "Show advanced"
 msgstr "Show advanced"
 
-msgid "Show Agents"
-msgstr "Show Agents"
+msgid "Show AI chat"
+msgstr "Show AI chat"
 
 msgid "Show All Files stream failed."
 msgstr "Show All Files stream failed."
@@ -6631,8 +6652,8 @@ msgstr "Show less"
 msgid "Show only markdown files"
 msgstr "Show only markdown files"
 
-msgid "Show or hide agents"
-msgstr "Show or hide agents"
+msgid "Show or hide AI chat"
+msgstr "Show or hide AI chat"
 
 msgid "Show or hide document panel"
 msgstr "Show or hide document panel"
@@ -6729,9 +6750,6 @@ msgstr "Slash command suggestions"
 
 msgid "Slash commands"
 msgstr "Slash commands"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "Small section heading."
@@ -6900,6 +6918,9 @@ msgstr "Stop fixing. Files already fixed stay fixed."
 
 msgid "Stop maintaining index.md"
 msgstr "Stop maintaining index.md"
+
+msgid "Stop presenting"
+msgstr "Stop presenting"
 
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "Stopped fixing. Files already fixed stay fixed."
@@ -7546,6 +7567,9 @@ msgstr "This one needs to see your files, not just the open document, so it appe
 msgid "This pack is already set up here."
 msgstr "This pack is already set up here."
 
+msgid "This page could not be loaded."
+msgstr "This page could not be loaded."
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 
@@ -7557,6 +7581,9 @@ msgstr "This page has changes in a draft"
 
 msgid "This page has no images or attached files."
 msgstr "This page has no images or attached files."
+
+msgid "This page is empty."
+msgstr "This page is empty."
 
 msgid "This page is no longer at this path."
 msgstr "This page is no longer at this path."
@@ -7717,9 +7744,6 @@ msgstr "Toggle the document panel."
 
 msgid "Toggle the file sidebar."
 msgstr "Toggle the file sidebar."
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "Toggle the right agents panel, where agent conversations live."
 
 msgid "Toggle title"
 msgstr "Toggle title"
