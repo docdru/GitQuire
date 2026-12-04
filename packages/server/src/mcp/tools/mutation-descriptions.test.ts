@@ -56,7 +56,7 @@ test.each(names)('%s preserves the transport-qualified cwd parameter', (name) =>
   const schema = tools.find((item) => item.name === name)?.inputSchema;
   expect(schema?.properties?.cwd).toMatchObject({
     description:
-      'Absolute OK project/worktree path. Routed stdio: required until set unless one client root exists. Project-bound HTTP: optional, confined to its root.',
+      'Absolute path of the wiki folder. Routed stdio: required until set unless one client root exists. Project-bound HTTP: optional, confined to its root.',
   });
 });
 
