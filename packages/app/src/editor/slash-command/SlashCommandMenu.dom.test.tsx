@@ -72,3 +72,20 @@ describe('SlashCommandMenu second line', () => {
     expect(row.textContent).toBe('Heading 1');
   });
 });
+
+describe('SlashCommandMenu group headers', () => {
+  test('a built-in group shows its own label without a configured one', () => {
+    render(
+      <SlashCommandMenu
+        items={[
+          item({ name: 'Heading 1', category: 'text' }),
+          item({ name: 'Bulleted list', category: 'lists' }),
+        ]}
+        selectedIndex={0}
+        onSelect={vi.fn()}
+      />,
+    );
+    expect(screen.getByText('Text')).toBeTruthy();
+    expect(screen.getByText('Lists')).toBeTruthy();
+  });
+});

@@ -1334,9 +1334,6 @@ msgstr "Construa e organize o mundo por trás da sua história. Um lugar para se
 msgid "Bullet list"
 msgstr "Lista com marcadores"
 
-msgid "Bullet List"
-msgstr "Lista com marcadores"
-
 msgid "Bulleted list"
 msgstr ""
 
@@ -1600,9 +1597,6 @@ msgid "Code"
 msgstr "Código"
 
 msgid "Code block"
-msgstr "Bloco de código"
-
-msgid "Code Block"
 msgstr "Bloco de código"
 
 msgid "Code block language: {currentLabel}. Click to change."
@@ -2426,6 +2420,9 @@ msgstr "Dispensar o aviso"
 
 msgid "Display text"
 msgstr "Texto exibido"
+
+msgid "Divider"
+msgstr ""
 
 msgid "Doc mention suggestions"
 msgstr "Sugestões de menção de documentos"
@@ -3526,6 +3523,12 @@ msgstr "Quebra de linha forçada"
 msgid "Hard to use"
 msgstr "Difícil de usar"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
 msgstr ""
 
@@ -3853,11 +3856,11 @@ msgstr "Hashtag em linha para agrupar entre documentos."
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "Fórmula LaTeX em linha renderizada com KaTeX."
 
-msgid "Inline Math"
-msgstr "Fórmula em linha"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "Propriedades da fórmula em linha"
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline row for a downloadable file. Drag-drop also works."
 msgstr "Linha embutida para um arquivo baixável. Arrastar e soltar também funciona."
@@ -4304,6 +4307,9 @@ msgid "MCP"
 msgstr ""
 
 msgid "Me (@{mine})"
+msgstr ""
+
+msgid "Media and files"
 msgstr ""
 
 msgid "Medium section heading."
@@ -4816,11 +4822,11 @@ msgstr "Nenhum repositório corresponde."
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "Nenhum bloco de fonte do espelho em {docName} corresponde ao texto deste campo. Limpe-o para ver todos."
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "Nenhum bloco de fonte do espelho em {docName}"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "Sem saída"
@@ -5028,6 +5034,9 @@ msgstr ""
 
 msgid "Number"
 msgstr "Número"
+
+msgid "Numbered list"
+msgstr ""
 
 msgid "Numbered list of items."
 msgstr "Lista numerada de itens."
@@ -5257,9 +5266,6 @@ msgstr "Ou, para usar o login pelo navegador:"
 msgid "Ordered list"
 msgstr "Lista ordenada"
 
-msgid "Ordered List"
-msgstr "Lista ordenada"
-
 msgid "Organization connectors"
 msgstr ""
 
@@ -5343,6 +5349,9 @@ msgstr "Página não encontrada"
 
 msgid "page-name"
 msgstr "nome-da-pagina"
+
+msgid "Pages and people"
+msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "As páginas viram embeddings na primeira vez que uma busca precisa delas."
@@ -6399,9 +6408,6 @@ msgstr "Enviando"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "Enviada para <0>{endpointHost}</0> para gerar os embeddings do seu conteúdo. Guardada fora do projeto."
 
-msgid "Separator"
-msgstr "Separador"
-
 msgid "Server can't open documents"
 msgstr "O servidor não consegue abrir documentos"
 
@@ -6852,6 +6858,9 @@ msgstr "Guardado em <0>.gitquire/templates/</0> neste projeto. Disponível em to
 msgid "Strikethrough"
 msgstr "Tachado"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "Estilo"
 
@@ -7003,9 +7012,6 @@ msgid "Take a piece of writing from a rough idea to a finished draft to somethin
 msgstr "Leve um texto de uma ideia bruta a um rascunho pronto e depois a algo que você já pode compartilhar. Bom para posts de blog, ensaios ou qualquer coisa que você queira mover por etapas claras."
 
 msgid "Task list"
-msgstr "Lista de tarefas"
-
-msgid "Task List"
 msgstr "Lista de tarefas"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7620,12 +7626,6 @@ msgstr "Liga ou desliga uma lista ordenada."
 
 msgid "Toggle bold formatting."
 msgstr "Liga ou desliga o negrito."
-
-msgid "Toggle header column"
-msgstr "Alternar coluna de cabeçalho"
-
-msgid "Toggle header row"
-msgstr "Alternar linha de cabeçalho"
 
 msgid "Toggle heading {level}"
 msgstr ""

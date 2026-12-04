@@ -1338,9 +1338,6 @@ msgstr "اپنی کہانی کے پس منظر کی دنیا بنائیں اور
 msgid "Bullet list"
 msgstr "بلٹ فہرست"
 
-msgid "Bullet List"
-msgstr "بلٹ فہرست"
-
 msgid "Bulleted list"
 msgstr ""
 
@@ -1604,9 +1601,6 @@ msgid "Code"
 msgstr "کوڈ"
 
 msgid "Code block"
-msgstr "کوڈ بلاک"
-
-msgid "Code Block"
 msgstr "کوڈ بلاک"
 
 msgid "Code block language: {currentLabel}. Click to change."
@@ -2430,6 +2424,9 @@ msgstr "اطلاع برخاست کریں"
 
 msgid "Display text"
 msgstr "ظاہری متن"
+
+msgid "Divider"
+msgstr ""
 
 msgid "Doc mention suggestions"
 msgstr "دستاویز کے ذکر کی تجاویز"
@@ -3530,6 +3527,12 @@ msgstr "سخت وقفہ"
 msgid "Hard to use"
 msgstr "استعمال میں مشکل"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
 msgstr ""
 
@@ -3857,11 +3860,11 @@ msgstr "دستاویزات کے آر پار گروپ بندی کے لیے اِن
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "KaTeX سے رینڈر کی گئی اِن لائن LaTeX ریاضی۔"
 
-msgid "Inline Math"
-msgstr "اِن لائن ریاضی"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "اِن لائن ریاضی کی خصوصیات"
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline row for a downloadable file. Drag-drop also works."
 msgstr "قابلِ ڈاؤن لوڈ فائل کے لیے اِن لائن قطار۔ کھینچ کر چھوڑنا بھی کام کرتا ہے۔"
@@ -4308,6 +4311,9 @@ msgid "MCP"
 msgstr ""
 
 msgid "Me (@{mine})"
+msgstr ""
+
+msgid "Media and files"
 msgstr ""
 
 msgid "Medium section heading."
@@ -4820,11 +4826,11 @@ msgstr "کوئی مماثل ریپازٹری نہیں۔"
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "{docName} میں اس فیلڈ کے متن سے ملتا ہوا مرر کا کوئی ماخذ بلاک نہیں ہے۔ سب دیکھنے کے لیے اسے خالی کریں۔"
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "{docName} میں مرر کے ماخذ کا کوئی بلاک نہیں ہے"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "کوئی جانے والا نہیں"
@@ -5032,6 +5038,9 @@ msgstr ""
 
 msgid "Number"
 msgstr "عدد"
+
+msgid "Numbered list"
+msgstr ""
 
 msgid "Numbered list of items."
 msgstr "آئٹمز کی نمبر شدہ فہرست۔"
@@ -5261,9 +5270,6 @@ msgstr "یا اس کے بجائے براؤزر سے سائن اِن کرنے ک�
 msgid "Ordered list"
 msgstr "مرتب فہرست"
 
-msgid "Ordered List"
-msgstr "مرتب فہرست"
-
 msgid "Organization connectors"
 msgstr ""
 
@@ -5347,6 +5353,9 @@ msgstr "صفحہ نہیں ملا"
 
 msgid "page-name"
 msgstr "page-name"
+
+msgid "Pages and people"
+msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "صفحات پہلی بار اسی وقت ایمبیڈ ہوتے ہیں جب کسی تلاش کو ان کی ضرورت پڑے۔"
@@ -6403,9 +6412,6 @@ msgstr "بھیجا جا رہا ہے"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "آپ کا مواد ایمبیڈ کرنے کے لیے <0>{endpointHost}</0> کو بھیجا جاتا ہے۔ پروجیکٹ سے باہر محفوظ ہوتا ہے۔"
 
-msgid "Separator"
-msgstr "علیحدہ کنندہ"
-
 msgid "Server can't open documents"
 msgstr "سرور دستاویزات نہیں کھول سکتا"
 
@@ -6856,6 +6862,9 @@ msgstr "اس پروجیکٹ میں <0>.gitquire/templates/</0> پر محفوظ۔
 msgid "Strikethrough"
 msgstr "درمیان سے کٹا ہوا"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "انداز"
 
@@ -7007,9 +7016,6 @@ msgid "Take a piece of writing from a rough idea to a finished draft to somethin
 msgstr "کسی تحریر کو خام خیال سے مکمل مسودے تک اور پھر شیئر کرنے کے قابل چیز تک لے جائیں۔ بلاگ پوسٹس، مضامین، یا کسی بھی ایسی چیز کے لیے مفید جسے آپ واضح مراحل سے گزارنا چاہتے ہیں۔"
 
 msgid "Task list"
-msgstr "کاموں کی فہرست"
-
-msgid "Task List"
 msgstr "کاموں کی فہرست"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7624,12 +7630,6 @@ msgstr "مرتب فہرست بدلیں۔"
 
 msgid "Toggle bold formatting."
 msgstr "جلی فارمیٹنگ بدلیں۔"
-
-msgid "Toggle header column"
-msgstr "ہیڈر کالم ٹوگل کریں"
-
-msgid "Toggle header row"
-msgstr "ہیڈر قطار ٹوگل کریں"
 
 msgid "Toggle heading {level}"
 msgstr ""

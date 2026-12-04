@@ -1044,7 +1044,7 @@ export const builtInComponents: JsxComponentMeta[] = [
     props: mirrorSourceProps,
     icon: 'GitBranch',
     category: 'content',
-    displayName: 'Mirror Source',
+    displayName: 'Mirror source',
     description:
       'Mark a block as the source of truth for content that appears in multiple docs. Wrap any block content; `<Mirror src="…" name="…">` references render this verbatim read-only at every call-site. Edit here, propagate everywhere.',
     searchTerms: ['mirror source', 'sync source', 'source block', 'master block', 'shared'],

@@ -1334,9 +1334,6 @@ msgstr "আপনার গল্পের পেছনের জগৎ গড�
 msgid "Bullet list"
 msgstr "বুলেট তালিকা"
 
-msgid "Bullet List"
-msgstr "বুলেট তালিকা"
-
 msgid "Bulleted list"
 msgstr ""
 
@@ -1600,9 +1597,6 @@ msgid "Code"
 msgstr "কোড"
 
 msgid "Code block"
-msgstr "কোড ব্লক"
-
-msgid "Code Block"
 msgstr "কোড ব্লক"
 
 msgid "Code block language: {currentLabel}. Click to change."
@@ -2426,6 +2420,9 @@ msgstr "বিজ্ঞপ্তি সরিয়ে দিন"
 
 msgid "Display text"
 msgstr "প্রদর্শিত লেখা"
+
+msgid "Divider"
+msgstr ""
 
 msgid "Doc mention suggestions"
 msgstr "নথি উল্লেখের পরামর্শ"
@@ -3526,6 +3523,12 @@ msgstr "কঠিন বিরতি"
 msgid "Hard to use"
 msgstr "ব্যবহার করা কঠিন"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
 msgstr ""
 
@@ -3853,11 +3856,11 @@ msgstr "ক্রস-নথি গোষ্ঠীকরণের জন্য �
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "KaTeX দিয়ে রেন্ডার করা ইনলাইন LaTeX গণিত।"
 
-msgid "Inline Math"
-msgstr "ইনলাইন গণিত"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "ইনলাইন গণিত প্রপার্টি"
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline row for a downloadable file. Drag-drop also works."
 msgstr "ডাউনলোডযোগ্য ফাইলের জন্য ইনলাইন সারি। টেনে-ফেলাও কাজ করে।"
@@ -4304,6 +4307,9 @@ msgid "MCP"
 msgstr ""
 
 msgid "Me (@{mine})"
+msgstr ""
+
+msgid "Media and files"
 msgstr ""
 
 msgid "Medium section heading."
@@ -4816,11 +4822,11 @@ msgstr "মিলে যাওয়া কোনো রিপোজিটরি
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "{docName}-এ এই ঘরের লেখার সাথে মেলে এমন কোনো মিরর উৎস ব্লক নেই। সবগুলো দেখতে এটি খালি করুন।"
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "{docName}-এ কোনো মিরর উৎস ব্লক নেই"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "কোনো বহির্গামী নেই"
@@ -5028,6 +5034,9 @@ msgstr ""
 
 msgid "Number"
 msgstr "সংখ্যা"
+
+msgid "Numbered list"
+msgstr ""
 
 msgid "Numbered list of items."
 msgstr "আইটেমের সংখ্যায়িত তালিকা।"
@@ -5257,9 +5266,6 @@ msgstr "নয়তো বদলে ব্রাউজার সাইন-ই�
 msgid "Ordered list"
 msgstr "ক্রমিক তালিকা"
 
-msgid "Ordered List"
-msgstr "ক্রমিক তালিকা"
-
 msgid "Organization connectors"
 msgstr ""
 
@@ -5343,6 +5349,9 @@ msgstr "পাতা পাওয়া যায়নি"
 
 msgid "page-name"
 msgstr "page-name"
+
+msgid "Pages and people"
+msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "কোনো অনুসন্ধানের প্রথমবার দরকার পড়লেই পাতাগুলো এমবেড করা হয়।"
@@ -6399,9 +6408,6 @@ msgstr "পাঠানো হচ্ছে"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "আপনার বিষয়বস্তু এমবেড করতে <0>{endpointHost}</0>-এ পাঠানো হয়। প্রকল্পের বাইরে সংরক্ষিত।"
 
-msgid "Separator"
-msgstr "বিভাজক"
-
 msgid "Server can't open documents"
 msgstr "সার্ভার নথি খুলতে পারছে না"
 
@@ -6852,6 +6858,9 @@ msgstr "এই প্রকল্পের <0>.gitquire/templates/</0>-এ স�
 msgid "Strikethrough"
 msgstr "কাটা দাগ"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "ধরন"
 
@@ -7003,9 +7012,6 @@ msgid "Take a piece of writing from a rough idea to a finished draft to somethin
 msgstr "একটি লেখাকে একটি কাঁচা ধারণা থেকে একটি শেষ খসড়ায়, তারপর ভাগ করার মতো কিছুতে নিয়ে যান। ব্লগ পোস্ট, প্রবন্ধ, বা এমন যেকোনো কিছুর জন্য ভালো যা আপনি স্পষ্ট ধাপে ধাপে এগিয়ে নিতে চান।"
 
 msgid "Task list"
-msgstr "কাজের তালিকা"
-
-msgid "Task List"
 msgstr "কাজের তালিকা"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7620,12 +7626,6 @@ msgstr "ক্রমিক তালিকা চালু বা বন্ধ �
 
 msgid "Toggle bold formatting."
 msgstr "গাঢ় বিন্যাস চালু বা বন্ধ করুন।"
-
-msgid "Toggle header column"
-msgstr "হেডার কলাম টগল করুন"
-
-msgid "Toggle header row"
-msgstr "হেডার সারি টগল করুন"
 
 msgid "Toggle heading {level}"
 msgstr ""

@@ -154,7 +154,7 @@ export function MathInlineView({ node, selected, getPos, editor }: NodeViewProps
           }}
         >
           <div className="text-xs font-medium text-muted-foreground mb-2">
-            <Trans>Inline Math Properties</Trans>
+            <Trans>Inline math properties</Trans>
           </div>
           <PropPanel
             descriptor={inlineMathDescriptor}

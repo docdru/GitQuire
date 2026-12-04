@@ -1338,9 +1338,6 @@ msgstr "建立並掌握你故事背後的世界。一個安放角色、地點、
 msgid "Bullet list"
 msgstr "項目符號清單"
 
-msgid "Bullet List"
-msgstr "項目符號清單"
-
 msgid "Bulleted list"
 msgstr ""
 
@@ -1604,9 +1601,6 @@ msgid "Code"
 msgstr "程式碼"
 
 msgid "Code block"
-msgstr "程式碼區塊"
-
-msgid "Code Block"
 msgstr "程式碼區塊"
 
 msgid "Code block language: {currentLabel}. Click to change."
@@ -2430,6 +2424,9 @@ msgstr "關閉這則提示"
 
 msgid "Display text"
 msgstr "顯示文字"
+
+msgid "Divider"
+msgstr ""
 
 msgid "Doc mention suggestions"
 msgstr "文件提及建議"
@@ -3530,6 +3527,12 @@ msgstr "強制換行"
 msgid "Hard to use"
 msgstr "不好用"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
 msgstr ""
 
@@ -3857,11 +3860,11 @@ msgstr "用來跨文件分組的行內主題標籤。"
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "由 KaTeX 顯示的行內 LaTeX 公式。"
 
-msgid "Inline Math"
-msgstr "行內公式"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "行內公式屬性"
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline row for a downloadable file. Drag-drop also works."
 msgstr "用來呈現可下載檔案的行內列。也可以拖放。"
@@ -4308,6 +4311,9 @@ msgid "MCP"
 msgstr ""
 
 msgid "Me (@{mine})"
+msgstr ""
+
+msgid "Media and files"
 msgstr ""
 
 msgid "Medium section heading."
@@ -4820,11 +4826,11 @@ msgstr "沒有相符的儲存庫。"
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "{docName} 中沒有與此欄位文字相符的鏡像來源區塊。清空此欄位即可查看全部。"
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "{docName} 中沒有鏡像來源區塊"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "沒有連出"
@@ -5032,6 +5038,9 @@ msgstr ""
 
 msgid "Number"
 msgstr "數字"
+
+msgid "Numbered list"
+msgstr ""
 
 msgid "Numbered list of items."
 msgstr "有編號的項目清單。"
@@ -5261,9 +5270,6 @@ msgstr "或者改用瀏覽器登入："
 msgid "Ordered list"
 msgstr "編號清單"
 
-msgid "Ordered List"
-msgstr "編號清單"
-
 msgid "Organization connectors"
 msgstr ""
 
@@ -5347,6 +5353,9 @@ msgstr "找不到頁面"
 
 msgid "page-name"
 msgstr "page-name"
+
+msgid "Pages and people"
+msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "頁面會在搜尋第一次需要它們的時候產生嵌入向量。"
@@ -6403,9 +6412,6 @@ msgstr "正在傳送"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "會送到 <0>{endpointHost}</0> 來產生你內容的嵌入向量。儲存在專案之外。"
 
-msgid "Separator"
-msgstr "分隔線"
-
 msgid "Server can't open documents"
 msgstr "伺服器無法開啟文件"
 
@@ -6856,6 +6862,9 @@ msgstr "存在這個專案的 <0>.gitquire/templates/</0> 裡。在所有資料�
 msgid "Strikethrough"
 msgstr "刪除線"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "樣式"
 
@@ -7007,9 +7016,6 @@ msgid "Take a piece of writing from a rough idea to a finished draft to somethin
 msgstr "把一段文字從粗略的想法帶到完成的初稿，再到可以拿出去分享的成品。適合部落格文章、隨筆，或任何你想分階段推進的寫作。"
 
 msgid "Task list"
-msgstr "工作清單"
-
-msgid "Task List"
 msgstr "工作清單"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7624,12 +7630,6 @@ msgstr "切換編號清單。"
 
 msgid "Toggle bold formatting."
 msgstr "切換粗體格式。"
-
-msgid "Toggle header column"
-msgstr "切換標題欄"
-
-msgid "Toggle header row"
-msgstr "切換標題列"
 
 msgid "Toggle heading {level}"
 msgstr ""

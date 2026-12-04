@@ -1338,9 +1338,6 @@ msgstr "Build and keep track of the world behind your story. A home for your cha
 msgid "Bullet list"
 msgstr "Bullet list"
 
-msgid "Bullet List"
-msgstr "Bullet List"
-
 msgid "Bulleted list"
 msgstr "Bulleted list"
 
@@ -1605,9 +1602,6 @@ msgstr "Code"
 
 msgid "Code block"
 msgstr "Code block"
-
-msgid "Code Block"
-msgstr "Code Block"
 
 msgid "Code block language: {currentLabel}. Click to change."
 msgstr "Code block language: {currentLabel}. Click to change."
@@ -2430,6 +2424,9 @@ msgstr "Dismiss notice"
 
 msgid "Display text"
 msgstr "Display text"
+
+msgid "Divider"
+msgstr "Divider"
 
 msgid "Doc mention suggestions"
 msgstr "Doc mention suggestions"
@@ -3530,6 +3527,12 @@ msgstr "Hard break"
 msgid "Hard to use"
 msgstr "Hard to use"
 
+msgid "Header column on/off"
+msgstr "Header column on/off"
+
+msgid "Header row on/off"
+msgstr "Header row on/off"
+
 msgid "Heading"
 msgstr "Heading"
 
@@ -3857,11 +3860,11 @@ msgstr "Inline hashtag for cross-doc grouping."
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "Inline LaTeX math rendered with KaTeX."
 
-msgid "Inline Math"
-msgstr "Inline Math"
+msgid "Inline math"
+msgstr "Inline math"
 
-msgid "Inline Math Properties"
-msgstr "Inline Math Properties"
+msgid "Inline math properties"
+msgstr "Inline math properties"
 
 msgid "Inline row for a downloadable file. Drag-drop also works."
 msgstr "Inline row for a downloadable file. Drag-drop also works."
@@ -4309,6 +4312,9 @@ msgstr "MCP"
 
 msgid "Me (@{mine})"
 msgstr "Me (@{mine})"
+
+msgid "Media and files"
+msgstr "Media and files"
 
 msgid "Medium section heading."
 msgstr "Medium section heading."
@@ -4820,11 +4826,11 @@ msgstr "No matching repositories."
 msgid "No mentions in pages match."
 msgstr "No mentions in pages match."
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "No Mirror Source blocks in {docName}"
+msgid "No mirror source blocks in {docName}"
+msgstr "No mirror source blocks in {docName}"
 
 msgid "No Outgoing"
 msgstr "No Outgoing"
@@ -5032,6 +5038,9 @@ msgstr "Notifications"
 
 msgid "Number"
 msgstr "Number"
+
+msgid "Numbered list"
+msgstr "Numbered list"
 
 msgid "Numbered list of items."
 msgstr "Numbered list of items."
@@ -5261,9 +5270,6 @@ msgstr "Or to use browser sign-in instead:"
 msgid "Ordered list"
 msgstr "Ordered list"
 
-msgid "Ordered List"
-msgstr "Ordered List"
-
 msgid "Organization connectors"
 msgstr "Organization connectors"
 
@@ -5347,6 +5353,9 @@ msgstr "Page not found"
 
 msgid "page-name"
 msgstr "page-name"
+
+msgid "Pages and people"
+msgstr "Pages and people"
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "Pages are embedded the first time a search needs them."
@@ -6403,9 +6412,6 @@ msgstr "Sending"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 
-msgid "Separator"
-msgstr "Separator"
-
 msgid "Server can't open documents"
 msgstr "Server can't open documents"
 
@@ -6856,6 +6862,9 @@ msgstr "Stored at <0>.gitquire/templates/</0> in this project. Available in ever
 msgid "Strikethrough"
 msgstr "Strikethrough"
 
+msgid "Structure"
+msgstr "Structure"
+
 msgid "Style"
 msgstr "Style"
 
@@ -7008,9 +7017,6 @@ msgstr "Take a piece of writing from a rough idea to a finished draft to somethi
 
 msgid "Task list"
 msgstr "Task list"
-
-msgid "Task List"
-msgstr "Task List"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7624,12 +7630,6 @@ msgstr "Toggle an ordered list."
 
 msgid "Toggle bold formatting."
 msgstr "Toggle bold formatting."
-
-msgid "Toggle header column"
-msgstr "Toggle header column"
-
-msgid "Toggle header row"
-msgstr "Toggle header row"
 
 msgid "Toggle heading {level}"
 msgstr "Toggle heading {level}"

@@ -52,7 +52,7 @@ function columnItems(showHeaderToggle: boolean): MenuItem[] {
       ? [
           {
             id: 'toggle-header-column',
-            label: msg`Toggle header column`,
+            label: msg`Header column on/off`,
             icon: Columns3,
             run: (e: Editor) => e.chain().focus().toggleHeaderColumn().run(),
           },
@@ -92,7 +92,7 @@ function rowItems(showHeaderToggle: boolean): MenuItem[] {
       ? [
           {
             id: 'toggle-header-row',
-            label: msg`Toggle header row`,
+            label: msg`Header row on/off`,
             icon: TableProperties,
             run: (e: Editor) => e.chain().focus().toggleHeaderRow().run(),
           },

@@ -1334,9 +1334,6 @@ msgstr "अपनी कहानी के पीछे की दुनिय�
 msgid "Bullet list"
 msgstr "बुलेट सूची"
 
-msgid "Bullet List"
-msgstr "बुलेट सूची"
-
 msgid "Bulleted list"
 msgstr ""
 
@@ -1600,9 +1597,6 @@ msgid "Code"
 msgstr "कोड"
 
 msgid "Code block"
-msgstr "कोड ब्लॉक"
-
-msgid "Code Block"
 msgstr "कोड ब्लॉक"
 
 msgid "Code block language: {currentLabel}. Click to change."
@@ -2426,6 +2420,9 @@ msgstr "सूचना ख़ारिज करें"
 
 msgid "Display text"
 msgstr "प्रदर्शित पाठ"
+
+msgid "Divider"
+msgstr ""
 
 msgid "Doc mention suggestions"
 msgstr "दस्तावेज़ उल्लेख सुझाव"
@@ -3526,6 +3523,12 @@ msgstr "कठोर विराम"
 msgid "Hard to use"
 msgstr "उपयोग करना कठिन"
 
+msgid "Header column on/off"
+msgstr ""
+
+msgid "Header row on/off"
+msgstr ""
+
 msgid "Heading"
 msgstr ""
 
@@ -3853,11 +3856,11 @@ msgstr "क्रॉस-दस्तावेज़ समूहन के ल�
 msgid "Inline LaTeX math rendered with KaTeX."
 msgstr "KaTeX द्वारा रेंडर किया गया इनलाइन LaTeX गणित।"
 
-msgid "Inline Math"
-msgstr "इनलाइन गणित"
+msgid "Inline math"
+msgstr ""
 
-msgid "Inline Math Properties"
-msgstr "इनलाइन गणित प्रॉपर्टी"
+msgid "Inline math properties"
+msgstr ""
 
 msgid "Inline row for a downloadable file. Drag-drop also works."
 msgstr "डाउनलोड की जा सकने वाली फ़ाइल के लिए इनलाइन पंक्ति। खींचकर छोड़ना भी काम करता है।"
@@ -4304,6 +4307,9 @@ msgid "MCP"
 msgstr ""
 
 msgid "Me (@{mine})"
+msgstr ""
+
+msgid "Media and files"
 msgstr ""
 
 msgid "Medium section heading."
@@ -4816,11 +4822,11 @@ msgstr "कोई मेल खाती रिपॉज़िटरी नह�
 msgid "No mentions in pages match."
 msgstr ""
 
-msgid "No Mirror Source block in {docName} matches the text in this field. Clear it to see them all."
-msgstr "{docName} में इस फ़ील्ड के टेक्स्ट से मेल खाने वाला कोई मिरर स्रोत ब्लॉक नहीं है। सभी देखने के लिए इसे खाली करें।"
+msgid "No mirror source block in {docName} matches the text in this field. Clear it to see them all."
+msgstr ""
 
-msgid "No Mirror Source blocks in {docName}"
-msgstr "{docName} में कोई मिरर स्रोत ब्लॉक नहीं है"
+msgid "No mirror source blocks in {docName}"
+msgstr ""
 
 msgid "No Outgoing"
 msgstr "कोई जाने वाला नहीं"
@@ -5028,6 +5034,9 @@ msgstr ""
 
 msgid "Number"
 msgstr "संख्या"
+
+msgid "Numbered list"
+msgstr ""
 
 msgid "Numbered list of items."
 msgstr "आइटम की क्रमांकित सूची।"
@@ -5257,9 +5266,6 @@ msgstr "या इसके बजाय ब्राउज़र साइन-�
 msgid "Ordered list"
 msgstr "क्रमित सूची"
 
-msgid "Ordered List"
-msgstr "क्रमित सूची"
-
 msgid "Organization connectors"
 msgstr ""
 
@@ -5343,6 +5349,9 @@ msgstr "पेज नहीं मिला"
 
 msgid "page-name"
 msgstr "page-name"
+
+msgid "Pages and people"
+msgstr ""
 
 msgid "Pages are embedded the first time a search needs them."
 msgstr "पेज पहली बार तभी एम्बेड होते हैं जब किसी खोज को उनकी ज़रूरत पड़ती है।"
@@ -6399,9 +6408,6 @@ msgstr "भेजा जा रहा है"
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "आपकी सामग्री एम्बेड करने के लिए <0>{endpointHost}</0> को भेजा गया। प्रोजेक्ट के बाहर सहेजा गया।"
 
-msgid "Separator"
-msgstr "विभाजक"
-
 msgid "Server can't open documents"
 msgstr "सर्वर दस्तावेज़ नहीं खोल सकता"
 
@@ -6852,6 +6858,9 @@ msgstr "इस प्रोजेक्ट में <0>.gitquire/templates/</0>
 msgid "Strikethrough"
 msgstr "काटा हुआ"
 
+msgid "Structure"
+msgstr ""
+
 msgid "Style"
 msgstr "शैली"
 
@@ -7003,9 +7012,6 @@ msgid "Take a piece of writing from a rough idea to a finished draft to somethin
 msgstr "किसी लेखन को एक कच्चे विचार से तैयार मसौदे तक और फिर साझा करने लायक चीज़ तक ले जाएँ। ब्लॉग पोस्ट, निबंध, या ऐसी किसी भी चीज़ के लिए अच्छा जिसे आप स्पष्ट चरणों से गुज़ारना चाहते हैं।"
 
 msgid "Task list"
-msgstr "कार्य सूची"
-
-msgid "Task List"
 msgstr "कार्य सूची"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
@@ -7620,12 +7626,6 @@ msgstr "क्रमित सूची चालू या बंद करे�
 
 msgid "Toggle bold formatting."
 msgstr "गाढ़ी फ़ॉर्मैटिंग चालू या बंद करें।"
-
-msgid "Toggle header column"
-msgstr "हेडर कॉलम टॉगल करें"
-
-msgid "Toggle header row"
-msgstr "हेडर पंक्ति टॉगल करें"
 
 msgid "Toggle heading {level}"
 msgstr ""

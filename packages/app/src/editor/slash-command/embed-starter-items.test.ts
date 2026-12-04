@@ -25,7 +25,7 @@ function makeContext(): { ctx: SlashCommandContext; getInserted: () => InsertedN
 }
 
 describe('getEmbedStarterItems', () => {
-  test('exposes the generic blank-HTML entry plus one item per shared starter, all in the embed category', () => {
+  test('exposes the generic blank-HTML entry plus one item per shared starter, all in the advanced group', () => {
     const items = getEmbedStarterItems();
     const expectedNames = [
       'embed-starter-html',
@@ -33,7 +33,7 @@ describe('getEmbedStarterItems', () => {
     ];
     expect(items.map((i) => i.name)).toEqual(expectedNames);
     for (const item of items) {
-      expect(item.category).toBe('embed');
+      expect(item.category).toBe('advanced');
       expect(typeof item.command).toBe('function');
       expect(item.preview).toBeDefined();
       expect(typeof item.preview?.render).toBe('function');
