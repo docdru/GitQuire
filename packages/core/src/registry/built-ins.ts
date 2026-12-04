@@ -1108,7 +1108,9 @@ export const builtInComponents: JsxComponentMeta[] = [
         'example',
       ]);
       const rawType = props?.type ?? 'note';
-      const type = (ACCEPTED_TYPES.has(rawType.toLowerCase()) ? rawType : 'note').toUpperCase();
+      const type = (
+        ACCEPTED_TYPES.has(rawType.toLowerCase()) || /^[a-z]+$/i.test(rawType) ? rawType : 'note'
+      ).toUpperCase();
       const suffix = props?.collapsible ? (props.defaultOpen === false ? '-' : '+') : '';
       const titleSegment = props?.title ? ` ${props.title}` : '';
       const marker = {
