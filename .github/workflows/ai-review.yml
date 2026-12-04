@@ -35,5 +35,5 @@ jobs:
       - uses: docdru/ai-review@c7651c00f0296dfb66c0c4f44e6e718432cc971a
         with:
           provider: ${{ matrix.provider }}
-          mistral-api-key: ${{ secrets.MISTRAL_API_KEY }}
-          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          mistral-api-key: ${{ matrix.provider == 'mistral' && secrets.MISTRAL_API_KEY || '' }}
+          anthropic-api-key: ${{ matrix.provider == 'anthropic' && secrets.ANTHROPIC_API_KEY || '' }}
