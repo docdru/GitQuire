@@ -20,6 +20,10 @@ export function MirrorSource(props: MirrorSourceProps) {
 
   const copyAsMirror = () => {
     if (!docName || !name) return;
+    if (!navigator.clipboard?.writeText) {
+      toast.error(t`Could not copy to the clipboard.`);
+      return;
+    }
     navigator.clipboard.writeText(mirrorTagFor(docName, name)).then(
       () => toast.success(t`Mirror copied. Paste it into another page to show this content there.`),
       () => toast.error(t`Could not copy to the clipboard.`),
