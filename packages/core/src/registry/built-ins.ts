@@ -12,6 +12,7 @@ import {
   pdfEmbedTitle,
   pdfFileName,
 } from '../gitquire/pdf-embed.ts';
+import { decodeEntityRefs } from '../markdown/entity-ref-guard.ts';
 import { authoredImageUrl } from '../markdown/resolve-image-url.ts';
 import { emitMdxJsx } from '../markdown/serialize-helpers.ts';
 import { isLoomUrl } from '../utils/loom-embed.ts';
@@ -777,6 +778,13 @@ function escapeHtmlText(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+function summaryHtmlMatches(html: string, title: string, level: string | null): boolean {
+  const m = html.match(/^<h([1-3])>([\s\S]*?)<\/h\1>$/i);
+  const inner = m ? m[2] : html;
+  if ((m ? m[1] : null) !== level) return false;
+  return decodeEntityRefs(inner.replace(/<[^>]*>/g, '')).trim() === title;
+}
+
 function escapeSummaryText(value: string): string {
   return escapeHtmlText(value).replace(/\{/g, '&#123;').replace(/\}/g, '&#125;');
 }
@@ -1273,7 +1281,10 @@ export const builtInComponents: JsxComponentMeta[] = [
         p?.heading === '1' || p?.heading === '2' || p?.heading === '3' ? p.heading : null;
       const titleHtml = trimmedTitle ? escapeSummaryText(trimmedTitle) : '';
       const summaryBody = level ? `<h${level}>${titleHtml}</h${level}>` : titleHtml;
-      const summaryInner = p?.summaryHtml ? p.summaryHtml : summaryBody;
+      const summaryInner =
+        p?.summaryHtml && summaryHtmlMatches(p.summaryHtml, trimmedTitle ?? '', level)
+          ? p.summaryHtml
+          : summaryBody;
       const summary = summaryInner ? `<summary>${summaryInner}</summary>` : '';
       return {
         type: 'mdxJsxFlowElement' as const,
