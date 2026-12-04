@@ -3649,9 +3649,6 @@ msgstr "Sembunyikan bilah sisi"
 msgid "Hide this file"
 msgstr "Sembunyikan berkas ini"
 
-msgid "Highlight"
-msgstr "Sorotan"
-
 msgid "Highlight tips, warnings, and notes."
 msgstr "Menyoroti tip, peringatan, dan catatan."
 
@@ -3942,9 +3939,6 @@ msgstr "Item {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "Lompat ke sumber markdown untuk blok di posisi kursor, terpusat dan tersorot."
 
 msgid "just now"
 msgstr "baru saja"
@@ -6279,7 +6273,7 @@ msgstr "Cari emoji"
 msgid "Search failed."
 msgstr "Pencarian gagal."
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -7657,9 +7651,6 @@ msgstr "Blok lipat"
 msgid "Toggle a bullet list."
 msgstr "Menyalakan atau mematikan daftar berpoin."
 
-msgid "Toggle a fenced code block."
-msgstr "Menyalakan atau mematikan blok kode berpagar."
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "Menyalakan atau mematikan komentar sumber lewat CodeMirror."
 
@@ -7677,9 +7668,6 @@ msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "Menyalakan atau mematikan tingkat judul 1 sampai 6."
-
-msgid "Toggle highlight formatting."
-msgstr "Menyalakan atau mematikan format sorotan."
 
 msgid "Toggle inline code formatting."
 msgstr "Menyalakan atau mematikan format kode sebaris."
@@ -8080,9 +8068,6 @@ msgstr "Lihat sebagai teks"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "Lihat perbedaan untuk suntingan {burstNumber} pada {docName}"
-
-msgid "View in source"
-msgstr "Lihat di sumber"
 
 msgid "View in source markdown"
 msgstr "Lihat di markdown sumber"

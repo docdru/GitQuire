@@ -574,12 +574,12 @@ test.describe('header-search-pill — Electron host & sidebar-state', () => {
       .poll(async () => sidebar.getAttribute('data-state'), { timeout: 5_000 })
       .toBe('expanded');
 
-    await page.keyboard.press('Alt+Meta+s');
+    await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyS`);
     await expect
       .poll(async () => sidebar.getAttribute('data-state'), { timeout: 5_000 })
       .toBe('collapsed');
 
-    await page.keyboard.press('Alt+Meta+s');
+    await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyS`);
     await expect
       .poll(async () => sidebar.getAttribute('data-state'), { timeout: 5_000 })
       .toBe('expanded');

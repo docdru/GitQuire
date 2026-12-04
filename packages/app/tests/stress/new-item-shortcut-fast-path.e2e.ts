@@ -46,7 +46,7 @@ async function pressNewItemShortcut(page: Page): Promise<void> {
     null,
     { timeout: 1_000 },
   );
-  await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta' : 'Control'}+Alt+KeyN`);
+  await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+Equal`);
 }
 
 test.describe('new-item shortcut fast path', () => {

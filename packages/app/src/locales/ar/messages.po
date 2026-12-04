@@ -3653,9 +3653,6 @@ msgstr "إخفاء الشريط الجانبي"
 msgid "Hide this file"
 msgstr "إخفاء هذا الملف"
 
-msgid "Highlight"
-msgstr "تظليل"
-
 msgid "Highlight tips, warnings, and notes."
 msgstr "أبرِز النصائح والتحذيرات والملاحظات."
 
@@ -3946,9 +3943,6 @@ msgstr "العنصر {0}"
 
 msgid "Its changes are thrown away for everyone. The live wiki stays as it is."
 msgstr ""
-
-msgid "Jump to the markdown source for the block at the cursor, centered and highlighted."
-msgstr "انتقل إلى مصدر Markdown للكتلة عند المؤشر، موسّطًا ومظللًا."
 
 msgid "just now"
 msgstr "الآن"
@@ -6283,7 +6277,7 @@ msgstr "البحث في الرموز التعبيرية"
 msgid "Search failed."
 msgstr "فشل البحث."
 
-msgid "Search files, commands, projects, and AI handoff actions. The K chord adds a link instead when text is selected in the visual editor; the P chord always opens the palette."
+msgid "Search files, commands, projects, and AI handoff actions. When text is selected in the visual editor, this adds a link instead."
 msgstr ""
 
 msgid "Search files, folders, and commands for the current workspace."
@@ -7661,9 +7655,6 @@ msgstr "كتلة قابلة للطي"
 msgid "Toggle a bullet list."
 msgstr "بدّل القائمة النقطية."
 
-msgid "Toggle a fenced code block."
-msgstr "بدّل كتلة الكود المحصورة."
-
 msgid "Toggle a source comment through CodeMirror."
 msgstr "بدّل تعليق المصدر عبر CodeMirror."
 
@@ -7681,9 +7672,6 @@ msgstr ""
 
 msgid "Toggle heading levels 1 through 6."
 msgstr "بدّل مستويات العناوين من 1 إلى 6."
-
-msgid "Toggle highlight formatting."
-msgstr "بدّل تنسيق التظليل."
 
 msgid "Toggle inline code formatting."
 msgstr "بدّل تنسيق الكود المضمَّن."
@@ -8084,9 +8072,6 @@ msgstr "العرض كنص"
 
 msgid "View diff for edit {burstNumber} of {docName}"
 msgstr "عرض فروق التعديل {burstNumber} في {docName}"
-
-msgid "View in source"
-msgstr "العرض في المصدر"
 
 msgid "View in source markdown"
 msgstr "العرض في مصدر Markdown"

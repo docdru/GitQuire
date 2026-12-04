@@ -439,7 +439,7 @@ test('constrained docking swaps sidebars, restores both, and preserves explicit 
         : Number.POSITIVE_INFINITY;
     })
     .toBeLessThanOrEqual(1);
-  await informationToggle.press('ControlOrMeta+Alt+KeyS');
+  await informationToggle.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyS`);
   await expect(files).toHaveAttribute('aria-expanded', 'true');
   await expect(informationToggle).toHaveAttribute('aria-expanded', 'false');
   await expect.poll(() => widthOf(documentColumn)).toBeGreaterThanOrEqual(300);
@@ -511,7 +511,9 @@ test('asymmetric remembered sidebar widths use one cover regime without replacin
   await expect
     .poll(async () => Math.abs((await widthOf(informationCover)) - (await widthOf(card))))
     .toBeLessThanOrEqual(1);
-  await page.locator('[data-doc-panel-back]').press('ControlOrMeta+Alt+KeyS');
+  await page
+    .locator('[data-doc-panel-back]')
+    .press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyS`);
   await expect(filesCover).toBeVisible();
   await expect(informationCover).toHaveCount(0);
   await page.locator('[data-files-back]').click();
@@ -1253,12 +1255,12 @@ test('Files and information covers replace one another without stacking', async 
   await expect(files).toBeVisible();
   await expect(visibleCovers).toHaveCount(1);
   await expect(filesBack).toBeFocused();
-  await page.keyboard.press('Alt+Meta+B');
+  await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyO`);
   await expect(files).not.toBeVisible();
   await expect(information).toBeVisible();
   await expect(visibleCovers).toHaveCount(1);
   await expect(informationBack).toBeFocused();
-  await page.keyboard.press('Alt+Meta+S');
+  await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta+Alt' : 'Alt+Shift'}+KeyS`);
   await expect(information).not.toBeVisible();
   await expect(files).toBeVisible();
   await expect(visibleCovers).toHaveCount(1);

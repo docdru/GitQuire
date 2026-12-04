@@ -244,7 +244,7 @@ describe('CommandPalette DOM behavior', () => {
   test('new-file shows its shortcut and new-folder has none', async () => {
     await renderPalette();
 
-    expect(screen.getByTestId('command-palette-new-file').textContent).toMatch(/⌥⌘ N|Ctrl Alt N/);
+    expect(screen.getByTestId('command-palette-new-file').textContent).toMatch(/⌥⌘ =|Alt Shift =/);
     expect(screen.getByTestId('command-palette-new-folder').textContent).not.toMatch(
       /⇧⌘ N|Ctrl Shift N/,
     );
@@ -830,22 +830,14 @@ describe('CommandPalette ⌘K — overlay gate', () => {
     expect(onOpenChange).toHaveBeenCalledWith(true);
   });
 
-  test('opens on ⌥⌘P with nothing else open', async () => {
+  test('leaves ⌥⌘P to the browser', async () => {
     const { CommandPalette } = await import('./CommandPalette');
     const onOpenChange = vi.fn(() => {});
     render(<CommandPalette open={false} onOpenChange={onOpenChange} />);
 
     fireEvent.keyDown(document.body, { key: 'π', code: 'KeyP', metaKey: true, altKey: true });
 
-    expect(onOpenChange).toHaveBeenCalledWith(true);
-  });
-
-  test('closes itself on ⌥⌘P while it is the open layer', async () => {
-    const { onOpenChange } = await renderPalette();
-
-    fireEvent.keyDown(document.body, { key: 'π', code: 'KeyP', metaKey: true, altKey: true });
-
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(onOpenChange).not.toHaveBeenCalled();
   });
 
   test('leaves ⌘P to the browser so a page can be printed', async () => {
