@@ -457,6 +457,14 @@ const toggleProps: PropDef[] = [
     omitOnDefault: true,
     description: 'Title style: normal text (`none`) or heading level 1, 2 or 3',
   },
+  {
+    name: 'summaryHtml',
+    type: 'string',
+    required: false,
+    hidden: true,
+    advanced: true,
+    description: 'Source `<summary>` content kept as written when it holds HTML tags.',
+  },
 ];
 
 const gfmCalloutProps: PropDef[] = [
@@ -475,6 +483,7 @@ const htmlDetailsToggleProps: PropDef[] = [
   toggleProps[4],
   toggleProps[5],
   toggleProps[6],
+  toggleProps[7],
 ];
 
 const htmlAlignBlockProps: PropDef[] = [
@@ -1247,7 +1256,14 @@ export const builtInComponents: JsxComponentMeta[] = [
     translateProps: (props) => props,
     serialize: (node, ctx) => {
       const p = node.attrs.props as
-        | { title?: string; defaultOpen?: boolean; name?: string; id?: string; heading?: string }
+        | {
+            title?: string;
+            defaultOpen?: boolean;
+            name?: string;
+            id?: string;
+            heading?: string;
+            summaryHtml?: string;
+          }
         | undefined;
       const open = p?.defaultOpen ? ' open' : '';
       const nameAttr = p?.name ? ` name="${escapeHtmlAttr(p.name)}"` : '';
@@ -1257,7 +1273,8 @@ export const builtInComponents: JsxComponentMeta[] = [
         p?.heading === '1' || p?.heading === '2' || p?.heading === '3' ? p.heading : null;
       const titleHtml = trimmedTitle ? escapeSummaryText(trimmedTitle) : '';
       const summaryBody = level ? `<h${level}>${titleHtml}</h${level}>` : titleHtml;
-      const summary = summaryBody ? `<summary>${summaryBody}</summary>` : '';
+      const summaryInner = p?.summaryHtml ? p.summaryHtml : summaryBody;
+      const summary = summaryInner ? `<summary>${summaryInner}</summary>` : '';
       return {
         type: 'mdxJsxFlowElement' as const,
         name: 'HtmlDetailsToggle',
