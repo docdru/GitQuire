@@ -260,6 +260,7 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
           place = null;
           selected = 0;
           moved = false;
+          pagesPromise = null;
         },
       };
     }),
