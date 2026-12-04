@@ -85,6 +85,23 @@ describe('GitHub-native block forms', () => {
     expect(rewrite(written)).toBe(written);
   });
 
+  test.each([
+    '<summary><b>Setup</b></summary>',
+    '<summary><code>npm i</code> first</summary>',
+    '<summary><h3><a href="#x">Linked</a></h3></summary>',
+  ])('a summary with HTML tags is written back as it was: %s', (summary) => {
+    const input = `<details>\n${summary}\n\nBody\n\n</details>\n`;
+    expect(first(input).attrs?.props).toMatchObject({ summaryHtml: summary.slice(9, -10) });
+    expect(rewrite(input)).toBe(input);
+  });
+
+  test.each([
+    '<div align="center">\n\nCentered\n\n</div>\n\nAfter\n',
+    'Before\n\n\n<div align="center">\n\nCentered\n\n</div>\n\n\nAfter\n',
+  ])('blank lines around an align block are kept', (input) => {
+    expect(rewrite(input)).toBe(input);
+  });
+
   test('a toggle inside a toggle stays nested', () => {
     const input =
       '<details>\n<summary>Outer</summary>\n\n<details>\n<summary>Inner</summary>\n\nIn\n\n</details>\n\nTail\n\n</details>\n';

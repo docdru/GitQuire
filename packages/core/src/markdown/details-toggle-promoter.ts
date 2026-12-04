@@ -38,16 +38,30 @@ function parseDetailsAttrs(rawAttrs: string | undefined): {
 
 const HEADING_SUMMARY_RE = /^<h([1-3])>([\s\S]*?)<\/h\1>$/i;
 
-function splitSummary(raw: string | undefined): { title: string | null; heading: string | null } {
+const SUMMARY_TAG_RE = /<[A-Za-z/!]/;
+
+interface SummaryParts {
+  title: string | null;
+  heading: string | null;
+  summaryHtml: string | null;
+}
+
+function splitSummary(raw: string | undefined): SummaryParts {
   const trimmed = raw?.trim() ?? '';
   const m = trimmed.match(HEADING_SUMMARY_RE);
-  if (m) return { title: decodeEntityRefs(m[2].trim()) || null, heading: m[1] };
-  return { title: decodeEntityRefs(trimmed) || null, heading: null };
+  const inner = m ? m[2].trim() : trimmed;
+  const heading = m ? m[1] : null;
+  if (SUMMARY_TAG_RE.test(inner)) {
+    const text = decodeEntityRefs(inner.replace(/<[^>]*>/g, '')).trim();
+    return { title: text || null, heading, summaryHtml: trimmed };
+  }
+  return { title: decodeEntityRefs(inner) || null, heading, summaryHtml: null };
 }
 
 function buildToggleAttrs(opts: {
   title: string | null;
   heading: string | null;
+  summaryHtml: string | null;
   defaultOpen: boolean;
   name: string | null;
   id: string | null;
@@ -58,6 +72,9 @@ function buildToggleAttrs(opts: {
   }
   if (opts.heading !== null) {
     attrs.push({ type: 'mdxJsxAttribute', name: 'heading', value: opts.heading });
+  }
+  if (opts.summaryHtml !== null) {
+    attrs.push({ type: 'mdxJsxAttribute', name: 'summaryHtml', value: opts.summaryHtml });
   }
   if (opts.defaultOpen) {
     attrs.push({ type: 'mdxJsxAttribute', name: 'defaultOpen', value: null });
@@ -88,7 +105,7 @@ function promoteSingleLineParagraph(paragraph: Paragraph): MdxJsxFlowElement | n
   if (!m) return null;
 
   const { defaultOpen, name, id } = parseDetailsAttrs(m[1]);
-  const { title, heading } = splitSummary(m[2]);
+  const summary = splitSummary(m[2]);
   const bodyText = m[3].trim();
 
   const children: FlowChildren = bodyText
@@ -100,16 +117,14 @@ function promoteSingleLineParagraph(paragraph: Paragraph): MdxJsxFlowElement | n
   return {
     type: 'mdxJsxFlowElement',
     name: 'HtmlDetailsToggle',
-    attributes: buildToggleAttrs({ title, heading, defaultOpen, name, id }),
+    attributes: buildToggleAttrs({ ...summary, defaultOpen, name, id }),
     children,
     position: paragraph.position,
   };
 }
 
-interface OpenerMatch {
+interface OpenerMatch extends SummaryParts {
   closerIdx: number;
-  title: string | null;
-  heading: string | null;
   defaultOpen: boolean;
   name: string | null;
   id: string | null;
@@ -137,7 +152,7 @@ function findOpenerMatch(children: Nodes[], startIdx: number, source: string): O
   if (!openerMatch) return null;
 
   const { defaultOpen, name, id } = parseDetailsAttrs(openerMatch[1]);
-  const { title, heading } = splitSummary(openerMatch[2]);
+  const summary = splitSummary(openerMatch[2]);
 
   let depth = 0;
   for (let j = startIdx + 1; j < children.length; j++) {
@@ -149,7 +164,7 @@ function findOpenerMatch(children: Nodes[], startIdx: number, source: string): O
       continue;
     }
     if (CLOSER_RE.test(candidateText)) {
-      if (depth === 0) return { closerIdx: j, title, heading, defaultOpen, name, id };
+      if (depth === 0) return { closerIdx: j, ...summary, defaultOpen, name, id };
       depth--;
       continue;
     }
