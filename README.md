@@ -4,7 +4,7 @@
 
 # GitQuire
 
-**A collaborative, WYSIWYG Markdown wiki for small teams, with GitHub as the backend.**
+**A collaborative, WYSIWYG Markdown wiki for small teams, with GitHub or Forgejo as the backend.**
 
 [![Checks](https://github.com/docdru/GitQuire/actions/workflows/checks.yml/badge.svg)](https://github.com/docdru/GitQuire/actions/workflows/checks.yml)
 [![Docs site](https://github.com/docdru/GitQuire/actions/workflows/pages.yml/badge.svg)](https://github.com/docdru/GitQuire/actions/workflows/pages.yml)
@@ -23,7 +23,7 @@
 </p>
 
 Write together in a Notion-like editor while every page, link and comment stays a plain Markdown
-file in your GitHub repository. No database to back up, no lock-in: if GitQuire disappears
+file in your Git repository on GitHub or Forgejo. No database to back up, no lock-in: if GitQuire disappears
 tomorrow, your wiki is still a folder of `.md` files with full history.
 
 > **Status:** early, but usable. All phases of the [roadmap](#roadmap) are in; what comes next
@@ -38,12 +38,12 @@ https://github.com/user-attachments/assets/3d05b1b7-4bb0-49a9-bdce-a96963d5a31a
 ### ✍️ Write together
 
 A WYSIWYG editor with live cursors, so a meeting can take notes in one page at the same time.
-Between meetings, edits are committed to `main` automatically after a short pause, under each
-person's own GitHub name.
+Between meetings, edits are committed to the repository's default branch automatically after a short
+pause, under each person's own name on the Git host.
 
 ### 🌿 Plain Markdown in Git
 
-Every page is a `.md` file in a GitHub repository. Pull it, grep it, edit it in your own editor
+Every page is a `.md` file in a Git repository. Pull it, grep it, edit it in your own editor
 or let a script generate it; GitQuire picks up the changes. File names are kept link-friendly:
 *Meeting Notes 2026* is saved as `meeting-notes-2026.md`.
 
@@ -92,7 +92,8 @@ they are saved.
 
 ### 🔔 Mentions that reach people
 
-An **@** inbox in the header lists every comment thread where someone mentioned you. Mentions can also
+An **@** inbox in the header lists every comment thread and open action item where someone mentioned
+you, and a second tab lists where you are named in the text of a page. Mentions can also
 go out by email (after the address is confirmed) or be posted to Slack, Teams, Discord, Mattermost
 or Rocket.Chat.
 
@@ -124,6 +125,7 @@ every checkbox across the wiki, grouped by page, due date or person. Ticking an 
 A **timeline** lists pages with a date property, such as meeting notes, newest first by month, with
 attendees, decisions (a list under a "Decisions" heading, or lines starting with `Decision:`) and
 open action items. **New meeting note** creates `meeting-notes/<today>.md`.
+A **mentions** tab lists every `@mention` in the text of the wiki's pages, for you or anyone.
 
 **Save as page** stores the open view as a page in `views/` with a `gitquire-view` block, which
 shows the view live; the block works in any page:
@@ -153,7 +155,7 @@ features, so it can add a view, a mirror or typed links when you ask.
 ### 🤖 Bring your own AI agent
 
 Each person connects their own Claude (or other MCP-capable) agent with a personal token, or
-adds GitQuire as a connector in Claude on the web and on phones. Agent edits show up live and are
+adds GitQuire as a connector in Claude on the web and on phones, or in Mistral's Le Chat. Agent edits show up live and are
 committed with that person as the author. Agents also see a page's open comment threads, so
 "@claude, tighten this paragraph" in a comment is a request your agent picks up.
 
@@ -191,14 +193,14 @@ email and chat notifications, AI agent access and upgrades.
 Done:
 
 1. **Shared server in Docker** with CI and a published image.
-2. **GitHub sign-in**, live editing on `main`, per-user commit authorship.
+2. **GitHub sign-in**, live editing on the default branch, per-user commit authorship.
 3. **Drafts**: each person works on the live wiki or in a draft of their own; review requests with
    mentions, word-by-word changes, publish, and merging in live changes (branches and pull requests
    underneath).
 4. **Comments stored in the Markdown files**: threads, editing, simultaneous comments, a mention
    inbox, email and chat notifications.
-5. **Mobile**: toolbar above the keyboard, installable as a home-screen app. The touch link
-   picker is in review (#26).
+5. **Mobile**: toolbar above the keyboard with a touch link picker, installable as a home-screen
+   app.
 6. **Linking**: naming rules, rename rewrite, backlinks, a broken-link list, and optional typed
    links (`supersedes:: [[Decision 9]]` or a property) shown in links, backlinks and the graph.
 7. **Pages as objects**: table, board and action items from frontmatter and task lists.

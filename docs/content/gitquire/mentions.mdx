@@ -4,7 +4,7 @@ icon: LuAtSign
 description: See where teammates mentioned you, and get mentions by email or in your team chat.
 ---
 
-Mention a teammate with `@` and their GitHub username, in a comment or in an action item. GitQuire
+Mention a teammate with `@` and their username on the Git host, in a comment or in an action item. GitQuire
 tells them in three ways: in the app, by email if they want it, and in a team chat if the server is
 set up for it.
 
@@ -48,7 +48,7 @@ comment; it is marked read. Action items that already mentioned you when this fe
 listed as read and are not mailed or posted.
 **Mark all as read** clears the count.
 
-The inbox needs [GitHub sign-in](./github-sign-in.mdx), because it has to know who is asking. The
+The inbox knows who is asking from your sign-in with the Git host. The
 mentions themselves stay in the pages, in Git. Only who has read what is kept per wiki on the
 server in `.gitquire/local/gitquire/mentions.json`, outside Git; the email setting below belongs to
 your account and is kept with your other personal data on the server. The team
@@ -154,8 +154,7 @@ with the reason.
 Mentions that exist when the webhook is first set up are not posted. At most 60 posts go out an
 hour. After a network or server error, or when the webhook is missing (for example a deleted Slack
 app), GitQuire tries again with a growing pause, up to an hour. A post the service refuses is
-skipped and logged. Run one GitQuire server per content folder, or each would post every
-mention.
+skipped and logged. Run one GitQuire container per volume, or each would post every mention.
 
 Comment text and page names are sent to the chat service, so only use a channel the whole team
 may read.
