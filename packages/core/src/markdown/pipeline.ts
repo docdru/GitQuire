@@ -45,7 +45,7 @@ import { mergedPostParseWalkerPlugin } from './merged-walker.ts';
 import { mermaidPromoterPlugin } from './mermaid-promoter.ts';
 import { nonRenderingContextDemotePlugin } from './non-rendering-context-demote.ts';
 import { protectParserSource } from './parser-reservations.ts';
-import { positionAwareBlankLineJoin } from './position-aware-join.ts';
+import { htmlBoundaryBlankLineJoin, positionAwareBlankLineJoin } from './position-aware-join.ts';
 import { remarkMdxAgnostic } from './remark-mdx-agnostic.ts';
 import { singleDollarMathPromoterPlugin } from './single-dollar-math-promoter.ts';
 import { stripTrailingEdge } from './strip-trailing-edge.ts';
@@ -153,7 +153,7 @@ export function createSerializeProcessor(
       bullet: '-',
       fences: true,
       rule: '-',
-      join: [positionAwareBlankLineJoin],
+      join: [htmlBoundaryBlankLineJoin, positionAwareBlankLineJoin],
       ...(opts.toMarkdownHandlers ? { handlers: opts.toMarkdownHandlers } : {}),
     });
   processor.freeze();

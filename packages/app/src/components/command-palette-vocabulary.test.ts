@@ -49,6 +49,8 @@ const INTENTS: ReadonlyArray<readonly [string, string]> = [
   ['files panel', 'toggle-sidebar'],
   ['show graph', 'open-graph'],
   ['graph view', 'open-graph'],
+  ['slideshow', 'present-page'],
+  ['slides', 'present-page'],
 
   ['expand folders', 'expand-all-tree'],
   ['collapse folders', 'collapse-all-tree'],

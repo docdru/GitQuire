@@ -154,7 +154,7 @@ test.describe('re-docking a pane by its tab strip', () => {
       '',
     );
 
-    await runPaletteCommand(page, 'Move Agents to the left', 'move-agents-left');
+    await runPaletteCommand(page, 'Move AI chat to the left', 'move-agents-left');
 
     await expect.poll(() => agentsSitsLeftOfEditor(page)).toBe(true);
   });

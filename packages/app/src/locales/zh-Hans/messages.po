@@ -1861,6 +1861,9 @@ msgstr "已复制 {selectedSlot}"
 msgid "Copied full path"
 msgstr "已复制完整路径"
 
+msgid "Copied presentation link"
+msgstr ""
+
 msgid "Copied relative path"
 msgstr "已复制相对路径"
 
@@ -1900,6 +1903,9 @@ msgstr "复制完整路径，不含工作区"
 msgid "Copy path"
 msgstr "复制路径"
 
+msgid "Copy presentation link"
+msgstr ""
+
 msgid "Copy selected file or folder"
 msgstr "复制选中的文件或文件夹"
 
@@ -1932,6 +1938,9 @@ msgstr "无法复制完整路径"
 
 msgid "Could not copy relative path"
 msgstr "无法复制相对路径"
+
+msgid "Could not copy the link"
+msgstr ""
 
 msgid "Could not copy to the clipboard."
 msgstr ""
@@ -2416,9 +2425,6 @@ msgstr "禁用 {id}"
 msgid "Disable semantic search"
 msgstr "关闭语义搜索"
 
-msgid "Disable Slidev"
-msgstr "禁用 Slidev"
-
 msgid "Disable Themes"
 msgstr "禁用主题"
 
@@ -2816,9 +2822,6 @@ msgstr "启用插件"
 msgid "Enable semantic search"
 msgstr "开启语义搜索"
 
-msgid "Enable Slidev"
-msgstr "启用 Slidev"
-
 msgid "Enable Themes"
 msgstr "启用主题"
 
@@ -2942,6 +2945,9 @@ msgstr "已排除的文件 {identity}。转到引用位置。"
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "已排除的图片 {identity}。转到引用位置。"
+
+msgid "Exit full screen"
+msgstr ""
 
 msgid "Expand"
 msgstr "展开"
@@ -3137,9 +3143,6 @@ msgstr "重新排序失败"
 
 msgid "Failed to save content rules — {0}"
 msgstr "保存内容规则失败——{0}"
-
-msgid "Failed to save Slidev setting"
-msgstr "保存 Slidev 设置失败"
 
 msgid "Failed to save the schema field"
 msgstr "保存架构字段失败"
@@ -3377,6 +3380,9 @@ msgstr "frontmatter 架构"
 
 msgid "Full path"
 msgstr "完整路径"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Game over · press <0>Space</0> to play again"
 msgstr "游戏结束 · 按<0>空格</0>再玩一次"
@@ -3632,8 +3638,8 @@ msgstr "隐藏 {0} 编辑器"
 msgid "Hide advanced"
 msgstr "隐藏高级选项"
 
-msgid "Hide Agents"
-msgstr "隐藏「智能体」"
+msgid "Hide AI chat"
+msgstr ""
 
 msgid "Hide document panel"
 msgstr "隐藏文档面板"
@@ -4502,17 +4508,17 @@ msgstr ""
 msgid "Move \"{title}\" to"
 msgstr ""
 
-msgid "Move Agents to the bottom edge of the window"
-msgstr "将「智能体」移到窗口底部边缘"
+msgid "Move AI chat to the bottom edge of the window"
+msgstr ""
 
-msgid "Move Agents to the left edge of the window"
-msgstr "将「智能体」移到窗口左边缘"
+msgid "Move AI chat to the left edge of the window"
+msgstr ""
 
-msgid "Move Agents to the right edge of the window"
-msgstr "将「智能体」移到窗口右边缘"
+msgid "Move AI chat to the right edge of the window"
+msgstr ""
 
-msgid "Move Agents to the top edge of the window"
-msgstr "将「智能体」移到窗口顶部边缘"
+msgid "Move AI chat to the top edge of the window"
+msgstr ""
 
 msgid "Move between table cells"
 msgstr "在表格单元格之间移动"
@@ -4734,6 +4740,9 @@ msgid "Next match"
 msgstr "下一处匹配"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next slide"
 msgstr ""
 
 msgid "Next source diagnostic"
@@ -5255,6 +5264,9 @@ msgstr "打开链接"
 msgid "Open link in new tab"
 msgstr "在新标签页中打开链接"
 
+msgid "Open or close the AI chat panel on the right."
+msgstr ""
+
 msgid "Open or close visual-editor find."
 msgstr "打开或关闭可视化编辑器的查找。"
 
@@ -5616,8 +5628,14 @@ msgstr "正在准备搜索"
 msgid "Preparing share URL..."
 msgstr "正在准备共享 URL…"
 
-msgid "Present a document as a slide deck in its own window. Works in the GitQuire desktop app only, and needs the Slidev CLI, which you install separately. When on, it appears under Plugins in the sidebar."
-msgstr "在独立窗口中将文档演示为幻灯片。仅在 GitQuire 桌面应用中可用，并需要单独安装 Slidev CLI。启用后会显示在侧边栏的 Plugins 下。"
+msgid "Present"
+msgstr ""
+
+msgid "Present page"
+msgstr ""
+
+msgid "Presenting {title}"
+msgstr ""
 
 msgid "Press <0>Space</0> or tap the blob to start"
 msgstr "按<0>空格</0>或点击 blob 开始"
@@ -5645,6 +5663,9 @@ msgstr "上一处改动"
 
 msgid "Previous match"
 msgstr "上一处匹配"
+
+msgid "Previous slide"
+msgstr ""
 
 msgid "Private"
 msgstr "私有"
@@ -6613,8 +6634,8 @@ msgstr "在编辑器中把鼠标悬停在外部链接上，或在智能体对话
 msgid "Show advanced"
 msgstr "显示高级选项"
 
-msgid "Show Agents"
-msgstr "显示「智能体」"
+msgid "Show AI chat"
+msgstr ""
 
 msgid "Show All Files stream failed."
 msgstr ""
@@ -6652,8 +6673,8 @@ msgstr "收起"
 msgid "Show only markdown files"
 msgstr "只显示 markdown 文件"
 
-msgid "Show or hide agents"
-msgstr "显示或隐藏智能体"
+msgid "Show or hide AI chat"
+msgstr ""
 
 msgid "Show or hide document panel"
 msgstr "显示或隐藏文档面板"
@@ -6750,9 +6771,6 @@ msgstr "斜杠命令建议"
 
 msgid "Slash commands"
 msgstr "斜杠命令"
-
-msgid "Slidev"
-msgstr "Slidev"
 
 msgid "Small section heading."
 msgstr "小号章节标题。"
@@ -6921,6 +6939,9 @@ msgstr "停止修复。已修复的文件保持已修复状态。"
 
 msgid "Stop maintaining index.md"
 msgstr "停止维护 index.md"
+
+msgid "Stop presenting"
+msgstr ""
 
 msgid "Stopped fixing. Files already fixed stay fixed."
 msgstr "已停止修复。已修复的文件保持已修复状态。"
@@ -7570,6 +7591,9 @@ msgstr "这个需要查看您的文件，而不仅仅是打开的文档，因此
 msgid "This pack is already set up here."
 msgstr "这个包在这里已经设置好了。"
 
+msgid "This page could not be loaded."
+msgstr ""
+
 msgid "This page doesn't exist yet. Open it to create the page in the editor and collapse the graph."
 msgstr "这个页面还不存在。打开它即可在编辑器中创建该页面并折叠关系图。"
 
@@ -7580,6 +7604,9 @@ msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page is empty."
 msgstr ""
 
 msgid "This page is no longer at this path."
@@ -7741,9 +7768,6 @@ msgstr "显示或隐藏文档面板。"
 
 msgid "Toggle the file sidebar."
 msgstr "显示或隐藏文件侧边栏。"
-
-msgid "Toggle the right agents panel, where agent conversations live."
-msgstr "显示或隐藏右侧的智能体面板，智能体对话就在那里。"
 
 msgid "Toggle title"
 msgstr "折叠块标题"

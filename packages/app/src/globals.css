@@ -1667,7 +1667,7 @@ section[data-editor-pane-id] {
 .gq-toc {
   margin: 0 0 1rem;
   padding: 0.5rem 0.75rem;
-  border-left: 2px solid var(--border);
+  border-inline-start: 2px solid var(--border);
   font-size: 0.875rem;
 }
 

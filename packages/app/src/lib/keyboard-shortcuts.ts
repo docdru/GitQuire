@@ -153,8 +153,8 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
   {
     id: 'toggle-agent-panel',
     category: 'general',
-    title: msg`Show or hide agents`,
-    description: msg`Toggle the right agents panel, where agent conversations live.`,
+    title: msg`Show or hide AI chat`,
+    description: msg`Open or close the AI chat panel on the right.`,
     scope: msg`Global`,
     bindings: [paneBinding('⌥⌘ .', 'Period', 'Alt Shift .')],
   },

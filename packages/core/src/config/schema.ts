@@ -661,21 +661,6 @@ export const ConfigSchema = z.looseObject({
         .catch({}),
     })
     .default({ hosts: {} }),
-  slides: z
-    .looseObject({
-      enabled: z
-        .boolean()
-        .register(fieldRegistry, {
-          scope: 'user',
-          agentSettable: false,
-          reload: 'live',
-          defaultScope: 'user',
-          description:
-            'Whether the Slides plugin appears in Settings → Plugins. When on, a document whose frontmatter has `slides: true` offers an action that opens the deck in a dedicated window (desktop only, requires a resolvable slidev). A personal preference (user scope). Default off.',
-        })
-        .default(false),
-    })
-    .default({ enabled: false }),
   telemetry: z
     .looseObject({
       localSink: z
