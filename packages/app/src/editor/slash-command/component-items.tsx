@@ -337,7 +337,7 @@ export function focusInsertedComponent(
     (p) => !('hidden' in p && p.hidden) && p.type !== 'reactnode',
   );
 
-  if (descriptor.name === 'Toggle') {
+  if (descriptor.name === 'Toggle' || descriptor.name === 'HtmlDetailsToggle') {
     focusToggleTitle(editor, insertPos);
     return;
   }
@@ -429,6 +429,17 @@ function createInsertCommand(
   };
 }
 
+export const SLASH_WRITES_AS: Readonly<Record<string, string>> = {
+  Callout: 'GFMCallout',
+  Math: 'DollarMath',
+  Toggle: 'HtmlDetailsToggle',
+};
+
+function writtenDescriptor(desc: JsxComponentDescriptor): JsxComponentDescriptor {
+  const target = SLASH_WRITES_AS[desc.name];
+  return target ? getDescriptor(target) : desc;
+}
+
 const TOGGLE_HEADING_LEVELS = ['1', '2', '3'] as const;
 
 function getToggleHeadingItems(desc: JsxComponentDescriptor): SlashCommandItem[] {
@@ -437,7 +448,7 @@ function getToggleHeadingItems(desc: JsxComponentDescriptor): SlashCommandItem[]
     label: t`Toggle heading ${level}`,
     icon: resolveIcon(desc.icon),
     category: slashGroupForDescriptor(desc.name),
-    command: createInsertCommand(desc, { heading: level }),
+    command: createInsertCommand(writtenDescriptor(desc), { heading: level }),
     aliases: [`toggle h${level}`, `th${level}`, 'collapsible heading', 'fold heading'],
     description: t`Collapsible section whose title is a level ${level} heading.`,
     insertsBlockComponent: true,
@@ -503,7 +514,7 @@ export function getComponentItems(): SlashCommandItem[] {
       label: desc.displayName ?? desc.name,
       icon: resolveIcon(desc.icon),
       category: slashGroupForDescriptor(desc.name),
-      command: createInsertCommand(desc),
+      command: createInsertCommand(writtenDescriptor(desc)),
       aliases: desc.searchTerms,
       description: desc.description,
       insertsBlockComponent: true,

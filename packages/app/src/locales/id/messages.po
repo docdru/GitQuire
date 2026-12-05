@@ -4477,6 +4477,9 @@ msgstr "Lebih banyak permintaan diblokir."
 msgid "More than {0} requests were blocked by the preview's security policy"
 msgstr "Lebih dari {0} permintaan diblokir oleh kebijakan keamanan pratinjau"
 
+msgid "More types"
+msgstr ""
+
 msgid "Most capable, costs more"
 msgstr ""
 

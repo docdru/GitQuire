@@ -1,5 +1,7 @@
 import type { Blockquote, Paragraph, Root } from 'mdast';
 import type { MdxJsxAttribute, MdxJsxFlowElement } from 'mdast-util-mdx';
+import remarkGithubAlerts from 'remark-github-alerts';
+import type { Processor } from 'unified';
 import { visit } from 'unist-util-visit';
 import type { VFile } from 'vfile';
 
@@ -11,14 +13,12 @@ type CalloutType =
   | 'caution'
   | 'abstract'
   | 'info'
-  | 'todo'
   | 'success'
   | 'question'
   | 'failure'
   | 'danger'
   | 'bug'
-  | 'example'
-  | 'quote';
+  | 'example';
 
 const ACCEPTED_TYPES: ReadonlySet<string> = new Set<CalloutType>([
   'note',
@@ -28,14 +28,12 @@ const ACCEPTED_TYPES: ReadonlySet<string> = new Set<CalloutType>([
   'caution',
   'abstract',
   'info',
-  'todo',
   'success',
   'question',
   'failure',
   'danger',
   'bug',
   'example',
-  'quote',
 ]);
 
 const TYPE_ALIAS_MAP: Readonly<Record<string, CalloutType>> = {
@@ -46,14 +44,12 @@ const TYPE_ALIAS_MAP: Readonly<Record<string, CalloutType>> = {
   caution: 'caution',
   abstract: 'abstract',
   info: 'info',
-  todo: 'todo',
   success: 'success',
   question: 'question',
   failure: 'failure',
   danger: 'danger',
   bug: 'bug',
   example: 'example',
-  quote: 'quote',
   summary: 'abstract',
   tldr: 'abstract',
   check: 'success',
@@ -63,7 +59,6 @@ const TYPE_ALIAS_MAP: Readonly<Record<string, CalloutType>> = {
   fail: 'failure',
   missing: 'failure',
   error: 'danger',
-  cite: 'quote',
   idea: 'tip',
   hint: 'tip',
   warn: 'warning',
@@ -143,10 +138,10 @@ function buildCalloutElement(
   const rawBody = blockquote.children.slice(1);
   const openerLineNumber = blockquote.position?.start.line;
   const body =
-    title &&
     rawBody.length > 0 &&
     openerLineNumber !== undefined &&
-    isResidualTitleParagraph(rawBody[0], openerLineNumber)
+    isResidualTitleParagraph(rawBody[0], openerLineNumber) &&
+    (title || isEmptyParagraph(rawBody[0]))
       ? rawBody.slice(1)
       : rawBody;
 
@@ -159,6 +154,11 @@ function buildCalloutElement(
   };
 
   return element;
+}
+
+function isEmptyParagraph(node: unknown): boolean {
+  const children = (node as { children?: { type?: string; value?: string }[] }).children ?? [];
+  return children.every((child) => child.type === 'text' && !child.value?.trim());
 }
 
 function isResidualTitleParagraph(node: unknown, openerLineNumber: number): boolean {
@@ -190,11 +190,17 @@ export function calloutTransformerPlugin() {
   return (tree: Root, file: VFile) => {
     const source = typeof file.value === 'string' ? file.value : '';
 
-    visit(tree, 'blockquote', (node, index, parent) => {
-      if (parent === undefined || typeof index !== 'number') return;
+    const found: { node: Blockquote; parent: { children: unknown[] } }[] = [];
+    visit(tree, 'blockquote', (node, _index, parent) => {
+      if (parent !== undefined) found.push({ node, parent: parent as { children: unknown[] } });
+    });
+
+    for (const { node, parent } of found.reverse()) {
+      const index = parent.children.indexOf(node);
+      if (index < 0) continue;
 
       const taggedType = extractTaggedType(node);
-      if (!taggedType) return;
+      if (!taggedType) continue;
 
       let type = normalizeType(taggedType);
 
@@ -223,7 +229,7 @@ export function calloutTransformerPlugin() {
       const authoredAsAlias =
         sourceAuthoredToken.toLowerCase() !== resolvedType ? sourceAuthoredToken : null;
 
-      if (!isPluginTitleParagraph(node.children[0])) return;
+      if (!isPluginTitleParagraph(node.children[0])) continue;
 
       const element = buildCalloutElement(
         node,
@@ -232,8 +238,8 @@ export function calloutTransformerPlugin() {
         foldableMarker,
         authoredAsAlias,
       );
-      (parent.children as unknown[])[index] = element;
-    });
+      parent.children[index] = element;
+    }
   };
 }
 
@@ -245,8 +251,24 @@ const PLUGIN_ICON_MAP: Readonly<Record<string, string>> = new Proxy({} as Record
 });
 
 export const REMARK_GITHUB_ALERTS_OPTIONS = {
-  markers: '*' as const,
+  markers: Object.keys(TYPE_ALIAS_MAP),
   classPrefix: CALLOUT_CLASS_PREFIX,
   matchCaseSensitive: false,
   icons: PLUGIN_ICON_MAP,
 };
+
+export function githubAlertsPlugin(this: Processor, options: typeof REMARK_GITHUB_ALERTS_OPTIONS) {
+  const tagAlerts = remarkGithubAlerts.call(this, options) as unknown as (tree: Root) => void;
+  return (tree: Root) => {
+    const held: { type: string }[] = [];
+    visit(tree, 'blockquote', (node) => {
+      if (node.children[0]?.type !== 'paragraph') held.push(node);
+    });
+    for (const node of held) node.type = 'heldBlockquote';
+    try {
+      tagAlerts(tree);
+    } finally {
+      for (const node of held) node.type = 'blockquote';
+    }
+  };
+}

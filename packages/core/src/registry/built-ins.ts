@@ -12,6 +12,8 @@ import {
   pdfEmbedTitle,
   pdfFileName,
 } from '../gitquire/pdf-embed.ts';
+import { markLooseDetailsTags } from '../markdown/details-toggle-promoter.ts';
+import { decodeEntityRefs } from '../markdown/entity-ref-guard.ts';
 import { authoredImageUrl } from '../markdown/resolve-image-url.ts';
 import { emitMdxJsx } from '../markdown/serialize-helpers.ts';
 import { isLoomUrl } from '../utils/loom-embed.ts';
@@ -31,15 +33,14 @@ const calloutProps: PropDef[] = [
       'caution',
       'abstract',
       'info',
-      'todo',
       'success',
       'question',
       'failure',
       'danger',
       'bug',
       'example',
-      'quote',
     ],
+    enumMoreFrom: 5,
     defaultValue: 'note',
     required: false,
     description: 'Callout variant',
@@ -458,6 +459,22 @@ const toggleProps: PropDef[] = [
     omitOnDefault: true,
     description: 'Title style: normal text (`none`) or heading level 1, 2 or 3',
   },
+  {
+    name: 'summaryHtml',
+    type: 'string',
+    required: false,
+    hidden: true,
+    advanced: true,
+    description: 'Source `<summary>` content kept as written when it holds HTML tags.',
+  },
+  {
+    name: 'htmlAttrs',
+    type: 'string',
+    required: false,
+    hidden: true,
+    advanced: true,
+    description: 'Other attributes of a written `<details>` tag, such as `class`, kept as written.',
+  },
 ];
 
 const gfmCalloutProps: PropDef[] = [
@@ -475,6 +492,9 @@ const htmlDetailsToggleProps: PropDef[] = [
   toggleProps[1],
   toggleProps[4],
   toggleProps[5],
+  toggleProps[6],
+  toggleProps[7],
+  toggleProps[8],
 ];
 
 const htmlAlignBlockProps: PropDef[] = [
@@ -768,6 +788,17 @@ function escapeHtmlText(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+function summaryHtmlMatches(html: string, title: string, level: string | null): boolean {
+  const m = html.match(/^<h([1-3])>([\s\S]*?)<\/h\1>$/i);
+  const inner = m ? m[2] : html;
+  if ((m ? m[1] : null) !== level) return false;
+  return decodeEntityRefs(inner.replace(/<[^>]*>/g, '')).trim() === title;
+}
+
+function escapeSummaryText(value: string): string {
+  return escapeHtmlText(value).replace(/\{/g, '&#123;').replace(/\}/g, '&#125;');
+}
+
 function serializeWikiEmbed(node: { attrs: { props?: unknown } }): MdastNodes {
   const p = node.attrs.props as
     | {
@@ -804,7 +835,7 @@ export const builtInComponents: JsxComponentMeta[] = [
     category: 'content',
     displayName: 'Callout',
     description:
-      'Alert / admonition with 15 type variants — 5 GFM (note, tip, important, warning, caution) plus 10 extended (abstract, info, todo, success, question, failure, danger, bug, example, quote)',
+      'Alert / admonition with 13 type variants — 5 GFM (note, tip, important, warning, caution) plus 8 extended (abstract, info, success, question, failure, danger, bug, example)',
     searchTerms: [
       'note',
       'tip',
@@ -813,14 +844,12 @@ export const builtInComponents: JsxComponentMeta[] = [
       'caution',
       'abstract',
       'info',
-      'todo',
       'success',
       'question',
       'failure',
       'danger',
       'bug',
       'example',
-      'quote',
       'alert',
       'admonition',
       'callout',
@@ -1081,19 +1110,20 @@ export const builtInComponents: JsxComponentMeta[] = [
         'caution',
         'abstract',
         'info',
-        'todo',
         'success',
         'question',
         'failure',
         'danger',
         'bug',
         'example',
-        'quote',
       ]);
       const rawType = props?.type ?? 'note';
-      const type = (ACCEPTED_TYPES.has(rawType.toLowerCase()) ? rawType : 'note').toUpperCase();
+      const type = (
+        ACCEPTED_TYPES.has(rawType.toLowerCase()) || /^[a-z]+$/i.test(rawType) ? rawType : 'note'
+      ).toUpperCase();
       const suffix = props?.collapsible ? (props.defaultOpen === false ? '-' : '+') : '';
-      const titleSegment = props?.title ? ` ${props.title}` : '';
+      const title = props?.title?.replace(/\s+/g, ' ').trim();
+      const titleSegment = title ? ` ${title}` : '';
       const marker = {
         type: 'html' as const,
         value: `[!${type}]${suffix}${titleSegment}`,
@@ -1242,26 +1272,45 @@ export const builtInComponents: JsxComponentMeta[] = [
     category: 'content',
     displayName: 'HTML5 Details',
     description:
-      'HTML5 `<details><summary>` collapsible — read-only compat. Preserves `<details>` syntax on round-trip; insert a Toggle block for heading titles, icon and description.',
+      'HTML5 `<details><summary>` collapsible, the form the `/` menu writes for a toggle. A heading title is written as `<summary><h2>Title</h2></summary>`. Renders as a Toggle.',
     rendersAs: 'Toggle',
     translateProps: (props) => props,
     serialize: (node, ctx) => {
       const p = node.attrs.props as
-        | { title?: string; defaultOpen?: boolean; name?: string; id?: string }
+        | {
+            title?: string;
+            defaultOpen?: boolean;
+            name?: string;
+            id?: string;
+            heading?: string;
+            summaryHtml?: string;
+            htmlAttrs?: string;
+          }
         | undefined;
       const open = p?.defaultOpen ? ' open' : '';
       const nameAttr = p?.name ? ` name="${escapeHtmlAttr(p.name)}"` : '';
       const idAttr = p?.id ? ` id="${escapeHtmlAttr(p.id)}"` : '';
+      const extraAttrs = p?.htmlAttrs ? ` ${p.htmlAttrs.trim()}` : '';
       const trimmedTitle = p?.title?.trim();
-      const summary = trimmedTitle ? `<summary>${escapeHtmlText(trimmedTitle)}</summary>` : '';
+      const level =
+        p?.heading === '1' || p?.heading === '2' || p?.heading === '3' ? p.heading : null;
+      const titleHtml = trimmedTitle ? escapeSummaryText(trimmedTitle) : '';
+      const summaryBody = level ? `<h${level}>${titleHtml}</h${level}>` : titleHtml;
+      const summaryInner =
+        p?.summaryHtml && summaryHtmlMatches(p.summaryHtml, trimmedTitle ?? '', level)
+          ? p.summaryHtml
+          : summaryBody;
+      const summary = summaryInner ? `<summary>${summaryInner}</summary>` : '';
+      const children = ctx.all(node);
+      markLooseDetailsTags(children);
       return {
         type: 'mdxJsxFlowElement' as const,
         name: 'HtmlDetailsToggle',
         attributes: [],
-        children: ctx.all(node) as never,
+        children: children as never,
         data: {
           htmlBoundary: {
-            opener: `<details${open}${nameAttr}${idAttr}>\n${summary}`,
+            opener: `<details${open}${nameAttr}${idAttr}${extraAttrs}>\n${summary}`,
             closer: '</details>',
           },
         },

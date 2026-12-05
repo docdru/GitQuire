@@ -45,6 +45,7 @@ export interface PropDefEnum extends PropDefBase {
   type: 'enum';
   enumValues: [string, ...string[]];
   defaultValue?: string;
+  enumMoreFrom?: number;
 }
 
 export interface PropDefReactNode extends PropDefBase {

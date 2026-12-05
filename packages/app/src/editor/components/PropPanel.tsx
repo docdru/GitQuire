@@ -12,7 +12,10 @@ import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
@@ -457,6 +460,12 @@ function PropControl({
     case 'enum': {
       const enumId = `prop-${propDef.name}`;
       const enumValue = (value as string) ?? propDef.enumValues[0] ?? '';
+      const writtenValue =
+        enumValue && !propDef.enumValues.includes(enumValue) ? (
+          <SelectItem key={enumValue} value={enumValue}>
+            {enumValue}
+          </SelectItem>
+        ) : null;
       return (
         <div className="flex flex-col gap-1">
           <label htmlFor={enumId} className="text-xs text-muted-foreground">
@@ -467,11 +476,33 @@ function PropControl({
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="z-70">
-              {propDef.enumValues.map((v) => (
-                <SelectItem key={v} value={v}>
-                  {v}
-                </SelectItem>
-              ))}
+              {writtenValue}
+              {propDef.enumMoreFrom === undefined ? (
+                propDef.enumValues.map((v) => (
+                  <SelectItem key={v} value={v}>
+                    {v}
+                  </SelectItem>
+                ))
+              ) : (
+                <>
+                  {propDef.enumValues.slice(0, propDef.enumMoreFrom).map((v) => (
+                    <SelectItem key={v} value={v}>
+                      {v}
+                    </SelectItem>
+                  ))}
+                  <SelectSeparator />
+                  <SelectGroup>
+                    <SelectLabel>
+                      <Trans>More types</Trans>
+                    </SelectLabel>
+                    {propDef.enumValues.slice(propDef.enumMoreFrom).map((v) => (
+                      <SelectItem key={v} value={v}>
+                        {v}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </>
+              )}
             </SelectContent>
           </Select>
         </div>

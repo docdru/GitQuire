@@ -4481,6 +4481,9 @@ msgstr "حُظرت طلبات إضافية."
 msgid "More than {0} requests were blocked by the preview's security policy"
 msgstr "حُظر أكثر من {0} طلب بسياسة أمان المعاينة"
 
+msgid "More types"
+msgstr ""
+
 msgid "Most capable, costs more"
 msgstr ""
 

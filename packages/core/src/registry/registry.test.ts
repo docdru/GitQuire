@@ -168,8 +168,7 @@ describe('builtInComponents manifest', () => {
     expect(idProp?.advanced).toBe(true);
   });
 
-  test('Callout has 15 first-class type enum values (GFM 5 + Obsidian-parity 10)', () => {
-    // Precedent #9 schema-add-only: the enum is widened, never narrowed.
+  test('Callout has 13 first-class type enum values (GFM 5 + Obsidian-parity 8)', () => {
     const callout = builtInComponents.find((m) => m.name === 'Callout');
     expect(callout).toBeDefined();
     if (!callout) return;
@@ -189,10 +188,8 @@ describe('builtInComponents manifest', () => {
           'info',
           'note',
           'question',
-          'quote',
           'success',
           'tip',
-          'todo',
           'warning',
         ].sort(),
       );
@@ -419,13 +416,23 @@ describe('builtInComponents manifest', () => {
     }
   });
 
-  test('Toggle exposes the 7-prop surface', () => {
+  test('Toggle exposes the 9-prop surface', () => {
     const toggle = builtInComponents.find((m) => m.name === 'Toggle');
     expect(toggle).toBeDefined();
     if (!toggle) return;
     const propNames = toggle.props.map((p) => p.name).sort();
     expect(propNames).toEqual(
-      ['title', 'defaultOpen', 'icon', 'description', 'id', 'name', 'heading'].sort(),
+      [
+        'title',
+        'defaultOpen',
+        'icon',
+        'description',
+        'id',
+        'name',
+        'heading',
+        'summaryHtml',
+        'htmlAttrs',
+      ].sort(),
     );
   });
 
@@ -686,7 +693,7 @@ describe('common/advanced split per descriptor', () => {
     },
     Toggle: {
       common: ['title', 'defaultOpen', 'heading'],
-      advanced: ['icon', 'description', 'id', 'name'],
+      advanced: ['icon', 'description', 'id', 'name', 'summaryHtml', 'htmlAttrs'],
     },
     Math: {
       common: ['formula'],

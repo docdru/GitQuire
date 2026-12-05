@@ -4481,6 +4481,9 @@ msgstr "더 많은 요청이 차단되었습니다."
 msgid "More than {0} requests were blocked by the preview's security policy"
 msgstr "{0}개를 초과하는 요청이 미리보기 보안 정책으로 차단되었습니다"
 
+msgid "More types"
+msgstr ""
+
 msgid "Most capable, costs more"
 msgstr ""
 

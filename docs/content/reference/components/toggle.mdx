@@ -14,10 +14,13 @@ keywords: "toggle, collapsible, expand, details, disclosure, fold, accordion"
   </TogglePreview>
 </ComponentPreview>
 
-```mdx
-<Toggle title="Title">
-  Body content revealed when the toggle is expanded.
-</Toggle>
+```md
+<details>
+<summary>Title</summary>
+
+Body content revealed when the toggle is expanded.
+
+</details>
 ```
 
 ## Props
@@ -70,4 +73,4 @@ _Also matches:_ `toggle`, `collapsible`, `expand`, `details`, `disclosure`, `fol
 
 Type `/toggle` in the editor to insert it from the slash menu, or write it directly in source mode. The Properties panel on the right of the editor exposes every prop above as a form field once the block is selected.
 
-In the editor, click the title to edit it in place and press Enter to move into the body. The small menu at the end of the title row switches the title between plain text and heading 1, 2 or 3; that choice is stored as `heading="1"`, `"2"` or `"3"` and left out for plain text. A plain HTML `<details>` block written by hand or by another tool also shows as a toggle and stays `<details>` in the file.
+The `/` menu writes a toggle as HTML `<details>` with a `<summary>`, which GitHub and most Markdown tools show as a collapsible section too. In the editor, click the title to edit it in place and press Enter to move into the body. The small menu at the end of the title row switches the title between plain text and heading 1, 2 or 3; a heading title is written as `<summary><h2>Title</h2></summary>`. `<Toggle title="…">` is still read and kept as it is; only it can carry an icon or a description.

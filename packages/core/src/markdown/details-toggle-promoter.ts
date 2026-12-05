@@ -1,27 +1,35 @@
 import type { Nodes, Paragraph, Parent, Root, Text } from 'mdast';
 import type { MdxJsxAttribute, MdxJsxFlowElement } from 'mdast-util-mdx';
 import { visit } from 'unist-util-visit';
+import type { VFile } from 'vfile';
+import { decodeEntityRefs } from './entity-ref-guard.ts';
 
 type FlowChildren = MdxJsxFlowElement['children'];
 
 const SINGLE_LINE_DETAILS_RE =
   /^<details(\s[^>]*)?>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>\s*$/;
 
-const OPENER_RE = /^<details(\s[^>]*)?>(?:\s*<summary>([\s\S]*?)<\/summary>)?[\s\S]*$/;
+const OPENER_RE = /^<details(\s[^>]*)?>(?:\s*<summary>([\s\S]*?)<\/summary>)?\s*$/;
 
 const CLOSER_RE = /^\s*<\/details>\s*$/;
 
-function parseDetailsAttrs(rawAttrs: string | undefined): {
+const UNESCAPED_CLOSER_RE = /(^|[^\\])<\/details>/;
+
+interface DetailsAttrs {
   defaultOpen: boolean;
   name: string | null;
   id: string | null;
-} {
+  htmlAttrs: string | null;
+}
+
+function parseDetailsAttrs(rawAttrs: string | undefined): DetailsAttrs {
   let defaultOpen = false;
   let name: string | null = null;
   let id: string | null = null;
-  if (!rawAttrs) return { defaultOpen, name, id };
+  const others: string[] = [];
+  if (!rawAttrs) return { defaultOpen, name, id, htmlAttrs: null };
 
-  const attrRe = /(\w+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/g;
+  const attrRe = /([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/g;
   let m = attrRe.exec(rawAttrs);
   while (m !== null) {
     const attrName = m[1].toLowerCase();
@@ -29,20 +37,52 @@ function parseDetailsAttrs(rawAttrs: string | undefined): {
     if (attrName === 'open') defaultOpen = true;
     else if (attrName === 'name') name = attrValue;
     else if (attrName === 'id') id = attrValue;
+    else others.push(m[0]);
     m = attrRe.exec(rawAttrs);
   }
-  return { defaultOpen, name, id };
+  return { defaultOpen, name, id, htmlAttrs: others.length > 0 ? others.join(' ') : null };
+}
+
+const HEADING_SUMMARY_RE = /^<h([1-3])>([\s\S]*?)<\/h\1>$/i;
+
+const SUMMARY_TAG_RE = /<[A-Za-z/!]/;
+
+interface SummaryParts {
+  title: string | null;
+  heading: string | null;
+  summaryHtml: string | null;
+}
+
+function splitSummary(raw: string | undefined): SummaryParts {
+  const trimmed = raw?.trim() ?? '';
+  const m = trimmed.match(HEADING_SUMMARY_RE);
+  const inner = m ? m[2].trim() : trimmed;
+  const heading = m ? m[1] : null;
+  if (SUMMARY_TAG_RE.test(inner)) {
+    const text = decodeEntityRefs(inner.replace(/<[^>]*>/g, '')).trim();
+    return { title: text || null, heading, summaryHtml: trimmed };
+  }
+  return { title: decodeEntityRefs(inner) || null, heading, summaryHtml: null };
 }
 
 function buildToggleAttrs(opts: {
   title: string | null;
+  heading: string | null;
+  summaryHtml: string | null;
   defaultOpen: boolean;
   name: string | null;
   id: string | null;
+  htmlAttrs: string | null;
 }): MdxJsxAttribute[] {
   const attrs: MdxJsxAttribute[] = [];
   if (opts.title !== null) {
     attrs.push({ type: 'mdxJsxAttribute', name: 'title', value: opts.title });
+  }
+  if (opts.heading !== null) {
+    attrs.push({ type: 'mdxJsxAttribute', name: 'heading', value: opts.heading });
+  }
+  if (opts.summaryHtml !== null) {
+    attrs.push({ type: 'mdxJsxAttribute', name: 'summaryHtml', value: opts.summaryHtml });
   }
   if (opts.defaultOpen) {
     attrs.push({ type: 'mdxJsxAttribute', name: 'defaultOpen', value: null });
@@ -52,6 +92,9 @@ function buildToggleAttrs(opts: {
   }
   if (opts.id !== null) {
     attrs.push({ type: 'mdxJsxAttribute', name: 'id', value: opts.id });
+  }
+  if (opts.htmlAttrs !== null) {
+    attrs.push({ type: 'mdxJsxAttribute', name: 'htmlAttrs', value: opts.htmlAttrs });
   }
   return attrs;
 }
@@ -72,8 +115,8 @@ function promoteSingleLineParagraph(paragraph: Paragraph): MdxJsxFlowElement | n
   const m = value.match(SINGLE_LINE_DETAILS_RE);
   if (!m) return null;
 
-  const { defaultOpen, name, id } = parseDetailsAttrs(m[1]);
-  const title = m[2].trim() || null;
+  const detailsAttrs = parseDetailsAttrs(m[1]);
+  const summary = splitSummary(m[2]);
   const bodyText = m[3].trim();
 
   const children: FlowChildren = bodyText
@@ -85,60 +128,77 @@ function promoteSingleLineParagraph(paragraph: Paragraph): MdxJsxFlowElement | n
   return {
     type: 'mdxJsxFlowElement',
     name: 'HtmlDetailsToggle',
-    attributes: buildToggleAttrs({ title, defaultOpen, name, id }),
+    attributes: buildToggleAttrs({ ...summary, ...detailsAttrs }),
     children,
     position: paragraph.position,
   };
 }
 
-interface OpenerMatch {
+interface OpenerMatch extends SummaryParts, DetailsAttrs {
   closerIdx: number;
-  title: string | null;
-  defaultOpen: boolean;
-  name: string | null;
-  id: string | null;
 }
 
-function findOpenerMatch(children: Nodes[], startIdx: number): OpenerMatch | null {
-  const opener = children[startIdx];
-  if (!isTextOnlyParagraph(opener)) return null;
-  const openerText = textValue(opener);
-  if (!openerText.startsWith('<details')) return null;
-  if (openerText.includes('</details>')) return null;
+function rawParagraphText(node: Nodes, source: string): string | null {
+  if (node.type !== 'paragraph') return null;
+  const start = node.position?.start?.offset;
+  const end = node.position?.end?.offset;
+  if (source && typeof start === 'number' && typeof end === 'number' && end <= source.length) {
+    return source.slice(start, end).replace(/\n[ \t>]*/g, '\n');
+  }
+  return isTextOnlyParagraph(node) ? textValue(node) : null;
+}
+
+function isOpenerText(text: string): boolean {
+  return text.startsWith('<details') && !text.includes('</details>') && OPENER_RE.test(text);
+}
+
+function findOpenerMatch(children: Nodes[], startIdx: number, source: string): OpenerMatch | null {
+  const openerText = rawParagraphText(children[startIdx], source);
+  if (openerText === null || !isOpenerText(openerText)) return null;
 
   const openerMatch = openerText.match(OPENER_RE);
   if (!openerMatch) return null;
 
-  const { defaultOpen, name, id } = parseDetailsAttrs(openerMatch[1]);
-  const title = openerMatch[2]?.trim() || null;
+  const detailsAttrs = parseDetailsAttrs(openerMatch[1]);
+  const summary = splitSummary(openerMatch[2]);
 
+  let depth = 0;
   for (let j = startIdx + 1; j < children.length; j++) {
     const candidate = children[j];
-    if (!isTextOnlyParagraph(candidate)) continue;
-    const candidateText = textValue(candidate);
-    if (CLOSER_RE.test(candidateText)) {
-      return { closerIdx: j, title, defaultOpen, name, id };
+    const candidateText = rawParagraphText(candidate, source);
+    if (candidateText === null) continue;
+    if (candidateText.startsWith('<details') && !candidateText.includes('</details>')) {
+      depth++;
+      continue;
     }
-    if (candidateText.includes('</details>')) return null;
+    if (CLOSER_RE.test(candidateText)) {
+      if (depth === 0) return { closerIdx: j, ...summary, ...detailsAttrs };
+      depth--;
+      continue;
+    }
+    const withoutCode = candidateText.replace(/`+[^`]*`+/g, '');
+    if (UNESCAPED_CLOSER_RE.test(withoutCode) && !SINGLE_LINE_DETAILS_RE.test(candidateText)) {
+      return null;
+    }
   }
   return null;
 }
 
-function promoteInParent(parent: Parent): void {
+function promoteInParent(parent: Parent, source: string): void {
   const children = parent.children as Nodes[];
   let i = 0;
   while (i < children.length) {
     const child = children[i];
 
-    if (isTextOnlyParagraph(child)) {
-      const single = promoteSingleLineParagraph(child);
+    if (child.type === 'paragraph') {
+      const single = isTextOnlyParagraph(child) ? promoteSingleLineParagraph(child) : null;
       if (single) {
         (children as unknown[])[i] = single;
         i++;
         continue;
       }
 
-      const match = findOpenerMatch(children, i);
+      const match = findOpenerMatch(children, i, source);
       if (match) {
         const opener = child;
         const closer = children[match.closerIdx];
@@ -174,11 +234,42 @@ function promoteInParent(parent: Parent): void {
 }
 
 export function detailsTogglePromoterPlugin() {
-  return (tree: Root) => {
+  return (tree: Root, file?: VFile) => {
+    const source = typeof file?.value === 'string' ? file.value : '';
     visit(tree, (node) => {
       if ('children' in node && Array.isArray((node as Parent).children)) {
-        promoteInParent(node as Parent);
+        promoteInParent(node as Parent, source);
       }
     });
   };
+}
+
+function paragraphText(node: Paragraph): string {
+  return node.children.map((child) => ('value' in child ? child.value : '')).join('');
+}
+
+function markForEscape(node: Paragraph): void {
+  visit(node, 'text', (text) => {
+    text.data = { ...text.data, escapeDetailsTags: true };
+  });
+}
+
+export function markLooseDetailsTags(children: readonly unknown[]): void {
+  const open: Paragraph[] = [];
+  for (const child of children as Nodes[]) {
+    if (child.type !== 'paragraph') continue;
+    const text = paragraphText(child);
+    if (SINGLE_LINE_DETAILS_RE.test(text)) continue;
+    if (text.startsWith('<details') && !text.includes('</details>')) {
+      open.push(child);
+    } else if (CLOSER_RE.test(text)) {
+      if (open.pop() === undefined) markForEscape(child);
+    } else if (
+      UNESCAPED_CLOSER_RE.test(text.replace(/`+[^`]*`+/g, '')) ||
+      /^<summary>/i.test(text)
+    ) {
+      markForEscape(child);
+    }
+  }
+  for (const child of open) markForEscape(child);
 }

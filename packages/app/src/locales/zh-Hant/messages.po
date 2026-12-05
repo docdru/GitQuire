@@ -4481,6 +4481,9 @@ msgstr "還有更多要求被攔截。"
 msgid "More than {0} requests were blocked by the preview's security policy"
 msgstr "預覽的安全性原則攔截了超過 {0} 個要求"
 
+msgid "More types"
+msgstr ""
+
 msgid "Most capable, costs more"
 msgstr ""
 

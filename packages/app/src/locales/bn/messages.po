@@ -4477,6 +4477,9 @@ msgstr "আরও অনুরোধ আটকে দেওয়া হয়�
 msgid "More than {0} requests were blocked by the preview's security policy"
 msgstr "প্রাকদর্শনের নিরাপত্তা নীতি {0}-এর বেশি অনুরোধ আটকে দিয়েছে"
 
+msgid "More types"
+msgstr ""
+
 msgid "Most capable, costs more"
 msgstr ""
 
