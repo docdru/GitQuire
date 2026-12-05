@@ -43,6 +43,8 @@ export function buildMentionItems(
   ];
 }
 
-export function acceptsOnEnter(item: MentionItem, moved: boolean): boolean {
-  return item.kind === 'person' || moved;
+export function picksOnKey(key: string, item: MentionItem, moved: boolean): boolean {
+  if (key === 'Tab') return true;
+  if (key === 'Enter') return item.kind === 'person' || moved;
+  return false;
 }

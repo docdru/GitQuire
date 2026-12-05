@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import {
-  acceptsOnEnter,
   buildMentionItems,
   type MentionItem,
   matchMentionPages,
+  picksOnKey,
 } from './mention-items';
 
 const pages = [
@@ -40,16 +40,25 @@ describe('buildMentionItems', () => {
   });
 });
 
-describe('acceptsOnEnter', () => {
+describe('picksOnKey', () => {
   const page = { kind: 'page', page: pages[0] } as const;
   const person: MentionItem = { kind: 'person', person: { login: 'alice', name: 'Alice' } };
 
   test('Enter picks a person straight away', () => {
-    expect(acceptsOnEnter(person, false)).toBe(true);
+    expect(picksOnKey('Enter', person, false)).toBe(true);
   });
 
   test('Enter picks a page only after the selection was moved', () => {
-    expect(acceptsOnEnter(page, false)).toBe(false);
-    expect(acceptsOnEnter(page, true)).toBe(true);
+    expect(picksOnKey('Enter', page, false)).toBe(false);
+    expect(picksOnKey('Enter', page, true)).toBe(true);
+  });
+
+  test('Tab picks the highlighted entry, so it never indents while the menu is open', () => {
+    expect(picksOnKey('Tab', page, false)).toBe(true);
+    expect(picksOnKey('Tab', person, false)).toBe(true);
+  });
+
+  test('other keys pick nothing', () => {
+    expect(picksOnKey('Escape', person, true)).toBe(false);
   });
 });
