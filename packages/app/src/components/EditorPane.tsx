@@ -1,3 +1,4 @@
+import { isMarkdownDocFile } from '@gitquire/core/constants/upload';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import {
   type ReactNode,
@@ -634,7 +635,7 @@ export function EditorPane() {
   }, []);
 
   useEffect(() => {
-    if (activeDocName === null) return;
+    if (activeDocName === null || !isMarkdownDocFile(activeDocName)) return;
     const docName = activeDocName;
     function handleKeyDown(event: KeyboardEvent) {
       if (!matchesKeyboardShortcut(event, 'present-page')) return;

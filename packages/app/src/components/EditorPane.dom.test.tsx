@@ -598,6 +598,56 @@ describe('EditorPane mode switch promotes the preview tab', () => {
   });
 });
 
+describe('EditorPane present shortcut', () => {
+  afterEach(async () => {
+    cleanup();
+    document.body.replaceChildren();
+    const { closePresentation } = await import('@/gitquire-presentation/presentation-route');
+    act(() => closePresentation());
+  });
+
+  function pressPresent(): KeyboardEvent {
+    const init: KeyboardEventInit = {
+      key: 'Enter',
+      code: 'Enter',
+      altKey: true,
+      cancelable: true,
+      bubbles: true,
+    };
+    if (isMacOS()) init.metaKey = true;
+    else init.shiftKey = true;
+    const event = new KeyboardEvent('keydown', init);
+    act(() => {
+      window.dispatchEvent(event);
+    });
+    return event;
+  }
+
+  const presenting = () => new URLSearchParams(window.location.search).has('present');
+
+  test('the chord presents the open page', async () => {
+    await renderEditorPane();
+
+    const event = pressPresent();
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(presenting()).toBe(true);
+  });
+
+  test('the chord does nothing while a dialog is open', async () => {
+    await renderEditorPane();
+    const dialog = document.createElement('div');
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('data-state', 'open');
+    document.body.append(dialog);
+
+    const event = pressPresent();
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(presenting()).toBe(false);
+  });
+});
+
 describe('EditorPane auth prompts', () => {
   afterEach(() => {
     cleanup();
