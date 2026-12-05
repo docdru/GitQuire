@@ -909,7 +909,7 @@ Homepage: https://github.com/JackuB/diff-match-patch
 
 _(LICENSE template present but no copyright line filled in; refer to the package source for canonical attribution.)_
 
-### `dompurify@3.4.17`
+### `dompurify@3.5.1`
 Homepage: https://github.com/cure53/DOMPurify
 
 _(LICENSE template present but no copyright line filled in; refer to the package source for canonical attribution.)_
@@ -3035,7 +3035,7 @@ Homepage: https://github.com/kentcdodds/cross-env#readme
 
 Copyright (c) 2017 Kent C. Dodds
 
-### `cross-spawn@7.0.6`
+### `cross-spawn@7.1.2`
 Homepage: https://github.com/moxystudio/node-cross-spawn
 
 Copyright (c) 2018 Made With MOXY Lda <hello@moxy.studio>
@@ -3357,12 +3357,12 @@ Homepage: https://github.com/43081j/fast-wrap-ansi#readme
 Copyright (c) 2025 James Garbutt
 Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 
-### `fast-xml-builder@1.3.1`
+### `fast-xml-builder@1.3.2`
 Homepage: https://github.com/NaturalIntelligence/fast-xml-builder
 
 Copyright (c) 2026 Natural Intelligence
 
-### `fast-xml-parser@5.12.0`
+### `fast-xml-parser@5.12.1`
 Homepage: https://github.com/NaturalIntelligence/fast-xml-parser
 
 Copyright (c) 2017 Amit Kumar Gupta
