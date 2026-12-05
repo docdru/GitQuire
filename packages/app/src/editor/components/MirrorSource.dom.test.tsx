@@ -43,7 +43,24 @@ describe('Copy as mirror', () => {
   });
 
   test('is not offered without a source name', () => {
-    const { queryByTestId } = render(<MirrorSource>Body</MirrorSource>);
+    vi.spyOn(docContext, 'getEditorDocName').mockReturnValue('sales/pricing');
+    const host = {
+      editor: {} as never,
+      getPos: () => 0,
+      addChild: null,
+      setProp: null,
+      hasProp: () => false,
+    };
+    const { queryByTestId } = render(
+      <JsxComponentHostProvider value={host}>
+        <MirrorSource>Body</MirrorSource>
+      </JsxComponentHostProvider>,
+    );
+    expect(queryByTestId('copy-as-mirror')).toBeNull();
+  });
+
+  test('is not offered outside an editor', () => {
+    const { queryByTestId } = render(<MirrorSource name="pricing-plans">Body</MirrorSource>);
     expect(queryByTestId('copy-as-mirror')).toBeNull();
   });
 });
