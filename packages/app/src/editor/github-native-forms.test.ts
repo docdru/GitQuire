@@ -180,4 +180,52 @@ describe('GitHub-native block forms', () => {
       expect(first(rewrite(input)).content?.[0]?.content?.[0]).toMatchObject({ text: 'Body' });
     }
   });
+
+  test.each(['Use </details> to close.', '<details>', '</details>', '<details open>', '<summary>'])(
+    'a toggle whose body text is %s stays one toggle',
+    (text) => {
+      const doc = md.parse('<details>\n<summary>T</summary>\n\nX\n\n</details>\n') as JsonNode;
+      const paragraph = doc.content?.[0]?.content?.[0];
+      if (paragraph) paragraph.content = [{ type: 'text', text } as JsonNode];
+      const written = md.serialize(markDirty(doc) as never);
+      const reloaded = first(written);
+      expect(kinds(reloaded)).toEqual({ HtmlDetailsToggle: ['paragraph'] });
+      expect(
+        reloaded.content?.[0]?.content?.map((n) => (n as { text?: string }).text).join(''),
+      ).toBe(text);
+      expect(rewrite(written)).toBe(written);
+    },
+  );
+
+  test('a callout inside a plain quote stays inside the quote', () => {
+    const input = '> > [!TIP]\n> >\n> > Inner\n';
+    expect(kinds((md.parse(input) as JsonNode).content?.[0] ?? {})).toEqual({
+      blockquote: [{ GFMCallout: ['paragraph'] }],
+    });
+    expect(rewrite(input)).toBe(input);
+  });
+
+  test('attributes GitQuire does not know stay on an edited <details>', () => {
+    const input =
+      '<details class="c" open data-x=\'y\'>\n<summary>T</summary>\n\nBody\n\n</details>\n';
+    expect(toggleWithTitleFrom(input, 'New')).toBe(
+      '<details open class="c" data-x=\'y\'>\n<summary>New</summary>\n\nBody\n\n</details>\n',
+    );
+  });
+
+  test('a callout title is written on one line without spaces at the ends', () => {
+    const doc = md.parse('> [!NOTE] Old\n>\n> Body\n') as JsonNode;
+    const callout = doc.content?.[0];
+    if (callout?.attrs) {
+      callout.attrs.props = { ...(callout.attrs.props as object), title: '  Two\nlines  ' };
+    }
+    expect(md.serialize(markDirty(doc) as never)).toBe('> [!NOTE] Two lines\n>\n> Body\n');
+  });
 });
+
+function toggleWithTitleFrom(markdown: string, title: string): string {
+  const doc = md.parse(markdown) as JsonNode;
+  const toggle = doc.content?.[0];
+  if (toggle?.attrs) toggle.attrs.props = { ...(toggle.attrs.props as object), title };
+  return md.serialize(markDirty(doc) as never);
+}

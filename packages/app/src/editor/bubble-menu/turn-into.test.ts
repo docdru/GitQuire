@@ -2,7 +2,7 @@ import { MarkdownManager, sharedExtensions } from '@gitquire/core';
 import { getSchema } from '@tiptap/core';
 import { EditorState, TextSelection } from '@tiptap/pm/state';
 import { describe, expect, test } from 'vitest';
-import { turnIntoTr, type WrapKind } from './turn-into';
+import { canTurnInto, turnIntoTr, type WrapKind } from './turn-into';
 
 const markdown = new MarkdownManager({ extensions: sharedExtensions });
 const schema = getSchema(sharedExtensions);
@@ -91,5 +91,36 @@ describe('turnIntoTr', () => {
     const [callout] = reparsed(out);
     expect(callout.attrs?.componentName).toBe('GFMCallout');
     expect((callout.content ?? []).map(textOf)).toEqual(['Careful here']);
+  });
+
+  test.each([
+    ['#### Deep\n', 3, '<summary><h3>Deep</h3></summary>'],
+    ['# Top\n', 2, '<summary><h1>Top</h1></summary>'],
+    ['Plain line\n', 2, '<summary><h2>Plain line</h2></summary>'],
+  ])('Toggle heading on %j writes %s', (input, at, summary) => {
+    expect(apply(input, 'toggleHeading', at)).toContain(summary);
+  });
+
+  test('a second paragraph in a list item becomes a toggle inside that item', () => {
+    const md = '- First\n\n  Second\n';
+    const out = apply(md, 'toggle', 13);
+    const list = reparsed(out)[0];
+    expect(list.type).toBe('list');
+    const toggle = list.content?.[0]?.content?.[1];
+    expect(toggle?.attrs?.componentName).toBe('HtmlDetailsToggle');
+    expect(toggle?.attrs?.props).toMatchObject({ title: 'Second' });
+  });
+});
+
+describe('canTurnInto', () => {
+  test('is true for a paragraph and for several top-level blocks', () => {
+    expect(canTurnInto(stateFor('One\n\nTwo\n', 2))).toBe(true);
+    expect(canTurnInto(stateFor('One\n\nTwo\n', 1, 9))).toBe(true);
+  });
+
+  test('is false on the first line of a list item, which must stay a paragraph', () => {
+    const state = stateFor('- First\n- Second\n', 4);
+    expect(canTurnInto(state)).toBe(false);
+    expect(turnIntoTr(state, 'toggle')).toBeNull();
   });
 });

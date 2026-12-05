@@ -1,4 +1,4 @@
-import type { Definition, Image, Link, Nodes, Parents } from 'mdast';
+import type { Definition, Image, Link, Nodes, Parents, Text } from 'mdast';
 import type { MdxJsxAttribute, MdxJsxExpressionAttribute, MdxJsxFlowElement } from 'mdast-util-mdx';
 import type { Handle, Info, State } from 'mdast-util-to-markdown';
 import { classifyCharacter } from 'micromark-util-classify-character';
@@ -74,68 +74,8 @@ function keepVerbatimChildUnindented(child: JsxFlowChild): JsxFlowChild {
 
 export const toMarkdownHandlers = {
   text(node, _parent, state, info) {
-    if (typeof node.data?.sourceRaw === 'string') {
-      if (isValidSourceLiteralRaw(node.data.sourceRaw, node.value ?? '')) {
-        return node.data.sourceRaw;
-      }
-    }
-
-    const escapeProvenance = validateEscapeProvenance(node.data);
-    if (
-      escapeProvenance.kind === 'malformed' &&
-      typeof process !== 'undefined' &&
-      process.env?.GQ_DEBUG_POSITION_SLICE === '1'
-    ) {
-      console.warn(
-        '[escape-provenance] malformed escapedChars metadata: CommonMark-safe serialization applies',
-      );
-    }
-
-    if (escapeProvenance.kind === 'valid' && escapeProvenance.data.escapedChars.length > 0) {
-      const value: string = node.value ?? '';
-      const escaped = escapeProvenance.data.escapedChars;
-      let result = '';
-      let lastIdx = 0;
-      let previousEscapedChar: string | undefined;
-      const appendPlain = (segment: string, after: string): void => {
-        if (!segment) return;
-        const escapedAngleEnd = previousEscapedChar === '<' ? segment.indexOf('>') : -1;
-        if (escapedAngleEnd >= 0) {
-          result += safeText(
-            state,
-            segment.slice(0, escapedAngleEnd + 1),
-            {
-              ...info,
-              before: info.before + result,
-              after: segment.slice(escapedAngleEnd + 1, escapedAngleEnd + 2) || after,
-            },
-            true,
-          );
-          segment = segment.slice(escapedAngleEnd + 1);
-        }
-        if (segment) {
-          result += safeText(state, segment, {
-            ...info,
-            before: info.before + result,
-            after,
-          });
-        }
-      };
-      for (const { offset, char } of escaped) {
-        if (offset > lastIdx) {
-          appendPlain(value.slice(lastIdx, offset), '\\');
-        }
-        result += `\\${char}`;
-        lastIdx = offset + 1;
-        previousEscapedChar = char;
-      }
-      if (lastIdx < value.length) {
-        appendPlain(value.slice(lastIdx), info.after);
-      }
-      return result;
-    }
-
-    return safeText(state, node.value ?? '', info);
+    const written = writeText(node, state, info);
+    return node.data?.escapeDetailsTags ? escapeDetailsTags(written) : written;
   },
 
   emphasis(node, _parent, state, info) {
@@ -1152,6 +1092,12 @@ function safeTextSegment(
   return escapeEntityAmpersands(escapeActiveDelimiterRuns(result, info));
 }
 
+const DETAILS_TAG_RE = /(^|[^\\])<(\/?(?:details|summary))(?=[\s>/]|$)/gi;
+
+export function escapeDetailsTags(text: string): string {
+  return text.replace(DETAILS_TAG_RE, '$1\\<$2');
+}
+
 const CHARACTER_GROUP_WHITESPACE = 1;
 
 const CHARACTER_GROUP_PUNCTUATION = 2;
@@ -1329,4 +1275,69 @@ function singleDollarMathReparses(value: string, info: Info): boolean {
   if (/^\d/.test(info.after)) return false;
   if (info.before.endsWith('\\')) return false;
   return true;
+}
+
+function writeText(node: Text, state: State, info: Info): string {
+  if (typeof node.data?.sourceRaw === 'string') {
+    if (isValidSourceLiteralRaw(node.data.sourceRaw, node.value ?? '')) {
+      return node.data.sourceRaw;
+    }
+  }
+
+  const escapeProvenance = validateEscapeProvenance(node.data);
+  if (
+    escapeProvenance.kind === 'malformed' &&
+    typeof process !== 'undefined' &&
+    process.env?.GQ_DEBUG_POSITION_SLICE === '1'
+  ) {
+    console.warn(
+      '[escape-provenance] malformed escapedChars metadata: CommonMark-safe serialization applies',
+    );
+  }
+
+  if (escapeProvenance.kind === 'valid' && escapeProvenance.data.escapedChars.length > 0) {
+    const value: string = node.value ?? '';
+    const escaped = escapeProvenance.data.escapedChars;
+    let result = '';
+    let lastIdx = 0;
+    let previousEscapedChar: string | undefined;
+    const appendPlain = (segment: string, after: string): void => {
+      if (!segment) return;
+      const escapedAngleEnd = previousEscapedChar === '<' ? segment.indexOf('>') : -1;
+      if (escapedAngleEnd >= 0) {
+        result += safeText(
+          state,
+          segment.slice(0, escapedAngleEnd + 1),
+          {
+            ...info,
+            before: info.before + result,
+            after: segment.slice(escapedAngleEnd + 1, escapedAngleEnd + 2) || after,
+          },
+          true,
+        );
+        segment = segment.slice(escapedAngleEnd + 1);
+      }
+      if (segment) {
+        result += safeText(state, segment, {
+          ...info,
+          before: info.before + result,
+          after,
+        });
+      }
+    };
+    for (const { offset, char } of escaped) {
+      if (offset > lastIdx) {
+        appendPlain(value.slice(lastIdx, offset), '\\');
+      }
+      result += `\\${char}`;
+      lastIdx = offset + 1;
+      previousEscapedChar = char;
+    }
+    if (lastIdx < value.length) {
+      appendPlain(value.slice(lastIdx), info.after);
+    }
+    return result;
+  }
+
+  return safeText(state, node.value ?? '', info);
 }
