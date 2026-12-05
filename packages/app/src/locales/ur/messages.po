@@ -1362,6 +1362,9 @@ msgstr "ٹیگ کے لحاظ سے"
 msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 msgstr "محفوظ شدہ ایمبیڈنگز اسی اینڈ پوائنٹ اور ماڈل سے تعلق رکھتی ہیں جس نے انہیں بنایا، اس لیے یہ اشاریہ سرے سے دوبارہ بناتا ہے۔"
 
+msgid "Callout"
+msgstr ""
+
 msgid "Callouts draw attention to key information."
 msgstr "کال آؤٹ اہم معلومات کی طرف توجہ دلاتے ہیں۔"
 
@@ -7708,6 +7711,9 @@ msgstr "مرتب فہرست بدلیں۔"
 
 msgid "Toggle bold formatting."
 msgstr "جلی فارمیٹنگ بدلیں۔"
+
+msgid "Toggle heading"
+msgstr ""
 
 msgid "Toggle heading {level}"
 msgstr ""

@@ -1362,6 +1362,9 @@ msgstr "By tag"
 msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 msgstr "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 
+msgid "Callout"
+msgstr "Callout"
+
 msgid "Callouts draw attention to key information."
 msgstr "Callouts draw attention to key information."
 
@@ -7708,6 +7711,9 @@ msgstr "Toggle an ordered list."
 
 msgid "Toggle bold formatting."
 msgstr "Toggle bold formatting."
+
+msgid "Toggle heading"
+msgstr "Toggle heading"
 
 msgid "Toggle heading {level}"
 msgstr "Toggle heading {level}"

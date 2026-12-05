@@ -1358,6 +1358,9 @@ msgstr "Berdasarkan tag"
 msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 msgstr "Embedding dalam cache milik endpoint dan model yang menghasilkannya, jadi ini membangun ulang indeksnya dari nol."
 
+msgid "Callout"
+msgstr ""
+
 msgid "Callouts draw attention to key information."
 msgstr "Kotak sorot menarik perhatian ke informasi penting."
 
@@ -7704,6 +7707,9 @@ msgstr "Menyalakan atau mematikan daftar berurut."
 
 msgid "Toggle bold formatting."
 msgstr "Menyalakan atau mematikan format tebal."
+
+msgid "Toggle heading"
+msgstr ""
 
 msgid "Toggle heading {level}"
 msgstr ""

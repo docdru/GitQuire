@@ -1362,6 +1362,9 @@ msgstr "按标签"
 msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 msgstr "缓存的嵌入向量属于生成它们的端点和模型，因此这会从头重建索引。"
 
+msgid "Callout"
+msgstr ""
+
 msgid "Callouts draw attention to key information."
 msgstr "标注框用于突出关键信息。"
 
@@ -7708,6 +7711,9 @@ msgstr "切换有序列表。"
 
 msgid "Toggle bold formatting."
 msgstr "切换粗体格式。"
+
+msgid "Toggle heading"
+msgstr ""
 
 msgid "Toggle heading {level}"
 msgstr ""

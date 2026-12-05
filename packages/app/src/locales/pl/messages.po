@@ -1362,6 +1362,9 @@ msgstr "Według tagu"
 msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 msgstr "Zapisane embeddingi należą do punktu końcowego i modelu, który je wygenerował, dlatego to odbudowuje indeks od zera."
 
+msgid "Callout"
+msgstr ""
+
 msgid "Callouts draw attention to key information."
 msgstr "Callouty przyciągają uwagę do kluczowych informacji."
 
@@ -7708,6 +7711,9 @@ msgstr "Przełącz listę numerowaną."
 
 msgid "Toggle bold formatting."
 msgstr "Przełącz formatowanie pogrubienia."
+
+msgid "Toggle heading"
+msgstr ""
 
 msgid "Toggle heading {level}"
 msgstr ""

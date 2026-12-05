@@ -5,12 +5,15 @@ import type { Editor } from '@tiptap/react';
 import { useEditorState } from '@tiptap/react';
 import {
   ChevronDown,
+  ChevronRight,
   Heading1,
   Heading2,
   Heading3,
   List,
   ListOrdered,
   ListTodo,
+  MessageSquareWarning,
+  PanelTopOpen,
   Pilcrow,
   Quote,
   SquareCode,
@@ -20,8 +23,10 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { canTurnInto, turnIntoTr, type WrapKind } from './turn-into';
 
 interface BlockType {
   name: string;
@@ -102,16 +107,35 @@ const blockTypes: BlockType[] = [
   },
 ];
 
+interface WrapType {
+  kind: WrapKind;
+  label: MessageDescriptor;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const wrapTypes: WrapType[] = [
+  { kind: 'toggle', label: msg`Toggle`, icon: ChevronRight },
+  { kind: 'toggleHeading', label: msg`Toggle heading`, icon: PanelTopOpen },
+  { kind: 'callout', label: msg`Callout`, icon: MessageSquareWarning },
+];
+
+function runWrap(editor: Editor, kind: WrapKind): void {
+  const tr = turnIntoTr(editor.state, kind);
+  if (!tr) return;
+  editor.view.dispatch(tr);
+  editor.commands.focus();
+}
+
 export function BlockTypeSelector({ editor }: { editor: Editor }) {
   const { t } = useLingui();
-  const { current, activeStates } = useEditorState({
+  const { current, activeStates, canWrap } = useEditorState({
     editor,
     selector: (ctx) => {
       const activeStates = Object.fromEntries(
         blockTypes.map((bt) => [bt.name, bt.isActive(ctx.editor)]),
       );
       const current = blockTypes.find((bt) => activeStates[bt.name]) ?? blockTypes[0];
-      return { current, activeStates };
+      return { current, activeStates, canWrap: canTurnInto(ctx.editor.state) };
     },
   });
   const CurrentIcon = current.icon;
@@ -150,6 +174,26 @@ export function BlockTypeSelector({ editor }: { editor: Editor }) {
             </DropdownMenuItem>
           );
         })}
+        {canWrap ? (
+          <>
+            <DropdownMenuSeparator />
+            {wrapTypes.map((wt) => {
+              const Icon = wt.icon;
+              return (
+                <DropdownMenuItem
+                  key={wt.kind}
+                  data-turn-into={wt.kind}
+                  onSelect={() => {
+                    runWrap(editor, wt.kind);
+                  }}
+                >
+                  <Icon className="size-4" />
+                  <span>{t(wt.label)}</span>
+                </DropdownMenuItem>
+              );
+            })}
+          </>
+        ) : null}
       </DropdownMenuContent>
     </DropdownMenu>
   );
