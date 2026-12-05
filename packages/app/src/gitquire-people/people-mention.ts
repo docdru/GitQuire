@@ -15,10 +15,18 @@ import {
   knownLogins,
   loadPeople,
   matchPeople,
-  type Person,
   subscribePeople,
 } from '@/lib/gitquire/people';
+import { getEditorDocName } from '../editor/extensions/doc-context';
 import { settledSuggestionRender } from '../editor/extensions/suggestion-settled';
+import { fetchPages } from '../editor/extensions/wiki-link-suggestion';
+import {
+  buildMentionItems,
+  type MentionItem,
+  type MentionPage,
+  matchMentionPages,
+  picksOnKey,
+} from './mention-items';
 import { PeopleSuggestionMenu } from './PeopleSuggestionMenu';
 import { type MentionPlace, mentionRanges } from './page-mention-find';
 
@@ -117,34 +125,71 @@ function highlightPlugin(): Plugin<DecorationSet> {
   });
 }
 
+let pagesPromise: Promise<MentionPage[]> | null = null;
+
+function loadMentionPages(): Promise<MentionPage[]> {
+  pagesPromise ||= fetchPages()
+    .then((pages) =>
+      pages
+        .filter((page) => page.kind === undefined || page.kind === 'page')
+        .map((page) => ({ docName: page.docName, title: page.title })),
+    )
+    .catch((err: unknown) => {
+      console.warn('[people-mention] pages unavailable', err);
+      pagesPromise = null;
+      return [];
+    });
+  return pagesPromise;
+}
+
 function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
-  return Suggestion<Person>({
+  return Suggestion<MentionItem>({
     editor,
     pluginKey: peopleSuggestionKey,
     char: '@',
     allowedPrefixes: null,
     findSuggestionMatch: peopleMatcher,
     allow: suggestionAllow,
-    items: async ({ query }) => {
-      await loadPeople();
-      return matchPeople(getPeopleSnapshot().people, query);
+    items: async ({ query, editor: target }) => {
+      const [, pages] = await Promise.all([
+        loadPeople(),
+        query === '' ? Promise.resolve([]) : loadMentionPages(),
+      ]);
+      return buildMentionItems(
+        matchPeople(getPeopleSnapshot().people, query),
+        matchMentionPages(pages, query, getEditorDocName(target)),
+      );
     },
-    command: ({ editor: target, range, props: person }) => {
-      target.chain().focus().deleteRange(range).insertContent(`@${person.login} `).run();
+    command: ({ editor: target, range, props: item }) => {
+      if (item.kind === 'person') {
+        target.chain().focus().deleteRange(range).insertContent(`@${item.person.login} `).run();
+        return;
+      }
+      target
+        .chain()
+        .focus()
+        .deleteRange(range)
+        .insertContent([
+          { type: 'wikiLink', attrs: { target: item.page.docName, alias: null, anchor: null } },
+          { type: 'text', text: ' ' },
+        ])
+        .run();
     },
     render: settledSuggestionRender(() => {
       let renderer: ReactRenderer<typeof PeopleSuggestionMenu> | null = null;
-      let current: SuggestionProps<Person> | null = null;
+      let current: SuggestionProps<MentionItem> | null = null;
       let selected = 0;
+      let moved = false;
       const position: SuggestionPositionState = { popup: null, stopAutoUpdate: null };
       let place: (() => void) | null = null;
 
       const menuProps = () => ({
-        people: current?.items ?? [],
+        items: current?.items ?? [],
         selectedIndex: selected,
-        onSelect: (person: Person) => current?.command(person),
+        onSelect: (item: MentionItem) => current?.command(item),
         onHover: (index: number) => {
           selected = index;
+          moved = true;
           update();
         },
       });
@@ -158,9 +203,10 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
       }
 
       return {
-        onBeforeStart(props: SuggestionProps<Person>) {
+        onBeforeStart(props: SuggestionProps<MentionItem>) {
           current = props;
           selected = 0;
+          moved = false;
           const popup = createSuggestionPopup(() => current, 'people-suggestion', {
             clipToEditorPane: true,
           });
@@ -175,12 +221,17 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
           popup.reveal();
           update();
         },
-        onStart(props: SuggestionProps<Person>) {
+        onStart(props: SuggestionProps<MentionItem>) {
           current = props;
           selected = 0;
+          moved = false;
           update();
         },
-        onUpdate(props: SuggestionProps<Person>) {
+        onUpdate(props: SuggestionProps<MentionItem>) {
+          if (props.query !== current?.query) {
+            moved = false;
+            selected = 0;
+          }
           current = props;
           selected = Math.min(selected, Math.max(0, props.items.length - 1));
           update();
@@ -192,13 +243,14 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             const step = event.key === 'ArrowDown' ? 1 : -1;
             selected = (selected + step + items.length) % items.length;
+            moved = true;
             update();
             return true;
           }
           if (event.key === 'Enter' || event.key === 'Tab') {
-            const person = items[selected];
-            if (person === undefined) return false;
-            current?.command(person);
+            const item = items[selected];
+            if (item === undefined || !picksOnKey(event.key, item, moved)) return false;
+            current?.command(item);
             return true;
           }
           return false;
@@ -210,6 +262,8 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
           current = null;
           place = null;
           selected = 0;
+          moved = false;
+          pagesPromise = null;
         },
       };
     }),

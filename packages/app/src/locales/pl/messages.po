@@ -5405,6 +5405,9 @@ msgstr "Nie znaleziono strony"
 msgid "page-name"
 msgstr "nazwa-strony"
 
+msgid "Pages"
+msgstr ""
+
 msgid "Pages along a date property."
 msgstr ""
 
@@ -5529,6 +5532,9 @@ msgid "PDF {name}"
 msgstr ""
 
 msgid "People"
+msgstr ""
+
+msgid "People and pages"
 msgstr ""
 
 msgctxt "settings search keyword"
