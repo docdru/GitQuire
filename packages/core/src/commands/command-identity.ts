@@ -198,6 +198,7 @@ export const COMMAND_IDENTITIES: readonly CommandIdentity[] = [
     id: 'present-page',
     labelKey: 'presentPage',
     keywords: ['slides slideshow presentation deck', 'present', 'full screen'],
+    shortcutId: 'present-page',
     availability: { requiresActiveDoc: true },
     palette: { group: 'commands', visibility: 'always' },
   },

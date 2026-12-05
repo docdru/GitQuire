@@ -108,6 +108,35 @@ describe('EditorToolbar runtime layout', () => {
     expect(screen.getByRole('radio', { name: 'Markdown source' })).toBeTruthy();
   });
 
+  test('Present button sits beside the mode toggle on Markdown pages only', async () => {
+    await renderToolbar('docs/Page.md');
+    const present = screen.getByRole('button', { name: 'Present' });
+    const sourceButton = screen.getByRole('radio', { name: 'Markdown source' });
+    expect(present.closest('.pointer-events-auto.flex.justify-center')).toBe(
+      sourceButton.closest('.pointer-events-auto.flex.justify-center'),
+    );
+    cleanup();
+
+    await renderToolbar('assets/flow.mmd');
+    expect(screen.queryByRole('button', { name: 'Present' })).toBeNull();
+    cleanup();
+
+    await renderToolbar('src/util.ts');
+    expect(screen.queryByRole('button', { name: 'Present' })).toBeNull();
+    cleanup();
+
+    await renderToolbar(null);
+    expect(screen.queryByRole('button', { name: 'Present' })).toBeNull();
+  });
+
+  test('Present button opens the page as a presentation', async () => {
+    const { closePresentation } = await import('@/gitquire-presentation/presentation-route');
+    await renderToolbar('docs/Page.md');
+    await userEvent.click(screen.getByRole('button', { name: 'Present' }));
+    expect(new URLSearchParams(window.location.search).has('present')).toBe(true);
+    closePresentation();
+  });
+
   test.each(['glossary.csv', 'settings.json'])(
     '%s omits the Markdown-only Add properties affordance',
     async (docName) => {

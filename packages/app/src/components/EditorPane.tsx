@@ -22,6 +22,7 @@ import { rememberPendingSourceNavigation } from '@/editor/source-editor-navigati
 import { type EditorModeValue, useEditorMode } from '@/editor/use-editor-mode';
 import { VIEW_IN_SOURCE_EVENT, type ViewInSourceDetail } from '@/editor/view-in-source-event';
 import { ChatPaneHost } from '@/gitquire-chat/ChatPaneHost';
+import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import { useGitSyncStatus } from '@/hooks/use-git-sync-status';
 import { useNoPushPermissionToast } from '@/hooks/use-no-push-permission-toast';
 import { useSyncAuthPrompt } from '@/hooks/use-sync-auth-prompt';
@@ -631,6 +632,19 @@ export function EditorPane() {
       if (action === 'toggle-source') requestViewInSourceEvent();
     });
   }, []);
+
+  useEffect(() => {
+    if (activeDocName === null) return;
+    const docName = activeDocName;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (!matchesKeyboardShortcut(event, 'present-page')) return;
+      if (isOverlayLayerOpen()) return;
+      event.preventDefault();
+      openPresentation(docName);
+    }
+    window.addEventListener('keydown', handleKeyDown, { capture: true });
+    return () => window.removeEventListener('keydown', handleKeyDown, { capture: true });
+  }, [activeDocName]);
 
   useEffect(() => {
     function onViewInSource(e: Event) {

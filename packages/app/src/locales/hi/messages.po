@@ -6699,6 +6699,9 @@ msgstr "साइडबार दिखाएँ"
 msgid "Show source"
 msgstr "स्रोत दिखाएँ"
 
+msgid "Show the open page as full-screen slides."
+msgstr ""
+
 msgid "Show where I am mentioned"
 msgstr ""
 

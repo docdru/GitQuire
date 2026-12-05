@@ -6703,6 +6703,9 @@ msgstr "Pokaż panel boczny"
 msgid "Show source"
 msgstr "Pokaż źródło"
 
+msgid "Show the open page as full-screen slides."
+msgstr ""
+
 msgid "Show where I am mentioned"
 msgstr ""
 
