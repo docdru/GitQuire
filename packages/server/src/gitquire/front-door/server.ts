@@ -786,6 +786,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
         const listed = await withinDeadline(
           entry.access.wikisFor(person, wikisOf(entry), {
             serverAdmin: isAdminOn(entry, person),
+            unreachable: () => leftOut.add(entry.key),
           }),
           severalHosts ? (deps.listDeadlineMs ?? HOST_LIST_DEADLINE_MS) : Number.POSITIVE_INFINITY,
           () => {
@@ -1716,7 +1717,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     if (handlePages(req, res, path, accounts, fail)) return;
     if (path === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
       if (!signedIn) {
-        needSignIn(req, res, '/');
+        needSignIn(req, res, `/${search}`);
         return;
       }
       homePage(res, accounts, new URLSearchParams(search).has('all')).catch(fail);

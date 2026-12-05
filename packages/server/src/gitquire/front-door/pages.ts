@@ -1,4 +1,4 @@
-import { MASCOT_OUTLINE_PATH } from '@gitquire/core/gitquire/mascot';
+import { MASCOT_EYES, MASCOT_OUTLINE_PATH } from '@gitquire/core/gitquire/mascot';
 import type { HostKind } from '../host/types.ts';
 import { escapeHtml, htmlDocument } from '../http-util.ts';
 import { type WikiRecord, wikiName, wikiPrefix } from './wiki-table.ts';
@@ -75,7 +75,11 @@ const HOME_STYLE = [
   'footer p{margin:0}',
 ].join('');
 
-const MASCOT = `<svg class="mascot" width="64" height="64" viewBox="0 0 30 30" overflow="visible" aria-hidden="true"><path class="mascot-body" d="${MASCOT_OUTLINE_PATH}"/><ellipse class="mascot-eye" cx="9.2736" cy="14.5244" rx="1.2722" ry="1.9083"/><ellipse class="mascot-eye" cx="18.1799" cy="14.5244" rx="1.2722" ry="1.9083"/></svg>`;
+function mascotEye(cx: number): string {
+  return `<ellipse class="mascot-eye" cx="${cx}" cy="${MASCOT_EYES.cy}" rx="${MASCOT_EYES.rx}" ry="${MASCOT_EYES.ry}"/>`;
+}
+
+const MASCOT = `<svg class="mascot" width="64" height="64" viewBox="0 0 30 30" overflow="visible" aria-hidden="true"><path class="mascot-body" d="${MASCOT_OUTLINE_PATH}"/>${mascotEye(MASCOT_EYES.leftCx)}${mascotEye(MASCOT_EYES.rightCx)}</svg>`;
 
 function unreadText(unread: number | undefined): string {
   if (unread === undefined || unread === 0) return '';

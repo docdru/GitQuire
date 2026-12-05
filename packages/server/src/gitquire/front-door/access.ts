@@ -28,7 +28,7 @@ export interface WikiAccess {
   wikisFor: (
     person: DoorPerson,
     wikis: readonly WikiRecord[],
-    options?: { serverAdmin?: boolean },
+    options?: { serverAdmin?: boolean; unreachable?: () => void },
   ) => Promise<ListedWiki[]>;
   wasAdmin: (person: DoorPerson, wiki: WikiRecord) => boolean;
   learn: (person: DoorPerson, wiki: WikiRecord, level: RepoAccess) => void;
@@ -137,6 +137,7 @@ export function createWikiAccess(deps: WikiAccessDeps): WikiAccess {
         wikis.map(async (wiki): Promise<ListedWiki | undefined> => {
           const decision = await decide(person, wiki);
           if (decision.open) return { wiki, admin: decision.admin };
+          if (decision.why === 'unreachable') options.unreachable?.();
           if (
             decision.why === 'disconnected' &&
             (options.serverAdmin === true ||

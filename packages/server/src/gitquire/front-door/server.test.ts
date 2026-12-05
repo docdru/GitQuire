@@ -849,6 +849,12 @@ describe('wiki list and Add a wiki pages', () => {
     expect((await get(r, '/', alice, { accept: 'text/html' })).status).toBe(200);
   });
 
+  it('keeps /?all across sign-in', async () => {
+    const out = await get(r, '/?all', '', { accept: 'text/html' });
+    expect(out.status).toBe(302);
+    expect(out.headers.get('location')).toContain(`next=${encodeURIComponent('/?all')}`);
+  });
+
   it('shows the list instead of opening the one wiki when it is disconnected', async () => {
     r.table.disconnect('github-2', 'removed');
     r.levels.alice = { a: 'none', b: 'admin' };
