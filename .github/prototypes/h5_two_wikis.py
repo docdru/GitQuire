@@ -162,9 +162,13 @@ def isolation(alice, dave, alpha, beta):
     status, listed, _ = call(dave, "GET", "/api/front-door/wikis")
     names = sorted(w.get("name") for w in listed.get("wikis", [])) if isinstance(listed, dict) else []
     check("Two wikis list", names == ["alpha"], f"dave's list -> {status} {names}")
-    status, page, _ = call(dave, "GET", "/", accept="text/html")
+    status, _, headers = call(dave, "GET", "/", accept="text/html")
+    location = headers.get("Location", headers.get("location", ""))
+    check("Two wikis list", status == 302 and location == "/w/forgejo/team/alpha/",
+          f"dave, with alpha only, goes from / straight into it -> {status} {location}")
+    status, page, _ = call(dave, "GET", "/?all", accept="text/html")
     check("Two wikis list", status == 200 and "/w/forgejo/team/alpha/" in str(page) and "team/beta" not in str(page),
-          f"dave's list page names alpha only -> {status}")
+          f"dave's list page at /?all names alpha only -> {status}")
 
     h.docker("exec", NAME, "sh", "-c", f"printf 'beta-image' > /data/wikis/{beta}/dot.png")
     rows = [
