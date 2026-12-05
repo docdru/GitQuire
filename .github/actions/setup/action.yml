@@ -16,9 +16,9 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: pnpm/action-setup@v4
+    - uses: pnpm/action-setup@v6
 
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v6
       with:
         node-version-file: .node-version
         cache: pnpm
@@ -34,7 +34,7 @@ runs:
 
     - name: Restore Turbo cache
       if: inputs.turbo-cache != ''
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: .turbo/cache
         key: turbo-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', '.node-version') }}-${{ inputs.turbo-cache }}-${{ github.sha }}
@@ -59,7 +59,7 @@ runs:
     - name: Restore Playwright browsers
       id: playwright-cache
       if: inputs.playwright == 'true'
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.cache/ms-playwright
         key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium

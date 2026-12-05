@@ -26,7 +26,7 @@ jobs:
         with:
           fetch-depth: 2
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version-file: .node-version
 
@@ -92,7 +92,7 @@ jobs:
 
       - name: Upload the extracted catalogs
         if: failure() && steps.catalogs.outcome == 'failure'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: locales
           path: packages/app/src/locales
