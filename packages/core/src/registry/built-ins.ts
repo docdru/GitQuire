@@ -12,6 +12,7 @@ import {
   pdfEmbedTitle,
   pdfFileName,
 } from '../gitquire/pdf-embed.ts';
+import { markLooseDetailsTags } from '../markdown/details-toggle-promoter.ts';
 import { decodeEntityRefs } from '../markdown/entity-ref-guard.ts';
 import { authoredImageUrl } from '../markdown/resolve-image-url.ts';
 import { emitMdxJsx } from '../markdown/serialize-helpers.ts';
@@ -466,6 +467,14 @@ const toggleProps: PropDef[] = [
     advanced: true,
     description: 'Source `<summary>` content kept as written when it holds HTML tags.',
   },
+  {
+    name: 'htmlAttrs',
+    type: 'string',
+    required: false,
+    hidden: true,
+    advanced: true,
+    description: 'Other attributes of a written `<details>` tag, such as `class`, kept as written.',
+  },
 ];
 
 const gfmCalloutProps: PropDef[] = [
@@ -485,6 +494,7 @@ const htmlDetailsToggleProps: PropDef[] = [
   toggleProps[5],
   toggleProps[6],
   toggleProps[7],
+  toggleProps[8],
 ];
 
 const htmlAlignBlockProps: PropDef[] = [
@@ -1112,7 +1122,8 @@ export const builtInComponents: JsxComponentMeta[] = [
         ACCEPTED_TYPES.has(rawType.toLowerCase()) || /^[a-z]+$/i.test(rawType) ? rawType : 'note'
       ).toUpperCase();
       const suffix = props?.collapsible ? (props.defaultOpen === false ? '-' : '+') : '';
-      const titleSegment = props?.title ? ` ${props.title}` : '';
+      const title = props?.title?.replace(/\s+/g, ' ').trim();
+      const titleSegment = title ? ` ${title}` : '';
       const marker = {
         type: 'html' as const,
         value: `[!${type}]${suffix}${titleSegment}`,
@@ -1273,11 +1284,13 @@ export const builtInComponents: JsxComponentMeta[] = [
             id?: string;
             heading?: string;
             summaryHtml?: string;
+            htmlAttrs?: string;
           }
         | undefined;
       const open = p?.defaultOpen ? ' open' : '';
       const nameAttr = p?.name ? ` name="${escapeHtmlAttr(p.name)}"` : '';
       const idAttr = p?.id ? ` id="${escapeHtmlAttr(p.id)}"` : '';
+      const extraAttrs = p?.htmlAttrs ? ` ${p.htmlAttrs.trim()}` : '';
       const trimmedTitle = p?.title?.trim();
       const level =
         p?.heading === '1' || p?.heading === '2' || p?.heading === '3' ? p.heading : null;
@@ -1288,14 +1301,16 @@ export const builtInComponents: JsxComponentMeta[] = [
           ? p.summaryHtml
           : summaryBody;
       const summary = summaryInner ? `<summary>${summaryInner}</summary>` : '';
+      const children = ctx.all(node);
+      markLooseDetailsTags(children);
       return {
         type: 'mdxJsxFlowElement' as const,
         name: 'HtmlDetailsToggle',
         attributes: [],
-        children: ctx.all(node) as never,
+        children: children as never,
         data: {
           htmlBoundary: {
-            opener: `<details${open}${nameAttr}${idAttr}>\n${summary}`,
+            opener: `<details${open}${nameAttr}${idAttr}${extraAttrs}>\n${summary}`,
             closer: '</details>',
           },
         },

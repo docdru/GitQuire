@@ -63,7 +63,15 @@ function isOpen(block: Element | null): boolean {
 }
 
 const TOGGLE_PROP_NAMES = ['title', 'defaultOpen', 'icon', 'description', 'id', 'name', 'heading'];
-const DETAILS_PROP_NAMES = ['title', 'defaultOpen', 'id', 'name', 'heading', 'summaryHtml'];
+const DETAILS_PROP_NAMES = [
+  'title',
+  'defaultOpen',
+  'id',
+  'name',
+  'heading',
+  'summaryHtml',
+  'htmlAttrs',
+];
 
 function renderEditable(
   props: Parameters<typeof Toggle>[0],

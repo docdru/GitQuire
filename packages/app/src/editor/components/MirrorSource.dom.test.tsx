@@ -4,9 +4,13 @@ import * as docContext from '../extensions/doc-context';
 import { JsxComponentHostProvider } from './jsx-host-context.tsx';
 import { MirrorSource } from './MirrorSource.tsx';
 
+const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  if (originalClipboard) Object.defineProperty(navigator, 'clipboard', originalClipboard);
+  else Reflect.deleteProperty(navigator, 'clipboard');
 });
 
 describe('a Mirror Source block', () => {

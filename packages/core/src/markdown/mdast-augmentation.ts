@@ -186,6 +186,7 @@ declare module 'mdast' {
     escapedChars?: EscapeProvenanceEntry[];
     sourceRaw?: string;
     entityRefSpans?: EntityReferenceSpan[];
+    escapeDetailsTags?: boolean;
   }
   interface EmphasisData {
     sourceDelimiter?: '*' | '_';
