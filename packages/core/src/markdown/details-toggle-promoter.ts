@@ -13,17 +13,23 @@ const OPENER_RE = /^<details(\s[^>]*)?>(?:\s*<summary>([\s\S]*?)<\/summary>)?\s*
 
 const CLOSER_RE = /^\s*<\/details>\s*$/;
 
-function parseDetailsAttrs(rawAttrs: string | undefined): {
+const UNESCAPED_CLOSER_RE = /(^|[^\\])<\/details>/;
+
+interface DetailsAttrs {
   defaultOpen: boolean;
   name: string | null;
   id: string | null;
-} {
+  htmlAttrs: string | null;
+}
+
+function parseDetailsAttrs(rawAttrs: string | undefined): DetailsAttrs {
   let defaultOpen = false;
   let name: string | null = null;
   let id: string | null = null;
-  if (!rawAttrs) return { defaultOpen, name, id };
+  const others: string[] = [];
+  if (!rawAttrs) return { defaultOpen, name, id, htmlAttrs: null };
 
-  const attrRe = /(\w+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/g;
+  const attrRe = /([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/g;
   let m = attrRe.exec(rawAttrs);
   while (m !== null) {
     const attrName = m[1].toLowerCase();
@@ -31,9 +37,10 @@ function parseDetailsAttrs(rawAttrs: string | undefined): {
     if (attrName === 'open') defaultOpen = true;
     else if (attrName === 'name') name = attrValue;
     else if (attrName === 'id') id = attrValue;
+    else others.push(m[0]);
     m = attrRe.exec(rawAttrs);
   }
-  return { defaultOpen, name, id };
+  return { defaultOpen, name, id, htmlAttrs: others.length > 0 ? others.join(' ') : null };
 }
 
 const HEADING_SUMMARY_RE = /^<h([1-3])>([\s\S]*?)<\/h\1>$/i;
@@ -65,6 +72,7 @@ function buildToggleAttrs(opts: {
   defaultOpen: boolean;
   name: string | null;
   id: string | null;
+  htmlAttrs: string | null;
 }): MdxJsxAttribute[] {
   const attrs: MdxJsxAttribute[] = [];
   if (opts.title !== null) {
@@ -85,6 +93,9 @@ function buildToggleAttrs(opts: {
   if (opts.id !== null) {
     attrs.push({ type: 'mdxJsxAttribute', name: 'id', value: opts.id });
   }
+  if (opts.htmlAttrs !== null) {
+    attrs.push({ type: 'mdxJsxAttribute', name: 'htmlAttrs', value: opts.htmlAttrs });
+  }
   return attrs;
 }
 
@@ -104,7 +115,7 @@ function promoteSingleLineParagraph(paragraph: Paragraph): MdxJsxFlowElement | n
   const m = value.match(SINGLE_LINE_DETAILS_RE);
   if (!m) return null;
 
-  const { defaultOpen, name, id } = parseDetailsAttrs(m[1]);
+  const detailsAttrs = parseDetailsAttrs(m[1]);
   const summary = splitSummary(m[2]);
   const bodyText = m[3].trim();
 
@@ -117,17 +128,14 @@ function promoteSingleLineParagraph(paragraph: Paragraph): MdxJsxFlowElement | n
   return {
     type: 'mdxJsxFlowElement',
     name: 'HtmlDetailsToggle',
-    attributes: buildToggleAttrs({ ...summary, defaultOpen, name, id }),
+    attributes: buildToggleAttrs({ ...summary, ...detailsAttrs }),
     children,
     position: paragraph.position,
   };
 }
 
-interface OpenerMatch extends SummaryParts {
+interface OpenerMatch extends SummaryParts, DetailsAttrs {
   closerIdx: number;
-  defaultOpen: boolean;
-  name: string | null;
-  id: string | null;
 }
 
 function rawParagraphText(node: Nodes, source: string): string | null {
@@ -151,7 +159,7 @@ function findOpenerMatch(children: Nodes[], startIdx: number, source: string): O
   const openerMatch = openerText.match(OPENER_RE);
   if (!openerMatch) return null;
 
-  const { defaultOpen, name, id } = parseDetailsAttrs(openerMatch[1]);
+  const detailsAttrs = parseDetailsAttrs(openerMatch[1]);
   const summary = splitSummary(openerMatch[2]);
 
   let depth = 0;
@@ -164,12 +172,12 @@ function findOpenerMatch(children: Nodes[], startIdx: number, source: string): O
       continue;
     }
     if (CLOSER_RE.test(candidateText)) {
-      if (depth === 0) return { closerIdx: j, ...summary, defaultOpen, name, id };
+      if (depth === 0) return { closerIdx: j, ...summary, ...detailsAttrs };
       depth--;
       continue;
     }
     const withoutCode = candidateText.replace(/`+[^`]*`+/g, '');
-    if (withoutCode.includes('</details>') && !SINGLE_LINE_DETAILS_RE.test(candidateText)) {
+    if (UNESCAPED_CLOSER_RE.test(withoutCode) && !SINGLE_LINE_DETAILS_RE.test(candidateText)) {
       return null;
     }
   }
@@ -234,4 +242,34 @@ export function detailsTogglePromoterPlugin() {
       }
     });
   };
+}
+
+function paragraphText(node: Paragraph): string {
+  return node.children.map((child) => ('value' in child ? child.value : '')).join('');
+}
+
+function markForEscape(node: Paragraph): void {
+  visit(node, 'text', (text) => {
+    text.data = { ...text.data, escapeDetailsTags: true };
+  });
+}
+
+export function markLooseDetailsTags(children: readonly unknown[]): void {
+  const open: Paragraph[] = [];
+  for (const child of children as Nodes[]) {
+    if (child.type !== 'paragraph') continue;
+    const text = paragraphText(child);
+    if (SINGLE_LINE_DETAILS_RE.test(text)) continue;
+    if (text.startsWith('<details') && !text.includes('</details>')) {
+      open.push(child);
+    } else if (CLOSER_RE.test(text)) {
+      if (open.pop() === undefined) markForEscape(child);
+    } else if (
+      UNESCAPED_CLOSER_RE.test(text.replace(/`+[^`]*`+/g, '')) ||
+      /^<summary>/i.test(text)
+    ) {
+      markForEscape(child);
+    }
+  }
+  for (const child of open) markForEscape(child);
 }

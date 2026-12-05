@@ -1,5 +1,7 @@
 import type { Blockquote, Paragraph, Root } from 'mdast';
 import type { MdxJsxAttribute, MdxJsxFlowElement } from 'mdast-util-mdx';
+import remarkGithubAlerts from 'remark-github-alerts';
+import type { Processor } from 'unified';
 import { visit } from 'unist-util-visit';
 import type { VFile } from 'vfile';
 
@@ -254,3 +256,19 @@ export const REMARK_GITHUB_ALERTS_OPTIONS = {
   matchCaseSensitive: false,
   icons: PLUGIN_ICON_MAP,
 };
+
+export function githubAlertsPlugin(this: Processor, options: typeof REMARK_GITHUB_ALERTS_OPTIONS) {
+  const tagAlerts = remarkGithubAlerts.call(this, options) as unknown as (tree: Root) => void;
+  return (tree: Root) => {
+    const held: { type: string }[] = [];
+    visit(tree, 'blockquote', (node) => {
+      if (node.children[0]?.type !== 'paragraph') held.push(node);
+    });
+    for (const node of held) node.type = 'heldBlockquote';
+    try {
+      tagAlerts(tree);
+    } finally {
+      for (const node of held) node.type = 'blockquote';
+    }
+  };
+}
