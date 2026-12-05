@@ -39,7 +39,9 @@ https://github.com/user-attachments/assets/3d05b1b7-4bb0-49a9-bdce-a96963d5a31a
 
 A WYSIWYG editor with live cursors, so a meeting can take notes in one page at the same time.
 Between meetings, edits are committed to the repository's default branch automatically after a short
-pause, under each person's own name on the Git host.
+pause, under each person's own name on the Git host. Any page can also be presented as slides in
+the browser, and edits made during the meeting show up live. See
+[Presentations](./docs/content/features/presentations.mdx).
 
 ### 🌿 Plain Markdown in Git
 
@@ -71,7 +73,7 @@ the right page, and AI assistants can read them. In the Markdown it stays an ord
 
 ### 💬 Comments inside the file
 
-Select text and choose **Comment** (or press ⇧⌘M) to start a thread. Reply, `@mention` teammates
+Select text and choose **Comment** (or press ⌥⌘Y, Alt+Shift+Y on Windows and Linux) to start a thread. Reply, `@mention` teammates
 and resolve when done. Each thread is a plain Markdown footnote: a small mark after the commented passage, and the thread at the end of the page. GitHub,
 Obsidian and other Markdown tools show it as a footnote, people and agents can read and write it
 without GitQuire, and it travels through branches and pull requests and diffs cleanly:
