@@ -10,9 +10,12 @@ import {
   Italic,
   Link2,
   List,
+  ListOrdered,
   ListTodo,
   type LucideIcon,
   MessageSquarePlus,
+  Plus,
+  Quote,
   Redo2,
   Undo2,
 } from 'lucide-react';
@@ -22,6 +25,8 @@ import { Button } from '@/components/ui/button';
 import { isInLiteralTextContext } from '@/editor/literal-text-context';
 import { anchorFromSelection } from '@/gitquire-comments/editor-threads';
 import { startDraft } from '@/gitquire-comments/ui-store';
+import { insertSlashTrigger } from './insert-block';
+import { nearestListKind } from './list-kind';
 import { type LinkPickerTarget, TouchLinkPicker } from './TouchLinkPicker';
 import { useCoarsePointer, useKeyboardInset } from './viewport';
 
@@ -64,8 +69,12 @@ export function TouchEditToolbar({ editor, docName }: { editor: Editor; docName:
     selector: (ctx) => ({
       bold: ctx.editor.isActive('strong'),
       italic: ctx.editor.isActive('emphasis'),
-      heading: ctx.editor.isActive('heading'),
+      heading: ctx.editor.isActive('heading', { level: 2 }),
       inList: ctx.editor.isActive('listItem'),
+      bulletList: nearestListKind(ctx.editor.state) === 'bullet',
+      orderedList: nearestListKind(ctx.editor.state) === 'ordered',
+      taskList: nearestListKind(ctx.editor.state) === 'task',
+      quote: ctx.editor.isActive('blockquote'),
       hasSelection: !ctx.editor.state.selection.empty,
       literal: isInLiteralTextContext(
         ctx.editor.state,
@@ -89,11 +98,18 @@ export function TouchEditToolbar({ editor, docName }: { editor: Editor; docName:
   const history = editor.commands as unknown as HistoryCommands;
 
   const actions: ToolbarAction[] = [
+    {
+      key: 'insert',
+      label: t`Insert block`,
+      icon: Plus,
+      disabled: state.literal,
+      run: () => insertSlashTrigger(editor),
+    },
     { key: 'undo', label: t`Undo`, icon: Undo2, run: () => history.undo?.() },
     { key: 'redo', label: t`Redo`, icon: Redo2, run: () => history.redo?.() },
     {
       key: 'heading',
-      label: t`Heading`,
+      label: t`Heading 2`,
       icon: Heading,
       active: state.heading,
       run: () => chain().toggleHeading({ level: 2 }).run(),
@@ -116,13 +132,29 @@ export function TouchEditToolbar({ editor, docName }: { editor: Editor; docName:
       key: 'bullets',
       label: t`Bulleted list`,
       icon: List,
+      active: state.bulletList,
       run: () => chain().toggleBulletList().run(),
+    },
+    {
+      key: 'numbers',
+      label: t`Numbered list`,
+      icon: ListOrdered,
+      active: state.orderedList,
+      run: () => chain().toggleOrderedList().run(),
     },
     {
       key: 'tasks',
       label: t`Task list`,
       icon: ListTodo,
+      active: state.taskList,
       run: () => chain().toggleTaskList().run(),
+    },
+    {
+      key: 'quote',
+      label: t`Quote`,
+      icon: Quote,
+      active: state.quote,
+      run: () => chain().toggleBlockquote().run(),
     },
     {
       key: 'outdent',
