@@ -1,6 +1,6 @@
 import { isEditableTextDocFile, type LintDiagnostic } from '@gitquire/core';
 import * as actualLinguiMacro from '@lingui/react/macro';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -131,10 +131,13 @@ describe('EditorToolbar runtime layout', () => {
 
   test('Present button opens the page as a presentation', async () => {
     const { closePresentation } = await import('@/gitquire-presentation/presentation-route');
-    await renderToolbar('docs/Page.md');
-    await userEvent.click(screen.getByRole('button', { name: 'Present' }));
-    expect(new URLSearchParams(window.location.search).has('present')).toBe(true);
-    closePresentation();
+    try {
+      await renderToolbar('docs/notes');
+      await userEvent.click(screen.getByRole('button', { name: 'Present' }));
+      expect(new URLSearchParams(window.location.search).has('present')).toBe(true);
+    } finally {
+      act(() => closePresentation());
+    }
   });
 
   test.each(['glossary.csv', 'settings.json'])(

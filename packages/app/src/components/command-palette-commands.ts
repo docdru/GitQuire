@@ -11,6 +11,7 @@ import {
   OPEN_KNOWLEDGE_GITHUB_URL,
   OPEN_KNOWLEDGE_ISSUES_URL,
 } from '@gitquire/core/constants/menu-labels';
+import { isMarkdownDocFile } from '@gitquire/core/constants/upload';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import {
@@ -239,6 +240,7 @@ const STATE_AVAILABILITY: Readonly<
   'move-chat-history-left': (ctx) => ctx.chatHistorySide === 'right',
   'move-chat-history-right': (ctx) => ctx.chatHistorySide === 'left',
   'toggle-agent-panel': () => paneVisibilityStore.getSnapshot().agents !== null,
+  'present-page': (ctx) => ctx.activeDocName !== null && isMarkdownDocFile(ctx.activeDocName),
 };
 
 function paletteCoreContext(ctx: PaletteCommandContext): CommandContext {
