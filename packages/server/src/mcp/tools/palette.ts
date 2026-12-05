@@ -153,6 +153,15 @@ const AUTHORING_FORMS: readonly AuthoringFormSeed[] = [
       'Write `%%text%%` or `<!-- text -->` — both render hidden and are dropped from the clipboard. Because they are live in prose, an accidental pair HIDES the text between it; to show a literal pair use an inline code span (`` `%%x%%` ``) or escape either side (`\\%\\%x\\%\\%`).',
   },
   {
+    id: 'TableOfContents',
+    fallbackDisplayName: 'Table of contents',
+    description: 'A list of the headings on the page, kept up to date as they change.',
+    authoring: 'markdown',
+    example: '<!-- toc -->',
+    guidance:
+      'Write `<!-- toc -->` on its own line where the list should go. GitQuire shows the headings there; GitHub and other readers hide it as a comment.',
+  },
+  {
     id: 'wiki-embed',
     fallbackDisplayName: 'Wiki embed',
     description: 'Embed an asset, or point at another document, by name.',

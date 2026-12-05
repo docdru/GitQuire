@@ -55,6 +55,10 @@ An `html preview` code fence renders its contents live in a sandboxed iframe ins
 
 `Cmd+U`, or the Underline button in the selection bubble menu, underlines the selection. Markdown has no underline syntax of its own, so it saves as inline HTML: `<u>underlined</u>`. `<ins>…</ins>` — what Joplin and Logseq write — is read as underline too, whether it arrives on the clipboard or is already sitting in a file you open, and each file keeps the spelling it arrived with instead of being rewritten under you. Both underline in GitQuire and in any renderer that passes inline HTML through. GitHub is the exception worth knowing: it renders `<ins>` underlined but strips `<u>` back to plain text, so the words survive and the underline doesn't.
 
+### Table of contents
+
+**Table of contents** in the `/` menu inserts a list of the page's headings, toggle headings included, that follows them as you edit; choose an entry to jump to that heading. It is saved as one line, `<!-- toc -->`, an HTML comment that GitHub and other Markdown tools hide, so the file stays clean. Typing that line yourself works the same.
+
 ### Hidden notes
 
 Notes that stay in the file and out of what a reader sees. They are not comments: a comment is a discussion thread attached to a passage, see [Comments](/docs/gitquire/comments). GitQuire reads two syntaxes. There's no button or shortcut for either — you type them, inline inside a paragraph or as a standalone block spanning several lines:

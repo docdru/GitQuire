@@ -38,6 +38,7 @@ import { SourceDirtyObserver } from './source-dirty-observer';
 import { SuggestionCompositionEnd } from './suggestion-ime';
 import { TabFocusTrap } from './tab-focus-trap';
 import { TableInsertControls } from './table-insert-controls';
+import { TableOfContents } from './table-of-contents';
 import { TableRowEnter } from './table-row-enter';
 import { TagClickPlugin } from './tag-click-plugin';
 import { Tag } from './tag-view';
@@ -97,6 +98,7 @@ export const sharedExtensions = [
     },
   }),
   HeadingAnchors,
+  TableOfContents,
   TiptapFindReplace,
   TagClickPlugin,
   FootnoteAnchorScroll,

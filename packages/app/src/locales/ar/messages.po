@@ -658,6 +658,9 @@ msgstr "قاعدة معرفة تتبع تنسيق Google GitQuire، وهو طر�
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "سطر مع حاشية<0><1>[1]</1></0> وتعريف معروض أدناه."
 
+msgid "A live list of this page's headings. Saved as <!-- toc -->, which GitHub hides."
+msgstr ""
+
 msgid "A live table of the pages that have properties."
 msgstr ""
 
@@ -840,6 +843,9 @@ msgstr "إضافة حقل"
 
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "أضف نمط ملف أو مجلد، مثل guides/**/*"
+
+msgid "Add headings to this page to fill the table of contents."
+msgstr ""
 
 msgid "Add host"
 msgstr "إضافة المضيف"
@@ -7071,6 +7077,9 @@ msgstr ""
 
 msgid "Table"
 msgstr "جدول"
+
+msgid "Table of contents"
+msgstr ""
 
 msgid "Table view"
 msgstr ""

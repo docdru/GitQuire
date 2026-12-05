@@ -654,6 +654,9 @@ msgstr "एक ज्ञान आधार जो Google के Open Knowledge 
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "फ़ुटनोट<0><1>[1]</1></0> वाली एक पंक्ति और नीचे दिखाई गई परिभाषा।"
 
+msgid "A live list of this page's headings. Saved as <!-- toc -->, which GitHub hides."
+msgstr ""
+
 msgid "A live table of the pages that have properties."
 msgstr ""
 
@@ -836,6 +839,9 @@ msgstr "फ़ील्ड जोड़ें"
 
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "फ़ाइल या फ़ोल्डर पैटर्न जोड़ें, जैसे guides/**/*"
+
+msgid "Add headings to this page to fill the table of contents."
+msgstr ""
 
 msgid "Add host"
 msgstr "होस्ट जोड़ें"
@@ -7067,6 +7073,9 @@ msgstr ""
 
 msgid "Table"
 msgstr "तालिका"
+
+msgid "Table of contents"
+msgstr ""
 
 msgid "Table view"
 msgstr ""

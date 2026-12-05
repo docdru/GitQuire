@@ -658,6 +658,9 @@ msgstr "遵循 Google Open Knowledge Format 的知識庫，一種整理知識的
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "一行帶註腳<0><1>[1]</1></0>的文字，定義顯示在下方。"
 
+msgid "A live list of this page's headings. Saved as <!-- toc -->, which GitHub hides."
+msgstr ""
+
 msgid "A live table of the pages that have properties."
 msgstr ""
 
@@ -840,6 +843,9 @@ msgstr "新增欄位"
 
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "新增檔案或資料夾模式，例如 guides/**/*"
+
+msgid "Add headings to this page to fill the table of contents."
+msgstr ""
 
 msgid "Add host"
 msgstr "新增主機"
@@ -7071,6 +7077,9 @@ msgstr ""
 
 msgid "Table"
 msgstr "表格"
+
+msgid "Table of contents"
+msgstr ""
 
 msgid "Table view"
 msgstr ""

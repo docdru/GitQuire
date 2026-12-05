@@ -9,8 +9,9 @@ function item(name: string) {
 }
 
 describe('GitQuire object slash items', () => {
-  test('views, action item, mention and dates are offered', () => {
+  test('table of contents, views, action item, mention and dates are offered', () => {
     expect(getObjectItems().map((i) => i.name)).toEqual([
+      'tableOfContents',
       'actionItem',
       'mention',
       'date',

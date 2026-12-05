@@ -654,6 +654,9 @@ msgstr "Basis pengetahuan yang mengikuti Open Knowledge Format dari Google, cara
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "Sebuah baris dengan catatan kaki<0><1>[1]</1></0> dan definisi yang ditampilkan di bawah."
 
+msgid "A live list of this page's headings. Saved as <!-- toc -->, which GitHub hides."
+msgstr ""
+
 msgid "A live table of the pages that have properties."
 msgstr ""
 
@@ -836,6 +839,9 @@ msgstr "Tambahkan bidang"
 
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "Tambahkan pola berkas atau folder, mis. guides/**/*"
+
+msgid "Add headings to this page to fill the table of contents."
+msgstr ""
 
 msgid "Add host"
 msgstr "Tambahkan host"
@@ -7067,6 +7073,9 @@ msgstr ""
 
 msgid "Table"
 msgstr "Tabel"
+
+msgid "Table of contents"
+msgstr ""
 
 msgid "Table view"
 msgstr ""
