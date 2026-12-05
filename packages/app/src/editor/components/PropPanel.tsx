@@ -460,6 +460,12 @@ function PropControl({
     case 'enum': {
       const enumId = `prop-${propDef.name}`;
       const enumValue = (value as string) ?? propDef.enumValues[0] ?? '';
+      const writtenValue =
+        enumValue && !propDef.enumValues.includes(enumValue) ? (
+          <SelectItem key={enumValue} value={enumValue}>
+            {enumValue}
+          </SelectItem>
+        ) : null;
       return (
         <div className="flex flex-col gap-1">
           <label htmlFor={enumId} className="text-xs text-muted-foreground">
@@ -470,6 +476,7 @@ function PropControl({
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="z-70">
+              {writtenValue}
               {propDef.enumMoreFrom === undefined ? (
                 propDef.enumValues.map((v) => (
                   <SelectItem key={v} value={v}>

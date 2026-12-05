@@ -109,6 +109,25 @@ describe('PropPanel — a string prop written with a non-text value', () => {
   });
 });
 
+describe('PropPanel — an enum value the list does not offer', () => {
+  test('is shown as the selected value instead of an empty select', () => {
+    const prop: PropDef = {
+      name: 'type',
+      type: 'enum',
+      enumValues: ['note', 'tip'],
+      required: false,
+    };
+    const { container } = render(
+      <PropPanel
+        descriptor={makeDescriptor([prop])}
+        values={{ type: 'quote' }}
+        onChange={() => {}}
+      />,
+    );
+    expect(container.querySelector('#prop-type')?.textContent).toBe('quote');
+  });
+});
+
 describe('PropPanel — Enter on a single-line string input dismisses', () => {
   test('Enter on a plain string Input (no autocomplete) calls onDismiss', () => {
     const onDismiss = vi.fn(() => {});
