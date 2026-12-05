@@ -26,6 +26,7 @@ import { isInLiteralTextContext } from '@/editor/literal-text-context';
 import { anchorFromSelection } from '@/gitquire-comments/editor-threads';
 import { startDraft } from '@/gitquire-comments/ui-store';
 import { insertSlashTrigger } from './insert-block';
+import { nearestListKind } from './list-kind';
 import { type LinkPickerTarget, TouchLinkPicker } from './TouchLinkPicker';
 import { useCoarsePointer, useKeyboardInset } from './viewport';
 
@@ -70,14 +71,9 @@ export function TouchEditToolbar({ editor, docName }: { editor: Editor; docName:
       italic: ctx.editor.isActive('emphasis'),
       heading: ctx.editor.isActive('heading'),
       inList: ctx.editor.isActive('listItem'),
-      bulletList:
-        ctx.editor.isActive('list', { ordered: false }) &&
-        !ctx.editor.isActive('listItem', { checked: true }) &&
-        !ctx.editor.isActive('listItem', { checked: false }),
-      orderedList: ctx.editor.isActive('list', { ordered: true }),
-      taskList:
-        ctx.editor.isActive('listItem', { checked: true }) ||
-        ctx.editor.isActive('listItem', { checked: false }),
+      bulletList: nearestListKind(ctx.editor.state) === 'bullet',
+      orderedList: nearestListKind(ctx.editor.state) === 'ordered',
+      taskList: nearestListKind(ctx.editor.state) === 'task',
       quote: ctx.editor.isActive('blockquote'),
       hasSelection: !ctx.editor.state.selection.empty,
       literal: isInLiteralTextContext(
