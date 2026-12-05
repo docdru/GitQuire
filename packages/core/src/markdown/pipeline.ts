@@ -8,7 +8,6 @@ import type { Node as PmNode, Schema } from '@tiptap/pm/model';
 import type { Nodes as MdastNode, Root as MdastRoot } from 'mdast';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkGfm from 'remark-gfm';
-import remarkGithubAlerts from 'remark-github-alerts';
 import remarkMath from 'remark-math';
 import remarkParse from 'remark-parse';
 import remarkStringify from 'remark-stringify';
@@ -19,7 +18,11 @@ import { joinCommentTrailer, splitCommentTrailer } from '../gitquire/comment-thr
 import './mdast-augmentation.ts';
 import { restoreFromMdx } from './autolink-void-html-guard.ts';
 import { restoreBackslashEscapesPlugin } from './backslash-escape-guard.ts';
-import { calloutTransformerPlugin, REMARK_GITHUB_ALERTS_OPTIONS } from './callout-transformer.ts';
+import {
+  calloutTransformerPlugin,
+  githubAlertsPlugin,
+  REMARK_GITHUB_ALERTS_OPTIONS,
+} from './callout-transformer.ts';
 import { commentLabelsOf, dropLooseCommentMarks, promoteCommentMarks } from './comment-marks.ts';
 import { commentPromoterPlugin } from './comment-promoter.ts';
 import { dedentBlockJsxClose } from './dedent-block-jsx-close.ts';
@@ -90,7 +93,7 @@ export const ACTIVE_MDAST_PLUGINS = [
   { name: 'remark-wiki-link', plugin: remarkWikiLink },
   {
     name: 'remark-github-alerts',
-    plugin: remarkGithubAlerts,
+    plugin: githubAlertsPlugin,
     options: REMARK_GITHUB_ALERTS_OPTIONS,
   },
   { name: 'callout-transformer', plugin: calloutTransformerPlugin },
