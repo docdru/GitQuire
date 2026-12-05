@@ -41,6 +41,12 @@
       "types": "./dist/gitquire-view-block.d.mts",
       "default": "./dist/gitquire-view-block.mjs"
     },
+    "./gitquire/mascot": {
+      "@gitquire/source": "./src/gitquire/mascot.ts",
+      "development": "./src/gitquire/mascot.ts",
+      "types": "./dist/gitquire-mascot.d.mts",
+      "default": "./dist/gitquire-mascot.mjs"
+    },
     "./gitquire/naming": {
       "@gitquire/source": "./src/gitquire/naming.ts",
       "development": "./src/gitquire/naming.ts",

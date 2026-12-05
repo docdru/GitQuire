@@ -1,6 +1,6 @@
+import { MASCOT_EYES, MASCOT_OUTLINE_PATH } from '@gitquire/core/gitquire/mascot';
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { MASCOT_OUTLINE_PATH } from './mascot-outline';
 import {
   type ActiveClickLevel,
   type ClickLevel,
@@ -35,9 +35,9 @@ const EYE_LERP = 0.18;
 
 const PERSPECTIVE_PX = 400;
 
-const LEFT_EYE_CX = 9.2736;
-const RIGHT_EYE_CX = 18.1799;
-const EYE_CY = 14.5244;
+const LEFT_EYE_CX = MASCOT_EYES.leftCx;
+const RIGHT_EYE_CX = MASCOT_EYES.rightCx;
+const EYE_CY = MASCOT_EYES.cy;
 
 const HAPPY_EYE_GEOMETRY: Record<ActiveClickLevel, { halfWidth: number; apexLift: number }> = {
   1: { halfWidth: 1.5, apexLift: 2.2 },
@@ -273,15 +273,15 @@ export function GqBlob({
             <ellipse
               cx={LEFT_EYE_CX}
               cy={EYE_CY}
-              rx={1.2722}
-              ry={1.9083}
+              rx={MASCOT_EYES.rx}
+              ry={MASCOT_EYES.ry}
               className={cn('ok-blob-eye', (isClicked || isSleeping) && 'ok-blob-eye-hidden')}
             />
             <ellipse
               cx={RIGHT_EYE_CX}
               cy={EYE_CY}
-              rx={1.2722}
-              ry={1.9083}
+              rx={MASCOT_EYES.rx}
+              ry={MASCOT_EYES.ry}
               className={cn(
                 'ok-blob-eye ok-blob-eye-right',
                 (isClicked || isSleeping) && 'ok-blob-eye-hidden',

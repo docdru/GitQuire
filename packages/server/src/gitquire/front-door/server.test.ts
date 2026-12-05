@@ -825,17 +825,43 @@ describe('wiki list and Add a wiki pages', () => {
     r.table.disconnect('github-1', 'removed');
     const mine = await (await get(r, '/', alice, { accept: 'text/html' })).text();
     expect(mine).toContain(
-      '<li data-wiki="github-1">github/team/a <span class="muted">admin</span>',
+      '<li data-wiki="github-1"><div class="card off"><span class="name"><span class="owner">github/team/</span>a</span><span class="meta"><span class="warn">disconnected</span><span class="chip">admin</span></span>',
     );
-    expect(mine).toContain('(disconnected)');
     expect(mine).toContain('GitQuire no longer has access to this repository');
-    expect(mine).toContain('href="/w/github/team/b/"');
-    expect(mine).toContain('<a href="/add-wiki">Add a wiki</a>');
-    expect(mine).toContain('This server hosts wikis from team.');
+    expect(mine).toContain('<a class="card" href="/w/github/team/b/">');
+    expect(mine).toContain('<a class="card add" href="/add-wiki">');
+    expect(mine).toContain('<p>Signed in as alice.</p><p>This server hosts wikis from team.</p>');
+    expect(mine).toContain('class="mascot"');
     const his = await (await get(r, '/', bob, { accept: 'text/html' })).text();
     expect(his).toContain('You have no wikis on this server yet.');
     expect(his).not.toContain('team/a');
     expect(his).not.toContain('team/b');
+  });
+
+  it('opens the only wiki a person has straight away, and lists it at /?all', async () => {
+    const bob = await signIn(r, 'bob');
+    const home = await get(r, '/', bob, { accept: 'text/html' });
+    expect([home.status, home.headers.get('location')]).toEqual([302, '/w/github/team/a/']);
+    const all = await get(r, '/?all', bob, { accept: 'text/html' });
+    expect(all.status).toBe(200);
+    expect(await all.text()).toContain('<a class="card" href="/w/github/team/a/">');
+    const alice = await signIn(r, 'alice');
+    expect((await get(r, '/', alice, { accept: 'text/html' })).status).toBe(200);
+  });
+
+  it('keeps /?all across sign-in', async () => {
+    const out = await get(r, '/?all', '', { accept: 'text/html' });
+    expect(out.status).toBe(302);
+    expect(out.headers.get('location')).toContain(`next=${encodeURIComponent('/?all')}`);
+  });
+
+  it('shows the list instead of opening the one wiki when it is disconnected', async () => {
+    r.table.disconnect('github-2', 'removed');
+    r.levels.alice = { a: 'none', b: 'admin' };
+    const alice = await signIn(r, 'alice');
+    const home = await get(r, '/', alice, { accept: 'text/html' });
+    expect(home.status).toBe(200);
+    expect(await home.text()).toContain('<span class="warn">disconnected</span>');
   });
 
   it('asks the host again before showing Add a wiki, then lists the repos the person administers', async () => {
@@ -998,7 +1024,7 @@ describe('mention counts across wikis', () => {
     const his = (await (await get(r, '/api/front-door/wikis', bob)).json()) as typeof hers;
     expect(his).toMatchObject({ unread: 1, wikis: [{ key: 'github-1', unread: 1 }] });
     expect(JSON.stringify(his)).not.toContain('github-2');
-    const page = await (await get(r, '/', bob, { accept: 'text/html' })).text();
+    const page = await (await get(r, '/?all', bob, { accept: 'text/html' })).text();
     expect(page).toContain('data-unread="1">1 unread mention</strong>');
     expect(page).not.toContain('team/b');
     r.table.disconnect('github-2', 'removed');

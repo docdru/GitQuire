@@ -12,6 +12,7 @@ import {
   pathOf,
   redirect,
   sendHtml,
+  sendHtmlDocument,
   sendJson,
   wantsHtml,
 } from '../http-util.ts';
@@ -52,10 +53,12 @@ import {
   ADD_WIKI_PAGE,
   ADD_WIKI_TOKEN_FORM,
   type AddWikiHelp,
+  ALL_WIKIS_PAGE,
   addWikiBody,
-  homeBody,
+  homeDocument,
   REASON_TEXT,
   REMOVE_WIKI_FORM,
+  singleOpenWiki,
 } from './pages.ts';
 import type { FrontDoorSettings } from './settings.ts';
 import {
@@ -771,7 +774,10 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     }
   }
 
-  async function openableWikis(accounts: Accounts): Promise<ListedWithUnread[]> {
+  async function openableWikis(
+    accounts: Accounts,
+    leftOut: Set<string> = new Set(),
+  ): Promise<ListedWithUnread[]> {
     const perHost = await Promise.all(
       hosts.list().map(async (entry): Promise<ListedWithUnread[]> => {
         const person = accounts.get(entry.key)?.person;
@@ -780,9 +786,11 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
         const listed = await withinDeadline(
           entry.access.wikisFor(person, wikisOf(entry), {
             serverAdmin: isAdminOn(entry, person),
+            unreachable: () => leftOut.add(entry.key),
           }),
           severalHosts ? (deps.listDeadlineMs ?? HOST_LIST_DEADLINE_MS) : Number.POSITIVE_INFINITY,
           () => {
+            leftOut.add(entry.key);
             deps.log.warn(
               { host: entry.key },
               '[gitquire-door] a host did not answer in time; its wikis are left out of the list',
@@ -1015,7 +1023,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       res,
       200,
       'Add a wiki',
-      `<p>Which Git host is the repository on?</p><ul>${rows}</ul><p><a href="/">Your wikis</a></p>`,
+      `<p>Which Git host is the repository on?</p><ul>${rows}</ul><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a></p>`,
     );
   }
 
@@ -1147,7 +1155,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       res,
       403,
       'Wiki unavailable',
-      `<p>The wiki <code>${escapeHtml(repo)}</code> is disconnected.</p><p>${escapeHtml(REASON_TEXT[wiki.reason ?? ''] ?? '')}</p><p><a href="/">Your wikis</a></p>`,
+      `<p>The wiki <code>${escapeHtml(repo)}</code> is disconnected.</p><p>${escapeHtml(REASON_TEXT[wiki.reason ?? ''] ?? '')}</p><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a></p>`,
     );
   }
 
@@ -1159,7 +1167,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
         res,
         404,
         'No wiki here',
-        `<p>There is no wiki at this address.</p><p>If it is a repository under an allowed owner that is not a wiki yet, one of its administrators can make it one at <a href="${ADD_WIKI_PAGE}">Add a wiki</a>.</p><p>${escapeHtml(sentence)}</p><p>If you expected a wiki here, ${escapeHtml(reachable)} may not be reachable right now; try again in a moment.</p><p><a href="/">Your wikis</a></p>`,
+        `<p>There is no wiki at this address.</p><p>If it is a repository under an allowed owner that is not a wiki yet, one of its administrators can make it one at <a href="${ADD_WIKI_PAGE}">Add a wiki</a>.</p><p>${escapeHtml(sentence)}</p><p>If you expected a wiki here, ${escapeHtml(reachable)} may not be reachable right now; try again in a moment.</p><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a></p>`,
       );
     } else {
       sendJson(res, 404, { error: 'not-a-wiki', hosts: sentence });
@@ -1233,7 +1241,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
         res,
         status,
         busy ? 'Server busy' : 'Wiki unavailable',
-        `<p>${text}</p><p><a href="/">Your wikis</a></p>`,
+        `<p>${text}</p><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a></p>`,
         retry,
       );
     } else {
@@ -1295,20 +1303,42 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       : { ...match, rest: address.rest, search: address.search };
   }
 
-  async function homePage(res: ServerResponse, accounts: Accounts): Promise<void> {
-    const listed = (await openableWikis(accounts)).map((row) => ({
+  function signedInSentence(accounts: Accounts): string | undefined {
+    const parts = hosts.list().flatMap((entry) => {
+      const login = accounts.get(entry.key)?.person.login;
+      if (login === undefined) return [];
+      return [severalHosts ? `on ${entry.names.label} as ${login}` : `as ${login}`];
+    });
+    if (parts.length === 0) return undefined;
+    const last = parts.pop();
+    return `Signed in ${parts.length === 0 ? last : `${parts.join(', ')} and ${last}`}.`;
+  }
+
+  async function homePage(
+    res: ServerResponse,
+    accounts: Accounts,
+    showAll: boolean,
+  ): Promise<void> {
+    const leftOut = new Set<string>();
+    const listed = (await openableWikis(accounts, leftOut)).map((row) => ({
       ...row,
       canRemove: isAdminOn(row.seat.entry, row.seat.person),
       canReplaceToken:
         row.seat.entry.forgejoTokens !== undefined && isAdminOn(row.seat.entry, row.seat.person),
     }));
-    sendHtml(
+    const only = showAll || leftOut.size > 0 ? undefined : singleOpenWiki(listed);
+    if (only !== undefined) {
+      redirect(res, `${wikiPrefix(only)}/`);
+      return;
+    }
+    const signedInAs = signedInSentence(accounts);
+    sendHtmlDocument(
       res,
       200,
-      'Your wikis',
-      homeBody({
+      homeDocument({
         rows: listed,
         hosts: ownersSentence(),
+        ...(signedInAs === undefined ? {} : { signedInAs }),
         canReplaceToken: false,
         canRemove: false,
       }),
@@ -1488,13 +1518,13 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
         res,
         400,
         'Wiki not removed',
-        '<p>Tick the box to confirm the removal.</p><p><a href="/">Your wikis</a></p>',
+        `<p>Tick the box to confirm the removal.</p><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a></p>`,
       );
       return;
     }
     const outcome = await removeWiki(accounts, form.get('key') ?? '');
     if (outcome.status === 200) {
-      res.writeHead(303, { Location: '/', 'Cache-Control': 'no-store' });
+      res.writeHead(303, { Location: ALL_WIKIS_PAGE, 'Cache-Control': 'no-store' });
       res.end();
       return;
     }
@@ -1507,7 +1537,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       res,
       outcome.status,
       'Wiki not removed',
-      `<p>${escapeHtml(typeof message === 'string' ? message : 'The wiki was not removed.')}</p><p><a href="/">Your wikis</a></p>`,
+      `<p>${escapeHtml(typeof message === 'string' ? message : 'The wiki was not removed.')}</p><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a></p>`,
     );
   }
 
@@ -1519,7 +1549,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     const form = await readForm(req);
     const outcome = await newToken(accounts, form.get('key') ?? '', form.get('token') ?? undefined);
     if (outcome.status === 200) {
-      res.writeHead(303, { Location: '/', 'Cache-Control': 'no-store' });
+      res.writeHead(303, { Location: ALL_WIKIS_PAGE, 'Cache-Control': 'no-store' });
       res.end();
       return;
     }
@@ -1527,7 +1557,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       res,
       outcome.status,
       'Token not saved',
-      `<p>${outcome.body.error === 'token-refused' ? 'The token cannot write to this repository.' : 'The token was not saved.'}</p><p><a href="/">Your wikis</a></p>`,
+      `<p>${outcome.body.error === 'token-refused' ? 'The token cannot write to this repository.' : 'The token was not saved.'}</p><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a></p>`,
     );
   }
 
@@ -1687,10 +1717,10 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     if (handlePages(req, res, path, accounts, fail)) return;
     if (path === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
       if (!signedIn) {
-        needSignIn(req, res, '/');
+        needSignIn(req, res, `/${search}`);
         return;
       }
-      homePage(res, accounts).catch(fail);
+      homePage(res, accounts, new URLSearchParams(search).has('all')).catch(fail);
       return;
     }
     if (deps.appFiles?.isShellFirst(rawPath) === true) {

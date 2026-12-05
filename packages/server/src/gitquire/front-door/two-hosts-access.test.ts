@@ -159,6 +159,22 @@ describe('two hosts in one front door', () => {
     expect(body.wikis.map((wiki) => wiki.key).sort()).toEqual(['github-1', 'github-2']);
   });
 
+  it('opens the only wiki straight away only when every host answered', async () => {
+    const r = await twoHostRig();
+    const bob = await r.signIn('github', 'bob');
+    const alone = await r.get('/', bob, { accept: 'text/html' });
+    expect([alone.status, alone.headers.get('location')]).toEqual([302, '/w/github/team/a/']);
+    const cookie = await r.signIn('forgejo', 'carol', bob);
+    r.hosts.forgejo.bot.hang = true;
+    r.advance(ACCESS_TTL_MS + 1);
+    const home = await r.get('/', cookie, { accept: 'text/html' });
+    expect(home.status).toBe(200);
+    const page = await home.text();
+    expect(page).toContain('<span class="owner">github/team/</span>a</span>');
+    expect(page).not.toContain('data-wiki="forgejo-');
+    expect(page).toContain('<p>Signed in on GitHub as bob and on Forgejo as carol.</p>');
+  });
+
   it('answers a Referer of a wiki the person cannot open like no Referer (S3)', async () => {
     const r = await twoHostRig();
     const bob = await r.signIn('github', 'bob');

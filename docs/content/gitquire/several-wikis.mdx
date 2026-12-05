@@ -18,7 +18,7 @@ There are no addresses without the host.
 
 ## Add a wiki
 
-`/` lists your wikis, with **Add a wiki**. It lists the repositories you administer under an
+The wiki list (`/?all`) has **Add a wiki**. It lists the repositories you administer under an
 allowed owner that GitQuire can reach; **Make this a wiki** turns one on. GitQuire writes nothing
 into any other repository. The list is kept for 30 minutes; after that GitQuire asks the host again
 when you open or send the page, and a request you sent, token included, is carried out after that.
@@ -39,6 +39,11 @@ owner is taken off the allowed list, the wiki is **disconnected**: its administr
 nobody can open it, and nothing is deleted. A server administrator can remove a disconnected wiki
 on the wiki list; its files are moved to `wikis-removed/` and its name is free again. Inside a wiki, the repository name in the header
 switches between your wikis and shows unread mentions in the others.
+
+A person who can open exactly one wiki goes straight into it from the server's address. With
+several wikis, a disconnected one, or a host that did not answer in time, the server's address
+shows the wiki list. **All wikis** in
+the header menu always opens the list (`/?all`), with **Add a wiki** and **Sign out**.
 
 AI agents use one address for all wikis of a host, `https://<server>/mcp/<host key>` (for example
 `/mcp/github`); every tool takes a `wiki` argument such as `github/team/handbook`, which a person

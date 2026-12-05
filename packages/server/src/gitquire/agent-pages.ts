@@ -100,7 +100,7 @@ export function createAgentPages(deps: AgentPagesDeps) {
       res,
       status,
       'AI agent access',
-      `<p>Signed in as <strong>@${escapeHtml(user.login)}</strong>${onHost}. <a href="/">Your wikis</a></p>
+      `<p>Signed in as <strong>@${escapeHtml(user.login)}</strong>${onHost}. <a href="/?all">Your wikis</a></p>
 <p>An agent token lets your own AI agent, such as Claude Code or the Claude desktop app, read and edit your wikis as you. Its edits are credited to you, and each token can be revoked on its own. One address and one token reach every wiki you can open${otherHosts.length > 0 ? ` on ${escapeHtml(hostLabel)}` : ''}; the agent names the wiki in each call.</p>
 ${otherHostsNote}
 ${notice}

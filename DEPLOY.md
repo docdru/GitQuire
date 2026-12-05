@@ -203,9 +203,11 @@ authority's certificate and set `NODE_EXTRA_CA_CERTS` and `GIT_SSL_CAINFO` to it
 
 ## Add a wiki
 
-Once a host is configured, people sign in at `/auth/sign-in`. `/` lists the wikis the signed-in
-person can open, with **Add a wiki** and the sentence "This server hosts wikis from …" naming the
-allowed owners.
+Once a host is configured, people sign in at `/auth/sign-in`. A person who can open exactly one
+wiki goes from `/` straight into it, unless a host did not answer in time. Otherwise `/` shows the
+wiki list. `/?all` always shows the list (it is where **All wikis** and every "Your wikis" link
+go). The list names each wiki `<host>/<owner>/<repo>` and has **Add a wiki**, **Sign out** and the
+sentence "This server hosts wikis from …" naming the allowed owners.
 
 **Add a wiki** (`/add-wiki`) asks the host for the person's repositories and lists those under an
 allowed owner that the person administers and GitQuire can reach. A repository becomes a wiki only

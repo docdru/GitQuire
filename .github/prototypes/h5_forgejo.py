@@ -627,10 +627,14 @@ def wikis_test():
     check("Wikis list", status == 200 and 'href="/w/forgejo/team/alpha/"' in page and 'href="/w/forgejo/team/beta/"' in page
           and "This server hosts wikis from team." in page and 'href="/add-wiki"' in page,
           f"alice's list page at / shows both wikis, Add a wiki and the allowed owners -> {status}")
-    status, page, _ = door_call("GET", "/", dave, accept="text/html")
+    status, _, headers = door_call("GET", "/", dave, accept="text/html")
+    location = headers.get("Location", headers.get("location", ""))
+    check("Wikis list", status == 302 and location == "/w/forgejo/team/alpha/",
+          f"dave, with alpha only, goes from / straight into it -> {status} {location}")
+    status, page, _ = door_call("GET", "/?all", dave, accept="text/html")
     page = str(page)
     check("Wikis list", status == 200 and 'href="/w/forgejo/team/alpha/"' in page and "team/beta" not in page,
-          f"dave's list page shows alpha only -> {status}")
+          f"dave's list page at /?all shows alpha only -> {status}")
     status, listed, _ = door_call("GET", "/api/front-door/wikis", alice)
     check("Wikis list", status == 200 and isinstance(listed, dict) and listed.get("addWikiPage") == "/add-wiki"
           and sorted(w.get("name") for w in listed.get("wikis", [])) == ["alpha", "beta"],

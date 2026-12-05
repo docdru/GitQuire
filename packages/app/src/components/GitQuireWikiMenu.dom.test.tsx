@@ -109,7 +109,7 @@ describe('the wiki menu', () => {
     const other = menu.querySelector('[data-wiki="github-2"]');
     expect(other?.textContent).toContain('Disconnected');
     expect(other?.getAttribute('title')).toBe('GitQuire no longer has access to this repository.');
-    expect(screen.getByText('All wikis').closest('a')?.getAttribute('href')).toBe('/');
+    expect(screen.getByText('All wikis').closest('a')?.getAttribute('href')).toBe('/?all');
     expect(screen.getByText('Add a wiki').closest('a')?.getAttribute('href')).toBe('/add-wiki');
     expect(screen.getByText('Open team/a on GitHub').closest('a')?.getAttribute('href')).toBe(
       'https://github.com/team/a',

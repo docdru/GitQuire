@@ -172,6 +172,22 @@ describe('front door access check', () => {
     expect(await access.decide(alice, off)).toEqual({ open: false, why: 'disconnected' });
   });
 
+  it('tells the list which wikis it left out because the host could not be asked', async () => {
+    const access = createWikiAccess({
+      host: {
+        access: async () => 'write',
+        accessByBot: async () => {
+          throw new Error('connection refused');
+        },
+      },
+      runnable: () => true,
+      refused: () => {},
+    });
+    const leftOut = vi.fn();
+    expect(await access.wikisFor(alice, [wiki('a', 1)], { unreachable: leftOut })).toEqual([]);
+    expect(leftOut).toHaveBeenCalledTimes(1);
+  });
+
   it('reports a changed answer so the front door can look the repository up again by id', async () => {
     const a = wiki('a', 1);
     const changed: string[] = [];
