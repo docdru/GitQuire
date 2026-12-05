@@ -6703,6 +6703,9 @@ msgstr "顯示側邊欄"
 msgid "Show source"
 msgstr "顯示原始碼"
 
+msgid "Show the open page as full-screen slides."
+msgstr ""
+
 msgid "Show where I am mentioned"
 msgstr ""
 

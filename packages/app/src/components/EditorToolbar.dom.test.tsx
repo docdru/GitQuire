@@ -1,6 +1,6 @@
 import { isEditableTextDocFile, type LintDiagnostic } from '@gitquire/core';
 import * as actualLinguiMacro from '@lingui/react/macro';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -106,6 +106,38 @@ describe('EditorToolbar runtime layout', () => {
 
     await renderToolbar('assets/flow.mmd');
     expect(screen.getByRole('radio', { name: 'Markdown source' })).toBeTruthy();
+  });
+
+  test('Present button sits beside the mode toggle on Markdown pages only', async () => {
+    await renderToolbar('docs/Page.md');
+    const present = screen.getByRole('button', { name: 'Present' });
+    const sourceButton = screen.getByRole('radio', { name: 'Markdown source' });
+    expect(present.closest('.pointer-events-auto.flex.justify-center')).toBe(
+      sourceButton.closest('.pointer-events-auto.flex.justify-center'),
+    );
+    cleanup();
+
+    await renderToolbar('assets/flow.mmd');
+    expect(screen.queryByRole('button', { name: 'Present' })).toBeNull();
+    cleanup();
+
+    await renderToolbar('src/util.ts');
+    expect(screen.queryByRole('button', { name: 'Present' })).toBeNull();
+    cleanup();
+
+    await renderToolbar(null);
+    expect(screen.queryByRole('button', { name: 'Present' })).toBeNull();
+  });
+
+  test('Present button opens the page as a presentation', async () => {
+    const { closePresentation } = await import('@/gitquire-presentation/presentation-route');
+    try {
+      await renderToolbar('docs/notes');
+      await userEvent.click(screen.getByRole('button', { name: 'Present' }));
+      expect(new URLSearchParams(window.location.search).has('present')).toBe(true);
+    } finally {
+      act(() => closePresentation());
+    }
   });
 
   test.each(['glossary.csv', 'settings.json'])(

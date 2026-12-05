@@ -72,6 +72,7 @@ describe('keyboard shortcut registry', () => {
       { id: 'toggle-agent-panel', code: 'Period', key: '.' },
       { id: 'new-item', code: 'Equal', key: '=' },
       { id: 'add-comment', code: 'KeyY', key: 'y' },
+      { id: 'present-page', code: 'Enter', key: 'Enter' },
     ] as const;
     for (const pane of panes) {
       const mac = { metaKey: true, ctrlKey: false, altKey: true, shiftKey: false, ...pane };
