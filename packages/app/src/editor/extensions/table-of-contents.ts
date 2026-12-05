@@ -20,6 +20,13 @@ export function isTocMarker(node: PmNode): boolean {
   );
 }
 
+function toggleHeadingLevel(node: PmNode): number | null {
+  if (node.type.name !== 'jsxComponent') return null;
+  const props = node.attrs.props as { heading?: unknown } | null | undefined;
+  const level = Number(props?.heading);
+  return level >= 1 && level <= 3 ? level : null;
+}
+
 export function collectHeadings(doc: PmNode): TocHeading[] {
   const headings: TocHeading[] = [];
   doc.descendants((node, pos) => {
@@ -27,6 +34,12 @@ export function collectHeadings(doc: PmNode): TocHeading[] {
       const text = node.textContent.trim();
       if (text !== '') headings.push({ level: Number(node.attrs.level) || 1, text, pos });
       return false;
+    }
+    const toggleLevel = toggleHeadingLevel(node);
+    if (toggleLevel !== null) {
+      const title = (node.attrs.props as { title?: unknown }).title;
+      const text = typeof title === 'string' ? title.trim() : '';
+      if (text !== '') headings.push({ level: toggleLevel, text, pos });
     }
     return node.type.name !== 'commentBlock';
   });
@@ -48,7 +61,7 @@ function renderToc(view: EditorView, headings: readonly TocHeading[]): HTMLEleme
   }
   const top = Math.min(...headings.map((h) => h.level));
   const list = document.createElement('ul');
-  for (const heading of headings) {
+  headings.forEach((heading, index) => {
     const item = document.createElement('li');
     item.className = 'gq-toc-item';
     item.style.paddingInlineStart = `${(heading.level - top) * 1}rem`;
@@ -58,12 +71,14 @@ function renderToc(view: EditorView, headings: readonly TocHeading[]): HTMLEleme
     link.addEventListener('mousedown', (event) => event.preventDefault());
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      const dom = view.nodeDOM(heading.pos);
+      const target = collectHeadings(view.state.doc)[index];
+      if (target === undefined) return;
+      const dom = view.nodeDOM(target.pos);
       if (dom instanceof HTMLElement) dom.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
     item.appendChild(link);
     list.appendChild(item);
-  }
+  });
   nav.appendChild(list);
   return nav;
 }
@@ -81,7 +96,7 @@ export function tocDecorations(doc: PmNode): DecorationSet {
   });
   if (markers.length === 0) return DecorationSet.empty;
   const headings = collectHeadings(doc);
-  const signature = headings.map((h) => `${h.level}:${h.text}:${h.pos}`).join('|');
+  const signature = headings.map((h) => `${h.level}:${h.text}`).join('|');
   const decorations: Decoration[] = [];
   for (const marker of markers) {
     decorations.push(Decoration.node(marker.pos, marker.end, { class: 'gq-toc-marker' }));

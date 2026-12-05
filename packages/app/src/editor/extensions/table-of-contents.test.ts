@@ -30,6 +30,22 @@ describe('table of contents', () => {
     ]);
   });
 
+  test('lists toggle headings with their level, and headings inside toggles', () => {
+    const doc = docFor(
+      '<!-- toc -->\n\n<details>\n<summary><h2>Setup</h2></summary>\n\n### Inside\n\n</details>\n\n<details>\n<summary>Plain</summary>\n\nBody\n\n</details>\n',
+    );
+    expect(collectHeadings(doc).map((h) => [h.level, h.text])).toEqual([
+      [2, 'Setup'],
+      [3, 'Inside'],
+    ]);
+  });
+
+  test('the list is not rebuilt when only the positions of the headings change', () => {
+    const key = (md: string) =>
+      (tocDecorations(docFor(md)).find()[1] as unknown as { spec: { key: string } }).spec.key;
+    expect(key('<!-- toc -->\n\n## A\n')).toBe(key('<!-- toc -->\n\nIntro text\n\n## A\n'));
+  });
+
   test('decorates only pages that have the marker', () => {
     expect(tocDecorations(docFor('## A\n')).find()).toHaveLength(0);
     expect(tocDecorations(docFor('<!-- toc -->\n\n## A\n')).find()).toHaveLength(2);
