@@ -51,6 +51,7 @@ export function turnIntoTr(state: EditorState, kind: WrapKind): Transaction | nu
   for (let i = range.startIndex; i < range.endIndex; i++) blocks.push(range.parent.child(i));
   if (blocks.length === 0) return null;
   const { schema } = state;
+  if (!schema.nodes.jsxComponent) return null;
   const single =
     blocks.length === 1 && TITLE_BLOCKS.has(blocks[0].type.name) && isPlainText(blocks[0])
       ? blocks[0]
@@ -65,12 +66,7 @@ export function turnIntoTr(state: EditorState, kind: WrapKind): Transaction | nu
     if (single) props.title = single.textContent;
     node = componentNode(schema, COMPONENT_FOR[kind], props, single ? [] : blocks);
   }
-  if (
-    !schema.nodes.jsxComponent ||
-    !range.parent.canReplaceWith(range.startIndex, range.endIndex, node.type)
-  ) {
-    return null;
-  }
+  if (!range.parent.canReplaceWith(range.startIndex, range.endIndex, node.type)) return null;
   const tr = state.tr.replaceWith(range.start, range.end, node);
   const inside = tr.doc.resolve(Math.min(range.start + 2, tr.doc.content.size));
   return tr.setSelection(TextSelection.near(inside)).scrollIntoView();
