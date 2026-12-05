@@ -825,7 +825,7 @@ describe('wiki list and Add a wiki pages', () => {
     r.table.disconnect('github-1', 'removed');
     const mine = await (await get(r, '/', alice, { accept: 'text/html' })).text();
     expect(mine).toContain(
-      '<li data-wiki="github-1"><div class="card off"><span class="name"><span class="owner">team /</span> a</span><span class="meta"><span class="warn">disconnected</span><span class="chip">admin</span></span>',
+      '<li data-wiki="github-1"><div class="card off"><span class="name"><span class="owner">github/team/</span>a</span><span class="meta"><span class="warn">disconnected</span><span class="chip">admin</span></span>',
     );
     expect(mine).toContain('GitQuire no longer has access to this repository');
     expect(mine).toContain('<a class="card" href="/w/github/team/b/">');

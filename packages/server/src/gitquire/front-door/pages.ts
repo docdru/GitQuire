@@ -22,7 +22,6 @@ export interface HomeRow {
   wiki: WikiRecord;
   admin: boolean;
   unread?: number;
-  hostLabel?: string;
   canReplaceToken?: boolean;
   canRemove?: boolean;
 }
@@ -93,7 +92,9 @@ function removeForm(wiki: WikiRecord): string {
 }
 
 function wikiTitle(wiki: WikiRecord): string {
-  return `<span class="name"><span class="owner">${escapeHtml(wiki.owner)} /</span> ${escapeHtml(wiki.name)}</span>`;
+  const name = wikiName(wiki);
+  const cut = name.lastIndexOf('/') + 1;
+  return `<span class="name"><span class="owner">${escapeHtml(name.slice(0, cut))}</span>${escapeHtml(name.slice(cut))}</span>`;
 }
 
 function chip(text: string): string {
@@ -102,10 +103,9 @@ function chip(text: string): string {
 
 function homeRow(row: HomeRow, canReplaceToken: boolean, canRemove: boolean): string {
   const { wiki, admin } = row;
-  const host = row.hostLabel === undefined ? '' : chip(row.hostLabel);
   const role = admin ? chip('admin') : '';
   if (wiki.state === 'on') {
-    return `<li data-wiki="${escapeHtml(wiki.key)}"><a class="card" href="${escapeHtml(`${wikiPrefix(wiki)}/`)}">${wikiTitle(wiki)}<span class="meta">${host}${role}${unreadText(row.unread)}</span></a></li>`;
+    return `<li data-wiki="${escapeHtml(wiki.key)}"><a class="card" href="${escapeHtml(`${wikiPrefix(wiki)}/`)}">${wikiTitle(wiki)}<span class="meta">${role}${unreadText(row.unread)}</span></a></li>`;
   }
   const why = admin
     ? `<span class="why">${escapeHtml(REASON_TEXT[wiki.reason ?? ''] ?? '')}</span>`
@@ -115,7 +115,7 @@ function homeRow(row: HomeRow, canReplaceToken: boolean, canRemove: boolean): st
       ? tokenForm(wiki)
       : '';
   const remove = (row.canRemove ?? canRemove) ? removeForm(wiki) : '';
-  return `<li data-wiki="${escapeHtml(wiki.key)}"><div class="card off">${wikiTitle(wiki)}<span class="meta"><span class="warn">disconnected</span>${host}${role}</span>${why}${replace}${remove}</div></li>`;
+  return `<li data-wiki="${escapeHtml(wiki.key)}"><div class="card off">${wikiTitle(wiki)}<span class="meta"><span class="warn">disconnected</span>${role}</span>${why}${replace}${remove}</div></li>`;
 }
 
 export function homeDocument(input: HomeInput): string {

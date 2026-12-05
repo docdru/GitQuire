@@ -774,7 +774,10 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     }
   }
 
-  async function openableWikis(accounts: Accounts): Promise<ListedWithUnread[]> {
+  async function openableWikis(
+    accounts: Accounts,
+    leftOut: Set<string> = new Set(),
+  ): Promise<ListedWithUnread[]> {
     const perHost = await Promise.all(
       hosts.list().map(async (entry): Promise<ListedWithUnread[]> => {
         const person = accounts.get(entry.key)?.person;
@@ -786,6 +789,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
           }),
           severalHosts ? (deps.listDeadlineMs ?? HOST_LIST_DEADLINE_MS) : Number.POSITIVE_INFINITY,
           () => {
+            leftOut.add(entry.key);
             deps.log.warn(
               { host: entry.key },
               '[gitquire-door] a host did not answer in time; its wikis are left out of the list',
@@ -1314,14 +1318,14 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     accounts: Accounts,
     showAll: boolean,
   ): Promise<void> {
-    const listed = (await openableWikis(accounts)).map((row) => ({
+    const leftOut = new Set<string>();
+    const listed = (await openableWikis(accounts, leftOut)).map((row) => ({
       ...row,
-      ...(severalHosts ? { hostLabel: row.seat.entry.names.label } : {}),
       canRemove: isAdminOn(row.seat.entry, row.seat.person),
       canReplaceToken:
         row.seat.entry.forgejoTokens !== undefined && isAdminOn(row.seat.entry, row.seat.person),
     }));
-    const only = showAll ? undefined : singleOpenWiki(listed);
+    const only = showAll || leftOut.size > 0 ? undefined : singleOpenWiki(listed);
     if (only !== undefined) {
       redirect(res, `${wikiPrefix(only)}/`);
       return;
