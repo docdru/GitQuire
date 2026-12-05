@@ -21,11 +21,11 @@ import { getEditorDocName } from '../editor/extensions/doc-context';
 import { settledSuggestionRender } from '../editor/extensions/suggestion-settled';
 import { fetchPages } from '../editor/extensions/wiki-link-suggestion';
 import {
-  acceptsOnEnter,
   buildMentionItems,
   type MentionItem,
   type MentionPage,
   matchMentionPages,
+  picksOnKey,
 } from './mention-items';
 import { PeopleSuggestionMenu } from './PeopleSuggestionMenu';
 import { type MentionPlace, mentionRanges } from './page-mention-find';
@@ -249,7 +249,7 @@ function suggestionPlugin(editor: Parameters<typeof Suggestion>[0]['editor']) {
           }
           if (event.key === 'Enter' || event.key === 'Tab') {
             const item = items[selected];
-            if (item === undefined || !acceptsOnEnter(item, moved)) return false;
+            if (item === undefined || !picksOnKey(event.key, item, moved)) return false;
             current?.command(item);
             return true;
           }
