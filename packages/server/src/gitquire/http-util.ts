@@ -14,11 +14,17 @@ export function escapeHtml(text: string): string {
     .replace(/'/g, '&#39;');
 }
 
-export function sendHtml(
+const PAGE_STYLE =
+  'body{font-family:system-ui,sans-serif;max-width:40rem;margin:15vh auto;padding:0 1.5rem;line-height:1.5;color:#1f2328}a{color:#0969da}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em}pre{background:#f6f8fa;padding:.75rem;border-radius:6px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}table{border-collapse:collapse;width:100%;font-size:.9em}td,th{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #d0d7de;vertical-align:top}button{font:inherit;padding:.3rem .8rem;cursor:pointer}input[type=text]{font:inherit;padding:.3rem;width:100%;box-sizing:border-box}.muted{color:#59636e;font-size:.9em}';
+
+export function htmlDocument(title: string, style: string, body: string): string {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/gitquire-180.png"><meta name="theme-color" content="#0f766e"><title>${escapeHtml(title)} · GitQuire</title><style>${style}</style></head><body>${body}</body></html>`;
+}
+
+export function sendHtmlDocument(
   res: ServerResponse,
   status: number,
-  title: string,
-  body: string,
+  document: string,
   headers: Record<string, string | string[]> = {},
 ): void {
   res.writeHead(status, {
@@ -26,8 +32,21 @@ export function sendHtml(
     'Cache-Control': 'no-store',
     ...headers,
   });
-  res.end(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/gitquire-180.png"><meta name="theme-color" content="#0f766e"><title>${escapeHtml(title)} · GitQuire</title><style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:15vh auto;padding:0 1.5rem;line-height:1.5;color:#1f2328}a{color:#0969da}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em}pre{background:#f6f8fa;padding:.75rem;border-radius:6px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}table{border-collapse:collapse;width:100%;font-size:.9em}td,th{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #d0d7de;vertical-align:top}button{font:inherit;padding:.3rem .8rem;cursor:pointer}input[type=text]{font:inherit;padding:.3rem;width:100%;box-sizing:border-box}.muted{color:#59636e;font-size:.9em}</style></head><body><h1>${escapeHtml(title)}</h1>${body}</body></html>`,
+  res.end(document);
+}
+
+export function sendHtml(
+  res: ServerResponse,
+  status: number,
+  title: string,
+  body: string,
+  headers: Record<string, string | string[]> = {},
+): void {
+  sendHtmlDocument(
+    res,
+    status,
+    htmlDocument(title, PAGE_STYLE, `<h1>${escapeHtml(title)}</h1>${body}`),
+    headers,
   );
 }
 

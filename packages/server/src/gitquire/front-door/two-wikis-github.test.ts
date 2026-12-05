@@ -453,9 +453,11 @@ describe('two wikis behind the front door with the GitHub adapter and a fake Git
     expect(counted.unread).toBe(1);
     expect(counted.wikis.map((w) => [w.key, w.unread])).toEqual([['github-1', 1]]);
     expect(JSON.stringify(counted)).not.toContain('github-2');
-    const page = await get('bob', '/', { accept: 'text/html' });
+    const page = await get('bob', '/?all', { accept: 'text/html' });
     expect(page.body).toContain('/w/github/team/a/');
     expect(page.body).not.toContain('team/b');
+    const home = await get('bob', '/', { accept: 'text/html' });
+    expect([home.status, home.location]).toEqual([302, '/w/github/team/a/']);
   }, 30_000);
 
   it('keeps bob, with wiki a only, out of wiki b by every address', async () => {

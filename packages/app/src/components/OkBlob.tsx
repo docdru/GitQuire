@@ -1,6 +1,6 @@
+import { MASCOT_OUTLINE_PATH } from '@gitquire/core/gitquire/mascot';
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { MASCOT_OUTLINE_PATH } from './mascot-outline';
 import {
   type ActiveClickLevel,
   type ClickLevel,

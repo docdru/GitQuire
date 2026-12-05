@@ -141,7 +141,7 @@ export function GitQuireWikiMenu({ prefix }: { prefix: string }) {
           </DropdownMenuItem>
         )}
         <DropdownMenuItem asChild>
-          <a href="/">{t`All wikis`}</a>
+          <a href="/?all">{t`All wikis`}</a>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <a href={door?.addWikiPage ?? '/add-wiki'}>{t`Add a wiki`}</a>

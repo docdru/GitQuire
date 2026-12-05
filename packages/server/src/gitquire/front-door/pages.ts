@@ -1,5 +1,6 @@
+import { MASCOT_OUTLINE_PATH } from '@gitquire/core/gitquire/mascot';
 import type { HostKind } from '../host/types.ts';
-import { escapeHtml } from '../http-util.ts';
+import { escapeHtml, htmlDocument } from '../http-util.ts';
 import { type WikiRecord, wikiName, wikiPrefix } from './wiki-table.ts';
 
 export const ADD_WIKI_PAGE = '/add-wiki';
@@ -15,10 +16,13 @@ export const REASON_TEXT: Record<string, string> = {
   'owner-not-allowed': "The repository's owner is not on this server's list of allowed owners.",
 };
 
+export const ALL_WIKIS_PAGE = '/?all';
+
 export interface HomeRow {
   wiki: WikiRecord;
   admin: boolean;
   unread?: number;
+  hostLabel?: string;
   canReplaceToken?: boolean;
   canRemove?: boolean;
 }
@@ -26,51 +30,111 @@ export interface HomeRow {
 export interface HomeInput {
   rows: readonly HomeRow[];
   hosts: string;
+  signedInAs?: string;
   canReplaceToken: boolean;
   canRemove: boolean;
 }
 
+const HOME_STYLE = [
+  ':root{color-scheme:light dark;--bg:#fff;--fg:#252525;--muted:#737373;--card:#fff;--border:#e5e5e5;--blob:#3784ff;--link:#2563eb;--pill:#3784ff1a;--warn:#b45309;--warn-bg:#fef3c7;--shadow:#0000000f}',
+  '@media (prefers-color-scheme:dark){:root{--bg:#1c1c1c;--fg:#fafafa;--muted:#a1a1a1;--card:#262626;--border:#ffffff1a;--blob:#69a3ff;--link:#69a3ff;--pill:#69a3ff26;--warn:#fbbf24;--warn-bg:#fbbf2420;--shadow:#0000004d}}',
+  '*{box-sizing:border-box}',
+  'body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}',
+  'main{max-width:56rem;margin:0 auto;padding:12vh 1.5rem 3rem;display:flex;flex-direction:column;gap:2.5rem}',
+  'a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}',
+  'code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em}',
+  'header{display:flex;align-items:center;gap:1rem}',
+  'h1{margin:0;font-size:1.5rem;font-weight:300;letter-spacing:-.05em;line-height:1.2}',
+  'header p{margin:.4rem 0 0;font-size:.875rem;color:var(--muted)}',
+  '.mascot{flex:none;user-select:none}',
+  '.mascot-body{fill:var(--blob);animation:mascot-squish 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}',
+  '.mascot-eye{fill:var(--blob);animation:mascot-blink 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}',
+  '.mascot-eye+.mascot-eye{animation-delay:.04s}',
+  '@keyframes mascot-blink{0%,28%,34%,100%{transform:scaleY(1)}30%,32%{transform:scaleY(.05)}}',
+  '@keyframes mascot-squish{0%,28%,38%,100%{transform:scale(1,1)}30%{transform:scale(1.02,.97)}33%{transform:scale(.99,1.02)}36%{transform:scale(1,1)}}',
+  '@media (prefers-reduced-motion:reduce){.mascot-body,.mascot-eye{animation:none}}',
+  '.label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .75rem}',
+  '.wikis{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}',
+  '.card{height:100%;display:flex;flex-direction:column;gap:.5rem;padding:1.25rem;border:1px solid var(--border);border-radius:1rem;background:var(--card);color:inherit}',
+  'a.card{transition:border-color .15s,box-shadow .15s,transform .15s}a.card:hover{text-decoration:none;border-color:var(--muted);box-shadow:0 1px 3px var(--shadow)}a.card:active{transform:translateY(1px)}',
+  'a.card:focus-visible{outline:3px solid color-mix(in oklab,var(--blob) 50%,transparent);outline-offset:1px}',
+  '.name{font-weight:500;font-size:.95rem;overflow-wrap:anywhere}',
+  '.owner{color:var(--muted);font-weight:400}',
+  '.meta{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.75rem;color:var(--muted)}',
+  '.chip{border:1px solid var(--border);border-radius:999px;padding:0 .5rem}',
+  '.unread{background:var(--pill);color:var(--blob);border-radius:999px;padding:0 .55rem;font-weight:500}',
+  '.off{background:transparent;border-style:dashed}',
+  '.warn{color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:0 .5rem}',
+  '.why{font-size:.8rem;color:var(--muted)}',
+  '.off details{font-size:.8rem}.off summary{color:var(--link);cursor:pointer}',
+  '.off form{display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem}',
+  '.off input[type=password]{font:inherit;width:100%;padding:.3rem .5rem;border:1px solid var(--border);border-radius:.5rem;background:var(--bg);color:inherit}',
+  'button{font:inherit;align-self:flex-start;padding:.25rem .75rem;border:1px solid var(--border);border-radius:.5rem;background:var(--card);color:inherit;cursor:pointer}',
+  '.add{border-style:dashed;align-items:center;justify-content:center;flex-direction:row;color:var(--muted);min-height:6.5rem;font-size:.9rem}',
+  '.add span{font-size:1.25rem;line-height:1;margin-right:.4rem}',
+  'footer{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.8rem;color:var(--muted);border-top:1px solid var(--border);padding-top:1rem}',
+  'footer p{margin:0}',
+].join('');
+
+const MASCOT = `<svg class="mascot" width="64" height="64" viewBox="0 0 30 30" overflow="visible" aria-hidden="true"><path class="mascot-body" d="${MASCOT_OUTLINE_PATH}"/><ellipse class="mascot-eye" cx="9.2736" cy="14.5244" rx="1.2722" ry="1.9083"/><ellipse class="mascot-eye" cx="18.1799" cy="14.5244" rx="1.2722" ry="1.9083"/></svg>`;
+
 function unreadText(unread: number | undefined): string {
   if (unread === undefined || unread === 0) return '';
   const text = unread === 1 ? '1 unread mention' : `${unread} unread mentions`;
-  return ` <strong class="unread" data-unread="${unread}">${text}</strong>`;
+  return `<strong class="unread" data-unread="${unread}">${text}</strong>`;
 }
 
 function tokenForm(wiki: WikiRecord): string {
-  return `<form method="post" action="${ADD_WIKI_TOKEN_FORM}"><input type="hidden" name="key" value="${escapeHtml(wiki.key)}"><label>New token limited to <code>${escapeHtml(wikiName(wiki))}</code> <input type="password" name="token" autocomplete="off" required></label> <button type="submit">Save the token</button></form>`;
+  return `<details><summary>Replace the token</summary><form method="post" action="${ADD_WIKI_TOKEN_FORM}"><input type="hidden" name="key" value="${escapeHtml(wiki.key)}"><label>New token limited to <code>${escapeHtml(wikiName(wiki))}</code> <input type="password" name="token" autocomplete="off" required></label><button type="submit">Save the token</button></form></details>`;
 }
 
 function removeForm(wiki: WikiRecord): string {
-  return `<form method="post" action="${REMOVE_WIKI_FORM}"><input type="hidden" name="key" value="${escapeHtml(wiki.key)}"><label><input type="checkbox" name="confirm" value="yes" required> Remove <code>${escapeHtml(wikiName(wiki))}</code> from GitQuire; its files are kept in <code>wikis-removed/</code></label> <button type="submit">Remove the wiki</button></form>`;
+  return `<details><summary>Remove…</summary><form method="post" action="${REMOVE_WIKI_FORM}"><input type="hidden" name="key" value="${escapeHtml(wiki.key)}"><label><input type="checkbox" name="confirm" value="yes" required> Remove <code>${escapeHtml(wikiName(wiki))}</code> from GitQuire; its files are kept in <code>wikis-removed/</code></label><button type="submit">Remove the wiki</button></form></details>`;
+}
+
+function wikiTitle(wiki: WikiRecord): string {
+  return `<span class="name"><span class="owner">${escapeHtml(wiki.owner)} /</span> ${escapeHtml(wiki.name)}</span>`;
+}
+
+function chip(text: string): string {
+  return `<span class="chip">${escapeHtml(text)}</span>`;
 }
 
 function homeRow(row: HomeRow, canReplaceToken: boolean, canRemove: boolean): string {
   const { wiki, admin } = row;
-  const label = escapeHtml(wikiName(wiki));
-  const role = admin ? ' <span class="muted">admin</span>' : '';
+  const host = row.hostLabel === undefined ? '' : chip(row.hostLabel);
+  const role = admin ? chip('admin') : '';
   if (wiki.state === 'on') {
-    return `<li data-wiki="${escapeHtml(wiki.key)}"><a href="${escapeHtml(`${wikiPrefix(wiki)}/`)}">${label}</a>${role}${unreadText(row.unread)}</li>`;
+    return `<li data-wiki="${escapeHtml(wiki.key)}"><a class="card" href="${escapeHtml(`${wikiPrefix(wiki)}/`)}">${wikiTitle(wiki)}<span class="meta">${host}${role}${unreadText(row.unread)}</span></a></li>`;
   }
   const why = admin
-    ? `<br><span class="muted">${escapeHtml(REASON_TEXT[wiki.reason ?? ''] ?? '')}</span>`
+    ? `<span class="why">${escapeHtml(REASON_TEXT[wiki.reason ?? ''] ?? '')}</span>`
     : '';
   const replace =
     admin && (row.canReplaceToken ?? canReplaceToken) && wiki.reason === 'token'
       ? tokenForm(wiki)
       : '';
   const remove = (row.canRemove ?? canRemove) ? removeForm(wiki) : '';
-  return `<li data-wiki="${escapeHtml(wiki.key)}">${label}${role} <span class="muted">(disconnected)</span>${why}${replace}${remove}</li>`;
+  return `<li data-wiki="${escapeHtml(wiki.key)}"><div class="card off">${wikiTitle(wiki)}<span class="meta"><span class="warn">disconnected</span>${host}${role}</span>${why}${replace}${remove}</div></li>`;
 }
 
-export function homeBody(input: HomeInput): string {
+export function homeDocument(input: HomeInput): string {
   const items = input.rows
     .map((row) => homeRow(row, input.canReplaceToken, input.canRemove))
     .join('');
-  const list =
-    items === ''
-      ? '<p>You have no wikis on this server yet.</p>'
-      : `<ul class="wikis">${items}</ul>`;
-  return `${list}<p><a href="${ADD_WIKI_PAGE}">Add a wiki</a></p><p class="muted">${escapeHtml(input.hosts)}</p><p><a href="/auth/logout">Sign out</a></p>`;
+  const subtitle =
+    input.rows.length === 0
+      ? 'You have no wikis on this server yet.'
+      : 'Pick a wiki to open, or add another one.';
+  const add = `<li><a class="card add" href="${ADD_WIKI_PAGE}"><span aria-hidden="true">+</span>Add a wiki</a></li>`;
+  const who = input.signedInAs === undefined ? '' : `<p>${escapeHtml(input.signedInAs)}</p>`;
+  const body = `<main><header>${MASCOT}<div><h1>Your wikis</h1><p>${subtitle}</p></div></header><section aria-labelledby="wikis-label"><p class="label" id="wikis-label">Wikis</p><ul class="wikis">${items}${add}</ul></section><footer><div>${who}<p>${escapeHtml(input.hosts)}</p></div><a href="/auth/logout">Sign out</a></footer></main>`;
+  return htmlDocument('Your wikis', HOME_STYLE, body);
+}
+
+export function singleOpenWiki(rows: readonly HomeRow[]): WikiRecord | undefined {
+  const [only] = rows;
+  return rows.length === 1 && only?.wiki.state === 'on' ? only.wiki : undefined;
 }
 
 export interface AddableRow {
@@ -168,5 +232,5 @@ export function addWikiBody(input: AddWikiInput): string {
       .join('');
     list = `<table><tbody>${rows}</tbody></table>`;
   }
-  return `${notice}${message}${list}${hostHelp(input)}<p class="muted">${escapeHtml(input.hosts)}</p><p><a href="/">Your wikis</a></p>`;
+  return `${notice}${message}${list}${hostHelp(input)}<p class="muted">${escapeHtml(input.hosts)}</p><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a></p>`;
 }

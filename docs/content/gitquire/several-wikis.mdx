@@ -40,6 +40,10 @@ nobody can open it, and nothing is deleted. A server administrator can remove a 
 on the wiki list; its files are moved to `wikis-removed/` and its name is free again. Inside a wiki, the repository name in the header
 switches between your wikis and shows unread mentions in the others.
 
+A person who can open exactly one wiki goes straight into it from the server's address. With
+several wikis, or a disconnected one, the server's address shows the wiki list. **All wikis** in
+the header menu always opens the list (`/?all`), with **Add a wiki** and **Sign out**.
+
 AI agents use one address for all wikis of a host, `https://<server>/mcp/<host key>` (for example
 `/mcp/github`); every tool takes a `wiki` argument such as `github/team/handbook`, which a person
 with one wiki may leave out. See [Connect AI](./connect-ai.mdx).
@@ -52,7 +56,7 @@ owners, administrators). There is no first host. One GitHub plus one Forgejo is 
 
 - People sign in once per host and can be signed in with both at once. Accounts are never linked:
   the same login on two hosts is two people.
-- The wiki list shows the wikis of both accounts, each named `<host>/<owner>/<repo>`, and keeps
+- The wiki list shows the wikis of both accounts, each marked with its host, and keeps
   working while one host is down. Add a wiki asks which host.
 - AI agents have one address per host, `/mcp/<key>`, each with its own tokens page,
   `/auth/<key>/agents`. A connection reaches only its host's wikis.
