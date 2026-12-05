@@ -69,7 +69,7 @@ export function TouchEditToolbar({ editor, docName }: { editor: Editor; docName:
     selector: (ctx) => ({
       bold: ctx.editor.isActive('strong'),
       italic: ctx.editor.isActive('emphasis'),
-      heading: ctx.editor.isActive('heading'),
+      heading: ctx.editor.isActive('heading', { level: 2 }),
       inList: ctx.editor.isActive('listItem'),
       bulletList: nearestListKind(ctx.editor.state) === 'bullet',
       orderedList: nearestListKind(ctx.editor.state) === 'ordered',
