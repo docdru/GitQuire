@@ -1882,6 +1882,9 @@ msgstr "复制一段提示词，粘贴给你的智能体来配置项目。"
 msgid "Copy a prompt for your agent, start a blank file, or scaffold from a template."
 msgstr "为你的智能体复制一段提示词、新建空白文件，或者从模板生成。"
 
+msgid "Copy as mirror"
+msgstr ""
+
 msgid "Copy as YAML"
 msgstr "复制为 YAML"
 
@@ -1937,6 +1940,9 @@ msgid "Could not copy relative path"
 msgstr "无法复制相对路径"
 
 msgid "Could not copy the link"
+msgstr ""
+
+msgid "Could not copy to the clipboard."
 msgstr ""
 
 msgid "Could not duplicate item"
@@ -4398,6 +4404,9 @@ msgid "Mermaid flowchart preview"
 msgstr ""
 
 msgid "Message"
+msgstr ""
+
+msgid "Mirror copied. Paste it into another page to show this content there."
 msgstr ""
 
 msgid "Mirror loading <0>{mirrorRef}</0>"

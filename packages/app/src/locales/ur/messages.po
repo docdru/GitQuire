@@ -1882,6 +1882,9 @@ msgstr "ایک پرامپٹ نقل کریں اور اپنے پروجیکٹ کی 
 msgid "Copy a prompt for your agent, start a blank file, or scaffold from a template."
 msgstr "اپنے ایجنٹ کے لیے پرامپٹ نقل کریں، خالی فائل شروع کریں، یا ٹیمپلیٹ سے ڈھانچہ بنائیں۔"
 
+msgid "Copy as mirror"
+msgstr ""
+
 msgid "Copy as YAML"
 msgstr "YAML کے طور پر نقل کریں"
 
@@ -1937,6 +1940,9 @@ msgid "Could not copy relative path"
 msgstr "نسبتی راستہ نقل نہیں ہو سکا"
 
 msgid "Could not copy the link"
+msgstr ""
+
+msgid "Could not copy to the clipboard."
 msgstr ""
 
 msgid "Could not duplicate item"
@@ -4398,6 +4404,9 @@ msgid "Mermaid flowchart preview"
 msgstr ""
 
 msgid "Message"
+msgstr ""
+
+msgid "Mirror copied. Paste it into another page to show this content there."
 msgstr ""
 
 msgid "Mirror loading <0>{mirrorRef}</0>"
