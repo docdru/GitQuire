@@ -108,6 +108,19 @@ describe('rewriteHeadingLinks', () => {
     expect(result).toEqual({ markdown: '[[guides/setup#intro-1]]\n', rewrites: 1 });
   });
 
+  test('heading text ending in a backslash falls back to the slug', () => {
+    const result = rewriteHeadingLinks(
+      '[[guides/setup#Install]]\n',
+      'notes/plan',
+      {
+        docName: 'guides/setup',
+        renames: [{ fromSlug: 'install', toSlug: 'path-c', toText: 'Path C:\\' }],
+      },
+      lookup,
+    );
+    expect(result.markdown).toBe('[[guides/setup#path-c]]\n');
+  });
+
   test('the renamed page itself is left to the editor', () => {
     const source = '[[guides/setup#install]]\n';
     expect(rewrite(source, 'guides/setup')).toEqual({ markdown: source, rewrites: 0 });

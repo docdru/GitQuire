@@ -1009,7 +1009,7 @@ export interface HeadingRename {
   renames: readonly HeadingSlugChange[];
 }
 
-const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\n\r]/;
+const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\\`\n\r]/;
 
 function decodeAnchor(anchor: string): string {
   try {

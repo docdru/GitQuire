@@ -36,7 +36,7 @@ export type SendHeadingRenames = (
   renames: readonly HeadingSlugChange[],
 ) => Promise<void>;
 
-const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\n\r]/;
+const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\\`\n\r]/;
 
 export const headingRenameKey = new PluginKey<HeadingRenameState>('gqHeadingRename');
 
