@@ -2,7 +2,7 @@
 
 import { MarkdownManager, sharedExtensions } from '@gitquire/core';
 import { Editor, getSchema } from '@tiptap/core';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { setEditorDocName } from '../editor/extensions/doc-context';
 import { toWikiLinkSlug } from '../editor/extensions/wiki-link-helpers';
 import {
@@ -202,6 +202,53 @@ describe('HeadingLinkCheck in an editor', () => {
       content: [{ type: 'text', text: 'Later' }],
     });
     expect(editor.view.dom.querySelectorAll(`[${HEADING_MISSING_ATTR}]`)).toHaveLength(0);
+    editor.destroy();
+  });
+
+  test('a second editor waiting on the same request is updated too', async () => {
+    let calls = 0;
+    const fetchHeadings = async () => {
+      calls += 1;
+      return [{ level: 2, text: 'Install', slug: 'install' }];
+    };
+    const first = mount('[[notes/setup#gone]]\n', fetchHeadings);
+    const second = mount('[[notes/setup#gone]]\n', fetchHeadings);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(calls).toBe(1);
+    expect(first.view.dom.querySelectorAll(`[${HEADING_MISSING_ATTR}]`)).toHaveLength(1);
+    expect(second.view.dom.querySelectorAll(`[${HEADING_MISSING_ATTR}]`)).toHaveLength(1);
+    first.destroy();
+    second.destroy();
+  });
+
+  test('a failed request flags nothing', async () => {
+    const editor = mount('[[notes/setup#gone]]\n', async () => {
+      throw new Error('offline');
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(editor.view.dom.querySelectorAll(`[${HEADING_MISSING_ATTR}]`)).toHaveLength(0);
+    editor.destroy();
+  });
+
+  test('headings older than 30 seconds are asked for again', async () => {
+    let now = 1_000_000;
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => now);
+    let headings = [{ level: 2, text: 'Install', slug: 'install' }];
+    let calls = 0;
+    const editor = mount('[[notes/setup#gone]]\n', async () => {
+      calls += 1;
+      return headings;
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(calls).toBe(1);
+    expect(editor.view.dom.querySelectorAll(`[${HEADING_MISSING_ATTR}]`)).toHaveLength(1);
+    headings = [{ level: 2, text: 'Gone', slug: 'gone' }];
+    now += 31_000;
+    editor.commands.insertContentAt(editor.state.doc.content.size, ' ');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(calls).toBe(2);
+    expect(editor.view.dom.querySelectorAll(`[${HEADING_MISSING_ATTR}]`)).toHaveLength(0);
+    clock.mockRestore();
     editor.destroy();
   });
 

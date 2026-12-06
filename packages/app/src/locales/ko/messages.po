@@ -5405,9 +5405,6 @@ msgstr "페이지"
 msgid "Page {page}"
 msgstr ""
 
-msgid "Page <0>*</0>"
-msgstr "페이지 <0>*</0>"
-
 msgid "Page headings error response did not match RFC 9457"
 msgstr "페이지 제목 오류 응답이 RFC 9457과 일치하지 않습니다"
 

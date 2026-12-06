@@ -251,6 +251,7 @@ export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
         },
         view(view) {
           let destroyed = false;
+          const waiting = new Set<string>();
           const refresh = () => {
             if (destroyed || view.isDestroyed) return;
             view.dispatch(view.state.tr.setMeta(headingLinkCheckKey, true));
@@ -260,8 +261,12 @@ export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
             const result = headingLinkCheckKey.getState(view.state);
             const docNames = new Set([...(result?.wanted ?? []), ...staleDocNames]);
             for (const docName of docNames) {
-              if (inflight.has(docName)) continue;
-              void fetchRemoteAnchors(docName, fetchHeadings).then(refresh);
+              if (waiting.has(docName)) continue;
+              waiting.add(docName);
+              void fetchRemoteAnchors(docName, fetchHeadings).then(() => {
+                waiting.delete(docName);
+                refresh();
+              });
             }
           };
           const unsubscribePageList = subscribePageListCache(refresh);
