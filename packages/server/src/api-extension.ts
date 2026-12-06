@@ -2792,9 +2792,28 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
         async (span) => {
           const docNames = [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b));
           const lookup = buildProjectWikiLinkLookup(docNames);
-          const pending: Array<{ docName: string; markdown: string; rewrites: number }> = [];
+          const candidates: string[] = [];
           for (const docName of docNames) {
             if (docName === rename.docName) continue;
+            if (isPersistenceExcludedDoc(docName) || isDocNameContentExcluded(docName)) continue;
+            const content = readCurrentDocumentContent(docName);
+            if (typeof content !== 'string') continue;
+            if (rewriteHeadingLinks(content, docName, rename, lookup).rewrites > 0) {
+              candidates.push(docName);
+            }
+          }
+          const pending: Array<{ docName: string; markdown: string; rewrites: number }> = [];
+          for (const docName of candidates) {
+            await reconcileDiskBeforeAgentWrite(
+              durabilityState,
+              hocuspocus,
+              docName,
+              contentDir,
+              undefined,
+              getBridgeLossReporter?.(),
+              conflicts,
+              mergeHistory,
+            );
             const content = readCurrentDocumentContent(docName);
             if (typeof content !== 'string') continue;
             const rewritten = rewriteHeadingLinks(content, docName, rename, lookup);

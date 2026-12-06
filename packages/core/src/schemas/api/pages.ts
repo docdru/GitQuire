@@ -1,5 +1,6 @@
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 import { z } from 'zod';
+import { toWikiLinkSlug } from '../../utils/slug.ts';
 import { agentIdentityFields, summaryField } from './_shared.ts';
 import { AdvisoryWarningsSchema, SummaryResponseFieldSchema } from './agent-write.ts';
 import { agentWriteOutcomeWireFields } from './agent-write-outcome.ts';
@@ -139,11 +140,17 @@ export const RenamePathSuccessSchema = z
   .loose() satisfies StandardSchemaV1;
 export type RenamePathSuccess = z.infer<typeof RenamePathSuccessSchema>;
 
+const HeadingSlugSchema = z
+  .string()
+  .min(1)
+  .max(500)
+  .refine((slug) => toWikiLinkSlug(slug) === slug, { message: 'not a heading slug' });
+
 export const HeadingSlugChangeSchema = z
   .object({
-    fromSlug: z.string().min(1),
-    toSlug: z.string().min(1),
-    toText: z.string(),
+    fromSlug: HeadingSlugSchema,
+    toSlug: HeadingSlugSchema,
+    toText: z.string().max(1000),
   })
   .loose() satisfies StandardSchemaV1;
 

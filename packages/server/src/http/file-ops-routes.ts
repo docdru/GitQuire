@@ -944,6 +944,12 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
         return;
       }
       const actor = extractActorIdentity(body as unknown as Record<string, unknown>, getPrincipal);
+      if (actor.kind === 'invalid-summary') {
+        errorResponse(res, 400, 'urn:ok:error:invalid-request', 'Summary must be a string.', {
+          handler: 'rename-heading',
+        });
+        return;
+      }
       let result: { rewrittenDocs: ManagedRenameRewrittenDoc[] };
       try {
         result = await _performHeadingRename({ docName, renames });
@@ -956,7 +962,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
         errorResponse(res, status, type, error, { handler: 'rename-heading', cause: err });
         return;
       }
-      if (result.rewrittenDocs.length > 0 && actor.kind !== 'invalid-summary') {
+      if (result.rewrittenDocs.length > 0) {
         const subject = `Renamed ${renames.map((change) => `${docName}#${change.fromSlug} → #${change.toSlug}`).join(', ')}`;
         attributeRenameWriteToActor(
           actor,

@@ -12,7 +12,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { Readable } from 'node:stream';
 import { filesystemIdentity } from '@gitquire/core/server';
+import { Hocuspocus } from '@hocuspocus/server';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import type * as Y from 'yjs';
 import { createApiExtension } from './api-extension.test-helper.ts';
 import { BacklinkIndex } from './backlink-index.ts';
 import type { FileIndexEntry } from './file-watcher.ts';
@@ -76,15 +78,23 @@ function buildFileIndex(contentDir: string): ReadonlyMap<string, FileIndexEntry>
   return index;
 }
 
-async function renameHeading(contentDir: string, body: unknown): Promise<CapturedResponse> {
+type HocuspocusOption = Parameters<typeof createApiExtension>[0]['hocuspocus'];
+
+async function renameHeading(
+  contentDir: string,
+  body: unknown,
+  hocuspocus?: HocuspocusOption,
+): Promise<CapturedResponse> {
   const backlinkIndex = new BacklinkIndex({ projectDir: contentDir, contentDir });
   await backlinkIndex.rebuildFromDisk();
   const ext = createApiExtension({
-    hocuspocus: {
-      documents: new Map(),
-      closeConnections() {},
-      unloadDocument: async () => {},
-    } as unknown as Parameters<typeof createApiExtension>[0]['hocuspocus'],
+    hocuspocus:
+      hocuspocus ??
+      ({
+        documents: new Map(),
+        closeConnections() {},
+        unloadDocument: async () => {},
+      } as unknown as HocuspocusOption),
     sessionManager: {
       closeSession: async () => {},
       closeAllForDoc: async () => {},
@@ -141,6 +151,43 @@ describe('/api/rename-heading', () => {
     expect(readFileSync(join(dir, 'other.md'), 'utf-8')).toBe(
       'Nothing about [[guides/setup#faq]].\n',
     );
+  });
+
+  test('rewrites an open page in memory and on disk', async () => {
+    writeFileSync(join(dir, 'setup.md'), '# Setup\n\n## Install the app\n', 'utf-8');
+    const body = 'See [[setup#install]].\n';
+    writeFileSync(join(dir, 'plan.md'), body, 'utf-8');
+    const hocuspocus = new Hocuspocus({ quiet: true });
+    const conn = await hocuspocus.openDirectConnection('plan');
+    const document = (conn as unknown as { document: Y.Doc }).document;
+    document.transact(() => {
+      document.getText('source').insert(0, body);
+    });
+
+    const result = await renameHeading(
+      dir,
+      {
+        docName: 'setup',
+        renames: [{ fromSlug: 'install', toSlug: 'install-the-app', toText: 'Install the app' }],
+      },
+      hocuspocus as unknown as HocuspocusOption,
+    );
+
+    expect(result.status).toBe(200);
+    expect(document.getText('source').toString()).toBe('See [[setup#install-the-app]].\n');
+    expect(readFileSync(join(dir, 'plan.md'), 'utf-8')).toBe('See [[setup#install-the-app]].\n');
+    await conn.disconnect();
+  });
+
+  test('refuses slugs that are not heading slugs', async () => {
+    writeFileSync(join(dir, 'a.md'), '# A\n', 'utf-8');
+    writeFileSync(join(dir, 'b.md'), 'See [[a#x]].\n', 'utf-8');
+    const result = await renameHeading(dir, {
+      docName: 'a',
+      renames: [{ fromSlug: 'x', toSlug: 'y]] [[evil', toText: 'Y' }],
+    });
+    expect(result.status).toBe(400);
+    expect(readFileSync(join(dir, 'b.md'), 'utf-8')).toBe('See [[a#x]].\n');
   });
 
   test('refuses a rename to the same slug', async () => {

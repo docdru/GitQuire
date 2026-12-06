@@ -1034,7 +1034,9 @@ function changeFor(anchor: string, rename: HeadingRename): HeadingSlugChange | u
 function nextWikiAnchor(anchor: string, change: HeadingSlugChange): string {
   if (anchor.trim() === change.fromSlug) return change.toSlug;
   const text = change.toText.trim();
-  return text !== '' && !WIKI_ANCHOR_UNSAFE_RE.test(text) ? text : change.toSlug;
+  return text !== '' && !WIKI_ANCHOR_UNSAFE_RE.test(text) && toWikiLinkSlug(text) === change.toSlug
+    ? text
+    : change.toSlug;
 }
 
 function replaceHrefFragment(href: string, slug: string): string {
@@ -1059,6 +1061,7 @@ export function rewriteHeadingLinks(
     if (!link.anchor || !change) return null;
     if (resolveWikiLinkTargetDocName(link.target, lookup) !== rename.docName) return null;
     const anchor = nextWikiAnchor(link.anchor, change);
+    if (anchor === link.anchor.trim()) return null;
     const cell = inTable() && link.alias !== null;
     return renderWikiLinkSegments(
       { ...link, anchor, anchorRaw: null, aliasRaw: cell ? null : link.aliasRaw },
@@ -1075,7 +1078,8 @@ export function rewriteHeadingLinks(
     (href, resolved) => {
       if (canonical(resolved.docName) !== rename.docName || resolved.anchor === null) return null;
       const change = changeFor(resolved.anchor, rename);
-      return change ? replaceHrefFragment(href, change.toSlug) : null;
+      const next = change ? replaceHrefFragment(href, change.toSlug) : null;
+      return next !== href ? next : null;
     },
   );
   const rewrites = frontmatterPass.rewrites + wikiPass.rewrites + markdownPass.rewrites;

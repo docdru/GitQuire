@@ -7,7 +7,7 @@ import { ySyncPluginKey } from '@tiptap/y-tiptap';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { setEditorDocName } from '../editor/extensions/doc-context';
 import { __resetPageListCacheForTests } from '../editor/page-list-cache';
-import { HeadingRename, type HeadingSlugChange } from './heading-rename';
+import { HeadingRename, type HeadingSlugChange, rewriteLinksOnPage } from './heading-rename';
 
 const markdown = new MarkdownManager({ extensions: sharedExtensions });
 
@@ -149,5 +149,34 @@ describe('renaming a heading', () => {
     moveToEnd(e);
     await settle();
     expect(sent).toEqual([]);
+  });
+});
+
+describe('rewriteLinksOnPage', () => {
+  test('stays out of the undo history, so undo reverts the heading itself', async () => {
+    const e = await mount('## Install\n\nSee [[#install]].\n');
+    const tr = rewriteLinksOnPage(e.state, 'guides/setup', [
+      { fromSlug: 'install', toSlug: 'setup', toText: 'Setup' },
+    ]);
+    expect(tr?.getMeta('addToHistory')).toBe(false);
+  });
+
+  test('a text link whose heading only gained a duplicate suffix takes the new slug', async () => {
+    const e = await mount('## Intro\n\nSee [[#Intro]].\n');
+    const tr = rewriteLinksOnPage(e.state, 'guides/setup', [
+      { fromSlug: 'intro', toSlug: 'intro-1', toText: 'Intro' },
+    ]);
+    expect(tr).not.toBeNull();
+    e.view.dispatch(tr as NonNullable<typeof tr>);
+    expect(saved(e)).toContain('[[#intro-1]]');
+  });
+
+  test('nothing to change gives no transaction', async () => {
+    const e = await mount('## Intro\n\nSee [[#faq]].\n');
+    expect(
+      rewriteLinksOnPage(e.state, 'guides/setup', [
+        { fromSlug: 'intro', toSlug: 'intro-1', toText: 'Intro' },
+      ]),
+    ).toBeNull();
   });
 });

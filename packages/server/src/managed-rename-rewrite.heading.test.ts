@@ -95,6 +95,19 @@ describe('rewriteHeadingLinks', () => {
     expect(result.markdown).toBe('[[guides/setup#welcome]] [[guides/setup#intro]]\n');
   });
 
+  test('a text link to a heading whose slug gained a duplicate suffix takes the new slug', () => {
+    const result = rewriteHeadingLinks(
+      '[[guides/setup#Intro]]\n',
+      'notes/plan',
+      {
+        docName: 'guides/setup',
+        renames: [{ fromSlug: 'intro', toSlug: 'intro-1', toText: 'Intro' }],
+      },
+      lookup,
+    );
+    expect(result).toEqual({ markdown: '[[guides/setup#intro-1]]\n', rewrites: 1 });
+  });
+
   test('the renamed page itself is left to the editor', () => {
     const source = '[[guides/setup#install]]\n';
     expect(rewrite(source, 'guides/setup')).toEqual({ markdown: source, rewrites: 0 });

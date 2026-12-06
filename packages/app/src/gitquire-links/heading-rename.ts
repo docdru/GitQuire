@@ -139,7 +139,9 @@ function changeFor(
 function nextWikiAnchor(anchor: string, change: HeadingSlugChange): string {
   if (anchor.trim() === change.fromSlug) return change.toSlug;
   const text = change.toText.trim();
-  return text !== '' && !WIKI_ANCHOR_UNSAFE_RE.test(text) ? text : change.toSlug;
+  return text !== '' && !WIKI_ANCHOR_UNSAFE_RE.test(text) && toWikiLinkSlug(text) === change.toSlug
+    ? text
+    : change.toSlug;
 }
 
 function replaceFragment(href: string, slug: string): string {
@@ -164,10 +166,11 @@ export function rewriteLinksOnPage(
         isSamePageWikiLink({ target, anchor }) ||
         (cache !== null && resolveWikiLinkTargetDocName(target, cache) === docName);
       const change = onThisPage ? changeFor(anchor, renames) : undefined;
-      if (change) {
+      const nextAnchor = change ? nextWikiAnchor(anchor, change) : anchor.trim();
+      if (nextAnchor !== anchor.trim()) {
         tr.setNodeMarkup(pos, undefined, {
           ...node.attrs,
-          anchor: nextWikiAnchor(anchor, change),
+          anchor: nextAnchor,
           sourceAnchor: null,
         });
         changed = true;
@@ -186,20 +189,17 @@ export function rewriteLinksOnPage(
           ? classified.anchor
           : null;
     const change = anchor ? changeFor(anchor, renames) : undefined;
-    if (change) {
+    const nextHref = change ? replaceFragment(href, change.toSlug) : href;
+    if (nextHref !== href) {
       const from = pos;
       const to = pos + node.nodeSize;
       tr.removeMark(from, to, link);
-      tr.addMark(
-        from,
-        to,
-        link.type.create({ ...link.attrs, href: replaceFragment(href, change.toSlug) }),
-      );
+      tr.addMark(from, to, link.type.create({ ...link.attrs, href: nextHref }));
       changed = true;
     }
     return false;
   });
-  return changed ? tr.setMeta(headingRenameKey, 'links') : null;
+  return changed ? tr.setMeta(headingRenameKey, 'links').setMeta('addToHistory', false) : null;
 }
 
 export const sendHeadingRenames: SendHeadingRenames = async (docName, renames) => {
