@@ -1975,6 +1975,9 @@ msgstr "مطابقت پذیری کی ترجیح محفوظ نہیں ہو سکی:
 msgid "Could not start creating a new item"
 msgstr "نیا آئٹم بنانا شروع نہیں ہو سکا"
 
+msgid "Could not update links to the renamed heading in other pages"
+msgstr "دوسرے صفحات میں نئے نام والے عنوان کے لنکس اپ ڈیٹ نہیں ہو سکے"
+
 msgid "Could not update sidebar settings"
 msgstr "سائیڈ بار کی ترتیبات تازہ نہیں ہو سکیں"
 
@@ -8015,6 +8018,9 @@ msgstr "{updatedRelative} اپ ڈیٹ ہوا"
 
 msgid "updated folder properties"
 msgstr "فولڈر کی خصوصیات تازہ کیں"
+
+msgid "Updated links to the renamed heading in other pages"
+msgstr "دوسرے صفحات میں نئے نام والے عنوان کے لنکس اپ ڈیٹ ہو گئے"
 
 msgid "Updates flow in"
 msgstr "اپ ڈیٹس آتی رہتی ہیں"

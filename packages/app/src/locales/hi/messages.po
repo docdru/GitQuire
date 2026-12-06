@@ -1971,6 +1971,9 @@ msgstr "सिंक वरीयता नहीं सहेजी जा स�
 msgid "Could not start creating a new item"
 msgstr "नया आइटम बनाना शुरू नहीं किया जा सका"
 
+msgid "Could not update links to the renamed heading in other pages"
+msgstr "अन्य पेजों में नाम बदले गए शीर्षक के लिंक अपडेट नहीं किए जा सके"
+
 msgid "Could not update sidebar settings"
 msgstr "साइडबार सेटिंग अपडेट नहीं की जा सकीं"
 
@@ -8011,6 +8014,9 @@ msgstr "{updatedRelative} अपडेट हुआ"
 
 msgid "updated folder properties"
 msgstr "फ़ोल्डर प्रॉपर्टी अपडेट की गईं"
+
+msgid "Updated links to the renamed heading in other pages"
+msgstr "अन्य पेजों में नाम बदले गए शीर्षक के लिंक अपडेट किए गए"
 
 msgid "Updates flow in"
 msgstr "अपडेट आते रहते हैं"

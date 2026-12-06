@@ -1975,6 +1975,9 @@ msgstr "无法保存同步偏好：{detail}"
 msgid "Could not start creating a new item"
 msgstr "无法开始创建新项目"
 
+msgid "Could not update links to the renamed heading in other pages"
+msgstr "无法更新其他页面中指向重命名标题的链接"
+
 msgid "Could not update sidebar settings"
 msgstr "无法更新侧边栏设置"
 
@@ -8015,6 +8018,9 @@ msgstr "更新于 {updatedRelative}"
 
 msgid "updated folder properties"
 msgstr "已更新文件夹属性"
+
+msgid "Updated links to the renamed heading in other pages"
+msgstr "已更新其他页面中指向重命名标题的链接"
 
 msgid "Updates flow in"
 msgstr "更新会自动流入"

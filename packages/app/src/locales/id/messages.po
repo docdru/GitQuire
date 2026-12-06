@@ -1971,6 +1971,9 @@ msgstr "Preferensi sinkronisasi tidak dapat disimpan: {detail}"
 msgid "Could not start creating a new item"
 msgstr "Pembuatan item baru tidak dapat dimulai"
 
+msgid "Could not update links to the renamed heading in other pages"
+msgstr "Tidak dapat memperbarui tautan ke judul yang diganti namanya di halaman lain"
+
 msgid "Could not update sidebar settings"
 msgstr "Pengaturan bilah sisi tidak dapat diperbarui"
 
@@ -8011,6 +8014,9 @@ msgstr "Diperbarui {updatedRelative}"
 
 msgid "updated folder properties"
 msgstr "properti folder diperbarui"
+
+msgid "Updated links to the renamed heading in other pages"
+msgstr "Tautan ke judul yang diganti namanya diperbarui di halaman lain"
 
 msgid "Updates flow in"
 msgstr "Pembaruan mengalir masuk"
