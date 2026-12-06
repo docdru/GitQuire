@@ -1903,9 +1903,6 @@ msgstr "전체 경로 복사"
 msgid "Copy full path, No workspace"
 msgstr "전체 경로 복사, 워크스페이스 없음"
 
-msgid "Copy link to heading {text}"
-msgstr "제목 {text}의 링크 복사"
-
 msgid "Copy link to this heading"
 msgstr "이 제목의 링크 복사"
 

@@ -1903,9 +1903,6 @@ msgstr "نسخ المسار الكامل"
 msgid "Copy full path, No workspace"
 msgstr "نسخ المسار الكامل، لا مساحة عمل"
 
-msgid "Copy link to heading {text}"
-msgstr "نسخ رابط العنوان {text}"
-
 msgid "Copy link to this heading"
 msgstr "نسخ رابط هذا العنوان"
 

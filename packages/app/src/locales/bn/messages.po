@@ -1899,9 +1899,6 @@ msgstr "পূর্ণ পথ কপি করুন"
 msgid "Copy full path, No workspace"
 msgstr "পূর্ণ পথ কপি করুন, কোনো ওয়ার্কস্পেস নেই"
 
-msgid "Copy link to heading {text}"
-msgstr "শিরোনাম {text}-এর লিংক কপি করুন"
-
 msgid "Copy link to this heading"
 msgstr "এই শিরোনামের লিংক কপি করুন"
 

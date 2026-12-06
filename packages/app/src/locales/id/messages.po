@@ -1899,9 +1899,6 @@ msgstr "Salin jalur lengkap"
 msgid "Copy full path, No workspace"
 msgstr "Salin jalur lengkap, tanpa ruang kerja"
 
-msgid "Copy link to heading {text}"
-msgstr "Salin tautan ke judul {text}"
-
 msgid "Copy link to this heading"
 msgstr "Salin tautan ke judul ini"
 

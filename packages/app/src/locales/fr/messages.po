@@ -1903,9 +1903,6 @@ msgstr "Copier le chemin complet"
 msgid "Copy full path, No workspace"
 msgstr "Copier le chemin complet, sans espace de travail"
 
-msgid "Copy link to heading {text}"
-msgstr "Copier le lien vers le titre {text}"
-
 msgid "Copy link to this heading"
 msgstr "Copier le lien vers ce titre"
 

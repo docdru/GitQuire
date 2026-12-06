@@ -9,15 +9,16 @@ const toastSuccess = vi.fn();
 const toastError = vi.fn();
 
 vi.doMock('sonner', () => ({ toast: { success: toastSuccess, error: toastError } }));
-vi.doMock('../../lib/share/clipboard-adapter', () => ({
+vi.doMock('../lib/share/clipboard-adapter', () => ({
   scheduleClipboardWrite: (text: string) => {
     clipboardWrites.push(text);
     return Promise.resolve();
   },
 }));
 
-const { HeadingAnchors, headingLinkUrl } = await import('./heading-anchors');
-const { setEditorDocName } = await import('./doc-context');
+const { HeadingAnchors } = await import('../editor/extensions/heading-anchors');
+const { setEditorDocName } = await import('../editor/extensions/doc-context');
+const { headingLinkUrl } = await import('./heading-link-button');
 
 let editor: Editor | null = null;
 
@@ -58,10 +59,12 @@ describe('heading link button', () => {
     ]);
   });
 
-  test('the button adds no text to the heading', () => {
+  test('the button adds no text to the heading and stays out of its accessible name', () => {
     mount('<h2>Run it</h2>');
     expect(editor?.view.dom.querySelector('h2')?.textContent).toBe('Run it');
     expect(editor?.getText()).toBe('Run it');
+    expect(linkButtons()[0]?.getAttribute('aria-hidden')).toBe('true');
+    expect(linkButtons()[0]?.tabIndex).toBe(-1);
   });
 
   test('an empty heading gets no button', () => {
