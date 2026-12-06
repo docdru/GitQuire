@@ -106,7 +106,7 @@ const tokenizeWikiLink: Tokenizer = (effects, ok, nok) => {
   }
 
   function anchorMissing(): boolean {
-    return anchorSize === 0 || (samePage && anchorRaw.trim() === '');
+    return anchorSize === 0 || (samePage && separatorEscapeLeavesEmpty(anchorRaw));
   }
 
   function anchor(code: number | null): State | undefined {
