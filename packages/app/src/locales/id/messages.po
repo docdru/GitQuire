@@ -3598,6 +3598,9 @@ msgstr "Judul H{level}: {text}"
 msgid "Heading levels"
 msgstr "Tingkat judul"
 
+msgid "Heading not found"
+msgstr "Judul tidak ditemukan"
+
 msgid "Heading on this page"
 msgstr "Judul di halaman ini"
 

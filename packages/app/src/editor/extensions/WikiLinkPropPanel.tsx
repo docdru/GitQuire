@@ -23,6 +23,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { GitQuireRelationChips } from '@/components/GitQuireRelationChips';
 import { Spinner } from '@/components/ui/spinner';
+import { isHeadingMissingAt } from '@/gitquire-links/heading-link-check';
 import { RelationField } from '@/gitquire-links/RelationField';
 import { relationAtLink, setLinkRelation } from '@/gitquire-links/relation-editor';
 import { isValidRelationInput } from '@/gitquire-links/relation-fields';
@@ -454,8 +455,17 @@ export function WikiLinkPropPanel({ editor, getPos, onClose, onNavigate }: WikiL
   const navigable =
     linkHref !== null && (isSamePage || (!loading && (isExternalLink || isAsset || isResolved)));
 
+  const headingMissing =
+    pos != null && node ? isHeadingMissingAt(editor.state, pos, pos + node.nodeSize) : false;
+
   let stateLabel: { icon: React.ReactNode; text: string; className: string };
-  if (isSamePage) {
+  if (headingMissing) {
+    stateLabel = {
+      icon: <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />,
+      text: t`Heading not found`,
+      className: 'text-destructive',
+    };
+  } else if (isSamePage) {
     stateLabel = {
       icon: <Hash className="size-3.5 shrink-0" aria-hidden="true" />,
       text: t`Heading on this page`,

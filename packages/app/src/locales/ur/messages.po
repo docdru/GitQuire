@@ -3602,6 +3602,9 @@ msgstr "عنوان H{level}: {text}"
 msgid "Heading levels"
 msgstr "عنوانات کی سطحیں"
 
+msgid "Heading not found"
+msgstr "عنوان نہیں ملا"
+
 msgid "Heading on this page"
 msgstr "اس صفحے پر عنوان"
 

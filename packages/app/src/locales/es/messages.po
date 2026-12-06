@@ -3602,6 +3602,9 @@ msgstr "Encabezado H{level}: {text}"
 msgid "Heading levels"
 msgstr "Niveles de encabezado"
 
+msgid "Heading not found"
+msgstr "Encabezado no encontrado"
+
 msgid "Heading on this page"
 msgstr "Encabezado en esta página"
 

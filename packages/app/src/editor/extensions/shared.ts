@@ -1,6 +1,7 @@
 import { sharedExtensions as coreExtensions } from '@gitquire/core/extensions/shared';
 import { type AnyExtension, Extension } from '@tiptap/core';
 import FileHandler from '@tiptap/extension-file-handler';
+import { HeadingLinkCheck } from '../../gitquire-links/heading-link-check';
 import { HeadingRename, sendHeadingRenames } from '../../gitquire-links/heading-rename';
 import { KeyboardNav } from '../block-ux/keyboard-nav';
 import { TiptapFindReplace } from '../find-replace/tiptap-find-replace-extension';
@@ -47,6 +48,7 @@ import { ToggleTitleKeys } from './toggle-title-keys';
 import { TrailingAffordance } from './trailing-affordance';
 import { WikiLink } from './wiki-link';
 import { WikiLinkEmbed } from './wiki-link-embed';
+import { fetchHeadings } from './wiki-link-suggestion';
 
 export const SLASH_ITEM_SOURCES = [
   getSlashCommandItems,
@@ -101,6 +103,7 @@ export const sharedExtensions = [
   HeadingAnchors,
   HeadingRename.configure({ send: sendHeadingRenames }),
   TableOfContents,
+  HeadingLinkCheck.configure({ fetchHeadings }),
   TiptapFindReplace,
   TagClickPlugin,
   FootnoteAnchorScroll,

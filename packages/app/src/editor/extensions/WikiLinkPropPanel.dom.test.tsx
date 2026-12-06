@@ -22,6 +22,11 @@ vi.doMock('../link-preview/use-internal-doc-preview.ts', () => ({
     docName ? previewHarness.value : null,
 }));
 
+const headingCheck = { missing: false };
+vi.doMock('../../gitquire-links/heading-link-check', () => ({
+  isHeadingMissingAt: () => headingCheck.missing,
+}));
+
 vi.doMock('../../components/InteractionPropPanel', () => ({
   InteractionPropPanel: ({ children }: { children: ReactNode }) => (
     <div data-testid="prop-panel">{children}</div>
@@ -154,5 +159,18 @@ describe('WikiLinkPropPanel — same-page heading link', () => {
     expect((save as HTMLButtonElement).disabled).toBe(false);
     const page = document.querySelector('input[aria-required]');
     expect(page?.getAttribute('aria-required')).toBe('false');
+  });
+});
+
+describe('WikiLinkPropPanel — link to a missing heading', () => {
+  test('shows the missing-heading icon instead of the same-page icon', async () => {
+    headingCheck.missing = true;
+    try {
+      const { container } = await renderPanel('', 'gone');
+      expect(container.querySelector('.lucide-circle-alert')).toBeTruthy();
+      expect(container.querySelector('.lucide-hash')).toBeNull();
+    } finally {
+      headingCheck.missing = false;
+    }
   });
 });

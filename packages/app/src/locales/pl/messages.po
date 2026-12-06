@@ -3602,6 +3602,9 @@ msgstr "Nagłówek H{level}: {text}"
 msgid "Heading levels"
 msgstr "Poziomy nagłówków"
 
+msgid "Heading not found"
+msgstr "Nie znaleziono nagłówka"
+
 msgid "Heading on this page"
 msgstr "Nagłówek na tej stronie"
 

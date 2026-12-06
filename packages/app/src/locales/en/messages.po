@@ -3602,6 +3602,9 @@ msgstr "Heading H{level}: {text}"
 msgid "Heading levels"
 msgstr "Heading levels"
 
+msgid "Heading not found"
+msgstr "Heading not found"
+
 msgid "Heading on this page"
 msgstr "Heading on this page"
 

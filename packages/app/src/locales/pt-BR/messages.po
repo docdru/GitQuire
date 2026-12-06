@@ -3598,6 +3598,9 @@ msgstr "Título H{level}: {text}"
 msgid "Heading levels"
 msgstr "Níveis de título"
 
+msgid "Heading not found"
+msgstr "Título não encontrado"
+
 msgid "Heading on this page"
 msgstr "Título nesta página"
 

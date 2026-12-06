@@ -2351,6 +2351,13 @@ section[data-editor-pane-id] {
   text-decoration-color: var(--gq-unresolved-link);
 }
 
+.ProseMirror [data-heading-missing] {
+  color: var(--gq-unresolved-link);
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--gq-unresolved-link);
+}
+
 /* Loading — awaiting page-list-cache population. Dotted underline
    communicates "indeterminate" without alarming. */
 .ProseMirror [data-resolution-state="loading"] {
