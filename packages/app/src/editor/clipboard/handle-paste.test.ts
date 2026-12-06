@@ -654,3 +654,66 @@ describe('WYSIWYG paste dispatcher — lone-URL linkification (real editor)', ()
     }
   });
 });
+
+describe('WYSIWYG paste dispatcher — heading links to this wiki', () => {
+  const origin = 'https://wiki.example.org';
+  const pathname = '/w/github/acme/handbook/';
+
+  beforeEach(() => {
+    vi.stubGlobal('window', { ...globalThis.window, location: { origin, pathname } });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  function viewWithWikiLink() {
+    const view = fakeView();
+    const create = vi.fn((attrs: unknown) => ({ wikiLink: attrs }));
+    view.state.schema.nodes.wikiLink = { create };
+    return { view, create };
+  }
+
+  test('a copied heading link to the open page becomes a same-page wiki link', () => {
+    const md = fakeMdManager();
+    const paste = createHandlePaste({
+      // biome-ignore lint/suspicious/noExplicitAny: narrow fake md manager
+      mdManager: md as any,
+      getDocName: () => 'Guides/Setup',
+    });
+    const { view, create } = viewWithWikiLink();
+    const evt = fakeDT({ 'text/plain': `${origin}${pathname}#/Guides/Setup#install` });
+    expect(paste(view, evt)).toBe(true);
+    expect(create).toHaveBeenCalledWith({ target: '', alias: null, anchor: 'install' });
+    expect(view.state.tr.replaceSelectionWith).toHaveBeenCalledWith({
+      wikiLink: { target: '', alias: null, anchor: 'install' },
+    });
+    expect(md.parse).not.toHaveBeenCalled();
+  });
+
+  test('a copied heading link to another page keeps the page name', () => {
+    const paste = createHandlePaste({
+      // biome-ignore lint/suspicious/noExplicitAny: narrow fake md manager
+      mdManager: fakeMdManager() as any,
+      getDocName: () => 'Home',
+    });
+    const { view, create } = viewWithWikiLink();
+    const evt = fakeDT({ 'text/plain': `${origin}${pathname}#/Guides/Setup#install` });
+    expect(paste(view, evt)).toBe(true);
+    expect(create).toHaveBeenCalledWith({ target: 'Guides/Setup', alias: null, anchor: 'install' });
+  });
+
+  test('a link to another wiki stays a web link', () => {
+    const md = fakeMdManager();
+    const paste = createHandlePaste({
+      // biome-ignore lint/suspicious/noExplicitAny: narrow fake md manager
+      mdManager: md as any,
+      getDocName: () => 'Home',
+    });
+    const { view, create } = viewWithWikiLink();
+    const url = `${origin}/w/github/acme/other/#/Home#intro`;
+    expect(paste(view, fakeDT({ 'text/plain': url }))).toBe(true);
+    expect(create).not.toHaveBeenCalled();
+    expect(md.parse).toHaveBeenCalledWith(url);
+  });
+});
