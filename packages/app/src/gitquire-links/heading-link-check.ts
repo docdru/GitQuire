@@ -251,10 +251,18 @@ export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
         },
         view(view) {
           let destroyed = false;
+          let recheck: ReturnType<typeof setTimeout> | null = null;
           const waiting = new Set<string>();
           const refresh = () => {
             if (destroyed || view.isDestroyed) return;
             view.dispatch(view.state.tr.setMeta(headingLinkCheckKey, true));
+          };
+          const scheduleRecheck = () => {
+            if (recheck !== null || destroyed) return;
+            recheck = setTimeout(() => {
+              recheck = null;
+              refresh();
+            }, REMOTE_TTL_MS + 1);
           };
           const fetchWanted = () => {
             if (!fetchHeadings) return;
@@ -266,6 +274,7 @@ export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
               void fetchRemoteAnchors(docName, fetchHeadings).then(() => {
                 waiting.delete(docName);
                 refresh();
+                scheduleRecheck();
               });
             }
           };
@@ -276,6 +285,7 @@ export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
             update: fetchWanted,
             destroy() {
               destroyed = true;
+              if (recheck !== null) clearTimeout(recheck);
               unsubscribePageList();
               unsubscribePolicy();
             },

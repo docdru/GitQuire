@@ -456,17 +456,17 @@ export function InternalLinkPropPanel({
 
   const headingMissing = isHeadingMissingAt(editor.state, info.from, info.to);
 
-  if (loading) {
-    stateLabel = {
-      icon: <Spinner className="size-3.5 shrink-0" aria-hidden="true" />,
-      text: t`Loading`,
-      className: 'text-muted-foreground/80',
-    };
-  } else if (headingMissing) {
+  if (headingMissing) {
     stateLabel = {
       icon: <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />,
       text: t`Heading not found`,
       className: 'text-destructive',
+    };
+  } else if (loading) {
+    stateLabel = {
+      icon: <Spinner className="size-3.5 shrink-0" aria-hidden="true" />,
+      text: t`Loading`,
+      className: 'text-muted-foreground/80',
     };
   } else if (target?.kind === 'asset') {
     stateLabel = {

@@ -268,6 +268,28 @@ describe('HeadingLinkCheck in an editor', () => {
     editor.destroy();
   });
 
+  test('headings are checked again after 30 seconds without any edit', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    try {
+      let headings = [{ level: 2, text: 'Install', slug: 'install' }];
+      let calls = 0;
+      const editor = mount('[[notes/setup#gone]]\n', async () => {
+        calls += 1;
+        return headings;
+      });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(calls).toBe(1);
+      expect(editor.view.dom.querySelectorAll(`[${HEADING_MISSING_ATTR}]`)).toHaveLength(1);
+      headings = [{ level: 2, text: 'Gone', slug: 'gone' }];
+      await vi.advanceTimersByTimeAsync(31_000);
+      expect(calls).toBe(2);
+      expect(editor.view.dom.querySelectorAll(`[${HEADING_MISSING_ATTR}]`)).toHaveLength(0);
+      editor.destroy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   test('turning link checks off hides the warning', () => {
     const editor = mount('See [[#later]].\n', async () => []);
     setLinkValidationVisible(false);
