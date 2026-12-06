@@ -89,6 +89,16 @@ describe('tokenizePropertyInlineLinks — wiki-links', () => {
   });
 });
 
+describe('tokenizePropertyInlineLinks — same-page heading links', () => {
+  test('stay plain text, since a property has no page headings to point at', () => {
+    const input = '[[#Heading]] x';
+    const segs = tokenizePropertyInlineLinks(input);
+    expect(segs.every((seg) => seg.type === 'text')).toBe(true);
+    expectRoundTrip(input, segs);
+    expect(hasInlineLinks(input)).toBe(false);
+  });
+});
+
 describe('tokenizePropertyInlineLinks — markdown links', () => {
   test('bare markdown link', () => {
     const input = '[label](https://example.com)';

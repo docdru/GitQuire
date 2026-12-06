@@ -287,6 +287,11 @@ const FIXTURES: Array<{
     source: '[[# |Alias]]',
     expected: null,
   },
+  {
+    name: 'a same-page anchor that is only the separator escape is no link',
+    source: String.raw`[[#\|Alias]]`,
+    expected: null,
+  },
 ];
 
 describe('wiki grammar parity across the three sibling implementations (the core-regex embed leg reuses the link-leg adapter on the !-stripped source; the scanner and micromark embed legs parse the embed form natively)', () => {
