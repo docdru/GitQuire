@@ -123,6 +123,30 @@ describe('rename-path conflict envelope', () => {
   });
 });
 
+describe('rename-heading conflict envelope', () => {
+  test('maps a DocInConflictError from the heading rewrite to a 409 doc-in-conflict', async () => {
+    const group = buildGroup({
+      isValidRelativeContentPath: () => true,
+      _performHeadingRename: () => Promise.reject(new DocInConflictError({ file: 'plan.md' })),
+    });
+    const resolved = group.table.resolve('/api/rename-heading');
+    if (!resolved?.dispatch)
+      throw new Error('rename-heading did not resolve to a dispatch handler');
+    const { res, captured } = makeRes();
+    await resolved.dispatch(
+      makeReq('/api/rename-heading', {
+        docName: 'setup',
+        renames: [{ fromSlug: 'install', toSlug: 'setup', toText: 'Setup' }],
+      }),
+      res,
+    );
+    expect(captured.status).toBe(409);
+    expect((JSON.parse(captured.body) as { type?: string }).type).toBe(
+      'urn:ok:error:doc-in-conflict',
+    );
+  });
+});
+
 describe('create-page path-resolution error classification', () => {
   async function dispatchCreatePage(resolveContentEntryPath: () => never) {
     const group = buildGroup({ resolveContentEntryPath });

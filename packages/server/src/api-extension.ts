@@ -2835,6 +2835,12 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                 if (result.rewrites === 0) return;
                 composeAndWriteRawBody(document, result.markdown, 'managed-rename', false);
               }, MANAGED_RENAME_ORIGIN);
+            } else {
+              const latest = readCurrentDocumentContent(entry.docName);
+              result =
+                typeof latest === 'string'
+                  ? rewriteHeadingLinks(latest, entry.docName, rename, lookup)
+                  : { markdown: '', rewrites: 0 };
             }
             if (result.rewrites === 0) continue;
             writeManagedRenameDocumentToDisk(entry.docName, result.markdown, document);
