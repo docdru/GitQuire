@@ -108,6 +108,21 @@ describe('rewriteHeadingLinks', () => {
     expect(result).toEqual({ markdown: '[[guides/setup#intro-1]]\n', rewrites: 1 });
   });
 
+  test('frontmatter links always get the slug, so quotes in the heading cannot break YAML', () => {
+    const result = rewriteHeadingLinks(
+      '---\nsee: "[[guides/setup#Install]]"\n---\n[[guides/setup#Install]]\n',
+      'notes/plan',
+      {
+        docName: 'guides/setup',
+        renames: [{ fromSlug: 'install', toSlug: 'say-hi', toText: 'Say "hi"' }],
+      },
+      lookup,
+    );
+    expect(result.markdown).toBe(
+      '---\nsee: "[[guides/setup#say-hi]]"\n---\n[[guides/setup#Say "hi"]]\n',
+    );
+  });
+
   test('heading text ending in a backslash falls back to the slug', () => {
     const result = rewriteHeadingLinks(
       '[[guides/setup#Install]]\n',

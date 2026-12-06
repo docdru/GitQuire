@@ -36,6 +36,8 @@ export type SendHeadingRenames = (
   renames: readonly HeadingSlugChange[],
 ) => Promise<void>;
 
+const MAX_SLUG_LENGTH = 500;
+const MAX_TEXT_LENGTH = 1000;
 const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\\`\n\r]/;
 
 export const headingRenameKey = new PluginKey<HeadingRenameState>('gqHeadingRename');
@@ -102,7 +104,12 @@ export function settledRenames(state: EditorState): HeadingSlugChange[] {
   for (const [pos, entry] of pending) {
     const now = byPos.get(pos);
     if (!now || entry.fromSlug === null || now.slug === '' || now.slug === entry.fromSlug) continue;
-    renames.push({ fromSlug: entry.fromSlug, toSlug: now.slug, toText: now.text });
+    if (now.slug.length > MAX_SLUG_LENGTH || entry.fromSlug.length > MAX_SLUG_LENGTH) continue;
+    renames.push({
+      fromSlug: entry.fromSlug,
+      toSlug: now.slug,
+      toText: now.text.length > MAX_TEXT_LENGTH ? '' : now.text,
+    });
   }
   return renames;
 }

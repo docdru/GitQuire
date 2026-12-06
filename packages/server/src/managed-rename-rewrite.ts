@@ -1053,25 +1053,29 @@ export function rewriteHeadingLinks(
 ): RenameRewriteResult {
   if (sourceDocName === rename.docName) return { markdown, rewrites: 0 };
   const canonical: CanonicalDocName = (docName) => resolveName(lookup.pages, docName) ?? docName;
-  const rewriteWiki = (
-    link: WikiLinkRenameSegments & { target: string },
-    inTable: () => boolean,
-  ): string | null => {
-    const change = link.anchor ? changeFor(link.anchor, rename) : undefined;
-    if (!link.anchor || !change) return null;
-    if (resolveWikiLinkTargetDocName(link.target, lookup) !== rename.docName) return null;
-    const anchor = nextWikiAnchor(link.anchor, change);
-    if (anchor === link.anchor.trim()) return null;
-    const cell = inTable() && link.alias !== null;
-    return renderWikiLinkSegments(
-      { ...link, anchor, anchorRaw: null, aliasRaw: cell ? null : link.aliasRaw },
-      link.targetRaw.trim(),
-      cell,
-    );
-  };
+  const wikiRewriter =
+    (slugOnly: boolean) =>
+    (link: WikiLinkRenameSegments & { target: string }, inTable: () => boolean): string | null => {
+      const change = link.anchor ? changeFor(link.anchor, rename) : undefined;
+      if (!link.anchor || !change) return null;
+      if (resolveWikiLinkTargetDocName(link.target, lookup) !== rename.docName) return null;
+      const anchor = slugOnly ? change.toSlug : nextWikiAnchor(link.anchor, change);
+      if (anchor === link.anchor.trim()) return null;
+      const cell = inTable() && link.alias !== null;
+      return renderWikiLinkSegments(
+        { ...link, anchor, anchorRaw: null, aliasRaw: cell ? null : link.aliasRaw },
+        link.targetRaw.trim(),
+        cell,
+      );
+    };
   const { frontmatter, body } = stripFrontmatter(markdown);
-  const frontmatterPass = rewriteWikiLinksForDocumentRename(frontmatter, '', '', rewriteWiki);
-  const wikiPass = rewriteWikiLinksForDocumentRename(body, '', '', rewriteWiki);
+  const frontmatterPass = rewriteWikiLinksForDocumentRename(
+    frontmatter,
+    '',
+    '',
+    wikiRewriter(true),
+  );
+  const wikiPass = rewriteWikiLinksForDocumentRename(body, '', '', wikiRewriter(false));
   const markdownPass = rewriteMarkdownLinksInBody(
     wikiPass.markdown,
     sourceDocName,
