@@ -1861,6 +1861,9 @@ msgstr "{selectedSlot} کاپی ہو گیا"
 msgid "Copied full path"
 msgstr "مکمل راستہ نقل ہو گیا"
 
+msgid "Copied link to heading"
+msgstr "عنوان کا لنک نقل ہو گیا"
+
 msgid "Copied presentation link"
 msgstr ""
 
@@ -1899,6 +1902,12 @@ msgstr "مکمل راستہ نقل کریں"
 
 msgid "Copy full path, No workspace"
 msgstr "مکمل راستہ نقل کریں، کوئی ورک اسپیس نہیں"
+
+msgid "Copy link to heading {text}"
+msgstr "عنوان {text} کا لنک نقل کریں"
+
+msgid "Copy link to this heading"
+msgstr "اس عنوان کا لنک نقل کریں"
 
 msgid "Copy path"
 msgstr "راستہ نقل کریں"

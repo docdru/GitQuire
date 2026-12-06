@@ -1861,6 +1861,9 @@ msgstr "Se copió {selectedSlot}"
 msgid "Copied full path"
 msgstr "Ruta completa copiada"
 
+msgid "Copied link to heading"
+msgstr "Enlace al encabezado copiado"
+
 msgid "Copied presentation link"
 msgstr ""
 
@@ -1899,6 +1902,12 @@ msgstr "Copiar ruta completa"
 
 msgid "Copy full path, No workspace"
 msgstr "Copiar ruta completa, sin espacio de trabajo"
+
+msgid "Copy link to heading {text}"
+msgstr "Copiar enlace al encabezado {text}"
+
+msgid "Copy link to this heading"
+msgstr "Copiar enlace a este encabezado"
 
 msgid "Copy path"
 msgstr "Copiar ruta"

@@ -1861,6 +1861,9 @@ msgstr "복사됨 {selectedSlot}"
 msgid "Copied full path"
 msgstr "전체 경로를 복사했습니다"
 
+msgid "Copied link to heading"
+msgstr "제목 링크를 복사했습니다"
+
 msgid "Copied presentation link"
 msgstr ""
 
@@ -1899,6 +1902,12 @@ msgstr "전체 경로 복사"
 
 msgid "Copy full path, No workspace"
 msgstr "전체 경로 복사, 워크스페이스 없음"
+
+msgid "Copy link to heading {text}"
+msgstr "제목 {text}의 링크 복사"
+
+msgid "Copy link to this heading"
+msgstr "이 제목의 링크 복사"
 
 msgid "Copy path"
 msgstr "경로 복사"
