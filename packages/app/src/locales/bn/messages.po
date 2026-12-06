@@ -5401,9 +5401,6 @@ msgstr "পাতা"
 msgid "Page {page}"
 msgstr ""
 
-msgid "Page <0>*</0>"
-msgstr "পাতা <0>*</0>"
-
 msgid "Page headings error response did not match RFC 9457"
 msgstr "পাতার শিরোনামের ত্রুটি সাড়া RFC 9457-এর সঙ্গে মেলেনি"
 

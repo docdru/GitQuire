@@ -178,9 +178,8 @@ function EditWikiLinkDialog({
           <div className="space-y-6">
             <div>
               <label className="mb-1.5 block text-sm font-medium" htmlFor={targetId}>
-                <Trans>
-                  Page <span className="text-destructive">*</span>
-                </Trans>
+                <Trans>Page</Trans>
+                {!editAnchor.trim() && <span className="text-destructive"> *</span>}
               </label>
               <LinkPathSuggestionInput
                 id={targetId}
@@ -193,7 +192,7 @@ function EditWikiLinkDialog({
                 onSuggestionSelect={handlePathSuggestionSelect}
                 placeholder={t`page-name`}
                 autoFocus
-                aria-required="true"
+                aria-required={!editAnchor.trim()}
                 onKeyDown={handleKeyDown}
               />
             </div>
@@ -273,7 +272,9 @@ function EditWikiLinkDialog({
           </DialogClose>
           <Button
             onClick={handleSave}
-            disabled={!editTarget.trim() || !isValidRelationInput(editRelation)}
+            disabled={
+              (!editTarget.trim() && !editAnchor.trim()) || !isValidRelationInput(editRelation)
+            }
           >
             <Trans>Save</Trans>
           </Button>
@@ -322,15 +323,16 @@ export function WikiLinkPropPanel({ editor, getPos, onClose, onNavigate }: WikiL
       ? (resolveWikiLinkAssetTarget(classifiedTarget.url, assetPaths, filePaths) ??
         classifiedTarget.url.replace(/^\//, ''))
       : null;
-  const linkIntent = assetPath
-    ? null
-    : resolveLinkTargetIntent(target, {
-        pages,
-        folderPaths,
-        pagesBySlug,
-        pagesByBasename,
-        fallbackTargets: getWikiLinkResolutionCandidates(target),
-      });
+  const linkIntent =
+    assetPath || isSamePageWikiLink({ target, anchor })
+      ? null
+      : resolveLinkTargetIntent(target, {
+          pages,
+          folderPaths,
+          pagesBySlug,
+          pagesByBasename,
+          fallbackTargets: getWikiLinkResolutionCandidates(target),
+        });
 
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
@@ -433,10 +435,13 @@ export function WikiLinkPropPanel({ editor, getPos, onClose, onNavigate }: WikiL
     linkIntent.displayState === 'folder';
   const isUnresolved = !externalTarget && !loading && !assetPath && linkIntent?.kind === 'create';
 
-  const samePageDocName = isSamePageWikiLink({ target, anchor }) ? getEditorDocName(editor) : null;
+  const isSamePage = isSamePageWikiLink({ target, anchor });
+  const samePageDocName = isSamePage ? getEditorDocName(editor) : null;
   const isExternalLink = !!externalTarget;
-  const linkHref = samePageDocName
-    ? toInternalHashHref({ docName: samePageDocName, anchor })
+  const linkHref = isSamePage
+    ? samePageDocName
+      ? toInternalHashHref({ docName: samePageDocName, anchor })
+      : null
     : externalTarget
       ? isSafeNavigationUrl(externalTarget.url)
         ? externalTarget.url
@@ -447,11 +452,10 @@ export function WikiLinkPropPanel({ editor, getPos, onClose, onNavigate }: WikiL
           ? toInternalHashHref({ docName: linkIntent.hashDocName, anchor })
           : null;
   const navigable =
-    linkHref !== null &&
-    (samePageDocName !== null || (!loading && (isExternalLink || isAsset || isResolved)));
+    linkHref !== null && (isSamePage || (!loading && (isExternalLink || isAsset || isResolved)));
 
   let stateLabel: { icon: React.ReactNode; text: string; className: string };
-  if (samePageDocName) {
+  if (isSamePage) {
     stateLabel = {
       icon: <Hash className="size-3.5 shrink-0" aria-hidden="true" />,
       text: t`Heading on this page`,
