@@ -3589,6 +3589,9 @@ msgstr "शीर्षक H{level}: {text}"
 msgid "Heading levels"
 msgstr "शीर्षक स्तर"
 
+msgid "Heading not found"
+msgstr "शीर्षक नहीं मिला"
+
 msgid "Heading on this page"
 msgstr "इस पेज पर शीर्षक"
 

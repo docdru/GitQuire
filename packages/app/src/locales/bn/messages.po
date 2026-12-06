@@ -3589,6 +3589,9 @@ msgstr "শিরোনাম H{level}: {text}"
 msgid "Heading levels"
 msgstr "শিরোনামের স্তর"
 
+msgid "Heading not found"
+msgstr "শিরোনাম পাওয়া যায়নি"
+
 msgid "Heading on this page"
 msgstr "এই পাতার শিরোনাম"
 

@@ -2314,6 +2314,15 @@ section[data-editor-pane-id] {
   text-decoration-color: var(--gq-unresolved-link);
 }
 
+/* Heading not found — the page exists but the #anchor names no heading on it.
+   Same wavy cue as a missing page. */
+.ProseMirror [data-heading-missing] {
+  color: var(--gq-unresolved-link);
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--gq-unresolved-link);
+}
+
 /* Loading — awaiting page-list-cache population. Dotted underline
    communicates "indeterminate" without alarming. */
 .ProseMirror [data-resolution-state="loading"] {

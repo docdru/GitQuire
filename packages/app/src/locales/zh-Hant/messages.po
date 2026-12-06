@@ -3593,6 +3593,9 @@ msgstr "第 {level} 級標題：{text}"
 msgid "Heading levels"
 msgstr "標題層級"
 
+msgid "Heading not found"
+msgstr "找不到標題"
+
 msgid "Heading on this page"
 msgstr "本頁上的標題"
 

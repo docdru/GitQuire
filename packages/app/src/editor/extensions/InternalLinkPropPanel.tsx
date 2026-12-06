@@ -11,6 +11,7 @@ import { CircleAlert, File, FolderOpen, Globe, Pencil, Plus, Trash2 } from 'luci
 import { useEffect, useId, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Spinner } from '@/components/ui/spinner';
+import { isHeadingMissingAt } from '@/gitquire-links/heading-link-check';
 import { InteractionPropPanel } from '../../components/InteractionPropPanel';
 import { resolveLinkTargetIntent } from '../../components/link-target-intent';
 import { usePageList } from '../../components/PageListContext';
@@ -453,11 +454,23 @@ export function InternalLinkPropPanel({
   let isFolder = false;
   let missingCreateSeed: CreatePageSeed | null = null;
 
+  const liveMark = getCurrentMarkInfo(editor.state, nodeId);
+  const headingMissing =
+    liveMark !== null && liveMark !== undefined
+      ? isHeadingMissingAt(editor.state, liveMark.from, liveMark.to)
+      : false;
+
   if (loading) {
     stateLabel = {
       icon: <Spinner className="size-3.5 shrink-0" aria-hidden="true" />,
       text: t`Loading`,
       className: 'text-muted-foreground/80',
+    };
+  } else if (headingMissing) {
+    stateLabel = {
+      icon: <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />,
+      text: t`Heading not found`,
+      className: 'text-destructive',
     };
   } else if (target?.kind === 'asset') {
     stateLabel = {

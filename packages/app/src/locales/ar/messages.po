@@ -3593,6 +3593,9 @@ msgstr "العنوان H{level}: {text}"
 msgid "Heading levels"
 msgstr "مستويات العناوين"
 
+msgid "Heading not found"
+msgstr "لم يتم العثور على العنوان"
+
 msgid "Heading on this page"
 msgstr "عنوان في هذه الصفحة"
 
