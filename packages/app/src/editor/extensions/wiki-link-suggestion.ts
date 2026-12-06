@@ -571,8 +571,9 @@ export function configureWikiLinkSuggestion(editor: Editor) {
         onSelectCb: (item: WikiLinkSuggestionItem) => void,
       ) {
         const { mode, pageTarget, anchorQuery } = parseQuery(props.query ?? '');
+        const samePage = mode === 'anchor' && pageTarget === '';
         const loading =
-          loadingOverride !== null
+          loadingOverride !== null && !samePage
             ? loadingOverride
             : mode === 'anchor'
               ? pageTarget !== '' && !cachedHeadings.has(pageTarget)
