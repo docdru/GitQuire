@@ -1861,6 +1861,9 @@ msgstr "已复制 {selectedSlot}"
 msgid "Copied full path"
 msgstr "已复制完整路径"
 
+msgid "Copied link to heading"
+msgstr "已复制标题链接"
+
 msgid "Copied presentation link"
 msgstr ""
 
@@ -1899,6 +1902,9 @@ msgstr "复制完整路径"
 
 msgid "Copy full path, No workspace"
 msgstr "复制完整路径，不含工作区"
+
+msgid "Copy link to this heading"
+msgstr "复制此标题的链接"
 
 msgid "Copy path"
 msgstr "复制路径"
