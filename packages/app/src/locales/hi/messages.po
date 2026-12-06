@@ -3589,6 +3589,9 @@ msgstr "शीर्षक H{level}: {text}"
 msgid "Heading levels"
 msgstr "शीर्षक स्तर"
 
+msgid "Heading on this page"
+msgstr "इस पेज पर शीर्षक"
+
 msgid "Heading suggestions"
 msgstr "शीर्षक सुझाव"
 
@@ -4836,6 +4839,9 @@ msgstr "{pageTarget} में कोई शीर्षक नहीं"
 
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "\"{trimmedAnchorQuery}\" से कोई शीर्षक मेल नहीं खाता"
+
+msgid "No headings on this page"
+msgstr "इस पेज पर कोई शीर्षक नहीं"
 
 msgid "No headings yet."
 msgstr "अभी कोई शीर्षक नहीं।"
@@ -7589,6 +7595,9 @@ msgstr "इसे आपकी फ़ाइलों को देखने क�
 
 msgid "This pack is already set up here."
 msgstr "यह पैक यहाँ पहले से सेट अप है।"
+
+msgid "This page"
+msgstr "यह पेज"
 
 msgid "This page could not be loaded."
 msgstr ""

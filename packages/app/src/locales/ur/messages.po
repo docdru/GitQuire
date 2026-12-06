@@ -3593,6 +3593,9 @@ msgstr "عنوان H{level}: {text}"
 msgid "Heading levels"
 msgstr "عنوانات کی سطحیں"
 
+msgid "Heading on this page"
+msgstr "اس صفحے پر عنوان"
+
 msgid "Heading suggestions"
 msgstr "عنوانات کی تجاویز"
 
@@ -4840,6 +4843,9 @@ msgstr "{pageTarget} میں کوئی عنوان نہیں"
 
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "«{trimmedAnchorQuery}» سے کوئی عنوان مماثل نہیں"
+
+msgid "No headings on this page"
+msgstr "اس صفحے پر کوئی عنوان نہیں"
 
 msgid "No headings yet."
 msgstr "ابھی کوئی عنوان نہیں۔"
@@ -7593,6 +7599,9 @@ msgstr "اس کو آپ کی فائلوں کو دیکھنے کی ضرورت ہے�
 
 msgid "This pack is already set up here."
 msgstr "یہ پیک یہاں پہلے سے ترتیب دیا جا چکا ہے۔"
+
+msgid "This page"
+msgstr "یہ صفحہ"
 
 msgid "This page could not be loaded."
 msgstr ""

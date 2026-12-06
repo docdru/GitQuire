@@ -3593,6 +3593,9 @@ msgstr "Nagłówek H{level}: {text}"
 msgid "Heading levels"
 msgstr "Poziomy nagłówków"
 
+msgid "Heading on this page"
+msgstr "Nagłówek na tej stronie"
+
 msgid "Heading suggestions"
 msgstr "Podpowiedzi nagłówków"
 
@@ -4840,6 +4843,9 @@ msgstr "Brak nagłówków w {pageTarget}"
 
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "Brak nagłówków pasujących do \"{trimmedAnchorQuery}\""
+
+msgid "No headings on this page"
+msgstr "Brak nagłówków na tej stronie"
 
 msgid "No headings yet."
 msgstr "Brak nagłówków."
@@ -7593,6 +7599,9 @@ msgstr "Ten wymaga dostępu do Twoich plików, nie tylko otwartego dokumentu, wi
 
 msgid "This pack is already set up here."
 msgstr "Ta paczka jest już tutaj skonfigurowana."
+
+msgid "This page"
+msgstr "Ta strona"
 
 msgid "This page could not be loaded."
 msgstr ""

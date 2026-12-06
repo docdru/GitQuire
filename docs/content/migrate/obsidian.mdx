@@ -26,7 +26,7 @@ Most of what you write in Obsidian renders and round-trips in GitQuire unchanged
 
 | Obsidian syntax | Example | In GitQuire |
 | --- | --- | --- |
-| Wiki links | `[[Page]]`, `[[Page\|alias]]`, `[[Page#Heading]]` | Resolved to the target doc; feed backlinks and the graph. Preserved as written. Inside a table cell, escape the alias separator (see below). |
+| Wiki links | `[[Page]]`, `[[Page\|alias]]`, `[[Page#Heading]]`, `[[#Heading]]` | Resolved to the target doc; feed backlinks and the graph. `[[#Heading]]` points at a heading on the same page. Preserved as written. Inside a table cell, escape the alias separator (see below). |
 | Markdown links | `[text](./page.md)` | Fully supported and the [recommended form](/docs/reference/core-concepts#links-and-backlinks) for new links. Wiki links keep working as a superset. |
 | YAML frontmatter | `---` block at the top | Open-shape — any keys. `aliases`, `tags`, `cssclasses`, dates, and lists are preserved. Edit them in the [Properties panel](/docs/features/editor#properties). |
 | Tags | `#tag`, or `tags:` in frontmatter | Both forms are indexed and searchable. |

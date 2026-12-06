@@ -3593,6 +3593,9 @@ msgstr "{level} 级标题：{text}"
 msgid "Heading levels"
 msgstr "标题层级"
 
+msgid "Heading on this page"
+msgstr "本页上的标题"
+
 msgid "Heading suggestions"
 msgstr "标题建议"
 
@@ -4840,6 +4843,9 @@ msgstr "{pageTarget} 中没有标题"
 
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "没有标题匹配 \"{trimmedAnchorQuery}\""
+
+msgid "No headings on this page"
+msgstr "本页没有标题"
 
 msgid "No headings yet."
 msgstr "还没有标题。"
@@ -7593,6 +7599,9 @@ msgstr "这个需要查看您的文件，而不仅仅是打开的文档，因此
 
 msgid "This pack is already set up here."
 msgstr "这个包在这里已经设置好了。"
+
+msgid "This page"
+msgstr "本页"
 
 msgid "This page could not be loaded."
 msgstr ""

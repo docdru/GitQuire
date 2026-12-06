@@ -3589,6 +3589,9 @@ msgstr "শিরোনাম H{level}: {text}"
 msgid "Heading levels"
 msgstr "শিরোনামের স্তর"
 
+msgid "Heading on this page"
+msgstr "এই পাতার শিরোনাম"
+
 msgid "Heading suggestions"
 msgstr "শিরোনামের পরামর্শ"
 
@@ -4836,6 +4839,9 @@ msgstr "{pageTarget}-এ কোনো শিরোনাম নেই"
 
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "\"{trimmedAnchorQuery}\"-এর সঙ্গে কোনো শিরোনাম মেলে না"
+
+msgid "No headings on this page"
+msgstr "এই পাতায় কোনো শিরোনাম নেই"
 
 msgid "No headings yet."
 msgstr "এখনও কোনো শিরোনাম নেই।"
@@ -7589,6 +7595,9 @@ msgstr "এটির জন্য আপনার ফাইলগুলি দ�
 
 msgid "This pack is already set up here."
 msgstr "এই প্যাকটি এখানে আগে থেকেই সেট আপ করা আছে।"
+
+msgid "This page"
+msgstr "এই পাতা"
 
 msgid "This page could not be loaded."
 msgstr ""

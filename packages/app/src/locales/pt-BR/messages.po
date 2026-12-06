@@ -3589,6 +3589,9 @@ msgstr "Título H{level}: {text}"
 msgid "Heading levels"
 msgstr "Níveis de título"
 
+msgid "Heading on this page"
+msgstr "Título nesta página"
+
 msgid "Heading suggestions"
 msgstr "Sugestões de títulos"
 
@@ -4836,6 +4839,9 @@ msgstr "Nenhum título em {pageTarget}"
 
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "Nenhum título corresponde a \"{trimmedAnchorQuery}\""
+
+msgid "No headings on this page"
+msgstr "Nenhum título nesta página"
 
 msgid "No headings yet."
 msgstr "Ainda não há títulos."
@@ -7589,6 +7595,9 @@ msgstr "Este precisa ver seus arquivos, não apenas o documento aberto, para que
 
 msgid "This pack is already set up here."
 msgstr "Este pacote já está configurado aqui."
+
+msgid "This page"
+msgstr "Esta página"
 
 msgid "This page could not be loaded."
 msgstr ""

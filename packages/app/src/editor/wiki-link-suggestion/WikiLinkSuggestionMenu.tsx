@@ -98,7 +98,9 @@ export function WikiLinkSuggestionMenu({
       (mode === 'anchor'
         ? trimmedAnchorQuery
           ? t`No headings match "${trimmedAnchorQuery}"`
-          : t`No headings in ${pageTarget}`
+          : pageTarget
+            ? t`No headings in ${pageTarget}`
+            : t`No headings on this page`
         : trimmedQuery
           ? t`No pages found for "${trimmedQuery}"`
           : t`No pages found`);
@@ -137,7 +139,7 @@ export function WikiLinkSuggestionMenu({
       {error && <div className="rounded-md px-2 py-1.5 text-xs text-warning">{error}</div>}
       {mode === 'anchor' && (
         <div className="px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-          {pageTarget}
+          {pageTarget || t`This page`}
         </div>
       )}
       {items.map((item, idx) => {

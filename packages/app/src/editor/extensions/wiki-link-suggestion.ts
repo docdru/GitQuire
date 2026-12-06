@@ -14,10 +14,10 @@ import {
   type WorkspaceSearchKind,
 } from '@gitquire/core/search/workspace-search';
 import { isHiddenDocName } from '@gitquire/core/util/doc-name';
-import type { HeadingEntry } from '@gitquire/core/utils/slug';
+import { getHeadingSlug, type HeadingEntry } from '@gitquire/core/utils/slug';
 import { t } from '@lingui/core/macro';
 import type { Editor } from '@tiptap/core';
-import type { ResolvedPos } from '@tiptap/pm/model';
+import type { Node as PmNode, ResolvedPos } from '@tiptap/pm/model';
 import { PluginKey } from '@tiptap/pm/state';
 import { ReactRenderer } from '@tiptap/react';
 import Suggestion, { type SuggestionKeyDownProps, type SuggestionProps } from '@tiptap/suggestion';
@@ -99,7 +99,7 @@ let cachedHeadingSearchCorpus: SuggestionSearchCorpus<HeadingEntry> | null = nul
 
 export function parseQuery(query: string): ParsedQuery {
   const hashIdx = query.indexOf('#');
-  if (hashIdx > 0) {
+  if (hashIdx >= 0) {
     return {
       mode: 'anchor',
       pageTarget: query.slice(0, hashIdx),
@@ -248,6 +248,19 @@ export function buildSuggestionItems(
   ];
 }
 
+export function currentPageHeadings(doc: PmNode): HeadingEntry[] {
+  const headings: HeadingEntry[] = [];
+  const slugCounts = new Map<string, number>();
+  doc.descendants((node) => {
+    if (node.type.name !== 'heading') return true;
+    const text = node.textContent.trim();
+    const slug = getHeadingSlug(node.textContent, slugCounts);
+    if (slug) headings.push({ level: Number(node.attrs.level) || 1, text, slug });
+    return false;
+  });
+  return headings;
+}
+
 export function buildAnchorItems(
   docName: string,
   headings: HeadingEntry[],
@@ -268,6 +281,10 @@ export function computeFallbackAttrs(
   const { mode, pageTarget, anchorQuery } = parseQuery(query);
   if (mode === 'anchor' && pageTarget) {
     return { target: pageTarget, alias: null, anchor: anchorQuery.trim() || null };
+  }
+  if (mode === 'anchor') {
+    const anchor = anchorQuery.trim();
+    return anchor ? { target: '', alias: null, anchor } : null;
   }
   return buildUnresolvedWikiLinkAttrs(query);
 }
@@ -462,6 +479,10 @@ export function configureWikiLinkSuggestion(editor: Editor) {
     items: async ({ query }) => {
       const { mode, pageTarget, anchorQuery } = parseQuery(query);
 
+      if (mode === 'anchor' && pageTarget === '') {
+        return buildAnchorItems('', currentPageHeadings(editor.state.doc), anchorQuery);
+      }
+
       if (mode === 'anchor') {
         if (!cachedHeadings.has(pageTarget) && anchorFetchingFor !== pageTarget) {
           anchorFetchingFor = pageTarget;
@@ -554,7 +575,7 @@ export function configureWikiLinkSuggestion(editor: Editor) {
           loadingOverride !== null
             ? loadingOverride
             : mode === 'anchor'
-              ? !cachedHeadings.has(pageTarget)
+              ? pageTarget !== '' && !cachedHeadings.has(pageTarget)
               : !pagesLoaded;
         const items = props.items ?? [];
         const onlyCreateFallback = items.length === 1 && items[0]?.kind === 'create';
@@ -564,7 +585,7 @@ export function configureWikiLinkSuggestion(editor: Editor) {
           selectedIndex,
           onSelect: onSelectCb,
           loading,
-          error: mode === 'page' ? fetchError : anchorFetchError,
+          error: mode === 'page' ? fetchError : pageTarget === '' ? null : anchorFetchError,
           mode,
           pageTarget,
           anchorQuery,

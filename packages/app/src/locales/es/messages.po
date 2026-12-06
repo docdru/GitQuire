@@ -3593,6 +3593,9 @@ msgstr "Encabezado H{level}: {text}"
 msgid "Heading levels"
 msgstr "Niveles de encabezado"
 
+msgid "Heading on this page"
+msgstr "Encabezado en esta página"
+
 msgid "Heading suggestions"
 msgstr "Sugerencias de encabezados"
 
@@ -4840,6 +4843,9 @@ msgstr "No hay encabezados en {pageTarget}"
 
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "Ningún encabezado coincide con \"{trimmedAnchorQuery}\""
+
+msgid "No headings on this page"
+msgstr "No hay encabezados en esta página"
 
 msgid "No headings yet."
 msgstr "Todavía no hay encabezados."
@@ -7593,6 +7599,9 @@ msgstr "Esta regla necesita ver tus archivos, no solo el documento abierto, por 
 
 msgid "This pack is already set up here."
 msgstr "Este paquete ya está configurado aquí."
+
+msgid "This page"
+msgstr "Esta página"
 
 msgid "This page could not be loaded."
 msgstr ""

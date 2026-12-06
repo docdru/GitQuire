@@ -41,7 +41,9 @@ export function openHashHrefInNewTab(href: string): void {
   }
 }
 
-function navigateToInternalHashHref(resolved: Pick<DocLinkTarget, 'docName' | 'anchor'>): void {
+export function navigateToInternalHashHref(
+  resolved: Pick<DocLinkTarget, 'docName' | 'anchor'>,
+): void {
   const href = toInternalHashHref(resolved);
   if (resolved.anchor && isSameHash(window.location.hash, href)) {
     requestRepeatAnchorNavigation();

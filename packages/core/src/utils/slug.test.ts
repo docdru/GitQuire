@@ -106,6 +106,10 @@ describe('wikiLinkHref', () => {
     expect(wikiLinkHref('Mixed_CASE  Page', null)).toBe('#mixed-case-page');
   });
 
+  test('same-page link — the fragment is the heading slug alone', () => {
+    expect(wikiLinkHref('', 'Set up')).toBe('#set-up');
+  });
+
   test('target + anchor — joins both slugs with a single hyphen', () => {
     expect(wikiLinkHref('Page', 'Section')).toBe('#page-section');
     expect(wikiLinkHref('Other Doc', 'Section Name')).toBe('#other-doc-section-name');

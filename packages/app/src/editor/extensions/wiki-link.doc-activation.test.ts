@@ -10,6 +10,7 @@ import {
   setPageListCache,
 } from '../page-list-cache';
 import { installDomGlobals } from '../walk-currency-test-harness';
+import { setEditorDocName } from './doc-context';
 import { WikiLink } from './wiki-link';
 import { toWikiLinkSlug } from './wiki-link-helpers';
 
@@ -141,5 +142,44 @@ describe('WYSIWYG activation preserves Markdown target identity', () => {
     const { activate, currentHash } = mountWikiLink(target);
     expect(activate()).toBe(true);
     expect(currentHash()).toBe(`#/${expected}`);
+  });
+});
+
+describe('same-page heading links', () => {
+  function mountSamePageLink(anchor: string, docName: string | null) {
+    const host = globalThis.document.createElement('div');
+    globalThis.document.body.appendChild(host);
+    const editor = new Editor({
+      element: host,
+      content: `<p><span data-wiki-link data-target="" data-anchor="${anchor}"></span></p>`,
+      extensions: [StarterKit, WikiLink],
+    });
+    liveEditors.add(editor);
+    setEditorDocName(editor, docName);
+    const chip = host.querySelector('[data-node-id]');
+    const nodeId = chip?.getAttribute('data-node-id') ?? '';
+    const registration = getInteractionLayer(editor).getRegistration(nodeId);
+    return {
+      chip,
+      activate: () => registration?.handlePrimary?.({ nodeId, type: 'wikiLink', newTab: false }),
+    };
+  }
+
+  test('the chip reads as an in-page anchor, never as a missing page', () => {
+    const { chip } = mountSamePageLink('set-up', 'notes/roadmap');
+    expect(chip?.getAttribute('data-resolution-state')).toBe('anchor');
+    expect(chip?.textContent).toBe('#set-up');
+  });
+
+  test('activating it moves to the heading on the open page', () => {
+    const { activate } = mountSamePageLink('set-up', 'notes/roadmap');
+    expect(activate()).toBe(true);
+    expect(globalThis.window.location.hash).toBe('#/notes/roadmap#set-up');
+  });
+
+  test('without a known open page it does nothing', () => {
+    const { activate } = mountSamePageLink('set-up', null);
+    expect(activate()).toBe(false);
+    expect(globalThis.window.location.hash).toBe('');
   });
 });

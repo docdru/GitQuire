@@ -58,6 +58,7 @@ const FIXTURES: Array<{
   name: string;
   source: string;
   form?: 'embed';
+  samePage?: true;
   expected: CleanWikiSegments | null;
 }> = [
   {
@@ -253,6 +254,39 @@ const FIXTURES: Array<{
     source: '[[Page# ]]',
     expected: { target: 'Page', anchor: null, alias: null },
   },
+  {
+    name: 'same-page heading link',
+    source: '[[#Heading]]',
+    samePage: true,
+    expected: { target: '', anchor: 'Heading', alias: null },
+  },
+  {
+    name: 'same-page heading link with an alias',
+    source: '[[#Heading|Alias]]',
+    samePage: true,
+    expected: { target: '', anchor: 'Heading', alias: 'Alias' },
+  },
+  {
+    name: 'same-page heading link with an escaped table-cell alias',
+    source: String.raw`[[#Heading\|Alias]]`,
+    samePage: true,
+    expected: { target: '', anchor: 'Heading', alias: 'Alias' },
+  },
+  {
+    name: 'a bare hash is no link',
+    source: '[[#]]',
+    expected: null,
+  },
+  {
+    name: 'a whitespace-only same-page anchor is no link',
+    source: '[[# ]]',
+    expected: null,
+  },
+  {
+    name: 'a whitespace-only same-page anchor with an alias is no link',
+    source: '[[# |Alias]]',
+    expected: null,
+  },
 ];
 
 describe('wiki grammar parity across the three sibling implementations (the core-regex embed leg reuses the link-leg adapter on the !-stripped source; the scanner and micromark embed legs parse the embed form natively)', () => {
@@ -262,22 +296,29 @@ describe('wiki grammar parity across the three sibling implementations (the core
   };
   const LEG_TITLES = ['server line scanner', 'core parseWikiLink', 'core micromark parse path'];
 
-  for (const { name, source, form, expected } of FIXTURES) {
+  for (const { name, source, form, samePage, expected } of FIXTURES) {
     LEGS[form === 'embed' ? 'embed' : 'link'].forEach((via, legIndex) => {
       test(`${name} — ${LEG_TITLES[legIndex]}${form === 'embed' ? ' (embed)' : ''}`, () => {
-        expect(via(source)).toEqual(expected);
+        expect(via(source)).toEqual(samePage && legIndex === 0 ? null : expected);
       });
     });
   }
 
   test('the three agree with each other, not merely with the fixture table', () => {
-    for (const { source, form } of FIXTURES) {
+    for (const { source, form, samePage } of FIXTURES) {
       const [viaServer, viaCore, viaMicro] = LEGS[form === 'embed' ? 'embed' : 'link'];
-      const server = viaServer(source);
       const coreRegex = viaCore(source);
       const micromark = viaMicro(source);
-      expect({ source, coreRegex }).toEqual({ source, coreRegex: server });
-      expect({ source, micromark }).toEqual({ source, micromark: server });
+      expect({ source, micromark }).toEqual({ source, micromark: coreRegex });
+      const server = viaServer(source);
+      expect({ source, coreRegex }).toEqual({ source, coreRegex: samePage ? coreRegex : server });
+      if (samePage) expect({ source, server }).toEqual({ source, server: null });
     }
+  });
+
+  test('the server scanner skips same-page links: they name no other page, so backlinks, renames, suggestions and asset references have nothing to do with them', () => {
+    expect(viaServerScanner('[[#Heading]]')).toBeNull();
+    expect(readWikiLinkAt('See [[#Heading]] and [[Page]].', 4)).toBeNull();
+    expect(readWikiLinkAt('See [[#Heading]] and [[Page]].', 21)?.target).toBe('Page');
   });
 });

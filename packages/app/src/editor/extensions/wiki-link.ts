@@ -1,4 +1,4 @@
-import { WikiLink as BaseWikiLink } from '@gitquire/core/extensions/wiki-link';
+import { WikiLink as BaseWikiLink, isSamePageWikiLink } from '@gitquire/core/extensions/wiki-link';
 import { resolveWikiLinkTarget } from '@gitquire/core/utils/wiki-link-resolve';
 import { createElement } from 'react';
 import { openExternalUrl } from '@/lib/external-link';
@@ -7,6 +7,7 @@ import { type ResolvedPageIcon, resolvePageIcon } from '../../components/page-he
 import { hashFromAssetPath } from '../../lib/doc-hash';
 import { getInteractionLayer } from '../interaction-layer-host';
 import {
+  navigateToInternalHashHref,
   openHashHrefInNewTab,
   openInternalHashHrefInNewTab,
   toInternalHashHref,
@@ -21,6 +22,7 @@ import {
   subscribePageListCache,
 } from '../page-list-cache';
 import { isSafeNavigationUrl } from '../safe-navigation-url';
+import { getEditorDocName } from './doc-context';
 import { configureRelationSuggestion } from './relation-suggestion';
 import { WikiLinkPropPanel } from './WikiLinkPropPanel';
 import {
@@ -131,6 +133,7 @@ function computeWikiLinkResolutionState(
   anchor: string | null,
   cache: PageListCacheSnapshot | null,
 ): string | null {
+  if (isSamePageWikiLink({ target, anchor })) return 'anchor';
   if (!target) return null;
   const classified = resolveWikiLinkTarget(target, anchor, cache ?? new Set<string>());
   if (!classified) return null;
@@ -242,8 +245,18 @@ export const WikiLink = BaseWikiLink.extend<{ docName: string }>({
       const handlePrimary = ({ newTab }: { newTab: boolean }): boolean => {
         const live = currentNode.attrs;
         const liveTarget = typeof live.target === 'string' ? live.target : '';
-        if (!liveTarget) return false;
         const liveAnchor = typeof live.anchor === 'string' ? live.anchor : null;
+        if (isSamePageWikiLink({ target: liveTarget, anchor: liveAnchor })) {
+          const currentDocName = getEditorDocName(editor);
+          if (!currentDocName || !liveAnchor) return false;
+          if (newTab) {
+            openInternalHashHrefInNewTab({ docName: currentDocName, anchor: liveAnchor });
+          } else {
+            navigateToInternalHashHref({ docName: currentDocName, anchor: liveAnchor });
+          }
+          return true;
+        }
+        if (!liveTarget) return false;
         const cache = getPageListCache();
         const classified = resolveWikiLinkTarget(
           liveTarget,

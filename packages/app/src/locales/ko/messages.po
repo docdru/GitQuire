@@ -3593,6 +3593,9 @@ msgstr "제목 H{level}: {text}"
 msgid "Heading levels"
 msgstr "제목 수준"
 
+msgid "Heading on this page"
+msgstr "이 페이지의 제목"
+
 msgid "Heading suggestions"
 msgstr "제목 제안"
 
@@ -4840,6 +4843,9 @@ msgstr "{pageTarget}에 제목이 없습니다"
 
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "\"{trimmedAnchorQuery}\"과 일치하는 제목이 없습니다"
+
+msgid "No headings on this page"
+msgstr "이 페이지에 제목이 없습니다"
 
 msgid "No headings yet."
 msgstr "아직 제목 없음."
@@ -7593,6 +7599,9 @@ msgstr "이 규칙은 열린 문서만이 아니라 파일을 확인해야 하�
 
 msgid "This pack is already set up here."
 msgstr "이 팩은 여기에서 이미 설정되어 있습니다."
+
+msgid "This page"
+msgstr "이 페이지"
 
 msgid "This page could not be loaded."
 msgstr ""

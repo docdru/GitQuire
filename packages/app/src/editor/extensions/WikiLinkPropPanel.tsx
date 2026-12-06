@@ -1,5 +1,9 @@
 // oxlint-disable gq/no-raw-error-toast -- pre-rule backlog: toasts here show raw error text; delete this line once the file maps each failure to written copy. See https://github.com/inkeep/open-knowledge/blob/main/lint-plugins/gq-rules/README.md#no-raw-error-toast
-import { getWikiLinkText, normalizeNullableString } from '@gitquire/core/extensions/wiki-link';
+import {
+  getWikiLinkText,
+  isSamePageWikiLink,
+  normalizeNullableString,
+} from '@gitquire/core/extensions/wiki-link';
 import { resolveWikiLinkTarget } from '@gitquire/core/utils/wiki-link-resolve';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Editor } from '@tiptap/core';
@@ -10,6 +14,7 @@ import {
   FileImage,
   FolderOpen,
   Globe,
+  Hash,
   Pencil,
   Plus,
   Trash2,
@@ -49,6 +54,7 @@ import {
 import { InternalDocPreviewCard } from '../link-preview/InternalDocPreviewCard.tsx';
 import { useInternalDocPreview } from '../link-preview/use-internal-doc-preview.ts';
 import { isSafeNavigationUrl } from '../safe-navigation-url';
+import { getEditorDocName } from './doc-context';
 import { CopyButton } from './LinkPropPanelCopy';
 import { useHeadings } from './use-headings';
 import {
@@ -119,7 +125,7 @@ function EditWikiLinkDialog({
 
   function handleSave() {
     const trimmed = editTarget.trim();
-    if (!trimmed || !isValidRelationInput(editRelation)) return;
+    if ((!trimmed && !editAnchor.trim()) || !isValidRelationInput(editRelation)) return;
     onSave(
       trimmed,
       editAlias.trim() || null,
@@ -427,20 +433,31 @@ export function WikiLinkPropPanel({ editor, getPos, onClose, onNavigate }: WikiL
     linkIntent.displayState === 'folder';
   const isUnresolved = !externalTarget && !loading && !assetPath && linkIntent?.kind === 'create';
 
+  const samePageDocName = isSamePageWikiLink({ target, anchor }) ? getEditorDocName(editor) : null;
   const isExternalLink = !!externalTarget;
-  const linkHref = externalTarget
-    ? isSafeNavigationUrl(externalTarget.url)
-      ? externalTarget.url
-      : null
-    : isAsset && assetPath
-      ? hashFromAssetPath(assetPath)
-      : isResolved && linkIntent?.kind === 'navigate'
-        ? toInternalHashHref({ docName: linkIntent.hashDocName, anchor })
-        : null;
-  const navigable = !loading && linkHref !== null && (isExternalLink || isAsset || isResolved);
+  const linkHref = samePageDocName
+    ? toInternalHashHref({ docName: samePageDocName, anchor })
+    : externalTarget
+      ? isSafeNavigationUrl(externalTarget.url)
+        ? externalTarget.url
+        : null
+      : isAsset && assetPath
+        ? hashFromAssetPath(assetPath)
+        : isResolved && linkIntent?.kind === 'navigate'
+          ? toInternalHashHref({ docName: linkIntent.hashDocName, anchor })
+          : null;
+  const navigable =
+    linkHref !== null &&
+    (samePageDocName !== null || (!loading && (isExternalLink || isAsset || isResolved)));
 
   let stateLabel: { icon: React.ReactNode; text: string; className: string };
-  if (loading) {
+  if (samePageDocName) {
+    stateLabel = {
+      icon: <Hash className="size-3.5 shrink-0" aria-hidden="true" />,
+      text: t`Heading on this page`,
+      className: 'text-muted-foreground',
+    };
+  } else if (loading) {
     stateLabel = {
       icon: <Spinner className="size-3.5 shrink-0" aria-hidden="true" />,
       text: t`Loading`,

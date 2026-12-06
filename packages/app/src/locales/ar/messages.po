@@ -3593,6 +3593,9 @@ msgstr "العنوان H{level}: {text}"
 msgid "Heading levels"
 msgstr "مستويات العناوين"
 
+msgid "Heading on this page"
+msgstr "عنوان في هذه الصفحة"
+
 msgid "Heading suggestions"
 msgstr "اقتراحات العناوين"
 
@@ -4840,6 +4843,9 @@ msgstr "لا توجد عناوين في {pageTarget}"
 
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "لا توجد عناوين تطابق «{trimmedAnchorQuery}»"
+
+msgid "No headings on this page"
+msgstr "لا توجد عناوين في هذه الصفحة"
 
 msgid "No headings yet."
 msgstr "لا توجد عناوين بعد."
@@ -7593,6 +7599,9 @@ msgstr "يحتاج هذا إلى رؤية ملفاتك، وليس فقط الم�
 
 msgid "This pack is already set up here."
 msgstr "هذه الحزمة مُعدّة هنا بالفعل."
+
+msgid "This page"
+msgstr "هذه الصفحة"
 
 msgid "This page could not be loaded."
 msgstr ""
