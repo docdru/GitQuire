@@ -289,11 +289,7 @@ export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
 export function isHeadingMissingAt(state: EditorState, from: number, to: number): boolean {
   const decorations = headingLinkCheckKey.getState(state)?.decorations;
   if (!decorations) return false;
-  return (
-    decorations.find(
-      from,
-      to,
-      (spec) => (spec as { headingMissing?: boolean }).headingMissing === true,
-    ).length > 0
-  );
+  return decorations
+    .find(from, to, (spec) => (spec as { headingMissing?: boolean }).headingMissing === true)
+    .some((decoration) => decoration.from < to && decoration.to > from);
 }

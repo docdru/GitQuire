@@ -454,11 +454,7 @@ export function InternalLinkPropPanel({
   let isFolder = false;
   let missingCreateSeed: CreatePageSeed | null = null;
 
-  const liveMark = getCurrentMarkInfo(editor.state, nodeId);
-  const headingMissing =
-    liveMark !== null && liveMark !== undefined
-      ? isHeadingMissingAt(editor.state, liveMark.from, liveMark.to)
-      : false;
+  const headingMissing = isHeadingMissingAt(editor.state, info.from, info.to);
 
   if (loading) {
     stateLabel = {

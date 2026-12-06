@@ -221,6 +221,22 @@ describe('HeadingLinkCheck in an editor', () => {
     second.destroy();
   });
 
+  test('a broken link right next to a good one does not mark the good one', () => {
+    const editor = mount('## Here\n\n[[#here]][[#gone]]\n', async () => []);
+    const links: Array<{ anchor: string; pos: number; size: number }> = [];
+    editor.state.doc.descendants((node, pos) => {
+      if (node.type.name === 'wikiLink') {
+        links.push({ anchor: node.attrs.anchor, pos, size: node.nodeSize });
+      }
+    });
+    const good = links.find((link) => link.anchor === 'here');
+    const bad = links.find((link) => link.anchor === 'gone');
+    if (!good || !bad) throw new Error('links not parsed');
+    expect(isHeadingMissingAt(editor.state, good.pos, good.pos + good.size)).toBe(false);
+    expect(isHeadingMissingAt(editor.state, bad.pos, bad.pos + bad.size)).toBe(true);
+    editor.destroy();
+  });
+
   test('a failed request flags nothing', async () => {
     const editor = mount('[[notes/setup#gone]]\n', async () => {
       throw new Error('offline');
