@@ -1,1 +1,2 @@
 - [2026-11-29-0cbc88e](runs/2026-11-29-0cbc88e/report.md)
+- [2026-12-06-ab874d9](runs/2026-12-06-ab874d9/report.md)
