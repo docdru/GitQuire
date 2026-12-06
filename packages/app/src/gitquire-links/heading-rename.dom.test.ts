@@ -106,6 +106,17 @@ describe('renaming a heading', () => {
     ]);
   });
 
+  test('splitting a heading with Enter is not a rename', async () => {
+    const e = await mount('## Install the app\n\nSee [[#install-the-app]].\n');
+    const at = headingEnd(e, 'Install the app') - ' the app'.length;
+    e.view.dispatch(e.state.tr.setSelection(TextSelection.create(e.state.doc, at)));
+    e.commands.splitBlock();
+    moveToEnd(e);
+    await settle();
+    expect(sent).toEqual([]);
+    expect(saved(e)).toContain('[[#install-the-app]]');
+  });
+
   test('a heading typed from scratch is not a rename', async () => {
     const e = await mount('## Install\n\ntext\n');
     e.commands.insertContentAt(e.state.doc.content.size, { type: 'heading', attrs: { level: 2 } });

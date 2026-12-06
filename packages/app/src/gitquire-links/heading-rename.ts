@@ -64,6 +64,15 @@ function isLocalEdit(tr: Transaction): boolean {
   return meta?.isChangeOrigin !== true || meta.isUndoRedoOperation === true;
 }
 
+function wasSplit(tr: Transaction, pos: number, oldText: string, newText: string): boolean {
+  if (newText === oldText || !oldText.startsWith(newText)) return false;
+  const node = tr.doc.nodeAt(pos);
+  if (!node) return false;
+  const next = tr.doc.nodeAt(pos + node.nodeSize);
+  const rest = oldText.slice(newText.length).trim();
+  return rest !== '' && next?.isTextblock === true && next.textContent.trim().startsWith(rest);
+}
+
 export function trackHeadingEdits(
   tr: Transaction,
   previous: HeadingRenameState,
@@ -88,7 +97,8 @@ export function trackHeadingEdits(
     if (!now) continue;
     matched.add(mapped.pos);
     if (now.slug === heading.slug || pending.has(mapped.pos)) continue;
-    pending.set(mapped.pos, { fromSlug: heading.slug === '' ? null : heading.slug });
+    const split = wasSplit(tr, mapped.pos, heading.text, now.text);
+    pending.set(mapped.pos, { fromSlug: heading.slug === '' || split ? null : heading.slug });
   }
   for (const pos of after.keys()) {
     if (!matched.has(pos) && !pending.has(pos)) pending.set(pos, { fromSlug: null });
