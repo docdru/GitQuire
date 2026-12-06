@@ -20,7 +20,10 @@ export function copyHeadingLink(docName: string, slug: string): Promise<void> {
     });
 }
 
-export function renderHeadingLinkButton(slug: string, getDocName: () => string | null): HTMLElement {
+export function renderHeadingLinkButton(
+  slug: string,
+  getDocName: () => string | null,
+): HTMLElement {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'gq-heading-link';
