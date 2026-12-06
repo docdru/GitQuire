@@ -1965,6 +1965,9 @@ msgstr "Não foi possível salvar a preferência de sincronização: {detail}"
 msgid "Could not start creating a new item"
 msgstr "Não foi possível começar a criar um novo item"
 
+msgid "Could not update links to the renamed heading in other pages"
+msgstr "Não foi possível atualizar os links para o título renomeado em outras páginas"
+
 msgid "Could not update sidebar settings"
 msgstr "Não foi possível atualizar as configurações da barra lateral"
 
@@ -8005,6 +8008,9 @@ msgstr "Atualizado {updatedRelative}"
 
 msgid "updated folder properties"
 msgstr "propriedades da pasta atualizadas"
+
+msgid "Updated links to the renamed heading in other pages"
+msgstr "Links para o título renomeado foram atualizados em outras páginas"
 
 msgid "Updates flow in"
 msgstr "As atualizações chegam sozinhas"

@@ -1,0 +1,288 @@
+import { isSamePageWikiLink } from '@gitquire/core/extensions/wiki-link';
+import { classifyMarkdownHref } from '@gitquire/core/utils/link-targets';
+import { getHeadingSlug, toWikiLinkSlug } from '@gitquire/core/utils/slug';
+import { resolveWikiLinkTargetDocName } from '@gitquire/core/utils/wiki-link-resolve';
+import { t } from '@lingui/core/macro';
+import { type Editor, Extension } from '@tiptap/core';
+import type { Node as PmNode } from '@tiptap/pm/model';
+import { type EditorState, Plugin, PluginKey, type Transaction } from '@tiptap/pm/state';
+import { ySyncPluginKey } from '@tiptap/y-tiptap';
+import { toast } from 'sonner';
+import { getEditorDocName } from '../editor/extensions/doc-context';
+import { getPageListCache } from '../editor/page-list-cache';
+
+export interface HeadingSlugChange {
+  fromSlug: string;
+  toSlug: string;
+  toText: string;
+}
+
+interface HeadingAt {
+  pos: number;
+  slug: string;
+  text: string;
+}
+
+interface PendingHeading {
+  fromSlug: string | null;
+}
+
+interface HeadingRenameState {
+  pending: ReadonlyMap<number, PendingHeading>;
+}
+
+export type SendHeadingRenames = (
+  docName: string,
+  renames: readonly HeadingSlugChange[],
+) => Promise<void>;
+
+const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\n\r]/;
+
+export const headingRenameKey = new PluginKey<HeadingRenameState>('gqHeadingRename');
+
+export function headingsOf(doc: PmNode): HeadingAt[] {
+  const headings: HeadingAt[] = [];
+  const slugCounts = new Map<string, number>();
+  doc.descendants((node, pos) => {
+    if (node.type.name !== 'heading') return true;
+    headings.push({
+      pos,
+      slug: getHeadingSlug(node.textContent, slugCounts),
+      text: node.textContent.trim(),
+    });
+    return false;
+  });
+  return headings;
+}
+
+function isLocalEdit(tr: Transaction): boolean {
+  const meta = tr.getMeta(ySyncPluginKey) as
+    | { isChangeOrigin?: boolean; isUndoRedoOperation?: boolean }
+    | undefined;
+  return meta?.isChangeOrigin !== true || meta.isUndoRedoOperation === true;
+}
+
+export function trackHeadingEdits(
+  tr: Transaction,
+  previous: HeadingRenameState,
+): HeadingRenameState {
+  if (!tr.docChanged) return previous;
+  const pending = new Map<number, PendingHeading>();
+  for (const [pos, entry] of previous.pending) {
+    const mapped = tr.mapping.mapResult(pos, 1);
+    if (mapped.deleted) continue;
+    if (tr.doc.nodeAt(mapped.pos)?.type.name !== 'heading') continue;
+    pending.set(mapped.pos, entry);
+  }
+  if (!isLocalEdit(tr)) return { pending };
+
+  const before = headingsOf(tr.before);
+  const after = new Map(headingsOf(tr.doc).map((h) => [h.pos, h]));
+  const matched = new Set<number>();
+  for (const heading of before) {
+    const mapped = tr.mapping.mapResult(heading.pos, 1);
+    if (mapped.deleted) continue;
+    const now = after.get(mapped.pos);
+    if (!now) continue;
+    matched.add(mapped.pos);
+    if (now.slug === heading.slug || pending.has(mapped.pos)) continue;
+    pending.set(mapped.pos, { fromSlug: heading.slug === '' ? null : heading.slug });
+  }
+  for (const pos of after.keys()) {
+    if (!matched.has(pos) && !pending.has(pos)) pending.set(pos, { fromSlug: null });
+  }
+  return { pending };
+}
+
+export function settledRenames(state: EditorState): HeadingSlugChange[] {
+  const pending = headingRenameKey.getState(state)?.pending;
+  if (!pending || pending.size === 0) return [];
+  const byPos = new Map(headingsOf(state.doc).map((h) => [h.pos, h]));
+  const renames: HeadingSlugChange[] = [];
+  for (const [pos, entry] of pending) {
+    const now = byPos.get(pos);
+    if (!now || entry.fromSlug === null || now.slug === '' || now.slug === entry.fromSlug) continue;
+    renames.push({ fromSlug: entry.fromSlug, toSlug: now.slug, toText: now.text });
+  }
+  return renames;
+}
+
+function selectionInPendingHeading(state: EditorState): boolean {
+  const pending = headingRenameKey.getState(state)?.pending;
+  if (!pending || pending.size === 0) return false;
+  const { $from } = state.selection;
+  for (let depth = $from.depth; depth > 0; depth--) {
+    if ($from.node(depth).type.name === 'heading') return pending.has($from.before(depth));
+  }
+  return false;
+}
+
+function decodeAnchor(anchor: string): string {
+  try {
+    return decodeURIComponent(anchor);
+  } catch {
+    return anchor;
+  }
+}
+
+function changeFor(
+  anchor: string,
+  renames: readonly HeadingSlugChange[],
+): HeadingSlugChange | undefined {
+  const trimmed = anchor.trim();
+  return (
+    renames.find((change) => trimmed === change.fromSlug) ??
+    renames.find((change) => toWikiLinkSlug(decodeAnchor(trimmed)) === change.fromSlug)
+  );
+}
+
+function nextWikiAnchor(anchor: string, change: HeadingSlugChange): string {
+  if (anchor.trim() === change.fromSlug) return change.toSlug;
+  const text = change.toText.trim();
+  return text !== '' && !WIKI_ANCHOR_UNSAFE_RE.test(text) ? text : change.toSlug;
+}
+
+function replaceFragment(href: string, slug: string): string {
+  const hashAt = href.indexOf('#');
+  return `${hashAt < 0 ? href : href.slice(0, hashAt)}#${encodeURIComponent(slug)}`;
+}
+
+export function rewriteLinksOnPage(
+  state: EditorState,
+  docName: string,
+  renames: readonly HeadingSlugChange[],
+): Transaction | null {
+  const cache = getPageListCache();
+  const tr = state.tr;
+  let changed = false;
+  state.doc.descendants((node, pos) => {
+    if (node.type.name === 'wikiLink') {
+      const target = typeof node.attrs.target === 'string' ? node.attrs.target : '';
+      const anchor = typeof node.attrs.anchor === 'string' ? node.attrs.anchor : null;
+      if (!anchor) return false;
+      const onThisPage =
+        isSamePageWikiLink({ target, anchor }) ||
+        (cache !== null && resolveWikiLinkTargetDocName(target, cache) === docName);
+      const change = onThisPage ? changeFor(anchor, renames) : undefined;
+      if (change) {
+        tr.setNodeMarkup(pos, undefined, {
+          ...node.attrs,
+          anchor: nextWikiAnchor(anchor, change),
+          sourceAnchor: null,
+        });
+        changed = true;
+      }
+      return false;
+    }
+    if (!node.isText) return true;
+    const link = node.marks.find((m) => m.type.name === 'link');
+    const href = typeof link?.attrs.href === 'string' ? link.attrs.href : '';
+    if (!link || !href) return false;
+    const classified = classifyMarkdownHref(href, docName);
+    const anchor =
+      classified?.kind === 'anchor'
+        ? classified.anchor
+        : classified?.kind === 'doc' && classified.docName === docName
+          ? classified.anchor
+          : null;
+    const change = anchor ? changeFor(anchor, renames) : undefined;
+    if (change) {
+      const from = pos;
+      const to = pos + node.nodeSize;
+      tr.removeMark(from, to, link);
+      tr.addMark(
+        from,
+        to,
+        link.type.create({ ...link.attrs, href: replaceFragment(href, change.toSlug) }),
+      );
+      changed = true;
+    }
+    return false;
+  });
+  return changed ? tr.setMeta(headingRenameKey, 'links') : null;
+}
+
+export const sendHeadingRenames: SendHeadingRenames = async (docName, renames) => {
+  try {
+    const response = await fetch('/api/rename-heading', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ docName, renames }),
+    });
+    if (!response.ok) throw new Error(`rename-heading responded ${response.status}`);
+    const body = (await response.json()) as { rewrittenDocs?: unknown[] };
+    const count = body.rewrittenDocs?.length ?? 0;
+    if (count > 0) toast.success(t`Updated links to the renamed heading in other pages`);
+  } catch (err) {
+    console.warn('[heading-rename] could not update links in other pages', err);
+    toast.error(t`Could not update links to the renamed heading in other pages`);
+  }
+};
+
+interface HeadingRenameOptions {
+  send: SendHeadingRenames | null;
+}
+
+function commit(editor: Editor, send: SendHeadingRenames | null): void {
+  if (editor.isDestroyed) return;
+  const { state } = editor;
+  const renames = settledRenames(state);
+  const clear = state.tr.setMeta(headingRenameKey, 'clear').setMeta('addToHistory', false);
+  editor.view.dispatch(clear);
+  const docName = getEditorDocName(editor);
+  if (renames.length === 0 || !docName) return;
+  const links = rewriteLinksOnPage(editor.state, docName, renames);
+  if (links) editor.view.dispatch(links);
+  if (send) void send(docName, renames);
+}
+
+export const HeadingRename = Extension.create<HeadingRenameOptions>({
+  name: 'gqHeadingRename',
+
+  addOptions() {
+    return { send: null };
+  },
+
+  addProseMirrorPlugins() {
+    const editor = this.editor;
+    const send = this.options.send;
+    let queued = false;
+    const commitSoon = () => {
+      if (queued) return;
+      queued = true;
+      queueMicrotask(() => {
+        queued = false;
+        commit(editor, send);
+      });
+    };
+    return [
+      new Plugin<HeadingRenameState>({
+        key: headingRenameKey,
+        state: {
+          init: () => ({ pending: new Map() }),
+          apply: (tr, previous) => {
+            if (tr.getMeta(headingRenameKey) === 'clear') return { pending: new Map() };
+            return trackHeadingEdits(tr, previous);
+          },
+        },
+        props: {
+          handleDOMEvents: {
+            blur: () => {
+              if ((headingRenameKey.getState(editor.state)?.pending.size ?? 0) > 0) commitSoon();
+              return false;
+            },
+          },
+        },
+        view() {
+          return {
+            update(view) {
+              const pending = headingRenameKey.getState(view.state)?.pending;
+              if (!pending || pending.size === 0) return;
+              if (!selectionInPendingHeading(view.state)) commitSoon();
+            },
+          };
+        },
+      }),
+    ];
+  },
+});

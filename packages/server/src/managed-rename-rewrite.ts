@@ -5,11 +5,14 @@ import {
   getWikiLinkText,
   isExternalHref,
   type JsxSrcRefTagSpec,
+  prependFrontmatter,
   rawSegmentOr,
   resolveAssetProjectPath,
   resolveInternalHref,
   resolveName,
   resolveWikiLinkTargetDocName,
+  stripFrontmatter,
+  toWikiLinkSlug,
   type WikiLinkLookupIndex,
 } from '@gitquire/core';
 import type { Nodes as MdastNodes } from 'mdast';
@@ -407,12 +410,18 @@ export type CanonicalDocName = (docName: string) => string;
 
 const exactDocName: CanonicalDocName = (docName) => docName;
 
+type MarkdownHrefRewrite = (
+  href: string,
+  resolved: { docName: string; anchor: string | null },
+) => string | null;
+
 function rewriteMarkdownLinksInLine(
   line: string,
   sourceDocName: string,
   oldDocName: string,
   newDocName: string,
   canonical: CanonicalDocName,
+  rewriteHref?: MarkdownHrefRewrite,
 ): RenameRewriteResult {
   let rewritten = '';
   let rewrites = 0;
@@ -475,6 +484,27 @@ function rewriteMarkdownLinksInLine(
       const markdownLink = readMarkdownLink(line, idx);
       if (markdownLink) {
         const resolved = resolveInternalHref(markdownLink.href, sourceDocName);
+        if (rewriteHref) {
+          const nextHref =
+            resolved === null
+              ? null
+              : rewriteHref(markdownLink.href, {
+                  docName: canonical(resolved.docName),
+                  anchor: resolved.anchor,
+                });
+          if (nextHref !== null) {
+            const hrefRaw =
+              markdownLink.hrefRaw.startsWith('<') && markdownLink.hrefRaw.endsWith('>')
+                ? `<${nextHref}>`
+                : nextHref;
+            rewritten += `[${markdownLink.text}](${hrefRaw}${markdownLink.titleSuffix})`;
+            rewrites++;
+          } else {
+            rewritten += line.slice(idx, markdownLink.nextIndex);
+          }
+          idx = markdownLink.nextIndex;
+          continue;
+        }
         if (resolved !== null && canonical(resolved.docName) === oldDocName) {
           const nextHref = recomputeRelativeMarkdownHref(
             markdownLink.href,
@@ -965,6 +995,127 @@ export function rewriteMarkdownLinksForDocumentRename(
     })
     .join('');
 
+  return { markdown: rewrittenMarkdown, rewrites };
+}
+
+export interface HeadingSlugChange {
+  fromSlug: string;
+  toSlug: string;
+  toText: string;
+}
+
+export interface HeadingRename {
+  docName: string;
+  renames: readonly HeadingSlugChange[];
+}
+
+const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\n\r]/;
+
+function decodeAnchor(anchor: string): string {
+  try {
+    return decodeURIComponent(anchor);
+  } catch {
+    return anchor;
+  }
+}
+
+export function anchorNamesHeading(anchor: string, slug: string): boolean {
+  const trimmed = anchor.trim();
+  return trimmed === slug || toWikiLinkSlug(decodeAnchor(trimmed)) === slug;
+}
+
+function changeFor(anchor: string, rename: HeadingRename): HeadingSlugChange | undefined {
+  return (
+    rename.renames.find((change) => anchor.trim() === change.fromSlug) ??
+    rename.renames.find((change) => anchorNamesHeading(anchor, change.fromSlug))
+  );
+}
+
+function nextWikiAnchor(anchor: string, change: HeadingSlugChange): string {
+  if (anchor.trim() === change.fromSlug) return change.toSlug;
+  const text = change.toText.trim();
+  return text !== '' && !WIKI_ANCHOR_UNSAFE_RE.test(text) ? text : change.toSlug;
+}
+
+function replaceHrefFragment(href: string, slug: string): string {
+  const hashAt = href.indexOf('#');
+  const base = hashAt < 0 ? href : href.slice(0, hashAt);
+  return `${base}#${encodeHrefPathSegment(slug)}`;
+}
+
+export function rewriteHeadingLinks(
+  markdown: string,
+  sourceDocName: string,
+  rename: HeadingRename,
+  lookup: WikiLinkLookupIndex,
+): RenameRewriteResult {
+  if (sourceDocName === rename.docName) return { markdown, rewrites: 0 };
+  const canonical: CanonicalDocName = (docName) => resolveName(lookup.pages, docName) ?? docName;
+  const rewriteWiki = (
+    link: WikiLinkRenameSegments & { target: string },
+    inTable: () => boolean,
+  ): string | null => {
+    const change = link.anchor ? changeFor(link.anchor, rename) : undefined;
+    if (!link.anchor || !change) return null;
+    if (resolveWikiLinkTargetDocName(link.target, lookup) !== rename.docName) return null;
+    const anchor = nextWikiAnchor(link.anchor, change);
+    const cell = inTable() && link.alias !== null;
+    return renderWikiLinkSegments(
+      { ...link, anchor, anchorRaw: null, aliasRaw: cell ? null : link.aliasRaw },
+      link.targetRaw.trim(),
+      cell,
+    );
+  };
+  const { frontmatter, body } = stripFrontmatter(markdown);
+  const frontmatterPass = rewriteWikiLinksForDocumentRename(frontmatter, '', '', rewriteWiki);
+  const wikiPass = rewriteWikiLinksForDocumentRename(body, '', '', rewriteWiki);
+  const markdownPass = rewriteMarkdownLinksInBody(
+    wikiPass.markdown,
+    sourceDocName,
+    (href, resolved) => {
+      if (canonical(resolved.docName) !== rename.docName || resolved.anchor === null) return null;
+      const change = changeFor(resolved.anchor, rename);
+      return change ? replaceHrefFragment(href, change.toSlug) : null;
+    },
+  );
+  const rewrites = frontmatterPass.rewrites + wikiPass.rewrites + markdownPass.rewrites;
+  if (rewrites === 0) return { markdown, rewrites: 0 };
+  return {
+    markdown: prependFrontmatter(frontmatterPass.markdown, markdownPass.markdown),
+    rewrites,
+  };
+}
+
+function rewriteMarkdownLinksInBody(
+  markdown: string,
+  sourceDocName: string,
+  rewriteHref: MarkdownHrefRewrite,
+): RenameRewriteResult {
+  let fence: FenceState | null = null;
+  let rewrites = 0;
+  const rewrittenMarkdown = splitLines(markdown)
+    .map(({ line, ending }) => {
+      if (fence) {
+        if (isFenceClose(line, fence)) fence = null;
+        return `${line}${ending}`;
+      }
+      const nextFence = matchFence(line);
+      if (nextFence) {
+        fence = nextFence;
+        return `${line}${ending}`;
+      }
+      const rewrittenLine = rewriteMarkdownLinksInLine(
+        line,
+        sourceDocName,
+        sourceDocName,
+        sourceDocName,
+        exactDocName,
+        rewriteHref,
+      );
+      rewrites += rewrittenLine.rewrites;
+      return `${rewrittenLine.markdown}${ending}`;
+    })
+    .join('');
   return { markdown: rewrittenMarkdown, rewrites };
 }
 

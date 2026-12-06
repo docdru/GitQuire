@@ -139,6 +139,29 @@ export const RenamePathSuccessSchema = z
   .loose() satisfies StandardSchemaV1;
 export type RenamePathSuccess = z.infer<typeof RenamePathSuccessSchema>;
 
+export const HeadingSlugChangeSchema = z
+  .object({
+    fromSlug: z.string().min(1),
+    toSlug: z.string().min(1),
+    toText: z.string(),
+  })
+  .loose() satisfies StandardSchemaV1;
+
+export const RenameHeadingRequestSchema = z
+  .object({
+    docName: z.string().min(1),
+    renames: z.array(HeadingSlugChangeSchema).min(1).max(100),
+  })
+  .loose() satisfies StandardSchemaV1;
+export type RenameHeadingRequest = z.infer<typeof RenameHeadingRequestSchema>;
+
+export const RenameHeadingSuccessSchema = z
+  .object({
+    rewrittenDocs: z.array(RenameRewrittenDocSchema),
+  })
+  .loose() satisfies StandardSchemaV1;
+export type RenameHeadingSuccess = z.infer<typeof RenameHeadingSuccessSchema>;
+
 export const DeletePathRequestSchema = z
   .object({
     kind: z.enum(['file', 'folder', 'asset']),

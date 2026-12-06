@@ -1965,6 +1965,9 @@ msgstr "সিঙ্ক পছন্দ সংরক্ষণ করা যা�
 msgid "Could not start creating a new item"
 msgstr "নতুন আইটেম তৈরি শুরু করা যায়নি"
 
+msgid "Could not update links to the renamed heading in other pages"
+msgstr "অন্য পাতাগুলোতে নতুন নাম দেওয়া শিরোনামের লিংক হালনাগাদ করা যায়নি"
+
 msgid "Could not update sidebar settings"
 msgstr "সাইডবারের সেটিং হালনাগাদ করা যায়নি"
 
@@ -8005,6 +8008,9 @@ msgstr "{updatedRelative} আপডেট হয়েছে"
 
 msgid "updated folder properties"
 msgstr "ফোল্ডার প্রপার্টি হালনাগাদ হয়েছে"
+
+msgid "Updated links to the renamed heading in other pages"
+msgstr "অন্য পাতাগুলোতে নতুন নাম দেওয়া শিরোনামের লিংক হালনাগাদ হয়েছে"
 
 msgid "Updates flow in"
 msgstr "হালনাগাদ আসতে থাকে"

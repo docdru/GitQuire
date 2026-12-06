@@ -28,6 +28,8 @@ import {
   localIsoDate,
   type Principal,
   type ProblemType,
+  RenameHeadingRequestSchema,
+  RenameHeadingSuccessSchema,
   RenamePathRequestSchema,
   RenamePathSuccessSchema,
   TEMPLATE_NAME_REGEX,
@@ -74,6 +76,7 @@ import {
   uploadLimit,
 } from '../gitquire/upload-limit.ts';
 import type { PinoLogger } from '../logger.ts';
+import type { HeadingRename } from '../managed-rename-rewrite.ts';
 import { createMultipartParser, type MultipartParser } from '../multipart.ts';
 import { isValidRelativeContentPath as isCanonicalRelativePath } from '../relative-content-path.ts';
 import { type AssetService, AttachmentFolderPathConfigError } from '../services/assets.ts';
@@ -390,6 +393,9 @@ export interface FileOpsRouteDeps {
     renamedAssets: RenamedAssetMapping[];
     rewrittenDocs: ManagedRenameRewrittenDoc[];
   }>;
+  _performHeadingRename: (rename: HeadingRename) => Promise<{
+    rewrittenDocs: ManagedRenameRewrittenDoc[];
+  }>;
   isValidRelativeContentPath: (path: string) => boolean;
 }
 
@@ -418,6 +424,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
     _performAssetRename,
     _performDocumentToFileRename,
     _performManagedRenameForDocs,
+    _performHeadingRename,
     isValidRelativeContentPath,
   } = deps;
 
@@ -919,6 +926,55 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
       }
     },
     { handler: 'duplicate-path', method: 'POST' },
+  );
+
+  const handleRenameHeading = withValidation(
+    RenameHeadingRequestSchema,
+    async (_req, res, body) => {
+      const { docName } = body;
+      const renames = body.renames.filter((change) => change.fromSlug !== change.toSlug);
+      if (!isValidRelativeContentPath(docName) || renames.length === 0) {
+        errorResponse(
+          res,
+          400,
+          'urn:ok:error:invalid-request',
+          'A page and two different heading slugs are required.',
+          { handler: 'rename-heading' },
+        );
+        return;
+      }
+      const actor = extractActorIdentity(body as unknown as Record<string, unknown>, getPrincipal);
+      let result: { rewrittenDocs: ManagedRenameRewrittenDoc[] };
+      try {
+        result = await _performHeadingRename({ docName, renames });
+      } catch (err) {
+        if (err instanceof DocInConflictError) {
+          respondDocInConflict(res, err, 'rename-heading', conflicts.findByFile(err.file));
+          return;
+        }
+        const { status, type, error } = toManagedRenamePublicError(err);
+        errorResponse(res, status, type, error, { handler: 'rename-heading', cause: err });
+        return;
+      }
+      if (result.rewrittenDocs.length > 0 && actor.kind !== 'invalid-summary') {
+        const subject = `Renamed ${renames.map((change) => `${docName}#${change.fromSlug} → #${change.toSlug}`).join(', ')}`;
+        attributeRenameWriteToActor(
+          actor,
+          subject,
+          result.rewrittenDocs.map((entry) => ({ docName: entry.docName, subject })),
+          { context: 'handleRenameHeading' },
+        );
+        void commitOkArtifactWrite('rename-heading');
+      }
+      successResponse(
+        res,
+        200,
+        RenameHeadingSuccessSchema,
+        { rewrittenDocs: result.rewrittenDocs },
+        { handler: 'rename-heading' },
+      );
+    },
+    { handler: 'rename-heading', method: 'POST' },
   );
 
   const handleRenamePath = withValidation(
@@ -1719,6 +1775,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
       '/api/create-folder': handleCreateFolder,
       '/api/duplicate-path': handleDuplicatePath,
       '/api/rename-path': handleRenamePath,
+      '/api/rename-heading': handleRenameHeading,
       '/api/delete-path': handleDeletePath,
       '/api/trash/cleanup': handleTrashCleanup,
       '/api/upload': handleUploadAsset,
@@ -1729,6 +1786,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
         '/api/create-folder',
         '/api/duplicate-path',
         '/api/rename-path',
+        '/api/rename-heading',
         '/api/delete-path',
         '/api/trash/cleanup',
         '/api/upload',

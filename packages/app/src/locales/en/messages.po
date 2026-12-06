@@ -1969,6 +1969,9 @@ msgstr "Could not save sync preference: {detail}"
 msgid "Could not start creating a new item"
 msgstr "Could not start creating a new item"
 
+msgid "Could not update links to the renamed heading in other pages"
+msgstr "Could not update links to the renamed heading in other pages"
+
 msgid "Could not update sidebar settings"
 msgstr "Could not update sidebar settings"
 
@@ -8009,6 +8012,9 @@ msgstr "Updated {updatedRelative}"
 
 msgid "updated folder properties"
 msgstr "updated folder properties"
+
+msgid "Updated links to the renamed heading in other pages"
+msgstr "Updated links to the renamed heading in other pages"
 
 msgid "Updates flow in"
 msgstr "Updates flow in"
