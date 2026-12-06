@@ -717,3 +717,49 @@ describe('WYSIWYG paste dispatcher — heading links to this wiki', () => {
     expect(md.parse).toHaveBeenCalledWith(url);
   });
 });
+
+describe('WYSIWYG paste dispatcher — heading links to this wiki (real editor)', () => {
+  let restoreDomGlobals: (() => void) | null = null;
+  let mdManager: MarkdownManager;
+
+  beforeAll(() => {
+    restoreDomGlobals = installDomGlobals();
+    mdManager = new MarkdownManager({ extensions: sharedExtensions });
+  });
+  afterAll(() => {
+    restoreDomGlobals?.();
+    restoreDomGlobals = null;
+  });
+
+  function pasteHeadingLink(docName: string, url: string): string {
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const editor = new Editor({
+      element: host,
+      content: mdManager.parse('See'),
+      extensions: sharedExtensions,
+    });
+    try {
+      editor.commands.focus('end');
+      const paste = createHandlePaste({ mdManager, getDocName: () => docName });
+      expect(paste(editor.view, fakeDT({ 'text/plain': url }))).toBe(true);
+      return mdManager.serialize(editor.getJSON()).trim();
+    } finally {
+      editor.destroy();
+    }
+  }
+
+  test('a heading link to the open page saves as a same-page wiki link', () => {
+    const { origin, pathname } = window.location;
+    expect(pasteHeadingLink('Guides/Setup', `${origin}${pathname}#/Guides/Setup#install`)).toBe(
+      'See[[#install]]',
+    );
+  });
+
+  test('a heading link to another page saves as a page and heading wiki link', () => {
+    const { origin, pathname } = window.location;
+    expect(pasteHeadingLink('Home', `${origin}${pathname}#/Guides/Setup#install`)).toBe(
+      'See[[Guides/Setup#install]]',
+    );
+  });
+});
