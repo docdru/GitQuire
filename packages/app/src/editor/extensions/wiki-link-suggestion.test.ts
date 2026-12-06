@@ -1,4 +1,6 @@
 import type { HeadingEntry } from '@gitquire/core';
+import { getSchema } from '@tiptap/core';
+import StarterKit from '@tiptap/starter-kit';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { __resetDocumentListInflightForTests } from '@/lib/documents-fetch';
 import {
@@ -6,6 +8,7 @@ import {
   buildAnchorItems,
   buildSuggestionItems,
   computeFallbackAttrs,
+  currentPageHeadings,
   fetchPages,
   filterPages,
   isSkillFolderDoc,
@@ -47,11 +50,11 @@ describe('parseQuery', () => {
     });
   });
 
-  test('page mode when # is at position 0', () => {
+  test('same-page anchor mode when # is at position 0', () => {
     expect(parseQuery('#heading')).toEqual({
-      mode: 'page',
+      mode: 'anchor',
       pageTarget: '',
-      anchorQuery: '',
+      anchorQuery: 'heading',
     });
   });
 
@@ -191,7 +194,50 @@ describe('buildAnchorItems', () => {
   });
 });
 
+describe('currentPageHeadings', () => {
+  test('lists the headings of the open page with the slugs their ids carry', () => {
+    const heading = (level: number, text: string) => ({
+      type: 'heading',
+      attrs: { level },
+      content: text ? [{ type: 'text', text }] : [],
+    });
+    const schema = getSchema([StarterKit]);
+    const doc = schema.nodeFromJSON({
+      type: 'doc',
+      content: [
+        heading(1, 'Intro'),
+        { type: 'paragraph', content: [{ type: 'text', text: 'x' }] },
+        heading(3, 'Set up: v2'),
+        heading(2, 'Intro'),
+        heading(2, ''),
+      ],
+    });
+    expect(currentPageHeadings(doc)).toEqual([
+      { level: 1, text: 'Intro', slug: 'intro' },
+      { level: 3, text: 'Set up: v2', slug: 'set-up-v2' },
+      { level: 2, text: 'Intro', slug: 'intro-1' },
+    ]);
+  });
+
+  test('same-page items carry an empty page name', () => {
+    expect(
+      buildAnchorItems('', [{ level: 2, text: 'Intro', slug: 'intro' }], '').map((item) =>
+        item.kind === 'anchor' ? [item.docName, item.slug] : null,
+      ),
+    ).toEqual([['', 'intro']]);
+  });
+});
+
 describe('computeFallbackAttrs', () => {
+  test('same-page anchor mode: inserts a link with no page', () => {
+    expect(computeFallbackAttrs('#Setup')).toEqual({ target: '', alias: null, anchor: 'Setup' });
+  });
+
+  test('same-page anchor mode: nothing to insert for a bare hash', () => {
+    expect(computeFallbackAttrs('#')).toBeNull();
+    expect(computeFallbackAttrs('#   ')).toBeNull();
+  });
+
   test('returns null for empty query (unslugable)', () => {
     expect(computeFallbackAttrs('')).toBeNull();
   });
@@ -236,14 +282,6 @@ describe('computeFallbackAttrs', () => {
     expect(computeFallbackAttrs('release-notes#   ')).toEqual({
       target: 'release-notes',
       alias: null,
-      anchor: null,
-    });
-  });
-
-  test('leading hash is treated as page mode, not anchor mode', () => {
-    expect(computeFallbackAttrs('#bar')).toEqual({
-      target: 'bar',
-      alias: '#bar',
       anchor: null,
     });
   });

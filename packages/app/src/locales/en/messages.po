@@ -3599,6 +3599,9 @@ msgstr "Heading H{level}: {text}"
 msgid "Heading levels"
 msgstr "Heading levels"
 
+msgid "Heading on this page"
+msgstr "Heading on this page"
+
 msgid "Heading suggestions"
 msgstr "Heading suggestions"
 
@@ -4847,6 +4850,9 @@ msgstr "No headings in {pageTarget}"
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "No headings match \"{trimmedAnchorQuery}\""
 
+msgid "No headings on this page"
+msgstr "No headings on this page"
+
 msgid "No headings yet."
 msgstr "No headings yet."
 
@@ -5401,9 +5407,6 @@ msgstr "Page"
 
 msgid "Page {page}"
 msgstr "Page {page}"
-
-msgid "Page <0>*</0>"
-msgstr "Page <0>*</0>"
 
 msgid "Page headings error response did not match RFC 9457"
 msgstr "Page headings error response did not match RFC 9457"
@@ -7599,6 +7602,9 @@ msgstr "This one needs to see your files, not just the open document, so it appe
 
 msgid "This pack is already set up here."
 msgstr "This pack is already set up here."
+
+msgid "This page"
+msgstr "This page"
 
 msgid "This page could not be loaded."
 msgstr "This page could not be loaded."

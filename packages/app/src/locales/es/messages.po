@@ -3599,6 +3599,9 @@ msgstr "Encabezado H{level}: {text}"
 msgid "Heading levels"
 msgstr "Niveles de encabezado"
 
+msgid "Heading on this page"
+msgstr "Encabezado en esta página"
+
 msgid "Heading suggestions"
 msgstr "Sugerencias de encabezados"
 
@@ -4847,6 +4850,9 @@ msgstr "No hay encabezados en {pageTarget}"
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "Ningún encabezado coincide con \"{trimmedAnchorQuery}\""
 
+msgid "No headings on this page"
+msgstr "No hay encabezados en esta página"
+
 msgid "No headings yet."
 msgstr "Todavía no hay encabezados."
 
@@ -5401,9 +5407,6 @@ msgstr "Página"
 
 msgid "Page {page}"
 msgstr ""
-
-msgid "Page <0>*</0>"
-msgstr "Página <0>*</0>"
 
 msgid "Page headings error response did not match RFC 9457"
 msgstr "La respuesta de error de los encabezados de página no cumple RFC 9457"
@@ -7599,6 +7602,9 @@ msgstr "Esta regla necesita ver tus archivos, no solo el documento abierto, por 
 
 msgid "This pack is already set up here."
 msgstr "Este paquete ya está configurado aquí."
+
+msgid "This page"
+msgstr "Esta página"
 
 msgid "This page could not be loaded."
 msgstr ""

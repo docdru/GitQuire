@@ -3599,6 +3599,9 @@ msgstr "Titre de niveau {level} : {text}"
 msgid "Heading levels"
 msgstr "Niveaux de titre"
 
+msgid "Heading on this page"
+msgstr "Titre sur cette page"
+
 msgid "Heading suggestions"
 msgstr "Suggestions de titres"
 
@@ -4847,6 +4850,9 @@ msgstr "Aucun titre dans {pageTarget}"
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "Aucun titre ne correspond à « {trimmedAnchorQuery} »"
 
+msgid "No headings on this page"
+msgstr "Aucun titre sur cette page"
+
 msgid "No headings yet."
 msgstr "Pas encore de titres."
 
@@ -5401,9 +5407,6 @@ msgstr "Page"
 
 msgid "Page {page}"
 msgstr ""
-
-msgid "Page <0>*</0>"
-msgstr "Page <0>*</0>"
 
 msgid "Page headings error response did not match RFC 9457"
 msgstr "La réponse d'erreur des titres de page ne respecte pas la RFC 9457"
@@ -7599,6 +7602,9 @@ msgstr "Celui-ci doit voir vos fichiers, pas seulement le document ouvert, afin 
 
 msgid "This pack is already set up here."
 msgstr "Ce pack est déjà configuré ici."
+
+msgid "This page"
+msgstr "Cette page"
 
 msgid "This page could not be loaded."
 msgstr ""

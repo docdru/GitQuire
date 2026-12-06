@@ -1,5 +1,9 @@
 // oxlint-disable gq/no-raw-error-toast -- pre-rule backlog: toasts here show raw error text; delete this line once the file maps each failure to written copy. See https://github.com/inkeep/open-knowledge/blob/main/lint-plugins/gq-rules/README.md#no-raw-error-toast
-import { getWikiLinkText, normalizeNullableString } from '@gitquire/core/extensions/wiki-link';
+import {
+  getWikiLinkText,
+  isSamePageWikiLink,
+  normalizeNullableString,
+} from '@gitquire/core/extensions/wiki-link';
 import { resolveWikiLinkTarget } from '@gitquire/core/utils/wiki-link-resolve';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Editor } from '@tiptap/core';
@@ -10,6 +14,7 @@ import {
   FileImage,
   FolderOpen,
   Globe,
+  Hash,
   Pencil,
   Plus,
   Trash2,
@@ -49,6 +54,7 @@ import {
 import { InternalDocPreviewCard } from '../link-preview/InternalDocPreviewCard.tsx';
 import { useInternalDocPreview } from '../link-preview/use-internal-doc-preview.ts';
 import { isSafeNavigationUrl } from '../safe-navigation-url';
+import { getEditorDocName } from './doc-context';
 import { CopyButton } from './LinkPropPanelCopy';
 import { useHeadings } from './use-headings';
 import {
@@ -119,7 +125,7 @@ function EditWikiLinkDialog({
 
   function handleSave() {
     const trimmed = editTarget.trim();
-    if (!trimmed || !isValidRelationInput(editRelation)) return;
+    if ((!trimmed && !editAnchor.trim()) || !isValidRelationInput(editRelation)) return;
     onSave(
       trimmed,
       editAlias.trim() || null,
@@ -172,9 +178,8 @@ function EditWikiLinkDialog({
           <div className="space-y-6">
             <div>
               <label className="mb-1.5 block text-sm font-medium" htmlFor={targetId}>
-                <Trans>
-                  Page <span className="text-destructive">*</span>
-                </Trans>
+                <Trans>Page</Trans>
+                {!editAnchor.trim() && <span className="text-destructive"> *</span>}
               </label>
               <LinkPathSuggestionInput
                 id={targetId}
@@ -187,7 +192,7 @@ function EditWikiLinkDialog({
                 onSuggestionSelect={handlePathSuggestionSelect}
                 placeholder={t`page-name`}
                 autoFocus
-                aria-required="true"
+                aria-required={!editAnchor.trim()}
                 onKeyDown={handleKeyDown}
               />
             </div>
@@ -267,7 +272,9 @@ function EditWikiLinkDialog({
           </DialogClose>
           <Button
             onClick={handleSave}
-            disabled={!editTarget.trim() || !isValidRelationInput(editRelation)}
+            disabled={
+              (!editTarget.trim() && !editAnchor.trim()) || !isValidRelationInput(editRelation)
+            }
           >
             <Trans>Save</Trans>
           </Button>
@@ -316,15 +323,16 @@ export function WikiLinkPropPanel({ editor, getPos, onClose, onNavigate }: WikiL
       ? (resolveWikiLinkAssetTarget(classifiedTarget.url, assetPaths, filePaths) ??
         classifiedTarget.url.replace(/^\//, ''))
       : null;
-  const linkIntent = assetPath
-    ? null
-    : resolveLinkTargetIntent(target, {
-        pages,
-        folderPaths,
-        pagesBySlug,
-        pagesByBasename,
-        fallbackTargets: getWikiLinkResolutionCandidates(target),
-      });
+  const linkIntent =
+    assetPath || isSamePageWikiLink({ target, anchor })
+      ? null
+      : resolveLinkTargetIntent(target, {
+          pages,
+          folderPaths,
+          pagesBySlug,
+          pagesByBasename,
+          fallbackTargets: getWikiLinkResolutionCandidates(target),
+        });
 
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
@@ -427,20 +435,33 @@ export function WikiLinkPropPanel({ editor, getPos, onClose, onNavigate }: WikiL
     linkIntent.displayState === 'folder';
   const isUnresolved = !externalTarget && !loading && !assetPath && linkIntent?.kind === 'create';
 
+  const isSamePage = isSamePageWikiLink({ target, anchor });
+  const samePageDocName = isSamePage ? getEditorDocName(editor) : null;
   const isExternalLink = !!externalTarget;
-  const linkHref = externalTarget
-    ? isSafeNavigationUrl(externalTarget.url)
-      ? externalTarget.url
+  const linkHref = isSamePage
+    ? samePageDocName
+      ? toInternalHashHref({ docName: samePageDocName, anchor })
       : null
-    : isAsset && assetPath
-      ? hashFromAssetPath(assetPath)
-      : isResolved && linkIntent?.kind === 'navigate'
-        ? toInternalHashHref({ docName: linkIntent.hashDocName, anchor })
-        : null;
-  const navigable = !loading && linkHref !== null && (isExternalLink || isAsset || isResolved);
+    : externalTarget
+      ? isSafeNavigationUrl(externalTarget.url)
+        ? externalTarget.url
+        : null
+      : isAsset && assetPath
+        ? hashFromAssetPath(assetPath)
+        : isResolved && linkIntent?.kind === 'navigate'
+          ? toInternalHashHref({ docName: linkIntent.hashDocName, anchor })
+          : null;
+  const navigable =
+    linkHref !== null && (isSamePage || (!loading && (isExternalLink || isAsset || isResolved)));
 
   let stateLabel: { icon: React.ReactNode; text: string; className: string };
-  if (loading) {
+  if (isSamePage) {
+    stateLabel = {
+      icon: <Hash className="size-3.5 shrink-0" aria-hidden="true" />,
+      text: t`Heading on this page`,
+      className: 'text-muted-foreground',
+    };
+  } else if (loading) {
     stateLabel = {
       icon: <Spinner className="size-3.5 shrink-0" aria-hidden="true" />,
       text: t`Loading`,

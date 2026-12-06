@@ -13,6 +13,7 @@ export interface WikiLinkAttrs {
 }
 
 const WIKI_LINK_PATTERN = /^\[\[([^[\]|#]+?)(?:#([^\]|]+?))?(?:\|([^\]]+?))?\]\]/;
+const SAME_PAGE_WIKI_LINK_PATTERN = /^\[\[#([^[\]|]+?)(?:\|([^\]]+?))?\]\]/;
 
 export function normalizeNullableString(value: unknown): string | null {
   if (typeof value !== 'string') return null;
@@ -27,6 +28,8 @@ export function parseWikiLink(src: string): {
   alias: string | null;
   anchor: string | null;
 } | null {
+  const samePage = src.match(SAME_PAGE_WIKI_LINK_PATTERN);
+  if (samePage) return parseSamePageWikiLink(samePage);
   const match = src.match(WIKI_LINK_PATTERN);
   if (!match) return null;
 
@@ -47,6 +50,23 @@ export function parseWikiLink(src: string): {
     anchor,
     alias,
   };
+}
+
+function parseSamePageWikiLink(match: RegExpMatchArray): ReturnType<typeof parseWikiLink> {
+  const { anchor, alias } = normalizeWikiSeparatorEscapes(
+    {
+      target: '',
+      anchor: normalizeNullableString(match[1]),
+      alias: normalizeNullableString(match[2]),
+    },
+    { separatorCrossed: match[2] !== undefined },
+  );
+  if (!anchor) return null;
+  return { type: 'wikilink', raw: match[0], target: '', anchor, alias };
+}
+
+export function isSamePageWikiLink(attrs: { target: string; anchor: string | null }): boolean {
+  return attrs.target === '' && attrs.anchor !== null && attrs.anchor !== '';
 }
 
 export function getWikiLinkText(attrs: Pick<WikiLinkAttrs, 'target' | 'alias' | 'anchor'>): string {
@@ -130,11 +150,12 @@ export const WikiLink = Node.create({
         getAttrs: (node) => {
           if (typeof node === 'string') return false;
           const target = node.getAttribute('data-target') ?? '';
-          if (!target) return false;
+          const anchor = normalizeNullableString(node.getAttribute('data-anchor'));
+          if (!target && !anchor) return false;
           return {
             target,
             alias: normalizeNullableString(node.getAttribute('data-alias')),
-            anchor: normalizeNullableString(node.getAttribute('data-anchor')),
+            anchor,
             resolved: false,
           };
         },

@@ -5,6 +5,7 @@ import { MarkdownManager } from '../markdown/index.ts';
 import { sharedExtensions } from './shared';
 import {
   getWikiLinkText,
+  isSamePageWikiLink,
   normalizeNullableString,
   parseWikiLink,
   renderWikiLink,
@@ -39,6 +40,56 @@ describe('parseWikiLink', () => {
   test('rejects invalid syntax', () => {
     expect(parseWikiLink('[Page]')).toBeNull();
     expect(parseWikiLink('[[ ]]')).toBeNull();
+  });
+});
+
+describe('parseWikiLink: same-page heading links', () => {
+  test('a link that starts with # has no page and names a heading of the page it is on', () => {
+    expect(parseWikiLink('[[#Heading]]')).toEqual({
+      type: 'wikilink',
+      raw: '[[#Heading]]',
+      target: '',
+      anchor: 'Heading',
+      alias: null,
+    });
+    expect(parseWikiLink('[[#Heading|Alias]]')).toMatchObject({ target: '', alias: 'Alias' });
+    expect(parseWikiLink(String.raw`[[#Heading\|Alias]]`)).toMatchObject({
+      target: '',
+      anchor: 'Heading',
+      alias: 'Alias',
+    });
+  });
+
+  test('a bare or blank hash is no link', () => {
+    expect(parseWikiLink('[[#]]')).toBeNull();
+    expect(parseWikiLink('[[# ]]')).toBeNull();
+    expect(parseWikiLink('[[# |Alias]]')).toBeNull();
+  });
+
+  test('isSamePageWikiLink tells same-page links from page links', () => {
+    expect(isSamePageWikiLink({ target: '', anchor: 'intro' })).toBe(true);
+    expect(isSamePageWikiLink({ target: 'Page', anchor: 'intro' })).toBe(false);
+    expect(isSamePageWikiLink({ target: '', anchor: null })).toBe(false);
+  });
+
+  test('the editor reads a same-page link as a wiki link with an empty target', () => {
+    const doc = schema.nodeFromJSON(mdManager.parse('See [[#Set up]] first.\n'));
+    const link = doc.firstChild?.child(1);
+    expect(link?.type.name).toBe('wikiLink');
+    expect(link?.attrs).toMatchObject({ target: '', anchor: 'Set up', alias: null });
+    expect(getWikiLinkText({ target: '', anchor: 'Set up', alias: null })).toBe('#Set up');
+  });
+
+  test('a hash with nothing after it, or only spaces, stays literal text', () => {
+    for (const source of ['[[#]]', '[[# ]]', '![[#Heading]]']) {
+      const doc = schema.nodeFromJSON(mdManager.parse(`${source}\n`));
+      let hasWikiLink = false;
+      doc.descendants((node) => {
+        if (node.type.name === 'wikiLink') hasWikiLink = true;
+      });
+      expect({ source, hasWikiLink }).toEqual({ source, hasWikiLink: false });
+      expect(mdManager.serialize(mdManager.parse(`${source}\n`)).trim()).toBe(source);
+    }
   });
 });
 
@@ -173,6 +224,8 @@ describe('wikiLink round-trip', () => {
     'Beta [[Page|Alias]]\n',
     'Gamma [[Page#Heading]]\n',
     'Delta [[Page#Heading|Alias]]\n',
+    'Epsilon [[#Heading]]\n',
+    'Zeta [[#Heading|Alias]]\n',
   ];
 
   for (const original of fixtures) {

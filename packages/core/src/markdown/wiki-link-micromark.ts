@@ -41,6 +41,8 @@ const tokenizeWikiLink: Tokenizer = (effects, ok, nok) => {
   let anchorSize = 0;
   let aliasSize = 0;
   let targetRaw = '';
+  let anchorRaw = '';
+  let samePage = false;
 
   return start;
 
@@ -56,8 +58,20 @@ const tokenizeWikiLink: Tokenizer = (effects, ok, nok) => {
     if (code !== CODE_LBRACKET) return nok(code);
     effects.consume(code);
     effects.exit('wikiLinkMarker');
+    return afterOpen as State;
+  }
+
+  function afterOpen(code: number | null): State | undefined {
+    if (code === CODE_HASH) {
+      samePage = true;
+      effects.enter('wikiLinkSeparator');
+      effects.consume(code);
+      effects.exit('wikiLinkSeparator');
+      effects.enter('wikiLinkAnchor');
+      return anchor as State;
+    }
     effects.enter('wikiLinkTarget');
-    return target as State;
+    return target(code);
   }
 
   function target(code: number | null): State | undefined {
@@ -91,16 +105,20 @@ const tokenizeWikiLink: Tokenizer = (effects, ok, nok) => {
     return target as State;
   }
 
+  function anchorMissing(): boolean {
+    return anchorSize === 0 || (samePage && separatorEscapeLeavesEmpty(anchorRaw));
+  }
+
   function anchor(code: number | null): State | undefined {
     if (code === null || code === -5 || code === -4 || code === -3) return nok(code);
     if (code === CODE_LBRACKET) return nok(code);
     if (code === CODE_RBRACKET) {
-      if (anchorSize === 0) return nok(code);
+      if (anchorMissing()) return nok(code);
       effects.exit('wikiLinkAnchor');
       return close1(code);
     }
     if (code === CODE_PIPE) {
-      if (anchorSize === 0) return nok(code);
+      if (anchorMissing()) return nok(code);
       effects.exit('wikiLinkAnchor');
       effects.enter('wikiLinkSeparator');
       effects.consume(code);
@@ -110,6 +128,7 @@ const tokenizeWikiLink: Tokenizer = (effects, ok, nok) => {
     }
     effects.consume(code);
     anchorSize++;
+    anchorRaw += characterForCode(code);
     return anchor as State;
   }
 

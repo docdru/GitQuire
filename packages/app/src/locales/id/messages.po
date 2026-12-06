@@ -3595,6 +3595,9 @@ msgstr "Judul H{level}: {text}"
 msgid "Heading levels"
 msgstr "Tingkat judul"
 
+msgid "Heading on this page"
+msgstr "Judul di halaman ini"
+
 msgid "Heading suggestions"
 msgstr "Saran judul"
 
@@ -4843,6 +4846,9 @@ msgstr "Tidak ada judul di {pageTarget}"
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "Tidak ada judul yang cocok dengan \"{trimmedAnchorQuery}\""
 
+msgid "No headings on this page"
+msgstr "Tidak ada judul di halaman ini"
+
 msgid "No headings yet."
 msgstr "Belum ada judul."
 
@@ -5397,9 +5403,6 @@ msgstr "Halaman"
 
 msgid "Page {page}"
 msgstr ""
-
-msgid "Page <0>*</0>"
-msgstr "Halaman <0>*</0>"
 
 msgid "Page headings error response did not match RFC 9457"
 msgstr "Respons galat judul halaman tidak sesuai RFC 9457"
@@ -7595,6 +7598,9 @@ msgstr "Yang ini perlu melihat file Anda, bukan hanya dokumen yang terbuka, sehi
 
 msgid "This pack is already set up here."
 msgstr "Paket ini sudah disiapkan di sini."
+
+msgid "This page"
+msgstr "Halaman ini"
 
 msgid "This page could not be loaded."
 msgstr ""

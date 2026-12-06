@@ -63,7 +63,7 @@ export function tokenizePropertyInlineLinks(text: string): PropertyInlineSegment
   while (i < text.length) {
     if (text[i] === '[' && text[i + 1] === '[') {
       const wiki = parseWikiLink(text.slice(i));
-      if (wiki) {
+      if (wiki?.target) {
         flushPlain(i);
         out.push({
           type: 'wikilink',

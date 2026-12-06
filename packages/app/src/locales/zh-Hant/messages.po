@@ -3599,6 +3599,9 @@ msgstr "第 {level} 級標題：{text}"
 msgid "Heading levels"
 msgstr "標題層級"
 
+msgid "Heading on this page"
+msgstr "本頁上的標題"
+
 msgid "Heading suggestions"
 msgstr "標題建議"
 
@@ -4847,6 +4850,9 @@ msgstr "{pageTarget} 中沒有標題"
 msgid "No headings match \"{trimmedAnchorQuery}\""
 msgstr "沒有標題符合「{trimmedAnchorQuery}」"
 
+msgid "No headings on this page"
+msgstr "本頁沒有標題"
+
 msgid "No headings yet."
 msgstr "還沒有標題。"
 
@@ -5401,9 +5407,6 @@ msgstr "頁"
 
 msgid "Page {page}"
 msgstr ""
-
-msgid "Page <0>*</0>"
-msgstr "頁面 <0>*</0>"
 
 msgid "Page headings error response did not match RFC 9457"
 msgstr "頁面標題的錯誤回應不符合 RFC 9457"
@@ -7599,6 +7602,9 @@ msgstr "這個需要查看您的文件，而不僅僅是打開的文檔，因此
 
 msgid "This pack is already set up here."
 msgstr "這個套件在這裡已經設定好了。"
+
+msgid "This page"
+msgstr "本頁"
 
 msgid "This page could not be loaded."
 msgstr ""
