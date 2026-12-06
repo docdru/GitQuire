@@ -1861,6 +1861,9 @@ msgstr "تم نسخ {selectedSlot}"
 msgid "Copied full path"
 msgstr "تم نسخ المسار الكامل"
 
+msgid "Copied link to heading"
+msgstr "تم نسخ رابط العنوان"
+
 msgid "Copied presentation link"
 msgstr ""
 
@@ -1899,6 +1902,9 @@ msgstr "نسخ المسار الكامل"
 
 msgid "Copy full path, No workspace"
 msgstr "نسخ المسار الكامل، لا مساحة عمل"
+
+msgid "Copy link to this heading"
+msgstr "نسخ رابط هذا العنوان"
 
 msgid "Copy path"
 msgstr "نسخ المسار"
