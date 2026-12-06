@@ -255,6 +255,7 @@ export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
         view(view) {
           let destroyed = false;
           let recheck: ReturnType<typeof setTimeout> | null = null;
+          let onVisible: (() => void) | null = null;
           const waiting = new Set<string>();
           const refresh = () => {
             if (destroyed || view.isDestroyed) return;
@@ -264,7 +265,19 @@ export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
             if (recheck !== null || destroyed) return;
             recheck = setTimeout(() => {
               recheck = null;
-              refresh();
+              if (document.visibilityState !== 'hidden') {
+                refresh();
+                return;
+              }
+              if (onVisible) return;
+              const listener = () => {
+                if (document.visibilityState === 'hidden') return;
+                document.removeEventListener('visibilitychange', listener);
+                onVisible = null;
+                refresh();
+              };
+              onVisible = listener;
+              document.addEventListener('visibilitychange', listener);
             }, REMOTE_TTL_MS + 1);
           };
           const fetchWanted = () => {
@@ -289,6 +302,7 @@ export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
             destroy() {
               destroyed = true;
               if (recheck !== null) clearTimeout(recheck);
+              if (onVisible) document.removeEventListener('visibilitychange', onVisible);
               unsubscribePageList();
               unsubscribePolicy();
             },
