@@ -2782,6 +2782,36 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     return renamedAssets;
   }
 
+  async function headingRenameScanSet(
+    targetDocName: string,
+    docNames: readonly string[],
+  ): Promise<ReadonlySet<string>> {
+    if (!derivedDocumentIndex) return new Set(docNames);
+    const scan = new Set<string>(hocuspocus.documents.keys());
+    for (const entry of await derivedDocumentIndex.getBacklinks(targetDocName)) {
+      scan.add(entry.source);
+    }
+    const inventory = await derivedDocumentIndex.getRenameSourceInventory();
+    const indexed = new Map(inventory.map((entry) => [entry.docName, entry.indexedMtimeMs]));
+    const unchecked = docNames.filter((docName) => !scan.has(docName));
+    for (let offset = 0; offset < unchecked.length; offset += 128) {
+      const batch = unchecked.slice(offset, offset + 128);
+      const changed = await Promise.all(
+        batch.map(async (docName) => {
+          if (!indexed.has(docName)) return docName;
+          try {
+            const filePath = resolveContentEntryPath(contentDir, 'file', docName);
+            return indexed.get(docName) !== (await stat(filePath)).mtimeMs ? docName : null;
+          } catch {
+            return docName;
+          }
+        }),
+      );
+      for (const docName of changed) if (docName) scan.add(docName);
+    }
+    return scan;
+  }
+
   async function _performHeadingRename(
     rename: HeadingRename,
   ): Promise<{ rewrittenDocs: ManagedRenameRewrittenDoc[] }> {
@@ -2792,8 +2822,10 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
         async (span) => {
           const docNames = [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b));
           const lookup = buildProjectWikiLinkLookup(docNames);
+          const scanSet = await headingRenameScanSet(rename.docName, docNames);
           const candidates: string[] = [];
           for (const docName of docNames) {
+            if (!scanSet.has(docName)) continue;
             if (docName === rename.docName) continue;
             if (isPersistenceExcludedDoc(docName) || isDocNameContentExcluded(docName)) continue;
             const content = readCurrentDocumentContent(docName);

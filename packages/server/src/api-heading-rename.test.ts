@@ -5,6 +5,7 @@ import {
   readFileSync,
   rmSync,
   statSync,
+  utimesSync,
   writeFileSync,
 } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -84,9 +85,11 @@ async function renameHeading(
   contentDir: string,
   body: unknown,
   hocuspocus?: HocuspocusOption,
+  afterIndex?: () => void,
 ): Promise<CapturedResponse> {
   const backlinkIndex = new BacklinkIndex({ projectDir: contentDir, contentDir });
   await backlinkIndex.rebuildFromDisk();
+  afterIndex?.();
   const ext = createApiExtension({
     hocuspocus:
       hocuspocus ??
@@ -177,6 +180,27 @@ describe('/api/rename-heading', () => {
     expect(document.getText('source').toString()).toBe('See [[setup#install-the-app]].\n');
     expect(readFileSync(join(dir, 'plan.md'), 'utf-8')).toBe('See [[setup#install-the-app]].\n');
     await conn.disconnect();
+  });
+
+  test('finds pages the link index has not seen yet', async () => {
+    writeFileSync(join(dir, 'setup.md'), '# Setup\n\n## Install the app\n', 'utf-8');
+    writeFileSync(join(dir, 'old.md'), 'Nothing here.\n', 'utf-8');
+    const result = await renameHeading(
+      dir,
+      {
+        docName: 'setup',
+        renames: [{ fromSlug: 'install', toSlug: 'install-the-app', toText: 'Install the app' }],
+      },
+      undefined,
+      () => {
+        writeFileSync(join(dir, 'new.md'), 'See [[setup#install]].\n', 'utf-8');
+        writeFileSync(join(dir, 'old.md'), 'Now [[setup#install]].\n', 'utf-8');
+        utimesSync(join(dir, 'old.md'), new Date(), new Date(Date.now() + 5_000));
+      },
+    );
+    expect(result.status).toBe(200);
+    expect(readFileSync(join(dir, 'new.md'), 'utf-8')).toBe('See [[setup#install-the-app]].\n');
+    expect(readFileSync(join(dir, 'old.md'), 'utf-8')).toBe('Now [[setup#install-the-app]].\n');
   });
 
   test('refuses slugs that are not heading slugs', async () => {
