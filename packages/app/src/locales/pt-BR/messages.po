@@ -1857,6 +1857,9 @@ msgstr "Cópia de {selectedSlot} concluída"
 msgid "Copied full path"
 msgstr "Caminho completo copiado"
 
+msgid "Copied link to heading"
+msgstr "Link para o título copiado"
+
 msgid "Copied presentation link"
 msgstr ""
 
@@ -1895,6 +1898,9 @@ msgstr "Copiar caminho completo"
 
 msgid "Copy full path, No workspace"
 msgstr "Copiar caminho completo, sem espaço de trabalho"
+
+msgid "Copy link to this heading"
+msgstr "Copiar link para este título"
 
 msgid "Copy path"
 msgstr "Copiar caminho"
