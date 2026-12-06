@@ -50,6 +50,7 @@ function buildGroup(overrides: Partial<Deps> = {}) {
     _performAssetRename: () => Promise.reject(new Error('not dispatched')),
     _performDocumentToFileRename: () => Promise.reject(new Error('not dispatched')),
     _performManagedRenameForDocs: () => Promise.reject(new Error('not dispatched')),
+    _performHeadingRename: () => Promise.reject(new Error('not dispatched')),
     isValidRelativeContentPath: () => false,
     ...overrides,
   });
@@ -81,13 +82,14 @@ const FAMILY_PATHS = [
   '/api/create-folder',
   '/api/duplicate-path',
   '/api/rename-path',
+  '/api/rename-heading',
   '/api/delete-path',
   '/api/trash/cleanup',
   '/api/upload',
 ];
 
 describe('createFileOpsRoutes table', () => {
-  test('registers exactly the seven file-ops paths', () => {
+  test('registers exactly the eight file-ops paths', () => {
     expect([...buildGroup().paths].sort()).toEqual([...FAMILY_PATHS].sort());
   });
 
@@ -112,6 +114,30 @@ describe('rename-path conflict envelope', () => {
     const { res, captured } = makeRes();
     await resolved.dispatch(
       makeReq('/api/rename-path', { kind: 'file', fromPath: 'a', toPath: 'b' }),
+      res,
+    );
+    expect(captured.status).toBe(409);
+    expect((JSON.parse(captured.body) as { type?: string }).type).toBe(
+      'urn:ok:error:doc-in-conflict',
+    );
+  });
+});
+
+describe('rename-heading conflict envelope', () => {
+  test('maps a DocInConflictError from the heading rewrite to a 409 doc-in-conflict', async () => {
+    const group = buildGroup({
+      isValidRelativeContentPath: () => true,
+      _performHeadingRename: () => Promise.reject(new DocInConflictError({ file: 'plan.md' })),
+    });
+    const resolved = group.table.resolve('/api/rename-heading');
+    if (!resolved?.dispatch)
+      throw new Error('rename-heading did not resolve to a dispatch handler');
+    const { res, captured } = makeRes();
+    await resolved.dispatch(
+      makeReq('/api/rename-heading', {
+        docName: 'setup',
+        renames: [{ fromSlug: 'install', toSlug: 'setup', toText: 'Setup' }],
+      }),
       res,
     );
     expect(captured.status).toBe(409);

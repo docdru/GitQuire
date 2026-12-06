@@ -1975,6 +1975,9 @@ msgstr "Nie udało się zapisać ustawienia synchronizacji: {detail}"
 msgid "Could not start creating a new item"
 msgstr "Nie udało się rozpocząć tworzenia nowego elementu"
 
+msgid "Could not update links to the renamed heading in other pages"
+msgstr "Nie udało się zaktualizować linków do nagłówka o zmienionej nazwie na innych stronach"
+
 msgid "Could not update sidebar settings"
 msgstr "Nie udało się zaktualizować ustawień panelu bocznego"
 
@@ -8012,6 +8015,9 @@ msgstr "Zaktualizowano {updatedRelative}"
 
 msgid "updated folder properties"
 msgstr "zaktualizowano właściwości folderu"
+
+msgid "Updated links to the renamed heading in other pages"
+msgstr "Zaktualizowano linki do nagłówka o zmienionej nazwie na innych stronach"
 
 msgid "Updates flow in"
 msgstr "Napływające aktualizacje"

@@ -16,6 +16,7 @@ import {
   PagesSuccessSchema,
   ProblemTypeSchema,
   RenamedDocMappingSchema,
+  RenameHeadingRequestSchema,
   RenamePathRequestSchema,
   RenamePathSuccessSchema,
   RenameRewrittenDocSchema,
@@ -369,5 +370,33 @@ describe('RollbackSuccessSchema', () => {
 describe('PagesSuccessSchema under zod/compile', () => {
   test('compiles as a whole schema in strict mode', () => {
     expect(() => z.compile(PagesSuccessSchema, { strict: true })).not.toThrow();
+  });
+});
+
+describe('RenameHeadingRequestSchema', () => {
+  const change = { fromSlug: 'install', toSlug: 'install-the-app', toText: 'Install the app' };
+
+  test('accepts real heading slugs', () => {
+    expect(RenameHeadingRequestSchema.safeParse({ docName: 'a', renames: [change] }).success).toBe(
+      true,
+    );
+  });
+
+  test.each([
+    ['a value that is not a slug', { ...change, toSlug: 'Install ]]' }],
+    ['a slug over 500 characters', { ...change, toSlug: 'a'.repeat(501) }],
+    ['text over 1000 characters', { ...change, toText: 'a'.repeat(1001) }],
+  ])('refuses %s', (_name, bad) => {
+    expect(RenameHeadingRequestSchema.safeParse({ docName: 'a', renames: [bad] }).success).toBe(
+      false,
+    );
+  });
+
+  test('takes 1 to 100 renames', () => {
+    expect(RenameHeadingRequestSchema.safeParse({ docName: 'a', renames: [] }).success).toBe(false);
+    const many = Array.from({ length: 101 }, () => change);
+    expect(RenameHeadingRequestSchema.safeParse({ docName: 'a', renames: many }).success).toBe(
+      false,
+    );
   });
 });

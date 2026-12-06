@@ -27,6 +27,7 @@ const REQUIRED_HANDLERS = [
   'handleCreatePage',
   'handleCreateFolder',
   'handleRenamePath',
+  'handleRenameHeading',
   'handleDeletePath',
   'handleDuplicatePath',
   'handleTrashCleanup',

@@ -1975,6 +1975,9 @@ msgstr "Impossible d'enregistrer la préférence de synchronisation : {detail}"
 msgid "Could not start creating a new item"
 msgstr "Impossible de commencer la création d'un nouvel élément"
 
+msgid "Could not update links to the renamed heading in other pages"
+msgstr "Impossible de mettre à jour les liens vers le titre renommé dans les autres pages"
+
 msgid "Could not update sidebar settings"
 msgstr "Impossible de mettre à jour les paramètres de la barre latérale"
 
@@ -8012,6 +8015,9 @@ msgstr "Mis à jour {updatedRelative}"
 
 msgid "updated folder properties"
 msgstr "propriétés du dossier mises à jour"
+
+msgid "Updated links to the renamed heading in other pages"
+msgstr "Les liens vers le titre renommé ont été mis à jour dans les autres pages"
 
 msgid "Updates flow in"
 msgstr "Les mises à jour arrivent"
