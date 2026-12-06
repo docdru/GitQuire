@@ -1,6 +1,7 @@
 import { sharedExtensions as coreExtensions } from '@gitquire/core/extensions/shared';
 import { type AnyExtension, Extension } from '@tiptap/core';
 import FileHandler from '@tiptap/extension-file-handler';
+import { HeadingRename, sendHeadingRenames } from '../../gitquire-links/heading-rename';
 import { KeyboardNav } from '../block-ux/keyboard-nav';
 import { TiptapFindReplace } from '../find-replace/tiptap-find-replace-extension';
 import { GfmAutolink } from '../gfm-autolink-plugin';
@@ -98,6 +99,7 @@ export const sharedExtensions = [
     },
   }),
   HeadingAnchors,
+  HeadingRename.configure({ send: sendHeadingRenames }),
   TableOfContents,
   TiptapFindReplace,
   TagClickPlugin,

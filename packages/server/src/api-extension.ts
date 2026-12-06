@@ -281,7 +281,9 @@ import {
 } from './managed-rename-journal.ts';
 import {
   createWikiRenameContext,
+  type HeadingRename,
   rewriteAssetReferencesForRename,
+  rewriteHeadingLinks,
   rewriteWikiLinksForRenameMap,
   type WikiRenameContext,
   wikiLinkRenameDestination,
@@ -294,6 +296,7 @@ import {
 } from './metrics.ts';
 import { isWithinDir, toPosix } from './path-utils.ts';
 import { assertProjectContentSubtree } from './project-content-scope.ts';
+import { buildProjectWikiLinkLookup } from './project-wiki-link-lookup.ts';
 import { isValidRelativeContentPath } from './relative-content-path.ts';
 import { followRenameRecords } from './rename-records.ts';
 import { ServerMutationShuttingDownError } from './server-content-policy.ts';
@@ -2779,6 +2782,115 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     return renamedAssets;
   }
 
+  async function headingRenameScanSet(
+    targetDocName: string,
+    docNames: readonly string[],
+  ): Promise<ReadonlySet<string>> {
+    if (!derivedDocumentIndex) return new Set(docNames);
+    const scan = new Set<string>(hocuspocus.documents.keys());
+    for (const entry of await derivedDocumentIndex.getBacklinks(targetDocName)) {
+      scan.add(entry.source);
+    }
+    const inventory = await derivedDocumentIndex.getRenameSourceInventory();
+    const indexed = new Map(inventory.map((entry) => [entry.docName, entry.indexedMtimeMs]));
+    const unchecked = docNames.filter((docName) => !scan.has(docName));
+    for (let offset = 0; offset < unchecked.length; offset += 128) {
+      const batch = unchecked.slice(offset, offset + 128);
+      const changed = await Promise.all(
+        batch.map(async (docName) => {
+          if (!indexed.has(docName)) return docName;
+          try {
+            const filePath = resolveContentEntryPath(contentDir, 'file', docName);
+            return indexed.get(docName) !== (await stat(filePath)).mtimeMs ? docName : null;
+          } catch {
+            return docName;
+          }
+        }),
+      );
+      for (const docName of changed) if (docName) scan.add(docName);
+    }
+    return scan;
+  }
+
+  async function _performHeadingRename(
+    rename: HeadingRename,
+  ): Promise<{ rewrittenDocs: ManagedRenameRewrittenDoc[] }> {
+    return runSerialized(async () =>
+      withSpan(
+        'rename.executeHeadingRewrites',
+        { attributes: { 'rename.kind': 'heading' } },
+        async (span) => {
+          const docNames = [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b));
+          const lookup = buildProjectWikiLinkLookup(docNames);
+          const scanSet = await headingRenameScanSet(rename.docName, docNames);
+          const candidates: string[] = [];
+          for (const docName of docNames) {
+            if (!scanSet.has(docName)) continue;
+            if (docName === rename.docName) continue;
+            if (isPersistenceExcludedDoc(docName) || isDocNameContentExcluded(docName)) continue;
+            const content = readCurrentDocumentContent(docName);
+            if (typeof content !== 'string') continue;
+            if (rewriteHeadingLinks(content, docName, rename, lookup).rewrites > 0) {
+              candidates.push(docName);
+            }
+          }
+          const pending: Array<{ docName: string; markdown: string; rewrites: number }> = [];
+          for (const docName of candidates) {
+            await reconcileDiskBeforeAgentWrite(
+              durabilityState,
+              hocuspocus,
+              docName,
+              contentDir,
+              undefined,
+              getBridgeLossReporter?.(),
+              conflicts,
+              mergeHistory,
+            );
+            const content = readCurrentDocumentContent(docName);
+            if (typeof content !== 'string') continue;
+            const rewritten = rewriteHeadingLinks(content, docName, rename, lookup);
+            if (rewritten.rewrites === 0) continue;
+            pending.push({ docName, ...rewritten });
+          }
+          span.setAttribute('rename.rewrite_candidates', pending.length);
+          assertRewriteTargetsNotConflicted(pending.map((entry) => entry.docName));
+
+          const rewrittenDocs: ManagedRenameRewrittenDoc[] = [];
+          const derivedMutations: DerivedDocumentIndexMutation[] = [];
+          for (const entry of pending) {
+            const document = hocuspocus.documents.get(entry.docName);
+            let result: ManagedRenameRewriteSummary = entry;
+            if (document) {
+              document.transact(() => {
+                const ytext = document.getText('source');
+                result = rewriteHeadingLinks(ytext.toString(), entry.docName, rename, lookup);
+                if (result.rewrites === 0) return;
+                composeAndWriteRawBody(document, result.markdown, 'managed-rename', false);
+              }, MANAGED_RENAME_ORIGIN);
+            } else {
+              const latest = readCurrentDocumentContent(entry.docName);
+              result =
+                typeof latest === 'string'
+                  ? rewriteHeadingLinks(latest, entry.docName, rename, lookup)
+                  : { markdown: '', rewrites: 0 };
+            }
+            if (result.rewrites === 0) continue;
+            writeManagedRenameDocumentToDisk(entry.docName, result.markdown, document);
+            derivedMutations.push({
+              kind: 'link-rewrite',
+              documentName: entry.docName,
+              markdown: result.markdown,
+            });
+            rewrittenDocs.push({ docName: entry.docName, rewrites: result.rewrites });
+          }
+          await recordDerivedMutationsBestEffort(derivedMutations, 'heading-rename');
+          span.setAttribute('rename.rewrite_count', rewrittenDocs.length);
+          return { rewrittenDocs };
+        },
+      ),
+    );
+  }
+
   async function _performAssetRename(
     fromPath: string,
     toPath: string,
@@ -4741,6 +4853,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     _performAssetRename,
     _performDocumentToFileRename,
     _performManagedRenameForDocs,
+    _performHeadingRename,
     isValidRelativeContentPath,
   });
   const seedRoutes = createSeedRoutes({

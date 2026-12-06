@@ -1975,6 +1975,9 @@ msgstr "無法儲存同步偏好設定：{detail}"
 msgid "Could not start creating a new item"
 msgstr "無法開始建立新項目"
 
+msgid "Could not update links to the renamed heading in other pages"
+msgstr "無法更新其他頁面中指向重新命名標題的連結"
+
 msgid "Could not update sidebar settings"
 msgstr "無法更新側邊欄設定"
 
@@ -8012,6 +8015,9 @@ msgstr "更新於 {updatedRelative}"
 
 msgid "updated folder properties"
 msgstr "已更新資料夾屬性"
+
+msgid "Updated links to the renamed heading in other pages"
+msgstr "已更新其他頁面中指向重新命名標題的連結"
 
 msgid "Updates flow in"
 msgstr "更新會自動流入"

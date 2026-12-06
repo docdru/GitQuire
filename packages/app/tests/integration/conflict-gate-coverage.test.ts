@@ -31,6 +31,7 @@ const REQUIRED_HANDLERS = [
   'handleAgentUndo',
   'handleRollback',
   'handleRenamePath',
+  'handleRenameHeading',
   'handleDeletePath',
   'handleDuplicatePath',
   'handleTemplate',
