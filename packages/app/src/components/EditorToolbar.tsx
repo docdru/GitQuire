@@ -1,11 +1,12 @@
 // oxlint-disable gq/no-physical-direction-utility -- pre-rule backlog — physical margin/padding/inset utilities predate the rule; drain by swapping ml/mr → ms/me, pl/pr → ps/pe, left/right → start/end, then deleting this line. See https://github.com/inkeep/open-knowledge/blob/main/lint-plugins/gq-rules/README.md#no-physical-direction-utility
 
 import { isEditableTextDocFile } from '@gitquire/core/constants/code-languages';
-import { isExcalidrawDocFile } from '@gitquire/core/constants/upload';
+import { isExcalidrawDocFile, isMarkdownDocFile } from '@gitquire/core/constants/upload';
 import type { LintDiagnostic } from '@gitquire/core/markdown/lint';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import { AddPropertiesButton } from '@/components/AddPropertiesButton';
 import type { EditorModeValue } from '@/editor/use-editor-mode.ts';
+import { PresentButton } from '@/gitquire-presentation/PresentButton';
 import { NO_RESERVED_KEYS, withoutReservedProperties } from '@/lib/reserved-property-keys';
 import { EditorBreadcrumb } from './EditorBreadcrumb';
 import { EditorModeToggle } from './EditorModeToggle';
@@ -35,6 +36,9 @@ export function EditorToolbar({
 }: EditorToolbarProps) {
   const stageableProblems = withoutReservedProperties(frontmatterProblems, NO_RESERVED_KEYS);
   const problemMessages = stageableProblems.map((diagnostic) => diagnostic.message);
+  const showPageControls =
+    activeDocName === null ||
+    !(isEditableTextDocFile(activeDocName) || isExcalidrawDocFile(activeDocName));
   const showDocumentAddPropertyButton =
     showAddPropertyButton && (activeDocName === null || !isEditableTextDocFile(activeDocName));
   return (
@@ -53,15 +57,17 @@ export function EditorToolbar({
               />
             )}
           </div>
-          <div className="pointer-events-auto flex justify-center">
-            {activeDocName !== null &&
-            (isEditableTextDocFile(activeDocName) || isExcalidrawDocFile(activeDocName)) ? null : (
+          <div className="pointer-events-auto flex justify-center gap-1">
+            {showPageControls ? (
               <EditorModeToggle
                 isSourceMode={isSourceMode}
                 onModeChange={onModeChange}
                 sourceDisabled={sourceDisabled}
               />
-            )}
+            ) : null}
+            {activeDocName !== null && isMarkdownDocFile(activeDocName) ? (
+              <PresentButton docName={activeDocName} />
+            ) : null}
           </div>
         </div>
       </div>

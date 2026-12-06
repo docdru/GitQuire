@@ -6703,6 +6703,9 @@ msgstr "사이드바 표시"
 msgid "Show source"
 msgstr "소스 보기"
 
+msgid "Show the open page as full-screen slides."
+msgstr ""
+
 msgid "Show where I am mentioned"
 msgstr ""
 

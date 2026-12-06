@@ -6699,6 +6699,9 @@ msgstr "Tampilkan bilah sisi"
 msgid "Show source"
 msgstr "Tampilkan sumber"
 
+msgid "Show the open page as full-screen slides."
+msgstr ""
+
 msgid "Show where I am mentioned"
 msgstr ""
 

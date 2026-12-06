@@ -151,6 +151,14 @@ const KEYBOARD_SHORTCUT_DEFINITIONS = [
     bindings: [paneBinding('⌥⌘ X', 'KeyX', 'Alt Shift X')],
   },
   {
+    id: 'present-page',
+    category: 'general',
+    title: msg`Present page`,
+    description: msg`Show the open page as full-screen slides.`,
+    scope: msg`Editor`,
+    bindings: [paneBinding('⌥⌘ Enter', 'Enter', 'Alt Shift Enter')],
+  },
+  {
     id: 'toggle-agent-panel',
     category: 'general',
     title: msg`Show or hide AI chat`,

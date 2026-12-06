@@ -6703,6 +6703,9 @@ msgstr "Show sidebar"
 msgid "Show source"
 msgstr "Show source"
 
+msgid "Show the open page as full-screen slides."
+msgstr "Show the open page as full-screen slides."
+
 msgid "Show where I am mentioned"
 msgstr "Show where I am mentioned"
 
