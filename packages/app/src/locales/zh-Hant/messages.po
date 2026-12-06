@@ -5402,9 +5402,6 @@ msgstr "頁"
 msgid "Page {page}"
 msgstr ""
 
-msgid "Page <0>*</0>"
-msgstr "頁面 <0>*</0>"
-
 msgid "Page headings error response did not match RFC 9457"
 msgstr "頁面標題的錯誤回應不符合 RFC 9457"
 

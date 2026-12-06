@@ -5402,9 +5402,6 @@ msgstr "صفحہ"
 msgid "Page {page}"
 msgstr ""
 
-msgid "Page <0>*</0>"
-msgstr "صفحہ <0>*</0>"
-
 msgid "Page headings error response did not match RFC 9457"
 msgstr "صفحے کے عنوانات کی خرابی کا جواب RFC 9457 سے میل نہیں کھایا"
 

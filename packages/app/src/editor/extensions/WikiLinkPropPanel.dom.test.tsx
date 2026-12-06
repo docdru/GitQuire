@@ -59,8 +59,8 @@ vi.doMock('../../components/PageListContext', () => ({
 
 afterEach(cleanup);
 
-function makeEditor(target: string): Editor {
-  const node = { attrs: { target, alias: null, anchor: null }, nodeSize: 1 };
+function makeEditor(target: string, anchor: string | null = null): Editor {
+  const node = { attrs: { target, alias: null, anchor }, nodeSize: 1 };
   return {
     state: {
       doc: {
@@ -73,12 +73,12 @@ function makeEditor(target: string): Editor {
   } as unknown as Editor;
 }
 
-async function renderPanel(target: string) {
+async function renderPanel(target: string, anchor: string | null = null) {
   const { WikiLinkPropPanel } = await import('./WikiLinkPropPanel');
   return render(
     <TooltipProvider>
       <WikiLinkPropPanel
-        editor={makeEditor(target)}
+        editor={makeEditor(target, anchor)}
         getPos={() => 1}
         onClose={() => {}}
         onNavigate={() => true}
@@ -134,5 +134,25 @@ describe('WikiLinkPropPanel — creating the missing page navigates to it', () =
     await waitFor(() => {
       expect(docNameFromHash(window.location.hash)).toBe('ghost/# 2 - Tokens');
     });
+  });
+});
+
+describe('WikiLinkPropPanel — same-page heading link', () => {
+  test('shows the heading icon and no create-page action', async () => {
+    const { container } = await renderPanel('', 'setup');
+
+    expect(container.querySelector('.lucide-hash')).toBeTruthy();
+    expect(container.querySelector('.lucide-circle-alert')).toBeNull();
+    expect(container.querySelector('[data-slot="wiki-link-prop-panel-create"]')).toBeNull();
+  });
+
+  test('the edit dialog saves with an empty page while a heading is set', async () => {
+    const { container } = await renderPanel('', 'setup');
+
+    fireEvent.click(container.querySelector('[data-slot="wiki-link-prop-panel-edit"]') as Element);
+    const save = await screen.findByRole('button', { name: 'Save' });
+    expect((save as HTMLButtonElement).disabled).toBe(false);
+    const page = document.querySelector('input[aria-required]');
+    expect(page?.getAttribute('aria-required')).toBe('false');
   });
 });
