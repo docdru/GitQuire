@@ -38,12 +38,10 @@ interface RemoteEntry {
 
 const remoteAnchors = new Map<string, RemoteEntry>();
 const inflight = new Map<string, Promise<void>>();
-const staleDocNames = new Set<string>();
 
 export function __resetHeadingLinkCheckForTests(): void {
   remoteAnchors.clear();
   inflight.clear();
-  staleDocNames.clear();
 }
 
 function decodeAnchor(anchor: string): string {
@@ -180,10 +178,14 @@ export function checkHeadingLinks(
   return { decorations: DecorationSet.create(doc, decos), wanted };
 }
 
-function lookupRemote(docName: string, now: number): PageAnchors | 'pending' | null {
+function lookupRemote(
+  docName: string,
+  now: number,
+  stale: Set<string>,
+): PageAnchors | 'pending' | null {
   const entry = remoteAnchors.get(docName);
   if (!entry) return 'pending';
-  if (now - entry.fetchedAt > REMOTE_TTL_MS) staleDocNames.add(docName);
+  if (now - entry.fetchedAt > REMOTE_TTL_MS) stale.add(docName);
   return entry.anchors;
 }
 
@@ -206,7 +208,6 @@ function fetchRemoteAnchors(
     })
     .finally(() => {
       inflight.delete(docName);
-      staleDocNames.delete(docName);
     });
   inflight.set(docName, request);
   return request;
@@ -221,9 +222,11 @@ interface HeadingLinkCheckOptions {
 function computeFor(editor: Editor, doc: PmNode): HeadingLinkCheckResult {
   if (!isLinkValidationVisible()) return { decorations: DecorationSet.empty, wanted: new Set() };
   const now = Date.now();
-  return checkHeadingLinks(doc, getEditorDocName(editor), getPageListCache(), (docName) =>
-    lookupRemote(docName, now),
+  const stale = new Set<string>();
+  const result = checkHeadingLinks(doc, getEditorDocName(editor), getPageListCache(), (docName) =>
+    lookupRemote(docName, now, stale),
   );
+  return { decorations: result.decorations, wanted: new Set([...result.wanted, ...stale]) };
 }
 
 export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
@@ -267,7 +270,7 @@ export const HeadingLinkCheck = Extension.create<HeadingLinkCheckOptions>({
           const fetchWanted = () => {
             if (!fetchHeadings) return;
             const result = headingLinkCheckKey.getState(view.state);
-            const docNames = new Set([...(result?.wanted ?? []), ...staleDocNames]);
+            const docNames = result?.wanted ?? new Set<string>();
             for (const docName of docNames) {
               if (waiting.has(docName)) continue;
               waiting.add(docName);
