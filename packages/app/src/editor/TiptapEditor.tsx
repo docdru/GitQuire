@@ -203,13 +203,13 @@ function repairDetachedEditorContent(editor: Editor, portalTarget: HTMLElement):
 
 type ProsemirrorMapping = ReturnType<typeof initProseMirrorDoc>['mapping'];
 
-function buildClipboardState() {
+function buildClipboardState(getDocName: () => string | null) {
   const mdManager = new MarkdownManager({ extensions: coreExtensions });
   return {
     mdManager,
     text: createClipboardTextSerializer({ mdManager }),
     html: createClipboardHtmlSerializer({ mdManager }),
-    paste: createHandlePaste({ mdManager }),
+    paste: createHandlePaste({ mdManager, getDocName }),
     copy: createCopyCutHandler({ mdManager }),
     drop: createHandleDrop({ mdManager }),
   };
@@ -472,7 +472,9 @@ export const TiptapEditor: FC<TiptapEditorProps> = ({
   const { principal, activeDocName, recycleDocument } = useDocumentContext();
   const docName = provider.configuration.name ?? '';
 
-  const [clipboard] = useState(buildClipboardState);
+  const [clipboard] = useState(() =>
+    buildClipboardState(() => provider.configuration.name ?? null),
+  );
 
   const [construct] = useState(() => () => {
     const ctorStart = performance.now();

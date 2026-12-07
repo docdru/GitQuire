@@ -7,6 +7,7 @@ import type { JSONContent } from '@tiptap/core';
 import { Fragment, type Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { type EditorState, NodeSelection, TextSelection, type Transaction } from '@tiptap/pm/state';
 import type { EditorView } from '@tiptap/pm/view';
+import { headingLinkFromPastedUrl } from '../../gitquire-links/heading-link-paste.ts';
 import { PREVENT_AUTOLINK_META } from '../gfm-autolink-plugin.ts';
 import { GQ_INTERNAL_CLIPBOARD_MIME } from './comment-scrub.ts';
 import { type ClipboardSource, detectSource } from './detect-source.ts';
@@ -24,6 +25,7 @@ import { pasteShiftHeld } from './shift-tracker.ts';
 
 interface PasteDispatcherDeps {
   mdManager: MarkdownManager;
+  getDocName?: () => string | null;
 }
 
 type DispatchSurface = 'paste' | 'drop';
@@ -84,6 +86,11 @@ function handleDropOrPaste(
         return true;
       }
     } else {
+      if (deps.getDocName && tryHeadingLink(view, plain, deps.getDocName())) {
+        logSourceDetected({ view: 'wysiwyg', branch: 'url', source });
+        logIfSlow(start, { op: surface, view: 'wysiwyg', branch: 'url', source });
+        return true;
+      }
       const gfmToken = detectLoneGfmUrl(plain);
       if (gfmToken && tryBranchMarkdown(view, gfmToken, deps, 'url', source)) {
         logSourceDetected({ view: 'wysiwyg', branch: 'url', source });
@@ -238,6 +245,16 @@ function linkifySelection(view: EditorView, href: string, source: ClipboardSourc
     notifyPasteDegraded('wysiwyg', t`Pasted without linking — the link could not be applied.`);
     return false;
   }
+}
+
+function tryHeadingLink(view: EditorView, plain: string, docName: string | null): boolean {
+  const attrs = headingLinkFromPastedUrl(plain, docName);
+  if (!attrs) return false;
+  const { schema, tr } = view.state;
+  const wikiLinkType = schema.nodes.wikiLink;
+  if (!wikiLinkType) return false;
+  view.dispatch(tr.replaceSelectionWith(wikiLinkType.create(attrs)).scrollIntoView());
+  return true;
 }
 
 function insertPlainText(view: EditorView, text: string): void {
