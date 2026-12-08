@@ -16,8 +16,6 @@ export const OPEN_KNOWLEDGE_MCP_TOOLS = [
   'workspace',
   'preview_url',
   'share_link',
-  'lint',
-  'audit',
   'write',
   'edit',
   'delete',

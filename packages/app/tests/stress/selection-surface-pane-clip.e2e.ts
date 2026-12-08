@@ -1143,14 +1143,14 @@ test('suggestion picker stays inside the pane when the caret sits mid-pane', asy
 
 test.describe('markdown-lint hover callout', () => {
   const LINT_PARAGRAPH =
-    'A wrapping paragraph with\ta hard tab in the middle of it, long enough that it spans ' +
+    'A wrapping paragraph with a [[Wiki Target]] link in the middle of it, long enough that it spans ' +
     'more than one visual line in the editor so a pointer can rest anywhere along its width.';
 
   test.beforeEach(({ workerServer }) => {
     mkdirSync(join(workerServer.contentDir, '.gitquire'), { recursive: true });
     writeFileSync(
       join(workerServer.contentDir, '.gitquire', 'config.yml'),
-      'contentRules:\n  markdownlint:\n    enabled: true\n',
+      'contentRules:\n  okf:\n    enabled: true\n',
       'utf-8',
     );
   });

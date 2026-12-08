@@ -28,7 +28,7 @@ test.describe('multi-agent presence — sectioned PresenceBar (FR-9)', () => {
     const configDir = join(workerServer.contentDir, '.gitquire');
     const configPath = join(configDir, 'config.yml');
     const originalConfig = existsSync(configPath) ? readFileSync(configPath) : null;
-    const callerConfig = 'contentRules:\n  markdownlint:\n    enabled: true\n';
+    const callerConfig = 'contentRules:\n  frontmatter:\n    enabled: true\n';
     mkdirSync(configDir, { recursive: true });
     writeFileSync(configPath, callerConfig, 'utf-8');
     try {

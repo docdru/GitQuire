@@ -9,7 +9,6 @@ import {
 } from '@testing-library/react';
 import type { ReactElement, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { SWEEP_PROGRESS_CHUNK, sweepProgressInterval } from '@/components/problems-sweep';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { renderLinguiTemplate } from '@/test-utils/lingui-mock';
 import type { LintNavDetail } from './ProblemsPanel';
@@ -32,13 +31,6 @@ let auditCalls = 0;
 const AUDIT_SUPERSEDED = 'audit-superseded' as const;
 let runLintAuditImpl: () => Promise<ValidationAuditResponse | null | typeof AUDIT_SUPERSEDED> =
   async () => null;
-let fixLintDocCalls: string[] = [];
-let fixLintDocImpl: (docName: string) => Promise<{
-  ok: boolean;
-  errorDetail?: string | null;
-  status?: number | null;
-  problemType?: string | null;
-}> = async () => ({ ok: true });
 let projectLintConfigData: unknown = null;
 const toastError = vi.fn((_message: string) => {});
 
@@ -57,14 +49,9 @@ vi.doMock('@/editor/lint-config-client', () => ({
     lintConfigListeners.add(onChange);
     return () => lintConfigListeners.delete(onChange);
   },
-  fixLintDoc: (docName: string) => {
-    fixLintDocCalls.push(docName);
-    return fixLintDocImpl(docName);
-  },
   useDocLintConfig: () => ({ data: null }),
   useProjectLintConfig: () => ({ data: projectLintConfigData }),
   fetchEffectiveLintConfig: async () => null,
-  writeMarkdownlintRule: async () => ({ ok: false, errorDetail: null }),
 }));
 vi.doMock('@/editor/validation-audit-client', () => ({
   AUDIT_SUPERSEDED,
@@ -94,23 +81,20 @@ vi.doMock('@/lib/create-page', () => ({
   },
 }));
 
-function lintConfigWith(plugins: { markdownlint: boolean; frontmatter: boolean }): unknown {
+function lintConfigWith(plugins: { frontmatter: boolean }): unknown {
   return {
     effective: {
       enabled: true,
       plugins: {
-        markdownlint: { enabled: plugins.markdownlint, rules: {} },
         frontmatter: { enabled: plugins.frontmatter, schemas: [] },
         okf: { enabled: false },
       },
     },
-    configFile: null,
     configProblems: [],
   };
 }
 
 const { ProblemsPanel, LINT_NAV_EVENT } = await import('./ProblemsPanel');
-const { __resetProjectFixSweepForTests } = await import('@/lib/project-fix-sweep-store');
 const { consumePendingSourceNavigation, clearPendingSourceNavigationsForTest } = await import(
   '@/editor/source-editor-navigation'
 );
@@ -124,9 +108,9 @@ function diag(over: Partial<LintDiagnostic> & { line?: number; column?: number }
       end: { line: line - 1, character: column },
     },
     severity: 'warning',
-    source: 'markdownlint',
-    code: 'MD010',
-    message: 'Hard tabs',
+    source: 'frontmatter',
+    code: 'type',
+    message: 'Wrong type',
     ...rest,
   };
 }
@@ -197,8 +181,6 @@ function localTargetDiag(args: {
 beforeEach(() => {
   auditCalls = 0;
   runLintAuditImpl = async () => null;
-  fixLintDocCalls = [];
-  fixLintDocImpl = async () => ({ ok: true });
   projectLintConfigData = null;
   createPageCalls = [];
   createPageImpl = async (seed) => ({ docName: seed.suggestedName });
@@ -207,13 +189,11 @@ beforeEach(() => {
   toastSuccess.mockClear();
   toastInfo.mockClear();
   lintConfigListeners.clear();
-  __resetProjectFixSweepForTests();
 });
 
 afterEach(() => {
   cleanup();
   clearPendingSourceNavigationsForTest();
-  __resetProjectFixSweepForTests();
   window.location.hash = '';
   consumePendingDocPanelRequest('problems');
 });
@@ -225,12 +205,6 @@ function render(ui: ReactElement) {
 function expandGroup(filePath: string) {
   const header = screen.getByText(filePath);
   fireEvent.click(header.closest('button') ?? header);
-}
-
-function sweepLiveRegion(): HTMLElement | undefined {
-  return screen
-    .queryAllByRole('status')
-    .find((el) => /Fixing \d+ of \d+ files/.test(el.textContent ?? ''));
 }
 
 describe('ProblemsPanel', () => {
@@ -267,7 +241,7 @@ describe('ProblemsPanel', () => {
         />,
       );
 
-      expect(screen.getByText('Hard tabs')).toBeTruthy();
+      expect(screen.getByText('Wrong type')).toBeTruthy();
       expect(screen.getByTestId('problems-broken-link-suppression').textContent).toContain(
         'Project policy hides 2 broken-link findings',
       );
@@ -290,7 +264,7 @@ describe('ProblemsPanel', () => {
   });
 
   test('reserved-log suppression preserves the Enable plugins action without an all-clear', () => {
-    projectLintConfigData = lintConfigWith({ markdownlint: false, frontmatter: false });
+    projectLintConfigData = lintConfigWith({ frontmatter: false });
     render(
       <ProblemsPanel
         docName="log"
@@ -317,7 +291,7 @@ describe('ProblemsPanel', () => {
   });
 
   test('hides the plugin pill for editable text in doc scope but keeps it in project scope', () => {
-    projectLintConfigData = lintConfigWith({ markdownlint: true, frontmatter: true });
+    projectLintConfigData = lintConfigWith({ frontmatter: true });
     render(<ProblemsPanel docName="glossary.csv" diagnostics={[]} />);
     expect(screen.queryByTestId('problems-active-plugins')).toBeNull();
 
@@ -350,31 +324,20 @@ describe('ProblemsPanel', () => {
   });
 
   test('a compact Checked-by line reveals the active plugins in a tooltip', async () => {
-    projectLintConfigData = lintConfigWith({ markdownlint: true, frontmatter: true });
+    projectLintConfigData = lintConfigWith({ frontmatter: true });
     render(<ProblemsPanel docName="notes" diagnostics={[]} />);
     const trigger = screen.getByTestId('problems-active-plugins');
-    expect(trigger.textContent).toContain('2 plugins');
-    expect(trigger.textContent).not.toContain('markdownlint');
+    expect(trigger.textContent).toContain('1 plugin');
+    expect(trigger.textContent).not.toContain('Frontmatter schemas');
     fireEvent.focus(trigger);
     const tooltip = await screen.findByTestId('problems-active-plugins-tooltip');
-    expect(tooltip.textContent).toContain('Checked by: markdownlint, Frontmatter schemas');
+    expect(tooltip.textContent).toContain('Checked by: Frontmatter schemas');
     expect(screen.getByText('No problems found.')).toBeTruthy();
     expect(screen.queryByTestId('problems-no-plugins')).toBeNull();
   });
 
-  test('only enabled plugins appear in the tooltip', async () => {
-    projectLintConfigData = lintConfigWith({ markdownlint: true, frontmatter: false });
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    const trigger = screen.getByTestId('problems-active-plugins');
-    expect(trigger.textContent).toContain('1 plugin');
-    fireEvent.focus(trigger);
-    const tooltip = await screen.findByTestId('problems-active-plugins-tooltip');
-    expect(tooltip.textContent).toContain('markdownlint');
-    expect(tooltip.textContent).not.toContain('Frontmatter schemas');
-  });
-
   test('with zero plugins enabled, the empty state names the gap and links to Settings', () => {
-    projectLintConfigData = lintConfigWith({ markdownlint: false, frontmatter: false });
+    projectLintConfigData = lintConfigWith({ frontmatter: false });
     render(<ProblemsPanel docName="notes" diagnostics={[]} />);
     expect(screen.queryByTestId('problems-active-plugins')).toBeNull();
     expect(screen.getByTestId('problems-no-plugins').textContent).toBe(
@@ -385,7 +348,7 @@ describe('ProblemsPanel', () => {
   });
 
   test('link findings still render with zero plugins enabled (links validate regardless)', () => {
-    projectLintConfigData = lintConfigWith({ markdownlint: false, frontmatter: false });
+    projectLintConfigData = lintConfigWith({ frontmatter: false });
     render(<ProblemsPanel docName="notes" diagnostics={[linkDiag()]} />);
     expect(screen.queryByTestId('problems-no-plugins')).toBeNull();
     expect(screen.getByText(/does not resolve/)).toBeTruthy();
@@ -457,95 +420,16 @@ describe('ProblemsPanel', () => {
     expect(screen.getByText('No problems found.')).toBeTruthy();
   });
 
-  test('a fixable row renders a Fix button that calls onFix; unfixable does not', () => {
-    const fixable = diag({
-      line: 3,
-      code: 'MD010',
-      fixes: [
-        {
-          range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-          newText: '  ',
-        },
-      ],
-    });
-    const unfixable = diag({ line: 5, code: 'MD025', message: 'Multiple H1' });
-    const onFix = vi.fn(() => {});
-    render(<ProblemsPanel docName="notes" diagnostics={[fixable, unfixable]} onFix={onFix} />);
-    const fixButtons = screen.getAllByRole('button', { name: /Fix markdownlint\/MD010/ });
-    expect(fixButtons).toHaveLength(1);
-    expect(screen.queryByRole('button', { name: /Fix markdownlint\/MD025/ })).toBeNull();
-    fixButtons[0]?.click();
-    expect(onFix).toHaveBeenCalledTimes(1);
-  });
-
-  test('without onFix, a fixable row renders no Fix button', () => {
-    const fixable = diag({
-      code: 'MD010',
-      fixes: [
-        {
-          range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-          newText: '  ',
-        },
-      ],
-    });
-    render(<ProblemsPanel docName="notes" diagnostics={[fixable]} />);
-    expect(screen.queryByRole('button', { name: /Fix markdownlint/ })).toBeNull();
-  });
-
-  test('doc-scope Auto-fix renders when onAutoFix is provided and calls it on click', () => {
-    const fixable = diag({
-      code: 'MD010',
-      fixes: [
-        {
-          range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-          newText: '  ',
-        },
-      ],
-    });
-    const unfixable = diag({ line: 5, code: 'MD025', message: 'Multiple H1' });
-    const onAutoFix = vi.fn(() => {});
-    render(
-      <ProblemsPanel docName="notes" diagnostics={[fixable, unfixable]} onAutoFix={onAutoFix} />,
-    );
-    const button = screen.getByTestId('problems-auto-fix') as HTMLButtonElement;
-    expect(button.disabled).toBe(false);
-    expect(button.textContent).toContain('(1)');
-    button.click();
-    expect(onAutoFix).toHaveBeenCalledTimes(1);
-  });
-
-  test('doc-scope Auto-fix is disabled when no diagnostic is fixable', () => {
-    const onAutoFix = vi.fn(() => {});
-    render(
-      <ProblemsPanel
-        docName="notes"
-        diagnostics={[diag({ code: 'MD025', message: 'Multiple H1' })]}
-        onAutoFix={onAutoFix}
-      />,
-    );
-    const disabledButton = screen.getByTestId('problems-auto-fix') as HTMLButtonElement;
-    expect(disabledButton.disabled).toBe(true);
-    expect(disabledButton.textContent).toContain('(0)');
-  });
-
-  test('doc-scope Auto-fix is absent without onAutoFix or without diagnostics', () => {
-    const { unmount } = render(<ProblemsPanel docName="notes" diagnostics={[diag({})]} />);
-    expect(screen.queryByTestId('problems-auto-fix')).toBeNull();
-    unmount();
-    render(<ProblemsPanel docName="notes" diagnostics={[]} onAutoFix={vi.fn(() => {})} />);
-    expect(screen.queryByTestId('problems-auto-fix')).toBeNull();
-  });
-
   test('renders a row per diagnostic, sorted by line', () => {
     const diagnostics = [
-      diag({ code: 'MD012', message: 'Multiple blanks', line: 9 }),
-      diag({ code: 'MD010', message: 'Hard tabs', line: 2 }),
+      diag({ code: 'enum', message: 'Not allowed', line: 9 }),
+      diag({ code: 'type', message: 'Wrong type', line: 2 }),
     ];
     render(<ProblemsPanel docName="notes" diagnostics={diagnostics} />);
     const buttons = screen.getAllByRole('button');
     expect(buttons).toHaveLength(2);
-    expect(buttons[0]?.textContent).toContain('MD010');
-    expect(buttons[1]?.textContent).toContain('MD012');
+    expect(buttons[0]?.textContent).toContain('Wrong type');
+    expect(buttons[1]?.textContent).toContain('Not allowed');
   });
 
   test('clicking a row dispatches LINT_NAV_EVENT with the line', () => {
@@ -561,7 +445,7 @@ describe('ProblemsPanel', () => {
         docName: 'notes',
         line: 7,
         column: 2,
-        source: 'markdownlint',
+        source: 'frontmatter',
       });
     } finally {
       window.removeEventListener(LINT_NAV_EVENT, listener);
@@ -580,10 +464,10 @@ describe('ProblemsPanel', () => {
       />,
     );
     const tags = screen.getAllByTestId('problems-source-tag');
-    expect(tags.map((tag) => tag.textContent)).toEqual(['markdownlint', 'frontmatter', 'links']);
-    const row = screen.getByRole('button', { name: /Hard tabs/ });
-    expect(row.textContent).toContain('MD010 · line 2');
-    expect(row.textContent).not.toContain('markdownlint/MD010');
+    expect(tags.map((tag) => tag.textContent)).toEqual(['frontmatter', 'frontmatter', 'links']);
+    const row = screen.getByRole('button', { name: /Wrong type/ });
+    expect(row.textContent).toContain('type · line 2');
+    expect(row.textContent).not.toContain('frontmatter/type');
   });
 
   test('repeated findings collapse into one row with an instance count', () => {
@@ -615,7 +499,7 @@ describe('ProblemsPanel', () => {
       render(
         <ProblemsPanel
           docName="notes"
-          diagnostics={[4, 9].map((line) => diag({ line, message: 'Hard tabs' }))}
+          diagnostics={[4, 9].map((line) => diag({ line, message: 'Wrong type' }))}
         />,
       );
       fireEvent.click(
@@ -625,46 +509,17 @@ describe('ProblemsPanel', () => {
         .getByTestId('problems-duplicate-instances')
         .querySelectorAll('button');
       expect(occurrences).toHaveLength(2);
-      expect(occurrences[1]?.getAttribute('aria-label')).toBe('Hard tabs at line 9');
+      expect(occurrences[1]?.getAttribute('aria-label')).toBe('Wrong type at line 9');
       fireEvent.click(occurrences[1] as HTMLElement);
       expect(received).toEqual({
         docName: 'notes',
         line: 9,
         column: 1,
-        source: 'markdownlint',
+        source: 'frontmatter',
       });
     } finally {
       window.removeEventListener(LINT_NAV_EVENT, listener);
     }
-  });
-
-  test('an expanded occurrence keeps its own Fix action', () => {
-    const fixAt = (line: number) =>
-      diag({
-        line,
-        fixes: [
-          {
-            range: {
-              start: { line: line - 1, character: 0 },
-              end: { line: line - 1, character: 1 },
-            },
-            newText: '  ',
-          },
-        ],
-      });
-    const onFix = vi.fn(() => {});
-    render(<ProblemsPanel docName="notes" diagnostics={[fixAt(4), fixAt(9)]} onFix={onFix} />);
-    expect(screen.queryByTestId('problems-fix')).toBeNull();
-    fireEvent.click(
-      screen.getByTestId('problems-duplicate-group').querySelector('button') as HTMLElement,
-    );
-    const fixButtons = screen.getAllByTestId('problems-fix');
-    expect(fixButtons).toHaveLength(2);
-    fixButtons[1]?.click();
-    expect(onFix).toHaveBeenCalledTimes(1);
-    expect((onFix.mock.calls[0] as unknown[])[0]).toMatchObject({
-      range: { start: { line: 8, character: 0 } },
-    });
   });
 
   test('same message from different rules stays ungrouped', () => {
@@ -672,8 +527,8 @@ describe('ProblemsPanel', () => {
       <ProblemsPanel
         docName="notes"
         diagnostics={[
-          diag({ line: 2, code: 'MD010', message: 'Same text' }),
-          diag({ line: 5, code: 'MD012', message: 'Same text' }),
+          diag({ line: 2, code: 'type', message: 'Same text' }),
+          diag({ line: 5, code: 'enum', message: 'Same text' }),
         ]}
       />,
     );
@@ -722,15 +577,6 @@ describe('ProblemsPanel', () => {
     expect(addPageCalls).toEqual(['ghost']);
   });
 
-  test('the create action is never counted by Auto-fix', () => {
-    render(
-      <ProblemsPanel docName="notes" diagnostics={[linkDiag({})]} onAutoFix={vi.fn(() => {})} />,
-    );
-    const button = screen.getByTestId('problems-auto-fix') as HTMLButtonElement;
-    expect(button.disabled).toBe(true);
-    expect(button.textContent).toContain('(0)');
-  });
-
   test('a dead-link row click-jumps to its line', () => {
     let received: { line: number; column: number } | null = null;
     const listener = (e: Event) => {
@@ -751,7 +597,7 @@ describe('ProblemsPanel', () => {
     fireEvent.click(screen.getByRole('button'));
     expect(consumePendingSourceNavigation('notes')).toEqual({
       kind: 'lint',
-      detail: { docName: 'notes', line: 7, column: 2, source: 'markdownlint' },
+      detail: { docName: 'notes', line: 7, column: 2, source: 'frontmatter' },
     });
   });
 });
@@ -765,7 +611,7 @@ describe('ProblemsPanel — project scope', () => {
             file: 'guides/setup.md',
             diagnostics: [
               diag({ line: 4 }),
-              diag({ code: 'MD001', message: 'Heading increment', line: 8 }),
+              diag({ code: 'pattern', message: 'Pattern mismatch', line: 8 }),
             ],
           },
           { file: 'notes.md', diagnostics: [diag({ line: 2 })] },
@@ -788,9 +634,9 @@ describe('ProblemsPanel — project scope', () => {
     expect(groups[0]?.querySelector('[data-testid="problems-audit-file-count"]')?.textContent).toBe(
       '2',
     );
-    expect(screen.queryByText('Heading increment')).toBeNull();
+    expect(screen.queryByText('Pattern mismatch')).toBeNull();
     expandGroup('guides/setup.md');
-    expect(screen.getByText('Heading increment')).toBeTruthy();
+    expect(screen.getByText('Pattern mismatch')).toBeTruthy();
     expect(screen.getByTestId('problems-audit-summary').textContent).toContain('0 errors');
     expect(screen.getByTestId('problems-audit-summary').textContent).toContain('3 warnings');
   });
@@ -814,7 +660,7 @@ describe('ProblemsPanel — project scope', () => {
     expandGroup('guides/setup.md');
 
     const tags = screen.getAllByTestId('problems-source-tag');
-    expect(tags.map((tag) => tag.textContent)).toEqual(['markdownlint', 'links']);
+    expect(tags.map((tag) => tag.textContent)).toEqual(['frontmatter', 'links']);
     expect(screen.getByTestId('problems-audit-summary').textContent).toContain('1 error');
     expect(screen.getByTestId('problems-audit-summary').textContent).toContain('1 warning');
   });
@@ -940,13 +786,15 @@ describe('ProblemsPanel — project scope', () => {
     runLintAuditImpl = async () =>
       auditResult({
         files: [{ file: 'notes.md', diagnostics: [diag({})] }],
-        warnings: ['Failed to parse .markdownlint.json: unexpected token'],
+        warnings: ['Failed to parse .gitquire/schemas/doc.schema.json: unexpected token'],
       });
     render(<ProblemsPanel docName="notes" diagnostics={[]} />);
 
     fireEvent.click(screen.getByTestId('panel-scope-project'));
     await waitFor(() =>
-      expect(screen.getByText('Failed to parse .markdownlint.json: unexpected token')).toBeTruthy(),
+      expect(
+        screen.getByText('Failed to parse .gitquire/schemas/doc.schema.json: unexpected token'),
+      ).toBeTruthy(),
     );
   });
 
@@ -1000,7 +848,7 @@ describe('ProblemsPanel — project scope', () => {
       await waitFor(() => expect(screen.getByText('guides/setup.md')).toBeTruthy());
       expandGroup('guides/setup.md');
 
-      fireEvent.click(screen.getByRole('button', { name: /Hard tabs/ }));
+      fireEvent.click(screen.getByRole('button', { name: /Wrong type/ }));
 
       expect(window.location.hash).toBe('#/guides/setup');
       expect(consumePendingSourceNavigation('guides/setup')).toEqual({
@@ -1009,7 +857,7 @@ describe('ProblemsPanel — project scope', () => {
           docName: 'guides/setup',
           line: 4,
           column: 2,
-          source: 'markdownlint',
+          source: 'frontmatter',
         },
       });
       expect(navEvents).toBe(0);
@@ -1086,243 +934,22 @@ describe('ProblemsPanel — project scope', () => {
       expandGroup('notes.md');
       const hashBefore = window.location.hash;
 
-      fireEvent.click(screen.getByRole('button', { name: /Hard tabs/ }));
+      fireEvent.click(screen.getByRole('button', { name: /Wrong type/ }));
 
       expect(received).toEqual({
         docName: 'notes',
         line: 7,
         column: 2,
-        source: 'markdownlint',
+        source: 'frontmatter',
       });
       expect(window.location.hash).toBe(hashBefore);
       expect(consumePendingSourceNavigation('notes')).toEqual({
         kind: 'lint',
-        detail: { docName: 'notes', line: 7, column: 2, source: 'markdownlint' },
+        detail: { docName: 'notes', line: 7, column: 2, source: 'frontmatter' },
       });
     } finally {
       window.removeEventListener(LINT_NAV_EVENT, listener);
     }
-  });
-
-  test('project Auto-fix sweeps only fixable files, re-audits, and reports completion', async () => {
-    const fixableEdit = {
-      range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-      newText: '  ',
-    };
-    runLintAuditImpl = async () =>
-      auditResult({
-        files: [
-          { file: 'a.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-          { file: 'b.md', diagnostics: [diag({ code: 'MD025', message: 'Multiple H1' })] },
-          { file: 'nested/c.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-        ],
-      });
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('a.md')).toBeTruthy());
-
-    expect(screen.getByTestId('problems-auto-fix').textContent).toContain('(2)');
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    await waitFor(() => expect(fixLintDocCalls).toEqual(['a', 'nested/c']));
-    await waitFor(() => expect(auditCalls).toBe(2));
-    expect(toastSuccess).toHaveBeenCalledTimes(1);
-    expect(String(toastSuccess.mock.calls[0]?.[0])).toContain('2 files');
-    expect(toastError).not.toHaveBeenCalled();
-  });
-
-  test('Stop ends a running project sweep and leaves earlier fixes in place', async () => {
-    const fixableEdit = {
-      range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-      newText: '  ',
-    };
-    runLintAuditImpl = async () =>
-      auditResult({
-        files: [
-          { file: 'a.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-          { file: 'b.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-          { file: 'c.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-        ],
-      });
-    const { promise: firstInFlight, resolve: releaseFirst } = Promise.withResolvers<void>();
-    fixLintDocImpl = async (docName: string) => {
-      if (docName === 'a') await firstInFlight;
-      return { ok: true as const, status: 200, problemType: null, errorDetail: null };
-    };
-
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('a.md')).toBeTruthy());
-
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    const stop = await screen.findByTestId('problems-cancel-fix');
-    fireEvent.click(stop);
-    releaseFirst();
-
-    await waitFor(() => expect(toastInfo).toHaveBeenCalledTimes(1));
-    expect(fixLintDocCalls).toEqual(['a']);
-    expect(String(toastInfo.mock.calls[0]?.[0])).toContain('already fixed stay fixed');
-    expect(toastError).not.toHaveBeenCalled();
-    await waitFor(() => expect(screen.queryByTestId('problems-cancel-fix')).toBeNull());
-    await waitFor(() => expect(auditCalls).toBe(2));
-  });
-
-  test('a running sweep survives the panel unmounting and still reports how it ended', async () => {
-    const fixableEdit = {
-      range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-      newText: '  ',
-    };
-    runLintAuditImpl = async () =>
-      auditResult({
-        files: [
-          { file: 'a.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-          { file: 'b.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-          { file: 'c.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-        ],
-      });
-    const { promise: firstInFlight, resolve: releaseFirst } = Promise.withResolvers<void>();
-    fixLintDocImpl = async (docName: string) => {
-      if (docName === 'a') await firstInFlight;
-      return { ok: true as const, status: 200, problemType: null, errorDetail: null };
-    };
-
-    const view = render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('a.md')).toBeTruthy());
-
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    await screen.findByTestId('problems-cancel-fix');
-    view.unmount();
-    releaseFirst();
-
-    await waitFor(() => expect(fixLintDocCalls).toEqual(['a', 'b', 'c']));
-    await waitFor(() => expect(toastSuccess).toHaveBeenCalledTimes(1));
-    expect(toastError).not.toHaveBeenCalled();
-    expect(auditCalls).toBe(1);
-  });
-
-  test('a stopped sweep does not poison the next one', async () => {
-    const fixableEdit = {
-      range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-      newText: '  ',
-    };
-    runLintAuditImpl = async () =>
-      auditResult({
-        files: [
-          { file: 'a.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-          { file: 'b.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-        ],
-      });
-    const { promise: firstInFlight, resolve: releaseFirst } = Promise.withResolvers<void>();
-    fixLintDocImpl = async (docName: string) => {
-      if (docName === 'a') await firstInFlight;
-      return { ok: true as const, status: 200, problemType: null, errorDetail: null };
-    };
-
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('a.md')).toBeTruthy());
-
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    fireEvent.click(await screen.findByTestId('problems-cancel-fix'));
-    releaseFirst();
-    await waitFor(() => expect(toastInfo).toHaveBeenCalledTimes(1));
-    expect(fixLintDocCalls).toEqual(['a']);
-
-    fixLintDocCalls.length = 0;
-    fixLintDocImpl = async () => ({
-      ok: true as const,
-      status: 200,
-      problemType: null,
-      errorDetail: null,
-    });
-    await waitFor(() =>
-      expect((screen.getByTestId('problems-auto-fix') as HTMLButtonElement).disabled).toBe(false),
-    );
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    await waitFor(() => expect(fixLintDocCalls).toEqual(['a', 'b']));
-  });
-
-  test('project Auto-fix continues past per-file failures and surfaces one error toast', async () => {
-    const fixableEdit = {
-      range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-      newText: '  ',
-    };
-    runLintAuditImpl = async () =>
-      auditResult({
-        files: [
-          { file: 'bad.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-          { file: 'good.md', diagnostics: [diag({ fixes: [fixableEdit] })] },
-        ],
-      });
-    fixLintDocImpl = async (docName) =>
-      docName === 'bad' ? { ok: false, errorDetail: 'conflict' } : { ok: true };
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('bad.md')).toBeTruthy());
-
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    await waitFor(() => expect(fixLintDocCalls).toEqual(['bad', 'good']));
-    await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
-    expect(String(toastError.mock.calls[0]?.[0])).toContain('1 of 2');
-    const options = toastError.mock.calls[0]?.[1] as { description?: string } | undefined;
-    expect(options?.description).toBe('bad.md — conflict');
-  });
-
-  test('project Auto-fix retries a capacity refusal and reports no failure', async () => {
-    const fixableEdit = {
-      range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-      newText: '  ',
-    };
-    runLintAuditImpl = async () =>
-      auditResult({ files: [{ file: 'busy.md', diagnostics: [diag({ fixes: [fixableEdit] })] }] });
-    const outcomes = [
-      {
-        ok: false,
-        errorDetail: 'Too many agent sessions',
-        status: 503,
-        problemType: 'urn:ok:error:too-many-agent-sessions',
-      },
-      { ok: true },
-    ];
-    fixLintDocImpl = async () => outcomes.shift() ?? { ok: true };
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('busy.md')).toBeTruthy());
-
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    await waitFor(() => expect(fixLintDocCalls).toEqual(['busy', 'busy']));
-    expect(toastError).not.toHaveBeenCalled();
-  });
-
-  test('failure toast omits the dash-suffix when the server gives no error detail', async () => {
-    const fixableEdit = {
-      range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-      newText: '  ',
-    };
-    runLintAuditImpl = async () =>
-      auditResult({ files: [{ file: 'bad.md', diagnostics: [diag({ fixes: [fixableEdit] })] }] });
-    fixLintDocImpl = async () => ({ ok: false, errorDetail: null });
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('bad.md')).toBeTruthy());
-
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
-    const options = toastError.mock.calls[0]?.[1] as { description?: string } | undefined;
-    expect(options?.description).toBe('bad.md');
-  });
-
-  test('project Auto-fix is disabled while loading and when nothing is fixable', async () => {
-    runLintAuditImpl = async () =>
-      auditResult({
-        files: [{ file: 'plain.md', diagnostics: [diag({ code: 'MD025' })] }],
-      });
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('plain.md')).toBeTruthy());
-    expect((screen.getByTestId('problems-auto-fix') as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    expect(fixLintDocCalls).toEqual([]);
   });
 
   test('doc-scope content and count stay doc-scoped while project scope is active', async () => {
@@ -1336,7 +963,7 @@ describe('ProblemsPanel — project scope', () => {
     expect(screen.queryByText('1', { selector: '[data-slot="panel-count"]' })).toBeNull();
 
     fireEvent.click(screen.getByTestId('panel-scope-doc'));
-    expect(screen.getByText('Hard tabs')).toBeTruthy();
+    expect(screen.getByText('Wrong type')).toBeTruthy();
   });
 
   test('a lint-config change refreshes a LOADED project snapshot in place', async () => {
@@ -1474,7 +1101,7 @@ describe('ProblemsPanel — scoped tab requests', () => {
 
   test('a doc-scoped problems request pulls a project-scope panel back to this doc', async () => {
     render(
-      <ProblemsPanel docName="notes" diagnostics={[diag({ line: 1, message: 'Hard tabs' })]} />,
+      <ProblemsPanel docName="notes" diagnostics={[diag({ line: 1, message: 'Wrong type' })]} />,
     );
     await showProjectScope();
 
@@ -1482,7 +1109,7 @@ describe('ProblemsPanel — scoped tab requests', () => {
 
     expect(screen.queryByTestId('problems-project-scope')).toBeNull();
     expect(screen.getByTestId('panel-scope-doc').getAttribute('data-state')).toBe('on');
-    expect(screen.getByText('Hard tabs')).toBeTruthy();
+    expect(screen.getByText('Wrong type')).toBeTruthy();
   });
 
   test('leaves the scope alone for another tab and for a request carrying no scope', async () => {
@@ -1563,9 +1190,9 @@ describe('ProblemsPanel — project scope: collapse and expand-all', () => {
       files: [
         {
           file: 'guides/setup.md',
-          diagnostics: [diag({ code: 'MD001', message: 'Heading increment', line: 8 })],
+          diagnostics: [diag({ code: 'pattern', message: 'Pattern mismatch', line: 8 })],
         },
-        { file: 'notes.md', diagnostics: [diag({ line: 2, message: 'Hard tabs' })] },
+        { file: 'notes.md', diagnostics: [diag({ line: 2, message: 'Wrong type' })] },
       ],
       fileCount: 5,
       warningCount: 2,
@@ -1580,7 +1207,7 @@ describe('ProblemsPanel — project scope: collapse and expand-all', () => {
     const groups = screen.getAllByTestId('problems-audit-group');
     expect(groups).toHaveLength(2);
     for (const group of groups) expect(group.getAttribute('data-state')).toBe('closed');
-    expect(screen.queryByText('Heading increment')).toBeNull();
+    expect(screen.queryByText('Pattern mismatch')).toBeNull();
     expect(screen.queryByTestId('problems-source-tag')).toBeNull();
     expect(screen.getByText('notes.md')).toBeTruthy();
     expect(groups[0]?.querySelector('[data-testid="problems-audit-file-count"]')?.textContent).toBe(
@@ -1600,8 +1227,8 @@ describe('ProblemsPanel — project scope: collapse and expand-all', () => {
     fireEvent.click(screen.getByTestId('problems-audit-expand-toggle'));
     for (const group of screen.getAllByTestId('problems-audit-group'))
       expect(group.getAttribute('data-state')).toBe('open');
-    expect(screen.getByText('Heading increment')).toBeTruthy();
-    expect(screen.getByText('Hard tabs')).toBeTruthy();
+    expect(screen.getByText('Pattern mismatch')).toBeTruthy();
+    expect(screen.getByText('Wrong type')).toBeTruthy();
     expect(screen.getByTestId('problems-audit-expand-toggle').getAttribute('aria-label')).toBe(
       'Collapse all file groups',
     );
@@ -1609,7 +1236,7 @@ describe('ProblemsPanel — project scope: collapse and expand-all', () => {
     fireEvent.click(screen.getByTestId('problems-audit-expand-toggle'));
     for (const group of screen.getAllByTestId('problems-audit-group'))
       expect(group.getAttribute('data-state')).toBe('closed');
-    expect(screen.queryByText('Heading increment')).toBeNull();
+    expect(screen.queryByText('Pattern mismatch')).toBeNull();
     expect(screen.getByTestId('problems-audit-expand-toggle').getAttribute('aria-label')).toBe(
       'Expand all file groups',
     );
@@ -1627,8 +1254,8 @@ describe('ProblemsPanel — project scope: collapse and expand-all', () => {
     const notes = groups.find((g) => g.textContent?.includes('notes.md'));
     expect(setup?.getAttribute('data-state')).toBe('open');
     expect(notes?.getAttribute('data-state')).toBe('closed');
-    expect(screen.getByText('Heading increment')).toBeTruthy();
-    expect(screen.queryByText('Hard tabs')).toBeNull();
+    expect(screen.getByText('Pattern mismatch')).toBeTruthy();
+    expect(screen.queryByText('Wrong type')).toBeNull();
     expect(screen.getByTestId('problems-audit-expand-toggle').getAttribute('aria-label')).toBe(
       'Expand all file groups',
     );
@@ -1640,107 +1267,6 @@ describe('ProblemsPanel — project scope: collapse and expand-all', () => {
     fireEvent.click(screen.getByTestId('panel-scope-project'));
     await waitFor(() => expect(screen.getByText('No problems across 3 documents.')).toBeTruthy());
     expect(screen.queryByTestId('problems-audit-expand-toggle')).toBeNull();
-  });
-});
-
-describe('ProblemsPanel — project scope: sweep-progress live region', () => {
-  const fixableEdit = {
-    range: { start: { line: 2, character: 0 }, end: { line: 2, character: 1 } },
-    newText: '  ',
-  };
-
-  test('a role=status region announces the running count while sweeping and retires when it ends', async () => {
-    runLintAuditImpl = async () =>
-      auditResult({ files: [{ file: 'solo.md', diagnostics: [diag({ fixes: [fixableEdit] })] }] });
-    let releaseFix: (() => void) | undefined;
-    fixLintDocImpl = () =>
-      new Promise<{ ok: true }>((resolve) => {
-        releaseFix = () => resolve({ ok: true });
-      });
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('solo.md')).toBeTruthy());
-
-    expect(sweepLiveRegion()).toBeUndefined();
-
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    await waitFor(() => expect(sweepLiveRegion()?.textContent).toBe('Fixing 0 of 1 files'));
-    expect(sweepLiveRegion()?.getAttribute('role')).toBe('status');
-
-    releaseFix?.();
-    await waitFor(() => expect(sweepLiveRegion()).toBeUndefined());
-  });
-
-  test('the announced count advances as the sweep progresses', async () => {
-    const total = SWEEP_PROGRESS_CHUNK + 1;
-    const interval = sweepProgressInterval(total);
-    const lastInteriorFlush = Math.floor((total - 1) / interval) * interval;
-    runLintAuditImpl = async () =>
-      auditResult({
-        files: Array.from({ length: total }, (_, i) => ({
-          file: `f${i}.md`,
-          diagnostics: [diag({ fixes: [fixableEdit] })],
-        })),
-      });
-    let releaseLast: (() => void) | undefined;
-    fixLintDocImpl = () =>
-      new Promise<{ ok: true }>((resolve) => {
-        if (fixLintDocCalls.length === total) releaseLast = () => resolve({ ok: true });
-        else resolve({ ok: true });
-      });
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('f0.md')).toBeTruthy());
-
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    await waitFor(() => expect(sweepLiveRegion()?.textContent).toBe(`Fixing 0 of ${total} files`));
-    await waitFor(
-      () =>
-        expect(sweepLiveRegion()?.textContent).toBe(
-          `Fixing ${lastInteriorFlush} of ${total} files`,
-        ),
-      { timeout: 10_000 },
-    );
-
-    await waitFor(() => expect(fixLintDocCalls.length).toBe(total));
-    releaseLast?.();
-    await waitFor(() => expect(sweepLiveRegion()).toBeUndefined());
-  });
-
-  test('the region announces at chunk granularity, not once per file', async () => {
-    const total = 11;
-    expect(sweepProgressInterval(total)).toBe(2);
-    runLintAuditImpl = async () =>
-      auditResult({
-        files: Array.from({ length: total }, (_, i) => ({
-          file: `f${i}.md`,
-          diagnostics: [diag({ fixes: [fixableEdit] })],
-        })),
-      });
-    const parked: Array<() => void> = [];
-    fixLintDocImpl = () =>
-      new Promise<{ ok: true }>((resolve) => {
-        if (fixLintDocCalls.length <= 3) parked.push(() => resolve({ ok: true }));
-        else resolve({ ok: true });
-      });
-    render(<ProblemsPanel docName="notes" diagnostics={[]} />);
-    fireEvent.click(screen.getByTestId('panel-scope-project'));
-    await waitFor(() => expect(screen.getByText('f0.md')).toBeTruthy());
-
-    fireEvent.click(screen.getByTestId('problems-auto-fix'));
-    await waitFor(() => expect(sweepLiveRegion()?.textContent).toBe(`Fixing 0 of ${total} files`));
-    await waitFor(() => expect(fixLintDocCalls.length).toBe(1));
-
-    parked[0]?.();
-    await waitFor(() => expect(fixLintDocCalls.length).toBe(2));
-    expect(sweepLiveRegion()?.textContent).toBe(`Fixing 0 of ${total} files`);
-
-    parked[1]?.();
-    await waitFor(() => expect(sweepLiveRegion()?.textContent).toBe(`Fixing 2 of ${total} files`));
-
-    await waitFor(() => expect(fixLintDocCalls.length).toBe(3));
-    parked[2]?.();
-    await waitFor(() => expect(sweepLiveRegion()).toBeUndefined());
   });
 });
 
@@ -1785,7 +1311,7 @@ describe('ProblemsPanel — local-target findings', () => {
     );
     const tags = screen.getAllByTestId('problems-source-tag');
     expect(tags.map((tag) => tag.textContent)).toEqual([
-      'markdownlint',
+      'frontmatter',
       'links',
       'links',
       'links',

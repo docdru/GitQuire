@@ -21,7 +21,6 @@ const DOC = 'notes/lint-nav-okf';
 const okfConfig: LinterConfig = {
   enabled: true,
   plugins: {
-    markdownlint: { enabled: false, rules: {} },
     frontmatter: { enabled: true, schemas: [] },
     okf: { enabled: true },
   },

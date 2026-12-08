@@ -1,18 +1,11 @@
-import { summarizeLintPluginFailures } from '@gitquire/core';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { z } from 'zod';
 
 import { type Config, ConfigSchema } from '../../config/schema.ts';
 import { createLocalApiDispatch, type LocalApiDispatch } from '../../http/local-api-dispatch.ts';
-import {
-  formatValidatorDegradationWarning,
-  formatValidatorFailureWarning,
-} from '../../lint/validation-audit.ts';
 import { type FetchTestServer, startFetchTestServer } from './fetch-test-server.test-helper.ts';
 import {
-  AUDIT_WARNING_CAP,
   alignWarningCodes,
-  capAuditWarnings,
   errorTextWithDetail,
   hocuspocusNotRunningError,
   httpGet,
@@ -36,36 +29,6 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllEnvs();
-});
-
-describe('capAuditWarnings', () => {
-  test('retains late validator-attributed failures ahead of generic warnings', () => {
-    const generic = Array.from({ length: AUDIT_WARNING_CAP }, (_, i) => `could not read ${i}`);
-    const failures = [
-      ...summarizeLintPluginFailures([{ source: 'markdownlint', phase: 'lint', message: 'boom' }]),
-      ...summarizeLintPluginFailures([
-        { source: 'frontmatter', phase: 'lint', docName: 'a.md', message: 'schema exploded' },
-        { source: 'frontmatter', phase: 'lint', docName: 'b.md', message: 'schema exploded' },
-      ]),
-      formatValidatorFailureWarning(
-        { kind: 'source-family', sourceFamily: 'links' },
-        'backlink index is not configured',
-      ),
-      formatValidatorDegradationWarning(
-        'links',
-        'local-target projection unavailable: stale index',
-      ),
-      formatValidatorFailureWarning({ kind: 'validator', id: 'lint' }, 'EACCES'),
-    ];
-
-    const capped = capAuditWarnings([...generic, ...failures]);
-
-    expect(capped.shownWarnings).toEqual([
-      ...failures,
-      ...generic.slice(0, AUDIT_WARNING_CAP - failures.length),
-    ]);
-    expect(capped.omittedWarningCount).toBe(failures.length);
-  });
 });
 
 const TEST_CONFIG: Config = ConfigSchema.parse({ content: { dir: 'content' } });

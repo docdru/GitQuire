@@ -19,11 +19,7 @@ const WRITES = [
   '/api/save-version',
   '/api/rollback',
 ];
-const LINT_WRITES = [
-  '/api/lint/markdownlint-config',
-  '/api/lint/frontmatter-schema',
-  '/api/lint/fix',
-];
+const LINT_WRITES = ['/api/lint/frontmatter-schema'];
 const TEST_PATHS = [
   '/api/test-reset',
   '/api/test-flush-git',

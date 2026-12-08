@@ -18,9 +18,8 @@ function commandPath(command: Command): string {
 }
 
 export function writesFilesForARunningServer(command: Command): boolean {
-  const opts = command.opts<{ dryRun?: boolean; fix?: boolean }>();
+  const opts = command.opts<{ dryRun?: boolean }>();
   if (opts.dryRun === true) return false;
   const path = commandPath(command);
-  if (path === 'lint') return opts.fix === true;
   return WRITING_COMMANDS.has(path);
 }

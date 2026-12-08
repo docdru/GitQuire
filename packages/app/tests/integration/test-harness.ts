@@ -101,7 +101,6 @@ export interface CreateTestServerOptions {
   configHomedirOverride?: string;
   projectDir?: string;
   mdManager?: MarkdownManager;
-  markdownlintEnabled?: boolean;
   seedProjectConfigYml?: string;
   pullIntervalSeconds?: number;
   pushIntervalSeconds?: number;
@@ -139,11 +138,7 @@ export async function createTestServer(options: CreateTestServerOptions = {}): P
 
       if (options.contentDir === undefined) {
         mkdirSync(join(contentDir, '.gitquire'), { recursive: true });
-        const seedConfig =
-          options.seedProjectConfigYml ??
-          (options.markdownlintEnabled
-            ? 'contentRules:\n  markdownlint:\n    enabled: true\n'
-            : '');
+        const seedConfig = options.seedProjectConfigYml ?? '';
         writeFileSync(join(contentDir, '.gitquire', 'config.yml'), seedConfig, 'utf-8');
       }
 

@@ -283,11 +283,11 @@ describe('a pull', () => {
       await pollUntil(() => binding.hasSynced(), 10_000);
 
       await server.sync.pushToOrigin({
-        '.gitquire/config.yml': 'contentRules:\n  markdownlint:\n    enabled: true\n',
+        '.gitquire/config.yml': 'contentRules:\n  frontmatter:\n    enabled: true\n',
       });
       await server.sync.engine.trigger('pull');
 
-      await pollUntil(() => binding.current().contentRules?.markdownlint?.enabled === true, 15_000);
+      await pollUntil(() => binding.current().contentRules?.frontmatter?.enabled === true, 15_000);
       const templates = await fetch(`http://127.0.0.1:${server.port}/api/templates`);
       expect(templates.status).toBe(200);
     },

@@ -121,9 +121,6 @@ msgstr ""
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
-msgid "{0, plural, one {# option set} other {# options set}}"
-msgstr "{0, plural, one {# विकल्प सेट} other {# विकल्प सेट}}"
-
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, one {# प्लगइन} other {# प्लगइन}}"
 
@@ -279,9 +276,6 @@ msgstr "{count, plural, one {# और क्रॉस-दस्तावेज�
 
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, one {# और प्रतिभागी} other {# और प्रतिभागी}}"
-
-msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
-msgstr "{count, plural, one {# समस्या तुरंत ठीक करता है जिसका ज्ञात स्वचालित समाधान है।} other {# समस्याएँ तुरंत ठीक करता है जिनके ज्ञात स्वचालित समाधान हैं।}}"
 
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
@@ -623,9 +617,6 @@ msgstr "30 सेकंड"
 
 msgid "5 minutes"
 msgstr "5 मिनट"
-
-msgid "A <0>Modified</0> badge marks rules your config sets explicitly — directly, or inherited through <1>extends</1>. Unmarked rules keep their default state."
-msgstr "<0>संशोधित</0> बैज उन नियमों को चिह्नित करता है जिन्हें आपका कॉन्फ़िग स्पष्ट रूप से सेट करता है — सीधे, या <1>extends</1> के माध्यम से विरासत में। बिना चिह्न वाले नियम अपनी डिफ़ॉल्ट स्थिति में रहते हैं।"
 
 msgid "A board needs a property that several pages share, with a few different values, such as \"status: To do\" and \"status: Done\"."
 msgstr ""
@@ -1191,18 +1182,6 @@ msgstr "स्वचालित (केवल खींचें) आपके 
 msgid "Auto (Pull only) never pushes or commits your local changes. They stay only on this machine."
 msgstr "स्वचालित (केवल खींचें) आपके स्थानीय बदलावों को कभी पुश या कमिट नहीं करता। वे केवल इसी मशीन पर रहते हैं।"
 
-msgid "Auto-fix — no problems here have an automatic fix"
-msgstr "स्वत: सुधार — यहाँ किसी भी समस्या का स्वचालित समाधान नहीं है"
-
-msgid "Auto-fix — nothing to fix"
-msgstr "स्वत: सुधार — ठीक करने को कुछ नहीं"
-
-msgid "Auto-fix ({count})"
-msgstr "स्वत: सुधार ({count})"
-
-msgid "Auto-fix applies only to problems with a known mechanical fix."
-msgstr "स्वत: सुधार केवल उन्हीं समस्याओं पर लागू होता है जिनका कोई ज्ञात यांत्रिक समाधान है।"
-
 msgid "Auto-save"
 msgstr "स्वत: सहेजना"
 
@@ -1464,9 +1443,6 @@ msgstr "चेकबॉक्स"
 msgid "Checked by: {0}"
 msgstr "जाँचकर्ता: {0}"
 
-msgid "Checked pages"
-msgstr ""
-
 msgid "Checking for updates"
 msgstr "अपडेट देखे जा रहे हैं"
 
@@ -1614,9 +1590,6 @@ msgstr "बाकी बंद करें"
 msgid "Clusters"
 msgstr "समूह"
 
-msgid "Code"
-msgstr "कोड"
-
 msgid "Code block"
 msgstr "कोड ब्लॉक"
 
@@ -1709,9 +1682,6 @@ msgstr "कमिट करें और सिंक करें"
 
 msgid "Commits happen automatically"
 msgstr "कमिट अपने आप होते हैं"
-
-msgid "Common markdown issues — hard tabs, heading increments, list markers, and more."
-msgstr "सामान्य markdown समस्याएँ — हार्ड टैब, शीर्षक स्तर, सूची चिह्न, और भी बहुत कुछ।"
 
 msgid "Community"
 msgstr "समुदाय"
@@ -1952,9 +1922,6 @@ msgstr "आइटम की नकल नहीं बनाई जा सकी
 
 msgid "Could not enable sync: {detail}"
 msgstr "सिंक सक्षम नहीं किया जा सका: {detail}"
-
-msgid "Could not fix {0} of {total} files."
-msgstr "{total} में से {0} फ़ाइलें ठीक नहीं की जा सकीं।"
 
 msgid "Could not load templates: {templatesError}. You can still create a blank note."
 msgstr "टेम्पलेट लोड नहीं हो सके: {templatesError}. आप फिर भी एक खाली नोट बना सकते हैं।"
@@ -2298,9 +2265,6 @@ msgstr ""
 msgid "Default properties"
 msgstr "डिफ़ॉल्ट प्रॉपर्टी"
 
-msgid "Default: <0>{0}</0>"
-msgstr "डिफ़ॉल्ट: <0>{0}</0>"
-
 msgid "Delete"
 msgstr "हटाएँ"
 
@@ -2511,9 +2475,6 @@ msgstr "इस रिपॉज़िटरी की संरचना का �
 msgid "Documentation"
 msgstr "दस्तावेज़ीकरण"
 
-msgid "Documentation for {0} (opens in browser)"
-msgstr "{0} का दस्तावेज़ीकरण (ब्राउज़र में खुलता है)"
-
 msgid "Documents response did not match expected shape."
 msgstr "दस्तावेज़ों की प्रतिक्रिया अपेक्षित आकार से मेल नहीं खाई।"
 
@@ -2624,9 +2585,6 @@ msgstr "{keyName} संपादित करें"
 
 msgid "Edit {tag}"
 msgstr "{tag} संपादित करें"
-
-msgid "Edit in config file"
-msgstr "कॉन्फ़िग फ़ाइल में संपादित करें"
 
 msgid "Edit markdown link"
 msgstr "markdown लिंक संपादित करें"
@@ -3164,9 +3122,6 @@ msgstr "टोकन सहेजने में विफल — फिर क
 msgid "Failed to update attachment location — {detail}"
 msgstr "संलग्नक स्थान अपडेट करने में विफल — {detail}"
 
-msgid "Failed to update markdownlint rules"
-msgstr "markdownlint नियम अपडेट करने में विफल"
-
 msgid "Failed to update performance setting — {detail}"
 msgstr "प्रदर्शन सेटिंग अपडेट करने में विफल — {detail}"
 
@@ -3298,27 +3253,6 @@ msgstr ""
 
 msgid "First page of {title}"
 msgstr ""
-
-msgid "Fix"
-msgstr "ठीक करें"
-
-msgid "Fix {flatId}"
-msgstr "{flatId} ठीक करें"
-
-msgid "Fixed {total, plural, one {# file} other {# files}}."
-msgstr "{total, plural, one {# फ़ाइल ठीक की गई} other {# फ़ाइलें ठीक की गईं}}।"
-
-msgid "Fixing {0} of {1} files"
-msgstr "{1} में से {0} फ़ाइलें ठीक की जा रही हैं"
-
-msgid "Fixing {0}/{1}"
-msgstr "{0}/{1} ठीक किया जा रहा है"
-
-msgid "Fixing files stopped unexpectedly."
-msgstr "फ़ाइलें ठीक करना अप्रत्याशित रूप से रुक गया।"
-
-msgid "Flag common markdown issues in the editor. Powered by <0>markdownlint<1/></0>."
-msgstr "संपादक में सामान्य markdown समस्याएँ चिह्नित करें। <0>markdownlint<1/></0> द्वारा संचालित।"
 
 msgid "Fold or unfold source"
 msgstr "स्रोत मोड़ें या खोलें"
@@ -3610,14 +3544,8 @@ msgstr "शीर्षक सुझाव"
 msgid "heading-slug"
 msgstr "heading-slug"
 
-msgid "Headings"
-msgstr "शीर्षक"
-
 msgid "Heads up"
 msgstr "ध्यान दें"
-
-msgid "Heads up: editing any rule or option here creates a <0>.markdownlint.json</0> file in your project to save your changes."
-msgstr "ध्यान दें: यहाँ किसी भी नियम या विकल्प को संपादित करने पर आपके बदलाव सहेजने के लिए आपके प्रोजेक्ट में एक <0>.markdownlint.json</0> फ़ाइल बन जाती है।"
 
 msgid "Hello, world!"
 msgstr "नमस्ते, दुनिया!"
@@ -4159,9 +4087,6 @@ msgstr "लिंक की गई थीम फ़ाइलें समर्�
 msgid "Links"
 msgstr "लिंक"
 
-msgid "Links & images"
-msgstr "लिंक और छवियाँ"
-
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
 
@@ -4353,9 +4278,6 @@ msgstr "Markdown जाँच इस फ़ाइल पर लागू नह�
 
 msgid "Markdown source"
 msgstr "Markdown स्रोत"
-
-msgid "markdownlint rules"
-msgstr "markdownlint नियम"
 
 msgid "Marked done: {text}"
 msgstr ""
@@ -4759,9 +4681,6 @@ msgstr ""
 msgid "Next source diagnostic"
 msgstr "अगला स्रोत निदान"
 
-msgid "No <0>.markdownlint.*</0> file yet — every rule runs on the same defaults as the VS Code markdownlint extension: all on, except line length."
-msgstr "अभी कोई <0>.markdownlint.*</0> फ़ाइल नहीं है — हर नियम उन्हीं डिफ़ॉल्ट पर चलता है जो VS Code markdownlint एक्सटेंशन में हैं: पंक्ति की लंबाई को छोड़कर सब चालू।"
-
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
@@ -4984,9 +4903,6 @@ msgstr "कोई प्रतिक्रिया नहीं"
 msgid "No results"
 msgstr "कोई परिणाम नहीं"
 
-msgid "No rules match your filters."
-msgstr "आपके फ़िल्टर से कोई नियम मेल नहीं खाता।"
-
 msgid "No schema files in this project yet — create one to start validating."
 msgstr "इस प्रोजेक्ट में अभी कोई स्कीमा फ़ाइल नहीं — सत्यापन शुरू करने के लिए एक बनाएँ।"
 
@@ -5043,9 +4959,6 @@ msgstr ""
 
 msgid "None"
 msgstr "कोई नहीं"
-
-msgid "None of these problems have an automatic fix."
-msgstr "इनमें से किसी भी समस्या का कोई स्वचालित समाधान नहीं है।"
 
 msgid "Not a base16 theme"
 msgstr "यह base16 थीम नहीं है"
@@ -5169,9 +5082,6 @@ msgstr ""
 
 msgid "Only markdown files"
 msgstr "केवल markdown फ़ाइलें"
-
-msgid "Only modified"
-msgstr "केवल संशोधित"
 
 msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 msgstr "केवल PNG, JPEG, GIF और WebP छवियाँ समर्थित हैं ({mimeType} मिला)।"
@@ -6135,9 +6045,6 @@ msgstr "आरक्षित फ़ाइलों को लोअरकेस
 msgid "Reset"
 msgstr "रीसेट करें"
 
-msgid "Reset {0} to default"
-msgstr "{0} को डिफ़ॉल्ट पर रीसेट करें"
-
 msgid "Reset {labelText} to default"
 msgstr "{labelText} को डिफ़ॉल्ट पर रीसेट करें"
 
@@ -6233,9 +6140,6 @@ msgstr "रूट"
 
 msgid "Row options"
 msgstr "पंक्ति विकल्प"
-
-msgid "Rule editing is available for the project's root markdownlint config"
-msgstr "नियम संपादन प्रोजेक्ट के रूट markdownlint कॉन्फ़िग के लिए उपलब्ध है"
 
 msgid "Rules"
 msgstr "नियम"
@@ -6371,12 +6275,6 @@ msgstr "खोज फ़ाइलों के नाम, पथ और फ़�
 
 msgid "Search pages"
 msgstr ""
-
-msgid "Search rules"
-msgstr "नियम खोजें"
-
-msgid "Search rules by id, alias, or name"
-msgstr "नियम id, उपनाम या नाम से खोजें"
 
 msgid "Search schema files by path"
 msgstr "स्कीमा फ़ाइलें पथ से खोजें"
@@ -6945,20 +6843,11 @@ msgstr "रोकें"
 msgid "Stop emailing me"
 msgstr ""
 
-msgid "Stop fixing files"
-msgstr "फ़ाइलें ठीक करना रोकें"
-
-msgid "Stop fixing. Files already fixed stay fixed."
-msgstr "ठीक करना रोकें। जो फ़ाइलें पहले ही ठीक हो चुकी हैं वे ठीक ही रहेंगी।"
-
 msgid "Stop maintaining index.md"
 msgstr "index.md बनाए रखना बंद करें"
 
 msgid "Stop presenting"
 msgstr ""
-
-msgid "Stopped fixing. Files already fixed stay fixed."
-msgstr "ठीक करना रोक दिया गया। जो फ़ाइलें पहले ही ठीक हो चुकी हैं वे ठीक ही रहेंगी।"
 
 msgid "Stopped."
 msgstr ""
@@ -6971,9 +6860,6 @@ msgstr "काटा हुआ"
 
 msgid "Structure"
 msgstr ""
-
-msgid "Style"
-msgstr "शैली"
 
 msgid "Subfolder name"
 msgstr "उप-फ़ोल्डर का नाम"
@@ -7481,9 +7367,6 @@ msgstr ""
 
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "ये लिंक लिंक पैनल में दिखाई देती रहती हैं और मरम्मत कतार का हिस्सा नहीं हैं।"
-
-msgid "These rules come from your project's <0>{configFile}</0> file, which fully governs linting for this project. Turn rules on or off and edit their options here; changes write back to the file."
-msgstr "ये नियम आपके प्रोजेक्ट की <0>{configFile}</0> फ़ाइल से आते हैं, जो इस प्रोजेक्ट की linting पूरी तरह तय करती है। नियम यहाँ चालू या बंद करें और उनके विकल्प संपादित करें; बदलाव उसी फ़ाइल में लिखे जाते हैं।"
 
 msgid "Thinking…"
 msgstr "सोचा जा रहा है…"
@@ -8290,9 +8173,6 @@ msgstr ""
 
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
-
-msgid "Whitespace"
-msgstr "रिक्त स्थान"
 
 msgid "Who should review?"
 msgstr ""

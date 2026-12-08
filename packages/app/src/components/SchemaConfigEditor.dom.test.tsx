@@ -36,14 +36,12 @@ vi.doMock('@/editor/lint-config-client', () => ({
       effective: {
         enabled: true,
         plugins: {
-          markdownlint: { enabled: false, rules: {} },
           frontmatter: {
             enabled: true,
             schemas: mockMappedFiles.map((file) => ({ file, key: file })),
           },
         },
       },
-      configFile: null,
       configProblems: [],
     },
   }),

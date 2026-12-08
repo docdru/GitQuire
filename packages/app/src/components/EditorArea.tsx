@@ -1,5 +1,5 @@
 import { detectEmbeddedHostFromBrowser } from '@gitquire/core/constants/embedded-host';
-import { isFrontmatterSchemaAsset, isMarkdownlintJsonConfig } from '@gitquire/core/markdown/lint';
+import { isFrontmatterSchemaAsset } from '@gitquire/core/markdown/lint';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ChevronLeft, PanelRightClose } from 'lucide-react';
@@ -326,11 +326,6 @@ function runRailLayoutRetry({
   };
   retry(30);
 }
-
-const LazyLintConfigEditor = lazy(async () => {
-  const mod = await import('@/components/LintConfigEditor');
-  return { default: mod.LintConfigEditor };
-});
 
 const LazySchemaConfigEditor = lazy(async () => {
   const mod = await import('@/components/SchemaConfigEditor');
@@ -1416,15 +1411,6 @@ function EditorAreaInner({
         </Suspense>
       );
     }
-  } else if (
-    activeTarget?.kind === 'asset' &&
-    isMarkdownlintJsonConfig(activeTarget.assetPath.split('/').pop() ?? activeTarget.assetPath)
-  ) {
-    viewContent = (
-      <Suspense fallback={<ConfigEditorFallback />}>
-        <LazyLintConfigEditor key={activeTarget.assetPath} assetPath={activeTarget.assetPath} />
-      </Suspense>
-    );
   } else if (activeTarget?.kind === 'asset' && isFrontmatterSchemaAsset(activeTarget.assetPath)) {
     viewContent = (
       <Suspense fallback={<ConfigEditorFallback />}>
@@ -1792,16 +1778,6 @@ function EditorAreaInner({
     }
     if (target?.kind === 'folder') {
       return <FolderOverview folderPath={target.folderPath} />;
-    }
-    if (
-      target?.kind === 'asset' &&
-      isMarkdownlintJsonConfig(target.assetPath.split('/').pop() ?? target.assetPath)
-    ) {
-      return (
-        <Suspense fallback={<ConfigEditorFallback />}>
-          <LazyLintConfigEditor key={target.assetPath} assetPath={target.assetPath} />
-        </Suspense>
-      );
     }
     if (target?.kind === 'asset' && isFrontmatterSchemaAsset(target.assetPath)) {
       return (

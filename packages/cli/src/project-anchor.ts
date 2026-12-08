@@ -7,8 +7,6 @@ const PROJECT_ANCHORED_COMMANDS: ReadonlySet<string> = new Set([
   'clean',
   'ui',
   'preview',
-  'lint',
-  'audit',
   'auth',
   'comments',
 ]);

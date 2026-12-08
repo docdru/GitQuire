@@ -8,11 +8,28 @@ import { createTestServer, type TestServer } from '../integration/test-harness.t
 
 let server: TestServer;
 
-const TABBED_SOURCE = '# Title\n\nParagraph with\ta hard tab.\n';
+const STATUS_SCHEMA = { type: 'object', properties: { status: { enum: ['ok'] } } };
+
+const BAD_SOURCE = '---\nstatus: bad\n---\n\n# Title\n';
+
+const SEED_CONFIG = [
+  'contentRules:',
+  '  frontmatter:',
+  '    enabled: true',
+  '    schemas:',
+  '      - file: ".gitquire/schemas/status.schema.json"',
+  '',
+].join('\n');
 const DOC_COUNT = 3;
 
 beforeAll(async () => {
-  server = await createTestServer({ markdownlintEnabled: true });
+  server = await createTestServer({ seedProjectConfigYml: SEED_CONFIG });
+  mkdirSync(join(server.contentDir, '.gitquire', 'schemas'), { recursive: true });
+  writeFileSync(
+    join(server.contentDir, '.gitquire', 'schemas', 'status.schema.json'),
+    JSON.stringify(STATUS_SCHEMA),
+    'utf-8',
+  );
 }, HARNESS_BOOT_TIMEOUT_MS);
 
 afterAll(async () => {
@@ -23,18 +40,21 @@ function seedScope(scope: string): string {
   const folder = join(server.contentDir, scope);
   mkdirSync(folder, { recursive: true });
   for (let i = 0; i < DOC_COUNT; i += 1) {
-    writeFileSync(join(folder, `doc-${i}.md`), TABBED_SOURCE, 'utf-8');
+    writeFileSync(join(folder, `doc-${i}.md`), BAD_SOURCE, 'utf-8');
   }
   return folder;
 }
 
-function markdownlintOnConfig(): core.LinterConfig {
+function frontmatterOnConfig(): core.LinterConfig {
   const base = core.DEFAULT_LINTER_CONFIG;
   return {
     ...base,
     plugins: {
       ...base.plugins,
-      markdownlint: { ...base.plugins.markdownlint, enabled: true },
+      frontmatter: {
+        enabled: true,
+        schemas: [{ file: 'status.schema.json', key: 'status', schema: STATUS_SCHEMA }],
+      },
     },
   };
 }
@@ -111,17 +131,17 @@ describe('pauseAuditAtDocument', () => {
   });
 
   test('delegates to the real lintDocument instead of standing in for it', async () => {
-    const config = markdownlintOnConfig();
-    const expected = await core.lintDocument(TABBED_SOURCE, config, 'barrier-delegation/free.md');
+    const config = frontmatterOnConfig();
+    const expected = await core.lintDocument(BAD_SOURCE, config, 'barrier-delegation/free.md');
     expect(expected.length).toBeGreaterThan(0);
 
     const original = core.lintDocument;
     const barrier = pauseAuditAtDocument('barrier-delegation/held.md');
     try {
-      const free = await core.lintDocument(TABBED_SOURCE, config, 'barrier-delegation/free.md');
+      const free = await core.lintDocument(BAD_SOURCE, config, 'barrier-delegation/free.md');
       expect(free).toEqual(expected);
 
-      const heldCall = core.lintDocument(TABBED_SOURCE, config, 'barrier-delegation/held.md');
+      const heldCall = core.lintDocument(BAD_SOURCE, config, 'barrier-delegation/held.md');
       await barrier.waitUntilStarted();
       barrier.release();
       expect(await heldCall).toEqual(expected);

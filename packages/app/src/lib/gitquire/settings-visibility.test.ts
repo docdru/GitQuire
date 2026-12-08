@@ -48,7 +48,7 @@ describe('withoutHiddenSettings', () => {
 
 describe('isWikiAdminSetting', () => {
   test('covers the shared wiki settings', () => {
-    for (const id of ['project-preferences', 'sync', 'okignore', 'plugin:markdownlint']) {
+    for (const id of ['project-preferences', 'sync', 'okignore', 'plugin:frontmatter']) {
       expect(isWikiAdminSetting(id)).toBe(true);
     }
   });
@@ -63,6 +63,6 @@ describe('isWikiAdminSetting', () => {
 describe('isLintPluginOffered', () => {
   test('hides the inherited Open Knowledge Format plugin', () => {
     expect(isLintPluginOffered({ id: 'okf' })).toBe(false);
-    expect(isLintPluginOffered({ id: 'markdownlint' })).toBe(true);
+    expect(isLintPluginOffered({ id: 'frontmatter' })).toBe(true);
   });
 });

@@ -11,7 +11,6 @@ const WIKI_TOOL_NAMES = [
   'exec',
   'links',
   'history',
-  'lint',
   'write',
   'edit',
   'move',

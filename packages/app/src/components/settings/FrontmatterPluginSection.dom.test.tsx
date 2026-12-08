@@ -55,7 +55,6 @@ vi.doMock('@/editor/lint-config-client', () => ({
   useDocLintConfig: () => ({ data: null }),
   useProjectLintConfig: () => ({ data: mockLintData }),
   fetchEffectiveLintConfig: async () => null,
-  writeMarkdownlintRule: async () => ({ ok: false, errorDetail: null }),
   writeFrontmatterSchemaField: async () => ({ ok: false, errorDetail: null }),
   useFrontmatterSchemaFiles: () => ({ schemas: mockDiscovered, refresh: () => {} }),
   createEmptyFrontmatterSchema: async (file: string) => {
@@ -92,7 +91,6 @@ function configWithMappings(
 ): Partial<Config> {
   return {
     contentRules: {
-      markdownlint: { enabled: false },
       frontmatter: { enabled: true, schemas },
     },
   } as Partial<Config>;
@@ -296,14 +294,14 @@ describe('FrontmatterPluginSection — schema browser', () => {
         'frontmatter schema .gitquire/schemas/doc.schema.json: cannot read (ENOENT)',
         'frontmatter schema .gitquire/schemas/unmapped.json: cannot read (ENOENT)',
         'unmatched appliesTo glob "specs/**" — matches no docs in this project (frontmatter mapping for .gitquire/schemas/doc.schema.json)',
-        '[.markdownlint.json] malformed markdownlint config',
+        '[other.json] malformed other config',
       ],
     };
     renderSection();
     const box = screen.getByTestId('frontmatter-config-problems');
     expect(box.textContent).toContain('doc.schema.json');
     expect(box.textContent).not.toContain('unmapped.json');
-    expect(box.textContent).not.toContain('markdownlint config');
+    expect(box.textContent).not.toContain('other config');
     expect(box.textContent).not.toContain('matches no docs');
   });
 

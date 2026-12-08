@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import {
@@ -13,7 +13,9 @@ import {
   waitForActiveProviderSynced as waitForProvider,
 } from './_helpers';
 
-const HARD_TAB_BODY = '# Heading\n\n\tindented with a hard tab\n';
+const BAD_STATUS_BODY = '---\nstatus: bad\n---\n\n# Heading\n';
+
+const STATUS_SCHEMA_REL = join('.gitquire', 'schemas', 'uv-status.schema.json');
 
 async function openProblemsTab(page: Page) {
   await page.locator('#tab-problems').click();
@@ -42,10 +44,15 @@ let lintDocName = '';
 let linkDocName = '';
 
 test.beforeEach(async ({ page, api, workerServer }) => {
-  mkdirSync(join(workerServer.contentDir, '.gitquire'), { recursive: true });
+  mkdirSync(join(workerServer.contentDir, '.gitquire', 'schemas'), { recursive: true });
+  writeFileSync(
+    join(workerServer.contentDir, STATUS_SCHEMA_REL),
+    JSON.stringify({ type: 'object', properties: { status: { enum: ['ok'] } } }),
+    'utf-8',
+  );
   writeFileSync(
     join(workerServer.contentDir, '.gitquire', 'config.yml'),
-    'contentRules:\n  markdownlint:\n    enabled: true\n',
+    `contentRules:\n  frontmatter:\n    enabled: true\n    schemas:\n      - file: ${STATUS_SCHEMA_REL}\n`,
     'utf-8',
   );
   errors.length = 0;
@@ -64,7 +71,7 @@ test.beforeEach(async ({ page, api, workerServer }) => {
   await api.createPage(`${openDocName}.md`);
   await api.createPage(`${lintDocName}.md`);
   await api.createPage(`${linkDocName}.md`);
-  await api.replaceDoc(lintDocName, HARD_TAB_BODY);
+  await api.replaceDoc(lintDocName, BAD_STATUS_BODY);
   await api.replaceDoc(linkDocName, `# Linker\n\nSee [[uv-ghost-${suffix}]].\n`);
 
   await page.goto(`/#/${openDocName}`);
@@ -91,7 +98,7 @@ test.describe('unified Problems — project scope', () => {
     await page.getByTestId('problems-audit-expand-toggle').click();
 
     const tags = page.getByTestId('problems-source-tag');
-    await expect(tags.filter({ hasText: 'markdownlint' }).first()).toBeVisible();
+    await expect(tags.filter({ hasText: 'frontmatter' }).first()).toBeVisible();
     await expect(tags.filter({ hasText: 'links' }).first()).toBeVisible();
 
     await expect(page.getByText('dead-link').first()).toBeVisible();
@@ -243,30 +250,6 @@ test.describe('unified Problems — file-tree indicators', () => {
     await expect.poll(selected).toEqual([`${lintDocName}.md`, `${openDocName}.md`].sort());
   });
 
-  test('enabling the plugin from Settings lights up an UNOPENED doc row', async ({ page, api }) => {
-    test.setTimeout(180_000);
-
-    const suffix = randomUUID().slice(0, 8);
-    const enableDoc = `uv-enable-${suffix}`;
-    await api.createPage(`${enableDoc}.md`);
-    await api.replaceDoc(enableDoc, HARD_TAB_BODY);
-
-    const problemAttr = async () => {
-      const row = await treeRowHandle(page, `${enableDoc}.md`);
-      return row.evaluate((el) => el?.getAttribute('data-ok-problem') ?? null);
-    };
-
-    await expect.poll(problemAttr, { timeout: 30_000 }).toBe('warning');
-
-    await openProjectPluginsPanel(page);
-
-    await setPluginEnabled(page, 'markdownlint', false);
-    await expect.poll(problemAttr, { timeout: 30_000 }).toBeNull();
-
-    await setPluginEnabled(page, 'markdownlint', true);
-    await expect.poll(problemAttr, { timeout: 30_000 }).toBe('warning');
-  });
-
   test('enabling the frontmatter plugin lights up an UNOPENED doc with a schema violation', async ({
     page,
     api,
@@ -291,8 +274,6 @@ test.describe('unified Problems — file-tree indicators', () => {
       join(workerServer.contentDir, '.gitquire', 'config.yml'),
       [
         'contentRules:',
-        '  markdownlint:',
-        '    enabled: true',
         '  frontmatter:',
         '    enabled: false',
         '    schemas:',
@@ -323,39 +304,6 @@ test.describe('unified Problems — file-tree indicators', () => {
     await expect.poll(problemAttr, { timeout: 30_000 }).toBeNull();
   });
 
-  test('toggling a rule off clears an UNOPENED doc row, no Problems panel interaction', async ({
-    page,
-    api,
-    baseURL,
-    workerServer,
-  }) => {
-    const suffix = randomUUID().slice(0, 8);
-    const toggleDoc = `uv-toggle-${suffix}`;
-    await api.createPage(`${toggleDoc}.md`);
-    await api.replaceDoc(toggleDoc, HARD_TAB_BODY);
-
-    const problemAttr = async () => {
-      const row = await treeRowHandle(page, `${toggleDoc}.md`);
-      return row.evaluate((el) => el?.getAttribute('data-ok-problem') ?? null);
-    };
-
-    await expect.poll(problemAttr, { timeout: 30_000 }).toBe('warning');
-
-    const configPath = join(workerServer.contentDir, '.markdownlint.json');
-    try {
-      const res = await fetch(`${baseURL}/api/lint/markdownlint-config`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ruleId: 'MD010', value: false }),
-      });
-      expect(res.ok, 'rule write should succeed').toBe(true);
-
-      await expect.poll(problemAttr, { timeout: 30_000 }).toBeNull();
-    } finally {
-      rmSync(configPath, { force: true });
-    }
-  });
-
   test('a doc whose problems predate the page load tints on open, nothing touched', async ({
     page,
     api,
@@ -365,7 +313,7 @@ test.describe('unified Problems — file-tree indicators', () => {
     const priorLinkDoc = `uv-prior-link-${suffix}`;
     await api.createPage(`${priorLintDoc}.md`);
     await api.createPage(`${priorLinkDoc}.md`);
-    await api.replaceDoc(priorLintDoc, HARD_TAB_BODY);
+    await api.replaceDoc(priorLintDoc, BAD_STATUS_BODY);
     await api.replaceDoc(priorLinkDoc, `# Linker\n\nSee [[uv-prior-ghost-${suffix}]].\n`);
 
     await page.reload();

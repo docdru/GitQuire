@@ -165,7 +165,7 @@ function presenceResetRig() {
   mkdirSync(join(contentDir, '.gitquire'), { recursive: true });
   writeFileSync(
     join(contentDir, '.gitquire', 'config.yml'),
-    'contentRules:\n  markdownlint:\n    enabled: true\n',
+    'contentRules:\n  frontmatter:\n    enabled: true\n',
     'utf-8',
   );
   writeFileSync(join(contentDir, '.okignore'), 'kept-by-caller/\n', 'utf-8');
@@ -256,7 +256,7 @@ describe('POST /api/test-reset scope=presence', () => {
     expect(rig.settingsResets()).toBe(0);
     expect(readFileSync(join(rig.contentDir, 'test-doc.md'), 'utf-8')).toBe('kept\n');
     expect(readFileSync(join(rig.contentDir, '.gitquire', 'config.yml'), 'utf-8')).toBe(
-      'contentRules:\n  markdownlint:\n    enabled: true\n',
+      'contentRules:\n  frontmatter:\n    enabled: true\n',
     );
     expect(readFileSync(join(rig.contentDir, '.okignore'), 'utf-8')).toBe('kept-by-caller/\n');
   });

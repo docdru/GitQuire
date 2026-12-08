@@ -28,12 +28,6 @@ export const AUDIT_CONSOLE_RECORD_CASES: readonly ConsoleRecordCase[] = [
     retainedByClassifier: true,
   },
   {
-    label: 'a 409 on the sibling /api/lint/audit route, which no page-side code calls',
-    path: '/api/lint/audit',
-    status: 409,
-    retainedByClassifier: true,
-  },
-  {
     label: 'a 409 on a URL whose path continues past /api/audit into more characters',
     path: '/api/audit-history',
     status: 409,

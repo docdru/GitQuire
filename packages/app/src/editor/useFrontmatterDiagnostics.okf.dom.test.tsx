@@ -25,7 +25,6 @@ function fakeProvider(initial: string): { provider: HocuspocusProvider; doc: Y.D
 const okfEnabled: LinterConfig = {
   enabled: true,
   plugins: {
-    markdownlint: { enabled: true, rules: {} },
     frontmatter: { enabled: true, schemas: [] },
     okf: { enabled: true },
   },

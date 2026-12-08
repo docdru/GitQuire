@@ -285,11 +285,11 @@ describe('applySeed — required plugins', () => {
 
   test('leaves the rest of the user config standing', async () => {
     const { after } = await seedOkfWith(
-      '# my notes\ncontentRules:\n  okf:\n    enabled: false\n  markdownlint:\n    enabled: true\n',
+      '# my notes\ncontentRules:\n  okf:\n    enabled: false\n  frontmatter:\n    enabled: true\n',
     );
 
     expect(after).toContain('# my notes');
-    expect(after).toMatch(/markdownlint:\s*\n\s*enabled: true/);
+    expect(after).toMatch(/frontmatter:\s*\n\s*enabled: true/);
   });
 
   test('re-seeding an already-enabled project writes nothing', async () => {

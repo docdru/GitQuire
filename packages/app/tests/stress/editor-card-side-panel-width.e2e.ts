@@ -1,11 +1,4 @@
-import {
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  unlinkSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { resolveShadowDir } from '@gitquire/core/shadow-repo-layout';
@@ -2457,34 +2450,6 @@ test('Problems location reveals the editor from the information cover', async ({
   await expect(
     page.locator('.ProseMirror').getByText('Attachment', { exact: true }),
   ).toBeInViewport();
-});
-
-test('Problems Fix keeps information work in the cover', async ({ page, api, workerServer }) => {
-  const docName = `editor-card-problem-fix-${test.info().workerIndex}`;
-  const configPath = join(workerServer.contentDir, '.gitquire', 'config.yml');
-  const originalConfig = existsSync(configPath) ? readFileSync(configPath) : null;
-  mkdirSync(join(workerServer.contentDir, '.gitquire'), { recursive: true });
-  writeFileSync(configPath, 'contentRules:\n  markdownlint:\n    enabled: true\n', 'utf-8');
-  try {
-    await api.seedDocs([
-      { name: docName, markdown: '# Problem fix\n\nParagraph with trailing spaces.   \n' },
-    ]);
-    await page.setViewportSize({ width: 430, height: 700 });
-    await page.goto(`/#/${docName}`);
-    await waitForActiveProviderSynced(page);
-    await page.locator('[data-doc-panel-toggle]').click();
-    const cover = page.locator('[data-doc-panel-cover]');
-    await cover.getByRole('tab', { name: 'Problems' }).click();
-    await expect(cover.getByText('MD009')).toBeVisible();
-    await cover.getByTestId('problems-fix').first().click();
-    await expect(cover.getByText('MD009')).toHaveCount(0);
-    await expect(cover).toBeVisible();
-    await expect(cover.getByRole('tab', { name: 'Problems' })).toHaveAttribute('data-state', 'on');
-    await expect(page).toHaveURL(new RegExp(`#/${docName}$`));
-  } finally {
-    if (originalConfig) writeFileSync(configPath, originalConfig);
-    else unlinkSync(configPath);
-  }
 });
 
 test('project Problems location reveals another document from the information cover', async ({

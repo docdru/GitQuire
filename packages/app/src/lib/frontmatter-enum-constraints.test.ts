@@ -15,7 +15,6 @@ function configWith(
   return {
     enabled: true,
     plugins: {
-      markdownlint: { enabled: false, rules: {} },
       frontmatter: { enabled, schemas },
     },
   };
@@ -40,7 +39,6 @@ function configWithOkf(
   return {
     enabled: true,
     plugins: {
-      markdownlint: { enabled: false, rules: {} },
       frontmatter,
       okf,
     },

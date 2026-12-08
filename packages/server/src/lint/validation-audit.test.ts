@@ -31,11 +31,21 @@ const lintOn: LinterConfig = {
   ...DEFAULT_LINTER_CONFIG,
   plugins: {
     ...DEFAULT_LINTER_CONFIG.plugins,
-    markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: true },
+    frontmatter: {
+      enabled: true,
+      schemas: [
+        {
+          file: 'status.schema.json',
+          key: 'status',
+          schema: { type: 'object', properties: { status: { enum: ['ok'] } } },
+        },
+      ],
+    },
   },
 };
 
-const DOC_WITH_TAB = '# Title\n\n\tindented with a tab\n';
+const BAD_STATUS = '---\nstatus: bad\n---\n\n';
+const DIRTY_DOC = `${BAD_STATUS}# Title\n`;
 
 beforeEach(() => {
   root = realpathSync(mkdtempSync(join(tmpdir(), 'ok-validation-audit-')));
@@ -89,16 +99,14 @@ function deps(overrides: Partial<ValidationAuditDeps> = {}): ValidationAuditDeps
 
 describe('runValidationAudit', () => {
   test('merges lint and link findings into one source-tagged plane', async () => {
-    seedDoc('dirty', DOC_WITH_TAB);
+    seedDoc('dirty', DIRTY_DOC);
     seedDoc('linker', '# Linker\n\nSee [[ghost]].\n');
 
     const result = await runValidationAudit(createProjectValidators(deps()));
 
     expect(result.files.map((f) => f.file)).toEqual(['dirty.md', 'linker.md']);
     const lintDiagnostics = result.files[0]?.diagnostics ?? [];
-    expect(lintDiagnostics.some((d) => d.source === 'markdownlint' && d.code === 'MD010')).toBe(
-      true,
-    );
+    expect(lintDiagnostics.some((d) => d.source === 'frontmatter' && d.code === 'enum')).toBe(true);
     expect(result.files[1]?.diagnostics).toEqual([
       {
         range: { start: { line: 2, character: 4 }, end: { line: 2, character: 4 } },
@@ -112,7 +120,7 @@ describe('runValidationAudit', () => {
     expect(result.errorCount).toBe(0);
     expect(result.warningCount).toBeGreaterThan(1);
     expect(result.fileCount).toBe(2);
-    expect(result.ran).toEqual(['markdownlint', 'links']);
+    expect(result.ran).toEqual(['frontmatter', 'links']);
     expect(ValidationAuditResponseSchema.parse(result)).toEqual(result);
   });
 
@@ -145,12 +153,12 @@ describe('runValidationAudit', () => {
       createProjectValidators(deps({ linkPolicy: linkPolicy({ links: 'off' }) })),
     );
     expect(off.files.every((f) => f.diagnostics.every((d) => d.source !== 'links'))).toBe(true);
-    expect(off.ran).toEqual(['markdownlint']);
+    expect(off.ran).toEqual(['frontmatter']);
     expect(off.warnings).toEqual([]);
   });
 
-  test('returns link findings when the project has not enabled markdownlint', async () => {
-    seedDoc('dirty', DOC_WITH_TAB);
+  test('returns link findings when the project has not enabled content rules', async () => {
+    seedDoc('dirty', DIRTY_DOC);
     seedDoc('linker', '# Linker\n\nSee [[ghost]].\n');
 
     const result = await runValidationAudit(
@@ -166,24 +174,24 @@ describe('runValidationAudit', () => {
   });
 
   test('a doc with lint and link problems yields one file entry sorted by position', async () => {
-    seedDoc('both', '# Both\n\n\tindented with a tab\n\nSee [[ghost]].\n');
+    seedDoc('both', `${BAD_STATUS}# Both\n\nSee [[ghost]].\n`);
 
     const result = await runValidationAudit(createProjectValidators(deps()));
 
     expect(result.files.map((f) => f.file)).toEqual(['both.md']);
     const diagnostics = result.files[0]?.diagnostics ?? [];
-    const tabIndex = diagnostics.findIndex((d) => d.code === 'MD010');
+    const lintIndex = diagnostics.findIndex((d) => d.code === 'enum');
     const linkIndex = diagnostics.findIndex((d) => d.code === 'dead-link');
-    expect(tabIndex).toBeGreaterThanOrEqual(0);
+    expect(lintIndex).toBeGreaterThanOrEqual(0);
     expect(linkIndex).toBeGreaterThanOrEqual(0);
-    expect(diagnostics[tabIndex]?.range.start.line).toBe(2);
-    expect(diagnostics[linkIndex]?.range.start.line).toBe(4);
-    expect(tabIndex).toBeLessThan(linkIndex);
+    expect(diagnostics[lintIndex]?.range.start.line).toBe(1);
+    expect(diagnostics[linkIndex]?.range.start.line).toBe(6);
+    expect(lintIndex).toBeLessThan(linkIndex);
   });
 
   test('a folder scope restricts both validators to docs under it', async () => {
     seedDoc('top', '# Top\n\nSee [[ghost]].\n');
-    seedDoc('sub/inner', '# Inner\n\n\tindented with a tab\n\nSee [[ghost2]].\n');
+    seedDoc('sub/inner', `${BAD_STATUS}# Inner\n\nSee [[ghost2]].\n`);
 
     const result = await runValidationAudit(createProjectValidators(deps()), {
       targetPath: 'sub',
@@ -191,7 +199,7 @@ describe('runValidationAudit', () => {
 
     expect(result.files.map((f) => f.file)).toEqual(['sub/inner.md']);
     const codes = result.files[0]?.diagnostics.map((d) => d.code) ?? [];
-    expect(codes).toContain('MD010');
+    expect(codes).toContain('enum');
     expect(codes).toContain('dead-link');
     const messages = result.files.flatMap((f) => f.diagnostics.map((d) => d.message));
     expect(messages.some((m) => m.includes('"ghost"'))).toBe(false);
@@ -199,7 +207,7 @@ describe('runValidationAudit', () => {
   });
 
   test('a doc-file scope returns exactly the whole-project findings for that doc', async () => {
-    seedDoc('dirty', DOC_WITH_TAB);
+    seedDoc('dirty', DIRTY_DOC);
     seedDoc('linker', '# Linker\n\nSee [[ghost]].\n');
     const validators = createProjectValidators(deps());
 
@@ -214,7 +222,7 @@ describe('runValidationAudit', () => {
   });
 
   test('an extensionless direct scope selects the same physical document in every validator', async () => {
-    const source = '# Guide\n\n\tTabbed.\n\nSee [[ghost]].\n';
+    const source = `${BAD_STATUS}# Guide\n\nSee [[ghost]].\n`;
     writeFileSync(join(root, 'guide.md'), '# Other\n');
     writeFileSync(join(root, 'guide.mdx'), source);
     index.updateDocumentFromMarkdown('guide', source);
@@ -232,7 +240,7 @@ describe('runValidationAudit', () => {
     expect(result.fileCount).toBe(1);
     expect(result.files.map((file) => file.file)).toEqual(['guide.mdx']);
     expect(result.files[0]?.diagnostics.map((diagnostic) => diagnostic.source)).toEqual(
-      expect.arrayContaining(['markdownlint', 'links', 'okf']),
+      expect.arrayContaining(['frontmatter', 'links', 'okf']),
     );
   });
 
@@ -248,7 +256,7 @@ describe('runValidationAudit', () => {
   });
 
   test('degrades to lint-only with a warning when no backlink index is configured', async () => {
-    seedDoc('dirty', DOC_WITH_TAB);
+    seedDoc('dirty', DIRTY_DOC);
     seedDoc('linker', '# Linker\n\nSee [[ghost]].\n');
 
     const result = await runValidationAudit(
@@ -260,11 +268,11 @@ describe('runValidationAudit', () => {
     expect(result.warnings).toContain(
       'source family "links" validation failed: backlink index is not configured',
     );
-    expect(result.ran).toEqual(['markdownlint', 'links']);
+    expect(result.ran).toEqual(['frontmatter', 'links']);
   });
 
   test('an additional registered validator merges into the plane', async () => {
-    seedDoc('dirty', DOC_WITH_TAB);
+    seedDoc('dirty', DIRTY_DOC);
     const extra = {
       id: 'extra',
       sourceFamilies: [] as const,
@@ -292,7 +300,7 @@ describe('runValidationAudit', () => {
 
     expect(result.files.map((f) => f.file)).toEqual(['dirty.md']);
     const codes = result.files[0]?.diagnostics.map((d) => d.code) ?? [];
-    expect(codes).toContain('MD010');
+    expect(codes).toContain('enum');
     expect(codes).toContain('extra-rule');
     expect(result.warnings).toContain('extra warning');
   });
@@ -311,7 +319,7 @@ describe('runValidationAudit', () => {
   });
 
   test('a validator that throws degrades to a warning without discarding the others', async () => {
-    seedDoc('dirty', DOC_WITH_TAB);
+    seedDoc('dirty', DIRTY_DOC);
     const boom = {
       id: 'boom',
       sourceFamilies: ['okf'] as const,
@@ -324,9 +332,9 @@ describe('runValidationAudit', () => {
     const result = await runValidationAudit([...createProjectValidators(deps()), boom]);
 
     expect(result.files.map((f) => f.file)).toEqual(['dirty.md']);
-    expect(result.files[0]?.diagnostics.some((d) => d.code === 'MD010')).toBe(true);
+    expect(result.files[0]?.diagnostics.some((d) => d.code === 'enum')).toBe(true);
     expect(result.warnings).toContain('source family "okf" validation failed: kaboom');
-    expect(result.ran).toEqual(['markdownlint', 'links', 'okf']);
+    expect(result.ran).toEqual(['frontmatter', 'links', 'okf']);
   });
 
   test('a lint-walk failure keeps its label whatever the enabled plugin count is', async () => {
@@ -765,7 +773,6 @@ describe('the OKF project validator', () => {
     ...DEFAULT_LINTER_CONFIG,
     plugins: {
       ...DEFAULT_LINTER_CONFIG.plugins,
-      markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: false },
       okf: { enabled: true },
     },
   } as LinterConfig;
@@ -906,8 +913,8 @@ describe('the OKF project validator', () => {
 
 describe('toValidationCountsPlane', () => {
   test('tallies the merged plane per file and per source, dropping the bodies', async () => {
-    seedDoc('a', '# A\n\n\tTab line.\n\nSee [[ghost]].\n');
-    seedDoc('b', '# B\n\n\tTab line.\n');
+    seedDoc('a', `${BAD_STATUS}# A\n\nSee [[ghost]].\n`);
+    seedDoc('b', `${BAD_STATUS}# B\n`);
     const result = await runValidationAudit(createProjectValidators(deps()));
     const counts = toValidationCountsPlane(result);
 
@@ -925,8 +932,8 @@ describe('toValidationCountsPlane', () => {
   });
 
   test('per-file tallies sum to the plane rollups', async () => {
-    seedDoc('a', '# A\n\n\tTab.\n\nSee [[ghost]] and [[phantom]].\n');
-    seedDoc('b', '# B\n\n\tTab.\n');
+    seedDoc('a', `${BAD_STATUS}# A\n\nSee [[ghost]] and [[phantom]].\n`);
+    seedDoc('b', `${BAD_STATUS}# B\n`);
     const result = await runValidationAudit(createProjectValidators(deps()));
     const counts = toValidationCountsPlane(result);
 
@@ -1256,10 +1263,10 @@ describe('reserved-log link advisory policy', () => {
 
 describe('selected physical scope with same-stem document siblings', () => {
   test('each explicit suffix checks its own lint and link source without mutating the live index', async () => {
-    seedDoc('guides/dual', '# MD\n\nA\ttab.\n\n[[md-ghost]] and [missing](./md-file.txt).\n');
+    seedDoc('guides/dual', `${BAD_STATUS}# MD\n\n[[md-ghost]] and [missing](./md-file.txt).\n`);
     writeFileSync(
       join(root, 'guides/dual.mdx'),
-      '# MDX\n\nA\ttab.\n\n[[mdx-ghost]] and [missing](./mdx-file.txt).\n',
+      `${BAD_STATUS}# MDX\n\n[[mdx-ghost]] and [missing](./mdx-file.txt).\n`,
     );
     const before = index.getDeadLinks(admitted);
     const validators = createProjectValidators(deps());
@@ -1273,7 +1280,7 @@ describe('selected physical scope with same-stem document siblings', () => {
       });
       results.set(path, result);
       const target = path.endsWith('.md') ? 'md' : 'mdx';
-      expect(result.ran).toEqual(['markdownlint', 'links']);
+      expect(result.ran).toEqual(['frontmatter', 'links']);
       expect(result.fileCount).toBe(1);
       expect(result.files.map((file) => file.file)).toEqual([`guides/dual.${target}`]);
       const links =

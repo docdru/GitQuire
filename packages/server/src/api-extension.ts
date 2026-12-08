@@ -4724,28 +4724,12 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     localTargetInventory: linkedLocalTargetInventory,
   });
   const lintWriteRoutes = createLintWriteRoutes({
-    conflicts,
     contentDir,
     projectDir,
     signalLintConfigChanged,
     getLinterBaseConfig,
     unmatchedGlobProblems,
     signalChannel,
-    requireNonEmptyDocName,
-    resolveAlias,
-    getPrincipal,
-    resolveDocFilePath,
-    summaryResponseFields,
-    sessionManager,
-    options,
-    agentPresenceBroadcaster,
-    buildAgentActor,
-    flushDiskAndDetectOutcome,
-    markAgentWriteStore: (docName) => durabilityState.markAgentWriteStore(docName),
-    respondPersistenceFailure,
-    respondStaleExternalWrite,
-    flushDocToDisk,
-    log,
   });
   const historyRoutes = createHistoryRoutes({
     contentRoot,

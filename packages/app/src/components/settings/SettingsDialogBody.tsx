@@ -28,9 +28,6 @@ const HotkeysSection = lazySection(async () => (await import('./HotkeysSection')
 const LinkPreviewsSection = lazySection(
   async () => (await import('./LinkPreviewsSection')).LinkPreviewsSection,
 );
-const MarkdownlintPluginSection = lazySection(
-  async () => (await import('./LintingSection')).MarkdownlintPluginSection,
-);
 const ProjectPluginsManageSection = lazySection(
   async () => (await import('./LintingSection')).ProjectPluginsManageSection,
 );
@@ -108,7 +105,6 @@ interface SettingsDialogBodyProps {
   userLoadFailed?: boolean;
   okignoreBinding: OkignoreBinding | null;
   okignoreSynced: boolean;
-  markdownlintRuleQuery?: { query: string; nonce: number } | null;
 }
 
 export function SettingsDialogBody(props: SettingsDialogBodyProps) {
@@ -125,7 +121,6 @@ function SettingsDialogSection({
   userLoadFailed = false,
   okignoreBinding,
   okignoreSynced,
-  markdownlintRuleQuery,
 }: SettingsDialogBodyProps) {
   const { t } = useLingui();
   if (activeId === 'preferences') {
@@ -216,9 +211,6 @@ function SettingsDialogSection({
     ) : (
       <UserConfigPending loadFailed={userLoadFailed} />
     );
-  }
-  if (activeId === 'plugin:markdownlint') {
-    return <MarkdownlintPluginSection initialRuleQuery={markdownlintRuleQuery ?? null} />;
   }
   if (activeId.startsWith('plugin:')) {
     return <LintPluginSection key={activeId} id={activeId.slice('plugin:'.length)} />;

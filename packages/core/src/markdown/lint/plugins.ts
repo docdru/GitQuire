@@ -1,10 +1,8 @@
 import { z } from 'zod';
-import { DEFAULT_MARKDOWNLINT_CONFIG, resolveMarkdownlintConfig } from './default-config.ts';
 import {
   selectApplicableFrontmatterSchemas,
   validateFrontmatterSource,
 } from './frontmatter-validate.ts';
-import { fixMarkdownText, runMarkdownlint } from './markdownlint-runner.ts';
 import {
   OKF_FRONTMATTER_ONLY_TOGGLES,
   okfAdvertisedSchemaMappings,
@@ -13,21 +11,13 @@ import {
 } from './okf-frontmatter/registry.ts';
 import { selectEnabledOkfRules } from './okf-rules.ts';
 import { runOkfRules } from './okf-runner.ts';
-import {
-  type FrontmatterSchemaMapping,
-  type FrontmatterSlice,
-  type LintDiagnostic,
-  type LintPluginId,
-  MARKDOWNLINT_RULE_SEVERITIES,
-  type MarkdownlintSlice,
-  type OkfSlice,
+import type {
+  FrontmatterSchemaMapping,
+  FrontmatterSlice,
+  LintDiagnostic,
+  LintPluginId,
+  OkfSlice,
 } from './types.ts';
-
-const MarkdownlintRuleSettingSchema = z.union([
-  z.boolean(),
-  z.enum(MARKDOWNLINT_RULE_SEVERITIES),
-  z.record(z.string(), z.unknown()),
-]);
 
 export interface GoverningFrontmatterSchema {
   schema: Record<string, unknown>;
@@ -38,28 +28,12 @@ export interface LintPlugin<Id extends LintPluginId, Slice extends { enabled: bo
   sliceSchema: z.ZodType<Slice>;
   defaultSlice: Slice;
   lint(text: string, slice: Slice, ctx: { docName?: string }): Promise<LintDiagnostic[]>;
-  fix?(text: string, slice: Slice): string;
   frontmatter?: {
     schemasForDoc(slice: Slice, docName: string): readonly GoverningFrontmatterSchema[];
     narrowSliceToFrontmatter(slice: Slice): Slice;
     advertisedMappings(slice: Slice): readonly FrontmatterSchemaMapping[];
   };
 }
-
-const markdownlintPlugin: LintPlugin<'markdownlint', MarkdownlintSlice> = {
-  id: 'markdownlint',
-  sliceSchema: z.object({
-    enabled: z.boolean(),
-    rules: z.record(z.string(), MarkdownlintRuleSettingSchema),
-  }),
-  defaultSlice: { enabled: false, rules: DEFAULT_MARKDOWNLINT_CONFIG },
-  async lint(text, slice) {
-    return runMarkdownlint(text, resolveMarkdownlintConfig(slice.rules));
-  },
-  fix(text, slice) {
-    return fixMarkdownText(text, resolveMarkdownlintConfig(slice.rules));
-  },
-};
 
 const FrontmatterSchemaEntrySchema = z.object({
   appliesTo: z.union([z.string(), z.array(z.string())]).optional(),
@@ -113,7 +87,7 @@ const okfPlugin: LintPlugin<'okf', OkfSlice> = {
   },
 };
 
-export const LINT_PLUGINS = [markdownlintPlugin, frontmatterPlugin, okfPlugin] as const;
+export const LINT_PLUGINS = [frontmatterPlugin, okfPlugin] as const;
 
 type LintPluginEntry = (typeof LINT_PLUGINS)[number];
 

@@ -5,17 +5,13 @@ import {
   isFrontmatterScoped,
   type LintDiagnostic,
   type LinterConfig,
-  type LintTextEdit,
   lintDocument,
 } from '@gitquire/core/markdown/lint';
-import { t } from '@lingui/core/macro';
 import { type Editor, Extension } from '@tiptap/core';
 import type { Node as PmNode } from '@tiptap/pm/model';
 import { Plugin, PluginKey, TextSelection } from '@tiptap/pm/state';
 import { Decoration, DecorationSet, type EditorView } from '@tiptap/pm/view';
 import { LINT_NAV_EVENT, type LintNavDetail } from '@/components/ProblemsPanel';
-import { buttonVariants } from '@/components/ui/button';
-import { collectFixes, LINT_SOURCE_FIXED_EVENT } from '@/editor/apply-lint-fix';
 import {
   clearPendingSourceNavigation,
   peekPendingSourceNavigation,
@@ -25,7 +21,6 @@ import {
   deriveEditorShiftOptions,
   deriveEditorSizeOptions,
 } from '@/editor/utils/editor-visible-region';
-import { cn } from '@/lib/utils';
 import { blockIndexForLine, comparableChildCount, computeSourceBlockSpans } from '../block-spans';
 import { fetchEffectiveLintConfig, subscribeToLintConfigChanged } from '../lint-config-client';
 import { runScrollNavigation } from '../scroll-restore-coordination';
@@ -68,14 +63,9 @@ export function mapDiagnosticsToBlocks(
 }
 
 const LINT_TOOLTIP_ATTR = 'data-ok-lint';
-const LINT_FIXABLE_ATTR = 'data-ok-lint-fixable';
 
-function buildDecorationSet(
-  doc: PmNode,
-  byBlock: Map<number, LintDiagnostic[]>,
-): { set: DecorationSet; fixesByOffset: Map<number, LintTextEdit[]> } {
-  const fixesByOffset = new Map<number, LintTextEdit[]>();
-  if (byBlock.size === 0) return { set: DecorationSet.empty, fixesByOffset };
+function buildDecorationSet(doc: PmNode, byBlock: Map<number, LintDiagnostic[]>): DecorationSet {
+  if (byBlock.size === 0) return DecorationSet.empty;
   const decorations: Decoration[] = [];
   let blockIndex = 0;
   doc.forEach((node, offset) => {
@@ -91,21 +81,14 @@ function buildDecorationSet(
       class: classNames.join(' '),
       [LINT_TOOLTIP_ATTR]: tooltip,
     };
-    const fixes = collectFixes(diagnostics);
-    if (fixes.length > 0) {
-      attrs[LINT_FIXABLE_ATTR] = '1';
-      fixesByOffset.set(offset, fixes);
-    }
     decorations.push(Decoration.node(offset, offset + node.nodeSize, attrs));
   });
-  return { set: DecorationSet.create(doc, decorations), fixesByOffset };
+  return DecorationSet.create(doc, decorations);
 }
 
 function createLintTooltip(
   view: EditorView,
   opts: {
-    getFixes: (block: HTMLElement) => LintTextEdit[];
-    applyFix?: (fixes: LintTextEdit[]) => void;
     editor: Editor;
   },
 ): { destroy: () => void } {
@@ -115,15 +98,6 @@ function createLintTooltip(
   const message = document.createElement('div');
   message.className = 'ok-lint-tooltip-message';
   tooltip.appendChild(message);
-  const fixButton = document.createElement('button');
-  fixButton.type = 'button';
-  fixButton.className = cn(
-    'ok-lint-tooltip-fix',
-    buttonVariants({ variant: 'default', size: 'xs' }),
-    'mt-1 self-start',
-  );
-  fixButton.hidden = true;
-  tooltip.appendChild(fixButton);
   tooltip.style.position = 'fixed';
   tooltip.style.top = '0';
   tooltip.style.left = '0';
@@ -209,19 +183,6 @@ function createLintTooltip(
     cancelHide();
     current = target;
     message.textContent = text;
-    const fixes = opts.applyFix ? opts.getFixes(target) : [];
-    if (fixes.length > 0 && opts.applyFix) {
-      fixButton.hidden = false;
-      fixButton.textContent = t`Fix`;
-      fixButton.onclick = () => {
-        opts.applyFix?.(fixes);
-        overTooltip = false;
-        reallyHide();
-      };
-    } else {
-      fixButton.hidden = true;
-      fixButton.onclick = null;
-    }
     tooltip.hidden = false;
     stopAutoUpdate?.();
     stopAutoUpdate = autoUpdate(virtualEl, tooltip, position);
@@ -294,18 +255,17 @@ function createLintTooltip(
 interface MarkdownLintDecorationsOptions {
   docName: string;
   getSource?: () => string;
-  applyFix?: (fixes: LintTextEdit[]) => void;
 }
 
 export const MarkdownLintDecorations = Extension.create<MarkdownLintDecorationsOptions>({
   name: 'markdownLintDecorations',
 
   addOptions() {
-    return { docName: '', getSource: undefined, applyFix: undefined };
+    return { docName: '', getSource: undefined };
   },
 
   addProseMirrorPlugins() {
-    const { docName, getSource, applyFix } = this.options;
+    const { docName, getSource } = this.options;
     const { editor } = this;
     const md = new MarkdownManager({ extensions: coreExtensions });
 
@@ -330,18 +290,13 @@ export const MarkdownLintDecorations = Extension.create<MarkdownLintDecorationsO
           let timer: ReturnType<typeof setTimeout> | null = null;
           let destroyed = false;
           let mismatchRetries = 0;
-          let currentFixes = new Map<number, LintTextEdit[]>();
 
           async function recompute() {
             if (destroyed) return;
             const sourceAtStart = getSource?.() ?? null;
             const outcome = config?.enabled
               ? await computeSet(config)
-              : {
-                  kind: 'ok' as const,
-                  set: DecorationSet.empty,
-                  fixesByOffset: new Map<number, LintTextEdit[]>(),
-                };
+              : { kind: 'ok' as const, set: DecorationSet.empty };
             if (destroyed || outcome.kind === 'stale') return;
             if (outcome.kind === 'mismatch') {
               if (mismatchRetries < 2) {
@@ -351,7 +306,6 @@ export const MarkdownLintDecorations = Extension.create<MarkdownLintDecorationsO
               return;
             }
             mismatchRetries = 0;
-            currentFixes = outcome.fixesByOffset;
             const set = outcome.set;
             const current = markdownLintDecorationKey.getState(view.state) ?? DecorationSet.empty;
             if (set.find().length > 0 || current.find().length > 0) {
@@ -370,7 +324,7 @@ export const MarkdownLintDecorations = Extension.create<MarkdownLintDecorationsO
           }
 
           type ComputeOutcome =
-            | { kind: 'ok'; set: DecorationSet; fixesByOffset: Map<number, LintTextEdit[]> }
+            | { kind: 'ok'; set: DecorationSet }
             | { kind: 'stale' }
             | { kind: 'mismatch' };
 
@@ -382,7 +336,7 @@ export const MarkdownLintDecorations = Extension.create<MarkdownLintDecorationsO
             const { spans } = computeSourceBlockSpans(source, md);
             if (spans.length !== comparableChildCount(doc)) return { kind: 'mismatch' };
             const byBlock = mapDiagnosticsToBlocks(source, diagnostics, md);
-            return { kind: 'ok', ...buildDecorationSet(doc, byBlock) };
+            return { kind: 'ok', set: buildDecorationSet(doc, byBlock) };
           }
 
           function schedule() {
@@ -448,29 +402,8 @@ export const MarkdownLintDecorations = Extension.create<MarkdownLintDecorationsO
 
           startPass();
           const unsubscribe = subscribeToLintConfigChanged(startPass);
-          const getFixes = (block: HTMLElement): LintTextEdit[] => {
-            if (block.getAttribute(LINT_FIXABLE_ATTR) !== '1' || currentFixes.size === 0) return [];
-            let pos: number;
-            try {
-              pos = view.posAtDOM(block, 0);
-            } catch (err) {
-              console.warn(
-                '[markdown-lint] posAtDOM failed on lint block; Fix button suppressed',
-                err,
-              );
-              return [];
-            }
-            const clamped = Math.min(Math.max(pos, 0), view.state.doc.content.size);
-            const resolved = view.state.doc.resolve(clamped);
-            const offset = resolved.depth >= 1 ? resolved.before(1) : 0;
-            return currentFixes.get(offset) ?? [];
-          };
-          const tooltip = createLintTooltip(view, { getFixes, applyFix, editor });
+          const tooltip = createLintTooltip(view, { editor });
           window.addEventListener(LINT_NAV_EVENT, onLintNav);
-          const onSourceFixed = () => {
-            if (!destroyed) schedule();
-          };
-          window.addEventListener(LINT_SOURCE_FIXED_EVENT, onSourceFixed);
 
           return {
             update(updatedView, prevState) {
@@ -482,7 +415,6 @@ export const MarkdownLintDecorations = Extension.create<MarkdownLintDecorationsO
               unsubscribe();
               tooltip.destroy();
               window.removeEventListener(LINT_NAV_EVENT, onLintNav);
-              window.removeEventListener(LINT_SOURCE_FIXED_EVENT, onSourceFixed);
             },
           };
         },

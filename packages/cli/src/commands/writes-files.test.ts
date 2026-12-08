@@ -11,7 +11,6 @@ function parsed(argv: string[]): Command {
   const config = program.command('config');
   config.command('migrate').option('--dry-run').action(record);
   config.command('validate').action(record);
-  program.command('lint').option('--fix').action(record);
   program
     .command('embeddings')
     .command('set-url <url>')
@@ -27,12 +26,10 @@ describe('writesFilesForARunningServer', () => {
   test('names the commands that change files a running server reads', () => {
     expect(writesFilesForARunningServer(parsed(['config', 'migrate']))).toBe(true);
     expect(writesFilesForARunningServer(parsed(['embeddings', 'set-url', 'http://x']))).toBe(true);
-    expect(writesFilesForARunningServer(parsed(['lint', '--fix']))).toBe(true);
   });
 
   test('leaves out read-only runs and dry runs', () => {
     expect(writesFilesForARunningServer(parsed(['config', 'validate']))).toBe(false);
     expect(writesFilesForARunningServer(parsed(['config', 'migrate', '--dry-run']))).toBe(false);
-    expect(writesFilesForARunningServer(parsed(['lint']))).toBe(false);
   });
 });

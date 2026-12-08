@@ -4009,11 +4009,6 @@ Homepage: https://github.com/wooorm/markdown-table
 
 Copyright (c) Titus Wormer <tituswormer@gmail.com>
 
-### `markdownlint@0.41.1`
-Homepage: https://github.com/DavidAnson/markdownlint
-
-Copyright (c) David Anson
-
 ### `marked@16.4.2`
 Homepage: https://marked.js.org
 
@@ -4146,11 +4141,6 @@ Copyright (c) Titus Wormer <tituswormer@gmail.com>
 
 ### `micromark-core-commonmark@2.0.3`
 Homepage: https://github.com/micromark/micromark/tree/main/packages/micromark-core-commonmark
-
-Copyright (c) Titus Wormer <tituswormer@gmail.com>
-
-### `micromark-extension-directive@4.0.0`
-Homepage: https://github.com/micromark/micromark-extension-directive
 
 Copyright (c) Titus Wormer <tituswormer@gmail.com>
 
@@ -5278,11 +5268,6 @@ Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 Homepage: http://github.com/mscdex/streamsearch
 
 Copyright Brian White. All rights reserved.
-
-### `string-width@8.2.1`
-Homepage: https://github.com/sindresorhus/string-width
-
-Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 
 ### `string-width@7.2.0`
 Homepage: https://github.com/sindresorhus/string-width

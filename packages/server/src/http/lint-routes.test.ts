@@ -14,7 +14,7 @@ afterEach(() => {
 });
 
 describe('audit routes with a missing content directory', () => {
-  test.each(['/api/lint/audit', '/api/audit'])(
+  test.each(['/api/audit'])(
     '%s reports missing root and child scopes while rejecting explicit dot paths',
     async (routePath) => {
       const projectDir = mkdtempSync(join(tmpdir(), 'ok-missing-audit-route-'));

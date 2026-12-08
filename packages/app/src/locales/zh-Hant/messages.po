@@ -121,9 +121,6 @@ msgstr ""
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
-msgid "{0, plural, one {# option set} other {# options set}}"
-msgstr "{0, plural, other {已設定 # 個選項}}"
-
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, other {# 個外掛}}"
 
@@ -279,9 +276,6 @@ msgstr "{count, plural, other {另有 # 位跨文件參與者}}"
 
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, other {另有 # 位參與者}}"
-
-msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
-msgstr "{count, plural, other {立即修正有已知自動修正方式的 # 個問題。}}"
 
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
@@ -627,9 +621,6 @@ msgstr "30 秒"
 
 msgid "5 minutes"
 msgstr "5 分鐘"
-
-msgid "A <0>Modified</0> badge marks rules your config sets explicitly — directly, or inherited through <1>extends</1>. Unmarked rules keep their default state."
-msgstr "<0>已修改</0>標記代表你的設定明確設過的規則——直接設定，或透過 <1>extends</1> 繼承而來。未標記的規則維持預設狀態。"
 
 msgid "A board needs a property that several pages share, with a few different values, such as \"status: To do\" and \"status: Done\"."
 msgstr ""
@@ -1195,18 +1186,6 @@ msgstr "自動（僅拉取）從你的 git 遠端儲存庫取得更新並自動�
 msgid "Auto (Pull only) never pushes or commits your local changes. They stay only on this machine."
 msgstr "自動（僅拉取）永遠不會推送或提交你的本機變更。它們只保留在這台機器上。"
 
-msgid "Auto-fix — no problems here have an automatic fix"
-msgstr "自動修正——這裡的問題都沒有自動修正方式"
-
-msgid "Auto-fix — nothing to fix"
-msgstr "自動修正——沒有需要修正的內容"
-
-msgid "Auto-fix ({count})"
-msgstr "自動修正（{count}）"
-
-msgid "Auto-fix applies only to problems with a known mechanical fix."
-msgstr "自動修正只作用於有已知機械式修正方式的問題。"
-
 msgid "Auto-save"
 msgstr "自動儲存"
 
@@ -1468,9 +1447,6 @@ msgstr "核取方塊"
 msgid "Checked by: {0}"
 msgstr "檢查者：{0}"
 
-msgid "Checked pages"
-msgstr ""
-
 msgid "Checking for updates"
 msgstr "正在檢查更新"
 
@@ -1618,9 +1594,6 @@ msgstr "關閉其他"
 msgid "Clusters"
 msgstr "叢集"
 
-msgid "Code"
-msgstr "程式碼"
-
 msgid "Code block"
 msgstr "程式碼區塊"
 
@@ -1713,9 +1686,6 @@ msgstr "提交並同步"
 
 msgid "Commits happen automatically"
 msgstr "提交會自動進行"
-
-msgid "Common markdown issues — hard tabs, heading increments, list markers, and more."
-msgstr "常見的 markdown 問題——硬定位字元、標題層級跳躍、清單標記等等。"
 
 msgid "Community"
 msgstr "社群"
@@ -1956,9 +1926,6 @@ msgstr "無法複製這個項目"
 
 msgid "Could not enable sync: {detail}"
 msgstr "無法啟用同步：{detail}"
-
-msgid "Could not fix {0} of {total} files."
-msgstr "無法修復 {total} 個檔案中的 {0} 個。"
 
 msgid "Could not load templates: {templatesError}. You can still create a blank note."
 msgstr "無法載入範本：{templatesError}。你仍然可以建立空白筆記。"
@@ -2302,9 +2269,6 @@ msgstr ""
 msgid "Default properties"
 msgstr "預設屬性"
 
-msgid "Default: <0>{0}</0>"
-msgstr "預設：<0>{0}</0>"
-
 msgid "Delete"
 msgstr "刪除"
 
@@ -2515,9 +2479,6 @@ msgstr "記錄這個儲存庫的架構：建立一頁總覽，連到每個主要
 msgid "Documentation"
 msgstr "說明文件"
 
-msgid "Documentation for {0} (opens in browser)"
-msgstr "{0} 的說明文件（在瀏覽器中開啟）"
-
 msgid "Documents response did not match expected shape."
 msgstr "文件回應的結構與預期不符。"
 
@@ -2628,9 +2589,6 @@ msgstr "編輯 {keyName}"
 
 msgid "Edit {tag}"
 msgstr "編輯 {tag}"
-
-msgid "Edit in config file"
-msgstr "在設定檔中編輯"
 
 msgid "Edit markdown link"
 msgstr "編輯 markdown 連結"
@@ -3168,9 +3126,6 @@ msgstr "儲存權杖失敗——請再試一次"
 msgid "Failed to update attachment location — {detail}"
 msgstr "更新附件位置失敗——{detail}"
 
-msgid "Failed to update markdownlint rules"
-msgstr "更新 markdownlint 規則失敗"
-
 msgid "Failed to update performance setting — {detail}"
 msgstr "更新效能設定失敗——{detail}"
 
@@ -3302,27 +3257,6 @@ msgstr ""
 
 msgid "First page of {title}"
 msgstr ""
-
-msgid "Fix"
-msgstr "修正"
-
-msgid "Fix {flatId}"
-msgstr "修正 {flatId}"
-
-msgid "Fixed {total, plural, one {# file} other {# files}}."
-msgstr "{total, plural, other {已修復 # 個檔案}}。"
-
-msgid "Fixing {0} of {1} files"
-msgstr "正在修正第 {0}/{1} 個檔案"
-
-msgid "Fixing {0}/{1}"
-msgstr "正在修正 {0}/{1}"
-
-msgid "Fixing files stopped unexpectedly."
-msgstr "修復檔案的過程意外中止。"
-
-msgid "Flag common markdown issues in the editor. Powered by <0>markdownlint<1/></0>."
-msgstr "在編輯器中標出常見的 markdown 問題。由 <0>markdownlint<1/></0> 提供。"
 
 msgid "Fold or unfold source"
 msgstr "摺疊或展開原始碼"
@@ -3614,14 +3548,8 @@ msgstr "標題建議"
 msgid "heading-slug"
 msgstr "heading-slug"
 
-msgid "Headings"
-msgstr "標題"
-
 msgid "Heads up"
 msgstr "提醒"
-
-msgid "Heads up: editing any rule or option here creates a <0>.markdownlint.json</0> file in your project to save your changes."
-msgstr "提醒：在這裡編輯任何規則或選項，都會在你的專案中建立一個 <0>.markdownlint.json</0> 檔案來保存變更。"
 
 msgid "Hello, world!"
 msgstr "你好，世界！"
@@ -4163,9 +4091,6 @@ msgstr "不支援連結的主題檔案"
 msgid "Links"
 msgstr "連結"
 
-msgid "Links & images"
-msgstr "連結與圖片"
-
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
 
@@ -4357,9 +4282,6 @@ msgstr "此檔案不適用 Markdown 檢查。"
 
 msgid "Markdown source"
 msgstr "Markdown 原始碼"
-
-msgid "markdownlint rules"
-msgstr "markdownlint 規則"
 
 msgid "Marked done: {text}"
 msgstr ""
@@ -4763,9 +4685,6 @@ msgstr ""
 msgid "Next source diagnostic"
 msgstr "下一則原始碼診斷"
 
-msgid "No <0>.markdownlint.*</0> file yet — every rule runs on the same defaults as the VS Code markdownlint extension: all on, except line length."
-msgstr "還沒有 <0>.markdownlint.*</0> 檔案——所有規則都按照和 VS Code markdownlint 擴充功能相同的預設值執行：除了行長度以外全部開啟。"
-
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
@@ -4988,9 +4907,6 @@ msgstr "沒有回應"
 msgid "No results"
 msgstr "沒有結果"
 
-msgid "No rules match your filters."
-msgstr "沒有規則符合你的篩選條件。"
-
 msgid "No schema files in this project yet — create one to start validating."
 msgstr "這個專案還沒有結構描述檔案——建立一個就能開始驗證。"
 
@@ -5047,9 +4963,6 @@ msgstr ""
 
 msgid "None"
 msgstr "無"
-
-msgid "None of these problems have an automatic fix."
-msgstr "這些問題都沒有自動修正的方式。"
 
 msgid "Not a base16 theme"
 msgstr "不是 base16 主題"
@@ -5173,9 +5086,6 @@ msgstr ""
 
 msgid "Only markdown files"
 msgstr "只有 markdown 檔案"
-
-msgid "Only modified"
-msgstr "只顯示已修改的"
 
 msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 msgstr "僅支援 PNG、JPEG、GIF 和 WebP 圖片（收到 {mimeType}）。"
@@ -6139,9 +6049,6 @@ msgstr "保留檔案以小寫形式命名為 index.md 和 log.md。在區分大�
 msgid "Reset"
 msgstr "重設"
 
-msgid "Reset {0} to default"
-msgstr "把 {0} 重設為預設值"
-
 msgid "Reset {labelText} to default"
 msgstr "把 {labelText} 重設為預設值"
 
@@ -6237,9 +6144,6 @@ msgstr "根目錄"
 
 msgid "Row options"
 msgstr "列選項"
-
-msgid "Rule editing is available for the project's root markdownlint config"
-msgstr "只有專案根目錄的 markdownlint 設定才能編輯規則"
 
 msgid "Rules"
 msgstr "規則"
@@ -6375,12 +6279,6 @@ msgstr "搜尋會比對檔案名稱、路徑和資料夾。開啟一個檔案就
 
 msgid "Search pages"
 msgstr ""
-
-msgid "Search rules"
-msgstr "搜尋規則"
-
-msgid "Search rules by id, alias, or name"
-msgstr "依 id、別名或名稱搜尋規則"
 
 msgid "Search schema files by path"
 msgstr "依路徑搜尋結構描述檔案"
@@ -6949,20 +6847,11 @@ msgstr "停止"
 msgid "Stop emailing me"
 msgstr ""
 
-msgid "Stop fixing files"
-msgstr "停止修正檔案"
-
-msgid "Stop fixing. Files already fixed stay fixed."
-msgstr "停止修正。已經修正好的檔案會維持原狀。"
-
 msgid "Stop maintaining index.md"
 msgstr "停止維護 index.md"
 
 msgid "Stop presenting"
 msgstr ""
-
-msgid "Stopped fixing. Files already fixed stay fixed."
-msgstr "已停止修正。已經修正好的檔案會維持原狀。"
 
 msgid "Stopped."
 msgstr ""
@@ -6975,9 +6864,6 @@ msgstr "刪除線"
 
 msgid "Structure"
 msgstr ""
-
-msgid "Style"
-msgstr "樣式"
 
 msgid "Subfolder name"
 msgstr "子資料夾名稱"
@@ -7485,9 +7371,6 @@ msgstr ""
 
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "這些連結仍會顯示在「連結」中，但不屬於修復佇列。"
-
-msgid "These rules come from your project's <0>{configFile}</0> file, which fully governs linting for this project. Turn rules on or off and edit their options here; changes write back to the file."
-msgstr "這些規則來自你專案的 <0>{configFile}</0> 檔案，那個檔案完全決定了這個專案的檢查行為。可以在這裡開關規則並編輯它們的選項；變更會寫回那個檔案。"
 
 msgid "Thinking…"
 msgstr "思考中…"
@@ -8294,9 +8177,6 @@ msgstr ""
 
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
-
-msgid "Whitespace"
-msgstr "空白字元"
 
 msgid "Who should review?"
 msgstr ""

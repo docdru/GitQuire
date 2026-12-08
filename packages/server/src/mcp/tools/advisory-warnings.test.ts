@@ -347,9 +347,9 @@ describe('formatBrokenLinkBrief', () => {
 describe('content-rule (lint) violations', () => {
   const lint = (over: Partial<LintViolationWarning> = {}): LintViolationWarning => ({
     kind: 'lint-violation',
-    source: 'markdownlint',
-    code: 'MD010',
-    message: 'Hard tabs',
+    source: 'frontmatter',
+    code: 'required',
+    message: 'Missing required property',
     severity: 'warning',
     line: 3,
     column: 1,
@@ -360,28 +360,28 @@ describe('content-rule (lint) violations', () => {
     const lines = formatAdvisoryLines([
       lint(),
       lint({
-        code: 'MD043',
-        message: 'Required heading structure',
+        code: 'type',
+        message: 'Property has the wrong type',
         severity: 'error',
         line: 1,
       }),
     ]);
     expect(lines).toHaveLength(2);
-    expect(lines[0]).toContain('markdownlint/MD010');
+    expect(lines[0]).toContain('frontmatter/required');
     expect(lines[0]).toContain('line 3');
-    expect(lines[1]).toContain('markdownlint/MD043');
+    expect(lines[1]).toContain('frontmatter/type');
     expect(lines[1]).toContain('error');
   });
 
   test('formatAdvisoryBriefs emits a brief per violation', () => {
     const briefs = formatAdvisoryBriefs([lint()]);
-    expect(briefs.some((b) => b.includes('MD010'))).toBe(true);
+    expect(briefs.some((b) => b.includes('frontmatter/required'))).toBe(true);
   });
 
   test('coexists with render + integrity entries', () => {
     const lines = formatAdvisoryLines([mermaidWarning(), lint()]);
     expect(lines.some((l) => l.toLowerCase().includes('mermaid'))).toBe(true);
-    expect(lines.some((l) => l.includes('MD010'))).toBe(true);
+    expect(lines.some((l) => l.includes('frontmatter/required'))).toBe(true);
   });
 });
 

@@ -16,14 +16,7 @@ import {
 import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import {
-  BridgeMergeContentLossError,
-  DEFAULT_LINTER_CONFIG,
-  type LinterConfig,
-  LOCAL_DIR,
-  lintDocument,
-  REMOVED_KEYS,
-} from '@gitquire/core';
+import { BridgeMergeContentLossError, LOCAL_DIR, REMOVED_KEYS } from '@gitquire/core';
 import { readConfigSafely, resolveConfigPath, writeConfigPatch } from '@gitquire/core/server';
 import { parseCheckpoint } from '@gitquire/core/shadow-repo-layout';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -5505,21 +5498,6 @@ describe('createServer() — generated index wiring', () => {
     '',
   ].join('\n');
 
-  const DEFAULT_PROFILE_LINT_CONFIG: LinterConfig = {
-    ...DEFAULT_LINTER_CONFIG,
-    enabled: true,
-    plugins: {
-      ...DEFAULT_LINTER_CONFIG.plugins,
-      markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: true },
-      okf: { enabled: true },
-    },
-  };
-
-  async function lintIndexCodes(markdown: string): Promise<string[]> {
-    const findings = await lintDocument(markdown, DEFAULT_PROFILE_LINT_CONFIG, 'index.md');
-    return findings.map((finding) => finding.code);
-  }
-
   function countOccurrences(haystack: string, needle: string): number {
     return haystack.split(needle).length - 1;
   }
@@ -5597,7 +5575,6 @@ describe('createServer() — generated index wiring', () => {
     fixtureGit('merge', '--no-edit', '-q', 'edits-the-old-shape-index');
 
     const merged = readIndex();
-    expect(await lintIndexCodes(merged)).toEqual(['MD024']);
     expect(countOccurrences(merged, '* [Home](./README.md)')).toBe(2);
     expect(merged).toContain('## Index');
     expect(UNION_FIXTURE_EXPECTED_SWEPT_INDEX).not.toBe(UNION_FIXTURE_OLD_SHAPE_BRANCH_INDEX);
@@ -5618,7 +5595,6 @@ describe('createServer() — generated index wiring', () => {
 
     const swept = readIndex();
     expect(swept).toBe(UNION_FIXTURE_EXPECTED_SWEPT_INDEX);
-    expect(await lintIndexCodes(swept)).toEqual([]);
   });
 
   test('the layout upgrade alone merges to canonical bytes that the boot sweep leaves unwritten', async () => {

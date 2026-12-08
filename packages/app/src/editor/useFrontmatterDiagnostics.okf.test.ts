@@ -7,7 +7,6 @@ const DOC_NAME = 'usability-sessions/kenny/notes/serafin';
 const config: LinterConfig = {
   enabled: true,
   plugins: {
-    markdownlint: { enabled: true, rules: {} },
     frontmatter: { enabled: true, schemas: [] },
     okf: { enabled: true },
   },
@@ -110,7 +109,7 @@ describe('partitionFrontmatterProblems over real OKF diagnostics', () => {
     expect(invalid.filter((d) => d.message === TAGS_MUST_BE_ARRAY)).toHaveLength(1);
   });
 
-  test('excludes scope-less diagnostics (OKF body rules, markdownlint) from both buckets', async () => {
+  test('excludes scope-less diagnostics (OKF body rules) from both buckets', async () => {
     const text = '---\ntype: Note\n---\n\nSee [[Wiki Target]]\there.\n';
     const diagnostics = await lintDocument(text, config, DOC_NAME);
 

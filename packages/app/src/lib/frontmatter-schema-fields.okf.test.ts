@@ -12,7 +12,6 @@ function configWithOkf(
   return {
     enabled: true,
     plugins: {
-      markdownlint: { enabled: false, rules: {} },
       frontmatter,
       okf,
     },

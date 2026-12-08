@@ -8,11 +8,9 @@ import type { DiagnosticLike, LintNavDetail } from './ProblemsPanel';
 vi.doMock('@/editor/lint-config-client', () => ({
   emitLintConfigChanged: () => {},
   subscribeToLintConfigChanged: () => () => {},
-  fixLintDoc: async () => ({ ok: true }),
   useDocLintConfig: () => ({ data: null }),
   useProjectLintConfig: () => ({ data: null }),
   fetchEffectiveLintConfig: async () => null,
-  writeMarkdownlintRule: async () => ({ ok: false, errorDetail: null }),
 }));
 vi.doMock('@/editor/validation-audit-client', () => ({
   AUDIT_SUPERSEDED: 'audit-superseded',
@@ -28,7 +26,6 @@ const DOC_NAME = 'usability-sessions/kenny/notes/serafin';
 const config: LinterConfig = {
   enabled: true,
   plugins: {
-    markdownlint: { enabled: false, rules: {} },
     frontmatter: { enabled: false, schemas: [] },
     okf: { enabled: true },
   },

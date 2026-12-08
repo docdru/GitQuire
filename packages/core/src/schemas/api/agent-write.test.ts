@@ -584,12 +584,12 @@ describe('LintViolationWarningSchema', () => {
     expect(result.success && result.data.localTarget).toEqual(warning.localTarget);
   });
 
-  test('a markdownlint violation with no localTarget still parses (back-compat)', () => {
+  test('a frontmatter violation with no localTarget still parses (back-compat)', () => {
     const result = LintViolationWarningSchema.safeParse({
       kind: 'lint-violation',
-      source: 'markdownlint',
-      code: 'MD010',
-      message: 'Hard tabs',
+      source: 'frontmatter',
+      code: 'required',
+      message: 'Missing required property',
       severity: 'warning',
       line: 1,
       column: 1,

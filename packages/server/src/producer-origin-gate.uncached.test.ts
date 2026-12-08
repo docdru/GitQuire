@@ -230,7 +230,7 @@ describe('producer origin gate', () => {
       const lines = violations.map((v) => `  ${v.file}:${v.line} — ${v.detail}`).join('\n');
       throw new Error(
         `Found ${violations.length} content transaction(s) without a named frozen origin:\n${lines}\n` +
-          `Give the write a named frozen origin constant (e.g. LINT_FIX_ORIGIN, session.origin).`,
+          `Give the write a named frozen origin constant (e.g. FORM_WRITE_ORIGIN, session.origin).`,
       );
     }
   });

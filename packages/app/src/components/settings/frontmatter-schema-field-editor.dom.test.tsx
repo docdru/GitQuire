@@ -66,7 +66,6 @@ function lintDataWithSchema(schema: Record<string, unknown> | undefined) {
     effective: {
       enabled: true,
       plugins: {
-        markdownlint: { enabled: false, rules: {} },
         frontmatter: {
           enabled: true,
           schemas: [{ appliesTo: 'docs/**', file: FILE, key: 'K', schema }],

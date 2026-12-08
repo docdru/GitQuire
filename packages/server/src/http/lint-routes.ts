@@ -6,28 +6,20 @@ import {
   EmptyRequestSchema,
   FrontmatterSchemasListSuccessSchema,
   isFrontmatterSchemaAsset,
-  LintAuditResponseSchema,
   LintConfigResponseSchema,
-  LintDocResultSchema,
   type LinterConfig,
-  summarizeLintPluginFailures,
   ValidationAuditCountsResponseSchema,
   ValidationAuditResponseSchema,
 } from '@gitquire/core';
 import type { Hocuspocus } from '@hocuspocus/server';
 import type { ContentFilter } from '../content-filter.ts';
 import type { DerivedDocumentIndexApiPort } from '../derived-document-index.ts';
-import { isContainmentRejection } from '../fs-safety.ts';
 import type { LinkAdvisoryPolicy } from '../link-advisory-policy.ts';
-import { AuditSupersededError, auditProject, auditScopeWarning, lintDoc } from '../lint/audit.ts';
+import { AuditSupersededError, auditScopeWarning } from '../lint/audit.ts';
 import { AuditCache } from '../lint/audit-cache.ts';
 import { type AuditScope, resolveAuditScope } from '../lint/audit-scope.ts';
 import { listProjectSchemaFiles, SCHEMA_LIST_CAP } from '../lint/frontmatter-schemas.ts';
-import {
-  composeEffectiveLinterConfig,
-  composeFrontmatterSchemasConfig,
-  resolveNativeConfigForDoc,
-} from '../lint/resolve-config.ts';
+import { composeFrontmatterSchemasConfig } from '../lint/resolve-config.ts';
 import {
   createProjectValidators,
   type ProjectValidator,
@@ -134,12 +126,9 @@ export function createLintRoutes(deps: LintRouteDeps): LintRoutes {
         }
         const base = getLinterBaseConfig?.() ?? DEFAULT_LINTER_CONFIG;
         const configProblems: string[] = [];
-        const native = resolveNativeConfigForDoc(contentDir, docName ?? undefined, (problem) =>
-          configProblems.push(problem),
-        );
         const effective = composeFrontmatterSchemasConfig(
           projectDir ?? contentDir,
-          composeEffectiveLinterConfig(base, native),
+          base,
           (problem) => configProblems.push(problem),
         );
         if (docName === null) configProblems.push(...unmatchedGlobProblems(effective));
@@ -147,7 +136,7 @@ export function createLintRoutes(deps: LintRouteDeps): LintRoutes {
           res,
           200,
           LintConfigResponseSchema,
-          { effective, configFile: native?.file ?? null, configProblems },
+          { effective, configProblems },
           { handler: 'lint-config' },
         );
       } catch (e) {
@@ -215,113 +204,6 @@ export function createLintRoutes(deps: LintRouteDeps): LintRoutes {
       }
     },
     { handler: 'frontmatter-schemas-list', method: 'GET', skipBodyParse: true },
-  );
-
-  const handleLintDoc = withValidation(
-    EmptyRequestSchema,
-    async (req, res) => {
-      try {
-        const url = new URL(req.url ?? '', 'http://localhost');
-        const docName = url.searchParams.get('doc') ?? '';
-        if (docName === '' || !isSafeDocName(docName)) {
-          errorResponse(res, 400, 'urn:ok:error:invalid-request', 'Missing or invalid doc.', {
-            handler: 'lint',
-          });
-          return;
-        }
-        const docRelPath = resolveDocFilePath(contentDir, docName);
-        if (docRelPath === null) {
-          errorResponse(res, 404, 'urn:ok:error:doc-not-found', 'Document not found.', {
-            handler: 'lint',
-          });
-          return;
-        }
-        const baseConfig = getLinterBaseConfig?.() ?? DEFAULT_LINTER_CONFIG;
-        const configWarnings: string[] = [];
-        const result = await lintDoc({
-          projectDir: projectDir ?? contentDir,
-          contentDir,
-          baseConfig,
-          docRelPath,
-          onConfigProblem: (problem) => configWarnings.push(problem),
-          liveSourceFor: liveLintSourceFor,
-        });
-        const lintWarnings = [...configWarnings, ...summarizeLintPluginFailures(result.failures)];
-        successResponse(
-          res,
-          200,
-          LintDocResultSchema,
-          { ...result, ...(lintWarnings.length > 0 ? { warnings: lintWarnings } : {}) },
-          { handler: 'lint' },
-        );
-      } catch (e) {
-        if (isContainmentRejection(e)) {
-          errorResponse(res, 400, 'urn:ok:error:path-escape', 'Path escape detected.', {
-            handler: 'lint',
-          });
-          return;
-        }
-        errorResponse(res, 500, 'urn:ok:error:internal-server-error', 'Failed to lint document.', {
-          handler: 'lint',
-          cause: e,
-        });
-      }
-    },
-    { handler: 'lint', method: 'GET', skipBodyParse: true },
-  );
-
-  const handleLintAudit = withValidation(
-    EmptyRequestSchema,
-    async (req, res) => {
-      try {
-        const url = new URL(req.url ?? '', 'http://localhost');
-        const rawTarget = url.searchParams.get('path');
-        let target = rawTarget === null || rawTarget === '' ? undefined : rawTarget;
-        if (target !== undefined && !isValidRelativeContentPath(target)) {
-          errorResponse(res, 400, 'urn:ok:error:invalid-request', 'Invalid path.', {
-            handler: 'lint-audit',
-          });
-          return;
-        }
-        let resolvedScope: AuditScope | undefined;
-        if (
-          target === undefined ||
-          auditScopeWarning({ path: resolve(contentDir, target) }, contentDir, target) === undefined
-        ) {
-          const resolution = resolveAuditScope(target, contentDir);
-          if (!resolution.ok) {
-            errorResponse(res, 404, 'urn:ok:error:not-found', resolution.title, {
-              handler: 'lint-audit',
-            });
-            return;
-          }
-          resolvedScope = resolution.scope;
-          target = relative(contentDir, resolvedScope.path);
-        }
-        const baseConfig = getLinterBaseConfig?.() ?? DEFAULT_LINTER_CONFIG;
-        const result = await auditProject({
-          projectDir: projectDir ?? contentDir,
-          contentDir,
-          baseConfig,
-          targetPath: target,
-          resolvedScope,
-          liveSourceFor: liveLintSourceFor,
-          cache: auditCache,
-          auditGeneration: readAuditGeneration,
-        });
-        successResponse(res, 200, LintAuditResponseSchema, result, { handler: 'lint-audit' });
-      } catch (e) {
-        if (e instanceof AuditSupersededError) {
-          respondAuditSuperseded(res, 'lint-audit');
-          return;
-        }
-        errorResponse(res, 500, 'urn:ok:error:internal-server-error', 'Failed to audit project.', {
-          handler: 'lint-audit',
-          cause: e,
-        });
-      }
-    },
-    { handler: 'lint-audit', method: 'GET', skipBodyParse: true },
   );
 
   const handleAudit = withValidation(
@@ -414,8 +296,6 @@ export function createLintRoutes(deps: LintRouteDeps): LintRoutes {
   const routes: Record<string, (req: IncomingMessage, res: ServerResponse) => Promise<void>> = {
     '/api/lint/config': handleGetLintConfig,
     '/api/lint/frontmatter-schemas': handleFrontmatterSchemasList,
-    '/api/lint': handleLintDoc,
-    '/api/lint/audit': handleLintAudit,
     '/api/audit': handleAudit,
   };
 

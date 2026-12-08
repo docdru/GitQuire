@@ -23,9 +23,9 @@ function diag(line: number, over: Partial<LintDiagnostic> = {}): LintDiagnostic 
   return {
     range: { start: { line: line - 1, character: 0 }, end: { line: line - 1, character: 1 } },
     severity: 'warning',
-    source: 'markdownlint',
-    code: 'MD010',
-    message: 'Hard tabs',
+    source: 'okf',
+    code: 'no-wiki-links',
+    message: 'No wiki links',
     ...over,
   };
 }
@@ -46,7 +46,11 @@ describe('mapDiagnosticsToBlocks', () => {
   });
 
   test('groups multiple diagnostics on the same block', () => {
-    const byBlock = mapDiagnosticsToBlocks(body, [diag(3), diag(3, { code: 'MD009' })], md);
+    const byBlock = mapDiagnosticsToBlocks(
+      body,
+      [diag(3), diag(3, { message: 'Second finding' })],
+      md,
+    );
     expect(byBlock.size).toBe(1);
     expect(byBlock.get(1)).toHaveLength(2);
   });
@@ -59,13 +63,13 @@ describe('mapDiagnosticsToBlocks', () => {
   });
 
   test('anchors a between-block diagnostic (blank-line run) to the NEXT block', () => {
-    const byBlock = mapDiagnosticsToBlocks(body, [diag(2, { code: 'MD012' })], md);
+    const byBlock = mapDiagnosticsToBlocks(body, [diag(2)], md);
     expect(byBlock.size).toBe(1);
     expect(byBlock.has(1)).toBe(true);
   });
 
   test('anchors a trailing diagnostic (past the last block) to the LAST block', () => {
-    const byBlock = mapDiagnosticsToBlocks(body, [diag(6, { code: 'MD047' })], md);
+    const byBlock = mapDiagnosticsToBlocks(body, [diag(6)], md);
     expect(byBlock.size).toBe(1);
     expect(byBlock.has(2)).toBe(true);
   });
@@ -117,7 +121,7 @@ describe('mapDiagnosticsToBlocks', () => {
     expect(byBlock.size).toBe(0);
   });
 
-  test('still marks a markdownlint violation on body line 1 of a doc with no frontmatter', () => {
+  test('still marks a body violation on body line 1 of a doc with no frontmatter', () => {
     const byBlock = mapDiagnosticsToBlocks(body, [diag(1)], md);
     expect(byBlock.has(0)).toBe(true);
   });
@@ -358,12 +362,12 @@ describe('Problems-row navigation — scroll suppression', () => {
 
 describe('hover callout — keyboard dismissal unwinds the pointer grace', () => {
   const DOC = 'lint-tooltip-doc';
-  const BODY = '# Heading\n\nfirst paragraph\n\n\tindented with a hard tab\n';
+  const BODY = '# Heading\n\nfirst paragraph\n\nSee [[Wiki Target]] here.\n';
   const ENABLED_CONFIG: LinterConfig = {
     enabled: true,
     plugins: {
       ...DEFAULT_LINTER_CONFIG.plugins,
-      markdownlint: { enabled: true, rules: { default: true } },
+      okf: { enabled: true },
     },
   };
   let editor: Editor | null = null;
@@ -442,12 +446,12 @@ describe('hover callout — keyboard dismissal unwinds the pointer grace', () =>
 
 describe('decoration recovery after a content-equal rebuild', () => {
   const DOC = 'lint-rebuild-doc';
-  const BODY = '# Heading\n\nfirst paragraph\n\n\tindented with a hard tab\n';
+  const BODY = '# Heading\n\nfirst paragraph\n\nSee [[Wiki Target]] here.\n';
   const ENABLED_CONFIG: LinterConfig = {
     enabled: true,
     plugins: {
       ...DEFAULT_LINTER_CONFIG.plugins,
-      markdownlint: { enabled: true, rules: { default: true } },
+      okf: { enabled: true },
     },
   };
   let editor: Editor | null = null;
