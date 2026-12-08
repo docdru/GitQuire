@@ -113,7 +113,7 @@ describe('tool logging wrapper', () => {
 
     expect(
       (wrapped as unknown as { tool: (...args: unknown[]) => unknown }).tool(
-        'preview_url',
+        'history',
         'desc',
         { docName: 'string' },
         originalHandler,
@@ -133,7 +133,7 @@ describe('tool logging wrapper', () => {
     );
 
     const finish = JSON.parse(stderrLines[1] ?? '');
-    expect(finish.tool).toBe('preview_url');
+    expect(finish.tool).toBe('history');
     expect(finish.result.previewUrl).toBeNull();
   });
 

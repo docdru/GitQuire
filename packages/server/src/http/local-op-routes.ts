@@ -63,7 +63,7 @@ import {
 import { LocalOpSubprocessLifetime } from '../local-ops/subprocess-lifetime.ts';
 import type { PinoLogger } from '../logger.ts';
 import { readDeclaredGitHubHosts, resolveGitHubAuthHost } from '../share/git-context.ts';
-import { redactShareSubprocessStderr } from '../share/publish.ts';
+import { redactShareSubprocessStderr } from '../share/redact-stderr.ts';
 import type { SyncEngine } from '../sync-engine.ts';
 import { resolveUiRedirectPort } from '../ui-redirect-port.ts';
 import { type ApiRouteGroup, type ApiRouteRecord, createApiRouteGroup } from './api-pipeline.ts';

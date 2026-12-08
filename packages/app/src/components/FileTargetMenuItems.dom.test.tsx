@@ -53,7 +53,6 @@ describe('FileTargetMenuItems', () => {
           primitives={primitives}
           workspaceReady
           openWithAi={<Item>Open with AI</Item>}
-          share={{ onSelect: () => {} }}
           onCopyFullPath={() => {}}
           onCopyRelativePath={() => {}}
           onImportTemplate={() => {}}
@@ -67,7 +66,6 @@ describe('FileTargetMenuItems', () => {
 
     for (const label of [
       'Open with AI',
-      'Share',
       'Copy path',
       'Import as template',
       'Duplicate',

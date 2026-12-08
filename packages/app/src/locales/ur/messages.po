@@ -437,9 +437,6 @@ msgstr ""
 msgid "{owner}/{name} already exists"
 msgstr "{owner}/{name} پہلے سے موجود ہے"
 
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name} پہلے سے موجود ہے۔ کوئی اور نام منتخب کریں۔"
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "{packName} کا ابتدائیہ مکمل ({projectEntries, plural, one {# اندراج} other {# اندراجات}})"
 
@@ -1039,9 +1036,6 @@ msgstr ""
 msgid "Anyone"
 msgstr ""
 
-msgid "Anyone can see"
-msgstr "کوئی بھی دیکھ سکتا ہے"
-
 msgid "API key"
 msgstr ""
 
@@ -1180,9 +1174,6 @@ msgstr "اس git ہوسٹ کے لیے تصدیق ناکام رہی۔ ترتیب�
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "مستند مواد؛ جہاں بھی اس کا حوالہ ہو وہاں لفظ بہ لفظ منعکس ہوتا ہے۔"
 
-msgid "Authorize in browser"
-msgstr "براؤزر میں اجازت دیں"
-
 msgid "Auto (Pull and Push)"
 msgstr "خودکار (کھینچیں اور پُش)"
 
@@ -1221,9 +1212,6 @@ msgstr "خودکار مطابقت پذیری روکی گئی ہے: آپ کو ا�
 
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "خودکار مطابقت پذیری وقتاً فوقتاً آپ کی ریموٹ git ریپازٹری سے کمٹس لاتی، کھینچتی اور بھیجتی ہے تاکہ آپ کی ترامیم مشینوں کے درمیان ہم آہنگ رہیں۔"
-
-msgid "Available"
-msgstr "دستیاب"
 
 msgid "Back"
 msgstr "واپس"
@@ -1320,9 +1308,6 @@ msgstr "دونوں ورژن یکساں ہیں۔ موجودہ قبول کریں �
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "{fileName} میں دونوں ورژن رکھے گئے۔ ایک سنک نے اسے یہیں والی جگہ پر بدلا، اس لیے سنک والا ورژن اس کے بالکل نیچے ہے۔"
 
-msgid "Branch"
-msgstr "برانچ"
-
 msgid "breadcrumb"
 msgstr "بریڈ کرمب"
 
@@ -1373,9 +1358,6 @@ msgstr ""
 
 msgid "Callouts draw attention to key information."
 msgstr "کال آؤٹ اہم معلومات کی طرف توجہ دلاتے ہیں۔"
-
-msgid "Can't share this path."
-msgstr "یہ راستہ شیئر نہیں کیا جا سکتا۔"
 
 msgid "Cancel"
 msgstr "منسوخ کریں"
@@ -1485,9 +1467,6 @@ msgstr "سائن اِن کی حالت جانچی جا رہی ہے"
 
 msgid "Checking your GitHub connection"
 msgstr "آپ کا GitHub کنکشن جانچا جا رہا ہے"
-
-msgid "Checking..."
-msgstr "جانچا جا رہا ہے..."
 
 msgid "Checking…"
 msgstr ""
@@ -1777,15 +1756,6 @@ msgstr "موجودہ ریپازٹری منسلک کریں"
 msgid "Connect GitHub"
 msgstr "GitHub منسلک کریں"
 
-msgid "Connect GitHub to continue."
-msgstr "جاری رکھنے کے لیے GitHub منسلک کریں۔"
-
-msgid "Connect this project to GitHub to share."
-msgstr "شیئر کرنے کے لیے اس پروجیکٹ کو GitHub سے منسلک کریں۔"
-
-msgid "Connect to GitHub"
-msgstr "GitHub سے منسلک ہوں"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server سے منسلک ہوں"
 
@@ -1915,9 +1885,6 @@ msgstr ""
 msgid "Copy selected file or folder"
 msgstr "منتخب فائل یا فولڈر نقل کریں"
 
-msgid "Copy share link"
-msgstr "شیئر لنک نقل کریں"
-
 msgid "Copy source"
 msgstr "سورس نقل کریں"
 
@@ -1927,17 +1894,11 @@ msgstr "فوکس شدہ فائل ٹری آئٹم نقل کریں تاکہ «چس
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Copying..."
-msgstr "نقل کیا جا رہا ہے..."
-
 msgid "Could not access the saved API key. Check the local credential files, then try again."
 msgstr "محفوظ API کلید تک رسائی نہیں ہو سکی۔ مقامی کریڈینشل فائلیں چیک کریں، پھر دوبارہ کوشش کریں۔"
 
 msgid "Could not complete delete"
 msgstr "حذف مکمل نہیں ہو سکا"
-
-msgid "Could not construct share URL."
-msgstr "شیئر URL نہیں بنایا جا سکا۔"
 
 msgid "Could not copy full path"
 msgstr "مکمل راستہ نقل نہیں ہو سکا"
@@ -1995,12 +1956,6 @@ msgstr "معنوی تلاش مکمل نہیں ہو سکی — دوبارہ کو�
 
 msgid "Couldn't confirm the address."
 msgstr ""
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "شیئر URL نہیں بنایا جا سکا۔ «مکمل» آزمائیں اور دوبارہ شیئر کریں۔"
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "نقل نہیں ہو سکا۔ دستی طور پر نقل کرنے کے لیے اوپر دیا گیا URL منتخب کریں۔"
 
 msgid "Couldn't create template: {error}"
 msgstr "ٹیمپلیٹ نہیں بن سکا: {error}"
@@ -2068,9 +2023,6 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "دستاویز نہیں کھل سکی"
 
-msgid "Couldn't prepare this project for publish."
-msgstr "اس پروجیکٹ کو اشاعت کے لیے تیار نہیں کیا جا سکا۔"
-
 msgid "Couldn't publish the draft."
 msgstr ""
 
@@ -2079,9 +2031,6 @@ msgstr "فائلیں دوبارہ نہیں پڑھی جا سکیں۔ دوبارہ
 
 msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
 msgstr "اشتراکی سرور تک رسائی نہیں ہو سکی — {errorDetail}۔ <0>{cliCommand} status</0> آزمائیں یا <1>{cliCommand} diagnose bundle</1> کے ذریعے لاگز جمع کریں۔"
-
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "GitHub تک رسائی نہیں ہو سکی۔ دوبارہ کوشش کریں؟"
 
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "کلپ بورڈ تک رسائی نہیں ہو سکی — تھیم نیچے موجود خانے میں ہے۔"
@@ -2242,9 +2191,6 @@ msgstr "ٹیمپلیٹ بنائیں"
 msgid "Create your first file"
 msgstr "اپنی پہلی فائل بنائیں"
 
-msgid "Created {owner}/{name}, push failed."
-msgstr "{owner}/{name} بن گیا، لیکن پش ناکام رہا۔"
-
 msgid "Created {target}"
 msgstr "{target} بن گیا"
 
@@ -2391,9 +2337,6 @@ msgstr "تفصیل"
 
 msgid "Description"
 msgstr "تفصیل"
-
-msgid "Description (optional)"
-msgstr "تفصیل (اختیاری)"
 
 msgid "Description for {field}"
 msgstr "{field} کی تفصیل"
@@ -3354,9 +3297,6 @@ msgstr "فولڈر کا راستہ {documentPrefix} یا {rootPrefix} سے شر�
 msgid "Folder properties"
 msgstr "فولڈر کی خصوصیات"
 
-msgid "Folder share link copied."
-msgstr "فولڈر شیئر لنک کاپی ہو گیا۔"
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "فولڈر کا ہدف: {linkTitle}۔ جائزہ کھولنے کے لیے کلک کریں۔"
 
@@ -3419,9 +3359,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "Git اس فولڈر کو ٹریک نہیں کر سکتا — یہ خالی ہے یا اس میں صرف نظر انداز شدہ فائلیں ہیں۔ جب تک آپ کوئی ٹریک شدہ دستاویز شامل نہ کریں لنک کام نہیں کرے گا۔"
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "git اس ہوسٹ کے ساتھ تصدیق نہیں کر سکا۔ اس کے لیے git جو SSH کلید یا محفوظ اسناد استعمال کرتا ہے، انہیں چیک کریں۔"
 
@@ -3450,12 +3387,6 @@ msgstr "GitHub کی توثیق ناکام رہی۔ دوبارہ سائن اِن 
 msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
-
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "GitHub کنکشن ختم ہو گیا۔ جاری رکھنے کے لیے دوبارہ منسلک ہوں۔"
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "GitHub نے درخواست مسترد کر دی۔ ممکن ہے آپ کو اپنے براؤزر میں {owner} کے لیے GitQuire کو اجازت دینی پڑے۔"
 
 msgid "GitHub Enterprise Server hosts"
 msgstr "GitHub Enterprise Server ہوسٹس"
@@ -3722,9 +3653,6 @@ msgstr "شارٹ کٹ کلیدیں"
 msgid "How do you like GitQuire?"
 msgstr "GitQuire آپ کو کیسا لگا؟"
 
-msgid "How does sharing work?"
-msgstr "اشتراک کیسے کام کرتا ہے؟"
-
 msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
 msgstr "انڈیکس بناتے وقت GitQuire ہر ایمبیڈنگ درخواست کے لیے کتنی دیر انتظار کرتا ہے۔ تلاش کی درخواستوں کے ہر کوشش کے لیے وقت کی حد 8 سیکنڈ مقرر ہے اور یہ سیٹنگ اسے تبدیل نہیں کرتی۔"
 
@@ -3733,9 +3661,6 @@ msgstr "گم شدہ پروجیکٹ-لوکل دستاویزات، فائلوں ا
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
-
-msgid "How to push manually"
-msgstr "دستی طور پر پُش کیسے کریں"
 
 msgid "How validation findings surface across the project."
 msgstr "توثیق کے نتائج پورے پروجیکٹ میں کیسے ظاہر ہوتے ہیں۔"
@@ -3761,8 +3686,8 @@ msgstr "ID: {0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "اگر آپ جس چیز میں ترمیم کر رہے ہیں اس کی اپ ڈیٹ آ جائے تو آپ خود منتخب کرتے ہیں کہ کون سا ورژن رکھنا ہے، بالکل ضم کے تصادم کی طرح۔"
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "اگر آپ GitHub Enterprise Server استعمال کرتے ہیں تو اس کا ہوسٹ یہاں شامل کریں تاکہ GitQuire سائن ان کر سکے، push کی اجازت چیک کر سکے، اور وہاں ہوسٹ کی گئی ریپوزیٹریز کے لیے شیئر لنکس بنا سکے۔"
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "اگر آپ GitHub Enterprise Server استعمال کرتے ہیں تو اس کا ہوسٹ یہاں شامل کریں تاکہ GitQuire سائن ان کر سکے اور وہاں ہوسٹ کی گئی ریپوزیٹریز کے لیے push کی اجازت چیک کر سکے۔"
 
 msgid "Ignore broken links in log.md"
 msgstr "log.md میں ٹوٹے ہوئے لنکس نظر انداز کریں"
@@ -4103,17 +4028,11 @@ msgstr "سطر {displayLine}"
 msgid "Link"
 msgstr "لنک"
 
-msgid "Link copied."
-msgstr "لنک نقل ہو گیا۔"
-
 msgid "Link preview settings not yet loaded — try again in a moment"
 msgstr "لنک کے پیش منظر کی ترتیبات ابھی لوڈ نہیں ہوئیں — تھوڑی دیر بعد دوبارہ کوشش کریں"
 
 msgid "Link previews"
 msgstr "لنک کے پیش منظر"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "لنک تیار ہے، مگر کلپ بورڈ پر کاپی نہیں ہو سکا۔"
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -4255,9 +4174,6 @@ msgstr "ٹیمپلیٹس لوڈ ہو رہے ہیں"
 
 msgid "Loading timeline history"
 msgstr "ٹائم لائن کی تاریخ لوڈ ہو رہی ہے"
-
-msgid "Loading..."
-msgstr "لوڈ ہو رہا ہے..."
 
 msgid "Loading…"
 msgstr ""
@@ -5159,9 +5075,6 @@ msgstr ""
 msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
 msgstr "روٹ انڈیکس پر، okf_version کو \"0.2\" کی طرح کوٹڈ سٹرنگ کے طور پر لکھا جاتا ہے۔ بغیر حوالہ، YAML اسے ایک نمبر کے طور پر پڑھتا ہے اور 0.10 خاموشی سے 0.1 بن جاتا ہے۔"
 
-msgid "Only collaborators"
-msgstr "صرف ساتھی"
-
 msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr ""
 
@@ -5212,12 +5125,6 @@ msgstr ""
 
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "<0><1>{verificationUri}</1><2/></0> کھولیں اور یہ کوڈ درج کریں:"
-
-msgid "Open a doc to share its URL."
-msgstr "کسی دستاویز کا URL شیئر کرنے کے لیے اسے کھولیں۔"
-
-msgid "Open a project first."
-msgstr "پہلے کوئی پروجیکٹ کھولیں۔"
 
 msgid "Open a project to edit."
 msgstr "ترمیم کے لیے کوئی پروجیکٹ کھولیں۔"
@@ -5405,9 +5312,6 @@ msgstr ""
 msgid "Overlapping edits"
 msgstr "ٹکراتی ترامیم"
 
-msgid "Owner"
-msgstr "مالک"
-
 msgid "Page"
 msgstr "صفحہ"
 
@@ -5583,9 +5487,6 @@ msgstr "اسی آلے تک محدود۔ یہاں آپ جو بھی پروجیکٹ
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr ""
 
-msgid "Pick a name"
-msgstr "کوئی نام منتخب کریں"
-
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "روشن موڈ کے لیے ایک پیلیٹ اور تاریک موڈ کے لیے دوسرا منتخب کریں۔ ترجیحات میں تھیم کی ترتیب ان میں سے انتخاب کرتی ہے — “سسٹم” پر آپ کا OS بھی۔"
 
@@ -5640,9 +5541,6 @@ msgstr "ترجیحات"
 msgid "Preparing search"
 msgstr "تلاش تیار کی جا رہی ہے"
 
-msgid "Preparing share URL..."
-msgstr "شیئر URL تیار کیا جا رہا ہے..."
-
 msgid "Present"
 msgstr ""
 
@@ -5661,9 +5559,6 @@ msgstr "ٹیب اٹھانے کے لیے Space دبائیں۔ اسے ٹیب پٹ�
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "اس تھیم کو استعمال کرنے کے لیے اوپر “حسبِ ضرورت” پر سورج یا چاند دبائیں۔"
 
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "پیش منظر کے براؤزر خودکار نقل نہیں کر سکتے۔ اوپر دیے گئے URL پر Cmd/Ctrl+C استعمال کریں، یا OK کو ڈیسک ٹاپ ایپ میں کھولیں۔"
-
 msgid "Preview of {filename}"
 msgstr "{filename} کا پیش منظر"
 
@@ -5681,9 +5576,6 @@ msgstr "پچھلی مماثلت"
 
 msgid "Previous slide"
 msgstr ""
-
-msgid "Private"
-msgstr "نجی"
 
 msgid "Private repository"
 msgstr "نجی ریپازٹری"
@@ -5754,9 +5646,6 @@ msgstr "اس کمپیوٹر پر GitHub CLI (<0>gh</0>) کی طرف سے فرا�
 msgid "provisional"
 msgstr "عارضی"
 
-msgid "Public"
-msgstr "عوامی"
-
 msgid "Public repository"
 msgstr "عوامی ریپازٹری"
 
@@ -5765,9 +5654,6 @@ msgstr "شائع کریں"
 
 msgid "Publish \"{0}\"?"
 msgstr ""
-
-msgid "Publish to GitHub"
-msgstr "GitHub پر شائع کریں"
 
 msgid "Published"
 msgstr "شائع شدہ"
@@ -5780,9 +5666,6 @@ msgstr "{host} پر شائع کیا گیا"
 
 msgid "Published or discarded"
 msgstr ""
-
-msgid "Publishing..."
-msgstr "شائع کیا جا رہا ہے..."
 
 msgid "Publishing…"
 msgstr ""
@@ -5811,9 +5694,6 @@ msgstr "کھینچنے سے آپ کی مقامی فائلوں میں غیر کم
 msgid "Push"
 msgstr "پُش کریں"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "شیئر کرنے سے پہلے برانچ {branch} کو GitHub پر پش کریں۔"
-
 msgid "Push failed — check the server logs for details."
 msgstr "پُش ناکام رہا — تفصیلات کے لیے سرور کے لاگز دیکھیں۔"
 
@@ -5825,9 +5705,6 @@ msgstr "میری ترامیم بھیجنے کا وقفہ"
 
 msgid "Push skips"
 msgstr "پُش نظرانداز کرتا ہے"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "شیئر کرنے سے پہلے اس برانچ کو GitHub پر پش کریں۔"
 
 msgid "Pushed {pushed}"
 msgstr "{pushed} بھیجا گیا"
@@ -6102,9 +5979,6 @@ msgstr "جو ریپازٹریز آپ پہلے ہی کلون کر چکے ہیں �
 msgid "Repository"
 msgstr "ریپازٹری"
 
-msgid "Repository name"
-msgstr "ریپازٹری کا نام"
-
 msgid "Repository not found"
 msgstr "ریپازٹری نہیں ملی"
 
@@ -6216,9 +6090,6 @@ msgstr "{0} کے ورژن پر بحال کر دیا گیا"
 
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "نتائج محدود — اس ورک اسپیس میں اتنی فائلیں ہیں جتنی تلاش اشاریہ بند نہیں کر سکتی۔ کوئی غائب فائل اس حد کا نتیجہ ہو سکتی ہے، املا کی غلطی نہیں۔"
-
-msgid "Retry push"
-msgstr "پُش دوبارہ آزمائیں"
 
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "سائیڈ بارز میں کلک کرتے وقت ایک ہی ٹیب دوبارہ استعمال کریں۔ بند ہونے پر ہر کلک اپنے الگ ٹیب میں کھلتا ہے۔"
@@ -6565,9 +6436,6 @@ msgstr ""
 msgid "Set it up on its own page under Plugins."
 msgstr "اسے پلگ اِنز کے تحت اس کے اپنے صفحے پر ترتیب دیں۔"
 
-msgid "Set up syncing"
-msgstr "مطابقت پذیری ترتیب دیں"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "مقرر کریں کہ چسپاں اور چھوڑی گئی فائلیں کہاں محفوظ ہوں۔"
 
@@ -6598,18 +6466,6 @@ msgstr "{fileName} کی ترتیبات ایک سنک میں بدلیں اور ا
 msgid "Settings sections"
 msgstr "ترتیبات کے سیکشنز"
 
-msgid "Share"
-msgstr "شیئر کریں"
-
-msgid "Share doc"
-msgstr "دستاویز شیئر کریں"
-
-msgid "Share folder"
-msgstr "فولڈر شیئر کریں"
-
-msgid "Share URL"
-msgstr "شیئر URL"
-
 msgid "Share your email for followups"
 msgstr "رابطے کے لیے اپنا ای میل شیئر کریں"
 
@@ -6618,12 +6474,6 @@ msgstr "مشترکہ طے شدہ"
 
 msgid "Shared repositories"
 msgstr "مشترکہ ریپازٹریز"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "دستاویز شیئر کرنے کے لیے GitHub ریپازٹری درکار ہے۔ اس پروجیکٹ کے لیے ایک بنائیں۔"
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "شیئرنگ صرف GitHub ریموٹس کے ساتھ کام کرتی ہے۔"
 
 msgid "Shell session"
 msgstr "Shell سیشن"
@@ -7003,9 +6853,6 @@ msgstr "فائل سائیڈ بار اور دستاویز کے پینل کی جگ
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "اپنی جگہ برقرار رکھتے ہوئے بصری اور سورس ایڈیٹر کے درمیان بدلیں۔"
 
-msgid "Switch to a branch to share."
-msgstr "شیئر کرنے کے لیے کسی برانچ پر جائیں۔"
-
 msgid "Switch to Auto (Pull only)"
 msgstr "خودکار (صرف کھینچیں) پر جائیں"
 
@@ -7023,9 +6870,6 @@ msgstr "مطابقت پذیری اور اشتراک"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "مطابقت پذیری ناکام رہی — تفصیلات کے لیے سرور کے لاگز دیکھیں۔"
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "مطابقت پذیری ناکام ہو رہی ہے۔ تفصیلات کے لیے مطابقت پذیری کی حالت دیکھیں۔"
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "مطابقت پذیری روکی گئی ہے کیونکہ آنے والی تبدیلیوں کے بعد ایک سِم لنک ریپازٹری سے باہر یا نجی فائلوں کی طرف اشارہ کرتا ہے، یا اس کے ہدف کی جانچ نہیں ہو سکتی۔ جس نے یہ تبدیلیاں پُش کی ہیں اس سے لنک درست کرنے کو کہیں، یا اگر آپ کا Git ورژن 2.38 سے پرانا ہے تو Git اپ ڈیٹ کریں۔ اس کے بعد خودکار مطابقت پذیری دوبارہ شروع ہو جائے گی؛ دستی موڈ میں دوبارہ کھینچیں۔"
@@ -7050,9 +6894,6 @@ msgstr ""
 
 msgid "Sync mode"
 msgstr "مطابقت پذیری کا موڈ"
-
-msgid "Sync now"
-msgstr "ابھی مطابق کریں"
 
 msgid "Sync paused"
 msgstr "مطابقت پذیری روکی ہوئی"
@@ -7086,12 +6927,6 @@ msgstr "ڈسک سے مطابق"
 
 msgid "Synced version"
 msgstr "سنک والا ورژن"
-
-msgid "Synced. The link is up to date."
-msgstr "مطابق ہو گیا۔ لنک تازہ ترین ہے۔"
-
-msgid "Syncing"
-msgstr "مطابقت پذیری جاری ہے"
 
 msgid "System"
 msgstr "سسٹم"
@@ -7519,15 +7354,6 @@ msgstr "یہ جزو ہٹا دیا گیا ہے۔"
 msgid "This doc"
 msgstr "یہ دستاویز"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "اس دستاویز میں غیر پُش شدہ تبدیلیاں ہیں۔ وصول کنندگان آخری پُش شدہ ورژن دیکھیں گے۔"
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "یہ دستاویز ابھی GitHub سے مطابق نہیں ہوئی۔ لنک اگلی مطابقت پذیری کے بعد کام کرے گا۔"
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "یہ دستاویز ابھی GitHub پر نہیں ہے۔ پُش ہونے تک لنک کام نہیں کرے گا۔"
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "یہ دستاویز ایڈیٹر میں پہلے ہی فعال ہے۔ گراف سکیڑنے کے لیے «کھولیں» استعمال کریں۔"
 
@@ -7570,20 +7396,8 @@ msgstr "یہ فائل موجودہ برانچ پر حذف کر دی گئی تھ�
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "یہ فائل آنے والی برانچ پر حذف کر دی گئی تھی (modify-delete تنازع)۔"
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "اس فولڈر میں غیر پُش شدہ تبدیلیاں ہیں۔ وصول کنندگان آخری پُش شدہ ورژن دیکھیں گے۔"
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "یہ فولڈر ابھی GitHub سے مطابق نہیں ہوا۔ لنک اگلی مطابقت پذیری کے بعد کام کرے گا۔"
-
 msgid "This folder is empty."
 msgstr "یہ فولڈر خالی ہے۔"
-
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "یہ فولڈر ابھی GitHub پر نہیں ہے۔ پُش ہونے تک لنک کام نہیں کرے گا۔"
-
-msgid "This GitHub URL can't be shared."
-msgstr "اس GitHub URL کا اشتراک نہیں کیا جا سکتا۔"
 
 msgid "This isn’t a regular theme file"
 msgstr "یہ عام تھیم فائل نہیں ہے"
@@ -7641,9 +7455,6 @@ msgstr "یہ {path} کو مستقل طور پر ہٹا دیتا ہے۔ جو ای
 
 msgid "This project"
 msgstr "یہ پروجیکٹ"
-
-msgid "This project has no GitHub remote."
-msgstr "اس پروجیکٹ کا کوئی GitHub ریموٹ نہیں۔"
 
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "یہ پروجیکٹ صرف اسی کمپیوٹر پر ہے۔ اس کا بیک اپ رکھنے اور دوسروں کے ساتھ شیئر کرنے کے لیے اسے GitHub سے منسلک کریں۔"
@@ -8091,9 +7902,6 @@ msgstr "فعال روشن موڈ کے لیے {0} استعمال کریں"
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "ہر فولڈر کے نام میں {filenameVariable} زیادہ سے زیادہ ایک بار استعمال کریں۔"
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr ""
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "چھوٹے حروف والی .yaml یا .yml ایکسٹینشن استعمال کریں"
 
@@ -8181,9 +7989,6 @@ msgstr ""
 msgid "Vimeo video player"
 msgstr ""
 
-msgid "Visibility"
-msgstr "ظاہری حیثیت"
-
 msgid "Visual"
 msgstr "بصری"
 
@@ -8232,9 +8037,6 @@ msgstr "ہم آپ کا GitHub کنکشن نہیں جانچ سکے۔"
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr ""
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "ہم ایک ریپازٹری بنا کر مطابقت پذیری شروع کر دیں گے — کسی ٹرمینل کی ضرورت نہیں۔"
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "ہم اس نام سے ایک محفوظ تھیم ID بنائیں گے۔"
 
@@ -8246,9 +8048,6 @@ msgstr "کیا رکاوٹ بنا؟"
 
 msgid "What is a starter pack?"
 msgstr "ابتدائی پیک کیا ہے؟"
-
-msgid "What is this knowledge base for?"
-msgstr "یہ نالج بیس کس لیے ہے؟"
 
 msgid "What should reviewers look at?"
 msgstr ""
@@ -8322,9 +8121,6 @@ msgstr "وکی لنک کی تجاویز"
 msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
 msgstr "وکی لنکس جیسے [[Page]] — یہاں لنک کرنے کا ایک معاون طریقہ ہے، لیکن ایک بیرونی ریڈر کچھ بھی حل نہیں کرتا اور بریکٹ دکھاتا ہے۔"
 
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "<0>{sanitizedName}</0> کے نام سے بنے گا"
-
 msgid "Will notify: {0}"
 msgstr ""
 
@@ -8394,9 +8190,6 @@ msgstr "آپ کو اس ریپو میں پُش کرنے کی اجازت نہیں�
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "آپ کو اس ریپازٹری میں پُش کرنے کی اجازت نہیں۔ خودکار (صرف کھینچیں) پھر بھی آپ کی کاپی تازہ رکھ سکتا ہے۔"
 
-msgid "You don't have write access to this repo."
-msgstr "آپ کو اس ریپو میں لکھنے کی رسائی نہیں۔"
-
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
@@ -8448,9 +8241,6 @@ msgstr "آپ کا GitHub سیشن ختم ہو گیا — پُش کی رسائی 
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "آپ کے GitHub ٹوکن میں مطلوبہ دائرہ کار غائب ہیں۔ دوبارہ سائن اِن کر کے دیکھیں۔"
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "آپ کا نالج بیس اب GitHub پر <0>{ownerLogin}/{repoName}</0> پر ہے۔"
-
 msgid "Your last open document couldn't be restored."
 msgstr "آپ کا آخری کھلا دستاویز بحال نہیں کیا جا سکا۔"
 
@@ -8468,9 +8258,6 @@ msgstr "آپ کے تلاش استفسارات اور مماثل صفحات کا 
 
 msgid "Your settings could not be saved."
 msgstr ""
-
-msgid "Your share link is ready below."
-msgstr "آپ کا شیئر لنک نیچے تیار ہے۔"
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr ""

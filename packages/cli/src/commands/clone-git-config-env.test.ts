@@ -256,7 +256,7 @@ describe('clone honours the environment command-scope git config (GIT_CONFIG_COU
 
   test.each([
     {
-      pair: 'share publish pair',
+      pair: 'unauthenticated clone pair',
       open: async (dir: string, sourceEnv: NodeJS.ProcessEnv) => {
         const env = buildCloneEnv(sourceEnv);
         return simpleGit(buildCloneGitOptions(dir, [], env) as Partial<SimpleGitOptions>).env(env);

@@ -161,18 +161,6 @@ test('formerly CI-skipped navigation, validation and summary pins execute agains
   expect(description('config')).not.toMatch(/action:\s*"(link|unlink|add-root)"/);
 });
 
-test('share_link retains its path, kind, cwd and publishing preconditions', () => {
-  for (const pin of [
-    '`path`',
-    '`kind`',
-    '`cwd`',
-    'auto-probe',
-    'REQUIRED when `path` is empty',
-    'Publishing is a user act',
-  ])
-    expect(description('share_link')).toContain(pin);
-});
-
 test('served descriptions name no single channel CLI command', () => {
   const channelCommand =
     /(^|[\s`'"(])(ok|ok-beta|open-knowledge|open-knowledge-beta) (open|ps|status|start|stop|init|lint|clean|seed|diagnose|auth|config|cowork|bug-report)\b/;
@@ -180,7 +168,6 @@ test('served descriptions name no single channel CLI command', () => {
     .filter((tool) => channelCommand.test(tool.description ?? ''))
     .map((tool) => tool.name);
   expect(offenders).toEqual([]);
-  expect(description('preview_url')).toContain("the GitQuire CLI's open <doc>");
   expect(description('lint')).toContain("the GitQuire CLI's lint --fix");
 });
 

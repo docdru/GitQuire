@@ -6,8 +6,6 @@ import password from '@inquirer/password';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { configureTestGitRepository } from '../../../../../test-support/configure-git-fixture.test-helper.ts';
 import { clearStoredToken, FileBackend } from '../../auth/token-store.ts';
-import { shareNameCheckCommand } from '../share/name-check.ts';
-import { shareOwnersCommand } from '../share/owners.ts';
 import { patCommand } from './pat.ts';
 import { signoutCommand } from './signout.ts';
 import { statusCommand } from './status.ts';
@@ -363,25 +361,3 @@ test('implicit signout on a ported origin names the host with its port', async (
   expect(written).toContain('gq auth signout --host git.corp.example:8443');
   expect(clearStoredToken).not.toHaveBeenCalled();
 });
-
-test.each(['owners', 'name-check'])(
-  'share %s honors the user-level declaration from a nested directory',
-  async (name) => {
-    declareInUserConfig('ghes.example.com');
-    const nestedDir = join(projectDir, 'notes');
-    mkdirSync(nestedDir);
-    vi.mocked(process.cwd).mockReturnValue(nestedDir);
-    const store = new FileBackend(join(projectDir, 'auth.yml'));
-    const get = vi.spyOn(store, 'get').mockRejectedValue(new Error('token lookup reached'));
-    const command =
-      name === 'owners'
-        ? shareOwnersCommand(async () => store)
-        : shareNameCheckCommand(async () => store);
-    const args = ['--host', 'ghes.example.com'];
-    if (name === 'name-check') args.push('--owner', 'team', '--name', 'kb');
-    await expect(command.parseAsync(args, { from: 'user' })).rejects.toThrow(
-      'token lookup reached',
-    );
-    expect(get).toHaveBeenCalledWith('ghes.example.com');
-  },
-);

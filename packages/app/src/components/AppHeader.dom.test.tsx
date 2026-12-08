@@ -1,5 +1,5 @@
 import { resetParseHealth } from '@gitquire/core';
-import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps, ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -66,12 +66,6 @@ vi.mock('@/components/SyncStatusBadge', async () => ({
 
 vi.mock('@/components/HelpPopover', () => ({
   HelpPopover: () => <button type="button">Resources</button>,
-}));
-
-vi.mock('@/components/PublishToGitHubDialog', () => ({
-  PublishToGitHubDialog: ({ open }: { open: boolean }) => (
-    <div data-testid="publish-dialog" data-open={String(open)} />
-  ),
 }));
 
 vi.mock('@/components/HeaderSearchBar', async () => {
@@ -237,7 +231,6 @@ async function openOverflowPanel(): Promise<HTMLElement> {
 
 const TRAILING_ACTION_QUERIES = [
   () => screen.queryByTestId('presence-bar'),
-  () => screen.queryByRole('button', { name: /^Share / }),
   () => screen.queryByTestId('sync-status-badge'),
   () => screen.queryByRole('button', { name: 'Settings' }),
   () => screen.queryByRole('button', { name: 'Resources' }),
@@ -373,7 +366,7 @@ describe('AppHeader', () => {
   });
 
   describe('trailing group', () => {
-    test('holds presence, Share, sync, settings and resources, then a divider and the Agents button, in that order', () => {
+    test('holds presence, sync, settings and resources, then a divider and the Agents button, in that order', () => {
       shell.syncStatus = { state: 'idle', conflictCount: 0, hasRemote: true };
       publishPanes();
       renderHeader();
@@ -386,21 +379,6 @@ describe('AppHeader', () => {
       for (let index = 1; index < controls.length; index += 1) {
         expect(follows(controls[index - 1] as Element, controls[index] as Element)).toBe(true);
       }
-    });
-
-    test.each([
-      {
-        target: 'an asset',
-        activeDocName: null,
-        activeTarget: { kind: 'asset', assetPath: 'img/logo.png' },
-      },
-    ])('Share stays disabled for $target', ({ activeDocName, activeTarget }) => {
-      shell.activeDocName = activeDocName;
-      shell.activeTarget = activeTarget;
-      renderHeader();
-
-      const share = within(trailingGroup()).getByRole('button', { name: /^Share / });
-      expect((share as HTMLButtonElement).disabled).toBe(true);
     });
 
     test('mounts the sync-toast machine exactly once, outside the collapsible group', () => {

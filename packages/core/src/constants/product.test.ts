@@ -199,7 +199,7 @@ describe('GqCliCommand', () => {
     const cli = GqCliCommand.resolve({ env: { GITQUIRE_CHANNEL: 'dev' } });
     expect(cli.refusalFor(['auth', 'status'])).toBeUndefined();
     expect(cli.refusalFor(['auth', 'git-credential'])).toBeUndefined();
-    expect(cli.refusalFor(['share', 'owners', '--json'])).toBeUndefined();
+    expect(cli.refusalFor(['status', '--json'])).toBeUndefined();
   });
 
   it('pins a shipped non-Stable channel on any CLI', () => {

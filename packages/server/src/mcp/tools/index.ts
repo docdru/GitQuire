@@ -9,7 +9,6 @@ import { register as registerConfig } from './config.ts';
 import { register as registerDelete } from './delete.ts';
 import { register as registerEdit } from './edit.ts';
 import { register as registerExec } from './exec.ts';
-import { register as registerPreviewUrl } from './get-preview-url.ts';
 import { register as registerHistory } from './history.ts';
 import { register as registerLinks } from './links.ts';
 import { register as registerLint } from './lint.ts';
@@ -17,7 +16,6 @@ import { register as registerMove } from './move.ts';
 import { register as registerPalette } from './palette.ts';
 import { register as registerRestoreVersion } from './restore-version.ts';
 import { register as registerSearch } from './search.ts';
-import { register as registerShareLink } from './share-link.ts';
 import type { ConfigOrResolver, ServerInstance, ServerUrlOrResolver } from './shared.ts';
 import { register as registerWorkspace } from './workspace.ts';
 import { register as registerWrite } from './write.ts';
@@ -31,7 +29,6 @@ interface RegisterAllToolsOptions {
   config: ConfigOrResolver;
   identityRef?: { current: AgentIdentity };
   logger?: McpLogger;
-  isHostedAgent?: boolean;
 }
 
 export function registerAllTools(server: ServerInstance, opts: RegisterAllToolsOptions): void {
@@ -144,17 +141,5 @@ export function registerAllTools(server: ServerInstance, opts: RegisterAllToolsO
   registerConfig(registrationServer, {
     config: opts.config,
     resolveCwd: named('config'),
-  });
-  registerPreviewUrl(registrationServer, {
-    config: opts.config,
-    resolveCwd: named('preview_url'),
-    serverUrl: opts.serverUrl,
-    isHostedAgent: opts.isHostedAgent,
-  });
-
-  registerShareLink(registrationServer, {
-    serverUrl: opts.serverUrl,
-    config: opts.config,
-    resolveCwd: named('share_link'),
   });
 }

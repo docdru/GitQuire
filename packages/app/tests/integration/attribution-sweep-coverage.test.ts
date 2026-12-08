@@ -126,15 +126,10 @@ const EXEMPT_HANDLERS = new Set([
   'handleAgentBurstDiff',
   'handleSpawnCursorRoute',
   'handleHandoffDispatchRoute',
-  'handleShareConstructUrl',
-  'handleSharePublishOwners',
-  'handleSharePublishNameCheck',
-  'handleSharePublish',
   'handleBranchInfo',
   'handleGitWorktreeStatus',
   'handleCheckout',
   'handleSyncResolveBlocking',
-  'handleShareTargetStatus',
 ]);
 
 function extractHandlerBody(handlerName: string): string | null {

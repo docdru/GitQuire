@@ -15,7 +15,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react';
 import { createPortal } from 'react-dom';
 import { useGroupRef, usePanelRef } from 'react-resizable-panels';
@@ -82,10 +81,6 @@ import type { PaneId } from '@/lib/pane-visibility-store';
 import { ProfilerBoundary } from '@/lib/perf';
 import { moveHostPreservingScroll, observeHostScrollRestore } from '@/lib/preserve-subtree-scroll';
 import { revealEditor, revealEditorBeforeActing } from '@/lib/reveal-editor';
-import {
-  matchesShareReceiveMiss,
-  pendingReceiveNavStore,
-} from '@/lib/share/pending-receive-nav-store';
 import { RIGHT_COLLAPSE_THRESHOLD, resolvePartition } from '@/lib/sidebar-partition';
 import {
   applyToggleAtEveryWidth,
@@ -630,12 +625,6 @@ function EditorAreaInner({
     if (!agentPanelOpen) closeAgentDiff();
   }, [docPanelMode, docPanelAgentId]);
   const activeDocConflict = useDocConflict(activeDocName);
-  const pendingReceiveNav = useSyncExternalStore(
-    pendingReceiveNavStore.subscribe,
-    pendingReceiveNavStore.getSnapshot,
-    pendingReceiveNavStore.getSnapshot,
-  );
-  const shareReceiveMiss = matchesShareReceiveMiss(activeTarget, pendingReceiveNav);
 
   const [embeddedHost] = useState(() => detectEmbeddedHostFromBrowser());
   const isEmbedded = embeddedHost !== null;
@@ -1832,23 +1821,20 @@ function EditorAreaInner({
     parkingHost,
     visibleDocNames,
   }: EditorWorkspaceActivityBindings): ReactNode {
-    const renderableVisibleDocNames = shareReceiveMiss
-      ? new Set([...visibleDocNames].filter((docName) => docName !== activeDocName))
-      : visibleDocNames;
     const focusedDocName =
-      activeDocName && renderableVisibleDocNames.has(activeDocName) ? activeDocName : undefined;
+      activeDocName && visibleDocNames.has(activeDocName) ? activeDocName : undefined;
     const deferredDocName =
-      deferredActiveDocName && renderableVisibleDocNames.has(deferredActiveDocName)
+      deferredActiveDocName && visibleDocNames.has(deferredActiveDocName)
         ? deferredActiveDocName
         : undefined;
     const poolActiveDocName = focusedDocName
       ? (deferredDocName ?? focusedDocName)
-      : renderableVisibleDocNames.values().next().value;
+      : visibleDocNames.values().next().value;
     if (!poolActiveDocName) return null;
     return (
       <EditorActivityPool
         activeDocName={poolActiveDocName}
-        visibleDocNames={renderableVisibleDocNames}
+        visibleDocNames={visibleDocNames}
         activityHosts={activityHosts}
         parkingHost={parkingHost}
         renderToolbar={(docName, provider) => (
