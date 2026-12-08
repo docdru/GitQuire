@@ -27,9 +27,6 @@ const LOCAL_OP_PATHS = [
   '/api/local-op/auth/repos',
   '/api/local-op/auth/signout',
   '/api/local-op/auth/set-identity',
-  '/api/local-op/embeddings/set-key',
-  '/api/local-op/embeddings/clear-key',
-  '/api/local-op/embeddings/test',
 ];
 
 type LocalOpRouteDeps = Parameters<typeof createLocalOpRoutes>[0];
@@ -44,9 +41,6 @@ function buildGroup(overrides: Partial<LocalOpRouteDeps> = {}) {
     localOpGuard: createConcurrencyGuard(),
     getSyncEngine: undefined,
     authStreamHeartbeatMs: undefined,
-    embeddingsSecretsFile: undefined,
-    readSemanticProviderConfig: undefined,
-    semanticSearch: undefined,
     ...overrides,
   });
 }

@@ -39,7 +39,6 @@
   "tests/integration/api-error-envelope/local-op-auth-signout.test.ts": 1.1,
   "tests/integration/api-error-envelope/local-op-auth-status.test.ts": 1.1,
   "tests/integration/api-error-envelope/local-op-clone.test.ts": 1.2,
-  "tests/integration/api-error-envelope/local-op-embeddings-test.test.ts": 2.9,
   "tests/integration/api-error-envelope/metrics-agent-effects.test.ts": 1.1,
   "tests/integration/api-error-envelope/metrics-agent-presence.test.ts": 1.1,
   "tests/integration/api-error-envelope/metrics-parse-health.test.ts": 1.2,

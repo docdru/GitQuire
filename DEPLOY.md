@@ -16,9 +16,8 @@ see a wiki only while they can write to its repository.
 
 Then, as needed: [repository sync](#repository-sync), [drafts](#drafts),
 [mention emails](#mention-emails), [chat notifications](#chat-notifications),
-[AI agents](#ai-agents), [AI chat](#ai-chat), [search by meaning](#search-by-meaning),
-[wiki administration](#wiki-administration). For upgrades see
-[Versions and upgrades](#versions-and-upgrades) and
+[AI agents](#ai-agents), [AI chat](#ai-chat), [wiki administration](#wiki-administration).
+For upgrades see [Versions and upgrades](#versions-and-upgrades) and
 [Settings that are refused](#settings-that-are-refused); every variable is listed in the
 [reference](#environment-variable-reference).
 
@@ -55,8 +54,8 @@ Put comments in `gitquire.env` on lines of their own: `docker run --env-file` an
 trailing `# …` as part of the value, and GitQuire refuses such a value.
 
 Every secret can also be given as a file, by adding `_FILE` to its name: a host's `_CLIENT_SECRET`,
-`_TOKEN` and `_APP_PRIVATE_KEY`, `GITQUIRE_SESSION_SECRET_FILE`, `GITQUIRE_SMTP_URL_FILE`,
-`GITQUIRE_EMBEDDINGS_API_KEY_FILE` and `GITQUIRE_CHAT_WEBHOOK_URL_FILE` (for
+`_TOKEN` and `_APP_PRIVATE_KEY`, `GITQUIRE_SESSION_SECRET_FILE`, `GITQUIRE_SMTP_URL_FILE`
+and `GITQUIRE_CHAT_WEBHOOK_URL_FILE` (for
 example `GITQUIRE_HOST_FORGEJO_TOKEN_FILE=/run/secrets/forgejo-bot`). Setting both forms of one
 setting, or naming an empty file, stops the start.
 
@@ -472,32 +471,6 @@ Nothing runs until someone adds a key:
 | `GITQUIRE_AI_CHAT` | `off` hides the AI chat for everyone. On by default. |
 | `GITQUIRE_ANTHROPIC_BASE_URL`, `GITQUIRE_MISTRAL_BASE_URL` | Send provider calls through a gateway or proxy instead, e.g. `https://ai-gateway.example.com/anthropic`. A gateway may not stream, which still works, only without the gradual display. |
 
-## Search by meaning
-
-The command palette (⌘K) and the MCP `search` tool find pages by their words. Search by meaning
-adds a **By meaning** mode to the palette and lets agents find related pages that share no
-keywords. It is off by default and set by the server, for every wiki:
-
-| Variable | Meaning |
-| --- | --- |
-| `GITQUIRE_SEMANTIC_SEARCH` | `on` turns it on. |
-| `GITQUIRE_EMBEDDINGS_API_KEY` | API key for the embeddings provider. Not needed for a provider on the same machine, such as Ollama on `localhost`. |
-| `GITQUIRE_EMBEDDINGS_URL` | Base URL of an OpenAI-compatible embeddings API. Default `https://api.openai.com/v1`. |
-| `GITQUIRE_EMBEDDINGS_MODEL` | Embeddings model. Default `text-embedding-3-small`. |
-
-Know what you're choosing:
-
-- **Page text leaves the server.** The wikis' pages, and every search typed in **By meaning** mode,
-  are sent to the embeddings provider. Pages excluded by `.gitignore` or `.okignore` are never
-  sent. Use a self-hosted provider such as Ollama if that matters to you.
-- **One key, billed per use.** Pages are embedded the first time someone searches by meaning and
-  again when they change. With OpenAI's small model, a typical team wiki costs cents.
-- **Changing the URL or model re-embeds every page.** Vectors are cached in each wiki's folder in
-  `.gitquire/local/embeddings/`.
-
-The key is only ever sent to `GITQUIRE_EMBEDDINGS_URL`. The environment is the only place to change
-this.
-
 ## Wiki administration
 
 Settings under **User** in the app are personal and kept with the person's other data. Settings
@@ -732,7 +705,6 @@ read, and an `OK_*` environment variable stops the start like the other old sett
 | `GITQUIRE_CHAT_WEBHOOK_URL`, `GITQUIRE_CHAT_FORMAT` | [Chat notifications](#chat-notifications) |
 | `GITQUIRE_AGENT_TOKEN_DAYS`, `GITQUIRE_MCP_CONNECTORS` | [AI agents](#ai-agents) |
 | `GITQUIRE_AI_CHAT`, `GITQUIRE_ANTHROPIC_BASE_URL`, `GITQUIRE_MISTRAL_BASE_URL` | [AI chat](#ai-chat) |
-| `GITQUIRE_SEMANTIC_SEARCH`, `GITQUIRE_EMBEDDINGS_API_KEY`, `GITQUIRE_EMBEDDINGS_URL`, `GITQUIRE_EMBEDDINGS_MODEL` | [Search by meaning](#search-by-meaning) |
 | `GITQUIRE_NAMING` | [Wiki administration](#wiki-administration) |
 | `GITQUIRE_ACCESS_CHECK_SECONDS`, `GITQUIRE_WIKI_IDLE_MINUTES`, `GITQUIRE_BRANCH_WATCH_SECONDS`, `GITQUIRE_PROCESS_HEAP_MB` | [Known limits](#known-limits) |
 | `GITQUIRE_DRAFT_IDLE_MINUTES` | [Drafts](#drafts) |

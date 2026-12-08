@@ -74,59 +74,6 @@ export const LocalOpAuthTokenSuccessSchema = z
   .loose() satisfies StandardSchemaV1;
 export type LocalOpAuthTokenSuccess = z.infer<typeof LocalOpAuthTokenSuccessSchema>;
 
-export const LocalOpEmbeddingsSetKeyRequestSchema = z
-  .object({
-    key: z.string().min(1),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type LocalOpEmbeddingsSetKeyRequest = z.infer<typeof LocalOpEmbeddingsSetKeyRequestSchema>;
-
-export const LocalOpEmbeddingsMutationSuccessSchema = z
-  .object({
-    keyPresent: z.boolean(),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type LocalOpEmbeddingsMutationSuccess = z.infer<
-  typeof LocalOpEmbeddingsMutationSuccessSchema
->;
-
-export const EmbeddingsKeyStoreErrorSchema = z.enum(['lock_timeout', 'file_access', 'timeout']);
-
-export const EmbeddingsTestFailureReasonSchema = z.enum([
-  'no_key',
-  'credential_store',
-  'invalid_endpoint',
-  'rate_limit',
-  'timeout',
-  'http_error',
-  'network',
-  'dims_mismatch',
-  'malformed_response',
-]) satisfies StandardSchemaV1;
-export type EmbeddingsTestFailureReason = z.infer<typeof EmbeddingsTestFailureReasonSchema>;
-
-export const LocalOpEmbeddingsTestResponseSchema = z.discriminatedUnion('ok', [
-  z
-    .object({
-      ok: z.literal(true),
-      endpoint: z.string().min(1),
-      model: z.string().min(1),
-      dimensions: z.number().int().positive(),
-    })
-    .loose(),
-  z
-    .object({
-      ok: z.literal(false),
-      endpoint: z.string().min(1),
-      model: z.string().min(1),
-      reason: EmbeddingsTestFailureReasonSchema,
-      keyStoreError: EmbeddingsKeyStoreErrorSchema.optional().catch(undefined),
-      status: z.number().int().optional(),
-    })
-    .loose(),
-]) satisfies StandardSchemaV1;
-export type LocalOpEmbeddingsTestResponse = z.infer<typeof LocalOpEmbeddingsTestResponseSchema>;
-
 export const LocalOpAuthSetIdentityRequestSchema = z
   .object({
     name: z.string().refine((s) => s.trim().length > 0, { message: 'name must be non-empty' }),

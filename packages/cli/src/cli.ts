@@ -27,7 +27,6 @@ import { cloneCommand } from './commands/clone.ts';
 import { commentsCommand } from './commands/comments.ts';
 import { configCommand, shouldAnnounceRemovedKeys } from './commands/config.ts';
 import { diagnoseCommand } from './commands/diagnose.ts';
-import { embeddingsCommand } from './commands/embeddings/index.ts';
 import { frontDoorCommand } from './commands/front-door.ts';
 import { gitquireBootstrapCommand } from './commands/gitquire-bootstrap.ts';
 import { initCommand } from './commands/init.ts';
@@ -98,12 +97,7 @@ program
 
     const actionOpts = actionCommand.opts<{ json?: boolean }>();
     const actionName = actionCommand.name();
-    if (
-      actionOpts.json === true &&
-      (actionName === 'clone' ||
-        actionName === 'init' ||
-        (actionName === 'status' && actionCommand.parent?.name() === 'embeddings'))
-    ) {
+    if (actionOpts.json === true && (actionName === 'clone' || actionName === 'init')) {
       loggerFactory.configure({ pinoConfig: { consoleDestination: 2 } });
     }
 
@@ -188,8 +182,6 @@ program.addCommand(bugReportCommand());
 program.addCommand(configCommand());
 
 program.addCommand(authCommand(getCliLogger));
-
-program.addCommand(embeddingsCommand());
 
 program.addCommand(cloneCommand(() => resolvedConfig));
 

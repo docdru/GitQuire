@@ -308,26 +308,6 @@ function SettingsDialogFrame({
             { id: 'sharing', label: t`Config sharing`, anchor: 'section:sharing' },
           ] satisfies SidebarSubsection[],
         },
-        {
-          id: 'search',
-          label: t`Search`,
-          subsections: [
-            {
-              id: 'performance',
-              label: t`Embedding request settings`,
-              anchor: 'search.semantic.maxBatchSize',
-              keywords: [
-                t({ message: 'batch', context: 'settings search keyword' }),
-                t({ message: 'characters', context: 'settings search keyword' }),
-                t({ message: 'timeout', context: 'settings search keyword' }),
-                t({ message: 'embeddings', context: 'settings search keyword' }),
-                t({ message: 'requests', context: 'settings search keyword' }),
-                t({ message: 'performance', context: 'settings search keyword' }),
-                'Ollama',
-              ],
-            },
-          ] satisfies SidebarSubsection[],
-        },
         { id: 'plugins-manage', label: t`Plugins` },
         ...(isFileProtocolRenderer ? [] : [{ id: 'link-previews', label: t`Link previews` }]),
         { id: 'project-templates', label: t`Templates` },

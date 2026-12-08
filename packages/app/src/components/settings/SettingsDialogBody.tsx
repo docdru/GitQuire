@@ -43,7 +43,6 @@ const OkignoreSection = lazySection(
 const ProjectTemplatesSection = lazySection(
   async () => (await import('./ProjectTemplatesSection')).ProjectTemplatesSection,
 );
-const SearchSection = lazySection(async () => (await import('./SearchSection')).SearchSection);
 const SyncSection = lazySection(async () => (await import('./SyncSection')).SyncSection);
 const ThemePluginSection = lazySection(
   async () => (await import('./ThemePluginSection')).ThemePluginSection,
@@ -197,9 +196,6 @@ function SettingsDialogSection({
         <SyncSection />
       </section>
     );
-  }
-  if (activeId === 'search') {
-    return <SearchSection />;
   }
   if (activeId === 'link-previews') {
     return <LinkPreviewsSection />;

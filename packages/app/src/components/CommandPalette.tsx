@@ -2,18 +2,11 @@
 
 // oxlint-disable gq/no-physical-direction-utility -- pre-rule backlog — physical margin/padding/inset utilities predate the rule; drain by swapping ml/mr → ms/me, pl/pr → ps/pe, left/right → start/end, then deleting this line. See https://github.com/inkeep/open-knowledge/blob/main/lint-plugins/gq-rules/README.md#no-physical-direction-utility
 
-import {
-  assertNeverSemanticQueryOutcome,
-  classifySemanticProviderError,
-  isSemanticSearchOffered,
-  semanticProviderErrorBlocks,
-} from '@gitquire/core/schemas/api';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { Check, FileText, Hash, Sparkles } from 'lucide-react';
+import { Check, FileText, Hash } from 'lucide-react';
 import {
   type Dispatch,
   Fragment,
-  type KeyboardEvent as ReactKeyboardEvent,
   type SetStateAction,
   useDeferredValue,
   useEffect,
@@ -36,20 +29,15 @@ import {
 } from '@/components/command-palette-recents';
 import {
   buildWorkspaceEntries,
+  COMMAND_PALETTE_SEARCH_TIMEOUT_MS,
   classifyOmnibarSearchHint,
   fetchWorkspaceSearchEntries,
   rankRows,
-  SEMANTIC_RESULT_LIMIT,
   searchWorkspaceEntries,
   splitTextByQueryMatches,
   type WorkspaceEntry,
   type WorkspaceSearchEntry,
 } from '@/components/command-palette-search';
-import {
-  COMMAND_PALETTE_SEARCH_TIMEOUT_MS,
-  computeSemanticModeView,
-  type SemanticModeState,
-} from '@/components/command-palette-semantic';
 import {
   fetchDocsForTag,
   fetchTagsList,
@@ -80,7 +68,6 @@ import { Spinner } from '@/components/ui/spinner';
 import { useDocumentContext, useOpenBlobRunner } from '@/editor/DocumentContext';
 import type { TagSummaryEntry } from '@/editor/extensions/tag-suggestion';
 import { rememberPdfPage } from '@/gitquire-pdf/pdf-page-intent';
-import { useSemanticSearchStatus } from '@/hooks/use-semantic-search-status';
 import type { GqMenuAction } from '@/lib/desktop-bridge-types';
 import { hashFromDocName } from '@/lib/doc-hash';
 import { runWithToast as runWithToastBase } from '@/lib/error-state';
@@ -261,10 +248,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   );
   const [searchTruncated, setSearchTruncated] = useState(false);
   const [searchIndexWarming, setSearchIndexWarming] = useState(false);
-  const [isSemanticMode, setIsSemanticMode] = useState(false);
-  const [semanticResults, setSemanticResults] = useState<WorkspaceSearchEntry[]>([]);
-  const [semanticFiredQuery, setSemanticFiredQuery] = useState<string | null>(null);
-  const [semanticStatus, setSemanticStatus] = useState<SemanticModeState['status']>('idle');
   const [recentNavigation, setRecentNavigation] = useState<OmnibarRecentEntry[]>([]);
   const [createDialogKind, setCreateDialogKind] = useState<'file' | 'folder' | null>(null);
   const [seedDialogOpen, setSeedDialogOpen] = useState(false);
@@ -283,8 +266,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const listRef = useRef<HTMLDivElement>(null);
   useSelectFirstItemOn(listRef, deferredQuery);
   const inputRef = useRef<HTMLInputElement>(null);
-  const semanticAbortRef = useRef<AbortController | null>(null);
-  const semanticTimerRef = useRef<number | null>(null);
   const { activeDocName, activeTarget } = useDocumentContext();
   const {
     pages,
@@ -294,37 +275,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     filePaths,
     loading: pagesLoading,
   } = usePageList();
-  const {
-    status: semanticCapability,
-    stale: semanticStatusStale,
-    refresh: refreshSemanticStatus,
-  } = useSemanticSearchStatus({ enabled: open, retryUnavailable: false });
-  const semanticSearchOffered = isSemanticSearchOffered(semanticCapability);
-  const semanticIndexedCount = semanticCapability?.embedded ?? 0;
-  const semanticTotalCount = semanticCapability?.total ?? 0;
-  const classifiedSemanticProbeStatus = classifySemanticProviderError(semanticCapability);
-  const semanticProbeBlockingStatus: SemanticModeState['status'] | null =
-    semanticProviderErrorBlocks(semanticCapability, 'probe') ? classifiedSemanticProbeStatus : null;
-  const presentedSemanticStatus: SemanticModeState['status'] =
-    semanticStatus === 'loading' ? 'loading' : (semanticProbeBlockingStatus ?? semanticStatus);
-  const semanticStatusBlocksPolling =
-    presentedSemanticStatus === 'provider_error' ||
-    presentedSemanticStatus === 'restart_required' ||
-    presentedSemanticStatus === 'incapable';
-  const semanticCoverageIncomplete =
-    !semanticStatusBlocksPolling &&
-    semanticSearchOffered &&
-    semanticTotalCount > 0 &&
-    semanticIndexedCount < semanticTotalCount;
-  const semanticStatusPollNeeded =
-    !semanticStatusBlocksPolling && (semanticStatusStale || semanticCoverageIncomplete);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: refreshSemanticStatus is behaviorally stable; re-arm only on the gating booleans.
-  useEffect(() => {
-    if (!open || !isSemanticMode || !semanticStatusPollNeeded) return;
-    const id = window.setInterval(() => refreshSemanticStatus(), 2500);
-    return () => window.clearInterval(id);
-  }, [open, isSemanticMode, semanticStatusPollNeeded]);
-
   const workspaceEntries = buildWorkspaceEntries(
     pages,
     folderPaths,
@@ -365,16 +315,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     tagsListFetchedRef.current = false;
     setTagDocs([]);
     setTagDocsStatus('idle');
-    setIsSemanticMode(false);
-    semanticAbortRef.current?.abort();
-    semanticAbortRef.current = null;
-    if (semanticTimerRef.current !== null) {
-      window.clearTimeout(semanticTimerRef.current);
-      semanticTimerRef.current = null;
-    }
-    setSemanticResults([]);
-    setSemanticFiredQuery(null);
-    setSemanticStatus('idle');
   }, [open]);
 
   useEffect(() => {
@@ -383,25 +323,11 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   }, [query]);
 
   const knownTagNames = new Set(tagsList.map((tag) => tag.name));
-  const paletteMode = isSemanticMode
-    ? ({ kind: 'normal', query: deferredQuery } as const)
-    : parseTagPaletteQuery(deferredQuery, knownTagNames);
+  const paletteMode = parseTagPaletteQuery(deferredQuery, knownTagNames);
   const isTagMode = paletteMode.kind !== 'normal';
-  const inExclusiveMode = isTagMode || isSemanticMode;
+  const inExclusiveMode = isTagMode;
   const tagListQuery = paletteMode.kind === 'tag-list' ? paletteMode.query : '';
   const tagDocsName = paletteMode.kind === 'tag-docs' ? paletteMode.tagName : '';
-  const semanticQueryText = query.trim();
-  const semanticView = isSemanticMode
-    ? computeSemanticModeView({
-        query: semanticQueryText,
-        firedQuery: semanticFiredQuery,
-        status: presentedSemanticStatus,
-        resultCount: semanticResults.length,
-      })
-    : null;
-  const semanticSubmitQuery = semanticView?.submit?.query ?? '';
-  const semanticResultsLabel = semanticView?.results.forQuery ?? '';
-
   useEffect(() => {
     if (!open || !isTagMode) return;
     if (tagsListFetchedRef.current) return;
@@ -670,138 +596,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     setQuery(`${TAG_QUERY_PREFIX}${tagName}`);
   }
 
-  function resetSemanticState() {
-    semanticAbortRef.current?.abort();
-    semanticAbortRef.current = null;
-    if (semanticTimerRef.current !== null) {
-      window.clearTimeout(semanticTimerRef.current);
-      semanticTimerRef.current = null;
-    }
-    setSemanticResults([]);
-    setSemanticFiredQuery(null);
-    setSemanticStatus('idle');
-  }
-
-  function enterSemanticMode() {
-    setIsSemanticMode(true);
-    if (query.startsWith(TAG_QUERY_PREFIX)) setQuery(query.slice(TAG_QUERY_PREFIX.length));
-    resetSemanticState();
-    inputRef.current?.focus();
-  }
-
-  function exitSemanticMode() {
-    setIsSemanticMode(false);
-    setQuery('');
-    resetSemanticState();
-    inputRef.current?.focus();
-  }
-
-  function fireSemanticSearch(raw: string) {
-    const q = raw.trim();
-    if (!q) return;
-    if (pagesLoading) return;
-    semanticAbortRef.current?.abort();
-    if (semanticTimerRef.current !== null) window.clearTimeout(semanticTimerRef.current);
-    const controller = new AbortController();
-    semanticAbortRef.current = controller;
-    setSemanticStatus('loading');
-    let timedOut = false;
-    const timeout = window.setTimeout(() => {
-      timedOut = true;
-      controller.abort();
-      setSemanticStatus('error');
-    }, COMMAND_PALETTE_SEARCH_TIMEOUT_MS);
-    semanticTimerRef.current = timeout;
-    void fetchWorkspaceSearchEntries(q, {
-      signal: controller.signal,
-      semantic: true,
-      limit: SEMANTIC_RESULT_LIMIT,
-    })
-      .then(({ entries, semantic, ready }) => {
-        clearThisFire(timeout, controller);
-        refreshSemanticStatus();
-        if (!ready) {
-          setSemanticResults([]);
-          setSemanticFiredQuery(null);
-          setSemanticStatus('idle');
-        } else if (!semantic) {
-          setSemanticResults([]);
-          setSemanticFiredQuery(null);
-          setSemanticStatus('error');
-        } else {
-          switch (semantic.outcome) {
-            case 'warming':
-              setSemanticResults([]);
-              setSemanticFiredQuery(null);
-              setSemanticStatus('idle');
-              break;
-            case 'no_match':
-              setSemanticResults([]);
-              setSemanticFiredQuery(q);
-              setSemanticStatus('success');
-              break;
-            case 'applied':
-              setSemanticResults(entries);
-              setSemanticFiredQuery(q);
-              setSemanticStatus('success');
-              break;
-            case 'restart_required':
-              setSemanticResults([]);
-              setSemanticFiredQuery(q);
-              setSemanticStatus('restart_required');
-              break;
-            case 'incapable':
-              setSemanticResults([]);
-              setSemanticFiredQuery(q);
-              setSemanticStatus('incapable');
-              break;
-            case 'query_too_short':
-              setSemanticResults([]);
-              setSemanticFiredQuery(q);
-              setSemanticStatus('query_too_short');
-              break;
-            case 'provider_error':
-              setSemanticResults([]);
-              setSemanticFiredQuery(null);
-              setSemanticStatus('provider_error');
-              break;
-            default:
-              assertNeverSemanticQueryOutcome(semantic.outcome);
-          }
-        }
-      })
-      .catch((error: unknown) => {
-        clearThisFire(timeout, controller);
-        if (error instanceof Error && error.name === 'AbortError' && !timedOut) return;
-        console.debug('[semantic-search] fire failed', { timedOut, error });
-        setSemanticStatus('error');
-      });
-  }
-
-  function clearThisFire(timeout: number, controller: AbortController) {
-    window.clearTimeout(timeout);
-    if (semanticTimerRef.current === timeout) semanticTimerRef.current = null;
-    if (semanticAbortRef.current === controller) semanticAbortRef.current = null;
-  }
-
-  function onSemanticInputKeyDown(e: ReactKeyboardEvent<HTMLInputElement>) {
-    if (!isSemanticMode || e.key !== 'Enter') return;
-    if (semanticView?.submit) {
-      e.preventDefault();
-      e.stopPropagation();
-      fireSemanticSearch(semanticView.submit.query);
-    } else if (presentedSemanticStatus === 'loading') {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  }
-
-  function onPaletteEscapeKeyDown(e: KeyboardEvent) {
-    if (!isSemanticMode) return;
-    e.preventDefault();
-    exitSemanticMode();
-  }
-
   const firstRank = (rows: readonly { rank: number }[]) =>
     rows[0]?.rank ?? Number.POSITIVE_INFINITY;
   const commandGroupBlock = (group: PaletteCommandGroup) => ({
@@ -831,25 +625,17 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           className:
             '[&_[cmdk-input-wrapper]_svg]:h-4 [&_[cmdk-input-wrapper]_svg]:w-4 [&_[cmdk-item]_svg]:h-4 [&_[cmdk-item]_svg]:w-4',
         }}
-        onEscapeKeyDown={onPaletteEscapeKeyDown}
       >
         <CommandInput
           ref={inputRef}
           value={query}
           onValueChange={setQuery}
-          onKeyDown={onSemanticInputKeyDown}
-          placeholder={
-            isSemanticMode ? t`Search by meaning` : t`Search files, folders, or commands`
-          }
+          placeholder={t`Search files, folders, or commands`}
         />
         <div className="flex flex-wrap gap-1.5 border-b px-3 py-2">
           <button
             type="button"
             onClick={() => {
-              if (isSemanticMode) {
-                setIsSemanticMode(false);
-                resetSemanticState();
-              }
               setQuery(isTagMode ? '' : TAG_QUERY_PREFIX);
               inputRef.current?.focus();
             }}
@@ -868,162 +654,8 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
               <Trans>By tag</Trans>
             </span>
           </button>
-          {semanticSearchOffered ? (
-            <button
-              type="button"
-              onClick={() => (isSemanticMode ? exitSemanticMode() : enterSemanticMode())}
-              data-testid="command-palette-filter-semantic"
-              data-active={isSemanticMode}
-              aria-pressed={isSemanticMode}
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors',
-                isSemanticMode
-                  ? 'border-primary/30 bg-primary/10 text-primary'
-                  : 'border-border bg-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground',
-              )}
-            >
-              <Sparkles className="size-3.5" />
-              <span>
-                <Trans>By meaning</Trans>
-              </span>
-            </button>
-          ) : null}
         </div>
         <CommandList ref={listRef} className="subtle-scrollbar">
-          {isSemanticMode && semanticView ? (
-            <>
-              {semanticCoverageIncomplete ? (
-                <div
-                  className="px-3 py-2 text-muted-foreground text-xs"
-                  data-testid="command-palette-semantic-coverage"
-                >
-                  <span role="status" aria-live="polite">
-                    <Trans>
-                      Pages indexed: {semanticIndexedCount} of {semanticTotalCount}.
-                    </Trans>
-                  </span>{' '}
-                  <Trans>
-                    Missing pages are indexed when you search. Search again for fuller results.
-                  </Trans>
-                </div>
-              ) : null}
-
-              {semanticView.submit ? (
-                <CommandGroup>
-                  <CommandItem
-                    value="semantic-submit"
-                    onSelect={() => fireSemanticSearch(semanticSubmitQuery)}
-                    data-testid="command-palette-semantic-submit"
-                  >
-                    {semanticView.submit.kind === 'retry' ? (
-                      <>
-                        <Sparkles />
-                        <span className="min-w-0 flex-1 truncate text-warning">
-                          {presentedSemanticStatus === 'provider_error' ? (
-                            <Trans>Couldn't reach the embeddings provider — retry</Trans>
-                          ) : (
-                            <Trans>Couldn't complete semantic search — retry</Trans>
-                          )}
-                        </span>
-                        <CommandShortcut>↵</CommandShortcut>
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles />
-                        <span className="min-w-0 flex-1 truncate">
-                          <Trans>Search "{semanticSubmitQuery}" by meaning</Trans>
-                        </span>
-                        <CommandShortcut>↵</CommandShortcut>
-                      </>
-                    )}
-                  </CommandItem>
-                </CommandGroup>
-              ) : null}
-            </>
-          ) : null}
-
-          <div
-            role="status"
-            aria-live="polite"
-            data-testid="command-palette-semantic-notice-region"
-          >
-            {isSemanticMode && semanticView ? (
-              <>
-                {semanticView.notice === 'empty' ? (
-                  <CommandEmpty data-testid="command-palette-semantic-empty">
-                    <Trans>
-                      Type a query, then press <Kbd aria-label={t`Enter`}>↵</Kbd> to search your
-                      pages by meaning.
-                    </Trans>
-                  </CommandEmpty>
-                ) : null}
-                {semanticView.notice === 'searching' ? (
-                  <div
-                    className="flex items-center justify-center gap-2 py-6 text-muted-foreground text-sm"
-                    data-testid="command-palette-semantic-searching"
-                  >
-                    <Spinner aria-hidden="true" className="size-4" />
-                    <Trans>Searching by meaning</Trans>
-                  </div>
-                ) : null}
-                {semanticView.notice === 'no-results' ? (
-                  <CommandEmpty data-testid="command-palette-semantic-no-results">
-                    <Trans>No pages matched "{semanticQueryText}" by meaning.</Trans>
-                  </CommandEmpty>
-                ) : null}
-                {semanticView.notice === 'provider-error' ? (
-                  <CommandEmpty data-testid="command-palette-semantic-provider-error">
-                    <Trans>Couldn't reach the embeddings provider — retry</Trans>
-                  </CommandEmpty>
-                ) : null}
-                {semanticView.notice === 'restart-required' ? (
-                  <CommandEmpty data-testid="command-palette-semantic-restart-required">
-                    <Trans>
-                      The provider's vector size kept changing. Restart GitQuire before searching by
-                      meaning again.
-                    </Trans>
-                  </CommandEmpty>
-                ) : null}
-                {semanticView.notice === 'incapable' ? (
-                  <CommandEmpty data-testid="command-palette-semantic-incapable">
-                    <Trans>
-                      Search by meaning isn't working right now. Ask whoever runs GitQuire to check
-                      the embeddings provider.
-                    </Trans>
-                  </CommandEmpty>
-                ) : null}
-                {semanticView.notice === 'query-too-short' ? (
-                  <CommandEmpty data-testid="command-palette-semantic-query-too-short">
-                    <Trans>Enter at least 3 characters to search by meaning.</Trans>
-                  </CommandEmpty>
-                ) : null}
-              </>
-            ) : null}
-          </div>
-
-          {isSemanticMode && semanticView?.results.show ? (
-            <CommandGroup
-              heading={
-                semanticView.results.dimmed
-                  ? t`Showing results for "${semanticResultsLabel}"`
-                  : t`By meaning`
-              }
-            >
-              <div
-                data-testid="command-palette-semantic-results"
-                data-dimmed={semanticView.results.dimmed}
-              >
-                {semanticResults.map((entry) => (
-                  <NavigationItem
-                    key={makeOmnibarRecentKey(entry.kind, entry.path)}
-                    entry={entry}
-                    disabled={semanticView.results.dimmed}
-                    onSelect={() => navigateToEntry(entry)}
-                  />
-                ))}
-              </div>
-            </CommandGroup>
-          ) : null}
           {showSearchPreparing ? (
             <div
               className="flex items-center justify-center gap-2 py-6 text-muted-foreground text-sm"

@@ -82,7 +82,6 @@ vi.doMock('@/components/settings/SettingsDialogBodyLazy', () => ({
     return (
       <div data-testid="settings-body-probe">
         {props.activeId === 'preferences' ? <div data-field="editor.wordWrap" /> : null}
-        {props.activeId === 'search' ? <SearchSection /> : null}
       </div>
     );
   },
@@ -110,7 +109,6 @@ vi.doMock('@/lib/config-provider', () => ({
 }));
 
 const { SettingsDialogShell } = await import('./SettingsDialogShell');
-const { SearchSection } = await import('./SearchSection');
 
 function latestProbe(): BodyProps | undefined {
   return probeProps[probeProps.length - 1];

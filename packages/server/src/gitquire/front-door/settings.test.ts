@@ -298,8 +298,8 @@ describe('the session secret and the mail server URL as files', () => {
     expect(() => withSecretFiles({ GITQUIRE_SMTP_URL_FILE: '/run/none' }, read)).toThrow(
       /Could not read GITQUIRE_SMTP_URL_FILE \(\/run\/none\)/,
     );
-    expect(() => withSecretFiles({ GITQUIRE_EMBEDDINGS_API_KEY_FILE: '/run/empty' }, read)).toThrow(
-      'GITQUIRE_EMBEDDINGS_API_KEY_FILE (/run/empty) is empty.',
+    expect(() => withSecretFiles({ GITQUIRE_SMTP_URL_FILE: '/run/empty' }, read)).toThrow(
+      'GITQUIRE_SMTP_URL_FILE (/run/empty) is empty.',
     );
   });
 

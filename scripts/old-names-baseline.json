@@ -294,9 +294,6 @@
   "packages/app/src/components/settings/OkignoreSection.tsx": {
     "open-knowledge": 3
   },
-  "packages/app/src/components/settings/SearchSection.tsx": {
-    "open-knowledge": 1
-  },
   "packages/app/src/components/settings/SettingsDialogBody.sections.dom.test.tsx": {
     "open-knowledge": 23
   },
@@ -675,9 +672,6 @@
   },
   "packages/app/tests/stress/_helpers/reuse/leased-server.reuse-case.ts": {
     "ok-folder": 1
-  },
-  "packages/app/tests/stress/command-palette-semantic.e2e.ts": {
-    "open-knowledge": 1
   },
   "packages/app/tests/stress/find-replace.e2e.ts": {
     "open-knowledge": 2

@@ -32,10 +32,6 @@ const FILE_ALLOWLIST: ReadonlyMap<string, string> = new Map([
     'mcp/pretty-zod-errors.ts',
     'runs inside the MCP server surface where stdout is the JSON-RPC channel; console.warn targets stderr',
   ],
-  [
-    'embeddings/eval/semantic-eval.ts',
-    'CLI-run eval harness — stdout IS the user-facing report (same carve-out as CLI user-facing stdout)',
-  ],
 ]);
 
 interface FileLines {

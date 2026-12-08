@@ -160,7 +160,6 @@ export interface BootServerOptions
     | 'detectGh'
     | 'detectGhAccounts'
     | 'tokenStore'
-    | 'embeddingsKeyStore'
     | 'configHomedirOverride'
     | 'watcherClock'
   > {
@@ -457,7 +456,6 @@ async function bootServerInner(
     checkPushPermissionFn: withGitHubAppPushCheck(gitHubAppTokens),
     detectGhAccounts: opts.detectGhAccounts,
     tokenStore: opts.tokenStore,
-    embeddingsKeyStore: opts.embeddingsKeyStore,
     configHomedirOverride: opts.configHomedirOverride,
     watcherClock: opts.watcherClock,
   });

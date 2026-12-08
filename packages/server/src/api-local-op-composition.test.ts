@@ -80,7 +80,6 @@ describe('local-op group over the composed listener — served natively', () => 
       '/api/local-op/ok-init',
       '/api/local-op/auth/login',
       '/api/local-op/auth/status',
-      '/api/local-op/embeddings/test',
     ]) {
       const res = await fetch(`http://127.0.0.1:${server.port}${path}`);
       expect(res.status, path).toBe(405);
@@ -90,11 +89,7 @@ describe('local-op group over the composed listener — served natively', () => 
   });
 
   test('the family refuses a rebound Host with 403 over the composed listener', async () => {
-    for (const path of [
-      '/api/local-op/clone',
-      '/api/local-op/auth/status',
-      '/api/local-op/embeddings/set-key',
-    ]) {
+    for (const path of ['/api/local-op/clone', '/api/local-op/auth/status']) {
       const res = await rawRequest(server.port, path, {
         method: 'POST',
         headers: { Host: 'evil.example' },

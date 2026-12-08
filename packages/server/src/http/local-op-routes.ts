@@ -4,9 +4,6 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { basename, isAbsolute, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import {
-  DEFAULT_EMBEDDINGS_BASE_URL,
-  DEFAULT_EMBEDDINGS_MODEL,
-  EmptyRequestSchema,
   GqCliCommand,
   LocalOpAuthCancelRequestSchema,
   LocalOpAuthEmptySuccessSchema,
@@ -20,10 +17,6 @@ import {
   LocalOpAuthTokenSuccessSchema,
   type LocalOpCloneRequest,
   LocalOpCloneRequestSchema,
-  LocalOpEmbeddingsMutationSuccessSchema,
-  LocalOpEmbeddingsSetKeyRequestSchema,
-  type LocalOpEmbeddingsTestResponse,
-  LocalOpEmbeddingsTestResponseSchema,
   LocalOpOkInitRequestSchema,
   LocalOpOkInitResponseSchema,
   okUserHomeDisplayPath,
@@ -32,14 +25,6 @@ import {
 import { resolveGitDirDetailed } from '@gitquire/core/shadow-repo-layout';
 import { LOCAL_OP_PIPE_STDIO_OPTIONS } from '../child-process-options.ts';
 import { getLocalDir } from '../config/paths.ts';
-import { EmbeddingsCredentialStoreError } from '../embeddings/embedder.ts';
-import {
-  createEmbeddingsSecretStore,
-  probeEmbeddingEndpoint,
-  type ResolvedSemanticConfig,
-  resolveEmbeddingsCredential,
-  type SemanticSearchService,
-} from '../embeddings/index.ts';
 import { isProjectRoot } from '../fs/find-project-root.ts';
 import { withParentLock } from '../git-handle.ts';
 import { writeGitIdentity } from '../git-identity.ts';
@@ -101,9 +86,6 @@ export interface LocalOpRouteDeps {
   localOpGuard: ConcurrencyGuard;
   getSyncEngine: (() => SyncEngine | null) | undefined;
   authStreamHeartbeatMs: number | undefined;
-  embeddingsSecretsFile: string | undefined;
-  readSemanticProviderConfig: (() => ResolvedSemanticConfig) | undefined;
-  semanticSearch: SemanticSearchService | undefined;
 }
 
 export function createLocalOpRoutes(
@@ -118,9 +100,6 @@ export function createLocalOpRoutes(
     localOpGuard,
     getSyncEngine,
     authStreamHeartbeatMs,
-    embeddingsSecretsFile,
-    readSemanticProviderConfig,
-    semanticSearch,
   } = deps;
   const okCli = GqCliCommand.resolve({
     host: localOpCliArgs === undefined ? undefined : { cliArgs: localOpCliArgs },
@@ -1395,189 +1374,6 @@ export function createLocalOpRoutes(
         checkLocalOpSecurity(req, res, { handler: HANDLE_LOCAL_OP_AUTH_SET_IDENTITY }),
     },
   );
-  const HANDLE_LOCAL_OP_EMBEDDINGS_SET_KEY = 'local-op-embeddings-set-key';
-  const HANDLE_LOCAL_OP_EMBEDDINGS_CLEAR_KEY = 'local-op-embeddings-clear-key';
-  const LOCAL_OP_EMBEDDINGS_GUARD = '/api/local-op/embeddings';
-
-  function embeddingsKeyScope(): { projectDir: string; baseUrl: string } {
-    const cfg = readSemanticProviderConfig?.();
-    return {
-      projectDir: projectDir ?? contentDir,
-      baseUrl: cfg?.baseUrl ?? DEFAULT_EMBEDDINGS_BASE_URL,
-    };
-  }
-
-  const handleLocalOpEmbeddingsSetKey = withValidation(
-    LocalOpEmbeddingsSetKeyRequestSchema,
-    async (_req, res, body) => {
-      if (!localOpGuard.tryAcquire(LOCAL_OP_EMBEDDINGS_GUARD)) {
-        errorResponse(
-          res,
-          429,
-          'urn:ok:error:concurrent-operation',
-          'An embeddings key operation is already in progress.',
-          { handler: HANDLE_LOCAL_OP_EMBEDDINGS_SET_KEY, extraHeaders: { 'Retry-After': '5' } },
-        );
-        return;
-      }
-      try {
-        const { projectDir: pd, baseUrl } = embeddingsKeyScope();
-        await createEmbeddingsSecretStore(embeddingsSecretsFile).setForProject(
-          pd,
-          baseUrl,
-          body.key,
-        );
-        semanticSearch?.reloadCredential();
-        successResponse(
-          res,
-          200,
-          LocalOpEmbeddingsMutationSuccessSchema,
-          { keyPresent: true },
-          {
-            handler: HANDLE_LOCAL_OP_EMBEDDINGS_SET_KEY,
-            extraHeaders: { 'Cache-Control': 'no-store' },
-          },
-        );
-      } catch (e) {
-        errorResponse(res, 500, 'urn:ok:error:internal-server-error', 'Failed to store the key.', {
-          handler: HANDLE_LOCAL_OP_EMBEDDINGS_SET_KEY,
-          cause: e,
-        });
-      } finally {
-        localOpGuard.release(LOCAL_OP_EMBEDDINGS_GUARD);
-      }
-    },
-    {
-      handler: HANDLE_LOCAL_OP_EMBEDDINGS_SET_KEY,
-      method: 'POST',
-      preBodyGate: (req, res) =>
-        checkLocalOpSecurity(req, res, { handler: HANDLE_LOCAL_OP_EMBEDDINGS_SET_KEY }),
-    },
-  );
-
-  const handleLocalOpEmbeddingsClearKey = withValidation(
-    EmptyRequestSchema,
-    async (_req, res) => {
-      if (!localOpGuard.tryAcquire(LOCAL_OP_EMBEDDINGS_GUARD)) {
-        errorResponse(
-          res,
-          429,
-          'urn:ok:error:concurrent-operation',
-          'An embeddings key operation is already in progress.',
-          { handler: HANDLE_LOCAL_OP_EMBEDDINGS_CLEAR_KEY, extraHeaders: { 'Retry-After': '5' } },
-        );
-        return;
-      }
-      try {
-        const { projectDir: pd, baseUrl } = embeddingsKeyScope();
-        await createEmbeddingsSecretStore(embeddingsSecretsFile).clearForProject(pd, baseUrl);
-        semanticSearch?.reloadCredential();
-        successResponse(
-          res,
-          200,
-          LocalOpEmbeddingsMutationSuccessSchema,
-          { keyPresent: false },
-          {
-            handler: HANDLE_LOCAL_OP_EMBEDDINGS_CLEAR_KEY,
-            extraHeaders: { 'Cache-Control': 'no-store' },
-          },
-        );
-      } catch (e) {
-        errorResponse(res, 500, 'urn:ok:error:internal-server-error', 'Failed to clear the key.', {
-          handler: HANDLE_LOCAL_OP_EMBEDDINGS_CLEAR_KEY,
-          cause: e,
-        });
-      } finally {
-        localOpGuard.release(LOCAL_OP_EMBEDDINGS_GUARD);
-      }
-    },
-    {
-      handler: HANDLE_LOCAL_OP_EMBEDDINGS_CLEAR_KEY,
-      method: 'POST',
-      preBodyGate: (req, res) =>
-        checkLocalOpSecurity(req, res, { handler: HANDLE_LOCAL_OP_EMBEDDINGS_CLEAR_KEY }),
-    },
-  );
-
-  const HANDLE_LOCAL_OP_EMBEDDINGS_TEST = 'local-op-embeddings-test';
-  const LOCAL_OP_EMBEDDINGS_TEST_GUARD = '/api/local-op/embeddings/test';
-
-  const handleLocalOpEmbeddingsTest = withValidation(
-    EmptyRequestSchema,
-    async (_req, res) => {
-      if (!localOpGuard.tryAcquire(LOCAL_OP_EMBEDDINGS_TEST_GUARD)) {
-        errorResponse(
-          res,
-          429,
-          'urn:ok:error:concurrent-operation',
-          'A connection test is already in progress.',
-          { handler: HANDLE_LOCAL_OP_EMBEDDINGS_TEST, extraHeaders: { 'Retry-After': '5' } },
-        );
-        return;
-      }
-      try {
-        const config = readSemanticProviderConfig?.() ?? {
-          baseUrl: DEFAULT_EMBEDDINGS_BASE_URL,
-          model: DEFAULT_EMBEDDINGS_MODEL,
-          dimensions: undefined,
-        };
-        const cred = await resolveEmbeddingsCredential(
-          createEmbeddingsSecretStore(embeddingsSecretsFile),
-          projectDir ?? contentDir,
-          config.baseUrl,
-        ).catch((error) => {
-          if (!(error instanceof EmbeddingsCredentialStoreError)) throw error;
-          return error;
-        });
-        const echo = { endpoint: config.baseUrl, model: config.model };
-        const probe =
-          cred instanceof EmbeddingsCredentialStoreError
-            ? ({
-                ok: false,
-                reason: 'credential_store',
-                status: undefined,
-                keyStoreError: cred.code,
-              } as const)
-            : cred.apiKey || cred.keyless
-              ? await probeEmbeddingEndpoint({
-                  baseUrl: config.baseUrl,
-                  model: config.model,
-                  dimensions: config.dimensions,
-                  apiKey: cred.apiKey ?? undefined,
-                })
-              : ({ ok: false, reason: 'no_key', status: undefined } as const);
-        const payload: LocalOpEmbeddingsTestResponse = probe.ok
-          ? { ok: true, ...echo, dimensions: probe.dimensions }
-          : {
-              ok: false,
-              ...echo,
-              reason: probe.reason,
-              status: probe.status,
-              ...('keyStoreError' in probe ? { keyStoreError: probe.keyStoreError } : {}),
-            };
-        successResponse(res, 200, LocalOpEmbeddingsTestResponseSchema, payload, {
-          handler: HANDLE_LOCAL_OP_EMBEDDINGS_TEST,
-          extraHeaders: { 'Cache-Control': 'no-store' },
-        });
-      } catch (e) {
-        errorResponse(
-          res,
-          500,
-          'urn:ok:error:internal-server-error',
-          'Failed to test the embeddings endpoint.',
-          { handler: HANDLE_LOCAL_OP_EMBEDDINGS_TEST, cause: e },
-        );
-      } finally {
-        localOpGuard.release(LOCAL_OP_EMBEDDINGS_TEST_GUARD);
-      }
-    },
-    {
-      handler: HANDLE_LOCAL_OP_EMBEDDINGS_TEST,
-      method: 'POST',
-      preBodyGate: (req, res) =>
-        checkLocalOpSecurity(req, res, { handler: HANDLE_LOCAL_OP_EMBEDDINGS_TEST }),
-    },
-  );
 
   const routes = {
     '/api/local-op/clone': handleLocalOpClone,
@@ -1591,9 +1387,6 @@ export function createLocalOpRoutes(
     '/api/local-op/auth/repos': handleLocalOpAuthRepos,
     '/api/local-op/auth/signout': handleLocalOpAuthSignout,
     '/api/local-op/auth/set-identity': handleLocalOpAuthSetIdentity,
-    '/api/local-op/embeddings/set-key': handleLocalOpEmbeddingsSetKey,
-    '/api/local-op/embeddings/clear-key': handleLocalOpEmbeddingsClearKey,
-    '/api/local-op/embeddings/test': handleLocalOpEmbeddingsTest,
   } satisfies ApiRouteRecord;
 
   return {
