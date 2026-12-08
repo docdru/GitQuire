@@ -283,9 +283,15 @@ describe('chat notifier with a changing target', () => {
       answer: { kind: 'none' } as ChatTargetAnswer,
       fail: undefined as ChatPostError | undefined,
       clock: Date.parse('2026-12-08T10:00:00Z'),
+      indexReads: 0,
     };
     const notifier = createChatNotifier({
-      index: { all: () => state.mentions },
+      index: {
+        all: () => {
+          state.indexReads += 1;
+          return state.mentions;
+        },
+      },
       config: () => state.answer,
       stateFile,
       post: async (url, payload) => {
@@ -358,6 +364,20 @@ describe('chat notifier with a changing target', () => {
       state.mentions = [...state.mentions, mention('t2:c2', '2026-12-08T10:02:00Z')];
       expect(await notifier.round()).toBe(1);
       expect(posts).toHaveLength(1);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('does not read the mention index while chat stays off', async () => {
+    const { dir, state, notifier, saved } = setup();
+    try {
+      expect(await notifier.round()).toBe(0);
+      expect(saved().target).toBeNull();
+      const reads = state.indexReads;
+      await notifier.round();
+      await notifier.round();
+      expect(state.indexReads).toBe(reads);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
