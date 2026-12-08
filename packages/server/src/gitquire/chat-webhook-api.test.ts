@@ -107,11 +107,15 @@ describe('GET the chat setting', () => {
     expect(JSON.stringify(admin.body)).not.toContain('server-secret-value');
   });
 
-  it('counts GITQUIRE_ADMINS as wiki admins', async () => {
-    const { call } = setUp({ env: { GITQUIRE_ADMINS: 'carol, dave' } });
-    expect(viewOf(await call('GET', CHAT_WEBHOOK_API, SERVER_ADMIN)).canEdit).toBe(true);
+  it('counts only repository admins as wiki admins, not GITQUIRE_ADMINS', async () => {
+    const { call, webhooks } = setUp({ env: { GITQUIRE_ADMINS: 'carol, dave' } });
+    expect(viewOf(await call('GET', CHAT_WEBHOOK_API, SERVER_ADMIN)).canEdit).toBe(false);
     const put = await call('PUT', CHAT_WEBHOOK_API, SERVER_ADMIN, { mode: 'off' });
-    expect(put.status).toBe(200);
+    expect(put.status).toBe(403);
+    expect(put.body).toMatchObject({ error: 'not-admin' });
+    expect(webhooks.store.read()).toEqual({ kind: 'none' });
+    const notAdmin = { ...ADMIN, repoAdmin: false };
+    expect(viewOf(await call('GET', CHAT_WEBHOOK_API, notAdmin)).canEdit).toBe(false);
   });
 
   it('asks for a sign-in without a person', async () => {
@@ -305,18 +309,65 @@ describe('POST a test message', () => {
     expect(posts).toEqual([]);
   });
 
-  it('reports a failed post without the address', async () => {
+  it('reports a failed post by status and a fixed reason, never the address or the answer', async () => {
+    const echoes = (url: string) =>
+      `${url} ${new URL(url).pathname}${new URL(url).search} %2Fvery-secret-token-value`;
     const { call } = setUp({
       post: async (url) => {
-        throw new ChatPostError(`The chat webhook answered 404 for ${url}.`, 404);
+        throw new ChatPostError(`The chat webhook answered 404: ${echoes(url)}.`, 404);
       },
     });
     const reply = await call('POST', CHAT_WEBHOOK_TEST_API, ADMIN, { url: OWN });
-    expect(reply.status).toBe(200);
-    expect(reply.body).toMatchObject({ ok: false });
-    const text = (reply.body as { text: string }).text;
-    expect(text).toContain('404');
-    expect(text).not.toContain('very-secret-token-value');
+    expect(reply).toEqual({
+      status: 200,
+      body: {
+        ok: false,
+        text: 'The chat webhook answered 404: the chat service does not know this address.',
+      },
+    });
+  });
+
+  it('keeps only a known error code of a failed connection', async () => {
+    const thrown: unknown[] = [
+      new ChatPostError(`connect ECONNREFUSED for ${OWN} (ECONNREFUSED)`),
+      new ChatPostError(`The operation was aborted ${OWN} (ABORT_ERR)`),
+      new ChatPostError(`getaddrinfo failed for ${OWN}`),
+      new Error(`(${OWN})`),
+      'not an error',
+    ];
+    const texts: string[] = [];
+    for (const err of thrown) {
+      const { call } = setUp({
+        post: async () => {
+          throw err;
+        },
+      });
+      const reply = await call('POST', CHAT_WEBHOOK_TEST_API, ADMIN, { url: OWN });
+      texts.push((reply.body as { text: string }).text);
+    }
+    expect(texts).toEqual([
+      'The chat webhook could not be reached (ECONNREFUSED).',
+      'The chat webhook did not answer in time (ABORT_ERR).',
+      'The test message could not be posted.',
+      'The test message could not be posted.',
+      'The test message could not be posted.',
+    ]);
+  });
+
+  it.each([
+    [302, 'The chat webhook answered 302: a redirect, which GitQuire does not follow.'],
+    [403, 'The chat webhook answered 403: the chat service refused the message.'],
+    [429, 'The chat webhook answered 429: the chat service gets too many messages right now.'],
+    [400, 'The chat webhook answered 400: the chat service did not accept the message.'],
+    [502, 'The chat webhook answered 502: the chat service had a problem.'],
+  ])('names a %i answer without its body', async (status, text) => {
+    const { call } = setUp({
+      post: async (url) => {
+        throw new ChatPostError(`answered ${status}: invalid_token ${url}`, status);
+      },
+    });
+    const reply = await call('POST', CHAT_WEBHOOK_TEST_API, ADMIN, { url: OWN });
+    expect(reply.body).toEqual({ ok: false, text });
   });
 
   it('allows 5 tests a minute per wiki', async () => {
