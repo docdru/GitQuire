@@ -4,6 +4,7 @@ import type { IncomingMessage } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
+import { DEFAULT_LINTER_CONFIG } from '@gitquire/core';
 import { Hocuspocus } from '@hocuspocus/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { AgentSessionManager } from '../agent-sessions.ts';
@@ -51,6 +52,7 @@ function buildGroup(overrides: Partial<Deps> = {}) {
     respondPersistenceFailure: notDispatched,
     respondStaleExternalWrite: notDispatched,
     flushDocToDisk: notDispatched,
+    followAgentHeadingRenames: notDispatched,
     log: loggerFactory.getLogger('test'),
     ...overrides,
   } satisfies Deps;
@@ -210,6 +212,61 @@ describe('createLintWriteRoutes lint-fix refusal responses', () => {
         retryAfterSeconds: 10,
       });
       expect(readFileSync(join(contentDir, 'note.md'), 'utf-8')).toBe('# Heading  \n');
+    } finally {
+      await sessionManager.closeAll();
+    }
+  });
+});
+
+describe('createLintWriteRoutes lint-fix heading links', () => {
+  test('hands the fixed page, without later edits, to the heading follower and reports its warnings', async () => {
+    const before = '# Guide\n\n## Setup:\n\nText.\n';
+    let editDuringFlush = (): void => {};
+    const followed: Parameters<Deps['followAgentHeadingRenames']>[0][] = [];
+    const { group, sessionManager } = buildGroup({
+      requireNonEmptyDocName: (docName) => docName ?? null,
+      resolveDocFilePath: () => 'guide.md',
+      getLinterBaseConfig: () => ({
+        ...DEFAULT_LINTER_CONFIG,
+        plugins: {
+          ...DEFAULT_LINTER_CONFIG.plugins,
+          markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: true },
+        },
+      }),
+      markAgentWriteStore: () => {},
+      flushDiskAndDetectOutcome: async () => {
+        editDuringFlush();
+        return null;
+      },
+      flushDocToDisk: () => {},
+      followAgentHeadingRenames: async (write) => {
+        followed.push(write);
+        return [
+          {
+            kind: 'heading-links-updated',
+            docNames: ['plan'],
+            message: 'Updated links to renamed headings in: plan.md',
+          },
+        ];
+      },
+    });
+    try {
+      const seeded = await sessionManager.getSession('guide', 'seed');
+      const text = seeded.dc.document.getText('source');
+      text.insert(0, before);
+      editDuringFlush = () => text.insert(text.length, '\n## Person\n');
+      const response = await dispatch(group, '/api/lint/fix', { docName: 'guide' });
+      expect(response.status).toBe(200);
+      expect(followed).toHaveLength(1);
+      expect(followed[0]).toMatchObject({
+        docName: 'guide',
+        before,
+        after: '# Guide\n\n## Setup\n\nText.\n',
+        actor: { kind: 'anonymous' },
+      });
+      expect(JSON.parse(response.body).warnings).toContain(
+        'Updated links to renamed headings in: plan.md',
+      );
     } finally {
       await sessionManager.closeAll();
     }

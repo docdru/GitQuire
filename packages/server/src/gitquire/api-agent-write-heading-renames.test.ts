@@ -2,8 +2,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import type { BootedServer } from './boot.ts';
-import { bootCompositionRig, rawRequest } from './composition-rig.test-helper.ts';
+import type { BootedServer } from '../boot.ts';
+import { bootCompositionRig, rawRequest } from '../composition-rig.test-helper.ts';
 
 let root: string;
 let server: BootedServer;

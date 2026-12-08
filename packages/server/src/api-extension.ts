@@ -108,12 +108,6 @@ import type { RecentlyRemovedDocs } from './recently-removed-docs.ts';
 export { extractPageTitle } from './page-identity.ts';
 
 import {
-  type AgentHeadingLinkWriter,
-  agentWriterActor,
-  createAgentHeadingLinkFollower,
-  type MissingHeadingLinks,
-} from './agent-heading-links.ts';
-import {
   parseAgentBodyFields,
   type RawWriterId,
   resolveAgentType,
@@ -211,6 +205,12 @@ import {
 import { tracedMkdirSync, tracedRenameSync, tracedWriteFileSync } from './fs-traced.ts';
 import { withParentLock } from './git-handle.ts';
 import { isPathTrackedInGit } from './git-tracked-paths.ts';
+import {
+  type AgentHeadingLinkWriter,
+  agentWriterActor,
+  createAgentHeadingLinkFollower,
+  type MissingHeadingLinks,
+} from './gitquire/agent-heading-links.ts';
 import {
   AGENT_SESSION_CAPACITY_DETAIL,
   AGENT_SESSION_CAPACITY_EXTENSIONS,
@@ -3929,6 +3929,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
         let disposeEffectCapture: (() => void) | undefined;
         let writtenThrough: WrittenThrough | undefined;
         let agentWriteBefore = '';
+        let agentWriteAfter = '';
         try {
           const icon = iconFromClientName(clientName);
           const color = AGENT_ICON_COLORS[icon] ?? colorFromSeed(colorSeed ?? agentId);
@@ -3974,6 +3975,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
               ...(changedBlocks !== undefined ? { changedBlocks } : {}),
             });
           }, session.origin);
+          agentWriteAfter = session.dc.document.getText('source').toString();
           writtenThrough = writtenThroughOf(session.dc.document);
           durabilityState.markAgentWriteStore(docName);
           recordContributor(
@@ -4007,7 +4009,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
         const headingLinkWarnings = await followAgentHeadingRenames({
           docName,
           before: agentWriteBefore,
-          after: session.dc.document.getText('source').toString(),
+          after: agentWriteAfter,
           actor: agentHeadingLinkActor({
             writerId: agentId,
             displayName: agentName,
@@ -4271,6 +4273,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                 );
                 agentWritePreDrain(session.dc.document, entry.markdown, entry.position ?? 'append');
                 const entryBefore = session.dc.document.getText('source').toString();
+                let entryAfter = entryBefore;
                 try {
                   session.dc.document.transact(() => {
                     const beforeBlocks = snapshotBlocks(session.dc.document);
@@ -4296,11 +4299,9 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                       ...(changedBlocks !== undefined ? { changedBlocks } : {}),
                     });
                   }, session.origin);
+                  entryAfter = session.dc.document.getText('source').toString();
                   writtenThroughByDoc.set(resolvedDocName, writtenThroughOf(session.dc.document));
-                  writtenSourceByDoc.set(
-                    resolvedDocName,
-                    session.dc.document.getText('source').toString(),
-                  );
+                  writtenSourceByDoc.set(resolvedDocName, entryAfter);
                   durabilityState.markAgentWriteStore(resolvedDocName);
                 } finally {
                   disposeEntryEffectCapture();
@@ -4334,7 +4335,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                   warnings,
                   diverged: writeDivergence !== undefined,
                   before: entryBefore,
-                  after: writtenSourceByDoc.get(resolvedDocName) ?? entryBefore,
+                  after: entryAfter,
                 });
               } catch (e) {
                 results[i] = classifyEntryFailure(resolvedDocName, e);

@@ -17,7 +17,6 @@ import {
   type ReLintFailure,
   summarizeLintPluginFailures,
 } from '@gitquire/core';
-import type { FollowAgentHeadingRenames } from '../agent-heading-links.ts';
 import { ANONYMOUS_WRITER_ID, sessionWriterId } from '../agent-id.ts';
 import type { AgentPresenceBroadcaster } from '../agent-presence.ts';
 import {
@@ -45,6 +44,7 @@ import {
   respondFrontmatterMalformed,
 } from '../frontmatter-malformed-error.ts';
 import { assertNoSymlinkEscape, isContainmentRejection } from '../fs-safety.ts';
+import type { FollowAgentHeadingRenames } from '../gitquire/agent-heading-links.ts';
 import { lintAndFixSource } from '../lint/audit.ts';
 import {
   createEmptyFrontmatterSchemaFile,
@@ -340,6 +340,7 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
           });
 
           let after = before;
+          let fixedSource = source;
           const headingLinkMessages: string[] = [];
           let reLintFailure: ReLintFailure | undefined;
           let fixOutcome: AgentWriteOutcomeFields | undefined;
@@ -370,6 +371,7 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
                   suppliedWriterId,
                 );
               }, session.origin);
+              fixedSource = session.dc.document.getText('source').toString();
               markAgentWriteStore(resolvedDocName);
 
               if (actor.kind !== 'anonymous') {
@@ -410,7 +412,7 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
             const headingLinkWarnings = await followAgentHeadingRenames({
               docName: resolvedDocName,
               before: source,
-              after: session.dc.document.getText('source').toString(),
+              after: fixedSource,
               actor,
             });
             headingLinkMessages.push(...headingLinkWarnings.map((warning) => warning.message));

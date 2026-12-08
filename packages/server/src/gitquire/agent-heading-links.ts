@@ -8,9 +8,9 @@ import {
   markdownHeadings,
   stripFrontmatter,
 } from '@gitquire/core';
-import { normalizeSummary } from './agent-write-summary.ts';
-import type { AttributableActor } from './extract-actor-identity.ts';
-import type { HeadingRename, HeadingRenameOptions } from './managed-rename-rewrite.ts';
+import { normalizeSummary } from '../agent-write-summary.ts';
+import type { AttributableActor } from '../extract-actor-identity.ts';
+import type { HeadingRename, HeadingRenameOptions } from '../managed-rename-rewrite.ts';
 
 const LISTED_PAGES_MAX = 10;
 const LISTED_HEADINGS_MAX = 5;

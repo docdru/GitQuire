@@ -33,7 +33,6 @@ import type { Hocuspocus } from '@hocuspocus/server';
 import { captureEffect } from '../activity-log.ts';
 import { listAgentActivity, synthesizeVersionDiff } from '../agent-activity.ts';
 import type { AgentFocusBroadcaster } from '../agent-focus.ts';
-import type { AgentHeadingLinkWriter, FollowAgentHeadingRenames } from '../agent-heading-links.ts';
 import { type RawWriterId, resolveAgentType, validateAgentId } from '../agent-id.ts';
 import type { AgentPresenceBroadcaster } from '../agent-presence.ts';
 import {
@@ -92,6 +91,10 @@ import {
   respondFrontmatterMalformed,
 } from '../frontmatter-malformed-error.ts';
 import { recordFrontmatterEditSurface } from '../frontmatter-telemetry.ts';
+import type {
+  AgentHeadingLinkWriter,
+  FollowAgentHeadingRenames,
+} from '../gitquire/agent-heading-links.ts';
 import { boardWriterIdentity } from '../gitquire/board-identity.ts';
 import { viewBlockWarnings } from '../gitquire/view-block-warnings.ts';
 import type { LinkAdvisoryPolicy, PrepareWriteLinkAdvisory } from '../link-advisory-policy.ts';
@@ -428,6 +431,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
         let writtenThrough: WrittenThrough | undefined;
         let writtenSource = '';
         let writeMdBefore = '';
+        let writeMdAfter = '';
         try {
           const icon = iconFromClientName(clientName);
           const color = AGENT_ICON_COLORS[icon] ?? colorFromSeed(colorSeed ?? agentId);
@@ -473,6 +477,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           writtenThrough = writtenThroughOf(session.dc.document);
           durabilityState.markAgentWriteStore(resolvedDocName);
           writtenSource = session.dc.document.getText('source').toString();
+          writeMdAfter = writtenSource;
           if (writeDivergence !== undefined) {
             console.warn(
               JSON.stringify({
@@ -523,9 +528,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
         const headingLinkWarnings = await followAgentHeadingRenames({
           docName: resolvedDocName,
           before: writeMdBefore,
-          after:
-            hocuspocus.documents.get(resolvedDocName)?.getText('source').toString() ??
-            writtenSource,
+          after: writeMdAfter,
           actor: agentHeadingLinkActor({
             writerId: agentId,
             displayName: agentName,
@@ -1133,6 +1136,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             return;
           }
           let patchedSource = session.dc.document.getText('source').toString();
+          const patchAfter = patchedSource;
           const flushOutcome = await flushDiskAndDetectOutcome(docName);
           if (flushOutcome?.kind === 'failure') {
             respondPersistenceFailure(res, flushOutcome.failure, 'agent-patch');
@@ -1162,7 +1166,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           const headingLinkWarnings = await followAgentHeadingRenames({
             docName,
             before: patchBefore,
-            after: hocuspocus.documents.get(docName)?.getText('source').toString() ?? patchedSource,
+            after: patchAfter,
             actor: agentHeadingLinkActor({
               writerId: agentId,
               displayName: agentName,
