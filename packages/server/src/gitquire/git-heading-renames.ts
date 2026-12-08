@@ -52,10 +52,14 @@ export interface CollectGitMoveLinkWorkInput {
   pageLimit?: number;
 }
 
+export interface GitPageRenamesResult {
+  appliedRenames: RenamedDocMapping[];
+  rewrittenDocs: ManagedRenameRewrittenDoc[];
+  skippedInConflict: string[];
+}
+
 export interface GitMoveLinkRewriter {
-  performPageRenames: (
-    renames: readonly RenamedDocMapping[],
-  ) => Promise<{ rewrittenDocs: ManagedRenameRewrittenDoc[]; skippedInConflict: string[] }>;
+  performPageRenames: (renames: readonly RenamedDocMapping[]) => Promise<GitPageRenamesResult>;
   performHeadingRename: (
     rename: HeadingRename,
     options: HeadingRenameOptions,
@@ -262,8 +266,8 @@ async function applyGitPageRenames(
   rewriter: GitMoveLinkRewriter,
   outcome: GitMoveLinkOutcome,
   rewritten: Set<string>,
-): Promise<boolean> {
-  if (pageRenames.length === 0) return false;
+): Promise<RenamedDocMapping[]> {
+  if (pageRenames.length === 0) return [];
   try {
     const result = await rewriter.performPageRenames(pageRenames);
     for (const docName of result.skippedInConflict) {
@@ -274,14 +278,14 @@ async function applyGitPageRenames(
       );
     }
     for (const entry of result.rewrittenDocs) rewritten.add(entry.docName);
-    return result.rewrittenDocs.length > 0;
+    return result.rewrittenDocs.length > 0 ? result.appliedRenames : [];
   } catch (err) {
     outcome.failed.push(...pageRenames.map(({ toDocName }) => toDocName));
     log.error(
       { err, pages: pageRenames.length },
       '[git-heading-renames] updating links to pages moved in Git failed',
     );
-    return false;
+    return [];
   }
 }
 
@@ -299,7 +303,7 @@ export async function applyGitMoveLinkWork(
   const applied: HeadingRename[] = [];
   const rewritten = new Set<string>();
   const movedPagesApplied = shouldStop()
-    ? false
+    ? []
     : await applyGitPageRenames(work.pageRenames, rewriter, outcome, rewritten);
   for (const [index, rename] of work.headingRenames.entries()) {
     if (shouldStop()) {
@@ -334,7 +338,7 @@ export async function applyGitMoveLinkWork(
     }
   }
   if (rewritten.size === 0) return outcome;
-  const subject = gitLinkRewritesSubject(movedPagesApplied ? work.pageRenames : [], applied);
+  const subject = gitLinkRewritesSubject(movedPagesApplied, applied);
   outcome.subject = subject;
   outcome.rewrittenDocs = [...rewritten].sort((a, b) => a.localeCompare(b));
   await rewriter.commitLinkRewrites(outcome.rewrittenDocs.map((docName) => ({ docName, subject })));

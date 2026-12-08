@@ -304,6 +304,7 @@ describe('collectGitMoveLinkWork', () => {
 describe('applyGitMoveLinkWork', () => {
   const setup = { fromSlug: 'setup', toSlug: 'installation', toText: 'Installation' };
   const noPageRenames: GitMoveLinkRewriter['performPageRenames'] = async () => ({
+    appliedRenames: [],
     rewrittenDocs: [],
     skippedInConflict: [],
   });
@@ -319,7 +320,11 @@ describe('applyGitMoveLinkWork', () => {
       {
         performPageRenames: async (renames) => {
           calls.push(`pages ${renames.map((r) => r.toDocName).join()}`);
-          return { rewrittenDocs: [{ docName: 'other', rewrites: 1 }], skippedInConflict: ['x'] };
+          return {
+            appliedRenames: [...renames],
+            rewrittenDocs: [{ docName: 'other', rewrites: 1 }],
+            skippedInConflict: ['x'],
+          };
         },
         performHeadingRename: async (rename) => {
           calls.push(`heading ${rename.docName}`);
@@ -339,6 +344,33 @@ describe('applyGitMoveLinkWork', () => {
         { docName: 'other', subject: GIT_LINK_REWRITES_COMBINED_SUBJECT },
       ],
     ]);
+  });
+
+  test('names only the moved pages whose links were rewritten in the commit subject', async () => {
+    const committed: string[] = [];
+    const outcome = await applyGitMoveLinkWork(
+      {
+        pageRenames: [
+          { fromDocName: 'guide', toDocName: 'manual' },
+          { fromDocName: 'a', toDocName: 'b' },
+          { fromDocName: 'b', toDocName: 'a' },
+        ],
+        headingRenames: [],
+      },
+      {
+        performPageRenames: async (renames) => ({
+          appliedRenames: renames.filter((rename) => rename.fromDocName === 'guide'),
+          rewrittenDocs: [{ docName: 'other', rewrites: 1 }],
+          skippedInConflict: [],
+        }),
+        performHeadingRename: async () => ({ rewrittenDocs: [] }),
+        commitLinkRewrites: async (entries) => {
+          committed.push(...entries.map((entry) => entry.subject));
+        },
+      },
+    );
+    expect(outcome.subject).toBe('Update links to guide → manual moved in Git');
+    expect(committed).toEqual(['Update links to guide → manual moved in Git']);
   });
 
   test('skips a page whose rewrite touches a page in conflict and commits the rest once', async () => {

@@ -208,7 +208,7 @@ import {
 import { tracedMkdirSync, tracedRenameSync, tracedWriteFileSync } from './fs-traced.ts';
 import { withParentLock } from './git-handle.ts';
 import { isPathTrackedInGit } from './git-tracked-paths.ts';
-import type { GitMoveLinkRewriter } from './gitquire/git-heading-renames.ts';
+import type { GitMoveLinkRewriter, GitPageRenamesResult } from './gitquire/git-heading-renames.ts';
 import {
   AGENT_SESSION_CAPACITY_DETAIL,
   AGENT_SESSION_CAPACITY_EXTENSIONS,
@@ -2933,7 +2933,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
 
   async function _performGitPageRenames(
     renames: readonly RenamedDocMapping[],
-  ): Promise<{ rewrittenDocs: ManagedRenameRewrittenDoc[]; skippedInConflict: string[] }> {
+  ): Promise<GitPageRenamesResult> {
     return runSerialized(async () =>
       withSpan(
         'rename.executeGitPageRewrites',
@@ -2949,7 +2949,9 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
               !present.has(fromDocName) &&
               !fromNames.has(toDocName),
           );
-          if (pairs.length === 0) return { rewrittenDocs: [], skippedInConflict: [] };
+          if (pairs.length === 0) {
+            return { appliedRenames: [], rewrittenDocs: [], skippedInConflict: [] };
+          }
           const movedFrom = new Map(
             pairs.map(({ fromDocName, toDocName }) => [toDocName, fromDocName]),
           );
@@ -3056,7 +3058,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
           }
           await recordDerivedMutationsBestEffort(derivedMutations, 'git-page-rename');
           span.setAttribute('rename.rewrite_count', rewrittenDocs.length);
-          return { rewrittenDocs, skippedInConflict };
+          return { appliedRenames: pairs, rewrittenDocs, skippedInConflict };
         },
       ),
     );
