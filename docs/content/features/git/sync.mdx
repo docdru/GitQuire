@@ -52,6 +52,10 @@ With pull-only sync active, GitQuire:
 
 Edits stay in the wiki on the server until someone pushes. You can keep editing: when an update arrives, non-overlapping changes combine automatically, and an edit to the same lines the remote changed surfaces in the [conflict view](#resolving-a-conflict) where you choose which side to keep. Your branch always tracks the remote tip and never forks. The same applies to the manual **Pull** button in every mode — a pull never commits your in-progress work.
 
+### Links after a pull
+
+When a pull brings in a page whose heading was renamed, or a page that was renamed or moved, GitQuire updates the links to it in the other pages, as it does for a change made in the editor. A heading counts as renamed only if it keeps its place and level among the other headings. In Auto (Pull and Push), the updated links go into one GitQuire commit per pull, which is pushed back to the remote; if the incoming commits already fixed the links, there is no extra commit. In Auto (Pull only), nothing is rewritten after a pull: links to the old heading get the missing-heading mark in the [editor](/docs/features/editor#links).
+
 ### How often sync runs
 
 With Auto mode enabled, GitQuire checks for updates every **30 seconds** and pushes your edits every **60 seconds** by default. Change either one in **Settings → Sync → Advanced** (the disclosure is collapsed by default), under **Check for updates every** and **Push my edits every**. The controls appear only while an automatic mode is active, and **Push my edits every** appears only in Auto (Pull and Push), since no other mode pushes on a schedule. Both accept 30 seconds, 1 minute, 5 minutes, 15 minutes, or 1 hour. The sync configuration is kept on the server, so it is not committed to the repository.
