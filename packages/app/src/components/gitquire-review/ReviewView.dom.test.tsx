@@ -109,6 +109,13 @@ beforeEach(() => {
       if (url.pathname === `${base}/review-state`) {
         return reviewFails ? json({ error: 'not-found', message: 'Unknown.' }, 404) : json(review);
       }
+      if (url.pathname === `${base}/review`) {
+        review = {
+          ...review,
+          verdicts: [...review.verdicts, verdictFixture({ login: 'dora', verdict: body.verdict })],
+        };
+        return json({ draft });
+      }
       if (url.pathname === `${base}/viewed`) {
         return json({ viewed: { ...review.viewed, [body.path]: 'head1' }, changedSinceViewed: [] });
       }
@@ -185,6 +192,19 @@ describe('review view', () => {
       path: TRAVEL.path,
       viewed: true,
     });
+  });
+
+  test('finishes a review and reloads the verdicts when the answer has none', async () => {
+    await openTravelReview();
+    await userEvent.click(screen.getByRole('button', { name: 'Finish review' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Finish your review' }));
+    await userEvent.click(dialog.getByRole('button', { name: 'Finish review' }));
+    expect(calls.find((call) => call.path.endsWith('/review'))?.body).toEqual({
+      verdict: 'comment',
+      note: '',
+    });
+    const chips = within(screen.getByRole('list', { name: 'Reviewers' }));
+    expect(await chips.findByText('commented')).toBeTruthy();
   });
 
   test('keeps a closed draft read-only', async () => {

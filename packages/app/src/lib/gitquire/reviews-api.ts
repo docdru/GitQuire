@@ -151,7 +151,7 @@ export function submitVerdict(
   verdict: VerdictKind,
   note: string,
   deps: ApiDeps = {},
-): Promise<{ draft: DraftSummary; verdicts: Verdict[] }> {
+): Promise<{ draft: DraftSummary; verdicts?: Verdict[] }> {
   return gitquireRequest(
     reviewPath(slug, 'review'),
     { method: 'POST', body: { verdict, note } },

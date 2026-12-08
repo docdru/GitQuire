@@ -378,7 +378,10 @@ function ReviewLoaded({
         <FinishReviewDialog
           draft={draft}
           onClose={() => setFinishing(false)}
-          onDone={(verdicts) => changed((value) => ({ ...value, verdicts }))}
+          onDone={(verdicts) => {
+            if (verdicts !== undefined) changed((value) => ({ ...value, verdicts }));
+            else fetchReviewState(slug).then(setState, () => undefined);
+          }}
         />
       ) : null}
     </Frame>

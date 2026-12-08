@@ -26,7 +26,7 @@ export function FinishReviewDialog({
 }: {
   draft: DraftSummary;
   onClose: () => void;
-  onDone: (verdicts: Verdict[]) => void;
+  onDone: (verdicts: Verdict[] | undefined) => void;
 }) {
   const { t } = useLingui();
   const noteId = useId();
