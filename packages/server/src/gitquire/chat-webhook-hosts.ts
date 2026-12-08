@@ -12,12 +12,25 @@ export class ChatWebhookHostsError extends Error {
 const LABEL = '[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?';
 const HOST_NAME_RE = new RegExp(`^${LABEL}(?:\\.${LABEL})*$`);
 const MAX_HOST_NAME_LENGTH = 253;
-const IPV4_RE = /^\d{1,3}(?:\.\d{1,3}){3}$/;
+const NUMERIC_LABEL_RE = /^(?:\d+|0x[0-9a-f]*)$/i;
+
+function looksLikeIp(host: string): boolean {
+  const labels = host.replace(/\.$/, '').split('.');
+  return NUMERIC_LABEL_RE.test(labels[labels.length - 1] ?? '');
+}
+
+function isLocalhost(host: string): boolean {
+  const name = host.toLowerCase().replace(/\.$/, '');
+  return name === 'localhost' || name.endsWith('.localhost');
+}
 
 function whatIsWrong(entry: string): string {
   if (entry.includes('://')) return 'leave out the scheme (https://)';
-  if (entry.startsWith('[') || entry.split(':').length > 2 || IPV4_RE.test(entry)) {
+  if (entry.startsWith('[') || entry.split(':').length > 2 || looksLikeIp(entry)) {
     return 'IP addresses are not accepted';
+  }
+  if (isLocalhost(entry)) {
+    return 'the container itself is not accepted; use GITQUIRE_CHAT_WEBHOOK_URL for a local service';
   }
   if (entry.includes('/')) return 'leave out the path';
   if (entry.includes(':')) return 'leave out the port';
@@ -32,7 +45,12 @@ export function chatWebhookHosts(env: Env): ReadonlySet<string> {
     const entry = item.trim();
     if (entry === '') continue;
     const host = entry.toLowerCase().replace(/\.$/, '');
-    if (host.length > MAX_HOST_NAME_LENGTH || !HOST_NAME_RE.test(host) || IPV4_RE.test(host)) {
+    if (
+      host.length > MAX_HOST_NAME_LENGTH ||
+      !HOST_NAME_RE.test(host) ||
+      looksLikeIp(host) ||
+      isLocalhost(host)
+    ) {
       throw new ChatWebhookHostsError(
         `${CHAT_WEBHOOK_HOSTS_ENV} lists "${entry}", which is not a host name: ${whatIsWrong(host)}. List host names only, separated by commas.`,
       );
