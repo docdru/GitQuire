@@ -47,13 +47,13 @@ agent text; it lands last. (There is no WP5: disk edits were dropped, see below.
 
 ### WP1 — Shared detector and same-page rewrite (foundation)
 
-- `packages/core/src/utils/heading-renames.ts`: `detectHeadingRenames(before: string, after: string): HeadingSlugChange[]`.
+- `packages/core/src/gitquire/heading-renames.ts`: `detectHeadingRenames(before: string, after: string): HeadingSlugChange[]`.
   - Parse headings with the editor's own Markdown parser (ATX and setext, fenced code skipped, frontmatter stripped; a heading inside an HTML comment counts, as it does in the editor) and slug them with the existing `getHeadingSlug` and its duplicate counter, so `-1`, `-2` suffixes match the client.
   - Align the old and new heading lists by slug (longest common subsequence). Between two matched headings, pair the unmatched old and new headings one-to-one **only if** the gap has the same number of headings on each side and the same levels in the same order. Otherwise no rename.
   - Duplicate slugs that shift (`notes-1` becomes `notes`) come out as a batch, which `_performHeadingRename` already handles.
   - Same limits as the client: slug ≤ 500, text ≤ 1000, empty slug never a source or target.
 - The text rewriter (`rewriteHeadingLinks` in `server/src/managed-rename-rewrite.ts`) stays in the server: it shares the link grammar with the backlink index and needs server-only parts, and no client needs it because source mode sends `includeSourcePage`. It gains the **same-page** case (`[[#old]]`, `[[ThisPage#old]]`, `[x](#old)`, `[x](this.md#old)`, in the body and in frontmatter), mirroring `rewriteLinksOnPage` in the client plugin.
-- `_performHeadingRename(rename, { includeSourcePage, origin })`: when `includeSourcePage` is set, also rewrite the renamed page itself inside the same serialized run. `origin` (`'editor' | 'source-mode' | 'agent' | 'git'`) goes into the commit subject and telemetry. `/api/rename-heading` accepts an optional `includeSourcePage` (default false, so the visual editor keeps doing the page itself).
+- `_performHeadingRename(rename, { includeSourcePage, origin })`: when `includeSourcePage` is set, also rewrite the renamed page itself inside the same serialized run. `origin` (`'editor' | 'source-mode' | 'agent' | 'git'`) goes into the commit subject and telemetry. `/api/rename-heading` accepts an optional `includeSourcePage` (default false, so the visual editor keeps doing the page itself) and an optional `origin` of `editor` or `source-mode` only (400 otherwise); `agent` and `git` come from server code calling `_performHeadingRename` directly.
 - Tests: a table of before/after pages (rename, rename + move, two renames in one gap, delete + add, swap, split heading, duplicate shift, heading inside code fence, setext), and a parity test that the core slugs equal the client `headingsOf` slugs.
 - Copy this plan to `plans/heading-renames.md`.
 

@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest';
+import type { HeadingEntry } from '../utils/slug.ts';
 import {
   detectHeadingRenames,
+  detectHeadingRenamesBetween,
   type HeadingSlugChange,
   markdownHeadings,
 } from './heading-renames.ts';
@@ -107,6 +109,12 @@ describe('detectHeadingRenames', () => {
       [rename('install', 'setup', 'Setup')],
     ],
     [
+      'a setext heading at the top of the body below frontmatter',
+      page('---', 'title: x', '---', '---', 'a: b', '---', '', '## Install'),
+      page('---', 'title: x', '---', '---', 'c: d', '---', '', '## Install'),
+      [rename('a-b', 'c-d', 'c: d')],
+    ],
+    [
       'a heading emptied',
       page('# Guide', '## Install', '# End'),
       page('# Guide', '##', '# End'),
@@ -139,6 +147,21 @@ describe('detectHeadingRenames', () => {
     expect(markdownHeadings(page('## Install', '', '<!--', '## Old', '-->'))).toEqual(
       markdownHeadings(page('## Install', '', '## Old')),
     );
+  });
+});
+
+describe('detectHeadingRenamesBetween', () => {
+  test('gives up past the alignment cap', () => {
+    const headings = (prefix: string): HeadingEntry[] =>
+      Array.from({ length: 2001 }, (_, index) => ({
+        level: 2,
+        text: `${prefix} ${index}`,
+        slug: `${prefix}-${index}`,
+      }));
+    expect(detectHeadingRenamesBetween(headings('old'), headings('new'))).toEqual([]);
+    expect(
+      detectHeadingRenamesBetween(headings('old').slice(0, 1999), headings('new').slice(0, 1999)),
+    ).toHaveLength(1999);
   });
 });
 

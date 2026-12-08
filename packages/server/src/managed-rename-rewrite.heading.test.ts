@@ -174,6 +174,28 @@ describe('rewriteHeadingLinks', () => {
     expect(result.rewrites).toBe(2);
   });
 
+  test('with includeSourcePage a same-page link in a table cell keeps its escaped separator', () => {
+    const source = '| a |\n| - |\n| [[#install\\|Set up]] [[#Install\\|b]] |\n';
+    const result = rewriteHeadingLinks(source, 'guides/setup', rename, lookup, {
+      includeSourcePage: true,
+    });
+    expect(result).toEqual({
+      markdown: '| a |\n| - |\n| [[#install-the-app\\|Set up]] [[#Install the app\\|b]] |\n',
+      rewrites: 2,
+    });
+  });
+
+  test('with includeSourcePage an escaped separator outside a table reads like other links', () => {
+    const source = '[[#install\\|Set up]] [[guides/setup#install\\|Set up]]\n';
+    const result = rewriteHeadingLinks(source, 'guides/setup', rename, lookup, {
+      includeSourcePage: true,
+    });
+    expect(result).toEqual({
+      markdown: '[[#install-the-app|Set up]] [[guides/setup#install-the-app|Set up]]\n',
+      rewrites: 2,
+    });
+  });
+
   test('a same-page wiki link in another page still points at that page', () => {
     const source = '[[#install]] [x](#install)\n';
     expect(rewrite(source, 'guides/other')).toEqual({ markdown: source, rewrites: 0 });
