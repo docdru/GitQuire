@@ -496,6 +496,7 @@ export function createChatNotifier(deps: ChatNotifierDeps): ChatNotifier {
         return 0;
       }
       const target = answer.kind === 'post' ? chatTargetId(answer.config.url) : null;
+      if (target === null && state?.target === null) return 0;
       const all = deps.index.all();
       if (state === undefined || (state.target !== undefined && state.target !== target)) {
         startFromNow(
