@@ -187,6 +187,11 @@ keyboard shortcuts moved:
 
 26 November 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.0.0)
 
+**Manual step: old addresses no longer work.** Point AI agents and connectors at `/mcp/<host key>`
+(Settings → Connect AI shows it); `/mcp` and `/auth/agents` without a key answer 404. Wiki
+addresses without the host, such as `/w/<owner>/<repo>/`, answer 404, so saved links and bookmarks
+must be updated. Let offline browser edits sync before upgrading.
+
 - **One front door for several Git hosts**: wikis from GitHub and Forgejo on the same server. You
   sign in once per host, can sign out of one or all, and each account has its own access and admin
   rights. Wiki and AI addresses carry the host key.
