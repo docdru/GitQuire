@@ -73,7 +73,7 @@ describe("a wiki's own chat channel", () => {
       expect(ownPosts[0]).toContain(OWN);
       expect(ownPosts[0]).toContain('please look');
       expect(serverPosts).toEqual([]);
-      expect(readChatDelivery(chatStatePath(dir))?.ok).toBe(true);
+      expect(readChatDelivery(chatStatePath(dir))).toMatchObject({ ok: true });
     } finally {
       routes.stop();
     }

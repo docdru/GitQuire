@@ -464,7 +464,10 @@ export function createChatNotifier(deps: ChatNotifierDeps): ChatNotifier {
       const answer = deps.config();
       if (answer.kind === 'wait') {
         const problem = answer.problem;
-        if (problem !== undefined && (state?.last?.ok !== false || state.last.text !== problem)) {
+        if (
+          problem !== undefined &&
+          (state?.last === undefined || state.last.ok || state.last.text !== problem)
+        ) {
           record(false, problem);
         }
         return 0;
