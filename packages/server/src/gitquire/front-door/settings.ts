@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { ChatWebhookHostsError, chatWebhookHosts } from '../chat-webhook-hosts.ts';
 import { HostListError, type HostSettings, hostKeys, hostList } from './hosts.ts';
 import { refuseOldSettings, refuseTrailingComments } from './old-settings.ts';
 
@@ -145,6 +146,12 @@ export function resolveFrontDoorSettings(
   }
   if (missing.length > 0 || externalUrl === undefined || sessionSecret === undefined) {
     throw new FrontDoorSetupNeeded(missing, hostKeys(env), externalUrl);
+  }
+  try {
+    chatWebhookHosts(env);
+  } catch (err) {
+    if (err instanceof ChatWebhookHostsError) throw new FrontDoorConfigError(err.message);
+    throw err;
   }
   const sessionDaysRaw = nonEmpty(env.GITQUIRE_SESSION_DAYS);
   const sessionDays = sessionDaysRaw === undefined ? DEFAULT_SESSION_DAYS : Number(sessionDaysRaw);

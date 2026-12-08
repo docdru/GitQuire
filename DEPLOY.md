@@ -379,10 +379,52 @@ comments do.
 
 ## Chat notifications
 
-Set `GITQUIRE_CHAT_WEBHOOK_URL` to an incoming webhook of Slack, Microsoft Teams (Workflows),
-Discord, Mattermost or Rocket.Chat; other services get plain JSON. The format is guessed from the
-URL, or set `GITQUIRE_CHAT_FORMAT` to `slack`, `teams`, `discord` or `generic`. Mentions that exist
-when the webhook is first set up are not posted. Messages name the wiki.
+GitQuire posts new mentions in comments and action items, and review requests, to a team chat
+channel: Slack, Microsoft Teams (Workflows), Discord, Mattermost or Rocket.Chat through an incoming
+webhook; other services get plain JSON. Messages name the wiki. Mentions that exist when a channel is
+first set up, or when a wiki moves to another channel, are not posted.
+
+**Per wiki:** a wiki's administrators choose under **Settings → Wiki administration → Chat
+notifications**:
+
+- **Use the server's channel**: posts go to `GITQUIRE_CHAT_WEBHOOK_URL`. This is what a wiki does
+  until someone chooses, so a server with that variable set behaves as before. Without the variable
+  the choice is greyed out and the wiki posts nothing.
+- **Use this wiki's own channel**: paste the webhook address, and optionally pick the format; **Send
+  a test message** checks it. After saving, the page shows only the service, the host and a masked
+  path, who set it and when, and whether the last post went through. To change it, choose **Replace
+  address…** or **Remove** (back to the server's channel).
+- **Off**: this wiki posts nothing to chat, even when the server has a channel. The inbox and mention
+  emails are not affected.
+
+A change applies within a minute, without a restart. Everyone else sees the page
+read-only, as the rest of [Wiki administration](#wiki-administration).
+
+**Where it is kept:** in the wiki's folder on the volume,
+`.gitquire/local/gitquire/chat-webhook.json`, outside Git and readable only by the server's user. The
+address is sealed (AES-256-GCM, key derived from `GITQUIRE_SESSION_SECRET`), never shown again in
+full, and not written to the log (only its host). It stays with the wiki's folder
+(`/data/wikis/<host key>-<repository id>/`), so a renamed repository keeps its channel. A webhook address lets anyone who has it post to the channel, which is
+why it is never stored in the repository.
+
+**Which addresses a wiki may use:** only `https://` addresses on the public internet. GitQuire looks
+the host up when the address is saved and again at each post, and refuses private, loopback and
+link-local addresses (for example `10.x`, `192.168.x`, `127.0.0.1`, `169.254.x`, `::1`, `fc00::/7`).
+Redirects are refused. To let wikis use a chat server on your own network, such as a self-hosted
+Mattermost or Rocket.Chat, list its host names in `GITQUIRE_CHAT_WEBHOOK_HOSTS`, separated by commas
+(`GITQUIRE_CHAT_WEBHOOK_HOSTS=mattermost.internal,chat.example.org`): host names only, without
+`https://`, a path or a port. A wrong entry stops the start and names the entry.
+
+**The server's channel:** set `GITQUIRE_CHAT_WEBHOOK_URL` (or `GITQUIRE_CHAT_WEBHOOK_URL_FILE`) to an
+incoming webhook. It must use `https://` (`http://localhost` is allowed for tests); being set by the
+server admin, it may point to a private address. The format is guessed from the URL, or set
+`GITQUIRE_CHAT_FORMAT` to `slack`, `teams`, `discord` or `generic`.
+
+| Variable | Meaning |
+| --- | --- |
+| `GITQUIRE_CHAT_WEBHOOK_URL` | The server's channel, used by every wiki that has not chosen its own or Off. Or `GITQUIRE_CHAT_WEBHOOK_URL_FILE` |
+| `GITQUIRE_CHAT_FORMAT` | `slack`, `teams`, `discord` or `generic` for the server's channel; guessed from the URL when unset |
+| `GITQUIRE_CHAT_WEBHOOK_HOSTS` | Host names wikis may use for their own channel even on a private network, comma-separated |
 
 ## AI agents
 
@@ -501,10 +543,11 @@ this.
 ## Wiki administration
 
 Settings under **User** in the app are personal and kept with the person's other data. Settings
-under **Wiki administration** apply to everyone in that wiki: attachments, content rules, sync, link
-previews, plugins, templates, skills and ignore patterns. Most are saved in the repository
-(`.gitquire/config.yml`, `.okignore`, `.gitquire/templates/`); sync and link previews are saved in
-the wiki's folder on the volume, in `.gitquire/local/config.yml`.
+under **Wiki administration** apply to everyone in that wiki: attachments, content rules, sync,
+[chat notifications](#chat-notifications), link previews, plugins, templates, skills and ignore
+patterns. Most are saved in the repository (`.gitquire/config.yml`, `.okignore`,
+`.gitquire/templates/`); sync and link previews are saved in the wiki's folder on the volume, in
+`.gitquire/local/config.yml`, and chat notifications beside them, sealed.
 
 A wiki's administrators are the people with the **Admin** or **Maintain** role on its repository
 (on Forgejo, repository administrators). Everyone else sees these pages greyed out and read-only,
@@ -729,7 +772,7 @@ read, and an `OK_*` environment variable stops the start like the other old sett
 | `GITQUIRE_GIT_NAME`, `GITQUIRE_GIT_EMAIL`, `GITQUIRE_AGENTS_FILE` | [Quick start](#quick-start) |
 | `GITQUIRE_HOSTS`, `GITQUIRE_HOST_<KEY>_…` | [Describe your Git hosts](#describe-your-git-hosts) |
 | `GITQUIRE_SMTP_URL`, `GITQUIRE_MAIL_FROM`, `GITQUIRE_MAIL_DOMAINS` | [Mention emails](#mention-emails) |
-| `GITQUIRE_CHAT_WEBHOOK_URL`, `GITQUIRE_CHAT_FORMAT` | [Chat notifications](#chat-notifications) |
+| `GITQUIRE_CHAT_WEBHOOK_URL`, `GITQUIRE_CHAT_FORMAT`, `GITQUIRE_CHAT_WEBHOOK_HOSTS` | [Chat notifications](#chat-notifications) |
 | `GITQUIRE_AGENT_TOKEN_DAYS`, `GITQUIRE_MCP_CONNECTORS` | [AI agents](#ai-agents) |
 | `GITQUIRE_AI_CHAT`, `GITQUIRE_ANTHROPIC_BASE_URL`, `GITQUIRE_MISTRAL_BASE_URL` | [AI chat](#ai-chat) |
 | `GITQUIRE_SEMANTIC_SEARCH`, `GITQUIRE_EMBEDDINGS_API_KEY`, `GITQUIRE_EMBEDDINGS_URL`, `GITQUIRE_EMBEDDINGS_MODEL` | [Search by meaning](#search-by-meaning) |

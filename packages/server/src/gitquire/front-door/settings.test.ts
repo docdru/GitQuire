@@ -152,6 +152,31 @@ describe('front door settings', () => {
       ),
     ).toThrow(/https/);
   });
+
+  it('accepts chat webhook hosts given as host names', () => {
+    expect(() =>
+      resolveFrontDoorSettings(
+        { ...github, GITQUIRE_CHAT_WEBHOOK_HOSTS: 'Mattermost.internal, chat.example.org,' },
+        '/data',
+      ),
+    ).not.toThrow();
+  });
+
+  it('stops on a chat webhook host with a scheme, path or port, naming the entry', () => {
+    for (const bad of ['https://chat.example.org', 'chat.example.org/hooks', 'chat:8065']) {
+      expect(() =>
+        resolveFrontDoorSettings(
+          { ...github, GITQUIRE_CHAT_WEBHOOK_HOSTS: `ok.example.org, ${bad}` },
+          '/data',
+        ),
+      ).toThrow(
+        expect.objectContaining({
+          name: 'FrontDoorConfigError',
+          message: expect.stringContaining(`"${bad}"`),
+        }),
+      );
+    }
+  });
 });
 
 describe('old settings (O3)', () => {

@@ -1,0 +1,39 @@
+type Env = Readonly<Record<string, string | undefined>>;
+
+const CHAT_WEBHOOK_HOSTS_ENV = 'GITQUIRE_CHAT_WEBHOOK_HOSTS';
+
+export class ChatWebhookHostsError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ChatWebhookHostsError';
+  }
+}
+
+const LABEL = '[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?';
+const HOST_NAME_RE = new RegExp(`^${LABEL}(?:\\.${LABEL})*$`);
+const MAX_HOST_NAME_LENGTH = 253;
+
+function whatIsWrong(entry: string): string {
+  if (entry.includes('://')) return 'leave out the scheme (https://)';
+  if (entry.includes('/')) return 'leave out the path';
+  if (entry.includes(':')) return 'leave out the port';
+  return 'use a host name such as chat.example.org';
+}
+
+export function chatWebhookHosts(env: Env): ReadonlySet<string> {
+  const raw = env[CHAT_WEBHOOK_HOSTS_ENV]?.trim() ?? '';
+  const hosts = new Set<string>();
+  if (raw === '') return hosts;
+  for (const item of raw.split(',')) {
+    const entry = item.trim();
+    if (entry === '') continue;
+    const host = entry.toLowerCase().replace(/\.$/, '');
+    if (host.length > MAX_HOST_NAME_LENGTH || !HOST_NAME_RE.test(host)) {
+      throw new ChatWebhookHostsError(
+        `${CHAT_WEBHOOK_HOSTS_ENV} lists "${entry}", which is not a host name: ${whatIsWrong(entry)}. List host names only, separated by commas.`,
+      );
+    }
+    hosts.add(host);
+  }
+  return hosts;
+}
