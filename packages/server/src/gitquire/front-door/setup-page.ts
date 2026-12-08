@@ -22,7 +22,7 @@ function hostSteps(key: string, externalUrl: URL | undefined): string {
   }
   if (!githubLike) {
     parts.push(
-      `<p><strong>On Forgejo</strong> (key <code>${escapeHtml(key)}</code>): create an OAuth2 application with the redirect address <code>${callback}</code>, and a bot account with an unlimited token. Then set <code>${name}_URL</code>, <code>${name}_CLIENT_ID</code>, <code>${name}_CLIENT_SECRET</code>, <code>${name}_TOKEN</code> and <code>${name}_ALLOWED_OWNERS</code>${forgejoLike ? '' : `, and <code>${name}_KIND=forgejo</code>`}.</p>`,
+      `<p><strong>On Forgejo</strong> (key <code>${escapeHtml(key)}</code>): create an OAuth2 application with the redirect address <code>${callback}</code>, and a bot account with an unlimited token. Then set <code>${name}_URL</code>, <code>${name}_CLIENT_ID</code>, <code>${name}_CLIENT_SECRET</code>, <code>${name}_TOKEN</code>, <code>${name}_ALLOWED_OWNERS</code> and <code>${name}_ADMINS</code> (on Forgejo only these server administrators can add a wiki)${forgejoLike ? '' : `, and <code>${name}_KIND=forgejo</code>`}.</p>`,
     );
   }
   return parts.join('');
@@ -43,7 +43,7 @@ export function setupPageBody(needed: FrontDoorSetupNeeded): string {
     '<p><code>GITQUIRE_EXTERNAL_URL</code> is the address people open, without a path. <code>GITQUIRE_SESSION_SECRET</code> is at least 32 characters, for example from <code>openssl rand -hex 32</code>.</p>',
     intro,
     ...keys.map((key) => hostSteps(key, needed.externalUrl)),
-    '<p class="muted">Then sign in and choose <strong>Add a wiki</strong>. The steps are in DEPLOY.md, "Quick start".</p>',
+    '<p class="muted">Then sign in and choose <strong>Add a wiki</strong>. The steps are in DEPLOY.md, "Quick start" and "Describe your Git hosts".</p>',
   ].join('');
 }
 

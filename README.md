@@ -181,9 +181,23 @@ docker run --rm -p 8080:8080 \
 
 Open http://localhost:8080. Until a Git host is configured, it shows a set-up page that names the
 settings still missing (`GITQUIRE_EXTERNAL_URL`, `GITQUIRE_SESSION_SECRET`, `GITQUIRE_HOSTS` and the
-host's own `GITQUIRE_HOST_<KEY>_…`) and the callback address to register at the host. Then sign in
-and choose **Add a wiki**. [`deploy/gitquire.env.example`](./deploy/gitquire.env.example) and
-[`deploy/compose.yaml`](./deploy/compose.yaml) are a starting point.
+host's own `GITQUIRE_HOST_<KEY>_…`) and the callback address to register at the host. Register
+GitQuire at GitHub or Forgejo as [DEPLOY.md](./DEPLOY.md#quick-start) describes, write the settings
+into a `gitquire.env` file (start from
+[`deploy/gitquire.env.example`](./deploy/gitquire.env.example)) and start it again with them,
+either with [`deploy/compose.yaml`](./deploy/compose.yaml) (`docker compose up -d`) or with
+`docker run`:
+
+```bash
+docker run --rm -p 8080:8080 --env-file gitquire.env \
+  -v "$PWD/app.pem:/run/secrets/app.pem:ro" \
+  -v gitquire-data:/data \
+  ghcr.io/docdru/gitquire:latest
+```
+
+(`app.pem` is the GitHub App's private key; leave that line out for Forgejo.) Then sign in and
+choose **Add a wiki**. To try it on your own computer, set
+`GITQUIRE_EXTERNAL_URL=http://localhost:8080` and always open exactly that address.
 
 GitQuire runs only in this Docker image (one Linux container, the wikis in the `/data` volume); it
 is not installed directly on a computer. Sign-in with the Git host is always on; there is no mode
