@@ -372,12 +372,12 @@ describe('chat notifier with a changing target', () => {
   it('does not read the mention index while chat stays off', async () => {
     const { dir, state, notifier, saved } = setup();
     try {
+      state.mentions = [mention('t1:c1', '2026-12-08T09:00:00Z')];
       expect(await notifier.round()).toBe(0);
-      expect(saved().target).toBeNull();
-      const reads = state.indexReads;
+      expect(saved()).toMatchObject({ target: null, posted: [] });
       await notifier.round();
       await notifier.round();
-      expect(state.indexReads).toBe(reads);
+      expect(state.indexReads).toBe(0);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
