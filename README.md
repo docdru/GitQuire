@@ -166,6 +166,8 @@ committed with that person as the author. Agents also see a page's open comment 
 One Docker container with a `/data` volume serves any number of wikis from GitHub, a Forgejo
 server, or both. Everyone signs in with their account on the host; whoever can write to a wiki's
 repository can use the wiki, and loses access when they lose repository access.
+A [server status page](./DEPLOY.md#server-status-page) shows administrators memory, running and
+sleeping wikis, drafts, failed pushes and busy answers without a shell.
 
 Load-tested on 2 vCPU / 4 GB (November 2026): 20 people typing in one page, 25 people in one
 wiki, a wiki of 1,000 pages and 10 drafts in use, with no edit lost; above about ten open wikis

@@ -1,0 +1,56 @@
+---
+title: Server status
+icon: LuGauge
+description: One page for server administrators that shows memory, running and sleeping wikis, drafts, sync and busy answers.
+---
+
+`/admin/status` shows a server administrator what the server is doing, so that "why is it slow,
+busy or not pushing?" needs no shell. Server administrators find it as **Server status** in the
+footer of the home page; for everyone else the address answers "not found".
+
+![The server status page: a notice about a wiki that does not push, tiles for memory, wikis, drafts, busy answers, data volume and AI assistants, the table of wikis and the recent events](/screenshots/admin-status.png)
+
+## Who sees what
+
+Server administrators are the logins in `GITQUIRE_HOST_<KEY>_ADMINS`. Each sees the wikis of the
+hosts they are administrator on, plus the totals for the whole server. The page reloads itself
+every 30 seconds while it is open.
+
+## What it shows
+
+**Needs a look** lists what to act on: a wiki that has not pushed for more than 30 minutes,
+conflicts, memory above 80 %, a disconnected wiki, or a running wiki that did not answer.
+
+| Part | Meaning |
+| --- | --- |
+| Memory | What the container uses now, of its limit. The line marks 80 %: above it, idle wikis are put to sleep, and a wiki or draft that cannot get room gets a "busy" answer. Each wiki and draft may use up to `GITQUIRE_PROCESS_HEAP_MB` of heap. |
+| Wikis | How many are **running**, **starting**, **asleep** (stopped after a while without use; they start again when someone opens them) and **disconnected** (GitQuire lost access to the repository; the table says why). |
+| Drafts | Drafts running now and drafts open. |
+| Busy answers | How often someone got "This server is busy" (an HTTP 503) today and in the last 7 days. More than a few a week means the server needs more memory. |
+| Data volume | Space used and free on `/data`. |
+| AI assistants | Open AI assistant sessions, of the 80 the server allows at once. |
+
+The table has one row per wiki with its memory, drafts, last sync and last use. When a push fails,
+the row shows the host's answer and how many tries failed. Looking never wakes a sleeping wiki:
+its last sync is read from the volume.
+
+## Buttons
+
+- **Put to sleep** stops a running wiki now. It refuses while people have the wiki open or work is
+  not pushed yet.
+- **Sync now** asks the wiki to pull and push right away, for example after you fixed a token.
+
+Both are written to the events with the administrator's login.
+
+## Events and JSON
+
+**Recent events** lists the last 200 sleeps, starts, failed starts, busy answers, failed pushes,
+disconnections and button presses since GitQuire last started; a restart clears them. The full log
+is still `docker compose logs gitquire`.
+
+The same data is JSON at `/api/front-door/status`, for signed-in server administrators only.
+Tokens and passwords in Git's error texts are replaced by `[redacted]` before they reach the page,
+the JSON or the events.
+
+All details are in
+[DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#server-status-page).

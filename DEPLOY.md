@@ -17,7 +17,7 @@ see a wiki only while they can write to its repository.
 Then, as needed: [repository sync](#repository-sync), [drafts](#drafts),
 [mention emails](#mention-emails), [chat notifications](#chat-notifications),
 [AI agents](#ai-agents), [AI chat](#ai-chat), [search by meaning](#search-by-meaning),
-[wiki administration](#wiki-administration). For upgrades see
+[wiki administration](#wiki-administration), [server status page](#server-status-page). For upgrades see
 [Versions and upgrades](#versions-and-upgrades) and
 [Settings that are refused](#settings-that-are-refused); every variable is listed in the
 [reference](#environment-variable-reference).
@@ -71,7 +71,9 @@ setting, or naming an empty file, stops the start.
 | `GITQUIRE_GIT_NAME`, `GITQUIRE_GIT_EMAIL` | `GitQuire`, `gitquire@localhost` | Git identity for commits not made by a signed-in person |
 | `GITQUIRE_AGENTS_FILE` | on | `off` stops GitQuire from writing its section of `AGENTS.md` (rules for AI agents) at the root of each wiki |
 
-Run exactly one container per volume. Health checks: `GET /healthz` and `GET /readyz`.
+Run exactly one container per volume. Health checks: `GET /healthz` and `GET /readyz`. What the
+server is doing beyond that (memory, running wikis, failed pushes, busy answers) is on the
+[server status page](#server-status-page).
 
 ### Behind nginx
 
@@ -310,6 +312,9 @@ commit. Commits are authored by the people who made the edits (see
 
 The front door also asks the host every 10 minutes whether a sleeping wiki's branch moved
 (`GITQUIRE_BRANCH_WATCH_SECONDS`) and starts it, so mentions pushed through Git are mailed too.
+
+When each wiki last pulled and pushed, and the host's answer when a push fails, is on the
+[server status page](#server-status-page).
 
 ## Drafts
 
@@ -599,6 +604,59 @@ wikis are busy (garbage collection): with five busy wikis, edits reach the serve
 instead of 0.5 s. On 4 vCPU / 8 GB five busy wikis stay well within limits with it (0.2–0.3 s, 0.1 s without), and
 without it processes are killed at 20 busy wikis. For one big wiki on a roomy machine,
 `GITQUIRE_PROCESS_HEAP_MB=0` is faster.
+
+Whether memory is close to the 80 % line, which wikis are running and how often people got the
+busy answer is on the [server status page](#server-status-page).
+
+## Server status page
+
+`/admin/status` shows a server administrator the state of the server, so that "why is it slow, busy
+or not pushing?" needs no shell. Server administrators find it as **Server status** in the footer of
+the home page. Everyone else gets the ordinary "not found" page there.
+
+![The server status page: a notice about a wiki that does not push, tiles for memory, wikis, drafts, busy answers, data volume and AI assistants, the table of wikis and the recent events](./docs/public/screenshots/admin-status.png)
+
+Server administrators are the logins in `GITQUIRE_HOST_<KEY>_ADMINS`. Each sees the wikis of the
+hosts they are administrator on, plus the totals for the whole server; someone who is administrator
+on every host sees every wiki. The page reloads itself every 30 seconds while it is open; the
+numbers are at most 5 seconds old.
+
+**Needs a look** at the top lists what to act on: a wiki that has not pushed for more than 30
+minutes, conflicts, memory above 80 %, a disconnected wiki, or a running wiki that did not answer
+within 2 seconds.
+
+| Part | Meaning |
+| --- | --- |
+| Memory | What the container uses now (page cache it can give back is not counted), of its memory limit or, without one, the machine's memory. The line marks 80 %: above it, GitQuire puts wikis nobody has used for a minute to sleep and answers "busy" when it cannot make room (see [Sizing](#sizing)). The heap limit for each wiki and draft is `GITQUIRE_PROCESS_HEAP_MB`. |
+| Wikis | How many are **running**, **starting**, **asleep** (stopped after `GITQUIRE_WIKI_IDLE_MINUTES` without use; they start again when someone opens them) and **disconnected** (GitQuire lost access to the repository, or its owner left the allowed list; the table says why). |
+| Drafts | Drafts running now, and drafts open, in how many wikis. |
+| Busy answers | How often someone got "This server is busy. Try again in a minute." (an HTTP 503) today and in the last 7 days, and when last: a wiki or draft that could not start for lack of memory, or too many AI assistant sessions. More than a few a week means the server needs more memory or fewer wikis open at once. |
+| Data volume | Space used and free on `/data`. |
+| AI assistants | Open AI assistant sessions, of the 80 the server allows at once. |
+
+The table has one row per wiki: its state, the memory its process and its drafts use, its drafts,
+its last sync, when it was last used and how many people have it open. The last sync shows when the
+wiki last pulled and pushed and, when pushing fails, the host's answer and how many tries failed.
+For an asleep wiki the last sync and drafts are read from its folder on the volume; looking never
+wakes a wiki.
+
+Two buttons act on one wiki. Both are written to the events with the administrator's login.
+
+- **Put to sleep** stops a running wiki now, the same way it stops after being idle. It refuses
+  while people have the wiki open or work is not pushed yet.
+- **Sync now** asks the wiki to pull and push right away instead of waiting for the next round, for
+  example after you fixed a token. A disconnected wiki has no button; reconnect it first.
+
+**Recent events** lists the last 200 of: wikis put to sleep, started or failing to start, busy
+answers, failed pushes, disconnected wikis and the buttons above. They are kept in memory since
+GitQuire last started and are gone after a restart. The full log is still
+`docker compose logs gitquire`.
+
+The same data is JSON at `/api/front-door/status`, for a signed-in server administrator only, with
+the same host boundaries; there is no token for monitoring tools. Error texts from Git can contain
+a remote address with credentials, so tokens, passwords and `user:password@` in them are replaced by
+`[redacted]` before they reach the page, the JSON or the events. The page and the JSON are sent
+with `Cache-Control: no-store`, and the page cannot be shown in a frame.
 
 ## How a wiki's process is reached
 
