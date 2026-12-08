@@ -19,7 +19,7 @@ import { createDraftInstances, DRAFT_INSTANCE_ENV, type DraftInstances } from '.
 import { type DraftRecord, isOpen } from './model.ts';
 import { type DraftRemote, forgejoRemote, gitHubRemote, plainGitRemote } from './remote.ts';
 import { createDraftService, type DraftService } from './service.ts';
-import { createDraftStore, draftsDir, draftsStatePath } from './store.ts';
+import { createDraftStore, type DraftStore, draftsDir, draftsStatePath } from './store.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
 
@@ -51,6 +51,7 @@ export interface Drafts {
   http: DraftsHttp;
   service: DraftService;
   instances: DraftInstances;
+  store: DraftStore;
   stop: () => Promise<void>;
 }
 
@@ -265,6 +266,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     http,
     service,
     instances,
+    store,
     stop: async () => {
       clearInterval(follow);
       await instances.stopAll();

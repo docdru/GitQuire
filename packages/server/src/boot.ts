@@ -48,6 +48,7 @@ import {
 } from './gitquire/index.ts';
 import { startedByFrontDoor } from './gitquire/internal-request.ts';
 import { listenOnUnixSocket, unixSocketFromEnv } from './gitquire/process-pool/socket-listener.ts';
+import type { SyncStatusSource } from './gitquire/status/sync-summary.ts';
 import { stopWikiAndDrafts } from './gitquire/stop-order.ts';
 import { createShellHeaderSetter } from './http/shell-csp.ts';
 import {
@@ -321,8 +322,10 @@ async function bootServerInner(
   );
   const accessGate = createAccessGateFromEnv(process.env, log);
   const liveServer: LiveServerHandle = {};
+  const liveSync: { status?: () => SyncStatusSource | null } = {};
   const gitquireHttp = createGitQuireHttp(process.env, {
     liveServer,
+    syncStatus: () => liveSync.status?.(),
     projectDir: opts.projectDir ?? opts.contentDir,
     contentDir: opts.contentDir,
     gate: accessGate,
@@ -465,6 +468,7 @@ async function bootServerInner(
     pull: () => serverInstance.syncEngine?.trigger('pull') ?? Promise.resolve(),
     reread: () => serverInstance.recheckDisk(),
   };
+  liveSync.status = () => serverInstance.syncEngine?.getStatus() ?? null;
   gitquireHttp.useContentFilter({
     isExcluded: (rel) => serverInstance.contentFilter.isExcluded(rel),
     isDirExcluded: (rel) => serverInstance.contentFilter.isDirExcluded(rel),
