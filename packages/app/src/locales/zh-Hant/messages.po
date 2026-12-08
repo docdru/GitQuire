@@ -1012,6 +1012,9 @@ msgstr "已經有 git 儲存庫了？在這個專案的資料夾中用 <0>git re
 msgid "Already open"
 msgstr "已經開啟"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "發生了非預期的錯誤。"
 

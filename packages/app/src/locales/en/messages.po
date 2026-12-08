@@ -1012,6 +1012,9 @@ msgstr "Already have a git repository? Add it with <0>git remote add origin <url
 msgid "Already open"
 msgstr "Already open"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr "An own channel is chosen, but no address is saved."
+
 msgid "An unexpected error occurred."
 msgstr "An unexpected error occurred."
 

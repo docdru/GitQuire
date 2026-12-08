@@ -1008,6 +1008,9 @@ msgstr "पहले से एक git रिपॉज़िटरी है? �
 msgid "Already open"
 msgstr "पहले से खुला है"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "एक अप्रत्याशित त्रुटि हुई।"
 

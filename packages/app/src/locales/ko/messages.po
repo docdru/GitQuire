@@ -1012,6 +1012,9 @@ msgstr "이미 git 저장소가 있나요? 프로젝트 폴더에서 <0>git remo
 msgid "Already open"
 msgstr "이미 열려 있음"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "예기치 않은 오류가 발생했습니다."
 

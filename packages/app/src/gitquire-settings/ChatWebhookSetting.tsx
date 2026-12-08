@@ -315,6 +315,14 @@ function ChatWebhookChoices({
               {outcome !== null && <TestOutcome outcome={outcome} />}
             </div>
           )}
+          {hook.mode === 'own' && ownSaved === null && choice === 'own' && (
+            <div className="space-y-3" data-testid="chat-webhook-own-missing">
+              {!editable && (
+                <p className="text-muted-foreground text-sm">{t`An own channel is chosen, but no address is saved.`}</p>
+              )}
+              {lastNote}
+            </div>
+          )}
           {showForm && (
             <OwnAddressForm
               busy={busy}

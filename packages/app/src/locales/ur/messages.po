@@ -1012,6 +1012,9 @@ msgstr "پہلے سے git ریپازٹری موجود ہے؟ اس پروجیکٹ
 msgid "Already open"
 msgstr "پہلے سے کھلا ہے"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "ایک غیر متوقع خرابی پیش آئی۔"
 

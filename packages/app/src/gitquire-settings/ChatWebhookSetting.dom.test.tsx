@@ -243,6 +243,25 @@ describe('ChatWebhookSetting', () => {
     expect(radio('Off').disabled).toBe(true);
   });
 
+  test('says why nothing is posted when the own channel has no readable address', async () => {
+    hook = make({
+      mode: 'own',
+      canEdit: false,
+      last: {
+        at: '2026-12-08T10:14:00.000Z',
+        ok: false,
+        text: 'the setting is damaged',
+        failingSince: '2026-12-08T09:14:00.000Z',
+      },
+    });
+    await renderReady();
+    const box = screen.getByTestId('chat-webhook-own-missing');
+    expect(box.textContent).toContain('An own channel is chosen, but no address is saved.');
+    expect(screen.getByTestId('chat-webhook-failing').textContent).toContain(
+      'the setting is damaged',
+    );
+  });
+
   test('removes the own address only after confirming', async () => {
     const user = userEvent.setup();
     hook = make({ mode: 'own', own: SAVED_OWN });
