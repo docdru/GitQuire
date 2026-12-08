@@ -34,7 +34,7 @@ export function chatWebhookHosts(env: Env): ReadonlySet<string> {
     const host = entry.toLowerCase().replace(/\.$/, '');
     if (host.length > MAX_HOST_NAME_LENGTH || !HOST_NAME_RE.test(host) || IPV4_RE.test(host)) {
       throw new ChatWebhookHostsError(
-        `${CHAT_WEBHOOK_HOSTS_ENV} lists "${entry}", which is not a host name: ${whatIsWrong(entry)}. List host names only, separated by commas.`,
+        `${CHAT_WEBHOOK_HOSTS_ENV} lists "${entry}", which is not a host name: ${whatIsWrong(host)}. List host names only, separated by commas.`,
       );
     }
     hosts.add(host);

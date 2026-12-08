@@ -21,6 +21,7 @@ describe('chat webhook hosts a server admin allows on a private network', () => 
     ['[::1]', /IP addresses/],
     ['fc00::1', /IP addresses/],
     ['10.0.0.5', /IP addresses/],
+    ['10.0.0.5.', /IP addresses/],
     ['169.254.169.254', /IP addresses/],
     ['chat example.org', /host name such as/],
     ['-chat.example.org', /host name such as/],
