@@ -337,10 +337,10 @@ def main():
                           {"body": api_reply, "path": "a.md", "new_position": 5}, token=bot_limited)
             record("RV6", s == 200, f"POST reviews/{rid1}/comments (add a comment to an existing review, same path and line) -> {s}; read back {where(find(bot_limited, n, api_reply))}")
             s, b, _ = call("POST", f"{R}/pulls/{n}/reviews/{rid1}/comments", {"body": "Reply without path or line."}, token=bot_limited)
-            record("RV6", None, f"POST reviews/{rid1}/comments with only a body (no path, no line) -> {s} {brief(b, 200)}")
+            record("RV6", None, f"POST reviews/{rid1}/comments with only a body (no path, no line) -> {s}; read back {where(find(bot_limited, n, 'Reply without path or line.'))}")
         s, rv, cr = line_comment(bob, n, None, "a.md", bob_text, new=5)
         record("RV6", s == 200, f"bob: a new COMMENT review on the same path/line (a.md new 5) -> {s}; read back {where(cr)}")
-        bot_on_bob = "Bot reply inside bob's review."
+        bot_on_bob = "Bot reply inside the review of bob."
         if cr:
             s, b, _ = lim("POST into another person's review", "POST", f"{R}/pulls/{n}/reviews/{cr['pull_request_review_id']}/comments",
                           {"body": bot_on_bob, "path": "a.md", "new_position": 5}, token=bot_limited)
