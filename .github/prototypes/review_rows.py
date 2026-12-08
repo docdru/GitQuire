@@ -304,7 +304,7 @@ def main():
 
         for event in ("COMMENT", "REQUEST_CHANGES", "APPROVED"):
             s, rv, _ = review(bot_limited, n, event, f"**@bob** (via GitQuire): verdict {event}", label=f"review {event} on own PR")
-            record("RV4", None, f"bot on the PR it opened itself: {event} -> {s} state {rv.get('state') if isinstance(rv, dict) else brief(rv, 200)}")
+            record("RV4", None, f"bot on the PR it opened itself: {event} -> {s} state {rv.get('state') if isinstance(rv, dict) else ''} {'' if s == 200 else brief(rv, 200)}")
         if n2:
             for event in ("COMMENT", "REQUEST_CHANGES"):
                 s, rv, _ = review(bot_limited, n2, event, f"**@bob** (via GitQuire): verdict {event}", label=f"review {event} on alice's PR")
@@ -331,15 +331,24 @@ def main():
         methods = sorted(paths.get(reply_paths[0], {}).keys()) if reply_paths else []
         record("RV6", None, f"reviews/{{id}}/comments methods in the API description: {methods}")
         rid1 = c1.get("pull_request_review_id") if c1 else None
+        api_reply = "Bot reply through reviews/{id}/comments."
         if rid1:
             s, b, _ = lim("POST into an existing review", "POST", f"{R}/pulls/{n}/reviews/{rid1}/comments",
-                          {"body": "Reply attempt through reviews/{id}/comments", "path": "a.md", "new_position": 5}, token=bot_limited)
-            record("RV6", None, f"POST reviews/{rid1}/comments (add to an existing review) -> {s} {brief(b, 300)}")
+                          {"body": api_reply, "path": "a.md", "new_position": 5}, token=bot_limited)
+            record("RV6", s == 200, f"POST reviews/{rid1}/comments (add a comment to an existing review, same path and line) -> {s}; read back {where(find(bot_limited, n, api_reply))}")
+            s, b, _ = call("POST", f"{R}/pulls/{n}/reviews/{rid1}/comments", {"body": "Reply without path or line."}, token=bot_limited)
+            record("RV6", None, f"POST reviews/{rid1}/comments with only a body (no path, no line) -> {s} {brief(b, 200)}")
         s, rv, cr = line_comment(bob, n, None, "a.md", bob_text, new=5)
         record("RV6", s == 200, f"bob: a new COMMENT review on the same path/line (a.md new 5) -> {s}; read back {where(cr)}")
+        bot_on_bob = "Bot reply inside bob's review."
+        if cr:
+            s, b, _ = lim("POST into another person's review", "POST", f"{R}/pulls/{n}/reviews/{cr['pull_request_review_id']}/comments",
+                          {"body": bot_on_bob, "path": "a.md", "new_position": 5}, token=bot_limited)
+            got = find(bot_limited, n, bot_on_bob)
+            record("RV6", None, f"bot adds a comment to bob's review {cr['pull_request_review_id']} (reply in a thread a person started) -> {s} {'' if s == 200 else brief(b, 200)}; read back {where(got)}")
         op = f.web_login("bob")
         s, page = files_page(op, n)
-        groups = conversations(page, [rv1_text, bob_text, "On the removed paragraph.", "On beta line five."])
+        groups = conversations(page, [rv1_text, api_reply, bob_text, bot_on_bob, "On the removed paragraph.", "On beta line five."])
         record("RV6", None, f"files page -> {s}; conversations as the web shows them: {brief(groups, 2500)}")
         joined = any(rv1_text in g["contains"] and bob_text in g["contains"] for g in groups)
         record("RV6", None, f"the new review comment on the same line joins the first conversation in the web view: {joined}")
@@ -402,6 +411,10 @@ def main():
                 record("RV8", None, f"DELETE issues/comments/{{id}} with write:issue -> {s} {brief(b, 160)}")
             gone = find(bot_limited, n, target["body"]) is None
             record("RV8", None, f"deleted comment gone from the review's comments: {gone}")
+        s, rv, cbob = line_comment(bob, n, None, "b.md", "Bob's comment the bot tries to delete.", new=7)
+        if cbob:
+            s, b, _ = lim("DELETE another person's review comment", "DELETE", f"{R}/pulls/{n}/reviews/{cbob['pull_request_review_id']}/comments/{cbob['id']}", token=bot_limited)
+            record("RV8", None, f"bot (writer) deletes bob's review comment with the limited token -> {s} {brief(b, 160)}")
         s, rv, _ = review(bot_limited, n, "COMMENT", "", [{"path": "b.md", "body": "A review to delete.", "new_position": 7}])
         if isinstance(rv, dict) and rv.get("id"):
             s, b, _ = lim("DELETE a whole review", "DELETE", f"{R}/pulls/{n}/reviews/{rv['id']}", token=bot_limited)
@@ -414,7 +427,7 @@ def main():
         record("RV9", None, f"API paths for applying suggestions: {apply_paths or 'none'}")
         s, html_out, _ = call("POST", "/markdown", {"Text": suggestion, "Mode": "gfm", "Context": f"{OWNER}/{REPO}"}, token=bot_full)
         record("RV9", None, f"POST /markdown of the body -> {s}: {brief(html_out, 500)}")
-        record("RV13", None, f"echo marker {MARKER!r} kept in the API body: {bool(cs and MARKER in cs.get('body', ''))}; visible in rendered HTML: {'gq:r-' in str(html_out)}")
+        record("RV13", None, f"echo markers kept byte for byte in the API body: first comment {bool(c1 and MARKER in c1.get('body', ''))}, suggestion comment {bool(cs and 'gq:r-d4e5f6' in cs.get('body', ''))}; visible in rendered HTML: {'gq:r-' in str(html_out)}")
         s, page = files_page(op, n)
         idx = page.find("The second paragraph, as the reviewer suggests.")
         record("RV9", None, f"files page: suggestion text at {idx}; 'suggestion' occurs {page.count('suggestion')} times; snippet {brief(page[max(0, idx - 400): idx + 200], 600) if idx >= 0 else ''}")
@@ -440,9 +453,14 @@ def main():
         s, page = files_page(op, n)
         groups = conversations(page, [rv1_text, "On beta line five.", "On the removed paragraph.", "On a line far outside the diff."])
         record("RV10", None, f"files page after the push: 'outdated' occurs {page.lower().count('outdated')} times; conversations {brief(groups, 2000)}")
-        s, conv = f.get_html(op, f"{f.BASE}/{OWNER}/{REPO}/pulls/{n}")
-        i = conv.find(rv1_text.split("): ")[1])
-        record("RV10", None, f"conversation tab: first comment shown: {i >= 0}; 'outdated' occurs {conv.lower().count('outdated')} times")
+        for query in ("?show-outdated=true", "?show_outdated=true"):
+            s, page = f.get_html(op, f"{f.BASE}/{OWNER}/{REPO}/pulls/{n}/files{query}")[:2]
+            groups = conversations(page, [rv1_text, "On beta line five.", "On a line far outside the diff."])
+            record("RV10", None, f"files page{query} -> {s}: {len(groups)} conversations {brief(groups, 1200)}")
+        s, conv, _ = f.get_html(op, f"{f.BASE}/{OWNER}/{REPO}/pulls/{n}")
+        i = conv.find("Is this wording final?")
+        near = conv[max(0, i - 3000): i] if i >= 0 else ""
+        record("RV10", None, f"conversation tab: first comment shown: {i >= 0}; 'outdated' within the 3000 characters before it: {'outdated' in near.lower()}; 'outdated' occurs {conv.lower().count('outdated')} times on the tab")
         s, rv, c_new = line_comment(bot_limited, n, "line comment after a new push", "a.md", "On the twice reworded line.", new=5)
         record("RV10", None, f"a new comment on a.md line 5 after the push -> {s}; read back {where(c_new)}")
 
