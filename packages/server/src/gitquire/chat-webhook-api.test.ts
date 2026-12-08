@@ -238,6 +238,7 @@ describe('PUT and DELETE the chat setting', () => {
     const { call } = setUp();
     const reply = await call('PUT', CHAT_WEBHOOK_API, ADMIN, { mode: 'everywhere' });
     expect(reply.status).toBe(400);
+    expect(reply.body).toMatchObject({ error: 'invalid-mode' });
   });
 
   it('answers 503 locked when the sealing key is not ready', async () => {
