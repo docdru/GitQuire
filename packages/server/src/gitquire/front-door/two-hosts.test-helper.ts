@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { forgejoNames, gitHubNames } from '../host/names.ts';
 import type { BotAccess, DoorHost, HostPerson, HostRepoRecord, RepoAccess } from '../host/types.ts';
+import type { StatusReport } from '../status/report.ts';
 import { createWikiAccess } from './access.ts';
 import { createDoorAgents, type DoorAgents } from './agents.ts';
 import type { AllowedOwners } from './allowed-owners.ts';
@@ -160,6 +161,7 @@ export async function twoHostRig(
     sessionSeconds?: number;
     agents?: boolean;
     connectors?: boolean;
+    collectStatus?: () => Promise<StatusReport>;
   } = {},
 ): Promise<TwoHostRig> {
   const data = tempDir();
@@ -300,6 +302,7 @@ export async function twoHostRig(
     table,
     processes,
     ...(agents === undefined ? {} : { agents }),
+    ...(options.collectStatus === undefined ? {} : { collectStatus: options.collectStatus }),
     mentionCounts: createMentionCounts(data, now),
     log: silentLog,
     now,

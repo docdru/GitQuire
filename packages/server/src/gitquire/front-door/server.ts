@@ -37,6 +37,9 @@ import {
   serializeCookie,
 } from '../signed-cookie.ts';
 import { type StatusEvents, wikiLabel } from '../status/events.ts';
+import type { StatusViewer } from '../status/page.ts';
+import type { StatusReport } from '../status/report.ts';
+import { answerStatus, isStatusRoute } from '../status/routes.ts';
 import type { DoorPerson, OpenDecision } from './access.ts';
 import type { DoorAgents } from './agents.ts';
 import { allowedOwnersSentence, ownerAllowed, pinAllowedOwner } from './allowed-owners.ts';
@@ -178,6 +181,7 @@ export interface FrontDoorDeps {
   readAccountAddress?: (entry: DoorHostEntry, person: HostPerson, token: string) => Promise<void>;
   appFiles?: AppFiles;
   events?: StatusEvents;
+  collectStatus?: () => Promise<StatusReport>;
   log: GateLogger;
   now?: () => number;
   randomState?: () => string;
@@ -361,6 +365,18 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
 
   function isServerAdmin(user: DoorSessionUser): boolean {
     return isAdminOn(primary, user);
+  }
+
+  function statusViewer(accounts: Accounts): StatusViewer {
+    return {
+      hosts: hosts.list().flatMap((entry) => {
+        const person = accounts.get(entry.key)?.person;
+        if (person === undefined || !isAdminOn(entry, person)) return [];
+        return [
+          { key: entry.key, label: entry.names.label, admins: [...entry.settings.serverAdmins] },
+        ];
+      }),
+    };
   }
 
   function ownersSentence(): string {
@@ -1357,6 +1373,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
         ...(signedInAs === undefined ? {} : { signedInAs }),
         canReplaceToken: false,
         canRemove: false,
+        statusLink: deps.collectStatus !== undefined && statusViewer(accounts).hosts.length > 0,
       }),
     );
   }
@@ -1721,6 +1738,13 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     }
 
     const { path } = pathOf(req);
+    if (deps.collectStatus !== undefined && isStatusRoute(path, req.method)) {
+      const viewer = statusViewer(accounts);
+      if (viewer.hosts.length > 0) {
+        answerStatus(res, path, { collect: deps.collectStatus, viewer, now: now(), fail });
+        return;
+      }
+    }
     if (deps.agents?.handle(req, res, path, search) === true) return;
     if (path.startsWith('/auth/')) {
       handleAuth(req, res, path, search);
