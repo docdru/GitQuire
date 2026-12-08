@@ -163,6 +163,17 @@ describe('rewriteHeadingLinks', () => {
     expect(result.rewrites).toBe(7);
   });
 
+  test('with includeSourcePage same-page links in frontmatter follow too', () => {
+    const source = '---\nsee: "[[#install]]"\n---\nBody [[#install]]\n';
+    const result = rewriteHeadingLinks(source, 'guides/setup', rename, lookup, {
+      includeSourcePage: true,
+    });
+    expect(result.markdown).toBe(
+      '---\nsee: "[[#install-the-app]]"\n---\nBody [[#install-the-app]]\n',
+    );
+    expect(result.rewrites).toBe(2);
+  });
+
   test('a same-page wiki link in another page still points at that page', () => {
     const source = '[[#install]] [x](#install)\n';
     expect(rewrite(source, 'guides/other')).toEqual({ markdown: source, rewrites: 0 });
