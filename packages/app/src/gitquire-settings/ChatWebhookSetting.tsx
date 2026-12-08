@@ -169,9 +169,8 @@ function ChatWebhookChoices({
     } catch (err) {
       setChoice(hook.mode);
       toast.error(problemText(err, t));
-    } finally {
-      setBusy(false);
     }
+    setBusy(false);
   }
 
   async function sendSavedTest() {
@@ -181,9 +180,8 @@ function ChatWebhookChoices({
       setOutcome(await testChatWebhook({}));
     } catch (err) {
       setOutcome({ ok: false, text: problemText(err, t) });
-    } finally {
-      setBusy(false);
     }
+    setBusy(false);
   }
 
   async function remove() {
@@ -194,9 +192,8 @@ function ChatWebhookChoices({
       setOutcome(null);
     } catch (err) {
       toast.error(problemText(err, t));
-    } finally {
-      setBusy(false);
     }
+    setBusy(false);
   }
 
   const ownSaved = hook.mode === 'own' && hook.own !== undefined ? hook.own : null;
@@ -475,9 +472,8 @@ function OwnAddressForm({
       );
     } catch (err) {
       setProblem(problemText(err, t));
-    } finally {
-      setBusy(false);
     }
+    setBusy(false);
   }
 
   async function test() {
@@ -493,9 +489,8 @@ function OwnAddressForm({
       );
     } catch (err) {
       setProblem(problemText(err, t));
-    } finally {
-      setBusy(false);
     }
+    setBusy(false);
   }
 
   return (
