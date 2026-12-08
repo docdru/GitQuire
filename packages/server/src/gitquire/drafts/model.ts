@@ -15,9 +15,10 @@ export interface DraftPerson {
 interface DraftReview {
   login: string;
   name?: string;
-  verdict: 'approved' | 'changes';
+  verdict: 'approved' | 'changes' | 'comment';
   note: string;
   at: string;
+  atSha?: string;
 }
 
 interface ReviewRequest {

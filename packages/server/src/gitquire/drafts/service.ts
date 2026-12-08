@@ -135,8 +135,9 @@ export interface DraftService {
   review: (
     slug: string,
     user: SessionUser,
-    verdict: 'approved' | 'changes',
+    verdict: 'approved' | 'changes' | 'comment',
     note: string,
+    atSha?: string,
   ) => DraftRecord;
   publish: (slug: string, user: SessionUser) => Promise<DraftRecord>;
   discard: (slug: string, user: SessionUser) => Promise<DraftRecord>;
@@ -373,8 +374,9 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
   function review(
     slug: string,
     user: SessionUser,
-    verdict: 'approved' | 'changes',
+    verdict: 'approved' | 'changes' | 'comment',
     note: string,
+    atSha?: string,
   ): DraftRecord {
     const draft = requireOpen(slug);
     const login = user.login.toLowerCase();
@@ -386,6 +388,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
         verdict,
         note: note.trim(),
         at: stamp(),
+        ...(atSha === undefined ? {} : { atSha }),
       },
     ];
     return save(draft);

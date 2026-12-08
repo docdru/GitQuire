@@ -13,6 +13,9 @@ import {
   forwardedView,
   PROXIED_PRINCIPAL_HEADER,
 } from '../request-person.ts';
+import { handleReviewRequest, isAgentRequest, reviewRoute } from '../reviews/http.ts';
+import { isVerdictKind } from '../reviews/model.ts';
+import type { ReviewService } from '../reviews/service.ts';
 import { isSameOrigin } from '../routes.ts';
 import type { DraftInstances } from './instances.ts';
 import {
@@ -43,6 +46,7 @@ export interface DraftsHttpDeps {
   sessionUser: (req: IncomingMessage) => SessionUser | undefined;
   agentOwner: (req: IncomingMessage) => SessionUser | undefined;
   log: GateLogger;
+  reviews?: ReviewService;
 }
 
 export interface DraftsHttp {
@@ -244,6 +248,12 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
       return;
     }
 
+    const reviewRequest = reviewRoute(path);
+    if (reviewRequest !== undefined && deps.reviews !== undefined) {
+      await handleReviewRequest(deps.reviews, req, res, reviewRequest, user, () => readBody(req));
+      return;
+    }
+
     const match = /^\/api\/gitquire\/drafts\/([a-z0-9-]+)\/([a-z]+)$/.exec(path);
     if (match === null) throw new DraftError(404, 'not-found', 'Unknown drafts request.');
     const slug = match[1] as string;
@@ -277,11 +287,28 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
         sendJson(res, 200, { draft: service.summary(service.markDraft(slug)) });
         return;
       case 'review': {
-        if (body.verdict !== 'approved' && body.verdict !== 'changes') {
-          throw new DraftError(400, 'invalid-verdict', 'Choose "approved" or "changes".');
+        if (!isVerdictKind(body.verdict)) {
+          throw new DraftError(
+            400,
+            'invalid-verdict',
+            'Choose "approved", "changes" or "comment".',
+          );
         }
-        const draft = service.review(slug, user, body.verdict, note(body.note));
-        sendJson(res, 200, { draft: service.summary(draft) });
+        if (isAgentRequest(req)) {
+          throw new DraftError(403, 'agents-not-allowed', 'Assistants cannot give a verdict.');
+        }
+        if (deps.reviews === undefined) {
+          const draft = service.review(slug, user, body.verdict, note(body.note));
+          sendJson(res, 200, { draft: service.summary(draft) });
+          return;
+        }
+        const result = deps.reviews.verdict(
+          slug,
+          { user, agent: false },
+          body.verdict,
+          note(body.note),
+        );
+        sendJson(res, 200, { draft: service.summary(result.draft), verdicts: result.verdicts });
         return;
       }
       case 'publish': {
