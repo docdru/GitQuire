@@ -1506,6 +1506,9 @@ msgstr "Daftar periksa dengan kotak centang."
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "Periksa proyek Anda terhadap Open Knowledge Format. Matikan kapan saja di Pengaturan."
 
+msgid "Choose a format from the list."
+msgstr ""
+
 msgid "Choose color"
 msgstr "Pilih warna"
 
@@ -5215,6 +5218,9 @@ msgstr ""
 msgid "Only wiki admins can change these settings. Ask {names}."
 msgstr ""
 
+msgid "Only wiki admins can change this setting."
+msgstr ""
+
 msgid "Open"
 msgstr "Buka"
 
@@ -5394,6 +5400,9 @@ msgstr "Yatim"
 
 msgid "Other"
 msgstr "Lainnya"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "Host Git lainnya"
@@ -7242,6 +7251,9 @@ msgstr "Konflik itu sudah tidak tersedia."
 msgid "That did not go through. Check the server logs and try again."
 msgstr "Itu tidak berhasil. Periksa log server lalu coba lagi."
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "Ini tidak dapat diurai sebagai YAML atau JSON — periksa baris {0}."
 
@@ -7262,6 +7274,9 @@ msgstr "Berhasil diurai, tetapi ini bukan tema base16."
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "<0>type</0> yang didapat setiap dokumen yang dibuat dari templat ini (mis. <1>research-note</1>). Menjaga dokumen baru tetap sesuai Open Knowledge Format."
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "Kepribadian, nilai, dan gaya bicara agen."
@@ -7551,6 +7566,9 @@ msgstr "Berpikir…"
 msgid "This action item notifies @{login}."
 msgstr ""
 
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
+msgstr ""
+
 msgid "This agent doesn't offer slash commands"
 msgstr "Agen ini tidak menawarkan perintah garis miring"
 
@@ -7640,6 +7658,9 @@ msgstr "Folder ini belum ada di GitHub. Tautannya tidak akan berfungsi sampai ia
 
 msgid "This GitHub URL can't be shared."
 msgstr "URL GitHub ini tidak dapat dibagikan."
+
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
 
 msgid "This isn’t a regular theme file"
 msgstr "Ini bukan berkas tema biasa"
@@ -7882,6 +7903,9 @@ msgstr ""
 
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "Terlalu banyak referensi langsung di halaman ini. Papan ini tidak dimuat."
+
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
 
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""

@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from '@lingui/core';
+import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type ReactNode, useEffect, useId, useState } from 'react';
 import { toast } from 'sonner';
@@ -36,7 +38,7 @@ import {
 } from '@/lib/gitquire/chat-webhook-api';
 import { cn } from '@/lib/utils';
 
-type Translate = ReturnType<typeof useLingui>['t'];
+type Translate = (message: MessageDescriptor) => string;
 
 const AUTOMATIC = 'automatic';
 const FORMATS: readonly ChatFormat[] = ['slack', 'teams', 'discord', 'generic'];
@@ -45,7 +47,7 @@ function formatLabel(format: ChatFormat, t: Translate): string {
   if (format === 'slack') return 'Slack';
   if (format === 'teams') return 'Microsoft Teams';
   if (format === 'discord') return 'Discord';
-  return t`Other (plain JSON)`;
+  return t(msg`Other (plain JSON)`);
 }
 
 function formatMark(format: ChatFormat): string {
@@ -58,15 +60,18 @@ function formatMark(format: ChatFormat): string {
 function problemText(err: unknown, t: Translate): string {
   const code = err instanceof GitQuireApiError ? err.code : '';
   const status = err instanceof GitQuireApiError ? err.status : 0;
-  if (code === 'invalid-url') return t`This is not a web address. Paste the whole webhook address.`;
-  if (code === 'not-https') return t`The address must start with https://.`;
+  if (code === 'invalid-url')
+    return t(msg`This is not a web address. Paste the whole webhook address.`);
+  if (code === 'not-https') return t(msg`The address must start with https://.`);
   if (code === 'private-address') {
-    return t`This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS.`;
+    return t(
+      msg`This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS.`,
+    );
   }
-  if (code === 'bad-format') return t`Choose a format from the list.`;
-  if (status === 403) return t`Only wiki admins can change this setting.`;
-  if (status === 429) return t`Too many test messages. Wait a minute and try again.`;
-  return t`That did not work. Try again.`;
+  if (code === 'bad-format') return t(msg`Choose a format from the list.`);
+  if (status === 403) return t(msg`Only wiki admins can change this setting.`);
+  if (status === 429) return t(msg`Too many requests. Wait a minute and try again.`);
+  return t(msg`That did not work. Try again.`);
 }
 
 type Loaded = { kind: 'loading' } | { kind: 'failed' } | { kind: 'ready'; hook: ChatWebhook };
@@ -99,7 +104,7 @@ export function ChatWebhookSetting() {
       return;
     }
     const fresh = await fetchChatWebhook().catch(() => null);
-    if (isChatWebhook(fresh)) setState({ kind: 'ready', hook: fresh });
+    setState(isChatWebhook(fresh) ? { kind: 'ready', hook: fresh } : { kind: 'failed' });
   }
 
   return (

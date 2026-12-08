@@ -1510,6 +1510,9 @@ msgstr "帶核取方塊的清單。"
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "根據 Open Knowledge Format 檢查您的項目。隨時在“設定”中將其關閉。"
 
+msgid "Choose a format from the list."
+msgstr ""
+
 msgid "Choose color"
 msgstr "選擇顏色"
 
@@ -5219,6 +5222,9 @@ msgstr ""
 msgid "Only wiki admins can change these settings. Ask {names}."
 msgstr ""
 
+msgid "Only wiki admins can change this setting."
+msgstr ""
+
 msgid "Open"
 msgstr "開啟"
 
@@ -5398,6 +5404,9 @@ msgstr "孤立頁"
 
 msgid "Other"
 msgstr "其他"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "其他 Git 主機"
@@ -7246,6 +7255,9 @@ msgstr "該衝突已不再可用。"
 msgid "That did not go through. Check the server logs and try again."
 msgstr "操作沒有成功。請查看伺服器記錄後再試一次。"
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "無法將這段內容解析為 YAML 或 JSON，請檢查第 {0} 行。"
 
@@ -7266,6 +7278,9 @@ msgstr "解析成功，但這不是 base16 主題。"
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "用這個範本建立的每份文件會得到的 <0>type</0>（例如 <1>research-note</1>）。讓新文件符合 Open Knowledge Format。"
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "代理的人設、價值觀和語氣。"
@@ -7555,6 +7570,9 @@ msgstr "思考中…"
 msgid "This action item notifies @{login}."
 msgstr ""
 
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
+msgstr ""
+
 msgid "This agent doesn't offer slash commands"
 msgstr "此智慧代理不提供斜線指令"
 
@@ -7644,6 +7662,9 @@ msgstr "這個資料夾還不在 GitHub 上。在推送之前連結不會生效�
 
 msgid "This GitHub URL can't be shared."
 msgstr "無法分享此 GitHub URL。"
+
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
 
 msgid "This isn’t a regular theme file"
 msgstr "這不是一般的主題檔案"
@@ -7886,6 +7907,9 @@ msgstr ""
 
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "此頁面的即時引用過多。此畫板未載入。"
+
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
 
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""

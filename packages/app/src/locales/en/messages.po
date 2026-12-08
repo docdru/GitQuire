@@ -1510,6 +1510,9 @@ msgstr "Checklist with checkboxes."
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 
+msgid "Choose a format from the list."
+msgstr "Choose a format from the list."
+
 msgid "Choose color"
 msgstr "Choose color"
 
@@ -5219,6 +5222,9 @@ msgstr "Only wiki admins can change these settings. Ask {names}, or a maintainer
 msgid "Only wiki admins can change these settings. Ask {names}."
 msgstr "Only wiki admins can change these settings. Ask {names}."
 
+msgid "Only wiki admins can change this setting."
+msgstr "Only wiki admins can change this setting."
+
 msgid "Open"
 msgstr "Open"
 
@@ -5398,6 +5404,9 @@ msgstr "Orphans"
 
 msgid "Other"
 msgstr "Other"
+
+msgid "Other (plain JSON)"
+msgstr "Other (plain JSON)"
 
 msgid "Other Git hosts"
 msgstr "Other Git hosts"
@@ -7246,6 +7255,9 @@ msgstr "That conflict is no longer available."
 msgid "That did not go through. Check the server logs and try again."
 msgstr "That did not go through. Check the server logs and try again."
 
+msgid "That did not work. Try again."
+msgstr "That did not work. Try again."
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "That doesn’t parse as YAML or JSON — check line {0}."
 
@@ -7266,6 +7278,9 @@ msgstr "That parsed, but it isn’t a base16 theme."
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
+
+msgid "The address must start with https://."
+msgstr "The address must start with https://."
 
 msgid "The agent's persona, values, and voice."
 msgstr "The agent's persona, values, and voice."
@@ -7555,6 +7570,9 @@ msgstr "Thinking…"
 msgid "This action item notifies @{login}."
 msgstr "This action item notifies @{login}."
 
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
+msgstr "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
+
 msgid "This agent doesn't offer slash commands"
 msgstr "This agent doesn't offer slash commands"
 
@@ -7644,6 +7662,9 @@ msgstr "This folder isn't on GitHub yet. The link won't work until it's pushed."
 
 msgid "This GitHub URL can't be shared."
 msgstr "This GitHub URL can't be shared."
+
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr "This is not a web address. Paste the whole webhook address."
 
 msgid "This isn’t a regular theme file"
 msgstr "This isn’t a regular theme file"
@@ -7886,6 +7907,9 @@ msgstr "Too many confirmation mails for now. Try again later."
 
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "Too many live references on this page. This board was not loaded."
+
+msgid "Too many requests. Wait a minute and try again."
+msgstr "Too many requests. Wait a minute and try again."
 
 msgid "Too many wrong codes. Ask for a new one."
 msgstr "Too many wrong codes. Ask for a new one."

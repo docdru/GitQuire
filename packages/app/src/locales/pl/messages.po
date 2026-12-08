@@ -1510,6 +1510,9 @@ msgstr "Lista kontrolna z polami wyboru."
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "Sprawdza projekt zgodnie z Open Knowledge Format. Możesz to wyłączyć w dowolnym momencie w Ustawieniach."
 
+msgid "Choose a format from the list."
+msgstr ""
+
 msgid "Choose color"
 msgstr "Wybierz kolor"
 
@@ -5219,6 +5222,9 @@ msgstr ""
 msgid "Only wiki admins can change these settings. Ask {names}."
 msgstr ""
 
+msgid "Only wiki admins can change this setting."
+msgstr ""
+
 msgid "Open"
 msgstr "Otwórz"
 
@@ -5398,6 +5404,9 @@ msgstr "Osierocone"
 
 msgid "Other"
 msgstr "Inne"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "Inne hosty Git"
@@ -7246,6 +7255,9 @@ msgstr "Ten konflikt nie jest już dostępny."
 msgid "That did not go through. Check the server logs and try again."
 msgstr "Nie powiodło się. Sprawdź logi serwera i spróbuj ponownie."
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "Nie można odczytać tego jako YAML ani JSON — sprawdź wiersz {0}."
 
@@ -7266,6 +7278,9 @@ msgstr "Udało się odczytać dane, ale to nie jest motyw base16."
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "<0>Typ</0>, który otrzymuje każdy dokument utworzony z tego szablonu (np. <1>research-note</1>). Zapewnia nowym dokumentom zgodność z Open Knowledge Format."
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "Persona, wartości i ton głosu agenta."
@@ -7555,6 +7570,9 @@ msgstr "Myślenie…"
 msgid "This action item notifies @{login}."
 msgstr ""
 
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
+msgstr ""
+
 msgid "This agent doesn't offer slash commands"
 msgstr "Ten agent nie udostępnia poleceń slash"
 
@@ -7644,6 +7662,9 @@ msgstr "Tego folderu nie ma jeszcze na GitHub. Link nie będzie działał, dopó
 
 msgid "This GitHub URL can't be shared."
 msgstr "Tego adresu URL GitHub nie można udostępnić."
+
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
 
 msgid "This isn’t a regular theme file"
 msgstr "To nie jest zwykły plik motywu"
@@ -7886,6 +7907,9 @@ msgstr ""
 
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "Za dużo odwołań na żywo na tej stronie. Ta tablica nie została wczytana."
+
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
 
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""

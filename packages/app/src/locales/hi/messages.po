@@ -1506,6 +1506,9 @@ msgstr "चेकबॉक्स वाली चेकलिस्ट।"
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "Open Knowledge Format के विरुद्ध आपके प्रोजेक्ट की जाँच करता है। किसी भी समय सेटिंग में जाकर इसे बंद कर दें."
 
+msgid "Choose a format from the list."
+msgstr ""
+
 msgid "Choose color"
 msgstr "रंग चुनें"
 
@@ -5215,6 +5218,9 @@ msgstr ""
 msgid "Only wiki admins can change these settings. Ask {names}."
 msgstr ""
 
+msgid "Only wiki admins can change this setting."
+msgstr ""
+
 msgid "Open"
 msgstr "खोलें"
 
@@ -5394,6 +5400,9 @@ msgstr "अनाथ"
 
 msgid "Other"
 msgstr "अन्य"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "अन्य Git होस्ट"
@@ -7242,6 +7251,9 @@ msgstr "वह कॉन्फ़्लिक्ट अब उपलब्ध �
 msgid "That did not go through. Check the server logs and try again."
 msgstr "यह पूरा नहीं हुआ। सर्वर लॉग देखें और फिर से कोशिश करें।"
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "यह YAML या JSON के रूप में पार्स नहीं हो रहा है — पंक्ति {0} जाँचें।"
 
@@ -7262,6 +7274,9 @@ msgstr "यह पार्स हो गया, लेकिन यह base16 �
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "वह <0>type</0> जो इस टेम्पलेट से बने हर दस्तावेज़ को मिलता है (जैसे <1>research-note</1>)। नए दस्तावेज़ों को Open Knowledge Format के अनुरूप रखता है।"
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "एजेंट का व्यक्तित्व, मूल्य और स्वर।"
@@ -7551,6 +7566,9 @@ msgstr "सोचा जा रहा है…"
 msgid "This action item notifies @{login}."
 msgstr ""
 
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
+msgstr ""
+
 msgid "This agent doesn't offer slash commands"
 msgstr "यह एजेंट स्लैश कमांड नहीं देता"
 
@@ -7640,6 +7658,9 @@ msgstr "यह फ़ोल्डर अभी GitHub पर नहीं है
 
 msgid "This GitHub URL can't be shared."
 msgstr "यह GitHub URL साझा नहीं किया जा सकता।"
+
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
 
 msgid "This isn’t a regular theme file"
 msgstr "यह सामान्य थीम फ़ाइल नहीं है"
@@ -7882,6 +7903,9 @@ msgstr ""
 
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "इस पेज पर बहुत अधिक लाइव संदर्भ हैं। यह बोर्ड लोड नहीं किया गया।"
+
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
 
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""

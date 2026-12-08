@@ -1510,6 +1510,9 @@ msgstr "قائمة تحقق بمربعات اختيار."
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "يتحقق من مشروعك مقابل Open Knowledge Format. قم بإيقاف تشغيله في أي وقت في الإعدادات."
 
+msgid "Choose a format from the list."
+msgstr ""
+
 msgid "Choose color"
 msgstr "اختيار لون"
 
@@ -5219,6 +5222,9 @@ msgstr ""
 msgid "Only wiki admins can change these settings. Ask {names}."
 msgstr ""
 
+msgid "Only wiki admins can change this setting."
+msgstr ""
+
 msgid "Open"
 msgstr "فتح"
 
@@ -5398,6 +5404,9 @@ msgstr "اليتامى"
 
 msgid "Other"
 msgstr "أخرى"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "مضيفات Git أخرى"
@@ -7246,6 +7255,9 @@ msgstr "هذا التعارض لم يعد متاحًا."
 msgid "That did not go through. Check the server logs and try again."
 msgstr "لم تكتمل العملية. راجع سجلات الخادم ثم أعد المحاولة."
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "لا يمكن تحليل هذا بتنسيق YAML أو JSON — تحقق من السطر {0}."
 
@@ -7266,6 +7278,9 @@ msgstr "تم التحليل، لكن هذه ليست سمة base16."
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "الـ <0>type</0> الذي يحصل عليه كل مستند يُنشأ من هذا القالب (مثل <1>research-note</1>). يبقي المستندات الجديدة متوافقة مع Open Knowledge Format."
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "شخصية الوكيل وقيمه ونبرته."
@@ -7555,6 +7570,9 @@ msgstr "يجري التفكير…"
 msgid "This action item notifies @{login}."
 msgstr ""
 
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
+msgstr ""
+
 msgid "This agent doesn't offer slash commands"
 msgstr "هذا الوكيل لا يقدم أوامر الشرطة المائلة"
 
@@ -7644,6 +7662,9 @@ msgstr "هذا المجلد ليس على GitHub بعد. لن يعمل الرا�
 
 msgid "This GitHub URL can't be shared."
 msgstr "لا يمكن مشاركة عنوان URL هذا على GitHub."
+
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
 
 msgid "This isn’t a regular theme file"
 msgstr "هذا ليس ملف سمة عاديًا"
@@ -7886,6 +7907,9 @@ msgstr ""
 
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "مراجع مباشرة كثيرة جدًا في هذه الصفحة. لم يتم تحميل هذه اللوحة."
+
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
 
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
