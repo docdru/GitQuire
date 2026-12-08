@@ -120,11 +120,12 @@ export function createChatWebhookApi(deps: ChatWebhookApiDeps): ChatWebhookApi {
     const editable = canEdit(user);
     if (read.kind === 'damaged') {
       const at = now().toISOString();
+      const recorded = last !== undefined && !last.ok && last.text === DAMAGED_WEBHOOK_TEXT;
       return {
         mode: 'own',
         canEdit: editable,
         server,
-        last: { at, ok: false, text: DAMAGED_WEBHOOK_TEXT, failingSince: last?.failingSince ?? at },
+        last: recorded ? last : { at, ok: false, text: DAMAGED_WEBHOOK_TEXT, failingSince: at },
       };
     }
     const setting = read.kind === 'set' ? read.setting : undefined;

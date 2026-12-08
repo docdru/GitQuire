@@ -159,6 +159,44 @@ describe('GET the chat setting', () => {
     expect(view.own).toBeUndefined();
     expect(view.last).toMatchObject({ ok: false, text: DAMAGED_WEBHOOK_TEXT });
   });
+
+  it('does not date a damaged file from an unrelated earlier failure', async () => {
+    const { call, dir } = setUp();
+    mkdirSync(dirname(chatWebhookPath(dir)), { recursive: true });
+    writeFileSync(chatWebhookPath(dir), '{"version":1,"mode":"own"');
+    const older = {
+      at: '2026-12-01T09:00:00.000Z',
+      ok: false,
+      text: 'The chat service answered 500 (Internal Server Error).',
+      failingSince: '2026-12-01T08:00:00.000Z',
+    };
+    writeFileSync(
+      chatStatePath(dir),
+      JSON.stringify({ version: 1, since: '2026-12-01T00:00:00Z', posted: [], last: older }),
+    );
+    const view = viewOf(await call('GET', CHAT_WEBHOOK_API, ADMIN));
+    expect(view.last?.text).toBe(DAMAGED_WEBHOOK_TEXT);
+    expect(view.last?.failingSince).toBe(view.last?.at);
+    expect(view.last?.failingSince).not.toBe(older.failingSince);
+  });
+
+  it('keeps the time the notifier first saw the damaged file', async () => {
+    const { call, dir } = setUp();
+    mkdirSync(dirname(chatWebhookPath(dir)), { recursive: true });
+    writeFileSync(chatWebhookPath(dir), '{"version":1,"mode":"own"');
+    const recorded = {
+      at: '2026-12-08T09:30:00.000Z',
+      ok: false,
+      text: DAMAGED_WEBHOOK_TEXT,
+      failingSince: '2026-12-08T09:00:00.000Z',
+    };
+    writeFileSync(
+      chatStatePath(dir),
+      JSON.stringify({ version: 1, since: '2026-12-01T00:00:00Z', posted: [], last: recorded }),
+    );
+    const view = viewOf(await call('GET', CHAT_WEBHOOK_API, ADMIN));
+    expect(view.last).toEqual(recorded);
+  });
 });
 
 describe('PUT and DELETE the chat setting', () => {
