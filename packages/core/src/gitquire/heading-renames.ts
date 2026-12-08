@@ -2,7 +2,7 @@ import type { JSONContent } from '@tiptap/core';
 import { stripFrontmatter } from '../extensions/frontmatter.ts';
 import { sharedExtensions } from '../extensions/shared.ts';
 import { MarkdownManager } from '../markdown/index.ts';
-import { getHeadingSlug, type HeadingEntry, toWikiLinkSlug } from './slug.ts';
+import { getHeadingSlug, type HeadingEntry, toWikiLinkSlug } from '../utils/slug.ts';
 
 export interface HeadingSlugChange {
   fromSlug: string;
@@ -27,6 +27,10 @@ function textContent(node: JSONContent): string {
 }
 
 export function markdownHeadings(markdown: string): HeadingEntry[] {
+  return bodyHeadings(stripFrontmatter(markdown).body);
+}
+
+function bodyHeadings(body: string): HeadingEntry[] {
   const headings: HeadingEntry[] = [];
   const slugCounts = new Map<string, number>();
   const visit = (node: JSONContent): void => {
@@ -38,7 +42,7 @@ export function markdownHeadings(markdown: string): HeadingEntry[] {
     }
     for (const child of node.content ?? []) visit(child);
   };
-  visit(parseBody(stripFrontmatter(markdown).body));
+  visit(parseBody(body));
   return headings;
 }
 
@@ -163,7 +167,7 @@ export function detectHeadingRenames(before: string, after: string): HeadingSlug
   const afterBody = stripFrontmatter(after).body;
   if (beforeBody === afterBody) return [];
   try {
-    return detectHeadingRenamesBetween(markdownHeadings(beforeBody), markdownHeadings(afterBody));
+    return detectHeadingRenamesBetween(bodyHeadings(beforeBody), bodyHeadings(afterBody));
   } catch {
     return [];
   }

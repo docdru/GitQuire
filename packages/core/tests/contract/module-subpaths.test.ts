@@ -52,6 +52,7 @@ import * as frontmatterDiffSubpath from '@gitquire/core/frontmatter-diff';
 import * as gitWorktreeInventoryModelSubpath from '@gitquire/core/git/worktree-inventory-model';
 import * as gitWorktreeSelectorModelSubpath from '@gitquire/core/git/worktree-selector-model';
 import * as gitquireCommentThreadsSubpath from '@gitquire/core/gitquire/comment-threads';
+import * as gitquireHeadingRenamesSubpath from '@gitquire/core/gitquire/heading-renames';
 import * as gitquireMascotSubpath from '@gitquire/core/gitquire/mascot';
 import * as gitquireNamingSubpath from '@gitquire/core/gitquire/naming';
 import * as gitquirePdfEmbedSubpath from '@gitquire/core/gitquire/pdf-embed';
@@ -97,7 +98,6 @@ import * as utilsExtensionSubpath from '@gitquire/core/utils/extension';
 import * as utilsFileSizeSubpath from '@gitquire/core/utils/file-size';
 import * as utilsGithubStarsSubpath from '@gitquire/core/utils/github-stars';
 import * as utilsGraphemeClipSubpath from '@gitquire/core/utils/grapheme-clip';
-import * as utilsHeadingRenamesSubpath from '@gitquire/core/utils/heading-renames';
 import * as utilsHeadingScanSubpath from '@gitquire/core/utils/heading-scan';
 import * as utilsIdentitySubpath from '@gitquire/core/utils/identity';
 import * as utilsLinkTargetsSubpath from '@gitquire/core/utils/link-targets';
@@ -174,6 +174,7 @@ const MODULE_SUBPATHS: Record<string, object> = {
   './git/worktree-inventory-model': gitWorktreeInventoryModelSubpath,
   './git/worktree-selector-model': gitWorktreeSelectorModelSubpath,
   './gitquire/comment-threads': gitquireCommentThreadsSubpath,
+  './gitquire/heading-renames': gitquireHeadingRenamesSubpath,
   './gitquire/mascot': gitquireMascotSubpath,
   './gitquire/naming': gitquireNamingSubpath,
   './gitquire/pdf-embed': gitquirePdfEmbedSubpath,
@@ -217,7 +218,6 @@ const MODULE_SUBPATHS: Record<string, object> = {
   './utils/file-size': utilsFileSizeSubpath,
   './utils/github-stars': utilsGithubStarsSubpath,
   './utils/grapheme-clip': utilsGraphemeClipSubpath,
-  './utils/heading-renames': utilsHeadingRenamesSubpath,
   './utils/heading-scan': utilsHeadingScanSubpath,
   './utils/identity': utilsIdentitySubpath,
   './utils/link-targets': utilsLinkTargetsSubpath,
