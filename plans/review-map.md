@@ -188,3 +188,11 @@ Plan `plans/perf-code.md`, requirements Q1–Q7. Each block is a pull request in
 | --- | --- | --- |
 | P0 | `.github/workflows/docker.yml`, `.github/scripts/check-sqlite-fts5.sh` | Test-only. Both image builds check that `node:sqlite` has FTS5 with the `unicode61 remove_diacritics 2` tokenizer (P5 depends on it) |
 | P3 | `front-door/app-files.ts`, `front-door/server.ts`, `cli front-door`, `packages/app/scripts/precompress-dist.mjs` | **Contract.** The front door serves the built app: hashed files immutable for a year, the rest `no-cache` with a strong ETag per coding, `br`/`gzip` by q, HTML with the CSP of `createAppShellPolicies`. Exact built paths only. **Seam:** `index.html` is served without starting the wiki, after `decide()`, only for a connected wiki and a plain load
+
+## Heading renames from every source (`heading-renames` branch)
+
+Plan `plans/heading-renames.md`, work packages WP1–WP7. Rows are added by the pull request that changes the module.
+
+| Block | Module | Notes |
+| --- | --- | --- |
+| WP4 | `git-heading-renames.ts`, `server-factory.ts` (`endHandedGitMove`, `updateLinksAfterGitMove`), `sync-engine.ts` (`onInterimCommit`), `api-extension.ts` (`gitMoveLinkRewriter`) | **Seam:** writes pages and commits after pulled changes are handed to open pages. Runs only for a within-branch move whose head moved, never in sync mode `follow` or on a branch switch. Compares only incoming changes: from the sync engine's own `Auto-save: interim before merge` commit when one was made during the move (a pull or a push retry), else from the old head, to the new head. Lists changed pages with `git diff --raw -M` (at most 500, a warning when cut) and reads both sides in one `git cat-file --batch`. Queued after the move is released and not awaited by the sync cycle; on stop no new step starts, a running one stops between pages and commits what it rewrote. Pages whose rewrite touches a page in conflict are skipped. One commit as the generator writer, carried by the next push |

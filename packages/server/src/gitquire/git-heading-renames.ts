@@ -159,10 +159,7 @@ async function listChangedPages(
   return parseRawDiff(raw.toString('utf-8'));
 }
 
-async function readBlobs(
-  cwd: string,
-  blobs: readonly string[],
-): Promise<Map<string, string>> {
+async function readBlobs(cwd: string, blobs: readonly string[]): Promise<Map<string, string>> {
   const wanted = [...new Set(blobs)];
   const contents = new Map<string, string>();
   if (wanted.length === 0) return contents;
@@ -223,6 +220,7 @@ function gitHeadingRenamesSubject(renamed: readonly HeadingRename[]): string {
 export async function applyGitMoveLinkWork(
   work: GitMoveLinkWork,
   rewriter: GitMoveLinkRewriter,
+  shouldStop: () => boolean = () => false,
 ): Promise<GitMoveLinkOutcome> {
   const outcome: GitMoveLinkOutcome = {
     rewrittenDocs: [],
@@ -232,7 +230,14 @@ export async function applyGitMoveLinkWork(
   };
   const applied: HeadingRename[] = [];
   const rewritten = new Set<string>();
-  for (const rename of work.headingRenames) {
+  for (const [index, rename] of work.headingRenames.entries()) {
+    if (shouldStop()) {
+      log.info(
+        { left: work.headingRenames.length - index },
+        '[git-heading-renames] stopping: the server is shutting down',
+      );
+      break;
+    }
     try {
       const result = await rewriter.performHeadingRename(rename, {
         includeSourcePage: true,

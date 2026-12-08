@@ -105,12 +105,15 @@ async function boot(wiki: Wiki): Promise<ServerInstance> {
   return server;
 }
 
-async function pullNow(server: ServerInstance): Promise<string> {
+async function pullNow(
+  server: ServerInstance,
+  invocation: 'explicit' | 'sync' = 'explicit',
+): Promise<string> {
   const engine = server.syncEngine;
   if (!engine) throw new Error('no sync engine');
   const deadline = Date.now() + 20_000;
   for (;;) {
-    const outcome = await engine.pullOnce();
+    const outcome = await engine.pullOnce(invocation);
     if (outcome !== 'refused' || Date.now() > deadline) return outcome;
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
@@ -257,6 +260,31 @@ describe('applyGitMoveLinkWork', () => {
     ).toBe(true);
   });
 
+  test('stops between pages when asked and commits what it already rewrote', async () => {
+    const committed: string[][] = [];
+    let stopping = false;
+    const outcome = await applyGitMoveLinkWork(
+      {
+        headingRenames: [
+          { docName: 'a', renames: [setup] },
+          { docName: 'b', renames: [setup] },
+        ],
+      },
+      {
+        performHeadingRename: async (rename) => {
+          stopping = true;
+          return { rewrittenDocs: [{ docName: rename.docName, rewrites: 1 }] };
+        },
+        commitLinkRewrites: async (entries) => {
+          committed.push(entries.map((entry) => entry.docName));
+        },
+      },
+      () => stopping,
+    );
+    expect(outcome.rewrittenDocs).toEqual(['a']);
+    expect(committed).toEqual([['a']]);
+  });
+
   test('makes no commit when nothing needed rewriting', async () => {
     let commits = 0;
     const outcome = await applyGitMoveLinkWork(
@@ -281,6 +309,7 @@ describe('links follow heading renames that arrive through Git', () => {
     const before = originCommitCount(wiki);
 
     expect(await pullNow(server)).toBe('succeeded');
+    await server.settleGitMoveLinks();
 
     expect(read(wiki, 'other.md')).toBe(OTHER_FIXED);
     expect(read(wiki, 'guide.md')).toBe(GUIDE_FIXED);
@@ -311,12 +340,48 @@ describe('links follow heading renames that arrive through Git', () => {
     const before = originCommitCount(wiki);
 
     expect(await pullNow(server)).toBe('succeeded');
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    await server.settleGitMoveLinks();
 
     expect(read(wiki, 'other.md')).toBe(OTHER_FIXED);
     expect(git(['status', '--porcelain'], wiki.project)).toBe('');
     await server.syncEngine?.pushOnce();
     expect(originCommitCount(wiki)).toBe(before);
+  }, 60_000);
+
+  test('a heading renamed locally is not taken for a Git rename when a pull merges other changes', async () => {
+    const wiki = wikiWithRemote('full');
+    const server = await boot(wiki);
+    write(wiki.project, 'guide.md', GUIDE_RENAMED);
+    pushFromSender(wiki, { 'notes.md': '# Notes\n\nNew page.\n' }, 'Add notes');
+
+    expect(await pullNow(server, 'sync')).toBe('succeeded');
+    await server.settleGitMoveLinks();
+
+    expect(git(['log', '-1', '--format=%s', 'HEAD^1'], wiki.project)).toBe(
+      'Auto-save: interim before merge',
+    );
+    expect(read(wiki, 'guide.md')).toBe(GUIDE_RENAMED);
+    expect(read(wiki, 'other.md')).toBe(OTHER);
+    const history = await readShadowLog(wiki.project, 'other.md', 10);
+    expect(history.commits.some((commit) => commit.writerId === GQ_GENERATOR_WRITER.id)).toBe(
+      false,
+    );
+  }, 60_000);
+
+  test('an incoming heading rename merged over local edits is still followed', async () => {
+    const wiki = wikiWithRemote('full');
+    const server = await boot(wiki);
+    write(wiki.project, 'local.md', '# Local\n\nUnsaved work.\n');
+    pushFromSender(wiki, { 'guide.md': GUIDE_RENAMED }, 'Rename the setup heading');
+
+    expect(await pullNow(server, 'sync')).toBe('succeeded');
+    await server.settleGitMoveLinks();
+
+    expect(git(['log', '-1', '--format=%s', 'HEAD^1'], wiki.project)).toBe(
+      'Auto-save: interim before merge',
+    );
+    expect(read(wiki, 'other.md')).toBe(OTHER_FIXED);
+    expect(read(wiki, 'guide.md')).toBe(GUIDE_FIXED);
   }, 60_000);
 
   test('pull-only wikis leave the links alone', async () => {
@@ -327,7 +392,7 @@ describe('links follow heading renames that arrive through Git', () => {
 
     await pullNow(server);
     await waitFor(() => git(['rev-parse', 'HEAD'], wiki.project) === target);
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    await server.settleGitMoveLinks();
 
     expect(read(wiki, 'guide.md')).toBe(GUIDE_RENAMED);
     expect(read(wiki, 'other.md')).toBe(OTHER);
@@ -344,7 +409,7 @@ describe('links follow heading renames that arrive through Git', () => {
     await server.runGitMove(async () => {
       git(['checkout', '--quiet', 'renamed'], wiki.project);
     });
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    await server.settleGitMoveLinks();
     expect(read(wiki, 'guide.md')).toBe(GUIDE_RENAMED);
     expect(read(wiki, 'other.md')).toBe(OTHER);
 
@@ -355,6 +420,7 @@ describe('links follow heading renames that arrive through Git', () => {
     await server.runGitMove(async () => {
       git(['pull', '--quiet', '--ff-only', 'origin', 'main'], wiki.project);
     });
+    await server.settleGitMoveLinks();
     expect(read(wiki, 'other.md')).toBe(OTHER_FIXED);
     expect(read(wiki, 'guide.md')).toBe(GUIDE_FIXED);
   }, 60_000);
@@ -372,6 +438,7 @@ describe('links follow heading renames that arrive through Git', () => {
     await server.runGitMove(async () => {
       git(['pull', '--quiet', '--ff-only', 'origin', 'main'], wiki.project);
     });
+    await server.settleGitMoveLinks();
 
     expect(read(wiki, 'guide.md')).toBe(GUIDE_RENAMED);
     expect(read(wiki, 'other.md')).toBe(OTHER);

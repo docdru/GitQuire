@@ -213,7 +213,6 @@ import {
   applyGitMoveLinkWork,
   collectGitMoveLinkWork,
   type GitMoveLinkRewriter,
-  type GitMoveLinkWork,
 } from './gitquire/git-heading-renames.ts';
 import { sessionPrincipalForAuthPayload } from './gitquire/principal-directory.ts';
 import { projectStopState } from './gitquire/process-pool/stop-state.ts';
@@ -379,6 +378,7 @@ interface GitMoveEnd {
 
 interface HandedGitMove {
   oldHead: string | null;
+  compareFrom: string | null;
   oldBranch: string | null;
   top: string | null;
   dirty: string[];
@@ -494,6 +494,7 @@ export interface ServerInstance {
   readonly resolveTrackedFile: (relativePath: string) => string | undefined;
   readonly recheckDisk: () => Promise<RecheckResult>;
   readonly runGitMove: <T>(step: () => Promise<T>) => Promise<T>;
+  readonly settleGitMoveLinks: () => Promise<void>;
 }
 
 export type FinalPushOutcome = 'pushed' | 'skipped' | 'failed' | 'timeout';
@@ -731,6 +732,8 @@ export function createServer(options: ServerOptions): ServerInstance {
     end: (holder: string, info: GitMoveEnd) => Promise<void>;
   } | null = null;
   let gitMoveLinkRewriter: GitMoveLinkRewriter | null = null;
+  let gitMoveLinkQueue: Promise<void> = Promise.resolve();
+  let gitMoveLinksClosed = false;
   const gitMoveAdmissions = new Map<string, () => void>();
   const releaseGitMoveAdmission = (holder: string): void => {
     const release = gitMoveAdmissions.get(holder);
@@ -872,6 +875,7 @@ export function createServer(options: ServerOptions): ServerInstance {
     const holdId = `${owner}#${handedGitMoveCount}`;
     const move: HandedGitMove = {
       oldHead: head.oid,
+      compareFrom: head.oid,
       oldBranch: head.branch,
       top: null,
       dirty: [],
@@ -905,12 +909,12 @@ export function createServer(options: ServerOptions): ServerInstance {
     if (start.holders > 0) return;
     handedGitMoves.delete(owner);
     const { holdId } = start;
-    let linkWork: GitMoveLinkWork | null = null;
+    let linkRange: { from: string; to: string } | null = null;
     try {
       const head = readProjectHeadState(projectDir);
       const batchKind = gitMoveKind(start.oldBranch, head.branch);
       if (batchKind === 'within-branch') {
-        linkWork = await collectLinkWorkAfterGitMove(owner, start.oldHead, head.oid);
+        linkRange = linkRangeOfGitMove(start.compareFrom, head.oid);
         let paths: string[] | 'all' = 'all';
         if (start.top !== null) {
           try {
@@ -955,36 +959,56 @@ export function createServer(options: ServerOptions): ServerInstance {
         });
       }
     }
-    if (linkWork !== null) await applyLinkWorkAfterGitMove(owner, linkWork);
+    if (linkRange !== null) queueLinksAfterGitMove(owner, linkRange);
   }
 
-  async function collectLinkWorkAfterGitMove(
-    owner: string,
-    oldHead: string | null,
-    newHead: string | null,
-  ): Promise<GitMoveLinkWork | null> {
-    if (oldHead === null || newHead === null || oldHead === newHead) return null;
+  function noteLocalCommitInGitMove(owner: string, commit: string): void {
+    const move = handedGitMoves.get(owner);
+    if (move !== undefined) move.compareFrom = commit;
+  }
+
+  function linkRangeOfGitMove(
+    from: string | null,
+    to: string | null,
+  ): { from: string; to: string } | null {
+    if (from === null || to === null || from === to) return null;
     if (syncEngine?.getMode() === 'follow') return null;
+    return { from, to };
+  }
+
+  function queueLinksAfterGitMove(owner: string, range: { from: string; to: string }): void {
+    if (gitMoveLinksClosed) return;
+    gitMoveLinkQueue = gitMoveLinkQueue.then(() => updateLinksAfterGitMove(owner, range));
+  }
+
+  async function updateLinksAfterGitMove(
+    owner: string,
+    range: { from: string; to: string },
+  ): Promise<void> {
+    const rewriter = gitMoveLinkRewriter;
+    if (gitMoveLinksClosed || rewriter === null) return;
+    let work: Awaited<ReturnType<typeof collectGitMoveLinkWork>>;
     try {
-      const work = await collectGitMoveLinkWork({
+      work = await collectGitMoveLinkWork({
         contentDir: resolve(contentDir),
-        oldHead,
-        newHead,
+        oldHead: range.from,
+        newHead: range.to,
       });
-      return work.headingRenames.length > 0 ? work : null;
     } catch (err) {
       log.warn({ err, owner }, '[batch] could not compare headings across a Git move');
-      return null;
+      return;
     }
-  }
-
-  async function applyLinkWorkAfterGitMove(owner: string, work: GitMoveLinkWork): Promise<void> {
-    if (gitMoveLinkRewriter === null) return;
+    if (work.headingRenames.length === 0) return;
     try {
-      await applyGitMoveLinkWork(work, gitMoveLinkRewriter);
+      await applyGitMoveLinkWork(work, rewriter, () => gitMoveLinksClosed);
     } catch (err) {
       log.error({ err, owner }, '[batch] updating links after a Git move failed');
     }
+  }
+
+  function closeGitMoveLinks(): Promise<void> {
+    gitMoveLinksClosed = true;
+    return gitMoveLinkQueue;
   }
 
   async function rereadFromDisk(): Promise<DocumentRereadSuccess> {
@@ -5104,7 +5128,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         }
       };
       shutdownAllowsUnload = true;
-      const authShutdown = Promise.allSettled([shutdownLocalOps()]);
+      const authShutdown = Promise.allSettled([shutdownLocalOps(), closeGitMoveLinks()]);
       let authResult: PromiseSettledResult<void> | undefined;
       try {
         [authResult] = await joinPrelude(authShutdown, 'mutation-drain');
@@ -6284,6 +6308,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         tokenStore: options.tokenStore,
         checkPushPermissionFn: options.checkPushPermissionFn,
         setBatchInProgress: batchFlagFor('sync-engine'),
+        onInterimCommit: (commit) => noteLocalCommitInGitMove('sync-engine', commit),
         onStateChange: (state) => {
           log.info({ state }, `[sync] state → ${state}`);
         },
@@ -6404,6 +6429,13 @@ export function createServer(options: ServerOptions): ServerInstance {
       } finally {
         await handOver(false);
       }
+    },
+    settleGitMoveLinks: async () => {
+      let settled: Promise<void>;
+      do {
+        settled = gitMoveLinkQueue;
+        await settled;
+      } while (settled !== gitMoveLinkQueue);
     },
   };
 }

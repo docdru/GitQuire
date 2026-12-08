@@ -78,6 +78,7 @@ agent text; it lands last. (There is no WP5: disk edits were dropped, see below.
 - After the re-read of the batch has finished, run `_performHeadingRename(..., { includeSourcePage: true, origin: 'git' })` for each page, then one GitQuire commit `Update links to renamed headings` that the normal push carries back. In a draft instance the same happens on the draft branch.
 - Skip pages in conflict (the existing `assertRewriteTargetsNotConflicted` path) and skip the whole step for branch switches.
 - Sync mode `follow` (pull only): skip the step (D2).
+- Compare only incoming changes: when the sync engine wrote its `Auto-save: interim before merge` commit of local edits during the move, compare from that commit, not from `oldHead`, so a heading renamed in the editor is not taken for a Git rename. The step is queued after the move is released, so the sync cycle does not wait for it; on stop it starts nothing new and stops between pages.
 - Performance: cap the number of pages compared per pull (e.g. 500) and log when the cap cuts in; reading blobs uses one `git cat-file --batch`.
 - Tests with the sync-engine test repos: push a rename from a second clone, pull, check links and the follow-up commit; push that already fixes the links gives no extra commit.
 
