@@ -8,6 +8,7 @@ import { bearerToken, sendJson } from '../http-util.ts';
 import { createOAuthServer, type OAuthServer } from '../oauth-server.ts';
 import type { PersonTickets } from '../people/ticket.ts';
 import { encodeAgentFeatures } from '../request-person.ts';
+import type { StatusEventSink } from '../status/events.ts';
 import type { DoorPerson } from './access.ts';
 import { type DoorHostEntry, type DoorHosts, personIdOn } from './door-hosts.ts';
 import { createDoorMcp, type DoorMcp } from './mcp.ts';
@@ -26,6 +27,7 @@ export interface DoorAgentsDeps {
   sessionUser: (req: IncomingMessage, hostKey: string) => SessionUser | undefined;
   tickets?: PersonTickets;
   agentMode?: (person: string) => 'live' | 'draft';
+  events?: StatusEventSink;
   log: GateLogger;
   stores?: ReadonlyMap<string, AgentTokenStore>;
   sweepMs?: number;
@@ -183,6 +185,7 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
             ticketFor: (wiki: WikiRecord, person: { id: number; login: string }) =>
               tickets.issue(wiki.key, personIdOn(entry.names, person.id), person.login),
           }),
+      ...(deps.events === undefined ? {} : { events: deps.events }),
       log,
       now: deps.now,
     });
