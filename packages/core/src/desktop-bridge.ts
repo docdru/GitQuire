@@ -154,17 +154,6 @@ export type GqLocalOpAuthEvent =
     }
   | { type: 'error'; message: string };
 
-export type GqLocalOpCloneEvent =
-  | { type: 'progress'; phase: string; pct: number }
-  | { type: 'complete'; dir: string }
-  | { type: 'branch-fallback'; branch: string }
-  | {
-      type: 'error';
-      message: string;
-      code?: 'unsafe-symlinks';
-      refusedSymlinkPaths?: string[];
-    };
-
 export type GqLocalOpAuthStatusResponse =
   | {
       authenticated: true;

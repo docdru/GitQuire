@@ -42,7 +42,6 @@ export default {
     '{tech-probes,reports,specs}/**': ['files', 'exports', 'types'],
     'tests/integration/**': ['files'],
     'packages/core/src/desktop-bridge.ts': ['files', 'types'],
-    'packages/app/src/components/CloneDialog.tsx': ['files'],
     'docs/content/**/*.mdx': ['files'],
     'docs/_snippets/**/*.mdx': ['files'],
     'packages/app/src/components/McpConsentDialogBody.tsx': ['duplicates'],

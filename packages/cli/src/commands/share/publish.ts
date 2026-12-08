@@ -21,7 +21,7 @@ import {
   buildCloneEnv,
   buildCloneGitOptions,
   resolveSelfCliArgs,
-} from '../clone.ts';
+} from '../git-remote-auth.ts';
 
 interface PublishOptions {
   host: string;

@@ -724,9 +724,6 @@ msgstr "Ya existe aquí una plantilla llamada <0>{trimmedSlug}</0>. Al guardar s
 msgid "A title, description, tags — anything that describes this folder."
 msgstr "Un título, una descripción, etiquetas: cualquier cosa que describa esta carpeta."
 
-msgid "A token added here only applies to HTTPS remotes, and this project's remote doesn't use HTTPS."
-msgstr "Un token añadido aquí solo se aplica a remotos HTTPS, y el remoto de este proyecto no usa HTTPS."
-
 msgid "A variable needs two braces on each side, such as {filenameVariable}."
 msgstr "Una variable necesita dos llaves a cada lado, como {filenameVariable}."
 
@@ -762,9 +759,6 @@ msgstr "Aceptar su eliminación"
 
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
-
-msgid "Access token"
-msgstr "Token de acceso"
 
 msgid "Action item"
 msgstr ""
@@ -816,9 +810,6 @@ msgstr "Añadir un paquete inicial"
 
 msgid "Add a wiki"
 msgstr "Añadir una wiki"
-
-msgid "Add an access token for a GitLab, Gitea, Bitbucket, Azure DevOps or self-hosted git server. Without one, git uses the credentials it already has saved for that host; with one, GitQuire uses the token instead."
-msgstr "Añade un token de acceso para un servidor GitLab, Gitea, Bitbucket, Azure DevOps o git autoalojado. Sin él, git usa las credenciales que ya tiene guardadas para ese host; con él, GitQuire usa el token en su lugar."
 
 msgid "Add an API key"
 msgstr ""
@@ -889,9 +880,6 @@ msgstr "Añadir etiqueta"
 msgid "Add the next matching source selection."
 msgstr "Añade la siguiente coincidencia de la selección de origen."
 
-msgid "Add token"
-msgstr "Añadir token"
-
 msgid "Add value"
 msgstr "Añadir valor"
 
@@ -900,9 +888,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "Añadido"
-
-msgid "Adding"
-msgstr "Añadiendo"
 
 msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
 msgstr "Ajusta el tamaño y el tiempo de espera de las solicitudes de indexación para servidores de embeddings lentos o con poca memoria. La mayoría de las configuraciones deberían mantener los valores predeterminados."
@@ -1174,9 +1159,6 @@ msgstr "Los adjuntos deben sumar menos de 3 MB."
 msgid "Authenticated as {login}."
 msgstr "Autenticado como {login}."
 
-msgid "Authentication failed for this git host. Add a token for it in Settings, or replace the one stored."
-msgstr "Falló la autenticación en este host de git. Añade un token para él en Ajustes, o reemplaza el que está guardado."
-
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "Contenido autoritativo; se replica literalmente allí donde se referencia."
 
@@ -1280,10 +1262,6 @@ msgstr "Encabezado de sección grande."
 msgid "Bird wiki"
 msgstr "Wiki de aves"
 
-msgctxt "settings search keyword"
-msgid "Bitbucket"
-msgstr "Bitbucket"
-
 msgid "Blank note"
 msgstr "Nota en blanco"
 
@@ -1340,9 +1318,6 @@ msgstr ""
 
 msgid "Browse hundreds of themes"
 msgstr "Explorar cientos de temas"
-
-msgid "Browse your repos:"
-msgstr "Explora tus repositorios:"
 
 msgid "Build a competitor research knowledge base. Start with an overview page, then add cross-linked pages for each competitor, their products and pricing, and the sources behind every claim."
 msgstr "Crea una base de conocimiento de investigación de la competencia. Empieza con una página general y añade después páginas enlazadas entre sí para cada competidor, sus productos y precios, y las fuentes que respaldan cada afirmación."
@@ -1477,9 +1452,6 @@ msgstr "Buscando actualizaciones"
 msgid "Checking links"
 msgstr "Comprobando enlaces"
 
-msgid "Checking out files"
-msgstr "Extrayendo archivos"
-
 msgid "Checking sign-in status"
 msgstr "Comprobando el estado de la sesión"
 
@@ -1557,36 +1529,6 @@ msgstr "Haz clic para añadirlos y completarlos"
 
 msgid "Click to expand"
 msgstr "Haz clic para expandir"
-
-msgid "Clone"
-msgstr "Clonar"
-
-msgid "Clone complete — opening project"
-msgstr "Clonación completada: abriendo el proyecto"
-
-msgid "Clone failed — check the URL and try again ({status})"
-msgstr "No se pudo clonar: revisa la URL e inténtalo de nuevo ({status})"
-
-msgid "Clone failed — connection error"
-msgstr "No se pudo clonar: error de conexión"
-
-msgid "Clone failed — empty response body"
-msgstr "No se pudo clonar: el cuerpo de la respuesta está vacío"
-
-msgid "Clone failed: {cloneError}"
-msgstr "No se pudo clonar: {cloneError}"
-
-msgid "Clone failed: {title}"
-msgstr "No se pudo clonar: {title}"
-
-msgid "Clone from GitHub"
-msgstr "Clonar desde GitHub"
-
-msgid "Clone stream ended unexpectedly — check if the clone completed"
-msgstr "El flujo de clonación terminó de forma inesperada: comprueba si la clonación se completó"
-
-msgid "Cloning"
-msgstr "Clonando"
 
 msgid "Close"
 msgstr "Cerrar"
@@ -1723,9 +1665,6 @@ msgstr "Comunidad"
 msgid "Competitor research"
 msgstr "Investigación de la competencia"
 
-msgid "Complete"
-msgstr "Completo"
-
 msgid "Component boundary navigation"
 msgstr "Navegación por los límites de los componentes"
 
@@ -1761,9 +1700,6 @@ msgstr "Conflictos"
 
 msgid "Conflicts remaining: {liveRemaining}."
 msgstr "Conflictos restantes: {liveRemaining}."
-
-msgid "Connect"
-msgstr "Conectar"
 
 msgid "Connect a GitHub account to browse and publish GitHub repositories."
 msgstr "Conecta una cuenta de GitHub para explorar y publicar repositorios de GitHub."
@@ -1830,9 +1766,6 @@ msgstr "Reglas de contenido"
 
 msgid "Content rules not yet loaded — try again in a moment"
 msgstr "Las reglas de contenido aún no se han cargado; inténtalo de nuevo en un momento"
-
-msgid "Continue in browser"
-msgstr "Continuar en el navegador"
 
 msgid "Convert"
 msgstr "Convertir"
@@ -2211,9 +2144,6 @@ msgstr "Crea un archivo a partir del documento o la carpeta actuales."
 
 msgid "Create a new list item from the current list item."
 msgstr "Crea un elemento de lista nuevo a partir del elemento actual."
-
-msgid "Create a token on {host}"
-msgstr "Crear un token en {host}"
 
 msgid "Create and open"
 msgstr ""
@@ -2876,9 +2806,6 @@ msgstr ""
 msgid "Enter a number of seconds between {minimum} and {maximum}."
 msgstr "Introduce un número de segundos entre {minimum} y {maximum}."
 
-msgid "Enter a repository URL or owner/repo"
-msgstr "Escribe una URL de repositorio o propietario/repositorio"
-
 msgid "Enter a title for this template."
 msgstr "Escribe un título para esta plantilla."
 
@@ -2899,9 +2826,6 @@ msgstr "Introduce al menos 3 caracteres para buscar por significado."
 
 msgid "Enter it again"
 msgstr ""
-
-msgid "Enter the host name git connects to, with an optional :port and no scheme or path, for example git.example.com."
-msgstr "Escribe el nombre del host al que se conecta git, con un :port opcional y sin esquema ni ruta, por ejemplo git.example.com."
 
 msgctxt "settings search keyword"
 msgid "enterprise"
@@ -3161,9 +3085,6 @@ msgstr "No se pudo guardar el ajuste de tema"
 
 msgid "Failed to start sign-in — try again"
 msgstr "No se pudo iniciar la sesión: inténtalo de nuevo"
-
-msgid "Failed to store the token — try again"
-msgstr "No se pudo guardar el token: inténtalo de nuevo"
 
 msgid "Failed to update attachment location — {detail}"
 msgstr "No se pudo actualizar la ubicación de los adjuntos — {detail}"
@@ -3466,10 +3387,6 @@ msgstr "Falta la sesión de GitHub o ha caducado. Vuelve a conectarte para reanu
 msgid "github.com is always recognized, so it doesn't need to be added."
 msgstr "github.com siempre se reconoce, así que no hace falta agregarlo."
 
-msgctxt "settings search keyword"
-msgid "GitLab"
-msgstr "GitLab"
-
 msgid "GitQuire can't sign in to GitHub for this project."
 msgstr "GitQuire no puede iniciar sesión en GitHub para este proyecto."
 
@@ -3484,9 +3401,6 @@ msgstr "GitQuire no pudo comunicarse con el servidor del proyecto para comprobar
 
 msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
 msgstr "GitQuire crea y mantiene un archivo de navegación llamado index.md en cada carpeta que contiene Markdown."
-
-msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "GitQuire no tiene ninguna credencial guardada para este host. Añade un token en Ajustes, o deja que git use las credenciales que ya tiene."
 
 msgid "GitQuire is using this GitHub account."
 msgstr "GitQuire está usando esta cuenta de GitHub."
@@ -3713,9 +3627,6 @@ msgstr "Tira horizontal de pastillas con el panel activo debajo; haz clic en una
 msgid "Horizontal rule that divides sections."
 msgstr "Línea horizontal que separa secciones."
 
-msgid "Host"
-msgstr "Host"
-
 msgid "Hotkeys"
 msgstr "Atajos de teclado"
 
@@ -3745,9 +3656,6 @@ msgstr "HTML"
 
 msgid "HTML preview"
 msgstr "Vista previa del HTML"
-
-msgid "https://github.com/owner/repo or owner/repo"
-msgstr "https://github.com/propietario/repo o propietario/repo"
 
 msgid "Hubs"
 msgstr "Índices"
@@ -3905,9 +3813,6 @@ msgstr "Falló la inicialización: {errorDetail}"
 msgid "Initialize starter pack"
 msgstr "Inicializar el paquete inicial"
 
-msgid "Initializing project"
-msgstr "Inicializando el proyecto"
-
 msgid "Inline code"
 msgstr "Código en línea"
 
@@ -3967,9 +3872,6 @@ msgstr ""
 
 msgid "Insert, delete, move, copy, and indent source editor lines through CodeMirror's default keymap."
 msgstr "Inserta, elimina, mueve, copia y sangra líneas del editor de código con el mapa de teclas por defecto de CodeMirror."
-
-msgid "Install the gh CLI"
-msgstr "Instalar la CLI de gh"
 
 msgid "Invalid color value"
 msgstr "Valor de color no válido"
@@ -4235,9 +4137,6 @@ msgstr "Cargando la vista previa"
 msgid "Loading relation names"
 msgstr ""
 
-msgid "Loading repositories"
-msgstr "Cargando repositorios"
-
 msgid "Loading settings"
 msgstr "Cargando ajustes"
 
@@ -4276,9 +4175,6 @@ msgstr "No se pudieron borrar los datos locales de colaboración de \"{docName}\
 
 msgid "Local commits are keeping this copy from updating"
 msgstr "Hay commits locales que impiden actualizar esta copia"
-
-msgid "Local path"
-msgstr "Ruta local"
 
 msgid "Lone ! — negation needs a pattern after it."
 msgstr ""
@@ -4329,7 +4225,7 @@ msgid "Manage hidden files in Settings → Ignore patterns."
 msgstr "Gestiona los archivos ocultos en Ajustes → Patrones de exclusión."
 
 msgid "Manage the accounts and access tokens GitQuire uses to connect to your git hosts."
-msgstr "Gestiona las cuentas y los tokens de acceso que GitQuire usa para conectarse a tus hosts de git."
+msgstr ""
 
 msgid "Manual"
 msgstr "Manual"
@@ -4808,9 +4704,6 @@ msgstr "No hay cambios de contenido en esta versión."
 msgid "No content changes in this version"
 msgstr "No hay cambios de contenido en esta versión"
 
-msgid "No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "No hay ninguna credencial guardada para este host de git. Añade un token en Ajustes, o deja que git use las credenciales que ya tiene."
-
 msgid "No disconnected pages. Pages appear here only when they have no incoming and no outgoing graph edges."
 msgstr "No hay páginas desconectadas. Aquí solo aparecen las páginas sin aristas entrantes ni salientes en el grafo."
 
@@ -4904,9 +4797,6 @@ msgstr "Ningún documento coincide"
 msgid "No matching paths"
 msgstr "Ninguna ruta coincide"
 
-msgid "No matching repositories."
-msgstr "Ningún repositorio coincide."
-
 msgid "No mentions in pages match."
 msgstr ""
 
@@ -4978,9 +4868,6 @@ msgstr ""
 
 msgid "No relation is named like \"{trimmed}\" yet. Keep typing to use it as a new one."
 msgstr ""
-
-msgid "No repositories found on your GitHub account."
-msgstr "No se encontraron repositorios en tu cuenta de GitHub."
 
 msgid "no response"
 msgstr "sin respuesta"
@@ -5336,20 +5223,11 @@ msgstr ""
 msgid "Opening the live wiki…"
 msgstr ""
 
-msgid "Opens a folder picker to choose where to clone the repository."
-msgstr "Abre un selector de carpetas para elegir dónde clonar el repositorio."
-
 msgid "Opens in a new tab"
 msgstr "Se abre en una pestaña nueva"
 
 msgid "or create a new file <0/>"
 msgstr "o crea un archivo nuevo <0/>"
-
-msgid "or paste a token"
-msgstr "o pega un token"
-
-msgid "Or to use browser sign-in instead:"
-msgstr "O bien, para usar el inicio de sesión desde el navegador:"
 
 msgid "Ordered list"
 msgstr "Lista numerada"
@@ -5374,9 +5252,6 @@ msgstr "Huérfanas"
 
 msgid "Other"
 msgstr "Otro"
-
-msgid "Other Git hosts"
-msgstr "Otros hosts de Git"
 
 msgid "Other wikis, {0} unread"
 msgstr "Otras wikis, {0} sin leer"
@@ -5492,9 +5367,6 @@ msgstr "Falló el análisis"
 msgid "Paste a base16 theme"
 msgstr "Pega un tema base16"
 
-msgid "Paste a personal access token for <0>{host}</0>."
-msgstr "Pega un token de acceso personal para <0>{host}</0>."
-
 msgid "Paste duplicate"
 msgstr "Pegar duplicado"
 
@@ -5506,9 +5378,6 @@ msgstr "Pega la URL de la imagen o haz clic en subir"
 
 msgid "Paste link"
 msgstr "Pegar enlace"
-
-msgid "Paste URL, owner/repo, or search your repos"
-msgstr "Pega una URL, propietario/repo, o busca en tus repositorios"
 
 msgid "Paste was incomplete — {chunksCompleted} of {totalChunks} chunks landed.{restoreSuffix}"
 msgstr "El pegado quedó incompleto: llegaron {chunksCompleted} de {totalChunks} fragmentos.{restoreSuffix}"
@@ -5573,9 +5442,6 @@ msgstr "rendimiento"
 
 msgid "Person"
 msgstr ""
-
-msgid "Personal access token"
-msgstr "Token de acceso personal"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "Personal de este dispositivo. Se aplica a todos los proyectos que abras aquí y nunca se comparte con los colaboradores."
@@ -5685,9 +5551,6 @@ msgstr ""
 msgid "Private"
 msgstr "Privado"
 
-msgid "Private repository"
-msgstr "Repositorio privado"
-
 msgid "Problem indicators in the file explorer"
 msgstr "Indicadores de problemas en el explorador de archivos"
 
@@ -5756,9 +5619,6 @@ msgstr "provisional"
 
 msgid "Public"
 msgstr "Público"
-
-msgid "Public repository"
-msgstr "Repositorio público"
 
 msgid "Publish"
 msgstr "Publicar"
@@ -5901,9 +5761,6 @@ msgstr "Carpetas y plantillas ya hechas para empezar rápido. Selecciona un paqu
 msgid "Ready?"
 msgstr ""
 
-msgid "Receiving objects"
-msgstr "Recibiendo objetos"
-
 msgid "Recently closed"
 msgstr ""
 
@@ -5915,9 +5772,6 @@ msgstr "Hay que reconectar"
 
 msgid "Reconnect required to keep syncing."
 msgstr "Se requiere volver a conectar para seguir sincronizando."
-
-msgid "Reconnect required to keep syncing. Add a token for this host in Settings, or replace the one stored."
-msgstr "Se requiere volver a conectar para seguir sincronizando. Añade un token para este host en Ajustes, o reemplaza el que está guardado."
 
 msgid "Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host."
 msgstr "Se requiere volver a conectar para seguir sincronizando. Revisa la clave SSH o las credenciales guardadas que git usa para este host."
@@ -6045,9 +5899,6 @@ msgstr "error de renderizado"
 msgid "Rendered"
 msgstr "Renderizado"
 
-msgid "Reopen this window to sign in with your browser"
-msgstr "Vuelve a abrir esta ventana para iniciar sesión con tu navegador"
-
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -6174,9 +6025,6 @@ msgstr "Resuelve el conflicto en {files} antes de eliminar."
 
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "Resuelve el conflicto en {files} y en {overflow} más antes de eliminar."
-
-msgid "Resolving deltas"
-msgstr "Resolviendo deltas"
 
 msgid "Resources"
 msgstr "Recursos"
@@ -6925,9 +6773,6 @@ msgstr "Contenido inicial"
 msgid "starter pack"
 msgstr "paquete inicial"
 
-msgid "Starting clone"
-msgstr "Empezando la clonación"
-
 msgid "Starting sign-in flow"
 msgstr "Iniciando el flujo de inicio de sesión"
 
@@ -7438,12 +7283,6 @@ msgstr "El modo de sincronización con el que empiezan tus compañeros la primer
 msgid "The template's filename (without `.md`)."
 msgstr "El nombre de archivo de la plantilla (sin `.md`)."
 
-msgid "The token needs the repo and read:user scopes."
-msgstr "El token necesita los ámbitos repo y read:user."
-
-msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
-msgstr "El nombre de usuario que git envía con el token. Algunos hosts esperan un valor fijo: escribe <0>x-bitbucket-api-token-auth</0> para un token de API de Bitbucket, <1>x-token-auth</1> para un token de acceso de repositorio o de espacio de trabajo de Bitbucket, u <2>oauth2</2> para GitLab. En Gitea, usa tu nombre de usuario de Gitea. Azure DevOps acepta cualquier valor."
-
 msgid "The workspace opened without it so the app could start."
 msgstr "El espacio de trabajo se abrió sin él para que la aplicación pudiera iniciarse."
 
@@ -7705,9 +7544,6 @@ msgstr ""
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
 
-msgid "This window can't store a token — open Settings from the main app window."
-msgstr "Esta ventana no puede guardar un token: abre Ajustes desde la ventana principal de la aplicación."
-
 msgid "Timeline"
 msgstr "Cronología"
 
@@ -7798,13 +7634,6 @@ msgstr "Activa o desactiva el subrayado."
 
 msgid "Toggles the pattern {0}/**"
 msgstr "Alterna el patrón {0}/**"
-
-msgctxt "settings search keyword"
-msgid "token"
-msgstr "token"
-
-msgid "Token stored for {login} on {host}. To remove it, run <0>{cliCommand} auth signout --host {host}</0>."
-msgstr "Token guardado para {login} en {host}. Para quitarlo, ejecuta <0>{cliCommand} auth signout --host {host}</0>."
 
 msgid "Tokens and connected apps"
 msgstr ""
@@ -8100,9 +7929,6 @@ msgstr "Usa una extensión .yaml o .yml en minúsculas"
 msgid "Use a starter pack"
 msgstr "Usar un paquete inicial"
 
-msgid "Use a token instead"
-msgstr "Usar un token en su lugar"
-
 msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
 msgstr "Usa una URL https://; http:// solo se admite para endpoints de loopback."
 
@@ -8132,9 +7958,6 @@ msgstr "Usuario"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "Los complementos de usuario son personales de este dispositivo: actívalos o desactívalos aquí. Cada complemento activado tiene su propia página bajo Complementos en la barra lateral de ajustes."
-
-msgid "Username"
-msgstr "Nombre de usuario"
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "Se está usando la variable de entorno <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (gestionada fuera de GitQuire)."
@@ -8459,9 +8282,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "Tu URL remota indica {declaredLogin}, pero no se pudieron usar las credenciales de esa cuenta."
-
-msgid "Your repositories"
-msgstr "Tus repositorios"
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "Tus consultas de búsqueda y el texto completo de las páginas que coinciden se envían a tu proveedor de embeddings (OpenAI por defecto) para calcular los embeddings."

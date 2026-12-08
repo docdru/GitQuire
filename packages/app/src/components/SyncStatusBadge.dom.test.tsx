@@ -117,9 +117,6 @@ vi.doMock('@/lib/use-settings-route', () => ({
   openSyncSettings: () => {
     settingsNavigations.push('sync');
   },
-  openAccountSettings: () => {
-    settingsNavigations.push('account');
-  },
 }));
 
 const emptyWorktree = {
@@ -324,7 +321,7 @@ describe('SyncStatusBadge helper behavior', () => {
         key: 'push',
         direction: null,
         message:
-          'Authentication failed for this git host. Add a token for it in Settings, or replace the one stored.',
+          "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it.",
       },
     ]);
     expect(
@@ -337,7 +334,7 @@ describe('SyncStatusBadge helper behavior', () => {
         key: 'sync',
         direction: null,
         message:
-          'Authentication failed for this git host. Add a token for it in Settings, or replace the one stored.',
+          "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it.",
       },
     ]);
     expect(
@@ -439,7 +436,7 @@ describe('SyncStatusBadge helper behavior', () => {
       'GitHub authentication failed. Try signing in again.',
     );
     expect(formatAuthFailureCode('auth-401', false)).toBe(
-      'Authentication failed for this git host. Add a token for it in Settings, or replace the one stored.',
+      "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it.",
     );
     expect(formatAuthFailureCode('auth-scope-mismatch', true)).toBe(
       'Your GitHub token is missing required scopes. Try signing in again.',
@@ -451,7 +448,7 @@ describe('SyncStatusBadge helper behavior', () => {
       'GitHub sign-in is missing or expired. Reconnect to resume syncing.',
     );
     expect(formatAuthFailureCode('auth-no-credential', false)).toBe(
-      'No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has.',
+      "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it.",
     );
 
     for (const code of ['auth-401', 'auth-scope-mismatch', 'auth-no-credential'] as const) {
@@ -479,7 +476,7 @@ describe('SyncStatusBadge helper behavior', () => {
         key: 'push',
         direction: null,
         message:
-          'Authentication failed for this git host. Add a token for it in Settings, or replace the one stored.',
+          "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it.",
       },
     ]);
     expect(
@@ -1172,7 +1169,7 @@ describe('SyncStatusBadge runtime behavior', () => {
     await openPopover();
 
     const region = screen.getByTestId('sync-popover-status').textContent ?? '';
-    expect(region).toContain('Authentication failed for this git host');
+    expect(region).toContain("Git couldn't authenticate with this host");
     expect(region).not.toContain('GitHub');
   });
 
@@ -1199,7 +1196,7 @@ describe('SyncStatusBadge runtime behavior', () => {
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeTruthy();
   });
 
-  test('a non-GitHub auth-error points at the stored token and offers no sign-in', async () => {
+  test('an HTTPS non-GitHub auth-error points at the credentials git uses and offers no sign-in', async () => {
     status = {
       ...baseStatus,
       state: 'auth-error',
@@ -1208,18 +1205,13 @@ describe('SyncStatusBadge runtime behavior', () => {
     await renderBadge({ onSignIn: () => {} });
     await openPopover();
 
-    const region = screen.getByTestId('sync-popover-auth-error-unverified');
-    expect(region.textContent).toBe(
-      'Reconnect required to keep syncing. Add a token for this host in Settings, or replace the one stored.',
+    expect(screen.getByTestId('sync-popover-auth-error-no-token').textContent).toBe(
+      'Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host.',
     );
-    expect(region.textContent ?? '').not.toContain('GitHub');
     expect(screen.queryByRole('button', { name: 'Sign in' })).toBeNull();
-    settingsNavigations.length = 0;
-    act(() => screen.getByRole('button', { name: 'Add token' }).click());
-    expect(settingsNavigations).toEqual(['account']);
   });
 
-  test('an SSH non-GitHub auth-error points at the SSH key and offers no token', async () => {
+  test('an SSH non-GitHub auth-error points at the SSH key', async () => {
     status = {
       ...baseStatus,
       state: 'auth-error',
@@ -1231,8 +1223,6 @@ describe('SyncStatusBadge runtime behavior', () => {
     expect(screen.getByTestId('sync-popover-auth-error-no-token').textContent).toBe(
       'Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host.',
     );
-    expect(screen.queryByTestId('sync-popover-auth-error-unverified')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Add token' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Sign in' })).toBeNull();
   });
 

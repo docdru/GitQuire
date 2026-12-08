@@ -720,9 +720,6 @@ msgstr "Templat bernama <0>{trimmedSlug}</0> sudah ada di sini. Menyimpan akan m
 msgid "A title, description, tags — anything that describes this folder."
 msgstr "Judul, deskripsi, tag — apa saja yang menggambarkan folder ini."
 
-msgid "A token added here only applies to HTTPS remotes, and this project's remote doesn't use HTTPS."
-msgstr "Token yang ditambahkan di sini hanya berlaku untuk remote HTTPS, dan remote proyek ini tidak memakai HTTPS."
-
 msgid "A variable needs two braces on each side, such as {filenameVariable}."
 msgstr "Variabel memerlukan dua kurung kurawal di setiap sisi, seperti {filenameVariable}."
 
@@ -758,9 +755,6 @@ msgstr "Terima penghapusan mereka"
 
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
-
-msgid "Access token"
-msgstr "Token akses"
 
 msgid "Action item"
 msgstr ""
@@ -812,9 +806,6 @@ msgstr "Tambahkan paket awal"
 
 msgid "Add a wiki"
 msgstr "Tambahkan wiki"
-
-msgid "Add an access token for a GitLab, Gitea, Bitbucket, Azure DevOps or self-hosted git server. Without one, git uses the credentials it already has saved for that host; with one, GitQuire uses the token instead."
-msgstr "Tambahkan token akses untuk server GitLab, Gitea, Bitbucket, Azure DevOps, atau git yang di-host sendiri. Tanpa token, git memakai kredensial yang sudah tersimpan untuk host tersebut; dengan token, GitQuire memakai token itu sebagai gantinya."
 
 msgid "Add an API key"
 msgstr ""
@@ -885,9 +876,6 @@ msgstr "Tambahkan tag"
 msgid "Add the next matching source selection."
 msgstr "Menambahkan pilihan sumber berikutnya yang cocok."
 
-msgid "Add token"
-msgstr "Tambah token"
-
 msgid "Add value"
 msgstr "Tambahkan nilai"
 
@@ -896,9 +884,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "Ditambahkan"
-
-msgid "Adding"
-msgstr "Menambahkan"
 
 msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
 msgstr "Sesuaikan ukuran dan batas waktu permintaan pengindeksan untuk server embedding yang lambat atau terbatas memori. Sebagian besar penyiapan sebaiknya mempertahankan nilai bawaan."
@@ -1170,9 +1155,6 @@ msgstr "Total lampiran harus di bawah 3 MB."
 msgid "Authenticated as {login}."
 msgstr "Diautentikasi sebagai {login}."
 
-msgid "Authentication failed for this git host. Add a token for it in Settings, or replace the one stored."
-msgstr "Autentikasi gagal untuk host git ini. Tambahkan token untuknya di Pengaturan, atau ganti token yang tersimpan."
-
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "Konten otoritatif; dicerminkan apa adanya di mana pun ia dirujuk."
 
@@ -1276,10 +1258,6 @@ msgstr "Judul bagian besar."
 msgid "Bird wiki"
 msgstr "Wiki burung"
 
-msgctxt "settings search keyword"
-msgid "Bitbucket"
-msgstr "Bitbucket"
-
 msgid "Blank note"
 msgstr "Catatan kosong"
 
@@ -1336,9 +1314,6 @@ msgstr ""
 
 msgid "Browse hundreds of themes"
 msgstr "Jelajahi ratusan tema"
-
-msgid "Browse your repos:"
-msgstr "Jelajahi repo Anda:"
 
 msgid "Build a competitor research knowledge base. Start with an overview page, then add cross-linked pages for each competitor, their products and pricing, and the sources behind every claim."
 msgstr "Bangun basis pengetahuan riset pesaing. Mulai dengan halaman ikhtisar, lalu tambahkan halaman yang saling tertaut untuk tiap pesaing, produk dan harganya, serta sumber di balik setiap klaim."
@@ -1473,9 +1448,6 @@ msgstr "Memeriksa pembaruan"
 msgid "Checking links"
 msgstr "Memeriksa tautan"
 
-msgid "Checking out files"
-msgstr "Mengambil berkas"
-
 msgid "Checking sign-in status"
 msgstr "Memeriksa status masuk"
 
@@ -1553,36 +1525,6 @@ msgstr "Klik untuk menambahkan dan mengisinya"
 
 msgid "Click to expand"
 msgstr "Klik untuk membuka"
-
-msgid "Clone"
-msgstr "Kloning"
-
-msgid "Clone complete — opening project"
-msgstr "Kloning selesai — membuka proyek"
-
-msgid "Clone failed — check the URL and try again ({status})"
-msgstr "Kloning gagal — periksa URL lalu coba lagi ({status})"
-
-msgid "Clone failed — connection error"
-msgstr "Kloning gagal — galat koneksi"
-
-msgid "Clone failed — empty response body"
-msgstr "Kloning gagal — badan respons kosong"
-
-msgid "Clone failed: {cloneError}"
-msgstr "Kloning gagal: {cloneError}"
-
-msgid "Clone failed: {title}"
-msgstr "Kloning gagal: {title}"
-
-msgid "Clone from GitHub"
-msgstr "Kloning dari GitHub"
-
-msgid "Clone stream ended unexpectedly — check if the clone completed"
-msgstr "Aliran kloning berakhir tak terduga — periksa apakah kloningnya selesai"
-
-msgid "Cloning"
-msgstr "Mengkloning"
 
 msgid "Close"
 msgstr "Tutup"
@@ -1719,9 +1661,6 @@ msgstr "Komunitas"
 msgid "Competitor research"
 msgstr "Riset pesaing"
 
-msgid "Complete"
-msgstr "Lengkap"
-
 msgid "Component boundary navigation"
 msgstr "Navigasi batas komponen"
 
@@ -1757,9 +1696,6 @@ msgstr "Konflik"
 
 msgid "Conflicts remaining: {liveRemaining}."
 msgstr "Konflik tersisa: {liveRemaining}."
-
-msgid "Connect"
-msgstr "Hubungkan"
 
 msgid "Connect a GitHub account to browse and publish GitHub repositories."
 msgstr "Hubungkan akun GitHub untuk menjelajahi dan menerbitkan repositori GitHub."
@@ -1826,9 +1762,6 @@ msgstr "Aturan konten"
 
 msgid "Content rules not yet loaded — try again in a moment"
 msgstr "Aturan konten belum dimuat — coba lagi sebentar"
-
-msgid "Continue in browser"
-msgstr "Lanjutkan di peramban"
 
 msgid "Convert"
 msgstr "Ubah"
@@ -2207,9 +2140,6 @@ msgstr "Membuat berkas dari konteks dokumen atau folder saat ini."
 
 msgid "Create a new list item from the current list item."
 msgstr "Membuat item daftar baru dari item daftar saat ini."
-
-msgid "Create a token on {host}"
-msgstr "Buat token di {host}"
 
 msgid "Create and open"
 msgstr ""
@@ -2872,9 +2802,6 @@ msgstr ""
 msgid "Enter a number of seconds between {minimum} and {maximum}."
 msgstr "Masukkan jumlah detik antara {minimum} dan {maximum}."
 
-msgid "Enter a repository URL or owner/repo"
-msgstr "Masukkan URL repositori atau pemilik/repo"
-
 msgid "Enter a title for this template."
 msgstr "Masukkan judul untuk templat ini."
 
@@ -2895,9 +2822,6 @@ msgstr "Masukkan minimal 3 karakter untuk mencari berdasarkan makna."
 
 msgid "Enter it again"
 msgstr ""
-
-msgid "Enter the host name git connects to, with an optional :port and no scheme or path, for example git.example.com."
-msgstr "Masukkan nama host yang dihubungi git, dengan :port opsional dan tanpa skema atau path, misalnya git.example.com."
 
 msgctxt "settings search keyword"
 msgid "enterprise"
@@ -3157,9 +3081,6 @@ msgstr "Gagal menyimpan pengaturan tema"
 
 msgid "Failed to start sign-in — try again"
 msgstr "Gagal memulai proses masuk — coba lagi"
-
-msgid "Failed to store the token — try again"
-msgstr "Gagal menyimpan token — coba lagi"
 
 msgid "Failed to update attachment location — {detail}"
 msgstr "Gagal memperbarui lokasi lampiran — {detail}"
@@ -3462,10 +3383,6 @@ msgstr "Status masuk GitHub tidak ada atau kedaluwarsa. Sambungkan ulang untuk m
 msgid "github.com is always recognized, so it doesn't need to be added."
 msgstr "github.com selalu dikenali, jadi tidak perlu ditambahkan."
 
-msgctxt "settings search keyword"
-msgid "GitLab"
-msgstr "GitLab"
-
 msgid "GitQuire can't sign in to GitHub for this project."
 msgstr "GitQuire tidak dapat masuk ke GitHub untuk proyek ini."
 
@@ -3480,9 +3397,6 @@ msgstr "GitQuire tidak dapat menjangkau server proyek untuk memeriksa pemelihara
 
 msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
 msgstr "GitQuire membuat dan memelihara file navigasi bernama index.md di setiap folder yang berisi Markdown."
-
-msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "GitQuire tidak menyimpan kredensial apa pun untuk host ini. Tambahkan token di Pengaturan, atau biarkan git memakai kredensial yang sudah dimilikinya."
 
 msgid "GitQuire is using this GitHub account."
 msgstr "GitQuire memakai akun GitHub ini."
@@ -3709,9 +3623,6 @@ msgstr "Deretan pil mendatar + panel aktif di bawahnya; klik sebuah pil untuk be
 msgid "Horizontal rule that divides sections."
 msgstr "Garis mendatar yang memisahkan bagian."
 
-msgid "Host"
-msgstr "Host"
-
 msgid "Hotkeys"
 msgstr "Tombol pintas"
 
@@ -3741,9 +3652,6 @@ msgstr "HTML"
 
 msgid "HTML preview"
 msgstr "Pratinjau HTML"
-
-msgid "https://github.com/owner/repo or owner/repo"
-msgstr "https://github.com/pemilik/repo atau pemilik/repo"
 
 msgid "Hubs"
 msgstr "Pusat"
@@ -3901,9 +3809,6 @@ msgstr "Inisialisasi gagal: {errorDetail}"
 msgid "Initialize starter pack"
 msgstr "Inisialisasi paket awal"
 
-msgid "Initializing project"
-msgstr "Menginisialisasi proyek"
-
 msgid "Inline code"
 msgstr "Kode sebaris"
 
@@ -3963,9 +3868,6 @@ msgstr ""
 
 msgid "Insert, delete, move, copy, and indent source editor lines through CodeMirror's default keymap."
 msgstr "Menyisipkan, menghapus, memindahkan, menyalin, dan mengindentasi baris penyunting sumber lewat peta tombol bawaan CodeMirror."
-
-msgid "Install the gh CLI"
-msgstr "Pasang CLI gh"
 
 msgid "Invalid color value"
 msgstr "Nilai warna tidak valid"
@@ -4231,9 +4133,6 @@ msgstr "Memuat pratinjau"
 msgid "Loading relation names"
 msgstr ""
 
-msgid "Loading repositories"
-msgstr "Memuat repositori"
-
 msgid "Loading settings"
 msgstr "Memuat pengaturan"
 
@@ -4272,9 +4171,6 @@ msgstr "Data kolaborasi lokal untuk \"{docName}\" tidak dapat dibersihkan. Muat 
 
 msgid "Local commits are keeping this copy from updating"
 msgstr "Commit lokal menghalangi salinan ini diperbarui"
-
-msgid "Local path"
-msgstr "Jalur lokal"
 
 msgid "Lone ! — negation needs a pattern after it."
 msgstr ""
@@ -4325,7 +4221,7 @@ msgid "Manage hidden files in Settings → Ignore patterns."
 msgstr "Kelola berkas tersembunyi di Pengaturan → Pola abaikan."
 
 msgid "Manage the accounts and access tokens GitQuire uses to connect to your git hosts."
-msgstr "Kelola akun dan token akses yang dipakai GitQuire untuk terhubung ke host git Anda."
+msgstr ""
 
 msgid "Manual"
 msgstr "Manual"
@@ -4804,9 +4700,6 @@ msgstr "Tidak ada perubahan isi pada versi ini."
 msgid "No content changes in this version"
 msgstr "Tidak ada perubahan isi pada versi ini"
 
-msgid "No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "Tidak ada kredensial yang tersimpan untuk host git ini. Tambahkan token di Pengaturan, atau biarkan git memakai kredensial yang sudah dimilikinya."
-
 msgid "No disconnected pages. Pages appear here only when they have no incoming and no outgoing graph edges."
 msgstr "Tidak ada halaman yang terputus. Halaman muncul di sini hanya bila ia tidak punya sisi graf masuk maupun keluar."
 
@@ -4900,9 +4793,6 @@ msgstr "Tidak ada dokumen yang cocok"
 msgid "No matching paths"
 msgstr "Tidak ada jalur yang cocok"
 
-msgid "No matching repositories."
-msgstr "Tidak ada repositori yang cocok."
-
 msgid "No mentions in pages match."
 msgstr ""
 
@@ -4974,9 +4864,6 @@ msgstr ""
 
 msgid "No relation is named like \"{trimmed}\" yet. Keep typing to use it as a new one."
 msgstr ""
-
-msgid "No repositories found on your GitHub account."
-msgstr "Tidak ada repositori yang ditemukan di akun GitHub Anda."
 
 msgid "no response"
 msgstr "tanpa respons"
@@ -5332,20 +5219,11 @@ msgstr ""
 msgid "Opening the live wiki…"
 msgstr ""
 
-msgid "Opens a folder picker to choose where to clone the repository."
-msgstr "Membuka pemilih folder untuk memilih tempat mengkloning repositorinya."
-
 msgid "Opens in a new tab"
 msgstr "Terbuka di tab baru"
 
 msgid "or create a new file <0/>"
 msgstr "atau buat berkas baru <0/>"
-
-msgid "or paste a token"
-msgstr "atau tempelkan sebuah token"
-
-msgid "Or to use browser sign-in instead:"
-msgstr "Atau, untuk memakai proses masuk lewat peramban:"
 
 msgid "Ordered list"
 msgstr "Daftar berurut"
@@ -5370,9 +5248,6 @@ msgstr "Yatim"
 
 msgid "Other"
 msgstr "Lainnya"
-
-msgid "Other Git hosts"
-msgstr "Host Git lainnya"
 
 msgid "Other wikis, {0} unread"
 msgstr "Wiki lain, {0} belum dibaca"
@@ -5488,9 +5363,6 @@ msgstr "Penguraian gagal"
 msgid "Paste a base16 theme"
 msgstr "Tempel tema base16"
 
-msgid "Paste a personal access token for <0>{host}</0>."
-msgstr "Tempelkan token akses pribadi untuk <0>{host}</0>."
-
 msgid "Paste duplicate"
 msgstr "Tempel gandaan"
 
@@ -5502,9 +5374,6 @@ msgstr "Tempelkan URL gambar atau klik unggah"
 
 msgid "Paste link"
 msgstr "Tempel tautan"
-
-msgid "Paste URL, owner/repo, or search your repos"
-msgstr "Tempelkan URL, pemilik/repo, atau cari di repo Anda"
 
 msgid "Paste was incomplete — {chunksCompleted} of {totalChunks} chunks landed.{restoreSuffix}"
 msgstr "Penempelan belum lengkap — {chunksCompleted} dari {totalChunks} potongan sudah masuk.{restoreSuffix}"
@@ -5569,9 +5438,6 @@ msgstr "performa"
 
 msgid "Person"
 msgstr ""
-
-msgid "Personal access token"
-msgstr "Token akses pribadi"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "Pribadi untuk perangkat ini. Berlaku untuk setiap proyek yang Anda buka di sini dan tidak pernah dibagikan ke kolaborator."
@@ -5681,9 +5547,6 @@ msgstr ""
 msgid "Private"
 msgstr "Pribadi"
 
-msgid "Private repository"
-msgstr "Repositori pribadi"
-
 msgid "Problem indicators in the file explorer"
 msgstr "Penanda masalah di penjelajah berkas"
 
@@ -5752,9 +5615,6 @@ msgstr "sementara"
 
 msgid "Public"
 msgstr "Publik"
-
-msgid "Public repository"
-msgstr "Repositori publik"
 
 msgid "Publish"
 msgstr "Terbitkan"
@@ -5897,9 +5757,6 @@ msgstr "Folder dan templat siap pakai agar Anda cepat memulai. Pilih sebuah pake
 msgid "Ready?"
 msgstr ""
 
-msgid "Receiving objects"
-msgstr "Menerima objek"
-
 msgid "Recently closed"
 msgstr ""
 
@@ -5911,9 +5768,6 @@ msgstr "Perlu menyambung ulang"
 
 msgid "Reconnect required to keep syncing."
 msgstr "Perlu menyambung ulang untuk melanjutkan sinkronisasi."
-
-msgid "Reconnect required to keep syncing. Add a token for this host in Settings, or replace the one stored."
-msgstr "Perlu menyambung ulang untuk melanjutkan sinkronisasi. Tambahkan token untuk host ini di Pengaturan, atau ganti token yang tersimpan."
 
 msgid "Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host."
 msgstr "Perlu menyambung ulang untuk melanjutkan sinkronisasi. Periksa kunci SSH atau kredensial tersimpan yang dipakai git untuk host ini."
@@ -6041,9 +5895,6 @@ msgstr "galat render"
 msgid "Rendered"
 msgstr "Dirender"
 
-msgid "Reopen this window to sign in with your browser"
-msgstr "Buka lagi jendela ini untuk masuk lewat peramban Anda"
-
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -6170,9 +6021,6 @@ msgstr "Selesaikan konflik pada {files} sebelum menghapus."
 
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "Selesaikan konflik pada {files} dan {overflow} berkas lainnya sebelum menghapus."
-
-msgid "Resolving deltas"
-msgstr "Menyelesaikan delta"
 
 msgid "Resources"
 msgstr "Sumber daya"
@@ -6921,9 +6769,6 @@ msgstr "Isi awal"
 msgid "starter pack"
 msgstr "paket awal"
 
-msgid "Starting clone"
-msgstr "Memulai kloning"
-
 msgid "Starting sign-in flow"
 msgstr "Memulai alur masuk"
 
@@ -7434,12 +7279,6 @@ msgstr "Mode sinkronisasi yang digunakan rekan tim saat pertama kali membuka pro
 msgid "The template's filename (without `.md`)."
 msgstr "Nama berkas templatnya (tanpa `.md`)."
 
-msgid "The token needs the repo and read:user scopes."
-msgstr "Token itu memerlukan cakupan repo dan read:user."
-
-msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
-msgstr "Nama pengguna yang dikirim git bersama token. Beberapa host mengharapkan nilai tetap: ketik <0>x-bitbucket-api-token-auth</0> untuk token API Bitbucket, <1>x-token-auth</1> untuk token akses repositori atau workspace Bitbucket, atau <2>oauth2</2> untuk GitLab. Untuk Gitea, gunakan nama pengguna Gitea Anda. Azure DevOps menerima nilai apa pun."
-
 msgid "The workspace opened without it so the app could start."
 msgstr "Ruang kerja terbuka tanpanya agar aplikasi dapat dimulai."
 
@@ -7701,9 +7540,6 @@ msgstr ""
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
 
-msgid "This window can't store a token — open Settings from the main app window."
-msgstr "Jendela ini tidak bisa menyimpan token — buka Pengaturan dari jendela utama aplikasi."
-
 msgid "Timeline"
 msgstr "Lini masa"
 
@@ -7794,13 +7630,6 @@ msgstr "Menyalakan atau mematikan format garis bawah."
 
 msgid "Toggles the pattern {0}/**"
 msgstr "Mengaktifkan atau menonaktifkan pola {0}/**"
-
-msgctxt "settings search keyword"
-msgid "token"
-msgstr "token"
-
-msgid "Token stored for {login} on {host}. To remove it, run <0>{cliCommand} auth signout --host {host}</0>."
-msgstr "Token disimpan untuk {login} di {host}. Untuk menghapusnya, jalankan <0>{cliCommand} auth signout --host {host}</0>."
 
 msgid "Tokens and connected apps"
 msgstr ""
@@ -8096,9 +7925,6 @@ msgstr "Pakai ekstensi .yaml atau .yml dalam huruf kecil"
 msgid "Use a starter pack"
 msgstr "Pakai paket awal"
 
-msgid "Use a token instead"
-msgstr "Pakai token saja"
-
 msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
 msgstr "Pakai URL https:// — http:// hanya diizinkan untuk endpoint loopback."
 
@@ -8128,9 +7954,6 @@ msgstr "Pengguna"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "Plugin pengguna bersifat pribadi untuk perangkat ini — nyalakan atau matikan di sini. Setiap plugin yang aktif mendapat halamannya sendiri di bawah Plugin pada bilah sisi pengaturan."
-
-msgid "Username"
-msgstr "Nama pengguna"
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "Memakai variabel lingkungan <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (dikelola di luar GitQuire)."
@@ -8455,9 +8278,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "URL remote Anda menyebut {declaredLogin}, tetapi kredensial akun itu tidak dapat digunakan."
-
-msgid "Your repositories"
-msgstr "Repositori Anda"
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "Kueri pencarian Anda dan teks lengkap halaman yang cocok dikirim ke penyedia embedding Anda (OpenAI secara bawaan) untuk menghitung embedding."

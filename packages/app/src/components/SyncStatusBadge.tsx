@@ -38,10 +38,9 @@ import { useGitWorktreeStatus } from '@/hooks/use-git-worktree-status';
 import { useConfigContext } from '@/lib/config-provider';
 import { hashFromAssetPath, hashFromDocName, isSameHash } from '@/lib/doc-hash';
 import { engineSyncMode } from '@/lib/engine-sync-mode';
-import { PERSONAL_GIT_CREDENTIALS_ENABLED } from '@/lib/gitquire/personal-git-credentials';
 import { revealEditor } from '@/lib/reveal-editor';
 import { triggerSync } from '@/lib/trigger-sync';
-import { openAccountSettings, openSyncSettings } from '@/lib/use-settings-route';
+import { openSyncSettings } from '@/lib/use-settings-route';
 import { EnableSyncConfirmDialog } from './EnableSyncConfirmDialog';
 import { SyncBlockingChanges } from './SyncBlockingChanges';
 import {
@@ -406,16 +405,12 @@ export function hasNonGitHubRemote(remote: GitSyncStatus['remote']): boolean {
   return remote != null && !isGitHubRemote(remote);
 }
 
-export function remoteTakesStoredToken(remote: GitSyncStatus['remote'] | undefined): boolean {
-  return remote?.transport === undefined || remote.transport === 'https';
-}
-
 export function formatAuthFailureCode(code: SyncErrorCode, isGitHub: boolean): string | null {
   switch (code) {
     case 'auth-401':
       return isGitHub
         ? t`GitHub authentication failed. Try signing in again.`
-        : t`Authentication failed for this git host. Add a token for it in Settings, or replace the one stored.`;
+        : t`Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it.`;
     case 'auth-scope-mismatch':
       return isGitHub
         ? t`Your GitHub token is missing required scopes. Try signing in again.`
@@ -423,7 +418,7 @@ export function formatAuthFailureCode(code: SyncErrorCode, isGitHub: boolean): s
     case 'auth-no-credential':
       return isGitHub
         ? t`GitHub sign-in is missing or expired. Reconnect to resume syncing.`
-        : t`No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has.`;
+        : t`Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it.`;
     default:
       return null;
   }
@@ -1031,23 +1026,6 @@ function UpdatedLine({
   );
 }
 
-function AddHostTokenButton() {
-  if (!PERSONAL_GIT_CREDENTIALS_ENABLED) return null;
-  return (
-    <PopoverClose asChild>
-      <Button
-        variant="outline"
-        size="xs"
-        className="self-start"
-        onClick={() => openAccountSettings()}
-        data-testid="sync-popover-add-host-token"
-      >
-        <Trans>Add token</Trans>
-      </Button>
-    </PopoverClose>
-  );
-}
-
 function PopoverBody({ status, onSignIn, onSetIdentity }: PopoverBodyProps) {
   const { t } = useLingui();
   const { conflictCount } = status;
@@ -1347,19 +1325,6 @@ function PopoverBody({ status, onSignIn, onSetIdentity }: PopoverBodyProps) {
               </Button>
             </div>
           )
-        ) : remoteTakesStoredToken(status.remote) ? (
-          <div className="flex items-start gap-2">
-            <p
-              className="min-w-0 flex-1 text-xs text-destructive"
-              data-testid="sync-popover-auth-error-unverified"
-            >
-              <Trans>
-                Reconnect required to keep syncing. Add a token for this host in Settings, or
-                replace the one stored.
-              </Trans>
-            </p>
-            <AddHostTokenButton />
-          </div>
         ) : (
           <p className="text-xs text-destructive" data-testid="sync-popover-auth-error-no-token">
             <Trans>
