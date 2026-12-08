@@ -328,6 +328,7 @@ export {
   HEADING_RENAME_MAX_TEXT_LENGTH,
   type HeadingSlugChange,
   markdownHeadings,
+  type SectionedHeading,
 } from './gitquire/heading-renames.ts';
 export {
   AUTO_DETECTABLE_LOCALES,
