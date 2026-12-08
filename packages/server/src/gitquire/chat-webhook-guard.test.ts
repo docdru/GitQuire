@@ -26,8 +26,8 @@ const none = new Set<string>();
 
 describe('wiki chat address syntax', () => {
   it('takes https addresses only, without credentials', () => {
-    expect(parseOwnWebhookUrl('https://hooks.slack.com/services/x').ok).toBe(true);
-    expect(parseOwnWebhookUrl('  https://hooks.slack.com/x  ').ok).toBe(true);
+    expect(parseOwnWebhookUrl('https://hooks.slack.com/services/x')).toMatchObject({ ok: true });
+    expect(parseOwnWebhookUrl('  https://hooks.slack.com/x  ')).toMatchObject({ ok: true });
     expect(parseOwnWebhookUrl('http://hooks.slack.com/x')).toEqual({
       ok: false,
       error: 'not-https',
