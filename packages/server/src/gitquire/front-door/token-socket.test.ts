@@ -122,9 +122,10 @@ describe('token socket of the front door', () => {
   it('hands each wiki process the key for its own chat address only', async () => {
     const mine = internalSecret();
     const socket = await listenTokenSocket({
-      wikiOfSecret: (secret) => (secret === mine ? 'github-1' : undefined),
+      wikiOfSecret: (secret) =>
+        secret === mine ? 'github-1' : secret === 'off' ? 'github-2' : undefined,
       chatWebhookKeyOf: (key) => `key-of-${key}-${'x'.repeat(32)}`,
-      repoOf: () => undefined,
+      repoOf: (key) => (key === 'github-1' ? { owner: 'team', name: 'a' } : undefined),
       tokenFor: async () => undefined,
       log: silentLog,
     });
@@ -133,6 +134,7 @@ describe('token socket of the front door', () => {
       `key-of-github-1-${'x'.repeat(32)}`,
     );
     expect(await ask('/chat-webhook-key', 'unknown', socket.path)).toBe(403);
+    expect(await ask('/chat-webhook-key', 'off', socket.path)).toBe(403);
     const without = await listenTokenSocket({
       wikiOfSecret: () => 'github-1',
       repoOf: () => undefined,
