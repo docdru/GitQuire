@@ -1050,7 +1050,7 @@ export interface HeadingRenameOptions {
   origin?: HeadingRenameOrigin;
 }
 
-const HEADING_RENAME_ORIGIN_LABELS: Record<HeadingRenameOrigin, string | null> = {
+const HEADING_RENAME_SUBJECT_SUFFIXES: Record<HeadingRenameOrigin, string | null> = {
   editor: null,
   'source-mode': 'in source mode',
   agent: 'by an agent',
@@ -1064,7 +1064,7 @@ export function headingRenameCommitSubject(
   const changes = rename.renames
     .map((change) => `${rename.docName}#${change.fromSlug} → #${change.toSlug}`)
     .join(', ');
-  const label = HEADING_RENAME_ORIGIN_LABELS[origin];
+  const label = HEADING_RENAME_SUBJECT_SUFFIXES[origin];
   return label === null ? `Renamed ${changes}` : `Renamed ${changes} ${label}`;
 }
 
