@@ -201,6 +201,37 @@ describe('render-family bounds phrasing', () => {
   });
 });
 
+describe('heading-link lines', () => {
+  const headingWarnings: AdvisoryWarning[] = [
+    {
+      kind: 'heading-links-updated',
+      docNames: ['a', 'b'],
+      message: 'Updated links to renamed headings in: a.md, b.md',
+    },
+    {
+      kind: 'heading-links-missing',
+      headings: [{ slug: 'setup', links: 3, pages: 2 }],
+      message: '3 links in 2 pages point to #setup, which no longer exists',
+    },
+    {
+      kind: 'heading-links-not-updated',
+      message: 'Links to renamed headings were not updated (#a → #b); the write itself landed.',
+    },
+  ];
+
+  test('parse and print as one short line each, in single and batch results', () => {
+    const parsed = parseAdvisoryWarnings(headingWarnings);
+    expect(parsed).toEqual(headingWarnings);
+    const expected = [
+      'Updated links to renamed headings in: a.md, b.md',
+      '⚠ 3 links in 2 pages point to #setup, which no longer exists',
+      '⚠ Links to renamed headings were not updated (#a → #b); the write itself landed.',
+    ];
+    expect(formatAdvisoryLines(parsed ?? [])).toEqual(expected);
+    expect(formatAdvisoryBriefs(parsed ?? [])).toEqual(expected);
+  });
+});
+
 const noSuchDoc: BrokenLink = {
   href: './wiki/x',
   resolvedTo: 'wiki/wiki/x',

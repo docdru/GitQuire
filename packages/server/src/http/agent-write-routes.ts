@@ -33,6 +33,7 @@ import type { Hocuspocus } from '@hocuspocus/server';
 import { captureEffect } from '../activity-log.ts';
 import { listAgentActivity, synthesizeVersionDiff } from '../agent-activity.ts';
 import type { AgentFocusBroadcaster } from '../agent-focus.ts';
+import type { AgentHeadingLinkWriter, FollowAgentHeadingRenames } from '../agent-heading-links.ts';
 import { type RawWriterId, resolveAgentType, validateAgentId } from '../agent-id.ts';
 import type { AgentPresenceBroadcaster } from '../agent-presence.ts';
 import {
@@ -85,7 +86,7 @@ import {
   type ReconcileBeforeWriteResult,
   reconcileDiskBeforeAgentWrite,
 } from '../external-change.ts';
-import { extractActorIdentity } from '../extract-actor-identity.ts';
+import { type AttributableActor, extractActorIdentity } from '../extract-actor-identity.ts';
 import {
   FrontmatterMalformedError,
   respondFrontmatterMalformed,
@@ -237,6 +238,8 @@ export interface AgentWriteRouteDeps {
   docTreePathCandidates: (docName: string, contentRoot: string) => readonly string[];
   stripDefaultPathTruncation: (response: SummaryResponse) => SummaryResponse;
   renameAttributionCounter: () => ReturnType<ReturnType<typeof getMeter>['createCounter']>;
+  followAgentHeadingRenames: FollowAgentHeadingRenames;
+  agentHeadingLinkActor: (writer: AgentHeadingLinkWriter) => AttributableActor;
 }
 
 export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup {
@@ -284,6 +287,8 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
     docTreePathCandidates,
     stripDefaultPathTruncation,
     renameAttributionCounter,
+    followAgentHeadingRenames,
+    agentHeadingLinkActor,
   } = deps;
 
   const versionOpsService = createVersionOpsService({ getCurrentBranch, contentRoot });
@@ -422,6 +427,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
         let disposeEffectCapture: (() => void) | undefined;
         let writtenThrough: WrittenThrough | undefined;
         let writtenSource = '';
+        let writeMdBefore = '';
         try {
           const icon = iconFromClientName(clientName);
           const color = AGENT_ICON_COLORS[icon] ?? colorFromSeed(colorSeed ?? agentId);
@@ -441,6 +447,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             clientName,
           );
           agentWritePreDrain(session.dc.document, body.markdown, position);
+          writeMdBefore = session.dc.document.getText('source').toString();
           session.dc.document.transact(() => {
             const beforeBlocks = snapshotBlocks(session.dc.document);
             writeDivergence = applyAgentMarkdownWrite(
@@ -513,6 +520,21 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           ts: Date.now(),
         });
         onAgentWrite?.();
+        const headingLinkWarnings = await followAgentHeadingRenames({
+          docName: resolvedDocName,
+          before: writeMdBefore,
+          after:
+            hocuspocus.documents.get(resolvedDocName)?.getText('source').toString() ??
+            writtenSource,
+          actor: agentHeadingLinkActor({
+            writerId: agentId,
+            displayName: agentName,
+            colorSeed,
+            clientName,
+            clientVersion,
+            label,
+          }),
+        });
         writtenSource =
           hocuspocus.documents.get(resolvedDocName)?.getText('source').toString() ?? writtenSource;
         const writeMdOutcome = outcomeOfSavedWrite(
@@ -542,6 +564,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
         const writeMdAdvisories = [
           ...(writeMdDivergenceEntry ? [writeMdDivergenceEntry] : []),
           ...(writeMdWarning ? [writeMdWarning] : []),
+          ...headingLinkWarnings,
           ...(renderWarnings ?? []),
           ...(await computeLintViolations(writtenSource, resolvedDocName, linkPolicy)),
           ...viewBlockWarnings(writtenSource),
@@ -936,6 +959,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           let fmPromoted = false;
           let patchDivergence: AgentWriteContentDivergence | undefined;
           let disposeEffectCapture: (() => void) | undefined;
+          let patchBefore = '';
           try {
             const icon = iconFromClientName(clientName);
             const color = AGENT_ICON_COLORS[icon] ?? colorFromSeed(colorSeed ?? agentId);
@@ -954,6 +978,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
               colorSeed,
               clientName,
             );
+            patchBefore = session.dc.document.getText('source').toString();
             session.dc.document.transact(() => {
               /**
                * Read current authoritative state from Y.Text, the user's intended source-form bytes
@@ -1134,6 +1159,19 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             });
           }
           const { response: summaryResponse } = summaryResponseFields(normalizedSummary);
+          const headingLinkWarnings = await followAgentHeadingRenames({
+            docName,
+            before: patchBefore,
+            after: hocuspocus.documents.get(docName)?.getText('source').toString() ?? patchedSource,
+            actor: agentHeadingLinkActor({
+              writerId: agentId,
+              displayName: agentName,
+              colorSeed,
+              clientName,
+              clientVersion,
+              label,
+            }),
+          });
           patchedSource =
             hocuspocus.documents.get(docName)?.getText('source').toString() ?? patchedSource;
           registerWrittenDocInFileIndex(docName, patchedSource);
@@ -1149,6 +1187,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           const patchAdvisories = [
             ...(patchDivergenceEntry ? [patchDivergenceEntry] : []),
             ...(patchWarning ? [patchWarning] : []),
+            ...headingLinkWarnings,
             ...(renderWarnings ?? []),
             ...(await computeLintViolations(patchedSource, docName, linkPolicy)),
             ...viewBlockWarnings(patchedSource),

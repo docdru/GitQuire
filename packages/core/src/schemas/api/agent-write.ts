@@ -207,12 +207,54 @@ export const LinkCheckDeferredWarningSchema = z
   .loose() satisfies StandardSchemaV1;
 export type LinkCheckDeferredWarning = z.infer<typeof LinkCheckDeferredWarningSchema>;
 
+export const HeadingLinksUpdatedWarningSchema = z
+  .object({
+    kind: z.literal('heading-links-updated'),
+    docNames: z.array(z.string()),
+    message: z.string(),
+  })
+  .loose() satisfies StandardSchemaV1;
+export type HeadingLinksUpdatedWarning = z.infer<typeof HeadingLinksUpdatedWarningSchema>;
+
+export const HeadingLinksMissingWarningSchema = z
+  .object({
+    kind: z.literal('heading-links-missing'),
+    headings: z.array(
+      z
+        .object({
+          slug: z.string(),
+          links: z.number().int().positive(),
+          pages: z.number().int().positive(),
+        })
+        .loose(),
+    ),
+    message: z.string(),
+  })
+  .loose() satisfies StandardSchemaV1;
+export type HeadingLinksMissingWarning = z.infer<typeof HeadingLinksMissingWarningSchema>;
+
+export const HeadingLinksNotUpdatedWarningSchema = z
+  .object({
+    kind: z.literal('heading-links-not-updated'),
+    message: z.string(),
+  })
+  .loose() satisfies StandardSchemaV1;
+export type HeadingLinksNotUpdatedWarning = z.infer<typeof HeadingLinksNotUpdatedWarningSchema>;
+
+export type HeadingLinksWarning =
+  | HeadingLinksUpdatedWarning
+  | HeadingLinksMissingWarning
+  | HeadingLinksNotUpdatedWarning;
+
 export const AdvisoryWarningSchema = z.discriminatedUnion('kind', [
   ContentDivergenceWarningSchema,
   DiskEditReconciledWarningSchema,
   RenderWarningSchema,
   LintViolationWarningSchema,
   LinkCheckDeferredWarningSchema,
+  HeadingLinksUpdatedWarningSchema,
+  HeadingLinksMissingWarningSchema,
+  HeadingLinksNotUpdatedWarningSchema,
 ]);
 export type AdvisoryWarning = z.infer<typeof AdvisoryWarningSchema>;
 

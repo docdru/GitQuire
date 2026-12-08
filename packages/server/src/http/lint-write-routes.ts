@@ -17,6 +17,7 @@ import {
   type ReLintFailure,
   summarizeLintPluginFailures,
 } from '@gitquire/core';
+import type { FollowAgentHeadingRenames } from '../agent-heading-links.ts';
 import { ANONYMOUS_WRITER_ID, sessionWriterId } from '../agent-id.ts';
 import type { AgentPresenceBroadcaster } from '../agent-presence.ts';
 import {
@@ -107,6 +108,7 @@ export interface LintWriteRouteDeps {
   respondPersistenceFailure: (res: ServerResponse, failure: StoreFailure, handler: string) => void;
   respondStaleExternalWrite: (res: ServerResponse, handler: string, docName: string) => void;
   flushDocToDisk: (docName: string, label: string) => void;
+  followAgentHeadingRenames: FollowAgentHeadingRenames;
   log: PinoLogger;
 }
 
@@ -133,6 +135,7 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
     respondPersistenceFailure,
     respondStaleExternalWrite,
     flushDocToDisk,
+    followAgentHeadingRenames,
     log,
   } = deps;
 
@@ -337,6 +340,7 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
           });
 
           let after = before;
+          const headingLinkMessages: string[] = [];
           let reLintFailure: ReLintFailure | undefined;
           let fixOutcome: AgentWriteOutcomeFields | undefined;
           const reLintFailures: LintPluginFailure[] = [];
@@ -403,6 +407,13 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
               return;
             }
             flushDocToDisk(resolvedDocName, 'lint-fix');
+            const headingLinkWarnings = await followAgentHeadingRenames({
+              docName: resolvedDocName,
+              before: source,
+              after: session.dc.document.getText('source').toString(),
+              actor,
+            });
+            headingLinkMessages.push(...headingLinkWarnings.map((warning) => warning.message));
 
             try {
               after = await lintDocument(
@@ -459,6 +470,7 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
             before.filter(comparable).length - after.filter(comparable).length,
           );
           const responseWarnings = [
+            ...headingLinkMessages,
             ...configWarnings,
             ...summarizeLintPluginFailures([...failures, ...reLintFailures]),
           ];

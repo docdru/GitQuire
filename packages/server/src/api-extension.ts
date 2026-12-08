@@ -108,6 +108,12 @@ import type { RecentlyRemovedDocs } from './recently-removed-docs.ts';
 export { extractPageTitle } from './page-identity.ts';
 
 import {
+  type AgentHeadingLinkWriter,
+  agentWriterActor,
+  createAgentHeadingLinkFollower,
+  type MissingHeadingLinks,
+} from './agent-heading-links.ts';
+import {
   parseAgentBodyFields,
   type RawWriterId,
   resolveAgentType,
@@ -280,9 +286,11 @@ import {
   withManagedRenameRecovery,
 } from './managed-rename-journal.ts';
 import {
+  countLinksToHeading,
   createWikiRenameContext,
   type HeadingRename,
   type HeadingRenameOptions,
+  headingRenameCommitSubject,
   rewriteAssetReferencesForRename,
   rewriteHeadingLinks,
   rewriteWikiLinksForRenameMap,
@@ -3748,6 +3756,64 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     }
   }
 
+  async function countMissingHeadingLinks(
+    docName: string,
+    slugs: readonly string[],
+  ): Promise<MissingHeadingLinks> {
+    if (!derivedDocumentIndex || slugs.length === 0) return { headings: [], pages: 0 };
+    const sources = new Set(
+      (await derivedDocumentIndex.getBacklinks(docName)).map((entry) => entry.source),
+    );
+    sources.delete(docName);
+    if (sources.size === 0) return { headings: [], pages: 0 };
+    const lookup = buildProjectWikiLinkLookup(
+      [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b)),
+    );
+    const counts = new Map(slugs.map((slug) => [slug, { links: 0, pages: 0 }]));
+    const pagesWithMissing = new Set<string>();
+    for (const source of sources) {
+      if (isPersistenceExcludedDoc(source) || isDocNameContentExcluded(source)) continue;
+      const content = readCurrentDocumentContent(source);
+      if (typeof content !== 'string') continue;
+      for (const slug of slugs) {
+        const links = countLinksToHeading(content, source, docName, slug, lookup);
+        const count = counts.get(slug);
+        if (links === 0 || count === undefined) continue;
+        count.links += links;
+        count.pages += 1;
+        pagesWithMissing.add(source);
+      }
+    }
+    return {
+      headings: slugs.flatMap((slug) => {
+        const count = counts.get(slug);
+        return count && count.links > 0 ? [{ slug, ...count }] : [];
+      }),
+      pages: pagesWithMissing.size,
+    };
+  }
+
+  const followAgentHeadingRenames = createAgentHeadingLinkFollower({
+    performHeadingRename: _performHeadingRename,
+    recordHeadingRenameWrite: (rename, rewrittenDocNames, actor) => {
+      const subject = headingRenameCommitSubject(rename, 'agent');
+      attributeRenameWriteToActor(
+        { ...actor, summary: normalizeSummary(undefined) },
+        subject,
+        rewrittenDocNames.map((docName) => ({ docName, subject })),
+        { context: 'agentHeadingRename' },
+      );
+      void commitOkArtifactWrite('agent-heading-rename');
+    },
+    countMissingHeadingLinks,
+    displayPath: docNameToRelativePath,
+    warn: (fields, message) => log.warn(fields, message),
+  });
+
+  function agentHeadingLinkActor(writer: AgentHeadingLinkWriter): RenameAttributionActor {
+    return agentWriterActor(writer, buildAgentActor(writer));
+  }
+
   function okArtifactKey(
     kind: 'template' | 'folder-frontmatter' | 'folder',
     folder: string,
@@ -3862,6 +3928,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
 
         let disposeEffectCapture: (() => void) | undefined;
         let writtenThrough: WrittenThrough | undefined;
+        let agentWriteBefore = '';
         try {
           const icon = iconFromClientName(clientName);
           const color = AGENT_ICON_COLORS[icon] ?? colorFromSeed(colorSeed ?? agentId);
@@ -3881,6 +3948,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             clientName,
           );
           agentWritePreDrain(session.dc.document, `${content}\n`, 'append');
+          agentWriteBefore = session.dc.document.getText('source').toString();
           session.dc.document.transact(() => {
             const beforeBlocks = snapshotBlocks(session.dc.document);
             applyAgentMarkdownWrite(
@@ -3936,11 +4004,28 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
         flushDocToDisk(docName, 'agent-write');
         onAgentWrite?.();
 
+        const headingLinkWarnings = await followAgentHeadingRenames({
+          docName,
+          before: agentWriteBefore,
+          after: session.dc.document.getText('source').toString(),
+          actor: agentHeadingLinkActor({
+            writerId: agentId,
+            displayName: agentName,
+            colorSeed,
+            clientName,
+            clientVersion,
+            label,
+          }),
+        });
         const agentWriteWarning = buildReconcileWarning(agentWriteReconcile);
+        const agentWriteWarnings: AdvisoryWarning[] = [
+          ...(agentWriteWarning ? [agentWriteWarning] : []),
+          ...headingLinkWarnings,
+        ];
         const agentWriteBody = {
           timestamp,
           ...(summaryResponse ? { summary: summaryResponse } : {}),
-          ...(agentWriteWarning ? { warnings: [agentWriteWarning] } : {}),
+          ...(agentWriteWarnings.length > 0 ? { warnings: agentWriteWarnings } : {}),
         };
         const agentWriteOutcome = outcomeOfSavedWrite(agentWriteReconcile, flushOutcome);
         if (agentWriteOutcome.outcome === 'both-kept') {
@@ -4100,6 +4185,8 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
           summaryResponse?: SummaryResponse;
           warnings: AdvisoryWarning[];
           diverged: boolean;
+          before: string;
+          after: string;
         }
 
         const results: (BatchResult | undefined)[] = new Array(body.docs.length);
@@ -4183,6 +4270,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                   clientName,
                 );
                 agentWritePreDrain(session.dc.document, entry.markdown, entry.position ?? 'append');
+                const entryBefore = session.dc.document.getText('source').toString();
                 try {
                   session.dc.document.transact(() => {
                     const beforeBlocks = snapshotBlocks(session.dc.document);
@@ -4245,6 +4333,8 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                   summaryResponse,
                   warnings,
                   diverged: writeDivergence !== undefined,
+                  before: entryBefore,
+                  after: writtenSourceByDoc.get(resolvedDocName) ?? entryBefore,
                 });
               } catch (e) {
                 results[i] = classifyEntryFailure(resolvedDocName, e);
@@ -4291,6 +4381,19 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                 };
                 continue;
               }
+              const headingLinkWarnings = await followAgentHeadingRenames({
+                docName: p.docName,
+                before: p.before,
+                after: p.after,
+                actor: agentHeadingLinkActor({
+                  writerId: agentId,
+                  displayName: agentName,
+                  colorSeed,
+                  clientName,
+                  clientVersion,
+                  label,
+                }),
+              });
               const writtenSource =
                 hocuspocus.documents.get(p.docName)?.getText('source').toString() ??
                 writtenSourceByDoc.get(p.docName) ??
@@ -4301,7 +4404,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                 p.docName,
                 linkPolicy.suppressLogLinkAdvisories,
               );
-              const warnings = [...p.warnings, ...linkAdvisory.warnings];
+              const warnings = [...p.warnings, ...headingLinkWarnings, ...linkAdvisory.warnings];
               results[p.index] = {
                 status: 'written',
                 docName: p.docName,
@@ -4764,6 +4867,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     respondPersistenceFailure,
     respondStaleExternalWrite,
     flushDocToDisk,
+    followAgentHeadingRenames,
     log,
   });
   const historyRoutes = createHistoryRoutes({
@@ -4962,6 +5066,8 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     docTreePathCandidates,
     stripDefaultPathTruncation,
     renameAttributionCounter,
+    followAgentHeadingRenames,
+    agentHeadingLinkActor,
   });
   const testRoutes = createTestRoutes({
     agentPresence: agentPresenceBroadcaster,
