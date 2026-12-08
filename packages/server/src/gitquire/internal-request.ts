@@ -2,6 +2,7 @@ import type { ChildProcess, StdioOptions } from 'node:child_process';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { closeSync, fstatSync, readFileSync } from 'node:fs';
 import type { IncomingMessage } from 'node:http';
+import { posix } from 'node:path';
 
 export const INTERNAL_REQUEST_HEADER = 'x-gitquire-internal';
 export const INTERNAL_SECRET_FD_ENV = 'GITQUIRE_INTERNAL_SECRET_FD';
@@ -80,6 +81,18 @@ export const INTERNAL_ONLY_PATHS: ReadonlySet<string> = new Set([
   '/api/gitquire/status',
   '/api/gitquire/sync-now',
 ]);
+
+export function isInternalOnlyPath(path: string): boolean {
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(path);
+  } catch {
+    return true;
+  }
+  if (decoded.includes('\\')) return true;
+  const normalized = posix.normalize(decoded).replace(/\/+$/, '');
+  return INTERNAL_ONLY_PATHS.has(normalized);
+}
 
 export const SECRET_PIPE_STDIO: StdioOptions = ['inherit', 'inherit', 'inherit', 'pipe'];
 

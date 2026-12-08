@@ -9,6 +9,10 @@ describe('wiki routes kept for the front door', () => {
     '/api/gitquire/status',
     '/api/gitquire/sync-now',
     '/api//gitquire/status',
+    '/api/gitquire/x/../status',
+    '/api/gitquire/%73tatus',
+    '/api/gitquire%2Fsync-now',
+    '/api/gitquire/stop-state/',
   ])('are not forwarded from a browser: %s', async (path) => {
     const rig = await twoHostRig();
     const alice = await rig.signIn('github', 'alice');

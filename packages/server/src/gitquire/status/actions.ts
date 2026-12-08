@@ -18,6 +18,7 @@ const ACTION_RESULTS = [
   'synced',
   'sync-refused',
   'asleep',
+  'starting',
   'failed',
 ] as const;
 type ActionResult = (typeof ACTION_RESULTS)[number];
@@ -82,6 +83,7 @@ const SYNC_TEXT: Record<SyncNowOutcome, string> = {
   synced: 'started a sync',
   refused: 'asked for a sync; the wiki has no sync running',
   asleep: 'asked for a sync; the wiki is asleep, so it was not woken',
+  starting: 'asked for a sync; the wiki is still starting',
   failed: 'asked for a sync; the wiki did not answer',
 };
 

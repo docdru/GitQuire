@@ -442,14 +442,9 @@ describe('front door', () => {
         wiki: 'github-2',
         text: 'Answered "server busy" to alice opening github/team/b.',
       },
-      {
-        kind: 'busy',
-        wiki: 'github-2',
-        text: 'Answered "server busy" to alice opening github/team/b.',
-      },
       { kind: 'start', wiki: 'github-1', text: 'Started github/team/a in 0.0 s.' },
     ]);
-    expect(r.events.busy()).toMatchObject({ today: 2, last7Days: 2 });
+    expect(r.events.busy()).toMatchObject({ today: 1, last7Days: 1 });
   });
 
   it('gives a person with one wiki "no wiki here" for the other, without naming it', async () => {

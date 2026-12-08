@@ -16,7 +16,7 @@ import {
   sendJson,
   wantsHtml,
 } from '../http-util.ts';
-import { INTERNAL_ONLY_PATHS, INTERNAL_REQUEST_HEADER } from '../internal-request.ts';
+import { INTERNAL_REQUEST_HEADER, isInternalOnlyPath } from '../internal-request.ts';
 import type { PersonRoutes } from '../people/person-routes.ts';
 import { PERSON_TICKET_HEADER, type PersonTickets } from '../people/ticket.ts';
 import { proxyRequest, proxyUpgrade } from '../process-pool/forward.ts';
@@ -1320,7 +1320,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       closedAnswer(req, res, wiki, seat, decision);
       return;
     }
-    if (INTERNAL_ONLY_PATHS.has(rawPathAndSearch(path).path.replace(/\/{2,}/g, '/'))) {
+    if (isInternalOnlyPath(rawPathAndSearch(path).path)) {
       sendJson(res, 404, { error: 'not-found' });
       return;
     }

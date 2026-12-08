@@ -45,6 +45,14 @@ export function createStatusEvents({
   const ring: StatusEvent[] = [];
   const busyMinutes = new Map<number, number>();
   let lastBusyAt: number | undefined;
+  const recentBusy = new Map<string, number>();
+
+  function repeatedBusy(text: string, at: number): boolean {
+    for (const [seen, when] of recentBusy) if (at - when >= MINUTE_MS) recentBusy.delete(seen);
+    if (recentBusy.has(text)) return true;
+    recentBusy.set(text, at);
+    return false;
+  }
 
   function forgetOldBusy(at: number): void {
     const oldest = Math.floor((at - DAY_MS * 7) / MINUTE_MS);
@@ -64,6 +72,7 @@ export function createStatusEvents({
   return {
     record(kind, text, wiki) {
       const at = now();
+      if (kind === 'busy' && repeatedBusy(`${wiki ?? ''} ${text}`, at)) return;
       ring.push({
         at: new Date(at).toISOString(),
         kind,

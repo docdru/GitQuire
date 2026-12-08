@@ -157,7 +157,7 @@ export interface LiveWiki {
   socket: string;
 }
 export type SleepOutcome = 'slept' | 'refused' | 'not-running';
-export type SyncNowOutcome = 'synced' | 'refused' | 'asleep' | 'failed';
+export type SyncNowOutcome = 'synced' | 'refused' | 'asleep' | 'starting' | 'failed';
 
 export interface WikiProcesses {
   ensure: (wiki: WikiRecord) => Promise<string>;
@@ -500,7 +500,8 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
 
   async function syncNow(key: string): Promise<SyncNowOutcome> {
     const secret = secrets.get(key);
-    if (!pool.isRunning(key) || starting.has(key) || secret === undefined) return 'asleep';
+    if (starting.has(key)) return 'starting';
+    if (!pool.isRunning(key) || secret === undefined) return 'asleep';
     const post = deps.post ?? socketPost;
     try {
       const answer = await post(pool.socketPath(key), WIKI_SYNC_NOW_PATH, {

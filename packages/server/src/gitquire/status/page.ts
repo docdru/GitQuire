@@ -290,6 +290,7 @@ function actionForm(
 function actionsCell(wiki: WikiStatus): string {
   const actions: string[] = [];
   if (wiki.state === 'running') {
+    actions.push(actionForm(ADMIN_STATUS_SYNC_FORM, wiki, 'Sync now'));
     actions.push(
       actionForm(
         ADMIN_STATUS_SLEEP_FORM,
@@ -298,9 +299,6 @@ function actionsCell(wiki: WikiStatus): string {
         wiki.connected > 0 ? 'People are editing' : undefined,
       ),
     );
-  }
-  if (pushFailing(wiki) && wiki.state !== 'disconnected') {
-    actions.push(actionForm(ADMIN_STATUS_SYNC_FORM, wiki, 'Sync now'));
   }
   if (wiki.state === 'disconnected') {
     actions.push(`<a href="${ALL_WIKIS_PAGE}">Your wikis</a>`);
@@ -378,6 +376,7 @@ const ACTION_NOTICES: Readonly<Record<string, string>> = {
   synced: 'The wiki started a sync.',
   'sync-refused': 'The wiki did not start a sync: one may already be running, or sync is paused.',
   asleep: 'The wiki is asleep, so it was not synced. It syncs when someone opens it.',
+  starting: 'The wiki is still starting. Try again in a moment.',
   failed: 'The action did not work. Try again in a moment.',
 };
 

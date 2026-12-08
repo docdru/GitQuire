@@ -106,7 +106,7 @@ Sent through `[[related.rules]]` in `.github/ai-review.toml` when a path they go
 | Seam | What can go wrong | Requirement |
 | --- | --- | --- |
 | Header carrying the person from front door to editor process to draft | Trusted without the internal secret; dropped by the forwarding code | R2, R4 |
-| Internal-only wiki routes (`stop-state`, `status`, `sync-now`) | The front door forwards browser requests with the internal secret, so a reader of a wiki reaches a route that trusts the secret alone | `isDirectInternalRequest` refuses any request with another `x-gitquire-*` header, and the front door does not forward `INTERNAL_ONLY_PATHS` |
+| Internal-only wiki routes (`stop-state`, `status`, `sync-now`) | The front door forwards browser requests with the internal secret, so a reader of a wiki reaches a route that trusts the secret alone | `isDirectInternalRequest` refuses any request with another `x-gitquire-*` header, and the front door does not forward `INTERNAL_ONLY_PATHS` (checked after decoding and resolving dot-segments, `isInternalOnlyPath`) |
 | Address translation (prefix, `Location`, cookie `Path`, `Referer` catch-all for images) | A request without a wiki in its address lands in the wrong wiki | P1, block 3 |
 | Browser storage and tab session | Offline edits of one wiki replayed into another | P2, block 3 |
 | Process pool and sockets | Traffic of one wiki handed to another process; a socket outside the private folder | R5 |

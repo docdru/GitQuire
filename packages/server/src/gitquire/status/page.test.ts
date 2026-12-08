@@ -38,14 +38,15 @@ describe('renderStatusPage', () => {
     expect(page).toContain('prefers-color-scheme:dark');
   });
 
-  test('a running wiki with people in it cannot be put to sleep; a failing push can be synced', () => {
+  test('a running wiki can be synced, and not put to sleep while people are in it; an asleep wiki has no buttons', () => {
     const page = renderStatusPage(statusReportFixture(), viewer, NOW);
     expect(page).toContain(
       `<form method="post" action="${ADMIN_STATUS_SLEEP_FORM}"><input type="hidden" name="wiki" value="github-101"><button type="submit" disabled title="People are editing">Put to sleep</button></form>`,
     );
     expect(page).toContain(
-      `<form method="post" action="${ADMIN_STATUS_SYNC_FORM}"><input type="hidden" name="wiki" value="forgejo-7"><button type="submit">Sync now</button></form>`,
+      `<form method="post" action="${ADMIN_STATUS_SYNC_FORM}"><input type="hidden" name="wiki" value="github-101"><button type="submit">Sync now</button></form>`,
     );
+    expect(page).not.toContain('name="wiki" value="forgejo-7"');
     const idle = statusReportFixture();
     const handbook = idle.wikis[0];
     if (handbook === undefined) throw new Error('fixture changed');
@@ -77,7 +78,7 @@ describe('renderStatusPage', () => {
     expect(page).not.toContain('<i>');
     expect(page.match(/<script>/g)).toHaveLength(1);
     expect(page).toContain('&lt;img src=x onerror=alert(1)&gt;');
-    expect(page).toContain('value="k&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;"');
+    expect(page).toContain('id="wiki-k&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;"');
   });
 
   test('the reload script carries no data from the report', () => {

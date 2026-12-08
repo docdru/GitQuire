@@ -41,6 +41,12 @@ describe('sync-now route of a wiki process', () => {
     }
   });
 
+  it('refuses a request forwarded for a person, even with the secret, and starts nothing', () => {
+    const forwarded = call({ ...internalRequestHeaders(), 'x-gitquire-principal': 'alice' });
+    expect(forwarded.out.status).toBe(403);
+    expect(forwarded.asked).toEqual([]);
+  });
+
   it('answers 405 to anything but POST', () => {
     const got = call(internalRequestHeaders(), { method: 'GET' });
     expect(got.out.status).toBe(405);

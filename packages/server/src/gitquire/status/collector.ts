@@ -266,12 +266,12 @@ export function createStatusCollector(deps: StatusCollectorDeps): StatusCollecto
     }
   }
 
-  const draftBusySeen = new Map<string, number>();
+  const draftBusySeen = new Map<string, { pid: number | undefined; count: number }>();
 
   function noteDraftBusyAnswers(wiki: WikiRecord, live: LiveWiki, total: number): void {
-    const seenKey = `${wiki.key}:${live.pid ?? 'unknown'}`;
-    const seen = draftBusySeen.get(seenKey) ?? 0;
-    draftBusySeen.set(seenKey, Math.max(seen, total));
+    const before = draftBusySeen.get(wiki.key);
+    const seen = before !== undefined && before.pid === live.pid ? before.count : 0;
+    draftBusySeen.set(wiki.key, { pid: live.pid, count: Math.max(seen, total) });
     const added = total - seen;
     if (added <= 0) return;
     const record = deps.events?.record;

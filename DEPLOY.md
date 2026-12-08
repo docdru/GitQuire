@@ -633,7 +633,7 @@ within 2 seconds.
 | Drafts | Drafts running now, and drafts open, in how many wikis. |
 | Busy answers | How often someone got "This server is busy. Try again in a minute." (an HTTP 503) today and in the last 7 days, and when last: a wiki or draft that could not start for lack of memory, or too many AI assistant sessions. More than a few a week means the server needs more memory or fewer wikis open at once. |
 | Data volume | Space used and free on `/data`. |
-| AI assistants | Open AI assistant sessions, of the 80 the server allows at once. |
+| AI assistants | Open AI assistant sessions, of the number allowed at once (80 per Git host). |
 
 The table has one row per wiki: its state, the memory its process and its drafts use, its drafts,
 its last sync, when it was last used and how many people have it open. The last sync shows when the
@@ -641,15 +641,16 @@ wiki last pulled and pushed and, when pushing fails, the host's answer and how m
 For an asleep wiki the last sync and drafts are read from its folder on the volume; looking never
 wakes a wiki.
 
-Two buttons act on one wiki. Both are written to the events with the administrator's login.
+Two buttons act on one running wiki; an asleep or disconnected wiki has none. Both are written to
+the events with the administrator's login.
 
 - **Put to sleep** stops a running wiki now, the same way it stops after being idle. It refuses
   while people have the wiki open or work is not pushed yet.
 - **Sync now** asks a running wiki to pull and push right away instead of waiting for the next
-  round, for example after you fixed a token. An asleep wiki is not woken for it: it syncs when
-  someone next opens it. A disconnected wiki has no button; reconnect it first.
+  round, for example after you fixed a token. An asleep wiki syncs when someone next opens it.
 
-**Recent events** lists the last 200 of: wikis put to sleep, started or failing to start, busy
+**Recent events** lists the last 200 of (the same busy answer to the same person at most once a
+minute): wikis put to sleep, started or failing to start, busy
 answers, disconnected wikis and the buttons above. A failing push shows as a "needs a look"
 notice and in the wiki's row instead. They are kept in memory since
 GitQuire last started and are gone after a restart. The full log is still
