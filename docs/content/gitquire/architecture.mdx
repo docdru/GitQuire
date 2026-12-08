@@ -67,8 +67,9 @@ port from `server.ts`. Without host settings it shows a setup page instead (`set
 - **Proxy.** For an open wiki, `toWiki` and `handleUpgrade` in `server.ts` make sure its process
   runs, strip browser-supplied internal headers, add the wiki's secret, the signed-in person and the
   address prefix, and forward the request or WebSocket over the process's Unix socket
-  (`packages/server/src/gitquire/process-pool/forward.ts`). Redirects and cookies coming back get the
-  prefix added again.
+  (`packages/server/src/gitquire/process-pool/forward.ts`). Redirects coming back get the prefix
+  added again. Cookies from the wiki process are dropped; the front door turns the draft-view header
+  into its own `gq_view_<key>` cookie (`front-door/translate.ts`).
 
 A wiki process trusts only requests that carry its secret, which the front door hands it through a
 pipe at start (`packages/server/src/gitquire/internal-request.ts`,
