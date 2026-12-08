@@ -20,7 +20,6 @@ type Box = {
 };
 
 const BOOT_TIMEOUT_MS = 30_000;
-const THREAD_FIRST_RENDER_TIMEOUT_MS = 60_000;
 const DOC_TEXT = 'The quick brown fox jumps over the lazy dog.';
 const PANELS = '[data-editor-area-panels]';
 const EDITOR_REGION = '[data-editor-region]';
@@ -31,10 +30,6 @@ async function boxOf(page: Page, selector: string): Promise<Box> {
   const box = await page.locator(selector).first().boundingBox();
   if (box === null) throw new Error(`${selector} has no layout box`);
   return box;
-}
-
-function threadRootSelector(threadId: string): string {
-  return `[data-session-id="${threadId}"] [data-agent-thread-root]`;
 }
 
 async function widthOf(page: Page, selector: string): Promise<number> {
@@ -202,121 +197,6 @@ test.describe('the Editor header button', () => {
   });
 });
 
-async function openThread(page: Page, title: string): Promise<string> {
-  await page.waitForFunction(() => Boolean(window.__acpThreadHarness), null, {
-    timeout: BOOT_TIMEOUT_MS,
-  });
-  const threadId = await page.evaluate((threadTitle) => {
-    const harness = window.__acpThreadHarness;
-    if (harness === undefined) throw new Error('ACP thread harness is not installed');
-    return harness.openThread({
-      agent: { id: 'editor-pane-agent', name: 'Editor Pane Agent', source: 'registry' },
-      title: threadTitle,
-    });
-  }, title);
-  await expect(page.locator(threadRootSelector(threadId))).toBeVisible({
-    timeout: THREAD_FIRST_RENDER_TIMEOUT_MS,
-  });
-  return threadId;
-}
-
-async function pushAgentMessage(page: Page, threadId: string, text: string): Promise<void> {
-  await page.evaluate(
-    ({ id, message }) => {
-      const harness = window.__acpThreadHarness;
-      if (harness === undefined) throw new Error('ACP thread harness is not installed');
-      harness.pushUpdates(id, [
-        { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: message } },
-      ] as Parameters<typeof harness.pushUpdates>[1]);
-    },
-    { id: threadId, message: text },
-  );
-}
-
-type ThreadColumnPart = 'header' | 'transcript' | 'composer';
-
-async function threadColumn(
-  page: Page,
-  threadId: string,
-  part: ThreadColumnPart = 'header',
-): Promise<{ width: number; centerOffset: number }> {
-  return await page.locator(threadRootSelector(threadId)).evaluate((root, which) => {
-    if (!(root instanceof HTMLElement)) throw new Error('no thread root');
-    const rootBox = root.getBoundingClientRect();
-    const contentBox = (element: Element | null | undefined) => {
-      if (!(element instanceof HTMLElement)) throw new Error(`no thread ${which}`);
-      const box = element.getBoundingClientRect();
-      const style = getComputedStyle(element);
-      const left = box.left + Number.parseFloat(style.paddingLeft);
-      const right = box.right - Number.parseFloat(style.paddingRight);
-      return { left, width: right - left };
-    };
-    const composer = root.querySelector('[data-testid="agent-thread-composer"]');
-    const box =
-      which === 'header'
-        ? contentBox(root.firstElementChild)
-        : which === 'transcript'
-          ? contentBox(root.querySelector('[data-testid="agent-thread-transcript"]'))
-          : contentBox(
-              [...root.children].find((child) => composer !== null && child.contains(composer)),
-            );
-    return {
-      width: box.width,
-      centerOffset: Math.abs(box.left + box.width / 2 - (rootBox.left + rootBox.width / 2)),
-    };
-  }, part);
-}
-
-test.describe('chat on its own', () => {
-  test('opens the requested thread when another thread stays mounted', async ({ page, api }) => {
-    await openWeb(page, api, 'thread-root-scope');
-    await setHeaderPane(page, 'agents', true);
-    const backgroundThreadId = await openThread(page, 'Background');
-    await openThread(page, 'Requested');
-    await expect(page.locator(threadRootSelector(backgroundThreadId))).toHaveCount(1);
-  });
-
-  test('keeps its conversation at a reading width, centered, and goes back to full width beside another pane', async ({
-    page,
-    api,
-  }) => {
-    await openWeb(page, api, 'reading-width');
-    const threadId = await openThread(page, 'Reading width');
-    await expect(headerPaneButton(page, 'agents')).toHaveAttribute('aria-pressed', 'true');
-    const besideEditor = await threadColumn(page, threadId);
-
-    await setHeaderPane(page, 'editor', false);
-    await expectFillsRow(page, [CHAT_PANE_CARD]);
-    for (const part of ['header', 'transcript', 'composer'] as const) {
-      await expect
-        .poll(async () => (await threadColumn(page, threadId, part)).width)
-        .toBeLessThanOrEqual(768);
-      expect((await threadColumn(page, threadId, part)).centerOffset).toBeLessThanOrEqual(1);
-    }
-    expect(await widthOf(page, CHAT_PANE_CARD)).toBeGreaterThan(1200);
-
-    const dataTransfer = await page.evaluateHandle(() => {
-      const transfer = new DataTransfer();
-      transfer.items.add(new File(['hello'], 'hello.txt', { type: 'text/plain' }));
-      return transfer;
-    });
-    const rootSelector = threadRootSelector(threadId);
-    await page.locator(rootSelector).dispatchEvent('dragenter', { dataTransfer });
-    const overlay = page.getByTestId('agent-thread-drop-overlay');
-    await expect(overlay).toBeVisible();
-    const rootBox = await boxOf(page, rootSelector);
-    const overlayBox = await boxOf(page, '[data-testid="agent-thread-drop-overlay"]');
-    expect(Math.abs(overlayBox.x - rootBox.x)).toBeLessThanOrEqual(1);
-    expect(Math.abs(overlayBox.width - rootBox.width)).toBeLessThanOrEqual(1);
-    await overlay.click();
-
-    await setHeaderPane(page, 'editor', true);
-    await expect
-      .poll(async () => (await threadColumn(page, threadId)).width)
-      .toBeCloseTo(besideEditor.width, 0);
-  });
-});
-
 test.describe('Nothing open', () => {
   test('appears when every pane is hidden, with no Ask AI box, and each button opens its pane', async ({
     page,
@@ -402,62 +282,6 @@ test.describe('deliberate opens show a hidden editor', () => {
 
     await hideEditor(page);
     await page.goBack();
-    await expectEditorShownOn(page, second);
-  });
-
-  test('a link in an agent message to the document already open shows the editor', async ({
-    page,
-    api,
-  }) => {
-    const name = await openWeb(page, api, 'agent-link');
-    await setHeaderPane(page, 'agents', true);
-    const threadId = await openThread(page, 'Agent link');
-    await pushAgentMessage(page, threadId, `See [the notes](#/${name}).`);
-    const link = page.getByTestId('agent-thread-doc-link');
-    await expect(link).toBeVisible();
-
-    await hideEditor(page);
-    await link.click();
-    await expectEditorShownOn(page, name);
-  });
-
-  test('follow-the-agent navigation to another document shows the editor', async ({
-    page,
-    api,
-  }) => {
-    await openWeb(page, api, 'follow');
-    const second = otherDocName('follow');
-    await setHeaderPane(page, 'agents', true);
-    const threadId = await openThread(page, 'Follow');
-    await page.evaluate((id) => {
-      const harness = window.__acpThreadHarness;
-      if (harness === undefined) throw new Error('ACP thread harness is not installed');
-      harness.frame({
-        op: 'event',
-        threadId: id,
-        seq: 0,
-        event: { kind: 'turn_started', ts: Date.now() },
-      });
-    }, threadId);
-
-    await hideEditor(page);
-    await page.evaluate(
-      ({ id, docName }) => {
-        const harness = window.__acpThreadHarness;
-        if (harness === undefined) throw new Error('ACP thread harness is not installed');
-        harness.pushUpdates(id, [
-          {
-            sessionUpdate: 'tool_call',
-            toolCallId: 'follow-edit',
-            title: 'Edit the other document',
-            kind: 'edit',
-            status: 'completed',
-            rawInput: { tool: 'edit', arguments: { docName } },
-          },
-        ] as Parameters<typeof harness.pushUpdates>[1]);
-      },
-      { id: threadId, docName: second },
-    );
     await expectEditorShownOn(page, second);
   });
 

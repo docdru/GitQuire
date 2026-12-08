@@ -116,7 +116,6 @@ const PRE_EXISTING_KEYS = [
   './git-repository',
   './server',
   './keepalive',
-  './acp/thread-protocol',
   './desktop-bridge',
 ];
 

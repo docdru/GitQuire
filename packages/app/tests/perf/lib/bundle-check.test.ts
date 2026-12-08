@@ -73,14 +73,6 @@ describe('assertBundleHealth', () => {
     );
   });
 
-  test("fails when '__acpThreadHarness' appears in a prod chunk", () => {
-    write('telemetry-impl-abc.js', fakeTelemetryChunk());
-    write('index-def.js', `${fakeIndexChunk()}\nwindow.__acpThreadHarness = {};`);
-    const report = assertBundleHealth({ distAssetsDir: join(dir, 'assets') });
-    expect(report.ok).toBe(false);
-    expect(report.forbiddenHits.some((h) => h.sentinel === '__acpThreadHarness')).toBe(true);
-  });
-
   test('reports missing telemetry chunk', () => {
     write('index-def.js', fakeIndexChunk());
     const report = assertBundleHealth({ distAssetsDir: join(dir, 'assets') });

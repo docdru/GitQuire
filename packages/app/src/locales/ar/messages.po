@@ -253,18 +253,6 @@ msgstr "{conflictCount, plural, zero {# تعارض} one {تعارض واحد} tw
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, zero {# ملف متعارض} one {ملف واحد متعارض} two {ملفان متعارضان} few {# ملفات متعارضة} many {# ملفًا متعارضًا} other {# ملف متعارض}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, zero {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} one {{files} أكبر من {capKb} KB، لذا لا يمكن إرساله مع الرسالة. أضفه إلى مشروعك، ثم اذكره باستخدام @.} two {{files} أكبر من {capKb} KB لكل منهما، لذا لا يمكن إرسالهما مع الرسالة. أضفهما إلى مشروعك، ثم اذكرهما باستخدام @.} few {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} many {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} other {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, zero {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} one {{files} أكبر من {capKb} KB، لذا لا يمكن إرساله مع الرسالة. اذكره باستخدام @ عندما يكون في مشروعك.} two {{files} أكبر من {capKb} KB لكل منهما، لذا لا يمكن إرسالهما مع الرسالة. اذكرهما باستخدام @ عندما يكونان في مشروعك.} few {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} many {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} other {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, zero {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} one {{files} ليس ملفًا نصيًا، لذا لا يمكن إرساله مع الرسالة. أضفه إلى مشروعك، ثم اذكره باستخدام @.} two {{files} ليسا ملفين نصيين، لذا لا يمكن إرسالهما مع الرسالة. أضفهما إلى مشروعك، ثم اذكرهما باستخدام @.} few {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} many {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} other {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, zero {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} one {{files} ليس ملفًا نصيًا، لذا لا يمكن إرساله مع الرسالة. اذكره باستخدام @ عندما يكون في مشروعك.} two {{files} ليسا ملفين نصيين، لذا لا يمكن إرسالهما مع الرسالة. اذكرهما باستخدام @ عندما يكونان في مشروعك.} few {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} many {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} other {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -3231,9 +3219,6 @@ msgstr "منطقة إفلات الملفات"
 msgid "File duplicated"
 msgstr "تم تكرار الملف"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "الملف كبير جدًا ({sizeKb} KB) — الحد الأقصى لكل مرفق {limitKb} KB. قص الملف أو صغّر حجمه ثم أعد المحاولة."
-
 msgid "File name"
 msgstr "اسم الملف"
 
@@ -5161,9 +5146,6 @@ msgstr "ملفات Markdown فقط"
 
 msgid "Only modified"
 msgstr "المعدَّل فقط"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "لا تُدعم سوى صور PNG وJPEG وGIF وWebP (تم استلام {mimeType})."
 
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "يُسمح بصور PNG أو JPEG أو WebP فقط."
@@ -7967,9 +7949,6 @@ msgstr "تعذّر حل الصورة {identity}. انتقل إلى المرجع.
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "نوع ملف غير مدعوم: {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""

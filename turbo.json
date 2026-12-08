@@ -11,7 +11,6 @@
   "globalDependencies": [
     "turbo-cache-key.json",
     "test-support/fixtures/share-url-v1-v2.json",
-    "test-support/fixtures/codex-legacy-warning-envelopes.json",
     "pnpm-workspace.yaml",
     "pnpm-lock.yaml",
     "tsconfig.json",

@@ -21,7 +21,6 @@ const SERVER_WRITTEN_TREE: SlotTree = {
   '.gitquire': directory(false, {
     skills: directory(false),
     local: directory(false, {
-      'acp-registry-cache.json': SERVER_OWNED,
       cache: SERVER_OWNED,
       'principal.json': SERVER_OWNED,
       'receipts.jsonl': SERVER_OWNED,

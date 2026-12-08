@@ -253,18 +253,6 @@ msgstr "{conflictCount, plural, other {충돌 #개}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, other {충돌한 파일 #개}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files}은(는) {capKb} KB를 넘어 메시지와 함께 보낼 수 없습니다. 먼저 프로젝트에 추가한 다음 @로 언급하세요.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files}은(는) {capKb} KB를 넘어 메시지와 함께 보낼 수 없습니다. 프로젝트에 있으면 @로 언급하세요.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files}은(는) 텍스트 파일이 아니라서 메시지와 함께 보낼 수 없습니다. 먼저 프로젝트에 추가한 다음 @로 언급하세요.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files}은(는) 텍스트 파일이 아니라서 메시지와 함께 보낼 수 없습니다. 프로젝트에 있으면 @로 언급하세요.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -3231,9 +3219,6 @@ msgstr "파일 놓기 영역"
 msgid "File duplicated"
 msgstr "파일을 복제했습니다"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "파일이 너무 큽니다({sizeKb} KB). 첨부 파일은 각각 {limitKb} KB로 제한됩니다. 잘라내거나 크기를 줄인 뒤 다시 시도하세요."
-
 msgid "File name"
 msgstr "파일 이름"
 
@@ -5161,9 +5146,6 @@ msgstr "Markdown 파일만"
 
 msgid "Only modified"
 msgstr "수정된 항목만"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "PNG, JPEG, GIF, WebP 이미지만 지원됩니다({mimeType}을(를) 받았습니다)."
 
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "PNG, JPEG 또는 WebP 이미지만 허용됩니다."
@@ -7967,9 +7949,6 @@ msgstr "해결할 수 없는 이미지 {identity}. 참조로 이동합니다."
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "지원되지 않는 파일 형식: {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""

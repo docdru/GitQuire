@@ -253,18 +253,6 @@ msgstr "{conflictCount, plural, other {# 處衝突}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, other {# 個檔案有衝突}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} 超過 {capKb} KB，無法隨訊息傳送。請先加入專案，再用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} 超過 {capKb} KB，無法隨訊息傳送。只要檔案在專案中，就可以用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} 不是文字檔，無法隨訊息傳送。請先加入專案，再用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} 不是文字檔，無法隨訊息傳送。只要檔案在專案中，就可以用 @ 提及。}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -3231,9 +3219,6 @@ msgstr "檔案拖放區"
 msgid "File duplicated"
 msgstr "已建立檔案副本"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "檔案過大（{sizeKb} KB）— 每個附件上限為 {limitKb} KB。請裁切或縮小後再試一次。"
-
 msgid "File name"
 msgstr "檔案名稱"
 
@@ -5161,9 +5146,6 @@ msgstr "只有 markdown 檔案"
 
 msgid "Only modified"
 msgstr "只顯示已修改的"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "僅支援 PNG、JPEG、GIF 和 WebP 圖片（收到 {mimeType}）。"
 
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "只允許 PNG、JPEG 或 WebP 圖片。"
@@ -7967,9 +7949,6 @@ msgstr "無法解析圖片 {identity}。前往引用位置。"
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "不支援的檔案類型：{fileType}。"
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""

@@ -253,18 +253,6 @@ msgstr "{conflictCount, plural, other {# konflik}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, other {# berkas berkonflik}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} lebih besar dari {capKb} KB, jadi tidak bisa dikirim bersama pesan. Tambahkan ke proyek, lalu sebut dengan @.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} lebih besar dari {capKb} KB, jadi tidak bisa dikirim bersama pesan. Sebut dengan @ setelah ada di proyek.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} bukan file teks, jadi tidak bisa dikirim bersama pesan. Tambahkan ke proyek, lalu sebut dengan @.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} bukan file teks, jadi tidak bisa dikirim bersama pesan. Sebut dengan @ setelah ada di proyek.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -3227,9 +3215,6 @@ msgstr "Area jatuhkan berkas"
 msgid "File duplicated"
 msgstr "Berkas digandakan"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "Berkas terlalu besar ({sizeKb} KB) — setiap lampiran dibatasi {limitKb} KB. Pangkas atau ubah ukurannya, lalu coba lagi."
-
 msgid "File name"
 msgstr "Nama berkas"
 
@@ -5157,9 +5142,6 @@ msgstr "Hanya berkas markdown"
 
 msgid "Only modified"
 msgstr "Hanya yang diubah"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "Hanya gambar PNG, JPEG, GIF, dan WebP yang didukung (diterima {mimeType})."
 
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "Hanya gambar PNG, JPEG, atau WebP yang diizinkan."
@@ -7963,9 +7945,6 @@ msgstr "Gambar {identity} tidak dapat ditentukan. Buka referensi."
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "Tipe berkas tidak didukung: {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""

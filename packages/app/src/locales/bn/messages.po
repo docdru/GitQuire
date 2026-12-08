@@ -253,18 +253,6 @@ msgstr "{conflictCount, plural, one {# দ্বন্দ্ব} other {# দ্
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, one {# ফাইলে দ্বন্দ্ব} other {# ফাইলে দ্বন্দ্ব}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} {capKb} KB-এর চেয়ে বড়, তাই এটি বার্তার সঙ্গে পাঠানো যায় না। এটি আপনার প্রজেক্টে যোগ করুন, তারপর @ দিয়ে এটির উল্লেখ করুন।} other {{files} প্রতিটি {capKb} KB-এর চেয়ে বড়, তাই এগুলো বার্তার সঙ্গে পাঠানো যায় না। এগুলো আপনার প্রজেক্টে যোগ করুন, তারপর @ দিয়ে এগুলোর উল্লেখ করুন।}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} {capKb} KB-এর চেয়ে বড়, তাই এটি বার্তার সঙ্গে পাঠানো যায় না। প্রজেক্টে থাকলে @ দিয়ে এটির উল্লেখ করুন।} other {{files} প্রতিটি {capKb} KB-এর চেয়ে বড়, তাই এগুলো বার্তার সঙ্গে পাঠানো যায় না। প্রজেক্টে থাকলে @ দিয়ে এগুলোর উল্লেখ করুন।}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} টেক্সট ফাইল নয়, তাই এটি বার্তার সঙ্গে পাঠানো যায় না। এটি আপনার প্রজেক্টে যোগ করুন, তারপর @ দিয়ে এটির উল্লেখ করুন।} other {{files} টেক্সট ফাইল নয়, তাই এগুলো বার্তার সঙ্গে পাঠানো যায় না। এগুলো আপনার প্রজেক্টে যোগ করুন, তারপর @ দিয়ে এগুলোর উল্লেখ করুন।}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} টেক্সট ফাইল নয়, তাই এটি বার্তার সঙ্গে পাঠানো যায় না। প্রজেক্টে থাকলে @ দিয়ে এটির উল্লেখ করুন।} other {{files} টেক্সট ফাইল নয়, তাই এগুলো বার্তার সঙ্গে পাঠানো যায় না। প্রজেক্টে থাকলে @ দিয়ে এগুলোর উল্লেখ করুন।}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -3227,9 +3215,6 @@ msgstr "ফাইল ফেলার জায়গা"
 msgid "File duplicated"
 msgstr "ফাইলের প্রতিলিপি হয়েছে"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "ফাইলটি খুব বড় ({sizeKb} KB) — প্রতিটি সংযুক্তির সীমা {limitKb} KB। ফাইলটি ক্রপ করুন বা আকার ছোট করে আবার চেষ্টা করুন।"
-
 msgid "File name"
 msgstr "ফাইলের নাম"
 
@@ -5157,9 +5142,6 @@ msgstr "কেবল markdown ফাইল"
 
 msgid "Only modified"
 msgstr "কেবল পরিবর্তিত"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "শুধু PNG, JPEG, GIF ও WebP ছবি সমর্থিত ({mimeType} পাওয়া গেছে)।"
 
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "কেবল PNG, JPEG বা WebP ছবি অনুমোদিত।"
@@ -7963,9 +7945,6 @@ msgstr "সমাধান করা যায় না এমন ছবি {id
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "অসমর্থিত ফাইলের ধরন: {fileType}।"
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""

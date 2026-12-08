@@ -65,12 +65,6 @@
       "types": "./dist/keepalive.d.mts",
       "default": "./dist/keepalive.mjs"
     },
-    "./acp/thread-protocol": {
-      "@gitquire/source": "./src/acp/thread-protocol.ts",
-      "development": "./src/acp/thread-protocol.ts",
-      "types": "./dist/acp-thread-protocol.d.mts",
-      "default": "./dist/acp-thread-protocol.mjs"
-    },
     "./desktop-bridge": {
       "@gitquire/source": "./src/desktop-bridge.ts",
       "development": "./src/desktop-bridge.ts",
@@ -695,7 +689,6 @@
     "src"
   ],
   "dependencies": {
-    "@agentclientprotocol/sdk": "^1.1.0",
     "@handlewithcare/remark-prosemirror": "0.1.5",
     "@opentelemetry/api": "^1.9.0",
     "@orama/orama": "^3.1.18",

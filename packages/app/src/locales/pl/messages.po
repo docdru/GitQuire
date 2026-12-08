@@ -253,18 +253,6 @@ msgstr "{conflictCount, plural, one {# konflikt} few {# konflikty} many {# konfl
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, one {# plik w konflikcie} few {# pliki w konflikcie} many {# plików w konflikcie} other {# pliku w konflikcie}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} przekracza {capKb} KB, więc nie można go wysłać z wiadomością. Dodaj go do projektu, a następnie wspomnij o nim za pomocą @.} few {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.} many {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.} other {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} przekracza {capKb} KB, więc nie można go wysłać z wiadomością. Wspomnij o nim za pomocą @, gdy znajdzie się w twoim projekcie.} few {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.} many {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.} other {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} nie jest plikiem tekstowym, więc nie można go wysłać z wiadomością. Dodaj go do projektu, a następnie wspomnij o nim za pomocą @.} few {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.} many {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.} other {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} nie jest plikiem tekstowym, więc nie można go wysłać z wiadomością. Wspomnij o nim za pomocą @, gdy znajdzie się w twoim projekcie.} few {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.} many {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.} other {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -3231,9 +3219,6 @@ msgstr "Strefa upuszczania plików"
 msgid "File duplicated"
 msgstr "Plik zduplikowany"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "Plik jest za duży ({sizeKb} KB) — limit każdego załącznika to {limitKb} KB. Przytnij go lub zmniejsz i spróbuj ponownie."
-
 msgid "File name"
 msgstr "Nazwa pliku"
 
@@ -5161,9 +5146,6 @@ msgstr "Tylko pliki markdown"
 
 msgid "Only modified"
 msgstr "Tylko zmodyfikowane"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "Obsługiwane są tylko obrazy PNG, JPEG, GIF i WebP (otrzymano {mimeType})."
 
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "Dozwolone są tylko obrazy PNG, JPEG lub WebP."
@@ -7967,9 +7949,6 @@ msgstr "Nie można rozwiązać obrazu {identity}. Przejdź do odwołania."
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "Nieobsługiwany typ pliku: {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""
