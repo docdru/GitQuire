@@ -113,8 +113,6 @@ export const ProblemTypeSchema = z.enum([
   'urn:ok:error:no-blocking-changes',
   'urn:ok:error:sync-not-active',
   'urn:ok:error:project-repo-not-configured',
-  'urn:ok:error:seed-prerequisite-missing',
-  'urn:ok:error:seed-invalid-root',
   'urn:ok:error:tag-index-not-configured',
   'urn:ok:error:template-not-found',
   'urn:ok:error:unsupported-asset-type',

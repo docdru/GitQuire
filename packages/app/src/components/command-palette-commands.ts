@@ -26,7 +26,6 @@ import {
   Gamepad2,
   MessageSquare,
   Network,
-  Package,
   PanelBottom,
   PanelLeft,
   PanelRight,
@@ -80,7 +79,6 @@ export interface PaletteCommandContext {
   openExternalUrl(url: string): void;
   closePalette(): void;
   openNewItemDialog(kind: 'file' | 'folder'): void;
-  openSeedDialog(): void;
   openFeedbackDialog(): void;
   openBlobRun(): void;
 }
@@ -107,7 +105,6 @@ const PALETTE_COMMAND_LABELS = {
   newFolder: msg`New folder`,
   openGraph: msg`Open graph`,
   presentPage: msg`Present page`,
-  initializeStarterPack: msg`Initialize starter pack`,
   settings: msg`Settings`,
   sendFeedback: msg`Send feedback`,
   newFromTemplate: msg`New from template`,
@@ -161,7 +158,6 @@ const COMMAND_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   'new-folder': FolderPlus,
   'open-graph': Network,
   'present-page': Presentation,
-  'initialize-starter-pack': Package,
   settings: Settings,
   'send-feedback': MessageSquare,
   'new-from-template': FilePlus2,
@@ -219,10 +215,6 @@ const COMMAND_DISPATCH: Record<string, (ctx: PaletteCommandContext) => void> = {
   'present-page': (ctx) => {
     ctx.closePalette();
     if (ctx.activeDocName !== null) openPresentation(ctx.activeDocName);
-  },
-  'initialize-starter-pack': (ctx) => {
-    ctx.closePalette();
-    ctx.openSeedDialog();
   },
   settings: (ctx) => {
     ctx.closePalette();

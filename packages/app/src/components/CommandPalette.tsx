@@ -63,7 +63,6 @@ import { FileEntryIcon } from '@/components/file-entry-icon';
 import { defaultInitialDir } from '@/components/file-tree-utils';
 import { NewItemDialog } from '@/components/NewItemDialog';
 import { usePageList } from '@/components/PageListContext';
-import { SeedDialog } from '@/components/SeedDialog';
 import { UserText } from '@/components/UserText';
 import {
   CommandDialog,
@@ -267,7 +266,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const [semanticStatus, setSemanticStatus] = useState<SemanticModeState['status']>('idle');
   const [recentNavigation, setRecentNavigation] = useState<OmnibarRecentEntry[]>([]);
   const [createDialogKind, setCreateDialogKind] = useState<'file' | 'folder' | null>(null);
-  const [seedDialogOpen, setSeedDialogOpen] = useState(false);
 
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const openBlobRunner = useOpenBlobRunner();
@@ -601,7 +599,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     openExternalUrl,
     closePalette: () => onOpenChange(false),
     openNewItemDialog: (kind) => setCreateDialogKind(kind),
-    openSeedDialog: () => setSeedDialogOpen(true),
     openFeedbackDialog: () => setFeedbackOpen(true),
     openBlobRun: () => openBlobRunner?.(),
   };
@@ -1200,11 +1197,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         }}
         kind="folder"
         initialDir={initialCreateDir}
-      />
-      <SeedDialog
-        open={seedDialogOpen}
-        onOpenChange={setSeedDialogOpen}
-        onSeedApplied={revealEditor}
       />
       <FeedbackFormDialog
         open={feedbackOpen}

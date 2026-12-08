@@ -1,5 +1,3 @@
-import type { LintPluginId } from './markdown/lint/types.ts';
-
 export type { RecentProjectEntry } from './sharing/index.ts';
 
 export interface GqMenuActionOrigin {
@@ -58,82 +56,6 @@ export interface GqUpdateRelaunchFailedInfo {
 export type ShareTarget =
   | { readonly kind: 'doc'; readonly docPath: string }
   | { readonly kind: 'folder'; readonly folderPath: string };
-
-export interface GqScaffoldFileEntry {
-  path: string;
-  kind: 'folder' | 'file';
-  contentPreview?: string;
-}
-
-export interface GqScaffoldSkipEntry {
-  path: string;
-  reason: 'already-exists' | 'user-content' | 'glob-collision';
-}
-
-export interface GqScaffoldPlan {
-  created: GqScaffoldFileEntry[];
-  skipped: GqScaffoldSkipEntry[];
-  warnings: string[];
-  requiredPlugins?: { id: LintPluginId; pending: boolean }[];
-}
-
-export interface GqScaffoldApplyError {
-  path: string;
-  error: string;
-}
-
-export interface GqScaffoldApplyResult {
-  applied: number;
-  errors: GqScaffoldApplyError[];
-  durationMs: number;
-  pluginsEnabled: LintPluginId[];
-}
-
-export interface GqSeedError {
-  kind: 'no-project' | 'prerequisite-missing' | 'invalid-root' | 'internal';
-  message: string;
-}
-
-export type GqPackId =
-  | 'knowledge-base'
-  | 'software-lifecycle'
-  | 'codebase-wiki'
-  | 'plain-notes'
-  | 'worldbuilding'
-  | 'writing-pipeline'
-  | 'entity-vault'
-  | 'okf';
-
-export interface GqSeedPackFolderInfo {
-  path: string;
-  summary: string;
-}
-
-export interface GqSeedPackEntryCounts {
-  files: number;
-  folders: number;
-}
-
-export interface GqSeedPackInfo {
-  id: GqPackId;
-  name: string;
-  description: string;
-  defaultSubfolder?: string;
-  folders: GqSeedPackFolderInfo[];
-  entryCounts: GqSeedPackEntryCounts;
-}
-
-export type GqSeedPlanResult =
-  | { ok: true; plan: GqScaffoldPlan }
-  | { ok: false; error: GqSeedError };
-
-export type GqSeedApplyResult =
-  | { ok: true; result: GqScaffoldApplyResult }
-  | { ok: false; error: GqSeedError };
-
-export type GqSeedListPacksResult =
-  | { ok: true; packs: GqSeedPackInfo[] }
-  | { ok: false; error: { kind: 'internal'; message: string } };
 
 export type GqLocalOpAuthSignoutResponse = { ok: true } | { ok: false; error?: string };
 

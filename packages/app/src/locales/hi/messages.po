@@ -136,9 +136,6 @@ msgstr "{0, plural, one {# परिणाम} other {# परिणाम}}"
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, one {# टेम्पलेट उपलब्ध} other {# टेम्पलेट उपलब्ध}}"
 
-msgid "{0, plural, one {# template} other {# templates}}"
-msgstr "{0, plural, one {# टेम्पलेट} other {# टेम्पलेट}}"
-
 msgid "{0, plural, one {# use} other {# uses}}"
 msgstr "{0, plural, one {# उपयोग} other {# उपयोग}}"
 
@@ -151,20 +148,11 @@ msgstr "{0, plural, one {कम से कम # टेम्पलेट मि�
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, one {मिटाएँ} other {# आइटम मिटाएँ}}"
 
-msgid "{0, plural, one {File} other {Files}}"
-msgstr "{0, plural, one {फ़ाइल} other {फ़ाइलें}}"
-
-msgid "{0, plural, one {Folder} other {Folders}}"
-msgstr "{0, plural, one {फ़ोल्डर} other {फ़ोल्डर}}"
-
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, one {अभी {2} में से {1} दस्तावेज़ से मेल खाता है।} other {अभी {4} में से {3} दस्तावेज़ों से मेल खाता है।}}"
 
 msgid "{0, plural, one {No problems across # document.} other {No problems across # documents.}}"
 msgstr "{0, plural, one {# दस्तावेज़ में कोई समस्या नहीं।} other {# दस्तावेज़ों में कोई समस्या नहीं।}}"
-
-msgid "{0, plural, one {Plugin} other {Plugins}}"
-msgstr "{0, plural, one {प्लगइन} other {प्लगइन}}"
 
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, one {प्रोजेक्ट नीति इस ऑडिट से टूटी लिंक का # परिणाम छिपाती है।} other {प्रोजेक्ट नीति इस ऑडिट से टूटी लिंक के # परिणाम छिपाती है।}}"
@@ -344,12 +332,6 @@ msgstr "{file} सहेजा नहीं गया। यह डिस्क 
 msgid "{fileCount, plural, one {# file} other {# files}}"
 msgstr "{fileCount, plural, one {# फ़ाइल} other {# फ़ाइलें}}"
 
-msgid "{fileCount, plural, one {file} other {files}}"
-msgstr "{fileCount, plural, one {फ़ाइल} other {फ़ाइलें}}"
-
-msgid "{folderCount, plural, one {folder} other {folders}}"
-msgstr "{folderCount, plural, one {फ़ोल्डर} other {फ़ोल्डर}}"
-
 msgid "{formatted} GitHub stars"
 msgstr "{formatted} GitHub स्टार"
 
@@ -440,12 +422,6 @@ msgstr "{owner}/{name} पहले से मौजूद है"
 msgid "{owner}/{name} already exists. Pick a different name."
 msgstr "{owner}/{name} पहले से मौजूद है। कोई दूसरा नाम चुनें।"
 
-msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
-msgstr "{packName} आरंभ किया गया ({projectEntries, plural, one {# प्रविष्टि} other {# प्रविष्टियाँ}})"
-
-msgid "{packName} was already set up. Nothing to do."
-msgstr "{packName} पहले ही सेट अप हो चुका था। कुछ करने को नहीं।"
-
 msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
 msgstr "{pageCount, plural, one {आपके 1 पेज का पूरा पाठ फिर से एम्बेड होते समय <0>{host}</0> को भेजा जाएगा।} other {सभी {pageCount} पेजों का पूरा पाठ फिर से एम्बेड होते समय <1>{host}</1> को भेजा जाएगा।}}"
 
@@ -457,9 +433,6 @@ msgstr ""
 
 msgid "{percent}% from top"
 msgstr "ऊपर से {percent}%"
-
-msgid "{pluginCount, plural, one {plugin} other {plugins}}"
-msgstr "{pluginCount, plural, one {प्लगइन} other {प्लगइन}}"
 
 msgid "{problemCount, plural, one {# property does not match the schema} other {# properties do not match the schema}}"
 msgstr "{problemCount, plural, one {# प्रॉपर्टी स्कीमा से मेल नहीं खाती} other {# प्रॉपर्टी स्कीमा से मेल नहीं खातीं}}"
@@ -496,9 +469,6 @@ msgstr "{strandedCommitCount, plural, one {आपके पास 1 बदला
 
 msgid "{summary} in this file. Open the Problems panel for details."
 msgstr "इस फ़ाइल में {summary}। विवरण के लिए समस्याएँ पैनल खोलें।"
-
-msgid "{templateCount, plural, one {template} other {templates}}"
-msgstr "{templateCount, plural, one {टेम्पलेट} other {टेम्पलेट}}"
 
 msgid "{tokens, plural, one {token} other {tokens}}"
 msgstr "{tokens, plural, one {टोकन} other {टोकन}}"
@@ -648,9 +618,6 @@ msgstr ""
 msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
 msgstr "एक कुंजी सेट है, पर एम्बेडिंग प्रदाता ने उसे अस्वीकार कर दिया या वह पहुँच से बाहर था — खोज कीवर्ड मिलान पर लौट आई। क्या ग़लत हुआ यह देखने के लिए Custom endpoint के नीचे <0>कनेक्शन जाँचें</0> का उपयोग करें।"
 
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "एक ज्ञान आधार जो Google के Open Knowledge Format का पालन करता है, जो आपकी जानकारी को व्यवस्थित करने का एक साझा तरीका है। इसे चुनें यदि आप चाहते हैं कि आपके नोट उन दूसरे टूल के साथ अच्छी तरह काम करें जो इस फ़ॉर्मेट को समझते हैं।"
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "फ़ुटनोट<0><1>[1]</1></0> वाली एक पंक्ति और नीचे दिखाई गई परिभाषा।"
 
@@ -692,9 +659,6 @@ msgstr "एक सहेजी गई थीम पहले से इस न�
 
 msgid "A short line shown under the title in the template list."
 msgstr "टेम्पलेट सूची में शीर्षक के नीचे दिखाई जाने वाली एक छोटी पंक्ति।"
-
-msgid "A simple place to write, with one file per topic and a daily journal. Pick this if you just want to start writing and let the links between notes build up over time."
-msgstr "लिखने के लिए एक सरल जगह, हर विषय के लिए एक फ़ाइल और एक दैनिक जर्नल के साथ। इसे चुनें यदि आप बस लिखना शुरू करना चाहते हैं और समय के साथ नोटों के बीच के संबंध बनने देना चाहते हैं।"
 
 msgid "A synced change to {fileName} could not be merged, so this version stayed. The synced version is in the timeline."
 msgstr "{fileName} में सिंक से आया बदलाव मिलाया नहीं जा सका, इसलिए यह संस्करण रखा गया। सिंक वाला संस्करण टाइमलाइन में है।"
@@ -807,9 +771,6 @@ msgstr ""
 msgid "Add a sort level"
 msgstr ""
 
-msgid "Add a starter pack"
-msgstr "एक स्टार्टर पैक जोड़ें"
-
 msgid "Add a wiki"
 msgstr "विकी जोड़ें"
 
@@ -845,9 +806,6 @@ msgstr ""
 
 msgid "Add host"
 msgstr "होस्ट जोड़ें"
-
-msgid "Add it directly to this project."
-msgstr "इसे सीधे इस प्रोजेक्ट में जोड़ें।"
 
 msgid "Add item"
 msgstr "आइटम जोड़ें"
@@ -1044,9 +1002,6 @@ msgstr ""
 msgid "API key set"
 msgstr "API कुंजी सेट है"
 
-msgid "Append-only log of what changed."
-msgstr "क्या बदला इसका केवल-जोड़ा-जाने वाला लॉग।"
-
 msgid "Application"
 msgstr "एप्लिकेशन"
 
@@ -1221,9 +1176,6 @@ msgstr "स्वत: सिंक समय-समय पर आपकी र�
 msgid "Available"
 msgstr "उपलब्ध"
 
-msgid "Back"
-msgstr "वापस"
-
 msgid "Back to document view"
 msgstr "दस्तावेज़ दृश्य पर वापस"
 
@@ -1345,9 +1297,6 @@ msgstr "प्रतिस्पर्धी शोध का एक ज्ञ�
 
 msgid "Build a knowledge wiki about the different types of flightless birds. Start with an overview page, then add cross-linked pages for each major group (ratites like ostriches, emus, and kiwis; penguins; and flightless rails), the regions they live in, and a timeline of how flightlessness evolved."
 msgstr "उड़ान न भरने वाले पक्षियों के विभिन्न प्रकारों पर एक ज्ञान विकी बनाएँ। एक सिंहावलोकन पेज से शुरू करें, फिर हर प्रमुख समूह (शुतुरमुर्ग, एमू और कीवी जैसे रेटाइट; पेंगुइन; और उड़ान न भरने वाले रेल), उनके रहने के क्षेत्रों, और उड़ानहीनता कैसे विकसित हुई इसकी समयरेखा के लिए आपस में जुड़े पेज जोड़ें।"
-
-msgid "Build and keep track of the world behind your story. A home for your characters, places, factions, and the lore that ties them together, so details stay consistent as you write."
-msgstr "अपनी कहानी के पीछे की दुनिया बनाएँ और उस पर नज़र रखें। आपके पात्रों, स्थानों, गुटों और उन्हें जोड़ने वाली दंतकथाओं का एक घर, ताकि लिखते समय ब्यौरे एक जैसे बने रहें।"
 
 msgid "Bullet list"
 msgstr "बुलेट सूची"
@@ -1490,9 +1439,6 @@ msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "चेकबॉक्स वाली चेकलिस्ट।"
-
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "Open Knowledge Format के विरुद्ध आपके प्रोजेक्ट की जाँच करता है। किसी भी समय सेटिंग में जाकर इसे बंद कर दें."
 
 msgid "Choose color"
 msgstr "रंग चुनें"
@@ -2036,9 +1982,6 @@ msgstr "दस्तावेज़ लोड नहीं हो सके — 
 
 msgid "Couldn't load document"
 msgstr "दस्तावेज़ लोड नहीं हो सका"
-
-msgid "Couldn't load starter packs: {error}"
-msgstr "स्टार्टर पैक लोड नहीं हो सके: {error}"
 
 msgid "Couldn't load templates"
 msgstr "टेम्पलेट लोड नहीं हो सके"
@@ -2854,9 +2797,6 @@ msgstr "Enter"
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "#1A2B3C जैसा 6-अंकों का हेक्स मान डालें"
 
-msgid "Enter a folder name (e.g. brain)."
-msgstr "एक फ़ोल्डर नाम डालें (जैसे brain)।"
-
 msgid "Enter a hostname, such as github.example.com."
 msgstr "होस्टनेम दर्ज करें, जैसे github.example.com।"
 
@@ -2980,9 +2920,6 @@ msgstr "फैला हुआ ग्राफ़ मोड"
 
 msgid "Expires in {timeLabel}"
 msgstr "{timeLabel} में समाप्त होगा"
-
-msgid "Explain how your codebase works so teammates and AI agents can find their way around. Good for documenting the architecture, the main parts, and the questions new contributors always ask."
-msgstr "बताएँ कि आपका कोडबेस कैसे काम करता है ताकि सहकर्मी और AI एजेंट अपना रास्ता खोज सकें। संरचना, मुख्य हिस्सों और उन प्रश्नों को दर्ज करने के लिए अच्छा जो नए योगदानकर्ता हमेशा पूछते हैं।"
 
 msgid "Explore"
 msgstr "खोजें"
@@ -3697,12 +3634,6 @@ msgstr "सुझाव, चेतावनियाँ और नोट उभ�
 msgid "History unavailable"
 msgstr "इतिहास अनुपलब्ध"
 
-msgid "Home page and entry point."
-msgstr "मुख्य पेज और प्रवेश बिंदु।"
-
-msgid "Home page and navigation hub."
-msgstr "मुख्य पेज और नेविगेशन केंद्र।"
-
 msgid "Horizontal pill strip + active panel below; click a pill to switch panels."
 msgstr "क्षैतिज पिल पट्टी + नीचे सक्रिय पैनल; पैनल बदलने के लिए किसी पिल पर क्लिक करें।"
 
@@ -3805,9 +3736,6 @@ msgstr ""
 msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
 msgstr "एक लॉग दस्तावेज़ में: प्रविष्टि शीर्षक ISO YYYY-MM-DD दिनांक के साथ आगे बढ़ते हैं, सबसे पहले नवीनतम। आप कितने title का उपयोग करते हैं, और क्या प्रविष्टियाँ बुलेट हैं, यह आप पर निर्भर है।"
 
-msgid "In a subfolder"
-msgstr "किसी उप-फ़ोल्डर में"
-
 msgid "In a week"
 msgstr ""
 
@@ -3885,21 +3813,6 @@ msgstr "{path} से विरासत में मिला"
 
 msgid "Inherited templates can't be renamed here — rename it in the folder that owns it."
 msgstr "विरासत में मिले टेम्पलेट का नाम यहाँ नहीं बदला जा सकता — उसका नाम उसी फ़ोल्डर में बदलें जिसका वह है।"
-
-msgid "Initialize"
-msgstr "आरंभ करें"
-
-msgid "Initialize {selectedPackName}"
-msgstr "{selectedPackName} आरंभ करें"
-
-msgid "Initialize a starter pack"
-msgstr "एक स्टार्टर पैक आरंभ करें"
-
-msgid "Initialize failed: {errorDetail}"
-msgstr "आरंभ विफल: {errorDetail}"
-
-msgid "Initialize starter pack"
-msgstr "स्टार्टर पैक आरंभ करें"
 
 msgid "Initializing project"
 msgstr "प्रोजेक्ट आरंभ किया जा रहा है"
@@ -3988,9 +3901,6 @@ msgstr ""
 msgid "just now"
 msgstr "अभी-अभी"
 
-msgid "Keep a written record of how your product gets built. A home for proposing ideas, recording decisions, writing specs, and capturing what you learned after something broke."
-msgstr "अपना उत्पाद कैसे बनता है इसका लिखित लेखा रखें। विचार प्रस्तावित करने, निर्णय दर्ज करने, स्पेक लिखने और किसी गड़बड़ी के बाद सीखी बातों को सहेजने का एक घर।"
-
 msgid "Keep both"
 msgstr "दोनों रखें"
 
@@ -4014,9 +3924,6 @@ msgstr ""
 
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "इस प्रोजेक्ट को अपने git रिमोट के साथ सिंक में रखें। स्वचालित (केवल खींचें) बिना पुश किए अपडेट लाता है; स्वचालित (खींचें और भेजें) आपके संपादन भी भेजता है। स्वचालित सिंक चालू करने के लिए पुष्टि ज़रूरी है।"
-
-msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
-msgstr "आप जिन लोगों और कंपनियों के साथ काम करते हैं और उनके साथ होने वाली बैठकों पर नज़र रखें। यह याद रखने के लिए अच्छा कि कोई कौन है, आप उसे कैसे जानते हैं, और आपकी आख़िरी बात किस पर हुई थी।"
 
 msgid "Keep: {title}"
 msgstr ""
@@ -4225,9 +4132,6 @@ msgstr "पेज लोड हो रहे हैं"
 msgid "Loading paths…"
 msgstr "पथ लोड हो रहे हैं…"
 
-msgid "Loading preview"
-msgstr "पूर्वावलोकन लोड हो रहा है"
-
 msgid "Loading relation names"
 msgstr ""
 
@@ -4236,9 +4140,6 @@ msgstr "रिपॉज़िटरी लोड हो रही हैं"
 
 msgid "Loading settings"
 msgstr "सेटिंग लोड हो रही हैं"
-
-msgid "Loading starter packs"
-msgstr "स्टार्टर पैक लोड हो रहे हैं"
 
 msgid "Loading sync status"
 msgstr "सिंक स्थिति लोड हो रही है"
@@ -4311,15 +4212,6 @@ msgstr "index.md बनाए रखें"
 
 msgid "Make it an action item"
 msgstr ""
-
-msgid "Malformed apply response"
-msgstr "अप्लाई प्रतिक्रिया का प्रारूप गलत है"
-
-msgid "Malformed listPacks response"
-msgstr "listPacks प्रतिक्रिया का प्रारूप गलत है"
-
-msgid "Malformed plan response"
-msgstr "प्लान प्रतिक्रिया का प्रारूप गलत है"
 
 msgid "Manage hidden files in Settings → Ignore patterns."
 msgstr "छिपी हुई फ़ाइलें Settings → Ignore patterns में सँभालें।"
@@ -4996,9 +4888,6 @@ msgstr "आपकी खोज से कोई स्कीमा मेल न
 msgid "No settings found"
 msgstr "कोई सेटिंग नहीं मिली"
 
-msgid "No starter packs available."
-msgstr "कोई स्टार्टर पैक उपलब्ध नहीं।"
-
 msgid "No tags match \"{tagListQuery}\"."
 msgstr "\"{tagListQuery}\" से कोई टैग मेल नहीं खाता।"
 
@@ -5585,9 +5474,6 @@ msgstr "कोई नाम चुनें"
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "हल्के मोड के लिए एक पट्टिका चुनें और गहरे मोड के लिए एक। Preferences की थीम सेटिंग इनमें से चुनती है — “System” पर आपका OS भी।"
 
-msgid "Pick a starter pack, or start with a blank page."
-msgstr ""
-
 msgid "Pick a theme or create your own."
 msgstr "कोई थीम चुनें या अपनी थीम बनाएँ।"
 
@@ -5887,12 +5773,6 @@ msgstr "वर्किंग ट्री पढ़ी जा रही है"
 
 msgid "Ready for review"
 msgstr ""
-
-msgid "Ready-made folders and templates to get you started quickly."
-msgstr "जल्दी शुरू करने के लिए तैयार फ़ोल्डर और टेम्पलेट।"
-
-msgid "Ready-made folders and templates to get you started quickly. Select a pack to preview what gets created, then add it to your project."
-msgstr "जल्दी शुरू करने के लिए तैयार फ़ोल्डर और टेम्पलेट। क्या बनेगा इसका पूर्वावलोकन देखने के लिए कोई पैक चुनें, फिर उसे अपने प्रोजेक्ट में जोड़ें।"
 
 msgid "Ready?"
 msgstr ""
@@ -6219,9 +6099,6 @@ msgstr "भेजना फिर आज़माएँ"
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "साइडबार से क्लिक करते समय एक ही टैब का पुन: उपयोग करें। बंद होने पर हर क्लिक अपने अलग टैब में खुलता है।"
 
-msgid "Reused if it already exists, created if not."
-msgstr "यदि पहले से मौजूद है तो पुन: उपयोग किया जाता है, वरना बना दिया जाता है।"
-
 msgid "Review"
 msgstr "समीक्षा करें"
 
@@ -6423,9 +6300,6 @@ msgstr "नवीनतम स्पेक के लिए <0>#design-docs</0> 
 msgid "See <0>Architecture</0> for the system overview."
 msgstr "सिस्टम के सिंहावलोकन के लिए <0>Architecture</0> देखें।"
 
-msgid "See what's added"
-msgstr "देखें क्या जुड़ेगा"
-
 msgid "Select {name}"
 msgstr "{name} चुनें"
 
@@ -6567,9 +6441,6 @@ msgstr "सिंक सेट अप करें"
 msgid "Set where pasted and dropped files are stored."
 msgstr "तय करें कि चिपकाई और छोड़ी गई फ़ाइलें कहाँ सहेजी जाएँ।"
 
-msgid "Setting up"
-msgstr "सेट अप किया जा रहा है"
-
 msgid "Settings"
 msgstr "सेटिंग"
 
@@ -6633,9 +6504,6 @@ msgstr "दिखाएँ"
 msgid "Show .gitquire folders"
 msgstr ".gitquire फ़ोल्डर दिखाएँ"
 
-msgid "Show {0} more"
-msgstr "{0} और दिखाएँ"
-
 msgid "Show {hidden} more"
 msgstr "{hidden} और दिखाएँ"
 
@@ -6677,9 +6545,6 @@ msgstr "छिपी हुई फ़ाइलें दिखाएँ"
 
 msgid "Show HTML preview"
 msgstr "HTML पूर्वावलोकन दिखाएँ"
-
-msgid "Show less"
-msgstr "कम दिखाएँ"
 
 msgid "Show only markdown files"
 msgstr "केवल markdown फ़ाइलें दिखाएँ"
@@ -6903,9 +6768,6 @@ msgstr ""
 msgid "Start from"
 msgstr "यहाँ से शुरू करें"
 
-msgid "Start here: what this is and how it's organized."
-msgstr "यहाँ से शुरू करें: यह क्या है और कैसे व्यवस्थित है।"
-
 msgid "Start maintaining index.md"
 msgstr "index.md बनाए रखना प्रारंभ करें"
 
@@ -6917,9 +6779,6 @@ msgstr "यह पेज बनाने के लिए लिखना शु
 
 msgid "Starter content"
 msgstr "शुरुआती सामग्री"
-
-msgid "starter pack"
-msgstr "स्टार्टर पैक"
 
 msgid "Starting clone"
 msgstr "क्लोन शुरू किया जा रहा है"
@@ -6974,9 +6833,6 @@ msgstr ""
 
 msgid "Style"
 msgstr "शैली"
-
-msgid "Subfolder name"
-msgstr "उप-फ़ोल्डर का नाम"
 
 msgid "Subscribe"
 msgstr "सदस्यता लें"
@@ -7125,9 +6981,6 @@ msgstr "tag-name"
 msgid "Tags matching \"{tagListQuery}\""
 msgstr "\"{tagListQuery}\" से मेल खाते टैग"
 
-msgid "Take a piece of writing from a rough idea to a finished draft to something you're ready to share. Good for blog posts, essays, or anything you want to move through clear stages."
-msgstr "किसी लेखन को एक कच्चे विचार से तैयार मसौदे तक और फिर साझा करने लायक चीज़ तक ले जाएँ। ब्लॉग पोस्ट, निबंध, या ऐसी किसी भी चीज़ के लिए अच्छा जिसे आप स्पष्ट चरणों से गुज़ारना चाहते हैं।"
-
 msgid "Task list"
 msgstr "कार्य सूची"
 
@@ -7215,9 +7068,6 @@ msgstr "यह पार्स हो गया, लेकिन यह base16 �
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "वह <0>type</0> जो इस टेम्पलेट से बने हर दस्तावेज़ को मिलता है (जैसे <1>research-note</1>)। नए दस्तावेज़ों को Open Knowledge Format के अनुरूप रखता है।"
 
-msgid "The agent's persona, values, and voice."
-msgstr "एजेंट का व्यक्तित्व, मूल्य और स्वर।"
-
 msgid "The AI chat could not be loaded."
 msgstr ""
 
@@ -7304,9 +7154,6 @@ msgstr "फ़ाइल को पुराने संस्करण मे�
 
 msgid "The file was restored to an older version. Open it to choose which version to keep."
 msgstr "फ़ाइल को पुराने संस्करण में बहाल किया गया है। कौन सा संस्करण रखना है, यह चुनने के लिए इसे खोलें।"
-
-msgid "The folders and templates are already here, so there's nothing to add."
-msgstr "फ़ोल्डर और टेम्पलेट पहले से यहीं हैं, इसलिए जोड़ने को कुछ नहीं है।"
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "सूत्र <0>c = √(a² + b²)</0> इनलाइन रेंडर होता है।"
@@ -7602,9 +7449,6 @@ msgstr ""
 msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
 msgstr "इसे आपकी फ़ाइलों को देखने की ज़रूरत है, न कि केवल खुले दस्तावेज़ को, इसलिए यह तब दिखाई देता है जब आप टाइप करते समय प्रोजेक्ट ऑडिट चलाते हैं।"
 
-msgid "This pack is already set up here."
-msgstr "यह पैक यहाँ पहले से सेट अप है।"
-
 msgid "This page"
 msgstr "यह पेज"
 
@@ -7835,9 +7679,6 @@ msgstr "ट्री दृश्य के विकल्प"
 msgid "Try again"
 msgstr "फिर कोशिश करें"
 
-msgid "Turn it off any time in Settings."
-msgstr "किसी भी समय सेटिंग में जाकर इसे बंद कर दें."
-
 msgid "Turn off auto-sync"
 msgstr "स्वत: सिंक बंद करें"
 
@@ -7852,9 +7693,6 @@ msgstr "बाहरी लिंक पूर्वावलोकन चाल
 
 msgid "Turn on semantic search?"
 msgstr "अर्थ-आधारित खोज चालू करें?"
-
-msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
-msgstr "आप जो पढ़ते हैं उसे स्पष्ट, भरोसेमंद लेखों में बदलें। कोई स्रोत सहेजें, समझें कि उसका क्या अर्थ है, फिर अंतिम संस्करण रखें ताकि आप बाद में उस पर भरोसा कर सकें।"
 
 msgid "Turning it off"
 msgstr "इसे बंद कर रहा हूँ"
@@ -8093,9 +7931,6 @@ msgstr ""
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "छोटे अक्षरों वाला .yaml या .yml एक्सटेंशन इस्तेमाल करें"
 
-msgid "Use a starter pack"
-msgstr "कोई स्टार्टर पैक उपयोग करें"
-
 msgid "Use a token instead"
 msgstr "इसके बजाय कोई टोकन उपयोग करें"
 
@@ -8234,23 +8069,14 @@ msgstr "हम एक रिपॉज़िटरी बनाकर सिं�
 msgid "We’ll create a safe theme ID from this name."
 msgstr "हम इस नाम से एक सुरक्षित थीम ID बनाएँगे।"
 
-msgid "What gets created"
-msgstr "क्या बनता है"
-
 msgid "What got in the way?"
 msgstr "क्या रुकावट बनी?"
-
-msgid "What is a starter pack?"
-msgstr "स्टार्टर पैक क्या है?"
 
 msgid "What is this knowledge base for?"
 msgstr "यह ज्ञान आधार किस लिए है?"
 
 msgid "What should reviewers look at?"
 msgstr ""
-
-msgid "What the agent may read, write, and surface."
-msgstr "एजेंट क्या पढ़, लिख और सामने ला सकता है।"
 
 msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
 msgstr ""
@@ -8270,9 +8096,6 @@ msgstr ""
 msgid "When someone mentions you in a comment or an action item, it shows up under the @ button. You can also get it by email. This setting is the same in all wikis you open with this account."
 msgstr ""
 
-msgid "When the agent runs its scheduled work."
-msgstr "एजेंट अपना निर्धारित काम कब करता है।"
-
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
 
@@ -8281,9 +8104,6 @@ msgstr "जब आप किसी बाहरी लिंक पर माउ
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
-
-msgid "Where should it live?"
-msgstr "यह कहाँ रहना चाहिए?"
 
 msgid "Where to ask"
 msgstr ""
@@ -8296,9 +8116,6 @@ msgstr "रिक्त स्थान"
 
 msgid "Who should review?"
 msgstr ""
-
-msgid "Who you are, so the agent has your context."
-msgstr "आप कौन हैं, ताकि एजेंट को आपका संदर्भ मिले।"
 
 msgid "Whole wiki"
 msgstr ""

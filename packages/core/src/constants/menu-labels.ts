@@ -21,7 +21,6 @@ export const MENU_LABELS = {
   openGraph: 'Open graph',
   presentPage: 'Present page',
   blobRun: 'Blob Run',
-  initializeStarterPack: 'Initialize starter pack',
   sidebarShow: 'Show sidebar',
   sidebarHide: 'Hide sidebar',
   docPanelShow: 'Show document panel',

@@ -116,7 +116,6 @@ const VIEW_GROUP_RULES: Array<[RegExp, string]> = [
   [/^components\/Clone/, 'Clone dialog'],
   [/^components\/Delete/, 'Dialogs / Delete'],
   [/^components\/NewItem/, 'Dialogs / New item'],
-  [/^components\/Seed/, 'Dialogs / Seed'],
   [/^components\/MCP/, 'MCP consent'],
   [/^components\/Mcp/, 'MCP consent'],
   [/^components\/Install/, 'Install Claude dialog'],

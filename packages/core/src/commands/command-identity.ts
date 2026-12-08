@@ -203,13 +203,6 @@ export const COMMAND_IDENTITIES: readonly CommandIdentity[] = [
     palette: { group: 'commands', visibility: 'always' },
   },
   {
-    id: 'initialize-starter-pack',
-    labelKey: 'initializeStarterPack',
-    keywords: ['scaffold', 'seed', 'pack', 'starter'],
-    availability: {},
-    palette: { group: 'commands', visibility: 'always' },
-  },
-  {
     id: 'settings',
     labelKey: 'settings',
     keywords: ['preferences config', 'open'],

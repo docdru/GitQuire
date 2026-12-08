@@ -695,10 +695,6 @@ export {
   type SearchSource,
   type SearchSuccess,
   SearchSuccessSchema,
-  SeedApplyRequestSchema,
-  SeedApplySuccessSchema,
-  SeedListPacksSuccessSchema,
-  SeedPlanSuccessSchema,
   type SemanticIndexStatus,
   SemanticIndexStatusSchema,
   type SemanticProviderErrorReason,
@@ -808,7 +804,6 @@ export {
   type WorkspaceSearchScope,
   type WorkspaceSemanticInput,
 } from './search/workspace-search.ts';
-export { planHasOutstandingWork } from './seed-plan-work.ts';
 export {
   decodeShareUrl,
   encodeShareUrl,

@@ -67,7 +67,6 @@ const INTENTS: ReadonlyArray<readonly [string, string]> = [
   ['view source', 'open-github'],
   ['give feedback', 'send-feedback'],
   ['send suggestion', 'send-feedback'],
-  ['starter pack', 'initialize-starter-pack'],
   ['play game', 'open-blob-run'],
 ];
 

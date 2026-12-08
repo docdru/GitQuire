@@ -31,7 +31,6 @@ docker compose exec gitquire gq reread --cwd /data/wikis/github-123456789
 | `gq comments convert` | Rewrite every page that still keeps comments in the old hidden block as [footnote threads](/docs/gitquire/comment-format), in one commit. `--dry-run` lists the pages, `--no-commit` leaves committing to the server. Run `gq reread` afterwards; GitQuire also converts a page by itself the next time it is saved. |
 | `gq lint [path]` | Check pages against the wiki's [content rules](/docs/advanced/content-rules/overview) without the editor. `--fix` fixes what markdownlint can fix, `--json` prints structured output. |
 | `gq audit [path]` | Like `gq lint`, plus broken internal links, read from the running wiki. Read-only. `--errors-only` exits non-zero only on errors. |
-| `gq seed --pack <id>` | Add a starter pack's folders, templates and pages to the wiki, as the starter-pack picker does (`--list-packs` to browse, `--root <dir>` to nest it in a folder, `--dry-run` to preview). Run `gq reread` afterwards; the picker in the app needs neither step. |
 | `gq preview` | Show which files GitQuire treats as content, the quick check after an `.okignore` or `content.dir` change. Read-only. |
 | `gq config validate` | Validate the merged configuration. |
 | `gq config migrate` | Remove keys the configuration schema no longer reads (`--dry-run` to preview). |
