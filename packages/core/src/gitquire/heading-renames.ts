@@ -2,7 +2,15 @@ import type { JSONContent } from '@tiptap/core';
 import { stripFrontmatter } from '../extensions/frontmatter.ts';
 import { sharedExtensions } from '../extensions/shared.ts';
 import { MarkdownManager } from '../markdown/index.ts';
-import { getHeadingSlug, type HeadingEntry, toWikiLinkSlug } from '../utils/slug.ts';
+import {
+  getHeadingSlug,
+  HEADING_RENAME_MAX_SLUG_LENGTH,
+  HEADING_RENAME_MAX_TEXT_LENGTH,
+  type HeadingEntry,
+  toWikiLinkSlug,
+} from '../utils/slug.ts';
+
+export { HEADING_RENAME_MAX_SLUG_LENGTH, HEADING_RENAME_MAX_TEXT_LENGTH };
 
 export interface HeadingSlugChange {
   fromSlug: string;
@@ -10,8 +18,6 @@ export interface HeadingSlugChange {
   toText: string;
 }
 
-export const HEADING_RENAME_MAX_SLUG_LENGTH = 500;
-export const HEADING_RENAME_MAX_TEXT_LENGTH = 1000;
 const MAX_ALIGNMENT_CELLS = 4_000_000;
 
 let markdownManager: MarkdownManager | null = null;
@@ -26,20 +32,31 @@ function textContent(node: JSONContent): string {
   return (node.content ?? []).map(textContent).join('');
 }
 
-export function markdownHeadings(markdown: string): HeadingEntry[] {
+export interface SectionedHeading extends HeadingEntry {
+  section: string;
+}
+
+export function markdownHeadings(markdown: string): SectionedHeading[] {
   return bodyHeadings(stripFrontmatter(markdown).body);
 }
 
-function bodyHeadings(body: string): HeadingEntry[] {
-  const headings: HeadingEntry[] = [];
+function bodyHeadings(body: string): SectionedHeading[] {
+  const headings: SectionedHeading[] = [];
   const slugCounts = new Map<string, number>();
   const visit = (node: JSONContent): void => {
     if (node.type === 'heading') {
       const text = textContent(node);
       const level = typeof node.attrs?.level === 'number' ? node.attrs.level : 1;
-      headings.push({ level, text: text.trim(), slug: getHeadingSlug(text, slugCounts) });
+      headings.push({
+        level,
+        text: text.trim(),
+        slug: getHeadingSlug(text, slugCounts),
+        section: '',
+      });
       return;
     }
+    const current = headings.at(-1);
+    if (current && !node.content?.length) current.section += JSON.stringify(node);
     for (const child of node.content ?? []) visit(child);
   };
   visit(parseBody(body));
@@ -51,19 +68,32 @@ interface AlignedPair {
   after: number;
 }
 
-function commonPrefixLength(a: readonly string[], b: readonly string[]): number {
-  let n = 0;
-  while (n < a.length && n < b.length && a[n] === b[n]) n++;
-  return n;
+interface AlignmentKey {
+  key: string;
+  section: string;
 }
 
-function alignByKey(before: readonly string[], after: readonly string[]): AlignedPair[] | null {
-  const prefix = commonPrefixLength(before, after);
+function sameHeading(a: AlignmentKey | undefined, b: AlignmentKey | undefined): boolean {
+  return a !== undefined && b !== undefined && a.key === b.key && a.section === b.section;
+}
+
+function alignByKey(
+  before: readonly AlignmentKey[],
+  after: readonly AlignmentKey[],
+): AlignedPair[] | null {
+  let prefix = 0;
+  while (
+    prefix < before.length &&
+    prefix < after.length &&
+    sameHeading(before[prefix], after[prefix])
+  ) {
+    prefix++;
+  }
   let suffix = 0;
   while (
     suffix < before.length - prefix &&
     suffix < after.length - prefix &&
-    before[before.length - 1 - suffix] === after[after.length - 1 - suffix]
+    sameHeading(before[before.length - 1 - suffix], after[after.length - 1 - suffix])
   ) {
     suffix++;
   }
@@ -72,13 +102,23 @@ function alignByKey(before: readonly string[], after: readonly string[]): Aligne
   const rows = oldMiddle.length + 1;
   const cols = newMiddle.length + 1;
   if (rows * cols > MAX_ALIGNMENT_CELLS) return null;
+  const keyWeight = Math.min(oldMiddle.length, newMiddle.length) + 1;
+  const matchScore = (i: number, j: number): number => {
+    const a = oldMiddle[i];
+    const b = newMiddle[j];
+    if (!a || !b || a.key !== b.key) return 0;
+    return keyWeight + (a.section === b.section ? 1 : 0);
+  };
   const table = new Uint32Array(rows * cols);
+  const at = (i: number, j: number): number => table[i * cols + j] ?? 0;
   for (let i = oldMiddle.length - 1; i >= 0; i--) {
     for (let j = newMiddle.length - 1; j >= 0; j--) {
-      table[i * cols + j] =
-        oldMiddle[i] === newMiddle[j]
-          ? (table[(i + 1) * cols + j + 1] ?? 0) + 1
-          : Math.max(table[(i + 1) * cols + j] ?? 0, table[i * cols + j + 1] ?? 0);
+      const score = matchScore(i, j);
+      table[i * cols + j] = Math.max(
+        score > 0 ? score + at(i + 1, j + 1) : 0,
+        at(i + 1, j),
+        at(i, j + 1),
+      );
     }
   }
   const pairs: AlignedPair[] = [];
@@ -86,11 +126,12 @@ function alignByKey(before: readonly string[], after: readonly string[]): Aligne
   let i = 0;
   let j = 0;
   while (i < oldMiddle.length && j < newMiddle.length) {
-    if (oldMiddle[i] === newMiddle[j]) {
+    const score = matchScore(i, j);
+    if (score > 0 && at(i, j) === score + at(i + 1, j + 1)) {
       pairs.push({ before: prefix + i, after: prefix + j });
       i++;
       j++;
-    } else if ((table[(i + 1) * cols + j] ?? 0) >= (table[i * cols + j + 1] ?? 0)) {
+    } else if (at(i + 1, j) >= at(i, j + 1)) {
       i++;
     } else {
       j++;
@@ -130,14 +171,17 @@ function gapRenames(
   });
 }
 
+type AlignableHeading = HeadingEntry & { section?: string };
+
+function alignmentKey(heading: AlignableHeading): AlignmentKey {
+  return { key: toWikiLinkSlug(heading.text), section: heading.section ?? '' };
+}
+
 export function detectHeadingRenamesBetween(
-  before: readonly HeadingEntry[],
-  after: readonly HeadingEntry[],
+  before: readonly AlignableHeading[],
+  after: readonly AlignableHeading[],
 ): HeadingSlugChange[] {
-  const pairs = alignByKey(
-    before.map((heading) => toWikiLinkSlug(heading.text)),
-    after.map((heading) => toWikiLinkSlug(heading.text)),
-  );
+  const pairs = alignByKey(before.map(alignmentKey), after.map(alignmentKey));
   if (pairs === null) return [];
   const changes: HeadingSlugChange[] = [];
   let oldStart = 0;
