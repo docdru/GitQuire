@@ -104,7 +104,7 @@ process answers, and stops it gracefully.
   `server-factory.ts`).
 
 Draft processes use the same pool from inside the wiki process (`drafts/instances.ts`), with their
-own idle time (`GITQUIRE_DRAFT_IDLE_MINUTES`, default 30).
+own idle time (`GITQUIRE_DRAFT_IDLE_MINUTES`, default 30; once nobody has the draft open, at most 10).
 
 ## Live editing and the page bridge
 
