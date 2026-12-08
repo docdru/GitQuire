@@ -213,6 +213,8 @@ Done:
    reaches all of them.
 10. **Files and PDFs**: PDFs shown in pages, found by search and read by AI assistants.
 
+What each release changed is in the [changelog](https://docdru.github.io/GitQuire/docs/gitquire/changelog).
+
 Next, depending on feedback:
 
 - **Pull request review**: GitHub review comments shown as page threads, or reviewing fully inside
