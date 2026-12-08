@@ -54,7 +54,7 @@ Edits stay in the wiki on the server until someone pushes. You can keep editing:
 
 ### Links after a pull
 
-When a pull brings in a page whose heading was renamed, or a page that was renamed or moved, GitQuire updates the links to it in the other pages, as it does for a change made in the editor. A heading counts as renamed only if it keeps its place and level among the other headings. In Auto (Pull and Push), the updated links go into one GitQuire commit per pull, which is pushed back to the remote; if the incoming commits already fixed the links, there is no extra commit. In Auto (Pull only), nothing is rewritten after a pull: links to the old heading get the missing-heading mark in the [editor](/docs/features/editor#links).
+When a pull brings in a page whose heading was renamed, or a page that was renamed or moved, GitQuire updates the links to it in the other pages, as it does for a change made in the editor. A heading counts as renamed only if it keeps its place and level among the other headings. In Auto (Pull and Push), the updated links go into one GitQuire commit per pull, which is pushed back to the remote; if the incoming commits already fixed the links, there is no extra commit. In Manual, the same commit is made and goes out with your next **Push**. In Auto (Pull only), nothing is rewritten after a pull: links to the old heading get the missing-heading mark in the [editor](/docs/features/editor#links).
 
 ### How often sync runs
 
