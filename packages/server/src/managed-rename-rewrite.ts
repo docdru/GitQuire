@@ -458,6 +458,7 @@ function rewriteMarkdownLinksInLine(
   newDocName: string,
   canonical: CanonicalDocName,
   rewriteHref?: MarkdownHrefRewrite,
+  rewriteImageHref?: (href: string) => string | null,
 ): RenameRewriteResult {
   let rewritten = '';
   let rewrites = 0;
@@ -498,9 +499,11 @@ function rewriteMarkdownLinksInLine(
       const imageRef = readImageRef(line, idx);
       if (imageRef) {
         const isContainingDocMove = sourceDocName === oldDocName && oldDocName !== newDocName;
-        const nextHref = isContainingDocMove
-          ? recomputeRelativeImageHref(imageRef.href, oldDocName, newDocName)
-          : null;
+        const nextHref = rewriteImageHref
+          ? rewriteImageHref(imageRef.href)
+          : isContainingDocMove
+            ? recomputeRelativeImageHref(imageRef.href, oldDocName, newDocName)
+            : null;
         if (nextHref !== null) {
           const hrefRaw =
             imageRef.hrefRaw.startsWith('<') && imageRef.hrefRaw.endsWith('>')
@@ -1187,6 +1190,66 @@ function rewriteMarkdownLinksInBody(
     })
     .join('');
   return { markdown: rewrittenMarkdown, rewrites };
+}
+
+export interface GitMovedPageLinkTargets {
+  pageExists: (docName: string) => boolean;
+  pageDestination: (oldTargetDocName: string) => string | null;
+  assetExists: (assetPath: string) => boolean;
+}
+
+export function rewriteRelativeLinksOfGitMovedPage(
+  markdown: string,
+  oldDocName: string,
+  newDocName: string,
+  targets: GitMovedPageLinkTargets,
+): RenameRewriteResult {
+  if (oldDocName === newDocName) return { markdown, rewrites: 0 };
+  const rewriteHref: MarkdownHrefRewrite = (href, resolved) => {
+    if (href.trim().startsWith('#') || targets.pageExists(resolved.docName)) return null;
+    const fromOldPlace = resolveInternalHref(href, oldDocName);
+    if (fromOldPlace === null) return null;
+    const destination = targets.pageDestination(fromOldPlace.docName);
+    if (destination === null) return null;
+    const next = recomputeRelativeMarkdownHref(href, newDocName, destination);
+    return next !== href ? next : null;
+  };
+  const rewriteImageHref = (href: string): string | null => {
+    const fromNewPlace = resolveAssetProjectPath(href, newDocName, { literal: false });
+    if (fromNewPlace === null || targets.assetExists(fromNewPlace)) return null;
+    const fromOldPlace = resolveAssetProjectPath(href, oldDocName, { literal: false });
+    if (fromOldPlace === null || !targets.assetExists(fromOldPlace)) return null;
+    return recomputeRelativeImageHref(href, oldDocName, newDocName);
+  };
+  const { frontmatter, body } = stripFrontmatter(markdown);
+  let fence: FenceState | null = null;
+  let rewrites = 0;
+  const rewrittenBody = splitLines(body)
+    .map(({ line, ending }) => {
+      if (fence) {
+        if (isFenceClose(line, fence)) fence = null;
+        return `${line}${ending}`;
+      }
+      const nextFence = matchFence(line);
+      if (nextFence) {
+        fence = nextFence;
+        return `${line}${ending}`;
+      }
+      const rewrittenLine = rewriteMarkdownLinksInLine(
+        line,
+        newDocName,
+        newDocName,
+        newDocName,
+        exactDocName,
+        rewriteHref,
+        rewriteImageHref,
+      );
+      rewrites += rewrittenLine.rewrites;
+      return `${rewrittenLine.markdown}${ending}`;
+    })
+    .join('');
+  if (rewrites === 0) return { markdown, rewrites: 0 };
+  return { markdown: prependFrontmatter(frontmatter, rewrittenBody), rewrites };
 }
 
 export function rewriteAssetReferencesForRename(

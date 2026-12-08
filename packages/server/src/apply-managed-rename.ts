@@ -3,9 +3,11 @@ import { prependFrontmatter, stripFrontmatter } from '@gitquire/core';
 import {
   type CanonicalDocName,
   canonicalDocNameBeforeRename,
+  type GitMovedPageLinkTargets,
   rewriteJsxSrcRefsForDocumentRename,
   rewriteMarkdownLinksForDocumentRename,
   rewriteOutboundMarkdownLinksForSourceMove,
+  rewriteRelativeLinksOfGitMovedPage,
   rewriteWikiLinksForRenameMap,
   type WikiRenameContext,
 } from './managed-rename-rewrite.ts';
@@ -230,4 +232,20 @@ export function applyRenameMap(
   }
 
   return { markdown, rewrites };
+}
+
+export function applyGitPageRenameMap(
+  content: string,
+  docName: string,
+  movedFrom: string | undefined,
+  wikiContext: WikiRenameContext,
+  targets: GitMovedPageLinkTargets,
+): ManagedRenameRewriteSummary {
+  const renamed = applyRenameMap(content, docName, wikiContext);
+  const moved =
+    movedFrom === undefined
+      ? { markdown: renamed.markdown, rewrites: 0 }
+      : rewriteRelativeLinksOfGitMovedPage(renamed.markdown, movedFrom, docName, targets);
+  if (moved.markdown === content) return { markdown: content, rewrites: 0 };
+  return { markdown: moved.markdown, rewrites: renamed.rewrites + moved.rewrites };
 }

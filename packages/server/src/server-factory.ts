@@ -971,9 +971,9 @@ export function createServer(options: ServerOptions): ServerInstance {
         oldHead,
         newHead,
       });
-      return work.headingRenames.length > 0 ? work : null;
+      return work.headingRenames.length > 0 || work.pageRenames.length > 0 ? work : null;
     } catch (err) {
-      log.warn({ err, owner }, '[batch] could not compare headings across a Git move');
+      log.warn({ err, owner }, '[batch] could not compare pages across a Git move');
       return null;
     }
   }

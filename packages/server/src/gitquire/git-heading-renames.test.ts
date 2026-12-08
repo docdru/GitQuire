@@ -14,6 +14,8 @@ import {
   applyGitMoveLinkWork,
   collectGitMoveLinkWork,
   GIT_HEADING_RENAMES_COMBINED_SUBJECT,
+  GIT_LINK_REWRITES_COMBINED_SUBJECT,
+  GIT_PAGE_RENAMES_COMBINED_SUBJECT,
   type GitMoveLinkRewriter,
   parseRawDiff,
 } from './git-heading-renames.ts';
@@ -52,6 +54,15 @@ const OTHER = '# Other\n\nRead [[guide#setup]] and [the steps](guide.md#setup).\
 const OTHER_FIXED =
   '# Other\n\nRead [[guide#installation]] and [the steps](guide.md#installation).\n';
 const GUIDE_FIXED = GUIDE_RENAMED.replace('[[#setup]]', '[[#installation]]');
+const OTHER_AFTER_MOVE =
+  '# Other\n\nRead [[manual#setup|guide#setup]] and [the steps](manual.md#setup).\n';
+const OTHER_AFTER_MOVE_AND_HEADING =
+  '# Other\n\nRead [[manual#installation|guide#setup]] and [the steps](manual.md#installation).\n';
+const HUB_AFTER_MOVE =
+  '# Hub\n\n[[archive/notes/a|notes/a]], [[b]], [A](archive/notes/a.md) and [B](archive/notes/b.md#b).\n';
+const NOTE_A_AFTER_MOVE =
+  '# A\n\nSee [B](b.md), [the guide](../../guide.md#setup) and ![pic](../../pic.png).\n';
+const NOTE_B_AFTER_MOVE = '# B\n\nBack to [[archive/notes/a|notes/a]].\n';
 
 interface Wiki {
   project: string;
@@ -59,7 +70,10 @@ interface Wiki {
   sender: string;
 }
 
-function wikiWithRemote(mode: 'off' | 'full' | 'follow'): Wiki {
+function wikiWithRemote(
+  mode: 'off' | 'full' | 'follow',
+  extraPages: Record<string, string> = {},
+): Wiki {
   const root = mkdtempSync(join(tmpdir(), 'gq-git-heading-renames-'));
   roots.push(root);
   const origin = join(root, 'origin.git');
@@ -72,6 +86,7 @@ function wikiWithRemote(mode: 'off' | 'full' | 'follow'): Wiki {
   write(project, '.gitignore', '.gitquire/local/\n');
   write(project, 'guide.md', GUIDE);
   write(project, 'other.md', OTHER);
+  for (const [relPath, content] of Object.entries(extraPages)) write(project, relPath, content);
   git(['add', '-A'], project);
   git(['commit', '--quiet', '-m', 'start'], project);
   git(['remote', 'add', 'origin', origin], project);
@@ -86,7 +101,16 @@ function wikiWithRemote(mode: 'off' | 'full' | 'follow'): Wiki {
   return { project, origin, sender };
 }
 
-function pushFromSender(wiki: Wiki, files: Record<string, string>, message: string): void {
+function pushFromSender(
+  wiki: Wiki,
+  files: Record<string, string>,
+  message: string,
+  moves: ReadonlyArray<readonly [string, string]> = [],
+): void {
+  for (const [from, to] of moves) {
+    mkdirSync(dirname(join(wiki.sender, to)), { recursive: true });
+    git(['mv', from, to], wiki.sender);
+  }
   for (const [relPath, content] of Object.entries(files)) write(wiki.sender, relPath, content);
   git(['add', '-A'], wiki.sender);
   git(['commit', '--quiet', '-m', message], wiki.sender);
@@ -154,7 +178,7 @@ describe('parseRawDiff', () => {
       '.gitquire/templates/t.md',
       '',
     ].join('\0');
-    expect(parseRawDiff(raw)).toEqual([
+    expect(parseRawDiff(raw).changedPages).toEqual([
       {
         status: 'modified',
         fromPath: 'notes/page.md',
@@ -164,6 +188,33 @@ describe('parseRawDiff', () => {
       },
       { status: 'renamed', fromPath: 'old.md', toPath: 'moved/new.md', fromBlob: a, toBlob: b },
     ]);
+  });
+
+  test('lists every renamed page, also pure renames, but no renamed assets', () => {
+    const raw = [
+      `:100644 100644 ${a} ${a} R100`,
+      'notes/a.md',
+      'archive/a.md',
+      `:100644 100644 ${a} ${b} R090`,
+      'b.mdx',
+      'c.mdx',
+      `:100644 100644 ${a} ${a} R100`,
+      'pic.png',
+      'img/pic.png',
+      `:100644 100644 ${a} ${a} R100`,
+      'c.md',
+      '.hidden/c.md',
+      '',
+    ].join('\0');
+    expect(parseRawDiff(raw)).toEqual({
+      changedPages: [
+        { status: 'renamed', fromPath: 'b.mdx', toPath: 'c.mdx', fromBlob: a, toBlob: b },
+      ],
+      pageRenames: [
+        { fromDocName: 'notes/a', toDocName: 'archive/a' },
+        { fromDocName: 'b', toDocName: 'c' },
+      ],
+    });
   });
 });
 
@@ -217,14 +268,79 @@ describe('collectGitMoveLinkWork', () => {
     });
     expect(capped.headingRenames).toHaveLength(2);
   });
+
+  test('collects renamed pages and leaves a move above the page limit alone', async () => {
+    const dir = repo();
+    for (const name of ['a', 'b']) write(dir, `notes/${name}.md`, GUIDE);
+    git(['add', '-A'], dir);
+    git(['commit', '--quiet', '-m', 'one'], dir);
+    const oldHead = git(['rev-parse', 'HEAD'], dir);
+    git(['mv', 'notes', 'archive'], dir);
+    git(['commit', '--quiet', '-m', 'two'], dir);
+    const newHead = git(['rev-parse', 'HEAD'], dir);
+
+    const all = await collectGitMoveLinkWork({ contentDir: dir, oldHead, newHead });
+    expect(all).toEqual({
+      pageRenames: [
+        { fromDocName: 'notes/a', toDocName: 'archive/a' },
+        { fromDocName: 'notes/b', toDocName: 'archive/b' },
+      ],
+      headingRenames: [],
+    });
+    const capped = await collectGitMoveLinkWork({
+      contentDir: dir,
+      oldHead,
+      newHead,
+      pageLimit: 1,
+    });
+    expect(capped.pageRenames).toEqual([]);
+  });
 });
 
 describe('applyGitMoveLinkWork', () => {
   const setup = { fromSlug: 'setup', toSlug: 'installation', toText: 'Installation' };
+  const noPageRenames: GitMoveLinkRewriter['performPageRenames'] = async () => ({
+    rewrittenDocs: [],
+    skippedInConflict: [],
+  });
+
+  test('rewrites moved pages before renamed headings and commits both once', async () => {
+    const calls: string[] = [];
+    const committed: Array<ReadonlyArray<{ docName: string; subject: string }>> = [];
+    const outcome = await applyGitMoveLinkWork(
+      {
+        pageRenames: [{ fromDocName: 'guide', toDocName: 'manual' }],
+        headingRenames: [{ docName: 'manual', renames: [setup] }],
+      },
+      {
+        performPageRenames: async (renames) => {
+          calls.push(`pages ${renames.map((r) => r.toDocName).join()}`);
+          return { rewrittenDocs: [{ docName: 'other', rewrites: 1 }], skippedInConflict: ['x'] };
+        },
+        performHeadingRename: async (rename) => {
+          calls.push(`heading ${rename.docName}`);
+          return { rewrittenDocs: [{ docName: 'manual', rewrites: 1 }] };
+        },
+        commitLinkRewrites: async (entries) => {
+          committed.push(entries);
+        },
+      },
+    );
+    expect(calls).toEqual(['pages manual', 'heading manual']);
+    expect(outcome.skippedInConflict).toEqual(['x']);
+    expect(outcome.subject).toBe(GIT_LINK_REWRITES_COMBINED_SUBJECT);
+    expect(committed).toEqual([
+      [
+        { docName: 'manual', subject: GIT_LINK_REWRITES_COMBINED_SUBJECT },
+        { docName: 'other', subject: GIT_LINK_REWRITES_COMBINED_SUBJECT },
+      ],
+    ]);
+  });
 
   test('skips a page whose rewrite touches a page in conflict and commits the rest once', async () => {
     const committed: Array<ReadonlyArray<{ docName: string; subject: string }>> = [];
     const rewriter: GitMoveLinkRewriter = {
+      performPageRenames: noPageRenames,
       performHeadingRename: async (rename, options) => {
         expect(options).toEqual({ includeSourcePage: true, origin: 'git' });
         if (rename.docName === 'blocked') throw new DocInConflictError({ file: 'x.md' });
@@ -241,6 +357,7 @@ describe('applyGitMoveLinkWork', () => {
     };
     const outcome = await applyGitMoveLinkWork(
       {
+        pageRenames: [],
         headingRenames: [
           { docName: 'blocked', renames: [setup] },
           { docName: 'a', renames: [setup] },
@@ -260,8 +377,9 @@ describe('applyGitMoveLinkWork', () => {
   test('makes no commit when nothing needed rewriting', async () => {
     let commits = 0;
     const outcome = await applyGitMoveLinkWork(
-      { headingRenames: [{ docName: 'a', renames: [setup] }] },
+      { pageRenames: [], headingRenames: [{ docName: 'a', renames: [setup] }] },
       {
+        performPageRenames: noPageRenames,
         performHeadingRename: async () => ({ rewrittenDocs: [] }),
         commitLinkRewrites: async () => {
           commits++;
@@ -375,5 +493,105 @@ describe('links follow heading renames that arrive through Git', () => {
 
     expect(read(wiki, 'guide.md')).toBe(GUIDE_RENAMED);
     expect(read(wiki, 'other.md')).toBe(OTHER);
+  }, 60_000);
+});
+
+const NOTE_A = '# A\n\nSee [B](b.md), [the guide](../guide.md#setup) and ![pic](../pic.png).\n';
+const NOTE_B = '# B\n\nBack to [[notes/a]].\n';
+const HUB = '# Hub\n\n[[notes/a]], [[b]], [A](notes/a.md) and [B](notes/b.md#b).\n';
+
+function generatorMessages(wiki: Wiki, relPath: string): Promise<string[]> {
+  return readShadowLog(wiki.project, relPath, 10).then((history) =>
+    history.commits
+      .filter((commit) => commit.writerId === GQ_GENERATOR_WRITER.id)
+      .map((commit) => commit.message),
+  );
+}
+
+describe('links follow pages that Git renamed or moved', () => {
+  test('a pulled page rename rewrites links in other pages, pushed back in one commit', async () => {
+    const wiki = wikiWithRemote('off');
+    const server = await boot(wiki);
+    pushFromSender(wiki, {}, 'Rename the guide', [['guide.md', 'manual.md']]);
+    const before = originCommitCount(wiki);
+
+    expect(await pullNow(server)).toBe('succeeded');
+
+    expect(read(wiki, 'other.md')).toBe(OTHER_AFTER_MOVE);
+    expect(read(wiki, 'manual.md')).toBe(GUIDE);
+    expect(await generatorMessages(wiki, 'other.md')).toEqual([
+      'Update links to guide → manual moved in Git',
+    ]);
+    await server.syncEngine?.pushOnce();
+    expect(originCommitCount(wiki)).toBe(before + 1);
+    expect(git(['diff', '--name-only', 'main~1', 'main'], wiki.origin)).toBe('other.md');
+  }, 60_000);
+
+  test('a page renamed and its heading renamed in one push are both followed', async () => {
+    const wiki = wikiWithRemote('off');
+    const server = await boot(wiki);
+    pushFromSender(wiki, { 'manual.md': GUIDE_RENAMED }, 'Rename the guide and a heading', [
+      ['guide.md', 'manual.md'],
+    ]);
+    const before = originCommitCount(wiki);
+
+    expect(await pullNow(server)).toBe('succeeded');
+
+    expect(read(wiki, 'other.md')).toBe(OTHER_AFTER_MOVE_AND_HEADING);
+    expect(read(wiki, 'manual.md')).toBe(GUIDE_FIXED);
+    await server.syncEngine?.pushOnce();
+    expect(originCommitCount(wiki)).toBe(before + 1);
+    expect(await generatorMessages(wiki, 'other.md')).toEqual([GIT_LINK_REWRITES_COMBINED_SUBJECT]);
+  }, 60_000);
+
+  test('a push that already fixed the links to a moved page leaves nothing to commit', async () => {
+    const wiki = wikiWithRemote('off');
+    const server = await boot(wiki);
+    pushFromSender(wiki, { 'other.md': OTHER_AFTER_MOVE }, 'Rename the guide and fix links', [
+      ['guide.md', 'manual.md'],
+    ]);
+    const before = originCommitCount(wiki);
+
+    expect(await pullNow(server)).toBe('succeeded');
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
+    expect(read(wiki, 'other.md')).toBe(OTHER_AFTER_MOVE);
+    expect(git(['status', '--porcelain'], wiki.project)).toBe('');
+    await server.syncEngine?.pushOnce();
+    expect(originCommitCount(wiki)).toBe(before);
+  }, 60_000);
+
+  test('pull-only wikis leave links to moved pages alone', async () => {
+    const wiki = wikiWithRemote('follow');
+    const server = await boot(wiki);
+    pushFromSender(wiki, {}, 'Rename the guide', [['guide.md', 'manual.md']]);
+    const target = git(['rev-parse', 'main'], wiki.origin);
+
+    await pullNow(server);
+    await waitFor(() => git(['rev-parse', 'HEAD'], wiki.project) === target);
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
+    expect(read(wiki, 'other.md')).toBe(OTHER);
+  }, 60_000);
+
+  test('a folder move of two pages rewrites links to both and their own relative links', async () => {
+    const wiki = wikiWithRemote('off', {
+      'notes/a.md': NOTE_A,
+      'notes/b.md': NOTE_B,
+      'hub.md': HUB,
+      'pic.png': 'png',
+    });
+    const server = await boot(wiki);
+    pushFromSender(wiki, {}, 'Archive the notes', [['notes', 'archive/notes']]);
+    const before = originCommitCount(wiki);
+
+    expect(await pullNow(server)).toBe('succeeded');
+
+    expect(read(wiki, 'hub.md')).toBe(HUB_AFTER_MOVE);
+    expect(read(wiki, 'archive/notes/a.md')).toBe(NOTE_A_AFTER_MOVE);
+    expect(read(wiki, 'archive/notes/b.md')).toBe(NOTE_B_AFTER_MOVE);
+    expect(await generatorMessages(wiki, 'hub.md')).toEqual([GIT_PAGE_RENAMES_COMBINED_SUBJECT]);
+    await server.syncEngine?.pushOnce();
+    expect(originCommitCount(wiki)).toBe(before + 1);
   }, 60_000);
 });
