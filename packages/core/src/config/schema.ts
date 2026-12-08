@@ -1047,28 +1047,13 @@ export const ConfigSchema = z.looseObject({
                 'Per-rule opt-outs for the OKF plugin, keyed by rule id (e.g. no-wiki-links). Omit a rule to leave it enabled; set false to silence it while keeping the plugin on.',
             })
             .optional(),
-          generate: z
-            .object({
-              index: z
-                .boolean()
-                .register(fieldRegistry, {
-                  scope: 'project',
-                  agentSettable: false,
-                  reload: 'live',
-                  defaultScope: 'project',
-                  description:
-                    'Whether OK generates and maintains a navigation index.md in every folder that contains Markdown, each listing the documents in that folder grouped by frontmatter type and linking to its subfolders. OK owns these files: edits to them are replaced on the next rebuild.',
-                })
-                .default(false),
-            })
-            .default({ index: false }),
         })
-        .default({ enabled: false, generate: { index: false } }),
+        .default({ enabled: false }),
     })
     .default({
       markdownlint: { enabled: false },
       frontmatter: { enabled: false, schemas: [] },
-      okf: { enabled: false, generate: { index: false } },
+      okf: { enabled: false },
     }),
   validation: z
     .looseObject({

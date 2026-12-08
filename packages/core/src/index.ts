@@ -455,7 +455,6 @@ export {
   maskNonRenderingContextLines,
   skipInlineCode,
 } from './markdown/non-rendering-contexts.ts';
-export { isMutatingParserReservation } from './markdown/parser-reservations.ts';
 export { normalizeReferenceLabel } from './markdown/reference-label.ts';
 export { normalizeDocRelativeAssetUrl } from './markdown/resolve-image-url.ts';
 export { SAFE_URL_SCHEMES } from './markdown/safe-url.ts';

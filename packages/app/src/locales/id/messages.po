@@ -2818,9 +2818,6 @@ msgstr "Aktifkan Otomatis (hanya Pull)"
 msgid "Enable Auto (Pull only)?"
 msgstr "Aktifkan Otomatis (hanya Pull)?"
 
-msgid "Enable indexes"
-msgstr "Aktifkan indeks"
-
 msgid "Enable plugins"
 msgstr "Aktifkan plugin"
 
@@ -2829,9 +2826,6 @@ msgstr "Aktifkan pencarian semantik"
 
 msgid "Enable Themes"
 msgstr "Aktifkan Tema"
-
-msgid "Enabling index generation"
-msgstr "Mengaktifkan pembuatan indeks"
 
 msgid "End"
 msgstr ""
@@ -3395,9 +3389,6 @@ msgstr "Permainan berakhir · tekan <0>Spasi</0> untuk main lagi"
 msgid "General"
 msgstr "Umum"
 
-msgid "Generated files"
-msgstr "File yang dihasilkan"
-
 msgid "Get an API key"
 msgstr ""
 
@@ -3427,9 +3418,6 @@ msgstr "host git"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "Identitas git belum disetel — commit memakai penulis bawaan. Setel milik Anda agar rekan tim melihat nama Anda."
-
-msgid "Git merge rule"
-msgstr "Git aturan penggabungan"
 
 msgid "Git sync"
 msgstr "Sinkronisasi git"
@@ -3475,12 +3463,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire tidak dapat menjangkau server proyek untuk memeriksa pemeliharaan indeks. Status akan diperbarui saat proyek tersambung kembali."
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire membuat dan memelihara file navigasi bernama index.md di setiap folder yang berisi Markdown."
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire tidak menyimpan kredensial apa pun untuk host ini. Tambahkan token di Pengaturan, atau biarkan git memakai kredensial yang sudah dimilikinya."
 
@@ -3489,9 +3471,6 @@ msgstr "GitQuire memakai akun GitHub ini."
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire terus mencoba lagi dan akan menampilkannya segera setelah berkas dapat dibaca."
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire menyimpan file navigasi bernama index.md di setiap folder yang berisi Markdown, masing-masing mencantumkan dokumen folder tersebut berdasarkan jenis dan tautan ke subfoldernya. Itu menulis ulang file-file ini saat dokumen Anda berubah, dan apa pun yang Anda edit sendiri ke dalamnya akan diganti."
 
 msgid "GitQuire on GitHub"
 msgstr "GitQuire di GitHub"
@@ -3504,9 +3483,6 @@ msgstr "GitQuire di komputer ini sekarang v{serverVersion}, tetapi tab ini masih
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire menerima perubahan yang masuk melalui sinkronisasi. Jika seseorang mengubah file di folder konten langsung di server, baca ulang di sini."
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "GitQuire menulis ulang file index.md ini seiring perubahan dokumen, sehingga pengeditan manual pada file tersebut diganti."
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire akan membuat commit dan mengirimkannya ke remote Anda secara otomatis. Jika Anda tidak ingin commit otomatis di riwayat git Anda, sebaiknya jangan aktifkan sinkronisasi otomatis."
@@ -3820,12 +3796,6 @@ msgstr "Dalam dokumen indeks: entri berada di bawah judul bagian dan masing-masi
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "Dalam proyek Git, GitQuire menambahkan aturan tercakup ke file .gitattributes di root repositori agar perubahan indeks yang bersamaan dapat digabungkan."
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "Dalam proyek Git, GitQuire juga menambahkan aturan cakupan .gitattributes sehingga perubahan indeks secara bersamaan digabungkan sebelum pembangunan kembali berikutnya."
-
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
 
@@ -3855,18 +3825,6 @@ msgstr "Kutipan blok berindentasi untuk mengutip sumber."
 
 msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
 msgstr "Dokumen indeks tidak membawa frontmatter, kecuali dokumen yang ada di akar basis pengetahuan Anda. Dokumen log tidak tercakup — OKF tidak membatasi frontmatter mereka."
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "Pemeliharaan indeks dihentikan sementara karena atribut Git lainnya mengontrol index.md. Perbarui .gitattributes sehingga jalur index.md yang dicakup menggunakan merge=union, lalu coba lagi."
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "Pemeliharaan indeks dihentikan sementara karena GitQuire tidak dapat mengonfirmasi aturan penggabungan Git yang diperlukan. Centang Git dan .gitattributes, lalu coba lagi."
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "Pemeliharaan indeks terhenti karena GitQuire tidak dapat menjangkau server proyek. Coba lagi saat proyek tersambung kembali."
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "Pemeliharaan indeks tidak dilakukan karena pengaturan proyek tidak dapat disimpan. Periksa izin file proyek, lalu coba lagi."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "{embedded} dari {total} halaman terindeks."
@@ -4302,12 +4260,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "Pertahankan indeks generated di setiap folder?"
-
-msgid "Maintain index.md"
-msgstr "Pertahankan index.md"
 
 msgid "Make it an action item"
 msgstr ""
@@ -6906,9 +6858,6 @@ msgstr "Mulai dari"
 msgid "Start here: what this is and how it's organized."
 msgstr "Mulai di sini: apa ini dan bagaimana penataannya."
 
-msgid "Start maintaining index.md"
-msgstr "Mulai pertahankan index.md"
-
 msgid "Start source completion"
 msgstr "Mulai pelengkapan sumber"
 
@@ -6950,9 +6899,6 @@ msgstr "Berhenti memperbaiki berkas"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "Berhenti memperbaiki. Berkas yang sudah diperbaiki tetap terperbaiki."
-
-msgid "Stop maintaining index.md"
-msgstr "Berhenti mempertahankan index.md"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7310,9 +7256,6 @@ msgstr "Folder dan templatnya sudah ada di sini, jadi tidak ada yang perlu ditam
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "Rumus <0>c = √(a² + b²)</0> dirender sebaris."
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "File indeks tetap di tempatnya. GitQuire hanya menghapus aturan Git yang ditambahkannya."
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "Antarmuka masih dalam bahasa yang tadi Anda baca. Periksa koneksi Anda, lalu muat ulang untuk mencoba lagi."
@@ -7855,21 +7798,6 @@ msgstr "Nyalakan pencarian semantik?"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "Ubah apa yang Anda baca menjadi artikel yang jelas dan tepercaya. Simpan sebuah sumber, cari tahu maknanya, lalu simpan versi finalnya agar bisa Anda andalkan nanti."
-
-msgid "Turning it off"
-msgstr "Mematikannya"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "Gagal menonaktifkan pemeliharaan indeks karena GitQuire tidak dapat menjangkau server proyek. Coba lagi saat proyek tersambung kembali."
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "Gagal menonaktifkan pemeliharaan indeks karena GitQuire tidak dapat memperbarui aturan penggabungan Git. Periksa Git dan .gitattributes, lalu coba lagi."
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "Gagal menonaktifkan pemeliharaan indeks karena bagian GitQuire di .gitattributes telah diedit atau tidak lengkap. Hapus bagian tersebut, lalu coba lagi."
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "Gagal menonaktifkan pemeliharaan indeks karena pengaturan proyek tidak dapat disimpan. Periksa izin file proyek, lalu coba lagi."
 
 msgid "Type"
 msgstr "Tipe"
