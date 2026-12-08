@@ -128,6 +128,12 @@ export function resolveFrontDoorSettings(
       `GITQUIRE_SESSION_SECRET must be at least ${MIN_SESSION_SECRET_LENGTH} characters. Generate one with: openssl rand -hex 32`,
     );
   }
+  try {
+    chatWebhookHosts(env);
+  } catch (err) {
+    if (err instanceof ChatWebhookHostsError) throw new FrontDoorConfigError(err.message);
+    throw err;
+  }
   let externalUrl: URL | undefined;
   if (externalRaw !== undefined) {
     try {
@@ -146,12 +152,6 @@ export function resolveFrontDoorSettings(
   }
   if (missing.length > 0 || externalUrl === undefined || sessionSecret === undefined) {
     throw new FrontDoorSetupNeeded(missing, hostKeys(env), externalUrl);
-  }
-  try {
-    chatWebhookHosts(env);
-  } catch (err) {
-    if (err instanceof ChatWebhookHostsError) throw new FrontDoorConfigError(err.message);
-    throw err;
   }
   const sessionDaysRaw = nonEmpty(env.GITQUIRE_SESSION_DAYS);
   const sessionDays = sessionDaysRaw === undefined ? DEFAULT_SESSION_DAYS : Number(sessionDaysRaw);

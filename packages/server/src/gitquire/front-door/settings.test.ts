@@ -332,4 +332,18 @@ describe('the session secret and the mail server URL as files', () => {
     const env = withSecretFiles({ GITQUIRE_CHAT_WEBHOOK_URL_FILE: '/run/hash' }, read);
     expect(() => refuseTrailingComments(env)).not.toThrow();
   });
+
+  it('stops on a wrong chat webhook host even while other settings are still missing', () => {
+    expect(() =>
+      resolveFrontDoorSettings(
+        { GITQUIRE_HOSTS: 'github', GITQUIRE_CHAT_WEBHOOK_HOSTS: 'chat:8065' },
+        '/data',
+      ),
+    ).toThrow(
+      expect.objectContaining({
+        name: 'FrontDoorConfigError',
+        message: expect.stringContaining('"chat:8065"'),
+      }),
+    );
+  });
 });

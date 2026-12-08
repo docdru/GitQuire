@@ -15,6 +15,7 @@ const MAX_HOST_NAME_LENGTH = 253;
 
 function whatIsWrong(entry: string): string {
   if (entry.includes('://')) return 'leave out the scheme (https://)';
+  if (entry.startsWith('[') || entry.split(':').length > 2) return 'IP addresses are not accepted';
   if (entry.includes('/')) return 'leave out the path';
   if (entry.includes(':')) return 'leave out the port';
   return 'use a host name such as chat.example.org';
