@@ -61,7 +61,7 @@ scripts/media/convert.sh scripts/media/out
 | `--theme` | `light` | `light` or `dark` |
 | `--out` | `scripts/media/out` | Output folder |
 | `--fake-port`, `--door-port` | `3443`, `8090` | Change them when another run uses those ports |
-| `--work` | a new temporary folder | Repositories, data, test authority and the logs (`logs/front-door.log`, `logs/github-fake.log`) |
+| `--work` | a new temporary folder | Repositories, data, test authority and the logs (`logs/front-door.log`, `logs/github-fake.log`); a given folder must be new, empty or from an earlier run, and is emptied first |
 
 | Variable | Meaning |
 | --- | --- |
@@ -79,7 +79,7 @@ folder locked.
 Docker image like the browser tests do, records the scenes given in `scenes`, converts them and
 commits the stills, MP4s and GIFs to the orphan branch `media-results`, in
 `runs/<date>-<time>-<commit>/<scene>/`, with a line in `history.md`. The run's summary links to the
-folder. Fetch it with:
+folder, and the outputs are also kept as the run's `media` artifact. Fetch it with:
 
 ```bash
 git fetch origin media-results && git checkout FETCH_HEAD -- runs/<folder>
@@ -125,9 +125,8 @@ export default async function draftReview(studio) {
 
 Videos record the whole window at `--size`; a scene that wants a bigger or smaller layout passes
 `viewport` and `deviceScaleFactor` so that `viewport × deviceScaleFactor` equals the size. A scene
-whose name starts with `gif-` also becomes a GIF. The shot list of the explainer video
-(`video-playscript-draft3.md`, shots P01 to P14) names the seed each shot needs; the pages and
-texts are in `seed/`.
+whose name starts with `gif-` also becomes a GIF. The pages and texts the scenes show are in
+`seed/`.
 
 ## Known limits
 

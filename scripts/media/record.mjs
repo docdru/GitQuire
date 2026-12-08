@@ -52,11 +52,26 @@ function loadPlaywright() {
   return require('playwright');
 }
 
-const work = values.work ?? mkdtempSync(join(tmpdir(), 'gq-media-'));
+const workMarker = '.gq-media-work';
 
-if (process.env.GQ_MEDIA_CA === undefined) {
-  rmSync(work, { recursive: true, force: true });
-  mkdirSync(work, { recursive: true });
+function prepareWork(given) {
+  if (given === undefined) return mkdtempSync(join(tmpdir(), 'gq-media-'));
+  if (existsSync(given) && readdirSync(given).length > 0) {
+    if (!existsSync(join(given, workMarker)))
+      throw new Error(
+        `--work ${given} is not empty and was not made by this script; give an empty or new folder`,
+      );
+    rmSync(given, { recursive: true, force: true });
+  }
+  mkdirSync(given, { recursive: true });
+  return given;
+}
+
+const isParent = process.env.GQ_MEDIA_CA === undefined;
+const work = isParent ? prepareWork(values.work) : values.work;
+
+if (isParent) {
+  writeFileSync(join(work, workMarker), '');
   const authority = makeAuthority(join(work, 'ca'));
   const rest = process.argv
     .slice(2)

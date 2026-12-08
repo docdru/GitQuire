@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from 'node:child_process';
-import { chmodSync, mkdirSync, openSync, writeFileSync } from 'node:fs';
+import { chmodSync, closeSync, mkdirSync, openSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const repoRoot = new URL('../../../', import.meta.url).pathname;
@@ -12,8 +12,22 @@ export function stopAll() {
   for (const child of children.splice(0)) {
     if (child.exitCode === null && child.signalCode === null) child.kill('SIGTERM');
   }
-  for (const name of containers.splice(0)) quietly('docker', ['rm', '-f', name]);
+  for (const { name, log } of containers.splice(0)) {
+    saveLogs(name, log);
+    quietly('docker', ['rm', '-f', name]);
+  }
   for (const name of volumes.splice(0)) quietly('docker', ['volume', 'rm', '-f', name]);
+}
+
+function saveLogs(name, path) {
+  const log = openSync(path, 'a');
+  try {
+    execFileSync('docker', ['logs', name], { stdio: ['ignore', log, log] });
+  } catch (error) {
+    console.error(`docker logs ${name}: ${error.message}`);
+  } finally {
+    closeSync(log);
+  }
 }
 
 function quietly(command, args) {
@@ -179,7 +193,7 @@ export async function startDoor({ port, fakeUrl, config, ca, dataDir, logDir, im
       ...envArgs,
       image,
     ]);
-    containers.push(name);
+    containers.push({ name, log: join(logDir, 'front-door.log') });
     volumes.push(volume);
   }
   await waitFor('the front door', async () => (await fetch(`${url}/readyz`)).ok, 180);
