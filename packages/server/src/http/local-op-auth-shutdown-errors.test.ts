@@ -97,11 +97,7 @@ const verification = {
   expires_in: 900,
 };
 
-function postAuth(
-  baseUrl: string,
-  route: 'login' | 'pat' | 'token',
-  body: object,
-): Promise<Response> {
+function postAuth(baseUrl: string, route: 'login' | 'signout', body: object): Promise<Response> {
   return fetch(`${baseUrl}/api/local-op/auth/${route}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -287,52 +283,9 @@ test('shutdown suppresses a buffered device-code completion and sync resume', as
   }
 });
 
-test('shutdown suppresses a late token completion and sync resume', async () => {
-  guardNativeSpawn();
-  const child = new RecordedChild();
-  const spawned = Promise.withResolvers<void>();
-  spawn.mockImplementation(() => {
-    spawned.resolve();
-    return child;
-  });
-  const notifyCredentialsChanged = vi.fn(async () => {});
-  const refreshPushPermission = vi.fn(async () => null);
-  const engine = { notifyCredentialsChanged, refreshPushPermission } as unknown as SyncEngine;
-  const fixture = await createRecordingServer(() => engine);
-  let shutdown: Promise<void> | undefined;
-  let response: Promise<Response> | undefined;
-  try {
-    response = postAuth(fixture.baseUrl, 'pat', { token: 'fixture-token', host: 'github.com' });
-    await spawned.promise;
-    expect(spawn).toHaveBeenCalledTimes(1);
-    await drainPriorEvents(fixture.baseUrl);
-    let shutdownSettled = false;
-    shutdown = fixture.group.shutdown().then(() => {
-      shutdownSettled = true;
-    });
-    await drainPriorEvents(fixture.baseUrl);
-    const finishedBeforeChild = shutdownSettled;
-    child.stdout.write(
-      `${JSON.stringify({ type: 'complete', host: 'github.com', login: 'octocat' })}\n`,
-    );
-    child.close();
-    const result = await response;
-    await shutdown;
-    expect.soft(result.ok).toBe(false);
-    expect.soft(notifyCredentialsChanged).not.toHaveBeenCalled();
-    expect.soft(refreshPushPermission).not.toHaveBeenCalled();
-    expect.soft(finishedBeforeChild).toBe(false);
-  } finally {
-    child.close();
-    await shutdown;
-    await response;
-    await fixture.close();
-  }
-});
+const signoutBody = { host: 'github.com' };
 
-const tokenBody = { host: 'git.corp.example', username: 'alice', token: 'fixture-token' };
-
-test('an in-flight token store keeps shutdown pending and is signalled to stop', async () => {
+test('an in-flight signout keeps shutdown pending and is signalled to stop', async () => {
   guardNativeSpawn();
   const child = new RecordedChild();
   const spawned = Promise.withResolvers<void>();
@@ -344,7 +297,7 @@ test('an in-flight token store keeps shutdown pending and is signalled to stop',
   let shutdown: Promise<void> | undefined;
   let response: Promise<Response> | undefined;
   try {
-    response = postAuth(fixture.baseUrl, 'token', tokenBody);
+    response = postAuth(fixture.baseUrl, 'signout', signoutBody);
     await spawned.promise;
     let shutdownSettled = false;
     shutdown = fixture.group.shutdown().then(() => {
@@ -364,7 +317,7 @@ test('an in-flight token store keeps shutdown pending and is signalled to stop',
   }
 });
 
-test('shutdown suppresses a late host-token completion and sync resume', async () => {
+test('a signout that finishes after shutdown is answered with 503', async () => {
   guardNativeSpawn();
   const child = new RecordedChild();
   const spawned = Promise.withResolvers<void>();
@@ -372,26 +325,18 @@ test('shutdown suppresses a late host-token completion and sync resume', async (
     spawned.resolve();
     return child;
   });
-  const notifyCredentialsChanged = vi.fn(async () => {});
-  const refreshPushPermission = vi.fn(async () => null);
-  const engine = { notifyCredentialsChanged, refreshPushPermission } as unknown as SyncEngine;
-  const fixture = await createRecordingServer(() => engine);
+  const fixture = await createRecordingServer();
   let shutdown: Promise<void> | undefined;
   let response: Promise<Response> | undefined;
   try {
-    response = postAuth(fixture.baseUrl, 'token', tokenBody);
+    response = postAuth(fixture.baseUrl, 'signout', signoutBody);
     await spawned.promise;
     shutdown = fixture.group.shutdown();
     await drainPriorEvents(fixture.baseUrl);
-    child.stdout.write(
-      `${JSON.stringify({ type: 'complete', host: 'git.corp.example', login: 'alice' })}\n`,
-    );
     child.close();
     const result = await response;
     await shutdown;
-    expect.soft(result.status).toBe(503);
-    expect.soft(notifyCredentialsChanged).not.toHaveBeenCalled();
-    expect.soft(refreshPushPermission).not.toHaveBeenCalled();
+    expect(result.status).toBe(503);
   } finally {
     child.close();
     await shutdown;
@@ -400,12 +345,12 @@ test('shutdown suppresses a late host-token completion and sync resume', async (
   }
 });
 
-test('a host-token request after shutdown is refused with 503 and spawns nothing', async () => {
+test('a signout request after shutdown is refused with 503 and spawns nothing', async () => {
   guardNativeSpawn();
   const fixture = await createRecordingServer();
   try {
     await fixture.group.shutdown();
-    const response = await postAuth(fixture.baseUrl, 'token', tokenBody);
+    const response = await postAuth(fixture.baseUrl, 'signout', signoutBody);
     expect(response.status).toBe(503);
     expect(await response.json()).toMatchObject({ title: 'The server is shutting down.' });
     expect(spawn).not.toHaveBeenCalled();
