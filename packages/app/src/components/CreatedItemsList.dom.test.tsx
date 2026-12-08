@@ -130,11 +130,11 @@ describe('CreatedItemsList — required plugins', () => {
       created: [],
       skipped: [],
       warnings: [],
-      requiredPlugins: [{ id: 'okf', pending: true }],
+      requiredPlugins: [{ id: 'frontmatter', pending: true }],
     };
     await renderList(plan, pack([]));
 
-    expect(screen.getByText('OKF')).toBeTruthy();
+    expect(screen.getByText('Frontmatter schemas')).toBeTruthy();
     expect(screen.getByText(/turn it off any time in settings/i)).toBeTruthy();
   });
 
@@ -143,10 +143,10 @@ describe('CreatedItemsList — required plugins', () => {
       created: [{ kind: 'file', path: 'log.md' }],
       skipped: [],
       warnings: [],
-      requiredPlugins: [{ id: 'okf', pending: false }],
+      requiredPlugins: [{ id: 'frontmatter', pending: false }],
     };
     await renderList(plan, pack([]));
 
-    expect(screen.queryByText('OKF')).toBeNull();
+    expect(screen.queryByText('Frontmatter schemas')).toBeNull();
   });
 });

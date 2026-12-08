@@ -216,7 +216,7 @@ function OnboardingView({
         <PackCardGrid
           onPackSelect={onPackSelect}
           onCreateBlankFile={() => emitCreateTopLevelFile()}
-          collapsedPackIds={['okf', 'entity-vault']}
+          collapsedPackIds={['entity-vault']}
         />
       </div>
     </div>

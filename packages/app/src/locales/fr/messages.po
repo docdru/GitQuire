@@ -652,9 +652,6 @@ msgstr ""
 msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
 msgstr "Une clé est définie, mais le fournisseur d'embeddings l'a refusée ou était injoignable — la recherche est revenue à la correspondance par mots-clés. Utilisez <0>Tester la connexion</0> sous Point de terminaison personnalisé pour voir ce qui n'a pas fonctionné."
 
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "Une base de connaissances qui suit l'Open Knowledge Format de Google, une manière commune d'organiser ce que vous savez. Choisissez ceci si vous voulez que vos notes fonctionnent bien avec les autres outils qui comprennent ce format."
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "Une ligne avec une note de bas de page<0><1>[1]</1></0> et une définition affichée en dessous."
 
@@ -1026,9 +1023,6 @@ msgstr "Un autre programme utilise Git ici — attendez qu'il termine, puis rela
 
 msgid "any"
 msgstr "quelconque"
-
-msgid "Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and if a .md of the same name exists, reads that one instead."
-msgstr "Tout fichier .mdx. Le format est uniquement .md, donc un lecteur recherchant .md ne l'ouvre jamais - et si un .md du même nom existe, il le lit à la place."
 
 msgid "any doc named {0}"
 msgstr "tout document nommé {0}"
@@ -1494,9 +1488,6 @@ msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "Liste avec cases à cocher."
-
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "Vérifie votre projet par rapport au Open Knowledge Format. Désactivez-le à tout moment dans Paramètres."
 
 msgid "Choose color"
 msgstr "Choisir une couleur"
@@ -2428,9 +2419,6 @@ msgstr "Désactiver {0}"
 msgid "Disable {file}"
 msgstr "Désactiver {file}"
 
-msgid "Disable {id}"
-msgstr "Désactiver {id}"
-
 msgid "Disable semantic search"
 msgstr "Désactiver la recherche sémantique"
 
@@ -2502,9 +2490,6 @@ msgstr "Panneaux du document"
 
 msgid "Document statistics"
 msgstr "Statistiques du document"
-
-msgid "Document structure"
-msgstr "Structure du document"
 
 msgid "Document suggestions"
 msgstr "Suggestions de documents"
@@ -2807,9 +2792,6 @@ msgstr "Activer {0}"
 msgid "Enable {file}"
 msgstr "Activer {file}"
 
-msgid "Enable {id}"
-msgstr "Activer {id}"
-
 msgid "Enable Auto (Pull and Push)"
 msgstr "Activer Auto (Tirer et Pousser)"
 
@@ -2822,9 +2804,6 @@ msgstr "Activer Auto (Tirer seulement)"
 msgid "Enable Auto (Pull only)?"
 msgstr "Activer Auto (Tirer seulement) ?"
 
-msgid "Enable indexes"
-msgstr "Activer les index"
-
 msgid "Enable plugins"
 msgstr "Activer les plugins"
 
@@ -2833,9 +2812,6 @@ msgstr "Activer la recherche sémantique"
 
 msgid "Enable Themes"
 msgstr "Activer les thèmes"
-
-msgid "Enabling index generation"
-msgstr "Activation de la génération d'index"
 
 msgid "End"
 msgstr ""
@@ -2912,9 +2888,6 @@ msgstr "Erreur"
 
 msgid "Escape"
 msgstr "Échap"
-
-msgid "Every concept document carries a non-empty type. This is the whole of OKF's conformance floor — a document with only a type is fully conformant."
-msgstr "Chaque document conceptuel porte un type non vide. Il s'agit de l'ensemble du niveau de conformité de OKF : un document avec seulement un type est entièrement conforme."
 
 msgid "every doc"
 msgstr "tous les documents"
@@ -3378,9 +3351,6 @@ msgstr "La réponse des liens sortants ne correspond pas à la forme attendue."
 msgid "From template"
 msgstr "À partir d'un modèle"
 
-msgid "Frontmatter"
-msgstr "frontmatter"
-
 msgid "Frontmatter every document created from this template starts with. Values are YAML — a list is <0>[a, b]</0>; <1>{{date}}</1> fills in on create."
 msgstr "Le frontmatter par lequel commence chaque document créé à partir de ce modèle. Les valeurs sont en YAML — une liste s'écrit <0>[a, b]</0> ; <1>{{date}}</1> est renseigné à la création."
 
@@ -3398,9 +3368,6 @@ msgstr "Partie terminée · appuyez sur <0>Espace</0> pour rejouer"
 
 msgid "General"
 msgstr "Général"
-
-msgid "Generated files"
-msgstr "Fichiers générés"
 
 msgid "Get an API key"
 msgstr ""
@@ -3431,9 +3398,6 @@ msgstr "hôte git"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "L'identité git n'est pas définie — les commits utilisent un auteur par défaut. Définissez la vôtre pour que vos coéquipiers voient votre nom."
-
-msgid "Git merge rule"
-msgstr "Règle de fusion Git"
 
 msgid "Git sync"
 msgstr "Synchronisation git"
@@ -3479,12 +3443,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire n'a pas pu atteindre le serveur du projet pour vérifier la maintenance de l'index. L'état sera mis à jour lorsque le projet se reconnectera."
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire crée et gère un fichier de navigation nommé index.md dans chaque dossier contenant Markdown."
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire n'a aucun identifiant enregistré pour cet hôte. Ajoutez un jeton dans les Paramètres, ou laissez git utiliser les identifiants dont il dispose déjà."
 
@@ -3493,9 +3451,6 @@ msgstr "GitQuire utilise ce compte GitHub."
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire continue de réessayer et les affichera dès que le fichier pourra être lu."
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire conserve un fichier de navigation nommé index.md dans chaque dossier contenant Markdown, chacun répertoriant les documents de ce dossier par type et établissant un lien vers ses sous-dossiers. Il réécrit ces fichiers à mesure que vos documents changent, et tout ce que vous y modifiez vous-même est remplacé."
 
 msgid "GitQuire on GitHub"
 msgstr "GitQuire sur GitHub"
@@ -3508,9 +3463,6 @@ msgstr "GitQuire sur cet ordinateur est désormais en v{serverVersion}, mais cet
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire prend en compte les modifications qui arrivent par la synchronisation. Si quelqu'un a modifié des fichiers du dossier de contenu directement sur le serveur, relisez-les ici."
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "GitQuire réécrit ces fichiers index.md à mesure que les documents changent, de sorte que les modifications manuelles apportées à ceux-ci sont remplacées."
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire créera des commits et les poussera automatiquement vers votre dépôt distant. Si vous ne voulez pas de commits automatiques dans votre historique git, n'activez pas la synchronisation automatique."
@@ -3806,9 +3758,6 @@ msgstr "Importer comme modèle"
 msgid "In"
 msgstr ""
 
-msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
-msgstr "Dans un document de journal : les en-têtes d'entrée commencent par une date ISO YYYY-MM-DD, la plus récente en premier. Le nombre de title que vous utilisez et le fait que les entrées soient des puces dépendent de vous."
-
 msgid "In a subfolder"
 msgstr "Dans un sous-dossier"
 
@@ -3818,17 +3767,8 @@ msgstr ""
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "Dans une conversation avec un agent, survoler un lien vers une pull request ou un ticket GitHub demande son statut à GitHub, avec votre connexion GitHub quand GitQuire peut l'utiliser."
 
-msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
-msgstr "Dans un document d'index : les entrées se trouvent sous un en-tête de section et chacune comporte un lien. La prose autour des listes est très bien."
-
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
-
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "Dans les projets Git, GitQuire ajoute une règle ciblée au fichier .gitattributes à la racine du dépôt afin de combiner les modifications simultanées des index."
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "Dans les projets Git, GitQuire ajoute également une règle .gitattributes étendue afin que les modifications d'index simultanées se combinent avant la prochaine reconstruction."
 
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
@@ -3856,21 +3796,6 @@ msgstr "Augmente ou réduit le retrait de l'élément de liste courant."
 
 msgid "Indented blockquote for citations."
 msgstr "Citation en retrait pour les références."
-
-msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
-msgstr "Les documents d'index ne portent pas de frontmatter, à l'exception de celui à la racine de votre base de connaissances. Les documents de journal ne sont pas couverts — OKF ne limite pas leur frontmatter."
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "La maintenance de l'index est suspendue car un autre attribut Git contrôle index.md. Mettez à jour .gitattributes pour que les chemins index.md définis utilisent merge=union, puis réessayez."
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "La maintenance de l'index est suspendue car GitQuire n'a pas pu confirmer la règle de fusion Git requise. Vérifiez Git et .gitattributes, puis réessayez."
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "La maintenance de l'index est restée désactivée car GitQuire n'a pas pu atteindre le serveur du projet. Réessayez lorsque le projet se reconnectera."
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "La maintenance de l'index est restée désactivée car les paramètres du projet n'ont pas pu être enregistrés. Vérifiez les autorisations du fichier de projet, puis réessayez."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "{embedded} pages indexées sur {total}."
@@ -4024,9 +3949,6 @@ msgstr "Gardez la trace des personnes et des entreprises avec lesquelles vous tr
 
 msgid "Keep: {title}"
 msgstr ""
-
-msgid "Keeps your knowledge base aligned with the Open Knowledge Format."
-msgstr "Maintient votre base de connaissances alignée sur l’Open Knowledge Format."
 
 msgid "Key ending in {keyHint}"
 msgstr "Clé se terminant par {keyHint}"
@@ -4306,12 +4228,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "Conserver les index generated dans chaque dossier ?"
-
-msgid "Maintain index.md"
-msgstr "Maintenir index.md"
 
 msgid "Make it an action item"
 msgstr ""
@@ -5155,9 +5071,6 @@ msgstr "Sur {host}"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
-
-msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
-msgstr "Sur l'index racine, okf_version est écrit sous forme de chaîne entre guillemets comme \"0.2\". Non cité, YAML le lit comme un nombre et 0.10 devient silencieusement 0.1."
 
 msgid "Only collaborators"
 msgstr "Collaborateurs uniquement"
@@ -6133,9 +6046,6 @@ msgstr "Obligatoire"
 msgid "research-note"
 msgstr "research-note"
 
-msgid "Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem, Index.md is read as an ordinary document and loses its meaning."
-msgstr "Les fichiers réservés sont nommés index.md et log.md en minuscules. Sur un système de fichiers sensible à la casse, Index.md est lu comme un document ordinaire et perd sa signification."
-
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -6910,9 +6820,6 @@ msgstr "Partir de"
 msgid "Start here: what this is and how it's organized."
 msgstr "Commencez ici : ce que c'est et comment c'est organisé."
 
-msgid "Start maintaining index.md"
-msgstr "Commencez à maintenir index.md"
-
 msgid "Start source completion"
 msgstr "Démarrer la complétion dans la source"
 
@@ -6954,9 +6861,6 @@ msgstr "Arrêter de corriger les fichiers"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "Arrêter la correction. Les fichiers déjà corrigés le restent."
-
-msgid "Stop maintaining index.md"
-msgstr "Arrêter de maintenir index.md"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7237,9 +7141,6 @@ msgstr ""
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
 msgstr ""
 
-msgid "The attested-computation contract. Only applies to documents typed Attested Computation, where OKF requires a runtime; ordinary concepts are unaffected."
-msgstr "Le contrat de calcul attesté. S'applique uniquement aux documents tapés Attested Computation, où OKF nécessite un runtime ; les concepts ordinaires ne sont pas affectés."
-
 msgid "The audit could not be completed. Try again."
 msgstr "L'audit n'a pas pu être terminé. Réessayez."
 
@@ -7315,9 +7216,6 @@ msgstr "Les dossiers et les modèles sont déjà là, il n'y a donc rien à ajou
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "La formule <0>c = √(a² + b²)</0> se rend en ligne."
 
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "Les fichiers d'index restent en place. GitQuire supprime uniquement la règle Git qu'il a ajoutée."
-
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "L'interface est restée dans la langue que vous lisiez. Vérifiez votre connexion, puis rechargez pour réessayer."
 
@@ -7369,9 +7267,6 @@ msgstr "Le bloc de propriétés en haut de ce document contient une erreur de mi
 msgid "The properties changed, but could not be compared — the YAML did not parse. Both versions are shown as written."
 msgstr "Les propriétés ont changé, mais la comparaison a échoué : le YAML n'a pas pu être analysé. Les deux versions sont affichées telles quelles."
 
-msgid "The provenance, trust, and lifecycle families: sources, generated, verified, status, and stale_after. Every field is optional, and absence is never an error."
-msgstr "Les familles de provenance, de confiance et de cycle de vie : sources, generated, verified, status et stale_after. Chaque champ est facultatif et l'absence n'est jamais une erreur."
-
 msgid "The provider asks to slow down. Wait a minute and try again."
 msgstr ""
 
@@ -7422,9 +7317,6 @@ msgstr ""
 
 msgid "The server stopped."
 msgstr "Le serveur s'est arrêté."
-
-msgid "The shapes of title, description, resource, and tags when you use them. None are required; declaring one only pins its type, so tags written as a comma-separated string is flagged."
-msgstr "Les formes de title, description, resource et tags lorsque vous les utilisez. Aucun n'est requis ; en déclarer un épingle uniquement son type, donc tags écrit sous forme de chaîne séparée par des virgules est signalé."
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
@@ -7602,9 +7494,6 @@ msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
-
-msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
-msgstr "Celui-ci doit voir vos fichiers, pas seulement le document ouvert, afin qu'il apparaisse lorsque vous exécutez un audit de projet plutôt que pendant que vous tapez."
 
 msgid "This pack is already set up here."
 msgstr "Ce pack est déjà configuré ici."
@@ -7859,21 +7748,6 @@ msgstr "Activer la recherche sémantique ?"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "Transformez ce que vous lisez en articles clairs et fiables. Enregistrez une source, dégagez-en le sens, puis conservez la version finale pour pouvoir vous y fier plus tard."
-
-msgid "Turning it off"
-msgstr "L'éteindre"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "Impossible de désactiver la maintenance de l'index, car GitQuire n'a pas pu atteindre le serveur du projet. Réessayez lorsque le projet se reconnectera."
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "Impossible de désactiver la maintenance de l'index, car GitQuire n'a pas pu mettre à jour la règle de fusion Git. Vérifiez Git et .gitattributes, puis réessayez."
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "Impossible de désactiver la maintenance de l'index, car la section GitQuire de .gitattributes a été modifiée ou est incomplète. Supprimez cette section, puis réessayez."
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "Impossible de désactiver la maintenance de l'index, car les paramètres du projet n'ont pas pu être enregistrés. Vérifiez les autorisations du fichier de projet, puis réessayez."
 
 msgid "Type"
 msgstr "Type"
@@ -8318,9 +8192,6 @@ msgstr "Lien wiki"
 
 msgid "Wiki link suggestions"
 msgstr "Suggestions de liens wiki"
-
-msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
-msgstr "Liens wiki comme [[Page]] — un moyen pris en charge de créer un lien ici, mais un lecteur externe ne résout rien et affiche les parenthèses."
 
 msgid "Will be created as <0>{sanitizedName}</0>"
 msgstr "Sera créé sous le nom <0>{sanitizedName}</0>"

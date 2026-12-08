@@ -17,10 +17,4 @@ export const LINT_PLUGIN_META: LintPluginMeta[] = [
     label: 'Frontmatter schemas',
     docUrl: `${DOCS_BASE}/frontmatter`,
   },
-  {
-    id: 'okf',
-    label: 'OKF',
-    docUrl: 'https://docdru.github.io/GitQuire/docs/plugins/okf',
-    beta: true,
-  },
 ];

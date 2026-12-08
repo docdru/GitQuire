@@ -3,51 +3,23 @@ import { humanFormat } from '@gitquire/core/config/errors';
 import type { ConfigPatch } from '@gitquire/core/config/schema';
 import {
   type AppliesToPatternSummary,
-  assertNeverOkfRuleGroupId,
-  assertNeverOkfRuleId,
   type FrontmatterSchemaMapping,
   findZeroMatchAppliesToPatterns,
   isFrontmatterSchemaAsset,
-  isOkfRuleEnabled,
   type LintPluginId,
-  OKF_RULE_GROUPS,
-  OKF_RULE_IDS,
-  type OkfRuleGroupId,
-  type OkfRuleId,
   summarizeAppliesTo,
 } from '@gitquire/core/markdown/lint';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import {
-  ArrowUpRight,
-  CircleAlert,
-  FileText,
-  GitMerge,
-  Plus,
-  Power,
-  SquarePen,
-  Trash2,
-} from 'lucide-react';
-import { useRef, useState } from 'react';
+import { ArrowUpRight, Plus, SquarePen, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 import { toast } from 'sonner';
 import { DeleteConfirmationDialog } from '@/components/DeleteConfirmationDialog';
-import { DisclosureWarning, DisclosureWarningItem } from '@/components/DisclosureWarning';
 import { useOptionalPageList } from '@/components/PageListContext';
 import { AlertDialog } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogBody,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Spinner } from '@/components/ui/spinner';
 import { Switch } from '@/components/ui/switch';
 import { TagPillInput } from '@/components/ui/tag-pill-input';
 import {
@@ -57,13 +29,8 @@ import {
   useFrontmatterSchemaFiles,
   useProjectLintConfig,
 } from '@/editor/lint-config-client';
-import {
-  type GeneratedIndexSettingsIssue,
-  useGeneratedIndexSettings,
-} from '@/hooks/use-generated-index-settings';
 import { useConfigContext } from '@/lib/config-provider';
 import { hashFromAssetPath } from '@/lib/doc-hash';
-import { isLintPluginOffered } from '@/lib/gitquire/settings-visibility';
 import { requestSchemaFieldsView } from '@/lib/schema-fields-view-intent';
 import { countMatchingDocs } from './applies-to-folder-globs';
 import { AppliesToFolderPicker } from './applies-to-folder-picker';
@@ -114,8 +81,6 @@ function PluginManageDescription({ id }: { id: LintPluginId }) {
           Validate document frontmatter against JSON Schema files, scoped to doc sets by glob.
         </Trans>
       );
-    case 'okf':
-      return <Trans>Keeps your knowledge base aligned with the Open Knowledge Format.</Trans>;
   }
 }
 
@@ -141,7 +106,7 @@ export function ProjectPluginsManageSection() {
       </SettingsSectionHeader>
 
       <div className="divide-y rounded-md border" data-testid="settings-plugins-list">
-        {LINT_PLUGIN_META.filter(isLintPluginOffered).map((plugin) => {
+        {LINT_PLUGIN_META.map((plugin) => {
           const on = contentRules?.[plugin.id]?.enabled === true;
           const descriptionId = `settings-plugin-toggle-${plugin.id}-description`;
           return (
@@ -284,440 +249,6 @@ export function MarkdownlintPluginSection({
       </SettingsSectionHeader>
       <MarkdownlintRuleBrowser initialRuleQuery={initialRuleQuery} />
     </section>
-  );
-}
-
-function OkfRuleDescription({ id }: { id: OkfRuleId }) {
-  switch (id) {
-    case 'no-wiki-links':
-      return (
-        <Trans>
-          Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves
-          nothing and shows the brackets.
-        </Trans>
-      );
-    case 'log-shape':
-      return (
-        <Trans>
-          In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many
-          titles you use, and whether entries are bullets, is up to you.
-        </Trans>
-      );
-    case 'index-shape':
-      return (
-        <Trans>
-          In an index document: entries sit under a section heading and each one carries a link.
-          Prose around the lists is fine.
-        </Trans>
-      );
-    case 'reserved-casing':
-      return (
-        <Trans>
-          Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem,
-          Index.md is read as an ordinary document and loses its meaning.
-        </Trans>
-      );
-    case 'frontmatter-required':
-      return (
-        <Trans>
-          Every concept document carries a non-empty type. This is the whole of OKF's conformance
-          floor — a document with only a type is fully conformant.
-        </Trans>
-      );
-    case 'frontmatter-recommended':
-      return (
-        <Trans>
-          The shapes of title, description, resource, and tags when you use them. None are required;
-          declaring one only pins its type, so tags written as a comma-separated string is flagged.
-        </Trans>
-      );
-    case 'frontmatter-provenance':
-      return (
-        <Trans>
-          The provenance, trust, and lifecycle families: sources, generated, verified, status, and
-          stale_after. Every field is optional, and absence is never an error.
-        </Trans>
-      );
-    case 'frontmatter-computation':
-      return (
-        <Trans>
-          The attested-computation contract. Only applies to documents typed Attested Computation,
-          where OKF requires a runtime; ordinary concepts are unaffected.
-        </Trans>
-      );
-    case 'frontmatter-reserved-index':
-      return (
-        <Trans>
-          Index documents carry no frontmatter, except the one at your knowledge base's root. Log
-          documents are not covered — OKF does not constrain their frontmatter.
-        </Trans>
-      );
-    case 'frontmatter-root-index':
-      return (
-        <Trans>
-          On the root index, okf_version is written as a quoted string like "0.2". Unquoted, YAML
-          reads it as a number and 0.10 silently becomes 0.1.
-        </Trans>
-      );
-    case 'project-no-mdx':
-      return (
-        <Trans>
-          Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and
-          if a .md of the same name exists, reads that one instead.
-        </Trans>
-      );
-    default:
-      return assertNeverOkfRuleId(id);
-  }
-}
-
-function OkfGroupLabel({ id }: { id: OkfRuleGroupId }) {
-  switch (id) {
-    case 'structure':
-      return <Trans>Document structure</Trans>;
-    case 'frontmatter':
-      return <Trans>Frontmatter</Trans>;
-    case 'project':
-      return <Trans>Project</Trans>;
-    default:
-      return assertNeverOkfRuleGroupId(id);
-  }
-}
-
-function OkfGroupNote({ id }: { id: OkfRuleGroupId }) {
-  if (id !== 'project') return null;
-  return (
-    <p className="text-sm text-muted-foreground">
-      <Trans>
-        This one needs to see your files, not just the open document, so it appears when you run a
-        project audit rather than while you type.
-      </Trans>
-    </p>
-  );
-}
-
-export function OkfPluginSection() {
-  const { t } = useLingui();
-  const { contentRules, bindingReady, write } = useLinterConfig();
-  const rules = contentRules?.okf?.rules;
-  const enabledCount = OKF_RULE_IDS.filter((id) => isOkfRuleEnabled(rules, id)).length;
-  const generateIndex = contentRules?.okf?.generate?.index === true;
-  const generatedIndexSettings = useGeneratedIndexSettings();
-  const generateIndexEnabled = generatedIndexSettings.status?.enabled ?? generateIndex;
-  const [confirmingGenerateIndex, setConfirmingGenerateIndex] = useState(false);
-  const generateIndexTriggerRef = useRef<HTMLButtonElement>(null);
-
-  function toggleGenerateIndex(next: boolean): void {
-    if (next) {
-      setConfirmingGenerateIndex(true);
-      return;
-    }
-    void generatedIndexSettings.setEnabled(false);
-  }
-
-  async function confirmGenerateIndex(): Promise<void> {
-    await generatedIndexSettings.setEnabled(true);
-    setConfirmingGenerateIndex(false);
-  }
-
-  function toggleRule(id: OkfRuleId, next: boolean): void {
-    const rules: Partial<Record<OkfRuleId, boolean | null>> = {};
-    rules[id] = next ? null : false;
-    if (write({ okf: { rules } })) {
-      emitLintConfigChanged();
-    }
-  }
-
-  return (
-    <section
-      aria-labelledby="settings-plugin-okf-title"
-      className="space-y-4"
-      data-testid="settings-plugin-okf"
-    >
-      <SettingsSectionHeader
-        titleId="settings-plugin-okf-title"
-        title="OKF"
-        scope="project"
-        beta={pluginIsBeta('okf')}
-        docUrl={pluginDocUrl('okf')}
-      >
-        <Trans>Keeps your knowledge base aligned with the Open Knowledge Format.</Trans>
-      </SettingsSectionHeader>
-
-      <div className="space-y-2" data-testid="settings-okf-generated-files">
-        <h4 className="text-sm font-medium">
-          <Trans>Generated files</Trans>
-        </h4>
-        <div className="flex items-center justify-between gap-3 rounded-md border px-3 py-2">
-          <div className="min-w-0">
-            <Label htmlFor="settings-okf-generate-index" className="text-sm font-medium">
-              <Trans>Maintain index.md</Trans>
-            </Label>
-            <p className="text-sm text-muted-foreground">
-              <Trans>
-                GitQuire maintains a navigation file named index.md in every folder that contains
-                Markdown, each listing that folder's documents by type and linking to its
-                subfolders. It rewrites these files as your documents change, and anything you edit
-                into them yourself is replaced.
-              </Trans>
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              <Trans>
-                In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index
-                changes combine before the next rebuild.
-              </Trans>
-            </p>
-          </div>
-          <Switch
-            ref={generateIndexTriggerRef}
-            id="settings-okf-generate-index"
-            checked={generateIndexEnabled}
-            disabled={
-              !bindingReady ||
-              generatedIndexSettings.status === null ||
-              generatedIndexSettings.pending
-            }
-            onCheckedChange={toggleGenerateIndex}
-            aria-label={
-              generateIndexEnabled ? t`Stop maintaining index.md` : t`Start maintaining index.md`
-            }
-            data-testid="settings-okf-generate-index"
-          />
-        </div>
-        <GeneratedIndexSettingsNotice
-          enabled={generatedIndexSettings.status?.enabled ?? generateIndex}
-          gitState={generatedIndexSettings.status?.git.state}
-          issue={generatedIndexSettings.issue}
-          requestedEnabled={generatedIndexSettings.requestedEnabled}
-        />
-        <Dialog open={confirmingGenerateIndex} onOpenChange={setConfirmingGenerateIndex}>
-          <DialogContent
-            className="sm:max-w-lg"
-            data-testid="settings-okf-generate-index-confirm"
-            onCloseAutoFocus={(event) => {
-              event.preventDefault();
-              generateIndexTriggerRef.current?.focus();
-            }}
-          >
-            <DialogHeader>
-              <DialogTitle>
-                <Trans>Maintain generated indexes in every folder?</Trans>
-              </DialogTitle>
-              <DialogDescription className="text-inherit">
-                <Trans>
-                  GitQuire creates and maintains a navigation file named index.md in every folder
-                  that contains Markdown.
-                </Trans>
-              </DialogDescription>
-            </DialogHeader>
-            <DialogBody>
-              <DisclosureWarning>
-                <DisclosureWarningItem
-                  icon={
-                    <FileText
-                      aria-hidden="true"
-                      className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-                    />
-                  }
-                  title={<Trans>Generated files</Trans>}
-                  body={
-                    <Trans>
-                      GitQuire rewrites these index.md files as documents change, so manual edits to
-                      them are replaced.
-                    </Trans>
-                  }
-                />
-                <DisclosureWarningItem
-                  icon={
-                    <GitMerge
-                      aria-hidden="true"
-                      className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-                    />
-                  }
-                  title={<Trans>Git merge rule</Trans>}
-                  body={
-                    <Trans>
-                      In Git projects, GitQuire adds a scoped rule to the repository-root
-                      .gitattributes file so concurrent index changes combine.
-                    </Trans>
-                  }
-                />
-                <DisclosureWarningItem
-                  icon={
-                    <Power
-                      aria-hidden="true"
-                      className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-                    />
-                  }
-                  title={<Trans>Turning it off</Trans>}
-                  body={
-                    <Trans>
-                      The index files stay in place. GitQuire removes only the Git rule it added.
-                    </Trans>
-                  }
-                />
-              </DisclosureWarning>
-            </DialogBody>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button variant="outline">
-                  <Trans>Cancel</Trans>
-                </Button>
-              </DialogClose>
-              <Button
-                onClick={() => void confirmGenerateIndex()}
-                disabled={generatedIndexSettings.pending}
-                data-testid="settings-okf-generate-index-confirm-accept"
-              >
-                {generatedIndexSettings.pending ? (
-                  <>
-                    <Spinner aria-hidden="true" />
-                    <Trans>Enabling index generation</Trans>
-                  </>
-                ) : (
-                  <Trans>Enable indexes</Trans>
-                )}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      </div>
-
-      <div className="flex items-center justify-between">
-        <h4 className="text-sm font-medium">
-          <Trans>Rules</Trans>
-        </h4>
-        <span className="text-xs text-muted-foreground">
-          <Trans>
-            {enabledCount}/{OKF_RULE_IDS.length} on
-          </Trans>
-        </span>
-      </div>
-
-      <div className="space-y-4" data-testid="settings-okf-rules-list">
-        {OKF_RULE_GROUPS.map((group) => (
-          <div
-            key={group.id}
-            className="space-y-2"
-            data-testid={`settings-okf-rule-group-${group.id}`}
-          >
-            <h5 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              <OkfGroupLabel id={group.id} />
-            </h5>
-            <OkfGroupNote id={group.id} />
-            <div className="divide-y rounded-md border">
-              {group.ids.map((id) => {
-                const on = isOkfRuleEnabled(rules, id);
-                return (
-                  <div key={id} className="flex items-center justify-between gap-3 px-3 py-2">
-                    <div className="min-w-0">
-                      <Label
-                        htmlFor={`settings-okf-rule-toggle-${id}`}
-                        className="text-sm font-medium"
-                      >
-                        {id}
-                      </Label>
-                      <p className="text-sm text-muted-foreground">
-                        <OkfRuleDescription id={id} />
-                      </p>
-                    </div>
-                    <Switch
-                      id={`settings-okf-rule-toggle-${id}`}
-                      checked={on}
-                      disabled={!bindingReady}
-                      onCheckedChange={(next) => toggleRule(id, next)}
-                      aria-label={on ? t`Disable ${id}` : t`Enable ${id}`}
-                      data-testid={`settings-okf-rule-toggle-${id}`}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function GeneratedIndexSettingsNotice({
-  enabled,
-  gitState,
-  issue,
-  requestedEnabled,
-}: {
-  enabled: boolean;
-  gitState?: 'not-applicable' | 'ready' | 'missing' | 'conflict' | 'unavailable';
-  issue: GeneratedIndexSettingsIssue | null;
-  requestedEnabled: boolean | null;
-}) {
-  const effectiveIssue =
-    issue ??
-    (enabled && gitState === 'conflict'
-      ? 'git-conflict'
-      : enabled && (gitState === 'missing' || gitState === 'unavailable')
-        ? 'git-unavailable'
-        : null);
-  if (effectiveIssue === null) return null;
-
-  return (
-    <div
-      role="status"
-      className="flex gap-2 rounded-md border border-warning/40 px-3 py-2 text-sm"
-      data-testid="settings-okf-generate-index-status"
-    >
-      <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
-      <p>
-        {issue !== null && requestedEnabled === false ? (
-          issue === 'git-conflict' ? (
-            <Trans>
-              Turning off index maintenance failed because the GitQuire section of .gitattributes
-              was edited or is incomplete. Remove that section, then try again.
-            </Trans>
-          ) : issue === 'config-write' ? (
-            <Trans>
-              Turning off index maintenance failed because the project setting could not be saved.
-              Check the project file permissions, then try again.
-            </Trans>
-          ) : issue === 'connection' ? (
-            <Trans>
-              Turning off index maintenance failed because GitQuire could not reach the project
-              server. Try again when the project reconnects.
-            </Trans>
-          ) : (
-            <Trans>
-              Turning off index maintenance failed because GitQuire could not update the Git merge
-              rule. Check Git and .gitattributes, then try again.
-            </Trans>
-          )
-        ) : issue === 'connection' && requestedEnabled === null ? (
-          <Trans>
-            GitQuire could not reach the project server to check index maintenance. The status
-            updates when the project reconnects.
-          </Trans>
-        ) : effectiveIssue === 'git-conflict' ? (
-          <Trans>
-            Index maintenance is paused because another Git attribute controls index.md. Update
-            .gitattributes so the scoped index.md paths use merge=union, then try again.
-          </Trans>
-        ) : effectiveIssue === 'config-write' ? (
-          <Trans>
-            Index maintenance stayed off because the project setting could not be saved. Check the
-            project file permissions, then try again.
-          </Trans>
-        ) : effectiveIssue === 'connection' ? (
-          <Trans>
-            Index maintenance stayed off because GitQuire could not reach the project server. Try
-            again when the project reconnects.
-          </Trans>
-        ) : (
-          <Trans>
-            Index maintenance is paused because GitQuire could not confirm the required Git merge
-            rule. Check Git and .gitattributes, then try again.
-          </Trans>
-        )}
-      </p>
-    </div>
   );
 }
 

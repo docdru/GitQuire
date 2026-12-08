@@ -188,7 +188,7 @@ function writeFixture(projectDir: string, documentCount: number, directoryCount:
   writeFileSync(
     join(okDir, 'config.yml'),
     stringifyYaml({
-      contentRules: { okf: { enabled: true, generate: { index: true } } },
+      contentRules: { okf: { generate: { index: true } } },
       telemetry: { localSink: { enabled: false } },
     }),
     'utf8',
@@ -237,7 +237,7 @@ async function measureCell(
     writeFixture(projectDir, documentCount, directoryCount);
     await ensureProjectGit(projectDir);
     const config = ConfigSchema.parse({
-      contentRules: { okf: { enabled: true, generate: { index: true } } },
+      contentRules: { okf: { generate: { index: true } } },
       telemetry: { localSink: { enabled: false } },
     });
     activeServer = await bootServer({

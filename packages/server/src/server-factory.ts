@@ -224,7 +224,6 @@ import {
   isPeerAdmitted,
 } from './ingress-policy.ts';
 import type { LinkAdvisoryPolicy } from './link-advisory-policy.ts';
-import { ensureOkfSchemaFiles } from './lint/write-okf-schemas.ts';
 import { createLiveDerivedIndexExtension } from './live-derived-index.ts';
 import { wikiFilePath } from './local-target-assessment.ts';
 import {
@@ -1238,9 +1237,16 @@ export function createServer(options: ServerOptions): ServerInstance {
       warn: (message) => log.warn({ message }, '[config] could not read project config for linter'),
     });
     const persisted = project.value.contentRules as PersistedLinterConfig | undefined;
-    const base = persisted ? toEffectiveBase(persisted) : DEFAULT_LINTER_CONFIG;
-    ensureOkfSchemaFiles(projectDir, base.plugins.okf);
-    return base;
+    return persisted ? toEffectiveBase(persisted) : DEFAULT_LINTER_CONFIG;
+  }
+
+  function readGeneratedIndexConfigured(): boolean {
+    const project = readConfigSafely({
+      absPath: resolveConfigPath('project', projectDir),
+      sideline: false,
+      warn: (message) => log.warn({ message }, '[config] could not read project config for index'),
+    });
+    return project.value.contentRules?.okf?.generate?.index === true;
   }
 
   function readLinkAdvisoryPolicy(): LinkAdvisoryPolicy {
@@ -1391,9 +1397,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         );
       }
       cc1Broadcaster?.signal('lint-config');
-      const generatedIndexEnabled =
-        generatedIndexEnabledOverride ??
-        readLinterBaseConfig().plugins.okf?.generate?.index === true;
+      const generatedIndexEnabled = generatedIndexEnabledOverride ?? readGeneratedIndexConfigured();
       if (!generatedIndexEnabled) {
         void updateGeneratedIndexGitAttributes({
           projectDir,
@@ -1991,7 +1995,7 @@ export function createServer(options: ServerOptions): ServerInstance {
   function toGeneratedIndexSettingsStatus(
     git: GeneratedIndexGitAttributesStatus,
   ): GeneratedIndexSettingsStatus {
-    const enabled = readLinterBaseConfig().plugins.okf?.generate?.index === true;
+    const enabled = readGeneratedIndexConfigured();
     const admitted = git.state === 'ready' || git.state === 'not-applicable';
     return {
       enabled,
@@ -2064,7 +2068,7 @@ export function createServer(options: ServerOptions): ServerInstance {
   ): Promise<IndexRegenerationPassResult> {
     let generatedIndexCount = 0;
     const sweepStartedAt = request.fullSweep ? performance.now() : undefined;
-    const generationIsDisabled = () => readLinterBaseConfig().plugins.okf?.generate?.index !== true;
+    const generationIsDisabled = () => !readGeneratedIndexConfigured();
     try {
       if (signal.aborted) return { status: 'cancelled', indexCount: 0 };
       if (generationIsDisabled()) {

@@ -7,8 +7,7 @@ export type PackId =
   | 'plain-notes'
   | 'worldbuilding'
   | 'writing-pipeline'
-  | 'entity-vault'
-  | 'okf';
+  | 'entity-vault';
 
 export const DEFAULT_PACK_ID: PackId = 'knowledge-base';
 
@@ -48,7 +47,7 @@ const KNOWLEDGE_BASE_FOLDERS: readonly StarterFolder[] = [
     title: 'Research',
     uiSummary: 'Your work-in-progress take on what the sources mean.',
     description:
-      'Provisional analysis that synthesizes the external sources. Every claim cites a doc in `external-sources/`; stored as OKF `status: draft`. Promoted to `articles/` via `consolidate` once the findings are stable.',
+      'Provisional analysis that synthesizes the external sources. Every claim cites a doc in `external-sources/`; stored as `status: draft`. Promoted to `articles/` via `consolidate` once the findings are stable.',
     tags: ['research', 'provisional', 'layer-research'],
     starterTemplate: 'research-log',
   },
@@ -57,7 +56,7 @@ const KNOWLEDGE_BASE_FOLDERS: readonly StarterFolder[] = [
     title: 'Articles',
     uiSummary: 'The finished, trusted version you can rely on.',
     description:
-      'Canonical knowledge, committed after a team decision and stored as OKF `status: stable`. The source of truth for the domain; carries a `supersedes:` chain back to the `research/` docs it replaces.',
+      'Canonical knowledge, committed after a team decision and stored as `status: stable`. The source of truth for the domain; carries a `supersedes:` chain back to the `research/` docs it replaces.',
     tags: ['article', 'canonical', 'layer-consolidate'],
     starterTemplate: 'article',
   },
@@ -106,7 +105,7 @@ tags: [research, provisional]
   article: `---
 template:
   title: Canonical Article
-  description: Canonical knowledge committed after a team decision. Carries OKF status:stable plus a supersedes chain tying back to the research/ docs it replaces. Source-of-truth for the domain.
+  description: Canonical knowledge committed after a team decision. Carries status:stable plus a supersedes chain tying back to the research/ docs it replaces. Source-of-truth for the domain.
 type: article
 description: "Canonical, team-approved reference for this topic."
 status: stable
@@ -1282,60 +1281,6 @@ description: "When the agent does scheduled work: daily briefings, end-of-day do
 
 `;
 
-const OKF_FOLDERS: readonly StarterFolder[] = [
-  {
-    path: 'concepts',
-    title: 'Concepts',
-    uiSummary: 'Durable knowledge, one concept per file.',
-    description:
-      'Durable knowledge, one concept per file. New documents start as draft Concepts and use standard Markdown links for portable relationships.',
-    tags: ['okf'],
-    starterTemplate: 'concept',
-  },
-] as const;
-
-const OKF_TEMPLATES: Readonly<Record<string, string>> = {
-  concept: `---
-template:
-  title: Concept Name
-  description: Durable knowledge about one concept.
-type: Concept
-status: draft
----
-
-## Summary
-
-## Details
-
-## Related
-`,
-};
-
-const OKF_GETTING_STARTED_MD = `---
-type: Guide
-title: Getting started
-description: Purpose and organization of this knowledge base.
-status: stable
----
-
-# Getting started
-
-Use this knowledge base for durable concepts that people and agents can link, exchange, and reuse.
-
-Each concept needs parseable YAML frontmatter with a non-empty \`type\`. Use standard Markdown links so relationships remain portable to other OKF tools.
-
-The GitQuire OKF plugin warns when content may not survive a handoff to another OKF consumer.
-`;
-
-const OKF_INDEX_MD = `---
-okf_version: "0.2"
----
-
-# Knowledge base
-
-- [Getting started](./concepts/getting-started.md) — purpose and conventions.
-`;
-
 export const STARTER_PACKS: Readonly<Record<PackId, StarterPack>> = {
   'knowledge-base': {
     id: 'knowledge-base',
@@ -1374,19 +1319,6 @@ export const STARTER_PACKS: Readonly<Record<PackId, StarterPack>> = {
     folders: PLAIN_NOTES_FOLDERS,
     templates: PLAIN_NOTES_TEMPLATES,
   },
-  okf: {
-    id: 'okf',
-    name: 'Open Knowledge Format',
-    description: "Wiki using Google's Open Knowledge Format.",
-    defaultSubfolder: undefined,
-    folders: OKF_FOLDERS,
-    templates: OKF_TEMPLATES,
-    rootFiles: {
-      'index.md': OKF_INDEX_MD,
-      'concepts/getting-started.md': OKF_GETTING_STARTED_MD,
-    },
-    requiredPlugins: ['okf'],
-  },
   'writing-pipeline': {
     id: 'writing-pipeline',
     name: 'Writing pipeline',
@@ -1421,8 +1353,6 @@ export const STARTER_PACKS: Readonly<Record<PackId, StarterPack>> = {
 };
 
 export const STARTER_PACK_IDS: readonly PackId[] = Object.keys(STARTER_PACKS) as PackId[];
-
-export const OKF_RESERVED_FILENAMES: readonly string[] = ['index.md', 'log.md'];
 
 export function resolvePack(packId?: PackId): StarterPack {
   if (!packId) return STARTER_PACKS[DEFAULT_PACK_ID];

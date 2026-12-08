@@ -4407,7 +4407,7 @@ describe('createServer() — generated index wiring', () => {
     mkdirSync(join(projectDir, '.gitquire'), { recursive: true });
     writeFileSync(
       join(projectDir, '.gitquire', 'config.yml'),
-      stringifyYaml({ contentRules: { okf: { enabled: true, generate: { index: true } } } }),
+      stringifyYaml({ contentRules: { okf: { generate: { index: true } } } }),
       'utf-8',
     );
     server = null;
@@ -4533,7 +4533,7 @@ describe('createServer() — generated index wiring', () => {
 
     writeFileSync(
       join(projectDir, '.gitquire', 'config.yml'),
-      stringifyYaml({ contentRules: { okf: { enabled: true, generate: { index: false } } } }),
+      stringifyYaml({ contentRules: { okf: { generate: { index: false } } } }),
       'utf-8',
     );
     await recheckRunningServer();
@@ -4683,7 +4683,7 @@ describe('createServer() — generated index wiring', () => {
   test('settings endpoint commits the Git rule and config as one lifecycle operation', async () => {
     writeFileSync(
       join(projectDir, '.gitquire', 'config.yml'),
-      stringifyYaml({ contentRules: { okf: { enabled: true, generate: { index: false } } } }),
+      stringifyYaml({ contentRules: { okf: { generate: { index: false } } } }),
       'utf-8',
     );
     writeDoc('waiting.md', 'Waiting', 'note');
@@ -4762,7 +4762,7 @@ describe('createServer() — generated index wiring', () => {
   test('settings endpoint repairs a missing Git rule when config is already enabled', async () => {
     writeFileSync(
       join(projectDir, '.gitquire', 'config.yml'),
-      stringifyYaml({ contentRules: { okf: { enabled: true, generate: { index: true } } } }),
+      stringifyYaml({ contentRules: { okf: { generate: { index: true } } } }),
       'utf-8',
     );
     const activeServer = await bootServer();
@@ -5327,7 +5327,7 @@ describe('createServer() — generated index wiring', () => {
   test('enabling generation sweeps nested folders, not only the root', async () => {
     writeFileSync(
       join(projectDir, '.gitquire', 'config.yml'),
-      stringifyYaml({ contentRules: { okf: { enabled: true, generate: { index: false } } } }),
+      stringifyYaml({ contentRules: { okf: { generate: { index: false } } } }),
       'utf-8',
     );
     writeDoc('deep/leaf.md', 'Leaf', 'note');
@@ -5511,7 +5511,6 @@ describe('createServer() — generated index wiring', () => {
     plugins: {
       ...DEFAULT_LINTER_CONFIG.plugins,
       markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: true },
-      okf: { enabled: true },
     },
   };
 

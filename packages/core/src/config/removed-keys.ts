@@ -85,6 +85,24 @@ export const REMOVED_KEYS: readonly RemovedKey[] = [
     },
   },
   {
+    path: ['contentRules', 'okf', 'enabled'],
+    get redirect() {
+      return [
+        'contentRules.okf.enabled has been removed with the OKF plugin it configured.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
+    path: ['contentRules', 'okf', 'rules'],
+    get redirect() {
+      return [
+        'contentRules.okf.rules has been removed with the OKF plugin it configured.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
     path: ['bridge', 'backgroundThrottle'],
     get redirect() {
       return [

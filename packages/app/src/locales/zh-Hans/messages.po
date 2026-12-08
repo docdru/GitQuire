@@ -652,9 +652,6 @@ msgstr ""
 msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
 msgstr "密钥已设置，但嵌入服务提供方拒绝了它或无法连接——搜索已退回到关键词匹配。可在「自定义端点」下使用<0>测试连接</0>查看具体问题。"
 
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "遵循 Google Open Knowledge Format 的知识库，一种整理知识的通用方式。如果你希望自己的笔记能与理解该格式的其他工具良好协作，请选这个。"
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "一行带脚注<0><1>[1]</1></0>的文字，定义显示在下方。"
 
@@ -1026,9 +1023,6 @@ msgstr "另一个程序正在这里使用 Git——等它完成后再同步一�
 
 msgid "any"
 msgstr "任意"
-
-msgid "Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and if a .md of the same name exists, reads that one instead."
-msgstr "任何 .mdx 文件。该格式仅限 .md，因此扫描 .md 的阅读器永远不会打开它 - 如果存在同名的 .md，则会读取该文件。"
 
 msgid "any doc named {0}"
 msgstr "任何名为 {0} 的文档"
@@ -1494,9 +1488,6 @@ msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "带复选框的清单。"
-
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "根据 Open Knowledge Format 检查您的项目。随时在“设置”中将其关闭。"
 
 msgid "Choose color"
 msgstr "选择颜色"
@@ -2428,9 +2419,6 @@ msgstr "禁用 {0}"
 msgid "Disable {file}"
 msgstr "禁用 {file}"
 
-msgid "Disable {id}"
-msgstr "禁用 {id}"
-
 msgid "Disable semantic search"
 msgstr "关闭语义搜索"
 
@@ -2502,9 +2490,6 @@ msgstr "文档面板"
 
 msgid "Document statistics"
 msgstr "文档统计"
-
-msgid "Document structure"
-msgstr "文件结构"
 
 msgid "Document suggestions"
 msgstr "文档建议"
@@ -2807,9 +2792,6 @@ msgstr "启用 {0}"
 msgid "Enable {file}"
 msgstr "启用 {file}"
 
-msgid "Enable {id}"
-msgstr "启用 {id}"
-
 msgid "Enable Auto (Pull and Push)"
 msgstr "启用自动（拉取和推送）"
 
@@ -2822,9 +2804,6 @@ msgstr "启用自动（仅拉取）"
 msgid "Enable Auto (Pull only)?"
 msgstr "启用自动（仅拉取）？"
 
-msgid "Enable indexes"
-msgstr "启用索引"
-
 msgid "Enable plugins"
 msgstr "启用插件"
 
@@ -2833,9 +2812,6 @@ msgstr "开启语义搜索"
 
 msgid "Enable Themes"
 msgstr "启用主题"
-
-msgid "Enabling index generation"
-msgstr "启用索引生成"
 
 msgid "End"
 msgstr ""
@@ -2912,9 +2888,6 @@ msgstr "错误"
 
 msgid "Escape"
 msgstr "Esc"
-
-msgid "Every concept document carries a non-empty type. This is the whole of OKF's conformance floor — a document with only a type is fully conformant."
-msgstr "每个概念文档都带有一个非空类型。这是 OKF 的一致性底线的全部 - 只有类型的文档是完全一致的。"
 
 msgid "every doc"
 msgstr "所有文档"
@@ -3378,9 +3351,6 @@ msgstr "出链响应的结构与预期不符。"
 msgid "From template"
 msgstr "来自模板"
 
-msgid "Frontmatter"
-msgstr "frontmatter"
-
 msgid "Frontmatter every document created from this template starts with. Values are YAML — a list is <0>[a, b]</0>; <1>{{date}}</1> fills in on create."
 msgstr "用这个模板创建的每个文档都以这段 frontmatter 开头。值使用 YAML——列表写作 <0>[a, b]</0>；<1>{{date}}</1> 会在创建时填入。"
 
@@ -3398,9 +3368,6 @@ msgstr "游戏结束 · 按<0>空格</0>再玩一次"
 
 msgid "General"
 msgstr "通用"
-
-msgid "Generated files"
-msgstr "生成的文件"
 
 msgid "Get an API key"
 msgstr ""
@@ -3431,9 +3398,6 @@ msgstr "git 主机"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "尚未设置 git 身份——提交会使用默认作者。设置你自己的身份，队友才能看到你的名字。"
-
-msgid "Git merge rule"
-msgstr "Git 合并规则"
 
 msgid "Git sync"
 msgstr "Git 同步"
@@ -3479,12 +3443,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire 无法连接到项目服务器以检查索引维护。项目重新连接后，状态会更新。"
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire 在包含 Markdown 的每个文件夹中创建并维护名为 index.md 的导航文件。"
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire 没有为这个主机保存任何凭据。请在「设置」中添加一个令牌，或者让 git 使用它已有的凭据。"
 
@@ -3493,9 +3451,6 @@ msgstr "GitQuire 正在使用这个 GitHub 账户。"
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire 会持续重试，并在文件可以读取后立即显示这些设置。"
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire 在包含 Markdown 的每个文件夹中维护一个名为 index.md 的导航文件，每个文件夹按类型列出该文件夹的文档并链接到其子文件夹。当您的文档发生更改时，它会重写这些文件，并且您自己编辑到其中的任何内容都会被替换。"
 
 msgid "GitQuire on GitHub"
 msgstr "GitHub 上的 GitQuire"
@@ -3508,9 +3463,6 @@ msgstr "这台电脑上的 GitQuire 现在是 v{serverVersion}，但这个标签
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire 会接收通过同步传入的更改。如果有人直接在服务器上更改了内容文件夹中的文件，请在此重新读取。"
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "当文档更改时，GitQuire 会重写这些 index.md 文件，因此对它们的手动编辑将被替换。"
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire 会自动创建提交并推送到你的远程仓库。如果你不希望 git 历史中出现自动提交，就不应该启用自动同步。"
@@ -3806,9 +3758,6 @@ msgstr "作为模板导入"
 msgid "In"
 msgstr ""
 
-msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
-msgstr "在日志文档中：条目标题以 ISO YYYY-MM-DD 日期开头，最新的在前。您使用多少个 title，以及条目是否为项目符号，都取决于您。"
-
 msgid "In a subfolder"
 msgstr "在子文件夹中"
 
@@ -3818,17 +3767,8 @@ msgstr ""
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "在智能体对话中，把鼠标悬停在指向 GitHub 拉取请求或议题的链接上时，会向 GitHub 查询其状态；GitQuire 能使用你的 GitHub 登录时会以你的身份查询。"
 
-msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
-msgstr "在索引文档中：条目位于节标题下，每个条目都带有一个链接。围绕列表的散文很好。"
-
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
-
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "在 Git 项目中，GitQuire 会在仓库根目录的 .gitattributes 文件中添加一条限定范围的规则，以便合并并发的索引更改。"
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "在 Git 项目中，GitQuire 还添加了一个作用域 .gitattributes 规则，以便在下一次重建之前合并并发索引更改。"
 
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
@@ -3856,21 +3796,6 @@ msgstr "增加或减少当前列表项的缩进。"
 
 msgid "Indented blockquote for citations."
 msgstr "用于引用的缩进引文块。"
-
-msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
-msgstr "索引文档不包含 frontmatter，除了知识库根目录中的 frontmatter 。日志文档不被覆盖——OKF不限制它们的frontmatter。"
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "索引维护已暂停，因为另一个 Git 属性控制 index.md。更新 .gitattributes 以便作用域 index.md 路径使用 merge=union，然后重试。"
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "索引维护已暂停，因为 GitQuire 无法确认所需的 Git 合并规则。检查 Git 和 .gitattributes，然后重试。"
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "索引维护停止，因为 GitQuire 无法到达项目服务器。当项目重新连接时重试。"
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "由于无法保存项目设置，索引维护已停止。检查项目文件权限，然后重试。"
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "已索引 {total} 个页面中的 {embedded} 个。"
@@ -4024,9 +3949,6 @@ msgstr "记录你打交道的人和公司，以及你们之间的会面。适合
 
 msgid "Keep: {title}"
 msgstr ""
-
-msgid "Keeps your knowledge base aligned with the Open Knowledge Format."
-msgstr "让您的知识库与 Open Knowledge Format 保持一致。"
 
 msgid "Key ending in {keyHint}"
 msgstr "以 {keyHint} 结尾的密钥"
@@ -4306,12 +4228,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "在每个文件夹中维护 generated 索引？"
-
-msgid "Maintain index.md"
-msgstr "维护index.md"
 
 msgid "Make it an action item"
 msgstr ""
@@ -5155,9 +5071,6 @@ msgstr "在 {host} 上"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
-
-msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
-msgstr "在根索引上，okf_version 被写为带引号的字符串，如 \"0.2\"。不加引号，YAML 将其读取为数字，0.10 默默地变成 0.1。"
 
 msgid "Only collaborators"
 msgstr "仅协作者"
@@ -6133,9 +6046,6 @@ msgstr "必填"
 msgid "research-note"
 msgstr "research-note"
 
-msgid "Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem, Index.md is read as an ordinary document and loses its meaning."
-msgstr "保留文件以小写形式命名为 index.md 和 log.md。在区分大小写的文件系统上，Index.md 被作为普通文档读取并失去其含义。"
-
 msgid "Reset"
 msgstr "重置"
 
@@ -6910,9 +6820,6 @@ msgstr "起始于"
 msgid "Start here: what this is and how it's organized."
 msgstr "从这里开始：这是什么，以及它是怎么组织的。"
 
-msgid "Start maintaining index.md"
-msgstr "开始维护 index.md"
-
 msgid "Start source completion"
 msgstr "启动源码补全"
 
@@ -6954,9 +6861,6 @@ msgstr "停止修复文件"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "停止修复。已修复的文件保持已修复状态。"
-
-msgid "Stop maintaining index.md"
-msgstr "停止维护 index.md"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7237,9 +7141,6 @@ msgstr ""
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
 msgstr ""
 
-msgid "The attested-computation contract. Only applies to documents typed Attested Computation, where OKF requires a runtime; ordinary concepts are unaffected."
-msgstr "经证明的计算合约。仅适用于类型为 Attested Computation 的文档，其中 OKF 需要 runtime；普通概念不受影响。"
-
 msgid "The audit could not be completed. Try again."
 msgstr "审查未能完成。请重试。"
 
@@ -7315,9 +7216,6 @@ msgstr "文件夹和模板都已经在这里了，没有需要添加的内容。
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "公式 <0>c = √(a² + b²)</0> 以行内形式渲染。"
 
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "索引文件保留在原处。 GitQuire 仅删除它添加的 Git 规则。"
-
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "界面仍是你当时阅读的语言。请检查网络连接，然后重新加载再试一次。"
 
@@ -7369,9 +7267,6 @@ msgstr "这个文档顶部的属性块有格式错误。请切换到源码模式
 msgid "The properties changed, but could not be compared — the YAML did not parse. Both versions are shown as written."
 msgstr "属性有改动，但无法比较——YAML 解析失败。两个版本均按原样显示。"
 
-msgid "The provenance, trust, and lifecycle families: sources, generated, verified, status, and stale_after. Every field is optional, and absence is never an error."
-msgstr "出处、信任和生命周期系列：sources、generated、verified、status 和 stale_after。每个字段都是可选的，缺席绝不是一个错误。"
-
 msgid "The provider asks to slow down. Wait a minute and try again."
 msgstr ""
 
@@ -7422,9 +7317,6 @@ msgstr ""
 
 msgid "The server stopped."
 msgstr "服务器已停止。"
-
-msgid "The shapes of title, description, resource, and tags when you use them. None are required; declaring one only pins its type, so tags written as a comma-separated string is flagged."
-msgstr "使用 title、description、resource 和 tags 时的形状。不需要；声明一个仅固定其类型，因此标记为以逗号分隔的字符串形式编写的 tags 。"
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
@@ -7602,9 +7494,6 @@ msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
-
-msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
-msgstr "这个需要查看您的文件，而不仅仅是打开的文档，因此它会在您运行项目审核时出现，而不是在您键入时出现。"
 
 msgid "This pack is already set up here."
 msgstr "这个包在这里已经设置好了。"
@@ -7859,21 +7748,6 @@ msgstr "要开启语义搜索吗？"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "把你读过的东西变成清晰可信的文章。保存来源，弄清它的含义，再留下最终版本，以便日后可以放心引用。"
-
-msgid "Turning it off"
-msgstr "将其关闭"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "关闭索引维护失败，因为 GitQuire 无法连接到项目服务器。项目重新连接后重试。"
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "关闭索引维护失败，因为 GitQuire 无法更新 Git 合并规则。检查 Git 和 .gitattributes，然后重试。"
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "关闭索引维护失败，因为 .gitattributes 中的 GitQuire 部分已被编辑或不完整。删除该部分，然后重试。"
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "关闭索引维护失败，因为无法保存项目设置。检查项目文件权限，然后重试。"
 
 msgid "Type"
 msgstr "类型"
@@ -8318,9 +8192,6 @@ msgstr "维基链接"
 
 msgid "Wiki link suggestions"
 msgstr "维基链接建议"
-
-msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
-msgstr "像 [[Page]] 这样的 Wiki 链接 — 一种受支持的链接方式，但外部阅读器无法解析任何内容并显示括号。"
 
 msgid "Will be created as <0>{sanitizedName}</0>"
 msgstr "将创建为 <0>{sanitizedName}</0>"

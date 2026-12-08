@@ -652,9 +652,6 @@ msgstr ""
 msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
 msgstr "키가 설정되어 있지만 임베딩 제공업체가 요청을 거부했거나 연결할 수 없어 검색이 키워드 매칭으로 대체되었습니다. 사용자 지정 엔드포인트에서 <0>연결 테스트</0>를 사용해 원인을 확인합니다."
 
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "Google의 Open Knowledge Format을 따르는 지식 베이스입니다. 알고 있는 정보를 정리하는 공유 방식입니다. 형식을 이해하는 다른 도구에서도 노트를 잘 활용하려면 이것을 선택하세요."
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "각주<0><1>[1]</1></0>와 아래에 표시되는 정의가 있는 줄입니다."
 
@@ -1026,9 +1023,6 @@ msgstr "다른 프로그램이 여기서 Git을 사용 중입니다. 끝날 때�
 
 msgid "any"
 msgstr "모두"
-
-msgid "Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and if a .md of the same name exists, reads that one instead."
-msgstr "모든 .mdx 파일에 적용됩니다. 형식은 .md 전용이므로 .md를 찾는 리더는 이 파일을 열지 않으며, 같은 이름의 .md가 있으면 대신 그 파일을 읽습니다."
 
 msgid "any doc named {0}"
 msgstr "이름이 {0}인 문서"
@@ -1494,9 +1488,6 @@ msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "체크박스가 있는 체크리스트입니다."
-
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "Open Knowledge Format에 맞춰 프로젝트를 검사합니다. 설정에서 언제든지 끌 수 있습니다."
 
 msgid "Choose color"
 msgstr "색상 선택"
@@ -2428,9 +2419,6 @@ msgstr "{0} 비활성화"
 msgid "Disable {file}"
 msgstr "{file} 비활성화"
 
-msgid "Disable {id}"
-msgstr "{id} 비활성화"
-
 msgid "Disable semantic search"
 msgstr "의미 기반 검색 사용 안 함"
 
@@ -2502,9 +2490,6 @@ msgstr "문서 패널"
 
 msgid "Document statistics"
 msgstr "문서 통계"
-
-msgid "Document structure"
-msgstr "문서 구조"
 
 msgid "Document suggestions"
 msgstr "문서 제안"
@@ -2807,9 +2792,6 @@ msgstr "{0} 활성화"
 msgid "Enable {file}"
 msgstr "{file} 활성화"
 
-msgid "Enable {id}"
-msgstr "{id} 활성화"
-
 msgid "Enable Auto (Pull and Push)"
 msgstr "자동(풀 및 푸시) 활성화"
 
@@ -2822,9 +2804,6 @@ msgstr "자동(풀만) 활성화"
 msgid "Enable Auto (Pull only)?"
 msgstr "자동(풀만)을 활성화할까요?"
 
-msgid "Enable indexes"
-msgstr "인덱스 사용"
-
 msgid "Enable plugins"
 msgstr "플러그인 활성화"
 
@@ -2833,9 +2812,6 @@ msgstr "의미 기반 검색 사용"
 
 msgid "Enable Themes"
 msgstr "테마 사용"
-
-msgid "Enabling index generation"
-msgstr "인덱스 생성 활성화 중"
 
 msgid "End"
 msgstr ""
@@ -2912,9 +2888,6 @@ msgstr "오류"
 
 msgid "Escape"
 msgstr "Escape"
-
-msgid "Every concept document carries a non-empty type. This is the whole of OKF's conformance floor — a document with only a type is fully conformant."
-msgstr "모든 개념 문서에는 비어 있지 않은 type이 있습니다. 이것이 OKF 준수의 최저 기준이며, type만 있는 문서도 완전히 준수합니다."
 
 msgid "every doc"
 msgstr "모든 문서"
@@ -3378,9 +3351,6 @@ msgstr "포워드 링크 응답 형식이 예상과 일치하지 않습니다."
 msgid "From template"
 msgstr "템플릿에서"
 
-msgid "Frontmatter"
-msgstr "Frontmatter"
-
 msgid "Frontmatter every document created from this template starts with. Values are YAML — a list is <0>[a, b]</0>; <1>{{date}}</1> fills in on create."
 msgstr "이 템플릿으로 만든 모든 문서는 이 frontmatter로 시작합니다. 값은 YAML이며, 목록은 <0>[a, b]</0>이고 <1>{{date}}</1>은 생성 시 입력됩니다."
 
@@ -3398,9 +3368,6 @@ msgstr "게임 종료 · <0>스페이스</0>를 눌러 다시 시작"
 
 msgid "General"
 msgstr "일반"
-
-msgid "Generated files"
-msgstr "생성된 파일"
 
 msgid "Get an API key"
 msgstr ""
@@ -3431,9 +3398,6 @@ msgstr "git 호스트"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "Git 사용자 정보가 설정되지 않았습니다. 커밋에 기본 작성자가 사용됩니다. 팀원이 이름을 볼 수 있도록 사용자 정보를 설정하세요."
-
-msgid "Git merge rule"
-msgstr "Git 병합 규칙"
 
 msgid "Git sync"
 msgstr "Git 동기화"
@@ -3479,12 +3443,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire가 프로젝트 서버에 연결할 수 없어 인덱스 유지 관리 상태를 확인하지 못했습니다. 프로젝트가 다시 연결되면 상태가 업데이트됩니다."
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire는 Markdown이 있는 모든 폴더에 index.md라는 탐색 파일을 만들고 유지합니다."
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire에 이 호스트용으로 저장된 자격 증명이 없습니다. 설정에서 토큰을 추가하거나, git이 이미 가지고 있는 자격 증명을 사용하도록 두세요."
 
@@ -3493,9 +3451,6 @@ msgstr "GitQuire가 이 GitHub 계정을 사용 중입니다."
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire가 계속 다시 시도하며, 파일을 읽을 수 있게 되면 바로 표시합니다."
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire는 Markdown이 있는 모든 폴더에 index.md라는 탐색 파일을 유지합니다. 각 파일에는 해당 폴더의 문서가 유형별로 나열되고 하위 폴더 링크가 포함됩니다. 문서가 변경되면 파일을 다시 작성하며, 직접 편집한 내용은 대체됩니다."
 
 msgid "GitQuire on GitHub"
 msgstr "GitHub에서 GitQuire 열기"
@@ -3508,9 +3463,6 @@ msgstr "이 컴퓨터의 GitQuire는 이제 v{serverVersion}이지만 이 탭은
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire는 동기화로 들어오는 변경 사항을 가져옵니다. 누군가 서버에서 콘텐츠 폴더의 파일을 직접 변경했다면 여기에서 다시 읽으세요."
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "문서가 변경되면 GitQuire가 index.md 파일을 다시 작성하므로 직접 편집한 내용은 대체됩니다."
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire는 자동으로 커밋을 생성해 원격에 푸시합니다. git 기록에 자동 커밋을 남기고 싶지 않다면 자동 동기화를 사용하지 마세요."
@@ -3806,9 +3758,6 @@ msgstr "템플릿으로 가져오기"
 msgid "In"
 msgstr ""
 
-msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
-msgstr "로그 문서에서는 항목 제목을 ISO YYYY-MM-DD 날짜로 시작하고 최신 항목부터 정렬합니다. 제목을 몇 개 사용할지, 항목을 글머리표로 만들지는 자유롭게 정합니다."
-
 msgid "In a subfolder"
 msgstr "하위 폴더에서"
 
@@ -3818,17 +3767,8 @@ msgstr ""
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "에이전트 채팅에서 GitHub 풀 리퀘스트나 이슈 링크 위에 마우스를 올리면 GitHub에 상태를 요청하며, GitQuire가 GitHub 로그인을 사용할 수 있으면 사용자로 로그인한 상태로 요청합니다."
 
-msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
-msgstr "인덱스 문서에서는 항목이 섹션 제목 아래에 있고 각 항목에 링크가 있습니다. 목록 주변에 설명문을 작성해도 됩니다."
-
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
-
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "Git 프로젝트에서 GitQuire는 저장소 루트의 .gitattributes 파일에 범위를 지정한 규칙을 추가하여 동시에 변경한 인덱스를 결합합니다."
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "Git 프로젝트에서 GitQuire는 다음 재빌드 전에 동시에 변경한 인덱스를 결합할 수 있도록 .gitattributes 규칙도 범위를 지정해 추가합니다."
 
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
@@ -3856,21 +3796,6 @@ msgstr "현재 목록 항목의 들여쓰기 또는 내어쓰기를 조정합니
 
 msgid "Indented blockquote for citations."
 msgstr "인용을 위한 들여쓰기 블록 인용입니다."
-
-msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
-msgstr "인덱스 문서에는 frontmatter가 없으며, 지식 베이스 루트에 있는 문서만 예외입니다. 로그 문서에는 적용되지 않습니다. OKF는 로그 문서의 frontmatter를 제한하지 않습니다."
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "다른 Git 속성이 index.md를 제어하므로 인덱스 유지 관리가 일시 중지되었습니다. 범위가 지정된 index.md 경로가 merge=union을 사용하도록 .gitattributes를 업데이트한 후 다시 시도합니다."
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "GitQuire가 필요한 Git 병합 규칙을 확인하지 못해 인덱스 유지 관리가 일시 중지되었습니다. Git과 .gitattributes를 확인한 후 다시 시도합니다."
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "프로젝트 서버에 연결할 수 없어 인덱스 유지 관리가 중단된 상태입니다. 프로젝트가 다시 연결되면 시도합니다."
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "프로젝트 설정을 저장하지 못해 인덱스 유지 관리가 중단된 상태입니다. 프로젝트 파일 권한을 확인한 후 다시 시도합니다."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "인덱싱됨: {embedded}/{total}페이지"
@@ -4024,9 +3949,6 @@ msgstr "함께 일하는 사람과 회사, 그들과의 회의를 기록합니�
 
 msgid "Keep: {title}"
 msgstr ""
-
-msgid "Keeps your knowledge base aligned with the Open Knowledge Format."
-msgstr "지식 베이스를 Open Knowledge Format에 맞게 유지합니다."
 
 msgid "Key ending in {keyHint}"
 msgstr "끝이 {keyHint}인 키"
@@ -4306,12 +4228,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "모든 폴더에서 생성된 인덱스를 유지하시겠습니까?"
-
-msgid "Maintain index.md"
-msgstr "index.md 유지"
 
 msgid "Make it an action item"
 msgstr ""
@@ -5155,9 +5071,6 @@ msgstr "{host}에서"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
-
-msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
-msgstr "루트 인덱스에서 okf_version은 \"0.2\"와 같은 따옴표 문자열로 작성됩니다. 따옴표가 없으면 YAML이 숫자로 읽어 0.10이 조용히 0.1로 바뀝니다."
 
 msgid "Only collaborators"
 msgstr "공동 작업자만"
@@ -6133,9 +6046,6 @@ msgstr "필수"
 msgid "research-note"
 msgstr "research-note"
 
-msgid "Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem, Index.md is read as an ordinary document and loses its meaning."
-msgstr "예약된 파일 이름은 소문자 index.md와 log.md입니다. 대소문자를 구분하는 파일 시스템에서는 Index.md가 일반 문서로 읽혀 의미를 잃습니다."
-
 msgid "Reset"
 msgstr "초기화"
 
@@ -6910,9 +6820,6 @@ msgstr "시작 위치"
 msgid "Start here: what this is and how it's organized."
 msgstr "여기서 시작: 이것이 무엇이며 어떻게 구성되어 있는지 확인합니다."
 
-msgid "Start maintaining index.md"
-msgstr "index.md 유지 관리 시작"
-
 msgid "Start source completion"
 msgstr "소스 자동 완성 시작"
 
@@ -6954,9 +6861,6 @@ msgstr "파일 수정 중지"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "수정을 중지합니다. 이미 수정한 파일은 그대로 유지됩니다."
-
-msgid "Stop maintaining index.md"
-msgstr "index.md 유지 관리 중지"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7237,9 +7141,6 @@ msgstr ""
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
 msgstr ""
 
-msgid "The attested-computation contract. Only applies to documents typed Attested Computation, where OKF requires a runtime; ordinary concepts are unaffected."
-msgstr "attested-computation 계약입니다. Attested Computation 유형 문서에만 적용되며, OKF는 런타임을 요구합니다. 일반 개념에는 영향을 주지 않습니다."
-
 msgid "The audit could not be completed. Try again."
 msgstr "감사를 완료하지 못했습니다. 다시 시도하세요."
 
@@ -7315,9 +7216,6 @@ msgstr "폴더와 템플릿이 이미 있으므로 추가할 항목이 없습니
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "수식 <0>c = √(a² + b²)</0>이 인라인으로 렌더링됩니다."
 
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "인덱스 파일은 그대로 유지됩니다. GitQuire가 추가한 Git 규칙만 제거합니다."
-
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "인터페이스가 아직 읽고 있던 언어로 표시됩니다. 연결을 확인한 다음 다시 로드하여 시도하세요."
 
@@ -7369,9 +7267,6 @@ msgstr "이 문서 위쪽의 속성 블록에 서식 오류가 있습니다. 소
 msgid "The properties changed, but could not be compared — the YAML did not parse. Both versions are shown as written."
 msgstr "속성이 변경되었지만 비교하지 못했습니다. YAML을 해석하지 못했습니다. 두 버전을 작성된 그대로 표시합니다."
 
-msgid "The provenance, trust, and lifecycle families: sources, generated, verified, status, and stale_after. Every field is optional, and absence is never an error."
-msgstr "출처, 신뢰, 수명 주기 그룹은 sources, generated, verified, status, stale_after입니다. 모든 필드는 선택 사항이며, 없어도 오류가 아닙니다."
-
 msgid "The provider asks to slow down. Wait a minute and try again."
 msgstr ""
 
@@ -7422,9 +7317,6 @@ msgstr ""
 
 msgid "The server stopped."
 msgstr "서버가 중지되었습니다."
-
-msgid "The shapes of title, description, resource, and tags when you use them. None are required; declaring one only pins its type, so tags written as a comma-separated string is flagged."
-msgstr "사용할 때 title, description, resource, tags의 형태를 설정합니다. 모두 필수는 아니며, 하나를 선언하면 유형만 고정됩니다. 쉼표로 구분한 문자열로 작성한 tags는 오류로 표시됩니다."
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
@@ -7602,9 +7494,6 @@ msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
-
-msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
-msgstr "이 규칙은 열린 문서만이 아니라 파일을 확인해야 하므로 입력 중이 아니라 프로젝트 감사를 실행할 때 나타납니다."
 
 msgid "This pack is already set up here."
 msgstr "이 팩은 여기에서 이미 설정되어 있습니다."
@@ -7859,21 +7748,6 @@ msgstr "의미 기반 검색을 켜시겠습니까?"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "읽은 내용을 명확하고 신뢰할 수 있는 문서로 바꿉니다. 소스를 저장하고 의미를 파악한 뒤, 나중에 의지할 수 있도록 최종본을 보관합니다."
-
-msgid "Turning it off"
-msgstr "끄는 중"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "GitQuire가 프로젝트 서버에 연결할 수 없어 인덱스 유지 관리를 끄지 못했습니다. 프로젝트가 다시 연결되면 다시 시도합니다."
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "GitQuire가 Git 병합 규칙을 업데이트하지 못해 인덱스 유지 관리를 끄지 못했습니다. Git과 .gitattributes를 확인한 후 다시 시도합니다."
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr ".gitattributes의 GitQuire 섹션이 편집되었거나 불완전하여 인덱스 유지 관리를 끄지 못했습니다. 해당 섹션을 제거한 후 다시 시도합니다."
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "프로젝트 설정을 저장하지 못해 인덱스 유지 관리를 끄지 못했습니다. 프로젝트 파일 권한을 확인한 후 다시 시도합니다."
 
 msgid "Type"
 msgstr "유형"
@@ -8318,9 +8192,6 @@ msgstr "위키 링크"
 
 msgid "Wiki link suggestions"
 msgstr "위키 링크 제안"
-
-msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
-msgstr "위키 링크([[Page]] 등)는 이곳에서 지원되지만 외부 리더는 아무것도 해석하지 못하고 대괄호를 그대로 표시합니다."
 
 msgid "Will be created as <0>{sanitizedName}</0>"
 msgstr "<0>{sanitizedName}</0> 이름으로 생성됩니다."
