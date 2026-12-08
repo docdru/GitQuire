@@ -1,7 +1,9 @@
 import { mkdtempSync, rmSync } from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import type { SessionUser } from './access-gate.ts';
 import { chatStatePath, readChatDelivery } from './chat-notifier.ts';
 import type { Mention } from './mentions.ts';
 import { createGitQuireRoutes } from './routes.ts';
@@ -101,5 +103,116 @@ describe("a wiki's own chat channel", () => {
     } finally {
       routes.stop();
     }
+  });
+});
+
+interface Answer {
+  status: number;
+  body: Record<string, unknown>;
+}
+
+function ask(
+  routes: ReturnType<typeof createGitQuireRoutes>,
+  url: string,
+  init: { method?: string; body?: unknown; origin?: string } = {},
+): Promise<Answer> {
+  const { promise, resolve } = Promise.withResolvers<Answer>();
+  let status = 0;
+  const res = {
+    headersSent: false,
+    writableEnded: false,
+    writeHead(code: number) {
+      status = code;
+      res.headersSent = true;
+      return res;
+    },
+    end(chunk?: string) {
+      res.writableEnded = true;
+      resolve({ status, body: chunk === undefined ? {} : JSON.parse(chunk) });
+      return res;
+    },
+  };
+  const chunks = init.body === undefined ? [] : [Buffer.from(JSON.stringify(init.body))];
+  const req = {
+    url,
+    method: init.method ?? 'GET',
+    headers: {
+      host: 'brain.example.com',
+      ...(init.origin === undefined ? {} : { origin: init.origin }),
+    },
+    async *[Symbol.asyncIterator]() {
+      yield* chunks;
+    },
+  } as unknown as IncomingMessage;
+  expect(routes.handle(req, res as unknown as ServerResponse)).toBe(true);
+  return promise;
+}
+
+function routesFor(user: SessionUser, chatSettings = true) {
+  const dir = mkdtempSync(join(tmpdir(), 'gq-routes-webhook-api-'));
+  dirs.push(dir);
+  return createGitQuireRoutes({
+    projectDir: dir,
+    log: silentLog,
+    notify: false,
+    chatSettings,
+    sessionUser: () => user,
+    env: { GITQUIRE_CHAT_WEBHOOK_URL: SERVER },
+    chatWebhookKey: { current: () => SECRET, problem: () => undefined, ready: async () => SECRET },
+    postToOwnChat: async () => {},
+  });
+}
+
+const alice: SessionUser = { id: 1, login: 'alice', name: 'Alice', avatarUrl: '', repoAdmin: true };
+const bob: SessionUser = { id: 2, login: 'bob', name: 'Bob', avatarUrl: '' };
+
+describe('the chat setting routes', () => {
+  it('show the setting masked to every person and let only admins change it', async () => {
+    const routes = routesFor(bob);
+    routes.chatWebhooks.store.setOwn(OWN, undefined, 'alice', at);
+    const got = await ask(routes, '/api/gitquire/chat-webhook');
+    expect(got.status).toBe(200);
+    expect(got.body).toMatchObject({
+      mode: 'own',
+      canEdit: false,
+      server: { set: true, host: 'hooks.slack.com', format: 'slack' },
+      own: { host: 'discord.com', format: 'discord', setBy: 'alice' },
+    });
+    expect(JSON.stringify(got.body)).not.toContain('own-token');
+    const put = await ask(routes, '/api/gitquire/chat-webhook', {
+      method: 'PUT',
+      body: { mode: 'off' },
+    });
+    expect(put).toMatchObject({ status: 403, body: { error: 'not-admin' } });
+    const removed = await ask(routes, '/api/gitquire/chat-webhook', { method: 'DELETE' });
+    expect(removed.status).toBe(403);
+    expect(routes.chatWebhooks.store.read()).toMatchObject({ setting: { mode: 'own' } });
+  });
+
+  it('answer PUT with the new GET body and refuse other origins', async () => {
+    const routes = routesFor(alice);
+    const cross = await ask(routes, '/api/gitquire/chat-webhook', {
+      method: 'PUT',
+      body: { mode: 'off' },
+      origin: 'https://evil.example',
+    });
+    expect(cross).toMatchObject({ status: 403, body: { error: 'cross-origin' } });
+    const put = await ask(routes, '/api/gitquire/chat-webhook', {
+      method: 'PUT',
+      body: { mode: 'off' },
+      origin: 'https://brain.example.com',
+    });
+    expect(put).toMatchObject({ status: 200, body: { mode: 'off', canEdit: true } });
+    const bad = await ask(routes, '/api/gitquire/chat-webhook', {
+      method: 'PUT',
+      body: { mode: 'own', url: 'https://127.0.0.1/hook' },
+    });
+    expect(bad).toMatchObject({ status: 400, body: { error: 'private-address' } });
+  });
+
+  it('are not served by a draft process', async () => {
+    const routes = routesFor(alice, false);
+    const got = await ask(routes, '/api/gitquire/chat-webhook');
+    expect(got).toMatchObject({ status: 404, body: { error: 'not-in-draft' } });
   });
 });

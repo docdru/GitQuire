@@ -9,6 +9,11 @@ import {
 } from './action-item-mentions.ts';
 import { type ChatPost, chatStatePath, createChatNotifier } from './chat-notifier.ts';
 import {
+  CHAT_WEBHOOK_API,
+  CHAT_WEBHOOK_TEST_API,
+  createChatWebhookApi,
+} from './chat-webhook-api.ts';
+import {
   type ChatWebhookKey,
   type ChatWebhooks,
   createChatWebhooks,
@@ -60,6 +65,7 @@ export interface GitQuireRoutesDeps {
   postToChat?: ChatPost;
   postToOwnChat?: ChatPost;
   chatWebhookKey?: ChatWebhookKey;
+  chatSettings?: boolean;
   extraMentions?: () => Mention[];
   notify?: boolean;
 }
@@ -431,12 +437,38 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
       "[gitquire-chat] the server's chat channel is off",
     );
   }
+  const chatStateFile = deps.chatStateFile ?? chatStatePath(deps.projectDir);
   const chatNotifier = createChatNotifier({
     index: mentionIndex,
     config: chatWebhooks.target,
-    stateFile: deps.chatStateFile ?? chatStatePath(deps.projectDir),
+    stateFile: chatStateFile,
     log: deps.log,
   });
+  const chatWebhookApi = createChatWebhookApi({
+    webhooks: chatWebhooks,
+    stateFile: chatStateFile,
+    env: deps.env ?? process.env,
+    log: deps.log,
+  });
+
+  async function answerChatWebhook(
+    req: IncomingMessage,
+    res: ServerResponse,
+    path: string,
+    method: string,
+  ): Promise<void> {
+    if (deps.chatSettings === false) {
+      throw new HttpError(
+        404,
+        'not-in-draft',
+        "A wiki's chat setting is changed in the live wiki, not in a draft.",
+      );
+    }
+    const reply = await chatWebhookApi.answer(method, path, deps.sessionUser?.(req), () =>
+      readJson(req),
+    );
+    sendJson(res, reply.status, reply.body);
+  }
   function startChatRounds(): NodeJS.Timeout | undefined {
     if (deps.notify === false) return undefined;
     const timer = setInterval(() => {
@@ -523,6 +555,9 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
       return listPageMentionsOf(req, res);
     }
     if (path === '/api/gitquire/people' && method === 'GET') return listPeople(req, res);
+    if (path === CHAT_WEBHOOK_API || path === CHAT_WEBHOOK_TEST_API) {
+      return answerChatWebhook(req, res, path, method);
+    }
     if (
       path === '/api/gitquire/me/settings' ||
       path === '/api/gitquire/mentions/email' ||

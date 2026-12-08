@@ -6,7 +6,7 @@ import { createSealer, isSealedText, type SealedText } from './sealing.ts';
 const SEAL_INFO = 'gitquire-chat-webhook-v1';
 const SEAL_CONTEXT = 'chat-webhook';
 
-type ChatWebhookMode = 'server' | 'own' | 'off';
+export type ChatWebhookMode = 'server' | 'own' | 'off';
 
 interface ChatWebhookSetting {
   mode: ChatWebhookMode;
