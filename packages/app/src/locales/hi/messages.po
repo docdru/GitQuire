@@ -172,6 +172,9 @@ msgstr "{0, plural, one {प्रोजेक्ट नीति इस ऑड�
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
+
 msgid "{0} added, {1} removed"
 msgstr "{0} जोड़े गए, {1} हटाए गए"
 
@@ -1218,6 +1221,12 @@ msgstr "स्वचालित सिंक रुका हुआ है: आ
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "स्वत: सिंक समय-समय पर आपकी रिमोट git रिपॉज़िटरी से कमिट लाता, खींचता और भेजता है ताकि आपके संपादन सभी मशीनों पर तालमेल में रहें।"
 
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic · {0}"
+msgstr ""
+
 msgid "Available"
 msgstr "उपलब्ध"
 
@@ -1444,6 +1453,9 @@ msgid "characters"
 msgstr "अक्षर"
 
 msgid "Chat"
+msgstr ""
+
+msgid "Chat notifications"
 msgstr ""
 
 msgid "Chat with Claude or Mistral about the wiki"
@@ -3362,6 +3374,9 @@ msgstr "फ़ुटनोट"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "Format"
+msgstr ""
+
 msgid "Formatting"
 msgstr ""
 
@@ -4052,6 +4067,9 @@ msgid "Largest files"
 msgstr ""
 
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
+msgstr ""
+
+msgid "Last post on {0}: {1}"
 msgstr ""
 
 msgid "Later"
@@ -5131,6 +5149,9 @@ msgstr "ऑब्जेक्ट"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} की घटनाएँ"
 
+msgid "Off"
+msgstr ""
+
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5178,6 +5199,9 @@ msgstr "केवल PNG, JPEG, GIF और WebP छवियाँ समर्�
 
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "केवल PNG, JPEG या WebP छवियाँ अनुमत हैं।"
+
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "केवल मौजूदा दस्तावेज़ <0>#{tag}</0> का उपयोग करता है।"
@@ -5630,6 +5654,12 @@ msgstr "प्लगइन"
 msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
 msgstr "अर्थ-आधारित खोज को किसी भी OpenAI-संगत एम्बेडिंग एंडपॉइंट पर लगाएँ — कोई स्वयं-होस्ट किया सर्वर या कोई दूसरा प्रदाता। ऊपर दी API कुंजी उसी एंडपॉइंट के लिए है जो आप यहाँ सेट करते हैं।"
 
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
 msgid "Preferences"
 msgstr "वरीयताएँ"
 
@@ -6008,6 +6038,9 @@ msgstr "पथ के अंत का स्लैश हटाएँ।"
 msgid "Remove the spaces at the start or end of the path."
 msgstr "पथ के शुरू या अंत की खाली जगह हटाएँ।"
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "हटाया गया"
 
@@ -6058,6 +6091,9 @@ msgstr "बदलें"
 
 msgid "Replace {keyName}"
 msgstr "{keyName} बदलें"
+
+msgid "Replace address…"
+msgstr ""
 
 msgid "Replace all matches"
 msgstr "सभी मेल बदलें"
@@ -6501,6 +6537,9 @@ msgstr "भेजें"
 msgid "Send a new code"
 msgstr ""
 
+msgid "Send a test message"
+msgstr ""
+
 msgid "Send code"
 msgstr ""
 
@@ -6547,6 +6586,9 @@ msgid "Set a monthly spending limit at the provider (links below). It stops the 
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6776,6 +6818,9 @@ msgstr "आकार सीमा"
 
 msgid "Skip"
 msgstr "छोड़ें"
+
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
 
 msgid "Slash command menu"
 msgstr "स्लैश कमांड मेन्यू"
@@ -7167,6 +7212,9 @@ msgstr "उपलब्ध टेम्पलेट"
 msgid "Test connection"
 msgstr "कनेक्शन जाँचें"
 
+msgid "Test message sent. Check the channel."
+msgstr ""
+
 msgid "Testing"
 msgstr "जाँचा जा रहा है"
 
@@ -7255,6 +7303,9 @@ msgid "The chat could not be deleted."
 msgstr ""
 
 msgid "The chat could not be opened."
+msgstr ""
+
+msgid "The chat setting could not be read."
 msgstr ""
 
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
@@ -7434,11 +7485,20 @@ msgstr "वह सिंक मोड जिससे सहकर्मी इ�
 msgid "The template's filename (without `.md`)."
 msgstr "टेम्पलेट का फ़ाइल-नाम (`.md` के बिना)।"
 
+msgid "The test message was not posted: {0}"
+msgstr ""
+
 msgid "The token needs the repo and read:user scopes."
 msgstr "टोकन को repo और read:user स्कोप चाहिए।"
 
 msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
 msgstr "वह उपयोगकर्ता नाम जो git टोकन के साथ भेजता है। कुछ होस्ट एक तय मान की अपेक्षा करते हैं: Bitbucket API टोकन के लिए <0>x-bitbucket-api-token-auth</0>, Bitbucket रिपॉज़िटरी या वर्कस्पेस पहुँच टोकन के लिए <1>x-token-auth</1>, या GitLab के लिए <2>oauth2</2> लिखें। Gitea के लिए अपना Gitea उपयोगकर्ता नाम दें। Azure DevOps कोई भी मान स्वीकार करता है।"
+
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "ऐप शुरू हो सके इसलिए कार्यक्षेत्र उसके बिना खुला।"
@@ -7665,6 +7725,9 @@ msgstr ""
 msgid "This server does not send mail to that domain."
 msgstr ""
 
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
+msgstr ""
+
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
 msgstr ""
 
@@ -7699,6 +7762,9 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -8117,8 +8183,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "फ़ोल्डर नामों के बीच एक स्लैश का उपयोग करें।"
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "उनका संस्करण लें"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8234,6 +8306,13 @@ msgstr "हम एक रिपॉज़िटरी बनाकर सिं�
 msgid "We’ll create a safe theme ID from this name."
 msgstr "हम इस नाम से एक सुरक्षित थीम ID बनाएँगे।"
 
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
+
 msgid "What gets created"
 msgstr "क्या बनता है"
 
@@ -8284,6 +8363,9 @@ msgstr ""
 
 msgid "Where should it live?"
 msgstr "यह कहाँ रहना चाहिए?"
+
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""
