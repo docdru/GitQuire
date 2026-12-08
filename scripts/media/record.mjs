@@ -1,0 +1,175 @@
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { buildSeedRepos, readSeedConfig } from './lib/seed.mjs';
+import { authorityIn, makeAuthority, startDoor, startFake, stopAll } from './lib/servers.mjs';
+import { signIn, waitForWiki } from './lib/sign-in.mjs';
+import { createStudio } from './lib/studio.mjs';
+
+const here = new URL('.', import.meta.url).pathname;
+const sceneDir = join(here, 'scenes');
+const available = readdirSync(sceneDir)
+  .filter((name) => name.endsWith('.mjs'))
+  .map((name) => name.slice(0, -4))
+  .sort();
+
+const { values } = parseArgs({
+  options: {
+    scenes: { type: 'string', default: 'smoke' },
+    size: { type: 'string', default: '1920x1080' },
+    out: { type: 'string', default: join(here, 'out') },
+    theme: { type: 'string', default: 'light' },
+    'fake-port': { type: 'string', default: '3443' },
+    'door-port': { type: 'string', default: '8090' },
+    work: { type: 'string' },
+    help: { type: 'boolean', default: false },
+  },
+});
+
+if (values.help) {
+  console.log(`node scripts/media/record.mjs [--scenes ${available.join(',')}|all] [--size 1920x1080|1280x720]
+  [--out dir] [--theme light|dark] [--fake-port 3443] [--door-port 8090] [--work dir]
+Environment: MEDIA_PLAYWRIGHT_DIR (folder with node_modules/playwright), MEDIA_CHROME (browser binary),
+MEDIA_CLI (built cli.mjs), MEDIA_DOOR_IMAGE (run the front door from this Docker image instead).`);
+  process.exit(0);
+}
+
+const sizeMatch = /^(\d+)x(\d+)$/.exec(values.size);
+if (sizeMatch === null) throw new Error(`--size must look like 1920x1080, not ${values.size}`);
+const size = { width: Number(sizeMatch[1]), height: Number(sizeMatch[2]) };
+const scenes = values.scenes === 'all' ? available : values.scenes.split(',').map((s) => s.trim());
+for (const scene of scenes) {
+  if (!available.includes(scene))
+    throw new Error(`no scene ${scene}; scenes: ${available.join(', ')}`);
+}
+
+function loadPlaywright() {
+  const dir = process.env.MEDIA_PLAYWRIGHT_DIR;
+  const require = createRequire(dir === undefined ? import.meta.url : join(dir, 'package.json'));
+  return require('playwright');
+}
+
+const work = values.work ?? mkdtempSync(join(tmpdir(), 'gq-media-'));
+
+if (process.env.GQ_MEDIA_CA === undefined) {
+  rmSync(work, { recursive: true, force: true });
+  mkdirSync(work, { recursive: true });
+  const authority = makeAuthority(join(work, 'ca'));
+  const rest = process.argv
+    .slice(2)
+    .filter((arg, i, all) => arg !== '--work' && all[i - 1] !== '--work');
+  const child = spawnSync(process.execPath, [process.argv[1], ...rest, '--work', work], {
+    stdio: 'inherit',
+    env: { ...process.env, GQ_MEDIA_CA: authority.dir, NODE_EXTRA_CA_CERTS: authority.cert },
+  });
+  process.exit(child.status ?? 1);
+}
+
+const ca = authorityIn(process.env.GQ_MEDIA_CA);
+const logDir = join(work, 'logs');
+mkdirSync(logDir, { recursive: true });
+const outDir = values.out;
+mkdirSync(outDir, { recursive: true });
+
+let exitCode = 0;
+let browser;
+process.on('exit', stopAll);
+process.on('SIGINT', () => process.exit(130));
+process.on('SIGTERM', () => process.exit(143));
+process.on('uncaughtException', (error) => {
+  console.error(error.stack ?? String(error));
+  process.exit(1);
+});
+
+try {
+  const config = readSeedConfig();
+  console.log(`work folder ${work}`);
+  const bares = buildSeedRepos(join(work, 'seed'), config);
+  const fake = await startFake({
+    ca,
+    root: join(work, 'github-fake'),
+    port: Number(values['fake-port']),
+    config,
+    bares,
+    logDir,
+  });
+  const door = await startDoor({
+    port: Number(values['door-port']),
+    fakeUrl: fake,
+    config,
+    ca,
+    dataDir: join(work, 'data'),
+    logDir,
+    image: process.env.MEDIA_DOOR_IMAGE,
+  });
+  console.log(`front door ${door}, GitHub fake ${fake}`);
+
+  const admin = await signIn({
+    door,
+    fake,
+    login: config.admin,
+    addWikis: config.wikis.map((wiki) => wiki.id),
+  });
+  const wikis = {};
+  for (const wiki of config.wikis) {
+    const made = admin.wikis[wiki.id];
+    wikis[wiki.name] = { id: wiki.id, key: made.key, address: made.address };
+    await waitForWiki(admin, door, made.address);
+  }
+  const users = { [config.admin]: admin.state };
+  for (const login of Object.keys(config.people)) {
+    if (login === config.admin) continue;
+    const session = await signIn({ door, fake, login });
+    for (const wiki of Object.values(wikis)) await waitForWiki(session, door, wiki.address);
+    users[login] = session.state;
+  }
+  writeFileSync(join(work, 'wikis.json'), JSON.stringify({ door, wikis }, null, 2));
+  console.log(`signed in ${Object.keys(users).join(', ')}; wikis ${Object.keys(wikis).join(', ')}`);
+
+  const { chromium } = loadPlaywright();
+  const executablePath = process.env.MEDIA_CHROME;
+  browser = await chromium.launch({
+    ...(executablePath !== undefined && existsSync(executablePath) ? { executablePath } : {}),
+    args: [
+      '--hide-scrollbars',
+      '--force-color-profile=srgb',
+      '--disable-dev-shm-usage',
+      '--disable-component-update',
+    ],
+  });
+
+  for (const scene of scenes) {
+    console.log(`scene ${scene}`);
+    const { default: run } = await import(join(sceneDir, `${scene}.mjs`));
+    const studio = createStudio({
+      browser,
+      scene,
+      outDir,
+      size,
+      door,
+      wikis,
+      users,
+      colorScheme: values.theme,
+    });
+    try {
+      await run(studio);
+    } catch (error) {
+      exitCode = 1;
+      console.error(`scene ${scene} failed: ${error.stack ?? error}`);
+      await studio.failureShots();
+    } finally {
+      await studio.finish();
+    }
+  }
+} catch (error) {
+  exitCode = 1;
+  console.error(error.stack ?? String(error));
+  console.error(`logs in ${logDir}`);
+} finally {
+  await browser?.close();
+  stopAll();
+}
+process.exit(exitCode);
