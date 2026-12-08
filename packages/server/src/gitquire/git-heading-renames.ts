@@ -1,5 +1,8 @@
 import { spawn } from 'node:child_process';
-import { detectHeadingRenames, type HeadingSlugChange } from '@gitquire/core/utils/heading-renames';
+import {
+  detectHeadingRenames,
+  type HeadingSlugChange,
+} from '@gitquire/core/gitquire/heading-renames';
 import { DocInConflictError } from '../conflict-errors.ts';
 import { isSupportedDocFile, stripDocExtension } from '../doc-extensions.ts';
 import type { ManagedRenameRewrittenDoc, RenamedDocMapping } from '../http/file-ops-routes.ts';

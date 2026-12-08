@@ -322,6 +322,14 @@ export {
   toPathspec,
 } from './git-pathspec.ts';
 export {
+  detectHeadingRenames,
+  detectHeadingRenamesBetween,
+  HEADING_RENAME_MAX_SLUG_LENGTH,
+  HEADING_RENAME_MAX_TEXT_LENGTH,
+  type HeadingSlugChange,
+  markdownHeadings,
+} from './gitquire/heading-renames.ts';
+export {
   AUTO_DETECTABLE_LOCALES,
   LAYOUT_DEFERRED_LOCALES,
   type LanguagePreference,
@@ -871,14 +879,6 @@ export {
 } from './utils/chunked-insert.ts';
 export { createCodeFenceTracker } from './utils/code-fence-tracker.ts';
 export { formatFileSize } from './utils/file-size.ts';
-export {
-  detectHeadingRenames,
-  detectHeadingRenamesBetween,
-  HEADING_RENAME_MAX_SLUG_LENGTH,
-  HEADING_RENAME_MAX_TEXT_LENGTH,
-  type HeadingSlugChange,
-  markdownHeadings,
-} from './utils/heading-renames.ts';
 export { scanHeadingLine } from './utils/heading-scan.ts';
 export {
   AGENT_ICON_COLORS,

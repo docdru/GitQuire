@@ -1,5 +1,5 @@
 import { MarkdownManager, sharedExtensions, stripFrontmatter } from '@gitquire/core';
-import { markdownHeadings } from '@gitquire/core/utils/heading-renames';
+import { detectHeadingRenames, markdownHeadings } from '@gitquire/core/gitquire/heading-renames';
 import { getSchema } from '@tiptap/core';
 import { describe, expect, test } from 'vitest';
 import { headingsOf } from './heading-rename';
@@ -72,5 +72,16 @@ describe('heading slugs', () => {
     const core = markdownHeadings(sample).map(({ slug, text }) => ({ slug, text }));
     expect(core).toEqual(editor);
     expect(core.map((heading) => heading.slug)).toContain('notes-2');
+  });
+
+  test('a body that starts with a dashed block keeps the setext heading the editor shows', () => {
+    const page = (name: string) =>
+      ['---', 'title: x', '---', '---', `${name}: b`, '---', '', '## Install', ''].join('\n');
+    const doc = schema.nodeFromJSON(markdown.parseWithFallback(stripFrontmatter(page('a')).body));
+    const editor = headingsOf(doc).map(({ slug }) => slug);
+    expect(markdownHeadings(page('a')).map(({ slug }) => slug)).toEqual(editor);
+    expect(detectHeadingRenames(page('a'), page('c'))).toEqual([
+      { fromSlug: editor[0], toSlug: 'c-b', toText: 'c: b' },
+    ]);
   });
 });

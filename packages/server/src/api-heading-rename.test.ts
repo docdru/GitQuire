@@ -246,7 +246,7 @@ describe('/api/rename-heading', () => {
       docName: 'setup',
       renames: [{ fromSlug: 'install', toSlug: 'install-the-app', toText: 'Install the app' }],
       includeSourcePage: true,
-      origin: 'agent',
+      origin: 'editor',
     });
     expect(result.status).toBe(200);
     expect(JSON.parse(result.body)).toMatchObject({
@@ -289,12 +289,12 @@ describe('/api/rename-heading', () => {
     await conn.disconnect();
   });
 
-  test('refuses an unknown origin', async () => {
+  test.each(['agent', 'git', 'disk'])('refuses the %s origin from a client', async (origin) => {
     writeFileSync(join(dir, 'a.md'), '# A\n', 'utf-8');
     const result = await renameHeading(dir, {
       docName: 'a',
       renames: [{ fromSlug: 'x', toSlug: 'y', toText: 'Y' }],
-      origin: 'disk',
+      origin,
     });
     expect(result.status).toBe(400);
   });
