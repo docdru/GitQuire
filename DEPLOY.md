@@ -126,7 +126,7 @@ GITQUIRE_HOST_FORGEJO_ADMINS=alice
 | GitHub: `GITQUIRE_HOST_<KEY>_APP_ID`, `_APP_PRIVATE_KEY_FILE` (or `_APP_PRIVATE_KEY`) | The GitHub App, see [GitHub](#github). |
 | Forgejo: `GITQUIRE_HOST_<KEY>_TOKEN` | The bot's unlimited token, see [Forgejo](#forgejo). |
 | `GITQUIRE_HOST_<KEY>_ALLOWED_OWNERS` | Required: the users or organisations on this host whose repositories may become wikis, separated by commas. See [Allowed owners](#allowed-owners). |
-| `GITQUIRE_HOST_<KEY>_ADMINS` | Server administrators on this host. They see every disconnected wiki and why, can revoke anyone's agent tokens, and on Forgejo they are the only ones who add a wiki, because they enter its token. |
+| `GITQUIRE_HOST_<KEY>_ADMINS` | Server administrators on this host. They see every disconnected wiki and why, can revoke anyone's agent tokens, and on Forgejo they are the only ones who add a wiki, because they enter its token. They see the [server status page](#server-status-page) for this host's wikis. |
 | `GITQUIRE_HOST_<KEY>_LABEL` | Optional: the host's name shown to people. |
 | `GITQUIRE_HOST_<KEY>_COMMIT_EMAIL_FORMAT` | Optional: the email address commits are authored with, built from `{login}` and `{id}` of the person's account. GitHub default `{id}+{login}@users.noreply.github.com`, which GitHub links to the account (set it for GitHub Enterprise Server's no-reply domain); Forgejo default `{login}@noreply.<host name>`, which matches Forgejo's default `NO_REPLY_ADDRESS`. |
 
@@ -612,7 +612,8 @@ busy answer is on the [server status page](#server-status-page).
 
 `/admin/status` shows a server administrator the state of the server, so that "why is it slow, busy
 or not pushing?" needs no shell. Server administrators find it as **Server status** in the footer of
-the home page. Everyone else gets the ordinary "not found" page there.
+the wiki list (`/?all`; someone with a single wiki is taken straight into it from `/`, so open
+`/admin/status` directly). Everyone else gets the ordinary "not found" page there.
 
 ![The server status page: a notice about a wiki that does not push, tiles for memory, wikis, drafts, busy answers, data volume and AI assistants, the table of wikis and the recent events](./docs/public/screenshots/admin-status.png)
 
@@ -655,7 +656,8 @@ GitQuire last started and are gone after a restart. The full log is still
 `docker compose logs gitquire`.
 
 The same data is JSON at `/api/front-door/status`, for a signed-in server administrator only, with
-the same host boundaries; there is no token for monitoring tools. Error texts from Git can contain
+the same host boundaries: wikis, notices and events of a host you are not administrator on are left
+out, and an item about a wiki is never shown without its wiki. There is no token for monitoring tools. Error texts from Git can contain
 a remote address with credentials, so tokens, passwords and `user:password@` in them are replaced by
 `[redacted]` before they reach the page, the JSON or the events. The page and the JSON are sent
 with `Cache-Control: no-store`, and the page cannot be shown in a frame.

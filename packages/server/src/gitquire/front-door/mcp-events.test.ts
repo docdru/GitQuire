@@ -73,7 +73,7 @@ describe('busy answers of /mcp in the event log', () => {
     expect(busy[0]).toMatchObject({
       kind: 'busy',
       wiki: 'github-1',
-      text: 'Answered "server busy" to an AI assistant of alice calling team/a.',
+      text: 'Answered "server busy" to an AI assistant of alice calling github/team/a.',
     });
     expect(r.events.busy().today).toBe(busy.length);
   });

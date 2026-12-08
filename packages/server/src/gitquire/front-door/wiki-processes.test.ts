@@ -257,9 +257,9 @@ describe('wiki processes', () => {
       [
         'sleep',
         'github-5',
-        `Put team/wiki to sleep: unused for ${Math.round((WIKI_IDLE_MS + 1) / 60_000)} minutes.`,
+        `Put github/team/wiki to sleep: unused for ${Math.round((WIKI_IDLE_MS + 1) / 60_000)} minutes.`,
       ],
-      ['start', 'github-5', 'Started team/wiki in 0.0 s.'],
+      ['start', 'github-5', 'Started github/team/wiki in 0.0 s.'],
     ]);
 
     const dirty = setup({ dirty: true });
@@ -289,11 +289,11 @@ describe('wiki processes', () => {
     expect(processes.isRunning('github-6')).toBe(true);
     expect(processes.isRunning('github-7')).toBe(true);
     expect(kindsAndTexts(events).slice(0, 2)).toEqual([
-      ['start', 'github-7', 'Started team/wiki7 in 0.0 s.'],
+      ['start', 'github-7', 'Started github/team/wiki7 in 0.0 s.'],
       [
         'sleep',
         'github-5',
-        'Put team/wiki to sleep to make room for team/wiki7: memory was at 85%.',
+        'Put github/team/wiki to sleep to make room for github/team/wiki7: memory was at 85%.',
       ],
     ]);
   });
@@ -325,7 +325,7 @@ describe('wiki processes', () => {
     expect(kindsAndTexts(events)[0]).toEqual([
       'sleep',
       'github-5',
-      'Put team/wiki to sleep: memory was at 90%.',
+      'Put github/team/wiki to sleep: memory was at 90%.',
     ]);
     release();
   });

@@ -437,9 +437,17 @@ describe('front door', () => {
     expect(r.processes.isRunning('github-2')).toBe(false);
     expect(r.processes.isRunning('github-1')).toBe(true);
     expect(r.events.list().map(({ kind, wiki, text }) => ({ kind, wiki, text }))).toEqual([
-      { kind: 'busy', wiki: 'github-2', text: 'Answered "server busy" to alice opening team/b.' },
-      { kind: 'busy', wiki: 'github-2', text: 'Answered "server busy" to alice opening team/b.' },
-      { kind: 'start', wiki: 'github-1', text: 'Started team/a in 0.0 s.' },
+      {
+        kind: 'busy',
+        wiki: 'github-2',
+        text: 'Answered "server busy" to alice opening github/team/b.',
+      },
+      {
+        kind: 'busy',
+        wiki: 'github-2',
+        text: 'Answered "server busy" to alice opening github/team/b.',
+      },
+      { kind: 'start', wiki: 'github-1', text: 'Started github/team/a in 0.0 s.' },
     ]);
     expect(r.events.busy()).toMatchObject({ today: 2, last7Days: 2 });
   });

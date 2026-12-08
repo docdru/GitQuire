@@ -403,7 +403,6 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
   function open(wiki: WikiRecord): Promise<string> {
     let startedAt: number | undefined;
     const ready = pool.ensure(wiki.key, async () => {
-      startedAt = now();
       const verdict = await check(wiki);
       if (verdict === 'closed' || wiki.state !== 'on') {
         throw new WikiClosedError(`The wiki ${wiki.owner}/${wiki.name} is disconnected.`);
@@ -431,6 +430,7 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
         },
       });
       starting.add(wiki.key);
+      startedAt = now();
       try {
         return await prepare(wiki);
       } finally {

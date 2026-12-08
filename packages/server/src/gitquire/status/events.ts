@@ -1,5 +1,5 @@
 import { REASON_TEXT } from '../front-door/pages.ts';
-import type { WikiRecord, WikiTable } from '../front-door/wiki-table.ts';
+import { type WikiRecord, type WikiTable, wikiName } from '../front-door/wiki-table.ts';
 import {
   type BusyCounts,
   redactSecrets,
@@ -94,8 +94,8 @@ export function createStatusEvents({
   };
 }
 
-export function wikiLabel(wiki: Pick<WikiRecord, 'owner' | 'name'>): string {
-  return `${wiki.owner}/${wiki.name}`;
+export function wikiLabel(wiki: Pick<WikiRecord, 'owner' | 'name' | 'host' | 'hostKey'>): string {
+  return wikiName(wiki);
 }
 
 export function memoryPercent(use: { usedBytes: number; limitBytes: number }): number {

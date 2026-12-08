@@ -137,7 +137,7 @@ describe('withDisconnectEvents', () => {
         at: new Date(0).toISOString(),
         kind: 'disconnected',
         wiki: 'github-1',
-        text: "Disconnected team/a: GitQuire's account is not an administrator of this repository.",
+        text: "Disconnected github/team/a: GitQuire's account is not an administrator of this repository.",
       },
     ]);
     expect(table.byKey('github-1')?.reason).toBe('not-admin');

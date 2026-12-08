@@ -139,6 +139,21 @@ describe('reportForViewer', () => {
     expect(StatusReportSchema.parse(github)).toEqual(github);
   });
 
+  test('an item about one wiki that lost its wiki key is shown to nobody', () => {
+    const report = statusReportFixture();
+    report.events = [
+      { at: '2026-12-08T20:00:00.000Z', kind: 'start', text: 'Started forgejo/docdru/family' },
+      { at: '2026-12-08T20:01:00.000Z', kind: 'busy', text: 'too many sessions' },
+    ];
+    report.attention = [
+      { kind: 'push-failing', text: 'forgejo/docdru/family does not push' },
+      { kind: 'memory-tight', text: 'memory above 80%' },
+    ];
+    const shown = reportForViewer(report, ['github', 'forgejo']);
+    expect(shown.events.map((event) => event.kind)).toEqual(['busy']);
+    expect(shown.attention.map((item) => item.kind)).toEqual(['memory-tight']);
+  });
+
   test('events of a wiki the report does not list are left out', () => {
     const report = statusReportFixture();
     report.events = [{ at: '2026-12-08T20:00:00.000Z', kind: 'start', wiki: 'gone-1', text: 'x' }];

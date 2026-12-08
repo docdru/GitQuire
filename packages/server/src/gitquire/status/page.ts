@@ -404,6 +404,9 @@ export function renderStatusPage(
   return htmlDocument('Server status', STATUS_STYLE, body);
 }
 
+const SERVER_LEVEL_EVENTS: ReadonlySet<string> = new Set(['busy']);
+const SERVER_LEVEL_ATTENTION: ReadonlySet<string> = new Set(['memory-tight']);
+
 export function reportForViewer(
   report: StatusReport,
   adminHostKeys: ReadonlySet<string> | readonly string[],
@@ -411,12 +414,14 @@ export function reportForViewer(
   const allowed = new Set(adminHostKeys);
   const wikis = report.wikis.filter((wiki) => allowed.has(wiki.hostKey));
   const visible = new Set(wikis.map((wiki) => wiki.key));
-  const keep = (item: { wiki?: string | undefined }): boolean =>
-    item.wiki === undefined || visible.has(item.wiki);
+  const keep =
+    (serverLevel: ReadonlySet<string>) =>
+    (item: { kind: string; wiki?: string | undefined }): boolean =>
+      item.wiki === undefined ? serverLevel.has(item.kind) : visible.has(item.wiki);
   return {
     ...report,
     wikis,
-    events: report.events.filter(keep),
-    attention: report.attention.filter(keep),
+    events: report.events.filter(keep(SERVER_LEVEL_EVENTS)),
+    attention: report.attention.filter(keep(SERVER_LEVEL_ATTENTION)),
   };
 }
