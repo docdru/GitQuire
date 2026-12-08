@@ -317,6 +317,8 @@ function ChatWebhookChoices({
           )}
           {showForm && (
             <OwnAddressForm
+              busy={busy}
+              onBusy={setBusy}
               onWritten={onWritten}
               onCancel={() => {
                 setReplacing(false);
@@ -443,9 +445,13 @@ function TestOutcome({ outcome }: { outcome: { ok: boolean; text: string } }) {
 }
 
 function OwnAddressForm({
+  busy,
+  onBusy,
   onWritten,
   onCancel,
 }: {
+  busy: boolean;
+  onBusy: (busy: boolean) => void;
   onWritten: (value: unknown) => Promise<void>;
   onCancel: () => void;
 }) {
@@ -454,7 +460,6 @@ function OwnAddressForm({
   const formatId = useId();
   const [address, setAddress] = useState('');
   const [format, setFormat] = useState<string>(AUTOMATIC);
-  const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [outcome, setOutcome] = useState<Outcome>(null);
   const guessed = guessChatFormat(address);
@@ -464,7 +469,7 @@ function OwnAddressForm({
     guessed === null ? t`Automatic` : t`Automatic · ${formatLabel(guessed, t)}`;
 
   async function save() {
-    setBusy(true);
+    onBusy(true);
     setProblem(null);
     setOutcome(null);
     try {
@@ -478,11 +483,11 @@ function OwnAddressForm({
     } catch (err) {
       setProblem(problemText(err, t));
     }
-    setBusy(false);
+    onBusy(false);
   }
 
   async function test() {
-    setBusy(true);
+    onBusy(true);
     setProblem(null);
     setOutcome(null);
     try {
@@ -495,7 +500,7 @@ function OwnAddressForm({
     } catch (err) {
       setProblem(problemText(err, t));
     }
-    setBusy(false);
+    onBusy(false);
   }
 
   return (

@@ -1,10 +1,18 @@
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+
+const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+vi.mock('sonner', () => ({ toast: toastMock }));
+
 import type { ChatWebhook } from '@/lib/gitquire/chat-webhook-api';
 import { ChatWebhookSetting } from './ChatWebhookSetting';
 
-type Handler = (method: string, path: string, body: Record<string, unknown>) => Response | null;
+type Handler = (
+  method: string,
+  path: string,
+  body: Record<string, unknown>,
+) => Response | Promise<Response> | null;
 
 let hook: ChatWebhook;
 let handler: Handler;
@@ -38,6 +46,7 @@ const SLACK_URL = 'https://hooks.slack.com/services/T024BE7LD/B08UQ3K1P/xN4abc';
 
 beforeEach(() => {
   calls.length = 0;
+  toastMock.error.mockClear();
   hook = make({});
   handler = () => null;
   vi.stubGlobal(
@@ -265,6 +274,125 @@ describe('ChatWebhookSetting', () => {
       { method: 'PUT', path: '/api/gitquire/chat-webhook', body: { mode: 'off' } },
     ]);
   });
+
+  test('switching to the server channel saves right away', async () => {
+    const user = userEvent.setup();
+    hook = make({ mode: 'off' });
+    await renderReady();
+    await user.click(radio("Use the server's channel"));
+    await waitFor(() =>
+      expect(radio("Use the server's channel").getAttribute('aria-checked')).toBe('true'),
+    );
+    expect(calls.filter((call) => call.method === 'PUT')).toEqual([
+      { method: 'PUT', path: '/api/gitquire/chat-webhook', body: { mode: 'server' } },
+    ]);
+  });
+
+  test('keeps the choices disabled while the own address is saving', async () => {
+    const user = userEvent.setup();
+    const pending = Promise.withResolvers<Response>();
+    handler = (method) => (method === 'PUT' ? pending.promise : null);
+    await renderReady();
+    await user.click(radio("Use this wiki's own channel"));
+    await user.type(screen.getByLabelText('Webhook address'), SLACK_URL);
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(radio('Off').disabled).toBe(true));
+    expect(radio("Use the server's channel").disabled).toBe(true);
+    await user.click(radio('Off'));
+    expect(calls.filter((call) => call.method === 'PUT')).toHaveLength(1);
+    hook = { ...hook, mode: 'own', own: SAVED_OWN };
+    pending.resolve(json(hook));
+    await screen.findByTestId('chat-webhook-saved');
+    expect(radio('Off').disabled).toBe(false);
+    expect(calls.filter((call) => call.method === 'PUT')).toHaveLength(1);
+  });
+
+  test('keeps the choices disabled while an unsaved address is tested', async () => {
+    const user = userEvent.setup();
+    const pending = Promise.withResolvers<Response>();
+    handler = (method, path) =>
+      method === 'POST' && path === '/api/gitquire/chat-webhook/test' ? pending.promise : null;
+    await renderReady();
+    await user.click(radio("Use this wiki's own channel"));
+    await user.type(screen.getByLabelText('Webhook address'), SLACK_URL);
+    await user.click(screen.getByRole('button', { name: 'Send a test message' }));
+    await waitFor(() => expect(radio('Off').disabled).toBe(true));
+    pending.resolve(json({ ok: true, text: 'Posted' }));
+    await screen.findByTestId('chat-webhook-test-result');
+    expect(radio('Off').disabled).toBe(false);
+  });
+
+  test('tests the saved address with an empty body', async () => {
+    const user = userEvent.setup();
+    hook = make({ mode: 'own', own: SAVED_OWN });
+    handler = (method, path) =>
+      method === 'POST' && path === '/api/gitquire/chat-webhook/test'
+        ? json({ ok: true, text: 'Posted' })
+        : null;
+    await renderReady();
+    await user.click(screen.getByRole('button', { name: 'Send a test message' }));
+    expect((await screen.findByTestId('chat-webhook-test-result')).textContent).toBe(
+      'Test message sent. Check the channel.',
+    );
+    expect(calls.at(-1)).toEqual({
+      method: 'POST',
+      path: '/api/gitquire/chat-webhook/test',
+      body: {},
+    });
+  });
+
+  test('Replace address… can be cancelled and then saved', async () => {
+    const user = userEvent.setup();
+    hook = make({ mode: 'own', own: SAVED_OWN });
+    await renderReady();
+    await user.click(screen.getByRole('button', { name: 'Replace address…' }));
+    expect(screen.getByTestId('chat-webhook-form')).toBeTruthy();
+    expect(screen.queryByTestId('chat-webhook-saved')).toBeNull();
+    await user.click(
+      within(screen.getByTestId('chat-webhook-form')).getByRole('button', { name: 'Cancel' }),
+    );
+    expect(screen.queryByTestId('chat-webhook-form')).toBeNull();
+    expect(screen.getByTestId('chat-webhook-saved')).toBeTruthy();
+    expect(radio("Use this wiki's own channel").getAttribute('aria-checked')).toBe('true');
+    expect(calls.filter((call) => call.method !== 'GET')).toEqual([]);
+
+    await user.click(screen.getByRole('button', { name: 'Replace address…' }));
+    await user.type(screen.getByLabelText('Webhook address'), SLACK_URL);
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await screen.findByTestId('chat-webhook-saved');
+    expect(screen.queryByTestId('chat-webhook-form')).toBeNull();
+    expect(calls.filter((call) => call.method === 'PUT')).toEqual([
+      { method: 'PUT', path: '/api/gitquire/chat-webhook', body: { mode: 'own', url: SLACK_URL } },
+    ]);
+  });
+
+  test('tells a person who is not a wiki admin that they cannot change it', async () => {
+    const user = userEvent.setup();
+    handler = (method) => (method === 'PUT' ? json({ error: 'forbidden' }, 403) : null);
+    await renderReady();
+    await user.click(radio("Use this wiki's own channel"));
+    await user.type(screen.getByLabelText('Webhook address'), SLACK_URL);
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect((await screen.findByTestId('chat-webhook-problem')).textContent).toBe(
+      'Only wiki admins can change this setting.',
+    );
+  });
+
+  test.each([
+    [429, 'rate-limited', 'Too many requests. Wait a minute and try again.'],
+    [400, 'invalid-mode', 'That did not work. Try again.'],
+  ])(
+    'a %s %s answer to a switch shows a message and keeps the choice',
+    async (status, error, message) => {
+      const user = userEvent.setup();
+      handler = (method) => (method === 'PUT' ? json({ error }, status) : null);
+      await renderReady();
+      await user.click(radio('Off'));
+      await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith(message));
+      expect(radio("Use the server's channel").getAttribute('aria-checked')).toBe('true');
+      expect(radio('Off').getAttribute('aria-checked')).toBe('false');
+    },
+  );
 
   test.each([
     ['invalid-url', 'This is not a web address. Paste the whole webhook address.'],
