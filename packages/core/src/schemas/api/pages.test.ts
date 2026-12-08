@@ -399,4 +399,13 @@ describe('RenameHeadingRequestSchema', () => {
       false,
     );
   });
+
+  test('takes an optional includeSourcePage flag and a known origin', () => {
+    const body = { docName: 'a', renames: [change], includeSourcePage: true, origin: 'agent' };
+    expect(RenameHeadingRequestSchema.safeParse(body).success).toBe(true);
+    expect(RenameHeadingRequestSchema.safeParse({ ...body, origin: 'disk' }).success).toBe(false);
+    expect(
+      RenameHeadingRequestSchema.safeParse({ ...body, includeSourcePage: 'yes' }).success,
+    ).toBe(false);
+  });
 });

@@ -623,6 +623,12 @@
       "types": "./dist/utils-grapheme-clip.d.mts",
       "default": "./dist/utils-grapheme-clip.mjs"
     },
+    "./utils/heading-renames": {
+      "@gitquire/source": "./src/utils/heading-renames.ts",
+      "development": "./src/utils/heading-renames.ts",
+      "types": "./dist/utils-heading-renames.d.mts",
+      "default": "./dist/utils-heading-renames.mjs"
+    },
     "./utils/heading-scan": {
       "@gitquire/source": "./src/utils/heading-scan.ts",
       "development": "./src/utils/heading-scan.ts",

@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 
-import { MarkdownManager, sharedExtensions } from '@gitquire/core';
+import { type HeadingSlugChange, MarkdownManager, sharedExtensions } from '@gitquire/core';
 import { Editor } from '@tiptap/core';
 import { TextSelection } from '@tiptap/pm/state';
 import { ySyncPluginKey } from '@tiptap/y-tiptap';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { setEditorDocName } from '../editor/extensions/doc-context';
 import { __resetPageListCacheForTests } from '../editor/page-list-cache';
-import { HeadingRename, type HeadingSlugChange, rewriteLinksOnPage } from './heading-rename';
+import { HeadingRename, rewriteLinksOnPage } from './heading-rename';
 
 const markdown = new MarkdownManager({ extensions: sharedExtensions });
 

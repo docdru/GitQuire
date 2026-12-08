@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import {
   anchorNamesHeading,
   type HeadingRename,
+  headingRenameCommitSubject,
   rewriteHeadingLinks,
 } from './managed-rename-rewrite.ts';
 import { buildProjectWikiLinkLookup } from './project-wiki-link-lookup.ts';
@@ -139,5 +140,45 @@ describe('rewriteHeadingLinks', () => {
   test('the renamed page itself is left to the editor', () => {
     const source = '[[guides/setup#install]]\n';
     expect(rewrite(source, 'guides/setup')).toEqual({ markdown: source, rewrites: 0 });
+  });
+
+  test('with includeSourcePage the renamed page rewrites its own links', () => {
+    const source = [
+      'See [[#install]], [[#Install|here]], [[setup#install]] and [[guides/setup#Install]].',
+      '[a](#install) [b](setup.md#install) [c](./setup.md#Install "t") [d](other.md#install)',
+      '[[#faq]] [e](#faq) `[[#install]]`',
+      '',
+    ].join('\n');
+    const result = rewriteHeadingLinks(source, 'guides/setup', rename, lookup, {
+      includeSourcePage: true,
+    });
+    expect(result.markdown).toBe(
+      [
+        'See [[#install-the-app]], [[#Install the app|here]], [[setup#install-the-app]] and [[guides/setup#Install the app]].',
+        '[a](#install-the-app) [b](setup.md#install-the-app) [c](./setup.md#install-the-app "t") [d](other.md#install)',
+        '[[#faq]] [e](#faq) `[[#install]]`',
+        '',
+      ].join('\n'),
+    );
+    expect(result.rewrites).toBe(7);
+  });
+
+  test('a same-page wiki link in another page still points at that page', () => {
+    const source = '[[#install]] [x](#install)\n';
+    expect(rewrite(source, 'guides/other')).toEqual({ markdown: source, rewrites: 0 });
+    expect(
+      rewriteHeadingLinks(source, 'guides/other', rename, lookup, { includeSourcePage: true }),
+    ).toEqual({ markdown: source, rewrites: 0 });
+  });
+});
+
+describe('headingRenameCommitSubject', () => {
+  test('names the source unless it is the visual editor', () => {
+    expect(headingRenameCommitSubject(rename)).toBe(
+      'Renamed guides/setup#install → #install-the-app',
+    );
+    expect(headingRenameCommitSubject(rename, 'git')).toBe(
+      'Renamed guides/setup#install → #install-the-app in Git',
+    );
   });
 });

@@ -599,6 +599,8 @@ export {
   type GitWorktreeEntry,
   type GitWorktreeOpenTarget,
   GitWorktreeStatusSuccessSchema,
+  type HeadingRenameOrigin,
+  HeadingRenameOriginSchema,
   HeadingSlugChangeSchema,
   HistorySuccessSchema,
   HistoryVersionSuccessSchema,
@@ -869,6 +871,14 @@ export {
 } from './utils/chunked-insert.ts';
 export { createCodeFenceTracker } from './utils/code-fence-tracker.ts';
 export { formatFileSize } from './utils/file-size.ts';
+export {
+  detectHeadingRenames,
+  detectHeadingRenamesBetween,
+  HEADING_RENAME_MAX_SLUG_LENGTH,
+  HEADING_RENAME_MAX_TEXT_LENGTH,
+  type HeadingSlugChange,
+  markdownHeadings,
+} from './utils/heading-renames.ts';
 export { scanHeadingLine } from './utils/heading-scan.ts';
 export {
   AGENT_ICON_COLORS,

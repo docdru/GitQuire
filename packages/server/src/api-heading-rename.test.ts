@@ -222,4 +222,80 @@ describe('/api/rename-heading', () => {
     });
     expect(result.status).toBe(400);
   });
+
+  test('leaves the renamed page itself alone by default', async () => {
+    const setup = '## Install the app\n\nSee [[#install]].\n';
+    writeFileSync(join(dir, 'setup.md'), setup, 'utf-8');
+    writeFileSync(join(dir, 'plan.md'), 'See [[setup#install]].\n', 'utf-8');
+    const result = await renameHeading(dir, {
+      docName: 'setup',
+      renames: [{ fromSlug: 'install', toSlug: 'install-the-app', toText: 'Install the app' }],
+    });
+    expect(JSON.parse(result.body)).toMatchObject({ rewrittenDocs: [{ docName: 'plan' }] });
+    expect(readFileSync(join(dir, 'setup.md'), 'utf-8')).toBe(setup);
+  });
+
+  test('with includeSourcePage rewrites the renamed page on disk in the same run', async () => {
+    writeFileSync(
+      join(dir, 'setup.md'),
+      '## Install the app\n\nSee [[#install]], [[setup#install]], [a](#install) and [b](setup.md#install).\n',
+      'utf-8',
+    );
+    writeFileSync(join(dir, 'plan.md'), 'See [[setup#install]].\n', 'utf-8');
+    const result = await renameHeading(dir, {
+      docName: 'setup',
+      renames: [{ fromSlug: 'install', toSlug: 'install-the-app', toText: 'Install the app' }],
+      includeSourcePage: true,
+      origin: 'agent',
+    });
+    expect(result.status).toBe(200);
+    expect(JSON.parse(result.body)).toMatchObject({
+      rewrittenDocs: [
+        { docName: 'plan', rewrites: 1 },
+        { docName: 'setup', rewrites: 4 },
+      ],
+    });
+    expect(readFileSync(join(dir, 'setup.md'), 'utf-8')).toBe(
+      '## Install the app\n\nSee [[#install-the-app]], [[setup#install-the-app]], [a](#install-the-app) and [b](setup.md#install-the-app).\n',
+    );
+    expect(readFileSync(join(dir, 'plan.md'), 'utf-8')).toBe('See [[setup#install-the-app]].\n');
+  });
+
+  test('with includeSourcePage rewrites the open renamed page in memory', async () => {
+    const body = '## Install the app\n\nSee [[#install]].\n';
+    writeFileSync(join(dir, 'setup.md'), body, 'utf-8');
+    const hocuspocus = new Hocuspocus({ quiet: true });
+    const conn = await hocuspocus.openDirectConnection('setup');
+    const document = (conn as unknown as { document: Y.Doc }).document;
+    document.transact(() => {
+      document.getText('source').insert(0, body);
+    });
+
+    const result = await renameHeading(
+      dir,
+      {
+        docName: 'setup',
+        renames: [{ fromSlug: 'install', toSlug: 'install-the-app', toText: 'Install the app' }],
+        includeSourcePage: true,
+        origin: 'source-mode',
+      },
+      hocuspocus as unknown as HocuspocusOption,
+    );
+
+    expect(result.status).toBe(200);
+    const expected = '## Install the app\n\nSee [[#install-the-app]].\n';
+    expect(document.getText('source').toString()).toBe(expected);
+    expect(readFileSync(join(dir, 'setup.md'), 'utf-8')).toBe(expected);
+    await conn.disconnect();
+  });
+
+  test('refuses an unknown origin', async () => {
+    writeFileSync(join(dir, 'a.md'), '# A\n', 'utf-8');
+    const result = await renameHeading(dir, {
+      docName: 'a',
+      renames: [{ fromSlug: 'x', toSlug: 'y', toText: 'Y' }],
+      origin: 'disk',
+    });
+    expect(result.status).toBe(400);
+  });
 });

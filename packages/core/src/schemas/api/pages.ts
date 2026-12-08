@@ -154,10 +154,15 @@ export const HeadingSlugChangeSchema = z
   })
   .loose() satisfies StandardSchemaV1;
 
+export const HeadingRenameOriginSchema = z.enum(['editor', 'source-mode', 'agent', 'git']);
+export type HeadingRenameOrigin = z.infer<typeof HeadingRenameOriginSchema>;
+
 export const RenameHeadingRequestSchema = z
   .object({
     docName: z.string().min(1),
     renames: z.array(HeadingSlugChangeSchema).min(1).max(100),
+    includeSourcePage: z.boolean().optional(),
+    origin: HeadingRenameOriginSchema.optional(),
   })
   .loose() satisfies StandardSchemaV1;
 export type RenameHeadingRequest = z.infer<typeof RenameHeadingRequestSchema>;

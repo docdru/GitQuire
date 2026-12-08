@@ -1,4 +1,9 @@
 import { isSamePageWikiLink } from '@gitquire/core/extensions/wiki-link';
+import {
+  HEADING_RENAME_MAX_SLUG_LENGTH,
+  HEADING_RENAME_MAX_TEXT_LENGTH,
+  type HeadingSlugChange,
+} from '@gitquire/core/utils/heading-renames';
 import { classifyMarkdownHref } from '@gitquire/core/utils/link-targets';
 import { getHeadingSlug, toWikiLinkSlug } from '@gitquire/core/utils/slug';
 import { resolveWikiLinkTargetDocName } from '@gitquire/core/utils/wiki-link-resolve';
@@ -10,12 +15,6 @@ import { ySyncPluginKey } from '@tiptap/y-tiptap';
 import { toast } from 'sonner';
 import { getEditorDocName } from '../editor/extensions/doc-context';
 import { getPageListCache } from '../editor/page-list-cache';
-
-export interface HeadingSlugChange {
-  fromSlug: string;
-  toSlug: string;
-  toText: string;
-}
 
 interface HeadingAt {
   pos: number;
@@ -36,8 +35,6 @@ export type SendHeadingRenames = (
   renames: readonly HeadingSlugChange[],
 ) => Promise<void>;
 
-const MAX_SLUG_LENGTH = 500;
-const MAX_TEXT_LENGTH = 1000;
 const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\\`\n\r]/;
 
 export const headingRenameKey = new PluginKey<HeadingRenameState>('gqHeadingRename');
@@ -114,11 +111,15 @@ export function settledRenames(state: EditorState): HeadingSlugChange[] {
   for (const [pos, entry] of pending) {
     const now = byPos.get(pos);
     if (!now || entry.fromSlug === null || now.slug === '' || now.slug === entry.fromSlug) continue;
-    if (now.slug.length > MAX_SLUG_LENGTH || entry.fromSlug.length > MAX_SLUG_LENGTH) continue;
+    if (
+      now.slug.length > HEADING_RENAME_MAX_SLUG_LENGTH ||
+      entry.fromSlug.length > HEADING_RENAME_MAX_SLUG_LENGTH
+    )
+      continue;
     renames.push({
       fromSlug: entry.fromSlug,
       toSlug: now.slug,
-      toText: now.text.length > MAX_TEXT_LENGTH ? '' : now.text,
+      toText: now.text.length > HEADING_RENAME_MAX_TEXT_LENGTH ? '' : now.text,
     });
   }
   return renames;
