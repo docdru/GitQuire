@@ -392,7 +392,10 @@ describe('chat notifier with a changing target', () => {
         text: CHAT_DELIVERED_TEXT,
       });
       state.mentions = [...state.mentions, mention('t2:c2', '2026-12-08T10:02:00Z')];
-      state.fail = new ChatPostError('The chat webhook answered 404.', 404);
+      state.fail = new ChatPostError(
+        'The chat webhook answered 404: no hook at /services/T1/B2/s3cr3t.',
+        404,
+      );
       state.clock += 60_000;
       await notifier.round();
       state.clock += 10 * 60_000;
@@ -400,7 +403,7 @@ describe('chat notifier with a changing target', () => {
       expect(readChatDelivery(stateFile)).toEqual({
         at: '2026-12-08T10:11:00.000Z',
         ok: false,
-        text: 'The chat webhook answered 404.',
+        text: 'The chat webhook answered 404: the chat service does not know this address.',
         failingSince: '2026-12-08T10:01:00.000Z',
       });
       state.fail = undefined;
@@ -411,6 +414,26 @@ describe('chat notifier with a changing target', () => {
         ok: true,
         text: CHAT_DELIVERED_TEXT,
       });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps no part of a failure message that could carry the address', async () => {
+    const { dir, stateFile, state, notifier, to } = setup();
+    try {
+      state.answer = to(first);
+      await notifier.round();
+      state.mentions = [mention('t1:c1', '2026-12-08T10:01:00Z')];
+      state.fail = new Error('connect to https://hooks.example.org/s3cr3t failed (ECONNREFUSED)');
+      await notifier.round();
+      expect(readChatDelivery(stateFile)?.text).toBe(
+        'The chat webhook could not be reached (ECONNREFUSED).',
+      );
+      state.clock += 2 * 60 * 60_000;
+      state.fail = new Error('https://hooks.example.org/s3cr3t said no');
+      await notifier.round();
+      expect(readChatDelivery(stateFile)?.text).toBe('A mention could not be posted.');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

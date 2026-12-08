@@ -240,6 +240,29 @@ export class ChatPostError extends Error {
   }
 }
 
+const ERROR_CODE = /\(([A-Z][A-Z0-9_]{1,40})\)\s*$/;
+const TIMEOUT_CODES = new Set(['ABORT_ERR', 'ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT']);
+
+function statusReason(status: number): string {
+  if (status >= 300 && status < 400) return 'a redirect, which GitQuire does not follow';
+  if (status === 401 || status === 403) return 'the chat service refused the message';
+  if (status === 404 || status === 410) return 'the chat service does not know this address';
+  if (status === 429) return 'the chat service gets too many messages right now';
+  if (status >= 400 && status < 500) return 'the chat service did not accept the message';
+  if (status >= 500) return 'the chat service had a problem';
+  return 'an unexpected answer';
+}
+
+export function chatFailureText(err: unknown, fallback: string): string {
+  if (err instanceof ChatPostError && err.status !== undefined) {
+    return `The chat webhook answered ${err.status}: ${statusReason(err.status)}.`;
+  }
+  const code = err instanceof Error ? ERROR_CODE.exec(err.message)?.[1] : undefined;
+  if (code === undefined) return fallback;
+  if (TIMEOUT_CODES.has(code)) return `The chat webhook did not answer in time (${code}).`;
+  return `The chat webhook could not be reached (${code}).`;
+}
+
 export type ChatPost = (url: string, payload: unknown) => Promise<void>;
 
 export const postToChat: ChatPost = async (url, payload) => {
@@ -438,7 +461,7 @@ export function createChatNotifier(deps: ChatNotifierDeps): ChatNotifier {
       await post(target.url, payload);
     } catch (err) {
       const reason = err instanceof Error ? err.message : String(err);
-      record(false, reason);
+      record(false, chatFailureText(err, 'A mention could not be posted.'));
       if (isPermanent(err)) {
         deps.log.warn({ reason }, '[gitquire-chat] the chat webhook refused a mention');
         remember([mention.id]);
