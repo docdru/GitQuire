@@ -40,6 +40,12 @@ describe('detectHeadingRenames', () => {
       [rename('install', 'setup', 'Setup')],
     ],
     [
+      'a heading renamed and moved past another heading',
+      page('# Guide', '## Install', '## Usage', '# End'),
+      page('# Guide', '## Usage', '## Setup', '# End'),
+      [],
+    ],
+    [
       'two renames in one gap',
       page('# Guide', '## Install', '## Configure', '# End'),
       page('# Guide', '## Setup', '## Settings', '# End'),
