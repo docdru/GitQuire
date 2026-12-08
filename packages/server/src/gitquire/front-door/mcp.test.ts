@@ -640,6 +640,7 @@ describe('/mcp at the front door', () => {
     for (let i = 0; i < 10; i += 1) await connect(r, token);
     await expect(connect(r, token)).rejects.toThrow();
     expect((await connect(r, r.token('bob'))).getServerVersion()).toBeDefined();
+    expect(r.agents.mcpSessions()).toEqual({ open: 11, max: 80 });
   });
 
   it('lists only list_wikis once the person can open no wiki', async () => {

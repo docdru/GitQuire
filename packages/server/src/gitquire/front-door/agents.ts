@@ -46,6 +46,7 @@ export interface DoorAgents {
   store: AgentTokenStore;
   storeOf: (hostKey: string) => AgentTokenStore | undefined;
   sweep: AccessSweep;
+  mcpSessions: () => { open: number; max: number };
   close: () => Promise<void>;
 }
 
@@ -272,6 +273,13 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
     store: primaryPart.store,
     storeOf: (hostKey) => partOf(hostKey)?.store,
     sweep: combinedSweep,
+    mcpSessions: () =>
+      parts
+        .map((part) => part.mcp.sessionCount())
+        .reduce((sum, count) => ({ open: sum.open + count.open, max: sum.max + count.max }), {
+          open: 0,
+          max: 0,
+        }),
     async close() {
       for (const part of parts) {
         part.sweep.stop();

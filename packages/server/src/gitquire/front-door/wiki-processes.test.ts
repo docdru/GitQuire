@@ -398,6 +398,31 @@ describe('wiki processes', () => {
     await expect(processes.ensure(wiki)).resolves.toContain('github-5.sock');
   });
 
+  it('shows running wikis with last use, holds and pid, read-only, and forgets them once asleep', async () => {
+    const { wiki, processes, advance } = setup();
+    expect(processes.snapshot()).toEqual([]);
+    const opened = processes.ensure(wiki);
+    await Promise.resolve();
+    expect(processes.snapshot().map((live) => live.state)).toEqual(['starting']);
+    await opened;
+    const release = processes.hold('github-5');
+    const [live] = processes.snapshot();
+    expect(live).toMatchObject({
+      key: 'github-5',
+      state: 'running',
+      lastUsedAt: 1_000_000,
+      holds: 1,
+    });
+    expect(live?.pid).toEqual(expect.any(Number));
+    expect(live?.socket.endsWith('github-5.sock')).toBe(true);
+    expect(processes.isRunning('github-5')).toBe(true);
+    release();
+    advance(WIKI_IDLE_MS + 1);
+    await processes.sweep();
+    expect(processes.snapshot()).toEqual([]);
+    expect(processes.lastUsedAt('github-5')).toBe(1_000_000);
+  });
+
   it('forgets the secret of a wiki whose process has stopped', async () => {
     const { wiki, processes, advance } = setup();
     await processes.ensure(wiki);

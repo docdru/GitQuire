@@ -62,6 +62,7 @@ interface DoorMcpDeps {
 export interface DoorMcp {
   handle: (req: IncomingMessage, res: ServerResponse, person: AgentPerson) => Promise<void>;
   close: () => Promise<void>;
+  sessionCount: () => { open: number; max: number };
 }
 
 interface WikiTarget {
@@ -641,5 +642,7 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
     async close() {
       await Promise.allSettled([...sessions.keys()].map((id) => closeSession(id, 'door-close')));
     },
+
+    sessionCount: () => ({ open: sessions.size, max: maxSessions }),
   };
 }
