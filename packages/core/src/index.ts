@@ -489,9 +489,6 @@ export {
 } from './registry/projection.ts';
 export type { PropDef } from './registry/types.ts';
 export {
-  ActivityAgentHeaderSchema,
-  ActivityBurstSchema,
-  ActivityFileSchema,
   type AdvisoryWarning,
   AdvisoryWarningSchema,
   AGENT_WRITE_BATCH_MAX_DOCS,
@@ -499,13 +496,9 @@ export {
   AGENT_WRITE_NEXT_STEPS,
   AGENT_WRITE_OUTCOME_MEANINGS,
   AGENT_WRITE_OUTCOMES,
-  AgentActivitySuccessSchema,
-  AgentBurstDiffSuccessSchema,
   AgentPatchRequestSchema,
   AgentPatchSuccessSchema,
   AgentPresenceEntrySchema,
-  AgentUndoRequestSchema,
-  AgentUndoSuccessSchema,
   AgentWriteBatchRequestSchema,
   AgentWriteBatchResultSchema,
   AgentWriteBatchSuccessSchema,

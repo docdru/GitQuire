@@ -386,9 +386,6 @@ msgstr "{label} diaktifkan"
 msgid "{label} problems"
 msgstr "{label} masalah"
 
-msgid "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-msgstr "{laterEdits, plural, other {Menghapus # suntingan yang lebih baru pada berkas ini.}}"
-
 msgid "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 msgstr "{laterEdits, plural, other {Mengembalikan # suntingan berikutnya.}}"
 
@@ -475,9 +472,6 @@ msgstr ""
 
 msgid "{seconds} seconds"
 msgstr "{seconds} detik"
-
-msgid "{seconds}s ago"
-msgstr "{seconds} dtk lalu"
 
 msgid "{settingsDescriptorLabel} properties"
 msgstr "Properti {settingsDescriptorLabel}"
@@ -777,9 +771,6 @@ msgstr "Tindakan untuk {label}"
 msgid "Activate new tab"
 msgstr "Aktifkan tab baru"
 
-msgid "Active"
-msgstr "Aktif"
-
 msgid "Active panel content for the selected tab shows here."
 msgstr "Isi panel aktif untuk tab yang dipilih muncul di sini."
 
@@ -917,9 +908,6 @@ msgstr "Sesudah"
 
 msgid "Agent"
 msgstr "Agen"
-
-msgid "Agent activity"
-msgstr "Aktivitas agen"
 
 msgid "Agent configuration file"
 msgstr "Berkas konfigurasi agen"
@@ -1223,9 +1211,6 @@ msgstr "Tersedia"
 
 msgid "Back"
 msgstr "Kembali"
-
-msgid "Back to document view"
-msgstr "Kembali ke tampilan dokumen"
 
 msgid "Back to draft"
 msgstr ""
@@ -1544,9 +1529,6 @@ msgstr "Membersihkan data kolaborasi lokal untuk \"{docName}\" sebelum menyambun
 
 msgid "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
 msgstr ""
-
-msgid "Click an agent's avatar in the presence bar to view their session."
-msgstr "Klik avatar seorang agen di bilah kehadiran untuk melihat sesinya."
 
 msgid "Click to add and fill them in"
 msgstr "Klik untuk menambahkan dan mengisinya"
@@ -2836,9 +2818,6 @@ msgstr "Mengaktifkan pembuatan indeks"
 msgid "End"
 msgstr ""
 
-msgid "Ended"
-msgstr "Berakhir"
-
 msgid "Endpoint"
 msgstr "Endpoint"
 
@@ -3061,9 +3040,6 @@ msgstr "Gagal mengambil repositori"
 
 msgid "Failed to import template"
 msgstr "Gagal mengimpor templat"
-
-msgid "Failed to load activity"
-msgstr "Gagal memuat aktivitas"
 
 msgid "Failed to load attachments"
 msgstr ""
@@ -4057,9 +4033,6 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-msgid "Latest edit"
-msgstr "Suntingan terakhir"
-
 msgid "Le Chat"
 msgstr ""
 
@@ -4182,9 +4155,6 @@ msgstr "Memuat"
 
 msgid "Loading {fileName}"
 msgstr "Memuat {fileName}"
-
-msgid "Loading agent activity"
-msgstr "Memuat aktivitas agen"
 
 msgid "Loading conflict for {filePath}"
 msgstr "Memuat konflik untuk {filePath}"
@@ -4654,9 +4624,6 @@ msgstr ""
 msgid "Navigate CodeMirror source search results or dismiss the search panel."
 msgstr "Menelusuri hasil pencarian sumber CodeMirror atau menutup panel pencariannya."
 
-msgid "Navigate to {docName}"
-msgstr "Pergi ke {docName}"
-
 msgid "Navigation and suggestions"
 msgstr "Navigasi dan saran"
 
@@ -4771,9 +4738,6 @@ msgstr "Tidak ada kunci API yang disetel untuk endpoint ini. Tambahkan satu di a
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "Belum ada papan yang dipilih. Masukkan path dokumen .excalidraw di properti blok ini."
 
-msgid "No body changes at this version."
-msgstr "Tidak ada perubahan isi utama pada versi ini."
-
 msgid "No body changes in this version"
 msgstr "Tidak ada perubahan isi utama pada versi ini"
 
@@ -4798,9 +4762,6 @@ msgstr "Tidak ada leluhur bersama — kedua cabang menambahkan berkas ini (konfl
 msgid "No conflict is tracked for this path."
 msgstr "Tidak ada konflik yang dilacak untuk jalur ini."
 
-msgid "No content changes at this version."
-msgstr "Tidak ada perubahan isi pada versi ini."
-
 msgid "No content changes in this version"
 msgstr "Tidak ada perubahan isi pada versi ini"
 
@@ -4815,12 +4776,6 @@ msgstr "Tidak ada dokumen yang terdaftar di bawah #{tagDocsName}."
 
 msgid "No due date"
 msgstr ""
-
-msgid "No edit session yet"
-msgstr "Belum ada sesi penyuntingan"
-
-msgid "No edits yet."
-msgstr "Belum ada suntingan."
 
 msgid "No emoji found."
 msgstr "Tidak ada emoji yang ditemukan."
@@ -5218,12 +5173,6 @@ msgstr "Buka proyek terlebih dahulu."
 msgid "Open a project to edit."
 msgstr "Buka sebuah proyek untuk menyunting."
 
-msgid "Open activity panel for {tooltipName}"
-msgstr "Buka panel aktivitas untuk {tooltipName}"
-
-msgid "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-msgstr "Buka panel aktivitas untuk {tooltipName}, yang sedang menyunting {realCurrentDoc}"
-
 msgid "Open agents"
 msgstr "Buka agen"
 
@@ -5358,9 +5307,6 @@ msgstr "Tata spesifikasi saya yang sudah ada menjadi indeks tertaut yang dikelom
 
 msgid "Organize specs"
 msgstr "Tata spesifikasi"
-
-msgid "Original file — before this agent's edits."
-msgstr "Berkas asli — sebelum suntingan agen ini."
 
 msgid "Orphan mode"
 msgstr "Mode yatim"
@@ -6186,12 +6132,6 @@ msgstr "Gagal memulihkan"
 msgid "Restore failed — document unchanged"
 msgstr "Gagal memulihkan — dokumen tidak berubah"
 
-msgid "Restore to edit {burstNumber} of {docName}"
-msgstr "Pulihkan hingga suntingan {burstNumber} pada {docName}"
-
-msgid "Restore to this edit"
-msgstr "Pulihkan hingga suntingan ini"
-
 msgid "Restore to this point"
 msgstr "Pulihkan hingga titik ini"
 
@@ -6536,12 +6476,6 @@ msgstr "Server mengembalikan respons templat yang tidak lengkap."
 
 msgid "Server switched to branch <0>{branch}</0> — reloading content"
 msgstr "Server beralih ke branch <0>{branch}</0> — memuat ulang konten"
-
-msgid "Session ended"
-msgstr "Sesi berakhir"
-
-msgid "Session ended — undo unavailable"
-msgstr "Sesi berakhir — pembatalan tidak tersedia"
 
 msgid "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
 msgstr ""
@@ -7895,20 +7829,8 @@ msgstr "Perubahan yang belum di-commit"
 msgid "Underline"
 msgstr "Garis bawah"
 
-msgid "Undid {dropCount} edits on {docName}"
-msgstr "{dropCount} suntingan pada {docName} dibatalkan"
-
-msgid "Undid the last edit on {docName}"
-msgstr "Suntingan terakhir pada {docName} dibatalkan"
-
 msgid "Undo"
 msgstr "Batalkan"
-
-msgid "Undo buttons are disabled — per-session state has been garbage-collected."
-msgstr "Tombol pembatalan dinonaktifkan — keadaan per sesi sudah dibersihkan dari memori."
-
-msgid "Undo failed: {message}"
-msgstr "Gagal membatalkan: {message}"
 
 msgid "Undo or redo"
 msgstr "Batalkan atau ulangi"
@@ -7918,9 +7840,6 @@ msgstr "Membatalkan atau mengulangi perubahan penyunting visual lewat riwayat ko
 
 msgid "Undo or redo your own edits, leaving edits from collaborators and agents in place."
 msgstr "Membatalkan atau mengulangi suntingan Anda sendiri, tanpa mengusik suntingan kolaborator dan agen."
-
-msgid "Undo to this edit?"
-msgstr "Batalkan hingga suntingan ini?"
 
 msgid "Undo your resolutions to change this."
 msgstr "Batalkan resolusi Anda untuk mengubah ini."
@@ -8162,9 +8081,6 @@ msgstr "Tampilan"
 msgid "View as text"
 msgstr "Lihat sebagai teks"
 
-msgid "View diff for edit {burstNumber} of {docName}"
-msgstr "Lihat perbedaan untuk suntingan {burstNumber} pada {docName}"
-
 msgid "View in source markdown"
 msgstr "Lihat di markdown sumber"
 
@@ -8344,9 +8260,6 @@ msgstr ""
 
 msgid "Write it myself"
 msgstr ""
-
-msgid "writing"
-msgstr "menulis"
 
 msgid "Wrote {detail}"
 msgstr ""

@@ -85,7 +85,6 @@ function renderPanel(activeTab: Tab) {
         isSourceMode={false}
         activeTab={activeTab}
         onActiveTabChange={() => {}}
-        mode="doc"
       />
     </TooltipProvider>,
   );

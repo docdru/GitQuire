@@ -220,7 +220,7 @@ At any window width, when the header has no room for all of its controls, the pr
 
 ## Real-time collaboration
 
-Everything in the editor (body, frontmatter, sidebar toggles) is backed by a CRDT. You and multiple AI agents writing through MCP can edit the same doc concurrently. Per-user presence is shown on the right of the header at the top of the window; the **agent activity** view ([Agent activity](./agent-activity.mdx)) groups every burst of agent edits with per-burst diffs and selective undo.
+Everything in the editor (body, frontmatter, sidebar toggles) is backed by a CRDT. You and multiple AI agents writing through MCP can edit the same doc concurrently. Presence avatars for people and agents are shown on the right of the header at the top of the window.
 
 For recovery + history, see [Timeline and recovery](./timeline-and-recovery.mdx).
 
@@ -228,5 +228,4 @@ For recovery + history, see [Timeline and recovery](./timeline-and-recovery.mdx)
 
 - [Ignore patterns](./ignore-patterns.mdx): `.okignore` syntax and Hide-from-tree mechanics
 - [Configuration reference](../reference/configuration.mdx): `.gitquire/config.yml` schema including `appearance.sidebar.*`
-- [Agent activity](./agent-activity.mdx): review and undo per-session agent edits
 - [Timeline and recovery](./timeline-and-recovery.mdx): version history and restore

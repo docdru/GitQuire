@@ -10,10 +10,6 @@ export const PAIRED_INTAKE_DETECTION: Record<string, PairedIntakeDetectionEntry>
     mode: 'detect',
     why: 'An agent write can race un-propagated WYSIWYG content; the pre-write baseline excludes the write itself, so only a never-propagated keystroke trips.',
   },
-  'agent-undo': {
-    mode: 'detect',
-    why: 'The Observer-B agent-undo derive; the pre-undo baseline excludes the undo’s own removal, so only a never-propagated keystroke trips.',
-  },
   'file-watcher': {
     mode: 'detect',
     why: 'An external disk write overwriting a dirty open doc drops un-propagated content; the pre-write baseline excludes the incoming change itself.',

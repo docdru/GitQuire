@@ -382,11 +382,6 @@ export type {
   PropDefString,
 } from '@gitquire/core/registry/types';
 export type {
-  ActivityAgentHeader,
-  ActivityBurst,
-  ActivityFile,
-  AgentActivitySuccessSchema,
-  AgentBurstDiffSuccessSchema,
   assertNeverSemanticQueryOutcome,
   BacklinkCountsSuccessSchema,
   BacklinkEntry,

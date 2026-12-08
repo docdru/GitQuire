@@ -1599,19 +1599,13 @@ export function setupServerObservers(opts: SetupServerObserversOpts): () => void
         const json = yXmlFragmentToProseMirrorRootNode(xmlFragment, schema).toJSON();
         const fullMd = ytext.toString();
         const { body } = stripFrontmatter(fullMd);
-        const fmPrefixLen = fullMd.length - body.length;
-
         const { preDrain, verdict, splice } = planPreDrain({
           pendingDirty: true,
           body,
           fragmentPmJson: json,
           witnessMatched: fullMd === lastSyncedYTextBytes,
-          fmPrefixLen,
           lineEnding: documentBodyLineEnding(fullMd),
-          op:
-            op.kind === 'agent-undo'
-              ? { kind: 'agent-undo', ytext, stackItem: op.stackItem }
-              : { kind: 'agent-write', writeKind: op.writeKind },
+          op,
           mdManager,
         });
         if (!preDrain) return verdict;

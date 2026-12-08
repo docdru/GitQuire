@@ -386,9 +386,6 @@ msgstr "已啟用 {label}"
 msgid "{label} problems"
 msgstr "{label} 個問題"
 
-msgid "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-msgstr "{laterEdits, plural, other {會移除這個檔案上 # 處較新的編輯。}}"
-
 msgid "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 msgstr "{laterEdits, plural, other {回復 # 處後續編輯。}}"
 
@@ -475,9 +472,6 @@ msgstr ""
 
 msgid "{seconds} seconds"
 msgstr "{seconds} 秒"
-
-msgid "{seconds}s ago"
-msgstr "{seconds} 秒前"
 
 msgid "{settingsDescriptorLabel} properties"
 msgstr "{settingsDescriptorLabel} 屬性"
@@ -781,9 +775,6 @@ msgstr "{label} 的動作"
 msgid "Activate new tab"
 msgstr "切換到新分頁"
 
-msgid "Active"
-msgstr "使用中"
-
 msgid "Active panel content for the selected tab shows here."
 msgstr "所選分頁的作用中面板內容會顯示在這裡。"
 
@@ -921,9 +912,6 @@ msgstr "之後"
 
 msgid "Agent"
 msgstr "代理"
-
-msgid "Agent activity"
-msgstr "代理活動"
 
 msgid "Agent configuration file"
 msgstr "代理設定檔"
@@ -1227,9 +1215,6 @@ msgstr "可用"
 
 msgid "Back"
 msgstr "返回"
-
-msgid "Back to document view"
-msgstr "回到文件檢視"
 
 msgid "Back to draft"
 msgstr ""
@@ -1548,9 +1533,6 @@ msgstr "正在重新連線前清除「{docName}」的本機協作資料。"
 
 msgid "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
 msgstr ""
-
-msgid "Click an agent's avatar in the presence bar to view their session."
-msgstr "在協作狀態列中點一下某個代理的頭像，即可查看它的工作階段。"
 
 msgid "Click to add and fill them in"
 msgstr "點擊新增並填寫"
@@ -2840,9 +2822,6 @@ msgstr "啟用索引生成"
 msgid "End"
 msgstr ""
 
-msgid "Ended"
-msgstr "已結束"
-
 msgid "Endpoint"
 msgstr "端點"
 
@@ -3065,9 +3044,6 @@ msgstr "取得儲存庫清單失敗"
 
 msgid "Failed to import template"
 msgstr "匯入範本失敗"
-
-msgid "Failed to load activity"
-msgstr "載入動態失敗"
 
 msgid "Failed to load attachments"
 msgstr ""
@@ -4061,9 +4037,6 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-msgid "Latest edit"
-msgstr "最近一次編輯"
-
 msgid "Le Chat"
 msgstr ""
 
@@ -4186,9 +4159,6 @@ msgstr "正在載入"
 
 msgid "Loading {fileName}"
 msgstr "正在載入 {fileName}"
-
-msgid "Loading agent activity"
-msgstr "正在載入代理活動"
 
 msgid "Loading conflict for {filePath}"
 msgstr "正在載入 {filePath} 的衝突"
@@ -4658,9 +4628,6 @@ msgstr ""
 msgid "Navigate CodeMirror source search results or dismiss the search panel."
 msgstr "在 CodeMirror 原始碼搜尋結果之間移動，或關閉搜尋面板。"
 
-msgid "Navigate to {docName}"
-msgstr "前往 {docName}"
-
 msgid "Navigation and suggestions"
 msgstr "導覽與建議"
 
@@ -4775,9 +4742,6 @@ msgstr "這個端點還沒有設定 API 金鑰。請在上面加一個。"
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "尚未選擇畫板。在此區塊的屬性中輸入 .excalidraw 文件的路徑。"
 
-msgid "No body changes at this version."
-msgstr "這個版本沒有內文變更。"
-
 msgid "No body changes in this version"
 msgstr "這個版本沒有內文變更"
 
@@ -4802,9 +4766,6 @@ msgstr "沒有共同祖先 — 兩個分支都新增了此檔案（add/add 衝�
 msgid "No conflict is tracked for this path."
 msgstr "此路徑沒有正在追蹤的衝突。"
 
-msgid "No content changes at this version."
-msgstr "這個版本沒有內容變更。"
-
 msgid "No content changes in this version"
 msgstr "這個版本沒有內容變更"
 
@@ -4819,12 +4780,6 @@ msgstr "#{tagDocsName} 底下沒有登記任何文件。"
 
 msgid "No due date"
 msgstr ""
-
-msgid "No edit session yet"
-msgstr "還沒有編輯工作階段"
-
-msgid "No edits yet."
-msgstr "還沒有任何編輯。"
 
 msgid "No emoji found."
 msgstr "找不到表情符號。"
@@ -5222,12 +5177,6 @@ msgstr "請先開啟一個專案。"
 msgid "Open a project to edit."
 msgstr "請開啟一個專案才能編輯。"
 
-msgid "Open activity panel for {tooltipName}"
-msgstr "開啟 {tooltipName} 的活動面板"
-
-msgid "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-msgstr "開啟 {tooltipName} 的活動面板，它正在編輯 {realCurrentDoc}"
-
 msgid "Open agents"
 msgstr "開啟智慧代理"
 
@@ -5362,9 +5311,6 @@ msgstr "把我現有的規格整理成一個依領域分組的連結索引，並
 
 msgid "Organize specs"
 msgstr "整理規格"
-
-msgid "Original file — before this agent's edits."
-msgstr "原始檔案——這個代理編輯之前的樣子。"
 
 msgid "Orphan mode"
 msgstr "孤立頁模式"
@@ -6190,12 +6136,6 @@ msgstr "還原失敗"
 msgid "Restore failed — document unchanged"
 msgstr "還原失敗——文件沒有變動"
 
-msgid "Restore to edit {burstNumber} of {docName}"
-msgstr "還原到 {docName} 的第 {burstNumber} 次編輯"
-
-msgid "Restore to this edit"
-msgstr "還原到這次編輯"
-
 msgid "Restore to this point"
 msgstr "還原到這個時間點"
 
@@ -6540,12 +6480,6 @@ msgstr "伺服器傳回的範本回應不完整。"
 
 msgid "Server switched to branch <0>{branch}</0> — reloading content"
 msgstr "伺服器已切換到分支 <0>{branch}</0>，正在重新載入內容"
-
-msgid "Session ended"
-msgstr "工作階段已結束"
-
-msgid "Session ended — undo unavailable"
-msgstr "工作階段已結束——無法復原"
 
 msgid "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
 msgstr ""
@@ -7899,20 +7833,8 @@ msgstr "尚未提交的變更"
 msgid "Underline"
 msgstr "底線"
 
-msgid "Undid {dropCount} edits on {docName}"
-msgstr "已復原 {docName} 上的 {dropCount} 次編輯"
-
-msgid "Undid the last edit on {docName}"
-msgstr "已復原 {docName} 上的最後一次編輯"
-
 msgid "Undo"
 msgstr "復原"
-
-msgid "Undo buttons are disabled — per-session state has been garbage-collected."
-msgstr "復原按鈕已停用——按工作階段保存的狀態已被回收。"
-
-msgid "Undo failed: {message}"
-msgstr "復原失敗：{message}"
 
 msgid "Undo or redo"
 msgstr "復原或重做"
@@ -7922,9 +7844,6 @@ msgstr "透過 TipTap 的協作記錄復原或重做視覺化編輯器中的變�
 
 msgid "Undo or redo your own edits, leaving edits from collaborators and agents in place."
 msgstr "復原或重做你自己的編輯，協作者和代理的編輯維持不變。"
-
-msgid "Undo to this edit?"
-msgstr "要復原到這次編輯嗎？"
 
 msgid "Undo your resolutions to change this."
 msgstr "復原已做的解決操作後才能變更。"
@@ -8166,9 +8085,6 @@ msgstr "檢視"
 msgid "View as text"
 msgstr "以文字方式檢視"
 
-msgid "View diff for edit {burstNumber} of {docName}"
-msgstr "檢視 {docName} 第 {burstNumber} 次編輯的差異"
-
 msgid "View in source markdown"
 msgstr "在 markdown 原始碼中檢視"
 
@@ -8348,9 +8264,6 @@ msgstr ""
 
 msgid "Write it myself"
 msgstr ""
-
-msgid "writing"
-msgstr "寫作"
 
 msgid "Wrote {detail}"
 msgstr ""

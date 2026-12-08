@@ -386,9 +386,6 @@ msgstr "{label} 활성화됨"
 msgid "{label} problems"
 msgstr "문제 {label}개"
 
-msgid "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-msgstr "{laterEdits, plural, other {이 파일의 최신 편집 #개를 제거합니다.}}"
-
 msgid "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 msgstr "{laterEdits, plural, other {이후 편집 #개를 되돌립니다.}}"
 
@@ -475,9 +472,6 @@ msgstr ""
 
 msgid "{seconds} seconds"
 msgstr "{seconds}초"
-
-msgid "{seconds}s ago"
-msgstr "{seconds}초 전"
 
 msgid "{settingsDescriptorLabel} properties"
 msgstr "{settingsDescriptorLabel} 속성"
@@ -781,9 +775,6 @@ msgstr "{label} 작업"
 msgid "Activate new tab"
 msgstr "새 탭 활성화"
 
-msgid "Active"
-msgstr "활성"
-
 msgid "Active panel content for the selected tab shows here."
 msgstr "선택한 탭의 활성 패널 콘텐츠가 여기에 표시됩니다."
 
@@ -921,9 +912,6 @@ msgstr "이후"
 
 msgid "Agent"
 msgstr "에이전트"
-
-msgid "Agent activity"
-msgstr "에이전트 활동"
 
 msgid "Agent configuration file"
 msgstr "에이전트 설정 파일"
@@ -1227,9 +1215,6 @@ msgstr "사용 가능"
 
 msgid "Back"
 msgstr "뒤로"
-
-msgid "Back to document view"
-msgstr "문서 보기로 돌아가기"
 
 msgid "Back to draft"
 msgstr ""
@@ -1548,9 +1533,6 @@ msgstr "다시 연결하기 전에 \"{docName}\"의 로컬 협업 데이터를 �
 
 msgid "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
 msgstr ""
-
-msgid "Click an agent's avatar in the presence bar to view their session."
-msgstr "참여자 표시줄에서 에이전트 아바타를 클릭하면 세션을 볼 수 있습니다."
 
 msgid "Click to add and fill them in"
 msgstr "클릭하여 추가하고 입력하세요"
@@ -2840,9 +2822,6 @@ msgstr "인덱스 생성 활성화 중"
 msgid "End"
 msgstr ""
 
-msgid "Ended"
-msgstr "종료됨"
-
 msgid "Endpoint"
 msgstr "엔드포인트"
 
@@ -3065,9 +3044,6 @@ msgstr "리포지토리를 가져오지 못했습니다"
 
 msgid "Failed to import template"
 msgstr "템플릿을 가져오지 못했습니다"
-
-msgid "Failed to load activity"
-msgstr "활동 불러오기 실패"
 
 msgid "Failed to load attachments"
 msgstr ""
@@ -4061,9 +4037,6 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-msgid "Latest edit"
-msgstr "최신 편집"
-
 msgid "Le Chat"
 msgstr ""
 
@@ -4186,9 +4159,6 @@ msgstr "로드 중"
 
 msgid "Loading {fileName}"
 msgstr "{fileName} 불러오는 중"
-
-msgid "Loading agent activity"
-msgstr "에이전트 활동 불러오는 중"
 
 msgid "Loading conflict for {filePath}"
 msgstr "{filePath}의 충돌 불러오는 중"
@@ -4658,9 +4628,6 @@ msgstr ""
 msgid "Navigate CodeMirror source search results or dismiss the search panel."
 msgstr "CodeMirror 소스 검색 결과를 탐색하거나 검색 패널을 닫습니다."
 
-msgid "Navigate to {docName}"
-msgstr "{docName}로 이동"
-
 msgid "Navigation and suggestions"
 msgstr "탐색 및 제안"
 
@@ -4775,9 +4742,6 @@ msgstr "이 엔드포인트에 API 키가 설정되지 않았습니다. 위에�
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "선택된 보드가 없습니다. 이 블록의 속성에 .excalidraw 문서 경로를 입력하세요."
 
-msgid "No body changes at this version."
-msgstr "이 버전에서 본문 변경 없음."
-
 msgid "No body changes in this version"
 msgstr "이 버전에는 본문 변경 없음"
 
@@ -4802,9 +4766,6 @@ msgstr "공통 조상이 없습니다 — 두 브랜치가 이 파일을 각각 
 msgid "No conflict is tracked for this path."
 msgstr "이 경로에 대해 추적 중인 충돌이 없습니다."
 
-msgid "No content changes at this version."
-msgstr "이 버전에서 내용 변경 없음."
-
 msgid "No content changes in this version"
 msgstr "이 버전에는 콘텐츠 변경 없음"
 
@@ -4819,12 +4780,6 @@ msgstr "#{tagDocsName} 아래에 등록된 문서가 없습니다."
 
 msgid "No due date"
 msgstr ""
-
-msgid "No edit session yet"
-msgstr "아직 편집 세션 없음"
-
-msgid "No edits yet."
-msgstr "아직 편집 없음."
 
 msgid "No emoji found."
 msgstr "이모지를 찾지 못했습니다."
@@ -5222,12 +5177,6 @@ msgstr "먼저 프로젝트를 여세요."
 msgid "Open a project to edit."
 msgstr "편집할 프로젝트를 엽니다."
 
-msgid "Open activity panel for {tooltipName}"
-msgstr "{tooltipName} 활동 패널 열기"
-
-msgid "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-msgstr "{tooltipName} 활동 패널 열기, {realCurrentDoc} 편집 중"
-
 msgid "Open agents"
 msgstr "에이전트 열기"
 
@@ -5362,9 +5311,6 @@ msgstr "기존 사양을 영역별로 그룹화한 연결된 색인으로 정리
 
 msgid "Organize specs"
 msgstr "사양 정리"
-
-msgid "Original file — before this agent's edits."
-msgstr "원본 파일, 이 에이전트 변경 전."
 
 msgid "Orphan mode"
 msgstr "고아 모드"
@@ -6190,12 +6136,6 @@ msgstr "복원 실패"
 msgid "Restore failed — document unchanged"
 msgstr "복원 실패, 문서는 변경되지 않음"
 
-msgid "Restore to edit {burstNumber} of {docName}"
-msgstr "편집 {burstNumber} 시점의 {docName} 버전으로 복원"
-
-msgid "Restore to this edit"
-msgstr "이 편집으로 복원"
-
 msgid "Restore to this point"
 msgstr "이 시점으로 복원"
 
@@ -6540,12 +6480,6 @@ msgstr "서버가 불완전한 템플릿 응답을 반환했습니다."
 
 msgid "Server switched to branch <0>{branch}</0> — reloading content"
 msgstr "서버가 <0>{branch}</0> 브랜치로 전환되었습니다 — 콘텐츠를 다시 불러오는 중"
-
-msgid "Session ended"
-msgstr "세션 종료됨"
-
-msgid "Session ended — undo unavailable"
-msgstr "세션 종료됨, 실행 취소를 사용할 수 없음"
 
 msgid "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
 msgstr ""
@@ -7899,20 +7833,8 @@ msgstr "커밋되지 않은 변경 사항"
 msgid "Underline"
 msgstr "밑줄"
 
-msgid "Undid {dropCount} edits on {docName}"
-msgstr "편집 {dropCount}개를 {docName}에서 실행 취소했습니다"
-
-msgid "Undid the last edit on {docName}"
-msgstr "{docName}에서 마지막 편집을 실행 취소했습니다."
-
 msgid "Undo"
 msgstr "실행 취소"
-
-msgid "Undo buttons are disabled — per-session state has been garbage-collected."
-msgstr "실행 취소 버튼이 비활성화되었습니다. 세션별 상태가 정리되었습니다."
-
-msgid "Undo failed: {message}"
-msgstr "실행 취소 실패: {message}"
 
 msgid "Undo or redo"
 msgstr "실행 취소 또는 다시 실행"
@@ -7922,9 +7844,6 @@ msgstr "TipTap 협업 기록을 통해 비주얼 편집기 변경 사항을 실�
 
 msgid "Undo or redo your own edits, leaving edits from collaborators and agents in place."
 msgstr "협업자와 에이전트의 편집은 유지하면서 직접 편집한 내용을 실행 취소하거나 다시 실행합니다."
-
-msgid "Undo to this edit?"
-msgstr "이 편집으로 되돌리시겠습니까?"
 
 msgid "Undo your resolutions to change this."
 msgstr "이 설정을 바꾸려면 해결을 실행 취소하세요."
@@ -8166,9 +8085,6 @@ msgstr "보기"
 msgid "View as text"
 msgstr "텍스트로 보기"
 
-msgid "View diff for edit {burstNumber} of {docName}"
-msgstr "편집 {burstNumber} 시점의 {docName} 변경 사항 보기"
-
 msgid "View in source markdown"
 msgstr "소스 Markdown에서 보기"
 
@@ -8348,9 +8264,6 @@ msgstr ""
 
 msgid "Write it myself"
 msgstr ""
-
-msgid "writing"
-msgstr "작성 중"
 
 msgid "Wrote {detail}"
 msgstr ""

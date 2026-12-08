@@ -386,9 +386,6 @@ msgstr "{label} مفعَّل"
 msgid "{label} problems"
 msgstr "{label} مشكلة"
 
-msgid "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-msgstr "{laterEdits, plural, zero {يزيل # تعديل أحدث على هذا الملف.} one {يزيل تعديلًا واحدًا أحدث على هذا الملف.} two {يزيل تعديلين أحدث على هذا الملف.} few {يزيل # تعديلات أحدث على هذا الملف.} many {يزيل # تعديلًا أحدث على هذا الملف.} other {يزيل # تعديل أحدث على هذا الملف.}}"
-
 msgid "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 msgstr "{laterEdits, plural, zero {يتراجع عن # تعديل لاحق.} one {يتراجع عن تعديل واحد لاحق.} two {يتراجع عن تعديلين لاحقين.} few {يتراجع عن # تعديلات لاحقة.} many {يتراجع عن # تعديلًا لاحقًا.} other {يتراجع عن # تعديل لاحق.}}"
 
@@ -475,9 +472,6 @@ msgstr ""
 
 msgid "{seconds} seconds"
 msgstr "{seconds} ثانية"
-
-msgid "{seconds}s ago"
-msgstr "قبل {seconds} ثانية"
 
 msgid "{settingsDescriptorLabel} properties"
 msgstr "خصائص {settingsDescriptorLabel}"
@@ -781,9 +775,6 @@ msgstr "إجراءات {label}"
 msgid "Activate new tab"
 msgstr "تنشيط تبويب جديد"
 
-msgid "Active"
-msgstr "نشط"
-
 msgid "Active panel content for the selected tab shows here."
 msgstr "يظهر هنا محتوى اللوحة النشطة للتبويب المحدد."
 
@@ -921,9 +912,6 @@ msgstr "بعد"
 
 msgid "Agent"
 msgstr "وكيل"
-
-msgid "Agent activity"
-msgstr "نشاط الوكيل"
 
 msgid "Agent configuration file"
 msgstr "ملف إعداد الوكيل"
@@ -1227,9 +1215,6 @@ msgstr "متاح"
 
 msgid "Back"
 msgstr "رجوع"
-
-msgid "Back to document view"
-msgstr "العودة إلى عرض المستند"
 
 msgid "Back to draft"
 msgstr ""
@@ -1548,9 +1533,6 @@ msgstr "يجري مسح بيانات التعاون المحلية لـ «{docNa
 
 msgid "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
 msgstr ""
-
-msgid "Click an agent's avatar in the presence bar to view their session."
-msgstr "انقر صورة وكيل في شريط الحضور لعرض جلسته."
 
 msgid "Click to add and fill them in"
 msgstr "انقر لإضافتها وتعبئتها"
@@ -2840,9 +2822,6 @@ msgstr "تمكين إنشاء الفهرس"
 msgid "End"
 msgstr ""
 
-msgid "Ended"
-msgstr "انتهت"
-
 msgid "Endpoint"
 msgstr "نقطة النهاية"
 
@@ -3065,9 +3044,6 @@ msgstr "تعذر جلب المستودعات"
 
 msgid "Failed to import template"
 msgstr "فشل استيراد القالب"
-
-msgid "Failed to load activity"
-msgstr "فشل تحميل النشاط"
 
 msgid "Failed to load attachments"
 msgstr ""
@@ -4061,9 +4037,6 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-msgid "Latest edit"
-msgstr "آخر تعديل"
-
 msgid "Le Chat"
 msgstr ""
 
@@ -4186,9 +4159,6 @@ msgstr "يجري التحميل"
 
 msgid "Loading {fileName}"
 msgstr "يجري تحميل {fileName}"
-
-msgid "Loading agent activity"
-msgstr "يجري تحميل نشاط الوكيل"
 
 msgid "Loading conflict for {filePath}"
 msgstr "يجري تحميل التعارض لـ {filePath}"
@@ -4658,9 +4628,6 @@ msgstr ""
 msgid "Navigate CodeMirror source search results or dismiss the search panel."
 msgstr "تنقّل بين نتائج بحث مصدر CodeMirror أو أغلق لوحة البحث."
 
-msgid "Navigate to {docName}"
-msgstr "الانتقال إلى {docName}"
-
 msgid "Navigation and suggestions"
 msgstr "التنقل والاقتراحات"
 
@@ -4775,9 +4742,6 @@ msgstr "لم يُضبط مفتاح API لنقطة النهاية هذه. أضف 
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "لم يتم اختيار لوحة. أدخل مسار مستند ‎.excalidraw في خصائص هذه الكتلة."
 
-msgid "No body changes at this version."
-msgstr "لا تغييرات في المتن في هذه النسخة."
-
 msgid "No body changes in this version"
 msgstr "لا تغييرات في المتن في هذه النسخة"
 
@@ -4802,9 +4766,6 @@ msgstr "لا يوجد سلف مشترك — أضاف كلا الفرعين هذ�
 msgid "No conflict is tracked for this path."
 msgstr "لا يتم تتبّع أي تعارض لهذا المسار."
 
-msgid "No content changes at this version."
-msgstr "لا تغييرات في المحتوى في هذه النسخة."
-
 msgid "No content changes in this version"
 msgstr "لا تغييرات في المحتوى في هذه النسخة"
 
@@ -4819,12 +4780,6 @@ msgstr "لا توجد مستندات مسجَّلة تحت #{tagDocsName}."
 
 msgid "No due date"
 msgstr ""
-
-msgid "No edit session yet"
-msgstr "لا توجد جلسة تحرير بعد"
-
-msgid "No edits yet."
-msgstr "لا توجد تعديلات بعد."
 
 msgid "No emoji found."
 msgstr "لم يُعثر على رموز تعبيرية."
@@ -5222,12 +5177,6 @@ msgstr "افتح مشروعًا أولًا."
 msgid "Open a project to edit."
 msgstr "افتح مشروعًا للتحرير."
 
-msgid "Open activity panel for {tooltipName}"
-msgstr "فتح لوحة النشاط لـ {tooltipName}"
-
-msgid "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-msgstr "فتح لوحة النشاط لـ {tooltipName}، يحرّر {realCurrentDoc}"
-
 msgid "Open agents"
 msgstr "فتح الوكلاء"
 
@@ -5362,9 +5311,6 @@ msgstr "نظّم مواصفاتي الحالية في فهرس مترابط مج
 
 msgid "Organize specs"
 msgstr "تنظيم المواصفات"
-
-msgid "Original file — before this agent's edits."
-msgstr "الملف الأصلي — قبل تعديلات هذا الوكيل."
 
 msgid "Orphan mode"
 msgstr "وضع اليتامى"
@@ -6190,12 +6136,6 @@ msgstr "فشلت الاستعادة"
 msgid "Restore failed — document unchanged"
 msgstr "فشلت الاستعادة — لم يتغير المستند"
 
-msgid "Restore to edit {burstNumber} of {docName}"
-msgstr "الاستعادة إلى التعديل {burstNumber} من {docName}"
-
-msgid "Restore to this edit"
-msgstr "الاستعادة إلى هذا التعديل"
-
 msgid "Restore to this point"
 msgstr "الاستعادة إلى هذه النقطة"
 
@@ -6540,12 +6480,6 @@ msgstr "أعاد الخادم استجابة قوالب غير مكتملة."
 
 msgid "Server switched to branch <0>{branch}</0> — reloading content"
 msgstr "انتقل الخادم إلى الفرع <0>{branch}</0> — تجري إعادة تحميل المحتوى"
-
-msgid "Session ended"
-msgstr "انتهت الجلسة"
-
-msgid "Session ended — undo unavailable"
-msgstr "انتهت الجلسة — التراجع غير متاح"
 
 msgid "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
 msgstr ""
@@ -7899,20 +7833,8 @@ msgstr "تغييرات غير مودعة"
 msgid "Underline"
 msgstr "تسطير"
 
-msgid "Undid {dropCount} edits on {docName}"
-msgstr "تم التراجع عن {dropCount} تعديل في {docName}"
-
-msgid "Undid the last edit on {docName}"
-msgstr "تم التراجع عن آخر تعديل في {docName}"
-
 msgid "Undo"
 msgstr "تراجع"
-
-msgid "Undo buttons are disabled — per-session state has been garbage-collected."
-msgstr "أزرار التراجع معطّلة — جُمعت حالة الجلسة من الذاكرة."
-
-msgid "Undo failed: {message}"
-msgstr "فشل التراجع: {message}"
 
 msgid "Undo or redo"
 msgstr "تراجع أو إعادة"
@@ -7922,9 +7844,6 @@ msgstr "تراجع عن تغييرات المحرر المرئي أو أعدها
 
 msgid "Undo or redo your own edits, leaving edits from collaborators and agents in place."
 msgstr "تراجع عن تعديلاتك أنت أو أعدها، مع إبقاء تعديلات المتعاونين والوكلاء كما هي."
-
-msgid "Undo to this edit?"
-msgstr "هل تتراجع إلى هذا التعديل؟"
 
 msgid "Undo your resolutions to change this."
 msgstr "تراجع عن عمليات الحل لتغيير هذا."
@@ -8166,9 +8085,6 @@ msgstr "عرض"
 msgid "View as text"
 msgstr "العرض كنص"
 
-msgid "View diff for edit {burstNumber} of {docName}"
-msgstr "عرض فروق التعديل {burstNumber} في {docName}"
-
 msgid "View in source markdown"
 msgstr "العرض في مصدر Markdown"
 
@@ -8348,9 +8264,6 @@ msgstr ""
 
 msgid "Write it myself"
 msgstr ""
-
-msgid "writing"
-msgstr "الكتابة"
 
 msgid "Wrote {detail}"
 msgstr ""

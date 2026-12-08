@@ -54,7 +54,6 @@
     "@tiptap/y-tiptap": "3.0.7",
     "@types/busboy": "^1.5.4",
     "busboy": "^1.6.0",
-    "diff": "^8.0.4",
     "file-type": "^22.0.1",
     "happy-dom": "^21.0.4",
     "hono": "^4.12.29",

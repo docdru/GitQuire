@@ -386,9 +386,6 @@ msgstr "已启用 {label}"
 msgid "{label} problems"
 msgstr "{label} 个问题"
 
-msgid "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-msgstr "{laterEdits, plural, other {会移除这个文件上 # 处较新的编辑。}}"
-
 msgid "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 msgstr "{laterEdits, plural, other {回滚 # 处后续编辑。}}"
 
@@ -475,9 +472,6 @@ msgstr ""
 
 msgid "{seconds} seconds"
 msgstr "{seconds} 秒"
-
-msgid "{seconds}s ago"
-msgstr "{seconds} 秒前"
 
 msgid "{settingsDescriptorLabel} properties"
 msgstr "{settingsDescriptorLabel} 属性"
@@ -781,9 +775,6 @@ msgstr "{label} 的操作"
 msgid "Activate new tab"
 msgstr "激活新标签页"
 
-msgid "Active"
-msgstr "活跃"
-
 msgid "Active panel content for the selected tab shows here."
 msgstr "所选标签页的活动面板内容显示在这里。"
 
@@ -921,9 +912,6 @@ msgstr "之后"
 
 msgid "Agent"
 msgstr "智能体"
-
-msgid "Agent activity"
-msgstr "智能体活动"
 
 msgid "Agent configuration file"
 msgstr "智能体配置文件"
@@ -1227,9 +1215,6 @@ msgstr "可用"
 
 msgid "Back"
 msgstr "返回"
-
-msgid "Back to document view"
-msgstr "返回文档视图"
 
 msgid "Back to draft"
 msgstr ""
@@ -1548,9 +1533,6 @@ msgstr "正在重新连接前清除“{docName}”的本地协作数据。"
 
 msgid "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
 msgstr ""
-
-msgid "Click an agent's avatar in the presence bar to view their session."
-msgstr "在在线状态栏中点击某个智能体的头像即可查看它的会话。"
 
 msgid "Click to add and fill them in"
 msgstr "点击添加并填写"
@@ -2840,9 +2822,6 @@ msgstr "启用索引生成"
 msgid "End"
 msgstr ""
 
-msgid "Ended"
-msgstr "已结束"
-
 msgid "Endpoint"
 msgstr "端点"
 
@@ -3065,9 +3044,6 @@ msgstr "获取仓库列表失败"
 
 msgid "Failed to import template"
 msgstr "导入模板失败"
-
-msgid "Failed to load activity"
-msgstr "加载动态失败"
 
 msgid "Failed to load attachments"
 msgstr ""
@@ -4061,9 +4037,6 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-msgid "Latest edit"
-msgstr "最近一次编辑"
-
 msgid "Le Chat"
 msgstr ""
 
@@ -4186,9 +4159,6 @@ msgstr "正在加载"
 
 msgid "Loading {fileName}"
 msgstr "正在加载 {fileName}"
-
-msgid "Loading agent activity"
-msgstr "正在加载智能体活动"
 
 msgid "Loading conflict for {filePath}"
 msgstr "正在加载 {filePath} 的冲突"
@@ -4658,9 +4628,6 @@ msgstr ""
 msgid "Navigate CodeMirror source search results or dismiss the search panel."
 msgstr "在 CodeMirror 源码搜索结果之间移动，或关闭搜索面板。"
 
-msgid "Navigate to {docName}"
-msgstr "跳转到 {docName}"
-
 msgid "Navigation and suggestions"
 msgstr "导航与建议"
 
@@ -4775,9 +4742,6 @@ msgstr "这个端点还没有设置 API 密钥。请在上方添加一个。"
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "尚未选择画板。在此块的属性中输入 .excalidraw 文档的路径。"
 
-msgid "No body changes at this version."
-msgstr "这个版本没有正文改动。"
-
 msgid "No body changes in this version"
 msgstr "这个版本没有正文改动"
 
@@ -4802,9 +4766,6 @@ msgstr "没有共同祖先 — 两个分支都新增了此文件（add/add 冲�
 msgid "No conflict is tracked for this path."
 msgstr "此路径没有正在跟踪的冲突。"
 
-msgid "No content changes at this version."
-msgstr "这个版本没有内容改动。"
-
 msgid "No content changes in this version"
 msgstr "这个版本没有内容改动"
 
@@ -4819,12 +4780,6 @@ msgstr "#{tagDocsName} 下没有登记任何文档。"
 
 msgid "No due date"
 msgstr ""
-
-msgid "No edit session yet"
-msgstr "还没有编辑会话"
-
-msgid "No edits yet."
-msgstr "还没有编辑。"
 
 msgid "No emoji found."
 msgstr "没有找到表情符号。"
@@ -5222,12 +5177,6 @@ msgstr "请先打开一个项目。"
 msgid "Open a project to edit."
 msgstr "请打开一个项目以进行编辑。"
 
-msgid "Open activity panel for {tooltipName}"
-msgstr "打开 {tooltipName} 的活动面板"
-
-msgid "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-msgstr "打开 {tooltipName} 的活动面板，它正在编辑 {realCurrentDoc}"
-
 msgid "Open agents"
 msgstr "打开智能体"
 
@@ -5362,9 +5311,6 @@ msgstr "把我现有的规格整理成一个按领域分组的链接索引，并
 
 msgid "Organize specs"
 msgstr "整理规格"
-
-msgid "Original file — before this agent's edits."
-msgstr "原始文件——这个智能体编辑之前的版本。"
 
 msgid "Orphan mode"
 msgstr "孤立页模式"
@@ -6190,12 +6136,6 @@ msgstr "恢复失败"
 msgid "Restore failed — document unchanged"
 msgstr "恢复失败——文档未改变"
 
-msgid "Restore to edit {burstNumber} of {docName}"
-msgstr "恢复到 {docName} 的第 {burstNumber} 次编辑"
-
-msgid "Restore to this edit"
-msgstr "恢复到这次编辑"
-
 msgid "Restore to this point"
 msgstr "恢复到这个时间点"
 
@@ -6540,12 +6480,6 @@ msgstr "服务器返回的模板响应不完整。"
 
 msgid "Server switched to branch <0>{branch}</0> — reloading content"
 msgstr "服务器已切换到分支 <0>{branch}</0>，正在重新加载内容"
-
-msgid "Session ended"
-msgstr "会话已结束"
-
-msgid "Session ended — undo unavailable"
-msgstr "会话已结束——无法撤销"
 
 msgid "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
 msgstr ""
@@ -7899,20 +7833,8 @@ msgstr "未提交的改动"
 msgid "Underline"
 msgstr "下划线"
 
-msgid "Undid {dropCount} edits on {docName}"
-msgstr "已撤销 {docName} 上的 {dropCount} 次编辑"
-
-msgid "Undid the last edit on {docName}"
-msgstr "已撤销 {docName} 上的最后一次编辑"
-
 msgid "Undo"
 msgstr "撤销"
-
-msgid "Undo buttons are disabled — per-session state has been garbage-collected."
-msgstr "撤销按钮已禁用——按会话保存的状态已被回收。"
-
-msgid "Undo failed: {message}"
-msgstr "撤销失败：{message}"
 
 msgid "Undo or redo"
 msgstr "撤销或重做"
@@ -7922,9 +7844,6 @@ msgstr "通过 TipTap 的协作历史撤销或重做可视化编辑器中的更�
 
 msgid "Undo or redo your own edits, leaving edits from collaborators and agents in place."
 msgstr "撤销或重做你自己的编辑，协作者和智能体的编辑保持不变。"
-
-msgid "Undo to this edit?"
-msgstr "要撤销到这次编辑吗？"
 
 msgid "Undo your resolutions to change this."
 msgstr "撤销已做的解决操作后才能更改。"
@@ -8166,9 +8085,6 @@ msgstr "查看"
 msgid "View as text"
 msgstr "以文本方式查看"
 
-msgid "View diff for edit {burstNumber} of {docName}"
-msgstr "查看 {docName} 第 {burstNumber} 次编辑的差异"
-
 msgid "View in source markdown"
 msgstr "在 markdown 源码中查看"
 
@@ -8348,9 +8264,6 @@ msgstr ""
 
 msgid "Write it myself"
 msgstr ""
-
-msgid "writing"
-msgstr "写作"
 
 msgid "Wrote {detail}"
 msgstr ""
