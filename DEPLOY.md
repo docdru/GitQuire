@@ -560,6 +560,10 @@ For that the image carries `poppler-utils` (`pdfinfo`, `pdftoppm`, `pdftotext`),
 
 ## Known limits
 
+For what GitQuire does not do and what has not been tried by hand yet, see
+[Known limits](https://github.com/docdru/GitQuire/blob/main/docs/content/gitquire/known-limits.mdx)
+in the docs. The points below add details for running the server.
+
 - Accounts on two hosts are not linked, and an AI connection reaches one host.
 - Memory: see [Sizing](#sizing).
 - All wikis share one browser origin and one container user; the separation is the front door's
