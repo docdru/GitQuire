@@ -59,7 +59,7 @@ export function ReviewPhone({
   sheet: PhoneSheet | null;
   canFinish: boolean;
   onSelectPage: (path: string) => void;
-  onViewed: (path: string, viewed: boolean) => void;
+  onViewed: ((path: string, viewed: boolean) => void) | null;
   onSheet: (sheet: PhoneSheet | null) => void;
   onActivate: (id: string | null) => void;
   onCompose: (blockKey: string, anchor: NewReviewAnchor) => void;

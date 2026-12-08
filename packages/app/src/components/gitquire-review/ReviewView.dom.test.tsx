@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import type { DraftSummary } from '@/lib/gitquire/drafts-api';
 import type { ReviewState } from '@/lib/gitquire/reviews-api';
 import { ReviewView } from './ReviewView';
 import {
@@ -22,6 +23,7 @@ interface Call {
 
 const calls: Call[] = [];
 let review: ReviewState;
+let draft: DraftSummary;
 
 function json(value: unknown, status = 200): Response {
   return new Response(JSON.stringify(value), {
@@ -44,6 +46,7 @@ function setCompact(compact: boolean): void {
 
 beforeEach(() => {
   calls.length = 0;
+  draft = draftFixture();
   review = stateFixture({
     threads: [
       threadFixture({
@@ -89,7 +92,7 @@ beforeEach(() => {
       calls.push({ method, path: url.pathname, body });
       const base = '/api/gitquire/drafts/q4-travel';
       if (url.pathname === '/api/gitquire/drafts') {
-        return json({ enabled: true, me: 'dora', viewing: null, drafts: [draftFixture()] });
+        return json({ enabled: true, me: 'dora', viewing: null, drafts: [draft] });
       }
       if (url.pathname === '/api/gitquire/drafts/current') {
         return json({ viewing: null, drift: null, closed: null });
@@ -178,6 +181,17 @@ describe('review view', () => {
       path: TRAVEL.path,
       viewed: true,
     });
+  });
+
+  test('keeps a closed draft read-only', async () => {
+    draft = draftFixture({ status: 'published' });
+    await openTravelReview();
+    const list = within(screen.getByTestId('review-page-list'));
+    const tick = list.getByRole('checkbox', { name: 'Viewed: Travel policy' });
+    expect(tick).toHaveProperty('disabled', true);
+    await userEvent.click(tick);
+    expect(calls.some((call) => call.path.endsWith('/viewed'))).toBe(false);
+    expect(screen.queryByRole('button', { name: 'Finish review' })).toBeNull();
   });
 
   test('shows host tags, waiting sync and collapses resolved threads', async () => {

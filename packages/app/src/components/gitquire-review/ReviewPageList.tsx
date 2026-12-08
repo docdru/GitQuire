@@ -30,7 +30,7 @@ export function ViewedTick({
 }: {
   path: string;
   marks: ViewedMarks;
-  onViewed: (path: string, viewed: boolean) => void;
+  onViewed: ((path: string, viewed: boolean) => void) | null;
 }) {
   const { t } = useLingui();
   const state = pageViewState(marks, path);
@@ -40,7 +40,8 @@ export function ViewedTick({
       checked={state === 'viewed'}
       aria-label={t`Viewed: ${label}`}
       data-review-viewed={state}
-      onCheckedChange={(checked) => onViewed(path, checked === true)}
+      disabled={onViewed === null}
+      onCheckedChange={(checked) => onViewed?.(path, checked === true)}
     />
   );
 }
@@ -58,7 +59,7 @@ export function ReviewPageList({
   threads: readonly ReviewThread[];
   marks: ViewedMarks;
   onSelect: (path: string) => void;
-  onViewed: (path: string, viewed: boolean) => void;
+  onViewed: ((path: string, viewed: boolean) => void) | null;
 }) {
   const { t } = useLingui();
   const paths = pages.map((page) => page.path);

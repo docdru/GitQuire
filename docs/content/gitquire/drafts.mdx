@@ -32,8 +32,8 @@ list (green for new pages, red for deleted ones).
 - **Ready for review** marks the draft as ready. Mention people (`@anna @ben`) to ask them for a
   review: they get it in their mention inbox, by email if they turned email on, and in the team chat
   if a chat webhook is set up. The link opens the draft.
-- Reviewers can **Approve** or **Ask for changes**. For a comment on a specific sentence, use the
-  normal [comments](./comments.mdx).
+- In the review view, select text or use the comment button beside a paragraph to comment on it.
+  Reviewers finish with **Approve**, **Ask for changes** or **Comment**.
 - **Publish** makes the changes live for everyone and closes the draft. Anyone signed in can publish.
 - **Live wiki** takes you back without changing anything. The draft stays open.
 
@@ -104,10 +104,11 @@ The paths are relative to the wiki's address, for example
 | `GET /api/gitquire/drafts/<slug>/changes` | Changed pages with their text before and after |
 | `POST /api/gitquire/drafts/<slug>/ready` | Ready for review: `{"logins": ["anna"], "note": "…"}` |
 | `POST /api/gitquire/drafts/<slug>/unready` | Back to draft |
-| `POST /api/gitquire/drafts/<slug>/review` | `{"verdict": "approved" \| "changes", "note": "…"}` |
+| `POST /api/gitquire/drafts/<slug>/review` | `{"verdict": "approved" \| "changes" \| "comment", "note": "…"}` |
 | `POST /api/gitquire/drafts/<slug>/update` | Bring in the live wiki; send `{"resolved": {"path": "text"}}` to settle conflicts |
 | `POST /api/gitquire/drafts/<slug>/publish` | Publish |
 | `POST /api/gitquire/drafts/<slug>/discard` | Discard |
 | `GET`/`PUT /api/gitquire/drafts/agent-mode` | `{"mode": "live" \| "draft"}` for your AI assistant |
 
 Adding `?draft=<slug>` to the wiki's address opens a draft; `?draft=live` goes back to the live wiki.
+`?review=<slug>` opens the review view of a draft.

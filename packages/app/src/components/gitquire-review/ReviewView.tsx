@@ -268,7 +268,7 @@ function ReviewLoaded({
         sheet={sheet}
         canFinish={canFinish}
         onSelectPage={selectPage}
-        onViewed={viewed}
+        onViewed={canAct ? viewed : null}
         onSheet={setSheet}
         onActivate={setActive}
         onCompose={(blockKey, anchor) => compose(page.path, blockKey, anchor)}
@@ -292,7 +292,7 @@ function ReviewLoaded({
           threads={state.threads}
           marks={state}
           onSelect={selectPage}
-          onViewed={viewed}
+          onViewed={canAct ? viewed : null}
         />
         <div className="min-h-0 overflow-y-auto">
           <ReviewPage
