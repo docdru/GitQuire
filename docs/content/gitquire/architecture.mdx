@@ -1,0 +1,290 @@
+---
+title: Architecture in 10 minutes
+icon: LuNetwork
+description: How GitQuire is put together, from the front door to the Markdown files in Git, and where to start for common changes.
+---
+
+This page is for people who want to change GitQuire. It follows a request from the browser to the
+Markdown file in the repository and back, and names the files where each step happens. All paths
+are relative to the repository root.
+
+Three ideas carry most of the design:
+
+- **The Git repository is the truth.** Each wiki is a checkout of one repository on GitHub or
+  Forgejo. Pages are Markdown files; everything else (editor state, search index, history) is
+  derived from them and can be rebuilt.
+- **One container, many processes.** A single front door process signs people in and starts one
+  server process per wiki, and that wiki process starts one more per open draft.
+- **People and agents edit the same documents.** The editor, an AI assistant over MCP and the
+  in-app AI chat all change the same live Yjs document, so everyone sees every edit as it happens.
+
+## The processes
+
+```mermaid
+flowchart LR
+  browser["Browser: GitQuire app"]
+  agent["AI assistant (MCP client)"]
+  host["GitHub or Forgejo"]
+  subgraph container["Docker container, /data volume"]
+    door["Front door: gitquire front-door /data"]
+    wikiA["Wiki process: gitquire start"]
+    wikiB["Wiki process: gitquire start"]
+    draft["Draft process: gitquire start"]
+    filesA[("Checkout /data/wikis/key")]
+    filesD[("Clone of draft/slug")]
+  end
+  browser -- "HTTPS and WebSocket /w/host/owner/repo" --> door
+  agent -- "MCP /mcp/host" --> door
+  door -- "Unix socket" --> wikiA
+  door -- "Unix socket" --> wikiB
+  wikiA -- "Unix socket" --> draft
+  wikiA --- filesA
+  draft --- filesD
+  door -- "sign-in, access checks, tokens" --> host
+  wikiA -- "pull and push" --> host
+  draft -- "push draft branch" --> host
+```
+
+Every process is the same `gitquire` CLI from `packages/cli`. The front door is
+`gitquire front-door /data` (started by `docker/entrypoint.sh`); wiki and draft processes are
+`gitquire start`, booted by `packages/server/src/boot.ts`, which builds the server in
+`packages/server/src/server-factory.ts`.
+
+## The front door
+
+`packages/server/src/gitquire/front-door/start.ts` reads the host settings (`hosts.ts`), opens
+the wiki table in `/data/server/wikis.json` (`wiki-table.ts`) and serves everything on the public
+port from `server.ts`. Without host settings it shows a setup page instead (`setup-page.ts`).
+
+- **Sign-in.** `/auth/<host>/login` runs OAuth with the GitHub App or the Forgejo OAuth2
+  application; the callback stores the account in a signed session cookie (`door-session.ts`).
+  A person can be signed in with several hosts at once.
+- **Access.** `access.ts` asks the host what access the person has to the wiki's repository and
+  caches the answer for five minutes. No access means no wiki; admin access on the repository makes
+  the person a wiki administrator.
+- **Wiki routing.** Wiki addresses look like `/w/<host>/<owner>/<repo>/…` (`translate.ts`). A
+  renamed or moved repository redirects to its new address.
+- **Proxy.** For an open wiki, `toWiki` and `handleUpgrade` in `server.ts` make sure its process
+  runs, strip browser-supplied internal headers, add the wiki's secret, the signed-in person and the
+  address prefix, and forward the request or WebSocket over the process's Unix socket
+  (`packages/server/src/gitquire/process-pool/forward.ts`). Redirects and cookies coming back get the
+  prefix added again.
+
+A wiki process trusts only requests that carry its secret, which the front door hands it through a
+pipe at start (`packages/server/src/gitquire/internal-request.ts`,
+`behind-front-door-gate.ts`). Processes never see the GitHub App key: they ask the front door for
+a short-lived repository token over a private socket (`door-token.ts`, `front-door/token-socket.ts`),
+and for per-person data such as AI chat keys over another (`front-door/person-socket.ts`).
+
+The front door also serves the wiki list and the add-wiki pages, server settings, and mention
+emails (`packages/server/src/gitquire/mail.ts`).
+
+## One process per wiki and per draft
+
+`packages/server/src/gitquire/process-pool/pool.ts` is a small process pool shared by wikis and
+drafts. It spawns `gitquire start` with a private Unix socket (`GITQUIRE_SOCKET`), waits until the
+process answers, and stops it gracefully.
+
+- **Start.** `front-door/wiki-processes.ts` first checks the repository on the host (renamed,
+  moved, gone or access withdrawn disconnects the wiki), then runs `gitquire gitquire-bootstrap` to
+  clone or update the checkout in `/data/wikis/<key>` (`repo-bootstrap.ts`), then starts the
+  process with only the settings listed in `wikiEnv`.
+- **Heap limit.** Each process gets `--max-old-space-size` from `GITQUIRE_PROCESS_HEAP_MB`
+  (default 256 MB, `0` for no limit), so one large wiki cannot take the whole container.
+- **Sleep.** A wiki nobody used for 30 minutes is stopped, but only after its stop-state route says
+  everything is pushed and clean (`process-pool/stop-state.ts`). An open WebSocket keeps it awake.
+  Every 15 seconds the front door also reads the container's cgroup memory; above 80 % it puts the
+  longest-idle wiki to sleep (`process-pool/memory.ts`). If it cannot make room for a wiki that
+  needs to start, the visitor gets a "busy, try again in a minute" answer.
+- **Wake.** The next request starts the process again. `front-door/branch-watch.ts` checks every
+  10 minutes whether a sleeping wiki's branch moved on the host and wakes it, so mentions pushed
+  through Git still reach people.
+- **Stop.** On `docker stop`, each process pushes what is not pushed yet (`pushBeforeStop` in
+  `server-factory.ts`).
+
+Draft processes use the same pool from inside the wiki process (`drafts/instances.ts`), with their
+own idle time (`GITQUIRE_DRAFT_IDLE_MINUTES`, default 30).
+
+## Live editing and the page bridge
+
+Inside a wiki process, every open page is a Yjs document served by Hocuspocus (created in
+`server-factory.ts`). The browser connects with a Hocuspocus provider
+(`packages/app/src/editor/provider-pool.ts`) over the WebSocket the front door forwards.
+
+Each page document holds the page twice:
+
+- the XML fragment `default`, the rich-text tree that the Tiptap editor edits
+  (`packages/app/src/editor/TiptapEditor.tsx`);
+- the text `source`, the page's Markdown, which the source editor edits
+  (`packages/app/src/editor/SourceEditor.tsx`).
+
+`packages/server/src/server-observers.ts` is the bridge between them: one observer turns changes to
+the rich tree into Markdown in `source`, the other parses Markdown changes into the tree, and a
+three-way merge settles the case where both changed at once. `packages/server/src/persistence.ts`
+writes `source` to the `.md` file on disk and, every few seconds, records the work in progress per
+writer in a separate shadow repository (`shadow-repo.ts`), which is what page history and restore
+read. The other direction goes through `file-watcher.ts` and `external-change.ts`: when the file
+changes on disk, for example after a pull, the change is merged into the open document.
+
+## Markdown and the editor (core)
+
+`packages/core` is shared by the browser and the server, so both convert Markdown the same way.
+
+- `packages/core/src/markdown/pipeline.ts` builds the unified/remark processors: `parseMd` turns
+  Markdown into an editor document and `serializeMd` turns it back. The promoters in the same folder
+  recognise callouts, math, Mermaid, highlights and other syntax.
+- `packages/core/src/extensions/shared.ts` lists the editor schema. The `*-fidelity.ts` extensions
+  remember how the source was spelled (list markers, emphasis characters, link forms), so a page
+  that nobody changed is written back byte for byte. Most bugs here are round-trip bugs: add a
+  fixture test before changing the pipeline.
+- `packages/core/src/bridge` holds the diff and merge helpers the server bridge uses.
+- Large pages are parsed in worker threads on the server (`packages/server/src/parse-pool.ts`).
+
+GitQuire's own syntax lives next to it in `packages/core/src/gitquire`: views
+(`view-block.ts`), typed links (`typed-links.ts`) and comment threads.
+
+## Comment threads
+
+A comment thread is a Markdown footnote whose label starts with `c-`: a mark `[^c-7f3a]` at the end
+of the commented passage and the thread as the footnote at the end of the page (see
+[Comment format](./comment-format.mdx)).
+
+- `packages/core/src/gitquire/comment-format.ts` parses and writes the footnote threads
+  (`parseCommentFootnotes`, `serializeCommentFootnotes`, `newCommentLabel`).
+- `packages/core/src/gitquire/comment-threads.ts` splits the threads off the page before parsing
+  and joins them back on writing (`splitCommentTrailer`, `joinCommentTrailer`), and converts the
+  older hidden `<!-- gitquire-comments v1` block.
+- `pipeline.ts` calls both; `packages/core/src/markdown/comment-marks.ts` turns the `[^c-…]`
+  references into comment marks, and `packages/core/src/extensions/gitquire-comments.ts` defines the
+  editor nodes for the marks and the thread block.
+- The comment UI is `packages/app/src/gitquire-comments` (`CommentPanel.tsx`, `thread-ops.ts`).
+  Mention notifications for comments come from `packages/server/src/gitquire/mentions.ts`.
+
+## The sync engine
+
+Every wiki and draft process runs one `SyncEngine` (`packages/server/src/sync-engine.ts`). In the
+default mode it pulls every 30 seconds and pushes every 60 seconds
+(`packages/core/src/config/auto-sync-mode.ts`).
+
+- **Push cycle** (`doPushCycle`). Stages the changed Markdown files into a tree, commits it on
+  `HEAD` and pushes. The author is the person with the most edits since the last commit; the others
+  become `Co-authored-by` trailers (`takeCommitAuthors` and `withCoAuthorTrailers` in
+  `packages/server/src/gitquire/principal-directory.ts`). If the host rejects the push because the
+  branch moved, the engine fetches, merges and tries again.
+- **Pull cycle** (`doPullCycle`). Fetches, then fast-forwards or merges. Changed files reach open
+  pages through the page bridge above.
+- **Conflicts** (`handleMergeConflict`). Conflicts in non-page files such as
+  `.gitquire/config.yml` take the remote version. A conflict in a page pauses sync and is raised in
+  `conflict-authority.ts`; the app shows it in `packages/app/src/components/ConflictView.tsx`, where
+  someone picks which version to keep (`conflict-resolution.ts`).
+
+Git authenticates with the repository token from the front door; no token is written into the
+repository.
+
+## Drafts
+
+Drafts are set up by the live wiki process (`packages/server/src/gitquire/drafts/setup.ts`).
+
+- **A draft is a branch.** Starting one creates `draft/<slug>` on the host at the live head
+  (`drafts/model.ts`, `drafts/remote.ts`) and records it in `drafts/store.ts`.
+- **A draft has its own process.** The first visit clones the branch next to the wiki, reusing the
+  live checkout's objects, and starts a draft process on it (`drafts/instances.ts`). Its own sync
+  engine pushes edits to the draft branch with the real authors.
+- **Routing.** The front door passes the person's chosen view in a header; `drafts/http.ts` in the
+  live process forwards requests and WebSockets for that draft to the draft process over its socket.
+  A few routes are always answered by the live wiki (`servedByLive` in `drafts/model.ts`).
+- **Review.** Asking for a review opens a pull request on the host (`github-pulls.ts`,
+  `forgejo-pulls.ts`).
+- **Publish** (`squashPublish` in `drafts/remote.ts`). In a scratch clone of the live branch,
+  `git merge --squash` takes the draft branch, and one commit is made with the publisher as author
+  and everyone else who committed to the draft as `Co-authored-by`. The commit is pushed to the live
+  branch, the pull request is closed and the branch deleted. If the live wiki changed in the same
+  places, publishing stops and the app shows the conflicting pages.
+
+The draft UI is in `packages/app/src/components/gitquire-drafts`, its API client in
+`packages/app/src/lib/gitquire/drafts-api.ts`.
+
+## MCP and agent writes
+
+AI assistants connect to the front door at `/mcp/<host>` (`front-door/agents.ts`), with an agent
+token made on the agents page (`packages/server/src/gitquire/agent-tokens.ts`) or through OAuth for
+connector clients (`oauth-server.ts`). The token acts as the person who made it.
+
+`front-door/mcp.ts` is one MCP server for all wikis of that host: it adds `list_wikis` and a `wiki`
+argument to every tool, checks access, makes sure the wiki process runs, and forwards the call to
+that process's own `/mcp` endpoint over its socket, naming the person and whether edits go to the
+live wiki or a draft.
+
+In the wiki process, `packages/server/src/mcp-http.ts` serves MCP and
+`packages/server/src/mcp/tools/index.ts` registers the tools, one file each in
+`packages/server/src/mcp/tools/`. `palette.ts` returns the authoring rules for GitQuire's syntax.
+
+A write takes this path:
+
+1. The `write` tool posts to `/api/agent-write-md` on the same process (`edit` posts to
+   `/api/agent-patch`, property changes to `/api/frontmatter-patch`).
+2. `packages/server/src/http/agent-write-routes.ts` opens an agent session
+   (`packages/server/src/agent-sessions.ts`), a direct Hocuspocus connection to the page.
+3. Changes already on disk are merged in first (`reconcileDiskBeforeAgentWrite` in
+   `external-change.ts`).
+4. The new Markdown is applied to `source` in one transaction (`applyAgentMarkdownWrite`); the
+   bridge updates the rich tree, so people with the page open see the edit at once.
+5. The page is flushed to disk, and the answer carries advisories such as broken links or Mermaid
+   errors. The next push commits the change in the person's name.
+
+## The in-app AI chat
+
+The chat panel is `packages/app/src/gitquire-chat/ChatPanel.tsx`, talking to
+`/api/gitquire/chat` in the wiki process (`packages/server/src/gitquire/chat/routes.ts`).
+`chat/agent.ts` runs the conversation loop and `chat/providers.ts` streams from Anthropic or Mistral
+with the person's own API key. The key is stored encrypted by the front door
+(`chat/key-store.ts`) and fetched per turn over the person socket.
+
+The chat has no tools of its own: `chat/wiki-tools.ts` connects to the wiki process's own MCP
+endpoint as the signed-in person and offers a restricted set of the same tools. Chat edits therefore
+take exactly the agent write path above.
+
+## Where GitQuire's own code lives
+
+GitQuire started as a fork of OpenKnowledge. Code written for GitQuire lives in:
+
+- `packages/core/src/gitquire/` and `packages/server/src/gitquire/` (the front door, the process
+  pool, drafts, chat, hosts, mentions and the other GitQuire features);
+- `packages/app/src/lib/gitquire/` and the `packages/app/src/gitquire-*` folders (chat, comments,
+  links, mobile, PDF, people, presentation, settings);
+- `docs/content/gitquire/` for the documentation.
+
+Everything else (the editor core, the Markdown pipeline, persistence, the sync engine) came from
+OpenKnowledge and is GitQuire's own to change. New GitQuire features go into the folders above;
+fixes go wherever the bug is. See [AGENTS.md](https://github.com/docdru/GitQuire/blob/main/AGENTS.md)
+for the conventions, including the no-comments rule.
+
+## Where to start for common changes
+
+| Change | Start here |
+| --- | --- |
+| Sign-in, sessions, the wiki list | `packages/server/src/gitquire/front-door/server.ts`, `front-door/door-session.ts` |
+| Who may open a wiki | `packages/server/src/gitquire/front-door/access.ts` |
+| A new host setting | `packages/server/src/gitquire/front-door/hosts.ts` |
+| Pass a setting to wiki processes | `wikiEnv` in `packages/server/src/gitquire/front-door/wiki-processes.ts` |
+| When processes sleep or wake | `packages/server/src/gitquire/front-door/wiki-processes.ts`, `process-pool/pool.ts`, `process-pool/memory.ts` |
+| A new API route for a GitQuire feature | `packages/server/src/gitquire/routes.ts` |
+| Markdown parsing or writing | `packages/core/src/markdown/pipeline.ts`, `packages/core/src/extensions/` |
+| A new block or inline syntax | `packages/core/src/extensions/shared.ts`, `packages/core/src/markdown/` (promoter) |
+| Comment threads | `packages/core/src/gitquire/comment-format.ts`, `packages/app/src/gitquire-comments/` |
+| Views and typed links | `packages/core/src/gitquire/view-block.ts`, `packages/core/src/gitquire/typed-links.ts` |
+| The rich editor | `packages/app/src/editor/TiptapEditor.tsx` |
+| Editor and Markdown out of step | `packages/server/src/server-observers.ts` |
+| Saving to disk, page history | `packages/server/src/persistence.ts`, `packages/server/src/shadow-repo.ts` |
+| Commit authors and messages | `packages/server/src/gitquire/principal-directory.ts`, `packages/server/src/sync-engine.ts` |
+| Pull, push and conflicts | `packages/server/src/sync-engine.ts`, `packages/app/src/components/ConflictView.tsx` |
+| Drafts and publishing | `packages/server/src/gitquire/drafts/`, `packages/app/src/components/gitquire-drafts/` |
+| An MCP tool | `packages/server/src/mcp/tools/`, registered in `packages/server/src/mcp/tools/index.ts` |
+| MCP connection and auth | `packages/server/src/gitquire/front-door/mcp.ts`, `front-door/agents.ts` |
+| How agent writes land | `packages/server/src/http/agent-write-routes.ts`, `packages/server/src/agent-sessions.ts` |
+| Instructions for agents | `packages/server/src/mcp/tools/palette.ts`, `packages/server/src/gitquire/authoring-guide.ts` |
+| AI chat | `packages/server/src/gitquire/chat/`, `packages/app/src/gitquire-chat/` |
+| Mentions and email | `packages/server/src/gitquire/mentions.ts`, `packages/server/src/gitquire/mail.ts` |
+| Settings dialog | `packages/app/src/gitquire-settings/` |
+| UI text and translations | `packages/app/src/locales/` |
+| Docker image and start | `Dockerfile`, `docker/entrypoint.sh` |

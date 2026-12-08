@@ -9,6 +9,8 @@ pull requests are all welcome.
 - **Want to change something?** Open a pull request. For anything larger than a small fix, open
   an issue first so we can agree on the approach before you spend time on it.
 - **Security problem?** Please don't open a public issue; see [SECURITY.md](./.github/SECURITY.md).
+- **New to the code?** Read [Architecture in 10 minutes](./docs/content/gitquire/architecture.mdx)
+  first: it shows how the processes fit together and where to start for common changes.
 
 ## How GitQuire relates to OpenKnowledge
 
