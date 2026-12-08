@@ -6,7 +6,7 @@
 
 import { normalizeWikiSeparatorEscapes } from '@gitquire/core';
 
-const WIKI_BODY_SOURCE = String.raw`\[\[([^\n#[\]|]+)(?:#([^\n[\]|]+))?(?:\|([^\n[\]]+))?\]\]`;
+const WIKI_BODY_SOURCE = String.raw`\[\[([^\n#[\]|]*)(?:#([^\n[\]|]+))?(?:\|([^\n[\]]+))?\]\]`;
 
 const DEST_AND_TITLE_SOURCE = String.raw`\((<[^>\n]+>|[^)\s\n]+)((?:\s+(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\)))?)\)`;
 
@@ -46,7 +46,15 @@ export interface MarkdownLinkMatch {
   end: number;
 }
 
-function toWikiLinkMatch(match: RegExpExecArray, start: number): WikiLinkMatch | null {
+export interface ReadWikiLinkOptions {
+  samePage?: boolean;
+}
+
+function toWikiLinkMatch(
+  match: RegExpExecArray,
+  start: number,
+  options?: ReadWikiLinkOptions,
+): WikiLinkMatch | null {
   const targetRaw = match[2] ?? '';
   const anchorRaw = match[3] ?? null;
   const aliasRaw = match[4] ?? null;
@@ -58,7 +66,7 @@ function toWikiLinkMatch(match: RegExpExecArray, start: number): WikiLinkMatch |
     },
     { separatorCrossed: aliasRaw !== null },
   );
-  if (!target) return null;
+  if (!target && (options?.samePage !== true || targetRaw !== '' || anchor === null)) return null;
   return {
     embed: match[1] === '!',
     target,
@@ -89,11 +97,15 @@ function toMarkdownLinkMatch(match: RegExpExecArray, start: number): MarkdownLin
   };
 }
 
-export function readWikiLinkAt(line: string, start: number): WikiLinkMatch | null {
+export function readWikiLinkAt(
+  line: string,
+  start: number,
+  options?: ReadWikiLinkOptions,
+): WikiLinkMatch | null {
   WIKI_AT_RE.lastIndex = start;
   const match = WIKI_AT_RE.exec(line);
   if (!match) return null;
-  return toWikiLinkMatch(match, start);
+  return toWikiLinkMatch(match, start, options);
 }
 
 export function readMarkdownLinkAt(
