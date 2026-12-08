@@ -227,6 +227,8 @@ A release is one merged pull request that changes the version.
    sees a version without a tag and
    - tags the tested image as `1.3.0` and `1.3` (a pre-release gets only its own tag),
    - creates the Git tag `v1.3.0` and a GitHub release with generated notes.
+5. Edit that GitHub release and paste the same summary as in the changelog at the top of the
+   generated notes.
 
 Nothing is released while the packages carry `0.0.0-unknown`, or when the version's tag already
 exists. If the run on `main` is cancelled by a later push, the next run makes the release from its
