@@ -8,6 +8,7 @@ import { configureTestGitRepository } from '../../../../test-support/configure-g
 import { DocInConflictError } from '../conflict-errors.ts';
 import { readShadowLog } from '../content/shadow-log.ts';
 import { loggerFactory } from '../logger.ts';
+import { headingRenameCommitSubject } from '../managed-rename-rewrite.ts';
 import { createServer, type ServerInstance } from '../server-factory.ts';
 import { GQ_GENERATOR_WRITER } from '../shadow-repo.ts';
 import {
@@ -374,6 +375,37 @@ describe('applyGitMoveLinkWork', () => {
     ).toBe(true);
   });
 
+  test('records the moved pages as failed when their rewrite throws and still follows headings', async () => {
+    const committed: Array<ReadonlyArray<{ docName: string; subject: string }>> = [];
+    const outcome = await applyGitMoveLinkWork(
+      {
+        pageRenames: [
+          { fromDocName: 'guide', toDocName: 'manual' },
+          { fromDocName: 'notes/a', toDocName: 'archive/a' },
+        ],
+        headingRenames: [{ docName: 'manual', renames: [setup] }],
+      },
+      {
+        performPageRenames: async () => {
+          throw new Error('disk full');
+        },
+        performHeadingRename: async () => ({
+          rewrittenDocs: [{ docName: 'other', rewrites: 1 }],
+        }),
+        commitLinkRewrites: async (entries) => {
+          committed.push(entries);
+        },
+      },
+    );
+    expect(outcome.failed).toEqual(['manual', 'archive/a']);
+    expect(outcome.skippedInConflict).toEqual([]);
+    expect(outcome.rewrittenDocs).toEqual(['other']);
+    expect(outcome.subject).toBe(
+      headingRenameCommitSubject({ docName: 'manual', renames: [setup] }, 'git'),
+    );
+    expect(committed).toEqual([[{ docName: 'other', subject: outcome.subject }]]);
+  });
+
   test('makes no commit when nothing needed rewriting', async () => {
     let commits = 0;
     const outcome = await applyGitMoveLinkWork(
@@ -572,6 +604,30 @@ describe('links follow pages that Git renamed or moved', () => {
     await new Promise((resolve) => setTimeout(resolve, 500));
 
     expect(read(wiki, 'other.md')).toBe(OTHER);
+  }, 60_000);
+
+  test('a page in conflict that links to a moved page is skipped and the other links are still rewritten', async () => {
+    const wiki = wikiWithRemote('off', { 'third.md': OTHER });
+    const server = await boot(wiki);
+    server.conflicts.raise({
+      kind: 'working-tree',
+      file: 'other.md',
+      theirsSha: git(['rev-parse', 'HEAD:other.md'], wiki.project),
+    });
+    pushFromSender(wiki, {}, 'Rename the guide', [['guide.md', 'manual.md']]);
+    const before = originCommitCount(wiki);
+
+    expect(await pullNow(server)).toBe('succeeded');
+
+    expect(read(wiki, 'other.md')).toBe(OTHER);
+    expect(read(wiki, 'third.md')).toBe(OTHER_AFTER_MOVE);
+    expect(await generatorMessages(wiki, 'third.md')).toEqual([
+      'Update links to guide → manual moved in Git',
+    ]);
+    server.conflicts.dissolveWorkingTree('other.md');
+    await server.syncEngine?.pushOnce();
+    expect(originCommitCount(wiki)).toBe(before + 1);
+    expect(git(['diff', '--name-only', 'main~1', 'main'], wiki.origin)).toBe('third.md');
   }, 60_000);
 
   test('a folder move of two pages rewrites links to both and their own relative links', async () => {
