@@ -219,8 +219,9 @@ A release is one merged pull request that changes the version.
    four packages, the docs package and `THIRD_PARTY_NOTICES.md`, and refuses a version that is not
    newer than the current one. A pre-release is written as `1.3.0-rc.1`.
 2. In the same pull request, add the release summary as a new section at the top of
-   `docs/content/gitquire/changelog.mdx`: version, date, the summary you will put at the top of the
-   release notes, and a link to the release.
+   `docs/content/gitquire/changelog.mdx`: version, the day you plan to merge, the summary you will
+   put at the top of the release notes, and a link to `releases/tag/v1.3.0`, which works once the
+   release exists. If the release happens on another day, correct the date afterwards.
 3. Commit as `Release 1.3.0`, open a pull request and merge it when `ci-ok` is green.
 4. The run on `main` builds and smoke-tests the amd64 and arm64 images as for every commit. Its `release` job then
    sees a version without a tag and
