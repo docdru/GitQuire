@@ -10,7 +10,7 @@ import type { AllowedOwners } from './allowed-owners.ts';
 import { type DoorHostEntry, doorHostPaths, doorHosts } from './door-hosts.ts';
 import type { HostSettings } from './hosts.ts';
 import { createMentionCounts } from './mention-counts.ts';
-import { createFrontDoor, type FrontDoor } from './server.ts';
+import { createFrontDoor, type FrontDoor, type FrontDoorDeps } from './server.ts';
 import type { FrontDoorSettings } from './settings.ts';
 import { createWikiProcesses, type WikiProcesses } from './wiki-processes.ts';
 import { openWikiTable, type WikiTable } from './wiki-table.ts';
@@ -24,6 +24,11 @@ const server = http.createServer((req, res) => {
   if (req.url === '/api/gitquire/stop-state') {
     res.writeHead(200, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ pushedAndClean: true }));
+    return;
+  }
+  if (req.url === '/api/gitquire/sync-now') {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ started: req.method === 'POST' }));
     return;
   }
   res.writeHead(200, { 'content-type': 'application/json' });
@@ -160,6 +165,7 @@ export async function twoHostRig(
     sessionSeconds?: number;
     agents?: boolean;
     connectors?: boolean;
+    recordStatusEvent?: FrontDoorDeps['recordStatusEvent'];
   } = {},
 ): Promise<TwoHostRig> {
   const data = tempDir();
@@ -305,6 +311,9 @@ export async function twoHostRig(
     now,
     randomState: () => 'state-1',
     listDeadlineMs: 300,
+    ...(options.recordStatusEvent === undefined
+      ? {}
+      : { recordStatusEvent: options.recordStatusEvent }),
   });
   door.setReady(true);
   late = door;

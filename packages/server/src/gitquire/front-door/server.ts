@@ -36,6 +36,8 @@ import {
   safeEqual,
   serializeCookie,
 } from '../signed-cookie.ts';
+import { createStatusActions, type StatusAdmin } from '../status/actions.ts';
+import type { StatusEventKind } from '../status/report.ts';
 import type { DoorPerson, OpenDecision } from './access.ts';
 import type { DoorAgents } from './agents.ts';
 import { allowedOwnersSentence, ownerAllowed, pinAllowedOwner } from './allowed-owners.ts';
@@ -180,6 +182,7 @@ export interface FrontDoorDeps {
   now?: () => number;
   randomState?: () => string;
   listDeadlineMs?: number;
+  recordStatusEvent?: (kind: StatusEventKind, text: string, wiki?: string) => void;
 }
 
 export interface FrontDoor {
@@ -359,6 +362,23 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
 
   function isServerAdmin(user: DoorSessionUser): boolean {
     return isAdminOn(primary, user);
+  }
+
+  const statusActions = createStatusActions({
+    externalUrl: settings.externalUrl,
+    processes,
+    record: deps.recordStatusEvent,
+    log: deps.log,
+  });
+
+  function statusAdmin(accounts: Accounts): StatusAdmin {
+    return {
+      any: hosts.list().some((entry) => {
+        const person = accounts.get(entry.key)?.person;
+        return person !== undefined && isAdminOn(entry, person);
+      }),
+      loginFor: (key) => adminSeatOf(accounts, key)?.seat.person.login,
+    };
   }
 
   function ownersSentence(): string {
@@ -1714,6 +1734,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       handleApi(req, res, path);
       return;
     }
+    if (statusActions(req, res, path, statusAdmin(accounts))) return;
     if (handlePages(req, res, path, accounts, fail)) return;
     if (path === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
       if (!signedIn) {

@@ -43,6 +43,7 @@ import { createRepoPin, type RepoPin } from './repo-pin.ts';
 import type { RequestPerson } from './request-person.ts';
 import { createGitQuireRoutes } from './routes.ts';
 import { setAdminResolver } from './settings-admin.ts';
+import { createSyncNowRoute } from './status/sync-now-route.ts';
 
 export type { AccessGate } from './access-gate.ts';
 
@@ -329,10 +330,12 @@ export function createGitQuireHttp(
       drafts === undefined ? async () => ({ pushedAndClean: true }) : drafts.instances.stopState,
     ),
   );
+  const syncNow = createSyncNowRoute(() => options.liveServer?.current?.sync?.() ?? false);
   return {
     handleRequest: (req, res) =>
       (gate?.handleRequest(req, res) ?? false) ||
       stopState(req, res) ||
+      syncNow(req, res) ||
       (drafts?.http.handleRequest(req, res) ?? false) ||
       (chat?.handle(req, res) ?? false) ||
       routes.handle(req, res),

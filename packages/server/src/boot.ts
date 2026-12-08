@@ -464,6 +464,14 @@ async function bootServerInner(
   liveServer.current = {
     pull: () => serverInstance.syncEngine?.trigger('pull') ?? Promise.resolve(),
     reread: () => serverInstance.recheckDisk(),
+    sync: () => {
+      const engine = serverInstance.syncEngine;
+      if (engine === null) return false;
+      void engine.trigger('sync').catch((err: unknown) => {
+        log.error({ err }, '[sync] sync asked for by an admin failed');
+      });
+      return true;
+    },
   };
   gitquireHttp.useContentFilter({
     isExcluded: (rel) => serverInstance.contentFilter.isExcluded(rel),

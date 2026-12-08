@@ -27,9 +27,11 @@ import {
   type SocketGet,
   type SpawnFn,
   socketGet,
+  socketPost,
 } from '../process-pool/pool.ts';
 import { REPO_ID_ENV } from '../repo-pin.ts';
 import { safeEqual } from '../signed-cookie.ts';
+import { WIKI_SYNC_NOW_PATH } from '../status/report.ts';
 import { WIKI_NAME_ENV } from '../wiki-name.ts';
 import { type AllowedOwners, ownerAllowed } from './allowed-owners.ts';
 import type { HostSettings } from './hosts.ts';
@@ -145,6 +147,9 @@ export function wikiEnv(
 
 type WikiCheck = 'runnable' | 'closed' | 'unreachable';
 
+export type SleepOutcome = 'slept' | 'refused' | 'not-running';
+export type SyncNowOutcome = 'synced' | 'refused' | 'asleep' | 'failed';
+
 export interface WikiProcesses {
   ensure: (wiki: WikiRecord) => Promise<string>;
   check: (wiki: WikiRecord) => Promise<WikiCheck>;
@@ -155,6 +160,8 @@ export interface WikiProcesses {
   isRunning: (key: string) => boolean;
   sweep: () => Promise<void>;
   relieveMemory: () => Promise<void>;
+  sleep: (key: string) => Promise<SleepOutcome>;
+  syncNow: (key: string) => Promise<SyncNowOutcome>;
   stopAll: () => Promise<void>;
   retire: (key: string) => Promise<void>;
 }
@@ -177,6 +184,7 @@ export interface WikiProcessesDeps {
   log: GateLogger;
   spawn?: SpawnFn;
   get?: (socket: string, path: string, headers: Record<string, string>) => Promise<SocketAnswer>;
+  post?: (socket: string, path: string, headers: Record<string, string>) => Promise<SocketAnswer>;
   bootstrap?: (dir: string, env: Record<string, string>, secret: string) => Promise<void>;
   socketDir?: string;
   idleMs?: number;
@@ -412,6 +420,35 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     return true;
   }
 
+  async function sleep(key: string): Promise<SleepOutcome> {
+    if (!pool.isRunning(key) || starting.has(key)) return 'not-running';
+    if ((holds.get(key) ?? 0) > 0) {
+      deps.log.info(
+        { wiki: key, why: 'an admin asked' },
+        '[gitquire-wikis] not stopping: people are connected',
+      );
+      return 'refused';
+    }
+    return (await stopIfStoppable(key, 'an admin asked')) ? 'slept' : 'refused';
+  }
+
+  async function syncNow(key: string): Promise<SyncNowOutcome> {
+    const secret = secrets.get(key);
+    if (!pool.isRunning(key) || starting.has(key) || secret === undefined) return 'asleep';
+    const post = deps.post ?? socketPost;
+    try {
+      const answer = await post(pool.socketPath(key), WIKI_SYNC_NOW_PATH, {
+        [INTERNAL_REQUEST_HEADER]: secret,
+      });
+      if (answer.status !== 200) return 'failed';
+      const value = JSON.parse(answer.body) as { started?: unknown };
+      return value.started === true ? 'synced' : 'refused';
+    } catch (err) {
+      deps.log.warn({ err, wiki: key }, '[gitquire-wikis] asking a wiki to sync failed');
+      return 'failed';
+    }
+  }
+
   async function sweep(): Promise<void> {
     forgetStopped();
     for (const key of pool.running()) {
@@ -466,6 +503,8 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     isRunning: pool.isRunning,
     sweep,
     relieveMemory,
+    sleep,
+    syncNow,
     stopAll: async () => {
       clearInterval(timer);
       clearInterval(memoryTimer);
