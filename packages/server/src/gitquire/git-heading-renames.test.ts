@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { stringify as stringifyYaml } from 'yaml';
 import { configureTestGitRepository } from '../../../../test-support/configure-git-fixture.test-helper.ts';
 import { DocInConflictError } from '../conflict-errors.ts';
@@ -20,6 +20,28 @@ import {
   type GitMoveLinkRewriter,
   parseRawDiff,
 } from './git-heading-renames.ts';
+
+const linkStep = vi.hoisted(() => ({
+  gate: null as Promise<void> | null,
+  entered: 0,
+  events: [] as string[],
+}));
+
+vi.mock('./git-heading-renames.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./git-heading-renames.ts')>();
+  return {
+    ...actual,
+    applyGitMoveLinkWork: async (
+      ...args: Parameters<typeof actual.applyGitMoveLinkWork>
+    ): ReturnType<typeof actual.applyGitMoveLinkWork> => {
+      linkStep.entered++;
+      if (linkStep.gate !== null) await linkStep.gate;
+      const outcome = await actual.applyGitMoveLinkWork(...args);
+      linkStep.events.push('links-rewritten');
+      return outcome;
+    },
+  };
+});
 
 const IDENTITY = ['-c', 'user.name=Test', '-c', 'user.email=test@example.com'];
 
@@ -44,6 +66,9 @@ const roots: string[] = [];
 const servers: ServerInstance[] = [];
 
 afterEach(async () => {
+  linkStep.gate = null;
+  linkStep.entered = 0;
+  linkStep.events.length = 0;
   for (const server of servers.splice(0)) await server.destroy();
   loggerFactory.reset();
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -626,6 +651,42 @@ describe('links follow heading renames that arrive through Git', () => {
 
     expect(read(wiki, 'guide.md')).toBe(GUIDE_RENAMED);
     expect(read(wiki, 'other.md')).toBe(OTHER);
+  }, 60_000);
+
+  test('a pull that starts while links are still being rewritten waits for them', async () => {
+    const wiki = wikiWithRemote('full');
+    const server = await boot(wiki);
+    const engine = server.syncEngine;
+    if (!engine) throw new Error('no sync engine');
+    const target = engine as unknown as {
+      commitDirtyContentFilesToHead: (...args: unknown[]) => Promise<void>;
+    };
+    const snapshot = target.commitDirtyContentFilesToHead.bind(engine);
+    vi.spyOn(target, 'commitDirtyContentFilesToHead').mockImplementation(async (...args) => {
+      linkStep.events.push('pull-snapshot');
+      return snapshot(...args);
+    });
+    const gate = Promise.withResolvers<void>();
+    linkStep.gate = gate.promise;
+    pushFromSender(wiki, { 'guide.md': GUIDE_RENAMED }, 'Rename the setup heading');
+    expect(await pullNow(server, 'sync')).toBe('succeeded');
+    await waitFor(() => linkStep.entered === 1);
+    linkStep.events.length = 0;
+
+    pushFromSender(
+      wiki,
+      { 'guide.md': GUIDE_RENAMED.replace('Text.', 'More text.') },
+      'Expand the usage text',
+    );
+    const second = pullNow(server, 'sync');
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    gate.resolve();
+    expect(await second).toBe('succeeded');
+    await server.settleGitMoveLinks();
+
+    expect(linkStep.events).toEqual(['links-rewritten', 'pull-snapshot']);
+    expect(read(wiki, 'guide.md')).toBe(GUIDE_FIXED.replace('Text.', 'More text.'));
+    expect(read(wiki, 'other.md')).toBe(OTHER_FIXED);
   }, 60_000);
 });
 

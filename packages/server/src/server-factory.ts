@@ -862,7 +862,16 @@ export function createServer(options: ServerOptions): ServerInstance {
 
   let handedGitMoveCount = 0;
 
+  async function settleGitMoveLinkQueue(): Promise<void> {
+    let settled: Promise<void>;
+    do {
+      settled = gitMoveLinkQueue;
+      await settled;
+    } while (settled !== gitMoveLinkQueue);
+  }
+
   async function beginHandedGitMove(owner: string): Promise<void> {
+    if (!handedGitMoves.has(owner)) await settleGitMoveLinkQueue();
     const running = handedGitMoves.get(owner);
     if (running !== undefined) {
       running.holders++;
@@ -6430,12 +6439,6 @@ export function createServer(options: ServerOptions): ServerInstance {
         await handOver(false);
       }
     },
-    settleGitMoveLinks: async () => {
-      let settled: Promise<void>;
-      do {
-        settled = gitMoveLinkQueue;
-        await settled;
-      } while (settled !== gitMoveLinkQueue);
-    },
+    settleGitMoveLinks: settleGitMoveLinkQueue,
   };
 }
