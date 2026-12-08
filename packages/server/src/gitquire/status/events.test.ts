@@ -79,30 +79,30 @@ describe('createStatusEvents', () => {
     expect(events.list()[0]?.text.length).toBeLessThanOrEqual(300);
   });
 
-  it('counts busy answers since local midnight and over a rolling week', () => {
-    const c = clock(new Date(2026, 11, 1, 10, 0).getTime());
+  it('counts busy answers since midnight UTC and over a rolling week', () => {
+    const c = clock(Date.UTC(2026, 11, 1, 10, 0));
     const events = createStatusEvents({ now: c.now });
     expect(events.busy()).toEqual({ today: 0, last7Days: 0, lastAt: null });
     events.record('busy', 'one');
-    c.set(new Date(2026, 11, 7, 23, 58).getTime());
+    c.set(Date.UTC(2026, 11, 7, 23, 58));
     events.record('busy', 'two');
     events.record('sleep', 'not busy');
     expect(events.busy()).toEqual({
       today: 1,
       last7Days: 2,
-      lastAt: new Date(new Date(2026, 11, 7, 23, 58).getTime()).toISOString(),
+      lastAt: new Date(Date.UTC(2026, 11, 7, 23, 58)).toISOString(),
     });
-    c.set(new Date(2026, 11, 8, 0, 1).getTime());
+    c.set(Date.UTC(2026, 11, 8, 0, 1));
     expect(events.busy()).toMatchObject({ today: 0, last7Days: 2 });
     events.record('busy', 'three');
     expect(events.busy()).toMatchObject({ today: 1, last7Days: 3 });
-    c.set(new Date(2026, 11, 8, 10, 1).getTime());
+    c.set(Date.UTC(2026, 11, 8, 10, 1));
     expect(events.busy()).toMatchObject({ today: 1, last7Days: 2 });
     c.advance(7 * 24 * HOUR);
     expect(events.busy()).toEqual({
       today: 0,
       last7Days: 0,
-      lastAt: new Date(new Date(2026, 11, 8, 0, 1).getTime()).toISOString(),
+      lastAt: new Date(Date.UTC(2026, 11, 8, 0, 1)).toISOString(),
     });
   });
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { LiveWiki } from '../front-door/wiki-processes.ts';
 import type { WikiRecord } from '../front-door/wiki-table.ts';
 import type { SocketAnswer } from '../process-pool/pool.ts';
-import { createStatusCollector, type StatusCollectorDeps, vmRssOf } from './collector.ts';
+import { createStatusCollector, type StatusCollectorDeps } from './collector.ts';
 import {
   PUSH_FAILING_ATTENTION_MS,
   STATUS_CACHE_MS,
@@ -346,11 +346,38 @@ describe('front-door status collector', () => {
     expect(report.events).toEqual(events.list());
     expect(report.server.busy).toEqual(events.busy());
   });
-});
 
-describe('VmRSS from /proc/<pid>/status', () => {
-  it('reads the resident size in bytes', () => {
-    expect(vmRssOf('Name:\tnode\nVmRSS:\t  204800 kB\nThreads:\t11\n')).toBe(204800 * 1024);
-    expect(vmRssOf('Name:\tnode\n')).toBeUndefined();
+  it('turns new draft busy answers of a running wiki into busy events, once each', async () => {
+    let total = 0;
+    const r = rig([wiki(1, 'a')], [live('github-1')], async () => ({
+      status: 200,
+      body: JSON.stringify({ ...wikiProcessStatusFixture(), draftBusyAnswers: total }),
+    }));
+    const recorded: Array<{ kind: string; text: string; wiki?: string }> = [];
+    const events = {
+      list: () => [],
+      busy: () => ({ today: 0, last7Days: 0, lastAt: null }),
+      record: (kind: 'busy', text: string, key?: string) => {
+        recorded.push({ kind, text, ...(key === undefined ? {} : { wiki: key }) });
+      },
+    };
+    const collector = createStatusCollector({ ...r.deps, events, cacheMs: 0 });
+    await collector.collect();
+    expect(recorded).toEqual([]);
+    total = 2;
+    await collector.collect();
+    await collector.collect();
+    expect(recorded).toEqual([
+      {
+        kind: 'busy',
+        text: 'Answered "server busy" to a draft of github/team/a that could not start.',
+        wiki: 'github-1',
+      },
+      {
+        kind: 'busy',
+        text: 'Answered "server busy" to a draft of github/team/a that could not start.',
+        wiki: 'github-1',
+      },
+    ]);
   });
 });

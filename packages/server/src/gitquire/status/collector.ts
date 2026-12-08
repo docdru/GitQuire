@@ -7,7 +7,13 @@ import { draftsStatePath } from '../drafts/store.ts';
 import { hostKeyOf } from '../front-door/hosts.ts';
 import { REASON_TEXT } from '../front-door/pages.ts';
 import type { LiveWiki, WikiProcesses } from '../front-door/wiki-processes.ts';
-import { type WikiRecord, type WikiTable, wikiDir, wikiPrefix } from '../front-door/wiki-table.ts';
+import {
+  type WikiRecord,
+  type WikiTable,
+  wikiDir,
+  wikiName,
+  wikiPrefix,
+} from '../front-door/wiki-table.ts';
 import { INTERNAL_REQUEST_HEADER } from '../internal-request.ts';
 import {
   containerMemory,
@@ -16,6 +22,7 @@ import {
   type ReadMemory,
 } from '../process-pool/memory.ts';
 import { type SocketAnswer, socketGet } from '../process-pool/pool.ts';
+import { readProcRss } from './proc-rss.ts';
 import {
   type Attention,
   type BusyCounts,
@@ -42,6 +49,7 @@ type SocketGetWithHeaders = (
 interface StatusEventSource {
   list: () => StatusEvent[];
   busy: () => BusyCounts;
+  record?: (kind: 'busy', text: string, wiki?: string) => void;
 }
 
 interface VolumeUse {
@@ -90,16 +98,6 @@ function readTextOrUndefined(path: string): string | undefined {
   } catch {
     return undefined;
   }
-}
-
-export function vmRssOf(statusText: string): number | undefined {
-  const match = /^VmRSS:\s+(\d+)\s+kB$/m.exec(statusText);
-  return match === null ? undefined : Number(match[1]) * 1024;
-}
-
-function readProcRss(pid: number): number | undefined {
-  const text = readTextOrUndefined(`/proc/${pid}/status`);
-  return text === undefined ? undefined : vmRssOf(text);
 }
 
 function dataVolume(dataDir: string): VolumeUse | undefined {
@@ -268,6 +266,24 @@ export function createStatusCollector(deps: StatusCollectorDeps): StatusCollecto
     }
   }
 
+  const draftBusySeen = new Map<string, number>();
+
+  function noteDraftBusyAnswers(wiki: WikiRecord, live: LiveWiki, total: number): void {
+    const seenKey = `${wiki.key}:${live.pid ?? 'unknown'}`;
+    const seen = draftBusySeen.get(seenKey) ?? 0;
+    draftBusySeen.set(seenKey, Math.max(seen, total));
+    const added = total - seen;
+    if (added <= 0) return;
+    const record = deps.events?.record;
+    for (let i = 0; i < added; i++) {
+      record?.(
+        'busy',
+        `Answered "server busy" to a draft of ${wikiName(wiki)} that could not start.`,
+        wiki.key,
+      );
+    }
+  }
+
   async function wikiStatus(wiki: WikiRecord, live: LiveWiki | undefined): Promise<WikiStatus> {
     const host = deps.hostOf(wiki);
     const base = {
@@ -316,6 +332,7 @@ export function createStatusCollector(deps: StatusCollectorDeps): StatusCollecto
       connected: live.holds,
     };
     if (asked !== undefined) {
+      noteDraftBusyAnswers(wiki, live, asked.draftBusyAnswers);
       return {
         ...common,
         drafts: { open: asked.drafts.open, running: asked.drafts.running },

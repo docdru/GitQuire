@@ -359,7 +359,7 @@ function eventsSection(report: StatusReport, now: number): string {
       ? '<p class="empty">Nothing has happened since GitQuire started.</p>'
       : `<ul class="events">${items.join('')}</ul>`;
   const since = duration(now - Date.parse(report.server.startedAt));
-  return `<section aria-labelledby="events-label"><p class="label" id="events-label">Recent events</p>${list}<p class="small foot">Events since GitQuire last started, ${escapeHtml(since)} ago; times in UTC. Full logs: <code>docker logs gitquire</code>.</p></section>`;
+  return `<section aria-labelledby="events-label"><p class="label" id="events-label">Recent events</p>${list}<p class="small foot">Events since GitQuire last started, ${escapeHtml(since)} ago; times in UTC. Full logs: <code>docker compose logs gitquire</code>.</p></section>`;
 }
 
 function adminsSentence(viewer: StatusViewer): string {

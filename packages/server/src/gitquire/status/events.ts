@@ -25,9 +25,9 @@ export interface StatusEventsOptions {
   limit?: number;
 }
 
-function localMidnight(at: number): number {
+function utcMidnight(at: number): number {
   const day = new Date(at);
-  day.setHours(0, 0, 0, 0);
+  day.setUTCHours(0, 0, 0, 0);
   return day.getTime();
 }
 
@@ -76,7 +76,7 @@ export function createStatusEvents({
     list: () => [...ring].reverse(),
     busy() {
       const at = now();
-      const midnight = localMidnight(at);
+      const midnight = utcMidnight(at);
       const weekAgo = at - DAY_MS * 7;
       let today = 0;
       let last7Days = 0;
