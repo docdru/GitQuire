@@ -60,8 +60,8 @@ port from `server.ts`. Without host settings it shows a setup page instead (`set
   application; the callback stores the account in a signed session cookie (`door-session.ts`).
   A person can be signed in with several hosts at once.
 - **Access.** `access.ts` asks the host what access the person has to the wiki's repository and
-  caches the answer for five minutes. No access means no wiki; admin access on the repository makes
-  the person a wiki administrator.
+  caches the answer for five minutes. No access means no wiki; the Admin or Maintain role on GitHub
+  (on Forgejo, admin access) makes the person a wiki administrator.
 - **Wiki routing.** Wiki addresses look like `/w/<host>/<owner>/<repo>/…` (`translate.ts`). A
   renamed or moved repository redirects to its new address.
 - **Proxy.** For an open wiki, `toWiki` and `handleUpgrade` in `server.ts` make sure its process
@@ -93,9 +93,10 @@ process answers, and stops it gracefully.
   (default 256 MB, `0` for no limit), so one large wiki cannot take the whole container.
 - **Sleep.** A wiki nobody used for 30 minutes is stopped, but only after its stop-state route says
   everything is pushed and clean (`process-pool/stop-state.ts`). An open WebSocket keeps it awake.
-  Every 15 seconds the front door also reads the container's cgroup memory; above 80 % it puts the
-  longest-idle wiki to sleep (`process-pool/memory.ts`). If it cannot make room for a wiki that
-  needs to start, the visitor gets a "busy, try again in a minute" answer.
+- **Memory.** The front door reads the container's cgroup memory (`process-pool/memory.ts`). Before
+  it starts another wiki or draft above 80 %, it first puts the longest-idle one to sleep; if it
+  cannot make room, the visitor gets a "busy, try again in a minute" answer. While memory stays
+  above 80 %, it also puts wikis nobody has used for a minute to sleep, every 15 seconds.
 - **Wake.** The next request starts the process again. `front-door/branch-watch.ts` checks every
   10 minutes whether a sleeping wiki's branch moved on the host and wakes it, so mentions pushed
   through Git still reach people.
@@ -123,8 +124,11 @@ the rich tree into Markdown in `source`, the other parses Markdown changes into 
 three-way merge settles the case where both changed at once. `packages/server/src/persistence.ts`
 writes `source` to the `.md` file on disk and, every few seconds, records the work in progress per
 writer in a separate shadow repository (`shadow-repo.ts`), which is what page history and restore
-read. The other direction goes through `file-watcher.ts` and `external-change.ts`: when the file
-changes on disk, for example after a pull, the change is merged into the open document.
+read. GitQuire does not watch the content folder. The other direction is a re-read: after a pull
+or another Git move, when a browser reconnects to a page or asks for a refresh on focus, and when
+an administrator chooses **Re-read files**, the server rechecks the files on disk (`recheck` and
+`recheckPaths` in `file-watcher.ts`, which keeps the file index despite its name) and
+`external-change.ts` merges what changed into the open document.
 
 ## Markdown and the editor (core)
 
