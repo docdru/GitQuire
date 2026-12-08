@@ -25,6 +25,7 @@ import {
   lightTheme,
 } from '@/editor/extensions/nested-cm-extensions';
 import type { RawMdxNavDetail } from '@/editor/extensions/raw-mdx-nav-event';
+import { sourceHeadingRename } from '@/gitquire-links/heading-rename-source';
 import { useConfigContext } from '@/lib/config-provider';
 import { emitDiagnosticBreadcrumb } from '@/lib/diagnostic-breadcrumb';
 import { EDITOR_TOOLBAR_HEIGHT } from '@/lib/editor-toolbar-overlap';
@@ -226,6 +227,7 @@ export function SourceEditor({
                 yCollab(ytext, provider.awareness, { undoManager }),
                 keymap.of(yUndoManagerKeymap),
                 createSourceUndoFlipExtension({ docName: resolvedDocName, ytext, undoManager }),
+                sourceHeadingRename({ docName: resolvedDocName, ytext, undoManager }),
                 ...createNestedCMExtensions({
                   themeCompartment,
                   resolvedTheme,
