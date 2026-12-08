@@ -32,8 +32,6 @@ export function reviewRoute(path: string): ReviewRoute | undefined {
 }
 
 export function isAgentRequest(req: IncomingMessage): boolean {
-  const path = (req.url ?? '').split('?')[0] ?? '';
-  if (path === '/mcp' || path.startsWith('/mcp/')) return true;
   return (
     req.headers[REVIEW_AGENT_HEADER] !== undefined ||
     req.headers[MCP_HOSTED_AGENT_HEADER] !== undefined

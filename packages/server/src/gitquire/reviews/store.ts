@@ -9,6 +9,15 @@ interface StoreFile {
   threads: ReviewThread[];
   viewed: ViewedMarks;
   heads: Record<string, string>;
+  authors: Record<string, number>;
+}
+
+export const MAX_STORE_BYTES = 32 * 1024 * 1024;
+
+export class ReviewStoreFullError extends Error {
+  constructor() {
+    super('The review store is full.');
+  }
 }
 
 export interface ReviewStore {
@@ -16,7 +25,8 @@ export interface ReviewStore {
   thread: (slug: string, id: string) => ReviewThread | undefined;
   hasThreadId: (id: string) => boolean;
   hasCommentId: (id: string) => boolean;
-  putThread: (thread: ReviewThread) => void;
+  putThread: (thread: ReviewThread, author?: { commentId: string; personId: number }) => void;
+  authorOf: (commentId: string) => number | undefined;
   deleteThread: (slug: string, id: string) => void;
   viewedBy: (slug: string, person: string) => Record<string, string>;
   setViewed: (slug: string, person: string, path: string, sha: string | undefined) => void;
@@ -29,7 +39,7 @@ export function reviewsStatePath(projectDir: string): string {
 }
 
 function emptyFile(): StoreFile {
-  return { version: 1, threads: [], viewed: {}, heads: {} };
+  return { version: 1, threads: [], viewed: {}, heads: {}, authors: {} };
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -41,6 +51,15 @@ function stringMap(value: unknown): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [key, entry] of Object.entries(value)) {
     if (typeof entry === 'string') out[key] = entry;
+  }
+  return out;
+}
+
+function numberMap(value: unknown): Record<string, number> {
+  if (!isRecord(value)) return {};
+  const out: Record<string, number> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === 'number' && Number.isInteger(entry)) out[key] = entry;
   }
   return out;
 }
@@ -67,6 +86,7 @@ function load(file: string): StoreFile {
       threads: Array.isArray(parsed.threads) ? parsed.threads.filter(isThread) : [],
       viewed: viewedMarks(parsed.viewed),
       heads: stringMap(parsed.heads),
+      authors: numberMap(parsed.authors),
     };
   } catch {
     return emptyFile();
@@ -77,14 +97,28 @@ function copyThread(thread: ReviewThread): ReviewThread {
   return structuredClone(thread);
 }
 
-export function createReviewStore(file: string): ReviewStore {
+export function createReviewStore(file: string, maxBytes = MAX_STORE_BYTES): ReviewStore {
   const state = load(file);
 
-  function save(): void {
+  function write(text: string): void {
     mkdirSync(dirname(file), { recursive: true });
     const tmp = `${file}.tmp`;
-    writeFileSync(tmp, `${JSON.stringify(state, null, 2)}\n`);
+    writeFileSync(tmp, text);
     renameSync(tmp, file);
+  }
+
+  function serialized(): string {
+    return `${JSON.stringify(state, null, 2)}\n`;
+  }
+
+  function save(): void {
+    write(serialized());
+  }
+
+  function forgetAuthors(thread: ReviewThread | undefined, keep: ReadonlySet<string>): void {
+    for (const comment of thread?.comments ?? []) {
+      if (!keep.has(comment.id)) delete state.authors[comment.id];
+    }
   }
 
   function indexOf(slug: string, id: string): number {
@@ -100,15 +134,28 @@ export function createReviewStore(file: string): ReviewStore {
     hasThreadId: (id) => state.threads.some((thread) => thread.id === id),
     hasCommentId: (id) =>
       state.threads.some((thread) => thread.comments.some((comment) => comment.id === id)),
-    putThread: (thread) => {
+    putThread: (thread, author) => {
+      const before = { threads: state.threads.slice(), authors: { ...state.authors } };
       const index = indexOf(thread.draft, thread.id);
       if (index === -1) state.threads.push(copyThread(thread));
-      else state.threads[index] = copyThread(thread);
-      save();
+      else {
+        forgetAuthors(state.threads[index], new Set(thread.comments.map((comment) => comment.id)));
+        state.threads[index] = copyThread(thread);
+      }
+      if (author !== undefined) state.authors[author.commentId] = author.personId;
+      const text = serialized();
+      if (text.length > maxBytes) {
+        state.threads = before.threads;
+        state.authors = before.authors;
+        throw new ReviewStoreFullError();
+      }
+      write(text);
     },
+    authorOf: (commentId) => state.authors[commentId],
     deleteThread: (slug, id) => {
       const index = indexOf(slug, id);
       if (index === -1) return;
+      forgetAuthors(state.threads[index], new Set());
       state.threads.splice(index, 1);
       save();
     },

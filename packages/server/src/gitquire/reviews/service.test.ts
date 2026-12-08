@@ -143,6 +143,39 @@ describe('review threads', () => {
     expect(reviews.state(slug, ALICE).threads).toEqual([]);
   });
 
+  it('knows the writer by person id, not by a login someone else may take later', async () => {
+    const { slug } = await draftWith({ 'hello.md': 'changed\n' });
+    const thread = reviews.createThread(slug, alice, {
+      path: 'hello.md',
+      anchor: ANCHOR,
+      body: 'Mine',
+    });
+    const first = thread.comments[0]?.id as string;
+    const newAlice: ReviewActor = { user: { ...ALICE, id: 99, login: 'Alice' }, agent: false };
+    expect(() => makeReviews().editComment(slug, thread.id, first, newAlice, 'taken')).toThrow(
+      expect.objectContaining({ status: 403 }),
+    );
+    expect(
+      makeReviews().editComment(slug, thread.id, first, alice, 'still mine').comments[0]?.body,
+    ).toBe('still mine');
+  });
+
+  it('refuses new comments once the store is full', async () => {
+    const { slug } = await draftWith({ 'hello.md': 'changed\n' });
+    const small = createReviewService({
+      drafts,
+      store: createReviewStore(reviewsFile, 4000),
+      draftDir: (name) => instances.dir(name),
+      runGit: runGitSync,
+      log: silentLog,
+    });
+    const thread = small.createThread(slug, alice, { path: 'hello.md', anchor: ANCHOR, body: 'x' });
+    expect(() => small.reply(slug, thread.id, bob, 'y'.repeat(5000))).toThrow(
+      expect.objectContaining({ status: 507, code: 'reviews-full' }),
+    );
+    expect(small.state(slug, ALICE).threads[0]?.comments).toHaveLength(1);
+  });
+
   it('lets people resolve and reopen threads, but not agents', async () => {
     const { slug } = await draftWith({ 'hello.md': 'changed\n' });
     const thread = reviews.createThread(slug, aliceAgent, {

@@ -14,7 +14,7 @@ import {
   type Verdict,
   type VerdictKind,
 } from './model.ts';
-import type { ReviewStore } from './store.ts';
+import { type ReviewStore, ReviewStoreFullError } from './store.ts';
 
 export interface ReviewActor {
   user: SessionUser;
@@ -74,10 +74,6 @@ function personKey(user: SessionUser): string {
   return String(user.id);
 }
 
-function sameLogin(a: string, b: string): boolean {
-  return a.toLowerCase() === b.toLowerCase();
-}
-
 export function createReviewService(deps: ReviewServiceDeps): ReviewService {
   const { drafts, store, runGit } = deps;
   const now = deps.now ?? (() => new Date());
@@ -85,6 +81,20 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
 
   function stamp(): string {
     return now().toISOString();
+  }
+
+  function put(thread: ReviewThread, added?: { comment: ReviewComment; by: SessionUser }): void {
+    try {
+      store.putThread(
+        thread,
+        added === undefined ? undefined : { commentId: added.comment.id, personId: added.by.id },
+      );
+    } catch (err) {
+      if (err instanceof ReviewStoreFullError) {
+        throw new DraftError(507, 'reviews-full', 'There is no room for more review comments.');
+      }
+      throw err;
+    }
   }
 
   function refuseAgent(actor: ReviewActor, what: string): void {
@@ -231,8 +241,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     if (index === -1) {
       throw new DraftError(404, 'comment-not-found', 'There is no such comment.');
     }
-    const comment = thread.comments[index] as ReviewComment;
-    if (!sameLogin(comment.login, actor.user.login)) {
+    if (store.authorOf(commentId) !== actor.user.id) {
       throw new DraftError(403, 'not-your-comment', 'You can only change your own comments.');
     }
     return index;
@@ -244,6 +253,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     if (store.threadsOf(slug).length >= MAX_THREADS_PER_DRAFT) {
       throw new DraftError(409, 'too-many-threads', 'This draft has too many review threads.');
     }
+    const comment = commentBy(actor.user, input.body);
     const thread: ReviewThread = {
       id: newId('r', store.hasThreadId),
       draft: slug,
@@ -252,9 +262,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
       ...(input.suggestion === undefined
         ? {}
         : { suggestion: { replace: input.suggestion.replace, status: 'open' as const } }),
-      comments: [commentBy(actor.user, input.body)],
+      comments: [comment],
     };
-    store.putThread(thread);
+    put(thread, { comment, by: actor.user });
     return thread;
   }
 
@@ -263,8 +273,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     if (thread.comments.length >= MAX_COMMENTS_PER_THREAD) {
       throw new DraftError(409, 'too-many-comments', 'This thread has too many comments.');
     }
-    thread.comments.push(commentBy(actor.user, body));
-    store.putThread(thread);
+    const comment = commentBy(actor.user, body);
+    thread.comments.push(comment);
+    put(thread, { comment, by: actor.user });
     return thread;
   }
 
@@ -279,7 +290,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     const index = ownComment(thread, commentId, actor);
     const comment = thread.comments[index] as ReviewComment;
     thread.comments[index] = { ...comment, body, editedAt: stamp() };
-    store.putThread(thread);
+    put(thread);
     return thread;
   }
 
@@ -288,7 +299,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     const index = ownComment(thread, commentId, actor);
     thread.comments.splice(index, 1);
     if (thread.comments.length === 0) store.deleteThread(slug, id);
-    else store.putThread(thread);
+    else put(thread);
   }
 
   function resolve(slug: string, id: string, actor: ReviewActor, resolved: boolean): ReviewThread {
@@ -296,7 +307,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     const thread = openThread(slug, id);
     if (resolved) thread.resolved = { by: actor.user.login, at: stamp() };
     else delete thread.resolved;
-    store.putThread(thread);
+    put(thread);
     return thread;
   }
 

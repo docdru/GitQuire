@@ -16,6 +16,7 @@ import {
   PROXIED_PRINCIPAL_HEADER,
   proxiedUser,
 } from '../request-person.ts';
+import { REVIEW_AGENT_HEADER } from '../reviews/http.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { plainGitRemote } from './remote.ts';
 import { createDraftService, type DraftService } from './service.ts';
@@ -188,6 +189,25 @@ describe('drafts HTTP', () => {
     expect(out.headers[FORWARDED_VIEW_HEADER]).toBe('plan');
     const live = await call('/?draft=live', { headers: { accept: 'text/html' } });
     expect(live.headers[FORWARDED_VIEW_HEADER]).toBe('');
+  });
+
+  it('refuses verdicts from assistants but takes them from people', async () => {
+    await service.create(ALICE, 'Plan');
+    for (const header of [REVIEW_AGENT_HEADER, 'x-ok-hosted-agent']) {
+      const refused = await call('/api/gitquire/drafts/plan/review', {
+        method: 'POST',
+        body: { verdict: 'approved', note: '' },
+        headers: { [header]: '1' },
+      });
+      expect(refused.status).toBe(403);
+    }
+    expect(service.get('plan')?.reviews).toEqual([]);
+    const given = await call('/api/gitquire/drafts/plan/review', {
+      method: 'POST',
+      body: { verdict: 'comment', note: 'Looks fine' },
+    });
+    expect(given.status).toBe(200);
+    expect(service.get('plan')?.reviews).toMatchObject([{ login: 'alice', verdict: 'comment' }]);
   });
 
   it('leaves the live wiki alone when no draft is open', async () => {
