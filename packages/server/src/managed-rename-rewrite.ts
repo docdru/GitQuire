@@ -1134,6 +1134,7 @@ export function rewriteHeadingLinks(
     '',
     '',
     wikiRewriter(true),
+    { samePageLinks: samePage },
   );
   const wikiPass = rewriteWikiLinksForDocumentRename(body, '', '', wikiRewriter(false), {
     samePageLinks: samePage,
