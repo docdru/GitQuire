@@ -81,6 +81,7 @@ export interface ProcessPool {
   hold: (id: string) => () => void;
   isRunning: (id: string) => boolean;
   running: () => string[];
+  pid: (id: string) => number | undefined;
   unheld: () => Array<{ id: string; idleSinceMs: number }>;
   stop: (id: string) => Promise<void>;
   halt: (id: string) => Promise<void>;
@@ -361,6 +362,7 @@ export function createProcessPool(deps: ProcessPoolDeps): ProcessPool {
     },
     isRunning: (id) => entries.has(id),
     running: () => [...entries.keys()],
+    pid: (id) => entries.get(id)?.child.pid,
     unheld: () =>
       [...entries]
         .filter(([, entry]) => entry.holds === 0)
