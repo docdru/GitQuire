@@ -644,11 +644,13 @@ Two buttons act on one wiki. Both are written to the events with the administrat
 
 - **Put to sleep** stops a running wiki now, the same way it stops after being idle. It refuses
   while people have the wiki open or work is not pushed yet.
-- **Sync now** asks the wiki to pull and push right away instead of waiting for the next round, for
-  example after you fixed a token. A disconnected wiki has no button; reconnect it first.
+- **Sync now** asks a running wiki to pull and push right away instead of waiting for the next
+  round, for example after you fixed a token. An asleep wiki is not woken for it: it syncs when
+  someone next opens it. A disconnected wiki has no button; reconnect it first.
 
 **Recent events** lists the last 200 of: wikis put to sleep, started or failing to start, busy
-answers, failed pushes, disconnected wikis and the buttons above. They are kept in memory since
+answers, disconnected wikis and the buttons above. A failing push shows as a "needs a look"
+notice and in the wiki's row instead. They are kept in memory since
 GitQuire last started and are gone after a restart. The full log is still
 `docker compose logs gitquire`.
 

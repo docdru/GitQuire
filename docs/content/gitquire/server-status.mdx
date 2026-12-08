@@ -38,13 +38,14 @@ its last sync is read from the volume.
 
 - **Put to sleep** stops a running wiki now. It refuses while people have the wiki open or work is
   not pushed yet.
-- **Sync now** asks the wiki to pull and push right away, for example after you fixed a token.
+- **Sync now** asks a running wiki to pull and push right away, for example after you fixed a
+  token. An asleep wiki is not woken for it; it syncs when someone next opens it.
 
 Both are written to the events with the administrator's login.
 
 ## Events and JSON
 
-**Recent events** lists the last 200 sleeps, starts, failed starts, busy answers, failed pushes,
+**Recent events** lists the last 200 sleeps, starts, failed starts, busy answers,
 disconnections and button presses since GitQuire last started; a restart clears them. The full log
 is still `docker compose logs gitquire`.
 
