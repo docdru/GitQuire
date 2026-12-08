@@ -3691,9 +3691,10 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     actor: RenameAttributionActor,
     defaultSummarySubject: string,
     entries: readonly RenameAttributionEntry[],
-    options: { context: string; onAnonymous?: () => void },
+    options: { context: string; onAnonymous?: () => void; countWrite?: boolean },
   ): SummaryResponse | undefined {
     if (entries.length === 0) return undefined;
+    const countWrite = options.countWrite ?? true;
     switch (actor.kind) {
       case 'agent': {
         const agentProvidedSummary = actor.summary.kind === 'value';
@@ -3717,8 +3718,10 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             i === 0 ? fields.stored : undefined,
           );
         }
-        incrementAgentWriteCalls();
-        countNormalizedSummary(effectiveNormalized, !agentProvidedSummary);
+        if (countWrite) {
+          incrementAgentWriteCalls();
+          countNormalizedSummary(effectiveNormalized, !agentProvidedSummary);
+        }
         for (const { docName } of entries) {
           flushDocToGit(docName, 'rename-path');
         }
@@ -3738,7 +3741,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             i === 0 ? fields.stored : undefined,
           );
         }
-        countNormalizedSummary(actor.summary, false);
+        if (countWrite) countNormalizedSummary(actor.summary, false);
         for (const { docName } of entries) {
           flushDocToGit(docName, 'rename-path');
         }
@@ -3801,7 +3804,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
         { ...actor, summary: normalizeSummary(undefined) },
         subject,
         rewrittenDocNames.map((docName) => ({ docName, subject })),
-        { context: 'agentHeadingRename' },
+        { context: 'agentHeadingRename', countWrite: false },
       );
       void commitOkArtifactWrite('agent-heading-rename');
     },

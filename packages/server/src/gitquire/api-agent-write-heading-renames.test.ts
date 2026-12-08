@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import type { BootedServer } from '../boot.ts';
 import { bootCompositionRig, rawRequest } from '../composition-rig.test-helper.ts';
+import { __formatContributorsForTests } from '../contributor-tracker.ts';
+import { getMetrics } from '../metrics.ts';
 
 let root: string;
 let server: BootedServer;
@@ -13,7 +15,17 @@ const guide = (heading: string, selfLink: string): string =>
 const plan = (page: string, slug: string): string =>
   `See [[${page}#${slug}]] and [how](${page}.md#${slug}).\n`;
 
-const CASES = ['write', 'edit', 'batch', 'self-fixed', 'quiet', 'many', 'legacy', 'race'] as const;
+const CASES = [
+  'write',
+  'edit',
+  'batch',
+  'self-fixed',
+  'quiet',
+  'many',
+  'legacy',
+  'race',
+  'metrics',
+] as const;
 
 function seed(dir: string): void {
   for (const name of CASES) {
@@ -111,6 +123,25 @@ describe('agent writes that rename a heading update the links to it', () => {
         message: 'Updated links to renamed headings in: write-plan.md',
       },
     ]);
+  });
+
+  test('a write that renames a heading counts once in the metrics and credits the linking page', async () => {
+    const before = getMetrics();
+    await request('/api/agent-write-md', {
+      docName: 'metrics-guide',
+      markdown: guide('Setup', 'install'),
+      position: 'replace',
+      agentId: 'heading-metrics',
+    });
+
+    expect(read('metrics-plan')).toBe(plan('metrics-guide', 'setup'));
+    const after = getMetrics();
+    expect(after.agentWriteCalls - before.agentWriteCalls).toBe(1);
+    expect(after.summariesProvided - before.summariesProvided).toBe(0);
+    const credited = __formatContributorsForTests()
+      .split('\n')
+      .filter((line) => line.includes('heading-metrics'));
+    expect(credited.join('\n')).toContain('"metrics-plan"');
   });
 
   test('edit of a heading line rewrites the links', async () => {
