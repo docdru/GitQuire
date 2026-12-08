@@ -14,7 +14,8 @@
 [Documentation](https://docdru.github.io/GitQuire/docs/gitquire/overview) ·
 [Deploy](./DEPLOY.md) ·
 [Roadmap](#roadmap) ·
-[Contributing](./CONTRIBUTING.md)
+[Contributing](./CONTRIBUTING.md) ·
+[Discussions](https://github.com/docdru/GitQuire/discussions)
 
 </div>
 
