@@ -91,12 +91,16 @@ mkdirSync(outDir, { recursive: true });
 
 let exitCode = 0;
 let browser;
+function stopAndExit(code) {
+  stopAll();
+  process.exit(code);
+}
 process.on('exit', stopAll);
-process.on('SIGINT', () => process.exit(130));
-process.on('SIGTERM', () => process.exit(143));
+process.on('SIGINT', () => stopAndExit(130));
+process.on('SIGTERM', () => stopAndExit(143));
 process.on('uncaughtException', (error) => {
   console.error(error.stack ?? String(error));
-  process.exit(1);
+  stopAndExit(1);
 });
 
 try {

@@ -51,11 +51,28 @@ function writeStep(source, work, steps, index) {
   }
 }
 
+function checkHiddenLines(source, steps, wikiName) {
+  for (const step of steps) {
+    for (const [path, lines] of Object.entries(step.lines ?? {})) {
+      const fileLines = readFileSync(join(source, path), 'utf8').split('\n');
+      for (const line of lines) {
+        const count = fileLines.filter((fileLine) => fileLine === line).length;
+        if (count !== 1) {
+          throw new Error(
+            `seed history ${wikiName}/${path}: line must occur exactly once, found ${count}: ${JSON.stringify(line)}`,
+          );
+        }
+      }
+    }
+  }
+}
+
 export function buildSeedRepos(workRoot, config = readSeedConfig()) {
   const bares = {};
   for (const wiki of config.wikis) {
     const source = join(seedDir, wiki.name);
     const steps = config.history[wiki.name] ?? [{ author: config.admin, message: 'Seed' }];
+    checkHiddenLines(source, steps, wiki.name);
     const work = join(workRoot, 'work', wiki.name);
     mkdirSync(work, { recursive: true });
     git(['init', '-q', '--initial-branch', 'main', work], workRoot);
