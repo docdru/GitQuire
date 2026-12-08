@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { type ChatFormat, guessChatFormat, isChatFormat } from './chat-notifier.ts';
+import { parseOwnWebhookUrl } from './chat-webhook-guard.ts';
 import { createSealer, isSealedText, type SealedText } from './sealing.ts';
 
 const SEAL_INFO = 'gitquire-chat-webhook-v1';
@@ -35,6 +36,13 @@ export class ChatWebhookLockedError extends Error {
   constructor() {
     super('The chat address cannot be sealed right now; try again in a moment.');
     this.name = 'ChatWebhookLockedError';
+  }
+}
+
+export class ChatWebhookAddressError extends Error {
+  constructor() {
+    super('Only an https:// chat address without a user name or password can be saved.');
+    this.name = 'ChatWebhookAddressError';
   }
 }
 
@@ -151,9 +159,11 @@ export function createChatWebhookStore(
       return createSealer(key, SEAL_INFO).open(current.sealedUrl, SEAL_CONTEXT);
     },
     setOwn(url, format, by, now) {
+      const checked = parseOwnWebhookUrl(url);
+      if (!checked.ok) throw new ChatWebhookAddressError();
       const key = secret();
       if (key === undefined) throw new ChatWebhookLockedError();
-      const parsed = new URL(url);
+      const parsed = checked.url;
       return write({
         version: 1,
         mode: 'own',

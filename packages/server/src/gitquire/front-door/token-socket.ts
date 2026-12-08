@@ -42,7 +42,11 @@ function createTokenHandler(
     const secret = req.headers[INTERNAL_REQUEST_HEADER];
     const key = typeof secret === 'string' ? deps.wikiOfSecret(secret) : undefined;
     if (asksForWebhookKey) {
-      if (key === undefined || deps.chatWebhookKeyOf === undefined) {
+      if (
+        key === undefined ||
+        deps.chatWebhookKeyOf === undefined ||
+        deps.repoOf(key) === undefined
+      ) {
         sendJson(res, 403, { error: 'unknown-wiki' });
         return;
       }

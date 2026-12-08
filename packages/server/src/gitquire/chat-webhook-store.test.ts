@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  ChatWebhookAddressError,
   ChatWebhookLockedError,
   chatWebhookPath,
   createChatWebhookStore,
@@ -69,6 +70,21 @@ describe('per-wiki chat webhook store', () => {
     const locked = createChatWebhookStore(file, () => undefined);
     expect(() => locked.setOwn(SLACK, undefined, 'bob', at)).toThrow(ChatWebhookLockedError);
     expect(store.url()).toBe('https://chat.acme.com/hooks/abc');
+  });
+
+  it('refuses to seal an address that is not https or carries credentials', () => {
+    const file = chatWebhookPath(project());
+    const store = createChatWebhookStore(file, () => SECRET);
+    for (const bad of [
+      'http://hooks.slack.com/services/T000/B000/abc',
+      'https://user:pass@chat.acme.com/hooks/abc',
+      'https://user@chat.acme.com/hooks/abc',
+      'ftp://chat.acme.com/hooks/abc',
+      'not a url',
+    ]) {
+      expect(() => store.setOwn(bad, undefined, 'bob', at)).toThrow(ChatWebhookAddressError);
+    }
+    expect(store.read()).toEqual({ kind: 'none' });
   });
 
   it('switches to the server channel or off, dropping its own address, and removes the file', () => {
