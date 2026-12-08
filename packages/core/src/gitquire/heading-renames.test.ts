@@ -85,6 +85,54 @@ describe('detectHeadingRenames', () => {
       [rename('notes-1', 'notes', 'Notes')],
     ],
     [
+      'a duplicate inserted above an existing heading',
+      page('# Guide', '', '## Notes', '', 'Old notes.'),
+      page('# Guide', '', '## Notes', '', '## Notes', '', 'Old notes.'),
+      [rename('notes', 'notes-1', 'Notes')],
+    ],
+    [
+      'a duplicate inserted below an existing heading',
+      page('# Guide', '', '## Notes', '', 'Old notes.'),
+      page('# Guide', '', '## Notes', '', 'Old notes.', '', '## Notes', '', 'New notes.'),
+      [],
+    ],
+    [
+      'a duplicate inserted between two existing duplicates',
+      page('## Notes', '', 'First.', '', '## Notes', '', 'Second.'),
+      page(
+        '## Notes',
+        '',
+        'First.',
+        '',
+        '## Notes',
+        '',
+        'Inserted.',
+        '',
+        '## Notes',
+        '',
+        'Second.',
+      ),
+      [rename('notes-1', 'notes-2', 'Notes')],
+    ],
+    [
+      'a duplicate inserted above a heading whose section also changed, which keeps the first match',
+      page('# Guide', '', 'Intro.', '', '## Notes', '', 'Old notes.', '', '# End'),
+      page(
+        '# Guide',
+        '',
+        'Intro.',
+        '',
+        '## Notes',
+        '',
+        '## Notes',
+        '',
+        'Edited notes.',
+        '',
+        '# End',
+      ),
+      [],
+    ],
+    [
       'a heading inside a code fence',
       page('# Guide', '', '```md', '## Install', '```', '', '## Usage'),
       page('# Guide', '', '```md', '## Setup', '```', '', '## Usage'),
@@ -136,6 +184,15 @@ describe('detectHeadingRenames', () => {
     expect(detectHeadingRenames(before, after)).toEqual(expected);
   });
 
+  test('agrees with the editor when a duplicate is inserted above a heading', () => {
+    expect(
+      detectHeadingRenames(
+        '## Intro\n\nSee [[#intro]].\n',
+        '## Intro\n\n## Intro\n\nSee [[#intro]].\n',
+      ),
+    ).toEqual([rename('intro', 'intro-1', 'Intro')]);
+  });
+
   test('keeps the slug but drops a text over 1000 characters', () => {
     const long = `${'!'.repeat(1001)} end`;
     expect(detectHeadingRenames(page('## Short'), page(`## ${long}`))).toEqual([
@@ -144,13 +201,22 @@ describe('detectHeadingRenames', () => {
   });
 
   test('reads a heading between HTML comment lines as the editor shows it', () => {
-    expect(markdownHeadings(page('## Install', '', '<!--', '## Old', '-->'))).toEqual(
-      markdownHeadings(page('## Install', '', '## Old')),
+    const headings = (markdown: string) =>
+      markdownHeadings(markdown).map(({ level, text, slug }) => ({ level, text, slug }));
+    expect(headings(page('## Install', '', '<!--', '## Old', '-->'))).toEqual(
+      headings(page('## Install', '', '## Old')),
     );
   });
 });
 
 describe('detectHeadingRenamesBetween', () => {
+  test('keeps the first of equal duplicates when their sections give no hint', () => {
+    const notes: HeadingEntry = { level: 2, text: 'Notes', slug: 'notes' };
+    expect(detectHeadingRenamesBetween([notes], [notes, { ...notes, slug: 'notes-1' }])).toEqual(
+      [],
+    );
+  });
+
   test('gives up past the alignment cap', () => {
     const headings = (prefix: string): HeadingEntry[] =>
       Array.from({ length: 2001 }, (_, index) => ({
