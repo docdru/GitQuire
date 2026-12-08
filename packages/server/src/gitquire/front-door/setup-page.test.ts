@@ -72,6 +72,7 @@ describe('the set-up page', () => {
     expect(page.text).toContain('https://wiki.example.org/auth/github/callback');
     expect(page.text).toContain('https://wiki.example.org/auth/lab/callback');
     expect(page.text).toContain('GITQUIRE_HOST_GITHUB_CLIENT_ID');
+    expect(page.text).toContain('GITQUIRE_HOST_GITHUB_ADMINS');
     expect(page.text).toContain('GITQUIRE_HOST_LAB_URL');
     expect(page.text).toContain('GITQUIRE_HOST_LAB_ADMINS');
     expect(page.text).toContain('"Describe your Git hosts"');

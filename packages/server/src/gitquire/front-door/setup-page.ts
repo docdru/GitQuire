@@ -17,7 +17,7 @@ function hostSteps(key: string, externalUrl: URL | undefined): string {
   const parts: string[] = [];
   if (!forgejoLike) {
     parts.push(
-      `<p><strong>On GitHub</strong> (key <code>${escapeHtml(key)}</code>): create a GitHub App with the callback address <code>${callback}</code>, the repository permissions Contents and Pull requests (read and write), Metadata (read), and the account permission Email addresses (read). Install it on the owners whose repositories become wikis. Then set <code>${name}_CLIENT_ID</code>, <code>${name}_CLIENT_SECRET</code>, <code>${name}_APP_ID</code>, <code>${name}_APP_PRIVATE_KEY_FILE</code> and <code>${name}_ALLOWED_OWNERS</code>${githubLike ? '' : `, and <code>${name}_KIND=github</code>`}.</p>`,
+      `<p><strong>On GitHub</strong> (key <code>${escapeHtml(key)}</code>): create a GitHub App with the callback address <code>${callback}</code>, the repository permissions Contents and Pull requests (read and write), Metadata (read), and the account permission Email addresses (read). Install it on the owners whose repositories become wikis. Then set <code>${name}_CLIENT_ID</code>, <code>${name}_CLIENT_SECRET</code>, <code>${name}_APP_ID</code>, <code>${name}_APP_PRIVATE_KEY_FILE</code>, <code>${name}_ALLOWED_OWNERS</code> and <code>${name}_ADMINS</code> (your own login, to see disconnected wikis and remove them)${githubLike ? '' : `, and <code>${name}_KIND=github</code>`}.</p>`,
     );
   }
   if (!githubLike) {
