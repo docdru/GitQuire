@@ -56,7 +56,11 @@ export interface Drafts {
 }
 
 export interface LiveServerHandle {
-  current?: { pull: () => Promise<unknown>; reread: () => Promise<unknown> };
+  current?: {
+    pull: () => Promise<unknown>;
+    reread: () => Promise<unknown>;
+    sync?: () => boolean;
+  };
 }
 
 function pullLiveSoon(env: Env, live: LiveServerHandle | undefined): void {

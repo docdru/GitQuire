@@ -604,7 +604,7 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
       if (sessions.size >= maxSessions) {
         deps.events?.record(
           'busy',
-          `Answered "too many active MCP sessions" (${maxSessions}) to an AI assistant of ${person.login}.`,
+          `Answered "too many active MCP sessions" (${maxSessions}) to an AI assistant.`,
         );
         writePlain(res, 503, 'Too many active MCP sessions');
         return;

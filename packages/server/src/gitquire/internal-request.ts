@@ -67,6 +67,20 @@ export function isInternalRequest(req: Pick<IncomingMessage, 'headers'>): boolea
   return given.length === secret.length && timingSafeEqual(given, secret);
 }
 
+export function isDirectInternalRequest(req: Pick<IncomingMessage, 'headers'>): boolean {
+  if (!isInternalRequest(req)) return false;
+  return !Object.keys(req.headers).some((name) => {
+    const lower = name.toLowerCase();
+    return lower.startsWith('x-gitquire-') && lower !== INTERNAL_REQUEST_HEADER;
+  });
+}
+
+export const INTERNAL_ONLY_PATHS: ReadonlySet<string> = new Set([
+  '/api/gitquire/stop-state',
+  '/api/gitquire/status',
+  '/api/gitquire/sync-now',
+]);
+
 export const SECRET_PIPE_STDIO: StdioOptions = ['inherit', 'inherit', 'inherit', 'pipe'];
 
 export function secretPipeEnv<T extends Record<string, string | undefined>>(env: T): T {

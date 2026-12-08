@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { pathOf, sendJson } from '../http-util.ts';
-import { INTERNAL_REQUEST_HEADER, isInternalRequest } from '../internal-request.ts';
+import { isDirectInternalRequest } from '../internal-request.ts';
 import { readProcRss } from './proc-rss.ts';
 import { WIKI_STATUS_PATH, type WikiProcessStatus, WikiProcessStatusSchema } from './report.ts';
 import { type SyncStatusSource, syncSummaryFromStatus } from './sync-summary.ts';
@@ -39,19 +39,12 @@ export function wikiProcessStatus(deps: WikiStatusDeps): WikiProcessStatus {
   };
 }
 
-function forwardedForSomeone(req: IncomingMessage): boolean {
-  return Object.keys(req.headers).some((name) => {
-    const lower = name.toLowerCase();
-    return lower.startsWith('x-gitquire-') && lower !== INTERNAL_REQUEST_HEADER;
-  });
-}
-
 export function createWikiStatusRoute(
   answer: () => WikiProcessStatus,
 ): (req: IncomingMessage, res: ServerResponse) => boolean {
   return (req, res) => {
     if (pathOf(req).path !== WIKI_STATUS_PATH) return false;
-    if (!isInternalRequest(req) || forwardedForSomeone(req)) {
+    if (!isDirectInternalRequest(req)) {
       sendJson(res, 403, { error: 'internal-only' });
       return true;
     }

@@ -83,9 +83,19 @@ describe('renderStatusPage', () => {
   test('the reload script carries no data from the report', () => {
     const page = renderStatusPage(statusReportFixture(), viewer, NOW);
     const script = /<script>(.*?)<\/script>/.exec(page)?.[1] ?? '';
-    expect(script).toContain('location.reload()');
+    expect(script).toContain('location.replace(location.pathname)');
     expect(script).toContain('30000');
     expect(script).not.toMatch(/handbook|family|1\.4\.0|docdru/);
+  });
+
+  test('shows a fixed sentence for a known action result and nothing for anything else', () => {
+    const slept = renderStatusPage(statusReportFixture(), viewer, NOW, 'slept');
+    expect(slept).toContain('The wiki was put to sleep.');
+    const asleep = renderStatusPage(statusReportFixture(), viewer, NOW, 'asleep');
+    expect(asleep).toContain('so it was not synced');
+    const odd = renderStatusPage(statusReportFixture(), viewer, NOW, '<script>x</script>');
+    expect(odd).not.toContain('<script>x');
+    expect(odd).not.toContain('class="notice done"');
   });
 
   test('copes with a server that cannot read memory, the volume or MCP sessions', () => {

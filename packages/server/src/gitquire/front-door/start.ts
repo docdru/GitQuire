@@ -1,6 +1,7 @@
 import { chmodSync, mkdirSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { join, resolve } from 'node:path';
+import { RUNTIME_VERSION } from '../../version-constants.ts';
 import type { GateLogger } from '../access-gate.ts';
 import { deriveChatKeySecret, derivePeopleKeySecret } from '../chat/key-secret.ts';
 import { createAppJwt } from '../github-app.ts';
@@ -17,7 +18,9 @@ import { personSettings } from '../people/settings.ts';
 import { createPeopleStore, frontDoorPeopleRoot } from '../people/store.ts';
 import { createPersonTickets } from '../people/ticket.ts';
 import { ProcessHeapSettingError, processHeapMb } from '../process-pool/pool.ts';
+import { createStatusCollector } from '../status/collector.ts';
 import { createStatusEvents, type StatusEvents, withDisconnectEvents } from '../status/events.ts';
+import { syncSummaryFromState } from '../status/sync-summary.ts';
 import { UploadLimitSettingError, uploadMaxMb } from '../upload-limit.ts';
 import { singleWikiMarker } from '../volume-markers.ts';
 import { createWikiAccess } from './access.ts';
@@ -525,7 +528,20 @@ export async function startFrontDoor(
   agents.sweep.runOnce().catch((err: unknown) => {
     log.warn({ err }, '[gitquire-agents] initial access check failed');
   });
+  const statusCollector = createStatusCollector({
+    version: RUNTIME_VERSION,
+    startedAt: Date.now(),
+    dataDir: settings.dataDir,
+    table,
+    hostOf: (wiki) => hosts.of(wiki),
+    processes,
+    syncSummaryFromState,
+    heapLimitMb: heapMb,
+    mcpSessions: () => agents.mcpSessions(),
+    events,
+  });
   const door = createFrontDoor({
+    collectStatus: statusCollector.collect,
     settings,
     hosts,
     table,

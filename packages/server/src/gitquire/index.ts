@@ -44,6 +44,7 @@ import { createRepoPin, type RepoPin } from './repo-pin.ts';
 import type { RequestPerson } from './request-person.ts';
 import { createGitQuireRoutes } from './routes.ts';
 import { setAdminResolver } from './settings-admin.ts';
+import { createSyncNowRoute } from './status/sync-now-route.ts';
 import type { SyncStatusSource } from './status/sync-summary.ts';
 import { createWikiStatusRoute, wikiProcessStatus } from './status/wiki-status.ts';
 
@@ -347,11 +348,13 @@ export function createGitQuireHttp(
       syncStatus: () => options.syncStatus?.(),
     }),
   );
+  const syncNow = createSyncNowRoute(() => options.liveServer?.current?.sync?.() ?? false);
   return {
     handleRequest: (req, res) =>
       (gate?.handleRequest(req, res) ?? false) ||
       stopState(req, res) ||
       status(req, res) ||
+      syncNow(req, res) ||
       (drafts?.http.handleRequest(req, res) ?? false) ||
       (chat?.handle(req, res) ?? false) ||
       routes.handle(req, res),

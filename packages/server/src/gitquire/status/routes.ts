@@ -13,6 +13,7 @@ export interface StatusAnswer {
   collect: () => Promise<StatusReport>;
   viewer: StatusViewer;
   now: number;
+  done?: string;
   fail: (err: unknown) => void;
 }
 
@@ -33,7 +34,7 @@ export function answerStatus(res: ServerResponse, path: string, input: StatusAns
       );
       if (path === ADMIN_STATUS_API) sendJson(res, 200, shown, { ...STATUS_HEADERS });
       else
-        sendHtmlDocument(res, 200, renderStatusPage(shown, input.viewer, input.now), {
+        sendHtmlDocument(res, 200, renderStatusPage(shown, input.viewer, input.now, input.done), {
           ...STATUS_HEADERS,
         });
     })

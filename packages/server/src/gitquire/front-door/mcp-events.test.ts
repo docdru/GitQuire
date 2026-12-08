@@ -84,7 +84,7 @@ describe('busy answers of /mcp in the event log', () => {
     expect(r.events.list()).toEqual([
       expect.objectContaining({
         kind: 'busy',
-        text: 'Answered "too many active MCP sessions" (0) to an AI assistant of alice.',
+        text: 'Answered "too many active MCP sessions" (0) to an AI assistant.',
       }),
     ]);
     expect(r.events.list()[0]?.wiki).toBeUndefined();

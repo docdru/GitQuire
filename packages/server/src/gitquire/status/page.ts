@@ -35,6 +35,7 @@ const STATUS_STYLE = `${PAGE_BASE_STYLE}${[
   'main{max-width:64rem;margin:0 auto;padding:8vh 1.5rem 3rem;display:flex;flex-direction:column;gap:2.25rem}',
   'section{min-width:0}',
   '.notices{display:flex;flex-direction:column;gap:.5rem}',
+  '.notice.done{border-left-color:var(--blob)}',
   '.notice{display:flex;gap:.75rem;align-items:baseline;padding:.75rem 1rem;border:1px solid var(--border);border-left:3px solid var(--warn);border-radius:.75rem;font-size:.875rem;overflow-wrap:anywhere}',
   '.tiles{display:grid;gap:1rem;grid-template-columns:repeat(12,1fr)}',
   '.tile{grid-column:span 3;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:1rem;background:var(--card);display:flex;flex-direction:column;gap:.25rem}',
@@ -78,7 +79,7 @@ const STATUS_STYLE = `${PAGE_BASE_STYLE}${[
   '@media (max-width:720px){.tile,.tile.wide,.tile.third{grid-column:span 6}}',
 ].join('')}`;
 
-const RELOAD_SCRIPT = `<script>(function(){var since=Date.now();setInterval(function(){if(document.visibilityState==='visible'&&Date.now()-since>=${STATUS_RELOAD_MS})location.reload()},1000)})()</script>`;
+const RELOAD_SCRIPT = `<script>(function(){var since=Date.now();setInterval(function(){if(document.visibilityState==='visible'&&Date.now()-since>=${STATUS_RELOAD_MS})location.replace(location.pathname)},1000)})()</script>`;
 
 function plural(count: number, one: string, many = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`;
@@ -370,10 +371,28 @@ function adminsSentence(viewer: StatusViewer): string {
     : `Only server administrators see this page: ${parts.join(', ')}.`;
 }
 
+const ACTION_NOTICES: Readonly<Record<string, string>> = {
+  slept: 'The wiki was put to sleep.',
+  refused: 'The wiki was not put to sleep: people are connected or its work is not pushed yet.',
+  'not-running': 'The wiki was already asleep.',
+  synced: 'The wiki started a sync.',
+  'sync-refused': 'The wiki did not start a sync: one may already be running, or sync is paused.',
+  asleep: 'The wiki is asleep, so it was not synced. It syncs when someone opens it.',
+  failed: 'The action did not work. Try again in a moment.',
+};
+
+function actionNotice(done: string | undefined): string {
+  const text = done === undefined ? undefined : ACTION_NOTICES[done];
+  return text === undefined
+    ? ''
+    : `<div class="notice done" role="status"><span>${escapeHtml(text)}</span></div>`;
+}
+
 export function renderStatusPage(
   report: StatusReport,
   viewer: StatusViewer,
   now: number = Date.now(),
+  done?: string,
 ): string {
   const running = duration(now - Date.parse(report.server.startedAt));
   const updated = relativeTime(report.generatedAt, now);
@@ -381,7 +400,7 @@ export function renderStatusPage(
   const header = `<header>${MASCOT}<div><h1>Server status</h1><p>${subtitle}</p></div></header>`;
   const server = `<section aria-labelledby="server-label"><p class="label" id="server-label">Server</p><div class="tiles">${memoryTile(report)}${wikisTile(report.wikis)}${draftsTile(report.wikis)}${busyTile(report)}${volumeTile(report)}${assistantsTile(report)}</div></section>`;
   const footer = `<footer><p>${escapeHtml(adminsSentence(viewer))}</p><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a> · <a href="${ADMIN_STATUS_API}">As JSON</a></p></footer>`;
-  const body = `<main>${header}${notices(report.attention, report.wikis)}${server}${wikisSection(report.wikis, now)}${eventsSection(report, now)}${footer}</main>${RELOAD_SCRIPT}`;
+  const body = `<main>${header}${actionNotice(done)}${notices(report.attention, report.wikis)}${server}${wikisSection(report.wikis, now)}${eventsSection(report, now)}${footer}</main>${RELOAD_SCRIPT}`;
   return htmlDocument('Server status', STATUS_STYLE, body);
 }
 

@@ -28,6 +28,12 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify({ pushedAndClean: !require('node:fs').existsSync('DIRTY') }));
     return;
   }
+  if (req.url === '/api/gitquire/sync-now' && req.method === 'POST') {
+    const ok = req.headers['x-gitquire-internal'] === handed;
+    res.writeHead(ok ? 200 : 403, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ started: !require('node:fs').existsSync('NO_SYNC') }));
+    return;
+  }
   res.writeHead(200);
   res.end('ok');
 });
@@ -364,6 +370,34 @@ describe('wiki processes', () => {
     use.usedBytes = 100;
     await processes.ensure(third);
     expect(processes.isRunning('github-7')).toBe(true);
+  });
+
+  it('puts a wiki to sleep when an admin asks, only when pushed and clean and nobody is connected', async () => {
+    const clean = setup();
+    expect(await clean.processes.sleep('github-5')).toBe('not-running');
+    await clean.processes.ensure(clean.wiki);
+    const release = clean.processes.hold('github-5');
+    expect(await clean.processes.sleep('github-5')).toBe('refused');
+    expect(clean.processes.isRunning('github-5')).toBe(true);
+    release();
+    expect(await clean.processes.sleep('github-5')).toBe('slept');
+    expect(clean.processes.isRunning('github-5')).toBe(false);
+
+    const dirty = setup({ dirty: true });
+    await dirty.processes.ensure(dirty.wiki);
+    expect(await dirty.processes.sleep('github-5')).toBe('refused');
+    expect(dirty.processes.isRunning('github-5')).toBe(true);
+  });
+
+  it('asks a running wiki to sync over its socket with its secret, and never wakes an asleep one', async () => {
+    const { data, wiki, processes, bootstrapped } = setup();
+    expect(await processes.syncNow('github-5')).toBe('asleep');
+    expect(processes.isRunning('github-5')).toBe(false);
+    expect(bootstrapped).toEqual([]);
+    await processes.ensure(wiki);
+    expect(await processes.syncNow('github-5')).toBe('synced');
+    writeFileSync(join(data, 'wikis', 'github-5', 'NO_SYNC'), '');
+    expect(await processes.syncNow('github-5')).toBe('refused');
   });
 
   it('keeps a wiki with an open live-editing connection running', async () => {
