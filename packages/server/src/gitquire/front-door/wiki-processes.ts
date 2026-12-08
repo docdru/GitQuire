@@ -30,6 +30,7 @@ import {
 } from '../process-pool/pool.ts';
 import { REPO_ID_ENV } from '../repo-pin.ts';
 import { safeEqual } from '../signed-cookie.ts';
+import { memoryPercent, type StatusEventSink, wikiLabel } from '../status/events.ts';
 import { WIKI_NAME_ENV } from '../wiki-name.ts';
 import { type AllowedOwners, ownerAllowed } from './allowed-owners.ts';
 import type { HostSettings } from './hosts.ts';
@@ -193,6 +194,7 @@ export interface WikiProcessesDeps {
   idleMs?: number;
   heapMb?: number;
   memory?: ReadMemory;
+  events?: StatusEventSink;
   now?: () => number;
 }
 
@@ -330,6 +332,11 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       .map((key) => ({ id: key, idleSinceMs: lastUsed.get(key) ?? 0 }));
   }
 
+  function nameOf(key: string): string {
+    const wiki = deps.table.byKey(key);
+    return wiki === undefined ? key : wikiLabel(wiki);
+  }
+
   let relieving: Promise<void> | undefined;
 
   function relieveMemory(): Promise<void> {
@@ -338,11 +345,17 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       candidates: () => sleepers(),
       sleep: (key) => stopIfStoppable(key, 'memory is tight'),
       now,
-      onSlept: (key, use) =>
+      onSlept: (key, use) => {
         deps.log.info(
           { wiki: key, usedMb: Math.round(use.usedBytes / 1048576) },
           '[gitquire-wikis] memory is tight: put an idle wiki to sleep',
-        ),
+        );
+        deps.events?.record(
+          'sleep',
+          `Put ${nameOf(key)} to sleep: memory was at ${memoryPercent(use)}%.`,
+          key,
+        );
+      },
     })
       .then(() => undefined)
       .catch((err: unknown) =>
@@ -381,7 +394,9 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
   }
 
   function open(wiki: WikiRecord): Promise<string> {
-    return pool.ensure(wiki.key, async () => {
+    let startedAt: number | undefined;
+    const ready = pool.ensure(wiki.key, async () => {
+      startedAt = now();
       const verdict = await check(wiki);
       if (verdict === 'closed' || wiki.state !== 'on') {
         throw new WikiClosedError(`The wiki ${wiki.owner}/${wiki.name} is disconnected.`);
@@ -396,11 +411,17 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
         candidates: () => sleepers(wiki.key),
         sleep: (key) => stopIfStoppable(key, 'making room'),
         now,
-        onSlept: (key, use) =>
+        onSlept: (key, use) => {
           deps.log.info(
             { wiki: key, for: wiki.key, usedMb: Math.round(use.usedBytes / 1048576) },
             '[gitquire-wikis] memory is tight: put an idle wiki to sleep',
-          ),
+          );
+          deps.events?.record(
+            'sleep',
+            `Put ${nameOf(key)} to sleep to make room for ${wikiLabel(wiki)}: memory was at ${memoryPercent(use)}%.`,
+            key,
+          );
+        },
       });
       starting.add(wiki.key);
       try {
@@ -408,6 +429,15 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       } finally {
         starting.delete(wiki.key);
       }
+    });
+    if (deps.events === undefined) return ready;
+    const events = deps.events;
+    return ready.then((socket) => {
+      if (startedAt !== undefined) {
+        const seconds = ((now() - startedAt) / 1000).toFixed(1);
+        events.record('start', `Started ${wikiLabel(wiki)} in ${seconds} s.`, wiki.key);
+      }
+      return socket;
     });
   }
 
@@ -458,9 +488,19 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       const closed = wiki === undefined || wiki.state !== 'on';
       const idle = now() - (lastUsed.get(key) ?? 0) > idleMs;
       if (renamed || closed || idle) {
-        await stopIfStoppable(key, renamed ? 'renamed' : closed ? 'disconnected' : 'idle').catch(
-          (err: unknown) => deps.log.warn({ err, wiki: key }, '[gitquire-wikis] stop failed'),
-        );
+        const why = renamed ? 'renamed' : closed ? 'disconnected' : 'idle';
+        const idleMinutes = Math.round((now() - (lastUsed.get(key) ?? 0)) / 60_000);
+        const stopped = await stopIfStoppable(key, why).catch((err: unknown) => {
+          deps.log.warn({ err, wiki: key }, '[gitquire-wikis] stop failed');
+          return false;
+        });
+        if (stopped && why === 'idle') {
+          deps.events?.record(
+            'sleep',
+            `Put ${nameOf(key)} to sleep: unused for ${idleMinutes} minutes.`,
+            key,
+          );
+        }
       }
     }
   }

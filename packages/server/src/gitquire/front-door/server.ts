@@ -36,6 +36,7 @@ import {
   safeEqual,
   serializeCookie,
 } from '../signed-cookie.ts';
+import { type StatusEvents, wikiLabel } from '../status/events.ts';
 import type { DoorPerson, OpenDecision } from './access.ts';
 import type { DoorAgents } from './agents.ts';
 import { allowedOwnersSentence, ownerAllowed, pinAllowedOwner } from './allowed-owners.ts';
@@ -176,6 +177,7 @@ export interface FrontDoorDeps {
   personRoutes?: PersonRoutes;
   readAccountAddress?: (entry: DoorHostEntry, person: HostPerson, token: string) => Promise<void>;
   appFiles?: AppFiles;
+  events?: StatusEvents;
   log: GateLogger;
   now?: () => number;
   randomState?: () => string;
@@ -1221,10 +1223,24 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     req: IncomingMessage,
     wiki: WikiRecord,
     err: unknown,
+    login: string,
   ): void {
     const closed = err instanceof WikiClosedError;
     const busy = err instanceof ServerBusyError;
     deps.log.warn({ err, wiki: wiki.key }, '[gitquire-door] could not start a wiki');
+    if (busy) {
+      deps.events?.record(
+        'busy',
+        `Answered "server busy" to ${login} opening ${wikiLabel(wiki)}.`,
+        wiki.key,
+      );
+    } else if (!closed) {
+      deps.events?.record(
+        'start-failed',
+        `${wikiLabel(wiki)} could not be started: ${err instanceof Error ? err.message : String(err)}`,
+        wiki.key,
+      );
+    }
     if (res.headersSent) {
       res.destroy();
       return;
@@ -1273,7 +1289,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     try {
       socket = await processes.ensure(wiki);
     } catch (err) {
-      unavailable(res, req, wiki, err);
+      unavailable(res, req, wiki, err, user.login);
       return;
     }
     processes.touch(wiki.key);

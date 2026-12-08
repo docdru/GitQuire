@@ -17,6 +17,7 @@ import { personSettings } from '../people/settings.ts';
 import { createPeopleStore, frontDoorPeopleRoot } from '../people/store.ts';
 import { createPersonTickets } from '../people/ticket.ts';
 import { ProcessHeapSettingError, processHeapMb } from '../process-pool/pool.ts';
+import { createStatusEvents, type StatusEvents, withDisconnectEvents } from '../status/events.ts';
 import { UploadLimitSettingError, uploadMaxMb } from '../upload-limit.ts';
 import { singleWikiMarker } from '../volume-markers.ts';
 import { createWikiAccess } from './access.ts';
@@ -74,6 +75,7 @@ interface RunningFrontDoor {
   server: Server;
   port: number;
   stop: () => Promise<void>;
+  events?: StatusEvents;
 }
 
 export function unlistedHostKeys(
@@ -186,7 +188,8 @@ export async function startFrontDoor(
   mkdirSync(join(settings.dataDir, 'server'), { recursive: true, mode: 0o700 });
   chmodSync(join(settings.dataDir, 'server'), 0o700);
   mkdirSync(join(settings.dataDir, 'wikis'), { recursive: true });
-  const table = openWikiTable(wikiTableFile(settings.dataDir));
+  const events = createStatusEvents();
+  const table = withDisconnectEvents(openWikiTable(wikiTableFile(settings.dataDir)), events);
   const listedKeys = settings.hosts.map((host) => host.key);
   const unlisted = [
     ...unlistedHostKeys(
@@ -475,6 +478,7 @@ export async function startFrontDoor(
     tokenSocket: () => tokenSocketPath,
     idleMs: settings.wikiIdleMs,
     heapMb,
+    events,
     log,
   });
   later.check = (wiki) => {
@@ -515,6 +519,7 @@ export async function startFrontDoor(
     sessionUser: (req, hostKey) => doorSessionUser(req, hostKey),
     tickets,
     agentMode: (person) => personSettings(people).agentMode(person),
+    events,
     log,
   });
   agents.sweep.runOnce().catch((err: unknown) => {
@@ -533,6 +538,7 @@ export async function startFrontDoor(
     wikiRemoved: (key) => forgetWikiMailed(people, key),
     personRoutes,
     appFiles: appFilesFrom(options.appDir, log),
+    events,
     log,
   });
   doorSessionUser = door.sessionUser;
@@ -583,6 +589,7 @@ export async function startFrontDoor(
   return {
     server,
     port: boundPort,
+    events,
     stop: async () => {
       door.setReady(false);
       clearInterval(recheck);
