@@ -5,27 +5,19 @@ import {
 } from '@gitquire/core/gitquire/heading-renames';
 import { DocInConflictError } from '../conflict-errors.ts';
 import { isSupportedDocFile, stripDocExtension } from '../doc-extensions.ts';
+import { buildGitEnv } from '../git-handle.ts';
 import type { ManagedRenameRewrittenDoc } from '../http/file-ops-routes.ts';
 import { getLogger } from '../logger.ts';
 import type { HeadingRename, HeadingRenameOptions } from '../managed-rename-rewrite.ts';
 import { headingRenameCommitSubject } from '../managed-rename-rewrite.ts';
+import { parseGitTimeoutMs } from '../rename-log.ts';
 
 const log = getLogger('git-heading-renames');
 
 const GIT_MOVE_PAGE_COMPARE_LIMIT = 500;
 export const GIT_HEADING_RENAMES_COMBINED_SUBJECT = 'Update links to renamed headings';
 
-const GIT_READ_TIMEOUT_MS = 60_000;
 const NULL_OBJECT = /^0+$/;
-const REPOSITORY_SCOPED_GIT_VARIABLES = [
-  'GIT_DIR',
-  'GIT_WORK_TREE',
-  'GIT_COMMON_DIR',
-  'GIT_INDEX_FILE',
-  'GIT_OBJECT_DIRECTORY',
-  'GIT_ALTERNATE_OBJECT_DIRECTORIES',
-  'GIT_NAMESPACE',
-];
 
 export interface GitMoveChangedPage {
   status: 'modified' | 'renamed';
@@ -63,19 +55,12 @@ export interface GitMoveLinkOutcome {
   subject: string | null;
 }
 
-function gitEnv(): NodeJS.ProcessEnv {
-  const env: NodeJS.ProcessEnv = { ...process.env };
-  for (const name of REPOSITORY_SCOPED_GIT_VARIABLES) delete env[name];
-  env.GIT_TERMINAL_PROMPT = '0';
-  env.GIT_NO_LAZY_FETCH = '1';
-  return env;
-}
-
 function runGit(cwd: string, args: readonly string[], input?: string): Promise<Buffer> {
+  const timeoutMs = parseGitTimeoutMs();
   return new Promise((resolve, reject) => {
     const child = spawn('git', ['-c', 'core.quotePath=false', ...args], {
       cwd,
-      env: gitEnv(),
+      env: { ...buildGitEnv(), GIT_NO_LAZY_FETCH: '1' },
       stdio: ['pipe', 'pipe', 'pipe'],
     });
     const stdout: Buffer[] = [];
@@ -90,8 +75,8 @@ function runGit(cwd: string, args: readonly string[], input?: string): Promise<B
     };
     const timer = setTimeout(() => {
       child.kill('SIGKILL');
-      settle(new Error(`git ${args[0]} timed out`));
-    }, GIT_READ_TIMEOUT_MS);
+      settle(new Error(`git ${args[0]} timed out after ${timeoutMs}ms`));
+    }, timeoutMs);
     child.stdout.on('data', (chunk: Buffer) => stdout.push(chunk));
     child.stderr.on('data', (chunk: Buffer) => {
       if (stderr.length < 16) stderr.push(chunk);
