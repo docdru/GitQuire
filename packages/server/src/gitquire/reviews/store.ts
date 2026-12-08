@@ -144,7 +144,7 @@ export function createReviewStore(file: string, maxBytes = MAX_STORE_BYTES): Rev
       }
       if (author !== undefined) state.authors[author.commentId] = author.personId;
       const text = serialized();
-      if (text.length > maxBytes) {
+      if (Buffer.byteLength(text) > maxBytes) {
         state.threads = before.threads;
         state.authors = before.authors;
         throw new ReviewStoreFullError();

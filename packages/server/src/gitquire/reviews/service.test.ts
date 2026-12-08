@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { SessionUser } from '../access-gate.ts';
@@ -299,6 +299,14 @@ describe('verdicts', () => {
     const [verdict] = reviews.state(slug, ALICE).verdicts;
     expect(verdict).toMatchObject({ login: 'bob', source: 'gitquire', stale: false });
     expect(verdict).not.toHaveProperty('atSha');
+  });
+
+  it('never hands a stored sha that is not a commit id to git', async () => {
+    const { slug } = await draftWith({ 'hello.md': 'changed\n' });
+    drafts.review(slug, BOB, 'approved', 'odd', '--output=leak.txt');
+    const [verdict] = reviews.state(slug, ALICE).verdicts;
+    expect(verdict).toMatchObject({ login: 'bob', stale: true });
+    expect(existsSync(join(instances.dir(slug), 'leak.txt'))).toBe(false);
   });
 
   it('refuses verdicts from agents', async () => {

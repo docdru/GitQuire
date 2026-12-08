@@ -2,6 +2,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { join } from 'node:path';
 import { Duplex, Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { MCP_HOSTED_AGENT_HEADER } from '../../mcp/agent-identity.ts';
 import type { SessionUser } from '../access-gate.ts';
 import {
   INTERNAL_REQUEST_HEADER,
@@ -193,7 +194,7 @@ describe('drafts HTTP', () => {
 
   it('refuses verdicts from assistants but takes them from people', async () => {
     await service.create(ALICE, 'Plan');
-    for (const header of [REVIEW_AGENT_HEADER, 'x-ok-hosted-agent']) {
+    for (const header of [REVIEW_AGENT_HEADER, MCP_HOSTED_AGENT_HEADER]) {
       const refused = await call('/api/gitquire/drafts/plan/review', {
         method: 'POST',
         body: { verdict: 'approved', note: '' },

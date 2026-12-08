@@ -16,6 +16,8 @@ import {
 } from './model.ts';
 import { type ReviewStore, ReviewStoreFullError } from './store.ts';
 
+const COMMIT_SHA_RE = /^[0-9a-f]{40,64}$/;
+
 export interface ReviewActor {
   user: SessionUser;
   agent: boolean;
@@ -132,7 +134,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
 
   function changedBetween(slug: string, from: string, to: string): Set<string> | null {
     const dir = gitDir(slug);
-    if (dir === undefined) return null;
+    if (dir === undefined || !COMMIT_SHA_RE.test(from) || !COMMIT_SHA_RE.test(to)) return null;
     const key = `${dir}\0${from}\0${to}`;
     const cached = changeCache.get(key);
     if (cached !== undefined) return cached;
