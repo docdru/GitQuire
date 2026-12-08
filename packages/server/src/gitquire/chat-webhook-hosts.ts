@@ -12,10 +12,13 @@ export class ChatWebhookHostsError extends Error {
 const LABEL = '[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?';
 const HOST_NAME_RE = new RegExp(`^${LABEL}(?:\\.${LABEL})*$`);
 const MAX_HOST_NAME_LENGTH = 253;
+const IPV4_RE = /^\d{1,3}(?:\.\d{1,3}){3}$/;
 
 function whatIsWrong(entry: string): string {
   if (entry.includes('://')) return 'leave out the scheme (https://)';
-  if (entry.startsWith('[') || entry.split(':').length > 2) return 'IP addresses are not accepted';
+  if (entry.startsWith('[') || entry.split(':').length > 2 || IPV4_RE.test(entry)) {
+    return 'IP addresses are not accepted';
+  }
   if (entry.includes('/')) return 'leave out the path';
   if (entry.includes(':')) return 'leave out the port';
   return 'use a host name such as chat.example.org';
@@ -29,7 +32,7 @@ export function chatWebhookHosts(env: Env): ReadonlySet<string> {
     const entry = item.trim();
     if (entry === '') continue;
     const host = entry.toLowerCase().replace(/\.$/, '');
-    if (host.length > MAX_HOST_NAME_LENGTH || !HOST_NAME_RE.test(host)) {
+    if (host.length > MAX_HOST_NAME_LENGTH || !HOST_NAME_RE.test(host) || IPV4_RE.test(host)) {
       throw new ChatWebhookHostsError(
         `${CHAT_WEBHOOK_HOSTS_ENV} lists "${entry}", which is not a host name: ${whatIsWrong(entry)}. List host names only, separated by commas.`,
       );

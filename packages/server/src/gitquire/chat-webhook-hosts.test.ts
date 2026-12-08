@@ -9,15 +9,9 @@ describe('chat webhook hosts a server admin allows on a private network', () => 
 
   it('reads comma-separated host names, lowercased, skipping empty entries and a final dot', () => {
     const hosts = chatWebhookHosts({
-      GITQUIRE_CHAT_WEBHOOK_HOSTS:
-        ' Mattermost.Internal ,,rocket_chat, chat.example.org., 10.0.0.5',
+      GITQUIRE_CHAT_WEBHOOK_HOSTS: ' Mattermost.Internal ,,rocket_chat, chat.example.org.',
     });
-    expect([...hosts]).toEqual([
-      'mattermost.internal',
-      'rocket_chat',
-      'chat.example.org',
-      '10.0.0.5',
-    ]);
+    expect([...hosts]).toEqual(['mattermost.internal', 'rocket_chat', 'chat.example.org']);
   });
 
   it.each([
@@ -26,6 +20,8 @@ describe('chat webhook hosts a server admin allows on a private network', () => 
     ['chat.example.org:8065', /port/],
     ['[::1]', /IP addresses/],
     ['fc00::1', /IP addresses/],
+    ['10.0.0.5', /IP addresses/],
+    ['169.254.169.254', /IP addresses/],
     ['chat example.org', /host name such as/],
     ['-chat.example.org', /host name such as/],
     ['chat..example.org', /host name such as/],

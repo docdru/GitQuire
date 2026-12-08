@@ -412,7 +412,7 @@ the host up when the address is saved and again at each post, and refuses privat
 link-local addresses (for example `10.x`, `192.168.x`, `127.0.0.1`, `169.254.x`, `::1`, `fc00::/7`).
 Redirects are refused. To let wikis use a chat server on your own network, such as a self-hosted
 Mattermost or Rocket.Chat, list its host names in `GITQUIRE_CHAT_WEBHOOK_HOSTS`, separated by commas
-(`GITQUIRE_CHAT_WEBHOOK_HOSTS=mattermost.internal,chat.example.org`): host names only, without
+(`GITQUIRE_CHAT_WEBHOOK_HOSTS=mattermost.internal,chat.example.org`): host names only (IP addresses are refused), without
 `https://`, a path or a port. A wrong entry stops the start and names the entry.
 
 **The server's channel:** set `GITQUIRE_CHAT_WEBHOOK_URL` (or `GITQUIRE_CHAT_WEBHOOK_URL_FILE`) to an
