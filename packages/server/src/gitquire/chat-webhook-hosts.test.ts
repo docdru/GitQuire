@@ -15,8 +15,6 @@ describe('chat webhook hosts a server admin allows on a private network', () => 
   });
 
   it.each([
-    ['https://chat.example.org', /scheme/],
-    ['chat.example.org/hooks', /path/],
     ['chat.example.org:8065', /port/],
     ['[::1]', /IP addresses/],
     ['fc00::1', /IP addresses/],
@@ -38,5 +36,18 @@ describe('chat webhook hosts a server admin allows on a private network', () => 
     expect(read).toThrow(ChatWebhookHostsError);
     expect(read).toThrow(`"${entry}"`);
     expect(read).toThrow(why);
+  });
+
+  it.each([
+    ['https://hooks.slack.com/services/T0/B0/secret-token', /scheme/],
+    ['chat.example.org/hooks/secret-token', /path/],
+    ['bot:secret-token@chat.example.org', /user name and password/],
+  ])('refuses %s by its position, without quoting it', (entry, why) => {
+    const read = () =>
+      chatWebhookHosts({ GITQUIRE_CHAT_WEBHOOK_HOSTS: `ok.example.org, ${entry}` });
+    expect(read).toThrow(ChatWebhookHostsError);
+    expect(read).toThrow('lists entry 2,');
+    expect(read).toThrow(why);
+    expect(read).not.toThrow(/secret-token/);
   });
 });

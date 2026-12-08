@@ -26,6 +26,7 @@ function isLocalhost(host: string): boolean {
 
 function whatIsWrong(entry: string): string {
   if (entry.includes('://')) return 'leave out the scheme (https://)';
+  if (entry.includes('@')) return 'leave out the user name and password';
   if (entry.startsWith('[') || entry.split(':').length > 2 || looksLikeIp(entry)) {
     return 'IP addresses are not accepted';
   }
@@ -37,11 +38,17 @@ function whatIsWrong(entry: string): string {
   return 'use a host name such as chat.example.org';
 }
 
+const QUOTABLE_ENTRY_RE = /^[a-z0-9._:[\] -]{1,300}$/i;
+
+function nameEntry(entry: string, position: number): string {
+  return QUOTABLE_ENTRY_RE.test(entry) ? `"${entry}"` : `entry ${position}`;
+}
+
 export function chatWebhookHosts(env: Env): ReadonlySet<string> {
   const raw = env[CHAT_WEBHOOK_HOSTS_ENV]?.trim() ?? '';
   const hosts = new Set<string>();
   if (raw === '') return hosts;
-  for (const item of raw.split(',')) {
+  for (const [index, item] of raw.split(',').entries()) {
     const entry = item.trim();
     if (entry === '') continue;
     const host = entry.toLowerCase().replace(/\.$/, '');
@@ -52,7 +59,7 @@ export function chatWebhookHosts(env: Env): ReadonlySet<string> {
       isLocalhost(host)
     ) {
       throw new ChatWebhookHostsError(
-        `${CHAT_WEBHOOK_HOSTS_ENV} lists "${entry}", which is not a host name: ${whatIsWrong(host)}. List host names only, separated by commas.`,
+        `${CHAT_WEBHOOK_HOSTS_ENV} lists ${nameEntry(entry, index + 1)}, which is not a host name: ${whatIsWrong(host)}. List host names only, separated by commas.`,
       );
     }
     hosts.add(host);

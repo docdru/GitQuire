@@ -163,7 +163,11 @@ describe('front door settings', () => {
   });
 
   it('stops on a chat webhook host with a scheme, path or port, naming the entry', () => {
-    for (const bad of ['https://chat.example.org', 'chat.example.org/hooks', 'chat:8065']) {
+    for (const [bad, named] of [
+      ['https://chat.example.org', 'entry 2'],
+      ['chat.example.org/hooks', 'entry 2'],
+      ['chat:8065', '"chat:8065"'],
+    ] as const) {
       expect(() =>
         resolveFrontDoorSettings(
           { ...github, GITQUIRE_CHAT_WEBHOOK_HOSTS: `ok.example.org, ${bad}` },
@@ -172,7 +176,7 @@ describe('front door settings', () => {
       ).toThrow(
         expect.objectContaining({
           name: 'FrontDoorConfigError',
-          message: expect.stringContaining(`"${bad}"`),
+          message: expect.stringContaining(named),
         }),
       );
     }
