@@ -121,13 +121,6 @@ describe('HelpPopover runtime behavior', () => {
     ]);
   });
 
-  test('does not advertise the hidden game', async () => {
-    await renderOpenHelpPopover();
-
-    const nav = screen.getByRole('navigation', { name: 'Resources' });
-    expect(within(nav).queryByRole('button', { name: 'Blob Run' })).toBeNull();
-  });
-
   test('shows the fetched GitHub star count on the GitHub row', async () => {
     await renderOpenHelpPopover();
 

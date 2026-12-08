@@ -68,7 +68,6 @@ const INTENTS: ReadonlyArray<readonly [string, string]> = [
   ['give feedback', 'send-feedback'],
   ['send suggestion', 'send-feedback'],
   ['starter pack', 'initialize-starter-pack'],
-  ['play game', 'open-blob-run'],
 ];
 
 describe('command palette vocabulary', () => {

@@ -592,9 +592,6 @@ msgstr "<0>미러 이름을 찾을 수 없습니다.</0> <1>{mirrorSourceTag}</1
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>미러 소스가 삭제되었습니다.</0> 문서 <1>{src}</1>는 더 이상 사용할 수 없습니다."
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>스페이스</0>로 점프 · <1>↓</1>로 숙이기"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>이 페이지에 라이브 참조가 너무 많습니다.</0> <1>{src}</1>의 이 미러는 불러오지 않았습니다."
 
@@ -1286,9 +1283,6 @@ msgstr "Bitbucket"
 
 msgid "Blank note"
 msgstr "빈 노트"
-
-msgid "Blob Run"
-msgstr "Blob 실행"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "LaTeX 소스 문자열에서 KaTeX로 렌더링되는 블록 수식입니다."
@@ -3393,9 +3387,6 @@ msgstr "전체 경로"
 msgid "Full screen"
 msgstr ""
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "게임 종료 · <0>스페이스</0>를 눌러 다시 시작"
-
 msgid "General"
 msgstr "일반"
 
@@ -3625,9 +3616,6 @@ msgstr "주의: 여기서 규칙이나 옵션을 편집하면 변경사항을 �
 
 msgid "Hello, world!"
 msgstr "안녕하세요, 여러분!"
-
-msgid "HI"
-msgstr "안녕"
 
 msgid "Hidden “{basename}”"
 msgstr "숨김 “{basename}”"
@@ -4682,9 +4670,6 @@ msgstr "네트워크 오류 (`{cliCommand} start` 실행 중인가요?)"
 msgid "New"
 msgstr "새 항목"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "새 기록 · <0>스페이스</0>를 눌러 다시 시작"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "원격의 새 변경 사항이 사본에 자동으로 표시됩니다."
 
@@ -5616,9 +5601,6 @@ msgstr "일반"
 msgid "Plain text"
 msgstr "일반 텍스트"
 
-msgid "Play Blob Run"
-msgstr "Blob Run 재생"
-
 msgid "Please choose Good or Not great."
 msgstr "좋음 또는 별로 좋지 않음을 선택하세요."
 
@@ -5651,9 +5633,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "<0>스페이스</0>를 누르거나 블롭을 탭하여 시작"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "스페이스를 눌러 탭을 집습니다. 화살표 키로 탭 스트립 안에서 이동한 다음 스페이스 또는 Enter를 눌러 놓습니다. Shift+F10 또는 Menu 키를 눌러 분할, 닫기, 고정 및 기타 탭 작업을 위한 탭 컨텍스트 메뉴를 엽니다."
@@ -6885,9 +6864,6 @@ msgstr "소스 검색"
 
 msgid "Source undo or redo"
 msgstr "소스 실행 취소 또는 다시 실행"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "스페이스로 점프하고 아래쪽 화살표로 숙입니다. 게임은 이것이 전부입니다."
 
 msgid "Spending limit"
 msgstr ""

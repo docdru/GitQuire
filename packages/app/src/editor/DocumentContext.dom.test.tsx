@@ -270,9 +270,6 @@ function HiddenEditorRevealHarness() {
       <button type="button" onClick={() => ctx.clearTarget()}>
         Clear target
       </button>
-      <button type="button" onClick={() => ctx.openBlobRunner()}>
-        Blob run
-      </button>
     </>
   );
 }

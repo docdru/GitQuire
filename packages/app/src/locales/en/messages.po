@@ -592,9 +592,6 @@ msgstr "<0>Mirror name not found.</0> No <1>{mirrorSourceTag}</1> exists in <2>{
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>Space</0> to jump · <1>↓</1> to duck"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 
@@ -1286,9 +1283,6 @@ msgstr "Bitbucket"
 
 msgid "Blank note"
 msgstr "Blank note"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "Block math equation rendered with KaTeX from a LaTeX source string."
@@ -3393,9 +3387,6 @@ msgstr "Full path"
 msgid "Full screen"
 msgstr "Full screen"
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "Game over · press <0>Space</0> to play again"
-
 msgid "General"
 msgstr "General"
 
@@ -3625,9 +3616,6 @@ msgstr "Heads up: editing any rule or option here creates a <0>.markdownlint.jso
 
 msgid "Hello, world!"
 msgstr "Hello, world!"
-
-msgid "HI"
-msgstr "HI"
 
 msgid "Hidden “{basename}”"
 msgstr "Hidden “{basename}”"
@@ -4682,9 +4670,6 @@ msgstr "network error (is `{cliCommand} start` running?)"
 msgid "New"
 msgstr "New"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "New best · press <0>Space</0> to play again"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "New changes from your remote appear in your copy automatically."
 
@@ -5616,9 +5601,6 @@ msgstr "Plain"
 msgid "Plain text"
 msgstr "Plain text"
 
-msgid "Play Blob Run"
-msgstr "Play Blob Run"
-
 msgid "Please choose Good or Not great."
 msgstr "Please choose Good or Not great."
 
@@ -5651,9 +5633,6 @@ msgstr "Present page"
 
 msgid "Presenting {title}"
 msgstr "Presenting {title}"
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "Press <0>Space</0> or tap the blob to start"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
@@ -6885,9 +6864,6 @@ msgstr "Source search"
 
 msgid "Source undo or redo"
 msgstr "Source undo or redo"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "Space to jump, down arrow to duck. That is the whole game."
 
 msgid "Spending limit"
 msgstr "Spending limit"

@@ -588,9 +588,6 @@ msgstr "<0>Nome do espelho não encontrado.</0> Não existe nenhum <1>{mirrorSou
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>Fonte do espelho removida.</0> O documento <1>{src}</1> não está mais disponível."
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>Espaço</0> para pular · <1>↓</1> para agachar"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>Referências ao vivo demais nesta página.</0> Este espelho de <1>{src}</1> não foi carregado."
 
@@ -1282,9 +1279,6 @@ msgstr "Bitbucket"
 
 msgid "Blank note"
 msgstr "Nota em branco"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "Equação matemática em bloco renderizada com KaTeX a partir de código LaTeX."
@@ -3389,9 +3383,6 @@ msgstr "Caminho completo"
 msgid "Full screen"
 msgstr ""
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "Fim de jogo · pressione <0>Espaço</0> para jogar de novo"
-
 msgid "General"
 msgstr "Geral"
 
@@ -3621,9 +3612,6 @@ msgstr "Atenção: editar qualquer regra ou opção daqui cria um arquivo <0>.ma
 
 msgid "Hello, world!"
 msgstr "Olá, mundo!"
-
-msgid "HI"
-msgstr "MÁX"
 
 msgid "Hidden “{basename}”"
 msgstr "“{basename}” oculto"
@@ -4678,9 +4666,6 @@ msgstr "erro de rede (o `{cliCommand} start` está em execução?)"
 msgid "New"
 msgstr "Novo"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "Novo recorde · pressione <0>Espaço</0> para jogar de novo"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "As novidades do seu remoto aparecem na sua cópia automaticamente."
 
@@ -5612,9 +5597,6 @@ msgstr "Simples"
 msgid "Plain text"
 msgstr "Texto simples"
 
-msgid "Play Blob Run"
-msgstr "Jogar Blob Run"
-
 msgid "Please choose Good or Not great."
 msgstr "Escolha Bom ou Nem tanto."
 
@@ -5647,9 +5629,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "Pressione <0>Espaço</0> ou toque no blob para começar"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "Pressione Espaço para pegar uma aba. Use as setas para movê-la dentro da barra de abas e pressione Espaço ou Enter para soltá-la. Pressione Shift+F10 ou a tecla Menu para abrir o menu de contexto da aba, com as ações de dividir, fechar, fixar e outras."
@@ -6881,9 +6860,6 @@ msgstr "Busca no código"
 
 msgid "Source undo or redo"
 msgstr "Desfazer ou refazer no código"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "Espaço para pular, seta para baixo para agachar. É esse o jogo inteiro."
 
 msgid "Spending limit"
 msgstr ""

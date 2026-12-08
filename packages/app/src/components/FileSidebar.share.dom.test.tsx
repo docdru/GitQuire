@@ -149,7 +149,6 @@ vi.doMock('@/editor/DocumentContext', () => ({
     activeDocName: 'notes/source',
     activeTarget: { kind: 'doc', target: 'notes/source', docName: 'notes/source' },
   }),
-  isBlobRunnerNewTabId: () => false,
 }));
 
 vi.doMock('@/hooks/use-folder-config', () => ({

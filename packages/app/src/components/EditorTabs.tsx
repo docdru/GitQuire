@@ -40,7 +40,7 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from '@/components/ui/context-menu';
-import { isBlobRunnerNewTabId, useDocumentContext } from '@/editor/DocumentContext';
+import { useDocumentContext } from '@/editor/DocumentContext';
 import {
   filterClosableTabIds,
   parseEditorTabId,
@@ -792,11 +792,7 @@ export function EditorTabs({
                             data-editor-tab-title-overflow="ellipsis"
                             className="min-w-0 truncate"
                           >
-                            {isBlobRunnerNewTabId(tabId) ? (
-                              <Trans>Blob Run</Trans>
-                            ) : (
-                              <Trans>New tab</Trans>
-                            )}
+                            <Trans>New tab</Trans>
                           </span>
                         </button>
                         <button

@@ -526,14 +526,6 @@ test.describe('deliberate opens show a hidden editor', () => {
     await row.click();
   }
 
-  test('Blob Run from the palette shows the editor with the game open', async ({ page, api }) => {
-    await openWeb(page, api, 'blob-run');
-    await hideEditor(page);
-    await runPaletteCommand(page, 'blob', 'open-blob-run');
-    await expect(headerPaneButton(page, 'editor')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-slot="ok-blob-runner"]')).toBeVisible();
-  });
-
   test('Skills from the palette shows the editor with the skills dock open', async ({
     page,
     api,

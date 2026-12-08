@@ -19,7 +19,6 @@ vi.doMock('@/editor/DocumentContext', () => ({
     collabLastError,
     retryCollab: () => {},
   }),
-  useOpenBlobRunner: () => null,
 }));
 
 const { ConnectingBanner } = await import('./ConnectingBanner');

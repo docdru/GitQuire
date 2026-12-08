@@ -132,7 +132,6 @@ let docCtx:
 vi.doMock('@/editor/DocumentContext', () => ({
   useDocumentContext: () => docCtx,
   useDocumentTransition: () => ({ openDocumentTransition: null }),
-  isBlobRunnerNewTabId: () => false,
 }));
 
 vi.doMock('@/components/EmptyEditorState', () => ({

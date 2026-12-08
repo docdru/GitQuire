@@ -831,7 +831,6 @@ describe('wiki list and Add a wiki pages', () => {
     expect(mine).toContain('<a class="card" href="/w/github/team/b/">');
     expect(mine).toContain('<a class="card add" href="/add-wiki">');
     expect(mine).toContain('<p>Signed in as alice.</p><p>This server hosts wikis from team.</p>');
-    expect(mine).toContain('class="mascot"');
     const his = await (await get(r, '/', bob, { accept: 'text/html' })).text();
     expect(his).toContain('You have no wikis on this server yet.');
     expect(his).not.toContain('team/a');

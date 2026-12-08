@@ -592,9 +592,6 @@ msgstr "<0>找不到鏡像名稱。</0><2>{src}</2> 中不存在 <1>{mirrorSourc
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>鏡像來源已移除。</0>文件 <1>{src}</1> 已無法使用。"
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>空白鍵</0>跳躍 · <1>↓</1>蹲下"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>此頁面的即時引用過多。</0><1>{src}</1> 的此鏡像未載入。"
 
@@ -1286,9 +1283,6 @@ msgstr "Bitbucket"
 
 msgid "Blank note"
 msgstr "空白筆記"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "由 LaTeX 原始碼經 KaTeX 顯示的獨立數學公式。"
@@ -3393,9 +3387,6 @@ msgstr "完整路徑"
 msgid "Full screen"
 msgstr ""
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "遊戲結束 · 按<0>空白鍵</0>再玩一次"
-
 msgid "General"
 msgstr "一般"
 
@@ -3625,9 +3616,6 @@ msgstr "提醒：在這裡編輯任何規則或選項，都會在你的專案中
 
 msgid "Hello, world!"
 msgstr "你好，世界！"
-
-msgid "HI"
-msgstr "最高"
 
 msgid "Hidden “{basename}”"
 msgstr "已隱藏「{basename}」"
@@ -4682,9 +4670,6 @@ msgstr "網路錯誤（`{cliCommand} start` 有在執行嗎？）"
 msgid "New"
 msgstr "新增"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "新紀錄 · 按<0>空白鍵</0>再玩一次"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "來自遠端的新變更會自動出現在你的副本裡。"
 
@@ -5616,9 +5601,6 @@ msgstr "純文字"
 msgid "Plain text"
 msgstr "純文字"
 
-msgid "Play Blob Run"
-msgstr "玩 Blob Run"
-
 msgid "Please choose Good or Not great."
 msgstr "請選「良好」或「不太好」。"
 
@@ -5651,9 +5633,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "按<0>空白鍵</0>或點擊 blob 開始"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "按空白鍵拾取分頁。使用方向鍵在分頁列內移動，然後按空白鍵或 Enter 鍵放下。按 Shift+F10 或選單鍵開啟分頁的快顯功能表，其中包含分割、關閉、釘選等操作。"
@@ -6885,9 +6864,6 @@ msgstr "原始碼搜尋"
 
 msgid "Source undo or redo"
 msgstr "原始碼復原或重做"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "空白鍵跳躍，下方向鍵蹲下。整個遊戲就這麼簡單。"
 
 msgid "Spending limit"
 msgstr ""

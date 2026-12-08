@@ -15,29 +15,17 @@ import { cn } from '@/lib/utils';
 
 interface CreateViewProps {
   readonly templatesState: AsyncState<TemplatesListSuccess>;
-  readonly celebrateSignal: number;
   readonly onAddStarterPack: () => void;
-  readonly onRageStreak?: () => void;
 }
 
-export function CreateView({
-  templatesState,
-  celebrateSignal,
-  onAddStarterPack,
-  onRageStreak,
-}: CreateViewProps) {
+export function CreateView({ templatesState, onAddStarterPack }: CreateViewProps) {
   const { t } = useLingui();
   const isEmbedded = useIsEmbedded();
   const { title, subtitle } = getEmptyStateCopy({ isOnboarding: false, isEmbedded });
 
   return (
     <div className="flex w-full flex-col gap-8 py-12 max-w-5xl my-auto" data-testid="create-view">
-      <EmptyStateHeader
-        title={t(title)}
-        subtitle={t(subtitle)}
-        celebrateSignal={celebrateSignal}
-        onRageStreak={onRageStreak}
-      />
+      <EmptyStateHeader title={t(title)} subtitle={t(subtitle)} />
 
       {isEmbedded ? <CopyablePromptList scenario="existing-repo" /> : null}
 

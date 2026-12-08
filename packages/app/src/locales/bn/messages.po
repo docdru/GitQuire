@@ -588,9 +588,6 @@ msgstr "<0>মিররের নাম পাওয়া যায়নি।
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>মিরর উৎস সরানো হয়েছে।</0> <1>{src}</1> নথিটি আর নেই।"
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "লাফাতে <0>স্পেস</0> · নিচু হতে <1>↓</1>"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>এই পাতায় অনেক বেশি লাইভ রেফারেন্স।</0> <1>{src}</1>-এর এই মিররটি লোড করা হয়নি।"
 
@@ -1282,9 +1279,6 @@ msgstr "Bitbucket"
 
 msgid "Blank note"
 msgstr "খালি নোট"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "একটি LaTeX সোর্স স্ট্রিং থেকে KaTeX দিয়ে রেন্ডার করা ব্লক গাণিতিক সমীকরণ।"
@@ -3389,9 +3383,6 @@ msgstr "পূর্ণ পথ"
 msgid "Full screen"
 msgstr ""
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "খেলা শেষ · আবার খেলতে <0>স্পেস</0> চাপুন"
-
 msgid "General"
 msgstr "সাধারণ"
 
@@ -3621,9 +3612,6 @@ msgstr "খেয়াল রাখুন: এখানে কোনো নি�
 
 msgid "Hello, world!"
 msgstr "ওহে, বিশ্ব!"
-
-msgid "HI"
-msgstr "সর্বোচ্চ"
 
 msgid "Hidden “{basename}”"
 msgstr "লুকানো “{basename}”"
@@ -4678,9 +4666,6 @@ msgstr "নেটওয়ার্ক ত্রুটি (`{cliCommand} start` 
 msgid "New"
 msgstr "নতুন"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "নতুন রেকর্ড · আবার খেলতে <0>স্পেস</0> চাপুন"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "আপনার রিমোটের নতুন পরিবর্তন আপনার অনুলিপিতে নিজে থেকেই চলে আসে।"
 
@@ -5612,9 +5597,6 @@ msgstr "সাদামাটা"
 msgid "Plain text"
 msgstr "সাধারণ টেক্সট"
 
-msgid "Play Blob Run"
-msgstr "Blob Run খেলুন"
-
 msgid "Please choose Good or Not great."
 msgstr "অনুগ্রহ করে ভালো বা তেমন ভালো নয় বাছুন।"
 
@@ -5647,9 +5629,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "শুরু করতে <0>স্পেস</0> চাপুন বা blob-এ ট্যাপ করুন"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "একটি ট্যাব তুলতে Space চাপুন। ট্যাব স্ট্রিপের মধ্যে সরাতে তির চিহ্নের কী ব্যবহার করুন, তারপর নামাতে Space বা Enter চাপুন। বিভাজন, বন্ধ, পিন এবং অন্যান্য ট্যাব ক্রিয়া সহ কনটেক্সট মেনু খুলতে Shift+F10 বা Menu কী চাপুন।"
@@ -6881,9 +6860,6 @@ msgstr "সোর্স অনুসন্ধান"
 
 msgid "Source undo or redo"
 msgstr "সোর্সে পূর্বাবস্থা বা পুনরায়"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "লাফাতে স্পেস, নিচু হতে নিচের তির। খেলাটা এটুকুই।"
 
 msgid "Spending limit"
 msgstr ""

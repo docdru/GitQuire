@@ -592,9 +592,6 @@ msgstr "<0>Nie znaleziono nazwy odbicia.</0> Brak <1>{mirrorSourceTag}</1> w <2>
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>Usunięto źródło odbicia.</0> Dokument <1>{src}</1> nie jest już dostępny."
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>Spacja</0>, aby przeskoczyć · <1>↓</1>, aby się schować"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>Za dużo aktywnych odwołań na tej stronie.</0> To odbicie <1>{src}</1> nie zostało wczytane."
 
@@ -1286,9 +1283,6 @@ msgstr "Bitbucket"
 
 msgid "Blank note"
 msgstr "Pusta notatka"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "Równanie matematyczne blokowe renderowane przez KaTeX ze źródła LaTeX."
@@ -3393,9 +3387,6 @@ msgstr "Pełna ścieżka"
 msgid "Full screen"
 msgstr ""
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "Koniec gry · naciśnij <0>spację</0>, aby zagrać ponownie"
-
 msgid "General"
 msgstr "Ogólne"
 
@@ -3625,9 +3616,6 @@ msgstr "Uwaga: edytowanie dowolnej reguły lub opcji tutaj tworzy plik <0>.markd
 
 msgid "Hello, world!"
 msgstr "Witaj, świecie!"
-
-msgid "HI"
-msgstr "REK"
 
 msgid "Hidden “{basename}”"
 msgstr "Ukryty „{basename}”"
@@ -4682,9 +4670,6 @@ msgstr "błąd sieci (czy `{cliCommand} start` działa?)"
 msgid "New"
 msgstr "Nowe"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "Nowy rekord · naciśnij <0>Spację</0>, aby zagrać ponownie"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "Nowe zmiany z twojego zdalnego repozytorium pojawiają się w twojej kopii automatycznie."
 
@@ -5616,9 +5601,6 @@ msgstr "Zwykły"
 msgid "Plain text"
 msgstr "Tekst zwykły"
 
-msgid "Play Blob Run"
-msgstr "Odtwórz Blob Run"
-
 msgid "Please choose Good or Not great."
 msgstr "Wybierz Dobrze lub Nie tak dobrze."
 
@@ -5651,9 +5633,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "Naciśnij <0>Spację</0> lub dotknij bloba, aby rozpocząć"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "Naciśnij Spację, aby podnieść kartę. Użyj klawiszy strzałek, aby przenieść ją w pasku kart, a następnie naciśnij Spację lub Enter, aby ją upuścić. Naciśnij Shift+F10 lub klawisz Menu, aby otworzyć menu kontekstowe karty z opcjami podziału, zamykania, przypinania i innych działań."
@@ -6885,9 +6864,6 @@ msgstr "Wyszukiwanie w źródle"
 
 msgid "Source undo or redo"
 msgstr "Cofanie i ponawianie w źródle"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "Spacja do skoku, strzałka w dół, żeby się schować. To cała gra."
 
 msgid "Spending limit"
 msgstr ""

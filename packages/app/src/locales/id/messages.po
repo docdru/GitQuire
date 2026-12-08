@@ -588,9 +588,6 @@ msgstr "<0>Nama cermin tidak ditemukan.</0> Tidak ada <1>{mirrorSourceTag}</1> d
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>Sumber cermin dihapus.</0> Dokumen <1>{src}</1> sudah tidak tersedia."
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>Spasi</0> untuk melompat · <1>↓</1> untuk menunduk"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>Terlalu banyak referensi langsung di halaman ini.</0> Cermin <1>{src}</1> ini tidak dimuat."
 
@@ -1282,9 +1279,6 @@ msgstr "Bitbucket"
 
 msgid "Blank note"
 msgstr "Catatan kosong"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "Persamaan matematika blok yang dirender dengan KaTeX dari sumber LaTeX."
@@ -3389,9 +3383,6 @@ msgstr "Jalur lengkap"
 msgid "Full screen"
 msgstr ""
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "Permainan berakhir · tekan <0>Spasi</0> untuk main lagi"
-
 msgid "General"
 msgstr "Umum"
 
@@ -3621,9 +3612,6 @@ msgstr "Perhatian: menyunting aturan atau opsi apa pun di sini membuat berkas <0
 
 msgid "Hello, world!"
 msgstr "Halo, dunia!"
-
-msgid "HI"
-msgstr "MAKS"
 
 msgid "Hidden “{basename}”"
 msgstr "“{basename}” disembunyikan"
@@ -4678,9 +4666,6 @@ msgstr "kesalahan jaringan (apakah `{cliCommand} start` sedang berjalan?)"
 msgid "New"
 msgstr "Baru"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "Rekor baru · tekan <0>Spasi</0> untuk main lagi"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "Perubahan baru dari remote Anda muncul di salinan Anda secara otomatis."
 
@@ -5612,9 +5597,6 @@ msgstr "Polos"
 msgid "Plain text"
 msgstr "Teks biasa"
 
-msgid "Play Blob Run"
-msgstr "Mainkan Blob Run"
-
 msgid "Please choose Good or Not great."
 msgstr "Silakan pilih Bagus atau Kurang bagus."
 
@@ -5647,9 +5629,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "Tekan <0>Spasi</0> atau ketuk blob untuk mulai"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "Tekan Spasi untuk mengambil tab. Gunakan tombol panah untuk memindahkannya di dalam bilah tab, lalu tekan Spasi atau Enter untuk melepaskannya. Tekan Shift+F10 atau tombol Menu untuk membuka menu konteks tab, yang berisi tindakan pisah, tutup, sematkan, dan lainnya."
@@ -6881,9 +6860,6 @@ msgstr "Pencarian di sumber"
 
 msgid "Source undo or redo"
 msgstr "Batalkan atau ulangi di sumber"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "Spasi untuk melompat, panah bawah untuk menunduk. Hanya itu permainannya."
 
 msgid "Spending limit"
 msgstr ""

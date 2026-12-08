@@ -77,7 +77,7 @@ import {
 } from '@/components/ui/command';
 import { Kbd } from '@/components/ui/kbd';
 import { Spinner } from '@/components/ui/spinner';
-import { useDocumentContext, useOpenBlobRunner } from '@/editor/DocumentContext';
+import { useDocumentContext } from '@/editor/DocumentContext';
 import type { TagSummaryEntry } from '@/editor/extensions/tag-suggestion';
 import { rememberPdfPage } from '@/gitquire-pdf/pdf-page-intent';
 import { useSemanticSearchStatus } from '@/hooks/use-semantic-search-status';
@@ -270,7 +270,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const [seedDialogOpen, setSeedDialogOpen] = useState(false);
 
   const [feedbackOpen, setFeedbackOpen] = useState(false);
-  const openBlobRunner = useOpenBlobRunner();
   const [tagsList, setTagsList] = useState<TagSummaryEntry[]>([]);
   const [tagsListStatus, setTagsListStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
     'idle',
@@ -603,7 +602,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     openNewItemDialog: (kind) => setCreateDialogKind(kind),
     openSeedDialog: () => setSeedDialogOpen(true),
     openFeedbackDialog: () => setFeedbackOpen(true),
-    openBlobRun: () => openBlobRunner?.(),
   };
   const visibleFixedCommands = inExclusiveMode
     ? []

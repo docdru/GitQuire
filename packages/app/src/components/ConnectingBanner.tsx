@@ -4,8 +4,7 @@
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
-import { GqBlob } from '@/components/OkBlob';
-import { useDocumentContext, useOpenBlobRunner } from '@/editor/DocumentContext';
+import { useDocumentContext } from '@/editor/DocumentContext';
 import { okCliCommandName } from '@/lib/channel-cli-copy';
 
 const GRACE_PERIOD_MS = 500;
@@ -44,7 +43,6 @@ export function describeError(err: CollabError): string {
 }
 
 export function ConnectingBanner() {
-  const openBlobRunner = useOpenBlobRunner();
   const { collabUrl, collabTerminal, collabLastError, retryCollab } = useDocumentContext();
   const [graceElapsed, setGraceElapsed] = useState(false);
 
@@ -94,17 +92,6 @@ export function ConnectingBanner() {
         >
           <Trans>Try again</Trans>
         </button>
-        {openBlobRunner ? (
-          <button
-            type="button"
-            onClick={openBlobRunner}
-            aria-label={t`Play Blob Run`}
-            title={t`Play Blob Run`}
-            className="ml-1 flex items-center rounded bg-background/20 px-1.5 py-1 transition-colors hover:bg-background/30"
-          >
-            <GqBlob size={22} trackMouse={false} variant="sleeping" />
-          </button>
-        ) : null}
       </div>
     );
   }

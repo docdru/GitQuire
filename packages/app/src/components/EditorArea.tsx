@@ -36,7 +36,6 @@ import { FolderOverview } from '@/components/FolderOverview';
 import { LargeFileEditorState } from '@/components/LargeFileEditorState';
 import { MountStalledAffordance } from '@/components/MountStalledAffordance';
 import { NothingOpen } from '@/components/NothingOpen';
-import { GqBlobRunnerPage } from '@/components/OkBlobRunnerPage';
 import { PropertyProvider, useProperties } from '@/components/PropertyContext';
 import { paneLabel } from '@/components/pane-icons';
 import { SettingsDialogShell } from '@/components/settings/SettingsDialogShell';
@@ -49,11 +48,7 @@ import {
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { SidebarInset, useSidebar } from '@/components/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import {
-  isBlobRunnerNewTabId,
-  useDocumentContext,
-  useDocumentTransition,
-} from '@/editor/DocumentContext';
+import { useDocumentContext, useDocumentTransition } from '@/editor/DocumentContext';
 import { FindReplaceController } from '@/editor/find-replace/FindReplaceController';
 import { useDocLintConfig } from '@/editor/lint-config-client';
 import { mountPromiseHasResolved } from '@/editor/mount-promise';
@@ -99,7 +94,6 @@ import { EditorContentOnScreenContext } from '@/lib/use-editor-pane-on-screen';
 import { useSettingsRoute } from '@/lib/use-settings-route';
 import { cn } from '@/lib/utils';
 import { setViewMenuState } from '@/lib/view-menu-state-store';
-import { withViewTransition } from '@/lib/view-transition';
 import { useSyncStatus } from '@/presence/use-sync-status';
 import { shouldShowBottomComposer, shouldShowFolderComposer } from './bottom-composer-gate';
 import { EditorActivityPool } from './EditorActivityPool';
@@ -580,7 +574,6 @@ function EditorAreaInner({
     activeDocName,
     activeProvider,
     activeTarget,
-    activeNewTabId,
     recycleDocument,
     docPanelMode,
     docPanelAgentId,
@@ -1342,7 +1335,6 @@ function EditorAreaInner({
   const previousDocNameRef = useRef<string | null>(null);
   const [previousDocName, setPreviousDocName] = useState<string | null>(null);
   const [composerDismissed, setComposerDismissed] = useState(false);
-  const [blobRunRevealedTabId, setBlobRunRevealedTabId] = useState<string | null>(null);
   const activeDocumentHistoryName =
     activeTarget?.kind === 'large-file' ? activeTarget.docName : activeDocName;
   useEffect(() => {
@@ -1446,22 +1438,8 @@ function EditorAreaInner({
       docSlotContent = <div className="min-h-0 flex-1" />;
       docSlotHeldForLoad = true;
       skeletonReplacesWorkspace = true;
-    } else if (isBlobRunnerNewTabId(activeNewTabId)) {
-      viewContent = <GqBlobRunnerPage />;
     } else {
-      viewContent =
-        blobRunRevealedTabId !== null && blobRunRevealedTabId === activeNewTabId ? (
-          <GqBlobRunnerPage autoStart />
-        ) : (
-          <EmptyEditorState
-            agentsOpen={agentsVisible}
-            onRageStreak={
-              activeNewTabId
-                ? () => withViewTransition(() => setBlobRunRevealedTabId(activeNewTabId))
-                : undefined
-            }
-          />
-        );
+      viewContent = <EmptyEditorState agentsOpen={agentsVisible} />;
     }
   } else {
     const bottomComposerFits =

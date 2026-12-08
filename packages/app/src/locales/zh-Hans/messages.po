@@ -592,9 +592,6 @@ msgstr "<0>找不到镜像名称。</0><2>{src}</2> 中不存在 <1>{mirrorSourc
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>镜像来源已被移除。</0>文档 <1>{src}</1> 已不可用。"
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>空格</0>跳跃 · <1>↓</1>下蹲"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>此页面的实时引用过多。</0><1>{src}</1> 的此镜像未加载。"
 
@@ -1286,9 +1283,6 @@ msgstr "Bitbucket"
 
 msgid "Blank note"
 msgstr "空白笔记"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "由 LaTeX 源码经 KaTeX 渲染的独立数学公式。"
@@ -3393,9 +3387,6 @@ msgstr "完整路径"
 msgid "Full screen"
 msgstr ""
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "游戏结束 · 按<0>空格</0>再玩一次"
-
 msgid "General"
 msgstr "通用"
 
@@ -3625,9 +3616,6 @@ msgstr "注意：在这里编辑任何规则或选项，都会在你的项目中
 
 msgid "Hello, world!"
 msgstr "你好，世界！"
-
-msgid "HI"
-msgstr "最高"
 
 msgid "Hidden “{basename}”"
 msgstr "已隐藏“{basename}”"
@@ -4682,9 +4670,6 @@ msgstr "网络错误（`{cliCommand} start` 在运行吗？）"
 msgid "New"
 msgstr "新建"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "新纪录 · 按<0>空格</0>再玩一次"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "来自远程的新改动会自动出现在你的副本中。"
 
@@ -5616,9 +5601,6 @@ msgstr "纯文本"
 msgid "Plain text"
 msgstr "纯文本"
 
-msgid "Play Blob Run"
-msgstr "玩 Blob Run"
-
 msgid "Please choose Good or Not great."
 msgstr "请选择「良好」或「不太好」。"
 
@@ -5651,9 +5633,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "按<0>空格</0>或点击 blob 开始"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "按空格键拾取标签页。使用方向键在标签栏内移动，然后按空格键或回车键放下。按 Shift+F10 或菜单键打开标签页的右键菜单，其中包含拆分、关闭、固定等操作。"
@@ -6885,9 +6864,6 @@ msgstr "源码搜索"
 
 msgid "Source undo or redo"
 msgstr "源码撤销或重做"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "空格跳跃，下方向键下蹲。整个游戏就这么简单。"
 
 msgid "Spending limit"
 msgstr ""

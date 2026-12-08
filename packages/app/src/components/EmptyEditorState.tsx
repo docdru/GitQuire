@@ -18,22 +18,14 @@ import { subscribeToDocumentsChanged } from '@/lib/documents-events';
 import { fetchDocumentListShared } from '@/lib/documents-fetch';
 import { cn } from '@/lib/utils';
 
-export function EmptyEditorState({
-  agentsOpen = false,
-  onRageStreak,
-}: {
-  agentsOpen?: boolean;
-  onRageStreak?: () => void;
-}) {
+export function EmptyEditorState({ agentsOpen = false }: { agentsOpen?: boolean }) {
   const templatesState = useAllTemplates();
   const [seedDialogOpen, setSeedDialogOpen] = useState(false);
   const [seedDialogInitialPackId, setSeedDialogInitialPackId] = useState<GqPackId | undefined>(
     undefined,
   );
   const [documentCount, setDocumentCount] = useState<number | null>(null);
-  const [celebrateSignal, setCelebrateSignal] = useState(0);
   const documentCountResolvedRef = useRef(false);
-  const celebrateTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     let cancelled = false;
@@ -66,13 +58,10 @@ export function EmptyEditorState({
     return () => {
       cancelled = true;
       unsubscribe();
-      clearTimeout(celebrateTimerRef.current);
     };
   }, []);
 
   function handleSeedApplied() {
-    clearTimeout(celebrateTimerRef.current);
-    celebrateTimerRef.current = setTimeout(() => setCelebrateSignal((prev) => prev + 1), 500);
     fetchDocumentListShared()
       .then(({ ok, body }) => {
         if (!ok) return;
@@ -105,12 +94,7 @@ export function EmptyEditorState({
           )}
         >
           {messageReady ? (
-            <PanelEmptyState
-              templatesState={templatesState}
-              isOnboarding={isOnboarding}
-              celebrateSignal={celebrateSignal}
-              onRageStreak={onRageStreak}
-            />
+            <PanelEmptyState templatesState={templatesState} isOnboarding={isOnboarding} />
           ) : null}
         </div>
       </div>
@@ -126,8 +110,6 @@ export function EmptyEditorState({
         {messageReady ? (
           isOnboarding ? (
             <OnboardingView
-              onRageStreak={onRageStreak}
-              celebrateSignal={celebrateSignal}
               onPackSelect={(packId) => {
                 setSeedDialogInitialPackId(packId);
                 setSeedDialogOpen(true);
@@ -136,8 +118,6 @@ export function EmptyEditorState({
           ) : (
             <CreateView
               templatesState={templatesState}
-              onRageStreak={onRageStreak}
-              celebrateSignal={celebrateSignal}
               onAddStarterPack={() => {
                 setSeedDialogOpen(true);
               }}
@@ -166,50 +146,28 @@ export function countEntries(
 function PanelEmptyState({
   templatesState,
   isOnboarding,
-  celebrateSignal,
-  onRageStreak,
 }: {
   templatesState: AsyncState<TemplatesListSuccess>;
   isOnboarding: boolean;
-  celebrateSignal: number;
-  onRageStreak?: () => void;
 }) {
   const { t } = useLingui();
   const isEmbedded = useIsEmbedded();
   const { title, subtitle } = getEmptyStateCopy({ isOnboarding, isEmbedded });
   return (
     <div className="flex w-full max-w-5xl flex-col gap-8">
-      <EmptyStateHeader
-        title={t(title)}
-        subtitle={t(subtitle)}
-        celebrateSignal={celebrateSignal}
-        onRageStreak={onRageStreak}
-      />
+      <EmptyStateHeader title={t(title)} subtitle={t(subtitle)} />
       <FileCreationActions templatesState={templatesState} compact />
     </div>
   );
 }
 
-function OnboardingView({
-  celebrateSignal,
-  onPackSelect,
-  onRageStreak,
-}: {
-  celebrateSignal: number;
-  onPackSelect: (packId: GqPackId) => void;
-  onRageStreak?: () => void;
-}) {
+function OnboardingView({ onPackSelect }: { onPackSelect: (packId: GqPackId) => void }) {
   const { t } = useLingui();
   const isEmbedded = useIsEmbedded();
   const { title, subtitle } = getEmptyStateCopy({ isOnboarding: true, isEmbedded });
   return (
     <div className="flex w-full flex-col gap-10 py-12 max-w-5xl my-auto">
-      <EmptyStateHeader
-        title={t(title)}
-        subtitle={t(subtitle)}
-        celebrateSignal={celebrateSignal}
-        onRageStreak={onRageStreak}
-      />
+      <EmptyStateHeader title={t(title)} subtitle={t(subtitle)} />
       {isEmbedded ? <CopyablePromptList scenario="new-project" /> : null}
       <div className="flex w-full flex-col gap-3">
         <TemplateDivider label={t`Use a starter pack`} />
