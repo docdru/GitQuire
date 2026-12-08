@@ -1,0 +1,147 @@
+---
+title: How GitQuire compares
+icon: LuScale
+description: A sourced comparison of GitQuire with Notion, Confluence Cloud, Outline, Wiki.js, BookStack, Docmost and Obsidian with a Git plugin.
+---
+
+This page compares GitQuire with hosted tools (Notion, Confluence Cloud) and self-hosted ones
+(Outline, Wiki.js, BookStack, Docmost, Obsidian with the Obsidian Git plugin). Every cell comes
+from the vendor's own documentation or pricing page, **as of December 2026**. The code in
+brackets after each cell, such as `[N1]`, points to the [Sources](#sources) list. Where the
+vendor's pages did not settle a question, the cell says **unclear**.
+
+Prices are list prices in US dollars for 10 people, billed monthly unless the cell says otherwise,
+before tax. Products change quickly; check the linked page before you decide.
+
+## At a glance
+
+| Tool | Where the data lives | Storage / export format | Git-native history | WYSIWYG | Live co-editing | Inline comments | How AI assistants reach content | Self-hostable | Price for 10 people | License |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **GitQuire** | Your Git repository on GitHub or Forgejo, with a working copy in the container's `/data` volume `[G1][G2]` | Plain Markdown files; comments are footnotes in the file, PDFs sit beside the page; nothing to export `[G1]` | Yes: every edit is a commit under the author's name; drafts are branches and pull requests `[G1][G2]` | Yes `[G1]` | Yes, live cursors `[G1]` | Yes, stored as Markdown footnotes `[G1][G3]` | Built-in AI chat with your own Claude or Mistral key; MCP connector for Claude and Le Chat, tokens for Claude Code; plain files in Git `[G1][G4][G5]` | Yes, only self-hosted (one Docker container) `[G1]` | $0 for the software; you pay for the server and, if used, your own AI API usage `[G1][G4]` | GPL-3.0-or-later `[G1]` |
+| **Notion** | Notion's cloud on AWS; US by default, region choice (EU, Japan, Korea) on Enterprise only `[N4]` | Notion's own blocks; export as HTML, Markdown and CSV, or PDF `[N2]` | No; page history of 7 / 30 / 90 days on Free / Plus / Business `[N1]` | Yes, block editor with Markdown shortcuts `[N7]` | Yes `[N6]` | Yes, on selected text `[N5]` | Notion AI (trial on Plus, included credits on Business) `[N1][N8]`; official hosted Notion MCP and a Claude connector, read and write `[N3][N9]`; Markdown export `[N2]` | No, hosted only `[N4]` | Plus $100/month, Business (with AI) $200/month; up to 20% less yearly `[N1]` | Proprietary service `[N1]` |
+| **Confluence Cloud** | Atlassian's cloud on AWS; data residency choice on Standard and above `[C2][C3]` | Atlassian's own format; export as Word, PDF, HTML, CSV or XML (no Markdown listed) `[C4]` | No; Confluence keeps its own page versions `[C10]` | Yes, toolbar and Markdown shortcuts `[C9]` | Yes `[C6]` | Yes, on highlighted text `[C5]` | Rovo AI on Standard and above `[C2]`; Atlassian Rovo MCP server and Claude connector, read and write `[C7][C8]`; no plain-file copy | Cloud: no. Data Center (self-managed) is no longer sold to new customers since 30 March 2026 and reaches end of life on 28 March 2029 `[C11]` | Free plan up to 10 users $0 (no Rovo); Standard about $57.80/month; Premium about $111.60/month `[C1][C2]` | Proprietary service `[C1]` |
+| **Outline** | Outline's cloud, or your own PostgreSQL and Redis when self-hosted `[O1][O2]` | Database; export as Markdown, HTML, JSON or Open Knowledge Format `[O3]` | No; content lives in PostgreSQL `[O2]` | Yes, rich editor with Markdown support and slash commands `[O7]` | Yes, up to 100 people in one document `[O4]` | Yes, on a text selection (off by default) `[O5]` | AI answers on Cloud Business and self-hosted Business `[O1]`; built-in MCP server, read and write, cloud and self-hosted `[O6]`; Markdown export `[O3]` | Yes; free Community Edition with limited features `[O1]` | Cloud Standard $30/month, Business $40/month; self-hosted Community $0, self-hosted Business $480/year (annual, 10-seat minimum) `[O1]` | BSL 1.1 `[O8]` |
+| **Wiki.js** | Your PostgreSQL database `[W1]`; optional two-way sync to a Git repository `[W2][W3]` | Database; content written to files in the Git repository (file layout: **unclear**) `[W2]` | Partly: optional scheduled two-way Git sync (every 5 minutes by default in the 2.x docs); the database holds the content `[W2]` | Yes, a visual editor next to the Markdown editor `[W3]` | Yes, with live cursors; edits must still be saved, except in Live Notes `[W4]` | Yes, on a specific passage `[W3]` | Built-in AI: none found (**unclear**); MCP: **unclear** (the home page lists an optional MCP server, the developer docs say "not yet implemented") `[W3][W5]`; files via Git sync `[W2]` | Yes `[W1]` | $0 `[W3]` | AGPL-3.0 `[W6]` |
+| **BookStack** | Your MySQL database `[B1]` | Database; export as HTML, PDF, plain text, Markdown or portable ZIP `[B2]` | No; built-in page revisions `[B1]` | Yes, WYSIWYG by default, Markdown editor optional `[B1]` | **Unclear**: not listed in the features or release notes `[B1][B4]` | Yes, since v25.05, in the new WYSIWYG editor `[B3]` | No built-in AI (an experimental query system is offered only as an unsupported example) `[B4]`; MCP: none from the project (**unclear**); Markdown export `[B2]` | Yes `[B1]` | $0; paid support optional `[B1]` | MIT `[B1]` |
+| **Docmost** | Your PostgreSQL and Redis `[D1]`; a hosted app also exists `[D2]` | Database; export as Markdown or HTML `[D3]` | No; built-in page history `[D4]` | Yes, rich text `[D5]` | Yes, live cursors `[D5]` | Yes, on selected text `[D6]` | AI chat, Ask AI and AI search on Business and Enterprise `[D2][D7]`; MCP server on Business and Enterprise, read and write, Claude among clients `[D8]`; Markdown export `[D3]` | Yes `[D7]` | Community $0; Business $60/month (10-seat minimum); hosted plan price **unclear** `[D7]` | AGPL-3.0 core, commercial license for Business and Enterprise features `[D4][D9]` |
+| **Obsidian + Obsidian Git** | Markdown files in a folder on each person's device `[S1]`; the plugin syncs them with a Git remote you choose `[S2]` | Plain Markdown files `[S1]` | Yes, through the plugin: scheduled commit, pull and push, with a history view `[S2]` | Partly: Live Preview renders formatting but shows Markdown around the cursor `[S3]` | No: "does not yet support collaborative live editing" `[S4]` | Not built in; third-party community plugins `[S5]` | Built-in AI: none found (**unclear**); Obsidian CLI for scripting `[S6]`; plain files any assistant can read `[S1]` | No server needed; the Git remote can be self-hosted `[S1][S2]` | $0; optional commercial license $50 per person per year (about $500/year) `[S7]` | App proprietary but free for any use `[S8]`; Obsidian Git plugin MIT `[S2]` |
+
+## In short
+
+- **GitQuire, Obsidian with Git** keep pages as plain Markdown in a Git repository, so history,
+  review and every other tool work on the files directly. Of the two, only GitQuire adds live
+  co-editing, comment threads and a shared web app.
+- **Wiki.js** can mirror its database to Git; **Outline, BookStack and Docmost** keep pages in a
+  database and export them on request.
+- **Notion and Confluence Cloud** are hosted only, with mature AI and official MCP connectors for
+  Claude, and full exports.
+
+## When another tool fits better
+
+GitQuire is young and built for small teams that want their wiki in Git. Another tool is often
+the better choice:
+
+- **You want nothing to run yourself.** Notion and Confluence Cloud are hosted, and Confluence is
+  free for up to 10 users. GitQuire always needs your own server and a GitHub or Forgejo account
+  for everyone.
+- **You need databases, many integrations or built-in AI without your own API key.** Notion's
+  databases and Notion AI, or Confluence with Jira and Rovo, go far beyond GitQuire's page
+  properties and views.
+- **Your team already lives in Jira.** Confluence is wired into it.
+- **People don't use GitHub or Forgejo.** GitQuire signs everyone in through the Git host; Outline,
+  BookStack, Docmost and Wiki.js have their own accounts or single sign-on.
+- **You want a mature, structured manual.** BookStack's books, chapters and pages and its long
+  release history suit documentation that changes slowly.
+- **You write alone, or offline.** Obsidian with the Git plugin needs no server at all.
+- **You need large-scale permissions, audit logs or an SLA.** Confluence Premium and Enterprise,
+  Docmost Enterprise and Notion Enterprise offer them; GitQuire grants access by repository.
+
+Moving over? See [From Notion](../migrate/notion.mdx) and [From Obsidian](../migrate/obsidian.mdx).
+
+## Sources
+
+All pages opened in December 2026.
+
+GitQuire
+
+- `[G1]` README: https://github.com/docdru/GitQuire/blob/main/README.md
+- `[G2]` [Repository sync](./repository-sync.mdx)
+- `[G3]` [Comment format](./comment-format.mdx)
+- `[G4]` [AI chat](./ai-chat.mdx)
+- `[G5]` [Connect AI](./connect-ai.mdx)
+
+Notion
+
+- `[N1]` Pricing: https://www.notion.com/pricing
+- `[N2]` Export your content: https://www.notion.com/help/export-your-content
+- `[N3]` Notion MCP: https://developers.notion.com/docs/mcp
+- `[N4]` Data residency: https://www.notion.com/help/data-residency
+- `[N5]` Comments, mentions and reactions: https://www.notion.com/help/comments-mentions-and-reminders
+- `[N6]` Collaborate with people: https://www.notion.com/help/collaborate-with-people
+- `[N7]` Intro to writing and editing: https://www.notion.com/help/writing-and-editing-basics
+- `[N8]` Notion AI pricing: https://www.notion.com/pricing/ai
+- `[N9]` Notion connector for Claude: https://claude.com/connectors/notion
+
+Confluence Cloud
+
+- `[C1]` Pricing: https://www.atlassian.com/en/software/confluence/pricing
+- `[C2]` Confluence Cloud plans: https://support.atlassian.com/confluence-cloud/docs/learn-about-confluence-cloud-plans/
+- `[C3]` Cloud hosting infrastructure: https://www.atlassian.com/trust/reliability/infrastructure
+- `[C4]` Export content: https://support.atlassian.com/confluence-cloud/docs/export-content-to-word-pdf-html-and-xml/
+- `[C5]` Comment on pages: https://support.atlassian.com/confluence-cloud/docs/comment-on-pages-and-blog-posts/
+- `[C6]` Collaborative editing: https://developer.atlassian.com/cloud/confluence/collaborative-editing/
+- `[C7]` Atlassian Rovo MCP Server: https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/
+- `[C8]` Atlassian connector for Claude: https://claude.com/marketplace/connectors/atlassian
+- `[C9]` Format text: https://support.atlassian.com/confluence-cloud/docs/format-text/
+- `[C10]` Page history (Data Center documentation; no Cloud page found): https://confluence.atlassian.com/doc/page-history-and-page-comparison-views-139379.html
+- `[C11]` Data Center end of life: https://www.atlassian.com/licensing/data-center-end-of-life
+
+Outline
+
+- `[O1]` Pricing: https://www.getoutline.com/pricing
+- `[O2]` Self-hosting requirements: https://docs.getoutline.com/s/hosting/doc/requirements-ULdYnwi4wG
+- `[O3]` Export: https://docs.getoutline.com/s/guide/doc/export-Da6C7HqL8M
+- `[O4]` Collaborative editing: https://docs.getoutline.com/s/guide/doc/collaborative-editing-GjkoCop1B7
+- `[O5]` Commenting: https://www.getoutline.com/changelog/commenting
+- `[O6]` MCP: https://docs.getoutline.com/s/guide/doc/mcp-6j9jtENNKL
+- `[O7]` Home page: https://getoutline.com/
+- `[O8]` Repository: https://github.com/outline/outline
+
+Wiki.js
+
+- `[W1]` Requirements (3.x): https://docs.js.wiki/setup/requirements
+- `[W2]` Git storage (2.x): https://docs.requarks.io/s/en/storage/git
+- `[W3]` Home page: https://js.wiki/
+- `[W4]` Live collaboration: https://docs.js.wiki/guide/live-collaboration
+- `[W5]` MCP (developer docs): https://docs.js.wiki/dev/mcp
+- `[W6]` Repository: https://github.com/requarks/wiki
+
+BookStack
+
+- `[B1]` Home page: https://bookstackapp.com/
+- `[B2]` Export and import: https://bookstackapp.com/docs/user/export-import
+- `[B3]` Release v25.05: https://www.bookstackapp.com/blog/bookstack-release-v25-05/
+- `[B4]` Release v26.05: https://www.bookstackapp.com/blog/bookstack-release-v26-05/
+
+Docmost
+
+- `[D1]` Installation: https://docmost.com/docs/installation
+- `[D2]` Documentation home: https://docmost.com/docs/
+- `[D3]` Import and export: https://docmost.com/docs/user-guide/import-export
+- `[D4]` Repository: https://github.com/docmost/docmost
+- `[D5]` Home page: https://docmost.com/
+- `[D6]` Comments: https://docmost.com/docs/user-guide/pages/comments
+- `[D7]` Pricing: https://docmost.com/pricing
+- `[D8]` MCP: https://docmost.com/docs/user-guide/mcp
+- `[D9]` License and editions: https://docmost.com/docs/editions
+
+Obsidian and Obsidian Git
+
+- `[S1]` How Obsidian stores data: https://obsidian.md/help/data-storage
+- `[S2]` Obsidian Git plugin: https://github.com/vinzent03/obsidian-git
+- `[S3]` Live Preview: https://obsidian.md/blog/live-preview-update
+- `[S4]` Collaborate on a shared vault: https://obsidian.md/help/sync/collaborate
+- `[S5]` Example community comment plugin: https://community.obsidian.md/plugins/inline-comments
+- `[S6]` Obsidian CLI: https://obsidian.md/help/cli
+- `[S7]` Pricing: https://obsidian.md/pricing
+- `[S8]` License: https://www.obsidian.md/license

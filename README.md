@@ -171,6 +171,22 @@ Load-tested on 2 vCPU / 4 GB (November 2026): 20 people typing in one page, 25 p
 wiki, a wiki of 1,000 pages and 10 drafts in use, with no edit lost; above about ten open wikis
 the server answers "busy" instead of running out of memory. Details and sizing: [DEPLOY.md](./DEPLOY.md#sizing).
 
+## How it compares
+
+| Tool | Data lives in | Git-native | Live editing | Self-host |
+| --- | --- | --- | --- | --- |
+| **GitQuire** | Your Git repo on GitHub or Forgejo | Yes | Yes | Yes (only) |
+| Notion | Notion's cloud | No | Yes | No |
+| Confluence Cloud | Atlassian's cloud | No | Yes | No (Data Center no longer sold to new customers) |
+| Outline | Outline's cloud or your PostgreSQL | No | Yes | Yes |
+| Wiki.js | Your PostgreSQL, optional Git sync | Partly | Yes | Yes |
+| BookStack | Your MySQL | No | Unclear | Yes |
+| Docmost | Your PostgreSQL | No | Yes | Yes |
+| Obsidian + Obsidian Git | Files on each device, synced via Git | Yes | No | No server needed |
+
+As of December 2026. Formats, comments, AI access, prices, licenses, sources and when another tool
+fits better: [How GitQuire compares](./docs/content/gitquire/compare.mdx).
+
 ## Quick start
 
 ```bash
