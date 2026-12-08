@@ -434,9 +434,6 @@ msgstr "{others, plural, one {# other} other {# others}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr "{overdue, plural, one {# overdue} other {# overdue}}"
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} already exists"
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 

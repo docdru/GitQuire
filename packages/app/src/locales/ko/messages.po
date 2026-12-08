@@ -434,9 +434,6 @@ msgstr "{others, plural, other {다른 파일 #개}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name}이 이미 존재합니다"
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "{packName} 초기화됨 ({projectEntries, plural, other {#개 항목}})"
 

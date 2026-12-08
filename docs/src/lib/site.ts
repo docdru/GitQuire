@@ -31,10 +31,7 @@ export const DOWNLOAD_URL = STABLE_DMG_URL;
 
 const DOWNLOAD_ROUTE = '/download/stable';
 
-export type DownloadCta =
-  | 'docs-content'
-  | 'docs-sidebar'
-  | 'continue-page';
+export type DownloadCta = 'docs-content' | 'docs-sidebar' | 'continue-page';
 
 export function downloadRouteForCta(cta: DownloadCta): string {
   return `${DOWNLOAD_ROUTE}?utm_content=${encodeURIComponent(cta)}`;

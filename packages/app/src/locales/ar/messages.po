@@ -434,9 +434,6 @@ msgstr "{others, plural, zero {# ملف آخر} one {ملف آخر} two {ملف�
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} موجود بالفعل"
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "تمت تهيئة {packName} ({projectEntries, plural, zero {# مدخل} one {مدخل واحد} two {مدخلان} few {# مداخل} many {# مدخلًا} other {# مدخل}})"
 

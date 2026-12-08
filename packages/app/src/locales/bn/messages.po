@@ -434,9 +434,6 @@ msgstr "{others, plural, one {আরও #টি} other {আরও #টি}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} আগে থেকেই আছে"
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "{packName} চালু করা হয়েছে ({projectEntries, plural, one {# এন্ট্রি} other {# এন্ট্রি}})"
 
