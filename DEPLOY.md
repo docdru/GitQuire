@@ -167,7 +167,8 @@ promised.
 
 ### GitHub
 
-GitQuire uses one GitHub App, for sign-in and for Git:
+GitQuire uses one GitHub App, for sign-in and for Git. The field names below are GitHub's as of
+December 2026; GitHub renames them now and then.
 
 1. Create a GitHub App: profile picture → **Settings** → **Developer settings** → **GitHub Apps** →
    **New GitHub App** (for an app owned by an organization: the organization's **Settings** →
@@ -182,8 +183,8 @@ GitQuire uses one GitHub App, for sign-in and for Git:
      `http://localhost:8080/auth/github/callback` for a local test.
    - Leave **Expire user authorization tokens** as it is, and leave **Request user authorization
      (OAuth) during installation** and **Enable Device Flow** unchecked: with the first, GitHub sends
-     people back after installing without a sign-in GitQuire started, and they see "Sign-in
-     expired".
+     people back after installing without a sign-in GitQuire started, and they can end up on
+     "Sign-in expired".
    - **Setup URL** (optional): `<GITQUIRE_EXTERNAL_URL>/add-wiki`, so that installing the app leads
      back to **Add a wiki**.
    - Under **Webhook**, uncheck **Active**; GitQuire needs no webhook, so the webhook URL and secret
@@ -230,7 +231,8 @@ repository**, which a server administrator enters when adding the wiki
 ([Add a wiki](#add-a-wiki)). A token limited to one repository cannot ask about other people's
 access, which is why there are two kinds. Wiki and draft processes get only the limited token.
 
-Set up once, as a Forgejo administrator:
+Set up once, as a Forgejo administrator (menu names as in Forgejo 15; other versions may word them
+differently):
 
 1. Create a user for GitQuire, for example `gitquire-bot`.
 2. Sign in as the bot, open **Settings → Applications** and create the unlimited token: repository
