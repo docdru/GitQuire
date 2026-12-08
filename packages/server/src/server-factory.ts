@@ -209,6 +209,12 @@ import type {
   PushPermission,
 } from './github-permissions.ts';
 import { createGitHubTokenResolver } from './github-reference/token-resolver.ts';
+import {
+  applyGitMoveLinkWork,
+  collectGitMoveLinkWork,
+  type GitMoveLinkRewriter,
+  type GitMoveLinkWork,
+} from './gitquire/git-heading-renames.ts';
 import { sessionPrincipalForAuthPayload } from './gitquire/principal-directory.ts';
 import { projectStopState } from './gitquire/process-pool/stop-state.ts';
 import { runGitSync } from './gitquire/repo-bootstrap.ts';
@@ -724,6 +730,7 @@ export function createServer(options: ServerOptions): ServerInstance {
     begin: (holder: string, trigger: string) => Promise<void>;
     end: (holder: string, info: GitMoveEnd) => Promise<void>;
   } | null = null;
+  let gitMoveLinkRewriter: GitMoveLinkRewriter | null = null;
   const gitMoveAdmissions = new Map<string, () => void>();
   const releaseGitMoveAdmission = (holder: string): void => {
     const release = gitMoveAdmissions.get(holder);
@@ -898,10 +905,12 @@ export function createServer(options: ServerOptions): ServerInstance {
     if (start.holders > 0) return;
     handedGitMoves.delete(owner);
     const { holdId } = start;
+    let linkWork: GitMoveLinkWork | null = null;
     try {
       const head = readProjectHeadState(projectDir);
       const batchKind = gitMoveKind(start.oldBranch, head.branch);
       if (batchKind === 'within-branch') {
+        linkWork = await collectLinkWorkAfterGitMove(owner, start.oldHead, head.oid);
         let paths: string[] | 'all' = 'all';
         if (start.top !== null) {
           try {
@@ -923,19 +932,20 @@ export function createServer(options: ServerOptions): ServerInstance {
         await recheckConfigFiles();
       }
       handedBranch = head.branch;
-      if (gitMoveSteps === null) return;
-      try {
-        await gitMoveSteps.end(holdId, {
-          headMoved: start.oldHead !== head.oid,
-          oldHead: start.oldHead,
-          newHead: head.oid,
-          timeout: false,
-          batchKind,
-          oldBranch: start.oldBranch,
-          newBranch: head.branch,
-        });
-      } catch (err) {
-        log.error({ err, owner }, '[batch] finishing a Git move failed');
+      if (gitMoveSteps !== null) {
+        try {
+          await gitMoveSteps.end(holdId, {
+            headMoved: start.oldHead !== head.oid,
+            oldHead: start.oldHead,
+            newHead: head.oid,
+            timeout: false,
+            batchKind,
+            oldBranch: start.oldBranch,
+            newBranch: head.branch,
+          });
+        } catch (err) {
+          log.error({ err, owner }, '[batch] finishing a Git move failed');
+        }
       }
     } finally {
       releaseGitMoveAdmission(holdId);
@@ -944,6 +954,36 @@ export function createServer(options: ServerOptions): ServerInstance {
           log.error({ err, owner }, '[batch] draining after the batch failed');
         });
       }
+    }
+    if (linkWork !== null) await applyLinkWorkAfterGitMove(owner, linkWork);
+  }
+
+  async function collectLinkWorkAfterGitMove(
+    owner: string,
+    oldHead: string | null,
+    newHead: string | null,
+  ): Promise<GitMoveLinkWork | null> {
+    if (oldHead === null || newHead === null || oldHead === newHead) return null;
+    if (syncEngine?.getMode() === 'follow') return null;
+    try {
+      const work = await collectGitMoveLinkWork({
+        contentDir: resolve(contentDir),
+        oldHead,
+        newHead,
+      });
+      return work.headingRenames.length > 0 ? work : null;
+    } catch (err) {
+      log.warn({ err, owner }, '[batch] could not compare headings across a Git move');
+      return null;
+    }
+  }
+
+  async function applyLinkWorkAfterGitMove(owner: string, work: GitMoveLinkWork): Promise<void> {
+    if (gitMoveLinkRewriter === null) return;
+    try {
+      await applyGitMoveLinkWork(work, gitMoveLinkRewriter);
+    } catch (err) {
+      log.error({ err, owner }, '[batch] updating links after a Git move failed');
     }
   }
 
@@ -3073,6 +3113,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         refresh: refreshDocumentsFromDisk,
       }),
     );
+    gitMoveLinkRewriter = apiExtension.gitMoveLinkRewriter;
     nativeApi = apiExtension.nativeApi;
     localApi = apiExtension.localApi;
     shutdownLocalOps = apiExtension.shutdownLocalOps;

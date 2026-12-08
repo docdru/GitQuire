@@ -205,6 +205,7 @@ import {
 import { tracedMkdirSync, tracedRenameSync, tracedWriteFileSync } from './fs-traced.ts';
 import { withParentLock } from './git-handle.ts';
 import { isPathTrackedInGit } from './git-tracked-paths.ts';
+import type { GitMoveLinkRewriter } from './gitquire/git-heading-renames.ts';
 import {
   AGENT_SESSION_CAPACITY_DETAIL,
   AGENT_SESSION_CAPACITY_EXTENSIONS,
@@ -305,7 +306,7 @@ import type { PairedWriteOrigin } from './server-observers.ts';
 import { createAssetService } from './services/assets.ts';
 import { createFileOpsService, DuplicateNameExhaustedError } from './services/file-ops.ts';
 import { createSearchService } from './services/search.ts';
-import { SERVICE_WRITER, type ShadowRef } from './shadow-repo.ts';
+import { GQ_GENERATOR_WRITER, SERVICE_WRITER, type ShadowRef } from './shadow-repo.ts';
 import {
   createSyncCredentialConfigResolver,
   readDeclaredGitHubHosts,
@@ -1646,6 +1647,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
   nativeApi: NativeApiHandle;
   localApi: LocalApiDispatch;
   shutdownLocalOps(): Promise<void>;
+  gitMoveLinkRewriter: GitMoveLinkRewriter;
 } {
   const { takeInPaths, takeInFolder } = options;
   const { durabilityState } = options;
@@ -3780,6 +3782,23 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     );
   }
 
+  async function commitGitMoveLinkRewrites(
+    entries: readonly RenameAttributionEntry[],
+  ): Promise<void> {
+    if (entries.length === 0) return;
+    for (const entry of entries) {
+      recordContributor(
+        entry.docName,
+        GQ_GENERATOR_WRITER.id,
+        GQ_GENERATOR_WRITER.name,
+        GQ_GENERATOR_WRITER.id,
+        entry.subject,
+      );
+      flushDocToGit(entry.docName, 'git-move-links');
+    }
+    await commitOkArtifactWrite('git-move-links');
+  }
+
   type GqArtifactFlush = 'flushed' | 'unavailable' | 'failed';
   let okArtifactFlushChain: Promise<void> = Promise.resolve();
   function scheduleOkArtifactFlush(context: string): void {
@@ -5079,6 +5098,10 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     },
     nativeApi,
     localApi,
+    gitMoveLinkRewriter: {
+      performHeadingRename: _performHeadingRename,
+      commitLinkRewrites: commitGitMoveLinkRewrites,
+    },
     shutdownLocalOps: async () => {
       closingMutations = true;
       const results = await Promise.allSettled([...pendingMutations, localOpRoutes.shutdown()]);

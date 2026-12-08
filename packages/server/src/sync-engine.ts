@@ -723,6 +723,10 @@ export class SyncEngine {
     if (pushChanged && this.pushTimer !== null) this.schedulePush();
   }
 
+  getMode(): SyncMode {
+    return this.mode;
+  }
+
   async setMode(mode: SyncMode, source: SyncModeChangeSource = 'config'): Promise<void> {
     if (this.mode === mode) return;
     const from = this.mode;
