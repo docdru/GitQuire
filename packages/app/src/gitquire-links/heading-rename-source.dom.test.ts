@@ -2,7 +2,7 @@
 
 import { EditorSelection, EditorState } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
-import type { HeadingSlugChange } from '@gitquire/core/utils/heading-renames';
+import type { HeadingSlugChange } from '@gitquire/core/gitquire/heading-renames';
 import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { yCollab } from 'y-codemirror.next';

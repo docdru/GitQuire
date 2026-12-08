@@ -7,7 +7,7 @@ import {
   type Transaction,
 } from '@codemirror/state';
 import { EditorView, ViewPlugin } from '@codemirror/view';
-import { detectHeadingRenames } from '@gitquire/core/utils/heading-renames';
+import { detectHeadingRenames } from '@gitquire/core/gitquire/heading-renames';
 import type * as Y from 'yjs';
 import { type SendHeadingRenames, sendHeadingRenames } from './heading-rename';
 

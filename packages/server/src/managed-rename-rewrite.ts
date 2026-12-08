@@ -23,7 +23,12 @@ import {
   readJsxSrcRefTagAt,
   resolveJsxSrcRefTarget,
 } from './jsx-src-ref-tags.ts';
-import { readMarkdownLinkAt, readWikiLinkAt, type WikiLinkMatch } from './link-syntax.ts';
+import {
+  type ReadWikiLinkOptions,
+  readMarkdownLinkAt,
+  readWikiLinkAt,
+  type WikiLinkMatch,
+} from './link-syntax.ts';
 import { mdManager } from './md-manager.ts';
 import { buildProjectWikiLinkLookup } from './project-wiki-link-lookup.ts';
 
@@ -81,6 +86,7 @@ function readInlineCode(line: string, start: number): { nextIndex: number } | nu
 function readWikiLink(
   line: string,
   start: number,
+  options?: ReadWikiLinkOptions,
 ): {
   target: string;
   targetRaw: string;
@@ -90,7 +96,7 @@ function readWikiLink(
   anchorRaw: string | null;
   nextIndex: number;
 } | null {
-  const match = readWikiLinkAt(line, start);
+  const match = readWikiLinkAt(line, start, options);
   if (!match) return null;
   return {
     target: match.target,
@@ -100,28 +106,6 @@ function readWikiLink(
     anchor: match.anchor,
     anchorRaw: match.anchorRaw,
     nextIndex: match.end,
-  };
-}
-
-const SAME_PAGE_WIKI_LINK_RE = /\[\[#([^\n[\]|]+)(?:\|([^\n[\]]+))?\]\]/y;
-
-function readSamePageWikiLink(
-  line: string,
-  start: number,
-): (WikiLinkRenameSegments & { target: string; nextIndex: number }) | null {
-  SAME_PAGE_WIKI_LINK_RE.lastIndex = start;
-  const match = SAME_PAGE_WIKI_LINK_RE.exec(line);
-  const anchorRaw = match?.[1];
-  if (!match || anchorRaw === undefined || anchorRaw.trim() === '') return null;
-  const aliasRaw = match[2] ?? null;
-  return {
-    target: '',
-    targetRaw: '',
-    anchor: anchorRaw.trim(),
-    anchorRaw,
-    alias: aliasRaw?.trim() || null,
-    aliasRaw,
-    nextIndex: start + match[0].length,
   };
 }
 
@@ -288,9 +272,7 @@ function rewriteWikiLinksInLine(
     }
 
     if (line[idx] === '[' && line[idx + 1] === '[') {
-      const wikiLink =
-        readWikiLink(line, idx) ??
-        (samePageLinks && rewriteTarget ? readSamePageWikiLink(line, idx) : null);
+      const wikiLink = readWikiLink(line, idx, { samePage: samePageLinks && !!rewriteTarget });
       if (wikiLink) {
         const replacement = rewriteTarget
           ? rewriteTarget(wikiLink, inTable)

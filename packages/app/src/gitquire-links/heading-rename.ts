@@ -1,10 +1,10 @@
 import { isSamePageWikiLink } from '@gitquire/core/extensions/wiki-link';
-import type { HeadingRenameOrigin } from '@gitquire/core/schemas/api';
 import {
   HEADING_RENAME_MAX_SLUG_LENGTH,
   HEADING_RENAME_MAX_TEXT_LENGTH,
   type HeadingSlugChange,
-} from '@gitquire/core/utils/heading-renames';
+} from '@gitquire/core/gitquire/heading-renames';
+import type { HeadingRenameOrigin } from '@gitquire/core/schemas/api';
 import { classifyMarkdownHref } from '@gitquire/core/utils/link-targets';
 import { getHeadingSlug, toWikiLinkSlug } from '@gitquire/core/utils/slug';
 import { resolveWikiLinkTargetDocName } from '@gitquire/core/utils/wiki-link-resolve';
