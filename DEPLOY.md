@@ -63,7 +63,7 @@ setting, or naming an empty file, stops the start.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `GITQUIRE_EXTERNAL_URL` | required | The address people open, without a path, for example `https://wiki.example.org` |
-| `GITQUIRE_SESSION_SECRET` | required | At least 32 random characters (`openssl rand -hex 32`); signs the session cookie and seals saved AI keys. Or `GITQUIRE_SESSION_SECRET_FILE` |
+| `GITQUIRE_SESSION_SECRET` | required | At least 32 random characters (`openssl rand -hex 32`); signs the session cookie and seals saved AI keys and each wiki's own chat address; changing it means those keys and addresses must be entered again. Or `GITQUIRE_SESSION_SECRET_FILE` |
 | `GITQUIRE_SESSION_DAYS` | `7` | How long a sign-in lasts |
 | `GITQUIRE_HOSTS` | required | The Git hosts, see [Describe your Git hosts](#describe-your-git-hosts) |
 | `PORT` | `8080` | Listen port |
@@ -655,7 +655,9 @@ container as one trust boundary. Started any
 other way, `gitquire start` refuses to run (exit code 78). The process takes the person from the
 front door and never reads the session cookie, sets no cookies, has no agent tokens or sign-in of
 its own, and gets no host credentials: it asks the front door for a token limited to its own
-repository and asks again before that token runs out. The front door strips any `x-gitquire-*`
+repository and asks again before that token runs out. In the same way it asks for the key that
+seals its own chat address (derived from `GITQUIRE_SESSION_SECRET` and the wiki), which the front
+door gives only to a wiki that is connected. The front door strips any `x-gitquire-*`
 header that comes from a browser and forwards a request with a person only after its own access
 check.
 
