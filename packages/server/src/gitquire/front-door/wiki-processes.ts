@@ -145,6 +145,15 @@ export function wikiEnv(
 
 type WikiCheck = 'runnable' | 'closed' | 'unreachable';
 
+export interface LiveWiki {
+  key: string;
+  state: 'running' | 'starting';
+  lastUsedAt: number | undefined;
+  holds: number;
+  pid: number | undefined;
+  socket: string;
+}
+
 export interface WikiProcesses {
   ensure: (wiki: WikiRecord) => Promise<string>;
   check: (wiki: WikiRecord) => Promise<WikiCheck>;
@@ -157,6 +166,8 @@ export interface WikiProcesses {
   relieveMemory: () => Promise<void>;
   stopAll: () => Promise<void>;
   retire: (key: string) => Promise<void>;
+  snapshot: () => LiveWiki[];
+  lastUsedAt: (key: string) => number | undefined;
 }
 
 export interface WikiHost {
@@ -226,6 +237,7 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
   const holds = new Map<string, number>();
   const startedAs = new Map<string, string>();
   const starting = new Set<string>();
+  const opening = new Map<string, number>();
   const bootstrap = deps.bootstrap ?? runBootstrap(deps.cli);
   const plainGet = deps.get ?? socketGet;
 
@@ -344,6 +356,31 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
 
   function ensure(wiki: WikiRecord): Promise<string> {
     lastUsed.set(wiki.key, now());
+    const key = wiki.key;
+    opening.set(key, (opening.get(key) ?? 0) + 1);
+    const done = () => {
+      const left = (opening.get(key) ?? 1) - 1;
+      if (left > 0) opening.set(key, left);
+      else opening.delete(key);
+    };
+    const started = open(wiki);
+    started.then(done, done);
+    return started;
+  }
+
+  function snapshot(): LiveWiki[] {
+    const keys = new Set([...opening.keys(), ...starting, ...pool.running()]);
+    return [...keys].map((key) => ({
+      key,
+      state: starting.has(key) || opening.has(key) ? 'starting' : 'running',
+      lastUsedAt: lastUsed.get(key),
+      holds: holds.get(key) ?? 0,
+      pid: pool.pid(key),
+      socket: pool.socketPath(key),
+    }));
+  }
+
+  function open(wiki: WikiRecord): Promise<string> {
     return pool.ensure(wiki.key, async () => {
       const verdict = await check(wiki);
       if (verdict === 'closed' || wiki.state !== 'on') {
@@ -464,6 +501,8 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       };
     },
     isRunning: pool.isRunning,
+    snapshot,
+    lastUsedAt: (key) => lastUsed.get(key),
     sweep,
     relieveMemory,
     stopAll: async () => {
