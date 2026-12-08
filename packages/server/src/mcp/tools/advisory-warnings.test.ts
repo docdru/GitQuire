@@ -215,7 +215,8 @@ describe('heading-link lines', () => {
     },
     {
       kind: 'heading-links-not-updated',
-      message: 'Links to renamed headings were not updated (#a → #b); the write itself landed.',
+      message:
+        'Links to renamed headings may not all have been updated (#a → #b); the write itself landed.',
     },
   ];
 
@@ -225,7 +226,7 @@ describe('heading-link lines', () => {
     const expected = [
       'Updated links to renamed headings in: a.md, b.md',
       '⚠ 3 links in 2 pages point to #setup, which no longer exists',
-      '⚠ Links to renamed headings were not updated (#a → #b); the write itself landed.',
+      '⚠ Links to renamed headings may not all have been updated (#a → #b); the write itself landed.',
     ];
     expect(formatAdvisoryLines(parsed ?? [])).toEqual(expected);
     expect(formatAdvisoryBriefs(parsed ?? [])).toEqual(expected);

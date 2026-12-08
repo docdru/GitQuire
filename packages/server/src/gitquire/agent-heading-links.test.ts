@@ -1,4 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
+import { normalizeSummary } from '../agent-write-summary.ts';
+import type { AttributableActor } from '../extract-actor-identity.ts';
 import {
   type AgentHeadingLinkDeps,
   agentWriterActor,
@@ -103,8 +105,37 @@ describe('createAgentHeadingLinkFollower', () => {
       includeSourcePage: true,
       origin: 'agent',
     });
-    expect(recordHeadingRenameWrite).toHaveBeenCalledWith(rename, ['a', 'b'], actor);
+    expect(recordHeadingRenameWrite).toHaveBeenCalledWith(rename, ['a', 'b'], actor, 'agent');
     expect(warnings.map((w) => w.message)).toEqual(['Updated links to renamed headings in: b.md']);
+  });
+
+  test('a person fixing the page renames with editor wording, not as an agent', async () => {
+    const performHeadingRename = vi.fn(async () => ({ rewrittenDocs: [{ docName: 'b' }] }));
+    const recordHeadingRenameWrite = vi.fn();
+    const follow = createAgentHeadingLinkFollower(
+      deps({ performHeadingRename, recordHeadingRenameWrite }),
+    );
+    const person: AttributableActor = {
+      kind: 'principal',
+      writerId: 'p-1',
+      displayName: 'Pat',
+      colorSeed: 'p-1',
+      actor: {},
+      summary: normalizeSummary(undefined),
+    };
+
+    await follow({ docName: 'a', before, after, actor: person });
+
+    expect(performHeadingRename).toHaveBeenCalledWith(expect.anything(), {
+      includeSourcePage: true,
+      origin: 'editor',
+    });
+    expect(recordHeadingRenameWrite).toHaveBeenCalledWith(
+      expect.anything(),
+      ['b'],
+      person,
+      'editor',
+    );
   });
 
   test('nothing rewritten means nothing attributed and no line', async () => {
@@ -132,7 +163,7 @@ describe('createAgentHeadingLinkFollower', () => {
       {
         kind: 'heading-links-not-updated',
         message:
-          'Links to renamed headings were not updated (#install → #setup); the write itself landed.',
+          'Links to renamed headings may not all have been updated (#install → #setup); the write itself landed.',
       },
     ]);
   });

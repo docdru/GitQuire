@@ -4,6 +4,7 @@ import {
   type HeadingLinksNotUpdatedWarning,
   type HeadingLinksUpdatedWarning,
   type HeadingLinksWarning,
+  type HeadingRenameOrigin,
   type HeadingSlugChange,
   markdownHeadings,
   stripFrontmatter,
@@ -62,6 +63,7 @@ export interface AgentHeadingLinkDeps {
     rename: HeadingRename,
     rewrittenDocNames: readonly string[],
     actor: AttributableActor,
+    origin: HeadingRenameOrigin,
   ) => void;
   countMissingHeadingLinks: (
     docName: string,
@@ -162,7 +164,7 @@ export function headingLinksNotUpdatedWarning(
   const changes = renames.map((change) => `#${change.fromSlug} → #${change.toSlug}`);
   return {
     kind: 'heading-links-not-updated',
-    message: `Links to renamed headings were not updated (${listWithMore(changes, LISTED_RENAMES_MAX, ', ')}); the write itself landed.`,
+    message: `Links to renamed headings may not all have been updated (${listWithMore(changes, LISTED_RENAMES_MAX, ', ')}); the write itself landed.`,
   };
 }
 
@@ -174,14 +176,15 @@ export function createAgentHeadingLinkFollower(
     const warnings: HeadingLinksWarning[] = [];
     if (renames.length > 0) {
       const rename: HeadingRename = { docName, renames };
+      const origin: HeadingRenameOrigin = actor.kind === 'agent' ? 'agent' : 'editor';
       try {
         const { rewrittenDocs } = await deps.performHeadingRename(rename, {
           includeSourcePage: true,
-          origin: 'agent',
+          origin,
         });
         const rewrittenDocNames = rewrittenDocs.map((entry) => entry.docName);
         if (rewrittenDocNames.length > 0) {
-          deps.recordHeadingRenameWrite(rename, rewrittenDocNames, actor);
+          deps.recordHeadingRenameWrite(rename, rewrittenDocNames, actor, origin);
         }
         const updated = headingLinksUpdatedWarning(
           rewrittenDocNames.filter((name) => name !== docName),

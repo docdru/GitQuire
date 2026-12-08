@@ -409,13 +409,15 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
               return;
             }
             flushDocToDisk(resolvedDocName, 'lint-fix');
-            const headingLinkWarnings = await followAgentHeadingRenames({
-              docName: resolvedDocName,
-              before: source,
-              after: fixedSource,
-              actor,
-            });
-            headingLinkMessages.push(...headingLinkWarnings.map((warning) => warning.message));
+            if (flushOutcome?.kind !== 'failure') {
+              const headingLinkWarnings = await followAgentHeadingRenames({
+                docName: resolvedDocName,
+                before: source,
+                after: fixedSource,
+                actor,
+              });
+              headingLinkMessages.push(...headingLinkWarnings.map((warning) => warning.message));
+            }
 
             try {
               after = await lintDocument(

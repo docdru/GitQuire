@@ -3795,8 +3795,8 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
 
   const followAgentHeadingRenames = createAgentHeadingLinkFollower({
     performHeadingRename: _performHeadingRename,
-    recordHeadingRenameWrite: (rename, rewrittenDocNames, actor) => {
-      const subject = headingRenameCommitSubject(rename, 'agent');
+    recordHeadingRenameWrite: (rename, rewrittenDocNames, actor, origin) => {
+      const subject = headingRenameCommitSubject(rename, origin);
       attributeRenameWriteToActor(
         { ...actor, summary: normalizeSummary(undefined) },
         subject,

@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
@@ -13,7 +13,7 @@ const guide = (heading: string, selfLink: string): string =>
 const plan = (page: string, slug: string): string =>
   `See [[${page}#${slug}]] and [how](${page}.md#${slug}).\n`;
 
-const CASES = ['write', 'edit', 'batch', 'self-fixed', 'quiet', 'many'] as const;
+const CASES = ['write', 'edit', 'batch', 'self-fixed', 'quiet', 'many', 'legacy', 'race'] as const;
 
 function seed(dir: string): void {
   for (const name of CASES) {
@@ -77,6 +77,7 @@ function headingWarnings(warnings: unknown): Warning[] {
 }
 
 const read = (name: string): string => readFileSync(join(root, `${name}.md`), 'utf-8');
+const exists = (name: string): boolean => existsSync(join(root, `${name}.md`));
 
 beforeAll(async () => {
   root = mkdtempSync(join(tmpdir(), 'gq-agent-heading-renames-'));
@@ -196,5 +197,35 @@ describe('agent writes that rename a heading update the links to it', () => {
     expect(headingWarnings(body.warnings).map((w) => w.message)).toEqual([
       'Updated links to renamed headings in: many-plan.md, notes/n00.md, notes/n01.md, notes/n02.md, notes/n03.md, notes/n04.md, notes/n05.md, notes/n06.md, notes/n07.md, notes/n08.md and 3 more',
     ]);
+  });
+
+  test('the legacy append route adds its result lines and keeps the links when no heading changes', async () => {
+    const body = await request('/api/agent-write', {
+      docName: 'legacy-guide',
+      content: '## Install\n\nAgain.',
+      agentId: 'legacy-writer',
+    });
+
+    expect(read('legacy-plan')).toBe(plan('legacy-guide', 'install'));
+    expect(read('legacy-guide')).toBe(`${guide('Install', 'install')}\n## Install\n\nAgain.\n`);
+    expect(headingWarnings(body.warnings)).toEqual([]);
+  });
+
+  test('a page rename and a heading rename at the same time both finish', async () => {
+    const [patched, moved] = await Promise.all([
+      request('/api/agent-patch', {
+        docName: 'race-guide',
+        find: '## Install',
+        replace: '## Setup',
+        agentId: 'race-writer',
+      }),
+      request('/api/rename-path', { kind: 'file', fromPath: 'race-plan', toPath: 'race-moved' }),
+    ]);
+
+    expect(moved).toBeDefined();
+    expect(headingWarnings(patched.warnings)).toHaveLength(1);
+    expect(exists('race-plan')).toBe(false);
+    expect(read('race-moved')).toBe(plan('race-guide', 'setup'));
+    expect(read('race-guide')).toBe(guide('Setup', 'setup'));
   });
 });
