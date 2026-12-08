@@ -361,7 +361,6 @@ describe('SettingsDialogBody section runtime dispatch', () => {
     );
     expect(screen.getByTestId('settings-attachments')).not.toBeNull();
     expect(screen.getByTestId('settings-content-rules')).not.toBeNull();
-    expect(screen.queryByTestId('settings-link-previews')).toBeNull();
 
     expect(screen.getAllByTestId('settings-scope-badge-project').length).toBe(3);
 

@@ -19,7 +19,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useDocumentContext } from '@/editor/DocumentContext';
 import type { ConfigContextValue } from '@/lib/config-context';
 import { useConfigContext } from '@/lib/config-provider';
-import { isFileProtocolPage } from '@/lib/file-protocol-page';
 import { useGitQuireFeatures } from '@/lib/gitquire/features';
 import { withoutHiddenSettings } from '@/lib/gitquire/settings-visibility';
 import { subscribeToSettingsSection } from '@/lib/use-settings-route';
@@ -199,8 +198,6 @@ function SettingsDialogFrame({
 
   const themeEnabled = merged?.appearance?.colorThemeEnabled !== false;
 
-  const isFileProtocolRenderer = isFileProtocolPage();
-
   const declaredGroups: SidebarGroup[] = [
     {
       id: 'agents',
@@ -329,7 +326,6 @@ function SettingsDialogFrame({
           ] satisfies SidebarSubsection[],
         },
         { id: 'plugins-manage', label: t`Plugins` },
-        ...(isFileProtocolRenderer ? [] : [{ id: 'link-previews', label: t`Link previews` }]),
         { id: 'project-templates', label: t`Templates` },
         { id: 'okignore', label: t`Ignore patterns` },
       ],

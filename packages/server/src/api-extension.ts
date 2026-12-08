@@ -261,7 +261,6 @@ import {
   projectWriteAdvisoryLinks,
   type WriteLinkAdvisoryProjection,
 } from './link-advisory-policy.ts';
-import type { GuardedFetch } from './link-preview/metadata.ts';
 import {
   checkLocalOpSecurity as checkLocalOpSecurityBase,
   createConcurrencyGuard,
@@ -1257,10 +1256,6 @@ interface ApiExtensionBaseOptions {
   localOpCliArgs?: string[];
   authStreamHeartbeatMs?: number;
   projectDir?: string;
-  linkPreviewFetch?: GuardedFetch;
-  getLinkPreviewsEnabled?: () => boolean;
-  resolveGitHubToken?: (host: string) => Promise<string | null>;
-  githubReferenceFetch?: typeof fetch;
   getConfigDiagnostics?: () => ConfigDiagnosticsReport;
   resolveEmbed?: (basename: string, sourcePath: string) => string | null;
   getBridgeLossReporter?: () => BridgeDeriveLossReporter | undefined;
@@ -1736,10 +1731,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     getLinterBaseConfig,
     getLinkAdvisoryPolicy,
     getProjectConfigEpoch,
-    linkPreviewFetch,
-    getLinkPreviewsEnabled,
-    resolveGitHubToken,
-    githubReferenceFetch,
     getConfigDiagnostics,
   } = options;
   const docNoticeLedger = options.docNotices;
@@ -4759,17 +4750,9 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     docTreePathCandidates,
   });
   const workspaceToolsRoutes = createWorkspaceToolsRoutes({
-    contentDir,
-    projectDir,
     homeDirOverride,
     savedThemeLockTimeoutMs,
-    log,
     searchService,
-    linkPreviewFetch,
-    getLinkPreviewsEnabled,
-    declaredGitHubHosts,
-    resolveGitHubToken,
-    githubReferenceFetch,
     getGeneratedIndexSettingsStatus,
     setGeneratedIndexEnabled,
   });

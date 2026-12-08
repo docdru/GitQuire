@@ -59,7 +59,7 @@ can read it through `exec` or the document tools.
 | `.gitquire/local/gitquire/chat.json` | What the team chat webhook has posted |
 | `.gitquire/local/gitquire/chats/` | AI chats, per person, deleted 90 days after their last message |
 | `.gitquire/local/gitquire/drafts.json` | The drafts the wiki knows about |
-| `.gitquire/local/config.yml` | Settings that belong to this server, such as sync and link previews |
+| `.gitquire/local/config.yml` | Settings that belong to this server, such as sync |
 | `.gitquire/local/pdf/` | PDF thumbnails and text; safe to delete, they are made again |
 | `.gitquire/local/embeddings/`, `.gitquire/local/cache/` | Search-by-meaning index and link, tag and backlink caches; safe to delete, they are rebuilt |
 | `.gitquire/local/sync-state.json` | State of the Git sync |
@@ -90,7 +90,6 @@ can read it through `exec` or the document tools.
 | AI chat messages, with the page text the assistant reads | Only when a person who added their own key chats | `api.anthropic.com` or `api.mistral.ai`, or the gateway set in `GITQUIRE_ANTHROPIC_BASE_URL` / `GITQUIRE_MISTRAL_BASE_URL` |
 | Page text for search by meaning | Only when the operator turns it on with `GITQUIRE_SEMANTIC_SEARCH` | The configured embeddings provider |
 | Mention emails and team chat messages | Only when mail or a chat webhook is configured | Your mail server, your team chat |
-| Link previews | When a page shows a preview of an outside link | The linked site |
 
 GitQuire sends no telemetry, update checks or bug reports anywhere.
 

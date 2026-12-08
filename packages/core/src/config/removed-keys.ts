@@ -259,6 +259,15 @@ export const REMOVED_KEYS: readonly RemovedKey[] = [
       ].join(' ');
     },
   },
+  {
+    path: ['linkPreviews'],
+    get redirect() {
+      return [
+        'linkPreviews.* has been removed with the external link previews and GitHub reference cards it configured.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
 ];
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

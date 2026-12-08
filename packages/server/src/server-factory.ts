@@ -208,7 +208,6 @@ import type {
   ProbeTokenStore,
   PushPermission,
 } from './github-permissions.ts';
-import { createGitHubTokenResolver } from './github-reference/token-resolver.ts';
 import { sessionPrincipalForAuthPayload } from './gitquire/principal-directory.ts';
 import { projectStopState } from './gitquire/process-pool/stop-state.ts';
 import { runGitSync } from './gitquire/repo-bootstrap.ts';
@@ -483,7 +482,6 @@ export interface ServerInstance {
   readonly lockDir: string;
   readonly syncEngine: SyncEngine | null;
   readonly conflicts: ConflictAuthority;
-  readonly getLinkPreviewsEnabled: () => boolean;
   readonly resolveEmbed: (basename: string, sourcePath: string) => string | null;
   readonly resolveTrackedFile: (relativePath: string) => string | undefined;
   readonly recheckDisk: () => Promise<RecheckResult>;
@@ -1262,16 +1260,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       configHomedirOverride,
       onWarn: (message) => log.warn({ message }, '[config] could not read project-local config'),
     });
-  }
-
-  function readLinkPreviewsEnabled(): boolean {
-    const local = readConfigSafely({
-      absPath: resolveConfigPath('project-local', projectDir, configHomedirOverride),
-      sideline: false,
-      warn: (message) => log.warn({ message }, '[config] could not read project-local config'),
-    });
-    if (!local.valid) return false;
-    return local.value.linkPreviews?.enabled === true;
   }
 
   function readConfigDiagnostics(): ConfigDiagnosticsReport {
@@ -3057,8 +3045,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       getLinterBaseConfig: () => readLinterBaseConfig(),
       getLinkAdvisoryPolicy: readLinkAdvisoryPolicy,
       getProjectConfigEpoch: () => projectConfigEpoch,
-      getLinkPreviewsEnabled: readLinkPreviewsEnabled,
-      resolveGitHubToken: createGitHubTokenResolver(options.detectGh, options.tokenStore),
       getConfigDiagnostics: readConfigDiagnostics,
       embeddingsSecretsFile: secretsFilePath(configHomedirOverride),
       readSemanticProviderConfig: readSemanticSearchConfig,
@@ -6345,7 +6331,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       return syncEngine;
     },
     conflicts,
-    getLinkPreviewsEnabled: readLinkPreviewsEnabled,
     resolveEmbed,
     resolveTrackedFile,
     recheckDisk: async () => {

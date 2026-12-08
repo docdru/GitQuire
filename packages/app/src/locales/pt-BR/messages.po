@@ -2990,15 +2990,6 @@ msgstr "Explorar"
 msgid "External link"
 msgstr "Link externo"
 
-msgid "External link previews"
-msgstr "Pré-visualização de links externos"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "Pré-visualização de links externos e cartões de referências do GitHub"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "A pré-visualização de links externos mostra um cartão com o nome do site, o título da página e a descrição quando você passa o cursor sobre um link."
-
 msgid "External wiki link"
 msgstr "Link wiki externo"
 
@@ -3035,9 +3026,6 @@ msgstr "Falha ao excluir o caminho"
 msgid "Failed to delete property"
 msgstr "Falha ao excluir a propriedade"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "Falha ao desativar a pré-visualização de links — {detail}"
-
 msgid "Failed to disable semantic search — {detail}"
 msgstr "Falha ao desativar a busca semântica — {detail}"
 
@@ -3046,9 +3034,6 @@ msgstr "Falha ao desativar a sincronização — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "Falha ao duplicar o caminho"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "Falha ao ativar a pré-visualização de links — {detail}"
 
 msgid "Failed to enable semantic search — {detail}"
 msgstr "Falha ao ativar a busca semântica — {detail}"
@@ -3811,9 +3796,6 @@ msgstr "Em uma subpasta"
 msgid "In a week"
 msgstr ""
 
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "Em um chat com um agente, passar o cursor sobre um link para uma pull request ou issue do GitHub pede ao GitHub o status dela, com o seu login do GitHub quando o GitQuire pode usá-lo."
-
 msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
 msgstr "Em um documento de índice: as entradas ficam sob o título de uma seção e cada uma carrega um link. A prosa em torno das listas está bem."
 
@@ -4101,12 +4083,6 @@ msgstr "Link"
 
 msgid "Link copied."
 msgstr "Link copiado."
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "As configurações de pré-visualização de links ainda não carregaram — tente de novo em instantes"
-
-msgid "Link previews"
-msgstr "Pré-visualização de links"
 
 msgid "Link ready but could not copy to clipboard."
 msgstr "O link está pronto, mas não foi possível copiá-lo para a área de transferência."
@@ -5131,17 +5107,11 @@ msgstr "Objeto"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "Ocorrências de {localizedFirstMessage}"
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Off — search ranks by keyword only. No content leaves this computer."
 msgstr "Desligada — a busca classifica só por palavra-chave. Nenhum conteúdo sai deste computador."
 
 msgid "Offline"
 msgstr "Offline"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "Ligada — passar o cursor sobre um link externo envia a URL dele ao site de destino para buscar uma pré-visualização, e passar o cursor sobre uma referência do GitHub em um chat com um agente a pede ao GitHub."
 
 msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "Ligada — suas consultas de busca e o texto das páginas correspondentes são enviados ao seu provedor de embeddings (OpenAI por padrão) para calcular os embeddings."
@@ -5157,9 +5127,6 @@ msgstr "No índice raiz, okf_version é escrito como uma string entre aspas, com
 
 msgid "Only collaborators"
 msgstr "Somente colaboradores"
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5665,9 +5632,6 @@ msgstr "Pré-visualização de {filename}"
 
 msgid "Preview tabs"
 msgstr "Abas de pré-visualização"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "As pré-visualizações de links para outros documentos deste projeto estão sempre ligadas e são lidas do índice local — para essas, nada sai do seu computador."
 
 msgid "Previous change"
 msgstr "Alteração anterior"
@@ -6638,9 +6602,6 @@ msgstr "Mostrar mais {0}"
 
 msgid "Show {hidden} more"
 msgstr "Mostrar mais {hidden}"
-
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "Mostra um cartão de pré-visualização quando você passa o cursor sobre um link externo no editor ou sobre uma pull request ou issue do GitHub em um chat com um agente."
 
 msgid "Show advanced"
 msgstr "Mostrar as opções avançadas"
@@ -7656,9 +7617,6 @@ msgstr "Este esquema carrega regras avançadas de nível raiz que o editor não 
 msgid "This sends content off your machine"
 msgstr "Isto envia conteúdo para fora do seu computador"
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -7669,9 +7627,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
@@ -7846,9 +7801,6 @@ msgstr "Desligar Somente arquivos markdown"
 
 msgid "Turn on"
 msgstr "Ligar"
-
-msgid "Turn on external link previews?"
-msgstr "Ligar a pré-visualização de links externos?"
 
 msgid "Turn on semantic search?"
 msgstr "Ligar a busca semântica?"
@@ -8275,9 +8227,6 @@ msgstr "Quando o agente roda o trabalho agendado dele."
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "Quando você passa o cursor sobre um link externo, a URL dele é enviada ao site de destino para buscar os metadados de pré-visualização da página — uma requisição por link pré-visualizado."
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""

@@ -277,7 +277,6 @@ describe('readConfigSafely', () => {
       expect(result.source).toBeUndefined();
       expect(result.value.content.dir).toBe('.');
       expect(result.value.autoSync.enabled).toBeNull();
-      expect(result.value.linkPreviews.enabled).toBe(true);
     }
   });
 
@@ -302,7 +301,6 @@ describe('readConfigSafely', () => {
       const path = resolve(testDir, 'transport.yml');
       const configured = {
         autoSync: { mode: 'follow', pullIntervalSeconds: 45, pushIntervalSeconds: 90 },
-        linkPreviews: { enabled: false },
         search: {
           semantic: {
             enabled: true,
@@ -323,7 +321,6 @@ describe('readConfigSafely', () => {
 
       expect(result.valid).toBe(true);
       expect(result.value.autoSync).toMatchObject(configured.autoSync);
-      expect(result.value.linkPreviews).toEqual(configured.linkPreviews);
       expect(result.value.search.semantic).toMatchObject({
         ...configured.search.semantic,
         [field]: fallback,

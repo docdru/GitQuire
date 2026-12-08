@@ -915,9 +915,6 @@
   "packages/server/src/github-permissions.test.ts": {
     "open-knowledge": 22
   },
-  "packages/server/src/github-reference/fetch-reference.test.ts": {
-    "ok-folder": 5
-  },
   "packages/server/src/gitquire/front-door/settings.test.ts": {
     "open-knowledge": 1,
     "ok-env": 2

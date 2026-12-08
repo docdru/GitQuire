@@ -501,9 +501,9 @@ this.
 ## Wiki administration
 
 Settings under **User** in the app are personal and kept with the person's other data. Settings
-under **Wiki administration** apply to everyone in that wiki: attachments, content rules, sync, link
-previews, plugins, templates, skills and ignore patterns. Most are saved in the repository
-(`.gitquire/config.yml`, `.okignore`, `.gitquire/templates/`); sync and link previews are saved in
+under **Wiki administration** apply to everyone in that wiki: attachments, content rules, sync,
+plugins, templates, skills and ignore patterns. Most are saved in the repository
+(`.gitquire/config.yml`, `.okignore`, `.gitquire/templates/`); sync settings are saved in
 the wiki's folder on the volume, in `.gitquire/local/config.yml`.
 
 A wiki's administrators are the people with the **Admin** or **Maintain** role on its repository

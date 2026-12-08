@@ -1123,21 +1123,6 @@ export const ConfigSchema = z.looseObject({
     })
     .default([])
     .catch([]),
-  linkPreviews: z
-    .looseObject({
-      enabled: z
-        .boolean()
-        .register(fieldRegistry, {
-          scope: 'project-local',
-          agentSettable: false,
-          reload: 'live',
-          defaultScope: 'project-local',
-          description:
-            "Show a rich preview card (site name, page title, description, favicon) when you hover an external link in the editor, and a status card when you hover a GitHub pull request or issue link in an agent chat. When ON, hovering an external link sends that link's URL to the destination site to fetch its preview metadata, and hovering a GitHub reference asks the GitHub host's API for it, signed in as you when a GitHub sign-in is available — outbound egress, one request per previewed link. Default ON; set to false to turn external previews off. Per-machine (project-local) — not shared with collaborators. Previews of links to other documents in this project are read from the local index with no network request and are always on.",
-        })
-        .default(true),
-    })
-    .default({ enabled: true }),
   server: z
     .looseObject({
       port: z

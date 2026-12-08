@@ -25,9 +25,6 @@ const ContentRulesSection = lazySection(
 );
 const SectionSkeleton = lazySection(async () => (await import('./field-controls')).SectionSkeleton);
 const HotkeysSection = lazySection(async () => (await import('./HotkeysSection')).HotkeysSection);
-const LinkPreviewsSection = lazySection(
-  async () => (await import('./LinkPreviewsSection')).LinkPreviewsSection,
-);
 const MarkdownlintPluginSection = lazySection(
   async () => (await import('./LintingSection')).MarkdownlintPluginSection,
 );
@@ -200,9 +197,6 @@ function SettingsDialogSection({
   }
   if (activeId === 'search') {
     return <SearchSection />;
-  }
-  if (activeId === 'link-previews') {
-    return <LinkPreviewsSection />;
   }
   if (activeId === 'plugins-manage') {
     return <ProjectPluginsManageSection />;

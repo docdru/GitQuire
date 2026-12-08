@@ -55,8 +55,6 @@ const EXEMPT_HANDLERS = new Set([
   'handleBacklinkCounts',
   'handleCommentCounts',
   'handleForwardLinks',
-  'handleLinkPreview',
-  'handleGitHubReference',
   'handleLinkGraph',
   'handleSearch',
   'handleSemanticStatus',

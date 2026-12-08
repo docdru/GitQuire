@@ -2990,15 +2990,6 @@ msgstr "खोजें"
 msgid "External link"
 msgstr "बाहरी लिंक"
 
-msgid "External link previews"
-msgstr "बाहरी लिंक पूर्वावलोकन"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "बाहरी लिंक पूर्वावलोकन और GitHub संदर्भ कार्ड"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "जब आप किसी लिंक पर माउस ले जाते हैं तो बाहरी लिंक पूर्वावलोकन साइट का नाम, पेज शीर्षक और विवरण वाला एक कार्ड दिखाता है।"
-
 msgid "External wiki link"
 msgstr "बाहरी विकी लिंक"
 
@@ -3035,9 +3026,6 @@ msgstr "पथ हटाने में विफल"
 msgid "Failed to delete property"
 msgstr "प्रॉपर्टी हटाने में विफल"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "लिंक पूर्वावलोकन अक्षम करने में विफल — {detail}"
-
 msgid "Failed to disable semantic search — {detail}"
 msgstr "अर्थ-आधारित खोज अक्षम करने में विफल — {detail}"
 
@@ -3046,9 +3034,6 @@ msgstr "सिंक अक्षम करने में विफल — {de
 
 msgid "Failed to duplicate path"
 msgstr "पथ की नकल बनाने में विफल"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "लिंक पूर्वावलोकन सक्षम करने में विफल — {detail}"
 
 msgid "Failed to enable semantic search — {detail}"
 msgstr "अर्थ-आधारित खोज सक्षम करने में विफल — {detail}"
@@ -3811,9 +3796,6 @@ msgstr "किसी उप-फ़ोल्डर में"
 msgid "In a week"
 msgstr ""
 
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "एजेंट चैट में, किसी GitHub पुल रिक्वेस्ट या इश्यू के लिंक पर माउस ले जाने पर GitHub से उसकी स्थिति पूछी जाती है, और जब GitQuire आपके GitHub साइन-इन का उपयोग कर सकता है तो आपके रूप में।"
-
 msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
 msgstr "एक सूचकांक दस्तावेज़ में: प्रविष्टियाँ एक अनुभाग शीर्षक के अंतर्गत होती हैं और प्रत्येक में एक लिंक होता है। सूचियों के आसपास गद्य ठीक है."
 
@@ -4101,12 +4083,6 @@ msgstr "लिंक"
 
 msgid "Link copied."
 msgstr "लिंक कॉपी किया गया।"
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "लिंक पूर्वावलोकन सेटिंग अभी लोड नहीं हुई — कुछ देर बाद फिर कोशिश करें"
-
-msgid "Link previews"
-msgstr "लिंक पूर्वावलोकन"
 
 msgid "Link ready but could not copy to clipboard."
 msgstr "लिंक तैयार है, लेकिन क्लिपबोर्ड पर कॉपी नहीं हो सका।"
@@ -5131,17 +5107,11 @@ msgstr "ऑब्जेक्ट"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} की घटनाएँ"
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Off — search ranks by keyword only. No content leaves this computer."
 msgstr "बंद — खोज केवल कीवर्ड से क्रम तय करती है। कोई सामग्री इस कंप्यूटर से बाहर नहीं जाती।"
 
 msgid "Offline"
 msgstr "ऑफ़लाइन"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "चालू — किसी बाहरी लिंक पर माउस ले जाने पर पूर्वावलोकन लाने के लिए उसका URL गंतव्य साइट को भेजा जाता है, और एजेंट चैट में किसी GitHub संदर्भ पर माउस ले जाने पर GitHub से पूछा जाता है।"
 
 msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "चालू — आपकी खोज क्वेरी और मेल खाते पेजों का पाठ एम्बेडिंग बनाने के लिए आपके एम्बेडिंग प्रदाता (डिफ़ॉल्ट रूप से OpenAI) को भेजा जाता है।"
@@ -5157,9 +5127,6 @@ msgstr "रूट इंडेक्स पर, okf_version को \"0.2\" ज�
 
 msgid "Only collaborators"
 msgstr "केवल सहयोगी"
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5665,9 +5632,6 @@ msgstr "{filename} का पूर्वावलोकन"
 
 msgid "Preview tabs"
 msgstr "पूर्वावलोकन टैब"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "इस प्रोजेक्ट के अन्य दस्तावेज़ों के लिंक का पूर्वावलोकन हमेशा चालू रहता है और स्थानीय अनुक्रमणिका से पढ़ा जाता है — उनके लिए कुछ भी आपके कंप्यूटर से बाहर नहीं जाता।"
 
 msgid "Previous change"
 msgstr "पिछला बदलाव"
@@ -6638,9 +6602,6 @@ msgstr "{0} और दिखाएँ"
 
 msgid "Show {hidden} more"
 msgstr "{hidden} और दिखाएँ"
-
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "संपादक में किसी बाहरी लिंक पर या एजेंट चैट में किसी GitHub पुल रिक्वेस्ट या इश्यू पर माउस ले जाने पर एक पूर्वावलोकन कार्ड दिखाएँ।"
 
 msgid "Show advanced"
 msgstr "उन्नत दिखाएँ"
@@ -7656,9 +7617,6 @@ msgstr "इस स्कीमा में रूट-स्तर के उन
 msgid "This sends content off your machine"
 msgstr "यह सामग्री आपकी मशीन से बाहर भेजता है"
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -7669,9 +7627,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
@@ -7846,9 +7801,6 @@ msgstr "केवल markdown फ़ाइलें बंद करें"
 
 msgid "Turn on"
 msgstr "चालू करें"
-
-msgid "Turn on external link previews?"
-msgstr "बाहरी लिंक पूर्वावलोकन चालू करें?"
 
 msgid "Turn on semantic search?"
 msgstr "अर्थ-आधारित खोज चालू करें?"
@@ -8275,9 +8227,6 @@ msgstr "एजेंट अपना निर्धारित काम क�
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "जब आप किसी बाहरी लिंक पर माउस ले जाते हैं, तो पेज के पूर्वावलोकन का मेटाडेटा लाने के लिए उसका URL गंतव्य साइट को भेजा जाता है — हर पूर्वावलोकित लिंक के लिए एक अनुरोध।"
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""

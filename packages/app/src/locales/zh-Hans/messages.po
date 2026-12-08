@@ -2994,15 +2994,6 @@ msgstr "探索"
 msgid "External link"
 msgstr "外部链接"
 
-msgid "External link previews"
-msgstr "外部链接预览"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "外部链接预览和 GitHub 引用卡片"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "开启后，把鼠标悬停在链接上会显示一张卡片，包含站点名称、页面标题和描述。"
-
 msgid "External wiki link"
 msgstr "外部维基链接"
 
@@ -3039,9 +3030,6 @@ msgstr "删除路径失败"
 msgid "Failed to delete property"
 msgstr "删除属性失败"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "关闭链接预览失败——{detail}"
-
 msgid "Failed to disable semantic search — {detail}"
 msgstr "关闭语义搜索失败——{detail}"
 
@@ -3050,9 +3038,6 @@ msgstr "关闭同步失败——{detail}"
 
 msgid "Failed to duplicate path"
 msgstr "复制路径失败"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "开启链接预览失败——{detail}"
 
 msgid "Failed to enable semantic search — {detail}"
 msgstr "开启语义搜索失败——{detail}"
@@ -3815,9 +3800,6 @@ msgstr "在子文件夹中"
 msgid "In a week"
 msgstr ""
 
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "在智能体对话中，把鼠标悬停在指向 GitHub 拉取请求或议题的链接上时，会向 GitHub 查询其状态；GitQuire 能使用你的 GitHub 登录时会以你的身份查询。"
-
 msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
 msgstr "在索引文档中：条目位于节标题下，每个条目都带有一个链接。围绕列表的散文很好。"
 
@@ -4105,12 +4087,6 @@ msgstr "链接"
 
 msgid "Link copied."
 msgstr "链接已复制。"
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "链接预览设置尚未加载——请稍后再试"
-
-msgid "Link previews"
-msgstr "链接预览"
 
 msgid "Link ready but could not copy to clipboard."
 msgstr "链接已生成，但无法复制到剪贴板。"
@@ -5135,17 +5111,11 @@ msgstr "对象"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} 的出现位置"
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Off — search ranks by keyword only. No content leaves this computer."
 msgstr "关闭——搜索仅按关键词排序。不会有任何内容离开这台电脑。"
 
 msgid "Offline"
 msgstr "离线"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "开启——把鼠标悬停在外部链接上时，会把它的 URL 发送到目标站点以获取预览；在智能体对话中悬停在 GitHub 引用上时，会向 GitHub 查询。"
 
 msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "开启——你的搜索查询和匹配页面的文本会发送到你的嵌入服务提供方（默认是 OpenAI）来计算嵌入向量。"
@@ -5161,9 +5131,6 @@ msgstr "在根索引上，okf_version 被写为带引号的字符串，如 \"0.2
 
 msgid "Only collaborators"
 msgstr "仅协作者"
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5669,9 +5636,6 @@ msgstr "{filename} 预览"
 
 msgid "Preview tabs"
 msgstr "预览标签页"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "指向本项目其他文档的链接预览始终开启，并从本地索引读取——这类预览不会有任何内容离开你的电脑。"
 
 msgid "Previous change"
 msgstr "上一处改动"
@@ -6642,9 +6606,6 @@ msgstr "再显示 {0} 个"
 
 msgid "Show {hidden} more"
 msgstr "再显示 {hidden} 个"
-
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "在编辑器中把鼠标悬停在外部链接上，或在智能体对话中悬停在 GitHub 拉取请求或议题上时显示预览卡片。"
 
 msgid "Show advanced"
 msgstr "显示高级选项"
@@ -7660,9 +7621,6 @@ msgstr "这个架构带有编辑器不显示的根级高级规则（{0}）——
 msgid "This sends content off your machine"
 msgstr "这会把内容发送到你的电脑之外"
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -7673,9 +7631,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
@@ -7850,9 +7805,6 @@ msgstr "关闭「只显示 markdown 文件」"
 
 msgid "Turn on"
 msgstr "开启"
-
-msgid "Turn on external link previews?"
-msgstr "要开启外部链接预览吗？"
 
 msgid "Turn on semantic search?"
 msgstr "要开启语义搜索吗？"
@@ -8279,9 +8231,6 @@ msgstr "智能体执行定时任务的时间。"
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "把鼠标悬停在外部链接上时，它的 URL 会发送到目标站点以获取页面的预览元数据——每个被预览的链接一次请求。"
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""

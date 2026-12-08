@@ -2994,15 +2994,6 @@ msgstr "استكشاف"
 msgid "External link"
 msgstr "رابط خارجي"
 
-msgid "External link previews"
-msgstr "معاينات الروابط الخارجية"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "معاينات الروابط الخارجية وبطاقات مراجع GitHub"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "تعرض معاينات الروابط الخارجية بطاقة باسم الموقع وعنوان الصفحة ووصفها عند تمرير المؤشر فوق رابط."
-
 msgid "External wiki link"
 msgstr "رابط ويكي خارجي"
 
@@ -3039,9 +3030,6 @@ msgstr "فشل حذف المسار"
 msgid "Failed to delete property"
 msgstr "فشل حذف الخاصية"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "فشل تعطيل معاينات الروابط — {detail}"
-
 msgid "Failed to disable semantic search — {detail}"
 msgstr "فشل تعطيل البحث الدلالي — {detail}"
 
@@ -3050,9 +3038,6 @@ msgstr "فشل تعطيل المزامنة — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "فشل تكرار المسار"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "فشل تفعيل معاينات الروابط — {detail}"
 
 msgid "Failed to enable semantic search — {detail}"
 msgstr "فشل تفعيل البحث الدلالي — {detail}"
@@ -3815,9 +3800,6 @@ msgstr "في مجلد فرعي"
 msgid "In a week"
 msgstr ""
 
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "في محادثة مع وكيل، يؤدي تمرير المؤشر فوق رابط لطلب سحب أو مشكلة على GitHub إلى سؤال GitHub عن حالته، باستخدام تسجيل دخولك إلى GitHub عندما يستطيع GitQuire استخدامه."
-
 msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
 msgstr "في مستند الفهرس: توجد الإدخالات تحت عنوان القسم ويحمل كل منها رابطًا. النثر حول القوائم على ما يرام."
 
@@ -4105,12 +4087,6 @@ msgstr "رابط"
 
 msgid "Link copied."
 msgstr "تم نسخ الرابط."
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "لم تُحمَّل إعدادات معاينة الروابط بعد — أعد المحاولة بعد قليل"
-
-msgid "Link previews"
-msgstr "معاينات الروابط"
 
 msgid "Link ready but could not copy to clipboard."
 msgstr "الرابط جاهز، لكن تعذّر نسخه إلى الحافظة."
@@ -5135,17 +5111,11 @@ msgstr "كائن"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "مواضع ظهور {localizedFirstMessage}"
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Off — search ranks by keyword only. No content leaves this computer."
 msgstr "معطّل — يرتّب البحث بالكلمات المفتاحية فقط. لا يغادر أي محتوى هذا الجهاز."
 
 msgid "Offline"
 msgstr "غير متصل"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "مفعّل — تمرير المؤشر فوق رابط خارجي يرسل رابطه إلى الموقع الوجهة لجلب معاينة، وتمرير المؤشر فوق مرجع GitHub في محادثة مع وكيل يطلبه من GitHub."
 
 msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "مفعّل — تُرسل استعلامات بحثك ونص الصفحات المطابقة إلى مزوّد التضمينات لديك (OpenAI افتراضيًا) لحساب التضمينات."
@@ -5161,9 +5131,6 @@ msgstr "في الفهرس الجذري، تتم كتابة okf_version كسلس�
 
 msgid "Only collaborators"
 msgstr "المتعاونون فقط"
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5669,9 +5636,6 @@ msgstr "معاينة {filename}"
 
 msgid "Preview tabs"
 msgstr "تبويبات المعاينة"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "معاينات الروابط إلى مستندات أخرى في هذا المشروع مفعّلة دائمًا وتُقرأ من الفهرس المحلي — ولا يغادر جهازك شيء من أجلها."
 
 msgid "Previous change"
 msgstr "التغيير السابق"
@@ -6642,9 +6606,6 @@ msgstr "إظهار {0} إضافية"
 
 msgid "Show {hidden} more"
 msgstr "إظهار {hidden} إضافية"
-
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "أظهر بطاقة معاينة عند تمرير المؤشر فوق رابط خارجي في المحرر أو فوق طلب سحب أو مشكلة على GitHub في محادثة مع وكيل."
 
 msgid "Show advanced"
 msgstr "إظهار المتقدم"
@@ -7660,9 +7621,6 @@ msgstr "يحمل هذا المخطط قواعد متقدمة على المستو
 msgid "This sends content off your machine"
 msgstr "هذا يرسل محتوى خارج جهازك"
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -7673,9 +7631,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
@@ -7850,9 +7805,6 @@ msgstr "إيقاف «ملفات Markdown فقط»"
 
 msgid "Turn on"
 msgstr "تشغيل"
-
-msgid "Turn on external link previews?"
-msgstr "هل تشغّل معاينات الروابط الخارجية؟"
 
 msgid "Turn on semantic search?"
 msgstr "هل تشغّل البحث الدلالي؟"
@@ -8279,9 +8231,6 @@ msgstr "متى ينفّذ الوكيل عمله المجدول."
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "عند تمرير المؤشر فوق رابط خارجي، يُرسل رابطه إلى الموقع الوجهة لجلب بيانات معاينة الصفحة — طلب واحد لكل رابط معاين."
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
