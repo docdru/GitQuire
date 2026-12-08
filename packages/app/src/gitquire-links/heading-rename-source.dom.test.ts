@@ -9,7 +9,7 @@ import { yCollab } from 'y-codemirror.next';
 import * as Y from 'yjs';
 import type { SendHeadingRenamesOptions } from './heading-rename';
 import { sendHeadingRenames } from './heading-rename';
-import { sourceHeadingRename } from './heading-rename-source';
+import { settleSourceHeadingRenames, sourceHeadingRename } from './heading-rename-source';
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
@@ -218,6 +218,51 @@ describe('renaming a heading in source mode', () => {
   });
 });
 
+describe('settling when the source view goes away with the caret on the heading', () => {
+  test('settling from outside sends once while the caret is still on the heading', async () => {
+    const v = mount('## Install\n\ntext\n');
+    typeAt(v, lineEnd(v, '## Install'), ' it');
+    settleSourceHeadingRenames(v);
+    expect(sent.map((s) => s.renames)).toEqual([
+      [{ fromSlug: 'install', toSlug: 'install-it', toText: 'Install it' }],
+    ]);
+    moveToEnd(v);
+    await settle();
+    expect(sent).toHaveLength(1);
+  });
+
+  test('destroying the view sends once', async () => {
+    const v = mount('## Install\n\ntext\n');
+    typeAt(v, lineEnd(v, '## Install'), ' it');
+    v.destroy();
+    view = null;
+    await settle();
+    expect(sent.map((s) => s.renames)).toEqual([
+      [{ fromSlug: 'install', toSlug: 'install-it', toText: 'Install it' }],
+    ]);
+  });
+
+  test('a blur, an outside settle and destroying the view together send once', async () => {
+    const v = mount('## Install\n\ntext\n');
+    typeAt(v, lineEnd(v, '## Install'), ' it');
+    v.contentDOM.dispatchEvent(new FocusEvent('blur'));
+    settleSourceHeadingRenames(v);
+    v.destroy();
+    view = null;
+    await settle();
+    expect(sent).toHaveLength(1);
+  });
+
+  test('nothing pending sends nothing', async () => {
+    const v = mount('## Install\n\ntext\n');
+    settleSourceHeadingRenames(v);
+    v.destroy();
+    view = null;
+    await settle();
+    expect(sent).toEqual([]);
+  });
+});
+
 describe('sendHeadingRenames', () => {
   test('passes the source-page options and counts only other pages for the toast', async () => {
     const fetchMock = vi.fn(async () => ({
@@ -241,5 +286,20 @@ describe('sendHeadingRenames', () => {
     });
     expect(toast.success).not.toHaveBeenCalled();
     expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  test('a failure for a source-mode rename does not blame only other pages', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: false, status: 500, json: async () => ({}) })),
+    );
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await sendHeadingRenames(
+      'guides/setup',
+      [{ fromSlug: 'install', toSlug: 'setup', toText: 'Setup' }],
+      { includeSourcePage: true, origin: 'source-mode' },
+    );
+    warn.mockRestore();
+    expect(toast.error).toHaveBeenCalledWith('Could not update links to the renamed heading');
   });
 });

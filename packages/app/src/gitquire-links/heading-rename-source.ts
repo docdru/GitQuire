@@ -33,6 +33,12 @@ const SETEXT_UNDERLINE_RE = /^ {0,3}(?:=+|-+)[ \t]*$/;
 
 const clearTracking = StateEffect.define<null>();
 
+const settleByView = new WeakMap<EditorView, () => void>();
+
+export function settleSourceHeadingRenames(view: EditorView): void {
+  settleByView.get(view)?.();
+}
+
 function isHeadingLine(doc: Text, lineNumber: number): boolean {
   const text = doc.line(lineNumber).text;
   if (ATX_LINE_RE.test(text)) return true;
@@ -141,10 +147,10 @@ export function sourceHeadingRename(options: SourceHeadingRenameOptions): Extens
   const replay: YReplay = { active: false, origin: null };
   const field = sourceHeadingRenameField(replay, options.undoManager ?? null);
 
-  const settle = (view: EditorView) => {
+  const settle = (view: EditorView, clear: boolean) => {
     const tracking = view.state.field(field, false)?.tracking;
     if (!tracking) return;
-    view.dispatch({ effects: clearTracking.of(null) });
+    if (clear) view.dispatch({ effects: clearTracking.of(null) });
     const renames = detectHeadingRenames(tracking.base.toString(), view.state.doc.toString());
     if (renames.length === 0 || !options.docName || !send) return;
     void send(options.docName, renames, { includeSourcePage: true, origin: 'source-mode' });
@@ -154,12 +160,15 @@ export function sourceHeadingRename(options: SourceHeadingRenameOptions): Extens
     let queued = false;
     let destroyed = false;
     const unwatch = watchYReplay(options.ytext, replay);
+    settleByView.set(view, () => {
+      if (!destroyed) settle(view, true);
+    });
     const settleSoon = () => {
       if (queued) return;
       queued = true;
       queueMicrotask(() => {
         queued = false;
-        if (!destroyed) settle(view);
+        if (!destroyed) settle(view, true);
       });
     };
     return {
@@ -169,8 +178,11 @@ export function sourceHeadingRename(options: SourceHeadingRenameOptions): Extens
         if (tracking && !cursorInTrackedLine(update.view, tracking)) settleSoon();
       },
       destroy() {
+        if (destroyed) return;
         destroyed = true;
+        settleByView.delete(view);
         unwatch();
+        settle(view, false);
       },
     };
   });

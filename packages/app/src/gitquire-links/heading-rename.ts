@@ -239,8 +239,12 @@ export const sendHeadingRenames: SendHeadingRenames = async (docName, renames, o
     const count = (body.rewrittenDocs ?? []).filter((doc) => doc.docName !== docName).length;
     if (count > 0) toast.success(t`Updated links to the renamed heading in other pages`);
   } catch (err) {
-    console.warn('[heading-rename] could not update links in other pages', err);
-    toast.error(t`Could not update links to the renamed heading in other pages`);
+    console.warn('[heading-rename] could not update links to the renamed heading', err);
+    toast.error(
+      options.includeSourcePage
+        ? t`Could not update links to the renamed heading`
+        : t`Could not update links to the renamed heading in other pages`,
+    );
   }
 };
 
