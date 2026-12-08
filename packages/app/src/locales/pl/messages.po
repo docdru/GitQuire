@@ -2077,8 +2077,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "Nie udało się ponownie wczytać plików. Spróbuj ponownie."
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "Nie udało się połączyć z serwerem współpracy — {errorDetail}. Spróbuj <0>{cliCommand} status</0> lub zbierz logi poleceniem <1>{cliCommand} diagnose bundle</1>."
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "Nie udało się połączyć z serwerem współpracy — {errorDetail}. Spróbuj <0>{cliCommand} status</0>."
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "Nie udało się połączyć z serwisem GitHub. Spróbować ponownie?"

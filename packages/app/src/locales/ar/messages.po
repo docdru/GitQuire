@@ -2077,8 +2077,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "تعذّرت إعادة قراءة الملفات. حاول مرة أخرى."
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "تعذّر الوصول إلى خادم التعاون — {errorDetail}. جرّب <0>{cliCommand} status</0> أو اجمع السجلات باستخدام <1>{cliCommand} diagnose bundle</1>."
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "تعذّر الوصول إلى خادم التعاون — {errorDetail}. جرّب <0>{cliCommand} status</0>."
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "تعذّر الوصول إلى GitHub. هل تعيد المحاولة؟"

@@ -673,7 +673,7 @@ export const ConfigSchema = z.looseObject({
               reload: 'live',
               defaultScope: 'project',
               description:
-                'Write per-project diagnostic spans + logs under the user-level GitQuire logs directory for `gq diagnose bundle`. Files stay local unless shared, including in a support bundle. Set false for sensitive workspaces. Shared across collaborators.',
+                'Write per-project diagnostic spans + logs under the user-level GitQuire logs directory. Files stay local. Set false for sensitive workspaces. Shared across collaborators.',
             })
             .default(true),
           spans: z
@@ -743,7 +743,7 @@ export const ConfigSchema = z.looseObject({
           reload: 'live',
           defaultScope: 'project',
           description:
-            'Record bridge loss-class events (content-free) under .gitquire/local/loss-capture/ for `gq diagnose bundle`. Local-only — never leaves the machine until you run bundle. Set false for sensitive workspaces. Shared across collaborators.',
+            'Record bridge loss-class events (content-free) under .gitquire/local/loss-capture/. Local-only — never leaves the machine. Set false for sensitive workspaces. Shared across collaborators.',
         })
         .default(true),
       maxBytes: z
