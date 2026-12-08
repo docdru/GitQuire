@@ -64,6 +64,9 @@ msgstr "\"{docName}\" took too long. Check your connection."
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
+msgid "“{quote}”"
+msgstr "“{quote}”"
+
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" already exists here"
 
@@ -2521,6 +2524,9 @@ msgstr "Discard \"{0}\"?"
 msgid "Discard draft…"
 msgstr "Discard draft…"
 
+msgid "Discard your comment?"
+msgstr "Discard your comment?"
+
 msgid "Discarded"
 msgstr "Discarded"
 
@@ -4102,6 +4108,9 @@ msgstr "Keep this project in sync with your git remote. Auto (Pull only) brings 
 
 msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
 msgstr "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
+
+msgid "Keep writing"
+msgstr "Keep writing"
 
 msgid "Keep: {title}"
 msgstr "Keep: {title}"
@@ -6349,6 +6358,9 @@ msgstr "Review"
 msgid "Review “{title}”"
 msgstr "Review “{title}”"
 
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr "Review comments can't be loaded right now. You can still read the changes."
+
 msgid "Review thread"
 msgstr "Review thread"
 
@@ -7413,6 +7425,9 @@ msgstr "The chat shows how many tokens each conversation used. Long chats cost m
 
 msgid "The code has expired. Ask for a new one."
 msgstr "The code has expired. Ask for a new one."
+
+msgid "The comment you are writing has not been saved."
+msgstr "The comment you are writing has not been saved."
 
 msgid "The confirmation mail could not be sent. Check the address and try again."
 msgstr "The confirmation mail could not be sent. Check the address and try again."

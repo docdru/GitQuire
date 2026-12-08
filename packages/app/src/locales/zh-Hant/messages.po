@@ -64,6 +64,9 @@ msgstr "「{docName}」耗時過久。請檢查你的網路連線。"
 msgid "\"{name}\""
 msgstr "「{name}」"
 
+msgid "“{quote}”"
+msgstr ""
+
 msgid "\"{trimmed}\" already exists here"
 msgstr "「{trimmed}」在這裡已存在"
 
@@ -2521,6 +2524,9 @@ msgstr ""
 msgid "Discard draft…"
 msgstr ""
 
+msgid "Discard your comment?"
+msgstr ""
+
 msgid "Discarded"
 msgstr ""
 
@@ -4102,6 +4108,9 @@ msgstr "讓此專案與你的 git 遠端儲存庫保持同步。自動（僅拉�
 
 msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
 msgstr "記錄你往來的人和公司，以及你們之間的會面。適合用來記住某人是誰、你怎麼認識他們，還有上次聊了什麼。"
+
+msgid "Keep writing"
+msgstr ""
 
 msgid "Keep: {title}"
 msgstr ""
@@ -6349,6 +6358,9 @@ msgstr "檢視"
 msgid "Review “{title}”"
 msgstr ""
 
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
 msgid "Review thread"
 msgstr ""
 
@@ -7412,6 +7424,9 @@ msgid "The chat shows how many tokens each conversation used. Long chats cost mo
 msgstr ""
 
 msgid "The code has expired. Ask for a new one."
+msgstr ""
+
+msgid "The comment you are writing has not been saved."
 msgstr ""
 
 msgid "The confirmation mail could not be sent. Check the address and try again."

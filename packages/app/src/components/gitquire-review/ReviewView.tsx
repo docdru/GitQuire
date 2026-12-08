@@ -1,6 +1,16 @@
 import { useLingui } from '@lingui/react/macro';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import {
@@ -34,6 +44,10 @@ import { reviewerChips, withoutComment, withThread, withViewed } from './review-
 import { closeReview, openReviewFromAddress, useReviewSlug } from './review-view-store';
 
 const REFRESH_MS = 30_000;
+
+function emptyReview(slug: string): ReviewState {
+  return { slug, headSha: '', threads: [], verdicts: [], viewed: {}, changedSinceViewed: [] };
+}
 
 export function ReviewView() {
   const slug = useReviewSlug();
@@ -114,32 +128,41 @@ function ReviewLoaded({
   const [creating, setCreating] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [sheet, setSheet] = useState<PhoneSheet | null>(null);
+  const [reviewMissing, setReviewMissing] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const changes = useRef(0);
   const slug = draft.slug;
   const title = draft.title;
 
   useEffect(() => {
     let stale = false;
-    Promise.all([fetchDraftChanges(slug), fetchReviewState(slug)]).then(
-      ([changes, review]) => {
+    fetchDraftChanges(slug).then(
+      (changes) => {
         if (stale) return;
         setPages(changes);
-        setState(review);
         setSelected((value) => value ?? changes[0]?.path ?? null);
       },
       (failure: unknown) => {
         if (!stale) setError(failureCopy(failure));
       },
     );
-    const timer = setInterval(() => {
+    function loadReview(first: boolean) {
       const before = changes.current;
       fetchReviewState(slug).then(
         (review) => {
-          if (!stale && changes.current === before) setState(review);
+          if (stale || changes.current !== before) return;
+          setState(review);
+          setReviewMissing(false);
         },
-        () => undefined,
+        () => {
+          if (stale || !first) return;
+          setState(emptyReview(slug));
+          setReviewMissing(true);
+        },
       );
-    }, REFRESH_MS);
+    }
+    loadReview(true);
+    const timer = setInterval(() => loadReview(false), REFRESH_MS);
     return () => {
       stale = true;
       clearInterval(timer);
@@ -158,7 +181,7 @@ function ReviewLoaded({
     };
   }
 
-  const canAct = isOpenDraft(draft);
+  const canAct = isOpenDraft(draft) && !reviewMissing;
   const actions: ThreadActions = {
     me,
     canAct,
@@ -225,9 +248,14 @@ function ReviewLoaded({
     if (sheet?.kind === 'composer') setSheet({ kind: 'thread', id: thread.id });
   }
 
-  function back() {
+  function leave() {
     closeReview();
-    if (viewing !== slug && canAct) void switchView(slug);
+    if (viewing !== slug && isOpenDraft(draft)) void switchView(slug);
+  }
+
+  function back() {
+    if (composer !== null && composer.body.trim() !== '') setLeaving(true);
+    else leave();
   }
 
   function selectPage(path: string) {
@@ -326,7 +354,26 @@ function ReviewLoaded({
         onBack={back}
         onFinish={() => setFinishing(true)}
       />
+      {reviewMissing ? (
+        <p role="status" className="border-b px-4 py-2 text-muted-foreground text-sm">
+          {t`Review comments can't be loaded right now. You can still read the changes.`}
+        </p>
+      ) : null}
       {body}
+      <AlertDialog open={leaving} onOpenChange={setLeaving}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t`Discard your comment?`}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t`The comment you are writing has not been saved.`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t`Keep writing`}</AlertDialogCancel>
+            <AlertDialogAction onClick={leave}>{t`Discard`}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       {finishing ? (
         <FinishReviewDialog
           draft={draft}

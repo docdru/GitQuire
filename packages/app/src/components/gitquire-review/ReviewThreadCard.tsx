@@ -190,9 +190,10 @@ function SuggestionBlock({ thread }: { thread: ReviewThread }) {
 }
 
 export function ThreadQuote({ quote, children }: { quote: string; children?: ReactNode }) {
+  const { t } = useLingui();
   return (
     <div className="flex flex-col gap-1">
-      <p className={QUOTE_CLASS}>“{quote}”</p>
+      <p className={QUOTE_CLASS}>{t`“${quote}”`}</p>
       {children}
     </div>
   );

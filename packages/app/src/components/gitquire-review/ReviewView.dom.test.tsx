@@ -24,6 +24,7 @@ interface Call {
 const calls: Call[] = [];
 let review: ReviewState;
 let draft: DraftSummary;
+let reviewFails: boolean;
 
 function json(value: unknown, status = 200): Response {
   return new Response(JSON.stringify(value), {
@@ -47,6 +48,7 @@ function setCompact(compact: boolean): void {
 beforeEach(() => {
   calls.length = 0;
   draft = draftFixture();
+  reviewFails = false;
   review = stateFixture({
     threads: [
       threadFixture({
@@ -104,7 +106,9 @@ beforeEach(() => {
       }
       if (url.pathname === '/api/gitquire/people') return json({ people: [], me: 'dora' });
       if (url.pathname === `${base}/changes`) return json({ pages: [TRAVEL, RATES, EXPENSES] });
-      if (url.pathname === `${base}/review-state`) return json(review);
+      if (url.pathname === `${base}/review-state`) {
+        return reviewFails ? json({ error: 'not-found', message: 'Unknown.' }, 404) : json(review);
+      }
       if (url.pathname === `${base}/viewed`) {
         return json({ viewed: { ...review.viewed, [body.path]: 'head1' }, changedSinceViewed: [] });
       }
@@ -239,6 +243,37 @@ describe('review view', () => {
       },
     });
     expect(screen.getByText('Check the rates')).toBeTruthy();
+  });
+
+  test('still shows the changes when review comments cannot be loaded', async () => {
+    reviewFails = true;
+    const diff = await openTravelReview();
+    expect(diff.textContent).toContain('The meal allowance is 30 € a day.');
+    expect(
+      screen.getByText(
+        "Review comments can't be loaded right now. You can still read the changes.",
+      ),
+    ).toBeTruthy();
+    expect(screen.queryAllByRole('button', { name: 'Comment on this paragraph' })).toHaveLength(0);
+    expect(screen.queryByRole('button', { name: 'Finish review' })).toBeNull();
+  });
+
+  test('asks before leaving with an unsaved comment', async () => {
+    await openTravelReview();
+    const plus = screen.getAllByRole('button', { name: 'Comment on this paragraph' });
+    await userEvent.click(plus[0] as HTMLElement);
+    const composer = within(screen.getByTestId('review-composer'));
+    await userEvent.type(composer.getByRole('combobox', { name: 'Comment' }), 'Half a thought');
+    await userEvent.click(screen.getByRole('button', { name: 'Back to the draft' }));
+    const confirm = within(await screen.findByRole('alertdialog'));
+    await userEvent.click(confirm.getByRole('button', { name: 'Keep writing' }));
+    expect(reviewSlugSnapshot()).toBe('q4-travel');
+    expect(screen.getByDisplayValue('Half a thought')).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Back to the draft' }));
+    await userEvent.click(
+      within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Discard' }),
+    );
+    expect(reviewSlugSnapshot()).toBeNull();
   });
 
   test('selecting words offers Comment and a disabled Suggest a change', async () => {

@@ -64,6 +64,9 @@ msgstr "\"{docName}\" में बहुत समय लगा। अपना
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
+msgid "“{quote}”"
+msgstr ""
+
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" यहाँ पहले से मौजूद है"
 
@@ -2517,6 +2520,9 @@ msgstr ""
 msgid "Discard draft…"
 msgstr ""
 
+msgid "Discard your comment?"
+msgstr ""
+
 msgid "Discarded"
 msgstr ""
 
@@ -4098,6 +4104,9 @@ msgstr "इस प्रोजेक्ट को अपने git रिमो�
 
 msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
 msgstr "आप जिन लोगों और कंपनियों के साथ काम करते हैं और उनके साथ होने वाली बैठकों पर नज़र रखें। यह याद रखने के लिए अच्छा कि कोई कौन है, आप उसे कैसे जानते हैं, और आपकी आख़िरी बात किस पर हुई थी।"
+
+msgid "Keep writing"
+msgstr ""
 
 msgid "Keep: {title}"
 msgstr ""
@@ -6345,6 +6354,9 @@ msgstr "समीक्षा करें"
 msgid "Review “{title}”"
 msgstr ""
 
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
 msgid "Review thread"
 msgstr ""
 
@@ -7408,6 +7420,9 @@ msgid "The chat shows how many tokens each conversation used. Long chats cost mo
 msgstr ""
 
 msgid "The code has expired. Ask for a new one."
+msgstr ""
+
+msgid "The comment you are writing has not been saved."
 msgstr ""
 
 msgid "The confirmation mail could not be sent. Check the address and try again."

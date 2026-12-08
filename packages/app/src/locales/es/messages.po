@@ -64,6 +64,9 @@ msgstr "\"{docName}\" tardó demasiado. Revisa tu conexión."
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
+msgid "“{quote}”"
+msgstr ""
+
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" ya existe aquí"
 
@@ -2521,6 +2524,9 @@ msgstr ""
 msgid "Discard draft…"
 msgstr ""
 
+msgid "Discard your comment?"
+msgstr ""
+
 msgid "Discarded"
 msgstr ""
 
@@ -4102,6 +4108,9 @@ msgstr "Mantén este proyecto sincronizado con tu remoto de git. Automático (so
 
 msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
 msgstr "Lleva la cuenta de las personas y empresas con las que trabajas y de las reuniones que tienes con ellas. Va bien para recordar quién es alguien, de qué la conoces y de qué hablasteis la última vez."
+
+msgid "Keep writing"
+msgstr ""
 
 msgid "Keep: {title}"
 msgstr ""
@@ -6349,6 +6358,9 @@ msgstr "Revisar"
 msgid "Review “{title}”"
 msgstr ""
 
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
 msgid "Review thread"
 msgstr ""
 
@@ -7412,6 +7424,9 @@ msgid "The chat shows how many tokens each conversation used. Long chats cost mo
 msgstr ""
 
 msgid "The code has expired. Ask for a new one."
+msgstr ""
+
+msgid "The comment you are writing has not been saved."
 msgstr ""
 
 msgid "The confirmation mail could not be sent. Check the address and try again."

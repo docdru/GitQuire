@@ -64,6 +64,9 @@ msgstr "\"{docName}\" খুব বেশি সময় নিয়েছে�
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
+msgid "“{quote}”"
+msgstr ""
+
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" এখানে আগে থেকেই আছে"
 
@@ -2517,6 +2520,9 @@ msgstr ""
 msgid "Discard draft…"
 msgstr ""
 
+msgid "Discard your comment?"
+msgstr ""
+
 msgid "Discarded"
 msgstr ""
 
@@ -4098,6 +4104,9 @@ msgstr "এই প্রজেক্টটি আপনার git রিমো�
 
 msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
 msgstr "আপনি যাদের ও যে কোম্পানিগুলোর সঙ্গে কাজ করেন এবং তাদের সঙ্গে আপনার বৈঠকগুলোর হিসাব রাখুন। কেউ কে, আপনি তাকে কীভাবে চেনেন, এবং শেষবার কী নিয়ে কথা হয়েছিল তা মনে রাখার জন্য ভালো।"
+
+msgid "Keep writing"
+msgstr ""
 
 msgid "Keep: {title}"
 msgstr ""
@@ -6345,6 +6354,9 @@ msgstr "পর্যালোচনা"
 msgid "Review “{title}”"
 msgstr ""
 
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
 msgid "Review thread"
 msgstr ""
 
@@ -7408,6 +7420,9 @@ msgid "The chat shows how many tokens each conversation used. Long chats cost mo
 msgstr ""
 
 msgid "The code has expired. Ask for a new one."
+msgstr ""
+
+msgid "The comment you are writing has not been saved."
 msgstr ""
 
 msgid "The confirmation mail could not be sent. Check the address and try again."
