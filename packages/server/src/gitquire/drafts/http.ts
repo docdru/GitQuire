@@ -168,7 +168,7 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
     }
     const user = requireUser(req);
     const viewing = viewOf(req);
-    lastView.set(user.id, openDraft(viewing)?.slug ?? null);
+    if (!isAgentRequest(req)) lastView.set(user.id, openDraft(viewing)?.slug ?? null);
 
     if (path === '/api/gitquire/drafts' && method === 'GET') {
       sendJson(res, 200, {

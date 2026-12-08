@@ -87,6 +87,7 @@ function setup(
     env: {
       KEEP: 'yes',
       PORT: '8080',
+      GITQUIRE_SOCKET: '/run/live.sock',
       GITQUIRE_HOST_TOKEN: 'bot-token',
       GITQUIRE_HOST_TOKEN_FILE: '/run/t',
     },
@@ -112,6 +113,7 @@ describe('draft editors', () => {
       GITQUIRE_BIND: '127.0.0.1',
       GITQUIRE_DRAFT: 'plan',
       GITQUIRE_BRANCH: 'draft/plan',
+      GITQUIRE_LIVE_SOCKET: '/run/live.sock',
     });
     expect(spawned[0]?.env).not.toHaveProperty('PORT');
     expect(spawned[0]?.env).not.toHaveProperty('GITQUIRE_INTERNAL_SECRET');
