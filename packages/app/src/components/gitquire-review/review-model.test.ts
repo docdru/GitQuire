@@ -12,6 +12,7 @@ import {
   reviewerChips,
   syncWaiting,
   viewedCount,
+  webLink,
   withoutComment,
   withThread,
 } from './review-model';
@@ -83,5 +84,15 @@ describe('reviewer chips', () => {
       { login: 'chris', kind: 'changes', stale: false, me: false },
       { login: 'dora', kind: 'requested', stale: false, me: true },
     ]);
+  });
+});
+
+describe('host links', () => {
+  test('only web addresses become links', () => {
+    expect(webLink('https://github.com/acme/handbook/pull/7#r1')).toBe(
+      'https://github.com/acme/handbook/pull/7#r1',
+    );
+    expect(webLink('javascript:alert(1)')).toBeNull();
+    expect(webLink('not a url')).toBeNull();
   });
 });

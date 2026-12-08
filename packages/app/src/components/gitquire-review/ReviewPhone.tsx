@@ -43,6 +43,7 @@ export function ReviewPhone({
   onSheet,
   onActivate,
   onCompose,
+  onComposerBody,
   onCancelCompose,
   onSubmitCompose,
   onFinish,
@@ -62,6 +63,7 @@ export function ReviewPhone({
   onSheet: (sheet: PhoneSheet | null) => void;
   onActivate: (id: string | null) => void;
   onCompose: (blockKey: string, anchor: NewReviewAnchor) => void;
+  onComposerBody: (body: string) => void;
   onCancelCompose: () => void;
   onSubmitCompose: (body: string) => void;
   onFinish: () => void;
@@ -165,7 +167,9 @@ export function ReviewPhone({
           {sheet?.kind === 'composer' && pageComposer !== null ? (
             <ReviewComposer
               anchor={pageComposer.anchor}
+              body={pageComposer.body}
               busy={creating}
+              onBodyChange={onComposerBody}
               onCancel={() => {
                 onCancelCompose();
                 onSheet(null);

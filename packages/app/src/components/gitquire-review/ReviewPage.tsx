@@ -21,6 +21,7 @@ export interface ComposerAt {
   path: string;
   blockKey: string;
   anchor: NewReviewAnchor;
+  body: string;
 }
 
 export interface PlacedThread {
@@ -134,6 +135,7 @@ export function ReviewPage({
   creating,
   onActivate,
   onCompose,
+  onComposerBody,
   onCancelCompose,
   onSubmitCompose,
 }: {
@@ -145,6 +147,7 @@ export function ReviewPage({
   creating: boolean;
   onActivate: (id: string | null) => void;
   onCompose: (blockKey: string, anchor: NewReviewAnchor) => void;
+  onComposerBody: (body: string) => void;
   onCancelCompose: () => void;
   onSubmitCompose: (body: string) => void;
 }) {
@@ -235,7 +238,9 @@ export function ReviewPage({
                 <div key={COMPOSER_ID} data-stack-id={COMPOSER_ID} style={style}>
                   <ReviewComposer
                     anchor={pageComposer.anchor}
+                    body={pageComposer.body}
                     busy={creating}
+                    onBodyChange={onComposerBody}
                     onCancel={onCancelCompose}
                     onSubmit={onSubmitCompose}
                   />

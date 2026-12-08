@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
@@ -114,6 +114,7 @@ function ReviewLoaded({
   const [creating, setCreating] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [sheet, setSheet] = useState<PhoneSheet | null>(null);
+  const changes = useRef(0);
   const slug = draft.slug;
   const title = draft.title;
 
@@ -131,9 +132,10 @@ function ReviewLoaded({
       },
     );
     const timer = setInterval(() => {
+      const before = changes.current;
       fetchReviewState(slug).then(
         (review) => {
-          if (!stale) setState(review);
+          if (!stale && changes.current === before) setState(review);
         },
         () => undefined,
       );
@@ -143,6 +145,11 @@ function ReviewLoaded({
       clearInterval(timer);
     };
   }, [slug]);
+
+  function changed(update: (value: ReviewState) => ReviewState) {
+    changes.current += 1;
+    setState((value) => (value === null ? value : update(value)));
+  }
 
   function failed(message: string) {
     return (failure: unknown): never => {
@@ -160,31 +167,31 @@ function ReviewLoaded({
       const thread = await replyToThread(slug, threadId, body).catch(
         failed(t`Couldn't send your reply.`),
       );
-      setState((value) => (value === null ? value : withThread(value, thread)));
+      changed((value) => withThread(value, thread));
     },
     resolve: async (threadId, resolved) => {
       const thread = await resolveThread(slug, threadId, resolved).catch(
         failed(t`Couldn't change the thread.`),
       );
-      setState((value) => (value === null ? value : withThread(value, thread)));
+      changed((value) => withThread(value, thread));
     },
     edit: async (threadId, commentId, body) => {
       const thread = await editReviewComment(slug, threadId, commentId, body).catch(
         failed(t`Couldn't save the comment.`),
       );
-      setState((value) => (value === null ? value : withThread(value, thread)));
+      changed((value) => withThread(value, thread));
     },
     remove: async (threadId, commentId) => {
       await deleteReviewComment(slug, threadId, commentId).catch(
         failed(t`Couldn't delete the comment.`),
       );
-      setState((value) => (value === null ? value : withoutComment(value, threadId, commentId)));
+      changed((value) => withoutComment(value, threadId, commentId));
     },
   };
 
   function viewed(path: string, value: boolean) {
     markViewed(slug, path, value).then(
-      (marks) => setState((current) => (current === null ? current : withViewed(current, marks))),
+      (marks) => changed((current) => withViewed(current, marks)),
       (failure: unknown) =>
         toast.error(t`Couldn't save the viewed mark.`, { description: failureCopy(failure) }),
     );
@@ -192,7 +199,11 @@ function ReviewLoaded({
 
   function compose(path: string, blockKey: string, anchor: NewReviewAnchor) {
     setActive(null);
-    setComposer({ path, blockKey, anchor });
+    setComposer((current) =>
+      current?.path === path && current.blockKey === blockKey
+        ? { ...current, anchor }
+        : { path, blockKey, anchor, body: '' },
+    );
   }
 
   async function submitComposer(body: string) {
@@ -208,7 +219,7 @@ function ReviewLoaded({
     });
     setCreating(false);
     if (thread === null) return;
-    setState((value) => (value === null ? value : withThread(value, thread)));
+    changed((value) => withThread(value, thread));
     setComposer(null);
     setActive(thread.id);
     if (sheet?.kind === 'composer') setSheet({ kind: 'thread', id: thread.id });
@@ -261,6 +272,9 @@ function ReviewLoaded({
         onSheet={setSheet}
         onActivate={setActive}
         onCompose={(blockKey, anchor) => compose(page.path, blockKey, anchor)}
+        onComposerBody={(text) =>
+          setComposer((current) => (current === null ? current : { ...current, body: text }))
+        }
         onCancelCompose={() => setComposer(null)}
         onSubmitCompose={(text) => void submitComposer(text)}
         onFinish={() => {
@@ -291,6 +305,9 @@ function ReviewLoaded({
             creating={creating}
             onActivate={setActive}
             onCompose={(blockKey, anchor) => compose(page.path, blockKey, anchor)}
+            onComposerBody={(text) =>
+              setComposer((current) => (current === null ? current : { ...current, body: text }))
+            }
             onCancelCompose={() => setComposer(null)}
             onSubmitCompose={(text) => void submitComposer(text)}
           />
@@ -314,9 +331,7 @@ function ReviewLoaded({
         <FinishReviewDialog
           draft={draft}
           onClose={() => setFinishing(false)}
-          onDone={(verdicts) =>
-            setState((value) => (value === null ? value : { ...value, verdicts }))
-          }
+          onDone={(verdicts) => changed((value) => ({ ...value, verdicts }))}
         />
       ) : null}
     </Frame>

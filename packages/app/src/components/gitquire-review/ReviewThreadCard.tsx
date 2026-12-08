@@ -7,7 +7,7 @@ import { MentionTextarea } from '@/gitquire-people/MentionTextarea';
 import type { NewReviewAnchor, ReviewComment, ReviewThread } from '@/lib/gitquire/reviews-api';
 import { cn } from '@/lib/utils';
 import { ReviewAvatar } from './ReviewAvatar';
-import { syncWaiting } from './review-model';
+import { syncWaiting, webLink } from './review-model';
 
 export interface ThreadActions {
   me: string;
@@ -26,14 +26,25 @@ function sameLogin(a: string, b: string): boolean {
   return a.toLowerCase() === b.toLowerCase();
 }
 
+const TAG_CLASS =
+  'inline-flex items-center gap-0.5 rounded-full border px-1.5 text-[0.65rem] leading-4 text-muted-foreground';
+
 function HostTag({ host, url }: { host: string; url: string }) {
   const { t } = useLingui();
+  const href = webLink(url);
+  if (href === null) {
+    return (
+      <span className={TAG_CLASS} data-testid="review-host-tag">
+        {t`on ${host}`}
+      </span>
+    );
+  }
   return (
     <a
-      href={url}
+      href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-0.5 rounded-full border px-1.5 text-[0.65rem] leading-4 text-muted-foreground hover:text-foreground"
+      className={cn(TAG_CLASS, 'hover:text-foreground')}
       data-testid="review-host-tag"
     >
       {t`on ${host}`}
@@ -335,17 +346,20 @@ function SyncNote({
 
 export function ReviewComposer({
   anchor,
+  body,
   busy,
+  onBodyChange,
   onCancel,
   onSubmit,
 }: {
   anchor: NewReviewAnchor;
+  body: string;
   busy: boolean;
+  onBodyChange: (body: string) => void;
   onCancel: () => void;
   onSubmit: (body: string) => void;
 }) {
   const { t } = useLingui();
-  const [body, setBody] = useState('');
   const send = () => {
     if (body.trim() !== '' && !busy) onSubmit(body.trim());
   };
@@ -362,7 +376,7 @@ export function ReviewComposer({
         autoFocus
         placeholder={t`Write a comment. Type @ to mention someone.`}
         aria-label={t`Comment`}
-        onValueChange={setBody}
+        onValueChange={onBodyChange}
         onKeyDown={(event) => {
           if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) send();
           if (event.key === 'Escape') onCancel();
