@@ -31,6 +31,9 @@ msgstr "제외"
 msgid ".gitquire folders"
 msgstr ".gitquire 폴더"
 
+msgid "· page {number} of {total}"
+msgstr ""
+
 msgid "\"{0}\" is live."
 msgstr ""
 
@@ -280,6 +283,9 @@ msgstr "{count, plural, other {다른 문서 참여자 #명 더}}"
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, other {참여자 #명 더}}"
 
+msgid "{count, plural, one {# open thread} other {# open threads}}"
+msgstr ""
+
 msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
 msgstr "{count, plural, other {자동 수정이 알려진 문제 #개를 즉시 수정합니다.}}"
 
@@ -446,6 +452,9 @@ msgstr "{packName} 초기화됨 ({projectEntries, plural, other {#개 항목}})"
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName}은 이미 설정되어 있습니다. 수행할 작업이 없습니다."
 
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr ""
+
 msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
 msgstr "{pageCount, plural, other {{pageCount}개 페이지의 전체 텍스트를 <1>{host}</1>로 보내 다시 임베딩합니다.}}"
 
@@ -469,6 +478,9 @@ msgstr "{propertyCount, plural, other {속성 #개}}"
 
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "{propPanelDescriptorLabel} 속성"
+
+msgid "{resolvedCount} resolved"
+msgstr ""
 
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
@@ -517,6 +529,9 @@ msgstr "{userName} · {tabCount, plural, other {탭 #개}}"
 
 msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent tabs}}"
 msgstr "{userName}, {tabCount, plural, other {동시 탭 #개}}"
+
+msgid "{viewed} of {total} pages viewed"
+msgstr ""
 
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}. {0}"
@@ -738,6 +753,9 @@ msgstr ""
 
 msgid "Above"
 msgstr "위"
+
+msgid "Accept"
+msgstr ""
 
 msgid "Accept both"
 msgstr "둘 다 적용"
@@ -1009,6 +1027,9 @@ msgstr "이미 git 저장소가 있나요? 프로젝트 폴더에서 <0>git remo
 msgid "Already open"
 msgstr "이미 열려 있음"
 
+msgid "Also on the pull request"
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "예기치 않은 오류가 발생했습니다."
 
@@ -1081,8 +1102,14 @@ msgstr "승인"
 msgid "Approve \"{0}\""
 msgstr ""
 
+msgid "approved"
+msgstr ""
+
 msgid "Approved"
 msgstr "승인됨"
+
+msgid "approved an earlier version"
+msgstr ""
 
 msgid "Approved by {approvers}"
 msgstr ""
@@ -1136,6 +1163,12 @@ msgid "Ask the AI chat about this folder…"
 msgstr ""
 
 msgid "Ask the AI chat about this page…"
+msgstr ""
+
+msgid "asked for changes"
+msgstr ""
+
+msgid "asked for changes on an earlier version"
 msgstr ""
 
 msgid "Asked: {waitingFor}"
@@ -1236,6 +1269,9 @@ msgstr ""
 
 msgid "Back to editor"
 msgstr "편집기로 돌아가기"
+
+msgid "Back to the draft"
+msgstr ""
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1359,6 +1395,9 @@ msgstr "글머리 기호 목록"
 msgid "Bulleted list"
 msgstr ""
 
+msgid "by {author}"
+msgstr ""
+
 msgid "By meaning"
 msgstr "의미순"
 
@@ -1413,10 +1452,13 @@ msgstr "여기와 원격 모두에서 변경됨"
 msgid "Changed in this draft"
 msgstr ""
 
-msgid "Changes"
+msgid "Changed pages"
 msgstr ""
 
-msgid "Changes in \"{0}\""
+msgid "Changed since your last look"
+msgstr ""
+
+msgid "Changed since your last look:"
 msgstr ""
 
 msgid "Changes requested"
@@ -1430,6 +1472,9 @@ msgstr "변경사항이 자동으로 저장됩니다."
 
 msgid "Changes saved automatically."
 msgstr "변경사항이 자동으로 저장되었습니다."
+
+msgid "Changes the draft right away"
+msgstr ""
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1675,6 +1720,9 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
+msgid "Coming soon"
+msgstr ""
+
 msgid "Command failed."
 msgstr "명령에 실패했습니다."
 
@@ -1690,8 +1738,14 @@ msgstr "댓글"
 msgid "Comment on selection"
 msgstr "선택 영역에 댓글 달기"
 
+msgid "Comment on this paragraph"
+msgstr ""
+
 msgid "Comment on this selection"
 msgstr "선택 영역에 댓글 남기기"
+
+msgid "Comment only"
+msgstr ""
 
 msgid "Comment thread"
 msgstr ""
@@ -1700,6 +1754,9 @@ msgid "Comment threads"
 msgstr ""
 
 msgid "Comment to @{login}"
+msgstr ""
+
+msgid "commented"
 msgstr ""
 
 msgid "Comments"
@@ -1987,6 +2044,9 @@ msgstr ""
 msgid "Couldn't change the status."
 msgstr ""
 
+msgid "Couldn't change the thread."
+msgstr ""
+
 msgid "Couldn't clear the key — please try again."
 msgstr "키를 지우지 못했습니다. 다시 시도합니다."
 
@@ -2016,6 +2076,9 @@ msgstr "{0} 삭제에 실패했습니다. 다시 시도합니다."
 
 msgid "Couldn't delete template: {error}"
 msgstr "템플릿 삭제 실패: {error}"
+
+msgid "Couldn't delete the comment."
+msgstr ""
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "이 테마를 삭제하지 못했습니다. 새로 고친 후 다시 시도합니다."
@@ -2164,7 +2227,16 @@ msgstr ""
 msgid "Couldn't save the view."
 msgstr ""
 
+msgid "Couldn't save the viewed mark."
+msgstr ""
+
+msgid "Couldn't save your comment."
+msgstr ""
+
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't send your reply."
 msgstr ""
 
 msgid "Couldn't start a comment here."
@@ -2628,6 +2700,9 @@ msgstr "{keyName} 편집"
 
 msgid "Edit {tag}"
 msgstr "{tag} 편집"
+
+msgid "Edit comment"
+msgstr ""
 
 msgid "Edit in config file"
 msgstr "config 파일에서 편집"
@@ -3290,6 +3365,12 @@ msgstr "다음 일치 항목 찾기"
 
 msgid "Find previous match"
 msgstr "이전 일치 항목 찾기"
+
+msgid "Finish review"
+msgstr ""
+
+msgid "Finish your review"
+msgstr ""
 
 msgid "First file name"
 msgstr "첫 파일 이름"
@@ -4730,11 +4811,11 @@ msgstr ""
 msgid "New mentions are emailed to {otherInUse}"
 msgstr ""
 
-msgid "New page"
-msgstr ""
-
 msgid "New property name"
 msgstr "새 속성 이름"
+
+msgid "New review comment"
+msgstr ""
 
 msgid "New schema"
 msgstr "새 스키마"
@@ -4755,6 +4836,9 @@ msgid "Next match"
 msgstr "다음 일치 항목"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next page"
 msgstr ""
 
 msgid "Next slide"
@@ -4914,6 +4998,12 @@ msgid "No mirror source block in {docName} matches the text in this field. Clear
 msgstr ""
 
 msgid "No mirror source blocks in {docName}"
+msgstr ""
+
+msgid "No open threads on this page."
+msgstr ""
+
+msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
 msgstr ""
 
 msgid "No Outgoing"
@@ -5078,6 +5168,9 @@ msgstr "나중에"
 msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
 msgstr "<0>{endpointHost}</0> 같은 루프백 엔드포인트에는 필요하지 않습니다. 대부분의 로컬 서버는 키를 무시합니다. 필요할 때만 추가합니다."
 
+msgid "Not yet on {host}"
+msgstr ""
+
 msgid "Note"
 msgstr ""
 
@@ -5149,6 +5242,9 @@ msgstr "켜짐, 외부 링크 위에 마우스를 올리면 미리보기를 가�
 
 msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "켜짐, 검색어와 일치하는 페이지의 텍스트가 임베딩 제공업체(OpenAI가 기본값)로 전송되어 임베딩을 계산합니다."
+
+msgid "on {host}"
+msgstr ""
 
 msgid "On {host}"
 msgstr "{host}에서"
@@ -5382,6 +5478,9 @@ msgid "Other wikis, {0} unread"
 msgstr "다른 위키, 읽지 않음 {0}개"
 
 msgid "Out"
+msgstr ""
+
+msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
 msgid "Outdent"
@@ -5679,6 +5778,9 @@ msgstr "이전 변경"
 msgid "Previous match"
 msgstr "이전 일치 항목"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Previous slide"
 msgstr ""
 
@@ -5934,6 +6036,9 @@ msgstr "복구된 콘텐츠"
 msgid "Redo"
 msgstr "다시 실행"
 
+msgid "Reject"
+msgstr ""
+
 msgid "Relation {name}, {uses}"
 msgstr ""
 
@@ -6045,6 +6150,9 @@ msgstr "렌더링 오류"
 msgid "Rendered"
 msgstr "렌더링됨"
 
+msgid "Reopen"
+msgstr ""
+
 msgid "Reopen this window to sign in with your browser"
 msgstr "브라우저로 로그인하려면 이 창을 다시 여세요"
 
@@ -6090,6 +6198,9 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
+msgid "Reply, also posted on {host}"
+msgstr ""
+
 msgid "Report an issue"
 msgstr ""
 
@@ -6118,6 +6229,9 @@ msgid "Repository size"
 msgstr ""
 
 msgid "Request failed (HTTP {status})."
+msgstr ""
+
+msgid "requested"
 msgstr ""
 
 msgctxt "settings search keyword"
@@ -6175,6 +6289,9 @@ msgstr "삭제하기 전에 {files}의 충돌을 해결하세요."
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "삭제하기 전에 {files}의 충돌을 해결하고, +{overflow}개 항목을 더 처리하세요."
 
+msgid "Resolved by {resolver}"
+msgstr ""
+
 msgid "Resolving deltas"
 msgstr "델타 해결 중"
 
@@ -6228,6 +6345,21 @@ msgstr "이미 있으면 재사용하고, 없으면 생성합니다."
 
 msgid "Review"
 msgstr "검토"
+
+msgid "Review “{title}”"
+msgstr ""
+
+msgid "Review thread"
+msgstr ""
+
+msgid "Review threads"
+msgstr ""
+
+msgid "Review threads · {openCount} open"
+msgstr ""
+
+msgid "Reviewers"
+msgstr ""
 
 msgid "Role"
 msgstr "역할"
@@ -6474,6 +6606,9 @@ msgstr "선택한 그래프 항목"
 
 msgid "Selected in graph"
 msgstr "그래프에서 선택됨"
+
+msgid "Selected text"
+msgstr ""
 
 msgid "Selected: {innermostLabel}"
 msgstr "선택됨: {innermostLabel}"
@@ -6991,11 +7126,23 @@ msgstr "구독 중…"
 msgid "Subscriptions aren't available right now."
 msgstr "지금은 구독을 사용할 수 없습니다."
 
+msgid "Suggest a change"
+msgstr ""
+
+msgid "suggested a change"
+msgstr ""
+
+msgid "Suggestion accepted"
+msgstr ""
+
 msgid "Suggestion menu navigation"
 msgstr "제안 메뉴 탐색"
 
 msgid "Suggestion menu open"
 msgstr "제안 메뉴 열기"
+
+msgid "Suggestion rejected"
+msgstr ""
 
 msgid "Swap file sidebar and document panel"
 msgstr "파일 사이드바와 문서 패널 위치 바꾸기"
@@ -8175,6 +8322,9 @@ msgstr "소스 Markdown에서 보기"
 msgid "View only"
 msgstr "보기 전용"
 
+msgid "Viewed: {label}"
+msgstr ""
+
 msgid "Views"
 msgstr ""
 
@@ -8255,9 +8405,6 @@ msgstr ""
 
 msgid "What the agent may read, write, and surface."
 msgstr "에이전트가 읽고, 쓰고, 표시할 수 있는 항목입니다."
-
-msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
-msgstr ""
 
 msgid "What would you like to create?"
 msgstr "무엇을 만들까요?"
@@ -8343,6 +8490,9 @@ msgstr "워크스페이스 명령 팔레트"
 msgid "Wrap long lines in the markdown source editor."
 msgstr "Markdown 소스 편집기에서 긴 줄을 자동으로 줄바꿈합니다."
 
+msgid "Write a comment. Type @ to mention someone."
+msgstr ""
+
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
 
@@ -8366,6 +8516,9 @@ msgstr ""
 
 msgid "yesterday"
 msgstr "어제"
+
+msgid "you"
+msgstr ""
 
 msgid "You are here"
 msgstr ""
@@ -8422,6 +8575,9 @@ msgid "Your change is still being saved — run the test again in a moment."
 msgstr "변경사항을 아직 저장 중입니다. 잠시 후 테스트를 다시 실행합니다."
 
 msgid "Your chats (kept {0} days)"
+msgstr ""
+
+msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
 msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
@@ -8483,6 +8639,9 @@ msgstr ""
 
 msgid "Your user settings could not be read"
 msgstr "사용자 설정을 읽을 수 없습니다"
+
+msgid "Your verdict"
+msgstr ""
 
 msgid "Your version"
 msgstr ""

@@ -31,6 +31,9 @@ msgstr "— باستثناء"
 msgid ".gitquire folders"
 msgstr "مجلدات .gitquire"
 
+msgid "· page {number} of {total}"
+msgstr ""
+
 msgid "\"{0}\" is live."
 msgstr ""
 
@@ -280,6 +283,9 @@ msgstr "{count, plural, zero {# مشارك إضافي عبر المستندات}
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, zero {# مشارك إضافي} one {مشارك إضافي واحد} two {مشاركان إضافيان} few {# مشاركين إضافيين} many {# مشاركًا إضافيًا} other {# مشارك إضافي}}"
 
+msgid "{count, plural, one {# open thread} other {# open threads}}"
+msgstr ""
+
 msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
 msgstr "{count, plural, zero {يصلح فورًا المشكلات # التي لها إصلاح تلقائي معروف.} one {يصلح فورًا المشكلة الواحدة التي لها إصلاح تلقائي معروف.} two {يصلح فورًا المشكلتين اللتين لهما إصلاح تلقائي معروف.} few {يصلح فورًا المشكلات # التي لها إصلاح تلقائي معروف.} many {يصلح فورًا المشكلات # التي لها إصلاح تلقائي معروف.} other {يصلح فورًا المشكلات # التي لها إصلاح تلقائي معروف.}}"
 
@@ -446,6 +452,9 @@ msgstr "تمت تهيئة {packName} ({projectEntries, plural, zero {# مدخل}
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} مُعدّ بالفعل. لا شيء لفعله."
 
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr ""
+
 msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
 msgstr "{pageCount, plural, zero {سيُرسل النص الكامل لـ {pageCount} صفحة إلى <1>{host}</1> عند إعادة تضمينها.} one {سيُرسل النص الكامل لصفحتك الواحدة إلى <0>{host}</0> عند إعادة تضمينها.} two {سيُرسل النص الكامل لصفحتيك إلى <1>{host}</1> عند إعادة تضمينهما.} few {سيُرسل النص الكامل لكل الصفحات {pageCount} إلى <1>{host}</1> عند إعادة تضمينها.} many {سيُرسل النص الكامل لكل الصفحات {pageCount} إلى <1>{host}</1> عند إعادة تضمينها.} other {سيُرسل النص الكامل لكل الصفحات {pageCount} إلى <1>{host}</1> عند إعادة تضمينها.}}"
 
@@ -469,6 +478,9 @@ msgstr "{propertyCount, plural, zero {# خاصية} one {خاصية واحدة} 
 
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "خصائص {propPanelDescriptorLabel}"
+
+msgid "{resolvedCount} resolved"
+msgstr ""
 
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
@@ -517,6 +529,9 @@ msgstr "{userName} · {tabCount, plural, zero {# تبويب} one {تبويب و�
 
 msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent tabs}}"
 msgstr "{userName}، {tabCount, plural, zero {# تبويب متزامن} one {تبويب واحد متزامن} two {تبويبان متزامنان} few {# تبويبات متزامنة} many {# تبويبًا متزامنًا} other {# تبويب متزامن}}"
+
+msgid "{viewed} of {total} pages viewed"
+msgstr ""
 
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}. {0}"
@@ -738,6 +753,9 @@ msgstr ""
 
 msgid "Above"
 msgstr "أعلى"
+
+msgid "Accept"
+msgstr ""
 
 msgid "Accept both"
 msgstr "قبول كليهما"
@@ -1009,6 +1027,9 @@ msgstr "هل لديك مستودع git بالفعل؟ أضفه بالأمر <0>g
 msgid "Already open"
 msgstr "مفتوح بالفعل"
 
+msgid "Also on the pull request"
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "حدث خطأ غير متوقع."
 
@@ -1081,8 +1102,14 @@ msgstr "موافقة"
 msgid "Approve \"{0}\""
 msgstr ""
 
+msgid "approved"
+msgstr ""
+
 msgid "Approved"
 msgstr "موافق عليه"
+
+msgid "approved an earlier version"
+msgstr ""
 
 msgid "Approved by {approvers}"
 msgstr ""
@@ -1136,6 +1163,12 @@ msgid "Ask the AI chat about this folder…"
 msgstr ""
 
 msgid "Ask the AI chat about this page…"
+msgstr ""
+
+msgid "asked for changes"
+msgstr ""
+
+msgid "asked for changes on an earlier version"
 msgstr ""
 
 msgid "Asked: {waitingFor}"
@@ -1236,6 +1269,9 @@ msgstr ""
 
 msgid "Back to editor"
 msgstr "العودة إلى المحرر"
+
+msgid "Back to the draft"
+msgstr ""
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1359,6 +1395,9 @@ msgstr "قائمة نقطية"
 msgid "Bulleted list"
 msgstr ""
 
+msgid "by {author}"
+msgstr ""
+
 msgid "By meaning"
 msgstr "حسب المعنى"
 
@@ -1413,10 +1452,13 @@ msgstr "تغيّرت هنا وعلى المستودع البعيد"
 msgid "Changed in this draft"
 msgstr ""
 
-msgid "Changes"
+msgid "Changed pages"
 msgstr ""
 
-msgid "Changes in \"{0}\""
+msgid "Changed since your last look"
+msgstr ""
+
+msgid "Changed since your last look:"
 msgstr ""
 
 msgid "Changes requested"
@@ -1430,6 +1472,9 @@ msgstr "تُحفظ التغييرات تلقائيًا."
 
 msgid "Changes saved automatically."
 msgstr "حُفظت التغييرات تلقائيًا."
+
+msgid "Changes the draft right away"
+msgstr ""
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1675,6 +1720,9 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
+msgid "Coming soon"
+msgstr ""
+
 msgid "Command failed."
 msgstr "فشل الأمر."
 
@@ -1690,8 +1738,14 @@ msgstr "تعليق"
 msgid "Comment on selection"
 msgstr "تعليق على التحديد"
 
+msgid "Comment on this paragraph"
+msgstr ""
+
 msgid "Comment on this selection"
 msgstr "التعليق على هذا التحديد"
+
+msgid "Comment only"
+msgstr ""
 
 msgid "Comment thread"
 msgstr ""
@@ -1700,6 +1754,9 @@ msgid "Comment threads"
 msgstr ""
 
 msgid "Comment to @{login}"
+msgstr ""
+
+msgid "commented"
 msgstr ""
 
 msgid "Comments"
@@ -1987,6 +2044,9 @@ msgstr ""
 msgid "Couldn't change the status."
 msgstr ""
 
+msgid "Couldn't change the thread."
+msgstr ""
+
 msgid "Couldn't clear the key — please try again."
 msgstr "تعذّر مسح المفتاح — يرجى المحاولة مرة أخرى."
 
@@ -2016,6 +2076,9 @@ msgstr "تعذّر حذف {0}. حاول مرة أخرى."
 
 msgid "Couldn't delete template: {error}"
 msgstr "تعذّر حذف القالب: {error}"
+
+msgid "Couldn't delete the comment."
+msgstr ""
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "تعذّر حذف هذه السمة. حدّث الصفحة وحاول مرة أخرى."
@@ -2164,7 +2227,16 @@ msgstr ""
 msgid "Couldn't save the view."
 msgstr ""
 
+msgid "Couldn't save the viewed mark."
+msgstr ""
+
+msgid "Couldn't save your comment."
+msgstr ""
+
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't send your reply."
 msgstr ""
 
 msgid "Couldn't start a comment here."
@@ -2628,6 +2700,9 @@ msgstr "تحرير {keyName}"
 
 msgid "Edit {tag}"
 msgstr "تحرير {tag}"
+
+msgid "Edit comment"
+msgstr ""
 
 msgid "Edit in config file"
 msgstr "التحرير في ملف الإعداد"
@@ -3290,6 +3365,12 @@ msgstr "البحث عن التطابق التالي"
 
 msgid "Find previous match"
 msgstr "البحث عن التطابق السابق"
+
+msgid "Finish review"
+msgstr ""
+
+msgid "Finish your review"
+msgstr ""
 
 msgid "First file name"
 msgstr "اسم الملف الأول"
@@ -4730,11 +4811,11 @@ msgstr ""
 msgid "New mentions are emailed to {otherInUse}"
 msgstr ""
 
-msgid "New page"
-msgstr ""
-
 msgid "New property name"
 msgstr "اسم خاصية جديد"
+
+msgid "New review comment"
+msgstr ""
 
 msgid "New schema"
 msgstr "مخطط جديد"
@@ -4755,6 +4836,9 @@ msgid "Next match"
 msgstr "التطابق التالي"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next page"
 msgstr ""
 
 msgid "Next slide"
@@ -4914,6 +4998,12 @@ msgid "No mirror source block in {docName} matches the text in this field. Clear
 msgstr ""
 
 msgid "No mirror source blocks in {docName}"
+msgstr ""
+
+msgid "No open threads on this page."
+msgstr ""
+
+msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
 msgstr ""
 
 msgid "No Outgoing"
@@ -5078,6 +5168,9 @@ msgstr "ليس الآن"
 msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
 msgstr "غير مطلوب لنقطة نهاية loopback مثل <0>{endpointHost}</0> — تتجاهله معظم الخوادم المحلية. أضفه فقط إن كان خادمك يحتاجه."
 
+msgid "Not yet on {host}"
+msgstr ""
+
 msgid "Note"
 msgstr ""
 
@@ -5149,6 +5242,9 @@ msgstr "مفعّل — تمرير المؤشر فوق رابط خارجي يرس
 
 msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "مفعّل — تُرسل استعلامات بحثك ونص الصفحات المطابقة إلى مزوّد التضمينات لديك (OpenAI افتراضيًا) لحساب التضمينات."
+
+msgid "on {host}"
+msgstr ""
 
 msgid "On {host}"
 msgstr "على {host}"
@@ -5382,6 +5478,9 @@ msgid "Other wikis, {0} unread"
 msgstr "ويكيات أخرى، {0} غير مقروءة"
 
 msgid "Out"
+msgstr ""
+
+msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
 msgid "Outdent"
@@ -5679,6 +5778,9 @@ msgstr "التغيير السابق"
 msgid "Previous match"
 msgstr "التطابق السابق"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Previous slide"
 msgstr ""
 
@@ -5934,6 +6036,9 @@ msgstr "محتوى مستعاد"
 msgid "Redo"
 msgstr "إعادة"
 
+msgid "Reject"
+msgstr ""
+
 msgid "Relation {name}, {uses}"
 msgstr ""
 
@@ -6045,6 +6150,9 @@ msgstr "خطأ في العرض"
 msgid "Rendered"
 msgstr "معروض"
 
+msgid "Reopen"
+msgstr ""
+
 msgid "Reopen this window to sign in with your browser"
 msgstr "أعد فتح هذه النافذة لتسجيل الدخول عبر متصفحك"
 
@@ -6090,6 +6198,9 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
+msgid "Reply, also posted on {host}"
+msgstr ""
+
 msgid "Report an issue"
 msgstr ""
 
@@ -6118,6 +6229,9 @@ msgid "Repository size"
 msgstr ""
 
 msgid "Request failed (HTTP {status})."
+msgstr ""
+
+msgid "requested"
 msgstr ""
 
 msgctxt "settings search keyword"
@@ -6175,6 +6289,9 @@ msgstr "احسم التعارض في {files} قبل الحذف."
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "احسم التعارض في {files} و{overflow} ملفات أخرى قبل الحذف."
 
+msgid "Resolved by {resolver}"
+msgstr ""
+
 msgid "Resolving deltas"
 msgstr "يجري حل الفروق"
 
@@ -6228,6 +6345,21 @@ msgstr "يُعاد استخدامه إن كان موجودًا، ويُنشأ إ
 
 msgid "Review"
 msgstr "مراجعة"
+
+msgid "Review “{title}”"
+msgstr ""
+
+msgid "Review thread"
+msgstr ""
+
+msgid "Review threads"
+msgstr ""
+
+msgid "Review threads · {openCount} open"
+msgstr ""
+
+msgid "Reviewers"
+msgstr ""
 
 msgid "Role"
 msgstr "الدور"
@@ -6474,6 +6606,9 @@ msgstr "عنصر الرسم البياني المحدد"
 
 msgid "Selected in graph"
 msgstr "محدَّد في الرسم البياني"
+
+msgid "Selected text"
+msgstr ""
 
 msgid "Selected: {innermostLabel}"
 msgstr "تم التحديد: {innermostLabel}"
@@ -6991,11 +7126,23 @@ msgstr "يجري الاشتراك..."
 msgid "Subscriptions aren't available right now."
 msgstr "الاشتراكات غير متاحة الآن."
 
+msgid "Suggest a change"
+msgstr ""
+
+msgid "suggested a change"
+msgstr ""
+
+msgid "Suggestion accepted"
+msgstr ""
+
 msgid "Suggestion menu navigation"
 msgstr "التنقل في قائمة الاقتراحات"
 
 msgid "Suggestion menu open"
 msgstr "قائمة الاقتراحات مفتوحة"
+
+msgid "Suggestion rejected"
+msgstr ""
 
 msgid "Swap file sidebar and document panel"
 msgstr "تبديل موضعي الشريط الجانبي للملفات ولوحة المستند"
@@ -8175,6 +8322,9 @@ msgstr "العرض في مصدر Markdown"
 msgid "View only"
 msgstr "للعرض فقط"
 
+msgid "Viewed: {label}"
+msgstr ""
+
 msgid "Views"
 msgstr ""
 
@@ -8255,9 +8405,6 @@ msgstr ""
 
 msgid "What the agent may read, write, and surface."
 msgstr "ما يجوز للوكيل قراءته وكتابته وإظهاره."
-
-msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
-msgstr ""
 
 msgid "What would you like to create?"
 msgstr "ماذا تود أن تنشئ؟"
@@ -8343,6 +8490,9 @@ msgstr "لوحة أوامر مساحة العمل"
 msgid "Wrap long lines in the markdown source editor."
 msgstr "لُف الأسطر الطويلة في محرر مصدر Markdown."
 
+msgid "Write a comment. Type @ to mention someone."
+msgstr ""
+
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
 
@@ -8366,6 +8516,9 @@ msgstr ""
 
 msgid "yesterday"
 msgstr "أمس"
+
+msgid "you"
+msgstr ""
 
 msgid "You are here"
 msgstr ""
@@ -8422,6 +8575,9 @@ msgid "Your change is still being saved — run the test again in a moment."
 msgstr "لا يزال تغييرك قيد الحفظ — أعد تشغيل الاختبار بعد قليل."
 
 msgid "Your chats (kept {0} days)"
+msgstr ""
+
+msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
 msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
@@ -8483,6 +8639,9 @@ msgstr ""
 
 msgid "Your user settings could not be read"
 msgstr "تعذّرت قراءة إعدادات المستخدم الخاصة بك"
+
+msgid "Your verdict"
+msgstr ""
 
 msgid "Your version"
 msgstr ""

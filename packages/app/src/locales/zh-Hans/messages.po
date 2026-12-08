@@ -31,6 +31,9 @@ msgstr "— 除了"
 msgid ".gitquire folders"
 msgstr ".gitquire 文件夹"
 
+msgid "· page {number} of {total}"
+msgstr ""
+
 msgid "\"{0}\" is live."
 msgstr ""
 
@@ -280,6 +283,9 @@ msgstr "{count, plural, other {另有 # 位跨文档参与者}}"
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, other {另有 # 位参与者}}"
 
+msgid "{count, plural, one {# open thread} other {# open threads}}"
+msgstr ""
+
 msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
 msgstr "{count, plural, other {立即修复有已知自动修复方案的 # 个问题。}}"
 
@@ -446,6 +452,9 @@ msgstr "{packName} 已初始化（{projectEntries, plural, other {# 个条目}}�
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} 之前已设置好，无需操作。"
 
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr ""
+
 msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
 msgstr "{pageCount, plural, other {重新生成嵌入时，全部 {pageCount} 个页面的完整文本都会发送到 <1>{host}</1>。}}"
 
@@ -469,6 +478,9 @@ msgstr "{propertyCount, plural, other {# 项属性}}"
 
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "{propPanelDescriptorLabel} 属性"
+
+msgid "{resolvedCount} resolved"
+msgstr ""
 
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
@@ -517,6 +529,9 @@ msgstr "{userName} · {tabCount, plural, other {# 个标签页}}"
 
 msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent tabs}}"
 msgstr "{userName}，{tabCount, plural, other {# 个并发标签页}}"
+
+msgid "{viewed} of {total} pages viewed"
+msgstr ""
 
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}。{0}"
@@ -738,6 +753,9 @@ msgstr ""
 
 msgid "Above"
 msgstr "上方"
+
+msgid "Accept"
+msgstr ""
 
 msgid "Accept both"
 msgstr "两者都采用"
@@ -1009,6 +1027,9 @@ msgstr "已经有 git 仓库了？在这个项目的文件夹中用 <0>git remot
 msgid "Already open"
 msgstr "已经打开"
 
+msgid "Also on the pull request"
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "发生了意外错误。"
 
@@ -1081,8 +1102,14 @@ msgstr "批准"
 msgid "Approve \"{0}\""
 msgstr ""
 
+msgid "approved"
+msgstr ""
+
 msgid "Approved"
 msgstr "已批准"
+
+msgid "approved an earlier version"
+msgstr ""
 
 msgid "Approved by {approvers}"
 msgstr ""
@@ -1136,6 +1163,12 @@ msgid "Ask the AI chat about this folder…"
 msgstr ""
 
 msgid "Ask the AI chat about this page…"
+msgstr ""
+
+msgid "asked for changes"
+msgstr ""
+
+msgid "asked for changes on an earlier version"
 msgstr ""
 
 msgid "Asked: {waitingFor}"
@@ -1236,6 +1269,9 @@ msgstr ""
 
 msgid "Back to editor"
 msgstr "返回编辑器"
+
+msgid "Back to the draft"
+msgstr ""
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1359,6 +1395,9 @@ msgstr "无序列表"
 msgid "Bulleted list"
 msgstr ""
 
+msgid "by {author}"
+msgstr ""
+
 msgid "By meaning"
 msgstr "按语义"
 
@@ -1413,10 +1452,13 @@ msgstr "本地和远程都有改动"
 msgid "Changed in this draft"
 msgstr ""
 
-msgid "Changes"
+msgid "Changed pages"
 msgstr ""
 
-msgid "Changes in \"{0}\""
+msgid "Changed since your last look"
+msgstr ""
+
+msgid "Changed since your last look:"
 msgstr ""
 
 msgid "Changes requested"
@@ -1430,6 +1472,9 @@ msgstr "更改会自动保存。"
 
 msgid "Changes saved automatically."
 msgstr "更改已自动保存。"
+
+msgid "Changes the draft right away"
+msgstr ""
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1675,6 +1720,9 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
+msgid "Coming soon"
+msgstr ""
+
 msgid "Command failed."
 msgstr "命令执行失败。"
 
@@ -1690,8 +1738,14 @@ msgstr "评论"
 msgid "Comment on selection"
 msgstr "对所选内容发表评论"
 
+msgid "Comment on this paragraph"
+msgstr ""
+
 msgid "Comment on this selection"
 msgstr "对选中内容添加评论"
+
+msgid "Comment only"
+msgstr ""
 
 msgid "Comment thread"
 msgstr ""
@@ -1700,6 +1754,9 @@ msgid "Comment threads"
 msgstr ""
 
 msgid "Comment to @{login}"
+msgstr ""
+
+msgid "commented"
 msgstr ""
 
 msgid "Comments"
@@ -1987,6 +2044,9 @@ msgstr ""
 msgid "Couldn't change the status."
 msgstr ""
 
+msgid "Couldn't change the thread."
+msgstr ""
+
 msgid "Couldn't clear the key — please try again."
 msgstr "无法清除密钥——请重试。"
 
@@ -2016,6 +2076,9 @@ msgstr "无法删除 {0}。请重试。"
 
 msgid "Couldn't delete template: {error}"
 msgstr "无法删除模板：{error}"
+
+msgid "Couldn't delete the comment."
+msgstr ""
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "无法删除此主题。请刷新后重试。"
@@ -2164,7 +2227,16 @@ msgstr ""
 msgid "Couldn't save the view."
 msgstr ""
 
+msgid "Couldn't save the viewed mark."
+msgstr ""
+
+msgid "Couldn't save your comment."
+msgstr ""
+
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't send your reply."
 msgstr ""
 
 msgid "Couldn't start a comment here."
@@ -2628,6 +2700,9 @@ msgstr "编辑 {keyName}"
 
 msgid "Edit {tag}"
 msgstr "编辑 {tag}"
+
+msgid "Edit comment"
+msgstr ""
 
 msgid "Edit in config file"
 msgstr "在配置文件中编辑"
@@ -3290,6 +3365,12 @@ msgstr "查找下一处匹配"
 
 msgid "Find previous match"
 msgstr "查找上一处匹配"
+
+msgid "Finish review"
+msgstr ""
+
+msgid "Finish your review"
+msgstr ""
 
 msgid "First file name"
 msgstr "第一个文件名"
@@ -4730,11 +4811,11 @@ msgstr ""
 msgid "New mentions are emailed to {otherInUse}"
 msgstr ""
 
-msgid "New page"
-msgstr ""
-
 msgid "New property name"
 msgstr "新属性名"
+
+msgid "New review comment"
+msgstr ""
 
 msgid "New schema"
 msgstr "新建架构"
@@ -4755,6 +4836,9 @@ msgid "Next match"
 msgstr "下一处匹配"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next page"
 msgstr ""
 
 msgid "Next slide"
@@ -4914,6 +4998,12 @@ msgid "No mirror source block in {docName} matches the text in this field. Clear
 msgstr ""
 
 msgid "No mirror source blocks in {docName}"
+msgstr ""
+
+msgid "No open threads on this page."
+msgstr ""
+
+msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
 msgstr ""
 
 msgid "No Outgoing"
@@ -5078,6 +5168,9 @@ msgstr "暂时不用"
 msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
 msgstr "对于 <0>{endpointHost}</0> 这样的回环端点不是必需的——大多数本地服务器会忽略它。只有你的服务器需要时才添加。"
 
+msgid "Not yet on {host}"
+msgstr ""
+
 msgid "Note"
 msgstr ""
 
@@ -5149,6 +5242,9 @@ msgstr "开启——把鼠标悬停在外部链接上时，会把它的 URL 发�
 
 msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "开启——你的搜索查询和匹配页面的文本会发送到你的嵌入服务提供方（默认是 OpenAI）来计算嵌入向量。"
+
+msgid "on {host}"
+msgstr ""
 
 msgid "On {host}"
 msgstr "在 {host} 上"
@@ -5382,6 +5478,9 @@ msgid "Other wikis, {0} unread"
 msgstr "其他 wiki，{0} 条未读"
 
 msgid "Out"
+msgstr ""
+
+msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
 msgid "Outdent"
@@ -5679,6 +5778,9 @@ msgstr "上一处改动"
 msgid "Previous match"
 msgstr "上一处匹配"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Previous slide"
 msgstr ""
 
@@ -5934,6 +6036,9 @@ msgstr "已恢复的内容"
 msgid "Redo"
 msgstr "重做"
 
+msgid "Reject"
+msgstr ""
+
 msgid "Relation {name}, {uses}"
 msgstr ""
 
@@ -6045,6 +6150,9 @@ msgstr "渲染错误"
 msgid "Rendered"
 msgstr "已渲染"
 
+msgid "Reopen"
+msgstr ""
+
 msgid "Reopen this window to sign in with your browser"
 msgstr "重新打开这个窗口，以便用浏览器登录"
 
@@ -6090,6 +6198,9 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
+msgid "Reply, also posted on {host}"
+msgstr ""
+
 msgid "Report an issue"
 msgstr ""
 
@@ -6118,6 +6229,9 @@ msgid "Repository size"
 msgstr ""
 
 msgid "Request failed (HTTP {status})."
+msgstr ""
+
+msgid "requested"
 msgstr ""
 
 msgctxt "settings search keyword"
@@ -6175,6 +6289,9 @@ msgstr "删除前请先解决 {files} 上的冲突。"
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "删除前请先解决 {files} 以及另外 {overflow} 个文件上的冲突。"
 
+msgid "Resolved by {resolver}"
+msgstr ""
+
 msgid "Resolving deltas"
 msgstr "正在解析差异"
 
@@ -6228,6 +6345,21 @@ msgstr "如果已存在就复用，否则就新建。"
 
 msgid "Review"
 msgstr "查看"
+
+msgid "Review “{title}”"
+msgstr ""
+
+msgid "Review thread"
+msgstr ""
+
+msgid "Review threads"
+msgstr ""
+
+msgid "Review threads · {openCount} open"
+msgstr ""
+
+msgid "Reviewers"
+msgstr ""
 
 msgid "Role"
 msgstr "角色"
@@ -6474,6 +6606,9 @@ msgstr "选中的关系图项目"
 
 msgid "Selected in graph"
 msgstr "在关系图中已选中"
+
+msgid "Selected text"
+msgstr ""
 
 msgid "Selected: {innermostLabel}"
 msgstr "已选择：{innermostLabel}"
@@ -6991,11 +7126,23 @@ msgstr "正在订阅…"
 msgid "Subscriptions aren't available right now."
 msgstr "订阅功能暂时不可用。"
 
+msgid "Suggest a change"
+msgstr ""
+
+msgid "suggested a change"
+msgstr ""
+
+msgid "Suggestion accepted"
+msgstr ""
+
 msgid "Suggestion menu navigation"
 msgstr "建议菜单导航"
 
 msgid "Suggestion menu open"
 msgstr "建议菜单已打开"
+
+msgid "Suggestion rejected"
+msgstr ""
 
 msgid "Swap file sidebar and document panel"
 msgstr "交换文件侧边栏与文档面板的位置"
@@ -8175,6 +8322,9 @@ msgstr "在 markdown 源码中查看"
 msgid "View only"
 msgstr "仅供查看"
 
+msgid "Viewed: {label}"
+msgstr ""
+
 msgid "Views"
 msgstr ""
 
@@ -8255,9 +8405,6 @@ msgstr ""
 
 msgid "What the agent may read, write, and surface."
 msgstr "智能体可以读取、写入和呈现的内容。"
-
-msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
-msgstr ""
 
 msgid "What would you like to create?"
 msgstr "你想创建什么？"
@@ -8343,6 +8490,9 @@ msgstr "工作区命令面板"
 msgid "Wrap long lines in the markdown source editor."
 msgstr "在 markdown 源码编辑器中对长行自动换行。"
 
+msgid "Write a comment. Type @ to mention someone."
+msgstr ""
+
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
 
@@ -8366,6 +8516,9 @@ msgstr ""
 
 msgid "yesterday"
 msgstr "昨天"
+
+msgid "you"
+msgstr ""
 
 msgid "You are here"
 msgstr ""
@@ -8422,6 +8575,9 @@ msgid "Your change is still being saved — run the test again in a moment."
 msgstr "你的更改还在保存中——请稍后再运行一次测试。"
 
 msgid "Your chats (kept {0} days)"
+msgstr ""
+
+msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
 msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
@@ -8483,6 +8639,9 @@ msgstr ""
 
 msgid "Your user settings could not be read"
 msgstr "无法读取你的用户设置"
+
+msgid "Your verdict"
+msgstr ""
 
 msgid "Your version"
 msgstr ""
