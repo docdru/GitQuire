@@ -271,9 +271,6 @@ msgstr ""
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, one {# dokument} few {# dokumenty} many {# dokumentów} other {# dokumentu}}"
 
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, one {dołączono # obraz} few {dołączono # obrazy} many {dołączono # obrazów} other {dołączono # obrazu}}"
-
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, one {# kolejny uczestnik między dokumentami} few {# kolejnych uczestników między dokumentami} many {# kolejnych uczestników między dokumentami} other {# kolejnego uczestnika między dokumentami}}"
 
@@ -1159,17 +1156,11 @@ msgstr "Zasób: {title}"
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
-msgid "Attach images"
-msgstr "Dołącz obrazy"
-
 msgid "Attachment details aren't available yet."
 msgstr ""
 
 msgid "Attachments"
 msgstr "Załączniki"
-
-msgid "Attachments must total under 3 MB."
-msgstr "Łączna wielkość załączników musi być mniejsza niż 3 MB."
 
 msgid "Authenticated as {login}."
 msgstr "Zalogowano jako {login}."
@@ -2569,9 +2560,6 @@ msgstr "Przeciągnij {patternText}, aby zmienić kolejność"
 msgid "Drag item {0} to reorder"
 msgstr "Przeciągnij element {0}, aby zmienić kolejność"
 
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "Upuść, wklej lub dołącz do {MAX_ATTACHMENTS} obrazów."
-
 msgid "Due {label}"
 msgstr ""
 
@@ -2727,9 +2715,6 @@ msgstr "Typ elementu"
 
 msgid "Email"
 msgstr "E-mail"
-
-msgid "Email address"
-msgstr "Adres e-mail"
 
 msgid "Email for mentions is not set up."
 msgstr ""
@@ -3198,9 +3183,6 @@ msgstr "Nie udało się przesłać pliku"
 msgid "Fastest, cheapest"
 msgstr ""
 
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "Opinie nie są teraz dostępne. Spróbuj ponownie później."
-
 msgid "Fenced code block with monospace text."
 msgstr "Blok kodu z ogrodzeniem i tekstem o stałej szerokości znaków."
 
@@ -3369,9 +3351,6 @@ msgstr ""
 msgid "Formatting"
 msgstr ""
 
-msgid "Formatting looked wrong"
-msgstr "Formatowanie wyglądało źle"
-
 msgid "Forward-links response did not match expected shape."
 msgstr "Odpowiedź linków wychodzących nie miała oczekiwanej struktury."
 
@@ -3404,9 +3383,6 @@ msgstr "Wygenerowane pliki"
 
 msgid "Get an API key"
 msgstr ""
-
-msgid "Get product updates in your inbox."
-msgstr "Otrzymuj aktualizacje produktu na skrzynkę."
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3545,9 +3521,6 @@ msgstr "Przejdź do linii {0}"
 msgid "Go to line {0} in {1}"
 msgstr "Przejdź do linii {0} w {1}"
 
-msgid "Good"
-msgstr "Dobre"
-
 msgid "Graph"
 msgstr "Graf"
 
@@ -3574,9 +3547,6 @@ msgstr "guides/install lub https://example.com"
 
 msgid "Hard break"
 msgstr "Twarde przełamanie linii"
-
-msgid "Hard to use"
-msgstr "Trudne w użyciu"
 
 msgid "Header column on/off"
 msgstr ""
@@ -3718,9 +3688,6 @@ msgstr "Host"
 
 msgid "Hotkeys"
 msgstr "Skróty klawiszowe"
-
-msgid "How do you like GitQuire?"
-msgstr "Jak podoba Ci się GitQuire?"
 
 msgid "How does sharing work?"
 msgstr "Jak działa udostępnianie?"
@@ -4367,9 +4334,6 @@ msgstr ""
 msgid "Match case"
 msgstr "Uwzględnij wielkość liter"
 
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "Maksymalnie {MAX_ATTACHMENTS} załączników"
-
 msgid "Maximum text chunks per indexing request"
 msgstr "Maksymalna liczba fragmentów tekstu na żądanie indeksowania"
 
@@ -4447,9 +4411,6 @@ msgstr "Brakujące"
 
 msgid "Missing {0} slot(s): {1}"
 msgstr "Brakujące pola kolorów ({0}): {1}"
-
-msgid "Missing a feature"
-msgstr "Brakująca funkcja"
 
 msgid "Missing file {identity}. Go to reference."
 msgstr "Brakujący plik {identity}. Przejdź do odnośnika."
@@ -4630,9 +4591,6 @@ msgstr "Przeniesiono w górę."
 
 msgid "Multiple files use this theme name"
 msgstr "Wiele plików używa tej nazwy motywu"
-
-msgid "my@email.com"
-msgstr "my@email.com"
 
 msgid "name"
 msgstr "nazwa"
@@ -4871,9 +4829,6 @@ msgstr "Brak stron-hubów. Huby pojawiają się, gdy strony zyskają linki przyc
 msgid "No icons match."
 msgstr "Żadna ikona nie pasuje."
 
-msgid "No images added."
-msgstr "Nie dodano obrazów."
-
 msgid "No Incoming"
 msgstr "Brak przychodzących"
 
@@ -5063,9 +5018,6 @@ msgstr ""
 msgid "Not connected"
 msgstr "Niepołączone"
 
-msgid "Not great"
-msgstr "Nie najlepiej"
-
 msgid "Not in sidebar"
 msgstr "Poza paskiem bocznym"
 
@@ -5179,9 +5131,6 @@ msgstr "Tylko zmodyfikowane"
 
 msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 msgstr "Obsługiwane są tylko obrazy PNG, JPEG, GIF i WebP (otrzymano {mimeType})."
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "Dozwolone są tylko obrazy PNG, JPEG lub WebP."
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "Tylko bieżący dokument używa <0>#{tag}</0>."
@@ -5371,9 +5320,6 @@ msgstr "Tryb osieroconych"
 
 msgid "Orphans"
 msgstr "Osierocone"
-
-msgid "Other"
-msgstr "Inne"
 
 msgid "Other Git hosts"
 msgstr "Inne hosty Git"
@@ -5619,15 +5565,6 @@ msgstr "Tekst zwykły"
 msgid "Play Blob Run"
 msgstr "Odtwórz Blob Run"
 
-msgid "Please choose Good or Not great."
-msgstr "Wybierz Dobrze lub Nie tak dobrze."
-
-msgid "Please enter a valid email address."
-msgstr "Podaj prawidłowy adres e-mail."
-
-msgid "Please enter a valid email."
-msgstr "Podaj prawidłowy adres e-mail."
-
 msgid "Plugins"
 msgstr "Wtyczki"
 
@@ -5841,9 +5778,6 @@ msgstr ""
 msgid "Quote"
 msgstr "Cytat"
 
-msgid "Rate your experience"
-msgstr "Oceń swoje doświadczenie"
-
 msgid "Re-authenticate with GitHub"
 msgstr "Uwierzytelnij się ponownie z GitHub"
 
@@ -5960,9 +5894,6 @@ msgstr "Wczytaj tę kartę ponownie, aby ją zaktualizować. Twoje edycje zostan
 
 msgid "Remove"
 msgstr "Usuń"
-
-msgid "Remove {0}"
-msgstr "Usuń {0}"
 
 msgid "Remove {chip}"
 msgstr "Usuń {chip}"
@@ -6511,9 +6442,6 @@ msgstr ""
 msgid "Send feedback"
 msgstr "Wyślij opinię"
 
-msgid "Sending"
-msgstr "Wysyłanie"
-
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "Wysłane do <0>{endpointHost}</0> w celu osadzenia Twojej treści. Przechowywane poza projektem."
 
@@ -6609,9 +6537,6 @@ msgstr "Udostępnij folder"
 
 msgid "Share URL"
 msgstr "Udostępnij adres URL"
-
-msgid "Share your email for followups"
-msgstr "Podaj adres e-mail do dalszego kontaktu"
 
 msgid "Shared default"
 msgstr "Domyślnie współdzielone"
@@ -6814,9 +6739,6 @@ msgstr "Niektóre szablony mogą nie być widoczne na liście, ponieważ ta baza
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "Ktoś mógł już rozwiązać {filePath} — sprawdź aktualną treść dokumentu, zanim ponowisz swoją edycję."
 
-msgid "Something broke"
-msgstr "Coś się zepsuło"
-
 msgid "Something went wrong"
 msgstr "Coś poszło nie tak"
 
@@ -6829,14 +6751,8 @@ msgstr "Coś poszło nie tak podczas otwierania \"{docName}\"."
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "Coś poszło nie tak podczas otwierania tego pliku (HTTP {status})."
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "Coś poszło nie tak podczas wysyłania Twojej opinii. Spróbuj ponownie."
-
 msgid "Something went wrong."
 msgstr ""
-
-msgid "Something went wrong. Please try again."
-msgstr "Coś poszło nie tak. Spróbuj ponownie."
 
 msgid "Sort"
 msgstr ""
@@ -6937,9 +6853,6 @@ msgstr "status"
 msgid "Status"
 msgstr "Status"
 
-msgid "Stay in the loop"
-msgstr "Bądź na bieżąco"
-
 msgid "Still loading"
 msgstr "Nadal się wczytuje"
 
@@ -6981,15 +6894,6 @@ msgstr "Styl"
 
 msgid "Subfolder name"
 msgstr "Nazwa podfolderu"
-
-msgid "Subscribe"
-msgstr "Subskrybuj"
-
-msgid "Subscribing..."
-msgstr "Subskrybowanie..."
-
-msgid "Subscriptions aren't available right now."
-msgstr "Subskrypcje nie są teraz dostępne."
 
 msgid "Suggestion menu navigation"
 msgstr "Nawigacja w menu podpowiedzi"
@@ -7138,9 +7042,6 @@ msgstr "Lista zadań"
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
 
-msgid "Tell us more (optional)"
-msgstr "Powiedz więcej (opcjonalnie)"
-
 msgid "Template \"{label}\" deleted"
 msgstr "Szablon „{label}” usunięty"
 
@@ -7176,12 +7077,6 @@ msgstr "Testowanie"
 
 msgid "Text"
 msgstr "Tekst"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "Dziękujemy za subskrypcję. Sprawdzaj skrzynkę na wiadomości o aktualizacjach produktu."
-
-msgid "Thanks for the feedback!"
-msgstr "Dziękujemy za opinię!"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr ""
@@ -7824,9 +7719,6 @@ msgstr "Za dużo odwołań na żywo na tej stronie. Ta tablica nie została wczy
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
-msgid "Too slow"
-msgstr "Za wolno"
-
 msgid "Top linked pages"
 msgstr "Najczęściej linkowane strony"
 
@@ -8241,9 +8133,6 @@ msgstr "Utworzymy bezpieczny identyfikator motywu na podstawie tej nazwy."
 msgid "What gets created"
 msgstr "Co zostanie utworzone"
 
-msgid "What got in the way?"
-msgstr "Co stanęło na przeszkodzie?"
-
 msgid "What is a starter pack?"
 msgstr "Czym jest pakiet startowy?"
 
@@ -8370,9 +8259,6 @@ msgstr "wczoraj"
 msgid "You are here"
 msgstr ""
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "Możesz dołączyć do {MAX_ATTACHMENTS} obrazów."
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "Możesz to później zmienić w <0>Ustawienia → Synchronizacja</0>."
 
@@ -8408,12 +8294,6 @@ msgstr "Wysyłasz zmiany częściej, niż sprawdzasz aktualizacje. Jeśli inni t
 
 msgid "You're signed out — sign in to resume syncing."
 msgstr "Jesteś wylogowany — zaloguj się, aby wznowić synchronizację."
-
-msgid "You're subscribed!"
-msgstr "Masz aktywną subskrypcję!"
-
-msgid "you@company.com"
-msgstr "you@company.com"
 
 msgid "Your {providerLabel} key"
 msgstr ""

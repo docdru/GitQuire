@@ -174,9 +174,6 @@
   "packages/app/src/components/EditorToolbar.tsx": {
     "open-knowledge": 1
   },
-  "packages/app/src/components/FeedbackForm.tsx": {
-    "open-knowledge": 1
-  },
   "packages/app/src/components/file-entry-icon.tsx": {
     "open-knowledge": 1
   },
@@ -307,9 +304,6 @@
     "open-knowledge": 1
   },
   "packages/app/src/components/ShareButton.tsx": {
-    "open-knowledge": 1
-  },
-  "packages/app/src/components/SubscribeForm.tsx": {
     "open-knowledge": 1
   },
   "packages/app/src/components/SyncStatusBadge.dom.test.tsx": {

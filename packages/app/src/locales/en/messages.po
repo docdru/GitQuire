@@ -271,9 +271,6 @@ msgstr "{count, plural, one {# dated page} other {# dated pages}}"
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, one {# doc} other {# docs}}"
 
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, one {# image attached} other {# images attached}}"
-
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 
@@ -1159,17 +1156,11 @@ msgstr "Asset: {title}"
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 
-msgid "Attach images"
-msgstr "Attach images"
-
 msgid "Attachment details aren't available yet."
 msgstr "Attachment details aren't available yet."
 
 msgid "Attachments"
 msgstr "Attachments"
-
-msgid "Attachments must total under 3 MB."
-msgstr "Attachments must total under 3 MB."
 
 msgid "Authenticated as {login}."
 msgstr "Authenticated as {login}."
@@ -2569,9 +2560,6 @@ msgstr "Drag {patternText} to reorder"
 msgid "Drag item {0} to reorder"
 msgstr "Drag item {0} to reorder"
 
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-
 msgid "Due {label}"
 msgstr "Due {label}"
 
@@ -2727,9 +2715,6 @@ msgstr "Element type"
 
 msgid "Email"
 msgstr "Email"
-
-msgid "Email address"
-msgstr "Email address"
 
 msgid "Email for mentions is not set up."
 msgstr "Email for mentions is not set up."
@@ -3198,9 +3183,6 @@ msgstr "Failed to upload file"
 msgid "Fastest, cheapest"
 msgstr "Fastest, cheapest"
 
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "Feedback isn't available right now. Please try again later."
-
 msgid "Fenced code block with monospace text."
 msgstr "Fenced code block with monospace text."
 
@@ -3369,9 +3351,6 @@ msgstr "For Claude Code and other command-line agents, create a personal token."
 msgid "Formatting"
 msgstr "Formatting"
 
-msgid "Formatting looked wrong"
-msgstr "Formatting looked wrong"
-
 msgid "Forward-links response did not match expected shape."
 msgstr "Forward-links response did not match expected shape."
 
@@ -3404,9 +3383,6 @@ msgstr "Generated files"
 
 msgid "Get an API key"
 msgstr "Get an API key"
-
-msgid "Get product updates in your inbox."
-msgstr "Get product updates in your inbox."
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3545,9 +3521,6 @@ msgstr "Go to line {0}"
 msgid "Go to line {0} in {1}"
 msgstr "Go to line {0} in {1}"
 
-msgid "Good"
-msgstr "Good"
-
 msgid "Graph"
 msgstr "Graph"
 
@@ -3574,9 +3547,6 @@ msgstr "guides/install or https://example.com"
 
 msgid "Hard break"
 msgstr "Hard break"
-
-msgid "Hard to use"
-msgstr "Hard to use"
 
 msgid "Header column on/off"
 msgstr "Header column on/off"
@@ -3718,9 +3688,6 @@ msgstr "Host"
 
 msgid "Hotkeys"
 msgstr "Hotkeys"
-
-msgid "How do you like GitQuire?"
-msgstr "How do you like GitQuire?"
 
 msgid "How does sharing work?"
 msgstr "How does sharing work?"
@@ -4367,9 +4334,6 @@ msgstr "Marked done: {text}"
 msgid "Match case"
 msgstr "Match case"
 
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "Maximum {MAX_ATTACHMENTS} attachments"
-
 msgid "Maximum text chunks per indexing request"
 msgstr "Maximum text chunks per indexing request"
 
@@ -4447,9 +4411,6 @@ msgstr "Missing"
 
 msgid "Missing {0} slot(s): {1}"
 msgstr "Missing {0} slot(s): {1}"
-
-msgid "Missing a feature"
-msgstr "Missing a feature"
 
 msgid "Missing file {identity}. Go to reference."
 msgstr "Missing file {identity}. Go to reference."
@@ -4630,9 +4591,6 @@ msgstr "Moved up."
 
 msgid "Multiple files use this theme name"
 msgstr "Multiple files use this theme name"
-
-msgid "my@email.com"
-msgstr "my@email.com"
 
 msgid "name"
 msgstr "name"
@@ -4871,9 +4829,6 @@ msgstr "No hub pages yet. Hubs appear once pages accumulate inbound graph links.
 msgid "No icons match."
 msgstr "No icons match."
 
-msgid "No images added."
-msgstr "No images added."
-
 msgid "No Incoming"
 msgstr "No Incoming"
 
@@ -5063,9 +5018,6 @@ msgstr "Not a valid URL."
 msgid "Not connected"
 msgstr "Not connected"
 
-msgid "Not great"
-msgstr "Not great"
-
 msgid "Not in sidebar"
 msgstr "Not in sidebar"
 
@@ -5179,9 +5131,6 @@ msgstr "Only modified"
 
 msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 msgstr "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "Only PNG, JPEG, or WebP images are allowed."
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "Only the current document uses <0>#{tag}</0>."
@@ -5371,9 +5320,6 @@ msgstr "Orphan mode"
 
 msgid "Orphans"
 msgstr "Orphans"
-
-msgid "Other"
-msgstr "Other"
 
 msgid "Other Git hosts"
 msgstr "Other Git hosts"
@@ -5619,15 +5565,6 @@ msgstr "Plain text"
 msgid "Play Blob Run"
 msgstr "Play Blob Run"
 
-msgid "Please choose Good or Not great."
-msgstr "Please choose Good or Not great."
-
-msgid "Please enter a valid email address."
-msgstr "Please enter a valid email address."
-
-msgid "Please enter a valid email."
-msgstr "Please enter a valid email."
-
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -5841,9 +5778,6 @@ msgstr "Put my AI assistant's edits into a draft"
 msgid "Quote"
 msgstr "Quote"
 
-msgid "Rate your experience"
-msgstr "Rate your experience"
-
 msgid "Re-authenticate with GitHub"
 msgstr "Re-authenticate with GitHub"
 
@@ -5960,9 +5894,6 @@ msgstr "Reload this tab to bring it up to date. Your edits are saved before it r
 
 msgid "Remove"
 msgstr "Remove"
-
-msgid "Remove {0}"
-msgstr "Remove {0}"
 
 msgid "Remove {chip}"
 msgstr "Remove {chip}"
@@ -6511,9 +6442,6 @@ msgstr "Send code"
 msgid "Send feedback"
 msgstr "Send feedback"
 
-msgid "Sending"
-msgstr "Sending"
-
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 
@@ -6609,9 +6537,6 @@ msgstr "Share folder"
 
 msgid "Share URL"
 msgstr "Share URL"
-
-msgid "Share your email for followups"
-msgstr "Share your email for followups"
 
 msgid "Shared default"
 msgstr "Shared default"
@@ -6814,9 +6739,6 @@ msgstr "Some templates may not be listed because this knowledge base has too man
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 
-msgid "Something broke"
-msgstr "Something broke"
-
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
@@ -6829,14 +6751,8 @@ msgstr "Something went wrong opening \"{docName}\"."
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "Something went wrong opening this file (HTTP {status})."
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "Something went wrong sending your feedback. Please try again."
-
 msgid "Something went wrong."
 msgstr "Something went wrong."
-
-msgid "Something went wrong. Please try again."
-msgstr "Something went wrong. Please try again."
 
 msgid "Sort"
 msgstr "Sort"
@@ -6937,9 +6853,6 @@ msgstr "status"
 msgid "Status"
 msgstr "Status"
 
-msgid "Stay in the loop"
-msgstr "Stay in the loop"
-
 msgid "Still loading"
 msgstr "Still loading"
 
@@ -6981,15 +6894,6 @@ msgstr "Style"
 
 msgid "Subfolder name"
 msgstr "Subfolder name"
-
-msgid "Subscribe"
-msgstr "Subscribe"
-
-msgid "Subscribing..."
-msgstr "Subscribing..."
-
-msgid "Subscriptions aren't available right now."
-msgstr "Subscriptions aren't available right now."
 
 msgid "Suggestion menu navigation"
 msgstr "Suggestion menu navigation"
@@ -7138,9 +7042,6 @@ msgstr "Task list"
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 
-msgid "Tell us more (optional)"
-msgstr "Tell us more (optional)"
-
 msgid "Template \"{label}\" deleted"
 msgstr "Template \"{label}\" deleted"
 
@@ -7176,12 +7077,6 @@ msgstr "Testing"
 
 msgid "Text"
 msgstr "Text"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "Thanks for subscribing. Watch your inbox for product updates."
-
-msgid "Thanks for the feedback!"
-msgstr "Thanks for the feedback!"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr "That action item changed on its page. Reload to see it."
@@ -7824,9 +7719,6 @@ msgstr "Too many live references on this page. This board was not loaded."
 msgid "Too many wrong codes. Ask for a new one."
 msgstr "Too many wrong codes. Ask for a new one."
 
-msgid "Too slow"
-msgstr "Too slow"
-
 msgid "Top linked pages"
 msgstr "Top linked pages"
 
@@ -8241,9 +8133,6 @@ msgstr "We’ll create a safe theme ID from this name."
 msgid "What gets created"
 msgstr "What gets created"
 
-msgid "What got in the way?"
-msgstr "What got in the way?"
-
 msgid "What is a starter pack?"
 msgstr "What is a starter pack?"
 
@@ -8370,9 +8259,6 @@ msgstr "yesterday"
 msgid "You are here"
 msgstr "You are here"
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "You can attach up to {MAX_ATTACHMENTS} images."
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "You can change this later in <0>Settings → Sync</0>."
 
@@ -8408,12 +8294,6 @@ msgstr "You're pushing more often than you check for updates. If others write to
 
 msgid "You're signed out — sign in to resume syncing."
 msgstr "You're signed out — sign in to resume syncing."
-
-msgid "You're subscribed!"
-msgstr "You're subscribed!"
-
-msgid "you@company.com"
-msgstr "you@company.com"
 
 msgid "Your {providerLabel} key"
 msgstr "Your {providerLabel} key"

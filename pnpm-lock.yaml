@@ -160,8 +160,6 @@ overrides:
   react-dom: 19.2.5
   react-lite-youtube-embed: 3.5.1
 
-packageExtensionsChecksum: sha256-dqn6jwuY3uAC75dMPBWd+w9GVkhNUrdfgRsY6AOXEhY=
-
 patchedDependencies:
   '@handlewithcare/remark-prosemirror@0.1.5': a6b60cc8640e04973be2c8123e0dbd73156b54388a57cd2b76191c2fd8ac2865
   '@hocuspocus/provider@4.0.0-rc.1': ccc5d9846f114c5d0feb696dbe4a9432804b6f5de734bb70d2d6f138b2353b95
@@ -443,9 +441,6 @@ importers:
       '@hocuspocus/provider':
         specifier: 4.0.0-rc.1
         version: 4.0.0-rc.1(patch_hash=ccc5d9846f114c5d0feb696dbe4a9432804b6f5de734bb70d2d6f138b2353b95)(y-protocols@1.0.7(yjs@13.6.31))(yjs@13.6.31)
-      '@hookform/resolvers':
-        specifier: ^5.0.0
-        version: 5.4.0(react-hook-form@7.81.0(react@19.2.5))(zod@4.6.7)
       '@lezer/highlight':
         specifier: ^1.2.3
         version: 1.2.3
@@ -1978,12 +1973,6 @@ packages:
     engines: {node: '>=20'}
     peerDependencies:
       hono: ~4.13.16
-
-  '@hookform/resolvers@5.4.0':
-    resolution: {integrity: sha512-EIsqr/t/qbinPIhGjMdtvutIN1Kk4uwbROE9/UQ93CAVGR7GkA7Y92+fX80OzXi/OB67jVFYwKGO1WzkxmkFZw==}
-    peerDependencies:
-      react-hook-form: ^7.55.0
-      zod: ~4.6.7
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -4323,9 +4312,6 @@ packages:
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
-
-  '@standard-schema/utils@0.3.0':
-    resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
 
   '@swc/helpers@0.5.23':
     resolution: {integrity: sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw==}
@@ -10400,12 +10386,6 @@ snapshots:
     dependencies:
       hono: 4.13.17
 
-  '@hookform/resolvers@5.4.0(react-hook-form@7.81.0(react@19.2.5))(zod@4.6.7)':
-    dependencies:
-      '@standard-schema/utils': 0.3.0
-      react-hook-form: 7.81.0(react@19.2.5)
-      zod: 4.6.7
-
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -12483,8 +12463,6 @@ snapshots:
       size-limit: 12.1.0(jiti@2.7.0)
 
   '@standard-schema/spec@1.1.0': {}
-
-  '@standard-schema/utils@0.3.0': {}
 
   '@swc/helpers@0.5.23':
     dependencies:

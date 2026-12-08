@@ -271,9 +271,6 @@ msgstr ""
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, one {# টি নথি} other {# টি নথি}}"
 
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, one {#টি ছবি সংযুক্ত হয়েছে} other {#টি ছবি সংযুক্ত হয়েছে}}"
-
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, one {আরও # ক্রস-নথি অংশগ্রহণকারী} other {আরও # ক্রস-নথি অংশগ্রহণকারী}}"
 
@@ -1155,17 +1152,11 @@ msgstr "সম্পদ: {title}"
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
-msgid "Attach images"
-msgstr "ছবি সংযুক্ত করুন"
-
 msgid "Attachment details aren't available yet."
 msgstr ""
 
 msgid "Attachments"
 msgstr "সংযুক্তি"
-
-msgid "Attachments must total under 3 MB."
-msgstr "সংযুক্তির মোট আকার ৩ MB-র কম হতে হবে।"
 
 msgid "Authenticated as {login}."
 msgstr "{login} হিসেবে প্রমাণীকৃত।"
@@ -2565,9 +2556,6 @@ msgstr "ক্রম বদলাতে {patternText} টেনে আনুন"
 msgid "Drag item {0} to reorder"
 msgstr "ক্রম বদলাতে আইটেম {0} টেনে আনুন"
 
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "সর্বোচ্চ {MAX_ATTACHMENTS}টি ছবি ছেড়ে দিন, পেস্ট করুন বা সংযুক্ত করুন।"
-
 msgid "Due {label}"
 msgstr ""
 
@@ -2723,9 +2711,6 @@ msgstr "উপাদানের ধরন"
 
 msgid "Email"
 msgstr "ইমেইল"
-
-msgid "Email address"
-msgstr "ইমেইল ঠিকানা"
 
 msgid "Email for mentions is not set up."
 msgstr ""
@@ -3194,9 +3179,6 @@ msgstr "ফাইল আপলোড করতে ব্যর্থ"
 msgid "Fastest, cheapest"
 msgstr ""
 
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "মতামত এখন পাওয়া যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
-
 msgid "Fenced code block with monospace text."
 msgstr "মনোস্পেস লেখাসহ বেড়া দেওয়া কোড ব্লক।"
 
@@ -3365,9 +3347,6 @@ msgstr ""
 msgid "Formatting"
 msgstr ""
 
-msgid "Formatting looked wrong"
-msgstr "বিন্যাস ভুল মনে হয়েছে"
-
 msgid "Forward-links response did not match expected shape."
 msgstr "বহির্গামী লিংকের সাড়া প্রত্যাশিত আকারের সঙ্গে মেলেনি।"
 
@@ -3400,9 +3379,6 @@ msgstr "জেনারেটেড ফাইল"
 
 msgid "Get an API key"
 msgstr ""
-
-msgid "Get product updates in your inbox."
-msgstr "আপনার ইনবক্সে পণ্যের হালনাগাদ পান।"
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3541,9 +3517,6 @@ msgstr "লাইন {0}-এ যান"
 msgid "Go to line {0} in {1}"
 msgstr "{1}-এ লাইন {0}-এ যান"
 
-msgid "Good"
-msgstr "ভালো"
-
 msgid "Graph"
 msgstr "গ্রাফ"
 
@@ -3570,9 +3543,6 @@ msgstr "guides/install বা https://example.com"
 
 msgid "Hard break"
 msgstr "কঠিন বিরতি"
-
-msgid "Hard to use"
-msgstr "ব্যবহার করা কঠিন"
 
 msgid "Header column on/off"
 msgstr ""
@@ -3714,9 +3684,6 @@ msgstr "হোস্ট"
 
 msgid "Hotkeys"
 msgstr "হটকি"
-
-msgid "How do you like GitQuire?"
-msgstr "GitQuire আপনার কেমন লাগছে?"
 
 msgid "How does sharing work?"
 msgstr "ভাগাভাগি কীভাবে কাজ করে?"
@@ -4363,9 +4330,6 @@ msgstr ""
 msgid "Match case"
 msgstr "অক্ষরের ছাঁদ মেলান"
 
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "সর্বোচ্চ {MAX_ATTACHMENTS}টি সংযুক্তি"
-
 msgid "Maximum text chunks per indexing request"
 msgstr "প্রতি ইনডেক্সিং অনুরোধে সর্বাধিক টেক্সট খণ্ড"
 
@@ -4443,9 +4407,6 @@ msgstr "অনুপস্থিত"
 
 msgid "Missing {0} slot(s): {1}"
 msgstr "অনুপস্থিত রঙের স্লট ({0}): {1}"
-
-msgid "Missing a feature"
-msgstr "একটি বৈশিষ্ট্য অনুপস্থিত"
 
 msgid "Missing file {identity}. Go to reference."
 msgstr "অনুপস্থিত ফাইল {identity}। রেফারেন্সে যান।"
@@ -4626,9 +4587,6 @@ msgstr "উপরে সরানো হয়েছে।"
 
 msgid "Multiple files use this theme name"
 msgstr "একাধিক ফাইল এই থিমের নাম ব্যবহার করে"
-
-msgid "my@email.com"
-msgstr "my@email.com"
 
 msgid "name"
 msgstr "নাম"
@@ -4867,9 +4825,6 @@ msgstr "এখনও কোনো হাব পাতা নেই। পাত�
 msgid "No icons match."
 msgstr "কোনো আইকন মেলেনি।"
 
-msgid "No images added."
-msgstr "কোনো ছবি যোগ করা হয়নি।"
-
 msgid "No Incoming"
 msgstr "কোনো আগত নেই"
 
@@ -5059,9 +5014,6 @@ msgstr ""
 msgid "Not connected"
 msgstr "যুক্ত নয়"
 
-msgid "Not great"
-msgstr "তেমন ভালো নয়"
-
 msgid "Not in sidebar"
 msgstr "সাইডবারে নেই"
 
@@ -5175,9 +5127,6 @@ msgstr "কেবল পরিবর্তিত"
 
 msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 msgstr "শুধু PNG, JPEG, GIF ও WebP ছবি সমর্থিত ({mimeType} পাওয়া গেছে)।"
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "কেবল PNG, JPEG বা WebP ছবি অনুমোদিত।"
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "কেবল বর্তমান নথিটিই <0>#{tag}</0> ব্যবহার করে।"
@@ -5367,9 +5316,6 @@ msgstr "অনাথ মোড"
 
 msgid "Orphans"
 msgstr "অনাথ"
-
-msgid "Other"
-msgstr "অন্যান্য"
 
 msgid "Other Git hosts"
 msgstr "অন্যান্য Git হোস্ট"
@@ -5615,15 +5561,6 @@ msgstr "সাধারণ টেক্সট"
 msgid "Play Blob Run"
 msgstr "Blob Run খেলুন"
 
-msgid "Please choose Good or Not great."
-msgstr "অনুগ্রহ করে ভালো বা তেমন ভালো নয় বাছুন।"
-
-msgid "Please enter a valid email address."
-msgstr "অনুগ্রহ করে একটি বৈধ ইমেইল ঠিকানা দিন।"
-
-msgid "Please enter a valid email."
-msgstr "অনুগ্রহ করে একটি বৈধ ইমেইল দিন।"
-
 msgid "Plugins"
 msgstr "প্লাগইন"
 
@@ -5837,9 +5774,6 @@ msgstr ""
 msgid "Quote"
 msgstr "উদ্ধৃতি"
 
-msgid "Rate your experience"
-msgstr "আপনার অভিজ্ঞতা মূল্যায়ন করুন"
-
 msgid "Re-authenticate with GitHub"
 msgstr "GitHub-এর সঙ্গে আবার প্রমাণীকরণ করুন"
 
@@ -5956,9 +5890,6 @@ msgstr "হালনাগাদ করতে এই ট্যাবটি আ�
 
 msgid "Remove"
 msgstr "সরান"
-
-msgid "Remove {0}"
-msgstr "{0} সরান"
 
 msgid "Remove {chip}"
 msgstr "{chip} সরান"
@@ -6507,9 +6438,6 @@ msgstr ""
 msgid "Send feedback"
 msgstr "মতামত পাঠান"
 
-msgid "Sending"
-msgstr "পাঠানো হচ্ছে"
-
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "আপনার বিষয়বস্তু এমবেড করতে <0>{endpointHost}</0>-এ পাঠানো হয়। প্রকল্পের বাইরে সংরক্ষিত।"
 
@@ -6605,9 +6533,6 @@ msgstr "ফোল্ডার ভাগ করুন"
 
 msgid "Share URL"
 msgstr "শেয়ার URL"
-
-msgid "Share your email for followups"
-msgstr "পরবর্তী যোগাযোগের জন্য আপনার ইমেইল দিন"
 
 msgid "Shared default"
 msgstr "ভাগ করা ডিফল্ট"
@@ -6810,9 +6735,6 @@ msgstr "কিছু টেমপ্লেট তালিকায় না-�
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "হয়তো কেউ ইতিমধ্যেই {filePath}-এর দ্বন্দ্ব সমাধান করে ফেলেছেন — আপনার সম্পাদনা আবার করার আগে নথির বর্তমান বিষয়বস্তু দেখে নিন।"
 
-msgid "Something broke"
-msgstr "কিছু ভেঙে গেছে"
-
 msgid "Something went wrong"
 msgstr "কিছু একটা ভুল হয়েছে"
 
@@ -6825,14 +6747,8 @@ msgstr "\"{docName}\" খোলার সময় কিছু একটা ভ
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "এই ফাইলটি খোলার সময় কিছু একটা ভুল হয়েছে (HTTP {status})।"
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "আপনার মতামত পাঠানোর সময় কিছু একটা ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
-
 msgid "Something went wrong."
 msgstr ""
-
-msgid "Something went wrong. Please try again."
-msgstr "কিছু একটা ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
 
 msgid "Sort"
 msgstr ""
@@ -6933,9 +6849,6 @@ msgstr "অবস্থা"
 msgid "Status"
 msgstr "অবস্থা"
 
-msgid "Stay in the loop"
-msgstr "যুক্ত থাকুন"
-
 msgid "Still loading"
 msgstr "এখনও লোড হচ্ছে"
 
@@ -6977,15 +6890,6 @@ msgstr "ধরন"
 
 msgid "Subfolder name"
 msgstr "উপ-ফোল্ডারের নাম"
-
-msgid "Subscribe"
-msgstr "সদস্য হোন"
-
-msgid "Subscribing..."
-msgstr "সদস্য করা হচ্ছে…"
-
-msgid "Subscriptions aren't available right now."
-msgstr "সদস্যতা এখন পাওয়া যাচ্ছে না।"
 
 msgid "Suggestion menu navigation"
 msgstr "পরামর্শ মেনুতে নেভিগেশন"
@@ -7134,9 +7038,6 @@ msgstr "কাজের তালিকা"
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
 
-msgid "Tell us more (optional)"
-msgstr "আরও বলুন (ঐচ্ছিক)"
-
 msgid "Template \"{label}\" deleted"
 msgstr "টেমপ্লেট \"{label}\" মুছে ফেলা হয়েছে"
 
@@ -7172,12 +7073,6 @@ msgstr "পরীক্ষা করা হচ্ছে"
 
 msgid "Text"
 msgstr "লেখা"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "সদস্য হওয়ার জন্য ধন্যবাদ। পণ্যের হালনাগাদের জন্য আপনার ইনবক্সে চোখ রাখুন।"
-
-msgid "Thanks for the feedback!"
-msgstr "মতামতের জন্য ধন্যবাদ!"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr ""
@@ -7820,9 +7715,6 @@ msgstr "এই পাতায় অনেক বেশি লাইভ রে�
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
-msgid "Too slow"
-msgstr "খুব ধীর"
-
 msgid "Top linked pages"
 msgstr "সবচেয়ে বেশি লিংক করা পাতা"
 
@@ -8237,9 +8129,6 @@ msgstr "এই নাম থেকে আমরা একটি নিরাপ�
 msgid "What gets created"
 msgstr "যা যা তৈরি হয়"
 
-msgid "What got in the way?"
-msgstr "কী বাধা হয়ে দাঁড়িয়েছিল?"
-
 msgid "What is a starter pack?"
 msgstr "স্টার্টার প্যাক কী?"
 
@@ -8366,9 +8255,6 @@ msgstr "গতকাল"
 msgid "You are here"
 msgstr ""
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "আপনি সর্বোচ্চ {MAX_ATTACHMENTS}টি ছবি সংযুক্ত করতে পারেন।"
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "আপনি এটি পরে <0>Settings → Sync</0>-এ বদলাতে পারেন।"
 
@@ -8404,12 +8290,6 @@ msgstr "আপনি আপডেট দেখার চেয়ে বেশ�
 
 msgid "You're signed out — sign in to resume syncing."
 msgstr "আপনি সাইন আউট আছেন — সিঙ্ক আবার শুরু করতে সাইন ইন করুন।"
-
-msgid "You're subscribed!"
-msgstr "আপনি সদস্য হয়েছেন!"
-
-msgid "you@company.com"
-msgstr "you@company.com"
 
 msgid "Your {providerLabel} key"
 msgstr ""

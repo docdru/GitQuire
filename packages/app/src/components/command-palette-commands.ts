@@ -81,7 +81,6 @@ export interface PaletteCommandContext {
   closePalette(): void;
   openNewItemDialog(kind: 'file' | 'folder'): void;
   openSeedDialog(): void;
-  openFeedbackDialog(): void;
   openBlobRun(): void;
 }
 
