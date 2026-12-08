@@ -1,6 +1,6 @@
 # GitQuire plan: links follow heading renames from every source
 
-Status: planned and decided (2026-12-08), waiting for the owner's go, checked against `main` b8e1e87 (1.4.0). Nothing built yet.
+Status: decided 2026-12-08 against `main` b8e1e87 (1.4.0); being built as stacked PRs (WP1 #381, WP2 #390, WP3 #391, WP4 #392, WP7 #393, WP6 #394).
 Goes into the repo as `plans/heading-renames.md` with the first PR.
 
 ## Why
@@ -48,11 +48,11 @@ agent text; it lands last. (There is no WP5: disk edits were dropped, see below.
 ### WP1 — Shared detector and same-page rewrite (foundation)
 
 - `packages/core/src/utils/heading-renames.ts`: `detectHeadingRenames(before: string, after: string): HeadingSlugChange[]`.
-  - Parse headings from Markdown (ATX and setext; skip fenced code, frontmatter, HTML comments) and slug them with the existing `getHeadingSlug` and its duplicate counter, so `-1`, `-2` suffixes match the client.
+  - Parse headings with the editor's own Markdown parser (ATX and setext, fenced code skipped, frontmatter stripped; a heading inside an HTML comment counts, as it does in the editor) and slug them with the existing `getHeadingSlug` and its duplicate counter, so `-1`, `-2` suffixes match the client.
   - Align the old and new heading lists by slug (longest common subsequence). Between two matched headings, pair the unmatched old and new headings one-to-one **only if** the gap has the same number of headings on each side and the same levels in the same order. Otherwise no rename.
   - Duplicate slugs that shift (`notes-1` becomes `notes`) come out as a batch, which `_performHeadingRename` already handles.
   - Same limits as the client: slug ≤ 500, text ≤ 1000, empty slug never a source or target.
-- Move the text rewriter (`rewriteHeadingLinks` and helpers in `server/src/managed-rename-rewrite.ts`) into core where the app can import it, and add the **same-page** case (`[[#old]]`, `[[ThisPage#old]]`, `[x](#old)`, `[x](this.md#old)`), mirroring `rewriteLinksOnPage` in the client plugin. Server keeps a re-export.
+- The text rewriter (`rewriteHeadingLinks` in `server/src/managed-rename-rewrite.ts`) stays in the server: it shares the link grammar with the backlink index and needs server-only parts, and no client needs it because source mode sends `includeSourcePage`. It gains the **same-page** case (`[[#old]]`, `[[ThisPage#old]]`, `[x](#old)`, `[x](this.md#old)`, in the body and in frontmatter), mirroring `rewriteLinksOnPage` in the client plugin.
 - `_performHeadingRename(rename, { includeSourcePage, origin })`: when `includeSourcePage` is set, also rewrite the renamed page itself inside the same serialized run. `origin` (`'editor' | 'source-mode' | 'agent' | 'git'`) goes into the commit subject and telemetry. `/api/rename-heading` accepts an optional `includeSourcePage` (default false, so the visual editor keeps doing the page itself).
 - Tests: a table of before/after pages (rename, rename + move, two renames in one gap, delete + add, swap, split heading, duplicate shift, heading inside code fence, setext), and a parity test that the core slugs equal the client `headingsOf` slugs.
 - Copy this plan to `plans/heading-renames.md`.
@@ -78,6 +78,7 @@ agent text; it lands last. (There is no WP5: disk edits were dropped, see below.
 - After the re-read of the batch has finished, run `_performHeadingRename(..., { includeSourcePage: true, origin: 'git' })` for each page, then one GitQuire commit `Update links to renamed headings` that the normal push carries back. In a draft instance the same happens on the draft branch.
 - Skip pages in conflict (the existing `assertRewriteTargetsNotConflicted` path) and skip the whole step for branch switches.
 - Sync mode `follow` (pull only): skip the step (D2).
+- Compare only incoming changes: when the sync engine wrote its `Auto-save: interim before merge` commit of local edits during the move, compare from that commit, not from `oldHead`, so a heading renamed in the editor is not taken for a Git rename. The step is queued after the move is released, so the sync cycle does not wait for it; on stop it starts nothing new and stops between pages.
 - Performance: cap the number of pages compared per pull (e.g. 500) and log when the cap cuts in; reading blobs uses one `git cat-file --batch`.
 - Tests with the sync-engine test repos: push a rename from a second clone, pull, check links and the follow-up commit; push that already fixes the links gives no extra commit.
 

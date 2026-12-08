@@ -288,6 +288,7 @@ async function applyGitPageRenames(
 export async function applyGitMoveLinkWork(
   work: GitMoveLinkWork,
   rewriter: GitMoveLinkRewriter,
+  shouldStop: () => boolean = () => false,
 ): Promise<GitMoveLinkOutcome> {
   const outcome: GitMoveLinkOutcome = {
     rewrittenDocs: [],
@@ -297,13 +298,17 @@ export async function applyGitMoveLinkWork(
   };
   const applied: HeadingRename[] = [];
   const rewritten = new Set<string>();
-  const movedPagesApplied = await applyGitPageRenames(
-    work.pageRenames,
-    rewriter,
-    outcome,
-    rewritten,
-  );
-  for (const rename of work.headingRenames) {
+  const movedPagesApplied = shouldStop()
+    ? false
+    : await applyGitPageRenames(work.pageRenames, rewriter, outcome, rewritten);
+  for (const [index, rename] of work.headingRenames.entries()) {
+    if (shouldStop()) {
+      log.info(
+        { left: work.headingRenames.length - index },
+        '[git-heading-renames] stopping: the server is shutting down',
+      );
+      break;
+    }
     try {
       const result = await rewriter.performHeadingRename(rename, {
         includeSourcePage: true,
