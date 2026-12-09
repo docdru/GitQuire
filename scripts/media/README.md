@@ -17,7 +17,8 @@ for the wiki picker. Every folder under `seed/` is one wiki's files.
 
 `seed/history.json` lists the commits each wiki gets, oldest first, with author and date. The first
 commit holds every file; a later commit's `lines` are left out of the earlier commits and added by
-that commit, so a page can have edits by several people (the page history in shot P13). Everything
+that commit, so the Git history has edits by several people. The page timeline does not show
+them yet (see Known limits), so shot P13 needs that fixed first. Everything
 is fictional.
 
 | Page | Used for |

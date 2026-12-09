@@ -154,8 +154,11 @@ try {
 
   const { chromium } = loadPlaywright();
   const executablePath = process.env.MEDIA_CHROME;
+  if (executablePath !== undefined && !existsSync(executablePath)) {
+    throw new Error(`MEDIA_CHROME points at ${executablePath}, which does not exist`);
+  }
   browser = await chromium.launch({
-    ...(executablePath !== undefined && existsSync(executablePath) ? { executablePath } : {}),
+    ...(executablePath !== undefined ? { executablePath } : {}),
     args: [
       '--hide-scrollbars',
       '--force-color-profile=srgb',

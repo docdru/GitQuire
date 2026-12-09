@@ -84,7 +84,8 @@ export function makeAuthority(dir) {
     { stdio: 'ignore' },
   );
   execFileSync('openssl', ['genrsa', '-out', join(dir, 'app.pem'), '2048'], { stdio: 'ignore' });
-  for (const file of ['key.pem', 'cert.pem', 'app.pem']) chmodSync(join(dir, file), 0o644);
+  for (const file of ['cert.pem', 'app.pem']) chmodSync(join(dir, file), 0o644);
+  chmodSync(join(dir, 'key.pem'), 0o600);
   return authorityIn(dir);
 }
 
