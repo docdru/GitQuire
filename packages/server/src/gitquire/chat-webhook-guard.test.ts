@@ -46,14 +46,14 @@ describe('wiki chat address syntax', () => {
     });
   });
 
-  it('reads the allowed private hosts from GITQUIRE_CHAT_WEBHOOK_HOSTS', () => {
+  it('reads the allowed private hosts the way the front door checks them', () => {
     expect([
       ...chatWebhookHostsFromEnv({
-        GITQUIRE_CHAT_WEBHOOK_HOSTS:
-          ' Chat.Intranet.example , mattermost.lan 10.0.0.5,[fd00::1],bad/host',
+        GITQUIRE_CHAT_WEBHOOK_HOSTS: ' Chat.Intranet.example , my_mattermost,mm.internal.',
       }),
-    ]).toEqual(['chat.intranet.example', 'mattermost.lan', '10.0.0.5', 'fd00::1']);
+    ]).toEqual(['chat.intranet.example', 'my_mattermost', 'mm.internal']);
     expect(chatWebhookHostsFromEnv({}).size).toBe(0);
+    expect(chatWebhookHostsFromEnv({ GITQUIRE_CHAT_WEBHOOK_HOSTS: '10.0.0.5' }).size).toBe(0);
   });
 });
 
@@ -106,18 +106,29 @@ describe('wiki chat address guard', () => {
 
   it('lets a host the server admin listed reach a private address', async () => {
     const hosts = chatWebhookHostsFromEnv({
-      GITQUIRE_CHAT_WEBHOOK_HOSTS: 'mattermost.lan,10.0.0.5,fd00::1',
+      GITQUIRE_CHAT_WEBHOOK_HOSTS: 'mattermost.lan,my_mattermost,mm.internal.',
     });
-    const { resolve } = resolver({ 'mattermost.lan': ['10.0.0.9'], 'other.lan': ['10.0.0.9'] });
+    const { resolve } = resolver({
+      'mattermost.lan': ['10.0.0.9'],
+      my_mattermost: ['172.18.0.4'],
+      'mm.internal': ['10.0.0.8'],
+      'other.lan': ['10.0.0.9'],
+    });
     expect(
       await admitChatWebhook(new URL('https://Mattermost.LAN/hooks/x'), { hosts, resolve }),
     ).toEqual({ ok: true, pinned: { address: '10.0.0.9', family: 4 } });
-    expect(await admitChatWebhook(new URL('https://10.0.0.5/hooks/x'), { hosts, resolve })).toEqual(
-      { ok: true, pinned: undefined },
-    );
     expect(
-      await admitChatWebhook(new URL('https://[fd00::1]/hooks/x'), { hosts, resolve }),
-    ).toEqual({ ok: true, pinned: undefined });
+      await admitChatWebhook(new URL('https://my_mattermost/hooks/x'), { hosts, resolve }),
+    ).toEqual({ ok: true, pinned: { address: '172.18.0.4', family: 4 } });
+    expect(
+      await admitChatWebhook(new URL('https://mm.internal/hooks/x'), { hosts, resolve }),
+    ).toEqual({ ok: true, pinned: { address: '10.0.0.8', family: 4 } });
+    expect(
+      await admitChatWebhook(new URL('https://mattermost.lan./hooks/x'), { hosts, resolve }),
+    ).toEqual({ ok: true, pinned: { address: '10.0.0.9', family: 4 } });
+    expect(await admitChatWebhook(new URL('https://10.0.0.5/hooks/x'), { hosts, resolve })).toEqual(
+      { ok: false, error: 'private-address' },
+    );
     expect(
       await admitChatWebhook(new URL('https://other.lan/hooks/x'), { hosts, resolve }),
     ).toEqual({ ok: false, error: 'private-address' });

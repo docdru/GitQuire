@@ -8,13 +8,12 @@ import {
 } from '../link-preview/guarded-fetch.ts';
 import { classifyHost, isPublicUnicastIp } from '../link-preview/ip-classifier.ts';
 import { type ChatPost, ChatPostError } from './chat-notifier.ts';
+import { ChatWebhookHostsError, chatWebhookHosts } from './chat-webhook-hosts.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
 
-const CHAT_WEBHOOK_HOSTS_ENV = 'GITQUIRE_CHAT_WEBHOOK_HOSTS';
 const MAX_URL_LENGTH = 2048;
 const POST_TIMEOUT_MS = 10_000;
-const HOST_PATTERN = /^[a-z0-9.:-]+$/;
 
 export type ChatWebhookUrlError = 'invalid-url' | 'not-https' | 'private-address' | 'unresolvable';
 
@@ -31,17 +30,17 @@ function bareHost(host: string): string {
   return host
     .trim()
     .toLowerCase()
-    .replace(/^\[|\]$/g, '');
+    .replace(/^\[|\]$/g, '')
+    .replace(/\.$/, '');
 }
 
 export function chatWebhookHostsFromEnv(env: Env): ReadonlySet<string> {
-  const raw = env[CHAT_WEBHOOK_HOSTS_ENV] ?? '';
-  return new Set(
-    raw
-      .split(/[\s,]+/)
-      .map(bareHost)
-      .filter((host) => host !== '' && HOST_PATTERN.test(host)),
-  );
+  try {
+    return chatWebhookHosts(env);
+  } catch (err) {
+    if (err instanceof ChatWebhookHostsError) return new Set();
+    throw err;
+  }
 }
 
 export function parseOwnWebhookUrl(
@@ -71,7 +70,7 @@ export async function admitChatWebhook(
   const listed = options.hosts.has(host);
   const literal = classifyHost(host);
   if (literal.kind === 'ip-literal') {
-    return listed || literal.allowed
+    return literal.allowed
       ? { ok: true, pinned: undefined }
       : { ok: false, error: 'private-address' };
   }
