@@ -60,7 +60,8 @@ port from `server.ts`. Without host settings it shows a setup page instead (`set
   application; the callback stores the account in a signed session cookie (`door-session.ts`).
   A person can be signed in with several hosts at once.
 - **Access.** `access.ts` asks the host what access the person has to the wiki's repository and
-  caches the answer for five minutes. No access means no wiki; the Admin or Maintain role on GitHub
+  caches the answer for five minutes. A person opens a wiki only while they can write to its
+  repository; the Admin or Maintain role on GitHub
   (on Forgejo, admin access) makes the person a wiki administrator.
 - **Wiki routing.** Wiki addresses look like `/w/<host>/<owner>/<repo>/…` (`translate.ts`). A
   renamed or moved repository redirects to its new address.
@@ -73,8 +74,9 @@ port from `server.ts`. Without host settings it shows a setup page instead (`set
 
 A wiki process trusts only requests that carry its secret, which the front door hands it through a
 pipe at start (`packages/server/src/gitquire/internal-request.ts`,
-`behind-front-door-gate.ts`). Processes never see the GitHub App key: they ask the front door for
-a short-lived repository token over a private socket (`door-token.ts`, `front-door/token-socket.ts`),
+`behind-front-door-gate.ts`). Processes never see host credentials: they ask the front door for a
+token for their own repository over a private socket (a short-lived installation token on GitHub,
+the wiki's limited token on Forgejo) (`door-token.ts`, `front-door/token-socket.ts`),
 and for per-person data such as AI chat keys over another (`front-door/person-socket.ts`).
 
 The front door also serves the wiki list and the add-wiki pages, server settings, and mention
