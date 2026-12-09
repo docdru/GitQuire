@@ -159,6 +159,27 @@ describe('accepting a suggestion without an open editor', () => {
     expect(message).toContain('Co-authored-by: Carol C');
   });
 
+  it('keeps a co-author name on one trailer line', async () => {
+    const sly: ReviewActor = {
+      user: { id: 45, login: 'sly', name: 'Sly\nCo-authored-by: Eve <eve@example.com>', avatarUrl: '' },
+      agent: false,
+    };
+    const { slug, dir, thread } = await suggested('improved', sly);
+    await reviews.decideSuggestion(slug, thread.id, alice, 'accept');
+    const message = git(['log', '-1', '--format=%B'], dir);
+    expect(message.match(/^Co-authored-by:/gm)).toHaveLength(1);
+    expect(message).toContain('Co-authored-by: Sly Co-authored-by: Eve');
+  });
+
+  it('keeps the accepted edit when the draft branch cannot be pushed yet', async () => {
+    const { slug, dir, thread } = await suggested();
+    git(['remote', 'set-url', 'origin', join(repos.root, 'gone.git')], dir);
+    const decided = await reviews.decideSuggestion(slug, thread.id, alice, 'accept');
+    expect(decided.suggestion?.status).toBe('accepted');
+    expect(page(dir)).toContain('First paragraph, improved.');
+    expect(git(['status', '--porcelain'], dir)).toBe('');
+  });
+
   it('adds no co-author when people accept their own suggestion', async () => {
     const { slug, dir, thread } = await suggested();
     await reviews.decideSuggestion(slug, thread.id, bob, 'accept');

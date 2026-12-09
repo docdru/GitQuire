@@ -3,9 +3,10 @@ import { existsSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from 'node:f
 import { dirname, join } from 'node:path';
 import { pathspecArgs } from '@gitquire/core';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
-import { noreplyEmail } from '../access-gate.ts';
+import { noreplyEmail, principalFromUser } from '../access-gate.ts';
 import { hostNames } from '../host/names.ts';
 import type { Mention } from '../mentions.ts';
+import { withCoAuthorTrailers } from '../principal-directory.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
 import {
   changedPages,
@@ -557,13 +558,20 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     const span = text === null ? undefined : edit.locate(text);
     if (text === null || span === undefined) return { kind: 'outdated' };
     writeFileSync(join(dir, edit.path), applySpan(text, span, edit.replace));
-    const trailer =
+    const message =
       edit.coAuthor === undefined
-        ? ''
-        : `\n\nCo-authored-by: ${identityOf(edit.coAuthor).name} <${noreplyEmail(edit.coAuthor)}>`;
-    commitPage(runGit, dir, edit.path, `${edit.summary}${trailer}`, identityOf(edit.by));
-    pushBranch(runGit, dir, draft.branch, deps.authEnv());
+        ? edit.summary
+        : withCoAuthorTrailers(edit.summary, [
+            principalFromUser(edit.by),
+            principalFromUser(edit.coAuthor),
+          ]);
+    commitPage(runGit, dir, edit.path, message, identityOf(edit.by));
     pageCache.delete(draft.slug);
+    try {
+      pushBranch(runGit, dir, draft.branch, deps.authEnv());
+    } catch (err) {
+      deps.log.warn({ err, draft: draft.slug }, '[gitquire-drafts] could not push the draft yet');
+    }
     return { kind: 'applied' };
   }
 
