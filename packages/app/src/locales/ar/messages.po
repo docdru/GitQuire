@@ -2098,8 +2098,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "تعذّرت إعادة قراءة الملفات. حاول مرة أخرى."
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "تعذّر الوصول إلى خادم التعاون — {errorDetail}. جرّب <0>{cliCommand} status</0> أو اجمع السجلات باستخدام <1>{cliCommand} diagnose bundle</1>."
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "تعذّر الوصول إلى خادم التعاون — {errorDetail}. جرّب <0>{cliCommand} status</0>."
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "تعذّر الوصول إلى GitHub. هل تعيد المحاولة؟"
@@ -2843,9 +2843,6 @@ msgstr "تفعيل تلقائي (سحب فقط)"
 msgid "Enable Auto (Pull only)?"
 msgstr "تفعيل تلقائي (سحب فقط)؟"
 
-msgid "Enable indexes"
-msgstr "تمكين الفهارس"
-
 msgid "Enable plugins"
 msgstr "تفعيل الإضافات"
 
@@ -2854,9 +2851,6 @@ msgstr "تفعيل البحث الدلالي"
 
 msgid "Enable Themes"
 msgstr "تفعيل السمات"
-
-msgid "Enabling index generation"
-msgstr "تمكين إنشاء الفهرس"
 
 msgid "End"
 msgstr ""
@@ -3423,9 +3417,6 @@ msgstr "انتهت اللعبة · اضغط <0>مسافة</0> للعب مرة أ
 msgid "General"
 msgstr "عام"
 
-msgid "Generated files"
-msgstr "الملفات التي تم إنشاؤها"
-
 msgid "Get an API key"
 msgstr ""
 
@@ -3455,9 +3446,6 @@ msgstr "مضيف git"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "هوية Git غير مضبوطة — تستخدم الإيداعات مؤلفًا افتراضيًا. اضبط هويتك ليرى زملاؤك اسمك."
-
-msgid "Git merge rule"
-msgstr "Git قاعدة الدمج"
 
 msgid "Git sync"
 msgstr "مزامنة Git"
@@ -3503,12 +3491,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "تعذر على GitQuire الوصول إلى خادم المشروع للتحقق من صيانة الفهرس. سيتم تحديث الحالة عند إعادة اتصال المشروع."
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "يقوم GitQuire بإنشاء ملف تنقل يسمى index.md والحفاظ عليه في كل مجلد يحتوي على Markdown."
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "لا يملك GitQuire أي بيانات اعتماد مخزّنة لهذا المضيف. أضف رمزًا في الإعدادات، أو دع git يستخدم بيانات الاعتماد الموجودة لديه بالفعل."
 
@@ -3517,9 +3499,6 @@ msgstr "يستخدم GitQuire حساب GitHub هذا."
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "يواصل GitQuire إعادة المحاولة وسيعرضها بمجرد أن تصبح قراءة الملف ممكنة."
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "يحتفظ GitQuire بملف تنقل يسمى index.md في كل مجلد يحتوي على Markdown، حيث يسرد كل منها مستندات هذا المجلد حسب النوع ويرتبط بمجلداته الفرعية. فهو يعيد كتابة هذه الملفات مع تغير مستنداتك، ويتم استبدال أي شيء تقوم بتحريره فيها بنفسك."
 
 msgid "GitQuire on GitHub"
 msgstr "GitQuire على GitHub"
@@ -3532,9 +3511,6 @@ msgstr "أصبح GitQuire على هذا الكمبيوتر بالإصدار v{se
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "يستقبل GitQuire التغييرات التي تصل عبر المزامنة. إذا غيّر أحدهم ملفات في مجلد المحتوى مباشرة على الخادم، فأعد قراءتها من هنا."
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "يقوم GitQuire بإعادة كتابة ملفات index.md هذه مع تغير المستندات، لذلك يتم استبدال التعديلات اليدوية عليها."
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "سينشئ GitQuire إيداعات ويدفعها إلى مستودعك البعيد تلقائيًا. إن كنت لا تريد إيداعات تلقائية في سجل git لديك، فلا تفعّل المزامنة التلقائية."
@@ -3848,12 +3824,6 @@ msgstr "في مستند الفهرس: توجد الإدخالات تحت عنو�
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "في مشاريع Git، يضيف GitQuire قاعدة محددة النطاق إلى ملف .gitattributes في جذر المستودع لدمج تغييرات الفهرس المتزامنة."
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "في مشاريع Git، يضيف GitQuire أيضًا قاعدة .gitattributes محددة النطاق بحيث يتم دمج تغييرات الفهرس المتزامنة قبل إعادة البناء التالية."
-
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
 
@@ -3883,18 +3853,6 @@ msgstr "اقتباس مزاح للاستشهادات."
 
 msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
 msgstr "لا تحمل مستندات الفهرس frontmatter، باستثناء تلك الموجودة في جذر قاعدة المعرفة الخاصة بك. لا تتم تغطية مستندات السجل — OKF لا يقيد frontmatter الخاصة بها."
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "تم إيقاف صيانة الفهرس مؤقتًا لأن سمة Git أخرى تتحكم في index.md. قم بتحديث .gitattributes بحيث تستخدم مسارات index.md المحددة النطاق merge=union، ثم حاول مرة أخرى."
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "تم إيقاف صيانة الفهرس مؤقتًا لأن GitQuire لم يتمكن من تأكيد قاعدة الدمج Git المطلوبة. تحقق من Git و.gitattributes، ثم حاول مرة أخرى."
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "توقفت صيانة الفهرس بسبب تعذر على GitQuire الوصول إلى خادم المشروع. حاول مرة أخرى عند إعادة اتصال المشروع."
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "توقفت صيانة الفهرس بسبب تعذر حفظ إعداد المشروع. تحقق من أذونات ملف المشروع، ثم حاول مرة أخرى."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "تمت فهرسة {embedded} من {total} صفحة."
@@ -4333,12 +4291,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "هل تريد الحفاظ على فهارس generated في كل مجلد؟"
-
-msgid "Maintain index.md"
-msgstr "الحفاظ على index.md"
 
 msgid "Make it an action item"
 msgstr ""
@@ -6973,9 +6925,6 @@ msgstr "البدء من"
 msgid "Start here: what this is and how it's organized."
 msgstr "ابدأ من هنا: ما هذا وكيف نُظِّم."
 
-msgid "Start maintaining index.md"
-msgstr "ابدأ في صيانة index.md"
-
 msgid "Start source completion"
 msgstr "بدء إكمال المصدر"
 
@@ -7017,9 +6966,6 @@ msgstr "إيقاف إصلاح الملفات"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "أوقف الإصلاح. تبقى الملفات المُصلَحة بالفعل كما هي."
-
-msgid "Stop maintaining index.md"
-msgstr "توقف عن صيانة index.md"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7389,9 +7335,6 @@ msgstr "المجلدات والقوالب موجودة هنا بالفعل، ف�
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "تُعرض الصيغة <0>c = √(a² + b²)</0> مضمَّنة."
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "تظل ملفات الفهرس في مكانها. GitQuire يزيل فقط القاعدة Git التي أضافها."
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "لا تزال الواجهة باللغة التي كنت تقرأ بها. تحقّق من اتصالك، ثم أعد التحميل للمحاولة مرة أخرى."
@@ -7967,21 +7910,6 @@ msgstr "هل تشغّل البحث الدلالي؟"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "حوّل ما تقرأه إلى مقالات واضحة موثوقة. احفظ مصدرًا، واستخلص معناه، ثم أبقِ النسخة النهائية لتعتمد عليها لاحقًا."
-
-msgid "Turning it off"
-msgstr "إيقاف تشغيله"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "تعذر إيقاف صيانة الفهرس لأن GitQuire لم يتمكن من الوصول إلى خادم المشروع. حاول مرة أخرى عند إعادة اتصال المشروع."
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "تعذر إيقاف صيانة الفهرس لأن GitQuire لم يتمكن من تحديث قاعدة دمج Git. تحقق من Git و.gitattributes، ثم حاول مرة أخرى."
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "تعذر إيقاف صيانة الفهرس لأن قسم GitQuire في .gitattributes قد عُدِّل أو أنه غير مكتمل. احذف هذا القسم، ثم حاول مرة أخرى."
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "تعذر إيقاف صيانة الفهرس بسبب تعذر حفظ إعداد المشروع. تحقق من أذونات ملف المشروع، ثم حاول مرة أخرى."
 
 msgid "Type"
 msgstr "النوع"

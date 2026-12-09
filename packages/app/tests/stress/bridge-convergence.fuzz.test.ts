@@ -206,13 +206,13 @@ async function applyOp(
       const client = clients[op.clientIdx];
       if (!client) return;
       const anchorIndex = client.ytext.length;
-      const relPos = Y.createRelativePositionFromTypeIndex(client.ytext, anchorIndex);
+      const relPos = Y.createRelativePositionFromTypeIndex(client.ytext, anchorIndex, -1);
       try {
         await chunkedYTextInsert(client.doc, client.ytext, anchorIndex, op.text, {
           yieldFn: () => wait(0),
           resolveOffset: (n: number) => {
             const abs = Y.createAbsolutePositionFromRelativePosition(relPos, client.doc);
-            return abs?.index ?? n;
+            return abs ? abs.index + (n - anchorIndex) : n;
           },
         });
       } catch {}
