@@ -13,6 +13,7 @@ import {
 } from './behind-front-door-gate.ts';
 import { createChatFromEnv } from './chat/setup.ts';
 import { type DoorSyncConfig, fetchDoorToken, resolveDoorSyncConfig } from './door-token.ts';
+import { isOpen } from './drafts/model.ts';
 import type { RepoSyncConfig } from './drafts/setup.ts';
 import {
   createDrafts,
@@ -43,6 +44,9 @@ import { createRepoPin, type RepoPin } from './repo-pin.ts';
 import type { RequestPerson } from './request-person.ts';
 import { createGitQuireRoutes } from './routes.ts';
 import { setAdminResolver } from './settings-admin.ts';
+import { createSyncNowRoute } from './status/sync-now-route.ts';
+import type { SyncStatusSource } from './status/sync-summary.ts';
+import { createWikiStatusRoute, wikiProcessStatus } from './status/wiki-status.ts';
 
 export type { AccessGate } from './access-gate.ts';
 
@@ -273,6 +277,7 @@ export function createGitQuireHttp(
     liveServer?: LiveServerHandle;
     ownPort?: () => number | undefined;
     repoPin?: RepoPin;
+    syncStatus?: () => SyncStatusSource | null | undefined;
   },
 ): GitQuireHttp {
   const repoSync = options.tokens === undefined ? undefined : repoSyncFromEnv(env);
@@ -330,10 +335,27 @@ export function createGitQuireHttp(
       drafts === undefined ? async () => ({ pushedAndClean: true }) : drafts.instances.stopState,
     ),
   );
+  const status = createWikiStatusRoute(() =>
+    wikiProcessStatus({
+      drafts:
+        drafts === undefined
+          ? undefined
+          : {
+              openCount: () => drafts.store.all().filter(isOpen).length,
+              running: drafts.instances.running,
+              pid: drafts.instances.pid,
+              busyAnswers: drafts.http.busyAnswers,
+            },
+      syncStatus: () => options.syncStatus?.(),
+    }),
+  );
+  const syncNow = createSyncNowRoute(() => options.liveServer?.current?.sync?.() ?? false);
   return {
     handleRequest: (req, res) =>
       (gate?.handleRequest(req, res) ?? false) ||
       stopState(req, res) ||
+      status(req, res) ||
+      syncNow(req, res) ||
       (drafts?.http.handleRequest(req, res) ?? false) ||
       (chat?.handle(req, res) ?? false) ||
       routes.handle(req, res),
