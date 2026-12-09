@@ -258,6 +258,24 @@ describe('review summary', () => {
     expect(summary.getByText('your review is requested')).toBeTruthy();
   });
 
+  test('sums up old verdicts on a closed draft from its record', () => {
+    render(
+      <ReviewSummary
+        draft={{
+          status: 'published',
+          reviews: [
+            { login: 'bob', verdict: 'approved', note: '', at: '2026-01-01T00:00:00Z' },
+            { login: 'carol', verdict: 'changes', note: 'Fix it', at: '2026-01-02T00:00:00Z' },
+          ],
+        }}
+      />,
+    );
+    const summary = within(screen.getByTestId('review-summary'));
+    expect(summary.getByText('1 approval')).toBeTruthy();
+    expect(summary.getByText('1 asked for changes')).toBeTruthy();
+    expect(summary.queryByText('your review is requested')).toBeNull();
+  });
+
   test('shows nothing for a draft without review activity', () => {
     const { container } = render(<ReviewSummary draft={{ status: 'draft', reviews: [] }} />);
     expect(container.textContent).toBe('');

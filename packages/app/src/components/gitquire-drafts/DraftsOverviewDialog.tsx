@@ -140,7 +140,7 @@ function DraftCard({ draft, viewing }: { draft: DraftSummary; viewing: boolean }
       {waitingFor !== '' && draft.status === 'review' ? (
         <div className="text-xs">{t`Asked: ${waitingFor}`}</div>
       ) : null}
-      {open ? <ReviewSummary draft={draft} /> : null}
+      <ReviewSummary draft={draft} />
       <div className="flex flex-wrap gap-1 pt-1">
         {open ? (
           viewing ? (
