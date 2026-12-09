@@ -44,7 +44,7 @@ describe('resolveProjectAnchor — command gating', () => {
     expect(resolveProjectAnchor(undefined, '/proj/sub/dir', stubHit)).toBe('/proj');
   });
 
-  test.each(['init', 'seed', 'clone', 'open', 'ps', 'config', 'diagnose'])(
+  test.each(['init', 'seed', 'clone', 'open', 'ps', 'config'])(
     'keeps literal-cwd semantics for %s without probing the filesystem',
     (name) => {
       let called = false;

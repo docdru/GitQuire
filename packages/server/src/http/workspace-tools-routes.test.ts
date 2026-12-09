@@ -7,26 +7,23 @@ function buildGroup() {
     homeDirOverride: '/nonexistent-home',
     savedThemeLockTimeoutMs: undefined,
     searchService: {} as SearchService,
-    getGeneratedIndexSettingsStatus: undefined,
-    setGeneratedIndexEnabled: undefined,
   });
 }
 
 describe('createWorkspaceToolsRoutes table', () => {
-  test('registers exactly the four workspace-tool paths', () => {
+  test('registers exactly the three workspace-tool paths', () => {
     expect([...buildGroup().paths].sort()).toEqual(
       [
         '/api/search',
         '/api/saved-themes',
         '/api/saved-theme',
-        '/api/generated-index/settings',
       ].sort(),
     );
   });
 
   test('legacy MUTATING_ROUTES members are mutating on every verb; the reads are not', () => {
     const { table } = buildGroup();
-    for (const path of ['/api/saved-theme', '/api/generated-index/settings']) {
+    for (const path of ['/api/saved-theme']) {
       expect(table.isMutating(path), path).toBe(true);
     }
     for (const path of ['/api/search', '/api/saved-themes']) {

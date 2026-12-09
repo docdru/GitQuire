@@ -172,6 +172,9 @@ msgstr "{0, plural, one {प्रोजेक्ट नीति इस ऑड�
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
+
 msgid "{0} added, {1} removed"
 msgstr "{0} जोड़े गए, {1} हटाए गए"
 
@@ -1005,6 +1008,9 @@ msgstr "पहले से एक git रिपॉज़िटरी है? �
 msgid "Already open"
 msgstr "पहले से खुला है"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "एक अप्रत्याशित त्रुटि हुई।"
 
@@ -1217,6 +1223,12 @@ msgstr "स्वचालित सिंक रुका हुआ है: आ
 
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "स्वत: सिंक समय-समय पर आपकी रिमोट git रिपॉज़िटरी से कमिट लाता, खींचता और भेजता है ताकि आपके संपादन सभी मशीनों पर तालमेल में रहें।"
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Available"
 msgstr "उपलब्ध"
@@ -1446,6 +1458,9 @@ msgstr "अक्षर"
 msgid "Chat"
 msgstr ""
 
+msgid "Chat notifications"
+msgstr ""
+
 msgid "Chat with Claude or Mistral about the wiki"
 msgstr ""
 
@@ -1493,6 +1508,9 @@ msgstr "चेकबॉक्स वाली चेकलिस्ट।"
 
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "Open Knowledge Format के विरुद्ध आपके प्रोजेक्ट की जाँच करता है। किसी भी समय सेटिंग में जाकर इसे बंद कर दें."
+
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "रंग चुनें"
@@ -2076,8 +2094,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "फ़ाइलें दोबारा नहीं पढ़ी जा सकीं। फिर से कोशिश करें।"
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "सहयोग सर्वर तक नहीं पहुँचा जा सका — {errorDetail}. <0>{cliCommand} status</0> आज़माएँ या <1>{cliCommand} diagnose bundle</1> से लॉग इकट्ठा करें।"
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "सहयोग सर्वर तक नहीं पहुँचा जा सका — {errorDetail}. <0>{cliCommand} status</0> आज़माएँ।"
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "GitHub तक नहीं पहुँचा जा सका। फिर कोशिश करें?"
@@ -2821,9 +2839,6 @@ msgstr "स्वचालित (केवल खींचें) चालू 
 msgid "Enable Auto (Pull only)?"
 msgstr "स्वचालित (केवल खींचें) चालू करें?"
 
-msgid "Enable indexes"
-msgstr "अनुक्रमणिका सक्षम करें"
-
 msgid "Enable plugins"
 msgstr "प्लगइन सक्षम करें"
 
@@ -2832,9 +2847,6 @@ msgstr "अर्थ-आधारित खोज सक्षम करें"
 
 msgid "Enable Themes"
 msgstr "थीम सक्षम करें"
-
-msgid "Enabling index generation"
-msgstr "सूचकांक निर्माण सक्षम करना"
 
 msgid "End"
 msgstr ""
@@ -3350,6 +3362,9 @@ msgstr "फ़ुटनोट"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "Format"
+msgstr ""
+
 msgid "Formatting"
 msgstr ""
 
@@ -3383,9 +3398,6 @@ msgstr "खेल समाप्त · फिर से खेलने के 
 msgid "General"
 msgstr "सामान्य"
 
-msgid "Generated files"
-msgstr "जेनरेट की गई फ़ाइलें"
-
 msgid "Get an API key"
 msgstr ""
 
@@ -3415,9 +3427,6 @@ msgstr "git होस्ट"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "Git पहचान सेट नहीं है — कमिट एक डिफ़ॉल्ट लेखक का उपयोग करते हैं। अपनी पहचान सेट करें ताकि सहकर्मी आपका नाम देख सकें।"
-
-msgid "Git merge rule"
-msgstr "Git मर्ज नियम"
 
 msgid "Git sync"
 msgstr "Git सिंक"
@@ -3463,12 +3472,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire सूचकांक रखरखाव की जाँच करने के लिए प्रोजेक्ट सर्वर तक नहीं पहुँच सका। प्रोजेक्ट के पुनः कनेक्ट होने पर स्थिति अपडेट हो जाएगी।"
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire प्रत्येक फ़ोल्डर में index.md नामक एक नेविगेशन फ़ाइल बनाता है और उसका रखरखाव करता है जिसमें Markdown होता है।"
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire ने इस होस्ट के लिए कोई क्रेडेंशियल नहीं सहेजा है। सेटिंग में एक टोकन जोड़ें, या git को उसके पहले से मौजूद क्रेडेंशियल इस्तेमाल करने दें।"
 
@@ -3477,9 +3480,6 @@ msgstr "GitQuire यही GitHub खाता उपयोग कर रहा 
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire फिर से कोशिश करता रहता है और फ़ाइल पढ़ी जा सकते ही उन्हें दिखा देगा।"
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire प्रत्येक फ़ोल्डर में index.md नामक एक नेविगेशन फ़ाइल रखता है जिसमें Markdown होता है, प्रत्येक उस फ़ोल्डर के दस्तावेज़ों को प्रकार के आधार पर सूचीबद्ध करता है और उसके सबफ़ोल्डर्स से लिंक करता है। जैसे ही आपके दस्तावेज़ बदलते हैं, यह इन फ़ाइलों को फिर से लिखता है, और आप उनमें जो कुछ भी संपादित करते हैं वह बदल दिया जाता है।"
 
 msgid "GitQuire on GitHub"
 msgstr "GitHub पर GitQuire"
@@ -3492,9 +3492,6 @@ msgstr "इस कंप्यूटर पर GitQuire अब v{serverVersion} 
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire सिंक से आने वाले बदलाव ले लेता है। अगर किसी ने सर्वर पर सीधे कंटेंट फ़ोल्डर की फ़ाइलें बदली हैं, तो उन्हें यहाँ दोबारा पढ़ें।"
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "दस्तावेज़ बदलने पर GitQuire इन index.md फ़ाइलों को फिर से लिखता है, इसलिए उनमें मैन्युअल संपादन बदल दिए जाते हैं।"
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire कमिट बनाकर उन्हें अपने आप आपके रिमोट पर भेज देगा। यदि आप अपने git इतिहास में स्वचालित कमिट नहीं चाहते, तो आपको स्वत: सिंक सक्षम नहीं करना चाहिए।"
@@ -3805,12 +3802,6 @@ msgstr "एक सूचकांक दस्तावेज़ में: प�
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "Git प्रोजेक्ट में, GitQuire रिपॉजिटरी के रूट की .gitattributes फ़ाइल में सीमित दायरे वाला नियम जोड़ता है, ताकि एक साथ किए गए इंडेक्स बदलाव जुड़ सकें।"
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "Git परियोजनाओं में, GitQuire एक स्कोप्ड .gitattributes नियम भी जोड़ता है ताकि समवर्ती सूचकांक परिवर्तन अगले पुनर्निर्माण से पहले संयोजित हो जाएं।"
-
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
 
@@ -3840,18 +3831,6 @@ msgstr "उद्धरणों के लिए अंदर की ओर ख
 
 msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
 msgstr "आपके ज्ञानकोष के मूल दस्तावेज़ को छोड़कर, अनुक्रमणिका दस्तावेज़ों में कोई frontmatter नहीं होता है। लॉग दस्तावेज़ कवर नहीं किए गए हैं - OKF उनके frontmatter को बाधित नहीं करता है।"
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "सूचकांक रखरखाव रोक दिया गया है क्योंकि एक अन्य Git विशेषता index.md को नियंत्रित करती है। .gitattributes को अपडेट करें ताकि दायरे वाले index.md पथ merge=union का उपयोग करें, फिर पुनः प्रयास करें।"
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "सूचकांक रखरखाव रोक दिया गया है क्योंकि GitQuire आवश्यक Git मर्ज नियम की पुष्टि नहीं कर सका। Git और .gitattributes को जांचें, फिर पुनः प्रयास करें।"
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "सूचकांक रखरखाव बंद रहा क्योंकि GitQuire प्रोजेक्ट सर्वर तक नहीं पहुंच सका। प्रोजेक्ट पुनः कनेक्ट होने पर पुनः प्रयास करें."
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "इंडेक्स रखरखाव बंद रहा क्योंकि प्रोजेक्ट सेटिंग सहेजी नहीं जा सकी। प्रोजेक्ट फ़ाइल अनुमतियाँ जाँचें, फिर पुनः प्रयास करें।"
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "{total} में से {embedded} पेज अनुक्रमित।"
@@ -4037,6 +4016,9 @@ msgid "Largest files"
 msgstr ""
 
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
+msgstr ""
+
+msgid "Last post on {0}: {1}"
 msgstr ""
 
 msgid "Later"
@@ -4281,12 +4263,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "प्रत्येक फ़ोल्डर में generated अनुक्रमणिका बनाए रखें?"
-
-msgid "Maintain index.md"
-msgstr "index.md बनाए रखें"
 
 msgid "Make it an action item"
 msgstr ""
@@ -5110,6 +5086,9 @@ msgstr "ऑब्जेक्ट"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} की घटनाएँ"
 
+msgid "Off"
+msgstr ""
+
 msgid "Off — search ranks by keyword only. No content leaves this computer."
 msgstr "बंद — खोज केवल कीवर्ड से क्रम तय करती है। कोई सामग्री इस कंप्यूटर से बाहर नहीं जाती।"
 
@@ -5149,6 +5128,9 @@ msgstr "केवल PNG, JPEG, GIF और WebP छवियाँ समर्�
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "केवल PNG, JPEG या WebP छवियाँ अनुमत हैं।"
 
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
+
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "केवल मौजूदा दस्तावेज़ <0>#{tag}</0> का उपयोग करता है।"
 
@@ -5159,6 +5141,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5340,6 +5325,9 @@ msgstr "अनाथ"
 
 msgid "Other"
 msgstr "अन्य"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "अन्य Git होस्ट"
@@ -5599,6 +5587,15 @@ msgstr "प्लगइन"
 
 msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
 msgstr "अर्थ-आधारित खोज को किसी भी OpenAI-संगत एम्बेडिंग एंडपॉइंट पर लगाएँ — कोई स्वयं-होस्ट किया सर्वर या कोई दूसरा प्रदाता। ऊपर दी API कुंजी उसी एंडपॉइंट के लिए है जो आप यहाँ सेट करते हैं।"
+
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "वरीयताएँ"
@@ -5975,6 +5972,9 @@ msgstr "पथ के अंत का स्लैश हटाएँ।"
 msgid "Remove the spaces at the start or end of the path."
 msgstr "पथ के शुरू या अंत की खाली जगह हटाएँ।"
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "हटाया गया"
 
@@ -6025,6 +6025,9 @@ msgstr "बदलें"
 
 msgid "Replace {keyName}"
 msgstr "{keyName} बदलें"
+
+msgid "Replace address…"
+msgstr ""
 
 msgid "Replace all matches"
 msgstr "सभी मेल बदलें"
@@ -6468,6 +6471,9 @@ msgstr "भेजें"
 msgid "Send a new code"
 msgstr ""
 
+msgid "Send a test message"
+msgstr ""
+
 msgid "Send code"
 msgstr ""
 
@@ -6514,6 +6520,9 @@ msgid "Set a monthly spending limit at the provider (links below). It stops the 
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6741,6 +6750,9 @@ msgstr "आकार सीमा"
 msgid "Skip"
 msgstr "छोड़ें"
 
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
+
 msgid "Slash command menu"
 msgstr "स्लैश कमांड मेन्यू"
 
@@ -6870,9 +6882,6 @@ msgstr "यहाँ से शुरू करें"
 msgid "Start here: what this is and how it's organized."
 msgstr "यहाँ से शुरू करें: यह क्या है और कैसे व्यवस्थित है।"
 
-msgid "Start maintaining index.md"
-msgstr "index.md बनाए रखना प्रारंभ करें"
-
 msgid "Start source completion"
 msgstr "स्रोत पूर्णता शुरू करें"
 
@@ -6914,9 +6923,6 @@ msgstr "फ़ाइलें ठीक करना रोकें"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "ठीक करना रोकें। जो फ़ाइलें पहले ही ठीक हो चुकी हैं वे ठीक ही रहेंगी।"
-
-msgid "Stop maintaining index.md"
-msgstr "index.md बनाए रखना बंद करें"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7131,6 +7137,9 @@ msgstr "उपलब्ध टेम्पलेट"
 msgid "Test connection"
 msgstr "कनेक्शन जाँचें"
 
+msgid "Test message sent. Check the channel."
+msgstr ""
+
 msgid "Testing"
 msgstr "जाँचा जा रहा है"
 
@@ -7158,6 +7167,9 @@ msgstr "वह कॉन्फ़्लिक्ट अब उपलब्ध �
 msgid "That did not go through. Check the server logs and try again."
 msgstr "यह पूरा नहीं हुआ। सर्वर लॉग देखें और फिर से कोशिश करें।"
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "यह YAML या JSON के रूप में पार्स नहीं हो रहा है — पंक्ति {0} जाँचें।"
 
@@ -7178,6 +7190,9 @@ msgstr "यह पार्स हो गया, लेकिन यह base16 �
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "वह <0>type</0> जो इस टेम्पलेट से बने हर दस्तावेज़ को मिलता है (जैसे <1>research-note</1>)। नए दस्तावेज़ों को Open Knowledge Format के अनुरूप रखता है।"
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "एजेंट का व्यक्तित्व, मूल्य और स्वर।"
@@ -7219,6 +7234,9 @@ msgid "The chat could not be deleted."
 msgstr ""
 
 msgid "The chat could not be opened."
+msgstr ""
+
+msgid "The chat setting could not be read."
 msgstr ""
 
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
@@ -7274,9 +7292,6 @@ msgstr "फ़ोल्डर और टेम्पलेट पहले स�
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "सूत्र <0>c = √(a² + b²)</0> इनलाइन रेंडर होता है।"
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "अनुक्रमणिका फ़ाइलें यथावत रहती हैं. GitQuire केवल अपने द्वारा जोड़े गए Git नियम को हटाता है।"
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "इंटरफ़ेस अब भी उसी भाषा में है जिसे आप पढ़ रहे थे। अपना कनेक्शन जाँचें, फिर दोबारा कोशिश करने के लिए फिर से लोड करें।"
@@ -7374,6 +7389,9 @@ msgstr "स्कीमा फ़ाइल मौजूद नहीं है �
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "सर्वर इस प्रोजेक्ट की सिंक स्थिति नहीं पढ़ सका, इसलिए सिंक विकल्प छिपा दिए गए हैं। सिंक स्थिति लोड होते ही वे यहाँ दिखेंगे; सेटिंग बंद करके दोबारा खोलने से भी फिर से कोशिश होती है।"
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "सर्वर ने जवाब दिया लेकिन server.lock में अभी कोई पोर्ट नहीं है"
 
@@ -7398,11 +7416,20 @@ msgstr "वह सिंक मोड जिससे सहकर्मी इ�
 msgid "The template's filename (without `.md`)."
 msgstr "टेम्पलेट का फ़ाइल-नाम (`.md` के बिना)।"
 
+msgid "The test message was not posted: {0}"
+msgstr ""
+
 msgid "The token needs the repo and read:user scopes."
 msgstr "टोकन को repo और read:user स्कोप चाहिए।"
 
 msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
 msgstr "वह उपयोगकर्ता नाम जो git टोकन के साथ भेजता है। कुछ होस्ट एक तय मान की अपेक्षा करते हैं: Bitbucket API टोकन के लिए <0>x-bitbucket-api-token-auth</0>, Bitbucket रिपॉज़िटरी या वर्कस्पेस पहुँच टोकन के लिए <1>x-token-auth</1>, या GitLab के लिए <2>oauth2</2> लिखें। Gitea के लिए अपना Gitea उपयोगकर्ता नाम दें। Azure DevOps कोई भी मान स्वीकार करता है।"
+
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "ऐप शुरू हो सके इसलिए कार्यक्षेत्र उसके बिना खुला।"
@@ -7453,6 +7480,9 @@ msgid "Thinking…"
 msgstr "सोचा जा रहा है…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7545,6 +7575,9 @@ msgstr "यह फ़ोल्डर अभी GitHub पर नहीं है
 msgid "This GitHub URL can't be shared."
 msgstr "यह GitHub URL साझा नहीं किया जा सकता।"
 
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
+
 msgid "This isn’t a regular theme file"
 msgstr "यह सामान्य थीम फ़ाइल नहीं है"
 
@@ -7626,6 +7659,9 @@ msgstr ""
 msgid "This server does not send mail to that domain."
 msgstr ""
 
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
+msgstr ""
+
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
 msgstr ""
 
@@ -7657,6 +7693,12 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -7775,6 +7817,9 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "इस पेज पर बहुत अधिक लाइव संदर्भ हैं। यह बोर्ड लोड नहीं किया गया।"
 
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
+
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
@@ -7796,6 +7841,9 @@ msgstr "फिर कोशिश करें"
 msgid "Turn it off any time in Settings."
 msgstr "किसी भी समय सेटिंग में जाकर इसे बंद कर दें."
 
+msgid "Turn off"
+msgstr ""
+
 msgid "Turn off auto-sync"
 msgstr "स्वत: सिंक बंद करें"
 
@@ -7810,21 +7858,6 @@ msgstr "अर्थ-आधारित खोज चालू करें?"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "आप जो पढ़ते हैं उसे स्पष्ट, भरोसेमंद लेखों में बदलें। कोई स्रोत सहेजें, समझें कि उसका क्या अर्थ है, फिर अंतिम संस्करण रखें ताकि आप बाद में उस पर भरोसा कर सकें।"
-
-msgid "Turning it off"
-msgstr "इसे बंद कर रहा हूँ"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "सूचकांक रखरखाव बंद नहीं हो सका क्योंकि GitQuire प्रोजेक्ट सर्वर तक नहीं पहुँच सका। प्रोजेक्ट के पुनः कनेक्ट होने पर पुनः प्रयास करें।"
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "सूचकांक रखरखाव बंद नहीं हो सका क्योंकि GitQuire Git मर्ज नियम को अपडेट नहीं कर सका। Git और .gitattributes को जाँचें, फिर पुनः प्रयास करें।"
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "सूचकांक रखरखाव बंद नहीं हो सका क्योंकि .gitattributes में GitQuire वाला अनुभाग संपादित किया गया है या अधूरा है। उस अनुभाग को हटाएँ, फिर पुनः प्रयास करें।"
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "सूचकांक रखरखाव बंद नहीं हो सका क्योंकि प्रोजेक्ट सेटिंग सहेजी नहीं जा सकी। प्रोजेक्ट फ़ाइल अनुमतियाँ जाँचें, फिर पुनः प्रयास करें।"
 
 msgid "Type"
 msgstr "प्रकार"
@@ -8072,8 +8105,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "फ़ोल्डर नामों के बीच एक स्लैश का उपयोग करें।"
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "उनका संस्करण लें"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8189,6 +8228,13 @@ msgstr "हम एक रिपॉज़िटरी बनाकर सिं�
 msgid "We’ll create a safe theme ID from this name."
 msgstr "हम इस नाम से एक सुरक्षित थीम ID बनाएँगे।"
 
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
+
 msgid "What gets created"
 msgstr "क्या बनता है"
 
@@ -8236,6 +8282,9 @@ msgstr ""
 
 msgid "Where should it live?"
 msgstr "यह कहाँ रहना चाहिए?"
+
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""

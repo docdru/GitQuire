@@ -32,6 +32,4 @@ export function sliceLastSpawnAttempt(raw: string): string {
   return endOfHeaderLine === -1 ? '' : raw.slice(endOfHeaderLine + 1);
 }
 
-export const SERVER_EXIT_LOG = 'last-server-exit.json';
-
 export const SERVER_CRASH_LOG = 'last-server-crash.json';

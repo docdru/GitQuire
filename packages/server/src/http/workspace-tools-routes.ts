@@ -13,7 +13,6 @@ import {
   type WorkspaceSearchRanking,
   type WorkspaceSearchScope,
 } from '@gitquire/core';
-import { z } from 'zod';
 import { scanSavedThemes } from '../saved-themes-store.ts';
 import { deleteSavedTheme, saveSavedTheme, updateSavedTheme } from '../saved-themes-write.ts';
 import type { SearchService } from '../services/search.ts';
@@ -25,28 +24,10 @@ import { methodRouter } from './method-router.ts';
 import { withValidation } from './request-validation.ts';
 import { successResponse } from './success-response.ts';
 
-const GeneratedIndexSettingsStatusSchema = z.object({
-  enabled: z.boolean(),
-  active: z.boolean(),
-  git: z.object({
-    state: z.enum(['not-applicable', 'ready', 'missing', 'conflict', 'unavailable']),
-    ownership: z.enum(['open-knowledge', 'existing']).optional(),
-  }),
-  applied: z.boolean().optional(),
-  reason: z.enum(['git-conflict', 'git-unavailable', 'config-write']).optional(),
-});
-const GeneratedIndexSettingsRequestSchema = z.object({ enabled: z.boolean() }).strict();
-
-export type GeneratedIndexSettingsStatus = z.infer<typeof GeneratedIndexSettingsStatusSchema>;
-
 export interface WorkspaceToolsRouteDeps {
   homeDirOverride: string | undefined;
   savedThemeLockTimeoutMs: number | undefined;
   searchService: SearchService;
-  getGeneratedIndexSettingsStatus: (() => GeneratedIndexSettingsStatus) | undefined;
-  setGeneratedIndexEnabled:
-    | ((enabled: boolean) => Promise<GeneratedIndexSettingsStatus>)
-    | undefined;
 }
 
 export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRouteGroup {
@@ -54,8 +35,6 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
     homeDirOverride,
     savedThemeLockTimeoutMs,
     searchService,
-    getGeneratedIndexSettingsStatus,
-    setGeneratedIndexEnabled,
   } = deps;
 
   const handleSavedThemesList = withValidation(
@@ -396,59 +375,12 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
     { handler: 'search' },
   );
 
-  const handleGetGeneratedIndexSettings = withValidation(
-    EmptyRequestSchema,
-    async (_req, res) => {
-      if (!getGeneratedIndexSettingsStatus) {
-        errorResponse(res, 404, 'urn:ok:error:not-found', 'Not found.', {
-          handler: 'generated-index-settings-get',
-        });
-        return;
-      }
-      successResponse(
-        res,
-        200,
-        GeneratedIndexSettingsStatusSchema,
-        getGeneratedIndexSettingsStatus(),
-        {
-          handler: 'generated-index-settings-get',
-          extraHeaders: { 'Cache-Control': 'no-store' },
-        },
-      );
-    },
-    { handler: 'generated-index-settings-get', method: 'GET', skipBodyParse: true },
-  );
-
-  const handleSetGeneratedIndexSettings = withValidation(
-    GeneratedIndexSettingsRequestSchema,
-    async (_req, res, body) => {
-      if (!setGeneratedIndexEnabled) {
-        errorResponse(res, 404, 'urn:ok:error:not-found', 'Not found.', {
-          handler: 'generated-index-settings-set',
-        });
-        return;
-      }
-      const result = await setGeneratedIndexEnabled(body.enabled);
-      successResponse(res, 200, GeneratedIndexSettingsStatusSchema, result, {
-        handler: 'generated-index-settings-set',
-        extraHeaders: { 'Cache-Control': 'no-store' },
-      });
-    },
-    { handler: 'generated-index-settings-set', method: 'POST' },
-  );
-
-  const handleGeneratedIndexSettings = methodRouter(
-    { GET: handleGetGeneratedIndexSettings, POST: handleSetGeneratedIndexSettings },
-    { handler: 'generated-index-settings' },
-  );
-
   return createApiRouteGroup(
     {
       '/api/search': handleSearch,
       '/api/saved-themes': handleSavedThemesList,
       '/api/saved-theme': handleSavedTheme,
-      '/api/generated-index/settings': handleGeneratedIndexSettings,
     },
-    { mutating: ['/api/saved-theme', '/api/generated-index/settings'] },
+    { mutating: ['/api/saved-theme'] },
   );
 }

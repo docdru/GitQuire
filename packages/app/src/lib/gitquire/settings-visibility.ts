@@ -35,6 +35,7 @@ export function withoutHiddenSettings(
 const WIKI_ADMIN_ITEMS = new Set([
   'project-preferences',
   'sync',
+  'chat-notifications',
   'plugins-manage',
   'project-templates',
   'okignore',
