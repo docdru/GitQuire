@@ -175,6 +175,24 @@ describe('detectHeadingRenames', () => {
       [],
     ],
     [
+      'every heading replaced with new sections',
+      page('## Setup', '', 'Run it.', '', '## Usage', '', 'Use it.', '', '## FAQ', '', 'Ask.'),
+      page('## Pricing', '', 'Pay.', '', '## Plans', '', 'Pick.', '', '## Contact', '', 'Call.'),
+      [],
+    ],
+    [
+      'every heading renamed with their sections unchanged',
+      page('## Setup', '', 'Run it.', '', '## Usage', '', 'Use it.'),
+      page('## Install', '', 'Run it.', '', '## Using it', '', 'Use it.'),
+      [rename('setup', 'install', 'Install'), rename('usage', 'using-it', 'Using it')],
+    ],
+    [
+      'the sole heading renamed with its section also edited, which leaves links alone',
+      page('## Setup', '', 'Run it.'),
+      page('## Install', '', 'Run it twice.'),
+      [],
+    ],
+    [
       'inline markup that the editor does not show',
       page('## See [the docs](http://example.com) now'),
       page('## Read [the docs](http://example.com) now'),
