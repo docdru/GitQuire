@@ -29,6 +29,12 @@
       "types": "./dist/gitquire-comment-threads.d.mts",
       "default": "./dist/gitquire-comment-threads.mjs"
     },
+    "./gitquire/heading-renames": {
+      "@gitquire/source": "./src/gitquire/heading-renames.ts",
+      "development": "./src/gitquire/heading-renames.ts",
+      "types": "./dist/gitquire-heading-renames.d.mts",
+      "default": "./dist/gitquire-heading-renames.mjs"
+    },
     "./gitquire/typed-links": {
       "@gitquire/source": "./src/gitquire/typed-links.ts",
       "development": "./src/gitquire/typed-links.ts",

@@ -1953,6 +1953,9 @@ msgstr "Preferensi sinkronisasi tidak dapat disimpan: {detail}"
 msgid "Could not start creating a new item"
 msgstr "Pembuatan item baru tidak dapat dimulai"
 
+msgid "Could not update links to the renamed heading"
+msgstr "Tidak dapat memperbarui tautan ke judul yang diganti namanya"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "Tidak dapat memperbarui tautan ke judul yang diganti namanya di halaman lain"
 

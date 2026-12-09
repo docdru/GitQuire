@@ -1957,6 +1957,9 @@ msgstr "无法保存同步偏好：{detail}"
 msgid "Could not start creating a new item"
 msgstr "无法开始创建新项目"
 
+msgid "Could not update links to the renamed heading"
+msgstr "无法更新指向重命名标题的链接"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "无法更新其他页面中指向重命名标题的链接"
 
