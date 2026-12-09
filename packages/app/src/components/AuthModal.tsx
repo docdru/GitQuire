@@ -46,7 +46,6 @@ interface AuthModalProps {
   transport?: AuthTransport;
   queryTransport?: AuthQueryTransport;
   host?: string;
-  ghAvailable?: boolean;
 }
 
 interface DeviceFlowPanelProps {
@@ -240,91 +239,7 @@ function IdentityBody({ login, name, onNameChange, email, onEmailChange }: Ident
   );
 }
 
-interface PatBodyProps {
-  host: string;
-  token: string;
-  onTokenChange: (value: string) => void;
-  error: string | null;
-  onSubmit: () => void;
-  showGhOption: boolean;
-  onGhSignIn: () => void;
-}
-
-function PatBody({
-  host,
-  token,
-  onTokenChange,
-  error,
-  onSubmit,
-  showGhOption,
-  onGhSignIn,
-}: PatBodyProps) {
-  const { t } = useLingui();
-  const createUrl = `https://${host}/settings/tokens/new?scopes=repo,read:user&description=GitQuire`;
-  return (
-    <div className="flex flex-col gap-3">
-      {showGhOption ? (
-        <>
-          <Button type="button" onClick={onGhSignIn}>
-            <Trans>Continue in browser</Trans>
-          </Button>
-          <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <span className="h-px flex-1 bg-border" />
-            <Trans>or paste a token</Trans>
-            <span className="h-px flex-1 bg-border" />
-          </div>
-        </>
-      ) : (
-        <p className="text-sm text-muted-foreground">
-          <Trans>
-            Paste a personal access token for{' '}
-            <span className="font-medium text-foreground">{host}</span>.
-          </Trans>
-        </p>
-      )}
-      <a
-        href={createUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex w-fit items-center gap-0.5 text-sm text-foreground hover:text-primary hover:underline"
-      >
-        <Trans>Create a token on {host}</Trans>
-        <ArrowUpRight className="inline size-3.5" aria-hidden />
-      </a>
-      <p className="text-xs text-muted-foreground">
-        <Trans>The token needs the repo and read:user scopes.</Trans>
-      </p>
-      <Input
-        type="password"
-        aria-label={t`Personal access token`}
-        placeholder="ghp_"
-        value={token}
-        onChange={(e) => onTokenChange(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') onSubmit();
-        }}
-      />
-      {error && <p className="text-1sm text-destructive">{error}</p>}
-      {!showGhOption && (
-        <div className="mt-1 rounded-md border border-border/60 bg-muted/40 p-3 text-sm text-muted-foreground">
-          <p>
-            <Trans>Or to use browser sign-in instead:</Trans>
-          </p>
-          <ol className="mt-1.5 list-decimal space-y-0.5 pl-5">
-            <li>
-              <Trans>Install the gh CLI</Trans>
-            </li>
-            <li>
-              <Trans>Reopen this window to sign in with your browser</Trans>
-            </li>
-          </ol>
-        </div>
-      )}
-    </div>
-  );
-}
-
-type AuthStep = 'checking' | 'auth' | 'pat' | 'gh-device' | 'identity' | 'done';
+type AuthStep = 'checking' | 'auth' | 'gh-device' | 'identity' | 'done';
 
 const IDENTITY_PROBE_TIMEOUT_MS = 10_000;
 
@@ -337,7 +252,6 @@ export function AuthModal({
   transport,
   queryTransport,
   host,
-  ghAvailable,
 }: AuthModalProps) {
   const { t } = useLingui();
   const resolvedTransport = transport ?? httpAuthTransport();
@@ -348,16 +262,8 @@ export function AuthModal({
   const [idName, setIdName] = useState('');
   const [idEmail, setIdEmail] = useState('');
 
-  const [patToken, setPatToken] = useState('');
-  const [patError, setPatError] = useState<string | null>(null);
-  const [patSubmitting, setPatSubmitting] = useState(false);
   const [probedHost, setProbedHost] = useState<string | undefined>(undefined);
-  const [probedGhAvailable, setProbedGhAvailable] = useState<boolean | undefined>(undefined);
   const effectiveHost = host ?? probedHost;
-  const effectiveGhAvailable = ghAvailable ?? probedGhAvailable;
-  const isEnterpriseHost = !!effectiveHost && effectiveHost !== 'github.com';
-  const canUseGh =
-    isEnterpriseHost && !!effectiveGhAvailable && typeof resolvedTransport.ghLogin === 'function';
   const needsHostProbe = !identityPrompt && host === undefined;
 
   useLayoutEffect(() => {
@@ -365,13 +271,11 @@ export function AuthModal({
     setAuthResult(null);
     setIdName('');
     setIdEmail('');
-    setPatToken('');
-    setPatError(null);
-    setPatSubmitting(false);
     setProbedHost(undefined);
-    setProbedGhAvailable(undefined);
     const propEnterpriseHost = !!host && host !== 'github.com';
-    setStep(identityPrompt || needsHostProbe ? 'checking' : propEnterpriseHost ? 'pat' : 'auth');
+    setStep(
+      identityPrompt || needsHostProbe ? 'checking' : propEnterpriseHost ? 'gh-device' : 'auth',
+    );
   }, [open, identityPrompt, host, needsHostProbe]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: probe runs on open / identityPrompt change; resolvedQueryTransport is a fresh object each render and excluded intentionally
@@ -436,8 +340,7 @@ export function AuthModal({
         }
         const enterprise = !!status.host && status.host !== 'github.com';
         setProbedHost(status.host);
-        setProbedGhAvailable(status.ghAvailable);
-        settle(enterprise ? 'pat' : 'auth');
+        settle(enterprise ? 'gh-device' : 'auth');
       })
       .catch(() => {
         settle('auth');
@@ -460,24 +363,6 @@ export function AuthModal({
       onOpenChange(false);
       const login = result.login;
       toast.success(login ? t`Connected as @${login}` : t`Connected to GitHub`);
-    }
-  }
-
-  async function handlePatConnect() {
-    const token = patToken.trim();
-    if (!token || !effectiveHost || patSubmitting) return;
-    if (!resolvedTransport.pat) {
-      setPatError(t`This window can't store a token — open Settings from the main app window.`);
-      return;
-    }
-    setPatSubmitting(true);
-    setPatError(null);
-    const result = await resolvedTransport.pat(effectiveHost, token);
-    setPatSubmitting(false);
-    if (result.ok) {
-      handleAuthSuccess({ login: result.login ?? '' });
-    } else {
-      setPatError(result.error ?? t`Failed to store the token — try again`);
     }
   }
 
@@ -514,11 +399,11 @@ export function AuthModal({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>
-            {reauth && (step === 'pat' || step === 'gh-device') ? (
+            {reauth && step === 'gh-device' ? (
               <Trans>Re-authenticate with GitHub Enterprise Server</Trans>
             ) : reauth ? (
               <Trans>Re-authenticate with GitHub</Trans>
-            ) : step === 'pat' || step === 'gh-device' ? (
+            ) : step === 'gh-device' ? (
               <Trans>Connect to GitHub Enterprise Server</Trans>
             ) : identityPrompt && step !== 'auth' ? (
               <Trans>Set git identity</Trans>
@@ -553,31 +438,6 @@ export function AuthModal({
           </>
         )}
 
-        {step === 'pat' && (
-          <>
-            <DialogBody>
-              <PatBody
-                host={effectiveHost ?? ''}
-                token={patToken}
-                onTokenChange={setPatToken}
-                error={patError}
-                onSubmit={handlePatConnect}
-                showGhOption={canUseGh}
-                onGhSignIn={() => setStep('gh-device')}
-              />
-            </DialogBody>
-
-            <DialogFooter>
-              <Button variant="outline" onClick={handleCancel}>
-                <Trans>Cancel</Trans>
-              </Button>
-              <Button onClick={handlePatConnect} disabled={!patToken.trim() || patSubmitting}>
-                {patSubmitting ? <Trans>Connecting</Trans> : <Trans>Connect</Trans>}
-              </Button>
-            </DialogFooter>
-          </>
-        )}
-
         {step === 'gh-device' && (
           <>
             <DialogBody>
@@ -590,9 +450,6 @@ export function AuthModal({
             </DialogBody>
 
             <DialogFooter>
-              <Button variant="ghost" onClick={() => setStep('pat')}>
-                <Trans>Use a token instead</Trans>
-              </Button>
               <Button variant="outline" onClick={handleCancel}>
                 <Trans>Cancel</Trans>
               </Button>

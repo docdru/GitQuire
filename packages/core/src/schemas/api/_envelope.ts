@@ -2,7 +2,6 @@ import type { StandardSchemaV1 } from '@standard-schema/spec';
 import { z } from 'zod';
 
 import { URN_UUID_RE } from './_shared.ts';
-import { isValidBranchName } from './share.ts';
 
 export const ServerInfoBootSchema = z.object({
   startedAt: z.string().min(1),
@@ -66,12 +65,7 @@ export const ProblemTypeSchema = z.enum([
   'urn:ok:error:derived-index-unavailable',
   'urn:ok:error:loopback-required',
   'urn:ok:error:invalid-origin',
-  'urn:ok:error:url-not-allowed',
-  'urn:ok:error:dir-outside-home',
   'urn:ok:error:concurrent-operation',
-  'urn:ok:error:clone-failed',
-  'urn:ok:error:clone-timeout',
-  'urn:ok:error:server-start-failed',
   'urn:ok:error:reserved-doc-name',
   'urn:ok:error:target-not-found',
   'urn:ok:error:stale-target',
@@ -184,15 +178,6 @@ export const AttachmentFolderUploadIssueSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('invalid-config') }),
 ]);
 export type AttachmentFolderUploadIssue = z.infer<typeof AttachmentFolderUploadIssueSchema>;
-
-export const LocalOpCloneRequestSchema = z
-  .object({
-    url: z.string().min(1),
-    dir: z.string().min(1),
-    branch: z.string().min(1).refine(isValidBranchName, 'invalid branch name').optional(),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type LocalOpCloneRequest = z.infer<typeof LocalOpCloneRequestSchema>;
 
 export const StreamingProblemEventSchema = z
   .object({

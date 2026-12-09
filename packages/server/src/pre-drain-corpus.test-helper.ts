@@ -5,10 +5,9 @@ import {
   stripFrontmatter,
 } from '@gitquire/core';
 import type { Document } from '@hocuspocus/server';
-import { getSchema, type JSONContent } from '@tiptap/core';
+import { getSchema } from '@tiptap/core';
 import { updateYFragment, yXmlFragmentToProseMirrorRootNode } from '@tiptap/y-tiptap';
 import * as Y from 'yjs';
-import type { YjsStackItemShape } from './agent-activity.ts';
 import {
   type AgentDirectConnection,
   AgentSessionManager,
@@ -54,14 +53,6 @@ export interface DiscriminatorRig {
   serializeFragment(): string;
   agentWrite(markdown: string, position: AgentWritePosition): void;
   stageKeystroke(mutate: (fragmentMd: string) => string): void;
-  discriminateUndo(): PreDrainVerdict;
-  undoInputs(): {
-    body: string;
-    fmPrefixLen: number;
-    ytext: Y.Text;
-    stackItem: YjsStackItemShape;
-    fragmentPmJson: JSONContent;
-  };
   discriminateAgentWrite(payload: string, position: AgentWritePosition): PreDrainVerdict;
   cleanup(): Promise<void>;
 }
@@ -90,11 +81,7 @@ export async function createDiscriminatorRig(baseMd: string): Promise<Discrimina
   const serializeFragment = (): string =>
     productionMdManager.serialize(yXmlFragmentToProseMirrorRootNode(frag, schema).toJSON());
 
-  const bodyState = (): { body: string; fmPrefixLen: number } => {
-    const full = ytext.toString();
-    const { body } = stripFrontmatter(full);
-    return { body, fmPrefixLen: full.length - body.length };
-  };
+  const bodyState = (): { body: string } => ({ body: stripFrontmatter(ytext.toString()).body });
   const fragmentJson = () => yXmlFragmentToProseMirrorRootNode(frag, schema).toJSON();
 
   const rig: DiscriminatorRig = {
@@ -117,40 +104,13 @@ export async function createDiscriminatorRig(baseMd: string): Promise<Discrimina
         );
       }, USER_KEYSTROKE_ORIGIN);
     },
-    discriminateUndo: () => {
-      const { body, fmPrefixLen } = bodyState();
-      const stack = session.um.undoStack as unknown as YjsStackItemShape[];
-      const stackItem = stack[stack.length - 1];
-      return planPreDrain({
-        pendingDirty: true,
-        body,
-        fragmentPmJson: fragmentJson(),
-        witnessMatched: true,
-        fmPrefixLen,
-        op: { kind: 'agent-undo', ytext, stackItem },
-        mdManager: productionMdManager,
-        lineEnding: documentBodyLineEnding(ytext.toString()),
-      }).verdict;
-    },
-    undoInputs: () => {
-      const { body, fmPrefixLen } = bodyState();
-      const stack = session.um.undoStack as unknown as YjsStackItemShape[];
-      return {
-        body,
-        fmPrefixLen,
-        ytext,
-        stackItem: stack[stack.length - 1],
-        fragmentPmJson: fragmentJson(),
-      };
-    },
     discriminateAgentWrite: (_payload, position) => {
-      const { body, fmPrefixLen } = bodyState();
+      const { body } = bodyState();
       return planPreDrain({
         pendingDirty: true,
         body,
         fragmentPmJson: fragmentJson(),
         witnessMatched: true,
-        fmPrefixLen,
         op: { kind: 'agent-write', writeKind: position },
         mdManager: productionMdManager,
         lineEnding: documentBodyLineEnding(ytext.toString()),

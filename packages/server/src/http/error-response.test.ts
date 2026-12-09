@@ -383,7 +383,7 @@ describe('streamingProblemEvent — defense-in-depth fallback', () => {
   });
 
   test('detail field present when provided', () => {
-    const event = streamingProblemEvent(500, 'urn:ok:error:clone-failed', 'Clone failed.', {
+    const event = streamingProblemEvent(500, 'urn:ok:error:auth-failed', 'Sign-in failed.', {
       handler: 'test',
       detail: 'fatal: repository not found',
     });
@@ -391,7 +391,7 @@ describe('streamingProblemEvent — defense-in-depth fallback', () => {
   });
 
   test('detail field absent when not provided', () => {
-    const event = streamingProblemEvent(500, 'urn:ok:error:clone-failed', 'Clone failed.', {
+    const event = streamingProblemEvent(500, 'urn:ok:error:auth-failed', 'Sign-in failed.', {
       handler: 'test',
     });
     expect(event.problem.detail).toBeUndefined();

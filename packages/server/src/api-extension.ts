@@ -5234,7 +5234,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     flushDocToGit,
     flushGitCommit,
     commitOkArtifactWrite,
-    isSafeDocName,
     shadowRef,
     getPrincipal,
     contentRoot,

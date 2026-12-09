@@ -16,9 +16,6 @@ function assetCtx(assetPath: string) {
       mediaKind: 'text' as string | null,
     },
     recycleDocument: () => {},
-    docPanelMode: 'timeline',
-    docPanelAgentId: null,
-    docPanelExpandSignal: 0,
   };
 }
 let docCtx: ReturnType<typeof assetCtx> = assetCtx('.markdownlint.json');

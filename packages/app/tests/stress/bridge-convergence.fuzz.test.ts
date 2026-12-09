@@ -9,7 +9,6 @@ import * as Y from 'yjs';
 
 import {
   agentPatch,
-  agentUndo,
   agentWriteMd,
   assertBridgeInvariant,
   awaitDocQuiescence,
@@ -59,7 +58,6 @@ type Op =
       marker: string;
     }
   | { kind: 'agent-patch'; find: string; replace: string; marker: string }
-  | { kind: 'agent-undo' }
   | { kind: 'external-change'; newContent: string; marker: string }
   | {
       kind: 'chunked-source-paste';
@@ -104,12 +102,10 @@ function generateOps(rng: Rng, clientCount: number, opCount: number): Op[] {
     } else if (roll < 0.55) {
       const marker = `M${markerIdx++}-${randomShortText(rng)}`;
       ops.push({ kind: 'agent-write', text: marker, position: 'append', marker });
-    } else if (roll < 0.63) {
+    } else if (roll < 0.66) {
       const find = rng.pick(WORDS);
       const replace = rng.pick(WORDS);
       ops.push({ kind: 'agent-patch', find, replace, marker: `patch-${find}→${replace}` });
-    } else if (roll < 0.66) {
-      ops.push({ kind: 'agent-undo' });
     } else if (roll < 0.74) {
       const marker = `M${markerIdx++}-${randomShortText(rng)}`;
       const content = `${marker}\n`;
@@ -240,14 +236,6 @@ async function applyOp(
       try {
         const result = await agentPatch(server.port, op.find, op.replace, docName);
         if (!result.ok) return false;
-      } catch {
-        return false;
-      }
-      break;
-    }
-    case 'agent-undo': {
-      try {
-        await agentUndo(server.port, { docName, connectionId: 'claude-1' });
       } catch {
         return false;
       }
@@ -396,7 +384,6 @@ const ALL_OP_KINDS = [
   'source-type',
   'agent-write',
   'agent-patch',
-  'agent-undo',
   'external-change',
   'chunked-source-paste',
   'jsx-block',
@@ -410,7 +397,6 @@ const WRITE_SURFACE_TO_OP_KIND: Record<string, readonly string[]> = {
   'agent-write': ['agent-write'],
   'agent-write-md': ['agent-write'],
   'agent-patch': ['agent-patch'],
-  'agent-undo': ['agent-undo'],
   'observer-a-sync': ['wysiwyg-type', 'type-chars'],
   'observer-b-sync': ['source-type'],
   'file-watcher': ['external-change'],
@@ -565,8 +551,6 @@ describe('bridge-convergence fuzzer (FR-17)', () => {
           } else if (op.kind === 'external-change') {
             livePrefixes.clear();
             livePrefixes.add(prefixOf(op.marker));
-          } else if (op.kind === 'agent-undo') {
-            livePrefixes.clear();
           }
 
           if ('text' in op) authoredBytes += Buffer.byteLength(op.text);
