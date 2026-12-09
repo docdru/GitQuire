@@ -2,9 +2,12 @@
 
 import { type HeadingSlugChange, MarkdownManager, sharedExtensions } from '@gitquire/core';
 import { Editor } from '@tiptap/core';
+import Collaboration from '@tiptap/extension-collaboration';
 import { TextSelection } from '@tiptap/pm/state';
 import { ySyncPluginKey } from '@tiptap/y-tiptap';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import * as Y from 'yjs';
+import { readUndoManager } from '../editor/editor-rig.test-helper';
 import { setEditorDocName } from '../editor/extensions/doc-context';
 import { __resetPageListCacheForTests } from '../editor/page-list-cache';
 import { HeadingRename, rewriteLinksOnPage } from './heading-rename';
@@ -12,6 +15,7 @@ import { HeadingRename, rewriteLinksOnPage } from './heading-rename';
 const markdown = new MarkdownManager({ extensions: sharedExtensions });
 
 let editor: Editor | null = null;
+let peer: Editor | null = null;
 let sent: Array<{ docName: string; renames: readonly HeadingSlugChange[] }> = [];
 
 async function mount(source: string): Promise<Editor> {
@@ -32,6 +36,50 @@ async function mount(source: string): Promise<Editor> {
   editor.commands.setContent(markdown.parse(source));
   await settle();
   return editor;
+}
+
+async function mountShared(source: string, ydoc: Y.Doc): Promise<Editor> {
+  const element = document.createElement('div');
+  document.body.appendChild(element);
+  editor = new Editor({
+    element,
+    extensions: [
+      ...sharedExtensions,
+      Collaboration.configure({ document: ydoc }),
+      HeadingRename.configure({
+        send: async (docName, renames) => {
+          sent.push({ docName, renames });
+        },
+      }),
+    ],
+  });
+  setEditorDocName(editor, 'guides/setup');
+  editor.commands.setContent(markdown.parse(source));
+  await settle();
+  readUndoManager(editor)?.clear();
+  sent = [];
+  return editor;
+}
+
+function mountPeer(ydoc: Y.Doc): Editor {
+  const element = document.createElement('div');
+  document.body.appendChild(element);
+  peer = new Editor({
+    element,
+    extensions: [...sharedExtensions, Collaboration.configure({ document: ydoc })],
+  });
+  return peer;
+}
+
+function linkPeers(a: Y.Doc, b: Y.Doc): void {
+  Y.applyUpdate(b, Y.encodeStateAsUpdate(a), 'remote');
+  Y.applyUpdate(a, Y.encodeStateAsUpdate(b), 'remote');
+  a.on('update', (update: Uint8Array, origin: unknown) => {
+    if (origin !== 'remote') Y.applyUpdate(b, update, 'remote');
+  });
+  b.on('update', (update: Uint8Array, origin: unknown) => {
+    if (origin !== 'remote') Y.applyUpdate(a, update, 'remote');
+  });
 }
 
 function headingEnd(e: Editor, text: string): number {
@@ -71,6 +119,8 @@ beforeEach(() => {
 afterEach(() => {
   editor?.destroy();
   editor = null;
+  peer?.destroy();
+  peer = null;
   document.body.innerHTML = '';
 });
 
@@ -137,6 +187,21 @@ describe('renaming a heading', () => {
     expect(sent).toEqual([]);
   });
 
+  test('a rename made in source mode reaches this editor through Y and is left to source mode', async () => {
+    const e = await mount('## Install\n\nSee [[#install]].\n');
+    e.view.dispatch(
+      e.state.tr.setSelection(TextSelection.create(e.state.doc, headingEnd(e, 'Install'))),
+    );
+    const tr = e.state.tr.insertText(' it', headingEnd(e, 'Install'));
+    tr.setMeta(ySyncPluginKey, { isChangeOrigin: true, isUndoRedoOperation: false });
+    e.view.dispatch(tr);
+    moveToEnd(e);
+    e.view.dom.dispatchEvent(new FocusEvent('blur'));
+    await settle();
+    expect(sent).toEqual([]);
+    expect(saved(e)).toBe('## Install it\n\nSee [[#install]].\n');
+  });
+
   test('a new duplicate above shifts the old heading’s slug, and links follow it', async () => {
     const e = await mount('## Intro\n\nSee [[#intro]].\n');
     e.commands.insertContentAt(0, {
@@ -160,6 +225,130 @@ describe('renaming a heading', () => {
     moveToEnd(e);
     await settle();
     expect(sent).toEqual([]);
+  });
+});
+
+describe('undo and redo of a heading rename', () => {
+  test('undo sends the reverse rename once and links follow; redo sends it forward again', async () => {
+    const e = await mountShared('## Install\n\nSee [[#install]].\n', new Y.Doc());
+    typeAt(e, headingEnd(e, 'Install'), ' it');
+    moveToEnd(e);
+    await settle();
+    readUndoManager(e)?.stopCapturing();
+    expect(saved(e)).toBe('## Install it\n\nSee [[#install-it]].\n');
+    sent = [];
+
+    e.commands.undo();
+    await settle();
+    expect(saved(e)).toBe('## Install\n\nSee [[#install]].\n');
+    expect(sent).toEqual([
+      {
+        docName: 'guides/setup',
+        renames: [{ fromSlug: 'install-it', toSlug: 'install', toText: 'Install' }],
+      },
+    ]);
+    moveToEnd(e);
+    await settle();
+    expect(sent).toHaveLength(1);
+
+    e.commands.redo();
+    await settle();
+    expect(saved(e)).toBe('## Install it\n\nSee [[#install-it]].\n');
+    expect(sent.map((s) => s.renames)).toEqual([
+      [{ fromSlug: 'install-it', toSlug: 'install', toText: 'Install' }],
+      [{ fromSlug: 'install', toSlug: 'install-it', toText: 'Install it' }],
+    ]);
+  });
+
+  test('undo while another heading is still being renamed sends only the undone rename', async () => {
+    const e = await mountShared('## Install\n\n## Usage\n\ntext\n', new Y.Doc());
+    typeAt(e, headingEnd(e, 'Install'), ' it');
+    moveToEnd(e);
+    await settle();
+    readUndoManager(e)?.stopCapturing();
+    sent = [];
+
+    const usageEnd = headingEnd(e, 'Usage');
+    e.view.dispatch(e.state.tr.setSelection(TextSelection.create(e.state.doc, usageEnd)));
+    e.view.dispatch(e.state.tr.insertText(' no').setMeta('addToHistory', false));
+    e.commands.undo();
+    e.view.dispatch(
+      e.state.tr.setSelection(TextSelection.create(e.state.doc, headingEnd(e, 'Usage no'))),
+    );
+    await settle();
+    expect(saved(e)).toBe('## Install\n\n## Usage no\n\ntext\n');
+    expect(sent.map((s) => s.renames)).toEqual([
+      [{ fromSlug: 'install-it', toSlug: 'install', toText: 'Install' }],
+    ]);
+
+    e.view.dispatch(e.state.tr.insertText('w'));
+    moveToEnd(e);
+    await settle();
+    expect(sent.map((s) => s.renames)).toEqual([
+      [{ fromSlug: 'install-it', toSlug: 'install', toText: 'Install' }],
+      [{ fromSlug: 'usage', toSlug: 'usage-now', toText: 'Usage now' }],
+    ]);
+  });
+
+  test('undoing a rename that was never sent sends nothing', async () => {
+    const e = await mountShared('## Install\n\nSee [[#install]].\n', new Y.Doc());
+    typeAt(e, headingEnd(e, 'Install'), ' it');
+    await settle();
+    expect(sent).toEqual([]);
+
+    e.commands.undo();
+    moveToEnd(e);
+    await settle();
+    expect(saved(e)).toBe('## Install\n\nSee [[#install]].\n');
+    expect(sent).toEqual([]);
+  });
+
+  test('undoing an edit outside any heading sends nothing', async () => {
+    const e = await mountShared('## Install\n\ntext\n', new Y.Doc());
+    typeAt(e, e.state.doc.content.size - 1, ' more');
+    readUndoManager(e)?.stopCapturing();
+    e.commands.undo();
+    await settle();
+    expect(saved(e)).toBe('## Install\n\ntext\n');
+    expect(sent).toEqual([]);
+  });
+
+  test('a heading renamed by someone else arrives without sending anything', async () => {
+    const local = new Y.Doc();
+    const remote = new Y.Doc();
+    const e = await mountShared('## Install\n\ntext\n', local);
+    const other = mountPeer(remote);
+    linkPeers(local, remote);
+    expect(other.getText()).toContain('Install');
+
+    typeAt(other, headingEnd(other, 'Install'), ' it');
+    await settle();
+    expect(saved(e)).toBe('## Install it\n\ntext\n');
+    expect(sent).toEqual([]);
+  });
+
+  test('undo after someone else renamed the heading again sends from their slug', async () => {
+    const local = new Y.Doc();
+    const remote = new Y.Doc();
+    const e = await mountShared('## Install\n\ntext\n', local);
+    const other = mountPeer(remote);
+    linkPeers(local, remote);
+
+    typeAt(e, headingEnd(e, 'Install'), ' it');
+    moveToEnd(e);
+    await settle();
+    readUndoManager(e)?.stopCapturing();
+    typeAt(other, headingEnd(other, 'Install it'), ' now');
+    await settle();
+    expect(saved(e)).toBe('## Install it now\n\ntext\n');
+    sent = [];
+
+    e.commands.undo();
+    await settle();
+    expect(saved(e)).toBe('## Install now\n\ntext\n');
+    expect(sent.map((s) => s.renames)).toEqual([
+      [{ fromSlug: 'install-it-now', toSlug: 'install-now', toText: 'Install now' }],
+    ]);
   });
 });
 
