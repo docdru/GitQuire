@@ -14,7 +14,8 @@
 [Documentation](https://docdru.github.io/GitQuire/docs/gitquire/overview) ·
 [Deploy](./DEPLOY.md) ·
 [Roadmap](#roadmap) ·
-[Contributing](./CONTRIBUTING.md)
+[Contributing](./CONTRIBUTING.md) ·
+[Discussions](https://github.com/docdru/GitQuire/discussions)
 
 </div>
 
@@ -26,8 +27,14 @@ Write together in a Notion-like editor while every page, link and comment stays 
 file in your Git repository on GitHub or Forgejo. No database to back up, no lock-in: if GitQuire disappears
 tomorrow, your wiki is still a folder of `.md` files with full history.
 
+**Who it's for:** teams of about 3 to 30 people who run their own server or already live on GitHub
+or Forgejo, and who like Obsidian-style `[[links]]` between pages. It is not a good fit for large
+organisations, for anyone who needs permissions per page (access is per repository), or for people
+who want a hosted service: there is no SaaS, you run the Docker image yourself.
+
 > **Status:** early, but usable. All phases of the [roadmap](#roadmap) are in; what comes next
-> depends on feedback.
+> depends on feedback. Read the [known limits](./docs/content/gitquire/known-limits.mdx) before you
+> rely on it.
 
 ## Video Explainer
 

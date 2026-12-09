@@ -209,6 +209,11 @@ import type {
   PushPermission,
 } from './github-permissions.ts';
 import { createGitHubTokenResolver } from './github-reference/token-resolver.ts';
+import {
+  applyGitMoveLinkWork,
+  collectGitMoveLinkWork,
+  type GitMoveLinkRewriter,
+} from './gitquire/git-heading-renames.ts';
 import { sessionPrincipalForAuthPayload } from './gitquire/principal-directory.ts';
 import { projectStopState } from './gitquire/process-pool/stop-state.ts';
 import { runGitSync } from './gitquire/repo-bootstrap.ts';
@@ -373,6 +378,7 @@ interface GitMoveEnd {
 
 interface HandedGitMove {
   oldHead: string | null;
+  compareFrom: string | null;
   oldBranch: string | null;
   top: string | null;
   dirty: string[];
@@ -488,6 +494,7 @@ export interface ServerInstance {
   readonly resolveTrackedFile: (relativePath: string) => string | undefined;
   readonly recheckDisk: () => Promise<RecheckResult>;
   readonly runGitMove: <T>(step: () => Promise<T>) => Promise<T>;
+  readonly settleGitMoveLinks: () => Promise<void>;
 }
 
 export type FinalPushOutcome = 'pushed' | 'skipped' | 'failed' | 'timeout';
@@ -724,6 +731,9 @@ export function createServer(options: ServerOptions): ServerInstance {
     begin: (holder: string, trigger: string) => Promise<void>;
     end: (holder: string, info: GitMoveEnd) => Promise<void>;
   } | null = null;
+  let gitMoveLinkRewriter: GitMoveLinkRewriter | null = null;
+  let gitMoveLinkQueue: Promise<void> = Promise.resolve();
+  let gitMoveLinksClosed = false;
   const gitMoveAdmissions = new Map<string, () => void>();
   const releaseGitMoveAdmission = (holder: string): void => {
     const release = gitMoveAdmissions.get(holder);
@@ -852,7 +862,16 @@ export function createServer(options: ServerOptions): ServerInstance {
 
   let handedGitMoveCount = 0;
 
+  async function settleGitMoveLinkQueue(): Promise<void> {
+    let settled: Promise<void>;
+    do {
+      settled = gitMoveLinkQueue;
+      await settled;
+    } while (settled !== gitMoveLinkQueue);
+  }
+
   async function beginHandedGitMove(owner: string): Promise<void> {
+    if (!handedGitMoves.has(owner)) await settleGitMoveLinkQueue();
     const running = handedGitMoves.get(owner);
     if (running !== undefined) {
       running.holders++;
@@ -865,6 +884,7 @@ export function createServer(options: ServerOptions): ServerInstance {
     const holdId = `${owner}#${handedGitMoveCount}`;
     const move: HandedGitMove = {
       oldHead: head.oid,
+      compareFrom: head.oid,
       oldBranch: head.branch,
       top: null,
       dirty: [],
@@ -898,10 +918,12 @@ export function createServer(options: ServerOptions): ServerInstance {
     if (start.holders > 0) return;
     handedGitMoves.delete(owner);
     const { holdId } = start;
+    let linkRange: { from: string; to: string } | null = null;
     try {
       const head = readProjectHeadState(projectDir);
       const batchKind = gitMoveKind(start.oldBranch, head.branch);
       if (batchKind === 'within-branch') {
+        linkRange = linkRangeOfGitMove(start.compareFrom, head.oid);
         let paths: string[] | 'all' = 'all';
         if (start.top !== null) {
           try {
@@ -923,19 +945,20 @@ export function createServer(options: ServerOptions): ServerInstance {
         await recheckConfigFiles();
       }
       handedBranch = head.branch;
-      if (gitMoveSteps === null) return;
-      try {
-        await gitMoveSteps.end(holdId, {
-          headMoved: start.oldHead !== head.oid,
-          oldHead: start.oldHead,
-          newHead: head.oid,
-          timeout: false,
-          batchKind,
-          oldBranch: start.oldBranch,
-          newBranch: head.branch,
-        });
-      } catch (err) {
-        log.error({ err, owner }, '[batch] finishing a Git move failed');
+      if (gitMoveSteps !== null) {
+        try {
+          await gitMoveSteps.end(holdId, {
+            headMoved: start.oldHead !== head.oid,
+            oldHead: start.oldHead,
+            newHead: head.oid,
+            timeout: false,
+            batchKind,
+            oldBranch: start.oldBranch,
+            newBranch: head.branch,
+          });
+        } catch (err) {
+          log.error({ err, owner }, '[batch] finishing a Git move failed');
+        }
       }
     } finally {
       releaseGitMoveAdmission(holdId);
@@ -945,6 +968,56 @@ export function createServer(options: ServerOptions): ServerInstance {
         });
       }
     }
+    if (linkRange !== null) queueLinksAfterGitMove(owner, linkRange);
+  }
+
+  function noteLocalCommitInGitMove(owner: string, commit: string): void {
+    const move = handedGitMoves.get(owner);
+    if (move !== undefined) move.compareFrom = commit;
+  }
+
+  function linkRangeOfGitMove(
+    from: string | null,
+    to: string | null,
+  ): { from: string; to: string } | null {
+    if (from === null || to === null || from === to) return null;
+    if (syncEngine?.getMode() === 'follow') return null;
+    return { from, to };
+  }
+
+  function queueLinksAfterGitMove(owner: string, range: { from: string; to: string }): void {
+    if (gitMoveLinksClosed) return;
+    gitMoveLinkQueue = gitMoveLinkQueue.then(() => updateLinksAfterGitMove(owner, range));
+  }
+
+  async function updateLinksAfterGitMove(
+    owner: string,
+    range: { from: string; to: string },
+  ): Promise<void> {
+    const rewriter = gitMoveLinkRewriter;
+    if (gitMoveLinksClosed || rewriter === null) return;
+    let work: Awaited<ReturnType<typeof collectGitMoveLinkWork>>;
+    try {
+      work = await collectGitMoveLinkWork({
+        contentDir: resolve(contentDir),
+        oldHead: range.from,
+        newHead: range.to,
+      });
+    } catch (err) {
+      log.warn({ err, owner }, '[batch] could not compare pages across a Git move');
+      return;
+    }
+    if (work.headingRenames.length === 0 && work.pageRenames.length === 0) return;
+    try {
+      await applyGitMoveLinkWork(work, rewriter, () => gitMoveLinksClosed);
+    } catch (err) {
+      log.error({ err, owner }, '[batch] updating links after a Git move failed');
+    }
+  }
+
+  function closeGitMoveLinks(): Promise<void> {
+    gitMoveLinksClosed = true;
+    return gitMoveLinkQueue;
   }
 
   async function rereadFromDisk(): Promise<DocumentRereadSuccess> {
@@ -3073,6 +3146,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         refresh: refreshDocumentsFromDisk,
       }),
     );
+    gitMoveLinkRewriter = apiExtension.gitMoveLinkRewriter;
     nativeApi = apiExtension.nativeApi;
     localApi = apiExtension.localApi;
     shutdownLocalOps = apiExtension.shutdownLocalOps;
@@ -5063,7 +5137,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         }
       };
       shutdownAllowsUnload = true;
-      const authShutdown = Promise.allSettled([shutdownLocalOps()]);
+      const authShutdown = Promise.allSettled([shutdownLocalOps(), closeGitMoveLinks()]);
       let authResult: PromiseSettledResult<void> | undefined;
       try {
         [authResult] = await joinPrelude(authShutdown, 'mutation-drain');
@@ -6243,6 +6317,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         tokenStore: options.tokenStore,
         checkPushPermissionFn: options.checkPushPermissionFn,
         setBatchInProgress: batchFlagFor('sync-engine'),
+        onInterimCommit: (commit) => noteLocalCommitInGitMove('sync-engine', commit),
         onStateChange: (state) => {
           log.info({ state }, `[sync] state → ${state}`);
         },
@@ -6364,5 +6439,6 @@ export function createServer(options: ServerOptions): ServerInstance {
         await handOver(false);
       }
     },
+    settleGitMoveLinks: settleGitMoveLinkQueue,
   };
 }
