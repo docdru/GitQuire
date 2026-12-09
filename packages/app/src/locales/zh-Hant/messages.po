@@ -2098,8 +2098,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "無法重新讀取檔案。請再試一次。"
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "無法連上協作伺服器——{errorDetail}。可以試試 <0>{cliCommand} status</0>，或使用 <1>{cliCommand} diagnose bundle</1> 收集記錄檔。"
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "無法連上協作伺服器——{errorDetail}。可以試試 <0>{cliCommand} status</0>。"
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "無法連上 GitHub。要再試一次嗎？"
@@ -2843,9 +2843,6 @@ msgstr "啟用自動（僅拉取）"
 msgid "Enable Auto (Pull only)?"
 msgstr "啟用自動（僅拉取）？"
 
-msgid "Enable indexes"
-msgstr "啟用索引"
-
 msgid "Enable plugins"
 msgstr "啟用外掛"
 
@@ -2854,9 +2851,6 @@ msgstr "開啟語意搜尋"
 
 msgid "Enable Themes"
 msgstr "啟用主題"
-
-msgid "Enabling index generation"
-msgstr "啟用索引生成"
 
 msgid "End"
 msgstr ""
@@ -3423,9 +3417,6 @@ msgstr "遊戲結束 · 按<0>空白鍵</0>再玩一次"
 msgid "General"
 msgstr "一般"
 
-msgid "Generated files"
-msgstr "產生的文件"
-
 msgid "Get an API key"
 msgstr ""
 
@@ -3455,9 +3446,6 @@ msgstr "git 主機"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "還沒設定 git 身分——提交會用預設作者。設定你自己的身分，隊友才看得到你的名字。"
-
-msgid "Git merge rule"
-msgstr "Git 合併規則"
 
 msgid "Git sync"
 msgstr "Git 同步"
@@ -3503,12 +3491,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire 無法連線到專案伺服器以檢查索引維護。專案重新連線後，狀態就會更新。"
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire 在包含 Markdown 的每個資料夾中建立並維護名為 index.md 的導覽檔案。"
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire 沒有為這個主機儲存任何憑證。請在「設定」中新增一個權杖，或者讓 git 使用它已有的憑證。"
 
@@ -3517,9 +3499,6 @@ msgstr "GitQuire 正在使用這個 GitHub 帳戶。"
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire 會持續重試，並在檔案可以讀取後立即顯示這些設定。"
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire 在包含 Markdown 的每個資料夾中維護一個名為 index.md 的導航文件，每個資料夾按類型列出該資料夾的文件並連結到其子資料夾。當您的文件發生更改時，它會重寫這些文件，並且您自己編輯到其中的任何內容都會被替換。"
 
 msgid "GitQuire on GitHub"
 msgstr "GitHub 上的 GitQuire"
@@ -3532,9 +3511,6 @@ msgstr "這台電腦上的 GitQuire 現在是 v{serverVersion}，但這個分頁
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire 會接收透過同步傳入的變更。如果有人直接在伺服器上變更了內容資料夾中的檔案，請在此重新讀取。"
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "當文件變更時，GitQuire 會重寫這些 index.md 文件，因此對它們的手動編輯將會被取代。"
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire 會自動建立提交並推送到你的遠端。如果你不希望 git 記錄中出現自動提交，就不該啟用自動同步。"
@@ -3848,12 +3824,6 @@ msgstr "在索引文件中：條目位於節標題下，每個條目都帶有連
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "在 Git 專案中，GitQuire 會在儲存庫根目錄的 .gitattributes 檔案中新增一條限定範圍的規則，以便合併並行的索引變更。"
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "在 Git 專案中，GitQuire 也新增了一個作用域 .gitattributes 規則，以便在下一次重建之前合併並發索引變更。"
-
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
 
@@ -3883,18 +3853,6 @@ msgstr "用來引用的縮排引言區塊。"
 
 msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
 msgstr "索引文件不包含 frontmatter，除了知識庫根目錄中的 frontmatter 。日誌文件不被覆蓋－OKF不限制它們的frontmatter。"
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "索引維護已暫停，因為另一個 Git 屬性控制 index.md。更新 .gitattributes 以便作用域 index.md 路徑使用 merge=union，然後重試。"
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "索引維護已暫停，因為 GitQuire 無法確認所需的 Git 合併規則。檢查 Git 和 .gitattributes，然後再試一次。"
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "索引維護停止，因為 GitQuire 無法到達專案伺服器。當項目重新連接時重試。"
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "由於無法保存項目設置，索引維護已停止。檢查專案檔案權限，然後重試。"
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "已索引 {total} 個頁面中的 {embedded} 個。"
@@ -4333,12 +4291,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "在每個資料夾中維護 generated 索引？"
-
-msgid "Maintain index.md"
-msgstr "維護index.md"
 
 msgid "Make it an action item"
 msgstr ""
@@ -6973,9 +6925,6 @@ msgstr "起點"
 msgid "Start here: what this is and how it's organized."
 msgstr "從這裡開始：這是什麼，以及它是怎麼安排的。"
 
-msgid "Start maintaining index.md"
-msgstr "開始維護 index.md"
-
 msgid "Start source completion"
 msgstr "啟動原始碼自動完成"
 
@@ -7017,9 +6966,6 @@ msgstr "停止修正檔案"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "停止修正。已經修正好的檔案會維持原狀。"
-
-msgid "Stop maintaining index.md"
-msgstr "停止維護 index.md"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7389,9 +7335,6 @@ msgstr "資料夾和範本都已經在這裡了，沒有東西要加。"
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "公式 <0>c = √(a² + b²)</0> 會以行內形式顯示。"
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "索引檔案保留在原處。 GitQuire 僅刪除它所新增的 Git 規則。"
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "介面仍是你先前閱讀的語言。請檢查網路連線，然後重新載入再試一次。"
@@ -7967,21 +7910,6 @@ msgstr "要開啟語意搜尋嗎？"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "把你讀過的東西變成清楚可信的文章。先存下來源，弄懂它的意思，再留下最終版本，之後就能放心引用。"
-
-msgid "Turning it off"
-msgstr "將其關閉"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "關閉索引維護失敗，因為 GitQuire 無法連線到專案伺服器。專案重新連線後再試一次。"
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "關閉索引維護失敗，因為 GitQuire 無法更新 Git 合併規則。檢查 Git 和 .gitattributes，然後再試一次。"
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "關閉索引維護失敗，因為 .gitattributes 中的 GitQuire 區段已被編輯或不完整。移除該區段，然後再試一次。"
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "關閉索引維護失敗，因為無法儲存專案設定。檢查專案檔案權限，然後再試一次。"
 
 msgid "Type"
 msgstr "類型"

@@ -2094,8 +2094,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "ফাইলগুলো আবার পড়া যায়নি। আবার চেষ্টা করুন।"
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "সহযোগিতা সার্ভারের নাগাল পাওয়া যায়নি — {errorDetail}। <0>{cliCommand} status</0> চেষ্টা করুন অথবা <1>{cliCommand} diagnose bundle</1> দিয়ে লগ সংগ্রহ করুন।"
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "সহযোগিতা সার্ভারের নাগাল পাওয়া যায়নি — {errorDetail}। <0>{cliCommand} status</0> চেষ্টা করুন।"
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "GitHub-এর নাগাল পাওয়া যায়নি। আবার চেষ্টা করবেন?"
@@ -2839,9 +2839,6 @@ msgstr "স্বয়ংক্রিয় (শুধু টানুন) চ�
 msgid "Enable Auto (Pull only)?"
 msgstr "স্বয়ংক্রিয় (শুধু টানুন) চালু করবেন?"
 
-msgid "Enable indexes"
-msgstr "সূচী সক্রিয় করুন"
-
 msgid "Enable plugins"
 msgstr "প্লাগইন চালু করুন"
 
@@ -2850,9 +2847,6 @@ msgstr "অর্থভিত্তিক অনুসন্ধান চাল�
 
 msgid "Enable Themes"
 msgstr "থিম চালু করুন"
-
-msgid "Enabling index generation"
-msgstr "সূচক তৈরি সক্ষম করা হচ্ছে"
 
 msgid "End"
 msgstr ""
@@ -3419,9 +3413,6 @@ msgstr "খেলা শেষ · আবার খেলতে <0>স্পে�
 msgid "General"
 msgstr "সাধারণ"
 
-msgid "Generated files"
-msgstr "জেনারেটেড ফাইল"
-
 msgid "Get an API key"
 msgstr ""
 
@@ -3451,9 +3442,6 @@ msgstr "git হোস্ট"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "Git পরিচয় নির্ধারিত নেই — কমিটগুলো একটি ডিফল্ট লেখক ব্যবহার করে। আপনারটি নির্ধারণ করুন যাতে সহকর্মীরা আপনার নাম দেখতে পান।"
-
-msgid "Git merge rule"
-msgstr "Git মার্জ নিয়ম"
 
 msgid "Git sync"
 msgstr "Git সিঙ্ক"
@@ -3499,12 +3487,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "সূচী রক্ষণাবেক্ষণ পরীক্ষা করতে GitQuire প্রকল্প সার্ভারে পৌঁছাতে পারেনি। প্রকল্প পুনরায় সংযুক্ত হলে অবস্থা আপডেট হবে।"
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire Markdown ধারণকারী প্রতিটি ফোল্ডারে index.md নামের একটি নেভিগেশন ফাইল তৈরি ও রক্ষণাবেক্ষণ করে।"
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire এই হোস্টের জন্য কোনো ক্রেডেনশিয়াল সংরক্ষণ করেনি। সেটিং-এ একটি টোকেন যোগ করুন, নয়তো git-কে তার আগে থেকেই থাকা ক্রেডেনশিয়াল ব্যবহার করতে দিন।"
 
@@ -3513,9 +3495,6 @@ msgstr "GitQuire এই GitHub অ্যাকাউন্টটি ব্যব
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire বারবার চেষ্টা করতে থাকে এবং ফাইলটি পড়া গেলেই সেগুলো দেখাবে।"
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire Markdown ধারণকারী প্রতিটি ফোল্ডারে index.md নামের একটি নেভিগেশন ফাইল রক্ষণাবেক্ষণ করে, প্রতিটি ফোল্ডারের নথিগুলিকে টাইপ এবং তার সাবফোল্ডারের সাথে লিঙ্ক করে তালিকাভুক্ত করে। আপনার নথি পরিবর্তনের সাথে সাথে এটি এই ফাইলগুলিকে পুনরায় লিখবে, এবং আপনি নিজে এগুলিতে সম্পাদনা করা সমস্ত কিছু প্রতিস্থাপিত হবে৷"
 
 msgid "GitQuire on GitHub"
 msgstr "GitHub-এ GitQuire"
@@ -3528,9 +3507,6 @@ msgstr "এই কম্পিউটারে GitQuire এখন v{serverVersion
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire সিঙ্কের মাধ্যমে আসা পরিবর্তনগুলো নেয়। কেউ যদি সরাসরি সার্ভারে কনটেন্ট ফোল্ডারের ফাইল বদলে থাকে, এখানে সেগুলো আবার পড়ুন।"
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "GitQuire এই index.md ফাইলগুলিকে দস্তাবেজগুলি পরিবর্তন করার সাথে সাথে পুনঃলিখন করে, তাই তাদের ম্যানুয়াল সম্পাদনাগুলি প্রতিস্থাপিত হয়৷"
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire কমিট তৈরি করে নিজে থেকেই আপনার রিমোটে পাঠাবে। আপনি যদি আপনার git ইতিহাসে স্বয়ংক্রিয় কমিট না চান, তবে স্বয়ংক্রিয় সিঙ্ক চালু করা উচিত নয়।"
@@ -3844,12 +3820,6 @@ msgstr "একটি সূচক নথিতে: এন্ট্রিগু�
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "Git প্রকল্পে, GitQuire রিপোজিটরির রুটের .gitattributes ফাইলে একটি সীমিত নিয়ম যোগ করে, যাতে একই সময়ে হওয়া ইনডেক্স পরিবর্তনগুলো একত্রিত হয়।"
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "Git প্রকল্পে, GitQuire একটি স্কোপড .gitattributes নিয়ম যোগ করে যাতে পরবর্তী পুনর্নির্মাণের আগে সমবর্তী সূচক পরিবর্তনগুলি একত্রিত হয়।"
-
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
 
@@ -3879,18 +3849,6 @@ msgstr "উদ্ধৃতির জন্য ভেতরের দিকে �
 
 msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
 msgstr "ইনডেক্স ডকুমেন্টে frontmatter নেই, আপনার জ্ঞানের মূলে থাকা একটি ছাড়া। লগ ডকুমেন্ট কভার করা হয় না — OKF তাদের frontmatter সীমাবদ্ধ করে না।"
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "সূচী রক্ষণাবেক্ষণ বিরাম দেওয়া হয়েছে কারণ অন্য Git বৈশিষ্ট্য নিয়ন্ত্রণ করে index.md। .gitattributes আপডেট করুন যাতে স্কোপযুক্ত index.md পাথগুলি merge=union ব্যবহার করে, তারপর আবার চেষ্টা করুন।"
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "সূচী রক্ষণাবেক্ষণ বিরাম দেওয়া হয়েছে কারণ GitQuire প্রয়োজনীয় Git মার্জ নিয়ম নিশ্চিত করতে পারেনি। Git এবং .gitattributes চেক করুন, তারপর আবার চেষ্টা করুন।"
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "সূচী রক্ষণাবেক্ষণ বন্ধ ছিল কারণ GitQuire প্রকল্প সার্ভারে পৌঁছাতে পারেনি। প্রজেক্ট পুনরায় সংযোগ করলে আবার চেষ্টা করুন।"
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "সূচী রক্ষণাবেক্ষণ বন্ধ ছিল কারণ প্রকল্প সেটিং সংরক্ষণ করা যায়নি। প্রকল্প ফাইল অনুমতি পরীক্ষা করুন, তারপর আবার চেষ্টা করুন."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "{total}টির মধ্যে {embedded}টি পাতা সূচিভুক্ত।"
@@ -4329,12 +4287,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "প্রতি ফোল্ডারে generated সূচী বজায় রাখুন?"
-
-msgid "Maintain index.md"
-msgstr "index.md বজায় রাখুন"
 
 msgid "Make it an action item"
 msgstr ""
@@ -6969,9 +6921,6 @@ msgstr "এখান থেকে শুরু"
 msgid "Start here: what this is and how it's organized."
 msgstr "এখান থেকে শুরু করুন: এটি কী এবং কীভাবে সাজানো।"
 
-msgid "Start maintaining index.md"
-msgstr "index.md বজায় রাখা শুরু করুন"
-
 msgid "Start source completion"
 msgstr "সোর্স সম্পূর্ণকরণ শুরু করুন"
 
@@ -7013,9 +6962,6 @@ msgstr "ফাইল ঠিক করা থামান"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "ঠিক করা থামান। যেসব ফাইল আগেই ঠিক হয়েছে সেগুলো ঠিকই থাকে।"
-
-msgid "Stop maintaining index.md"
-msgstr "index.md বজায় রাখা বন্ধ করুন"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7385,9 +7331,6 @@ msgstr "ফোল্ডার ও টেমপ্লেট আগে থেক�
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "সূত্র <0>c = √(a² + b²)</0> ইনলাইনে রেন্ডার হয়।"
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "ইনডেক্স ফাইলগুলি জায়গায় থাকে। GitQuire শুধুমাত্র এটি যোগ করা Git নিয়মটিকে সরিয়ে দেয়।"
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "ইন্টারফেসটি এখনও সেই ভাষাতেই আছে যেটি আপনি পড়ছিলেন। আপনার সংযোগ দেখে নিন, তারপর আবার চেষ্টা করতে রিলোড করুন।"
@@ -7963,21 +7906,6 @@ msgstr "অর্থভিত্তিক অনুসন্ধান চাল�
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "আপনি যা পড়েন তা স্পষ্ট, নির্ভরযোগ্য নিবন্ধে রূপ দিন। একটি উৎস সংরক্ষণ করুন, তার অর্থ বুঝুন, তারপর চূড়ান্ত সংস্করণটি রেখে দিন যাতে পরে তার উপর ভরসা করতে পারেন।"
-
-msgid "Turning it off"
-msgstr "এটা বন্ধ করা"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "সূচী রক্ষণাবেক্ষণ বন্ধ করা যায়নি কারণ GitQuire প্রকল্প সার্ভারে পৌঁছাতে পারেনি। প্রকল্প পুনরায় সংযুক্ত হলে আবার চেষ্টা করুন।"
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "সূচী রক্ষণাবেক্ষণ বন্ধ করা যায়নি কারণ GitQuire Git মার্জ নিয়ম আপডেট করতে পারেনি। Git এবং .gitattributes চেক করুন, তারপর আবার চেষ্টা করুন।"
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "সূচী রক্ষণাবেক্ষণ বন্ধ করা যায়নি কারণ .gitattributes ফাইলের GitQuire অংশটি সম্পাদনা করা হয়েছে বা অসম্পূর্ণ। সেই অংশটি সরিয়ে দিন, তারপর আবার চেষ্টা করুন।"
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "সূচী রক্ষণাবেক্ষণ বন্ধ করা যায়নি কারণ প্রকল্প সেটিং সংরক্ষণ করা যায়নি। প্রকল্প ফাইল অনুমতি পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।"
 
 msgid "Type"
 msgstr "ধরন"

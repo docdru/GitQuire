@@ -666,10 +666,6 @@ export const SERVICE_WRITER: WriterIdentity = {
   email: 'service@openknowledge.local',
 };
 
-/**
- * Deliberately NOT `SERVICE_WRITER`: that one is the fallback for work with no contributor behind
- * it, and precedent #25 reserves it for exactly that.
- */
 export const GQ_GENERATOR_WRITER: WriterIdentity = {
   id: GQ_GENERATOR_WRITER_ID,
   name: SYSTEM_WRITER_DISPLAY_NAMES.generator,
