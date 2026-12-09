@@ -209,13 +209,13 @@ import {
 import { tracedMkdirSync, tracedRenameSync, tracedWriteFileSync } from './fs-traced.ts';
 import { withParentLock } from './git-handle.ts';
 import { isPathTrackedInGit } from './git-tracked-paths.ts';
-import type { GitMoveLinkRewriter, GitPageRenamesResult } from './gitquire/git-heading-renames.ts';
 import {
   type AgentHeadingLinkWriter,
   agentWriterActor,
   createAgentHeadingLinkFollower,
   type MissingHeadingLinks,
 } from './gitquire/agent-heading-links.ts';
+import type { GitMoveLinkRewriter, GitPageRenamesResult } from './gitquire/git-heading-renames.ts';
 import {
   AGENT_SESSION_CAPACITY_DETAIL,
   AGENT_SESSION_CAPACITY_EXTENSIONS,
