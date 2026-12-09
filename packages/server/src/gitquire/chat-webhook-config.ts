@@ -29,6 +29,8 @@ const KEY_RETRY_MS = 60_000;
 
 export const UNREADABLE_WEBHOOK_TEXT =
   "The wiki's own chat address can no longer be read; replace it in Wiki administration.";
+export const KEY_UNAVAILABLE_TEXT =
+  "GitQuire could not get the key that opens the wiki's chat address; it tries again in a minute.";
 export const DAMAGED_WEBHOOK_TEXT =
   "The wiki's chat setting is damaged, so nothing is posted; set it again in Wiki administration.";
 
@@ -61,11 +63,9 @@ export function createChatWebhookKey(
         failedAt = undefined;
         return value;
       })
-      .catch((err: unknown) => {
+      .catch(() => {
         failedAt = now();
-        failure = `GitQuire could not get the key that opens the wiki's chat address: ${
-          err instanceof Error ? err.message : String(err)
-        }`;
+        failure = KEY_UNAVAILABLE_TEXT;
         return undefined;
       })
       .finally(() => {
