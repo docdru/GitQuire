@@ -2789,6 +2789,13 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     return renamedAssets;
   }
 
+  function headingRenameScanSet(
+    targetDocName: string,
+    docNames: readonly string[],
+  ): Promise<ReadonlySet<string>> {
+    return renameScanSet([targetDocName], docNames);
+  }
+
   async function renameScanSet(
     targetDocNames: readonly string[],
     docNames: readonly string[],
@@ -2846,7 +2853,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
         async (span) => {
           const docNames = [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b));
           const lookup = buildProjectWikiLinkLookup(docNames);
-          const scanSet = new Set(await renameScanSet([rename.docName], docNames));
+          const scanSet = new Set(await headingRenameScanSet(rename.docName, docNames));
           if (includeSourcePage) scanSet.add(rename.docName);
           const candidates: string[] = [];
           for (const docName of docNames) {
