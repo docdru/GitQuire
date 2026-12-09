@@ -13,11 +13,7 @@ function buildGroup() {
 describe('createWorkspaceToolsRoutes table', () => {
   test('registers exactly the three workspace-tool paths', () => {
     expect([...buildGroup().paths].sort()).toEqual(
-      [
-        '/api/search',
-        '/api/saved-themes',
-        '/api/saved-theme',
-      ].sort(),
+      ['/api/search', '/api/saved-themes', '/api/saved-theme'].sort(),
     );
   });
 

@@ -31,11 +31,7 @@ export interface WorkspaceToolsRouteDeps {
 }
 
 export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRouteGroup {
-  const {
-    homeDirOverride,
-    savedThemeLockTimeoutMs,
-    searchService,
-  } = deps;
+  const { homeDirOverride, savedThemeLockTimeoutMs, searchService } = deps;
 
   const handleSavedThemesList = withValidation(
     EmptyRequestSchema,
