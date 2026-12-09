@@ -95,6 +95,11 @@ describe('two hosts in one front door', () => {
     expect(await upgrade(r, '/w/github/team/g/collab', github)).toBe(
       'HTTP/1.1 101 Switching Protocols',
     );
+    for (const internal of ['/api/gitquire/status', '/api/gitquire/%73ync-now']) {
+      expect(await upgrade(r, `/w/github/team/g${internal}`, github)).toBe(
+        'HTTP/1.1 404 Not Found',
+      );
+    }
     expect(r.hosts.forgejo.asked).toEqual([]);
   });
 

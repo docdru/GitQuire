@@ -16,7 +16,7 @@ import {
   sendJson,
   wantsHtml,
 } from '../http-util.ts';
-import { INTERNAL_REQUEST_HEADER } from '../internal-request.ts';
+import { INTERNAL_REQUEST_HEADER, isInternalOnlyPath } from '../internal-request.ts';
 import type { PersonRoutes } from '../people/person-routes.ts';
 import { PERSON_TICKET_HEADER, type PersonTickets } from '../people/ticket.ts';
 import { proxyRequest, proxyUpgrade } from '../process-pool/forward.ts';
@@ -36,6 +36,11 @@ import {
   safeEqual,
   serializeCookie,
 } from '../signed-cookie.ts';
+import { createStatusActions, type StatusAdmin } from '../status/actions.ts';
+import { type StatusEvents, wikiLabel } from '../status/events.ts';
+import type { StatusViewer } from '../status/page.ts';
+import type { StatusEventKind, StatusReport } from '../status/report.ts';
+import { answerStatus, isStatusRoute } from '../status/routes.ts';
 import type { DoorPerson, OpenDecision } from './access.ts';
 import type { DoorAgents } from './agents.ts';
 import { allowedOwnersSentence, ownerAllowed, pinAllowedOwner } from './allowed-owners.ts';
@@ -176,10 +181,13 @@ export interface FrontDoorDeps {
   personRoutes?: PersonRoutes;
   readAccountAddress?: (entry: DoorHostEntry, person: HostPerson, token: string) => Promise<void>;
   appFiles?: AppFiles;
+  events?: StatusEvents;
+  collectStatus?: () => Promise<StatusReport>;
   log: GateLogger;
   now?: () => number;
   randomState?: () => string;
   listDeadlineMs?: number;
+  recordStatusEvent?: (kind: StatusEventKind, text: string, wiki?: string) => void;
 }
 
 export interface FrontDoor {
@@ -359,6 +367,35 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
 
   function isServerAdmin(user: DoorSessionUser): boolean {
     return isAdminOn(primary, user);
+  }
+
+  function statusViewer(accounts: Accounts): StatusViewer {
+    return {
+      hosts: hosts.list().flatMap((entry) => {
+        const person = accounts.get(entry.key)?.person;
+        if (person === undefined || !isAdminOn(entry, person)) return [];
+        return [
+          { key: entry.key, label: entry.names.label, admins: [...entry.settings.serverAdmins] },
+        ];
+      }),
+    };
+  }
+
+  const statusActions = createStatusActions({
+    externalUrl: settings.externalUrl,
+    processes,
+    record: deps.recordStatusEvent ?? deps.events?.record,
+    log: deps.log,
+  });
+
+  function statusAdmin(accounts: Accounts): StatusAdmin {
+    return {
+      any: hosts.list().some((entry) => {
+        const person = accounts.get(entry.key)?.person;
+        return person !== undefined && isAdminOn(entry, person);
+      }),
+      loginFor: (key) => adminSeatOf(accounts, key)?.seat.person.login,
+    };
   }
 
   function ownersSentence(): string {
@@ -1221,10 +1258,24 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     req: IncomingMessage,
     wiki: WikiRecord,
     err: unknown,
+    login: string,
   ): void {
     const closed = err instanceof WikiClosedError;
     const busy = err instanceof ServerBusyError;
     deps.log.warn({ err, wiki: wiki.key }, '[gitquire-door] could not start a wiki');
+    if (busy) {
+      deps.events?.record(
+        'busy',
+        `Answered "server busy" to ${login} opening ${wikiLabel(wiki)}.`,
+        wiki.key,
+      );
+    } else if (!closed) {
+      deps.events?.record(
+        'start-failed',
+        `${wikiLabel(wiki)} could not be started: ${err instanceof Error ? err.message : String(err)}`,
+        wiki.key,
+      );
+    }
     if (res.headersSent) {
       res.destroy();
       return;
@@ -1269,11 +1320,15 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       closedAnswer(req, res, wiki, seat, decision);
       return;
     }
+    if (isInternalOnlyPath(rawPathAndSearch(path).path)) {
+      sendJson(res, 404, { error: 'not-found' });
+      return;
+    }
     let socket: string;
     try {
       socket = await processes.ensure(wiki);
     } catch (err) {
-      unavailable(res, req, wiki, err);
+      unavailable(res, req, wiki, err, user.login);
       return;
     }
     processes.touch(wiki.key);
@@ -1341,6 +1396,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
         ...(signedInAs === undefined ? {} : { signedInAs }),
         canReplaceToken: false,
         canRemove: false,
+        statusLink: deps.collectStatus !== undefined && statusViewer(accounts).hosts.length > 0,
       }),
     );
   }
@@ -1705,6 +1761,19 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     }
 
     const { path } = pathOf(req);
+    if (deps.collectStatus !== undefined && isStatusRoute(path, req.method)) {
+      const viewer = statusViewer(accounts);
+      if (viewer.hosts.length > 0) {
+        answerStatus(res, path, {
+          collect: deps.collectStatus,
+          viewer,
+          now: now(),
+          done: new URLSearchParams(search).get('done') ?? undefined,
+          fail,
+        });
+        return;
+      }
+    }
     if (deps.agents?.handle(req, res, path, search) === true) return;
     if (path.startsWith('/auth/')) {
       handleAuth(req, res, path, search);
@@ -1714,6 +1783,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       handleApi(req, res, path);
       return;
     }
+    if (statusActions(req, res, path, statusAdmin(accounts))) return;
     if (handlePages(req, res, path, accounts, fail)) return;
     if (path === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
       if (!signedIn) {
@@ -1775,7 +1845,11 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       return;
     }
     const resolved = resolveWiki(address);
-    if (resolved === undefined || resolved.rest === '') {
+    if (
+      resolved === undefined ||
+      resolved.rest === '' ||
+      isInternalOnlyPath(rawPathAndSearch(resolved.rest).path)
+    ) {
       refuseUpgrade(socket, '404 Not Found');
       return;
     }

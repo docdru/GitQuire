@@ -42,7 +42,6 @@ export interface GuardedFetchFailure {
 
 export type GuardedFetchResult = GuardedFetchSuccess | GuardedFetchFailure;
 
-/** @lintignore Referenced by the exported HostResolver type; no direct importer. */
 export interface ResolvedAddress {
   address: string;
   family: 4 | 6;
@@ -68,7 +67,7 @@ interface AdmittedTarget {
 
 type AdmitResult = { ok: true; target: AdmittedTarget } | { ok: false; reason: GuardRejectReason };
 
-const defaultResolve: HostResolver = async (hostname) => {
+export const resolveHostAddresses: HostResolver = async (hostname) => {
   const records = await lookup(hostname, { all: true, family: 0 });
   return records.map((record) => ({
     address: record.address,
@@ -139,7 +138,7 @@ async function admit(
   };
 }
 
-function pinnedLookup(pinned: ResolvedAddress): LookupFunction {
+export function pinnedLookup(pinned: ResolvedAddress): LookupFunction {
   return (_hostname, options, callback) => {
     if (options.all) {
       callback(null, [{ address: pinned.address, family: pinned.family }]);
@@ -311,7 +310,7 @@ export async function guardedFetch(
   const maxBytes = options.maxBytes ?? DEFAULT_MAX_BYTES;
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const maxRedirects = options.maxRedirects ?? DEFAULT_MAX_REDIRECTS;
-  const resolve = options.resolve ?? defaultResolve;
+  const resolve = options.resolve ?? resolveHostAddresses;
   const isAddressAllowed = options.isAddressAllowed ?? isPublicUnicastIp;
 
   const signal = AbortSignal.timeout(timeoutMs);

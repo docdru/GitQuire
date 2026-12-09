@@ -98,7 +98,6 @@
     "tests/stress/_helpers/loop-markers.ts",
     "tests/stress/_helpers/prebuilt",
     "tests/stress/_helpers/reuse",
-    "tests/stress/_helpers/subscribe-card.ts",
     "tests/stress/_helpers/theme-fade.ts"
   ],
   "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.test.tsx"]

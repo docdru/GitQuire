@@ -1,6 +1,7 @@
 import { MASCOT_EYES, MASCOT_OUTLINE_PATH } from '@gitquire/core/gitquire/mascot';
 import type { HostKind } from '../host/types.ts';
 import { escapeHtml, htmlDocument } from '../http-util.ts';
+import { ADMIN_STATUS_PAGE } from '../status/report.ts';
 import { type WikiRecord, wikiName, wikiPrefix } from './wiki-table.ts';
 
 export const ADD_WIKI_PAGE = '/add-wiki';
@@ -32,14 +33,14 @@ export interface HomeInput {
   signedInAs?: string;
   canReplaceToken: boolean;
   canRemove: boolean;
+  statusLink?: boolean;
 }
 
-const HOME_STYLE = [
-  ':root{color-scheme:light dark;--bg:#fff;--fg:#252525;--muted:#737373;--card:#fff;--border:#e5e5e5;--blob:#3784ff;--link:#2563eb;--pill:#3784ff1a;--warn:#b45309;--warn-bg:#fef3c7;--shadow:#0000000f}',
-  '@media (prefers-color-scheme:dark){:root{--bg:#1c1c1c;--fg:#fafafa;--muted:#a1a1a1;--card:#262626;--border:#ffffff1a;--blob:#69a3ff;--link:#69a3ff;--pill:#69a3ff26;--warn:#fbbf24;--warn-bg:#fbbf2420;--shadow:#0000004d}}',
+export const PAGE_BASE_STYLE = [
+  ':root{color-scheme:light dark;--bg:#fff;--fg:#252525;--muted:#737373;--card:#fff;--border:#e5e5e5;--blob:#3784ff;--link:#2563eb;--pill:#3784ff1a;--warn:#b45309;--warn-bg:#fef3c7;--ok:#15803d;--track:#f0f0f0;--shadow:#0000000f}',
+  '@media (prefers-color-scheme:dark){:root{--bg:#1c1c1c;--fg:#fafafa;--muted:#a1a1a1;--card:#262626;--border:#ffffff1a;--blob:#69a3ff;--link:#69a3ff;--pill:#69a3ff26;--warn:#fbbf24;--warn-bg:#fbbf2420;--ok:#4ade80;--track:#ffffff14;--shadow:#0000004d}}',
   '*{box-sizing:border-box}',
   'body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}',
-  'main{max-width:56rem;margin:0 auto;padding:12vh 1.5rem 3rem;display:flex;flex-direction:column;gap:2.5rem}',
   'a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}',
   'code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em}',
   'header{display:flex;align-items:center;gap:1rem}',
@@ -53,6 +54,12 @@ const HOME_STYLE = [
   '@keyframes mascot-squish{0%,28%,38%,100%{transform:scale(1,1)}30%{transform:scale(1.02,.97)}33%{transform:scale(.99,1.02)}36%{transform:scale(1,1)}}',
   '@media (prefers-reduced-motion:reduce){.mascot-body,.mascot-eye{animation:none}}',
   '.label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .75rem}',
+  'footer{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.8rem;color:var(--muted);border-top:1px solid var(--border);padding-top:1rem}',
+  'footer p{margin:0}',
+].join('');
+
+const HOME_STYLE = `${PAGE_BASE_STYLE}${[
+  'main{max-width:56rem;margin:0 auto;padding:12vh 1.5rem 3rem;display:flex;flex-direction:column;gap:2.5rem}',
   '.wikis{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}',
   '.card{height:100%;display:flex;flex-direction:column;gap:.5rem;padding:1.25rem;border:1px solid var(--border);border-radius:1rem;background:var(--card);color:inherit}',
   'a.card{transition:border-color .15s,box-shadow .15s,transform .15s}a.card:hover{text-decoration:none;border-color:var(--muted);box-shadow:0 1px 3px var(--shadow)}a.card:active{transform:translateY(1px)}',
@@ -71,15 +78,13 @@ const HOME_STYLE = [
   'button{font:inherit;align-self:flex-start;padding:.25rem .75rem;border:1px solid var(--border);border-radius:.5rem;background:var(--card);color:inherit;cursor:pointer}',
   '.add{border-style:dashed;align-items:center;justify-content:center;flex-direction:row;color:var(--muted);min-height:6.5rem;font-size:.9rem}',
   '.add span{font-size:1.25rem;line-height:1;margin-right:.4rem}',
-  'footer{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.8rem;color:var(--muted);border-top:1px solid var(--border);padding-top:1rem}',
-  'footer p{margin:0}',
-].join('');
+].join('')}`;
 
 function mascotEye(cx: number): string {
   return `<ellipse class="mascot-eye" cx="${cx}" cy="${MASCOT_EYES.cy}" rx="${MASCOT_EYES.rx}" ry="${MASCOT_EYES.ry}"/>`;
 }
 
-const MASCOT = `<svg class="mascot" width="64" height="64" viewBox="0 0 30 30" overflow="visible" aria-hidden="true"><path class="mascot-body" d="${MASCOT_OUTLINE_PATH}"/>${mascotEye(MASCOT_EYES.leftCx)}${mascotEye(MASCOT_EYES.rightCx)}</svg>`;
+export const MASCOT = `<svg class="mascot" width="64" height="64" viewBox="0 0 30 30" overflow="visible" aria-hidden="true"><path class="mascot-body" d="${MASCOT_OUTLINE_PATH}"/>${mascotEye(MASCOT_EYES.leftCx)}${mascotEye(MASCOT_EYES.rightCx)}</svg>`;
 
 function unreadText(unread: number | undefined): string {
   if (unread === undefined || unread === 0) return '';
@@ -132,7 +137,11 @@ export function homeDocument(input: HomeInput): string {
       : 'Pick a wiki to open, or add another one.';
   const add = `<li><a class="card add" href="${ADD_WIKI_PAGE}"><span aria-hidden="true">+</span>Add a wiki</a></li>`;
   const who = input.signedInAs === undefined ? '' : `<p>${escapeHtml(input.signedInAs)}</p>`;
-  const body = `<main><header>${MASCOT}<div><h1>Your wikis</h1><p>${subtitle}</p></div></header><section aria-labelledby="wikis-label"><p class="label" id="wikis-label">Wikis</p><ul class="wikis">${items}${add}</ul></section><footer><div>${who}<p>${escapeHtml(input.hosts)}</p></div><a href="/auth/logout">Sign out</a></footer></main>`;
+  const signOut =
+    input.statusLink === true
+      ? `<p><a href="${ADMIN_STATUS_PAGE}">Server status</a> · <a href="/auth/logout">Sign out</a></p>`
+      : '<a href="/auth/logout">Sign out</a>';
+  const body = `<main><header>${MASCOT}<div><h1>Your wikis</h1><p>${subtitle}</p></div></header><section aria-labelledby="wikis-label"><p class="label" id="wikis-label">Wikis</p><ul class="wikis">${items}${add}</ul></section><footer><div>${who}<p>${escapeHtml(input.hosts)}</p></div>${signOut}</footer></main>`;
   return htmlDocument('Your wikis', HOME_STYLE, body);
 }
 

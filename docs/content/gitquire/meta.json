@@ -9,6 +9,7 @@
     "repository-sync",
     "forgejo",
     "several-wikis",
+    "server-status",
     "drafts",
     "comments",
     "comment-format",
@@ -21,6 +22,7 @@
     "phones-and-tablets",
     "security",
     "architecture",
-    "known-limits"
+    "known-limits",
+    "changelog"
   ]
 }

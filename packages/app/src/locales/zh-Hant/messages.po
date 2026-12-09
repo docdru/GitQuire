@@ -274,9 +274,6 @@ msgstr ""
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, other {# 個文件}}"
 
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, other {已附加 # 張圖片}}"
-
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, other {另有 # 位跨文件參與者}}"
 
@@ -1156,17 +1153,11 @@ msgstr "資產：{title}"
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
-msgid "Attach images"
-msgstr "附加圖片"
-
 msgid "Attachment details aren't available yet."
 msgstr ""
 
 msgid "Attachments"
 msgstr "附件"
-
-msgid "Attachments must total under 3 MB."
-msgstr "附件總大小必須小於 3 MB。"
 
 msgid "Authenticated as {login}."
 msgstr "已以 {login} 身分驗證。"
@@ -2530,9 +2521,6 @@ msgstr "拖曳 {patternText} 以重新排序"
 msgid "Drag item {0} to reorder"
 msgstr "拖曳項目 {0} 以重新排序"
 
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "拖放、貼上或附加最多 {MAX_ATTACHMENTS} 張圖片。"
-
 msgid "Due {label}"
 msgstr ""
 
@@ -2688,9 +2676,6 @@ msgstr "元素類型"
 
 msgid "Email"
 msgstr "電子郵件"
-
-msgid "Email address"
-msgstr "電子郵件地址"
 
 msgid "Email for mentions is not set up."
 msgstr ""
@@ -3153,9 +3138,6 @@ msgstr "上傳檔案失敗"
 msgid "Fastest, cheapest"
 msgstr ""
 
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "意見回饋功能目前無法使用。請稍後再試。"
-
 msgid "Fenced code block with monospace text."
 msgstr "使用等寬字體的圍欄程式碼區塊。"
 
@@ -3324,9 +3306,6 @@ msgstr ""
 msgid "Formatting"
 msgstr ""
 
-msgid "Formatting looked wrong"
-msgstr "排版看起來不對"
-
 msgid "Forward-links response did not match expected shape."
 msgstr "外連連結回應的結構與預期不符。"
 
@@ -3356,9 +3335,6 @@ msgstr "一般"
 
 msgid "Get an API key"
 msgstr ""
-
-msgid "Get product updates in your inbox."
-msgstr "把產品動態寄到你的信箱。"
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3473,9 +3449,6 @@ msgstr "移至第 {0} 行"
 msgid "Go to line {0} in {1}"
 msgstr "移至 {1} 的第 {0} 行"
 
-msgid "Good"
-msgstr "良好"
-
 msgid "Graph"
 msgstr "關係圖"
 
@@ -3502,9 +3475,6 @@ msgstr "guides/install 或 https://example.com"
 
 msgid "Hard break"
 msgstr "強制換行"
-
-msgid "Hard to use"
-msgstr "不好用"
 
 msgid "Header column on/off"
 msgstr ""
@@ -3647,9 +3617,6 @@ msgstr "主機"
 msgid "Hotkeys"
 msgstr "快速鍵"
 
-msgid "How do you like GitQuire?"
-msgstr "你覺得 GitQuire 如何？"
-
 msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
 msgstr "GitQuire 建立索引時等待每個嵌入請求的時間。搜尋請求每次嘗試的逾時時間固定為 8 秒，不受此設定影響。"
 
@@ -3684,7 +3651,7 @@ msgid "If an update arrives for something you are editing, you choose which vers
 msgstr "如果你正在編輯的東西收到更新，你可以像處理合併衝突那樣選擇要保留哪個版本。"
 
 msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
-msgstr ""
+msgstr "如果你使用 GitHub Enterprise Server，請在此新增其主機，讓 GitQuire 能夠登入並檢查託管在其中的存放庫的推送權限。"
 
 msgid "Ignore broken links in log.md"
 msgstr "忽略 log.md 中失效的連結"
@@ -4259,9 +4226,6 @@ msgstr ""
 msgid "Match case"
 msgstr "區分大小寫"
 
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "最多 {MAX_ATTACHMENTS} 個附件"
-
 msgid "Maximum text chunks per indexing request"
 msgstr "每次索引請求的最大文字區塊數"
 
@@ -4339,9 +4303,6 @@ msgstr "缺失"
 
 msgid "Missing {0} slot(s): {1}"
 msgstr "缺少 {0} 個色彩欄位：{1}"
-
-msgid "Missing a feature"
-msgstr "缺少某個功能"
 
 msgid "Missing file {identity}. Go to reference."
 msgstr "檔案 {identity} 不存在。前往引用位置。"
@@ -4522,9 +4483,6 @@ msgstr "已向上移動。"
 
 msgid "Multiple files use this theme name"
 msgstr "多個檔案使用這個主題名稱"
-
-msgid "my@email.com"
-msgstr "my@email.com"
 
 msgid "name"
 msgstr "名稱"
@@ -4763,9 +4721,6 @@ msgstr "還沒有樞紐頁面。等頁面累積起連入的關係圖連結，樞
 msgid "No icons match."
 msgstr "沒有相符的圖示。"
 
-msgid "No images added."
-msgstr "未新增任何圖片。"
-
 msgid "No Incoming"
 msgstr "沒有連入"
 
@@ -4955,9 +4910,6 @@ msgstr ""
 msgid "Not connected"
 msgstr "未連接"
 
-msgid "Not great"
-msgstr "不太好"
-
 msgid "Not in sidebar"
 msgstr "不在側邊欄中"
 
@@ -5071,9 +5023,6 @@ msgstr "只顯示已修改的"
 
 msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 msgstr "僅支援 PNG、JPEG、GIF 和 WebP 圖片（收到 {mimeType}）。"
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "只允許 PNG、JPEG 或 WebP 圖片。"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -5263,9 +5212,6 @@ msgstr "孤立頁模式"
 
 msgid "Orphans"
 msgstr "孤立頁"
-
-msgid "Other"
-msgstr "其他"
 
 msgid "Other (plain JSON)"
 msgstr ""
@@ -5508,15 +5454,6 @@ msgstr "純文字"
 msgid "Play Blob Run"
 msgstr "玩 Blob Run"
 
-msgid "Please choose Good or Not great."
-msgstr "請選「良好」或「不太好」。"
-
-msgid "Please enter a valid email address."
-msgstr "請輸入有效的電子郵件地址。"
-
-msgid "Please enter a valid email."
-msgstr "請輸入有效的電子郵件。"
-
 msgid "Plugins"
 msgstr "外掛"
 
@@ -5715,9 +5652,6 @@ msgstr ""
 msgid "Quote"
 msgstr "引用"
 
-msgid "Rate your experience"
-msgstr "為你的體驗評分"
-
 msgid "Re-authenticate with GitHub"
 msgstr "重新用 GitHub 驗證"
 
@@ -5834,9 +5768,6 @@ msgstr "重新載入這個分頁即可更新到最新。重新載入前會先儲
 
 msgid "Remove"
 msgstr "移除"
-
-msgid "Remove {0}"
-msgstr "移除 {0}"
 
 msgid "Remove {chip}"
 msgstr "移除 {chip}"
@@ -6388,9 +6319,6 @@ msgstr ""
 msgid "Send feedback"
 msgstr "傳送意見回饋"
 
-msgid "Sending"
-msgstr "正在傳送"
-
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "會送到 <0>{endpointHost}</0> 來產生你內容的嵌入向量。儲存在專案之外。"
 
@@ -6474,9 +6402,6 @@ msgstr "{fileName} 中的設定在同步中發生了變更，現已生效。你�
 
 msgid "Settings sections"
 msgstr "設定分區"
-
-msgid "Share your email for followups"
-msgstr "留下你的電子郵件以便我們跟進"
 
 msgid "Shared default"
 msgstr "分享的預設值"
@@ -6676,9 +6601,6 @@ msgstr "部分範本可能未列出，因為此知識庫的資料夾太多，無
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "可能已有人解決了 {filePath} 的衝突 — 請先查看文件的目前內容，再重做你的編輯。"
 
-msgid "Something broke"
-msgstr "有東西壞了"
-
 msgid "Something went wrong"
 msgstr "出了點問題"
 
@@ -6691,14 +6613,8 @@ msgstr "開啟「{docName}」時出了點問題。"
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "開啟這個檔案時出了點問題（HTTP {status}）。"
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "傳送你的意見回饋時出了點問題。請再試一次。"
-
 msgid "Something went wrong."
 msgstr ""
-
-msgid "Something went wrong. Please try again."
-msgstr "出了點問題。請再試一次。"
 
 msgid "Sort"
 msgstr ""
@@ -6796,9 +6712,6 @@ msgstr "狀態"
 msgid "Status"
 msgstr "狀態"
 
-msgid "Stay in the loop"
-msgstr "保持關注"
-
 msgid "Still loading"
 msgstr "仍在載入"
 
@@ -6837,15 +6750,6 @@ msgstr "樣式"
 
 msgid "Subfolder name"
 msgstr "子資料夾名稱"
-
-msgid "Subscribe"
-msgstr "訂閱"
-
-msgid "Subscribing..."
-msgstr "正在訂閱…"
-
-msgid "Subscriptions aren't available right now."
-msgstr "訂閱功能目前無法使用。"
 
 msgid "Suggestion menu navigation"
 msgstr "建議選單導覽"
@@ -6979,9 +6883,6 @@ msgstr "工作清單"
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
 
-msgid "Tell us more (optional)"
-msgstr "再多說一些（選填）"
-
 msgid "Template \"{label}\" deleted"
 msgstr "已刪除範本「{label}」"
 
@@ -7020,12 +6921,6 @@ msgstr "正在測試"
 
 msgid "Text"
 msgstr "文字"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "謝謝訂閱。請留意你的信箱，我們會寄出產品動態。"
-
-msgid "Thanks for the feedback!"
-msgstr "謝謝你的意見回饋！"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr ""
@@ -7680,9 +7575,6 @@ msgstr ""
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
-msgid "Too slow"
-msgstr "太慢了"
-
 msgid "Top linked pages"
 msgstr "被連結最多的頁面"
 
@@ -8089,9 +7981,6 @@ msgstr ""
 msgid "What gets created"
 msgstr "會建立什麼"
 
-msgid "What got in the way?"
-msgstr "是什麼卡住了你？"
-
 msgid "What is a starter pack?"
 msgstr "什麼是入門套件？"
 
@@ -8215,9 +8104,6 @@ msgstr "昨天"
 msgid "You are here"
 msgstr ""
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "你最多可以附加 {MAX_ATTACHMENTS} 張圖片。"
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "之後可以在<0>「設定 → 同步」</0>中變更。"
 
@@ -8250,12 +8136,6 @@ msgstr "你推送的頻率高於檢查更新的頻率。如果其他人也在這
 
 msgid "You're signed out — sign in to resume syncing."
 msgstr "你已登出——請登入以繼續同步。"
-
-msgid "You're subscribed!"
-msgstr "訂閱成功！"
-
-msgid "you@company.com"
-msgstr "you@company.com"
 
 msgid "Your {providerLabel} key"
 msgstr ""
