@@ -67,14 +67,11 @@ describe('ConnectingBanner terminal copy names the running channel CLI', () => {
     );
   });
 
-  test.each([['gq']])(
-    'an unreachable server offers %s status and diagnostic collection',
-    (command) => {
-      collabLastError = { kind: 'error', code: 'network' };
-      render(<ConnectingBanner />);
-      expect(screen.getByRole('alert').textContent).toContain(
-        `Couldn't reach collab server — network error (is \`${command} start\` running?). Try ${command} status or collect logs with ${command} diagnose bundle.`,
-      );
-    },
-  );
+  test.each([['gq']])('an unreachable server offers %s status', (command) => {
+    collabLastError = { kind: 'error', code: 'network' };
+    render(<ConnectingBanner />);
+    expect(screen.getByRole('alert').textContent).toContain(
+      `Couldn't reach collab server — network error (is \`${command} start\` running?). Try ${command} status.`,
+    );
+  });
 });

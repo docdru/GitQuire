@@ -1,0 +1,87 @@
+---
+title: Known limits
+icon: LuInfo
+description: What GitQuire does not do, what it costs to run, and what has not been tried by hand yet.
+---
+
+GitQuire is early software. This page says plainly where it stops, so you can decide before you
+rely on it.
+
+## One maintainer
+
+GitQuire has one maintainer. Issues and pull requests are read and answered when time allows; there
+is no promised response time and no paid support. Security reports go through
+[SECURITY.md](https://github.com/docdru/GitQuire/blob/main/.github/SECURITY.md) and are
+acknowledged within a few days.
+
+## Access is per repository
+
+A person sees and opens a wiki while they can write to its repository on the Git host, and then
+everything in it: every page, file and comment. There are no permissions per page or per
+folder, and no read-only access. To keep something from part of the team, put it in a separate
+repository and add it as a separate wiki. Anyone with write access to the repository can also
+change any file directly in Git. See
+[Who sees what](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#who-sees-what) and
+[Security](./security.mdx).
+
+## Every open wiki and draft is a process
+
+Each open wiki runs its own editor process, and each draft in use starts one more. They cost memory
+whether people type a lot or a little. Measured with the load test on 2 vCPU / 4 GB (see
+[Sizing](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#sizing)):
+
+| Part | Plan for |
+| --- | --- |
+| Front door | 250 MB |
+| Each open wiki | 400 MB with the default heap limit, 650 MB at 5,000 pages |
+| Each draft in use | 230 MB |
+
+In 4 GB that is about ten small wikis or 18 drafts. When memory is above 80 %, the server first puts
+the longest-idle wiki or draft to sleep; if none can sleep, it answers **"This server is busy. Try
+again in a minute."** instead of opening another one. In the load test that answer came at 10 to 11
+wikis open at once and at 16 to 18 drafts in use. A sleeping wiki wakes on the next visit, which
+takes a few seconds.
+
+On that machine the load test passed with 20 people typing in one page, 25 people signed in to one
+wiki and a wiki of 1,000 pages, each on its own. It failed at 50 people in one wiki and at 5,000
+pages (page list and search too slow), and five busy wikis at once were slower than its
+limits. Plan for more CPU and memory than that if your team is larger.
+
+## Git hosts
+
+| Host | State |
+| --- | --- |
+| GitHub | Supported, through a GitHub App ([GitHub sign-in](./github-sign-in.mdx)) |
+| Forgejo 15 or later | Supported ([Forgejo](./forgejo.mdx)) |
+| Gitea, Codeberg | May work, not tested and not promised |
+| GitLab | Not planned |
+
+Accounts on two hosts are never linked, and an AI connection reaches one host.
+
+## Docker image only
+
+GitQuire runs only as the Docker image `ghcr.io/docdru/gitquire`, for `linux/amd64` and
+`linux/arm64`. There is no install for running it directly on macOS, Windows or a Linux host, and no
+hosted service. See [Run with Docker](./run-with-docker.mdx).
+
+## Not tried by hand yet
+
+These are covered by automated tests or the load test at most, and nobody has checked them by hand
+in a real setup:
+
+- PDFs on a real phone.
+- Safari and Firefox (browser tests run in Chromium only).
+- The "This server is busy" page in a real browser.
+- Killing a wiki's process while someone types (the load test does this in a headless browser and
+  lost nothing, but not by hand).
+- Signing in with two hosts, GitHub and Forgejo, in the same browser.
+- Mention emails arriving in a real mailbox.
+
+If you try one of these, an [issue](https://github.com/docdru/GitQuire/issues) with what happened
+helps.
+
+## Languages
+
+The interface is written in English. It offers machine translations for several languages; about
+one string in five has no translation yet and shows in English, and no translation has been
+reviewed by a native reader. See [Translate the interface](../contribute/translations.mdx).

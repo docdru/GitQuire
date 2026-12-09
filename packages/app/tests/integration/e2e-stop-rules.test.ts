@@ -119,7 +119,6 @@ const NON_DEV_SERVER_SPAWN_SITES = [
   'packages/app/tests/stress/_helpers/prebuilt/prebuilt-dev-build.ts',
   'packages/app/tests/stress/_helpers/production-shell-server.ts',
   'packages/app/tests/stress/_helpers/reuse/reuse-run.test-helper.ts',
-  'packages/app/tests/stress/okf-generated-index-settings.e2e.ts',
 ] as const;
 const PINNED_SPAWN_SITES = [...DEV_SERVER_SPAWN_SITES, ...NON_DEV_SERVER_SPAWN_SITES].sort();
 

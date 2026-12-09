@@ -18,6 +18,7 @@ The standalone clone experience must keep working: a fresh clone installs, build
 ## Start Here
 
 - Read [README.md](./README.md) for the project overview.
+- Read [Architecture in 10 minutes](./docs/content/gitquire/architecture.mdx) for how the front door, wiki and draft processes, sync, MCP and AI chat fit together, and where to start for common changes.
 - Read [CONTRIBUTING.md](./CONTRIBUTING.md) before changing public PR flow, dependencies, or exported docs.
 - Use pnpm 12 or newer. Corepack and npm need a Node.js to provide it, such as the `.node-version` release; the standalone installer needs none. pnpm commands run the Node.js version `package.json`'s `devEngines.runtime` pins, which equals `.node-version`; select `.node-version` yourself before running `node` directly.
 - This repo does not use code comments. Read [Comment policy](#comment-policy) before writing any.
