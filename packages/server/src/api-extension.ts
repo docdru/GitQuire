@@ -281,6 +281,7 @@ import {
 import {
   createWikiRenameContext,
   type HeadingRename,
+  type HeadingRenameOptions,
   rewriteAssetReferencesForRename,
   rewriteHeadingLinks,
   rewriteWikiLinksForRenameMap,
@@ -2805,23 +2806,35 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
 
   async function _performHeadingRename(
     rename: HeadingRename,
+    options: HeadingRenameOptions = {},
   ): Promise<{ rewrittenDocs: ManagedRenameRewrittenDoc[] }> {
+    const includeSourcePage = options.includeSourcePage === true;
+    const rewriteOptions = { includeSourcePage };
     return runSerialized(async () =>
       withSpan(
         'rename.executeHeadingRewrites',
-        { attributes: { 'rename.kind': 'heading' } },
+        {
+          attributes: {
+            'rename.kind': 'heading',
+            'rename.origin': options.origin ?? 'editor',
+            'rename.include_source_page': includeSourcePage,
+          },
+        },
         async (span) => {
           const docNames = [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b));
           const lookup = buildProjectWikiLinkLookup(docNames);
-          const scanSet = await headingRenameScanSet(rename.docName, docNames);
+          const scanSet = new Set(await headingRenameScanSet(rename.docName, docNames));
+          if (includeSourcePage) scanSet.add(rename.docName);
           const candidates: string[] = [];
           for (const docName of docNames) {
             if (!scanSet.has(docName)) continue;
-            if (docName === rename.docName) continue;
+            if (docName === rename.docName && !includeSourcePage) continue;
             if (isPersistenceExcludedDoc(docName) || isDocNameContentExcluded(docName)) continue;
             const content = readCurrentDocumentContent(docName);
             if (typeof content !== 'string') continue;
-            if (rewriteHeadingLinks(content, docName, rename, lookup).rewrites > 0) {
+            if (
+              rewriteHeadingLinks(content, docName, rename, lookup, rewriteOptions).rewrites > 0
+            ) {
               candidates.push(docName);
             }
           }
@@ -2839,7 +2852,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             );
             const content = readCurrentDocumentContent(docName);
             if (typeof content !== 'string') continue;
-            const rewritten = rewriteHeadingLinks(content, docName, rename, lookup);
+            const rewritten = rewriteHeadingLinks(content, docName, rename, lookup, rewriteOptions);
             if (rewritten.rewrites === 0) continue;
             pending.push({ docName, ...rewritten });
           }
@@ -2854,7 +2867,13 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             if (document) {
               document.transact(() => {
                 const ytext = document.getText('source');
-                result = rewriteHeadingLinks(ytext.toString(), entry.docName, rename, lookup);
+                result = rewriteHeadingLinks(
+                  ytext.toString(),
+                  entry.docName,
+                  rename,
+                  lookup,
+                  rewriteOptions,
+                );
                 if (result.rewrites === 0) return;
                 composeAndWriteRawBody(document, result.markdown, 'managed-rename', false);
               }, MANAGED_RENAME_ORIGIN);
@@ -2862,7 +2881,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
               const latest = readCurrentDocumentContent(entry.docName);
               result =
                 typeof latest === 'string'
-                  ? rewriteHeadingLinks(latest, entry.docName, rename, lookup)
+                  ? rewriteHeadingLinks(latest, entry.docName, rename, lookup, rewriteOptions)
                   : { markdown: '', rewrites: 0 };
             }
             if (result.rewrites === 0) continue;

@@ -1912,6 +1912,9 @@ msgstr "सिंक वरीयता नहीं सहेजी जा स�
 msgid "Could not start creating a new item"
 msgstr "नया आइटम बनाना शुरू नहीं किया जा सका"
 
+msgid "Could not update links to the renamed heading"
+msgstr "नाम बदले गए शीर्षक के लिंक अपडेट नहीं किए जा सके"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "अन्य पेजों में नाम बदले गए शीर्षक के लिंक अपडेट नहीं किए जा सके"
 
