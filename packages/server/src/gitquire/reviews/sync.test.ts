@@ -342,7 +342,53 @@ describe('review mirror on GitHub', () => {
     await mirror().run(slug);
     expect(store.thread(slug, thread.id)?.comments).toHaveLength(2);
     await mirror().run(slug);
+    expect(store.thread(slug, thread.id)?.comments).toHaveLength(2);
+    clock += 6 * 60_000;
+    await mirror().run(slug);
     expect(store.thread(slug, thread.id)?.comments.map((entry) => entry.body)).toEqual(['Why?']);
+  });
+
+  it('never deletes a fresh comment that a lagging host list does not show yet', async () => {
+    const slug = await draftWithPage();
+    const thread = comment(slug, 'First paragraph', 'Mine');
+    const realThreads = host?.threads;
+    if (host !== undefined) host.threads = async () => [];
+    await mirror().run(slug);
+    await mirror().run(slug);
+    await mirror().run(slug);
+    expect(store.thread(slug, thread.id)?.comments.map((entry) => entry.body)).toEqual(['Mine']);
+    if (host !== undefined && realThreads !== undefined) host.threads = realThreads;
+    clock += 6 * 60_000;
+    await mirror().run(slug);
+    expect(store.thread(slug, thread.id)?.host?.synced).toBe('yes');
+  });
+
+  it('keeps threads waiting, not failed, while the pull request cannot be opened yet', async () => {
+    const slug = await draftWithPage();
+    const thread = comment(slug, 'First paragraph', 'Early');
+    const ensure = drafts.ensurePull;
+    drafts.ensurePull = async () => {
+      throw new GitHubRequestError(422, 'No commits between main and draft/plan');
+    };
+    rebuildSync();
+    await mirror().run(slug);
+    expect(store.thread(slug, thread.id)?.host?.synced).toBe('pending');
+    drafts.ensurePull = ensure;
+    rebuildSync();
+    await mirror().run(slug);
+    expect(store.thread(slug, thread.id)?.host?.synced).toBe('yes');
+  });
+
+  it("does not take a pasted marker from a person for GitQuire's own echo", async () => {
+    const slug = await draftWithPage();
+    const thread = comment(slug, 'First paragraph', 'Why?');
+    await mirror().run(slug);
+    host?.personReply(0, 'mallory', `Copied <!-- gq:${thread.id} --><!-- gq:rc-000000 -->`);
+    await mirror().run(slug);
+    expect(store.thread(slug, thread.id)?.comments.map((entry) => entry.login)).toEqual([
+      'anna',
+      'mallory',
+    ]);
   });
 
   it('mirrors local replies, edits, deletes and resolve, and imports a resolve by a person', async () => {

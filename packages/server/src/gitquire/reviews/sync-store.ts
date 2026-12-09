@@ -10,6 +10,7 @@ export interface CommentLink {
   sent: string;
   hostUpdatedAt: string;
   missing?: number;
+  missingSince?: number;
   gone?: boolean;
 }
 

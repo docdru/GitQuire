@@ -34,6 +34,8 @@ import type {
 const SYNC_BACKOFF_MS: readonly number[] = [10_000, 30_000, 120_000, 600_000, 1_800_000];
 const MAX_REFUSED_ATTEMPTS = 5;
 const MISSING_BEFORE_DELETE = 2;
+const MISSING_GRACE_MS = 5 * 60 * 1000;
+const COMMIT_SHA_RE = /^[0-9a-f]{40,64}$/;
 const KEEP_SENT_VERDICTS = 200;
 const DEFAULT_DEBOUNCE_MS = 500;
 
@@ -140,7 +142,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
   function isOurs(comment: HostComment): boolean {
     if (!hasMarker(comment.body)) return false;
     const bot = syncStore.botLogin();
-    return bot === undefined || comment.bot || sameLogin(comment.login, bot);
+    return bot === undefined ? comment.bot : sameLogin(comment.login, bot);
   }
 
   function mutate(slug: string, id: string, change: (thread: ReviewThread) => void): void {
@@ -211,8 +213,16 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     });
   }
 
+  async function remoteHead(ctx: RunContext): Promise<string | undefined> {
+    if (ctx.head === undefined) {
+      const head = await deps.remoteHead(ctx.draft.branch);
+      if (head !== undefined && COMMIT_SHA_RE.test(head)) ctx.head = head;
+    }
+    return ctx.head;
+  }
+
   async function headOf(ctx: RunContext): Promise<string> {
-    ctx.head ??= await deps.remoteHead(ctx.draft.branch);
+    await remoteHead(ctx);
     if (ctx.head === undefined) {
       throw new GitHubRequestError(409, 'The draft branch is not on the host yet.');
     }
@@ -496,7 +506,9 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     if (comments.length === 0 || !isPagePath(host.path)) return;
     const lines = host.file ? undefined : (host.lines ?? host.originalLines);
     const sha =
-      host.lines === undefined && host.originalSha !== undefined
+      host.lines === undefined &&
+      host.originalSha !== undefined &&
+      COMMIT_SHA_RE.test(host.originalSha)
         ? host.originalSha
         : host.side === 'old'
           ? ctx.draft.baseSha
@@ -667,11 +679,15 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
       if (link.gone === true) continue;
       if (seen.has(link.hostId)) {
         delete link.missing;
+        delete link.missingSince;
         continue;
       }
       if (partial.has(link.thread)) continue;
       link.missing = (link.missing ?? 0) + 1;
-      if (link.missing < MISSING_BEFORE_DELETE) continue;
+      link.missingSince ??= now();
+      if (link.missing < MISSING_BEFORE_DELETE || now() - link.missingSince < MISSING_GRACE_MS) {
+        continue;
+      }
       delete sync.links[cid];
       const set = removals.get(link.thread) ?? new Set<string>();
       set.add(cid);
@@ -701,7 +717,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
       for (const comment of host.comments) seen.add(comment.id);
       const local = matchLocal(slug, host, syncStore.draft(slug));
       if (local === undefined) {
-        ctx.head ??= await deps.remoteHead(ctx.draft.branch).catch(() => undefined);
+        await remoteHead(ctx).catch(() => undefined);
         createImported(ctx, host);
         continue;
       }
@@ -715,7 +731,9 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
       if (verdict.login === '' || (bot !== undefined && sameLogin(verdict.login, bot))) continue;
       const key = verdict.login.toLowerCase();
       const before = latest.get(key);
-      if (before !== undefined && before.at > verdict.at) continue;
+      if (before !== undefined && (Date.parse(before.at) || 0) > (Date.parse(verdict.at) || 0)) {
+        continue;
+      }
       latest.set(key, {
         login: verdict.login,
         verdict: verdict.verdict,
@@ -752,9 +770,13 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
       let pull = draft.pull;
       if (pull === undefined) {
         if (!needsPull(slug)) return;
-        pull = await deps.openPull(slug);
+        pull = await deps.openPull(slug).catch((err: unknown) => {
+          if (err instanceof HostRateLimitError) throw err;
+          log.warn({ err, draft: slug }, '[gitquire-reviews] no pull request for the draft yet');
+          return undefined;
+        });
         if (pull === undefined) {
-          markWaiting(slug, 'failed');
+          markWaiting(slug, 'pending');
           retryLater(slug);
           return;
         }

@@ -224,11 +224,18 @@ describe('Forgejo review mirror', () => {
       if (call.path.includes('/reviews?')) {
         return { status: 200, body: [{ id: 12, comments_count: 1, updated_at: 'u1' }] };
       }
+      if (call.method === 'DELETE') return { status: 204 };
       return { status: 200, body: [BOT_COMMENT] };
     }, calls);
-    await api.threads(1);
-    await api.threads(1);
+    expect((await api.threads(1))[0]?.complete).toBe(true);
+    const cached = await api.threads(1);
+    expect(cached[0]?.complete).toBe(false);
     expect(calls.filter((call) => call.path.endsWith('/comments'))).toHaveLength(1);
+    await api.remove(1, { threadId: '12:5:0:a.md', path: 'a.md' }, 99);
+    expect((await api.threads(1))[0]?.complete).toBe(true);
+    expect(
+      calls.filter((call) => call.method === 'GET' && call.path.endsWith('/comments')),
+    ).toHaveLength(2);
   });
 
   it('imports approvals and change requests by people, not dismissed ones or GitQuire posts (RV4)', async () => {

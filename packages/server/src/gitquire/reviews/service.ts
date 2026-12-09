@@ -197,7 +197,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     for (const review of [...local, ...host]) {
       const key = review.login.toLowerCase();
       const before = latest.get(key);
-      if (before === undefined || before.at <= review.at) latest.set(key, review);
+      if (before === undefined || (Date.parse(before.at) || 0) <= (Date.parse(review.at) || 0)) {
+        latest.set(key, review);
+      }
     }
     return [...latest.values()].map((review): Verdict => {
       const atSha = review.atSha;

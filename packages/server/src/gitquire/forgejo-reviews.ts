@@ -13,7 +13,7 @@ import {
   type PostedComment,
 } from './reviews/host.ts';
 
-const REVIEW_CACHE_MS = 10 * 60 * 1000;
+const REVIEW_CACHE_MS = 5 * 60 * 1000;
 const PAGE = 50;
 const MAX_PAGES = 20;
 
@@ -108,6 +108,10 @@ export function createForgejoReviews(
     return key;
   }
 
+  function forget(pull: number, review: number): void {
+    cache.delete(`${pull}:${review}`);
+  }
+
   async function reviewComments(pull: number, review: number): Promise<RawComment[]> {
     const answer = await call(`${repoPath}/pulls/${pull}/reviews/${review}/comments`);
     if (answer.status !== 200 || !Array.isArray(answer.body)) {
@@ -177,6 +181,7 @@ export function createForgejoReviews(
 
   async function reply(pull: number, thread: HostThreadRef, body: string): Promise<PostedComment> {
     const key = keyOf(thread);
+    forget(pull, key.review);
     const position =
       key.position > 0 ? { new_position: key.position } : { old_position: key.originalPosition };
     const answer = await call(`${repoPath}/pulls/${pull}/reviews/${key.review}/comments`, {
@@ -191,6 +196,7 @@ export function createForgejoReviews(
 
   async function remove(pull: number, thread: HostThreadRef, commentId: number): Promise<void> {
     const key = keyOf(thread);
+    forget(pull, key.review);
     const answer = await call(
       `${repoPath}/pulls/${pull}/reviews/${key.review}/comments/${commentId}`,
       { method: 'DELETE' },
@@ -206,6 +212,7 @@ export function createForgejoReviews(
     commentId: number,
     body: string,
   ): Promise<PostedComment> {
+    forget(pull, keyOf(thread).review);
     if (issueScope) {
       const answer = await call(`${repoPath}/issues/comments/${commentId}`, {
         method: 'PATCH',
@@ -233,24 +240,28 @@ export function createForgejoReviews(
     if (answer.status !== 200) refused(answer, 'Posting the verdict on Forgejo');
   }
 
-  async function commentsOf(pull: number, review: Record<string, unknown>): Promise<RawComment[]> {
+  async function commentsOf(
+    pull: number,
+    review: Record<string, unknown>,
+  ): Promise<{ comments: RawComment[]; cached: boolean }> {
     const id = review.id as number;
     const cacheKey = `${pull}:${id}`;
     const key = `${text(review.updated_at)}|${count(review.comments_count)}`;
     const cached = cache.get(cacheKey);
     if (cached !== undefined && cached.key === key && now() - cached.at < REVIEW_CACHE_MS) {
-      return cached.comments;
+      return { comments: cached.comments, cached: true };
     }
     const comments = await reviewComments(pull, id);
     cache.set(cacheKey, { key, at: now(), comments });
-    return comments;
+    return { comments, cached: false };
   }
 
   async function threads(pull: number): Promise<HostThread[]> {
-    const grouped = new Map<string, { key: ThreadKey; comments: RawComment[] }>();
+    const grouped = new Map<string, { key: ThreadKey; comments: RawComment[]; cached: boolean }>();
     for (const review of await reviews(pull)) {
       if (typeof review.id !== 'number' || count(review.comments_count) === 0) continue;
-      for (const comment of await commentsOf(pull, review)) {
+      const listed = await commentsOf(pull, review);
+      for (const comment of listed.comments) {
         if (comment.path === '') continue;
         const key: ThreadKey = {
           review: review.id,
@@ -259,7 +270,7 @@ export function createForgejoReviews(
           path: comment.path,
         };
         const id = forgejoThreadId(key);
-        const group = grouped.get(id) ?? { key, comments: [] };
+        const group = grouped.get(id) ?? { key, comments: [], cached: listed.cached };
         group.comments.push(comment);
         grouped.set(id, group);
       }
@@ -280,7 +291,7 @@ export function createForgejoReviews(
         file: false,
         ...(line > 0 ? { lines: [line, line] as [number, number] } : {}),
         resolvedBy: comments[0]?.resolver ?? null,
-        complete: true,
+        complete: !group.cached,
         comments: comments.map((comment) => comment.comment),
       };
     });
