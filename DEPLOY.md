@@ -102,9 +102,9 @@ Run exactly one container per volume. Health checks: `GET /healthz` and `GET /re
 Start from [`deploy/nginx/sites-available/gitquire.conf`](./deploy/nginx/sites-available/gitquire.conf).
 It forwards WebSocket upgrades (live editing needs them) and allows uploads up to 50 MB. Publish the
 container port on loopback only (`-p 127.0.0.1:8080:8080`, as `deploy/compose.yaml` does) so nginx
-is the only way in, and set `GITQUIRE_EXTERNAL_URL` to the address people open: `http://` until
-certbot has added HTTPS, then `https://` (apply it with `docker compose up -d`, and register the
-new callback address at the host too: the scheme is part of it). Certbot needs the name to point
+is the only way in, and set `GITQUIRE_EXTERNAL_URL` to the `https://` address people will open, and
+register the callback with `https://` at the host. Plain http is only for certbot's check: don't
+sign in to GitQuire until certbot has added HTTPS. Certbot needs the name to point
 at the server and port 80 open (`apt install certbot python3-certbot-nginx` on Debian and Ubuntu).
 The configuration file has its own steps at the top. If something
 else already uses port 8080 on the host, change only the left side of the mapping
