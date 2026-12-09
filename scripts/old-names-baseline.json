@@ -727,9 +727,6 @@
   "packages/cli/src/commands/clone.test.ts": {
     "ok-env": 2
   },
-  "packages/cli/src/commands/diagnose.ts": {
-    "open-knowledge": 1
-  },
   "packages/cli/src/commands/init.test.ts": {
     "open-knowledge": 1
   },
@@ -753,9 +750,6 @@
   },
   "packages/cli/src/commands/sync-credential-helper.test.ts": {
     "open-knowledge": 41
-  },
-  "packages/cli/src/diagnose/bundle.test.ts": {
-    "ok-env": 1
   },
   "packages/cli/src/github/folder-validator.test.ts": {
     "open-knowledge": 40
@@ -1024,9 +1018,6 @@
   },
   "packages/server/src/shadow-branch-gc.ts": {
     "open-knowledge": 2
-  },
-  "packages/server/src/shadow-repo-stats.test.ts": {
-    "open-knowledge": 1
   },
   "packages/server/src/shadow-repo.test.ts": {
     "open-knowledge": 27

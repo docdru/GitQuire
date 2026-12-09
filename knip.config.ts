@@ -25,8 +25,8 @@ export default {
     'zod',
   ],
   ignoreBinaries: [
-    'ps', // process listing — diagnose.ts, process-scan.ts
-    'lsof', // open-file listing — diagnose.ts, process-scan.ts
+    'ps', // process listing — process-scan.ts
+    'lsof', // open-file listing — process-scan.ts
     'taskkill', // Windows process-tree termination — mcp/npm-child.test-helper.ts
     'mkfifo', // named-pipe creation — file-watcher-recheck.test.ts
   ],
@@ -77,10 +77,6 @@ export default {
     'packages/app/src/lib/desktop-bridge-types.ts': ['types'],
     'packages/server/src/share/git-context.ts': ['types'],
     'packages/server/src/git-preflight.ts': ['exports'],
-    'packages/cli/src/commands/diagnose-health.ts': ['exports'],
-    'packages/cli/src/commands/diagnose-health-checks/git.ts': ['exports'],
-    'packages/cli/src/commands/diagnose-health-checks/index.ts': ['exports', 'types'],
-    'packages/cli/src/commands/diagnose-health-checks/types.ts': ['types'],
   },
   workspaces: {
     '.': {

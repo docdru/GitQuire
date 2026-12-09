@@ -2098,8 +2098,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "无法重新读取文件。请重试。"
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "无法连接到协作服务器——{errorDetail}。可尝试 <0>{cliCommand} status</0>，或使用 <1>{cliCommand} diagnose bundle</1> 收集日志。"
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "无法连接到协作服务器——{errorDetail}。可尝试 <0>{cliCommand} status</0>。"
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "无法连接到 GitHub。要重试吗？"
