@@ -1517,27 +1517,11 @@ describe('store publish generation primitives', () => {
   });
 });
 
-describe('DocumentDurabilityStateError names the running channel CLI', () => {
-  test('Stable keeps its exact message', () => {
-    vi.stubEnv('GITQUIRE_CHANNEL', 'stable');
-    try {
-      expect(new DocumentDurabilityStateError('/p/state.json', 'corrupt').message).toBe(
-        'Cannot safely open this project: its stale-write recovery snapshot is corrupt (/p/state.json). The snapshot has been preserved because it may contain the only copy of protected edits. Restore this snapshot from a known-good backup, or contact support to recover its protected edits. Run gq bug-report from the project directory to collect diagnostics without starting the server. Do not delete it to bypass recovery.',
-      );
-    } finally {
-      vi.unstubAllEnvs();
-    }
-  });
-
-  test('Beta names gq-beta bug-report', () => {
-    vi.stubEnv('GITQUIRE_CHANNEL', 'beta');
-    try {
-      expect(new DocumentDurabilityStateError('/p/state.json', 'corrupt').message).toContain(
-        'Run gq-beta bug-report from the project directory',
-      );
-    } finally {
-      vi.unstubAllEnvs();
-    }
+describe('DocumentDurabilityStateError message', () => {
+  test('keeps its exact message', () => {
+    expect(new DocumentDurabilityStateError('/p/state.json', 'corrupt').message).toBe(
+      'Cannot safely open this project: its stale-write recovery snapshot is corrupt (/p/state.json). The snapshot has been preserved because it may contain the only copy of protected edits. Restore this snapshot from a known-good backup, or contact support to recover its protected edits. Do not delete it to bypass recovery.',
+    );
   });
 });
 

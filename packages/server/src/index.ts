@@ -533,7 +533,6 @@ export {
 } from './shadow-repo.ts';
 export {
   countShadowObjects,
-  countStaleAgentWipRefs,
   countWipRefs,
   hasGcLogLatch,
   type ShadowObjectStats,

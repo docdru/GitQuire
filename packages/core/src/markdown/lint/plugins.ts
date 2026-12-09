@@ -68,7 +68,6 @@ const okfPlugin: LintPlugin<'okf', OkfSlice> = {
   sliceSchema: z.object({
     enabled: z.boolean(),
     rules: z.record(z.string(), z.boolean()).optional(),
-    generate: z.object({ index: z.boolean().optional() }).optional(),
   }),
   defaultSlice: { enabled: false },
   async lint(text, slice, ctx) {

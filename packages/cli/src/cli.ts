@@ -20,12 +20,10 @@ import { type Config, loggerFactory, trustSystemCertificates } from '@gitquire/s
 import { Command } from 'commander';
 import { getCliLogger, initCliLogger } from './cli-logger.ts';
 import { authCommand } from './commands/auth/index.ts';
-import { bugReportCommand } from './commands/bug-report.ts';
 import { cleanCommand } from './commands/clean.ts';
 import { cloneCommand } from './commands/clone.ts';
 import { commentsCommand } from './commands/comments.ts';
 import { configCommand, shouldAnnounceRemovedKeys } from './commands/config.ts';
-import { diagnoseCommand } from './commands/diagnose.ts';
 import { embeddingsCommand } from './commands/embeddings/index.ts';
 import { frontDoorCommand } from './commands/front-door.ts';
 import { gitquireBootstrapCommand } from './commands/gitquire-bootstrap.ts';
@@ -174,10 +172,6 @@ program.addCommand(gitquireBootstrapCommand(), { hidden: true });
 program.addCommand(frontDoorCommand(), { hidden: true });
 
 program.addCommand(psCommand());
-
-program.addCommand(diagnoseCommand());
-
-program.addCommand(bugReportCommand());
 
 program.addCommand(configCommand());
 

@@ -66,7 +66,6 @@ const EXEMPT_HANDLERS = new Set([
   'handleTagsForName',
   'handlePages',
   'handleFolderConfig',
-  'handleGeneratedIndexSettings',
   'handleSavedThemesList',
   'handleSavedTheme',
   'handleGetLintConfig',

@@ -83,7 +83,6 @@
     "test:shard3": "vitest run --shard=3/4",
     "test:shard4": "vitest run --shard=4/4",
     "test:mcp-inspector": "vitest run --config vitest.mcp-inspector.config.ts",
-    "measure:generated-index-sweep": "node --import tsx --conditions=development measure-generated-index-sweep.ts",
     "measure:observer-a-drain": "node --import tsx --conditions=development measure-observer-a-drain.ts",
     "typecheck:bash": "tsrs -p tsconfig.bash.json",
     "typecheck:test-helper-callers": "tsrs --noEmit -p tsconfig.test-helper-callers.json"

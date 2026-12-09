@@ -48,7 +48,13 @@ describe('withoutHiddenSettings', () => {
 
 describe('isWikiAdminSetting', () => {
   test('covers the shared wiki settings', () => {
-    for (const id of ['project-preferences', 'sync', 'okignore', 'plugin:frontmatter']) {
+    for (const id of [
+      'project-preferences',
+      'sync',
+      'chat-notifications',
+      'okignore',
+      'plugin:frontmatter',
+    ]) {
       expect(isWikiAdminSetting(id)).toBe(true);
     }
   });

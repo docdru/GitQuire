@@ -1,6 +1,5 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { parseWriterId } from '@gitquire/core/shadow-repo-layout';
 import type { ShadowHandle } from './shadow-repo.ts';
 import { shadowGit } from './shadow-repo.ts';
 
@@ -43,38 +42,4 @@ export async function countWipRefs(shadow: ShadowHandle, branch?: string): Promi
   } catch {
     return 0;
   }
-}
-
-export async function countStaleAgentWipRefs(
-  shadow: ShadowHandle,
-  cutoffMs: number,
-): Promise<number> {
-  const sg = shadowGit(shadow);
-  let lines: string[];
-  try {
-    lines = (
-      await sg.raw(
-        'for-each-ref',
-        '--format=%(refname)%00%(committerdate:unix)%00%(contents:subject)',
-        'refs/wip/',
-      )
-    )
-      .trim()
-      .split('\n')
-      .filter(Boolean);
-  } catch {
-    return 0;
-  }
-  let count = 0;
-  for (const line of lines) {
-    const [refname = '', committerUnix = '', subject = ''] = line.split('\x00');
-    if (subject.startsWith('park:')) continue;
-    const writerId = refname.split('/').slice(3).join('/');
-    if (!writerId) continue;
-    if (parseWriterId(writerId).classification !== 'agent') continue;
-    const unix = Number.parseInt(committerUnix, 10);
-    if (!Number.isFinite(unix)) continue;
-    if (unix * 1000 < cutoffMs) count += 1;
-  }
-  return count;
 }

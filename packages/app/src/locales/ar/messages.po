@@ -169,6 +169,9 @@ msgstr "{0, plural, zero {لا تخفي سياسة المشروع أي نتائ�
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
+
 msgid "{0} added, {1} removed"
 msgstr "تمت إضافة {0}، وإزالة {1}"
 
@@ -1000,6 +1003,9 @@ msgstr "هل لديك مستودع git بالفعل؟ أضفه بالأمر <0>g
 msgid "Already open"
 msgstr "مفتوح بالفعل"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "حدث خطأ غير متوقع."
 
@@ -1200,6 +1206,12 @@ msgstr "المزامنة التلقائية متوقفة مؤقتًا: ليست 
 
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "تجلب المزامنة التلقائية الإيداعات وتسحبها وتدفعها دوريًا إلى مستودع git البعيد لديك لتبقى تعديلاتك متزامنة عبر أجهزتك."
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Available"
 msgstr "متاح"
@@ -1429,6 +1441,9 @@ msgstr "أحرف"
 msgid "Chat"
 msgstr ""
 
+msgid "Chat notifications"
+msgstr ""
+
 msgid "Chat with Claude or Mistral about the wiki"
 msgstr ""
 
@@ -1473,6 +1488,9 @@ msgstr "قائمة تحقق بمربعات اختيار."
 
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "يتحقق من مشروعك مقابل Open Knowledge Format. قم بإيقاف تشغيله في أي وقت في الإعدادات."
+
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "اختيار لون"
@@ -2047,8 +2065,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "تعذّرت إعادة قراءة الملفات. حاول مرة أخرى."
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "تعذّر الوصول إلى خادم التعاون — {errorDetail}. جرّب <0>{cliCommand} status</0> أو اجمع السجلات باستخدام <1>{cliCommand} diagnose bundle</1>."
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "تعذّر الوصول إلى خادم التعاون — {errorDetail}. جرّب <0>{cliCommand} status</0>."
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "تعذّر الوصول إلى GitHub. هل تعيد المحاولة؟"
@@ -2783,9 +2801,6 @@ msgstr "تفعيل تلقائي (سحب فقط)"
 msgid "Enable Auto (Pull only)?"
 msgstr "تفعيل تلقائي (سحب فقط)؟"
 
-msgid "Enable indexes"
-msgstr "تمكين الفهارس"
-
 msgid "Enable plugins"
 msgstr "تفعيل الإضافات"
 
@@ -2794,9 +2809,6 @@ msgstr "تفعيل البحث الدلالي"
 
 msgid "Enable Themes"
 msgstr "تفعيل السمات"
-
-msgid "Enabling index generation"
-msgstr "تمكين إنشاء الفهرس"
 
 msgid "End"
 msgstr ""
@@ -3303,6 +3315,9 @@ msgstr "حاشية"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "Format"
+msgstr ""
+
 msgid "Formatting"
 msgstr ""
 
@@ -3336,9 +3351,6 @@ msgstr "انتهت اللعبة · اضغط <0>مسافة</0> للعب مرة أ
 msgid "General"
 msgstr "عام"
 
-msgid "Generated files"
-msgstr "الملفات التي تم إنشاؤها"
-
 msgid "Get an API key"
 msgstr ""
 
@@ -3368,9 +3380,6 @@ msgstr "مضيف git"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "هوية Git غير مضبوطة — تستخدم الإيداعات مؤلفًا افتراضيًا. اضبط هويتك ليرى زملاؤك اسمك."
-
-msgid "Git merge rule"
-msgstr "Git قاعدة الدمج"
 
 msgid "Git sync"
 msgstr "مزامنة Git"
@@ -3416,12 +3425,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "تعذر على GitQuire الوصول إلى خادم المشروع للتحقق من صيانة الفهرس. سيتم تحديث الحالة عند إعادة اتصال المشروع."
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "يقوم GitQuire بإنشاء ملف تنقل يسمى index.md والحفاظ عليه في كل مجلد يحتوي على Markdown."
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "لا يملك GitQuire أي بيانات اعتماد مخزّنة لهذا المضيف. أضف رمزًا في الإعدادات، أو دع git يستخدم بيانات الاعتماد الموجودة لديه بالفعل."
 
@@ -3430,9 +3433,6 @@ msgstr "يستخدم GitQuire حساب GitHub هذا."
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "يواصل GitQuire إعادة المحاولة وسيعرضها بمجرد أن تصبح قراءة الملف ممكنة."
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "يحتفظ GitQuire بملف تنقل يسمى index.md في كل مجلد يحتوي على Markdown، حيث يسرد كل منها مستندات هذا المجلد حسب النوع ويرتبط بمجلداته الفرعية. فهو يعيد كتابة هذه الملفات مع تغير مستنداتك، ويتم استبدال أي شيء تقوم بتحريره فيها بنفسك."
 
 msgid "GitQuire on GitHub"
 msgstr "GitQuire على GitHub"
@@ -3445,9 +3445,6 @@ msgstr "أصبح GitQuire على هذا الكمبيوتر بالإصدار v{se
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "يستقبل GitQuire التغييرات التي تصل عبر المزامنة. إذا غيّر أحدهم ملفات في مجلد المحتوى مباشرة على الخادم، فأعد قراءتها من هنا."
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "يقوم GitQuire بإعادة كتابة ملفات index.md هذه مع تغير المستندات، لذلك يتم استبدال التعديلات اليدوية عليها."
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "سينشئ GitQuire إيداعات ويدفعها إلى مستودعك البعيد تلقائيًا. إن كنت لا تريد إيداعات تلقائية في سجل git لديك، فلا تفعّل المزامنة التلقائية."
@@ -3755,12 +3752,6 @@ msgstr "في مستند الفهرس: توجد الإدخالات تحت عنو�
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "في مشاريع Git، يضيف GitQuire قاعدة محددة النطاق إلى ملف .gitattributes في جذر المستودع لدمج تغييرات الفهرس المتزامنة."
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "في مشاريع Git، يضيف GitQuire أيضًا قاعدة .gitattributes محددة النطاق بحيث يتم دمج تغييرات الفهرس المتزامنة قبل إعادة البناء التالية."
-
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
 
@@ -3790,18 +3781,6 @@ msgstr "اقتباس مزاح للاستشهادات."
 
 msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
 msgstr "لا تحمل مستندات الفهرس frontmatter، باستثناء تلك الموجودة في جذر قاعدة المعرفة الخاصة بك. لا تتم تغطية مستندات السجل — OKF لا يقيد frontmatter الخاصة بها."
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "تم إيقاف صيانة الفهرس مؤقتًا لأن سمة Git أخرى تتحكم في index.md. قم بتحديث .gitattributes بحيث تستخدم مسارات index.md المحددة النطاق merge=union، ثم حاول مرة أخرى."
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "تم إيقاف صيانة الفهرس مؤقتًا لأن GitQuire لم يتمكن من تأكيد قاعدة الدمج Git المطلوبة. تحقق من Git و.gitattributes، ثم حاول مرة أخرى."
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "توقفت صيانة الفهرس بسبب تعذر على GitQuire الوصول إلى خادم المشروع. حاول مرة أخرى عند إعادة اتصال المشروع."
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "توقفت صيانة الفهرس بسبب تعذر حفظ إعداد المشروع. تحقق من أذونات ملف المشروع، ثم حاول مرة أخرى."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "تمت فهرسة {embedded} من {total} صفحة."
@@ -3987,6 +3966,9 @@ msgid "Largest files"
 msgstr ""
 
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
+msgstr ""
+
+msgid "Last post on {0}: {1}"
 msgstr ""
 
 msgid "Later"
@@ -4234,12 +4216,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "هل تريد الحفاظ على فهارس generated في كل مجلد؟"
-
-msgid "Maintain index.md"
-msgstr "الحفاظ على index.md"
 
 msgid "Make it an action item"
 msgstr ""
@@ -5051,6 +5027,9 @@ msgstr "كائن"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "مواضع ظهور {localizedFirstMessage}"
 
+msgid "Off"
+msgstr ""
+
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5096,6 +5075,9 @@ msgstr "لا تُدعم سوى صور PNG وJPEG وGIF وWebP (تم استلام
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "يُسمح بصور PNG أو JPEG أو WebP فقط."
 
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
+
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "المستند الحالي وحده يستخدم <0>#{tag}</0>."
 
@@ -5106,6 +5088,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5287,6 +5272,9 @@ msgstr "اليتامى"
 
 msgid "Other"
 msgstr "أخرى"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "مضيفات Git أخرى"
@@ -5546,6 +5534,15 @@ msgstr "الإضافات"
 
 msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
 msgstr "وجّه البحث الدلالي إلى أي نقطة نهاية تضمينات متوافقة مع OpenAI — خادم ذاتي الاستضافة أو مزوّد آخر. مفتاح API أعلاه يخص أي نقطة نهاية تضبطها هنا."
+
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "التفضيلات"
@@ -5925,6 +5922,9 @@ msgstr "احذف الشرطة المائلة في نهاية المسار."
 msgid "Remove the spaces at the start or end of the path."
 msgstr "احذف المسافات في بداية المسار أو نهايته."
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "أُزيل"
 
@@ -5975,6 +5975,9 @@ msgstr "استبدال"
 
 msgid "Replace {keyName}"
 msgstr "استبدال {keyName}"
+
+msgid "Replace address…"
+msgstr ""
 
 msgid "Replace all matches"
 msgstr "استبدال كل التطابقات"
@@ -6406,6 +6409,9 @@ msgstr "إرسال"
 msgid "Send a new code"
 msgstr ""
 
+msgid "Send a test message"
+msgstr ""
+
 msgid "Send code"
 msgstr ""
 
@@ -6452,6 +6458,9 @@ msgid "Set a monthly spending limit at the provider (links below). It stops the 
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6682,6 +6691,9 @@ msgstr "حد الحجم"
 msgid "Skip"
 msgstr "تخطٍّ"
 
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
+
 msgid "Slash command menu"
 msgstr "قائمة أوامر الشرطة المائلة"
 
@@ -6811,9 +6823,6 @@ msgstr "البدء من"
 msgid "Start here: what this is and how it's organized."
 msgstr "ابدأ من هنا: ما هذا وكيف نُظِّم."
 
-msgid "Start maintaining index.md"
-msgstr "ابدأ في صيانة index.md"
-
 msgid "Start source completion"
 msgstr "بدء إكمال المصدر"
 
@@ -6849,9 +6858,6 @@ msgstr "إيقاف"
 
 msgid "Stop emailing me"
 msgstr ""
-
-msgid "Stop maintaining index.md"
-msgstr "توقف عن صيانة index.md"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7060,6 +7066,9 @@ msgstr "قوالب متاحة"
 msgid "Test connection"
 msgstr "اختبار الاتصال"
 
+msgid "Test message sent. Check the channel."
+msgstr ""
+
 msgid "Testing"
 msgstr "يجري الاختبار"
 
@@ -7087,6 +7096,9 @@ msgstr "هذا التعارض لم يعد متاحًا."
 msgid "That did not go through. Check the server logs and try again."
 msgstr "لم تكتمل العملية. راجع سجلات الخادم ثم أعد المحاولة."
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "لا يمكن تحليل هذا بتنسيق YAML أو JSON — تحقق من السطر {0}."
 
@@ -7107,6 +7119,9 @@ msgstr "تم التحليل، لكن هذه ليست سمة base16."
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "الـ <0>type</0> الذي يحصل عليه كل مستند يُنشأ من هذا القالب (مثل <1>research-note</1>). يبقي المستندات الجديدة متوافقة مع Open Knowledge Format."
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "شخصية الوكيل وقيمه ونبرته."
@@ -7148,6 +7163,9 @@ msgid "The chat could not be deleted."
 msgstr ""
 
 msgid "The chat could not be opened."
+msgstr ""
+
+msgid "The chat setting could not be read."
 msgstr ""
 
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
@@ -7203,9 +7221,6 @@ msgstr "المجلدات والقوالب موجودة هنا بالفعل، ف�
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "تُعرض الصيغة <0>c = √(a² + b²)</0> مضمَّنة."
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "تظل ملفات الفهرس في مكانها. GitQuire يزيل فقط القاعدة Git التي أضافها."
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "لا تزال الواجهة باللغة التي كنت تقرأ بها. تحقّق من اتصالك، ثم أعد التحميل للمحاولة مرة أخرى."
@@ -7303,6 +7318,9 @@ msgstr "ملف المخطط غير موجود أو فشل تحميله — إض�
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "تعذّر على الخادم قراءة حالة المزامنة لهذا المشروع، لذا أُخفيت خيارات المزامنة. ستظهر هنا فور تحميل حالة المزامنة؛ كما يؤدي إغلاق الإعدادات وفتحها مجددًا إلى إعادة المحاولة."
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "استجاب الخادم لكن server.lock لا يحتوي على منفذ بعد"
 
@@ -7327,11 +7345,20 @@ msgstr "وضع المزامنة الذي يبدأ به زملاؤك عند فت�
 msgid "The template's filename (without `.md`)."
 msgstr "اسم ملف القالب (بدون `.md`)."
 
+msgid "The test message was not posted: {0}"
+msgstr ""
+
 msgid "The token needs the repo and read:user scopes."
 msgstr "يحتاج الرمز إلى نطاقي repo وread:user."
 
 msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
 msgstr "اسم المستخدم الذي يرسله git مع الرمز. بعض المضيفات تتوقع قيمة ثابتة: اكتب <0>x-bitbucket-api-token-auth</0> لرمز API في Bitbucket، أو <1>x-token-auth</1> لرمز وصول المستودع أو مساحة العمل في Bitbucket، أو <2>oauth2</2> في GitLab. في Gitea، استخدم اسم المستخدم الخاص بك في Gitea. يقبل Azure DevOps أي قيمة."
+
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "فُتحت مساحة العمل بدونه حتى يتمكن التطبيق من البدء."
@@ -7379,6 +7406,9 @@ msgid "Thinking…"
 msgstr "يجري التفكير…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7471,6 +7501,9 @@ msgstr "هذا المجلد ليس على GitHub بعد. لن يعمل الرا�
 msgid "This GitHub URL can't be shared."
 msgstr "لا يمكن مشاركة عنوان URL هذا على GitHub."
 
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
+
 msgid "This isn’t a regular theme file"
 msgstr "هذا ليس ملف سمة عاديًا"
 
@@ -7555,6 +7588,9 @@ msgstr ""
 msgid "This server does not send mail to that domain."
 msgstr ""
 
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
+msgstr ""
+
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
 msgstr ""
 
@@ -7589,6 +7625,12 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -7707,6 +7749,9 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "مراجع مباشرة كثيرة جدًا في هذه الصفحة. لم يتم تحميل هذه اللوحة."
 
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
+
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
@@ -7728,6 +7773,9 @@ msgstr "أعد المحاولة"
 msgid "Turn it off any time in Settings."
 msgstr "قم بإيقاف تشغيله في أي وقت في الإعدادات."
 
+msgid "Turn off"
+msgstr ""
+
 msgid "Turn off auto-sync"
 msgstr "إيقاف المزامنة التلقائية"
 
@@ -7745,21 +7793,6 @@ msgstr "هل تشغّل البحث الدلالي؟"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "حوّل ما تقرأه إلى مقالات واضحة موثوقة. احفظ مصدرًا، واستخلص معناه، ثم أبقِ النسخة النهائية لتعتمد عليها لاحقًا."
-
-msgid "Turning it off"
-msgstr "إيقاف تشغيله"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "تعذر إيقاف صيانة الفهرس لأن GitQuire لم يتمكن من الوصول إلى خادم المشروع. حاول مرة أخرى عند إعادة اتصال المشروع."
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "تعذر إيقاف صيانة الفهرس لأن GitQuire لم يتمكن من تحديث قاعدة دمج Git. تحقق من Git و.gitattributes، ثم حاول مرة أخرى."
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "تعذر إيقاف صيانة الفهرس لأن قسم GitQuire في .gitattributes قد عُدِّل أو أنه غير مكتمل. احذف هذا القسم، ثم حاول مرة أخرى."
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "تعذر إيقاف صيانة الفهرس بسبب تعذر حفظ إعداد المشروع. تحقق من أذونات ملف المشروع، ثم حاول مرة أخرى."
 
 msgid "Type"
 msgstr "النوع"
@@ -8007,8 +8040,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "استخدم شرطة مائلة واحدة بين أسماء المجلدات."
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "استخدام نسختهم"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8124,6 +8163,13 @@ msgstr "سننشئ مستودعًا ونبدأ المزامنة — بلا حا�
 msgid "We’ll create a safe theme ID from this name."
 msgstr "سننشئ معرّف سمة آمنًا من هذا الاسم."
 
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
+
 msgid "What gets created"
 msgstr "ما الذي يُنشأ"
 
@@ -8174,6 +8220,9 @@ msgstr ""
 
 msgid "Where should it live?"
 msgstr "أين ينبغي أن يعيش؟"
+
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""

@@ -15,7 +15,6 @@ interface PersistedFrontmatterSlice {
 interface PersistedOkfSlice {
   enabled: boolean;
   rules?: Partial<Record<OkfRuleId, boolean>>;
-  generate?: { index?: boolean };
 }
 export interface PersistedLinterConfig {
   enabled?: boolean;
@@ -34,7 +33,6 @@ export function toEffectiveBase(persisted: PersistedLinterConfig): LinterConfig 
       okf: {
         enabled: persisted.okf?.enabled ?? false,
         ...(persisted.okf?.rules === undefined ? {} : { rules: persisted.okf.rules }),
-        generate: { index: persisted.okf?.generate?.index ?? false },
       },
     },
   };

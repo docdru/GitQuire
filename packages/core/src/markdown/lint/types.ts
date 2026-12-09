@@ -101,5 +101,4 @@ export interface FrontmatterSlice {
 export interface OkfSlice {
   enabled: boolean;
   rules?: Partial<Record<OkfRuleId, boolean>>;
-  generate?: { index?: boolean };
 }
