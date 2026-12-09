@@ -172,6 +172,9 @@ msgstr "{0, plural, other {專案政策從此次稽核中隱藏了 # 個失效�
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
+
 msgid "{0} added, {1} removed"
 msgstr "新增 {0} 項，移除 {1} 項"
 
@@ -1009,6 +1012,9 @@ msgstr "已經有 git 儲存庫了？在這個專案的資料夾中用 <0>git re
 msgid "Already open"
 msgstr "已經開啟"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "發生了非預期的錯誤。"
 
@@ -1221,6 +1227,12 @@ msgstr "自動同步已暫停：你沒有向此儲存庫推送的權限。切換
 
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "自動同步會定期對你的遠端 git 儲存庫執行 fetch、pull 和 push，讓你的編輯在多台電腦之間保持同步。"
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Available"
 msgstr "可用"
@@ -1450,6 +1462,9 @@ msgstr "字元"
 msgid "Chat"
 msgstr ""
 
+msgid "Chat notifications"
+msgstr ""
+
 msgid "Chat with Claude or Mistral about the wiki"
 msgstr ""
 
@@ -1497,6 +1512,9 @@ msgstr "帶核取方塊的清單。"
 
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "根據 Open Knowledge Format 檢查您的項目。隨時在“設定”中將其關閉。"
+
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "選擇顏色"
@@ -1974,6 +1992,9 @@ msgstr "無法儲存同步偏好設定：{detail}"
 
 msgid "Could not start creating a new item"
 msgstr "無法開始建立新項目"
+
+msgid "Could not update links to the renamed heading"
+msgstr "無法更新指向重新命名標題的連結"
 
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "無法更新其他頁面中指向重新命名標題的連結"
@@ -3366,6 +3387,9 @@ msgstr "註腳"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "Format"
+msgstr ""
+
 msgid "Formatting"
 msgstr ""
 
@@ -4056,6 +4080,9 @@ msgid "Largest files"
 msgstr ""
 
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
+msgstr ""
+
+msgid "Last post on {0}: {1}"
 msgstr ""
 
 msgid "Later"
@@ -5135,6 +5162,9 @@ msgstr "物件"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} 的出現位置"
 
+msgid "Off"
+msgstr ""
+
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5183,6 +5213,9 @@ msgstr "僅支援 PNG、JPEG、GIF 和 WebP 圖片（收到 {mimeType}）。"
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "只允許 PNG、JPEG 或 WebP 圖片。"
 
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
+
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "只有目前這份文件用到 <0>#{tag}</0>。"
 
@@ -5193,6 +5226,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5374,6 +5410,9 @@ msgstr "孤立頁"
 
 msgid "Other"
 msgstr "其他"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "其他 Git 主機"
@@ -5633,6 +5672,15 @@ msgstr "外掛"
 
 msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
 msgstr "把語意搜尋指向任何相容 OpenAI 的嵌入端點——自架的伺服器或別家供應商都行。上面的 API 金鑰是給你在這裡設定的端點用的。"
+
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "偏好設定"
@@ -6012,6 +6060,9 @@ msgstr "刪除路徑結尾的斜線。"
 msgid "Remove the spaces at the start or end of the path."
 msgstr "刪除路徑開頭或結尾的空格。"
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "已移除"
 
@@ -6062,6 +6113,9 @@ msgstr "取代"
 
 msgid "Replace {keyName}"
 msgstr "取代 {keyName}"
+
+msgid "Replace address…"
+msgstr ""
 
 msgid "Replace all matches"
 msgstr "取代所有相符項"
@@ -6505,6 +6559,9 @@ msgstr "傳送"
 msgid "Send a new code"
 msgstr ""
 
+msgid "Send a test message"
+msgstr ""
+
 msgid "Send code"
 msgstr ""
 
@@ -6551,6 +6608,9 @@ msgid "Set a monthly spending limit at the provider (links below). It stops the 
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6780,6 +6840,9 @@ msgstr "大小限制"
 
 msgid "Skip"
 msgstr "略過"
+
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
 
 msgid "Slash command menu"
 msgstr "斜線指令選單"
@@ -7171,6 +7234,9 @@ msgstr "可用的範本"
 msgid "Test connection"
 msgstr "測試連線"
 
+msgid "Test message sent. Check the channel."
+msgstr ""
+
 msgid "Testing"
 msgstr "正在測試"
 
@@ -7198,6 +7264,9 @@ msgstr "該衝突已不再可用。"
 msgid "That did not go through. Check the server logs and try again."
 msgstr "操作沒有成功。請查看伺服器記錄後再試一次。"
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "無法將這段內容解析為 YAML 或 JSON，請檢查第 {0} 行。"
 
@@ -7218,6 +7287,9 @@ msgstr "解析成功，但這不是 base16 主題。"
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "用這個範本建立的每份文件會得到的 <0>type</0>（例如 <1>research-note</1>）。讓新文件符合 Open Knowledge Format。"
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "代理的人設、價值觀和語氣。"
@@ -7259,6 +7331,9 @@ msgid "The chat could not be deleted."
 msgstr ""
 
 msgid "The chat could not be opened."
+msgstr ""
+
+msgid "The chat setting could not be read."
 msgstr ""
 
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
@@ -7414,6 +7489,9 @@ msgstr "結構描述檔案不存在或載入失敗——新增欄位就會建立
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "伺服器無法讀取此專案的同步狀態，因此已隱藏同步選項。同步狀態一載入完成，選項就會顯示在這裡；關閉並重新開啟設定也會重試。"
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "伺服器有回應，但 server.lock 裡還沒有連接埠"
 
@@ -7438,11 +7516,20 @@ msgstr "隊友第一次開啟此專案時採用的同步模式。它保存在專
 msgid "The template's filename (without `.md`)."
 msgstr "範本的檔案名稱（不含 `.md`）。"
 
+msgid "The test message was not posted: {0}"
+msgstr ""
+
 msgid "The token needs the repo and read:user scopes."
 msgstr "這個權杖需要 repo 和 read:user 權限範圍。"
 
 msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
 msgstr "git 隨權杖一起傳送的使用者名稱。有些主機要求填寫固定值：Bitbucket API 權杖填 <0>x-bitbucket-api-token-auth</0>，Bitbucket 儲存庫或工作區存取權杖填 <1>x-token-auth</1>，GitLab 填 <2>oauth2</2>。Gitea 請填你的 Gitea 使用者名稱。Azure DevOps 可填任意值。"
+
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "工作區在不載入它的情況下開啟，讓應用程式能夠啟動。"
@@ -7493,6 +7580,9 @@ msgid "Thinking…"
 msgstr "思考中…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7585,6 +7675,9 @@ msgstr "這個資料夾還不在 GitHub 上。在推送之前連結不會生效�
 msgid "This GitHub URL can't be shared."
 msgstr "無法分享此 GitHub URL。"
 
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
+
 msgid "This isn’t a regular theme file"
 msgstr "這不是一般的主題檔案"
 
@@ -7669,6 +7762,9 @@ msgstr ""
 msgid "This server does not send mail to that domain."
 msgstr ""
 
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
+msgstr ""
+
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
 msgstr ""
 
@@ -7703,6 +7799,12 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -7821,6 +7923,9 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "此頁面的即時引用過多。此畫板未載入。"
 
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
+
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
@@ -7841,6 +7946,9 @@ msgstr "再試一次"
 
 msgid "Turn it off any time in Settings."
 msgstr "隨時在“設定”中將其關閉。"
+
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "關閉自動同步"
@@ -8121,8 +8229,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "資料夾名稱之間只用一個斜線。"
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "使用對方的版本"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8238,6 +8352,13 @@ msgstr "我們會建立一個儲存庫並開始同步——不必用終端機。
 msgid "We’ll create a safe theme ID from this name."
 msgstr "我們會根據這個名稱建立安全的主題 ID。"
 
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
+
 msgid "What gets created"
 msgstr "會建立什麼"
 
@@ -8288,6 +8409,9 @@ msgstr ""
 
 msgid "Where should it live?"
 msgstr "它應該放在哪裡？"
+
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""
