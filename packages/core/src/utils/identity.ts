@@ -101,6 +101,8 @@ const ICON_MAP: Record<string, string> = {
   'codex-mcp-client': 'openai',
   copilot: 'github',
   cline: 'cline',
+  'claude-acp': 'claude',
+  'codex-acp': 'openai',
   'github-copilot-cli': 'github',
 };
 
