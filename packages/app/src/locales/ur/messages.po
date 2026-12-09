@@ -274,9 +274,6 @@ msgstr ""
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, one {# دستاویز} other {# دستاویزات}}"
 
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, one {# تصویر منسلک کی گئی} other {# تصاویر منسلک کی گئیں}}"
-
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, one {# مزید کراس دستاویز شریک} other {# مزید کراس دستاویز شرکاء}}"
 
@@ -1165,17 +1162,11 @@ msgstr "اثاثہ: {title}"
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
-msgid "Attach images"
-msgstr "تصاویر منسلک کریں"
-
 msgid "Attachment details aren't available yet."
 msgstr ""
 
 msgid "Attachments"
 msgstr "منسلکات"
-
-msgid "Attachments must total under 3 MB."
-msgstr "منسلکات کا مجموعی حجم 3 MB سے کم ہونا چاہیے۔"
 
 msgid "Authenticated as {login}."
 msgstr "{login} کے طور پر تصدیق کی گئی۔"
@@ -2590,9 +2581,6 @@ msgstr "ترتیب بدلنے کے لیے {patternText} کھینچیں"
 msgid "Drag item {0} to reorder"
 msgstr "ترتیب بدلنے کے لیے آئٹم {0} کھینچیں"
 
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "زیادہ سے زیادہ {MAX_ATTACHMENTS} تصاویر چھوڑیں، پیسٹ کریں یا منسلک کریں۔"
-
 msgid "Due {label}"
 msgstr ""
 
@@ -2748,9 +2736,6 @@ msgstr "عنصر کی قسم"
 
 msgid "Email"
 msgstr "ای میل"
-
-msgid "Email address"
-msgstr "ای میل پتہ"
 
 msgid "Email for mentions is not set up."
 msgstr ""
@@ -3213,9 +3198,6 @@ msgstr "فائل اپ لوڈ نہیں ہو سکی"
 msgid "Fastest, cheapest"
 msgstr ""
 
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "رائے ابھی دستیاب نہیں۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔"
-
 msgid "Fenced code block with monospace text."
 msgstr "یکساں چوڑائی والے متن کے ساتھ باڑ والا کوڈ بلاک۔"
 
@@ -3387,9 +3369,6 @@ msgstr ""
 msgid "Formatting"
 msgstr ""
 
-msgid "Formatting looked wrong"
-msgstr "فارمیٹنگ غلط لگی"
-
 msgid "Forward-links response did not match expected shape."
 msgstr "باہر جانے والے لنکس کا جواب متوقع ساخت سے میل نہیں کھایا۔"
 
@@ -3419,9 +3398,6 @@ msgstr "عمومی"
 
 msgid "Get an API key"
 msgstr ""
-
-msgid "Get product updates in your inbox."
-msgstr "مصنوعات کی اپ ڈیٹس اپنے اِن باکس میں پائیں۔"
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3545,9 +3521,6 @@ msgstr "سطر {0} پر جائیں"
 msgid "Go to line {0} in {1}"
 msgstr "{1} میں سطر {0} پر جائیں"
 
-msgid "Good"
-msgstr "اچھا"
-
 msgid "Graph"
 msgstr "گراف"
 
@@ -3574,9 +3547,6 @@ msgstr "guides/install یا https://example.com"
 
 msgid "Hard break"
 msgstr "سخت وقفہ"
-
-msgid "Hard to use"
-msgstr "استعمال میں مشکل"
 
 msgid "Header column on/off"
 msgstr ""
@@ -3718,9 +3688,6 @@ msgstr "ہوسٹ"
 
 msgid "Hotkeys"
 msgstr "شارٹ کٹ کلیدیں"
-
-msgid "How do you like GitQuire?"
-msgstr "GitQuire آپ کو کیسا لگا؟"
 
 msgid "How does sharing work?"
 msgstr "اشتراک کیسے کام کرتا ہے؟"
@@ -4346,9 +4313,6 @@ msgstr ""
 msgid "Match case"
 msgstr "حروف کی حالت ملائیں"
 
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "زیادہ سے زیادہ {MAX_ATTACHMENTS} منسلکات"
-
 msgid "Maximum text chunks per indexing request"
 msgstr "فی انڈیکسنگ درخواست زیادہ سے زیادہ متن کے ٹکڑے"
 
@@ -4426,9 +4390,6 @@ msgstr "غائب"
 
 msgid "Missing {0} slot(s): {1}"
 msgstr "غائب رنگ سلاٹس ({0}): {1}"
-
-msgid "Missing a feature"
-msgstr "ایک خصوصیت غائب ہے"
 
 msgid "Missing file {identity}. Go to reference."
 msgstr "غائب فائل {identity}۔ حوالہ پر جائیں۔"
@@ -4609,9 +4570,6 @@ msgstr "اوپر منتقل کر دیا گیا۔"
 
 msgid "Multiple files use this theme name"
 msgstr "متعدد فائلیں اس تھیم کا نام استعمال کرتی ہیں"
-
-msgid "my@email.com"
-msgstr "my@email.com"
 
 msgid "name"
 msgstr "نام"
@@ -4850,9 +4808,6 @@ msgstr "ابھی کوئی مرکزی صفحہ نہیں۔ مراکز اسی وق�
 msgid "No icons match."
 msgstr "کوئی آئیکن مماثل نہیں۔"
 
-msgid "No images added."
-msgstr "کوئی تصویر شامل نہیں کی گئی۔"
-
 msgid "No Incoming"
 msgstr "کوئی آنے والا نہیں"
 
@@ -5042,9 +4997,6 @@ msgstr ""
 msgid "Not connected"
 msgstr "منسلک نہیں"
 
-msgid "Not great"
-msgstr "زیادہ اچھا نہیں"
-
 msgid "Not in sidebar"
 msgstr "سائیڈ بار میں نہیں"
 
@@ -5161,9 +5113,6 @@ msgstr "صرف ترمیم شدہ"
 
 msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 msgstr "صرف PNG، JPEG، GIF اور WebP تصاویر معاون ہیں ({mimeType} موصول ہوا)۔"
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "صرف PNG، JPEG یا WebP تصاویر کی اجازت ہے۔"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -5359,9 +5308,6 @@ msgstr "یتیم موڈ"
 
 msgid "Orphans"
 msgstr "یتیم صفحات"
-
-msgid "Other"
-msgstr "دیگر"
 
 msgid "Other (plain JSON)"
 msgstr ""
@@ -5610,15 +5556,6 @@ msgstr "سادہ متن"
 msgid "Play Blob Run"
 msgstr "Blob Run کھیلیں"
 
-msgid "Please choose Good or Not great."
-msgstr "براہِ کرم «اچھا» یا «زیادہ اچھا نہیں» منتخب کریں۔"
-
-msgid "Please enter a valid email address."
-msgstr "براہِ کرم درست ای میل پتہ درج کریں۔"
-
-msgid "Please enter a valid email."
-msgstr "براہِ کرم درست ای میل درج کریں۔"
-
 msgid "Plugins"
 msgstr "پلگ اِنز"
 
@@ -5841,9 +5778,6 @@ msgstr ""
 msgid "Quote"
 msgstr "اقتباس"
 
-msgid "Rate your experience"
-msgstr "اپنے تجربے کی درجہ بندی کریں"
-
 msgid "Re-authenticate with GitHub"
 msgstr "GitHub سے دوبارہ توثیق کریں"
 
@@ -5960,9 +5894,6 @@ msgstr "اسے تازہ کرنے کے لیے یہ ٹیب دوبارہ لوڈ ک�
 
 msgid "Remove"
 msgstr "ہٹائیں"
-
-msgid "Remove {0}"
-msgstr "{0} ہٹائیں"
 
 msgid "Remove {chip}"
 msgstr "{chip} ہٹائیں"
@@ -6520,9 +6451,6 @@ msgstr ""
 msgid "Send feedback"
 msgstr "رائے بھیجیں"
 
-msgid "Sending"
-msgstr "بھیجا جا رہا ہے"
-
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "آپ کا مواد ایمبیڈ کرنے کے لیے <0>{endpointHost}</0> کو بھیجا جاتا ہے۔ پروجیکٹ سے باہر محفوظ ہوتا ہے۔"
 
@@ -6621,9 +6549,6 @@ msgstr "فولڈر شیئر کریں"
 
 msgid "Share URL"
 msgstr "شیئر URL"
-
-msgid "Share your email for followups"
-msgstr "رابطے کے لیے اپنا ای میل شیئر کریں"
 
 msgid "Shared default"
 msgstr "مشترکہ طے شدہ"
@@ -6829,9 +6754,6 @@ msgstr "کچھ ٹیمپلیٹس شاید فہرست میں نہ ہوں، کیو�
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "ہو سکتا ہے کسی نے {filePath} کا تنازع پہلے ہی حل کر دیا ہو — اپنی ترمیم دوبارہ کرنے سے پہلے دستاویز کا موجودہ مواد دیکھ لیں۔"
 
-msgid "Something broke"
-msgstr "کچھ ٹوٹ گیا"
-
 msgid "Something went wrong"
 msgstr "کچھ غلط ہو گیا"
 
@@ -6844,14 +6766,8 @@ msgstr "«{docName}» کھولتے ہوئے کچھ غلط ہو گیا۔"
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "یہ فائل کھولتے ہوئے کچھ غلط ہو گیا (HTTP {status})۔"
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "آپ کی رائے بھیجتے ہوئے کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔"
-
 msgid "Something went wrong."
 msgstr ""
-
-msgid "Something went wrong. Please try again."
-msgstr "کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔"
 
 msgid "Sort"
 msgstr ""
@@ -6949,9 +6865,6 @@ msgstr "حالت"
 msgid "Status"
 msgstr "حالت"
 
-msgid "Stay in the loop"
-msgstr "باخبر رہیں"
-
 msgid "Still loading"
 msgstr "ابھی بھی لوڈ ہو رہا ہے"
 
@@ -6990,15 +6903,6 @@ msgstr "انداز"
 
 msgid "Subfolder name"
 msgstr "ذیلی فولڈر کا نام"
-
-msgid "Subscribe"
-msgstr "رکن بنیں"
-
-msgid "Subscribing..."
-msgstr "رکنیت لی جا رہی ہے..."
-
-msgid "Subscriptions aren't available right now."
-msgstr "رکنیتیں ابھی دستیاب نہیں۔"
 
 msgid "Suggestion menu navigation"
 msgstr "تجاویز کے مینو میں نیویگیشن"
@@ -7147,9 +7051,6 @@ msgstr "کاموں کی فہرست"
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
 
-msgid "Tell us more (optional)"
-msgstr "ہمیں مزید بتائیں (اختیاری)"
-
 msgid "Template \"{label}\" deleted"
 msgstr "ٹیمپلیٹ «{label}» حذف ہو گیا"
 
@@ -7188,12 +7089,6 @@ msgstr "جانچا جا رہا ہے"
 
 msgid "Text"
 msgstr "متن"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "رکنیت لینے کا شکریہ۔ مصنوعات کی اپ ڈیٹس کے لیے اپنا اِن باکس دیکھتے رہیں۔"
-
-msgid "Thanks for the feedback!"
-msgstr "رائے دینے کا شکریہ!"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr ""
@@ -7872,9 +7767,6 @@ msgstr ""
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
-msgid "Too slow"
-msgstr "بہت سست"
-
 msgid "Top linked pages"
 msgstr "سب سے زیادہ لنک شدہ صفحات"
 
@@ -8290,9 +8182,6 @@ msgstr ""
 msgid "What gets created"
 msgstr "کیا بنتا ہے"
 
-msgid "What got in the way?"
-msgstr "کیا رکاوٹ بنا؟"
-
 msgid "What is a starter pack?"
 msgstr "ابتدائی پیک کیا ہے؟"
 
@@ -8422,9 +8311,6 @@ msgstr "کل"
 msgid "You are here"
 msgstr ""
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "آپ زیادہ سے زیادہ {MAX_ATTACHMENTS} تصاویر منسلک کر سکتے ہیں۔"
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "آپ اسے بعد میں <0>ترتیبات ← مطابقت پذیری</0> میں بدل سکتے ہیں۔"
 
@@ -8460,12 +8346,6 @@ msgstr "آپ اپ ڈیٹس دیکھنے سے زیادہ بار پُش کر رہ�
 
 msgid "You're signed out — sign in to resume syncing."
 msgstr "آپ سائن آؤٹ ہیں — مطابقت پذیری جاری رکھنے کے لیے سائن اِن کریں۔"
-
-msgid "You're subscribed!"
-msgstr "آپ رکن بن گئے!"
-
-msgid "you@company.com"
-msgstr "you@company.com"
 
 msgid "Your {providerLabel} key"
 msgstr ""

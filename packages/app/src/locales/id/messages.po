@@ -274,9 +274,6 @@ msgstr ""
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, other {# dokumen}}"
 
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, other {# gambar dilampirkan}}"
-
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, other {# peserta lagi dari dokumen lain}}"
 
@@ -1161,17 +1158,11 @@ msgstr "Aset: {title}"
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
-msgid "Attach images"
-msgstr "Lampirkan gambar"
-
 msgid "Attachment details aren't available yet."
 msgstr ""
 
 msgid "Attachments"
 msgstr "Lampiran"
-
-msgid "Attachments must total under 3 MB."
-msgstr "Total lampiran harus di bawah 3 MB."
 
 msgid "Authenticated as {login}."
 msgstr "Diautentikasi sebagai {login}."
@@ -2586,9 +2577,6 @@ msgstr "Seret {patternText} untuk menata ulang"
 msgid "Drag item {0} to reorder"
 msgstr "Seret item {0} untuk menata ulang"
 
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "Letakkan, tempel, atau lampirkan hingga {MAX_ATTACHMENTS} gambar."
-
 msgid "Due {label}"
 msgstr ""
 
@@ -2744,9 +2732,6 @@ msgstr "Tipe elemen"
 
 msgid "Email"
 msgstr "Surel"
-
-msgid "Email address"
-msgstr "Alamat surel"
 
 msgid "Email for mentions is not set up."
 msgstr ""
@@ -3209,9 +3194,6 @@ msgstr "Gagal mengunggah berkas"
 msgid "Fastest, cheapest"
 msgstr ""
 
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "Masukan tidak tersedia saat ini. Silakan coba lagi nanti."
-
 msgid "Fenced code block with monospace text."
 msgstr "Blok kode berpagar dengan teks monospasi."
 
@@ -3383,9 +3365,6 @@ msgstr ""
 msgid "Formatting"
 msgstr ""
 
-msgid "Formatting looked wrong"
-msgstr "Format terlihat salah"
-
 msgid "Forward-links response did not match expected shape."
 msgstr "Respons tautan keluar tidak sesuai bentuk yang diharapkan."
 
@@ -3415,9 +3394,6 @@ msgstr "Umum"
 
 msgid "Get an API key"
 msgstr ""
-
-msgid "Get product updates in your inbox."
-msgstr "Dapatkan kabar terbaru produk di kotak masuk Anda."
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3541,9 +3517,6 @@ msgstr "Ke baris {0}"
 msgid "Go to line {0} in {1}"
 msgstr "Ke baris {0} di {1}"
 
-msgid "Good"
-msgstr "Bagus"
-
 msgid "Graph"
 msgstr "Graf"
 
@@ -3570,9 +3543,6 @@ msgstr "guides/install atau https://contoh.com"
 
 msgid "Hard break"
 msgstr "Ganti baris paksa"
-
-msgid "Hard to use"
-msgstr "Sulit dipakai"
 
 msgid "Header column on/off"
 msgstr ""
@@ -3714,9 +3684,6 @@ msgstr "Host"
 
 msgid "Hotkeys"
 msgstr "Tombol pintas"
-
-msgid "How do you like GitQuire?"
-msgstr "Bagaimana pendapat Anda tentang GitQuire?"
 
 msgid "How does sharing work?"
 msgstr "Bagaimana cara kerja berbagi?"
@@ -4342,9 +4309,6 @@ msgstr ""
 msgid "Match case"
 msgstr "Cocokkan huruf besar-kecil"
 
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "Maksimal {MAX_ATTACHMENTS} lampiran"
-
 msgid "Maximum text chunks per indexing request"
 msgstr "Maksimum potongan teks per permintaan pengindeksan"
 
@@ -4422,9 +4386,6 @@ msgstr "Hilang"
 
 msgid "Missing {0} slot(s): {1}"
 msgstr "Slot warna yang belum ada ({0}): {1}"
-
-msgid "Missing a feature"
-msgstr "Ada fitur yang kurang"
 
 msgid "Missing file {identity}. Go to reference."
 msgstr "File {identity} tidak ditemukan. Buka referensi."
@@ -4605,9 +4566,6 @@ msgstr "Dipindahkan ke atas."
 
 msgid "Multiple files use this theme name"
 msgstr "Beberapa berkas menggunakan nama tema ini"
-
-msgid "my@email.com"
-msgstr "saya@email.com"
 
 msgid "name"
 msgstr "nama"
@@ -4846,9 +4804,6 @@ msgstr "Belum ada halaman pusat. Pusat muncul begitu halaman mengumpulkan tautan
 msgid "No icons match."
 msgstr "Tidak ada ikon yang cocok."
 
-msgid "No images added."
-msgstr "Tidak ada gambar yang ditambahkan."
-
 msgid "No Incoming"
 msgstr "Tidak Ada Masuk"
 
@@ -5038,9 +4993,6 @@ msgstr ""
 msgid "Not connected"
 msgstr "Tidak terhubung"
 
-msgid "Not great"
-msgstr "Kurang bagus"
-
 msgid "Not in sidebar"
 msgstr "Tidak ada di bilah sisi"
 
@@ -5157,9 +5109,6 @@ msgstr "Hanya yang diubah"
 
 msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 msgstr "Hanya gambar PNG, JPEG, GIF, dan WebP yang didukung (diterima {mimeType})."
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "Hanya gambar PNG, JPEG, atau WebP yang diizinkan."
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -5355,9 +5304,6 @@ msgstr "Mode yatim"
 
 msgid "Orphans"
 msgstr "Yatim"
-
-msgid "Other"
-msgstr "Lainnya"
 
 msgid "Other (plain JSON)"
 msgstr ""
@@ -5606,15 +5552,6 @@ msgstr "Teks biasa"
 msgid "Play Blob Run"
 msgstr "Mainkan Blob Run"
 
-msgid "Please choose Good or Not great."
-msgstr "Silakan pilih Bagus atau Kurang bagus."
-
-msgid "Please enter a valid email address."
-msgstr "Silakan masukkan alamat surel yang valid."
-
-msgid "Please enter a valid email."
-msgstr "Silakan masukkan surel yang valid."
-
 msgid "Plugins"
 msgstr "Plugin"
 
@@ -5837,9 +5774,6 @@ msgstr ""
 msgid "Quote"
 msgstr "Kutipan"
 
-msgid "Rate your experience"
-msgstr "Nilai pengalaman Anda"
-
 msgid "Re-authenticate with GitHub"
 msgstr "Autentikasi ulang dengan GitHub"
 
@@ -5956,9 +5890,6 @@ msgstr "Muat ulang tab ini untuk memperbaruinya. Suntingan Anda disimpan sebelum
 
 msgid "Remove"
 msgstr "Hapus"
-
-msgid "Remove {0}"
-msgstr "Hapus {0}"
 
 msgid "Remove {chip}"
 msgstr "Hapus {chip}"
@@ -6516,9 +6447,6 @@ msgstr ""
 msgid "Send feedback"
 msgstr "Kirim masukan"
 
-msgid "Sending"
-msgstr "Mengirim"
-
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "Dikirim ke <0>{endpointHost}</0> untuk meng-embed konten Anda. Disimpan di luar proyek."
 
@@ -6617,9 +6545,6 @@ msgstr "Bagikan folder"
 
 msgid "Share URL"
 msgstr "URL berbagi"
-
-msgid "Share your email for followups"
-msgstr "Bagikan surel Anda untuk tindak lanjut"
 
 msgid "Shared default"
 msgstr "Bawaan bersama"
@@ -6825,9 +6750,6 @@ msgstr "Beberapa templat mungkin tidak tercantum karena basis pengetahuan ini me
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "Mungkin seseorang sudah menyelesaikan {filePath} — periksa isi dokumen saat ini sebelum mengulangi suntingan Anda."
 
-msgid "Something broke"
-msgstr "Ada yang rusak"
-
 msgid "Something went wrong"
 msgstr "Ada yang tidak beres"
 
@@ -6840,14 +6762,8 @@ msgstr "Ada yang tidak beres saat membuka \"{docName}\"."
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "Ada yang tidak beres saat membuka berkas ini (HTTP {status})."
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "Ada yang tidak beres saat mengirim masukan Anda. Silakan coba lagi."
-
 msgid "Something went wrong."
 msgstr ""
-
-msgid "Something went wrong. Please try again."
-msgstr "Ada yang tidak beres. Silakan coba lagi."
 
 msgid "Sort"
 msgstr ""
@@ -6945,9 +6861,6 @@ msgstr "status"
 msgid "Status"
 msgstr "Status"
 
-msgid "Stay in the loop"
-msgstr "Terus ikuti kabar terbaru"
-
 msgid "Still loading"
 msgstr "Masih memuat"
 
@@ -6986,15 +6899,6 @@ msgstr "Gaya"
 
 msgid "Subfolder name"
 msgstr "Nama subfolder"
-
-msgid "Subscribe"
-msgstr "Berlangganan"
-
-msgid "Subscribing..."
-msgstr "Berlangganan..."
-
-msgid "Subscriptions aren't available right now."
-msgstr "Langganan tidak tersedia saat ini."
 
 msgid "Suggestion menu navigation"
 msgstr "Navigasi menu saran"
@@ -7143,9 +7047,6 @@ msgstr "Daftar tugas"
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
 
-msgid "Tell us more (optional)"
-msgstr "Ceritakan lebih banyak (opsional)"
-
 msgid "Template \"{label}\" deleted"
 msgstr "Templat \"{label}\" dihapus"
 
@@ -7184,12 +7085,6 @@ msgstr "Menguji"
 
 msgid "Text"
 msgstr "Teks"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "Terima kasih sudah berlangganan. Pantau kotak masuk Anda untuk kabar terbaru produk."
-
-msgid "Thanks for the feedback!"
-msgstr "Terima kasih atas masukannya!"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr ""
@@ -7868,9 +7763,6 @@ msgstr ""
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
-msgid "Too slow"
-msgstr "Terlalu lambat"
-
 msgid "Top linked pages"
 msgstr "Halaman paling banyak ditaut"
 
@@ -8286,9 +8178,6 @@ msgstr ""
 msgid "What gets created"
 msgstr "Apa yang dibuat"
 
-msgid "What got in the way?"
-msgstr "Apa yang menghambat?"
-
 msgid "What is a starter pack?"
 msgstr "Apa itu paket awal?"
 
@@ -8418,9 +8307,6 @@ msgstr "kemarin"
 msgid "You are here"
 msgstr ""
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "Anda bisa melampirkan hingga {MAX_ATTACHMENTS} gambar."
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "Anda bisa mengubah ini nanti di <0>Pengaturan → Sinkronisasi</0>."
 
@@ -8456,12 +8342,6 @@ msgstr "Anda melakukan push lebih sering daripada memeriksa pembaruan. Jika oran
 
 msgid "You're signed out — sign in to resume syncing."
 msgstr "Anda sudah keluar — masuk untuk melanjutkan sinkronisasi."
-
-msgid "You're subscribed!"
-msgstr "Anda sudah berlangganan!"
-
-msgid "you@company.com"
-msgstr "anda@perusahaan.com"
 
 msgid "Your {providerLabel} key"
 msgstr ""

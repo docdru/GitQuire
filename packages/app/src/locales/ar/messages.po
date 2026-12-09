@@ -274,9 +274,6 @@ msgstr ""
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, zero {لا مستندات} one {مستند واحد} two {مستندان} few {# مستندات} many {# مستندًا} other {# مستند}}"
 
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, zero {تم إرفاق # صورة} one {تم إرفاق # صورة} two {تم إرفاق # صورتين} few {تم إرفاق # صور} many {تم إرفاق # صورة} other {تم إرفاق # صورة}}"
-
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, zero {# مشارك إضافي عبر المستندات} one {مشارك إضافي واحد عبر المستندات} two {مشاركان إضافيان عبر المستندات} few {# مشاركين إضافيين عبر المستندات} many {# مشاركًا إضافيًا عبر المستندات} other {# مشارك إضافي عبر المستندات}}"
 
@@ -1165,17 +1162,11 @@ msgstr "الأصل: {title}"
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
-msgid "Attach images"
-msgstr "إرفاق صور"
-
 msgid "Attachment details aren't available yet."
 msgstr ""
 
 msgid "Attachments"
 msgstr "المرفقات"
-
-msgid "Attachments must total under 3 MB."
-msgstr "يجب أن يقل إجمالي المرفقات عن 3 ميغابايت."
 
 msgid "Authenticated as {login}."
 msgstr "تمت المصادقة باسم {login}."
@@ -2590,9 +2581,6 @@ msgstr "اسحب {patternText} لإعادة الترتيب"
 msgid "Drag item {0} to reorder"
 msgstr "اسحب العنصر {0} لإعادة الترتيب"
 
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "أفلت الصور أو الصقها أو أرفقها، حتى {MAX_ATTACHMENTS} صور."
-
 msgid "Due {label}"
 msgstr ""
 
@@ -2748,9 +2736,6 @@ msgstr "نوع العنصر"
 
 msgid "Email"
 msgstr "البريد الإلكتروني"
-
-msgid "Email address"
-msgstr "عنوان البريد الإلكتروني"
 
 msgid "Email for mentions is not set up."
 msgstr ""
@@ -3213,9 +3198,6 @@ msgstr "فشل رفع الملف"
 msgid "Fastest, cheapest"
 msgstr ""
 
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "الملاحظات غير متاحة الآن. يرجى المحاولة لاحقًا."
-
 msgid "Fenced code block with monospace text."
 msgstr "كتلة كود محصورة بنص أحادي التباعد."
 
@@ -3387,9 +3369,6 @@ msgstr ""
 msgid "Formatting"
 msgstr ""
 
-msgid "Formatting looked wrong"
-msgstr "بدا التنسيق خاطئًا"
-
 msgid "Forward-links response did not match expected shape."
 msgstr "لم تطابق استجابة الروابط الصادرة الشكل المتوقع."
 
@@ -3419,9 +3398,6 @@ msgstr "عام"
 
 msgid "Get an API key"
 msgstr ""
-
-msgid "Get product updates in your inbox."
-msgstr "احصل على تحديثات المنتج في بريدك."
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3545,9 +3521,6 @@ msgstr "الانتقال إلى السطر {0}"
 msgid "Go to line {0} in {1}"
 msgstr "الانتقال إلى السطر {0} في {1}"
 
-msgid "Good"
-msgstr "جيد"
-
 msgid "Graph"
 msgstr "الرسم البياني"
 
@@ -3574,9 +3547,6 @@ msgstr "guides/install أو https://example.com"
 
 msgid "Hard break"
 msgstr "فاصل صريح"
-
-msgid "Hard to use"
-msgstr "صعب الاستخدام"
 
 msgid "Header column on/off"
 msgstr ""
@@ -3718,9 +3688,6 @@ msgstr "المضيف"
 
 msgid "Hotkeys"
 msgstr "اختصارات المفاتيح"
-
-msgid "How do you like GitQuire?"
-msgstr "ما رأيك في GitQuire؟"
 
 msgid "How does sharing work?"
 msgstr "كيف تعمل المشاركة؟"
@@ -4346,9 +4313,6 @@ msgstr ""
 msgid "Match case"
 msgstr "مطابقة حالة الأحرف"
 
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "بحد أقصى {MAX_ATTACHMENTS} مرفقات"
-
 msgid "Maximum text chunks per indexing request"
 msgstr "الحد الأقصى لقطع النص لكل طلب فهرسة"
 
@@ -4426,9 +4390,6 @@ msgstr "مفقود"
 
 msgid "Missing {0} slot(s): {1}"
 msgstr "خانات الألوان المفقودة ({0}): {1}"
-
-msgid "Missing a feature"
-msgstr "ينقصه ميزة"
 
 msgid "Missing file {identity}. Go to reference."
 msgstr "الملف {identity} مفقود. انتقل إلى المرجع."
@@ -4609,9 +4570,6 @@ msgstr "تم النقل إلى أعلى."
 
 msgid "Multiple files use this theme name"
 msgstr "تستخدم ملفات متعددة اسم السمة هذا"
-
-msgid "my@email.com"
-msgstr "my@email.com"
 
 msgid "name"
 msgstr "الاسم"
@@ -4850,9 +4808,6 @@ msgstr "لا توجد صفحات محورية بعد. تظهر المحاور ع
 msgid "No icons match."
 msgstr "لا توجد أيقونات مطابقة."
 
-msgid "No images added."
-msgstr "لم تتم إضافة أي صور."
-
 msgid "No Incoming"
 msgstr "لا روابط واردة"
 
@@ -5042,9 +4997,6 @@ msgstr ""
 msgid "Not connected"
 msgstr "غير متصل"
 
-msgid "Not great"
-msgstr "ليس رائعًا"
-
 msgid "Not in sidebar"
 msgstr "ليس في الشريط الجانبي"
 
@@ -5161,9 +5113,6 @@ msgstr "المعدَّل فقط"
 
 msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 msgstr "لا تُدعم سوى صور PNG وJPEG وGIF وWebP (تم استلام {mimeType})."
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "يُسمح بصور PNG أو JPEG أو WebP فقط."
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -5359,9 +5308,6 @@ msgstr "وضع اليتامى"
 
 msgid "Orphans"
 msgstr "اليتامى"
-
-msgid "Other"
-msgstr "أخرى"
 
 msgid "Other (plain JSON)"
 msgstr ""
@@ -5610,15 +5556,6 @@ msgstr "نص عادي"
 msgid "Play Blob Run"
 msgstr "العب Blob Run"
 
-msgid "Please choose Good or Not great."
-msgstr "يرجى اختيار «جيد» أو «ليس رائعًا»."
-
-msgid "Please enter a valid email address."
-msgstr "يرجى إدخال عنوان بريد إلكتروني صالح."
-
-msgid "Please enter a valid email."
-msgstr "يرجى إدخال بريد إلكتروني صالح."
-
 msgid "Plugins"
 msgstr "الإضافات"
 
@@ -5841,9 +5778,6 @@ msgstr ""
 msgid "Quote"
 msgstr "اقتباس"
 
-msgid "Rate your experience"
-msgstr "قيّم تجربتك"
-
 msgid "Re-authenticate with GitHub"
 msgstr "أعد المصادقة مع GitHub"
 
@@ -5960,9 +5894,6 @@ msgstr "أعد تحميل هذا التبويب لتحديثه. تُحفظ تع�
 
 msgid "Remove"
 msgstr "إزالة"
-
-msgid "Remove {0}"
-msgstr "إزالة {0}"
 
 msgid "Remove {chip}"
 msgstr "إزالة {chip}"
@@ -6520,9 +6451,6 @@ msgstr ""
 msgid "Send feedback"
 msgstr "إرسال ملاحظات"
 
-msgid "Sending"
-msgstr "يجري الإرسال"
-
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "يُرسل إلى <0>{endpointHost}</0> لتضمين محتواك. يُخزَّن خارج المشروع."
 
@@ -6621,9 +6549,6 @@ msgstr "مشاركة المجلد"
 
 msgid "Share URL"
 msgstr "رابط المشاركة"
-
-msgid "Share your email for followups"
-msgstr "شارك بريدك الإلكتروني للمتابعة"
 
 msgid "Shared default"
 msgstr "الافتراضي المشترك"
@@ -6829,9 +6754,6 @@ msgstr "قد لا تظهر بعض القوالب في القائمة لأن قا
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "ربما يكون شخص ما قد حلّ التعارض في {filePath} بالفعل — تحقّق من المحتوى الحالي للمستند قبل إعادة تنفيذ تعديلك."
 
-msgid "Something broke"
-msgstr "حدث عطل"
-
 msgid "Something went wrong"
 msgstr "حدث خطأ ما"
 
@@ -6844,14 +6766,8 @@ msgstr "حدث خطأ ما أثناء فتح «{docName}»."
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "حدث خطأ ما أثناء فتح هذا الملف (HTTP {status})."
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "حدث خطأ ما أثناء إرسال ملاحظاتك. يرجى المحاولة مرة أخرى."
-
 msgid "Something went wrong."
 msgstr ""
-
-msgid "Something went wrong. Please try again."
-msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
 
 msgid "Sort"
 msgstr ""
@@ -6949,9 +6865,6 @@ msgstr "الحالة"
 msgid "Status"
 msgstr "الحالة"
 
-msgid "Stay in the loop"
-msgstr "ابقَ على اطلاع"
-
 msgid "Still loading"
 msgstr "لا يزال قيد التحميل"
 
@@ -6990,15 +6903,6 @@ msgstr "النمط"
 
 msgid "Subfolder name"
 msgstr "اسم المجلد الفرعي"
-
-msgid "Subscribe"
-msgstr "اشتراك"
-
-msgid "Subscribing..."
-msgstr "يجري الاشتراك..."
-
-msgid "Subscriptions aren't available right now."
-msgstr "الاشتراكات غير متاحة الآن."
 
 msgid "Suggestion menu navigation"
 msgstr "التنقل في قائمة الاقتراحات"
@@ -7147,9 +7051,6 @@ msgstr "قائمة مهام"
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
 
-msgid "Tell us more (optional)"
-msgstr "أخبرنا المزيد (اختياري)"
-
 msgid "Template \"{label}\" deleted"
 msgstr "حُذف القالب «{label}»"
 
@@ -7188,12 +7089,6 @@ msgstr "يجري الاختبار"
 
 msgid "Text"
 msgstr "نص"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "شكرًا لاشتراكك. راقب بريدك لتحديثات المنتج."
-
-msgid "Thanks for the feedback!"
-msgstr "شكرًا على ملاحظاتك!"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr ""
@@ -7872,9 +7767,6 @@ msgstr ""
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
-msgid "Too slow"
-msgstr "بطيء جدًا"
-
 msgid "Top linked pages"
 msgstr "أكثر الصفحات ارتباطًا"
 
@@ -8290,9 +8182,6 @@ msgstr ""
 msgid "What gets created"
 msgstr "ما الذي يُنشأ"
 
-msgid "What got in the way?"
-msgstr "ما الذي وقف عائقًا؟"
-
 msgid "What is a starter pack?"
 msgstr "ما حزمة البداية؟"
 
@@ -8422,9 +8311,6 @@ msgstr "أمس"
 msgid "You are here"
 msgstr ""
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "يمكنك إرفاق ما يصل إلى {MAX_ATTACHMENTS} صور."
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "يمكنك تغيير هذا لاحقًا من <0>الإعدادات ← المزامنة</0>."
 
@@ -8460,12 +8346,6 @@ msgstr "أنت تدفع تعديلاتك أكثر مما تتحقق من الت�
 
 msgid "You're signed out — sign in to resume syncing."
 msgstr "أنت خارج تسجيل الدخول — سجّل الدخول لاستئناف المزامنة."
-
-msgid "You're subscribed!"
-msgstr "تم اشتراكك!"
-
-msgid "you@company.com"
-msgstr "you@company.com"
 
 msgid "Your {providerLabel} key"
 msgstr ""

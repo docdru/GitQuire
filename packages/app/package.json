@@ -105,7 +105,6 @@
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@hocuspocus/provider": "4.0.0-rc.1",
-    "@hookform/resolvers": "^5.0.0",
     "@gitquire/core": "workspace:*",
     "@gitquire/server": "workspace:*",
     "@lezer/highlight": "^1.2.3",
