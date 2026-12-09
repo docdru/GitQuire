@@ -1,7 +1,7 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { chmodSync, closeSync, mkdirSync, openSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
@@ -62,6 +62,8 @@ async function waitFor(what, probe, seconds) {
 
 export function makeAuthority(dir) {
   mkdirSync(dir, { recursive: true });
+  chmodSync(dirname(dir), 0o755);
+  chmodSync(dir, 0o755);
   execFileSync(
     'openssl',
     [

@@ -188,4 +188,9 @@ Plan `plans/perf-code.md`, requirements Q1–Q7. Each block is a pull request in
 | --- | --- | --- |
 | P0 | `.github/workflows/docker.yml`, `.github/scripts/check-sqlite-fts5.sh` | Test-only. Both image builds check that `node:sqlite` has FTS5 with the `unicode61 remove_diacritics 2` tokenizer (P5 depends on it) |
 | P3 | `front-door/app-files.ts`, `front-door/server.ts`, `cli front-door`, `packages/app/scripts/precompress-dist.mjs` | **Contract.** The front door serves the built app: hashed files immutable for a year, the rest `no-cache` with a strong ETag per coding, `br`/`gzip` by q, HTML with the CSP of `createAppShellPolicies`. Exact built paths only. **Seam:** `index.html` is served without starting the wiki, after `decide()`, only for a connected wiki and a plain load
+
+## Media tooling (launch plan M0)
+
+| Block | Module | Notes |
+| --- | --- | --- |
 | M0 | `.github/workflows/media.yml`, `scripts/media/` | Test and media tooling only, started by hand. The recorder seeds two fictional wikis and runs the front door with the GitHub fake (`.github/prototypes/github-fake.mjs`). Only the `store` job has `contents: write`, and it pushes PNG stills and GIFs to the orphan `media-results` branch; MP4s stay in the run artifact. Nothing goes into the image |
