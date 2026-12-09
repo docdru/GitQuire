@@ -21,7 +21,7 @@ import { DocumentDurabilityState } from './document-durability-state.ts';
 import { reconcileDiskBeforeAgentWrite } from './external-change.ts';
 import { mdManager } from './md-manager.ts';
 import { NO_SHADOW_MERGE_HISTORY } from './merge-history.test-helper.ts';
-import { createWiredPreDrainRig, WIRED_PENDING_LINE } from './pre-drain-wired.test-helper.ts';
+import { createWiredPreDrainRig } from './pre-drain-wired.test-helper.ts';
 
 const schema = getSchema(sharedExtensions);
 
@@ -71,42 +71,6 @@ describe('paired-intake detection follows the registry at every wired site', () 
   });
   afterEach(() => {
     vi.useRealTimers();
-  });
-
-  test('agent-undo: reclassifying to suppress actually stops the undo-derive detection', async () => {
-    const on = lossCollector();
-    const rigOn = await createWiredPreDrainRig({
-      docName: 'undo-detect.md',
-      reporter: on.reporter,
-      setupOverrides: { preDrainEnabled: false },
-    });
-    try {
-      rigOn.agentWrite('Agent appended line.', 'append');
-      rigOn.stageUnpropagatedKeystroke();
-      expect(rigOn.serializeFragment()).toContain(WIRED_PENDING_LINE);
-      rigOn.agentUndo('last');
-      expect(on.trips.length).toBeGreaterThan(0);
-    } finally {
-      await rigOn.cleanup();
-    }
-
-    const off = lossCollector();
-    const rigOff = await createWiredPreDrainRig({
-      docName: 'undo-suppress.md',
-      reporter: off.reporter,
-      setupOverrides: { preDrainEnabled: false },
-    });
-    try {
-      await withMode('agent-undo', 'suppress', async () => {
-        rigOff.agentWrite('Agent appended line.', 'append');
-        rigOff.stageUnpropagatedKeystroke();
-        expect(rigOff.serializeFragment()).toContain(WIRED_PENDING_LINE);
-        rigOff.agentUndo('last');
-      });
-      expect(off.trips).toEqual([]);
-    } finally {
-      await rigOff.cleanup();
-    }
   });
 
   test('agent-write: reclassifying to suppress actually stops the write-intake detection', async () => {

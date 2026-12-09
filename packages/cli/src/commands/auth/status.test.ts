@@ -176,9 +176,8 @@ describe('formatStoredEntryStatus', () => {
     expect(line).not.toContain('Logged in as');
   });
 
-  test('no stored entry names the command that stores one', () => {
+  test('no stored entry says so', () => {
     const line = formatStoredEntryStatus({ authenticated: false }, 'gitea.internal');
-    expect(line).toContain('No token stored for gitea.internal');
-    expect(line).toContain('gq auth token --host gitea.internal --username <username>');
+    expect(line).toBe('No token stored for gitea.internal.');
   });
 });

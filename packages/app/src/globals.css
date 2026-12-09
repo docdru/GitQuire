@@ -182,26 +182,9 @@
     }
   }
 
-  /* Undo button nudge — scale + glow when transitioning to enabled */
-  @keyframes undo-ready {
-    0% {
-      transform: scale(0.95);
-      box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-    }
-    40% {
-      transform: scale(1.02);
-      box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.15);
-    }
-    100% {
-      transform: scale(1);
-      box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-    }
-  }
-
   --animate-agent-flash: agent-flash 2s var(--ease-out-strong) forwards;
   --animate-agent-insert-flash: agent-insert-flash 1.4s var(--ease-out-strong) forwards;
   --animate-agent-breathing: agent-breathing 2.4s ease-in-out infinite;
-  --animate-undo-ready: undo-ready 600ms var(--ease-out-strong) forwards;
 
   @keyframes agent-ready-settle {
     from {
@@ -3074,13 +3057,6 @@ body[data-editor-tab-dragging] * {
   }
 }
 
-/* Undo button — scale nudge + glow ring when transitioning to enabled.
-   The `data-undo-state` attribute is set by AgentUndoButton based on canUndo polling.
-   The animation only fires when state transitions from 'disabled' to 'ready' — not on every render. */
-[data-undo-state="ready"][data-undo-just-enabled="true"] {
-  animation: undo-ready 600ms var(--ease-out-strong) forwards;
-}
-
 /* Button press feedback — every interactive button gets scale(0.97) on :active.
    Emil principle: "Buttons must feel responsive to press." */
 button {
@@ -3216,92 +3192,11 @@ button:active:not(:disabled) {
   );
 }
 
-/* shadcn Attachment component utilities (src/components/ui/attachment.tsx).
-   The registry item references these but ships none of them, and the repo's own
-   scroll-fade masks use different class names, so they're defined here.
-
-   `.scroll-fade-x` mirrors `.scroll-fade-mask-x`: this static rule is the
-   Firefox fallback (always-on edge fade); the @supports block below makes the
-   fade scroll-driven in Chromium/Electron, so an edge only fades when there's
-   content to scroll past it — without it the first card's left edge is always
-   masked and appears clipped. */
-.scroll-fade-x {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    black 1rem,
-    black calc(100% - 1rem),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    black 1rem,
-    black calc(100% - 1rem),
-    transparent 100%
-  );
-}
-
-@supports (animation-timeline: scroll(self)) {
-  .scroll-fade-x {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      rgba(0, 0, 0, var(--scroll-fade-left)) 0,
-      black 1rem,
-      black calc(100% - 1rem),
-      rgba(0, 0, 0, var(--scroll-fade-right)) 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      rgba(0, 0, 0, var(--scroll-fade-left)) 0,
-      black 1rem,
-      black calc(100% - 1rem),
-      rgba(0, 0, 0, var(--scroll-fade-right)) 100%
-    );
-    animation-name: scroll-fade-left-in, scroll-fade-right-out;
-    animation-duration: auto;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: scroll(self inline);
-    animation-range:
-      0 1rem,
-      calc(100% - 1rem) 100%;
-  }
-}
-
 .scrollbar-none {
   scrollbar-width: none;
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
-}
-
-/* `shimmer` is applied through a `group-data-[state=…]/attachment:shimmer`
-   variant, so it must be a real Tailwind utility (not a plain class) for the
-   variant to resolve. Only the uploading/processing attachment states trigger
-   it — the feedback picker's attachments are always `done`. */
-@utility shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--muted-foreground) 25%,
-    var(--foreground) 50%,
-    var(--muted-foreground) 75%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: shimmer 1.5s linear infinite;
-}
-
-@keyframes shimmer {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
-  }
 }
 
 @supports (animation-timeline: scroll(self)) {
@@ -3429,9 +3324,6 @@ button:active:not(:disabled) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-undo-state="ready"][data-undo-just-enabled="true"] {
-    animation: none;
-  }
   button:active:not(:disabled) {
     transform: none;
   }
@@ -5953,21 +5845,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   }
 }
 
-@keyframes undo-ready-dark {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-  }
-  40% {
-    transform: scale(1.02);
-    box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.3);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-  }
-}
-
 /* Full motion only: under reduced motion the agent flash is the accent-bar
    fade in both themes. */
 @media (prefers-reduced-motion: no-preference) {
@@ -5994,10 +5871,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
    still stands). */
 .dark .ok-landing-flash {
   animation-name: agent-flash-dark;
-}
-
-.dark [data-undo-state="ready"][data-undo-just-enabled="true"] {
-  animation-name: undo-ready-dark;
 }
 
 /* ========================================================================

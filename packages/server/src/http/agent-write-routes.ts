@@ -1,12 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import {
   AGENT_ICON_COLORS,
-  AgentActivitySuccessSchema,
-  AgentBurstDiffSuccessSchema,
   AgentPatchRequestSchema,
   AgentPatchSuccessSchema,
-  AgentUndoRequestSchema,
-  AgentUndoSuccessSchema,
   type AgentWriteMdRequest,
   AgentWriteMdRequestSchema,
   AgentWriteMdSuccessSchema,
@@ -16,7 +12,6 @@ import {
   composeWithDerivedFrontmatter,
   type DiskEditReconciledWarning,
   detectFmRegion,
-  EmptyRequestSchema,
   FrontmatterPatchRequestSchema,
   FrontmatterPatchSuccessSchema,
   type LintViolationWarning,
@@ -31,9 +26,8 @@ import {
 import { formatRollbackSubject } from '@gitquire/core/shadow-repo-layout';
 import type { Hocuspocus } from '@hocuspocus/server';
 import { captureEffect } from '../activity-log.ts';
-import { listAgentActivity, synthesizeVersionDiff } from '../agent-activity.ts';
 import type { AgentFocusBroadcaster } from '../agent-focus.ts';
-import { type RawWriterId, resolveAgentType, validateAgentId } from '../agent-id.ts';
+import { type RawWriterId, resolveAgentType } from '../agent-id.ts';
 import type { AgentPresenceBroadcaster } from '../agent-presence.ts';
 import {
   AgentSessionCapacityError,
@@ -42,7 +36,6 @@ import {
   agentWriteLossDetect,
   agentWritePreDrain,
   applyAgentMarkdownWrite,
-  applyAgentUndo,
   iconFromClientName,
   prepareAgentMarkdownParse,
   prepareFrontmatterPatchParse,
@@ -85,12 +78,16 @@ import {
   type ReconcileBeforeWriteResult,
   reconcileDiskBeforeAgentWrite,
 } from '../external-change.ts';
-import { extractActorIdentity } from '../extract-actor-identity.ts';
+import { type AttributableActor, extractActorIdentity } from '../extract-actor-identity.ts';
 import {
   FrontmatterMalformedError,
   respondFrontmatterMalformed,
 } from '../frontmatter-malformed-error.ts';
 import { recordFrontmatterEditSurface } from '../frontmatter-telemetry.ts';
+import type {
+  AgentHeadingLinkWriter,
+  FollowAgentHeadingRenames,
+} from '../gitquire/agent-heading-links.ts';
 import { boardWriterIdentity } from '../gitquire/board-identity.ts';
 import { viewBlockWarnings } from '../gitquire/view-block-warnings.ts';
 import type { LinkAdvisoryPolicy, PrepareWriteLinkAdvisory } from '../link-advisory-policy.ts';
@@ -228,7 +225,6 @@ export interface AgentWriteRouteDeps {
   flushDocToGit: (docName: string, label: string) => void;
   flushGitCommit: (() => Promise<void>) | undefined;
   commitOkArtifactWrite: (context: string) => Promise<unknown>;
-  isSafeDocName: (docName: string) => boolean;
   shadowRef: ShadowRef | undefined;
   getPrincipal: (() => Principal | null) | undefined;
   contentRoot: string | undefined;
@@ -237,6 +233,8 @@ export interface AgentWriteRouteDeps {
   docTreePathCandidates: (docName: string, contentRoot: string) => readonly string[];
   stripDefaultPathTruncation: (response: SummaryResponse) => SummaryResponse;
   renameAttributionCounter: () => ReturnType<ReturnType<typeof getMeter>['createCounter']>;
+  followAgentHeadingRenames: FollowAgentHeadingRenames;
+  agentHeadingLinkActor: (writer: AgentHeadingLinkWriter) => AttributableActor;
 }
 
 export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup {
@@ -275,7 +273,6 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
     flushDocToGit,
     flushGitCommit,
     commitOkArtifactWrite,
-    isSafeDocName,
     shadowRef,
     getPrincipal,
     contentRoot,
@@ -284,6 +281,8 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
     docTreePathCandidates,
     stripDefaultPathTruncation,
     renameAttributionCounter,
+    followAgentHeadingRenames,
+    agentHeadingLinkActor,
   } = deps;
 
   const versionOpsService = createVersionOpsService({ getCurrentBranch, contentRoot });
@@ -422,6 +421,8 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
         let disposeEffectCapture: (() => void) | undefined;
         let writtenThrough: WrittenThrough | undefined;
         let writtenSource = '';
+        let writeMdBefore = '';
+        let writeMdAfter = '';
         try {
           const icon = iconFromClientName(clientName);
           const color = AGENT_ICON_COLORS[icon] ?? colorFromSeed(colorSeed ?? agentId);
@@ -441,6 +442,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             clientName,
           );
           agentWritePreDrain(session.dc.document, body.markdown, position);
+          writeMdBefore = session.dc.document.getText('source').toString();
           session.dc.document.transact(() => {
             const beforeBlocks = snapshotBlocks(session.dc.document);
             writeDivergence = applyAgentMarkdownWrite(
@@ -466,6 +468,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           writtenThrough = writtenThroughOf(session.dc.document);
           durabilityState.markAgentWriteStore(resolvedDocName);
           writtenSource = session.dc.document.getText('source').toString();
+          writeMdAfter = writtenSource;
           if (writeDivergence !== undefined) {
             console.warn(
               JSON.stringify({
@@ -513,6 +516,19 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           ts: Date.now(),
         });
         onAgentWrite?.();
+        const headingLinkWarnings = await followAgentHeadingRenames({
+          docName: resolvedDocName,
+          before: writeMdBefore,
+          after: writeMdAfter,
+          actor: agentHeadingLinkActor({
+            writerId: agentId,
+            displayName: agentName,
+            colorSeed,
+            clientName,
+            clientVersion,
+            label,
+          }),
+        });
         writtenSource =
           hocuspocus.documents.get(resolvedDocName)?.getText('source').toString() ?? writtenSource;
         const writeMdOutcome = outcomeOfSavedWrite(
@@ -542,6 +558,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
         const writeMdAdvisories = [
           ...(writeMdDivergenceEntry ? [writeMdDivergenceEntry] : []),
           ...(writeMdWarning ? [writeMdWarning] : []),
+          ...headingLinkWarnings,
           ...(renderWarnings ?? []),
           ...(await computeLintViolations(writtenSource, resolvedDocName, linkPolicy)),
           ...viewBlockWarnings(writtenSource),
@@ -936,6 +953,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           let fmPromoted = false;
           let patchDivergence: AgentWriteContentDivergence | undefined;
           let disposeEffectCapture: (() => void) | undefined;
+          let patchBefore = '';
           try {
             const icon = iconFromClientName(clientName);
             const color = AGENT_ICON_COLORS[icon] ?? colorFromSeed(colorSeed ?? agentId);
@@ -954,6 +972,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
               colorSeed,
               clientName,
             );
+            patchBefore = session.dc.document.getText('source').toString();
             session.dc.document.transact(() => {
               /**
                * Read current authoritative state from Y.Text, the user's intended source-form bytes
@@ -1108,6 +1127,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             return;
           }
           let patchedSource = session.dc.document.getText('source').toString();
+          const patchAfter = patchedSource;
           const flushOutcome = await flushDiskAndDetectOutcome(docName);
           if (flushOutcome?.kind === 'failure') {
             respondPersistenceFailure(res, flushOutcome.failure, 'agent-patch');
@@ -1134,6 +1154,19 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             });
           }
           const { response: summaryResponse } = summaryResponseFields(normalizedSummary);
+          const headingLinkWarnings = await followAgentHeadingRenames({
+            docName,
+            before: patchBefore,
+            after: patchAfter,
+            actor: agentHeadingLinkActor({
+              writerId: agentId,
+              displayName: agentName,
+              colorSeed,
+              clientName,
+              clientVersion,
+              label,
+            }),
+          });
           patchedSource =
             hocuspocus.documents.get(docName)?.getText('source').toString() ?? patchedSource;
           registerWrittenDocInFileIndex(docName, patchedSource);
@@ -1149,6 +1182,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           const patchAdvisories = [
             ...(patchDivergenceEntry ? [patchDivergenceEntry] : []),
             ...(patchWarning ? [patchWarning] : []),
+            ...headingLinkWarnings,
             ...(renderWarnings ?? []),
             ...(await computeLintViolations(patchedSource, docName, linkPolicy)),
             ...viewBlockWarnings(patchedSource),
@@ -1205,271 +1239,6 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
       }
     },
     { handler: 'agent-patch', method: 'POST' },
-  );
-
-  const handleAgentUndo = withValidation(
-    AgentUndoRequestSchema,
-    async (_req, res, body) => {
-      try {
-        const rawDocName = requireNonEmptyDocName(body.docName, res, 'agent-undo');
-        if (rawDocName === null) return;
-        const docName = resolveAlias(rawDocName);
-        const { agentId, agentName, colorSeed, clientName, clientVersion, label } =
-          extractAgentIdentity(body);
-        if (isSystemDoc(docName) || isConfigDoc(docName)) {
-          errorResponse(
-            res,
-            400,
-            'urn:ok:error:reserved-doc-name',
-            `'${docName}' is a reserved document name.`,
-            {
-              handler: 'agent-undo',
-              extensions: { ...REFUSAL_OUTCOMES['urn:ok:error:reserved-doc-name'] },
-            },
-          );
-          return;
-        }
-        const { connectionId } = body;
-        let scope: 'last' | 'session' | 'count';
-        let count: number | undefined;
-        if (body.scope === 'count') {
-          scope = 'count';
-          count = body.count;
-        } else if (body.scope === 'session' || body.scope === 'file') {
-          scope = 'session';
-        } else {
-          scope = 'last';
-        }
-        if (!sessionManager.hasSession(docName, connectionId)) {
-          errorResponse(
-            res,
-            404,
-            'urn:ok:error:no-active-session',
-            'No active session for this connectionId and docName.',
-            { handler: 'agent-undo' },
-          );
-          return;
-        }
-        const session = await sessionManager.getSession(docName, connectionId);
-        let undone = false;
-        try {
-          const icon = iconFromClientName(clientName);
-          const color = AGENT_ICON_COLORS[icon] ?? colorFromSeed(colorSeed ?? agentId);
-          agentPresenceBroadcaster?.setPresence(agentId, {
-            displayName: agentName,
-            icon,
-            color,
-            currentDoc: docName,
-            mode: 'writing',
-            ts: Date.now(),
-          });
-          undone = applyAgentUndo(
-            session,
-            scope,
-            options.resolveEmbed
-              ? { resolveEmbed: options.resolveEmbed, sourcePath: docName }
-              : undefined,
-            count,
-          );
-          if (undone) {
-            durabilityState.markAgentWriteStore(docName);
-            recordContributor(
-              docName,
-              connectionId,
-              agentName,
-              colorSeed,
-              undefined,
-              buildAgentActor({ clientName, clientVersion, label }),
-            );
-          }
-        } finally {
-          agentPresenceBroadcaster?.touchMode(agentId, 'idle');
-        }
-        let undoFlushOutcome: AgentWriteFlushOutcome = null;
-        if (undone) {
-          undoFlushOutcome = await flushDiskAndDetectOutcome(docName);
-          const flushOutcome = undoFlushOutcome;
-          if (
-            flushOutcome?.kind === 'failure' &&
-            !answeredWithSuccessOnAppRoutes(flushOutcome.failure)
-          ) {
-            respondPersistenceFailure(res, flushOutcome.failure, 'agent-undo');
-            return;
-          }
-          if (flushOutcome?.kind === 'stale-external-write') {
-            respondStaleExternalWrite(res, 'agent-undo', docName);
-            return;
-          }
-          flushDocToGit(docName, 'agent-undo');
-        }
-        agentFocusBroadcaster?.setFocus(connectionId, {
-          agentName: connectionId,
-          currentDoc: docName,
-          writeKind: 'undo',
-          ts: Date.now(),
-        });
-        successResponse(
-          res,
-          200,
-          AgentUndoSuccessSchema,
-          { docName, scope, undone, ...outcomeOfSavedWrite(undefined, undoFlushOutcome) },
-          { handler: 'agent-undo' },
-        );
-      } catch (e) {
-        if (e instanceof DocInConflictError) {
-          respondDocInConflict(
-            res,
-            e,
-            'agent-undo',
-            conflicts.findByDocName(stripDocExtension(e.file)),
-          );
-          return;
-        }
-        log.error({ err: e, requestId: getRequestId(_req) }, '[agent-undo] handler failed');
-        errorResponse(res, 500, 'urn:ok:error:internal-server-error', 'Internal server error.', {
-          handler: 'agent-undo',
-          cause: e,
-        });
-      }
-    },
-    { handler: 'agent-undo', method: 'POST' },
-  );
-
-  const handleAgentActivity = withValidation(
-    EmptyRequestSchema,
-    async (req, res) => {
-      try {
-        const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
-        const agentId = validateAgentId(url.searchParams.get('agentId'));
-        if (agentId === null) {
-          errorResponse(
-            res,
-            400,
-            'urn:ok:error:invalid-request',
-            'agentId required (alphanumeric/_/- only).',
-            { handler: 'agent-activity' },
-          );
-          return;
-        }
-        const result = listAgentActivity(sessionManager, agentId);
-        successResponse(res, 200, AgentActivitySuccessSchema, result, {
-          handler: 'agent-activity',
-        });
-      } catch (e) {
-        log.error({ err: e, requestId: getRequestId(req) }, '[agent-activity] handler failed');
-        errorResponse(res, 500, 'urn:ok:error:internal-server-error', 'Internal server error.', {
-          handler: 'agent-activity',
-          cause: e,
-        });
-      }
-    },
-    { handler: 'agent-activity', method: 'GET', skipBodyParse: true },
-  );
-
-  const handleAgentBurstDiff = withValidation(
-    EmptyRequestSchema,
-    async (req, res) => {
-      try {
-        const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
-        const agentId = validateAgentId(url.searchParams.get('agentId'));
-        const rawDocName = url.searchParams.get('docName');
-        const keptCountStr = url.searchParams.get('keptCount');
-        if (agentId === null) {
-          errorResponse(
-            res,
-            400,
-            'urn:ok:error:invalid-request',
-            'agentId required (alphanumeric/_/- only).',
-            { handler: 'agent-burst-diff' },
-          );
-          return;
-        }
-        if (!rawDocName || rawDocName.trim() === '') {
-          errorResponse(res, 400, 'urn:ok:error:invalid-request', 'Missing docName parameter.', {
-            handler: 'agent-burst-diff',
-          });
-          return;
-        }
-        if (!isSafeDocName(rawDocName)) {
-          errorResponse(res, 400, 'urn:ok:error:invalid-request', 'Invalid docName.', {
-            handler: 'agent-burst-diff',
-          });
-          return;
-        }
-        const docName = resolveAlias(rawDocName);
-        if (isSystemDoc(docName) || isConfigDoc(docName)) {
-          errorResponse(
-            res,
-            400,
-            'urn:ok:error:reserved-doc-name',
-            `'${docName}' is a reserved document name.`,
-            { handler: 'agent-burst-diff' },
-          );
-          return;
-        }
-        if (!keptCountStr || Number.isNaN(Number(keptCountStr))) {
-          errorResponse(res, 400, 'urn:ok:error:invalid-request', 'keptCount must be a number.', {
-            handler: 'agent-burst-diff',
-          });
-          return;
-        }
-        const keptCount = Number(keptCountStr);
-        if (!Number.isInteger(keptCount) || keptCount < 0) {
-          errorResponse(
-            res,
-            400,
-            'urn:ok:error:invalid-request',
-            'keptCount must be a non-negative integer.',
-            { handler: 'agent-burst-diff' },
-          );
-          return;
-        }
-        const session = sessionManager.getLiveSession(docName, agentId);
-        if (!session) {
-          errorResponse(
-            res,
-            404,
-            'urn:ok:error:no-active-session',
-            'No active session for this agentId and docName.',
-            { handler: 'agent-burst-diff' },
-          );
-          return;
-        }
-        const um = session.um;
-        if (keptCount > um.undoStack.length) {
-          errorResponse(
-            res,
-            404,
-            'urn:ok:error:not-found',
-            `keptCount ${keptCount} out of range (stack has ${um.undoStack.length} items).`,
-            { handler: 'agent-burst-diff' },
-          );
-          return;
-        }
-        const ytext = session.dc.document.getText('source');
-        const { diff, before, after, properties } = synthesizeVersionDiff(
-          // biome-ignore lint/suspicious/noExplicitAny: Y.StackItem is internal to yjs — structural shape matches YjsStackItemShape in agent-activity.ts
-          um.undoStack as any,
-          keptCount,
-          ytext,
-          docName,
-        );
-        successResponse(
-          res,
-          200,
-          AgentBurstDiffSuccessSchema,
-          { diff, before, after, properties, generatedAt: Date.now() },
-          { handler: 'agent-burst-diff' },
-        );
-      } catch (e) {
-        log.error({ err: e, requestId: getRequestId(req) }, '[agent-burst-diff] handler failed');
-        errorResponse(res, 500, 'urn:ok:error:internal-server-error', 'Internal server error.', {
-          handler: 'agent-burst-diff',
-          cause: e,
-        });
-      }
-    },
-    { handler: 'agent-burst-diff', method: 'GET', skipBodyParse: true },
   );
 
   const handleSaveVersion = withValidation(
@@ -1798,9 +1567,6 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
       '/api/agent-write-md': handleAgentWriteMd,
       '/api/frontmatter-patch': handleFrontmatterPatch,
       '/api/agent-patch': handleAgentPatch,
-      '/api/agent-undo': handleAgentUndo,
-      '/api/agent-activity': handleAgentActivity,
-      '/api/agent-burst-diff': handleAgentBurstDiff,
       '/api/save-version': handleSaveVersion,
       '/api/rollback': handleRollback,
     },
@@ -1809,7 +1575,6 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
         '/api/agent-write-md',
         '/api/frontmatter-patch',
         '/api/agent-patch',
-        '/api/agent-undo',
         '/api/save-version',
         '/api/rollback',
       ],

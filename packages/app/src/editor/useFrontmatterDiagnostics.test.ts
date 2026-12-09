@@ -94,8 +94,8 @@ describe('partitionFrontmatterProblems', () => {
     const { invalid } = partitionFrontmatterProblems([
       diag({
         frontmatterScope: 'invalid',
-        source: 'okf',
-        code: 'frontmatter-recommended',
+        source: 'frontmatter',
+        code: 'pattern',
         message: 'Frontmatter property "tags" must be array',
       }),
       diag({
@@ -105,7 +105,7 @@ describe('partitionFrontmatterProblems', () => {
         message: 'Frontmatter property "tags" must be array',
       }),
     ]);
-    expect(invalid.map((d) => d.code)).toEqual(['frontmatter-recommended']);
+    expect(invalid.map((d) => d.code)).toEqual(['pattern']);
   });
 
   test('unnamed missing findings are not collapsed into one', () => {

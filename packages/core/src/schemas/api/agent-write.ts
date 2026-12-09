@@ -52,21 +52,6 @@ export const AgentPatchRequestSchema = z
   .loose() satisfies StandardSchemaV1;
 export type AgentPatchRequest = z.infer<typeof AgentPatchRequestSchema>;
 
-export const AgentUndoRequestSchema = z
-  .object({
-    docName: safeDocNameField,
-    connectionId: z.string().min(1),
-    scope: z.enum(['last', 'session', 'file', 'count']).optional(),
-    count: z.number().int().positive().optional(),
-    ...agentIdentityFields,
-  })
-  .loose()
-  .refine((body) => body.scope !== 'count' || body.count !== undefined, {
-    message: "count is required when scope is 'count'",
-    path: ['count'],
-  }) satisfies StandardSchemaV1;
-export type AgentUndoRequest = z.infer<typeof AgentUndoRequestSchema>;
-
 export const SummaryResponseFieldSchema = z
   .object({
     value: z.string(),
@@ -207,12 +192,54 @@ export const LinkCheckDeferredWarningSchema = z
   .loose() satisfies StandardSchemaV1;
 export type LinkCheckDeferredWarning = z.infer<typeof LinkCheckDeferredWarningSchema>;
 
+export const HeadingLinksUpdatedWarningSchema = z
+  .object({
+    kind: z.literal('heading-links-updated'),
+    docNames: z.array(z.string()),
+    message: z.string(),
+  })
+  .loose() satisfies StandardSchemaV1;
+export type HeadingLinksUpdatedWarning = z.infer<typeof HeadingLinksUpdatedWarningSchema>;
+
+export const HeadingLinksMissingWarningSchema = z
+  .object({
+    kind: z.literal('heading-links-missing'),
+    headings: z.array(
+      z
+        .object({
+          slug: z.string(),
+          links: z.number().int().positive(),
+          pages: z.number().int().positive(),
+        })
+        .loose(),
+    ),
+    message: z.string(),
+  })
+  .loose() satisfies StandardSchemaV1;
+export type HeadingLinksMissingWarning = z.infer<typeof HeadingLinksMissingWarningSchema>;
+
+export const HeadingLinksNotUpdatedWarningSchema = z
+  .object({
+    kind: z.literal('heading-links-not-updated'),
+    message: z.string(),
+  })
+  .loose() satisfies StandardSchemaV1;
+export type HeadingLinksNotUpdatedWarning = z.infer<typeof HeadingLinksNotUpdatedWarningSchema>;
+
+export type HeadingLinksWarning =
+  | HeadingLinksUpdatedWarning
+  | HeadingLinksMissingWarning
+  | HeadingLinksNotUpdatedWarning;
+
 export const AdvisoryWarningSchema = z.discriminatedUnion('kind', [
   ContentDivergenceWarningSchema,
   DiskEditReconciledWarningSchema,
   RenderWarningSchema,
   LintViolationWarningSchema,
   LinkCheckDeferredWarningSchema,
+  HeadingLinksUpdatedWarningSchema,
+  HeadingLinksMissingWarningSchema,
+  HeadingLinksNotUpdatedWarningSchema,
 ]);
 export type AdvisoryWarning = z.infer<typeof AdvisoryWarningSchema>;
 
@@ -287,16 +314,6 @@ export const AgentPatchSuccessSchema = z
   })
   .loose() satisfies StandardSchemaV1;
 export type AgentPatchSuccess = z.infer<typeof AgentPatchSuccessSchema>;
-
-export const AgentUndoSuccessSchema = z
-  .object({
-    ...agentWriteOutcomeWireFields,
-    docName: z.string().min(1),
-    scope: z.enum(['last', 'session', 'count']),
-    undone: z.boolean(),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type AgentUndoSuccess = z.infer<typeof AgentUndoSuccessSchema>;
 
 export const AGENT_WRITE_BATCH_MAX_DOCS = 100;
 

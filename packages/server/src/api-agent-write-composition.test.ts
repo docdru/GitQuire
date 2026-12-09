@@ -31,7 +31,7 @@ async function request(path: string, body?: object) {
   return JSON.parse(response.body);
 }
 
-test('write, patch, activity, diff and undo share the live session and preserve disk bytes', async () => {
+test('write and patch share the live session and preserve disk bytes', async () => {
   const docName = 'native-spine';
   const agentId = 'spine-writer';
   const markdown = '# Exact bytes\n\nBackslash \\* and <custom>raw</custom>.\n\n';
@@ -42,7 +42,6 @@ test('write, patch, activity, diff and undo share the live session and preserve 
   );
   expect(session.dc.document.getText('source').toString()).toBe(markdown);
   expect(readFileSync(join(root, `${docName}.md`), 'utf8')).toBe(markdown);
-  session.um.stopCapturing();
   const origins: unknown[] = [];
   const observe = (event: { transaction: { origin: unknown } }) =>
     origins.push(event.transaction.origin);
@@ -58,22 +57,6 @@ test('write, patch, activity, diff and undo share the live session and preserve 
     expect(readFileSync(join(root, `${docName}.md`), 'utf8')).toBe(
       markdown.replace('Exact bytes', 'Changed bytes'),
     );
-    const activity = await request(`/api/agent-activity?agentId=agent-${agentId}`);
-    expect(JSON.stringify(activity)).toContain(docName);
-    const diff = await request(
-      `/api/agent-burst-diff?agentId=agent-${agentId}&docName=${docName}&keptCount=${session.um.undoStack.length}`,
-    );
-    expect(diff.before).toBe('');
-    expect(diff.after).toBe(markdown.replace('Exact bytes', 'Changed bytes'));
-    const undone = await request('/api/agent-undo', {
-      docName,
-      agentId,
-      connectionId: `agent-${agentId}`,
-      scope: 'last',
-    });
-    expect(undone.undone).toBe(true);
-    expect(session.dc.document.getText('source').toString()).toBe(markdown);
-    expect(readFileSync(join(root, `${docName}.md`), 'utf8')).toBe(markdown);
   } finally {
     session.dc.document.getText('source').unobserve(observe);
   }

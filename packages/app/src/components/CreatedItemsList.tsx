@@ -1,4 +1,3 @@
-import type { LintPluginId } from '@gitquire/core/markdown/lint';
 import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { File, Folder, type LucideIcon, Puzzle } from 'lucide-react';
@@ -155,15 +154,12 @@ export function CreatedItemsList({
     title: file.name,
     description: fileDescriptions[file.name],
   }));
-  const pluginDescriptions: Partial<Record<LintPluginId, string>> = {
-    okf: t`Checks your project against the Open Knowledge Format. Turn it off any time in Settings.`,
-  };
   const pluginRows: PreviewRow[] = pendingPlugins.map((plugin) => ({
     key: `plugin:${plugin.id}`,
     icon: Puzzle,
     name: LINT_PLUGIN_META.find((meta) => meta.id === plugin.id)?.label ?? plugin.id,
     title: plugin.id,
-    description: pluginDescriptions[plugin.id] ?? t`Turn it off any time in Settings.`,
+    description: t`Turn it off any time in Settings.`,
   }));
 
   const sections = [

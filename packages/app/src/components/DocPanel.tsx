@@ -4,7 +4,6 @@ import { t } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { AlertTriangle, Clock, Link2, ListTree, MessagesSquare, Network } from 'lucide-react';
 import { lazy, Suspense, useEffect } from 'react';
-import { setDocPanelOnScreen } from '@/components/doc-panel-visibility';
 import { LinksPanel } from '@/components/LinksPanel';
 import { OutlinePanel } from '@/components/OutlinePanel';
 import { type DiagnosticLike, ProblemsPanel } from '@/components/ProblemsPanel';
@@ -52,8 +51,6 @@ function tabLabel(id: PanelTab): string {
   return t`Timeline`;
 }
 
-type DocPanelMode = 'doc' | 'agent';
-
 function loadGraphPanelModule() {
   return import('@/components/GraphPanel');
 }
@@ -63,18 +60,11 @@ const LazyGraphPanel = lazy(async () => {
   return { default: mod.GraphPanel };
 });
 
-const LazyActivityModeContent = lazy(async () => {
-  const mod = await import('@/components/ActivityModeContent');
-  return { default: mod.ActivityModeContent };
-});
-
 interface DocPanelProps {
   docName: string;
   isSourceMode: boolean;
   activeTab: PanelTab;
   onActiveTabChange: (tab: PanelTab) => void;
-  mode: DocPanelMode;
-  isCollapsed?: boolean;
   onDestinationComplete?: (target?: HTMLElement) => void;
   onDestinationRequested?: (
     docName: string,
@@ -89,8 +79,6 @@ export function DocPanel({
   isSourceMode,
   activeTab,
   onActiveTabChange,
-  mode,
-  isCollapsed = false,
   onDestinationComplete,
   onDestinationRequested,
 }: DocPanelProps) {
@@ -122,141 +110,110 @@ export function DocPanel({
   };
   const openThreadCount = useOpenThreadCount(docName);
   const effectiveTab: PanelTab = activeTab;
-  const showTabStrip = mode === 'doc';
-  useEffect(() => {
-    setDocPanelOnScreen(!isCollapsed);
-    return () => {
-      setDocPanelOnScreen(false);
-    };
-  }, [isCollapsed]);
   return (
     <>
-      {showTabStrip ? (
-        <div
-          data-doc-panel-header=""
-          className={cn(
-            PANE_CARD_TOP_BAR_CLASS,
-            'flex flex-row items-center justify-center gap-3 px-2',
-          )}
+      <div
+        data-doc-panel-header=""
+        className={cn(
+          PANE_CARD_TOP_BAR_CLASS,
+          'flex flex-row items-center justify-center gap-3 px-2',
+        )}
+      >
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          value={effectiveTab}
+          onValueChange={(value: PanelTab) => {
+            if (value) onActiveTabChange(value);
+          }}
+          aria-label={t`Document panels`}
         >
-          <ToggleGroup
-            type="single"
-            variant="outline"
-            value={effectiveTab}
-            onValueChange={(value: PanelTab) => {
-              if (value) onActiveTabChange(value);
-            }}
-            aria-label={t`Document panels`}
-          >
-            {TABS.map(({ id, icon: Icon }) => {
-              const label = tabLabel(id);
-              const badgeCount =
-                id === 'problems' ? diagnostics.length : id === 'comments' ? openThreadCount : 0;
-              const showBadge = badgeCount > 0;
-              return (
-                <Tooltip key={id}>
-                  <ToggleGroupItem
-                    value={id}
-                    role="tab"
-                    id={`tab-${id}`}
-                    aria-controls={`panel-${id}`}
-                    aria-label={showBadge ? t`${label} (${badgeCount})` : label}
-                    asChild
-                  >
-                    <TooltipTrigger className="relative">
-                      <Icon />
-                      {showBadge && (
-                        <Badge
-                          variant="notification"
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -top-0.5 right-0.5 h-3.5 min-w-3.5 rounded-full px-1 font-sans text-[9px] leading-none tabular-nums"
-                        >
-                          {badgeCount > 99 ? '99+' : badgeCount}
-                        </Badge>
-                      )}
-                    </TooltipTrigger>
-                  </ToggleGroupItem>
-                  <TooltipContent side="bottom">{label}</TooltipContent>
-                </Tooltip>
-              );
-            })}
-          </ToggleGroup>
-        </div>
-      ) : null}
+          {TABS.map(({ id, icon: Icon }) => {
+            const label = tabLabel(id);
+            const badgeCount =
+              id === 'problems' ? diagnostics.length : id === 'comments' ? openThreadCount : 0;
+            const showBadge = badgeCount > 0;
+            return (
+              <Tooltip key={id}>
+                <ToggleGroupItem
+                  value={id}
+                  role="tab"
+                  id={`tab-${id}`}
+                  aria-controls={`panel-${id}`}
+                  aria-label={showBadge ? t`${label} (${badgeCount})` : label}
+                  asChild
+                >
+                  <TooltipTrigger className="relative">
+                    <Icon />
+                    {showBadge && (
+                      <Badge
+                        variant="notification"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-0.5 right-0.5 h-3.5 min-w-3.5 rounded-full px-1 font-sans text-[9px] leading-none tabular-nums"
+                      >
+                        {badgeCount > 99 ? '99+' : badgeCount}
+                      </Badge>
+                    )}
+                  </TooltipTrigger>
+                </ToggleGroupItem>
+                <TooltipContent side="bottom">{label}</TooltipContent>
+              </Tooltip>
+            );
+          })}
+        </ToggleGroup>
+      </div>
 
-      {mode === 'doc' ? (
-        <div
-          {...(showTabStrip
-            ? {
-                role: 'tabpanel' as const,
-                id: `panel-${effectiveTab}`,
-                'aria-labelledby': `tab-${effectiveTab}`,
-              }
-            : {})}
-          className="min-h-0 flex-1"
-        >
-          {effectiveTab === 'outline' && (
-            <OutlinePanel
-              docName={docName}
-              isSourceMode={isSourceMode}
-              onNavigated={onDestinationComplete}
-            />
-          )}
-          {effectiveTab === 'links' && (
-            <LinksPanel
-              docName={docName}
-              onDestinationRequested={onDestinationRequested}
-              onDestinationComplete={onDestinationComplete}
-            />
-          )}
-          {effectiveTab === 'comments' && (
-            <CommentsPanel docName={docName} onNavigated={onDestinationComplete} />
-          )}
-          {effectiveTab === 'graph' && (
-            <Suspense
-              fallback={
-                <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-                  <Trans>Loading graph</Trans>
-                </div>
-              }
-            >
-              <LazyGraphPanel
-                activeDocName={docName}
-                onDestinationRequested={onDestinationRequested}
-              />
-            </Suspense>
-          )}
-          {effectiveTab === 'timeline' && <TimelineContent docName={docName} />}
-          {effectiveTab === 'problems' && (
-            <ProblemsPanel
-              docName={docName}
-              diagnostics={diagnostics}
-              linkFindingsStatus={linkFindingsState.status}
-              brokenLinkSuppression={linkFindingsState.brokenLinkSuppression}
-              onFix={lintProvider !== null ? handleFix : undefined}
-              onAutoFix={lintProvider !== null ? handleAutoFix : undefined}
-              onDestinationComplete={onDestinationComplete}
-              onDestinationRequested={onDestinationRequested}
-            />
-          )}
-        </div>
-      ) : (
-        <div className="min-h-0 flex-1">
+      <div
+        role="tabpanel"
+        id={`panel-${effectiveTab}`}
+        aria-labelledby={`tab-${effectiveTab}`}
+        className="min-h-0 flex-1"
+      >
+        {effectiveTab === 'outline' && (
+          <OutlinePanel
+            docName={docName}
+            isSourceMode={isSourceMode}
+            onNavigated={onDestinationComplete}
+          />
+        )}
+        {effectiveTab === 'links' && (
+          <LinksPanel
+            docName={docName}
+            onDestinationRequested={onDestinationRequested}
+            onDestinationComplete={onDestinationComplete}
+          />
+        )}
+        {effectiveTab === 'comments' && (
+          <CommentsPanel docName={docName} onNavigated={onDestinationComplete} />
+        )}
+        {effectiveTab === 'graph' && (
           <Suspense
             fallback={
-              <div
-                role="status"
-                aria-busy="true"
-                className="flex h-full items-center justify-center text-sm text-muted-foreground"
-              >
-                <Trans>Loading agent activity</Trans>
+              <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+                <Trans>Loading graph</Trans>
               </div>
             }
           >
-            <LazyActivityModeContent onDestinationRequested={onDestinationRequested} />
+            <LazyGraphPanel
+              activeDocName={docName}
+              onDestinationRequested={onDestinationRequested}
+            />
           </Suspense>
-        </div>
-      )}
+        )}
+        {effectiveTab === 'timeline' && <TimelineContent docName={docName} />}
+        {effectiveTab === 'problems' && (
+          <ProblemsPanel
+            docName={docName}
+            diagnostics={diagnostics}
+            linkFindingsStatus={linkFindingsState.status}
+            brokenLinkSuppression={linkFindingsState.brokenLinkSuppression}
+            onFix={lintProvider !== null ? handleFix : undefined}
+            onAutoFix={lintProvider !== null ? handleAutoFix : undefined}
+            onDestinationComplete={onDestinationComplete}
+            onDestinationRequested={onDestinationRequested}
+          />
+        )}
+      </div>
     </>
   );
 }

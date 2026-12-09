@@ -17,7 +17,6 @@ import {
   AgentSessionCapacityError,
   AgentSessionManager,
   applyAgentMarkdownWrite,
-  applyAgentUndo,
   CONCURRENT_REPLACE_WINDOW_MS,
 } from './agent-sessions.ts';
 import { ConcurrentOverwriteRefusedError } from './concurrent-overwrite-refused-error.ts';
@@ -92,7 +91,7 @@ afterEach(async () => {
 });
 
 describe('getSession — composite key (docName + agentId)', () => {
-  test('rechecks scope admission before returning cached sessions and burst reads', async () => {
+  test('rechecks scope admission before returning cached and live sessions', async () => {
     let admitted = true;
     manager = new AgentSessionManager(mockHocuspocus as never, {
       assertDocumentScope: () => {
@@ -380,260 +379,12 @@ describe('per-session origin — US-007', () => {
     const session = await manager.getSession('doc.md', 'agent-85aabbcc-1234');
     expect(session.agentId).toBe('agent-85aabbcc-1234');
     expect(session.origin.context.session_id).toBe('85aabbcc-1234');
-    expect(session.undoOrigin.context.session_id).toBe('85aabbcc-1234');
   });
 
   test('session_id in origin context is unchanged when agentId has no prefix', async () => {
     const session = await manager.getSession('doc.md', 'claude-1');
     expect(session.agentId).toBe('claude-1');
     expect(session.origin.context.session_id).toBe('claude-1');
-    expect(session.undoOrigin.context.session_id).toBe('claude-1');
-  });
-});
-
-describe('per-session UndoManager — US-008', () => {
-  test('session.um exists and is a Y.UndoManager', async () => {
-    const session = await manager.getSession('doc.md', 'agent-alice');
-    expect(session.um).toBeInstanceOf(Y.UndoManager);
-  });
-
-  test('session.undoOrigin is deep-frozen', async () => {
-    const session = await manager.getSession('doc.md', 'agent-alice');
-    expect(Object.isFrozen(session.undoOrigin)).toBe(true);
-    expect(Object.isFrozen(session.undoOrigin.context)).toBe(true);
-  });
-
-  test('um.trackedOrigins contains session.origin by identity', async () => {
-    const session = await manager.getSession('doc.md', 'agent-alice');
-    expect(session.um.trackedOrigins.has(session.origin)).toBe(true);
-  });
-
-  test('um.trackedOrigins does NOT contain undoOrigin', async () => {
-    const session = await manager.getSession('doc.md', 'agent-alice');
-    expect(session.um.trackedOrigins.has(session.undoOrigin)).toBe(false);
-  });
-
-  test('different sessions have independent UndoManagers (not ===)', async () => {
-    const sessionA = await manager.getSession('doc.md', 'agent-alice');
-    const sessionB = await manager.getSession('doc.md', 'agent-bob');
-    expect(sessionA.um).not.toBe(sessionB.um);
-  });
-
-  test('um.destroy() is called on closeSession — subsequent doc transact does not push to undoStack', async () => {
-    const session = await manager.getSession('doc.md', 'agent-alice');
-    await manager.closeSession('doc.md', 'agent-alice');
-    expect(session.um.undoStack.length).toBe(0);
-  });
-});
-
-describe('applyAgentUndo — scope drain semantics (V0-14)', () => {
-  test("scope='session' drains every UM frame in one call and reports it", async () => {
-    const session = await manager.getSession('doc-drain.md', 'agent-drain');
-    const ytext = session.dc.document.getText('source');
-
-    session.dc.document.transact(() => ytext.insert(0, 'a'), session.origin);
-    session.um.stopCapturing();
-    session.dc.document.transact(() => ytext.insert(0, 'b'), session.origin);
-    session.um.stopCapturing();
-    session.dc.document.transact(() => ytext.insert(0, 'c'), session.origin);
-
-    expect(session.um.undoStack.length).toBe(3);
-
-    const undone = applyAgentUndo(session, 'session');
-    expect(undone).toBe(true);
-    expect(session.um.undoStack.length).toBe(0);
-
-    const undoneAgain = applyAgentUndo(session, 'session');
-    expect(undoneAgain).toBe(false);
-  });
-
-  test("scope='last' pops exactly one frame", async () => {
-    const session = await manager.getSession('doc-last.md', 'agent-last');
-    const ytext = session.dc.document.getText('source');
-
-    session.dc.document.transact(() => ytext.insert(0, 'x'), session.origin);
-    session.um.stopCapturing();
-    session.dc.document.transact(() => ytext.insert(0, 'y'), session.origin);
-
-    expect(session.um.undoStack.length).toBe(2);
-
-    const undone = applyAgentUndo(session, 'last');
-    expect(undone).toBe(true);
-    expect(session.um.undoStack.length).toBe(1);
-  });
-
-  test("scope='count' pops the N newest frames and keeps the rest", async () => {
-    const session = await manager.getSession('doc-count.md', 'agent-count');
-    const ytext = session.dc.document.getText('source');
-
-    for (const ch of ['a', 'b', 'c', 'd']) {
-      session.dc.document.transact(() => ytext.insert(0, ch), session.origin);
-      session.um.stopCapturing();
-    }
-    expect(session.um.undoStack.length).toBe(4);
-
-    const undone = applyAgentUndo(session, 'count', undefined, 2);
-    expect(undone).toBe(true);
-    expect(session.um.undoStack.length).toBe(2);
-  });
-
-  test("scope='count' clamps an over-large count to a full drain", async () => {
-    const session = await manager.getSession('doc-count-clamp.md', 'agent-count-clamp');
-    const ytext = session.dc.document.getText('source');
-
-    session.dc.document.transact(() => ytext.insert(0, 'x'), session.origin);
-    session.um.stopCapturing();
-    session.dc.document.transact(() => ytext.insert(0, 'y'), session.origin);
-    expect(session.um.undoStack.length).toBe(2);
-
-    expect(applyAgentUndo(session, 'count', undefined, 99)).toBe(true);
-    expect(session.um.undoStack.length).toBe(0);
-  });
-
-  test("scope='count' with a non-positive count is a no-op", async () => {
-    const session = await manager.getSession('doc-count-zero.md', 'agent-count-zero');
-    const ytext = session.dc.document.getText('source');
-    session.dc.document.transact(() => ytext.insert(0, 'z'), session.origin);
-    expect(session.um.undoStack.length).toBe(1);
-
-    expect(applyAgentUndo(session, 'count', undefined, 0)).toBe(false);
-    expect(session.um.undoStack.length).toBe(1);
-  });
-
-  test("scope='session' returns false on an empty stack (no-op)", async () => {
-    const session = await manager.getSession('doc-empty.md', 'agent-empty');
-    expect(session.um.undoStack.length).toBe(0);
-    expect(applyAgentUndo(session, 'session')).toBe(false);
-    expect(applyAgentUndo(session, 'last')).toBe(false);
-  });
-
-  test('post-undo XmlFragment uses embedResolver for `![[file]]` refs', async () => {
-    const session = await manager.getSession('doc-resolve.md', 'agent-resolve');
-    const xmlFragment = session.dc.document.getXmlFragment('default');
-    const ytext = session.dc.document.getText('source');
-
-    const embedResolver = {
-      resolveEmbed: (basename: string) =>
-        basename === 'photo.png' ? 'attachments/photo.png' : null,
-      sourcePath: 'doc-resolve.md',
-    };
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '![[photo.png]]\n', 'replace', embedResolver);
-    }, session.origin);
-    session.um.stopCapturing();
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '# Heading\n', 'replace', embedResolver);
-    }, session.origin);
-
-    expect(ytext.toString()).toContain('# Heading');
-
-    const undone = applyAgentUndo(session, 'last', embedResolver);
-    expect(undone).toBe(true);
-
-    const schema = getSchema(sharedExtensions);
-    const pmJson = yXmlFragmentToProseMirrorRootNode(xmlFragment, schema).toJSON();
-    const node = pmJson.content?.[0] as
-      | { type?: string; attrs?: { componentName?: string; props?: Record<string, unknown> } }
-      | undefined;
-    expect(node?.type).toBe('jsxComponent');
-    expect(node?.attrs?.componentName).toBe('WikiEmbedImage');
-    expect(node?.attrs?.props?.src).toBe('/attachments/photo.png');
-    expect(node?.attrs?.props?.target).toBe('photo.png');
-  });
-});
-
-describe('applyAgentUndo — Y.Text-is-truth contract (FR-40)', () => {
-  test('preserves CRLF line endings across undo (no canonicalize-write-back)', async () => {
-    const session = await manager.getSession('doc-crlf.md', 'agent-crlf');
-    const ytext = session.dc.document.getText('source');
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '__foo__\r\nLine 2.\r\n', 'replace');
-    }, session.origin);
-    expect(ytext.toString()).toBe('__foo__\r\nLine 2.\r\n');
-
-    session.um.stopCapturing();
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '# Heading\n', 'replace');
-    }, session.origin);
-
-    const undone = applyAgentUndo(session, 'last');
-    expect(undone).toBe(true);
-
-    expect(ytext.toString()).toBe('__foo__\r\nLine 2.\r\n');
-  });
-
-  test('preserves doc-start `---` (no canonicalize to `***\\n\\n`) across undo', async () => {
-    const session = await manager.getSession('doc-start-dashes.md', 'agent-dashes');
-    const ytext = session.dc.document.getText('source');
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '---\n# H\n\nBody.\n', 'replace');
-    }, session.origin);
-    expect(ytext.toString()).toBe('---\n# H\n\nBody.\n');
-
-    session.um.stopCapturing();
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '# Other\n', 'replace');
-    }, session.origin);
-
-    const undone = applyAgentUndo(session, 'last');
-    expect(undone).toBe(true);
-
-    expect(ytext.toString()).toBe('---\n# H\n\nBody.\n');
-    expect(ytext.toString().startsWith('---\n')).toBe(true);
-    expect(ytext.toString().includes('***')).toBe(false);
-  });
-
-  test('preserves user-form delimiter `__foo__` across undo (FR-25 alignment check)', async () => {
-    const session = await manager.getSession('doc-delimiter.md', 'agent-delim');
-    const ytext = session.dc.document.getText('source');
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '__bold__ and _italic_\n', 'replace');
-    }, session.origin);
-    session.um.stopCapturing();
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '# Heading\n', 'replace');
-    }, session.origin);
-
-    const undone = applyAgentUndo(session, 'last');
-    expect(undone).toBe(true);
-
-    expect(ytext.toString()).toBe('__bold__ and _italic_\n');
-    expect(ytext.toString().includes('**bold**')).toBe(false);
-    expect(ytext.toString().includes('*italic*')).toBe(false);
-  });
-
-  test("scope='session' drains across multiple source-form writes — final state empty", async () => {
-    const session = await manager.getSession('doc-session-drain.md', 'agent-drain');
-    const ytext = session.dc.document.getText('source');
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '__a__\r\n', 'replace');
-    }, session.origin);
-    session.um.stopCapturing();
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '---\n# B\n', 'replace');
-    }, session.origin);
-    session.um.stopCapturing();
-
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '## H ##\nC\n', 'replace');
-    }, session.origin);
-
-    expect(session.um.undoStack.length).toBe(3);
-
-    const undone = applyAgentUndo(session, 'session');
-    expect(undone).toBe(true);
-    expect(session.um.undoStack.length).toBe(0);
-    expect(ytext.toString()).toBe('');
   });
 });
 
@@ -800,29 +551,6 @@ describe('conflict-aware write gate (FR9 a, d)', () => {
       caught = e;
     }
     expect(caught instanceof DocInConflictError).toBe(true);
-  });
-
-  test('applyAgentUndo throws DocInConflictError when the doc is tracked as conflicted', async () => {
-    const session = await manager.getSession('conflicted-undo', 'agent-undo-gate');
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '# Pre-conflict\n', 'replace');
-    }, session.origin);
-    session.um.stopCapturing();
-    expect(session.um.undoStack.length).toBeGreaterThan(0);
-
-    bindConflictAuthority(session.dc.document, { has: () => true });
-
-    let caught: unknown;
-    try {
-      applyAgentUndo(session, 'last');
-    } catch (e) {
-      caught = e;
-    }
-    expect(caught instanceof DocInConflictError).toBe(true);
-    if (caught instanceof DocInConflictError) {
-      expect(caught.file).toBe('conflicted-undo.md');
-    }
-    expect(session.um.undoStack.length).toBeGreaterThan(0);
   });
 
   test('applyAgentMarkdownWrite passes through when the doc is not tracked as conflicted', async () => {
@@ -1064,27 +792,6 @@ describe('applyAgentMarkdownWrite — position: "replace" atomic-overwrite contr
       divergence = applyAgentMarkdownWrite(session.dc.document, '# Heading\n\nBody.\n', 'replace');
     }, session.origin);
     expect(divergence).toBeUndefined();
-  });
-
-  test('session.um.undo() after a replace restores prior bytes (one atomic UM frame)', async () => {
-    const session = await manager.getSession('doc-replace-undo.md', 'agent-replace-undo');
-    const ytext = session.dc.document.getText('source');
-
-    const seed = '# Seed Heading\n\nSeed body text.\n';
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, seed, 'replace');
-    }, session.origin);
-    session.um.stopCapturing();
-
-    const replacement = '# Replacement Heading\n\nDifferent body content.\n';
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, replacement, 'replace');
-    }, session.origin);
-    expect(ytext.toString()).toBe(replacement);
-
-    const undone = applyAgentUndo(session, 'last');
-    expect(undone).toBe(true);
-    expect(ytext.toString()).toBe(seed);
   });
 
   test('refuses a peer replace when a backward clock step future-dates the peer stamp', async () => {
