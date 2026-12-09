@@ -1,4 +1,10 @@
 import { isSamePageWikiLink } from '@gitquire/core/extensions/wiki-link';
+import {
+  HEADING_RENAME_MAX_SLUG_LENGTH,
+  HEADING_RENAME_MAX_TEXT_LENGTH,
+  type HeadingSlugChange,
+} from '@gitquire/core/gitquire/heading-renames';
+import type { HeadingRenameOrigin } from '@gitquire/core/schemas/api';
 import { classifyMarkdownHref } from '@gitquire/core/utils/link-targets';
 import { getHeadingSlug, toWikiLinkSlug } from '@gitquire/core/utils/slug';
 import { resolveWikiLinkTargetDocName } from '@gitquire/core/utils/wiki-link-resolve';
@@ -10,12 +16,6 @@ import { ySyncPluginKey } from '@tiptap/y-tiptap';
 import { toast } from 'sonner';
 import { getEditorDocName } from '../editor/extensions/doc-context';
 import { getPageListCache } from '../editor/page-list-cache';
-
-export interface HeadingSlugChange {
-  fromSlug: string;
-  toSlug: string;
-  toText: string;
-}
 
 interface HeadingAt {
   pos: number;
@@ -31,13 +31,17 @@ interface HeadingRenameState {
   pending: ReadonlyMap<number, PendingHeading>;
 }
 
+export interface SendHeadingRenamesOptions {
+  includeSourcePage?: boolean;
+  origin?: HeadingRenameOrigin;
+}
+
 export type SendHeadingRenames = (
   docName: string,
   renames: readonly HeadingSlugChange[],
+  options?: SendHeadingRenamesOptions,
 ) => Promise<void>;
 
-const MAX_SLUG_LENGTH = 500;
-const MAX_TEXT_LENGTH = 1000;
 const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\\`\n\r]/;
 
 export const headingRenameKey = new PluginKey<HeadingRenameState>('gqHeadingRename');
@@ -114,11 +118,15 @@ export function settledRenames(state: EditorState): HeadingSlugChange[] {
   for (const [pos, entry] of pending) {
     const now = byPos.get(pos);
     if (!now || entry.fromSlug === null || now.slug === '' || now.slug === entry.fromSlug) continue;
-    if (now.slug.length > MAX_SLUG_LENGTH || entry.fromSlug.length > MAX_SLUG_LENGTH) continue;
+    if (
+      now.slug.length > HEADING_RENAME_MAX_SLUG_LENGTH ||
+      entry.fromSlug.length > HEADING_RENAME_MAX_SLUG_LENGTH
+    )
+      continue;
     renames.push({
       fromSlug: entry.fromSlug,
       toSlug: now.slug,
-      toText: now.text.length > MAX_TEXT_LENGTH ? '' : now.text,
+      toText: now.text.length > HEADING_RENAME_MAX_TEXT_LENGTH ? '' : now.text,
     });
   }
   return renames;
@@ -219,20 +227,24 @@ export function rewriteLinksOnPage(
   return changed ? tr.setMeta(headingRenameKey, 'links').setMeta('addToHistory', false) : null;
 }
 
-export const sendHeadingRenames: SendHeadingRenames = async (docName, renames) => {
+export const sendHeadingRenames: SendHeadingRenames = async (docName, renames, options = {}) => {
   try {
     const response = await fetch('/api/rename-heading', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ docName, renames }),
+      body: JSON.stringify({ docName, renames, ...options }),
     });
     if (!response.ok) throw new Error(`rename-heading responded ${response.status}`);
-    const body = (await response.json()) as { rewrittenDocs?: unknown[] };
-    const count = body.rewrittenDocs?.length ?? 0;
+    const body = (await response.json()) as { rewrittenDocs?: Array<{ docName?: unknown }> };
+    const count = (body.rewrittenDocs ?? []).filter((doc) => doc.docName !== docName).length;
     if (count > 0) toast.success(t`Updated links to the renamed heading in other pages`);
   } catch (err) {
-    console.warn('[heading-rename] could not update links in other pages', err);
-    toast.error(t`Could not update links to the renamed heading in other pages`);
+    console.warn('[heading-rename] could not update links to the renamed heading', err);
+    toast.error(
+      options.includeSourcePage
+        ? t`Could not update links to the renamed heading`
+        : t`Could not update links to the renamed heading in other pages`,
+    );
   }
 };
 
