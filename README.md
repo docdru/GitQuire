@@ -96,8 +96,8 @@ they are saved.
 
 An **@** inbox in the header lists every comment thread and open action item where someone mentioned
 you, and a second tab lists where you are named in the text of a page. Mentions can also
-go out by email (after the address is confirmed) or be posted to Slack, Teams, Discord, Mattermost
-or Rocket.Chat.
+go out by email (after the address is confirmed) or be posted to a Slack, Teams, Discord,
+Mattermost or Rocket.Chat channel, which each wiki's admins can choose.
 
 ### 🗂️ Pages as objects
 
@@ -171,6 +171,22 @@ Load-tested on 2 vCPU / 4 GB (November 2026): 20 people typing in one page, 25 p
 wiki, a wiki of 1,000 pages and 10 drafts in use, with no edit lost; above about ten open wikis
 the server answers "busy" instead of running out of memory. Details and sizing: [DEPLOY.md](./DEPLOY.md#sizing).
 
+## How it compares
+
+| Tool | Data lives in | Git-native | Live editing | Self-host |
+| --- | --- | --- | --- | --- |
+| **GitQuire** | Your Git repo on GitHub or Forgejo | Yes | Yes | Yes (only) |
+| Notion | Notion's cloud | No | Yes | No |
+| Confluence Cloud | Atlassian's cloud | No | Yes | No (Data Center no longer sold to new customers) |
+| Outline | Outline's cloud or your PostgreSQL | No | Yes | Yes |
+| Wiki.js | Your PostgreSQL, optional Git sync | Partly | Yes | Yes |
+| BookStack | Your MySQL | No | Unclear | Yes |
+| Docmost | Your PostgreSQL | No | Yes | Yes |
+| Obsidian + Obsidian Git | Files on each device, synced via Git | Yes | No | No server needed |
+
+As of December 2026. Formats, comments, AI access, prices, licenses, sources and when another tool
+fits better: [How GitQuire compares](./docs/content/gitquire/compare.mdx).
+
 ## Quick start
 
 ```bash
@@ -181,9 +197,23 @@ docker run --rm -p 8080:8080 \
 
 Open http://localhost:8080. Until a Git host is configured, it shows a set-up page that names the
 settings still missing (`GITQUIRE_EXTERNAL_URL`, `GITQUIRE_SESSION_SECRET`, `GITQUIRE_HOSTS` and the
-host's own `GITQUIRE_HOST_<KEY>_…`) and the callback address to register at the host. Then sign in
-and choose **Add a wiki**. [`deploy/gitquire.env.example`](./deploy/gitquire.env.example) and
-[`deploy/compose.yaml`](./deploy/compose.yaml) are a starting point.
+host's own `GITQUIRE_HOST_<KEY>_…`) and the callback address to register at the host. Register
+GitQuire at GitHub or Forgejo as [DEPLOY.md](./DEPLOY.md#quick-start) describes, write the settings
+into a `gitquire.env` file (start from
+[`deploy/gitquire.env.example`](./deploy/gitquire.env.example)) and start it again with them,
+either with [`deploy/compose.yaml`](./deploy/compose.yaml) (`docker compose up -d`) or with
+`docker run`:
+
+```bash
+docker run --rm -p 127.0.0.1:8080:8080 --stop-timeout 60 --env-file gitquire.env \
+  -v "$PWD/app.pem:/run/secrets/app.pem:ro" \
+  -v gitquire-data:/data \
+  ghcr.io/docdru/gitquire:latest
+```
+
+(`app.pem` is the GitHub App's private key; leave that line out for Forgejo.) Then sign in and
+choose **Add a wiki**. To try it on your own computer, set
+`GITQUIRE_EXTERNAL_URL=http://localhost:8080` and always open exactly that address.
 
 GitQuire runs only in this Docker image (one Linux container, the wikis in the `/data` volume); it
 is not installed directly on a computer. Sign-in with the Git host is always on; there is no mode
