@@ -245,6 +245,36 @@ describe('undo and redo of a heading rename', () => {
     ]);
   });
 
+  test('undo while another heading is still being renamed sends only the undone rename', async () => {
+    const e = await mountShared('## Install\n\n## Usage\n\ntext\n', new Y.Doc());
+    typeAt(e, headingEnd(e, 'Install'), ' it');
+    moveToEnd(e);
+    await settle();
+    readUndoManager(e)?.stopCapturing();
+    sent = [];
+
+    const usageEnd = headingEnd(e, 'Usage');
+    e.view.dispatch(e.state.tr.setSelection(TextSelection.create(e.state.doc, usageEnd)));
+    e.view.dispatch(e.state.tr.insertText(' no').setMeta('addToHistory', false));
+    e.commands.undo();
+    e.view.dispatch(
+      e.state.tr.setSelection(TextSelection.create(e.state.doc, headingEnd(e, 'Usage no'))),
+    );
+    await settle();
+    expect(saved(e)).toBe('## Install\n\n## Usage no\n\ntext\n');
+    expect(sent.map((s) => s.renames)).toEqual([
+      [{ fromSlug: 'install-it', toSlug: 'install', toText: 'Install' }],
+    ]);
+
+    e.view.dispatch(e.state.tr.insertText('w'));
+    moveToEnd(e);
+    await settle();
+    expect(sent.map((s) => s.renames)).toEqual([
+      [{ fromSlug: 'install-it', toSlug: 'install', toText: 'Install' }],
+      [{ fromSlug: 'usage', toSlug: 'usage-now', toText: 'Usage now' }],
+    ]);
+  });
+
   test('undoing a rename that was never sent sends nothing', async () => {
     const e = await mountShared('## Install\n\nSee [[#install]].\n', new Y.Doc());
     typeAt(e, headingEnd(e, 'Install'), ' it');

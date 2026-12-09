@@ -30,11 +30,11 @@ interface AlignableHeadingAt extends HeadingAt {
 
 interface PendingHeading {
   fromSlug: string | null;
+  fromUndoRedo?: boolean;
 }
 
 interface HeadingRenameState {
   pending: ReadonlyMap<number, PendingHeading>;
-  flush: boolean;
 }
 
 export type SendHeadingRenames = (
@@ -107,17 +107,17 @@ function trackUndoRedo(tr: Transaction, previous: HeadingRenameState): HeadingRe
   );
   const afterBySlug = new Map(after.map((heading) => [heading.slug, heading]));
   const pending = new Map<number, PendingHeading>();
-  let flush = false;
   for (const heading of before) {
     const now = afterBySlug.get(renamed.get(heading.slug) ?? heading.slug);
     if (!now) continue;
     const entry = previous.pending.get(heading.pos);
     const fromSlug = entry ? entry.fromSlug : heading.slug;
     if (fromSlug === now.slug) continue;
-    pending.set(now.pos, { fromSlug });
-    if (fromSlug !== null) flush = true;
+    const fromUndoRedo =
+      (fromSlug !== null && heading.slug !== now.slug) || entry?.fromUndoRedo === true;
+    pending.set(now.pos, fromUndoRedo ? { fromSlug, fromUndoRedo } : { fromSlug });
   }
-  return { pending, flush };
+  return { pending };
 }
 
 function wasSplit(tr: Transaction, pos: number, oldText: string, newText: string): boolean {
@@ -142,7 +142,7 @@ export function trackHeadingEdits(
     if (tr.doc.nodeAt(mapped.pos)?.type.name !== 'heading') continue;
     pending.set(mapped.pos, entry);
   }
-  if (!isLocalEdit(tr)) return { pending, flush: previous.flush };
+  if (!isLocalEdit(tr)) return { pending };
 
   const before = headingsOf(tr.before);
   const after = new Map(headingsOf(tr.doc).map((h) => [h.pos, h]));
@@ -160,15 +160,16 @@ export function trackHeadingEdits(
   for (const pos of after.keys()) {
     if (!matched.has(pos) && !pending.has(pos)) pending.set(pos, { fromSlug: null });
   }
-  return { pending, flush: previous.flush };
+  return { pending };
 }
 
-export function settledRenames(state: EditorState): HeadingSlugChange[] {
+export function settledRenames(state: EditorState, onlyUndoRedo = false): HeadingSlugChange[] {
   const pending = headingRenameKey.getState(state)?.pending;
   if (!pending || pending.size === 0) return [];
   const byPos = new Map(headingsOf(state.doc).map((h) => [h.pos, h]));
   const renames: HeadingSlugChange[] = [];
   for (const [pos, entry] of pending) {
+    if (onlyUndoRedo && entry.fromUndoRedo !== true) continue;
     const now = byPos.get(pos);
     if (!now || entry.fromSlug === null || now.slug === '' || now.slug === entry.fromSlug) continue;
     if (
@@ -183,6 +184,13 @@ export function settledRenames(state: EditorState): HeadingSlugChange[] {
     });
   }
   return renames;
+}
+
+function hasUndoRedoPending(state: EditorState): boolean {
+  const pending = headingRenameKey.getState(state)?.pending;
+  if (!pending) return false;
+  for (const entry of pending.values()) if (entry.fromUndoRedo === true) return true;
+  return false;
 }
 
 function selectionInPendingHeading(state: EditorState): boolean {
@@ -301,11 +309,13 @@ interface HeadingRenameOptions {
   send: SendHeadingRenames | null;
 }
 
-function commit(editor: Editor, send: SendHeadingRenames | null): void {
+function commit(editor: Editor, send: SendHeadingRenames | null, onlyUndoRedo: boolean): void {
   if (editor.isDestroyed) return;
   const { state } = editor;
-  const renames = settledRenames(state);
-  const clear = state.tr.setMeta(headingRenameKey, 'clear').setMeta('addToHistory', false);
+  const renames = settledRenames(state, onlyUndoRedo);
+  const clear = state.tr
+    .setMeta(headingRenameKey, onlyUndoRedo ? 'clear-undo-redo' : 'clear')
+    .setMeta('addToHistory', false);
   editor.view.dispatch(clear);
   const docName = getEditorDocName(editor);
   if (renames.length === 0 || !docName) return;
@@ -325,29 +335,38 @@ export const HeadingRename = Extension.create<HeadingRenameOptions>({
     const editor = this.editor;
     const send = this.options.send;
     let queued = false;
-    const commitSoon = () => {
+    let queuedAll = false;
+    const commitSoon = (all: boolean) => {
+      queuedAll ||= all;
       if (queued) return;
       queued = true;
       queueMicrotask(() => {
+        const onlyUndoRedo = !queuedAll;
         queued = false;
-        commit(editor, send);
+        queuedAll = false;
+        commit(editor, send, onlyUndoRedo);
       });
     };
     return [
       new Plugin<HeadingRenameState>({
         key: headingRenameKey,
         state: {
-          init: () => ({ pending: new Map(), flush: false }),
+          init: () => ({ pending: new Map() }),
           apply: (tr, previous) => {
-            if (tr.getMeta(headingRenameKey) === 'clear')
-              return { pending: new Map(), flush: false };
+            const meta = tr.getMeta(headingRenameKey);
+            if (meta === 'clear') return { pending: new Map() };
+            if (meta === 'clear-undo-redo') {
+              const kept = [...previous.pending].filter(([, entry]) => entry.fromUndoRedo !== true);
+              return { pending: new Map(kept) };
+            }
             return trackHeadingEdits(tr, previous);
           },
         },
         props: {
           handleDOMEvents: {
             blur: () => {
-              if ((headingRenameKey.getState(editor.state)?.pending.size ?? 0) > 0) commitSoon();
+              if ((headingRenameKey.getState(editor.state)?.pending.size ?? 0) > 0)
+                commitSoon(true);
               return false;
             },
           },
@@ -357,7 +376,8 @@ export const HeadingRename = Extension.create<HeadingRenameOptions>({
             update(view) {
               const state = headingRenameKey.getState(view.state);
               if (!state || state.pending.size === 0) return;
-              if (state.flush || !selectionInPendingHeading(view.state)) commitSoon();
+              if (!selectionInPendingHeading(view.state)) commitSoon(true);
+              else if (hasUndoRedoPending(view.state)) commitSoon(false);
             },
           };
         },
