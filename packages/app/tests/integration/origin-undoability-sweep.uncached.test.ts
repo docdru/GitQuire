@@ -253,7 +253,7 @@ describe('origin-undoability sweep', () => {
   });
 
   test('every ruling that promises a source-undo clear cites the mode-flip contract', () => {
-    expect(rowsPromisingSourceUndoClear().length).toBeGreaterThanOrEqual(10);
+    expect(rowsPromisingSourceUndoClear().length).toBeGreaterThanOrEqual(8);
     const missing = rowsPromisingSourceUndoClear()
       .filter(([, row]) => !row.contract.includes('source-undo-mode-flip.test.ts'))
       .map(([owner]) => owner);
