@@ -431,7 +431,7 @@ describe('applyGitPageRenameMap — a page Git already moved', () => {
   const renames = new Map([['notes/a', 'archive/a']]);
   const context = createWikiRenameContext(['notes/a', 'notes/b', 'guide'], renames);
   const after = new Set(['archive/a', 'notes/b', 'guide']);
-  const assets = new Set(['notes/pic.png']);
+  const assets = new Set(['notes/pic.png', 'files/spec.pdf', 'notes/data.csv', 'files/LICENSE']);
   const targets = {
     pageExists: (docName: string) => after.has(docName),
     pageDestination: (docName: string) => {
@@ -445,6 +445,16 @@ describe('applyGitPageRenameMap — a page Git already moved', () => {
     const page = '# A\n\n[B](b.md), [self](a.md#top), [g](../guide.md) and ![p](pic.png).\n';
     expect(applyGitPageRenameMap(page, 'archive/a', 'notes/a', context, targets).markdown).toBe(
       '# A\n\n[B](../notes/b.md), [self](a.md#top), [g](../guide.md) and ![p](../notes/pic.png).\n',
+    );
+  });
+
+  test('fixes relative links to attachments on the moved page that broke with the move', () => {
+    const page =
+      '# A\n\n[spec](../files/spec.pdf#p2), [data](data.csv), [license](../files/LICENSE) and [gone](../files/old.pdf).\n';
+    expect(
+      applyGitPageRenameMap(page, 'archive/deep/a', 'notes/a', context, targets).markdown,
+    ).toBe(
+      '# A\n\n[spec](../../files/spec.pdf#p2), [data](../../notes/data.csv), [license](../../files/LICENSE) and [gone](../files/old.pdf).\n',
     );
   });
 

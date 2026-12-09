@@ -440,7 +440,7 @@ function rewriteMarkdownLinksInLine(
   newDocName: string,
   canonical: CanonicalDocName,
   rewriteHref?: MarkdownHrefRewrite,
-  rewriteImageHref?: (href: string) => string | null,
+  rewriteAssetHref?: (href: string) => string | null,
 ): RenameRewriteResult {
   let rewritten = '';
   let rewrites = 0;
@@ -481,8 +481,8 @@ function rewriteMarkdownLinksInLine(
       const imageRef = readImageRef(line, idx);
       if (imageRef) {
         const isContainingDocMove = sourceDocName === oldDocName && oldDocName !== newDocName;
-        const nextHref = rewriteImageHref
-          ? rewriteImageHref(imageRef.href)
+        const nextHref = rewriteAssetHref
+          ? rewriteAssetHref(imageRef.href)
           : isContainingDocMove
             ? recomputeRelativeImageHref(imageRef.href, oldDocName, newDocName)
             : null;
@@ -509,7 +509,7 @@ function rewriteMarkdownLinksInLine(
           const target = resolved ?? samePageHref(markdownLink.href, sourceDocName);
           const nextHref =
             target === null
-              ? null
+              ? (rewriteAssetHref?.(markdownLink.href) ?? null)
               : rewriteHref(markdownLink.href, {
                   docName: canonical(target.docName),
                   anchor: target.anchor,
@@ -1193,21 +1193,21 @@ export function rewriteRelativeLinksOfGitMovedPage(
   targets: GitMovedPageLinkTargets,
 ): RenameRewriteResult {
   if (oldDocName === newDocName) return { markdown, rewrites: 0 };
-  const rewriteHref: MarkdownHrefRewrite = (href, resolved) => {
-    if (href.trim().startsWith('#') || targets.pageExists(resolved.docName)) return null;
-    const fromOldPlace = resolveInternalHref(href, oldDocName);
-    if (fromOldPlace === null) return null;
-    const destination = targets.pageDestination(fromOldPlace.docName);
-    if (destination === null) return null;
-    const next = recomputeRelativeMarkdownHref(href, newDocName, destination);
-    return next !== href ? next : null;
-  };
-  const rewriteImageHref = (href: string): string | null => {
+  const rewriteAssetHref = (href: string): string | null => {
     const fromNewPlace = resolveAssetProjectPath(href, newDocName, { literal: false });
     if (fromNewPlace === null || targets.assetExists(fromNewPlace)) return null;
     const fromOldPlace = resolveAssetProjectPath(href, oldDocName, { literal: false });
     if (fromOldPlace === null || !targets.assetExists(fromOldPlace)) return null;
     return recomputeRelativeImageHref(href, oldDocName, newDocName);
+  };
+  const rewriteHref: MarkdownHrefRewrite = (href, resolved) => {
+    if (href.trim().startsWith('#') || targets.pageExists(resolved.docName)) return null;
+    const fromOldPlace = resolveInternalHref(href, oldDocName);
+    if (fromOldPlace === null) return null;
+    const destination = targets.pageDestination(fromOldPlace.docName);
+    if (destination === null) return rewriteAssetHref(href);
+    const next = recomputeRelativeMarkdownHref(href, newDocName, destination);
+    return next !== href ? next : null;
   };
   const { frontmatter, body } = stripFrontmatter(markdown);
   let fence: FenceState | null = null;
@@ -1230,7 +1230,7 @@ export function rewriteRelativeLinksOfGitMovedPage(
         newDocName,
         exactDocName,
         rewriteHref,
-        rewriteImageHref,
+        rewriteAssetHref,
       );
       rewrites += rewrittenLine.rewrites;
       return `${rewrittenLine.markdown}${ending}`;
