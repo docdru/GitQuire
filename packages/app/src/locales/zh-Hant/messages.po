@@ -1024,6 +1024,9 @@ msgstr "所有檔案都被檢視篩選條件隱藏了。"
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1400,6 +1403,9 @@ msgstr "{fileName} 中保留了兩個版本。一次同步在與這裡相同的�
 
 msgid "Branch"
 msgstr "分支"
+
+msgid "branch {0}"
+msgstr ""
 
 msgid "breadcrumb"
 msgstr "階層路徑"
@@ -2173,6 +2179,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "無法開啟文件"
 
+msgid "Couldn't open it as a draft."
+msgstr ""
+
 msgid "Couldn't prepare this project for publish."
 msgstr "無法為發布準備這個專案。"
 
@@ -2672,6 +2681,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3500,6 +3512,9 @@ msgstr "排版看起來不對"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "外連連結回應的結構與預期不符。"
+
+msgid "from a fork"
+msgstr ""
 
 msgid "From template"
 msgstr "來自範本"
@@ -5375,6 +5390,9 @@ msgstr "開啟 {tooltipName} 的活動面板，它正在編輯 {realCurrentDoc}"
 msgid "Open agents"
 msgstr "開啟智慧代理"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "開啟畫板"
 
@@ -5898,6 +5916,15 @@ msgstr "屬性值"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "受保護的分支——無法推送"
 
@@ -5948,6 +5975,9 @@ msgstr "拉取並推送"
 
 msgid "Pull brings in"
 msgstr "拉取帶來"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "{pulled}拉取"
@@ -6401,6 +6431,9 @@ msgid "Review “{title}”"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "review only: changes come from another repository"
 msgstr ""
 
 msgid "Review thread"
@@ -8423,6 +8456,9 @@ msgstr ""
 
 msgid "Waiting for authorization"
 msgstr "正在等待授權"
+
+msgid "Waiting for me"
+msgstr ""
 
 msgid "Waiting for someone to check"
 msgstr ""

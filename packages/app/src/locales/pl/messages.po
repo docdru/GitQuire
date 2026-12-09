@@ -1024,6 +1024,9 @@ msgstr "Wszystkie pliki są ukryte przez filtry widoku."
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1400,6 +1403,9 @@ msgstr "Obie wersje zachowano w {fileName}. Synchronizacja zmieniła go w tym sa
 
 msgid "Branch"
 msgstr "Gałąź"
+
+msgid "branch {0}"
+msgstr ""
 
 msgid "breadcrumb"
 msgstr "okruszki"
@@ -2173,6 +2179,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "Nie udało się otworzyć dokumentu"
 
+msgid "Couldn't open it as a draft."
+msgstr ""
+
 msgid "Couldn't prepare this project for publish."
 msgstr "Nie udało się przygotować tego projektu do publikacji."
 
@@ -2672,6 +2681,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3500,6 +3512,9 @@ msgstr "Formatowanie wyglądało źle"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "Odpowiedź linków wychodzących nie miała oczekiwanej struktury."
+
+msgid "from a fork"
+msgstr ""
 
 msgid "From template"
 msgstr "Z szablonu"
@@ -5375,6 +5390,9 @@ msgstr "Otwórz panel aktywności dla {tooltipName}, edytując {realCurrentDoc}"
 msgid "Open agents"
 msgstr "Otwórz agentów"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "Otwórz tablicę"
 
@@ -5898,6 +5916,15 @@ msgstr "Wartość właściwości"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "Gałąź chroniona — nie można wysłać"
 
@@ -5948,6 +5975,9 @@ msgstr "Pobierz i wyślij"
 
 msgid "Pull brings in"
 msgstr "Co przynosi pobranie"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "Pobrano {pulled}"
@@ -6401,6 +6431,9 @@ msgid "Review “{title}”"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "review only: changes come from another repository"
 msgstr ""
 
 msgid "Review thread"
@@ -8423,6 +8456,9 @@ msgstr ""
 
 msgid "Waiting for authorization"
 msgstr "Oczekiwanie na autoryzację"
+
+msgid "Waiting for me"
+msgstr ""
 
 msgid "Waiting for someone to check"
 msgstr ""

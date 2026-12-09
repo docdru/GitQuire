@@ -1,3 +1,4 @@
+import type { ChangedPage } from './drafts/model.ts';
 import { GitHubUnavailableError, type RetryOptions, retryWhileUnavailable } from './github-app.ts';
 import { createGitHubReviews } from './github-reviews.ts';
 import type { GitHubRepoRef } from './repo-ref.ts';
@@ -98,12 +99,39 @@ export interface RepoCollaborator {
   avatarUrl: string;
 }
 
+export interface HostPull {
+  number: number;
+  title: string;
+  url: string;
+  head: string;
+  headSha: string;
+  headRepo: string;
+  base: string;
+  fork: boolean;
+  draft: boolean;
+  author: { id: number; login: string };
+  requested: string[];
+  updatedAt: string;
+}
+
+export type MergeResult =
+  | { ok: true; sha?: string }
+  | { ok: false; reason: 'conflict'; message: string };
+
+export interface MergeInput {
+  title: string;
+  sha?: string;
+}
+
 export interface GitHubDraftsClient extends GitHubPullsClient {
   branchSha: (branch: string) => Promise<string | undefined>;
   createBranchAt: (branch: string, sha: string) => Promise<void>;
   deleteBranch: (branch: string) => Promise<void>;
   pullState: (number: number) => Promise<PullRequestState>;
   closePull: (number: number) => Promise<void>;
+  openPulls?: () => Promise<HostPull[]>;
+  pullFiles?: (number: number) => Promise<ChangedPage[]>;
+  mergePull?: (number: number, input: MergeInput) => Promise<MergeResult>;
   reviews?: HostReviewApi;
 }
 
@@ -137,6 +165,68 @@ export function toSummary(raw: Record<string, unknown>): PullRequestSummary | un
     author: typeof user?.login === 'string' ? user.login : '',
     updatedAt: typeof raw.updated_at === 'string' ? raw.updated_at : '',
   };
+}
+
+export function toHostPull(raw: Record<string, unknown>): HostPull | undefined {
+  const head = raw.head as
+    | { ref?: unknown; sha?: unknown; repo?: { id?: unknown; full_name?: unknown } | null }
+    | undefined;
+  const base = raw.base as { ref?: unknown; repo?: { id?: unknown } | null } | undefined;
+  const user = raw.user as { id?: unknown; login?: unknown } | undefined;
+  if (
+    typeof raw.number !== 'number' ||
+    typeof raw.title !== 'string' ||
+    typeof raw.html_url !== 'string' ||
+    typeof head?.ref !== 'string' ||
+    typeof head.sha !== 'string' ||
+    typeof base?.ref !== 'string' ||
+    typeof user?.id !== 'number' ||
+    typeof user.login !== 'string'
+  ) {
+    return undefined;
+  }
+  const headRepoId = head.repo?.id;
+  const sameRepo = typeof headRepoId === 'number' && headRepoId === base.repo?.id;
+  const reviewers = Array.isArray(raw.requested_reviewers) ? raw.requested_reviewers : [];
+  return {
+    number: raw.number,
+    title: raw.title,
+    url: raw.html_url,
+    head: head.ref,
+    headSha: head.sha,
+    headRepo: typeof head.repo?.full_name === 'string' ? head.repo.full_name : '',
+    base: base.ref,
+    fork: !sameRepo,
+    draft: raw.draft === true,
+    author: { id: user.id, login: user.login },
+    requested: reviewers.flatMap((entry) => {
+      const login = (entry as { login?: unknown } | null)?.login;
+      return typeof login === 'string' ? [login] : [];
+    }),
+    updatedAt: typeof raw.updated_at === 'string' ? raw.updated_at : '',
+  };
+}
+
+export function pullFilePages(body: readonly unknown[]): ChangedPage[] {
+  const pages: ChangedPage[] = [];
+  for (const raw of body) {
+    const file = raw as { filename?: unknown; status?: unknown; previous_filename?: unknown };
+    if (typeof file.filename !== 'string') continue;
+    const status = file.status;
+    if (status === 'renamed' && typeof file.previous_filename === 'string') {
+      pages.push({ path: file.previous_filename, change: 'deleted' });
+      pages.push({ path: file.filename, change: 'added' });
+      continue;
+    }
+    const change =
+      status === 'added'
+        ? 'added'
+        : status === 'removed' || status === 'deleted'
+          ? 'deleted'
+          : 'modified';
+    pages.push({ path: file.filename, change });
+  }
+  return pages;
 }
 
 export function createGitHubPullsClient(
@@ -209,6 +299,45 @@ export function createGitHubPullsClient(
     return body
       .map((raw) => toSummary(raw as Record<string, unknown>))
       .filter((pr): pr is PullRequestSummary => pr !== undefined);
+  }
+
+  async function openPulls(): Promise<HostPull[]> {
+    const { status, body } = await call(`${repoPath}/pulls?state=open&per_page=100`);
+    if (status !== 200 || !Array.isArray(body)) fail(status, body, 'Listing pull requests');
+    return body
+      .map((raw) => toHostPull(raw as Record<string, unknown>))
+      .filter((pr): pr is HostPull => pr !== undefined);
+  }
+
+  async function pullFiles(number: number): Promise<ChangedPage[]> {
+    const { status, body } = await call(`${repoPath}/pulls/${number}/files?per_page=100`);
+    if (status !== 200 || !Array.isArray(body)) fail(status, body, 'Listing changed files');
+    return pullFilePages(body);
+  }
+
+  async function mergePull(number: number, input: MergeInput): Promise<MergeResult> {
+    const { status, body } = await call(`${repoPath}/pulls/${number}/merge`, {
+      method: 'PUT',
+      body: {
+        merge_method: 'squash',
+        commit_title: input.title,
+        ...(input.sha === undefined ? {} : { sha: input.sha }),
+      },
+    });
+    if (status === 200) {
+      const sha = (body as { sha?: unknown } | undefined)?.sha;
+      return typeof sha === 'string' ? { ok: true, sha } : { ok: true };
+    }
+    if (status === 405 || status === 409) {
+      const raw = (body as { message?: unknown } | undefined)?.message;
+      return {
+        ok: false,
+        reason: 'conflict',
+        message:
+          typeof raw === 'string' && raw !== '' ? raw : 'GitHub cannot merge this pull request.',
+      };
+    }
+    return fail(status, body, 'Merging the pull request');
   }
 
   async function createPullRequest(input: CreatePullRequestInput): Promise<PullRequestSummary> {
@@ -342,6 +471,9 @@ export function createGitHubPullsClient(
     deleteBranch: (branch) => retryWhileUnavailable(() => deleteBranch(branch), deps.retry),
     pullState: (number) => retryWhileUnavailable(() => pullState(number), deps.retry),
     closePull: (number) => retryWhileUnavailable(() => closePull(number), deps.retry),
+    openPulls: () => retryWhileUnavailable(openPulls, deps.retry),
+    pullFiles: (number) => retryWhileUnavailable(() => pullFiles(number), deps.retry),
+    mergePull: (number, input) => mergePull(number, input),
     reviews: createGitHubReviews(call, repo, graphqlUrl(apiUrl)),
   };
 }

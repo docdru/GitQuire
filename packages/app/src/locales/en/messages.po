@@ -1024,6 +1024,9 @@ msgstr "All files are hidden by view filters."
 msgid "All mentions of @{login}"
 msgstr "All mentions of @{login}"
 
+msgid "All open"
+msgstr "All open"
+
 msgid "All pages with properties"
 msgstr "All pages with properties"
 
@@ -1400,6 +1403,9 @@ msgstr "Both versions were kept in {fileName}. A sync changed it in the same pla
 
 msgid "Branch"
 msgstr "Branch"
+
+msgid "branch {0}"
+msgstr "branch {0}"
 
 msgid "breadcrumb"
 msgstr "breadcrumb"
@@ -2173,6 +2179,9 @@ msgstr "Couldn't move the page. The board was reloaded."
 msgid "Couldn't open document"
 msgstr "Couldn't open document"
 
+msgid "Couldn't open it as a draft."
+msgstr "Couldn't open it as a draft."
+
 msgid "Couldn't prepare this project for publish."
 msgstr "Couldn't prepare this project for publish."
 
@@ -2673,6 +2682,9 @@ msgstr "Draft: {0}"
 
 msgid "Drafts"
 msgstr "Drafts"
+
+msgid "Drafts and reviews"
+msgstr "Drafts and reviews"
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
 msgstr "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3500,6 +3512,9 @@ msgstr "Formatting looked wrong"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "Forward-links response did not match expected shape."
+
+msgid "from a fork"
+msgstr "from a fork"
 
 msgid "From template"
 msgstr "From template"
@@ -5375,6 +5390,9 @@ msgstr "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
 msgid "Open agents"
 msgstr "Open agents"
 
+msgid "Open as draft"
+msgstr "Open as draft"
+
 msgid "Open board"
 msgstr "Open board"
 
@@ -5898,6 +5916,15 @@ msgstr "Property value"
 msgid "Propose changes to this page…"
 msgstr "Propose changes to this page…"
 
+msgid "Proposed on {host}"
+msgstr "Proposed on {host}"
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+
 msgid "Protected branch — cannot push"
 msgstr "Protected branch — cannot push"
 
@@ -5948,6 +5975,9 @@ msgstr "Pull and Push"
 
 msgid "Pull brings in"
 msgstr "Pull brings in"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr "Pull requests opened on {host} that change pages"
 
 msgid "Pulled {pulled}"
 msgstr "Pulled {pulled}"
@@ -6402,6 +6432,9 @@ msgstr "Review “{title}”"
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
 msgstr "Review comments can't be loaded right now. You can still read the changes."
+
+msgid "review only: changes come from another repository"
+msgstr "review only: changes come from another repository"
 
 msgid "Review thread"
 msgstr "Review thread"
@@ -8423,6 +8456,9 @@ msgstr "Wait a minute before asking for another code."
 
 msgid "Waiting for authorization"
 msgstr "Waiting for authorization"
+
+msgid "Waiting for me"
+msgstr "Waiting for me"
 
 msgid "Waiting for someone to check"
 msgstr "Waiting for someone to check"

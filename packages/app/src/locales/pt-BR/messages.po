@@ -1020,6 +1020,9 @@ msgstr "Os filtros de visualização ocultam todos os arquivos."
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1396,6 +1399,9 @@ msgstr "As duas versões foram mantidas em {fileName}. Uma sincronização o mud
 
 msgid "Branch"
 msgstr "Ramo"
+
+msgid "branch {0}"
+msgstr ""
 
 msgid "breadcrumb"
 msgstr "trilha de navegação"
@@ -2169,6 +2175,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "Não deu para abrir o documento"
 
+msgid "Couldn't open it as a draft."
+msgstr ""
+
 msgid "Couldn't prepare this project for publish."
 msgstr "Não foi possível preparar este projeto para publicação."
 
@@ -2668,6 +2677,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3496,6 +3508,9 @@ msgstr "A formatação parecia errada"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "A resposta de links de saída não tinha o formato esperado."
+
+msgid "from a fork"
+msgstr ""
 
 msgid "From template"
 msgstr "A partir de um modelo"
@@ -5371,6 +5386,9 @@ msgstr "Abrir o painel de atividade de {tooltipName}, que está editando {realCu
 msgid "Open agents"
 msgstr "Abrir agentes"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "Abrir o quadro"
 
@@ -5894,6 +5912,15 @@ msgstr "Valor da propriedade"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "Ramo protegido — não é possível enviar"
 
@@ -5944,6 +5971,9 @@ msgstr "Pull e Push"
 
 msgid "Pull brings in"
 msgstr "O Pull traz"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "Baixado {pulled}"
@@ -6397,6 +6427,9 @@ msgid "Review “{title}”"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "review only: changes come from another repository"
 msgstr ""
 
 msgid "Review thread"
@@ -8419,6 +8452,9 @@ msgstr ""
 
 msgid "Waiting for authorization"
 msgstr "Aguardando a autorização"
+
+msgid "Waiting for me"
+msgstr ""
 
 msgid "Waiting for someone to check"
 msgstr ""

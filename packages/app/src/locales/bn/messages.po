@@ -1020,6 +1020,9 @@ msgstr "ভিউ ফিল্টার সব ফাইল লুকিয়�
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1396,6 +1399,9 @@ msgstr "{fileName}-এ দুটি সংস্করণই রাখা হয
 
 msgid "Branch"
 msgstr "ব্রাঞ্চ"
+
+msgid "branch {0}"
+msgstr ""
 
 msgid "breadcrumb"
 msgstr "ব্রেডক্রাম্ব"
@@ -2169,6 +2175,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "নথি খোলা যায়নি"
 
+msgid "Couldn't open it as a draft."
+msgstr ""
+
 msgid "Couldn't prepare this project for publish."
 msgstr "এই প্রকল্পটি প্রকাশের জন্য প্রস্তুত করা যায়নি।"
 
@@ -2668,6 +2677,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3496,6 +3508,9 @@ msgstr "বিন্যাস ভুল মনে হয়েছে"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "বহির্গামী লিংকের সাড়া প্রত্যাশিত আকারের সঙ্গে মেলেনি।"
+
+msgid "from a fork"
+msgstr ""
 
 msgid "From template"
 msgstr "টেমপ্লেট থেকে"
@@ -5371,6 +5386,9 @@ msgstr "{tooltipName}-এর জন্য কার্যকলাপ প্য�
 msgid "Open agents"
 msgstr "এজেন্ট খুলুন"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "বোর্ড খুলুন"
 
@@ -5894,6 +5912,15 @@ msgstr "প্রপার্টির মান"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "সুরক্ষিত ব্রাঞ্চ — পাঠানো যায় না"
 
@@ -5944,6 +5971,9 @@ msgstr "টানুন ও পাঠান"
 
 msgid "Pull brings in"
 msgstr "টানলে আসবে"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "{pulled} টানা হয়েছে"
@@ -6397,6 +6427,9 @@ msgid "Review “{title}”"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "review only: changes come from another repository"
 msgstr ""
 
 msgid "Review thread"
@@ -8419,6 +8452,9 @@ msgstr ""
 
 msgid "Waiting for authorization"
 msgstr "অনুমোদনের অপেক্ষা"
+
+msgid "Waiting for me"
+msgstr ""
 
 msgid "Waiting for someone to check"
 msgstr ""

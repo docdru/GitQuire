@@ -1024,6 +1024,9 @@ msgstr "كل الملفات مخفية بمرشحات العرض."
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1400,6 +1403,9 @@ msgstr "احتُفظ بالنسختين في {fileName}. غيّرته مزامن
 
 msgid "Branch"
 msgstr "فرع"
+
+msgid "branch {0}"
+msgstr ""
 
 msgid "breadcrumb"
 msgstr "مسار التنقل"
@@ -2173,6 +2179,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "تعذّر فتح المستند"
 
+msgid "Couldn't open it as a draft."
+msgstr ""
+
 msgid "Couldn't prepare this project for publish."
 msgstr "تعذّر تجهيز هذا المشروع للنشر."
 
@@ -2672,6 +2681,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3500,6 +3512,9 @@ msgstr "بدا التنسيق خاطئًا"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "لم تطابق استجابة الروابط الصادرة الشكل المتوقع."
+
+msgid "from a fork"
+msgstr ""
 
 msgid "From template"
 msgstr "من قالب"
@@ -5375,6 +5390,9 @@ msgstr "فتح لوحة النشاط لـ {tooltipName}، يحرّر {realCurren
 msgid "Open agents"
 msgstr "فتح الوكلاء"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "فتح اللوحة"
 
@@ -5898,6 +5916,15 @@ msgstr "قيمة الخاصية"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "فرع محمي — لا يمكن الدفع"
 
@@ -5948,6 +5975,9 @@ msgstr "سحب ودفع"
 
 msgid "Pull brings in"
 msgstr "السحب يجلب"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "تم السحب {pulled}"
@@ -6401,6 +6431,9 @@ msgid "Review “{title}”"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "review only: changes come from another repository"
 msgstr ""
 
 msgid "Review thread"
@@ -8423,6 +8456,9 @@ msgstr ""
 
 msgid "Waiting for authorization"
 msgstr "في انتظار التفويض"
+
+msgid "Waiting for me"
+msgstr ""
 
 msgid "Waiting for someone to check"
 msgstr ""
