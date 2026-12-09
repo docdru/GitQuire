@@ -3,6 +3,8 @@ import {
   encodeHrefPath,
   encodeHrefPathSegment,
   getWikiLinkText,
+  type HeadingRenameOrigin,
+  type HeadingSlugChange,
   isExternalHref,
   type JsxSrcRefTagSpec,
   prependFrontmatter,
@@ -21,7 +23,12 @@ import {
   readJsxSrcRefTagAt,
   resolveJsxSrcRefTarget,
 } from './jsx-src-ref-tags.ts';
-import { readMarkdownLinkAt, readWikiLinkAt, type WikiLinkMatch } from './link-syntax.ts';
+import {
+  type ReadWikiLinkOptions,
+  readMarkdownLinkAt,
+  readWikiLinkAt,
+  type WikiLinkMatch,
+} from './link-syntax.ts';
 import { mdManager } from './md-manager.ts';
 import { buildProjectWikiLinkLookup } from './project-wiki-link-lookup.ts';
 
@@ -79,6 +86,7 @@ function readInlineCode(line: string, start: number): { nextIndex: number } | nu
 function readWikiLink(
   line: string,
   start: number,
+  options?: ReadWikiLinkOptions,
 ): {
   target: string;
   targetRaw: string;
@@ -88,7 +96,7 @@ function readWikiLink(
   anchorRaw: string | null;
   nextIndex: number;
 } | null {
-  const match = readWikiLinkAt(line, start);
+  const match = readWikiLinkAt(line, start, options);
   if (!match) return null;
   return {
     target: match.target,
@@ -235,6 +243,7 @@ function rewriteWikiLinksInLine(
     inTable: () => boolean,
   ) => string | null,
   inTable: () => boolean = () => false,
+  samePageLinks = false,
 ): RenameRewriteResult {
   let rewritten = '';
   let rewrites = 0;
@@ -263,7 +272,7 @@ function rewriteWikiLinksInLine(
     }
 
     if (line[idx] === '[' && line[idx + 1] === '[') {
-      const wikiLink = readWikiLink(line, idx);
+      const wikiLink = readWikiLink(line, idx, { samePage: samePageLinks && !!rewriteTarget });
       if (wikiLink) {
         const replacement = rewriteTarget
           ? rewriteTarget(wikiLink, inTable)
@@ -415,6 +424,15 @@ type MarkdownHrefRewrite = (
   resolved: { docName: string; anchor: string | null },
 ) => string | null;
 
+function samePageHref(
+  href: string,
+  sourceDocName: string,
+): { docName: string; anchor: string } | null {
+  const trimmed = href.trim();
+  if (!trimmed.startsWith('#') || trimmed.length === 1) return null;
+  return { docName: sourceDocName, anchor: trimmed.slice(1) };
+}
+
 function rewriteMarkdownLinksInLine(
   line: string,
   sourceDocName: string,
@@ -485,12 +503,13 @@ function rewriteMarkdownLinksInLine(
       if (markdownLink) {
         const resolved = resolveInternalHref(markdownLink.href, sourceDocName);
         if (rewriteHref) {
+          const target = resolved ?? samePageHref(markdownLink.href, sourceDocName);
           const nextHref =
-            resolved === null
+            target === null
               ? null
               : rewriteHref(markdownLink.href, {
-                  docName: canonical(resolved.docName),
-                  anchor: resolved.anchor,
+                  docName: canonical(target.docName),
+                  anchor: target.anchor,
                 });
           if (nextHref !== null) {
             const hrefRaw =
@@ -919,6 +938,7 @@ export function rewriteWikiLinksForDocumentRename(
     link: WikiLinkRenameSegments & { target: string },
     inTable: () => boolean,
   ) => string | null,
+  options: { samePageLinks?: boolean } = {},
 ): RenameRewriteResult {
   let fence: FenceState | null = null;
   let rewrites = 0;
@@ -949,6 +969,7 @@ export function rewriteWikiLinksForDocumentRename(
           tableRows ??= gfmTableRows(markdown);
           return tableRows.has(row);
         },
+        options.samePageLinks === true,
       );
       rewrites += rewrittenLine.rewrites;
       return `${rewrittenLine.markdown}${ending}`;
@@ -998,15 +1019,32 @@ export function rewriteMarkdownLinksForDocumentRename(
   return { markdown: rewrittenMarkdown, rewrites };
 }
 
-export interface HeadingSlugChange {
-  fromSlug: string;
-  toSlug: string;
-  toText: string;
-}
-
 export interface HeadingRename {
   docName: string;
   renames: readonly HeadingSlugChange[];
+}
+
+export interface HeadingRenameOptions {
+  includeSourcePage?: boolean;
+  origin?: HeadingRenameOrigin;
+}
+
+const HEADING_RENAME_SUBJECT_SUFFIXES: Record<HeadingRenameOrigin, string | null> = {
+  editor: null,
+  'source-mode': 'in source mode',
+  agent: 'by an agent',
+  git: 'in Git',
+};
+
+export function headingRenameCommitSubject(
+  rename: HeadingRename,
+  origin: HeadingRenameOrigin = 'editor',
+): string {
+  const changes = rename.renames
+    .map((change) => `${rename.docName}#${change.fromSlug} → #${change.toSlug}`)
+    .join(', ');
+  const label = HEADING_RENAME_SUBJECT_SUFFIXES[origin];
+  return label === null ? `Renamed ${changes}` : `Renamed ${changes} ${label}`;
 }
 
 const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\\`\n\r]/;
@@ -1050,15 +1088,19 @@ export function rewriteHeadingLinks(
   sourceDocName: string,
   rename: HeadingRename,
   lookup: WikiLinkLookupIndex,
+  options: { includeSourcePage?: boolean } = {},
 ): RenameRewriteResult {
-  if (sourceDocName === rename.docName) return { markdown, rewrites: 0 };
+  const samePage = sourceDocName === rename.docName;
+  if (samePage && options.includeSourcePage !== true) return { markdown, rewrites: 0 };
   const canonical: CanonicalDocName = (docName) => resolveName(lookup.pages, docName) ?? docName;
   const wikiRewriter =
     (slugOnly: boolean) =>
     (link: WikiLinkRenameSegments & { target: string }, inTable: () => boolean): string | null => {
       const change = link.anchor ? changeFor(link.anchor, rename) : undefined;
       if (!link.anchor || !change) return null;
-      if (resolveWikiLinkTargetDocName(link.target, lookup) !== rename.docName) return null;
+      const targetDocName =
+        link.target === '' ? sourceDocName : resolveWikiLinkTargetDocName(link.target, lookup);
+      if (targetDocName !== rename.docName) return null;
       const anchor = slugOnly ? change.toSlug : nextWikiAnchor(link.anchor, change);
       if (anchor === link.anchor.trim()) return null;
       const cell = inTable() && link.alias !== null;
@@ -1074,8 +1116,11 @@ export function rewriteHeadingLinks(
     '',
     '',
     wikiRewriter(true),
+    { samePageLinks: samePage },
   );
-  const wikiPass = rewriteWikiLinksForDocumentRename(body, '', '', wikiRewriter(false));
+  const wikiPass = rewriteWikiLinksForDocumentRename(body, '', '', wikiRewriter(false), {
+    samePageLinks: samePage,
+  });
   const markdownPass = rewriteMarkdownLinksInBody(
     wikiPass.markdown,
     sourceDocName,

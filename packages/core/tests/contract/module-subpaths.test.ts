@@ -52,6 +52,7 @@ import * as frontmatterDiffSubpath from '@gitquire/core/frontmatter-diff';
 import * as gitWorktreeInventoryModelSubpath from '@gitquire/core/git/worktree-inventory-model';
 import * as gitWorktreeSelectorModelSubpath from '@gitquire/core/git/worktree-selector-model';
 import * as gitquireCommentThreadsSubpath from '@gitquire/core/gitquire/comment-threads';
+import * as gitquireHeadingRenamesSubpath from '@gitquire/core/gitquire/heading-renames';
 import * as gitquireMascotSubpath from '@gitquire/core/gitquire/mascot';
 import * as gitquireNamingSubpath from '@gitquire/core/gitquire/naming';
 import * as gitquirePdfEmbedSubpath from '@gitquire/core/gitquire/pdf-embed';
@@ -173,6 +174,7 @@ const MODULE_SUBPATHS: Record<string, object> = {
   './git/worktree-inventory-model': gitWorktreeInventoryModelSubpath,
   './git/worktree-selector-model': gitWorktreeSelectorModelSubpath,
   './gitquire/comment-threads': gitquireCommentThreadsSubpath,
+  './gitquire/heading-renames': gitquireHeadingRenamesSubpath,
   './gitquire/mascot': gitquireMascotSubpath,
   './gitquire/naming': gitquireNamingSubpath,
   './gitquire/pdf-embed': gitquirePdfEmbedSubpath,

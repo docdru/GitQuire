@@ -1957,6 +1957,9 @@ msgstr "تعذّر حفظ تفضيل المزامنة: {detail}"
 msgid "Could not start creating a new item"
 msgstr "تعذّر بدء إنشاء عنصر جديد"
 
+msgid "Could not update links to the renamed heading"
+msgstr "تعذر تحديث الروابط إلى العنوان المعاد تسميته"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "تعذر تحديث الروابط إلى العنوان المعاد تسميته في الصفحات الأخرى"
 
