@@ -1,5 +1,6 @@
 import { isSamePageWikiLink } from '@gitquire/core/extensions/wiki-link';
 import {
+  detectHeadingRenamesBetween,
   HEADING_RENAME_MAX_SLUG_LENGTH,
   HEADING_RENAME_MAX_TEXT_LENGTH,
   type HeadingSlugChange,
@@ -22,12 +23,18 @@ interface HeadingAt {
   text: string;
 }
 
+interface AlignableHeadingAt extends HeadingAt {
+  level: number;
+  section: string;
+}
+
 interface PendingHeading {
   fromSlug: string | null;
 }
 
 interface HeadingRenameState {
   pending: ReadonlyMap<number, PendingHeading>;
+  flush: boolean;
 }
 
 export type SendHeadingRenames = (
@@ -54,11 +61,63 @@ export function headingsOf(doc: PmNode): HeadingAt[] {
   return headings;
 }
 
+function alignableHeadingsOf(doc: PmNode): AlignableHeadingAt[] {
+  const headings: AlignableHeadingAt[] = [];
+  const slugCounts = new Map<string, number>();
+  doc.descendants((node, pos) => {
+    if (node.type.name === 'heading') {
+      headings.push({
+        pos,
+        level: typeof node.attrs.level === 'number' ? node.attrs.level : 1,
+        slug: getHeadingSlug(node.textContent, slugCounts),
+        text: node.textContent.trim(),
+        section: '',
+      });
+      return false;
+    }
+    const current = headings.at(-1);
+    if (current && node.childCount === 0) current.section += JSON.stringify(node.toJSON());
+    return true;
+  });
+  return headings;
+}
+
+function syncMeta(tr: Transaction): { isChangeOrigin?: boolean; isUndoRedoOperation?: boolean } {
+  return (
+    (tr.getMeta(ySyncPluginKey) as
+      | { isChangeOrigin?: boolean; isUndoRedoOperation?: boolean }
+      | undefined) ?? {}
+  );
+}
+
 function isLocalEdit(tr: Transaction): boolean {
-  const meta = tr.getMeta(ySyncPluginKey) as
-    | { isChangeOrigin?: boolean; isUndoRedoOperation?: boolean }
-    | undefined;
-  return meta?.isChangeOrigin !== true || meta.isUndoRedoOperation === true;
+  return syncMeta(tr).isChangeOrigin !== true;
+}
+
+function isUndoRedo(tr: Transaction): boolean {
+  const meta = syncMeta(tr);
+  return meta.isChangeOrigin === true && meta.isUndoRedoOperation === true;
+}
+
+function trackUndoRedo(tr: Transaction, previous: HeadingRenameState): HeadingRenameState {
+  const before = alignableHeadingsOf(tr.before);
+  const after = alignableHeadingsOf(tr.doc);
+  const renamed = new Map(
+    detectHeadingRenamesBetween(before, after).map((change) => [change.fromSlug, change.toSlug]),
+  );
+  const afterBySlug = new Map(after.map((heading) => [heading.slug, heading]));
+  const pending = new Map<number, PendingHeading>();
+  let flush = false;
+  for (const heading of before) {
+    const now = afterBySlug.get(renamed.get(heading.slug) ?? heading.slug);
+    if (!now) continue;
+    const entry = previous.pending.get(heading.pos);
+    const fromSlug = entry ? entry.fromSlug : heading.slug;
+    if (fromSlug === now.slug) continue;
+    pending.set(now.pos, { fromSlug });
+    if (fromSlug !== null) flush = true;
+  }
+  return { pending, flush };
 }
 
 function wasSplit(tr: Transaction, pos: number, oldText: string, newText: string): boolean {
@@ -75,6 +134,7 @@ export function trackHeadingEdits(
   previous: HeadingRenameState,
 ): HeadingRenameState {
   if (!tr.docChanged) return previous;
+  if (isUndoRedo(tr)) return trackUndoRedo(tr, previous);
   const pending = new Map<number, PendingHeading>();
   for (const [pos, entry] of previous.pending) {
     const mapped = tr.mapping.mapResult(pos, 1);
@@ -82,7 +142,7 @@ export function trackHeadingEdits(
     if (tr.doc.nodeAt(mapped.pos)?.type.name !== 'heading') continue;
     pending.set(mapped.pos, entry);
   }
-  if (!isLocalEdit(tr)) return { pending };
+  if (!isLocalEdit(tr)) return { pending, flush: previous.flush };
 
   const before = headingsOf(tr.before);
   const after = new Map(headingsOf(tr.doc).map((h) => [h.pos, h]));
@@ -100,7 +160,7 @@ export function trackHeadingEdits(
   for (const pos of after.keys()) {
     if (!matched.has(pos) && !pending.has(pos)) pending.set(pos, { fromSlug: null });
   }
-  return { pending };
+  return { pending, flush: previous.flush };
 }
 
 export function settledRenames(state: EditorState): HeadingSlugChange[] {
@@ -277,9 +337,10 @@ export const HeadingRename = Extension.create<HeadingRenameOptions>({
       new Plugin<HeadingRenameState>({
         key: headingRenameKey,
         state: {
-          init: () => ({ pending: new Map() }),
+          init: () => ({ pending: new Map(), flush: false }),
           apply: (tr, previous) => {
-            if (tr.getMeta(headingRenameKey) === 'clear') return { pending: new Map() };
+            if (tr.getMeta(headingRenameKey) === 'clear')
+              return { pending: new Map(), flush: false };
             return trackHeadingEdits(tr, previous);
           },
         },
@@ -294,9 +355,9 @@ export const HeadingRename = Extension.create<HeadingRenameOptions>({
         view() {
           return {
             update(view) {
-              const pending = headingRenameKey.getState(view.state)?.pending;
-              if (!pending || pending.size === 0) return;
-              if (!selectionInPendingHeading(view.state)) commitSoon();
+              const state = headingRenameKey.getState(view.state);
+              if (!state || state.pending.size === 0) return;
+              if (state.flush || !selectionInPendingHeading(view.state)) commitSoon();
             },
           };
         },
