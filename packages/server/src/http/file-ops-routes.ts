@@ -76,7 +76,11 @@ import {
   uploadLimit,
 } from '../gitquire/upload-limit.ts';
 import type { PinoLogger } from '../logger.ts';
-import type { HeadingRename } from '../managed-rename-rewrite.ts';
+import {
+  type HeadingRename,
+  type HeadingRenameOptions,
+  headingRenameCommitSubject,
+} from '../managed-rename-rewrite.ts';
 import { createMultipartParser, type MultipartParser } from '../multipart.ts';
 import { isValidRelativeContentPath as isCanonicalRelativePath } from '../relative-content-path.ts';
 import { type AssetService, AttachmentFolderPathConfigError } from '../services/assets.ts';
@@ -393,7 +397,10 @@ export interface FileOpsRouteDeps {
     renamedAssets: RenamedAssetMapping[];
     rewrittenDocs: ManagedRenameRewrittenDoc[];
   }>;
-  _performHeadingRename: (rename: HeadingRename) => Promise<{
+  _performHeadingRename: (
+    rename: HeadingRename,
+    options?: HeadingRenameOptions,
+  ) => Promise<{
     rewrittenDocs: ManagedRenameRewrittenDoc[];
   }>;
   isValidRelativeContentPath: (path: string) => boolean;
@@ -932,6 +939,8 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
     RenameHeadingRequestSchema,
     async (_req, res, body) => {
       const { docName } = body;
+      const origin = body.origin ?? 'editor';
+      const includeSourcePage = body.includeSourcePage === true;
       const renames = body.renames.filter((change) => change.fromSlug !== change.toSlug);
       if (!isValidRelativeContentPath(docName) || renames.length === 0) {
         errorResponse(
@@ -952,7 +961,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
       }
       let result: { rewrittenDocs: ManagedRenameRewrittenDoc[] };
       try {
-        result = await _performHeadingRename({ docName, renames });
+        result = await _performHeadingRename({ docName, renames }, { includeSourcePage, origin });
       } catch (err) {
         if (err instanceof DocInConflictError) {
           respondDocInConflict(res, err, 'rename-heading', conflicts.findByFile(err.file));
@@ -963,7 +972,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
         return;
       }
       if (result.rewrittenDocs.length > 0) {
-        const subject = `Renamed ${renames.map((change) => `${docName}#${change.fromSlug} → #${change.toSlug}`).join(', ')}`;
+        const subject = headingRenameCommitSubject({ docName, renames }, origin);
         attributeRenameWriteToActor(
           actor,
           subject,
