@@ -10,6 +10,7 @@ import {
   type HostThreadRef,
   type HostVerdict,
   hasMarker,
+  type MarkedReview,
   type PostedComment,
 } from './reviews/host.ts';
 
@@ -329,6 +330,14 @@ export function createForgejoReviews(
     });
   }
 
+  async function markedReviews(pull: number): Promise<MarkedReview[]> {
+    return (await reviews(pull)).flatMap((review): MarkedReview[] => {
+      const body = text(review.body);
+      if (!hasMarker(body)) return [];
+      return [{ login: text(record(review.user).login), bot: false, body }];
+    });
+  }
+
   async function diff(pull: number): Promise<string | undefined> {
     const answer = await call(`${repoPath}/pulls/${pull}.diff`, { accept: 'text/plain' });
     if (answer.status === 200) return answer.text;
@@ -349,5 +358,6 @@ export function createForgejoReviews(
     postVerdict,
     threads,
     verdicts,
+    markedReviews,
   };
 }

@@ -1,13 +1,15 @@
 import { GitHubRequestError, type HostAnswer, type HostCall } from './github-pulls.ts';
 import type { GitHubRepoRef } from './repo-ref.ts';
-import type {
-  HostComment,
-  HostPlacement,
-  HostReviewApi,
-  HostThread,
-  HostThreadRef,
-  HostVerdict,
-  PostedComment,
+import {
+  type HostComment,
+  type HostPlacement,
+  type HostReviewApi,
+  type HostThread,
+  type HostThreadRef,
+  type HostVerdict,
+  hasMarker,
+  type MarkedReview,
+  type PostedComment,
 } from './reviews/host.ts';
 
 const COMMENT_THREAD_PREFIX = 'comment:';
@@ -256,35 +258,49 @@ export function createGitHubReviews(
     if (answer.status !== 200) refused(answer, 'Posting the verdict on GitHub');
   }
 
-  async function verdicts(pull: number): Promise<HostVerdict[]> {
-    const found: HostVerdict[] = [];
+  async function reviewList(pull: number): Promise<Record<string, unknown>[]> {
+    const found: Record<string, unknown>[] = [];
     for (let page = 1; page <= 10; page++) {
       const answer = await call(`${repoPath}/pulls/${pull}/reviews?per_page=100&page=${page}`);
       if (answer.status !== 200 || !Array.isArray(answer.body)) {
         refused(answer, 'Listing reviews on GitHub');
       }
-      for (const raw of answer.body) {
-        const review = record(raw);
-        const user = record(review.user);
-        const verdict =
-          review.state === 'APPROVED'
-            ? 'approved'
-            : review.state === 'CHANGES_REQUESTED'
-              ? 'changes'
-              : undefined;
-        if (verdict === undefined || typeof review.id !== 'number' || user.type === 'Bot') continue;
-        found.push({
+      found.push(...answer.body.map(record));
+      if (answer.body.length < 100) break;
+    }
+    return found;
+  }
+
+  async function verdicts(pull: number): Promise<HostVerdict[]> {
+    return (await reviewList(pull)).flatMap((review): HostVerdict[] => {
+      const user = record(review.user);
+      const verdict =
+        review.state === 'APPROVED'
+          ? 'approved'
+          : review.state === 'CHANGES_REQUESTED'
+            ? 'changes'
+            : undefined;
+      if (verdict === undefined || typeof review.id !== 'number' || user.type === 'Bot') return [];
+      return [
+        {
           id: review.id,
           login: text(user.login),
           verdict,
           body: text(review.body),
           at: text(review.submitted_at),
           ...(typeof review.commit_id === 'string' ? { commitId: review.commit_id } : {}),
-        });
-      }
-      if (answer.body.length < 100) break;
-    }
-    return found;
+        },
+      ];
+    });
+  }
+
+  async function markedReviews(pull: number): Promise<MarkedReview[]> {
+    return (await reviewList(pull)).flatMap((review): MarkedReview[] => {
+      const body = text(review.body);
+      if (!hasMarker(body)) return [];
+      const user = record(review.user);
+      return [{ login: text(user.login), bot: user.type === 'Bot', body }];
+    });
   }
 
   async function diff(pull: number): Promise<string | undefined> {
@@ -310,5 +326,6 @@ export function createGitHubReviews(
     postVerdict,
     threads,
     verdicts,
+    markedReviews,
   };
 }

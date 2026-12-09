@@ -307,6 +307,26 @@ describe('GitHub review mirror', () => {
     ]);
   });
 
+  it('lists reviews that carry GitQuire markers with who posted them', async () => {
+    const { api } = github([
+      {
+        status: 200,
+        body: [
+          { id: 1, state: 'COMMENTED', body: 'plain', user: { login: 'bob', type: 'User' } },
+          {
+            id: 2,
+            state: 'COMMENTED',
+            body: 'Approved.\n\n<!-- gq:v:anna%7Ct1 -->',
+            user: { login: 'app[bot]', type: 'Bot' },
+          },
+        ],
+      },
+    ]);
+    expect(await api.markedReviews(6)).toEqual([
+      { login: 'app[bot]', bot: true, body: 'Approved.\n\n<!-- gq:v:anna%7Ct1 -->' },
+    ]);
+  });
+
   it('reads the diff as text and gives up quietly on a diff that is too large', async () => {
     const { api, seen } = github([
       { status: 200, text: 'diff --git a/a.md b/a.md\n' },

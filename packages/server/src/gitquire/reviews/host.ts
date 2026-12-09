@@ -76,21 +76,55 @@ export interface HostReviewApi {
   postVerdict: (pull: number, body: string, commitId: string | undefined) => Promise<void>;
   threads: (pull: number) => Promise<HostThread[]>;
   verdicts: (pull: number) => Promise<HostVerdict[]>;
+  markedReviews: (pull: number) => Promise<MarkedReview[]>;
 }
 
-const MARKER_RE = /<!--\s*gq:([a-z0-9-]+)\s*-->/g;
+export interface MarkedReview {
+  login: string;
+  bot: boolean;
+  body: string;
+}
+
+const MARKER_RE = /<!--\s*gq:([A-Za-z0-9%:._-]+)\s*-->/g;
+const TRAILING_MARKERS_RE = /(?:<!--\s*gq:[A-Za-z0-9%:._-]+\s*-->\s*)+$/;
+const MARKER_IN_TEXT_RE = /<!--(\s*)gq:/gi;
 
 export function markersIn(body: string): string[] {
-  return [...body.matchAll(MARKER_RE)].map((match) => match[1] as string);
+  const tail = TRAILING_MARKERS_RE.exec(body)?.[0] ?? '';
+  return [...tail.matchAll(MARKER_RE)].map((match) => match[1] as string);
 }
 
 export function hasMarker(body: string): boolean {
   return markersIn(body).length > 0;
 }
 
-export function hostBody(login: string, text: string, markers: readonly string[]): string {
+export function verdictMarker(key: string): string {
+  const encoded = encodeURIComponent(key).replace(
+    /[!'()*~-]/g,
+    (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`,
+  );
+  return `v:${encoded}`;
+}
+
+export function verdictKeyOf(marker: string): string | undefined {
+  if (!marker.startsWith('v:')) return undefined;
+  try {
+    return decodeURIComponent(marker.slice(2));
+  } catch {
+    return undefined;
+  }
+}
+
+export function hostBody(
+  login: string,
+  text: string,
+  markers: readonly string[],
+  agent = false,
+): string {
   const hidden = markers.map((marker) => `<!-- gq:${marker} -->`).join('');
-  return `**@${login}** (via GitQuire):\n\n${text}\n\n${hidden}`;
+  const who = agent ? `**@${login}**'s assistant (via GitQuire):` : `**@${login}** (via GitQuire):`;
+  const safe = text.replace(MARKER_IN_TEXT_RE, '&lt;!--$1gq:');
+  return `${who}\n\n${safe}\n\n${hidden}`;
 }
 
 const MAX_QUOTED = 600;

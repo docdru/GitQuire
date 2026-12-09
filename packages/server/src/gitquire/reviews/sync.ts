@@ -1,7 +1,7 @@
 import type { GateLogger } from '../access-gate.ts';
 import { type DraftRecord, isOpen, isPagePath } from '../drafts/model.ts';
 import { GitHubRequestError, HostRateLimitError } from '../github-pulls.ts';
-import { type LineRange, locate, passageAt, placeOnHost } from './anchors.ts';
+import { type LineRange, locate, type Placement, passageAt, placeOnHost } from './anchors.ts';
 import {
   type DiffLines,
   diffLinesByPath,
@@ -13,6 +13,8 @@ import {
   hostBody,
   markersIn,
   quoteBlock,
+  verdictKeyOf,
+  verdictMarker,
 } from './host.ts';
 import {
   COMMENT_ID_RE,
@@ -47,6 +49,7 @@ export interface ReviewSyncDeps {
   api: HostReviewApi | undefined;
   remoteHead: (branch: string) => Promise<string | undefined>;
   openPull: (slug: string) => Promise<number | undefined>;
+  pushDraft?: (slug: string) => Promise<void>;
   localHead: (slug: string) => string | undefined;
   fileAt: (slug: string, sha: string, path: string) => string | null;
   log: GateLogger;
@@ -70,8 +73,11 @@ interface RunContext {
   api: HostReviewApi;
   head?: string;
   diff?: Map<string, DiffLines> | null;
+  pushed: boolean;
   failed: boolean;
 }
+
+type HostAuthor = Pick<HostComment, 'login' | 'bot' | 'body'>;
 
 function signature(thread: StoredReviewThread): string {
   return JSON.stringify([
@@ -105,6 +111,24 @@ function isRefusal(err: unknown): boolean {
   return err instanceof GitHubRequestError && err.status >= 400 && err.status < 500;
 }
 
+function isUnprocessable(err: unknown): boolean {
+  return err instanceof GitHubRequestError && err.status === 422;
+}
+
+const NO_COMMITS_RE = /no commits between|no changes between|nothing to compare/i;
+
+function isNoCommits(err: unknown): boolean {
+  return isUnprocessable(err) && NO_COMMITS_RE.test((err as Error).message);
+}
+
+function placementsToTry(first: Placement, fileComments: boolean, hasQuote: boolean): Placement[] {
+  const lines = first.lines;
+  if (lines === undefined || lines[0] === lines[1]) return [first];
+  const tries: Placement[] = [first, { lines: [lines[1], lines[1]], quoted: first.quoted }];
+  if (fileComments) tries.push({ quoted: hasQuote });
+  return tries;
+}
+
 export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
   const { store, syncStore, api, log } = deps;
   const now = deps.now ?? Date.now;
@@ -114,6 +138,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
   const running = new Map<string, Promise<void>>();
   const again = new Set<string>();
   const attempts = new Map<string, number>();
+  const pullWait = new Map<string, { attempt: number; until: number }>();
   let pausedUntil = 0;
   let stopped = false;
 
@@ -139,7 +164,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     schedule(slug, Math.max(delayFor(attempt), pausedUntil - now()));
   }
 
-  function isOurs(comment: HostComment): boolean {
+  function isOurs(comment: HostAuthor): boolean {
     if (!hasMarker(comment.body)) return false;
     const bot = syncStore.botLogin();
     return bot === undefined ? comment.bot : sameLogin(comment.login, bot);
@@ -264,30 +289,56 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     if (login !== undefined && login !== '') syncStore.setBotLogin(login);
   }
 
+  async function pushLocal(ctx: RunContext): Promise<void> {
+    if (ctx.pushed || deps.pushDraft === undefined) return;
+    ctx.pushed = true;
+    try {
+      await deps.pushDraft(ctx.draft.slug);
+    } catch (err) {
+      if (err instanceof HostRateLimitError) throw err;
+      log.warn({ err, draft: ctx.draft.slug }, '[gitquire-reviews] could not push the draft');
+    }
+    delete ctx.head;
+    delete ctx.diff;
+  }
+
   async function postRoot(ctx: RunContext, thread: StoredReviewThread): Promise<void> {
     const root = thread.comments[0];
     if (root === undefined) return;
+    await pushLocal(ctx);
     const head = await headOf(ctx);
     const lines = linesFor(ctx, thread, head);
     const diff = await diffOf(ctx, thread.path);
     const hasQuote = thread.anchor.quote.trim() !== '';
-    const placement = placeOnHost(ctx.api, lines, thread.anchor.side, diff, hasQuote);
-    if (placement === undefined) {
+    const first = placeOnHost(ctx.api, lines, thread.anchor.side, diff, hasQuote);
+    if (first === undefined) {
       throw new GitHubRequestError(422, 'No line of this page can take a comment on the host.');
     }
-    const text = placement.quoted
-      ? `${quoteBlock(thread.anchor.quote)}\n\n${root.body}`
-      : root.body;
-    const posted = await ctx.api.postThread(
-      ctx.pull,
-      {
-        path: thread.path,
-        side: thread.anchor.side,
-        ...(placement.lines === undefined ? {} : { lines: placement.lines }),
-        commitId: head,
-      },
-      hostBody(root.login, text, [thread.id, root.id]),
-    );
+    const tries = placementsToTry(first, ctx.api.fileComments, hasQuote);
+    let placement = first;
+    let posted: Awaited<ReturnType<HostReviewApi['postThread']>> | undefined;
+    for (const [index, candidate] of tries.entries()) {
+      placement = candidate;
+      const text = candidate.quoted
+        ? `${quoteBlock(thread.anchor.quote)}\n\n${root.body}`
+        : root.body;
+      try {
+        posted = await ctx.api.postThread(
+          ctx.pull,
+          {
+            path: thread.path,
+            side: thread.anchor.side,
+            ...(candidate.lines === undefined ? {} : { lines: candidate.lines }),
+            commitId: head,
+          },
+          hostBody(root.login, text, [thread.id, root.id], root.agent === true),
+        );
+        break;
+      } catch (err) {
+        if (index === tries.length - 1 || !isUnprocessable(err)) throw err;
+      }
+    }
+    if (posted === undefined) return;
     noteBot(posted.comment.login);
     const kind = placement.lines === undefined ? 'file' : placement.quoted ? 'near' : 'line';
     syncStore.update(ctx.draft.slug, (sync) => {
@@ -320,10 +371,11 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     sync: DraftSync,
   ): string {
     const root = thread.comments[0]?.id === comment.id && sync.links[comment.id] !== undefined;
-    if (!root) return hostBody(comment.login, comment.body, [comment.id]);
+    const agent = comment.agent === true;
+    if (!root) return hostBody(comment.login, comment.body, [comment.id], agent);
     const quoted = sync.threads[thread.id]?.quoted === true;
     const text = quoted ? `${quoteBlock(thread.anchor.quote)}\n\n${comment.body}` : comment.body;
-    return hostBody(comment.login, text, [thread.id, comment.id]);
+    return hostBody(comment.login, text, [thread.id, comment.id], agent);
   }
 
   async function pushComments(ctx: RunContext, id: string): Promise<void> {
@@ -454,22 +506,55 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     }
   }
 
+  function rememberVerdicts(slug: string, keys: readonly string[]): void {
+    if (keys.length === 0) return;
+    syncStore.update(slug, (sync) => {
+      sync.verdictsSent = [...sync.verdictsSent, ...keys].slice(-KEEP_SENT_VERDICTS);
+    });
+  }
+
+  async function verdictKeysOnHost(ctx: RunContext): Promise<Set<string>> {
+    const keys = new Set<string>();
+    for (const review of await ctx.api.markedReviews(ctx.pull)) {
+      if (!isOurs(review)) continue;
+      for (const marker of markersIn(review.body)) {
+        const key = verdictKeyOf(marker);
+        if (key !== undefined) keys.add(key);
+      }
+    }
+    return keys;
+  }
+
   async function pushVerdicts(ctx: RunContext): Promise<void> {
     const slug = ctx.draft.slug;
     const sent = new Set(syncStore.draft(slug).verdictsSent);
-    for (const review of ctx.draft.reviews) {
-      if (review.atSha === undefined) continue;
-      const key = `${review.login.toLowerCase()}|${review.at}`;
-      if (sent.has(key)) continue;
+    const unsent = ctx.draft.reviews
+      .filter((review) => review.atSha !== undefined)
+      .map((review) => ({ review, key: `${review.login.toLowerCase()}|${review.at}` }))
+      .filter((entry) => !sent.has(entry.key));
+    if (unsent.length === 0) return;
+    let onHost: Set<string>;
+    try {
+      onHost = await verdictKeysOnHost(ctx);
+    } catch (err) {
+      if (err instanceof HostRateLimitError) throw err;
+      log.warn({ err, draft: slug }, '[gitquire-reviews] could not read the verdicts on the host');
+      ctx.failed = true;
+      return;
+    }
+    rememberVerdicts(
+      slug,
+      unsent.filter((entry) => onHost.has(entry.key)).map((entry) => entry.key),
+    );
+    for (const { review, key } of unsent) {
+      if (onHost.has(key)) continue;
       try {
         await ctx.api.postVerdict(
           ctx.pull,
-          hostBody(review.login, verdictText(review.verdict, review.note), ['v']),
+          hostBody(review.login, verdictText(review.verdict, review.note), [verdictMarker(key)]),
           undefined,
         );
-        syncStore.update(slug, (sync) => {
-          sync.verdictsSent = [...sync.verdictsSent, key].slice(-KEEP_SENT_VERDICTS);
-        });
+        rememberVerdicts(slug, [key]);
       } catch (err) {
         if (err instanceof HostRateLimitError) throw err;
         log.warn({ err, draft: slug }, '[gitquire-reviews] could not post a verdict on the host');
@@ -721,7 +806,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     });
   }
 
-  async function importHost(ctx: RunContext): Promise<void> {
+  async function importHost(ctx: RunContext, adoptOnly = false): Promise<void> {
     const slug = ctx.draft.slug;
     const hostThreads = await ctx.api.threads(ctx.pull);
     const seen = new Set<number>();
@@ -737,6 +822,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
       if (!host.complete) partial.add(local.id);
       mergeInto(ctx, local.id, host);
     }
+    if (adoptOnly) return;
     dropMissing(slug, seen, partial);
     const latest = new Map<string, HostVerdictRecord>();
     const bot = syncStore.botLogin();
@@ -770,6 +856,48 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
       );
   }
 
+  function hasUnlinked(slug: string): boolean {
+    const sync = syncStore.draft(slug);
+    return store
+      .threadsOf(slug)
+      .some(
+        (thread) =>
+          thread.host !== undefined &&
+          (thread.host.threadId === '' ||
+            thread.comments.some(
+              (comment) => comment.origin === 'gitquire' && sync.links[comment.id] === undefined,
+            )),
+      );
+  }
+
+  function waitForPull(slug: string, synced: 'pending' | 'failed'): void {
+    const before = pullWait.get(slug);
+    const attempt = before === undefined ? 0 : before.attempt + 1;
+    const delay = Math.max(delayFor(attempt), pausedUntil - now());
+    pullWait.set(slug, { attempt, until: now() + delay });
+    markWaiting(slug, synced);
+    schedule(slug, delay);
+  }
+
+  async function openPull(slug: string): Promise<number | undefined> {
+    const waiting = pullWait.get(slug);
+    if (waiting !== undefined && now() < waiting.until) {
+      markWaiting(slug, 'pending');
+      return undefined;
+    }
+    try {
+      const pull = await deps.openPull(slug);
+      if (pull === undefined) waitForPull(slug, 'pending');
+      else pullWait.delete(slug);
+      return pull;
+    } catch (err) {
+      if (err instanceof HostRateLimitError) throw err;
+      log.warn({ err, draft: slug }, '[gitquire-reviews] no pull request for the draft yet');
+      waitForPull(slug, isNoCommits(err) ? 'pending' : 'failed');
+      return undefined;
+    }
+  }
+
   async function syncDraft(slug: string): Promise<void> {
     const draft = deps.drafts.get(slug);
     if (draft === undefined || !isOpen(draft)) return;
@@ -781,20 +909,20 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     }
     try {
       let pull = draft.pull;
+      const opened = pull === undefined;
       if (pull === undefined) {
         if (!needsPull(slug)) return;
-        pull = await deps.openPull(slug).catch((err: unknown) => {
-          if (err instanceof HostRateLimitError) throw err;
-          log.warn({ err, draft: slug }, '[gitquire-reviews] no pull request for the draft yet');
-          return undefined;
-        });
-        if (pull === undefined) {
-          markWaiting(slug, 'pending');
-          retryLater(slug);
-          return;
-        }
+        pull = await openPull(slug);
+        if (pull === undefined) return;
       }
-      const ctx: RunContext = { draft: { ...draft, pull }, pull, api, failed: false };
+      const ctx: RunContext = {
+        draft: { ...draft, pull },
+        pull,
+        api,
+        pushed: false,
+        failed: false,
+      };
+      if (!opened && hasUnlinked(slug)) await importHost(ctx, true);
       for (const thread of store.threadsOf(slug)) await pushThread(ctx, thread.id);
       await pushDeletions(ctx);
       await pushVerdicts(ctx);
@@ -835,7 +963,10 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
 
   return {
     mirrored: api !== undefined,
-    nudge: (slug) => schedule(slug, debounceMs),
+    nudge: (slug) => {
+      pullWait.delete(slug);
+      schedule(slug, debounceMs);
+    },
     run,
     follow: async () => {
       for (const slug of deps.openSlugs()) {

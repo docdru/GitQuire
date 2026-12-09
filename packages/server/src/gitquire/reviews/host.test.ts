@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { diffLinesByPath, hasMarker, hostBody, markersIn, quoteBlock } from './host.ts';
+import {
+  diffLinesByPath,
+  hasMarker,
+  hostBody,
+  markersIn,
+  quoteBlock,
+  verdictKeyOf,
+  verdictMarker,
+} from './host.ts';
 
 describe('echo markers', () => {
   it('names the person, keeps the text and hides the GitQuire ids', () => {
@@ -9,6 +17,33 @@ describe('echo markers', () => {
     );
     expect(markersIn(body)).toEqual(['r-0a1b2c', 'rc-123abc']);
     expect(hasMarker('A comment from GitHub')).toBe(false);
+  });
+
+  it('reads only the trailing markers and escapes markers in the text', () => {
+    const body = hostBody('anna', 'See <!-- gq:rc-000000 --> and <!--gq:r-111111-->', [
+      'rc-123abc',
+    ]);
+    expect(body).toBe(
+      '**@anna** (via GitQuire):\n\nSee &lt;!-- gq:rc-000000 --> and &lt;!--gq:r-111111-->\n\n<!-- gq:rc-123abc -->',
+    );
+    expect(markersIn(body)).toEqual(['rc-123abc']);
+    expect(markersIn('<!-- gq:rc-000000 --> then text')).toEqual([]);
+  });
+
+  it("labels an assistant's comment as the assistant's, not the person's", () => {
+    expect(hostBody('anna', 'Typo here.', ['rc-123abc'], true)).toBe(
+      "**@anna**'s assistant (via GitQuire):\n\nTypo here.\n\n<!-- gq:rc-123abc -->",
+    );
+  });
+
+  it('carries a verdict key in its marker and reads it back', () => {
+    const key = 'anna-b|2026-12-08T12:00:00.000Z';
+    const marker = verdictMarker(key);
+    expect(marker).not.toContain('-');
+    expect(marker.startsWith('v:')).toBe(true);
+    const body = hostBody('anna-b', 'Approved this draft.', [marker]);
+    expect(markersIn(body).map(verdictKeyOf)).toEqual([key]);
+    expect(verdictKeyOf('rc-123abc')).toBeUndefined();
   });
 
   it('quotes a passage line by line', () => {

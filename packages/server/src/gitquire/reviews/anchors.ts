@@ -205,13 +205,11 @@ export function placeOnHost(
     if (lines === undefined || commentable === undefined) {
       return { quoted: hasQuote };
     }
-    const inside: number[] = [];
-    for (let line = lines[0]; line <= lines[1]; line++) {
-      if (commentable.has(line)) inside.push(line);
-    }
-    if (inside.length === 0) return { quoted: hasQuote };
-    const first = inside[0] as number;
-    const last = inside[inside.length - 1] as number;
+    let last = lines[1];
+    while (last >= lines[0] && !commentable.has(last)) last--;
+    if (last < lines[0]) return { quoted: hasQuote };
+    let first = last;
+    while (first - 1 >= lines[0] && commentable.has(first - 1)) first--;
     return { lines: host.ranges ? [first, last] : [last, last], quoted: false };
   }
   if (commentable === undefined || commentable.size === 0) return undefined;

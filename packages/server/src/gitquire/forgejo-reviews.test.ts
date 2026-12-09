@@ -270,6 +270,9 @@ describe('Forgejo review mirror', () => {
       { id: 1, login: 'bob', verdict: 'approved', body: 'ok', at: 't1', commitId: 'h1' },
       { id: 4, login: 'dave', verdict: 'changes', body: 'fix', at: 't2' },
     ]);
+    expect(await api.markedReviews(1)).toEqual([
+      { login: 'bot', bot: false, body: '**@anna** (via GitQuire): x <!-- gq:v -->' },
+    ]);
   });
 
   it('posts a verdict as a COMMENT review, never an approval, and reads the diff', async () => {

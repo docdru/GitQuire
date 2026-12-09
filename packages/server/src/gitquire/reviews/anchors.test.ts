@@ -80,6 +80,18 @@ describe('placing a comment on the host', () => {
     });
   });
 
+  it('sends only the run of diff lines that ends at the last one when two hunks split the range', () => {
+    const split = { new: new Set([3, 4, 5, 9, 10]), old: new Set<number>() };
+    expect(placeOnHost(GITHUB, [4, 12], 'new', split, true)).toEqual({
+      lines: [9, 10],
+      quoted: false,
+    });
+    expect(placeOnHost(GITHUB, [4, 8], 'new', split, true)).toEqual({
+      lines: [4, 5],
+      quoted: false,
+    });
+  });
+
   it('falls back to a GitHub file comment that quotes the passage outside the diff (RG5)', () => {
     expect(placeOnHost(GITHUB, [20, 22], 'new', diff, true)).toEqual({ quoted: true });
     expect(placeOnHost(GITHUB, undefined, 'new', diff, false)).toEqual({ quoted: false });

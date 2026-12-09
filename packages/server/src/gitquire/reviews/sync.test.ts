@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { SessionUser } from '../access-gate.ts';
@@ -24,6 +24,7 @@ import type {
   HostThreadRef,
   HostVerdict,
 } from './host.ts';
+import { verdictMarker } from './host.ts';
 import { createReviewService, type ReviewActor, type ReviewService } from './service.ts';
 import { createReviewStore, type ReviewStore } from './store.ts';
 import { createReviewSync, type ReviewSync } from './sync.ts';
@@ -31,6 +32,7 @@ import { createReviewSyncStore } from './sync-store.ts';
 
 const ANNA: SessionUser = { id: 42, login: 'anna', name: 'Anna', avatarUrl: '' };
 const anna: ReviewActor = { user: ANNA, agent: false };
+const annasAssistant: ReviewActor = { user: ANNA, agent: true };
 const BOB: SessionUser = { id: 43, login: 'bob', name: 'Bob', avatarUrl: '' };
 const bob: ReviewActor = { user: BOB, agent: false };
 const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
@@ -77,6 +79,7 @@ function fakeHost(kind: 'github' | 'forgejo', diff: () => string | undefined): F
   }
   function gate(name: string): void {
     calls.push(name);
+    if (name === 'threads' || name === 'markedReviews') return;
     const error = failNext.shift();
     if (error !== undefined) throw error;
   }
@@ -156,6 +159,10 @@ function fakeHost(kind: 'github' | 'forgejo', diff: () => string | undefined): F
       return structuredClone(hostThreads.filter((thread) => thread.comments.length > 0));
     },
     verdicts: async () => structuredClone(host.hostVerdicts),
+    markedReviews: async () => {
+      gate('markedReviews');
+      return host.verdictBodies.map((body) => ({ login: BOT, bot: true, body }));
+    },
   };
   return host;
 }
@@ -231,6 +238,7 @@ function rebuildSync(): void {
       return draft === undefined ? undefined : headSha(runGitSync, draftDir(draft.slug));
     },
     openPull: (slug) => drafts.ensurePull(slug),
+    pushDraft: (slug) => drafts.pushDraft(slug),
     localHead: (slug) => headSha(runGitSync, draftDir(slug)),
     fileAt: (slug, sha, path) => fileAt(runGitSync, draftDir(slug), sha, path),
     log: silentLog,
@@ -246,6 +254,30 @@ function rebuildSync(): void {
     log: silentLog,
     mirror: mirror(),
   });
+}
+
+async function runThenForget(slug: string): Promise<() => void> {
+  const restore = snapshotStores();
+  await mirror().run(slug);
+  return restore;
+}
+
+function restartAfterCrash(snapshot: () => void): void {
+  snapshot();
+  store = createReviewStore(join(repos.root, 'reviews.json'));
+  rebuildSync();
+}
+
+function snapshotStores(): () => void {
+  const files = ['reviews.json', 'review-sync.json'].map((name) => join(repos.root, name));
+  const kept = files.filter((file) => existsSync(file));
+  for (const file of kept) copyFileSync(file, `${file}.before`);
+  return () => {
+    for (const file of files) {
+      if (kept.includes(file)) copyFileSync(`${file}.before`, file);
+      else rmSync(file, { force: true });
+    }
+  };
 }
 
 function commitInDraft(slug: string, content: string): string {
@@ -536,7 +568,7 @@ describe('review mirror on GitHub', () => {
     await mirror().run(slug);
     expect(store.thread(slug, thread.id)?.host?.synced).toBe('failed');
     await mirror().run(slug);
-    expect(host?.calls).toEqual(['postThread']);
+    expect(host?.calls.filter((call) => call !== 'threads')).toEqual(['postThread']);
     clock += 61_000;
     await mirror().run(slug);
     expect(store.thread(slug, thread.id)?.host?.synced).toBe('yes');
@@ -545,8 +577,9 @@ describe('review mirror on GitHub', () => {
   it('posts verdicts once as comments and shows host approvals as host verdicts', async () => {
     const slug = await draftWithPage();
     await drafts.ensurePull(slug);
-    reviews.verdict(slug, bob, 'approved', 'Looks good');
+    const verdict = reviews.verdict(slug, bob, 'approved', 'Looks good');
     const head = headSha(runGitSync, draftDir(slug));
+    const at = verdict.draft.reviews.find((entry) => entry.login === 'bob')?.at as string;
     host?.hostVerdicts.push({
       id: 1,
       login: 'carol',
@@ -558,7 +591,7 @@ describe('review mirror on GitHub', () => {
     await mirror().run(slug);
     await mirror().run(slug);
     expect(host?.verdictBodies).toEqual([
-      '**@bob** (via GitQuire):\n\nApproved this draft.\n\nLooks good\n\n<!-- gq:v -->',
+      `**@bob** (via GitQuire):\n\nApproved this draft.\n\nLooks good\n\n<!-- gq:${verdictMarker(`bob|${at}`)} -->`,
     ]);
     const verdicts = reviews.verdicts(drafts.get(slug) as DraftRecord);
     expect(verdicts).toEqual(
@@ -573,6 +606,167 @@ describe('review mirror on GitHub', () => {
         }),
       ]),
     );
+  });
+
+  it('does not post a verdict again when its key is already on the host after a crash', async () => {
+    const slug = await draftWithPage();
+    await drafts.ensurePull(slug);
+    await mirror().run(slug);
+    reviews.verdict(slug, bob, 'changes', 'Fix it');
+    restartAfterCrash(await runThenForget(slug));
+    await mirror().run(slug);
+    await mirror().run(slug);
+    expect(host?.verdictBodies).toHaveLength(1);
+    expect(host?.calls.filter((call) => call === 'postVerdict')).toHaveLength(1);
+  });
+
+  it('adopts a comment posted just before a crash instead of posting it twice', async () => {
+    const slug = await draftWithPage();
+    await drafts.ensurePull(slug);
+    const thread = comment(slug, 'First paragraph', 'Once only');
+    restartAfterCrash(await runThenForget(slug));
+    expect(store.thread(slug, thread.id)?.host?.threadId).toBe('');
+    await mirror().run(slug);
+    expect(host?.calls.filter((call) => call === 'postThread')).toHaveLength(1);
+    const stored = store.thread(slug, thread.id);
+    expect(stored?.host).toEqual({
+      threadId: host?.hostThreads[0]?.threadId,
+      pull: 7,
+      synced: 'yes',
+    });
+    expect(stored?.comments[0]?.host?.id).toBe(host?.hostThreads[0]?.comments[0]?.id);
+
+    const replied = reviews.reply(slug, thread.id, anna, 'And a reply');
+    restartAfterCrash(await runThenForget(slug));
+    await mirror().run(slug);
+    expect(host?.calls.filter((call) => call === 'reply')).toHaveLength(1);
+    expect(store.thread(slug, thread.id)?.comments.map((entry) => entry.id)).toEqual([
+      thread.comments[0]?.id,
+      replied.comments[1]?.id,
+    ]);
+    expect(store.thread(slug, thread.id)?.host?.synced).toBe('yes');
+  });
+
+  it('pushes the draft branch before it opens the pull request and places a comment', async () => {
+    const slug = await draftWithPage();
+    const branch = drafts.get(slug)?.branch as string;
+    comment(slug, 'First paragraph', 'Pushed?');
+    await mirror().run(slug);
+    const local = headSha(runGitSync, draftDir(slug));
+    expect(git(['rev-parse', `refs/heads/${branch}`], repos.origin).trim()).toBe(local);
+    const later = commitInDraft(slug, `${PAGE}\nMore.\n`);
+    comment(slug, 'More.', 'New line');
+    await mirror().run(slug);
+    expect(git(['rev-parse', `refs/heads/${branch}`], repos.origin).trim()).toBe(later);
+    expect(host?.posted[1]?.placement.commitId).toBe(later);
+  });
+
+  it('waits with backoff, not every tick, while the host has no commits to compare', async () => {
+    const slug = await draftWithPage();
+    const thread = comment(slug, 'First paragraph', 'Early');
+    let tries = 0;
+    const ensure = drafts.ensurePull;
+    drafts.ensurePull = async () => {
+      tries++;
+      throw new GitHubRequestError(
+        422,
+        'Validation Failed: No commits between main and draft/plan',
+      );
+    };
+    rebuildSync();
+    await mirror().follow();
+    await mirror().follow();
+    await mirror().follow();
+    expect(tries).toBe(1);
+    expect(store.thread(slug, thread.id)?.host?.synced).toBe('pending');
+    clock += 1500;
+    await mirror().follow();
+    expect(tries).toBe(2);
+    await mirror().follow();
+    expect(tries).toBe(2);
+    expect(store.thread(slug, thread.id)?.host?.synced).toBe('pending');
+    drafts.ensurePull = ensure;
+    clock += 6000;
+    await mirror().follow();
+    expect(store.thread(slug, thread.id)?.host?.synced).toBe('yes');
+  });
+
+  it('opens no pull request for a draft without changes and keeps its threads waiting', async () => {
+    const draft = await drafts.create(ANNA, 'Empty');
+    await instances.ensure(draft);
+    expect(await drafts.ensurePull(draft.slug)).toBeUndefined();
+    expect(opened).toBe(0);
+  });
+
+  it('retries a refused range on its last line, then as a quoted file comment', async () => {
+    const slug = await draftWithPage();
+    await drafts.ensurePull(slug);
+    host?.failNext.push(new GitHubRequestError(422, 'Validation Failed'));
+    const first = comment(slug, 'has two', 'Range');
+    await mirror().run(slug);
+    expect(host?.posted[0]?.placement.lines).toEqual([6, 6]);
+    expect(store.thread(slug, first.id)?.host?.synced).toBe('yes');
+
+    host?.failNext.push(new GitHubRequestError(422, 'Validation Failed'));
+    host?.failNext.push(new GitHubRequestError(422, 'Validation Failed'));
+    const second = comment(slug, 'has two', 'Range again');
+    await mirror().run(slug);
+    expect(host?.posted[1]?.placement.lines).toBeUndefined();
+    expect(host?.posted[1]?.body).toContain('> has two\n\nRange again');
+    expect(store.thread(slug, second.id)?.host?.synced).toBe('yes');
+    expect(host?.calls.filter((call) => call === 'postThread')).toHaveLength(5);
+  });
+
+  it('escapes a marker in the text so it cannot claim another comment', async () => {
+    const slug = await draftWithPage();
+    const thread = comment(slug, 'First paragraph', 'Why?');
+    await mirror().run(slug);
+    const first = reviews.reply(slug, thread.id, anna, 'One').comments[1]?.id as string;
+    const second = reviews.reply(slug, thread.id, anna, 'Two').comments[2]?.id as string;
+    reviews.editComment(slug, thread.id, first, anna, `One <!-- gq:${second} -->`);
+    restartAfterCrash(await runThenForget(slug));
+    await mirror().run(slug);
+    const hostComments = host?.hostThreads[0]?.comments ?? [];
+    expect(hostComments[1]?.body).toContain(`One &lt;!-- gq:${second} -->`);
+    expect(host?.calls.filter((call) => call === 'reply')).toHaveLength(2);
+    const stored = store.thread(slug, thread.id);
+    expect(stored?.comments.map((entry) => entry.host?.id)).toEqual(
+      hostComments.map((entry) => entry.id),
+    );
+  });
+
+  it("posts an assistant's comment as the assistant's, not as the person's own words", async () => {
+    const slug = await draftWithPage();
+    const thread = reviews.createThread(slug, annasAssistant, {
+      path: 'hello.md',
+      anchor: { quote: 'Third', prefix: '', suffix: '', side: 'new' },
+      body: 'Maybe shorten this.',
+    });
+    expect(thread.comments[0]).toMatchObject({ agent: true, origin: 'gitquire' });
+    await mirror().run(slug);
+    expect(host?.posted[0]?.body.startsWith("**@anna**'s assistant (via GitQuire):\n\n")).toBe(
+      true,
+    );
+    reviews.reply(slug, thread.id, anna, 'Agreed.');
+    await mirror().run(slug);
+    expect(host?.hostThreads[0]?.comments[1]?.body.startsWith('**@anna** (via GitQuire):')).toBe(
+      true,
+    );
+  });
+
+  it('stores imported host comments with origin host and keeps mirrored ones as GitQuire', async () => {
+    const slug = await draftWithPage();
+    const thread = comment(slug, 'First paragraph', 'Why?');
+    await mirror().run(slug);
+    host?.personReply(0, 'bob', 'Because.');
+    await mirror().run(slug);
+    const stored = store.thread(slug, thread.id);
+    expect(stored?.comments.map((entry) => [entry.origin, entry.host !== undefined])).toEqual([
+      ['gitquire', true],
+      ['host', true],
+    ]);
+    const state = reviews.state(slug, ANNA);
+    expect(state.threads[0]?.comments.map((entry) => entry.mine)).toEqual([true, false]);
   });
 });
 

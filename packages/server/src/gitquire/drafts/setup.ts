@@ -272,6 +272,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     api: remote.reviews,
     remoteHead: (branch) => remote.headSha(branch),
     openPull: (slug) => service.ensurePull(slug),
+    pushDraft: (slug) => service.pushDraft(slug),
     localHead: (slug) => {
       const dir = draftGit(slug);
       if (dir === undefined) return undefined;
