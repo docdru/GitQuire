@@ -1,11 +1,16 @@
+import { createForgejoReviews } from './forgejo-reviews.ts';
 import { GitHubUnavailableError, type RetryOptions, retryWhileUnavailable } from './github-app.ts';
 import {
   type CreatePullRequestInput,
   type GitHubDraftsClient,
   GitHubRequestError,
+  type HostAnswer,
+  type HostCallInit,
+  HostRateLimitError,
   type PullRequestState,
   type PullRequestSummary,
   type RepoCollaborator,
+  rateLimitUntil,
   toSummary,
 } from './github-pulls.ts';
 import type { HostRepo } from './host/types.ts';
@@ -29,20 +34,17 @@ export function createForgejoPullsClient(
   const apiUrl = deps.apiUrl.replace(/\/+$/, '');
   const repoPath = `/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}`;
 
-  async function call(
-    path: string,
-    init: { method?: string; body?: unknown } = {},
-  ): Promise<{ status: number; body: unknown }> {
+  async function call(path: string, init: HostCallInit = {}): Promise<HostAnswer> {
     const token = deps.token();
     if (token === undefined) {
       throw new GitHubUnavailableError('No Forgejo token is available yet.');
     }
     let response: Response;
     try {
-      response = await doFetch(`${apiUrl}${path}`, {
+      response = await doFetch(init.url ?? `${apiUrl}${path}`, {
         method: init.method ?? 'GET',
         headers: {
-          Accept: 'application/json',
+          Accept: init.accept ?? 'application/json',
           Authorization: `token ${token}`,
           'User-Agent': 'GitQuire',
           ...(init.body === undefined ? {} : { 'Content-Type': 'application/json' }),
@@ -54,17 +56,21 @@ export function createForgejoPullsClient(
         `Could not reach Forgejo: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
-    if (response.status >= 500 || response.status === 429) {
+    if (response.status >= 500) {
       throw new GitHubUnavailableError(`Forgejo answered HTTP ${response.status}.`);
     }
     const text = await response.text();
+    const until = rateLimitUntil(response.status, response.headers, text, Date.now());
+    if (until !== undefined) {
+      throw new HostRateLimitError(`Forgejo rate limit (HTTP ${response.status}).`, until);
+    }
     let body: unknown;
     try {
       body = text === '' ? undefined : JSON.parse(text);
     } catch {
       body = undefined;
     }
-    return { status: response.status, body };
+    return { status: response.status, body, text };
   }
 
   function fail(status: number, body: unknown, what: string): never {
@@ -195,5 +201,6 @@ export function createForgejoPullsClient(
     deleteBranch: (branch) => retryWhileUnavailable(() => deleteBranch(branch), deps.retry),
     pullState: (number) => retryWhileUnavailable(() => readPull(number), deps.retry),
     closePull: (number) => retryWhileUnavailable(() => closePull(number), deps.retry),
+    reviews: createForgejoReviews(call, repo),
   };
 }
