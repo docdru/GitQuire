@@ -1,9 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { errorResponse } from './http/error-response.ts';
 import { buildIngressPolicy, type IngressPolicy, isPeerAdmitted } from './ingress-policy.ts';
-import { getLogger } from './logger.ts';
-
-const _log = getLogger('local-op-security');
 
 export function isLoopbackRequest(req: IncomingMessage): boolean {
   const addr = req.socket.remoteAddress;
