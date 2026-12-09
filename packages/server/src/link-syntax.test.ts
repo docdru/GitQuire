@@ -72,6 +72,25 @@ describe('readWikiLinkAt', () => {
   test('empty target with only anchor or alias rejects', () => {
     expect(readWikiLinkAt('[[#only-anchor]]', 0)).toBeNull();
     expect(readWikiLinkAt('[[|only-alias]]', 0)).toBeNull();
+    expect(matchWikiLinks('[[#only-anchor]] [[a]]').map((m) => m.target)).toEqual(['a']);
+  });
+
+  test('samePage reads an anchor-only link with the shared separator rules', () => {
+    expect(readWikiLinkAt('[[#install]]', 0, { samePage: true })).toMatchObject({
+      target: '',
+      targetRaw: '',
+      anchor: 'install',
+      alias: null,
+      end: 12,
+    });
+    expect(readWikiLinkAt('[[#install\\|Set up]]', 0, { samePage: true })).toMatchObject({
+      target: '',
+      anchor: 'install',
+      alias: 'Set up',
+    });
+    expect(readWikiLinkAt('[[|only-alias]]', 0, { samePage: true })).toBeNull();
+    expect(readWikiLinkAt('[[ #install]]', 0, { samePage: true })).toBeNull();
+    expect(readWikiLinkAt('[[#]]', 0, { samePage: true })).toBeNull();
   });
 
   test('unterminated form does not match', () => {
