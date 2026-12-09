@@ -442,7 +442,7 @@ describe('SyncStatusBadge helper behavior', () => {
       'Your GitHub token is missing required scopes. Try signing in again.',
     );
     expect(formatAuthFailureCode('auth-scope-mismatch', false)).toBe(
-      'The stored token is missing the permissions this host needs to push.',
+      'The credentials git uses for this host lack the permissions it needs to push.',
     );
     expect(formatAuthFailureCode('auth-no-credential', true)).toBe(
       'GitHub sign-in is missing or expired. Reconnect to resume syncing.',

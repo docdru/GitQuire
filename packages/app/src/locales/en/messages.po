@@ -7142,6 +7142,9 @@ msgstr "The conversation is removed from the server. Pages the assistant changed
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr "The credentials git uses for this host lack the permissions it needs to push."
+
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "The default branch is protected — pushes need a pull request."
 
@@ -7294,9 +7297,6 @@ msgstr "The shapes of title, description, resource, and tags when you use them. 
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr "The smaller models are much cheaper and fine for most questions."
-
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "The stored token is missing the permissions this host needs to push."
 
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."

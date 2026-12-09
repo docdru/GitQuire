@@ -7142,6 +7142,9 @@ msgstr ""
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr ""
 
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr ""
+
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "기본 브랜치가 보호되어 푸시하려면 풀 리퀘스트가 필요합니다."
 
@@ -7294,9 +7297,6 @@ msgstr "사용할 때 title, description, resource, tags의 형태를 설정합�
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
-
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "저장된 토큰에 이 호스트가 푸시하는 데 필요한 권한이 없습니다."
 
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "팀원이 이 프로젝트를 처음 열 때 시작하는 동기화 모드입니다. 프로젝트의 GitQuire 설정에 저장되므로 아래 설정 공유가 공유됨으로 설정된 경우에만 팀원에게 전달됩니다."

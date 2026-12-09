@@ -7138,6 +7138,9 @@ msgstr ""
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr ""
 
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr ""
+
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "O ramo padrão é protegido — os envios exigem um pull request."
 
@@ -7290,9 +7293,6 @@ msgstr "As formas de title, description, resource e tags quando você as usa. Ne
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
-
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "Faltam ao token guardado as permissões de que este host precisa para fazer push."
 
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "O modo de sincronização com que os colegas começam na primeira vez que abrem este projeto. Ele fica salvo nas configurações do GitQuire do projeto, então só chega até eles quando o Compartilhamento de configuração abaixo está definido como Compartilhado."

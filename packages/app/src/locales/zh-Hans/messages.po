@@ -7142,6 +7142,9 @@ msgstr ""
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr ""
 
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr ""
+
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "默认分支受保护——推送需要通过 pull request。"
 
@@ -7294,9 +7297,6 @@ msgstr "使用 title、description、resource 和 tags 时的形状。不需要�
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
-
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "保存的令牌缺少这个主机推送所需的权限。"
 
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "队友第一次打开此项目时采用的同步模式。它保存在项目的 GitQuire 设置中，因此只有当下方的配置共享设为已共享时才会传给他们。"

@@ -414,7 +414,7 @@ export function formatAuthFailureCode(code: SyncErrorCode, isGitHub: boolean): s
     case 'auth-scope-mismatch':
       return isGitHub
         ? t`Your GitHub token is missing required scopes. Try signing in again.`
-        : t`The stored token is missing the permissions this host needs to push.`;
+        : t`The credentials git uses for this host lack the permissions it needs to push.`;
     case 'auth-no-credential':
       return isGitHub
         ? t`GitHub sign-in is missing or expired. Reconnect to resume syncing.`
