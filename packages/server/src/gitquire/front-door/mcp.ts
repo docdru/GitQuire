@@ -29,6 +29,7 @@ import {
   FORWARDED_PREFIX_HEADER,
   PROXIED_PRINCIPAL_HEADER,
 } from '../request-person.ts';
+import { type StatusEventSink, wikiLabel } from '../status/events.ts';
 import type { OpenDecision, WikiAccess } from './access.ts';
 import { WikiClosedError, type WikiProcesses } from './wiki-processes.ts';
 import { type WikiRecord, type WikiTable, wikiName, wikiPrefix } from './wiki-table.ts';
@@ -52,6 +53,7 @@ interface DoorMcpDeps {
   seesWhy?: (person: AgentPerson, wiki: WikiRecord) => boolean;
   ticketFor?: (wiki: WikiRecord, person: AgentPerson) => string;
   defaultEdits?: (person: AgentPerson) => 'live' | 'draft';
+  events?: StatusEventSink;
   log: GateLogger;
   now?: () => number;
   sessionTtlMs?: number;
@@ -62,6 +64,7 @@ interface DoorMcpDeps {
 export interface DoorMcp {
   handle: (req: IncomingMessage, res: ServerResponse, person: AgentPerson) => Promise<void>;
   close: () => Promise<void>;
+  sessionCount: () => { open: number; max: number };
 }
 
 interface WikiTarget {
@@ -396,6 +399,13 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
       socket = await deps.processes.ensure(wiki);
     } catch (err) {
       deps.log.warn({ err, wiki: wiki.key }, '[gitquire-door] could not start a wiki for an agent');
+      if (err instanceof ServerBusyError) {
+        deps.events?.record(
+          'busy',
+          `Answered "server busy" to an AI assistant of ${session.person.login} calling ${wikiLabel(wiki)}.`,
+          wiki.key,
+        );
+      }
       return {
         refused:
           err instanceof WikiClosedError
@@ -592,6 +602,10 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
         return;
       }
       if (sessions.size >= maxSessions) {
+        deps.events?.record(
+          'busy',
+          `Answered "too many active MCP sessions" (${maxSessions}) to an AI assistant.`,
+        );
         writePlain(res, 503, 'Too many active MCP sessions');
         return;
       }
@@ -641,5 +655,7 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
     async close() {
       await Promise.allSettled([...sessions.keys()].map((id) => closeSession(id, 'door-close')));
     },
+
+    sessionCount: () => ({ open: sessions.size, max: maxSessions }),
   };
 }

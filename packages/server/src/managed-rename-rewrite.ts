@@ -1147,6 +1147,24 @@ export function rewriteHeadingLinks(
   };
 }
 
+const MISSING_HEADING_PROBE_SLUG = '\u0000';
+
+export function countLinksToHeading(
+  markdown: string,
+  sourceDocName: string,
+  docName: string,
+  slug: string,
+  lookup: WikiLinkLookupIndex,
+): number {
+  return rewriteHeadingLinks(
+    markdown,
+    sourceDocName,
+    { docName, renames: [{ fromSlug: slug, toSlug: MISSING_HEADING_PROBE_SLUG, toText: '' }] },
+    lookup,
+    { includeSourcePage: true },
+  ).rewrites;
+}
+
 function rewriteMarkdownLinksInBody(
   markdown: string,
   sourceDocName: string,

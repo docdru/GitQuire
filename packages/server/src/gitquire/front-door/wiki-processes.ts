@@ -27,9 +27,12 @@ import {
   type SocketGet,
   type SpawnFn,
   socketGet,
+  socketPost,
 } from '../process-pool/pool.ts';
 import { REPO_ID_ENV } from '../repo-pin.ts';
 import { safeEqual } from '../signed-cookie.ts';
+import { memoryPercent, type StatusEventSink, wikiLabel } from '../status/events.ts';
+import { WIKI_SYNC_NOW_PATH } from '../status/report.ts';
 import { WIKI_NAME_ENV } from '../wiki-name.ts';
 import { type AllowedOwners, ownerAllowed } from './allowed-owners.ts';
 import type { HostSettings } from './hosts.ts';
@@ -146,6 +149,17 @@ export function wikiEnv(
 
 type WikiCheck = 'runnable' | 'closed' | 'unreachable';
 
+export interface LiveWiki {
+  key: string;
+  state: 'running' | 'starting';
+  lastUsedAt: number | undefined;
+  holds: number;
+  pid: number | undefined;
+  socket: string;
+}
+export type SleepOutcome = 'slept' | 'refused' | 'not-running';
+export type SyncNowOutcome = 'synced' | 'refused' | 'asleep' | 'starting' | 'failed';
+
 export interface WikiProcesses {
   ensure: (wiki: WikiRecord) => Promise<string>;
   check: (wiki: WikiRecord) => Promise<WikiCheck>;
@@ -156,8 +170,12 @@ export interface WikiProcesses {
   isRunning: (key: string) => boolean;
   sweep: () => Promise<void>;
   relieveMemory: () => Promise<void>;
+  sleep: (key: string) => Promise<SleepOutcome>;
+  syncNow: (key: string) => Promise<SyncNowOutcome>;
   stopAll: () => Promise<void>;
   retire: (key: string) => Promise<void>;
+  snapshot: () => LiveWiki[];
+  lastUsedAt: (key: string) => number | undefined;
 }
 
 export interface WikiHost {
@@ -178,11 +196,13 @@ export interface WikiProcessesDeps {
   log: GateLogger;
   spawn?: SpawnFn;
   get?: (socket: string, path: string, headers: Record<string, string>) => Promise<SocketAnswer>;
+  post?: (socket: string, path: string, headers: Record<string, string>) => Promise<SocketAnswer>;
   bootstrap?: (dir: string, env: Record<string, string>, secret: string) => Promise<void>;
   socketDir?: string;
   idleMs?: number;
   heapMb?: number;
   memory?: ReadMemory;
+  events?: StatusEventSink;
   now?: () => number;
 }
 
@@ -227,6 +247,7 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
   const holds = new Map<string, number>();
   const startedAs = new Map<string, string>();
   const starting = new Set<string>();
+  const opening = new Map<string, number>();
   const bootstrap = deps.bootstrap ?? runBootstrap(deps.cli);
   const plainGet = deps.get ?? socketGet;
 
@@ -319,6 +340,11 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       .map((key) => ({ id: key, idleSinceMs: lastUsed.get(key) ?? 0 }));
   }
 
+  function nameOf(key: string): string {
+    const wiki = deps.table.byKey(key);
+    return wiki === undefined ? key : wikiLabel(wiki);
+  }
+
   let relieving: Promise<void> | undefined;
 
   function relieveMemory(): Promise<void> {
@@ -327,11 +353,17 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       candidates: () => sleepers(),
       sleep: (key) => stopIfStoppable(key, 'memory is tight'),
       now,
-      onSlept: (key, use) =>
+      onSlept: (key, use) => {
         deps.log.info(
           { wiki: key, usedMb: Math.round(use.usedBytes / 1048576) },
           '[gitquire-wikis] memory is tight: put an idle wiki to sleep',
-        ),
+        );
+        deps.events?.record(
+          'sleep',
+          `Put ${nameOf(key)} to sleep: memory was at ${memoryPercent(use)}%.`,
+          key,
+        );
+      },
     })
       .then(() => undefined)
       .catch((err: unknown) =>
@@ -345,7 +377,33 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
 
   function ensure(wiki: WikiRecord): Promise<string> {
     lastUsed.set(wiki.key, now());
-    return pool.ensure(wiki.key, async () => {
+    const key = wiki.key;
+    opening.set(key, (opening.get(key) ?? 0) + 1);
+    const done = () => {
+      const left = (opening.get(key) ?? 1) - 1;
+      if (left > 0) opening.set(key, left);
+      else opening.delete(key);
+    };
+    const started = open(wiki);
+    started.then(done, done);
+    return started;
+  }
+
+  function snapshot(): LiveWiki[] {
+    const keys = new Set([...opening.keys(), ...starting, ...pool.running()]);
+    return [...keys].map((key) => ({
+      key,
+      state: starting.has(key) || opening.has(key) ? 'starting' : 'running',
+      lastUsedAt: lastUsed.get(key),
+      holds: holds.get(key) ?? 0,
+      pid: pool.pid(key),
+      socket: pool.socketPath(key),
+    }));
+  }
+
+  function open(wiki: WikiRecord): Promise<string> {
+    let startedAt: number | undefined;
+    const ready = pool.ensure(wiki.key, async () => {
       const verdict = await check(wiki);
       if (verdict === 'closed' || wiki.state !== 'on') {
         throw new WikiClosedError(`The wiki ${wiki.owner}/${wiki.name} is disconnected.`);
@@ -360,18 +418,34 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
         candidates: () => sleepers(wiki.key),
         sleep: (key) => stopIfStoppable(key, 'making room'),
         now,
-        onSlept: (key, use) =>
+        onSlept: (key, use) => {
           deps.log.info(
             { wiki: key, for: wiki.key, usedMb: Math.round(use.usedBytes / 1048576) },
             '[gitquire-wikis] memory is tight: put an idle wiki to sleep',
-          ),
+          );
+          deps.events?.record(
+            'sleep',
+            `Put ${nameOf(key)} to sleep to make room for ${wikiLabel(wiki)}: memory was at ${memoryPercent(use)}%.`,
+            key,
+          );
+        },
       });
       starting.add(wiki.key);
+      startedAt = now();
       try {
         return await prepare(wiki);
       } finally {
         starting.delete(wiki.key);
       }
+    });
+    if (deps.events === undefined) return ready;
+    const events = deps.events;
+    return ready.then((socket) => {
+      if (startedAt !== undefined) {
+        const seconds = ((now() - startedAt) / 1000).toFixed(1);
+        events.record('start', `Started ${wikiLabel(wiki)} in ${seconds} s.`, wiki.key);
+      }
+      return socket;
     });
   }
 
@@ -408,9 +482,43 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       deps.log.info({ wiki: key, why }, '[gitquire-wikis] not stopping: not pushed and clean yet');
       return false;
     }
+    if ((holds.get(key) ?? 0) > 0) {
+      deps.log.info({ wiki: key, why }, '[gitquire-wikis] not stopping: people are connected');
+      return false;
+    }
     deps.log.info({ wiki: key, why }, '[gitquire-wikis] stopping a wiki process');
     await pool.stop(key);
     return true;
+  }
+
+  async function sleep(key: string): Promise<SleepOutcome> {
+    if (!pool.isRunning(key) || starting.has(key)) return 'not-running';
+    if ((holds.get(key) ?? 0) > 0) {
+      deps.log.info(
+        { wiki: key, why: 'an admin asked' },
+        '[gitquire-wikis] not stopping: people are connected',
+      );
+      return 'refused';
+    }
+    return (await stopIfStoppable(key, 'an admin asked')) ? 'slept' : 'refused';
+  }
+
+  async function syncNow(key: string): Promise<SyncNowOutcome> {
+    const secret = secrets.get(key);
+    if (starting.has(key)) return 'starting';
+    if (!pool.isRunning(key) || secret === undefined) return 'asleep';
+    const post = deps.post ?? socketPost;
+    try {
+      const answer = await post(pool.socketPath(key), WIKI_SYNC_NOW_PATH, {
+        [INTERNAL_REQUEST_HEADER]: secret,
+      });
+      if (answer.status !== 200) return 'failed';
+      const value = JSON.parse(answer.body) as { started?: unknown };
+      return value.started === true ? 'synced' : 'refused';
+    } catch (err) {
+      deps.log.warn({ err, wiki: key }, '[gitquire-wikis] asking a wiki to sync failed');
+      return 'failed';
+    }
   }
 
   async function sweep(): Promise<void> {
@@ -422,9 +530,19 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       const closed = wiki === undefined || wiki.state !== 'on';
       const idle = now() - (lastUsed.get(key) ?? 0) > idleMs;
       if (renamed || closed || idle) {
-        await stopIfStoppable(key, renamed ? 'renamed' : closed ? 'disconnected' : 'idle').catch(
-          (err: unknown) => deps.log.warn({ err, wiki: key }, '[gitquire-wikis] stop failed'),
-        );
+        const why = renamed ? 'renamed' : closed ? 'disconnected' : 'idle';
+        const idleMinutes = Math.round((now() - (lastUsed.get(key) ?? 0)) / 60_000);
+        const stopped = await stopIfStoppable(key, why).catch((err: unknown) => {
+          deps.log.warn({ err, wiki: key }, '[gitquire-wikis] stop failed');
+          return false;
+        });
+        if (stopped && why === 'idle') {
+          deps.events?.record(
+            'sleep',
+            `Put ${nameOf(key)} to sleep: unused for ${idleMinutes} minutes.`,
+            key,
+          );
+        }
       }
     }
   }
@@ -465,8 +583,12 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       };
     },
     isRunning: pool.isRunning,
+    snapshot,
+    lastUsedAt: (key) => lastUsed.get(key),
     sweep,
     relieveMemory,
+    sleep,
+    syncNow,
     stopAll: async () => {
       clearInterval(timer);
       clearInterval(memoryTimer);

@@ -3,7 +3,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { GateLogger } from '../access-gate.ts';
-import { DOOR_TOKEN_PATH } from '../door-token.ts';
+import { CHAT_WEBHOOK_KEY_PATH, DOOR_TOKEN_PATH } from '../door-token.ts';
 import type { HostRepoRef } from '../host/types.ts';
 import { pathOf, sendJson } from '../http-util.ts';
 import { INTERNAL_REQUEST_HEADER } from '../internal-request.ts';
@@ -14,6 +14,7 @@ export const DOOR_TOKEN_LIFETIME_MS = 15 * 60 * 1000;
 export interface TokenSocketDeps {
   person?: (req: IncomingMessage, res: ServerResponse, wikiKey: string, path: string) => void;
   wikiOfSecret: (secret: string) => string | undefined;
+  chatWebhookKeyOf?: (wikiKey: string) => string;
   repoOf: (key: string) => HostRepoRef | undefined;
   tokenFor: (repo: HostRepoRef, key: string) => Promise<string | undefined>;
   contentsOf?: (repo: HostRepoRef, key: string) => string | undefined;
@@ -28,12 +29,30 @@ function createTokenHandler(
   return (req, res) => {
     const path = pathOf(req).path;
     const asksForPerson = deps.person !== undefined && path.startsWith(PERSON_PATH_PREFIX);
-    if (!asksForPerson && (path !== DOOR_TOKEN_PATH || req.method !== 'GET')) {
+    const asksForWebhookKey =
+      deps.chatWebhookKeyOf !== undefined && path === CHAT_WEBHOOK_KEY_PATH && req.method === 'GET';
+    if (
+      !asksForPerson &&
+      !asksForWebhookKey &&
+      (path !== DOOR_TOKEN_PATH || req.method !== 'GET')
+    ) {
       sendJson(res, 404, { error: 'not-found' });
       return;
     }
     const secret = req.headers[INTERNAL_REQUEST_HEADER];
     const key = typeof secret === 'string' ? deps.wikiOfSecret(secret) : undefined;
+    if (asksForWebhookKey) {
+      if (
+        key === undefined ||
+        deps.chatWebhookKeyOf === undefined ||
+        deps.repoOf(key) === undefined
+      ) {
+        sendJson(res, 403, { error: 'unknown-wiki' });
+        return;
+      }
+      sendJson(res, 200, { key: deps.chatWebhookKeyOf(key) });
+      return;
+    }
     if (asksForPerson) {
       if (key === undefined) {
         sendJson(res, 403, { error: 'unknown-wiki' });

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { GateLogger } from './access-gate.ts';
@@ -29,6 +30,10 @@ export type ChatConfigResult =
   | { kind: 'off' }
   | { kind: 'invalid'; reason: string }
   | { kind: 'on'; config: ChatConfig };
+
+export function isChatFormat(value: unknown): value is ChatFormat {
+  return typeof value === 'string' && FORMATS.includes(value as ChatFormat);
+}
 
 export function guessChatFormat(url: URL): ChatFormat {
   const host = url.hostname.toLowerCase();
@@ -66,16 +71,22 @@ export function resolveChatConfig(env: Env): ChatConfigResult {
       reason: `GITQUIRE_CHAT_FORMAT must be one of ${FORMATS.join(', ')}.`,
     };
   }
-  const externalUrl = env.GITQUIRE_EXTERNAL_URL?.trim().replace(/\/+$/, '');
-  const wiki = wikiNameFromEnv(env);
   return {
     kind: 'on',
     config: {
       url: url.toString(),
       format: wanted === '' ? guessChatFormat(url) : (wanted as ChatFormat),
-      externalUrl: externalUrl === undefined || externalUrl === '' ? undefined : externalUrl,
-      ...(wiki === undefined ? {} : { wiki }),
+      ...chatMessageContext(env),
     },
+  };
+}
+
+export function chatMessageContext(env: Env): Pick<ChatConfig, 'externalUrl' | 'wiki'> {
+  const externalUrl = env.GITQUIRE_EXTERNAL_URL?.trim().replace(/\/+$/, '');
+  const wiki = wikiNameFromEnv(env);
+  return {
+    externalUrl: externalUrl === undefined || externalUrl === '' ? undefined : externalUrl,
+    ...(wiki === undefined ? {} : { wiki }),
   };
 }
 
@@ -229,6 +240,29 @@ export class ChatPostError extends Error {
   }
 }
 
+const ERROR_CODE = /\(([A-Z][A-Z0-9_]{1,40})\)\s*$/;
+const TIMEOUT_CODES = new Set(['ABORT_ERR', 'ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT']);
+
+function statusReason(status: number): string {
+  if (status >= 300 && status < 400) return 'a redirect, which GitQuire does not follow';
+  if (status === 401 || status === 403) return 'the chat service refused the message';
+  if (status === 404 || status === 410) return 'the chat service does not know this address';
+  if (status === 429) return 'the chat service gets too many messages right now';
+  if (status >= 400 && status < 500) return 'the chat service did not accept the message';
+  if (status >= 500) return 'the chat service had a problem';
+  return 'an unexpected answer';
+}
+
+export function chatFailureText(err: unknown, fallback: string): string {
+  if (err instanceof ChatPostError && err.status !== undefined) {
+    return `The chat webhook answered ${err.status}: ${statusReason(err.status)}.`;
+  }
+  const code = err instanceof Error ? ERROR_CODE.exec(err.message)?.[1] : undefined;
+  if (code === undefined) return fallback;
+  if (TIMEOUT_CODES.has(code)) return `The chat webhook did not answer in time (${code}).`;
+  return `The chat webhook could not be reached (${code}).`;
+}
+
 export type ChatPost = (url: string, payload: unknown) => Promise<void>;
 
 export const postToChat: ChatPost = async (url, payload) => {
@@ -271,27 +305,93 @@ function isPermanent(err: unknown): boolean {
   );
 }
 
+export interface ChatDelivery {
+  at: string;
+  ok: boolean;
+  text: string;
+  failingSince?: string;
+}
+
 interface ChatState {
   version: 1;
   since: string;
   posted: string[];
+  target?: string | null;
+  last?: ChatDelivery;
 }
+
+export type ChatTargetAnswer =
+  | { kind: 'post'; config: ChatConfig; post?: ChatPost }
+  | { kind: 'none' }
+  | { kind: 'wait'; problem?: string };
+
+export type ChatTargetProvider = () => ChatTargetAnswer;
+
+export const CHAT_DELIVERED_TEXT = 'Posted to the chat.';
 
 export function chatStatePath(projectDir: string): string {
   return join(projectDir, '.gitquire', 'local', 'gitquire', 'chat.json');
 }
 
-function loadChatState(file: string, log: Pick<GateLogger, 'warn'>): ChatState | undefined {
+export function chatTargetId(url: string): string {
+  return createHash('sha256').update(url, 'utf8').digest('hex').slice(0, 32);
+}
+
+function deliveryOf(value: unknown): ChatDelivery | undefined {
+  if (typeof value !== 'object' || value === null) return undefined;
+  const r = value as Record<string, unknown>;
+  if (typeof r.at !== 'string' || typeof r.ok !== 'boolean' || typeof r.text !== 'string') {
+    return undefined;
+  }
+  return {
+    at: r.at,
+    ok: r.ok,
+    text: r.text,
+    ...(typeof r.failingSince === 'string' ? { failingSince: r.failingSince } : {}),
+  };
+}
+
+function parseChatState(text: string): ChatState | undefined {
+  try {
+    const parsed = JSON.parse(text) as Partial<Record<keyof ChatState, unknown>> | null;
+    if (typeof parsed?.since !== 'string' || !Array.isArray(parsed.posted)) return undefined;
+    const posted = parsed.posted.filter((id): id is string => typeof id === 'string');
+    const target =
+      typeof parsed.target === 'string' || parsed.target === null ? parsed.target : undefined;
+    const last = deliveryOf(parsed.last);
+    return {
+      version: 1,
+      since: parsed.since,
+      posted,
+      ...(target === undefined ? {} : { target }),
+      ...(last === undefined ? {} : { last }),
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+export function readChatDelivery(file: string): ChatDelivery | undefined {
   if (!existsSync(file)) return undefined;
   try {
-    const parsed = JSON.parse(readFileSync(file, 'utf8')) as Partial<ChatState> | null;
-    if (typeof parsed?.since === 'string' && Array.isArray(parsed.posted)) {
-      const posted = parsed.posted.filter((id): id is string => typeof id === 'string');
-      return { version: 1, since: parsed.since, posted };
-    }
-  } catch {}
-  log.warn({ file }, '[gitquire-chat] the chat state file is damaged; starting again from now');
-  return undefined;
+    return parseChatState(readFileSync(file, 'utf8'))?.last;
+  } catch {
+    return undefined;
+  }
+}
+
+function loadChatState(file: string, log: Pick<GateLogger, 'warn'>): ChatState | undefined {
+  if (!existsSync(file)) return undefined;
+  let state: ChatState | undefined;
+  try {
+    state = parseChatState(readFileSync(file, 'utf8'));
+  } catch {
+    state = undefined;
+  }
+  if (state === undefined) {
+    log.warn({ file }, '[gitquire-chat] the chat state file is damaged; starting again from now');
+  }
+  return state;
 }
 
 function saveChatState(file: string, state: ChatState): void {
@@ -303,7 +403,7 @@ function saveChatState(file: string, state: ChatState): void {
 
 export interface ChatNotifierDeps {
   index: MentionIndex;
-  config: ChatConfig;
+  config: ChatTargetProvider;
   stateFile: string;
   post?: ChatPost;
   log: Pick<GateLogger, 'warn' | 'info'>;
@@ -315,7 +415,6 @@ export interface ChatNotifier {
 }
 
 export function createChatNotifier(deps: ChatNotifierDeps): ChatNotifier {
-  const post = deps.post ?? postToChat;
   const now = deps.now ?? Date.now;
   let state = loadChatState(deps.stateFile, deps.log);
   let running = false;
@@ -323,20 +422,46 @@ export function createChatNotifier(deps: ChatNotifierDeps): ChatNotifier {
   let failures = 0;
   let retryAt = 0;
 
-  function remember(ids: readonly string[], live?: ReadonlySet<string>): void {
-    const kept = (state?.posted ?? []).filter((id) => live === undefined || live.has(id));
-    const merged = new Set([...kept, ...ids]);
-    const since = state?.since ?? new Date(now()).toISOString();
-    state = { version: 1, since, posted: [...merged] };
-    saveChatState(deps.stateFile, state);
+  function save(next: ChatState): void {
+    state = next;
+    saveChatState(deps.stateFile, next);
   }
 
-  async function postOne(mention: Mention): Promise<boolean> {
-    const payload = chatPayload(deps.config.format, chatMessage(deps.config, mention));
+  function remember(ids: readonly string[], live?: ReadonlySet<string>): void {
+    if (state === undefined) return;
+    const kept = state.posted.filter((id) => live === undefined || live.has(id));
+    save({ ...state, posted: [...new Set([...kept, ...ids])] });
+  }
+
+  function record(ok: boolean, text: string): void {
+    if (state === undefined) return;
+    const at = new Date(now()).toISOString();
+    const before = state.last;
+    const failingSince = ok
+      ? undefined
+      : before !== undefined && !before.ok
+        ? (before.failingSince ?? before.at)
+        : at;
+    save({
+      ...state,
+      last: { at, ok, text, ...(failingSince === undefined ? {} : { failingSince }) },
+    });
+  }
+
+  function startFromNow(target: string | null, ids: readonly string[]): void {
+    save({ version: 1, since: new Date(now()).toISOString(), posted: [...ids], target });
+    sentTimes = [];
+    failures = 0;
+    retryAt = 0;
+  }
+
+  async function postOne(target: ChatConfig, post: ChatPost, mention: Mention): Promise<boolean> {
+    const payload = chatPayload(target.format, chatMessage(target, mention));
     try {
-      await post(deps.config.url, payload);
+      await post(target.url, payload);
     } catch (err) {
       const reason = err instanceof Error ? err.message : String(err);
+      record(false, chatFailureText(err, 'A mention could not be posted.'));
       if (isPermanent(err)) {
         deps.log.warn({ reason }, '[gitquire-chat] the chat webhook refused a mention');
         remember([mention.id]);
@@ -350,20 +475,49 @@ export function createChatNotifier(deps: ChatNotifierDeps): ChatNotifier {
     failures = 0;
     sentTimes.push(now());
     remember([mention.id]);
+    record(true, CHAT_DELIVERED_TEXT);
     return true;
   }
 
   async function round(): Promise<number> {
-    if (running || now() < retryAt) return 0;
+    if (running) return 0;
     running = true;
     let sent = 0;
     try {
-      const all = deps.index.all();
-      if (state === undefined) {
-        remember(all.map((mention) => mention.id));
-        deps.log.info({ existing: all.length }, '[gitquire-chat] posting new mentions from now on');
+      const answer = deps.config();
+      if (answer.kind === 'wait') {
+        const problem = answer.problem;
+        if (
+          problem !== undefined &&
+          (state?.last === undefined || state.last.ok || state.last.text !== problem)
+        ) {
+          record(false, problem);
+        }
         return 0;
       }
+      const target = answer.kind === 'post' ? chatTargetId(answer.config.url) : null;
+      if (target === null && state?.target === null) return 0;
+      if (target === null && (state === undefined || state.target !== undefined)) {
+        startFromNow(null, []);
+        return 0;
+      }
+      const all = deps.index.all();
+      if (state === undefined || (state.target !== undefined && state.target !== target)) {
+        startFromNow(
+          target,
+          all.map((mention) => mention.id),
+        );
+        if (target !== null) {
+          deps.log.info(
+            { existing: all.length },
+            '[gitquire-chat] posting new mentions from now on',
+          );
+        }
+        return 0;
+      }
+      if (state.target === undefined) save({ ...state, target });
+      if (answer.kind !== 'post' || now() < retryAt) return 0;
+      const post = answer.post ?? deps.post ?? postToChat;
       const live = new Set(all.map((mention) => mention.id));
       if (state.posted.some((id) => !live.has(id))) remember([], live);
       const since = Date.parse(state.since);
@@ -375,7 +529,7 @@ export function createChatNotifier(deps: ChatNotifierDeps): ChatNotifier {
       for (const mention of due) {
         sentTimes = sentTimes.filter((time) => now() - time < HOUR_MS);
         if (sentTimes.length >= MAX_POSTS_PER_HOUR) break;
-        if (await postOne(mention)) sent += 1;
+        if (await postOne(answer.config, post, mention)) sent += 1;
       }
     } catch (err) {
       if (!(err instanceof ChatPostError)) {
