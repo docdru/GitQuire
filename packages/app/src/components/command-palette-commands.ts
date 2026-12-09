@@ -80,7 +80,6 @@ export interface PaletteCommandContext {
   closePalette(): void;
   openNewItemDialog(kind: 'file' | 'folder'): void;
   openSeedDialog(): void;
-  openFeedbackDialog(): void;
 }
 
 export type PaletteCommandGroup = 'commands' | 'project' | 'file' | 'view' | 'app';

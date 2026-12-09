@@ -58,7 +58,6 @@ import {
   TAG_QUERY_PREFIX,
   type TagDocEntry,
 } from '@/components/command-palette-tag-search';
-import { FeedbackFormDialog } from '@/components/FeedbackFormDialog';
 import { FileEntryIcon } from '@/components/file-entry-icon';
 import { defaultInitialDir } from '@/components/file-tree-utils';
 import { NewItemDialog } from '@/components/NewItemDialog';
@@ -269,7 +268,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const [createDialogKind, setCreateDialogKind] = useState<'file' | 'folder' | null>(null);
   const [seedDialogOpen, setSeedDialogOpen] = useState(false);
 
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [tagsList, setTagsList] = useState<TagSummaryEntry[]>([]);
   const [tagsListStatus, setTagsListStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
     'idle',
@@ -601,7 +599,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     closePalette: () => onOpenChange(false),
     openNewItemDialog: (kind) => setCreateDialogKind(kind),
     openSeedDialog: () => setSeedDialogOpen(true),
-    openFeedbackDialog: () => setFeedbackOpen(true),
   };
   const visibleFixedCommands = inExclusiveMode
     ? []
@@ -1203,11 +1200,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         open={seedDialogOpen}
         onOpenChange={setSeedDialogOpen}
         onSeedApplied={revealEditor}
-      />
-      <FeedbackFormDialog
-        open={feedbackOpen}
-        onOpenChange={setFeedbackOpen}
-        source="command_palette"
       />
     </>
   );

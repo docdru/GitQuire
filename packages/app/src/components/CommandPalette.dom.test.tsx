@@ -45,7 +45,6 @@ let activeTarget: { kind: string; [key: string]: unknown } | null = {
 let requestDocPanelTabCalls: string[] = [];
 let seedDialogProps: Array<{ open: boolean; onSeedApplied?: () => void }> = [];
 let newItemDialogProps: Array<{ open: boolean; kind: string; initialDir: string }> = [];
-let feedbackDialogProps: Array<{ open: boolean; source?: string }> = [];
 let commandDialogProps: CommandDialogProps[] = [];
 const workspaceValue = { rootPath: '/workspace' };
 let pageListLoading = false;
@@ -138,19 +137,6 @@ vi.doMock('@/components/SeedDialog', () => ({
   },
 }));
 
-vi.doMock('@/components/FeedbackFormDialog', () => ({
-  FeedbackFormDialog: (props: { open: boolean; source?: string }) => {
-    feedbackDialogProps.push(props);
-    return (
-      <div
-        data-open={String(props.open)}
-        data-source={props.source}
-        data-testid="feedback-form-dialog"
-      />
-    );
-  },
-}));
-
 vi.doMock('@/components/PageListContext', () => ({
   usePageList: () => ({
     pages: new Set<string>(),
@@ -208,7 +194,6 @@ describe('CommandPalette DOM behavior', () => {
     requestDocPanelTabCalls = [];
     seedDialogProps = [];
     newItemDialogProps = [];
-    feedbackDialogProps = [];
     commandDialogProps = [];
     toastError.mockClear();
     window.location.hash = '';

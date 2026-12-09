@@ -1,0 +1,242 @@
+---
+title: Changelog
+icon: LuScrollText
+description: What changed in each GitQuire release, newest first, with a link to the full release notes.
+---
+
+Each release below links to its full notes on GitHub, which also list every pull request. When an
+upgrade needs a manual step, the release says so first. The image tags and how to upgrade are in
+[Versions and upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades)
+in `DEPLOY.md`.
+
+## 1.4.0
+
+7 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.4.0)
+
+**Links to headings.** No upgrade steps.
+
+- **Copy a link to a heading.** Hover a heading and click the link icon after its text to copy its
+  address; anyone who opens it lands on that heading. On a touch screen the icon is always shown,
+  faintly.
+- **Paste it back as a wiki link.** Pasting such an address on its own into a page of the same wiki
+  inserts `[[Page#heading]]`, or `[[#heading]]` when it points into the page you are editing. Hold
+  Shift while pasting to keep the address.
+- **Link to a heading on the same page** with `[[#Heading]]`; type `[[#` to pick one. Clicking it
+  scrolls there. Same-page links don't count as backlinks.
+- **Links to a missing heading are marked** with the same wavy underline as a link to a missing
+  page, and the link's panel says *Heading not found*. This covers wiki links and Markdown links
+  (`[text](page.md#heading)`, `[text](#heading)`).
+- **Renaming a heading keeps links to it working.** Change a heading's text in the editor and move
+  on, and links to it on the same page and on every other page are updated. Headings changed in
+  source mode, by an agent or outside GitQuire do not update links.
+
+See [Editor](../features/editor.mdx#links) for the details.
+
+## 1.3.1
+
+6 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.3.1)
+
+- **Present button.** Pages now have a **Present** button next to the visual / Markdown switch at
+  the top, and a shortcut: ⌥⌘ Enter on macOS, Alt+Shift+Enter on Windows and Linux. Present
+  (button, shortcut and **Present page** in the command palette) is offered on Markdown pages;
+  right-click **Present** on a tab or file-tree row works as before.
+- **Security.** dompurify, used by Mermaid diagrams, is updated to 3.5.1 for advisory
+  [GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j). minimatch is updated to
+  11.0.10.
+
+## 1.3.0
+
+5 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.3.0)
+
+**Check your pages and shortcuts after upgrading.** Two page forms are no longer read, and several
+keyboard shortcuts moved:
+
+- `<Accordion>` blocks now show as raw text (nothing is lost from the file). Change them to
+  `<details>` with a `<summary>` title, or insert a **Toggle** from the `/` menu.
+- The callout types `quote`, `todo` and `cite` are gone. `> [!QUOTE]`, `> [!TODO]` and `> [!CITE]`
+  now show as plain quotes, as on GitHub, and `<Callout type="quote">` shows as a note. Change them
+  to a supported type such as `> [!NOTE]`, or use a task list for to-dos.
+- Pane shortcuts use ⌥⌘ on macOS and **Alt+Shift** on Windows and Linux (Ctrl+Alt is AltGr on many
+  keyboards). Moved: document panel ⌥⌘O, visual/source ⌥⌘X, AI chat ⌥⌘., new file ⌥⌘=, comment
+  ⌥⌘Y, replace ⇧⌘F. **Settings → Hotkeys** lists them all.
+- The Slidev plugin and its `slides.enabled` setting are removed; a leftover `slides:` key is
+  ignored.
+
+**Present pages as slides**
+
+- **Present page** in the command palette, or **Present** on a page's tab or file-tree row. Slides
+  split at `---` lines, or at headings. Full screen, arrow keys to move, Esc to stop, and edits made
+  during the meeting show up live. A `?present` link opens straight into presenting. See
+  [Presentations](../features/presentations.mdx).
+
+**Writing in the editor**
+
+- The `/` menu writes GitHub-native forms: callouts as `> [!NOTE]`, math as `$$ … $$`, toggles as
+  `<details>`, so pages read the same on GitHub. `<Callout>`, `<Math>` and `<Toggle>` are still
+  read.
+- **Toggle headings** 1 to 3, and **Turn into** toggle, toggle heading or callout in the selection
+  menu.
+- **Views, action items and dates from `/`**: Table, Board, Timeline and Action items view, Action
+  item, Mention a person, Date and Today. Typing `due: ` in an action item opens a date picker.
+- **Table of contents** block (`<!-- toc -->`), which follows the page's headings and hides on
+  GitHub.
+- **@ also finds pages** and inserts a `[[link]]`; people still come first.
+- **Copy as mirror** on a Mirror Source puts a ready `<Mirror>` tag on the clipboard.
+- A tidier `/` menu in six groups with sentence-case names, Heading 4 to 6, code blocks that start
+  as plain text, `:emoji` while typing, and image captions from the image title. **File** is the one
+  entry for uploads, PDFs included.
+- On phones, the toolbar has **+** for the block menu, plus numbered list and quote.
+- Hidden `%%notes%%` are called hidden notes, so "comment" only means a discussion thread.
+
+**Your wikis**
+
+- A person who can open exactly one wiki goes straight into it. The list is always at `/?all`
+  (**All wikis** in the menu) and has a new look, with cards, unread-mention counts and a clear
+  reason on disconnected wikis.
+
+**Also in this release**
+
+- GitHub Actions used by CI and the image build are updated.
+
+## 1.2.0
+
+3 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.2.0)
+
+**Check your pages after upgrading.** Settings and the volume need no change, but pages that still use the old `<Pdf src="…" />` component show it as raw text
+(nothing is lost from the file). Replace it with the new link form `[Name](file.pdf "pdf")`.
+
+**PDFs in pages**
+
+- Drop a PDF into a page, or choose **PDF** in the `/` menu. It is stored beside the page and shows
+  as a thumbnail of its first page, or in full with **Show PDF**. You can open it in a new tab,
+  download it, or replace it under the same name. In the Markdown it is an ordinary link with the
+  title `"pdf"` or `"pdf show"`, and `#page=N` opens it at a page.
+- Search finds words inside PDFs and opens the file at the matching page. AI assistants read a PDF
+  page by page with `exec` (`cat report.pdf`).
+- Renaming or moving a PDF updates every link to it. **Wiki administration → Preferences →
+  Attachments** shows the repository's size and its largest files.
+- New setting `GITQUIRE_UPLOAD_MAX_MB` (default 25) limits each upload. A file named `.pdf` is
+  accepted only if it really is a PDF.
+- The image now carries `poppler-utils` for thumbnails and text, which adds about 28 MB. Thumbnails
+  and text are kept in `.gitquire/local/pdf/` and are never committed. See
+  [Files and uploads](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#files-and-uploads) in
+  `DEPLOY.md` and [Files and PDFs](../features/files-and-pdfs.mdx).
+
+**Also in this release**
+
+- **Toggle** replaces Accordion: the title is edited right in the line, and the arrow keys and
+  Escape move in and out of it. Existing `<Accordion>` blocks are still read and keep their tag.
+- **Table sort** has up to three levels, on any property, including ones not shown as columns. View
+  blocks accept `sort: status, due desc`.
+- **Graph on view pages**: on a page with a view block, the side-pane graph shows the pages the view
+  lists.
+- **AI chat and connected assistants know views, mirrors, typed links and the other page
+  features.** They can add a view block, and a view block an assistant writes is checked as it is
+  written.
+- **Typed links in mirrors** show as badges, the same as on the source page.
+- **Bot accounts** (the Forgejo bot, GitHub bots) are no longer offered in the @ mention list.
+- **Faster app loading**: the front door serves the app's own files, cached and compressed, without
+  waking a wiki.
+- **arm64**: the image is published for `linux/arm64` as well as `linux/amd64`, for example for a
+  Raspberry Pi 4 or 5.
+- Security updates of dependencies: cross-spawn, dompurify and fast-xml-parser.
+
+## 1.1.0
+
+1 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.1.0)
+
+**Manual step: the settings are renamed, and a single-wiki volume is not taken over.**
+
+- GitQuire now always runs as the front door for several wikis; `GITQUIRE_WIKIS` is gone. Every Git
+  host is listed in `GITQUIRE_HOSTS` and described by `GITQUIRE_HOST_<KEY>_…`; wikis are added in
+  the app with **Add a wiki**.
+- Old settings stop the start and name their replacement (see
+  [Settings that are refused](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#settings-that-are-refused)
+  in `DEPLOY.md`); so does any `OK_*` variable. For a server that ran with `GITQUIRE_WIKIS=on`,
+  renaming them is all: every wiki, token, agent token, per-person file and draft is found again. If
+  the start names a host key whose wikis `GITQUIRE_HOSTS` does not list, add that key.
+- A volume of the single-wiki mode is refused and left unchanged. Let the old image push, publish or
+  discard drafts, then start on a new, empty volume and add the wiki in the app (see
+  [Upgrading from a single wiki](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#upgrading-from-a-single-wiki)).
+  Read marks, mail switches, personal settings, saved AI keys, chats and agent tokens of that volume
+  are not carried over.
+- Without a configured host, the server shows a set-up page that names what is missing. Running
+  without sign-in and its settings are gone; the second volume for drafts in `deploy/compose.yaml`
+  is no longer used. Everyone signs in once more.
+- Every secret can now be given as a file (`GITQUIRE_SESSION_SECRET_FILE`,
+  `GITQUIRE_SMTP_URL_FILE`, a host's `_FILE` forms).
+
+**Also in this release**
+
+- **Memory**: a heap limit per wiki and draft process (`GITQUIRE_PROCESS_HEAP_MB`, default 256, 0
+  for none). Above 80 % memory, idle wikis and drafts are put to sleep, and a busy server answers
+  "This server is busy. Try again in a minute." instead of processes being killed. See
+  [Sizing](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#sizing) in `DEPLOY.md`.
+- Drafts nobody has open sleep after 10 minutes (`GITQUIRE_DRAFT_IDLE_MINUTES`). Edits are saved
+  after 3 s instead of 10 s. Text typed while reconnecting after a restart is kept, or shown to
+  copy, instead of being lost.
+- **Faster with large wikis**: search and renames work in slices, the page list is built once and
+  compressed, and a sleeping wiki wakes faster.
+- Each wiki's internal secret is no longer in its process environment. `GITQUIRE_AGENTS_FILE=off`
+  now works.
+- The names from before GitQuire (`OK_*` variables, the old commands and data folder) are no longer
+  read; see [Old names](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#old-names) in
+  `DEPLOY.md`.
+
+## 1.0.0
+
+26 November 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.0.0)
+
+**Manual step: old addresses no longer work.** Point AI agents and connectors at `/mcp/<host key>`
+(Settings → Connect AI shows it); `/mcp` and `/auth/agents` without a key answer 404. Wiki
+addresses without the host, such as `/w/<owner>/<repo>/`, answer 404, so saved links and bookmarks
+must be updated. Let offline browser edits sync before upgrading.
+
+- **One front door for several Git hosts**: wikis from GitHub and Forgejo on the same server. You
+  sign in once per host, can sign out of one or all, and each account has its own access and admin
+  rights. Wiki and AI addresses carry the host key.
+- **AI assistants per account**: agent tokens, the connector and `/mcp` per host.
+- **Mentions in pages**: a list, a card on `@name` and a Mentions view.
+- **Per-person settings**: one email address, notification settings, personal settings and AI keys
+  per account. Set up mention email in **Settings → Notifications**.
+- GitHub wikis behind the front door no longer pause sync for push permission.
+- The cursor goes into the comment field when a comment starts.
+- The AI chat answers instead of failing on rejected thinking blocks.
+
+## 0.2.0
+
+23 November 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v0.2.0)
+
+- **Several wikis on one server**: a front door with a wiki list, **Add a wiki** and a wiki menu.
+  Each person sees only the wikis they can write to, and unread mentions are counted across wikis.
+- **Forgejo** as an alternative Git host: a server uses GitHub or Forgejo.
+- **AI assistants at one `/mcp` address** for all wikis, with a workspace argument on every wiki tool
+  and the wiki chosen in **Ask Claude**.
+- **Drafts publish with the people as authors**, not the bot, and AI edits are committed with the
+  person as author. A pull request left open by a failed publish is reused or closed.
+- **AI chat**: the model and the choice of where edits go are in both the ask box and the chat
+  panel. The editor is always shown; only the AI chat pane can be hidden.
+- Server administrators can remove a disconnected wiki; its files are kept and its name is freed.
+- Safer handling of renamed repositories: access, sync and drafts follow the repository id.
+
+## 0.1.0
+
+20 November 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v0.1.0)
+
+The first GitQuire release, a self-hosted wiki in one Docker image.
+
+- **GitHub sign-in** and sync with a GitHub repository through a GitHub App, with commits under each
+  person's own name.
+- **Drafts**: work in your own copy of the wiki, ask for a review, and publish.
+- **Comments stored in the Markdown files** as footnotes, opened next to the commented text and
+  listed in the side panel.
+- **Mentions** with a picker, a mention inbox and email for new mentions; mentions in action items
+  notify.
+- **Pages as objects**: table, board, timeline and action-item views of pages with properties,
+  saved as pages and shown live inside any page.
+- **Typed links** in properties or Dataview-style fields, link-friendly page names and a
+  broken-link list.
+- **Phones and tablets**: a touch editing toolbar, a touch link picker and an installable app.
+- **AI**: an in-app AI chat with your own Claude or Mistral key, and Claude or other assistants
+  connected over `/mcp` with personal agent tokens or GitHub sign-in.
+- Shared settings in an admin area, personal settings per person.

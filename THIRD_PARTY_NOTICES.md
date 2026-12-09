@@ -1386,11 +1386,6 @@ Homepage: https://github.com/honojs/node-server
 
 Copyright (c) 2022 - present, Yusuke Wada and Hono contributors
 
-### `@hookform/resolvers@5.4.0`
-Homepage: https://react-hook-form.com
-
-Copyright (c) 2019-present Beier(Bill) Luo
-
 ### `@iconify/types@2.0.0`
 Homepage: https://github.com/iconify/iconify
 
@@ -2095,11 +2090,6 @@ Copyright (c) 2017-2023 Haydn Paterson (sinclair) <haydn.developer@gmail.com>
 Homepage: https://github.com/sindresorhus/merge-streams
 
 Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
-
-### `@standard-schema/utils@0.3.0`
-Homepage: https://github.com/standard-schema/standard-schema
-
-Copyright (c) 2024 Fabian Hiller
 
 ### `@tabby_ai/hijri-converter@1.0.5`
 
