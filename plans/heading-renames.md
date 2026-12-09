@@ -99,6 +99,7 @@ agent text; it lands last. (There is no WP5: disk edits were dropped, see below.
 - **D1 Matching rule:** conservative. A heading counts as renamed only if it kept its place and level among the other headings.
 - **D2 Pull-only wikis (sync mode `follow`):** no rewrite; links show the missing-heading warning.
 - **D3 After a push:** one GitQuire follow-up commit per pull that fixes the links, pushed back.
+  - *As built:* the generator writer makes one history (shadow) commit that carries the subject. The fixed files reach the branch in the normal auto-save commit that the next push carries (in Manual mode, the next manual push).
 - **Scope:** WP7 (pages renamed by Git) is in. Disk edits (old WP5) dropped, since disk edits outside GitQuire are not supported (2026-11-16).
 
 ## Not in this plan
