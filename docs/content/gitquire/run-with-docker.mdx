@@ -52,7 +52,8 @@ the port on loopback only (`-p 127.0.0.1:8080:8080`), and set `GITQUIRE_EXTERNAL
 origin.
 
 Run exactly **one container per volume**. Health checks are `GET /healthz` (process up) and
-`GET /readyz` (ready to serve). On `docker stop` each wiki pushes what is not pushed yet within 50
+`GET /readyz` (ready to serve); what it is doing beyond that is on the
+[server status page](./server-status.mdx). On `docker stop` each wiki pushes what is not pushed yet within 50
 seconds, so allow 60 seconds (`docker stop -t 60`, or `stop_grace_period: 60s` in compose).
 
 ## Versions
