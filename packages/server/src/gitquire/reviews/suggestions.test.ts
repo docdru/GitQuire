@@ -161,7 +161,12 @@ describe('accepting a suggestion without an open editor', () => {
 
   it('keeps a co-author name on one trailer line', async () => {
     const sly: ReviewActor = {
-      user: { id: 45, login: 'sly', name: 'Sly\nCo-authored-by: Eve <eve@example.com>', avatarUrl: '' },
+      user: {
+        id: 45,
+        login: 'sly',
+        name: 'Sly\nCo-authored-by: Eve <eve@example.com>',
+        avatarUrl: '',
+      },
       agent: false,
     };
     const { slug, dir, thread } = await suggested('improved', sly);
