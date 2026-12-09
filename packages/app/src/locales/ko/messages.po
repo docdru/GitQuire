@@ -7143,7 +7143,7 @@ msgid "The conversation is written to a new wiki page as your edit, so the team 
 msgstr ""
 
 msgid "The credentials git uses for this host lack the permissions it needs to push."
-msgstr ""
+msgstr "git이 이 호스트에 사용하는 자격 증명에 푸시에 필요한 권한이 없습니다."
 
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "기본 브랜치가 보호되어 푸시하려면 풀 리퀘스트가 필요합니다."

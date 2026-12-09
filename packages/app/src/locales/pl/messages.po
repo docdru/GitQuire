@@ -7143,7 +7143,7 @@ msgid "The conversation is written to a new wiki page as your edit, so the team 
 msgstr ""
 
 msgid "The credentials git uses for this host lack the permissions it needs to push."
-msgstr ""
+msgstr "Dane logowania, których git używa dla tego hosta, nie mają uprawnień potrzebnych do wypchnięcia zmian."
 
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "Gałąź domyślna jest chroniona — push wymaga pull requesta."
