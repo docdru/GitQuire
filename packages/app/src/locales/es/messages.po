@@ -160,6 +160,9 @@ msgstr "{0, plural, one {La política del proyecto oculta # hallazgo de enlace r
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
+
 msgid "{0} added, {1} removed"
 msgstr "{0} añadidos, {1} eliminados"
 
@@ -967,6 +970,9 @@ msgstr "¿Ya tienes un repositorio git? Añádelo con <0>git remote add origin <
 msgid "Already open"
 msgstr "Ya está abierto"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "Se produjo un error inesperado."
 
@@ -1176,6 +1182,12 @@ msgstr "La sincronización automática está en pausa: no tienes permiso para ha
 
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "La sincronización automática hace fetch, pull y push de commits a tu repositorio git remoto cada cierto tiempo para que tus ediciones sigan sincronizadas entre equipos."
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Available"
 msgstr "Disponible"
@@ -1399,6 +1411,9 @@ msgstr "caracteres"
 msgid "Chat"
 msgstr ""
 
+msgid "Chat notifications"
+msgstr ""
+
 msgid "Chat with Claude or Mistral about the wiki"
 msgstr ""
 
@@ -1443,6 +1458,9 @@ msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "Lista de comprobación con casillas."
+
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "Elegir color"
@@ -2023,8 +2041,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "No se pudieron volver a leer los archivos. Inténtalo de nuevo."
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "No se pudo contactar con el servidor de colaboración: {errorDetail}. Prueba <0>{cliCommand} status</0> o recopila los registros con <1>{cliCommand} diagnose bundle</1>."
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "No se pudo contactar con el servidor de colaboración: {errorDetail}. Prueba <0>{cliCommand} status</0>."
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "No se pudo contactar con GitHub. ¿Reintentar?"
@@ -2768,9 +2786,6 @@ msgstr "Activar Automático (solo Pull)"
 msgid "Enable Auto (Pull only)?"
 msgstr "¿Activar Automático (solo Pull)?"
 
-msgid "Enable indexes"
-msgstr "Habilitar índices"
-
 msgid "Enable plugins"
 msgstr "Activar los complementos"
 
@@ -2779,9 +2794,6 @@ msgstr "Activar la búsqueda semántica"
 
 msgid "Enable Themes"
 msgstr "Activar los temas"
-
-msgid "Enabling index generation"
-msgstr "Activando la generación de índices"
 
 msgid "End"
 msgstr ""
@@ -3306,6 +3318,9 @@ msgstr "Nota al pie"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "Format"
+msgstr ""
+
 msgid "Formatting"
 msgstr ""
 
@@ -3339,9 +3354,6 @@ msgstr "Fin del juego · pulsa <0>Espacio</0> para jugar de nuevo"
 msgid "General"
 msgstr "General"
 
-msgid "Generated files"
-msgstr "Archivos generados"
-
 msgid "Get an API key"
 msgstr ""
 
@@ -3371,9 +3383,6 @@ msgstr "host de git"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "No has definido tu identidad de git: los commits usan un autor por defecto. Define la tuya para que tus compañeros vean tu nombre."
-
-msgid "Git merge rule"
-msgstr "Regla de combinación de Git"
 
 msgid "Git sync"
 msgstr "Sincronización con git"
@@ -3419,12 +3428,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire no pudo comunicarse con el servidor del proyecto para comprobar el mantenimiento del índice. El estado se actualizará cuando el proyecto se vuelva a conectar."
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire crea y mantiene un archivo de navegación llamado index.md en cada carpeta que contiene Markdown."
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire no tiene ninguna credencial guardada para este host. Añade un token en Ajustes, o deja que git use las credenciales que ya tiene."
 
@@ -3433,9 +3436,6 @@ msgstr "GitQuire está usando esta cuenta de GitHub."
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire sigue reintentándolo y los mostrará en cuanto se pueda leer el archivo."
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire mantiene un archivo de navegación llamado index.md en cada carpeta que contiene Markdown, cada uno de los cuales enumera los documentos de esa carpeta por tipo y vincula a sus subcarpetas. Reescribe estos archivos a medida que cambian sus documentos y todo lo que edite en ellos se reemplaza."
 
 msgid "GitQuire on GitHub"
 msgstr "GitQuire en GitHub"
@@ -3448,9 +3448,6 @@ msgstr "GitQuire en este equipo ahora es la v{serverVersion}, pero esta pestaña
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire recoge los cambios que llegan por sincronización. Si alguien cambió archivos de la carpeta de contenido directamente en el servidor, vuelve a leerlos aquí."
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "GitQuire reescribe estos archivos index.md a medida que cambian los documentos, por lo que se reemplazan las ediciones manuales."
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire creará commits y los subirá a tu remoto automáticamente. Si no quieres commits automáticos en tu historial de git, no deberías activar la sincronización automática."
@@ -3755,12 +3752,6 @@ msgstr "En un documento índice: las entradas se encuentran bajo un título de s
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "En los proyectos Git, GitQuire añade una regla con alcance al archivo .gitattributes de la raíz del repositorio para combinar los cambios simultáneos del índice."
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "En proyectos Git, GitQuire también agrega una regla .gitattributes con alcance para que los cambios de índice simultáneos se combinen antes de la siguiente reconstrucción."
-
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
 
@@ -3790,18 +3781,6 @@ msgstr "Cita en bloque con sangría para citar fuentes."
 
 msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
 msgstr "Los documentos de índice no llevan frontmatter, salvo el que está en la raíz de tu base de conocimiento. Los documentos de registro no están incluidos: OKF no limita su frontmatter."
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "El mantenimiento del índice está en pausa porque otro atributo de Git controla index.md. Actualiza .gitattributes para que las rutas index.md de ese ámbito usen merge=union y vuelve a intentarlo."
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "El mantenimiento del índice está en pausa porque GitQuire no pudo confirmar la regla de combinación de Git necesaria. Comprueba Git y .gitattributes y vuelve a intentarlo."
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "El mantenimiento del índice permaneció desactivado porque GitQuire no pudo comunicarse con el servidor del proyecto. Inténtalo de nuevo cuando el proyecto se vuelva a conectar."
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "El mantenimiento del índice permaneció desactivado porque no se pudo guardar la configuración del proyecto. Verifique los permisos del archivo del proyecto y vuelva a intentarlo."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "Se indexaron {embedded} de {total} páginas."
@@ -3966,6 +3945,9 @@ msgid "Largest files"
 msgstr ""
 
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
+msgstr ""
+
+msgid "Last post on {0}: {1}"
 msgstr ""
 
 msgid "Later"
@@ -4210,12 +4192,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "¿Mantener índices generados en cada carpeta?"
-
-msgid "Maintain index.md"
-msgstr "Mantener index.md"
 
 msgid "Make it an action item"
 msgstr ""
@@ -5027,6 +5003,9 @@ msgstr "Objeto"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "Apariciones de {localizedFirstMessage}"
 
+msgid "Off"
+msgstr ""
+
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5075,6 +5054,9 @@ msgstr "Solo se admiten imágenes PNG, JPEG, GIF y WebP (se recibió {mimeType})
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "Solo se admiten imágenes PNG, JPEG o WebP."
 
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
+
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "Solo el documento actual usa <0>#{tag}</0>."
 
@@ -5085,6 +5067,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5266,6 +5251,9 @@ msgstr "Huérfanas"
 
 msgid "Other"
 msgstr "Otro"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "Otros hosts de Git"
@@ -5522,6 +5510,15 @@ msgstr "Complementos"
 
 msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
 msgstr "Apunta la búsqueda semántica a cualquier endpoint de embeddings compatible con OpenAI: un servidor propio u otro proveedor. La clave de API de arriba vale para el endpoint que definas aquí."
+
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "Preferencias"
@@ -5895,6 +5892,9 @@ msgstr "Quita la barra del final de la ruta."
 msgid "Remove the spaces at the start or end of the path."
 msgstr "Quita los espacios al principio o al final de la ruta."
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "Eliminado"
 
@@ -5945,6 +5945,9 @@ msgstr "Reemplazar"
 
 msgid "Replace {keyName}"
 msgstr "Reemplazar {keyName}"
+
+msgid "Replace address…"
+msgstr ""
 
 msgid "Replace all matches"
 msgstr "Reemplazar todas las coincidencias"
@@ -6382,6 +6385,9 @@ msgstr "Enviar"
 msgid "Send a new code"
 msgstr ""
 
+msgid "Send a test message"
+msgstr ""
+
 msgid "Send code"
 msgstr ""
 
@@ -6428,6 +6434,9 @@ msgid "Set a monthly spending limit at the provider (links below). It stops the 
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6649,6 +6658,9 @@ msgstr "límite de tamaño"
 msgid "Skip"
 msgstr "Omitir"
 
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
+
 msgid "Slash command menu"
 msgstr "Menú de comandos de barra"
 
@@ -6775,9 +6787,6 @@ msgstr ""
 msgid "Start from"
 msgstr "Empezar desde"
 
-msgid "Start maintaining index.md"
-msgstr "Comience a mantener index.md"
-
 msgid "Start source completion"
 msgstr "Iniciar el autocompletado del código"
 
@@ -6816,9 +6825,6 @@ msgstr "Dejar de arreglar archivos"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "Deja de arreglar. Los archivos ya arreglados se quedan como están."
-
-msgid "Stop maintaining index.md"
-msgstr "Dejar de mantener index.md"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7027,6 +7033,9 @@ msgstr "Plantillas disponibles"
 msgid "Test connection"
 msgstr "Probar conexión"
 
+msgid "Test message sent. Check the channel."
+msgstr ""
+
 msgid "Testing"
 msgstr "Probando"
 
@@ -7054,6 +7063,9 @@ msgstr "Ese conflicto ya no está disponible."
 msgid "That did not go through. Check the server logs and try again."
 msgstr "Eso no se completó. Revisa los registros del servidor e inténtalo de nuevo."
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "No se puede interpretar como YAML o JSON; revisa la línea {0}."
 
@@ -7074,6 +7086,9 @@ msgstr "Se pudo interpretar, pero no es un tema base16."
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "El <0>type</0> que recibe cada documento creado a partir de esta plantilla (p. ej. <1>research-note</1>). Mantiene los documentos nuevos conformes al Open Knowledge Format."
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The AI chat could not be loaded."
 msgstr ""
@@ -7112,6 +7127,9 @@ msgid "The chat could not be deleted."
 msgstr ""
 
 msgid "The chat could not be opened."
+msgstr ""
+
+msgid "The chat setting could not be read."
 msgstr ""
 
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
@@ -7164,9 +7182,6 @@ msgstr "El archivo se restauró a una versión anterior. Ábrelo para elegir qu�
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "La fórmula <0>c = √(a² + b²)</0> se renderiza en línea."
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "Los archivos de índice permanecen en su lugar. GitQuire elimina solo la regla Git que agregó."
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "La interfaz sigue en el idioma que estabas leyendo. Comprueba tu conexión y vuelve a cargar para reintentar."
@@ -7264,6 +7279,9 @@ msgstr "El archivo de esquema no existe o no se pudo cargar; al añadir un campo
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "El servidor no pudo leer el estado de sincronización de este proyecto, así que las opciones de sincronización están ocultas. Aparecerán aquí en cuanto se cargue el estado de sincronización; cerrar y volver a abrir Ajustes también lo reintenta."
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "el servidor respondió pero server.lock aún no tiene puerto"
 
@@ -7288,11 +7306,20 @@ msgstr "El modo de sincronización con el que empiezan tus compañeros la primer
 msgid "The template's filename (without `.md`)."
 msgstr "El nombre de archivo de la plantilla (sin `.md`)."
 
+msgid "The test message was not posted: {0}"
+msgstr ""
+
 msgid "The token needs the repo and read:user scopes."
 msgstr "El token necesita los ámbitos repo y read:user."
 
 msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
 msgstr "El nombre de usuario que git envía con el token. Algunos hosts esperan un valor fijo: escribe <0>x-bitbucket-api-token-auth</0> para un token de API de Bitbucket, <1>x-token-auth</1> para un token de acceso de repositorio o de espacio de trabajo de Bitbucket, u <2>oauth2</2> para GitLab. En Gitea, usa tu nombre de usuario de Gitea. Azure DevOps acepta cualquier valor."
+
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "El espacio de trabajo se abrió sin él para que la aplicación pudiera iniciarse."
@@ -7343,6 +7370,9 @@ msgid "Thinking…"
 msgstr "Pensando…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7435,6 +7465,9 @@ msgstr "Esta carpeta todavía no está en GitHub. El enlace no funcionará hasta
 msgid "This GitHub URL can't be shared."
 msgstr "No se puede compartir esta URL de GitHub."
 
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
+
 msgid "This isn’t a regular theme file"
 msgstr "Este no es un archivo de tema normal"
 
@@ -7516,6 +7549,9 @@ msgstr ""
 msgid "This server does not send mail to that domain."
 msgstr ""
 
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
+msgstr ""
+
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
 msgstr ""
 
@@ -7550,6 +7586,12 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -7668,6 +7710,9 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "Demasiadas referencias en vivo en esta página. Esta pizarra no se cargó."
 
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
+
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
@@ -7686,6 +7731,9 @@ msgstr "Opciones de la vista de árbol"
 msgid "Try again"
 msgstr "Inténtalo de nuevo"
 
+msgid "Turn off"
+msgstr ""
+
 msgid "Turn off auto-sync"
 msgstr "Desactivar la sincronización automática"
 
@@ -7700,21 +7748,6 @@ msgstr "¿Activar la vista previa de enlaces externos?"
 
 msgid "Turn on semantic search?"
 msgstr "¿Activar la búsqueda semántica?"
-
-msgid "Turning it off"
-msgstr "Al desactivarlo"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "No se pudo desactivar el mantenimiento del índice porque GitQuire no pudo comunicarse con el servidor del proyecto. Inténtalo de nuevo cuando el proyecto se vuelva a conectar."
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "No se pudo desactivar el mantenimiento del índice porque GitQuire no pudo actualizar la regla de combinación de Git. Comprueba Git y .gitattributes y vuelve a intentarlo."
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "No se pudo desactivar el mantenimiento del índice porque la sección de GitQuire en .gitattributes se editó o está incompleta. Elimina esa sección y vuelve a intentarlo."
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "No se pudo desactivar el mantenimiento del índice porque no fue posible guardar la configuración del proyecto. Comprueba los permisos del archivo del proyecto y vuelve a intentarlo."
 
 msgid "Type"
 msgstr "Tipo"
@@ -7959,8 +7992,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "Usa una sola barra entre los nombres de carpeta."
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "Usar su versión"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8076,6 +8115,13 @@ msgstr "Crearemos un repositorio y empezaremos a sincronizar; no hace falta term
 msgid "We’ll create a safe theme ID from this name."
 msgstr "Crearemos un ID de tema seguro a partir de este nombre."
 
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
+
 msgid "What got in the way?"
 msgstr "¿Qué te lo impidió?"
 
@@ -8110,6 +8156,9 @@ msgid "When you hover an external link, its URL is sent to the destination site 
 msgstr "Al pasar el cursor por un enlace externo, su URL se envía al sitio de destino para obtener los metadatos de vista previa de la página: una solicitud por cada enlace previsualizado."
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
+msgstr ""
+
+msgid "Where this wiki posts"
 msgstr ""
 
 msgid "Where to ask"
