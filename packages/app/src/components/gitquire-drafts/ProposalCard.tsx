@@ -21,16 +21,15 @@ export function ProposalCard({ proposal }: { proposal: ProposalSummary }) {
 
   async function adopt() {
     setAdopting(true);
-    try {
-      const draft = await adoptProposal(proposal.slug);
-      await Promise.all([refreshDrafts(), refreshProposals()]);
-      closeDraftDialog();
-      await switchView(draft.slug);
-    } catch (failure) {
+    const draft = await adoptProposal(proposal.slug).catch((failure: unknown) => {
       toast.error(t`Couldn't open it as a draft.`, { description: failureCopy(failure) });
-    } finally {
-      setAdopting(false);
-    }
+      return null;
+    });
+    setAdopting(false);
+    if (draft === null) return;
+    await Promise.all([refreshDrafts(), refreshProposals()]);
+    closeDraftDialog();
+    await switchView(draft.slug);
   }
 
   return (
