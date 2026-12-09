@@ -152,6 +152,49 @@ describe('front door settings', () => {
       ),
     ).toThrow(/https/);
   });
+
+  it('accepts chat webhook hosts given as host names', () => {
+    expect(() =>
+      resolveFrontDoorSettings(
+        { ...github, GITQUIRE_CHAT_WEBHOOK_HOSTS: 'Mattermost.internal, chat.example.org,' },
+        '/data',
+      ),
+    ).not.toThrow();
+  });
+
+  it('stops on a chat webhook host with a scheme, path or port, naming the entry', () => {
+    for (const [bad, named] of [
+      ['https://chat.example.org', 'entry 2'],
+      ['chat.example.org/hooks', 'entry 2'],
+      ['chat:8065', '"chat:8065"'],
+    ] as const) {
+      expect(() =>
+        resolveFrontDoorSettings(
+          { ...github, GITQUIRE_CHAT_WEBHOOK_HOSTS: `ok.example.org, ${bad}` },
+          '/data',
+        ),
+      ).toThrow(
+        expect.objectContaining({
+          name: 'FrontDoorConfigError',
+          message: expect.stringContaining(named),
+        }),
+      );
+    }
+  });
+
+  it('stops on a wrong chat webhook host even while other settings are still missing', () => {
+    expect(() =>
+      resolveFrontDoorSettings(
+        { GITQUIRE_HOSTS: 'github', GITQUIRE_CHAT_WEBHOOK_HOSTS: 'chat:8065' },
+        '/data',
+      ),
+    ).toThrow(
+      expect.objectContaining({
+        name: 'FrontDoorConfigError',
+        message: expect.stringContaining('"chat:8065"'),
+      }),
+    );
+  });
 });
 
 describe('old settings (O3)', () => {
