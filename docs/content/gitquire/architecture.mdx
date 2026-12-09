@@ -60,7 +60,7 @@ port from `server.ts`. Without host settings it shows a setup page instead (`set
   application; the callback stores the account in a signed session cookie (`door-session.ts`).
   A person can be signed in with several hosts at once.
 - **Access.** `access.ts` asks the host what access the person has to the wiki's repository and
-  caches the answer for five minutes. A person opens a wiki only while they can write to its
+  caches the answer for five minutes by default (`GITQUIRE_ACCESS_CHECK_SECONDS`). A person opens a wiki only while they can write to its
   repository; the Admin or Maintain role on GitHub
   (on Forgejo, admin access) makes the person a wiki administrator.
 - **Wiki routing.** Wiki addresses look like `/w/<host>/<owner>/<repo>/…` (`translate.ts`). A
@@ -94,14 +94,14 @@ process answers, and stops it gracefully.
   process with only the settings listed in `wikiEnv`.
 - **Heap limit.** Each process gets `--max-old-space-size` from `GITQUIRE_PROCESS_HEAP_MB`
   (default 256 MB, `0` for no limit), so one large wiki cannot take the whole container.
-- **Sleep.** A wiki nobody used for 30 minutes is stopped, but only after its stop-state route says
+- **Sleep.** A wiki nobody used for 30 minutes (by default, `GITQUIRE_WIKI_IDLE_MINUTES`) is stopped, but only after its stop-state route says
   everything is pushed and clean (`process-pool/stop-state.ts`). An open WebSocket keeps it awake.
 - **Memory.** The front door reads the container's cgroup memory (`process-pool/memory.ts`). Before
   it starts another wiki or draft above 80 %, it first puts the longest-idle one to sleep; if it
   cannot make room, the visitor gets a "busy, try again in a minute" answer. While memory stays
   above 80 %, it also puts wikis nobody has used for a minute to sleep, every 15 seconds.
 - **Wake.** The next request starts the process again. `front-door/branch-watch.ts` checks every
-  10 minutes whether a sleeping wiki's branch moved on the host and wakes it, so mentions pushed
+  10 minutes by default (`GITQUIRE_BRANCH_WATCH_SECONDS`) whether a sleeping wiki's branch moved on the host and wakes it, so mentions pushed
   through Git still reach people.
 - **Stop.** On `docker stop`, each process pushes what is not pushed yet (`pushBeforeStop` in
   `server-factory.ts`).
