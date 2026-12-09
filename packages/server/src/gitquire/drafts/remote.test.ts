@@ -139,3 +139,31 @@ describe('review mirror seam', () => {
     ).toBeUndefined();
   });
 });
+
+describe('adopted pull requests', () => {
+  it('publishes through a squash merge on the host and never deletes the branch', async () => {
+    const merged: unknown[] = [];
+    const deleted: string[] = [];
+    const host: GitHubDraftsClient = {
+      ...client([], new GitHubRequestError(500, 'x')),
+      branchSha: async (branch) => (branch === 'docs/typos' ? 'h'.repeat(40) : 'm'.repeat(40)),
+      deleteBranch: async (branch) => {
+        deleted.push(branch);
+      },
+      closePull: () => Promise.reject(new Error('must not close')),
+      mergePull: async (number, input) => {
+        merged.push([number, input]);
+        return { ok: true };
+      },
+    };
+    const remote = gitHubRemote(host, repo, 'https://github.com', git);
+    const adopted = { ...draft(), branch: 'docs/typos', pull: 12, adopted: true };
+    expect(await remote.publish(adopted, 'Fix typos', { name: 'Bob', email: 'b@x' })).toEqual({
+      ok: true,
+      sha: 'm'.repeat(40),
+    });
+    expect(merged).toEqual([[12, { title: 'Fix typos (#12)', sha: 'h'.repeat(40) }]]);
+    await remote.close(adopted);
+    expect(deleted).toEqual([]);
+  });
+});

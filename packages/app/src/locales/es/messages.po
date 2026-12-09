@@ -997,6 +997,9 @@ msgstr "Los filtros de vista ocultan todos los archivos."
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1367,6 +1370,9 @@ msgstr "Se conservaron ambas versiones en {fileName}. Una sincronización lo cam
 
 msgid "Branch"
 msgstr "Rama"
+
+msgid "branch {0}"
+msgstr ""
 
 msgid "breadcrumb"
 msgstr "ruta de navegación"
@@ -2140,6 +2146,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "No se pudo abrir el documento"
 
+msgid "Couldn't open it as a draft."
+msgstr ""
+
 msgid "Couldn't prepare this project for publish."
 msgstr "No se pudo preparar este proyecto para publicarlo."
 
@@ -2639,6 +2648,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3467,6 +3479,9 @@ msgstr "El formato se veía mal"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "La respuesta de enlaces salientes no tenía la forma esperada."
+
+msgid "from a fork"
+msgstr ""
 
 msgid "From template"
 msgstr "Desde plantilla"
@@ -5342,6 +5357,9 @@ msgstr "Abrir el panel de actividad de {tooltipName}, que está editando {realCu
 msgid "Open agents"
 msgstr "Abrir agentes"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "Abrir la pizarra"
 
@@ -5862,6 +5880,15 @@ msgstr "Valor de la propiedad"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "Rama protegida: no se puede hacer push"
 
@@ -5912,6 +5939,9 @@ msgstr "Pull y Push"
 
 msgid "Pull brings in"
 msgstr "Pull trae"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "Traído {pulled}"
@@ -6365,6 +6395,9 @@ msgid "Review “{title}”"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "review only: changes come from another repository"
 msgstr ""
 
 msgid "Review thread"
@@ -8388,6 +8421,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "Esperando la autorización"
 
+msgid "Waiting for me"
+msgstr ""
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -8642,6 +8678,9 @@ msgstr "Tu URL remota indica {declaredLogin}, pero no se pudieron usar las crede
 
 msgid "Your repositories"
 msgstr "Tus repositorios"
+
+msgid "your review is requested"
+msgstr ""
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "Tus consultas de búsqueda y el texto completo de las páginas que coinciden se envían a tu proveedor de embeddings (OpenAI por defecto) para calcular los embeddings."

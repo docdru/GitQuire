@@ -43,6 +43,7 @@ export interface DraftRecord {
   reviews: DraftReview[];
   requests: ReviewRequest[];
   agentFor?: number;
+  adopted?: boolean;
   closedAt?: string;
   closedBy?: DraftPerson;
 }
@@ -73,6 +74,16 @@ export function uniqueSlug(title: string, taken: (slug: string) => boolean): str
 }
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const PROPOSAL_SLUG_RE = /^pr-([1-9][0-9]{0,8})$/;
+
+export function proposalSlug(number: number): string {
+  return `pr-${number}`;
+}
+
+export function proposalNumber(slug: string): number | undefined {
+  const match = PROPOSAL_SLUG_RE.exec(slug);
+  return match === null ? undefined : Number(match[1]);
+}
 
 export function isSlug(value: unknown): value is string {
   return typeof value === 'string' && SLUG_RE.test(value);

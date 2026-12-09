@@ -29,6 +29,8 @@ import {
   isSlug,
   servedByLive,
 } from './model.ts';
+import type { Proposals } from './proposals.ts';
+import { handleProposalRequest, proposalPathSlug } from './proposals-http.ts';
 import { DraftError, type DraftService } from './service.ts';
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024;
@@ -47,6 +49,7 @@ export interface DraftsHttpDeps {
   agentOwner: (req: IncomingMessage) => SessionUser | undefined;
   log: GateLogger;
   reviews?: ReviewService;
+  proposals?: Proposals;
 }
 
 export interface DraftsHttp {
@@ -245,6 +248,35 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
       if (wanted !== null) service.requireOpen(wanted);
       lastView.set(user.id, wanted);
       sendJson(res, 200, { viewing: wanted }, viewHeaders(wanted));
+      return;
+    }
+
+    if (path === '/api/gitquire/drafts/proposals' && method === 'GET') {
+      sendJson(res, 200, {
+        host: deps.proposals?.host ?? null,
+        proposals: deps.proposals === undefined ? [] : await deps.proposals.list(user),
+      });
+      return;
+    }
+    const proposalSlug = proposalPathSlug(path);
+    if (
+      proposalSlug !== undefined &&
+      deps.proposals !== undefined &&
+      openDraft(proposalSlug) === undefined
+    ) {
+      await handleProposalRequest(
+        {
+          proposals: deps.proposals,
+          drafts: service,
+          reviews: deps.reviews,
+          user,
+          readBody: () => readBody(req),
+        },
+        req,
+        res,
+        path,
+        proposalSlug,
+      );
       return;
     }
 

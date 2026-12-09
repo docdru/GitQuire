@@ -993,6 +993,9 @@ msgstr "Semua berkas disembunyikan oleh filter tampilan."
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1363,6 +1366,9 @@ msgstr "Kedua versi dipertahankan di {fileName}. Sinkronisasi mengubahnya di tem
 
 msgid "Branch"
 msgstr "Cabang"
+
+msgid "branch {0}"
+msgstr ""
 
 msgid "breadcrumb"
 msgstr "remah roti"
@@ -2136,6 +2142,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "Dokumen tidak bisa dibuka"
 
+msgid "Couldn't open it as a draft."
+msgstr ""
+
 msgid "Couldn't prepare this project for publish."
 msgstr "Tidak dapat menyiapkan proyek ini untuk diterbitkan."
 
@@ -2635,6 +2644,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3463,6 +3475,9 @@ msgstr "Format terlihat salah"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "Respons tautan keluar tidak sesuai bentuk yang diharapkan."
+
+msgid "from a fork"
+msgstr ""
 
 msgid "From template"
 msgstr "Dari templat"
@@ -5338,6 +5353,9 @@ msgstr "Buka panel aktivitas untuk {tooltipName}, yang sedang menyunting {realCu
 msgid "Open agents"
 msgstr "Buka agen"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "Buka papan"
 
@@ -5858,6 +5876,15 @@ msgstr "Nilai properti"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "Cabang terlindungi — tidak bisa push"
 
@@ -5908,6 +5935,9 @@ msgstr "Pull dan Push"
 
 msgid "Pull brings in"
 msgstr "Pull membawa"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "Ditarik {pulled}"
@@ -6361,6 +6391,9 @@ msgid "Review “{title}”"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "review only: changes come from another repository"
 msgstr ""
 
 msgid "Review thread"
@@ -8384,6 +8417,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "Menunggu otorisasi"
 
+msgid "Waiting for me"
+msgstr ""
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -8638,6 +8674,9 @@ msgstr "URL remote Anda menyebut {declaredLogin}, tetapi kredensial akun itu tid
 
 msgid "Your repositories"
 msgstr "Repositori Anda"
+
+msgid "your review is requested"
+msgstr ""
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "Kueri pencarian Anda dan teks lengkap halaman yang cocok dikirim ke penyedia embedding Anda (OpenAI secara bawaan) untuk menghitung embedding."

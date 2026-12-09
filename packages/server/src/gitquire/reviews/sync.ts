@@ -47,7 +47,7 @@ export interface ReviewSyncDeps {
   store: ReviewStore;
   syncStore: ReviewSyncStore;
   api: HostReviewApi | undefined;
-  remoteHead: (branch: string) => Promise<string | undefined>;
+  remoteHead: (branch: string, slug: string) => Promise<string | undefined>;
   openPull: (slug: string) => Promise<number | undefined>;
   pushDraft?: (slug: string) => Promise<void>;
   localHead: (slug: string) => string | undefined;
@@ -240,7 +240,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
 
   async function remoteHead(ctx: RunContext): Promise<string | undefined> {
     if (ctx.head === undefined) {
-      const head = await deps.remoteHead(ctx.draft.branch);
+      const head = await deps.remoteHead(ctx.draft.branch, ctx.draft.slug);
       if (head !== undefined && COMMIT_SHA_RE.test(head)) ctx.head = head;
     }
     return ctx.head;

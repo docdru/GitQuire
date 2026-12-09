@@ -997,6 +997,9 @@ msgstr "所有文件都被视图筛选条件隐藏了。"
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1367,6 +1370,9 @@ msgstr "{fileName} 中保留了两个版本。一次同步在与这里相同的�
 
 msgid "Branch"
 msgstr "分支"
+
+msgid "branch {0}"
+msgstr ""
 
 msgid "breadcrumb"
 msgstr "面包屑导航"
@@ -2140,6 +2146,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "无法打开文档"
 
+msgid "Couldn't open it as a draft."
+msgstr ""
+
 msgid "Couldn't prepare this project for publish."
 msgstr "无法为发布准备此项目。"
 
@@ -2639,6 +2648,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3467,6 +3479,9 @@ msgstr "排版看起来不对"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "出链响应的结构与预期不符。"
+
+msgid "from a fork"
+msgstr ""
 
 msgid "From template"
 msgstr "来自模板"
@@ -5342,6 +5357,9 @@ msgstr "打开 {tooltipName} 的活动面板，它正在编辑 {realCurrentDoc}"
 msgid "Open agents"
 msgstr "打开智能体"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "打开画板"
 
@@ -5862,6 +5880,15 @@ msgstr "属性值"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "受保护分支——无法推送"
 
@@ -5912,6 +5939,9 @@ msgstr "拉取并推送"
 
 msgid "Pull brings in"
 msgstr "拉取带来"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "{pulled}拉取"
@@ -6365,6 +6395,9 @@ msgid "Review “{title}”"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "review only: changes come from another repository"
 msgstr ""
 
 msgid "Review thread"
@@ -8388,6 +8421,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "正在等待授权"
 
+msgid "Waiting for me"
+msgstr ""
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -8642,6 +8678,9 @@ msgstr "你的远程 URL 中指定了 {declaredLogin}，但无法使用该账户
 
 msgid "Your repositories"
 msgstr "你的仓库"
+
+msgid "your review is requested"
+msgstr ""
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "你的搜索查询和匹配页面的全文会发送到你的嵌入服务提供方（默认是 OpenAI）来计算嵌入向量。"

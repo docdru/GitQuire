@@ -103,3 +103,66 @@ describe('Forgejo pulls client', () => {
     ]);
   });
 });
+
+describe('Forgejo merge of an adopted pull request', () => {
+  function merging(answers: Array<{ status: number; body?: unknown }>, calls: Call[]) {
+    return createForgejoPullsClient(
+      { owner: 'team', name: 'wiki' },
+      {
+        token: () => 'limited',
+        apiUrl: API,
+        mergeWaitMs: 0,
+        retry: { delaysMs: [] },
+        fetch: (async (input: string | URL | Request, init?: RequestInit) => {
+          calls.push({
+            method: init?.method ?? 'GET',
+            path: String(input).replace(API, ''),
+            body: init?.body === undefined ? undefined : JSON.parse(String(init.body)),
+          });
+          const answer = answers.shift() ?? { status: 500 };
+          return new Response(answer.body === undefined ? null : JSON.stringify(answer.body), {
+            status: answer.status,
+          });
+        }) as typeof fetch,
+      },
+    );
+  }
+
+  it('squash-merges with the title and retries while Forgejo checks mergeability', async () => {
+    const calls: Call[] = [];
+    const forgejo = merging([{ status: 405 }, { status: 200 }], calls);
+    expect(await forgejo.mergePull?.(4, { title: 'Notes (#4)', sha: 'h1' })).toEqual({ ok: true });
+    expect(calls[1]).toEqual({
+      method: 'POST',
+      path: '/repos/team/wiki/pulls/4/merge',
+      body: { Do: 'squash', MergeTitleField: 'Notes (#4)', head_commit_id: 'h1' },
+    });
+  });
+
+  it('reads the pull request after refusals: merged is published, otherwise a conflict', async () => {
+    const refused = Array.from({ length: 5 }, () => ({ status: 405 }));
+    const merged = merging(
+      [...refused, { status: 200, body: { state: 'closed', merged: true } }],
+      [],
+    );
+    expect(await merged.mergePull?.(4, { title: 't' })).toEqual({ ok: true });
+    const stuck = merging(
+      [...refused, { status: 200, body: { state: 'open', merged: false, mergeable: false } }],
+      [],
+    );
+    expect(await stuck.mergePull?.(4, { title: 't' })).toMatchObject({
+      ok: false,
+      reason: 'conflict',
+    });
+  });
+
+  it('lists the changed files of a pull request', async () => {
+    const calls: Call[] = [];
+    const forgejo = merging(
+      [{ status: 200, body: [{ filename: 'a.md', status: 'changed' }] }],
+      calls,
+    );
+    expect(await forgejo.pullFiles?.(4)).toEqual([{ path: 'a.md', change: 'modified' }]);
+    expect(calls[0]?.path).toBe('/repos/team/wiki/pulls/4/files?limit=100');
+  });
+});
