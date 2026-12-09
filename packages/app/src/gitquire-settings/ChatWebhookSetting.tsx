@@ -164,6 +164,19 @@ function ChatWebhookChoices({
     ).format(date);
   };
 
+  async function switchTo(mode: 'server' | 'off') {
+    setChoice(mode);
+    setBusy(true);
+    try {
+      await onWritten(await saveChatWebhook({ mode }));
+      setConfirmSwitch(null);
+    } catch (err) {
+      setChoice(hook.mode);
+      toast.error(problemText(err, t));
+    }
+    setBusy(false);
+  }
+
   async function choose(next: string) {
     const mode = next as ChatWebhookMode;
     setOutcome(null);
@@ -177,19 +190,6 @@ function ChatWebhookChoices({
       return;
     }
     await switchTo(mode);
-  }
-
-  async function switchTo(mode: 'server' | 'off') {
-    setChoice(mode);
-    setBusy(true);
-    try {
-      await onWritten(await saveChatWebhook({ mode }));
-      setConfirmSwitch(null);
-    } catch (err) {
-      setChoice(hook.mode);
-      toast.error(problemText(err, t));
-    }
-    setBusy(false);
   }
 
   async function sendSavedTest() {
