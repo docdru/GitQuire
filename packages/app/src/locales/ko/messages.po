@@ -1975,6 +1975,9 @@ msgstr "동기화 환경설정을 저장할 수 없습니다: {detail}"
 msgid "Could not start creating a new item"
 msgstr "새 항목 만들기를 시작하지 못했습니다"
 
+msgid "Could not update links to the renamed heading"
+msgstr "이름이 바뀐 제목으로 가는 링크를 업데이트할 수 없습니다"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "다른 페이지에서 이름이 바뀐 제목으로 가는 링크를 업데이트할 수 없습니다"
 
