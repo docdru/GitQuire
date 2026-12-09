@@ -137,6 +137,21 @@ describe('renaming a heading', () => {
     expect(sent).toEqual([]);
   });
 
+  test('a rename made in source mode reaches this editor through Y and is left to source mode', async () => {
+    const e = await mount('## Install\n\nSee [[#install]].\n');
+    e.view.dispatch(
+      e.state.tr.setSelection(TextSelection.create(e.state.doc, headingEnd(e, 'Install'))),
+    );
+    const tr = e.state.tr.insertText(' it', headingEnd(e, 'Install'));
+    tr.setMeta(ySyncPluginKey, { isChangeOrigin: true, isUndoRedoOperation: false });
+    e.view.dispatch(tr);
+    moveToEnd(e);
+    e.view.dom.dispatchEvent(new FocusEvent('blur'));
+    await settle();
+    expect(sent).toEqual([]);
+    expect(saved(e)).toBe('## Install it\n\nSee [[#install]].\n');
+  });
+
   test('a new duplicate above shifts the old heading’s slug, and links follow it', async () => {
     const e = await mount('## Intro\n\nSee [[#intro]].\n');
     e.commands.insertContentAt(0, {
