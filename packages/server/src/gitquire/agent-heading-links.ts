@@ -92,12 +92,10 @@ interface HeadingChanges {
 export function headingChangesBetween(before: string, after: string): HeadingChanges {
   const none: HeadingChanges = { renames: [], removedSlugs: [] };
   if (before === after) return none;
-  const beforeBody = stripFrontmatter(before).body;
-  const afterBody = stripFrontmatter(after).body;
-  if (beforeBody === afterBody) return none;
+  if (stripFrontmatter(before).body === stripFrontmatter(after).body) return none;
   try {
-    const beforeHeadings = markdownHeadings(beforeBody);
-    const afterHeadings = markdownHeadings(afterBody);
+    const beforeHeadings = markdownHeadings(before);
+    const afterHeadings = markdownHeadings(after);
     const renames = detectHeadingRenamesBetween(beforeHeadings, afterHeadings);
     const kept = new Set(afterHeadings.map((heading) => heading.slug));
     const renamed = new Set(renames.map((change) => change.fromSlug));

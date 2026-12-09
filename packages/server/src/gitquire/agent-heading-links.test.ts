@@ -47,6 +47,19 @@ describe('headingChangesBetween', () => {
     });
   });
 
+  test('a page whose body starts with a second frontmatter-like block keeps it as a heading', () => {
+    const before = '---\ntitle: x\n---\n---\na: b\n---\n\n## Install\n';
+    const after = '---\ntitle: x\n---\n---\na: c\n---\n\n## Install\n';
+    expect(headingChangesBetween(before, after)).toEqual({
+      renames: [{ fromSlug: 'a-b', toSlug: 'a-c', toText: 'a: c' }],
+      removedSlugs: [],
+    });
+    expect(headingChangesBetween(before, '---\ntitle: x\n---\n---\n\n## Install\n')).toEqual({
+      renames: [],
+      removedSlugs: ['a-b'],
+    });
+  });
+
   test('a change outside the headings finds nothing', () => {
     expect(headingChangesBetween('# A\n\nOne.\n', '# A\n\nTwo.\n')).toEqual({
       renames: [],
