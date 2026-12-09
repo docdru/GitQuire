@@ -275,6 +275,22 @@ describe('workspace review threads', () => {
     expect(unknown.isError).toBe(true);
   });
 
+  test('says when a passage lies beyond the part of a long page it can see', async () => {
+    writeFileSync(join(draftDir, 'hello.md'), `${'word '.repeat(50_000)}\n\nThe very end.\n`);
+    git(
+      ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-qam', 'long'],
+      draftDir,
+    );
+    const result = await workspace({
+      review: 'comment',
+      page: 'hello.md',
+      quote: 'The very end.',
+      body: 'x',
+    });
+    expect(result.isError).toBe(true);
+    expect(result.text).toContain('only its beginning can be quoted');
+  });
+
   test('assistants cannot resolve threads or give verdicts', async () => {
     const created = await workspace({
       review: 'comment',

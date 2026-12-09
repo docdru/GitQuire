@@ -13,6 +13,7 @@ export const INTERNAL = new Map([
   ['GITQUIRE_DRAFT', 'set by an editor for its draft processes'],
   ['GITQUIRE_DRAFT_BASE', 'set by an editor for its draft processes'],
   ['GITQUIRE_DRAFT_TITLE', 'set by an editor for its draft processes'],
+  ['GITQUIRE_LIVE_SOCKET', 'set by an editor for its draft processes'],
   ['GITQUIRE_STOP_DEADLINE_MS', 'set by the front door and editors for the processes they start'],
   [
     'GITQUIRE_INTERNAL_SECRET_FD',

@@ -39,6 +39,9 @@ export const REVIEW_SEPARATE_NOTE =
 
 const CONTEXT_CHARS = 32;
 const SUGGESTION_BODY = 'Suggested change.';
+const CLIPPED_END = '\n…';
+const CLIPPED_NOTE =
+  'This page is long and only its beginning can be quoted here; comment on a passage nearer the top.';
 
 function failure(text: string): ReviewOutcome {
   return { ok: false, text };
@@ -206,7 +209,10 @@ async function startThread(
     return failure(`${page.path} is deleted in this draft; there is no passage to comment on.`);
   }
   const anchored = anchorIn(page.after, args.quote, args.prefix, args.suffix);
-  if (!anchored.ok) return failure(anchored.message);
+  if (!anchored.ok) {
+    const clipped = page.after.endsWith(CLIPPED_END);
+    return failure(clipped ? `${anchored.message} ${CLIPPED_NOTE}` : anchored.message);
+  }
   const body =
     args.body === undefined || args.body.trim() === '' ? SUGGESTION_BODY : args.body.trim();
   const answer = await api('POST', draftPath(args.draft, 'threads'), person, {

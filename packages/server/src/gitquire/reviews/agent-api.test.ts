@@ -22,10 +22,10 @@ afterEach(async () => {
 });
 
 describe('live review API for assistants', () => {
-  it('prefers the live process socket a draft editor was given over its own', () => {
-    expect(liveSocketOf({ GITQUIRE_SOCKET: '/own.sock', GITQUIRE_LIVE_SOCKET: '/live.sock' })).toBe(
-      '/live.sock',
-    );
+  it('uses the live process socket, never a draft editor’s own', () => {
+    const inDraft = { GITQUIRE_DRAFT: 'plan', GITQUIRE_SOCKET: '/own.sock' };
+    expect(liveSocketOf({ ...inDraft, GITQUIRE_LIVE_SOCKET: '/live.sock' })).toBe('/live.sock');
+    expect(liveSocketOf(inDraft)).toBeUndefined();
     expect(liveSocketOf({ GITQUIRE_SOCKET: '/own.sock' })).toBe('/own.sock');
     expect(liveSocketOf({})).toBeUndefined();
     expect(liveReviewApi({})).toBeUndefined();
@@ -52,7 +52,7 @@ describe('live review API for assistants', () => {
       });
     });
     await new Promise<void>((resolve) => server?.listen(socket, resolve));
-    const api = liveReviewApi({ GITQUIRE_LIVE_SOCKET: socket });
+    const api = liveReviewApi({ GITQUIRE_DRAFT: 'plan', GITQUIRE_LIVE_SOCKET: socket });
     const answer = await api?.('POST', '/api/gitquire/drafts/plan/threads', ALICE, { body: 'Hi' });
     expect(answer).toEqual({ status: 201, body: { id: 'r-abcdef' } });
     expect(received).toEqual({

@@ -1,6 +1,6 @@
 import { request } from 'node:http';
 import type { SessionUser } from '../access-gate.ts';
-import { LIVE_SOCKET_ENV } from '../drafts/instances.ts';
+import { DRAFT_INSTANCE_ENV, LIVE_SOCKET_ENV } from '../drafts/instances.ts';
 import { internalRequestHeaders } from '../internal-request.ts';
 import { SOCKET_ENV } from '../process-pool/pool.ts';
 import { encodeProxiedUser, PROXIED_PRINCIPAL_HEADER } from '../request-person.ts';
@@ -30,12 +30,14 @@ export function agentReviewHeaders(person: SessionUser): Record<string, string> 
   };
 }
 
+function setting(env: Env, name: string): string | undefined {
+  const value = env[name]?.trim();
+  return value === undefined || value === '' ? undefined : value;
+}
+
 export function liveSocketOf(env: Env): string | undefined {
-  for (const name of [LIVE_SOCKET_ENV, SOCKET_ENV]) {
-    const value = env[name]?.trim();
-    if (value !== undefined && value !== '') return value;
-  }
-  return undefined;
+  if (setting(env, DRAFT_INSTANCE_ENV) !== undefined) return setting(env, LIVE_SOCKET_ENV);
+  return setting(env, SOCKET_ENV);
 }
 
 export function liveReviewApi(env: Env): ReviewApi | undefined {
