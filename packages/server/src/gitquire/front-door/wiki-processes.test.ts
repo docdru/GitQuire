@@ -10,6 +10,7 @@ import {
   MIN_IDLE_BEFORE_MAKING_ROOM_MS,
   ServerBusyError,
 } from '../process-pool/memory.ts';
+import { createStatusEvents, type StatusEvents } from '../status/events.ts';
 import type { AllowedOwners } from './allowed-owners.ts';
 import { createWikiProcesses, WIKI_IDLE_MS, WikiClosedError, wikiEnv } from './wiki-processes.ts';
 import { openWikiTable, type WikiRecord } from './wiki-table.ts';
@@ -25,6 +26,12 @@ const server = http.createServer((req, res) => {
     const ok = req.headers['x-gitquire-internal'] === handed;
     res.writeHead(ok ? 200 : 403, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ pushedAndClean: !require('node:fs').existsSync('DIRTY') }));
+    return;
+  }
+  if (req.url === '/api/gitquire/sync-now' && req.method === 'POST') {
+    const ok = req.headers['x-gitquire-internal'] === handed;
+    res.writeHead(ok ? 200 : 403, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ started: !require('node:fs').existsSync('NO_SYNC') }));
     return;
   }
   res.writeHead(200);
@@ -156,6 +163,10 @@ describe('AI chat key inside a wiki', () => {
   });
 });
 
+function kindsAndTexts(events: StatusEvents): [string, string | undefined, string][] {
+  return events.list().map((event) => [event.kind, event.wiki, event.text]);
+}
+
 function setup(
   options: {
     dirty?: boolean;
@@ -186,6 +197,7 @@ function setup(
     health: async () => answers.health,
   };
   const bootstrapped: string[] = [];
+  const events = createStatusEvents({ now: () => time });
   const processes = createWikiProcesses({
     dataDir: data,
     externalUrl: new URL('https://wiki.example.org'),
@@ -200,6 +212,7 @@ function setup(
       if (options.dirty) writeFileSync(join(dir, 'DIRTY'), '');
     },
     memory: options.memory ?? (() => undefined),
+    events,
     now: () => time,
   });
   cleanup.push(() => processes.stopAll());
@@ -210,6 +223,7 @@ function setup(
     processes,
     answers,
     bootstrapped,
+    events,
     another: (id: number) => table.add({ ...repo, id, name: `wiki${id}` }, 'alice', 0),
     advance: (ms: number) => {
       time += ms;
@@ -239,6 +253,14 @@ describe('wiki processes', () => {
     clean.advance(WIKI_IDLE_MS + 1);
     await clean.processes.sweep();
     expect(clean.processes.isRunning('github-5')).toBe(false);
+    expect(kindsAndTexts(clean.events)).toEqual([
+      [
+        'sleep',
+        'github-5',
+        `Put github/team/wiki to sleep: unused for ${Math.round((WIKI_IDLE_MS + 1) / 60_000)} minutes.`,
+      ],
+      ['start', 'github-5', 'Started github/team/wiki in 0.0 s.'],
+    ]);
 
     const dirty = setup({ dirty: true });
     await dirty.processes.ensure(dirty.wiki);
@@ -253,7 +275,7 @@ describe('wiki processes', () => {
       usedBytes: state.tight && state.running('github-5') ? 850 : 500,
       limitBytes: 1000,
     });
-    const { wiki, processes, advance, another } = setup({ memory });
+    const { wiki, processes, advance, another, events } = setup({ memory });
     state.running = processes.isRunning;
     const second = another(6);
     const third = another(7);
@@ -266,11 +288,19 @@ describe('wiki processes', () => {
     expect(processes.isRunning('github-5')).toBe(false);
     expect(processes.isRunning('github-6')).toBe(true);
     expect(processes.isRunning('github-7')).toBe(true);
+    expect(kindsAndTexts(events).slice(0, 2)).toEqual([
+      ['start', 'github-7', 'Started github/team/wiki7 in 0.0 s.'],
+      [
+        'sleep',
+        'github-5',
+        'Put github/team/wiki to sleep to make room for github/team/wiki7: memory was at 85%.',
+      ],
+    ]);
   });
 
   it('puts running wikis idle for a minute to sleep while memory stays above 80 %', async () => {
     const use = { usedBytes: 0, limitBytes: 1000 };
-    const { wiki, processes, advance, another } = setup({
+    const { wiki, processes, advance, another, events } = setup({
       memory: () => ({
         ...use,
         usedBytes: use.usedBytes - (processes.isRunning('github-5') ? 0 : 200),
@@ -292,6 +322,11 @@ describe('wiki processes', () => {
     expect(processes.isRunning('github-5')).toBe(false);
     expect(processes.isRunning('github-6')).toBe(true);
     expect(processes.isRunning('github-7')).toBe(true);
+    expect(kindsAndTexts(events)[0]).toEqual([
+      'sleep',
+      'github-5',
+      'Put github/team/wiki to sleep: memory was at 90%.',
+    ]);
     release();
   });
 
@@ -335,6 +370,34 @@ describe('wiki processes', () => {
     use.usedBytes = 100;
     await processes.ensure(third);
     expect(processes.isRunning('github-7')).toBe(true);
+  });
+
+  it('puts a wiki to sleep when an admin asks, only when pushed and clean and nobody is connected', async () => {
+    const clean = setup();
+    expect(await clean.processes.sleep('github-5')).toBe('not-running');
+    await clean.processes.ensure(clean.wiki);
+    const release = clean.processes.hold('github-5');
+    expect(await clean.processes.sleep('github-5')).toBe('refused');
+    expect(clean.processes.isRunning('github-5')).toBe(true);
+    release();
+    expect(await clean.processes.sleep('github-5')).toBe('slept');
+    expect(clean.processes.isRunning('github-5')).toBe(false);
+
+    const dirty = setup({ dirty: true });
+    await dirty.processes.ensure(dirty.wiki);
+    expect(await dirty.processes.sleep('github-5')).toBe('refused');
+    expect(dirty.processes.isRunning('github-5')).toBe(true);
+  });
+
+  it('asks a running wiki to sync over its socket with its secret, and never wakes an asleep one', async () => {
+    const { data, wiki, processes, bootstrapped } = setup();
+    expect(await processes.syncNow('github-5')).toBe('asleep');
+    expect(processes.isRunning('github-5')).toBe(false);
+    expect(bootstrapped).toEqual([]);
+    await processes.ensure(wiki);
+    expect(await processes.syncNow('github-5')).toBe('synced');
+    writeFileSync(join(data, 'wikis', 'github-5', 'NO_SYNC'), '');
+    expect(await processes.syncNow('github-5')).toBe('refused');
   });
 
   it('keeps a wiki with an open live-editing connection running', async () => {
@@ -396,6 +459,31 @@ describe('wiki processes', () => {
     expect(processes.isRunning('github-5')).toBe(false);
     table.pinsOn('github').pin('team', 7);
     await expect(processes.ensure(wiki)).resolves.toContain('github-5.sock');
+  });
+
+  it('shows running wikis with last use, holds and pid, read-only, and forgets them once asleep', async () => {
+    const { wiki, processes, advance } = setup();
+    expect(processes.snapshot()).toEqual([]);
+    const opened = processes.ensure(wiki);
+    await Promise.resolve();
+    expect(processes.snapshot().map((live) => live.state)).toEqual(['starting']);
+    await opened;
+    const release = processes.hold('github-5');
+    const [live] = processes.snapshot();
+    expect(live).toMatchObject({
+      key: 'github-5',
+      state: 'running',
+      lastUsedAt: 1_000_000,
+      holds: 1,
+    });
+    expect(live?.pid).toEqual(expect.any(Number));
+    expect(live?.socket.endsWith('github-5.sock')).toBe(true);
+    expect(processes.isRunning('github-5')).toBe(true);
+    release();
+    advance(WIKI_IDLE_MS + 1);
+    await processes.sweep();
+    expect(processes.snapshot()).toEqual([]);
+    expect(processes.lastUsedAt('github-5')).toBe(1_000_000);
   });
 
   it('forgets the secret of a wiki whose process has stopped', async () => {

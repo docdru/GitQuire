@@ -1,6 +1,7 @@
 import { chmodSync, mkdirSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { join, resolve } from 'node:path';
+import { RUNTIME_VERSION } from '../../version-constants.ts';
 import type { GateLogger } from '../access-gate.ts';
 import { deriveChatKeySecret, derivePeopleKeySecret } from '../chat/key-secret.ts';
 import { createAppJwt } from '../github-app.ts';
@@ -17,6 +18,9 @@ import { personSettings } from '../people/settings.ts';
 import { createPeopleStore, frontDoorPeopleRoot } from '../people/store.ts';
 import { createPersonTickets } from '../people/ticket.ts';
 import { ProcessHeapSettingError, processHeapMb } from '../process-pool/pool.ts';
+import { createStatusCollector } from '../status/collector.ts';
+import { createStatusEvents, type StatusEvents, withDisconnectEvents } from '../status/events.ts';
+import { syncSummaryFromState } from '../status/sync-summary.ts';
 import { UploadLimitSettingError, uploadMaxMb } from '../upload-limit.ts';
 import { singleWikiMarker } from '../volume-markers.ts';
 import { createWikiAccess } from './access.ts';
@@ -63,6 +67,7 @@ type Env = Readonly<Record<string, string | undefined>>;
 
 const WIKI_CHECK_MS = 10 * 60 * 1000;
 const MAIL_ROUND_MS = 60 * 1000;
+const STATUS_ROUND_MS = 60 * 1000;
 
 function branchWatchMs(env: Env): number {
   const seconds = Number(env.GITQUIRE_BRANCH_WATCH_SECONDS ?? '');
@@ -74,6 +79,7 @@ interface RunningFrontDoor {
   server: Server;
   port: number;
   stop: () => Promise<void>;
+  events?: StatusEvents;
 }
 
 export function unlistedHostKeys(
@@ -186,7 +192,8 @@ export async function startFrontDoor(
   mkdirSync(join(settings.dataDir, 'server'), { recursive: true, mode: 0o700 });
   chmodSync(join(settings.dataDir, 'server'), 0o700);
   mkdirSync(join(settings.dataDir, 'wikis'), { recursive: true });
-  const table = openWikiTable(wikiTableFile(settings.dataDir));
+  const events = createStatusEvents();
+  const table = withDisconnectEvents(openWikiTable(wikiTableFile(settings.dataDir)), events);
   const listedKeys = settings.hosts.map((host) => host.key);
   const unlisted = [
     ...unlistedHostKeys(
@@ -475,6 +482,7 @@ export async function startFrontDoor(
     tokenSocket: () => tokenSocketPath,
     idleMs: settings.wikiIdleMs,
     heapMb,
+    events,
     log,
   });
   later.check = (wiki) => {
@@ -515,12 +523,32 @@ export async function startFrontDoor(
     sessionUser: (req, hostKey) => doorSessionUser(req, hostKey),
     tickets,
     agentMode: (person) => personSettings(people).agentMode(person),
+    events,
     log,
   });
   agents.sweep.runOnce().catch((err: unknown) => {
     log.warn({ err }, '[gitquire-agents] initial access check failed');
   });
+  const statusCollector = createStatusCollector({
+    version: RUNTIME_VERSION,
+    startedAt: Date.now(),
+    dataDir: settings.dataDir,
+    table,
+    hostOf: (wiki) => hosts.of(wiki),
+    processes,
+    syncSummaryFromState,
+    heapLimitMb: heapMb,
+    mcpSessions: () => agents.mcpSessions(),
+    events,
+  });
+  const statusRounds = setInterval(() => {
+    statusCollector.collect().catch((err: unknown) => {
+      log.warn({ err }, '[gitquire-status] collecting the server status failed');
+    });
+  }, STATUS_ROUND_MS);
+  statusRounds.unref();
   const door = createFrontDoor({
+    collectStatus: statusCollector.collect,
     settings,
     hosts,
     table,
@@ -533,6 +561,7 @@ export async function startFrontDoor(
     wikiRemoved: (key) => forgetWikiMailed(people, key),
     personRoutes,
     appFiles: appFilesFrom(options.appDir, log),
+    events,
     log,
   });
   doorSessionUser = door.sessionUser;
@@ -583,6 +612,7 @@ export async function startFrontDoor(
   return {
     server,
     port: boundPort,
+    events,
     stop: async () => {
       door.setReady(false);
       clearInterval(recheck);
@@ -590,6 +620,7 @@ export async function startFrontDoor(
       clearInterval(usagePurge);
       clearInterval(branchRounds);
       clearInterval(checks);
+      clearInterval(statusRounds);
       await new Promise<void>((resolve) => {
         server.close(() => resolve());
         server.closeAllConnections();
