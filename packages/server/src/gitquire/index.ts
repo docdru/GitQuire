@@ -312,6 +312,7 @@ export function createGitQuireHttp(
     sessionUser: gate?.sessionUser,
     extraMentions: drafts === undefined ? undefined : () => drafts.service.reviewMentions(),
     notify: !isDraftInstance(env),
+    chatSettings: !isDraftInstance(env),
   });
   const chat =
     gate === undefined || isDraftInstance(env)
