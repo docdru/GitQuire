@@ -648,9 +648,6 @@ msgstr ""
 msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
 msgstr "Kuncinya sudah disetel, tetapi penyedia embedding menolaknya atau tidak dapat dihubungi — pencarian kembali ke pencocokan kata kunci. Gunakan <0>Uji koneksi</0> di Endpoint khusus untuk melihat apa yang salah."
 
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "Basis pengetahuan yang mengikuti Open Knowledge Format dari Google, cara bersama untuk menata apa yang Anda tahu. Pilih ini jika Anda ingin catatan Anda bekerja baik dengan alat lain yang memahami format tersebut."
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "Sebuah baris dengan catatan kaki<0><1>[1]</1></0> dan definisi yang ditampilkan di bawah."
 
@@ -1025,9 +1022,6 @@ msgstr "Program lain sedang memakai Git di sini — tunggu sampai selesai, lalu 
 
 msgid "any"
 msgstr "apa saja"
-
-msgid "Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and if a .md of the same name exists, reads that one instead."
-msgstr "File .mdx apa pun. Formatnya hanya .md saja, sehingga pembaca yang memindai .md tidak akan pernah membukanya — dan jika ada .md dengan nama yang sama, maka yang dibaca adalah yang tersebut."
 
 msgid "any doc named {0}"
 msgstr "dokumen mana pun bernama {0}"
@@ -1496,9 +1490,6 @@ msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "Daftar periksa dengan kotak centang."
-
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "Periksa proyek Anda terhadap Open Knowledge Format. Matikan kapan saja di Pengaturan."
 
 msgid "Choose a format from the list."
 msgstr ""
@@ -2436,9 +2427,6 @@ msgstr "Nonaktifkan {0}"
 msgid "Disable {file}"
 msgstr "Nonaktifkan {file}"
 
-msgid "Disable {id}"
-msgstr "Nonaktifkan {id}"
-
 msgid "Disable semantic search"
 msgstr "Nonaktifkan pencarian semantik"
 
@@ -2510,9 +2498,6 @@ msgstr "Panel dokumen"
 
 msgid "Document statistics"
 msgstr "Statistik dokumen"
-
-msgid "Document structure"
-msgstr "Struktur dokumen"
 
 msgid "Document suggestions"
 msgstr "Saran dokumen"
@@ -2809,9 +2794,6 @@ msgstr "Aktifkan {0}"
 msgid "Enable {file}"
 msgstr "Aktifkan {file}"
 
-msgid "Enable {id}"
-msgstr "Aktifkan {id}"
-
 msgid "Enable Auto (Pull and Push)"
 msgstr "Aktifkan Otomatis (Pull dan Push)"
 
@@ -2908,9 +2890,6 @@ msgstr "Galat"
 
 msgid "Escape"
 msgstr "Escape"
-
-msgid "Every concept document carries a non-empty type. This is the whole of OKF's conformance floor — a document with only a type is fully conformant."
-msgstr "Setiap dokumen konsep memiliki tipe yang tidak kosong. Ini adalah keseluruhan batas kesesuaian OKF — dokumen yang hanya memiliki satu jenis sudah sepenuhnya sesuai."
 
 msgid "every doc"
 msgstr "semua dokumen"
@@ -3371,9 +3350,6 @@ msgstr "Respons tautan keluar tidak sesuai bentuk yang diharapkan."
 msgid "From template"
 msgstr "Dari templat"
 
-msgid "Frontmatter"
-msgstr "frontmatter"
-
 msgid "Frontmatter every document created from this template starts with. Values are YAML — a list is <0>[a, b]</0>; <1>{{date}}</1> fills in on create."
 msgstr "Frontmatter yang mengawali setiap dokumen yang dibuat dari templat ini. Nilainya berupa YAML — daftar ditulis <0>[a, b]</0>; <1>{{date}}</1> terisi saat pembuatan."
 
@@ -3769,9 +3745,6 @@ msgstr "Impor sebagai templat"
 msgid "In"
 msgstr ""
 
-msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
-msgstr "Dalam dokumen log: judul entri diawali dengan tanggal ISO YYYY-MM-DD, terbaru terlebih dahulu. Berapa banyak title yang Anda gunakan, dan apakah entri merupakan poin, terserah Anda."
-
 msgid "In a subfolder"
 msgstr "Di subfolder"
 
@@ -3780,9 +3753,6 @@ msgstr ""
 
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "Di chat agen, mengarahkan kursor ke tautan pull request atau issue GitHub meminta statusnya dari GitHub, dengan login GitHub Anda jika GitQuire dapat menggunakannya."
-
-msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
-msgstr "Dalam dokumen indeks: entri berada di bawah judul bagian dan masing-masing membawa tautan. Prosa seputar daftar itu baik-baik saja."
 
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
@@ -3813,9 +3783,6 @@ msgstr "Menambah atau mengurangi indentasi item daftar saat ini."
 
 msgid "Indented blockquote for citations."
 msgstr "Kutipan blok berindentasi untuk mengutip sumber."
-
-msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
-msgstr "Dokumen indeks tidak membawa frontmatter, kecuali dokumen yang ada di akar basis pengetahuan Anda. Dokumen log tidak tercakup — OKF tidak membatasi frontmatter mereka."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "{embedded} dari {total} halaman terindeks."
@@ -3969,9 +3936,6 @@ msgstr "Catat orang dan perusahaan yang bekerja dengan Anda serta pertemuan yang
 
 msgid "Keep: {title}"
 msgstr ""
-
-msgid "Keeps your knowledge base aligned with the Open Knowledge Format."
-msgstr "Menjaga basis pengetahuan Anda tetap selaras dengan Open Knowledge Format."
 
 msgid "Key ending in {keyHint}"
 msgstr "Kunci yang berakhiran {keyHint}"
@@ -5086,9 +5050,6 @@ msgstr "Di {host}"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
-msgstr "Pada indeks root, okf_version ditulis sebagai string yang dikutip seperti \"0.2\". Tanpa tanda kutip, YAML membacanya sebagai angka dan 0.10 diam-diam menjadi 0.1."
-
 msgid "Only collaborators"
 msgstr "Hanya kolaborator"
 
@@ -6065,9 +6026,6 @@ msgstr "Wajib"
 
 msgid "research-note"
 msgstr "catatan-riset"
-
-msgid "Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem, Index.md is read as an ordinary document and loses its meaning."
-msgstr "File yang dicadangkan diberi nama index.md dan log.md dalam huruf kecil. Pada sistem file peka huruf besar-kecil, Index.md dibaca sebagai dokumen biasa dan kehilangan maknanya."
 
 msgid "Reset"
 msgstr "Setel ulang"
@@ -7146,9 +7104,6 @@ msgstr ""
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
 msgstr ""
 
-msgid "The attested-computation contract. Only applies to documents typed Attested Computation, where OKF requires a runtime; ordinary concepts are unaffected."
-msgstr "Kontrak perhitungan yang dibuktikan. Hanya berlaku untuk dokumen yang diketik Attested Computation, dimana OKF memerlukan runtime; konsep biasa tidak terpengaruh."
-
 msgid "The audit could not be completed. Try again."
 msgstr "Audit tidak dapat diselesaikan. Coba lagi."
 
@@ -7278,9 +7233,6 @@ msgstr "Blok properti di bagian atas dokumen ini punya galat format. Beralihlah 
 msgid "The properties changed, but could not be compared — the YAML did not parse. Both versions are shown as written."
 msgstr "Properti berubah, tetapi tidak bisa dibandingkan — YAML gagal diurai. Kedua versi ditampilkan apa adanya."
 
-msgid "The provenance, trust, and lifecycle families: sources, generated, verified, status, and stale_after. Every field is optional, and absence is never an error."
-msgstr "Keluarga asal, kepercayaan, dan siklus hidup: sources, generated, verified, status, dan stale_after. Setiap bidang bersifat opsional, dan ketidakhadiran tidak pernah merupakan kesalahan."
-
 msgid "The provider asks to slow down. Wait a minute and try again."
 msgstr ""
 
@@ -7334,9 +7286,6 @@ msgstr ""
 
 msgid "The server stopped."
 msgstr "Server berhenti."
-
-msgid "The shapes of title, description, resource, and tags when you use them. None are required; declaring one only pins its type, so tags written as a comma-separated string is flagged."
-msgstr "Bentuk title, description, resource, dan tags saat Anda menggunakannya. Tidak ada yang diperlukan; mendeklarasikan satu hanya menyematkan tipenya, jadi tags yang ditulis sebagai string yang dipisahkan koma akan ditandai."
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
@@ -7529,9 +7478,6 @@ msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
-
-msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
-msgstr "Yang ini perlu melihat file Anda, bukan hanya dokumen yang terbuka, sehingga muncul saat Anda menjalankan audit proyek, bukan saat Anda mengetik."
 
 msgid "This pack is already set up here."
 msgstr "Paket ini sudah disiapkan di sini."
@@ -8255,9 +8201,6 @@ msgstr "Tautan wiki"
 
 msgid "Wiki link suggestions"
 msgstr "Saran tautan wiki"
-
-msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
-msgstr "Tautan wiki seperti [[Page]] — cara yang didukung untuk membuat tautan di sini, tetapi pembaca eksternal tidak menyelesaikan apa pun dan memperlihatkan tanda kurung."
 
 msgid "Will be created as <0>{sanitizedName}</0>"
 msgstr "Akan dibuat sebagai <0>{sanitizedName}</0>"

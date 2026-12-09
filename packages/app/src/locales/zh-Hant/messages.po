@@ -652,9 +652,6 @@ msgstr ""
 msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
 msgstr "金鑰已設定，但嵌入服務供應商拒絕了它或無法連線——搜尋已退回關鍵字比對。可在「自訂端點」下用<0>測試連線</0>看看是哪裡出了問題。"
 
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "遵循 Google Open Knowledge Format 的知識庫，一種整理知識的共通做法。如果你希望自己的筆記能和看得懂這個格式的其他工具好好搭配，請選這個。"
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "一行帶註腳<0><1>[1]</1></0>的文字，定義顯示在下方。"
 
@@ -1029,9 +1026,6 @@ msgstr "另一個程式正在這裡使用 Git——等它完成後再同步一�
 
 msgid "any"
 msgstr "任意"
-
-msgid "Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and if a .md of the same name exists, reads that one instead."
-msgstr "任何 .mdx 文件。此格式僅限 .md，因此掃描 .md 的閱讀器永遠不會開啟它 - 如果存在同名的 .md，則會讀取該檔案。"
 
 msgid "any doc named {0}"
 msgstr "任何名為 {0} 的文件"
@@ -1500,9 +1494,6 @@ msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "帶核取方塊的清單。"
-
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "根據 Open Knowledge Format 檢查您的項目。隨時在“設定”中將其關閉。"
 
 msgid "Choose a format from the list."
 msgstr ""
@@ -2440,9 +2431,6 @@ msgstr "停用 {0}"
 msgid "Disable {file}"
 msgstr "停用 {file}"
 
-msgid "Disable {id}"
-msgstr "停用 {id}"
-
 msgid "Disable semantic search"
 msgstr "關閉語意搜尋"
 
@@ -2514,9 +2502,6 @@ msgstr "文件面板"
 
 msgid "Document statistics"
 msgstr "文件統計"
-
-msgid "Document structure"
-msgstr "文件結構"
 
 msgid "Document suggestions"
 msgstr "文件建議"
@@ -2813,9 +2798,6 @@ msgstr "啟用 {0}"
 msgid "Enable {file}"
 msgstr "啟用 {file}"
 
-msgid "Enable {id}"
-msgstr "啟用 {id}"
-
 msgid "Enable Auto (Pull and Push)"
 msgstr "啟用自動（拉取與推送）"
 
@@ -2912,9 +2894,6 @@ msgstr "錯誤"
 
 msgid "Escape"
 msgstr "Esc"
-
-msgid "Every concept document carries a non-empty type. This is the whole of OKF's conformance floor — a document with only a type is fully conformant."
-msgstr "每個概念文檔都帶有一個非空類型。這是 OKF 的一致性底線的全部 - 只有類型的文檔是完全一致的。"
 
 msgid "every doc"
 msgstr "所有文件"
@@ -3375,9 +3354,6 @@ msgstr "外連連結回應的結構與預期不符。"
 msgid "From template"
 msgstr "來自範本"
 
-msgid "Frontmatter"
-msgstr "frontmatter"
-
 msgid "Frontmatter every document created from this template starts with. Values are YAML — a list is <0>[a, b]</0>; <1>{{date}}</1> fills in on create."
 msgstr "用這個範本建立的每份文件都會以這段 frontmatter 開頭。值使用 YAML——清單寫成 <0>[a, b]</0>；<1>{{date}}</1> 會在建立時填入。"
 
@@ -3773,9 +3749,6 @@ msgstr "當成範本匯入"
 msgid "In"
 msgstr ""
 
-msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
-msgstr "在日誌文件中：條目標題以 ISO YYYY-MM-DD 日期開頭，最新的在前。您使用多少個 title，以及條目是否為項目符號，都取決於您。"
-
 msgid "In a subfolder"
 msgstr "在子資料夾中"
 
@@ -3784,9 +3757,6 @@ msgstr ""
 
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "在智慧代理對話中，把游標停在指向 GitHub 提取要求或議題的連結上時，會向 GitHub 查詢其狀態；GitQuire 能使用你的 GitHub 登入時會以你的身分查詢。"
-
-msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
-msgstr "在索引文件中：條目位於節標題下，每個條目都帶有連結。圍繞列表的散文很好。"
 
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
@@ -3817,9 +3787,6 @@ msgstr "增加或減少目前清單項目的縮排。"
 
 msgid "Indented blockquote for citations."
 msgstr "用來引用的縮排引言區塊。"
-
-msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
-msgstr "索引文件不包含 frontmatter，除了知識庫根目錄中的 frontmatter 。日誌文件不被覆蓋－OKF不限制它們的frontmatter。"
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "已索引 {total} 個頁面中的 {embedded} 個。"
@@ -3973,9 +3940,6 @@ msgstr "記錄你往來的人和公司，以及你們之間的會面。適合用
 
 msgid "Keep: {title}"
 msgstr ""
-
-msgid "Keeps your knowledge base aligned with the Open Knowledge Format."
-msgstr "讓您的知識庫與 Open Knowledge Format 保持一致。"
 
 msgid "Key ending in {keyHint}"
 msgstr "以 {keyHint} 結尾的金鑰"
@@ -5090,9 +5054,6 @@ msgstr "在 {host} 上"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
-msgstr "在根索引上，okf_version 被寫為引號的字串，如 \"0.2\"。不加引號，YAML 將其讀為數字，0.10 默默地變成 0.1。"
-
 msgid "Only collaborators"
 msgstr "僅協作者"
 
@@ -6069,9 +6030,6 @@ msgstr "必填"
 
 msgid "research-note"
 msgstr "research-note"
-
-msgid "Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem, Index.md is read as an ordinary document and loses its meaning."
-msgstr "保留檔案以小寫形式命名為 index.md 和 log.md。在區分大小寫的檔案系統上，Index.md 被當作普通文件讀取並失去其意義。"
 
 msgid "Reset"
 msgstr "重設"
@@ -7150,9 +7108,6 @@ msgstr ""
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
 msgstr ""
 
-msgid "The attested-computation contract. Only applies to documents typed Attested Computation, where OKF requires a runtime; ordinary concepts are unaffected."
-msgstr "經證明的計算合約。僅適用於類型為 Attested Computation 的文檔，其中 OKF 需要 runtime；普通概念不受影響。"
-
 msgid "The audit could not be completed. Try again."
 msgstr "稽核未能完成。請再試一次。"
 
@@ -7282,9 +7237,6 @@ msgstr "這份文件最上面的屬性區塊有格式錯誤。請切換到原始
 msgid "The properties changed, but could not be compared — the YAML did not parse. Both versions are shown as written."
 msgstr "屬性有變更，但無法比較——YAML 解析失敗。兩個版本均按原樣顯示。"
 
-msgid "The provenance, trust, and lifecycle families: sources, generated, verified, status, and stale_after. Every field is optional, and absence is never an error."
-msgstr "來源、信任與生命週期系列：sources、generated、verified、status 和 stale_after。每個欄位都是可選的，缺席絕不是一個錯誤。"
-
 msgid "The provider asks to slow down. Wait a minute and try again."
 msgstr ""
 
@@ -7338,9 +7290,6 @@ msgstr ""
 
 msgid "The server stopped."
 msgstr "伺服器已停止。"
-
-msgid "The shapes of title, description, resource, and tags when you use them. None are required; declaring one only pins its type, so tags written as a comma-separated string is flagged."
-msgstr "使用 title、description、resource 和 tags 時的形狀。不需要；聲明一個僅固定其類型，因此標記為以逗號分隔的字串形式編寫的 tags 。"
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
@@ -7533,9 +7482,6 @@ msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
-
-msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
-msgstr "這個需要查看您的文件，而不僅僅是打開的文檔，因此它會在您執行專案審核時出現，而不是在您鍵入時出現。"
 
 msgid "This pack is already set up here."
 msgstr "這個套件在這裡已經設定好了。"
@@ -8259,9 +8205,6 @@ msgstr "維基連結"
 
 msgid "Wiki link suggestions"
 msgstr "維基連結建議"
-
-msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
-msgstr "像 [[Page]] 這樣的 Wiki 連結 — 一種受支援的連結方式，但外部閱讀器無法解析任何內容並顯示括號。"
 
 msgid "Will be created as <0>{sanitizedName}</0>"
 msgstr "會建立成 <0>{sanitizedName}</0>"

@@ -265,40 +265,6 @@ describe('applySeed — required plugins', () => {
     await rm(projectDir, { recursive: true, force: true });
   });
 
-  async function seedOkfWith(body: string): Promise<{ after: string; enabled: string[] }> {
-    writeFileSync(join(projectDir, '.gitquire', 'config.yml'), body, 'utf-8');
-    const plan = await planSeed({ projectDir, packId: 'okf' });
-    const result = await applySeed(plan, { projectDir, packId: 'okf' });
-    expect(result.errors).toEqual([]);
-    return {
-      after: readFileSync(join(projectDir, '.gitquire', 'config.yml'), 'utf-8'),
-      enabled: result.pluginsEnabled,
-    };
-  }
-
-  test('turns the plugin back on even when the user had switched it off', async () => {
-    const { after, enabled } = await seedOkfWith('contentRules:\n  okf:\n    enabled: false\n');
-
-    expect(enabled).toEqual(['okf']);
-    expect(after).toMatch(/okf:\s*\n\s*enabled: true/);
-  });
-
-  test('leaves the rest of the user config standing', async () => {
-    const { after } = await seedOkfWith(
-      '# my notes\ncontentRules:\n  okf:\n    enabled: false\n  markdownlint:\n    enabled: true\n',
-    );
-
-    expect(after).toContain('# my notes');
-    expect(after).toMatch(/markdownlint:\s*\n\s*enabled: true/);
-  });
-
-  test('re-seeding an already-enabled project writes nothing', async () => {
-    const { after, enabled } = await seedOkfWith('contentRules:\n  okf:\n    enabled: true\n');
-
-    expect(enabled).toEqual([]);
-    expect(after).toBe('contentRules:\n  okf:\n    enabled: true\n');
-  });
-
   test('a pack with no requirement reports none', async () => {
     writeFileSync(join(projectDir, '.gitquire', 'config.yml'), '', 'utf-8');
     const plan = await planSeed({ projectDir, packId: 'knowledge-base' });

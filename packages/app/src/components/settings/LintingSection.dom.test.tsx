@@ -1,9 +1,8 @@
-import { type Config, type ConfigBinding, OKF_RULE_GROUPS, OKF_RULE_IDS } from '@gitquire/core';
+import type { Config, ConfigBinding } from '@gitquire/core';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { isLintPluginOffered } from '@/lib/gitquire/settings-visibility';
 import { LINT_PLUGIN_META } from './lint-plugin-meta';
 import { describedTextOf } from './settings-a11y.test-helper';
 
@@ -98,23 +97,17 @@ vi.doMock('sonner', () => ({
   },
 }));
 
-const {
-  ProjectPluginsManageSection,
-  UserPluginsManageSection,
-  MarkdownlintPluginSection,
-  OkfPluginSection,
-} = await import('./LintingSection');
+const { ProjectPluginsManageSection, UserPluginsManageSection, MarkdownlintPluginSection } =
+  await import('./LintingSection');
 
 interface SliceOverrides {
   markdownlint?: Record<string, unknown>;
-  okf?: Record<string, unknown>;
 }
 
 function configWith(linter: SliceOverrides): Config {
   return {
     contentRules: {
       markdownlint: { enabled: true, ...linter.markdownlint },
-      ...(linter.okf === undefined ? {} : { okf: { enabled: true, ...linter.okf } }),
     },
   } as unknown as Config;
 }
@@ -173,9 +166,7 @@ describe('ProjectPluginsManageSection', () => {
     const list = screen.getByTestId('settings-plugins-list');
     const labelled = (badge: HTMLElement) => badge.closest('label')?.textContent ?? '';
     const tagged = within(list).queryAllByText('Beta').map(labelled).sort();
-    const expected = LINT_PLUGIN_META.filter(isLintPluginOffered)
-      .filter((plugin) => plugin.beta)
-      .map((plugin) => plugin.label);
+    const expected = LINT_PLUGIN_META.filter((plugin) => plugin.beta).map((plugin) => plugin.label);
     expect(tagged).toHaveLength(expected.length);
     for (const label of expected) {
       expect(tagged.some((text) => text.includes(label))).toBe(true);
@@ -204,13 +195,6 @@ describe('ProjectPluginsManageSection', () => {
     expect(calls).toContainEqual({
       contentRules: { markdownlint: { enabled: false } },
     });
-  });
-
-  test('the OKF plugin is not offered in GitQuire', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    render(<ProjectPluginsManageSection />);
-    expect(screen.queryByTestId('settings-plugin-toggle-okf')).toBeNull();
   });
 
   test('enabling a plugin offers its settings panel, and the offer deep-links there', async () => {
@@ -356,119 +340,5 @@ describe('MarkdownlintPluginSection', () => {
     const rules = screen.getByTestId('settings-linting-markdownlint-rules');
     expect(rules.textContent).toContain('.markdownlint.json');
     expect(rules.textContent).toContain('governs linting');
-  });
-});
-
-describe('OkfPluginSection', () => {
-  function renderPanel() {
-    render(
-      <TooltipProvider>
-        <OkfPluginSection />
-      </TooltipProvider>,
-    );
-  }
-
-  test('renders the okf plugin panel with its identity header and concise description', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    renderPanel();
-    const panel = screen.getByTestId('settings-plugin-okf');
-    expect(panel).toBeDefined();
-    expect(within(panel).getByText('OKF')).toBeDefined();
-    expect(screen.getByTestId('settings-scope-badge-project')).toBeDefined();
-    expect(screen.queryByTestId('settings-scope-badge-user')).toBeNull();
-    expect(panel.textContent).toContain(
-      'Keeps your knowledge base aligned with the Open Knowledge Format.',
-    );
-  });
-
-  test('the header carries the Beta tag and a link to the plugin docs', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    renderPanel();
-    const panel = screen.getByTestId('settings-plugin-okf');
-    expect(within(panel).getByText('Beta')).toBeDefined();
-    const docsLink = screen.getByTestId('settings-plugin-okf-title-docs-link');
-    expect(docsLink.getAttribute('href')).toBe(
-      LINT_PLUGIN_META.find((plugin) => plugin.id === 'okf')?.docUrl,
-    );
-  });
-
-  test('renders a switch per registered rule, all on when config says nothing', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    renderPanel();
-    const list = screen.getByTestId('settings-okf-rules-list');
-    for (const id of OKF_RULE_IDS) {
-      const toggle = within(list).getByTestId(`settings-okf-rule-toggle-${id}`);
-      expect(toggle.getAttribute('aria-checked')).toBe('true');
-    }
-    expect(screen.getByTestId('settings-plugin-okf').textContent).toContain(
-      `${OKF_RULE_IDS.length}/${OKF_RULE_IDS.length} on`,
-    );
-  });
-
-  test('rules render inside their declared group, and every rule is reachable through one', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    renderPanel();
-
-    const seen: string[] = [];
-    for (const group of OKF_RULE_GROUPS) {
-      const block = screen.getByTestId(`settings-okf-rule-group-${group.id}`);
-      for (const id of group.ids) {
-        expect(within(block).getByTestId(`settings-okf-rule-toggle-${id}`)).toBeDefined();
-        seen.push(id);
-      }
-      expect(block.textContent?.length ?? 0).toBeGreaterThan(group.ids.join('').length);
-    }
-    expect([...seen].sort()).toEqual([...OKF_RULE_IDS].sort());
-    expect(new Set(seen).size).toBe(seen.length);
-  });
-
-  test('a rule set to false in config renders off, its siblings stay on', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { rules: { 'no-wiki-links': false } } });
-    renderPanel();
-    expect(
-      screen.getByTestId('settings-okf-rule-toggle-no-wiki-links').getAttribute('aria-checked'),
-    ).toBe('false');
-    expect(
-      screen.getByTestId('settings-okf-rule-toggle-index-shape').getAttribute('aria-checked'),
-    ).toBe('true');
-    expect(screen.getByTestId('settings-plugin-okf').textContent).toContain(
-      `${OKF_RULE_IDS.length - 1}/${OKF_RULE_IDS.length} on`,
-    );
-  });
-
-  test('turning a rule off sends that rule as false', async () => {
-    const { binding, calls } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { rules: { 'log-shape': false } } });
-    renderPanel();
-    await userEvent.click(screen.getByTestId('settings-okf-rule-toggle-index-shape'));
-    expect(calls).toContainEqual({
-      contentRules: { okf: { rules: { 'index-shape': false } } },
-    });
-  });
-
-  test('turning a rule back on sends null, which deletes the key', async () => {
-    const { binding, calls } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { rules: { 'index-shape': false } } });
-    renderPanel();
-    await userEvent.click(screen.getByTestId('settings-okf-rule-toggle-index-shape'));
-    expect(calls).toContainEqual({
-      contentRules: { okf: { rules: { 'index-shape': null } } },
-    });
-  });
-
-  test('rule switches are disabled until the config binding is ready', () => {
-    mockProjectBinding = null;
-    mockProjectSynced = false;
-    renderPanel();
-    const toggle = screen.getByTestId('settings-okf-rule-toggle-index-shape') as HTMLButtonElement;
-    expect(toggle.disabled).toBe(true);
   });
 });

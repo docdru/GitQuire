@@ -5,7 +5,6 @@ import {
   BookMarked,
   ChevronDown,
   Compass,
-  FileCheck,
   GitBranch,
   Library,
   Network,
@@ -30,7 +29,6 @@ const PACK_ICONS: Record<GqPackId, React.ComponentType<{ className?: string }>> 
   worldbuilding: Compass,
   'writing-pipeline': PenLine,
   'entity-vault': Network,
-  okf: FileCheck,
 };
 
 function iconForPack(id: string): React.ComponentType<{ className?: string }> {

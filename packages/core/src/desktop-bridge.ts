@@ -101,8 +101,7 @@ export type GqPackId =
   | 'plain-notes'
   | 'worldbuilding'
   | 'writing-pipeline'
-  | 'entity-vault'
-  | 'okf';
+  | 'entity-vault';
 
 export interface GqSeedPackFolderInfo {
   path: string;

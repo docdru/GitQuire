@@ -652,9 +652,6 @@ msgstr ""
 msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
 msgstr "المفتاح مضبوط، لكن مزوّد التضمينات رفضه أو تعذّر الوصول إليه — فعاد البحث إلى مطابقة الكلمات المفتاحية. استخدم <0>اختبار الاتصال</0> ضمن «نقطة نهاية مخصصة» لمعرفة الخطأ."
 
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "قاعدة معرفة تتبع تنسيق Google GitQuire، وهو طريقة مشتركة لتنظيم ما تعرفه. اختر هذا إن أردت أن تعمل ملاحظاتك جيدًا مع أدوات أخرى تفهم التنسيق."
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "سطر مع حاشية<0><1>[1]</1></0> وتعريف معروض أدناه."
 
@@ -1029,9 +1026,6 @@ msgstr "برنامج آخر يستخدم Git هنا — انتظر حتى ينت
 
 msgid "any"
 msgstr "أي"
-
-msgid "Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and if a .md of the same name exists, reads that one instead."
-msgstr "أي ملف .mdx. التنسيق هو .md فقط، لذا فإن القارئ الذي يبحث عن .md لا يفتحه أبدًا - وفي حالة وجود .md بنفس الاسم، يقرأه بدلاً من ذلك."
 
 msgid "any doc named {0}"
 msgstr "أي مستند باسم {0}"
@@ -1500,9 +1494,6 @@ msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "قائمة تحقق بمربعات اختيار."
-
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "يتحقق من مشروعك مقابل Open Knowledge Format. قم بإيقاف تشغيله في أي وقت في الإعدادات."
 
 msgid "Choose a format from the list."
 msgstr ""
@@ -2440,9 +2431,6 @@ msgstr "تعطيل {0}"
 msgid "Disable {file}"
 msgstr "تعطيل {file}"
 
-msgid "Disable {id}"
-msgstr "تعطيل {id}"
-
 msgid "Disable semantic search"
 msgstr "تعطيل البحث الدلالي"
 
@@ -2514,9 +2502,6 @@ msgstr "لوحات المستند"
 
 msgid "Document statistics"
 msgstr "إحصاءات المستند"
-
-msgid "Document structure"
-msgstr "هيكل الوثيقة"
 
 msgid "Document suggestions"
 msgstr "اقتراحات المستندات"
@@ -2813,9 +2798,6 @@ msgstr "تفعيل {0}"
 msgid "Enable {file}"
 msgstr "تفعيل {file}"
 
-msgid "Enable {id}"
-msgstr "تمكين {id}"
-
 msgid "Enable Auto (Pull and Push)"
 msgstr "تفعيل تلقائي (سحب ودفع)"
 
@@ -2912,9 +2894,6 @@ msgstr "خطأ"
 
 msgid "Escape"
 msgstr "إفلات"
-
-msgid "Every concept document carries a non-empty type. This is the whole of OKF's conformance floor — a document with only a type is fully conformant."
-msgstr "تحتوي كل وثيقة مفاهيمية على نوع غير فارغ. هذا هو الحد الأدنى من التوافق الخاص بـ OKF — أي المستند الذي يحتوي على نوع واحد فقط يكون متوافقًا تمامًا."
 
 msgid "every doc"
 msgstr "كل مستند"
@@ -3375,9 +3354,6 @@ msgstr "لم تطابق استجابة الروابط الصادرة الشكل 
 msgid "From template"
 msgstr "من قالب"
 
-msgid "Frontmatter"
-msgstr "frontmatter"
-
 msgid "Frontmatter every document created from this template starts with. Values are YAML — a list is <0>[a, b]</0>; <1>{{date}}</1> fills in on create."
 msgstr "الـ frontmatter الذي يبدأ به كل مستند يُنشأ من هذا القالب. القيم بصيغة YAML — القائمة تُكتب <0>[a, b]</0>؛ و<1>{{date}}</1> يُملأ عند الإنشاء."
 
@@ -3773,9 +3749,6 @@ msgstr "استيراد كقالب"
 msgid "In"
 msgstr ""
 
-msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
-msgstr "في مستند السجل: تبدأ عناوين الإدخال بتاريخ ISO YYYY-MM-DD، الأحدث أولاً. إن عدد titles الذي تستخدمه، وما إذا كانت الإدخالات عبارة عن تعداد نقطي، هو أمر متروك لك."
-
 msgid "In a subfolder"
 msgstr "في مجلد فرعي"
 
@@ -3784,9 +3757,6 @@ msgstr ""
 
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "في محادثة مع وكيل، يؤدي تمرير المؤشر فوق رابط لطلب سحب أو مشكلة على GitHub إلى سؤال GitHub عن حالته، باستخدام تسجيل دخولك إلى GitHub عندما يستطيع GitQuire استخدامه."
-
-msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
-msgstr "في مستند الفهرس: توجد الإدخالات تحت عنوان القسم ويحمل كل منها رابطًا. النثر حول القوائم على ما يرام."
 
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
@@ -3817,9 +3787,6 @@ msgstr "زد أو قلّل إزاحة عنصر القائمة الحالي."
 
 msgid "Indented blockquote for citations."
 msgstr "اقتباس مزاح للاستشهادات."
-
-msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
-msgstr "لا تحمل مستندات الفهرس frontmatter، باستثناء تلك الموجودة في جذر قاعدة المعرفة الخاصة بك. لا تتم تغطية مستندات السجل — OKF لا يقيد frontmatter الخاصة بها."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "تمت فهرسة {embedded} من {total} صفحة."
@@ -3973,9 +3940,6 @@ msgstr "تتبّع الأشخاص والشركات التي تعمل معها و
 
 msgid "Keep: {title}"
 msgstr ""
-
-msgid "Keeps your knowledge base aligned with the Open Knowledge Format."
-msgstr "يحافظ على توافق قاعدة معارفك مع Open Knowledge Format."
 
 msgid "Key ending in {keyHint}"
 msgstr "مفتاح ينتهي بـ {keyHint}"
@@ -5090,9 +5054,6 @@ msgstr "على {host}"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
-msgstr "في الفهرس الجذري، تتم كتابة okf_version كسلسلة مقتبسة مثل \"0.2\". بدون اقتباس، يقرأه YAML كرقم ويصبح 0.10 بصمت 0.1."
-
 msgid "Only collaborators"
 msgstr "المتعاونون فقط"
 
@@ -6069,9 +6030,6 @@ msgstr "مطلوب"
 
 msgid "research-note"
 msgstr "research-note"
-
-msgid "Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem, Index.md is read as an ordinary document and loses its meaning."
-msgstr "تتم تسمية الملفات المحجوزة index.md وlog.md بأحرف صغيرة. في نظام الملفات الحساس لحالة الأحرف، تتم قراءة Index.md كمستند عادي ويفقد معناه."
 
 msgid "Reset"
 msgstr "إعادة تعيين"
@@ -7150,9 +7108,6 @@ msgstr ""
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
 msgstr ""
 
-msgid "The attested-computation contract. Only applies to documents typed Attested Computation, where OKF requires a runtime; ordinary concepts are unaffected."
-msgstr "عقد الحساب المصدق. ينطبق فقط على المستندات المكتوبة Attested Computation، حيث يتطلب OKF runtime؛ المفاهيم العادية لا تتأثر."
-
 msgid "The audit could not be completed. Try again."
 msgstr "تعذّر إتمام المراجعة. أعد المحاولة."
 
@@ -7282,9 +7237,6 @@ msgstr "كتلة الخصائص أعلى هذا المستند بها خطأ ت�
 msgid "The properties changed, but could not be compared — the YAML did not parse. Both versions are shown as written."
 msgstr "تغيّرت الخصائص، لكن تعذّرت المقارنة — لم يُحلَّل YAML. تُعرض النسختان كما كُتبتا."
 
-msgid "The provenance, trust, and lifecycle families: sources, generated, verified, status, and stale_after. Every field is optional, and absence is never an error."
-msgstr "عائلات المصدر والثقة ودورة الحياة: sources، generated، verified، status، وstale_after. كل حقل اختياري، والغياب ليس خطأ أبدًا."
-
 msgid "The provider asks to slow down. Wait a minute and try again."
 msgstr ""
 
@@ -7338,9 +7290,6 @@ msgstr ""
 
 msgid "The server stopped."
 msgstr "توقّف الخادم."
-
-msgid "The shapes of title, description, resource, and tags when you use them. None are required; declaring one only pins its type, so tags written as a comma-separated string is flagged."
-msgstr "أشكال title وdescription وresource وtags عند استخدامها. لا شيء مطلوب. الإعلان عن نوع واحد فقط، لذلك يتم وضع علامة على tags المكتوب كسلسلة مفصولة بفواصل."
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
@@ -7533,9 +7482,6 @@ msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
-
-msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
-msgstr "يحتاج هذا إلى رؤية ملفاتك، وليس فقط المستند المفتوح، لذلك يظهر عند تشغيل تدقيق المشروع وليس أثناء الكتابة."
 
 msgid "This pack is already set up here."
 msgstr "هذه الحزمة مُعدّة هنا بالفعل."
@@ -8259,9 +8205,6 @@ msgstr "رابط ويكي"
 
 msgid "Wiki link suggestions"
 msgstr "اقتراحات روابط الويكي"
-
-msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
-msgstr "روابط Wiki مثل [[Page]] — طريقة مدعومة للربط هنا، لكن القارئ الخارجي لا يحل أي شيء ويعرض الأقواس."
 
 msgid "Will be created as <0>{sanitizedName}</0>"
 msgstr "سيُنشأ باسم <0>{sanitizedName}</0>"

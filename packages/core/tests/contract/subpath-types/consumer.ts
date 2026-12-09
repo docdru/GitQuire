@@ -277,8 +277,6 @@ export type {
 } from '@gitquire/core/markdown/html-to-mdast';
 export type {
   AppliesToPatternSummary,
-  assertNeverOkfRuleGroupId,
-  assertNeverOkfRuleId,
   compileAppliesTo,
   countDiagnosticsBySource,
   DEFAULT_LINKS_VALIDATION,
@@ -295,7 +293,6 @@ export type {
   isFrontmatterSchemaAsset,
   isFrontmatterScoped,
   isMarkdownlintJsonConfig,
-  isOkfRuleEnabled,
   LINT_PLUGINS,
   LinksValidationSetting,
   LintConfigResponse,
@@ -312,10 +309,6 @@ export type {
   MarkdownlintRuleSetting,
   MarkdownlintRuleSeverity,
   MarkdownlintRuleWriteValue,
-  OKF_RULE_GROUPS,
-  OKF_RULE_IDS,
-  OkfRuleGroupId,
-  OkfRuleId,
   PersistedLinterConfig,
   RULE_DISPLAY_CATEGORIES,
   RuleCatalogEntry,

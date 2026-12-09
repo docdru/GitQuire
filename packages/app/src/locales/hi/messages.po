@@ -648,9 +648,6 @@ msgstr ""
 msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
 msgstr "एक कुंजी सेट है, पर एम्बेडिंग प्रदाता ने उसे अस्वीकार कर दिया या वह पहुँच से बाहर था — खोज कीवर्ड मिलान पर लौट आई। क्या ग़लत हुआ यह देखने के लिए Custom endpoint के नीचे <0>कनेक्शन जाँचें</0> का उपयोग करें।"
 
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "एक ज्ञान आधार जो Google के Open Knowledge Format का पालन करता है, जो आपकी जानकारी को व्यवस्थित करने का एक साझा तरीका है। इसे चुनें यदि आप चाहते हैं कि आपके नोट उन दूसरे टूल के साथ अच्छी तरह काम करें जो इस फ़ॉर्मेट को समझते हैं।"
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "फ़ुटनोट<0><1>[1]</1></0> वाली एक पंक्ति और नीचे दिखाई गई परिभाषा।"
 
@@ -1025,9 +1022,6 @@ msgstr "कोई दूसरा प्रोग्राम यहाँ Git �
 
 msgid "any"
 msgstr "कोई भी"
-
-msgid "Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and if a .md of the same name exists, reads that one instead."
-msgstr "कोई भी .mdx फ़ाइल। प्रारूप केवल .md है, इसलिए .md को स्कैन करने वाला पाठक इसे कभी नहीं खोलता है - और यदि समान नाम का .md मौजूद है, तो इसके बजाय उसे पढ़ता है।"
 
 msgid "any doc named {0}"
 msgstr "{0} नाम का कोई भी दस्तावेज़"
@@ -1496,9 +1490,6 @@ msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "चेकबॉक्स वाली चेकलिस्ट।"
-
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "Open Knowledge Format के विरुद्ध आपके प्रोजेक्ट की जाँच करता है। किसी भी समय सेटिंग में जाकर इसे बंद कर दें."
 
 msgid "Choose a format from the list."
 msgstr ""
@@ -2436,9 +2427,6 @@ msgstr "{0} अक्षम करें"
 msgid "Disable {file}"
 msgstr "{file} अक्षम करें"
 
-msgid "Disable {id}"
-msgstr "{id} को अक्षम करें"
-
 msgid "Disable semantic search"
 msgstr "अर्थ-आधारित खोज अक्षम करें"
 
@@ -2510,9 +2498,6 @@ msgstr "दस्तावेज़ पैनल"
 
 msgid "Document statistics"
 msgstr "दस्तावेज़ आँकड़े"
-
-msgid "Document structure"
-msgstr "दस्तावेज़ संरचना"
 
 msgid "Document suggestions"
 msgstr "दस्तावेज़ सुझाव"
@@ -2809,9 +2794,6 @@ msgstr "{0} सक्षम करें"
 msgid "Enable {file}"
 msgstr "{file} सक्षम करें"
 
-msgid "Enable {id}"
-msgstr "{id} सक्षम करें"
-
 msgid "Enable Auto (Pull and Push)"
 msgstr "स्वचालित (खींचें और भेजें) चालू करें"
 
@@ -2908,9 +2890,6 @@ msgstr "त्रुटि"
 
 msgid "Escape"
 msgstr "Escape"
-
-msgid "Every concept document carries a non-empty type. This is the whole of OKF's conformance floor — a document with only a type is fully conformant."
-msgstr "प्रत्येक अवधारणा दस्तावेज़ एक गैर-रिक्त प्रकार का होता है। यह OKF की संपूर्ण अनुरूपता मंजिल है - केवल एक प्रकार वाला दस्तावेज़ पूरी तरह से अनुरूप है।"
 
 msgid "every doc"
 msgstr "हर दस्तावेज़"
@@ -3371,9 +3350,6 @@ msgstr "आगे जाने वाले लिंक की प्रति�
 msgid "From template"
 msgstr "टेम्पलेट से"
 
-msgid "Frontmatter"
-msgstr "frontmatter"
-
 msgid "Frontmatter every document created from this template starts with. Values are YAML — a list is <0>[a, b]</0>; <1>{{date}}</1> fills in on create."
 msgstr "वह frontmatter जिससे इस टेम्पलेट से बना हर दस्तावेज़ शुरू होता है। मान YAML होते हैं — सूची <0>[a, b]</0> होती है; <1>{{date}}</1> बनाते समय भर जाता है।"
 
@@ -3769,9 +3745,6 @@ msgstr "टेम्पलेट के रूप में आयात कर�
 msgid "In"
 msgstr ""
 
-msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
-msgstr "एक लॉग दस्तावेज़ में: प्रविष्टि शीर्षक ISO YYYY-MM-DD दिनांक के साथ आगे बढ़ते हैं, सबसे पहले नवीनतम। आप कितने title का उपयोग करते हैं, और क्या प्रविष्टियाँ बुलेट हैं, यह आप पर निर्भर है।"
-
 msgid "In a subfolder"
 msgstr "किसी उप-फ़ोल्डर में"
 
@@ -3780,9 +3753,6 @@ msgstr ""
 
 msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 msgstr "एजेंट चैट में, किसी GitHub पुल रिक्वेस्ट या इश्यू के लिंक पर माउस ले जाने पर GitHub से उसकी स्थिति पूछी जाती है, और जब GitQuire आपके GitHub साइन-इन का उपयोग कर सकता है तो आपके रूप में।"
-
-msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
-msgstr "एक सूचकांक दस्तावेज़ में: प्रविष्टियाँ एक अनुभाग शीर्षक के अंतर्गत होती हैं और प्रत्येक में एक लिंक होता है। सूचियों के आसपास गद्य ठीक है."
 
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
@@ -3813,9 +3783,6 @@ msgstr "मौजूदा सूची आइटम को अंदर या 
 
 msgid "Indented blockquote for citations."
 msgstr "उद्धरणों के लिए अंदर की ओर खिसका हुआ ब्लॉककोट।"
-
-msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
-msgstr "आपके ज्ञानकोष के मूल दस्तावेज़ को छोड़कर, अनुक्रमणिका दस्तावेज़ों में कोई frontmatter नहीं होता है। लॉग दस्तावेज़ कवर नहीं किए गए हैं - OKF उनके frontmatter को बाधित नहीं करता है।"
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "{total} में से {embedded} पेज अनुक्रमित।"
@@ -3969,9 +3936,6 @@ msgstr "आप जिन लोगों और कंपनियों के 
 
 msgid "Keep: {title}"
 msgstr ""
-
-msgid "Keeps your knowledge base aligned with the Open Knowledge Format."
-msgstr "आपके ज्ञानकोष को Open Knowledge Format के अनुरूप रखता है।"
 
 msgid "Key ending in {keyHint}"
 msgstr "{keyHint} पर समाप्त होने वाली कुंजी"
@@ -5086,9 +5050,6 @@ msgstr "{host} पर"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
-msgstr "रूट इंडेक्स पर, okf_version को \"0.2\" जैसी उद्धृत स्ट्रिंग के रूप में लिखा जाता है। अउद्धृत, YAML इसे एक संख्या के रूप में पढ़ता है और 0.10 चुपचाप 0.1 बन जाता है।"
-
 msgid "Only collaborators"
 msgstr "केवल सहयोगी"
 
@@ -6065,9 +6026,6 @@ msgstr "आवश्यक"
 
 msgid "research-note"
 msgstr "research-note"
-
-msgid "Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem, Index.md is read as an ordinary document and loses its meaning."
-msgstr "आरक्षित फ़ाइलों को लोअरकेस में index.md और log.md नाम दिया गया है। केस-संवेदी फ़ाइल सिस्टम पर, Index.md को एक सामान्य दस्तावेज़ के रूप में पढ़ा जाता है और इसका अर्थ खो जाता है।"
 
 msgid "Reset"
 msgstr "रीसेट करें"
@@ -7146,9 +7104,6 @@ msgstr ""
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
 msgstr ""
 
-msgid "The attested-computation contract. Only applies to documents typed Attested Computation, where OKF requires a runtime; ordinary concepts are unaffected."
-msgstr "प्रमाणित-गणना अनुबंध। केवल Attested Computation टाइप किए गए दस्तावेज़ों पर लागू होता है, जहां OKF को runtime की आवश्यकता होती है; सामान्य अवधारणाएँ अप्रभावित रहती हैं।"
-
 msgid "The audit could not be completed. Try again."
 msgstr "ऑडिट पूरा नहीं हो सका। फिर कोशिश करें।"
 
@@ -7278,9 +7233,6 @@ msgstr "इस दस्तावेज़ के ऊपर मौजूद प�
 msgid "The properties changed, but could not be compared — the YAML did not parse. Both versions are shown as written."
 msgstr "प्रॉपर्टी बदलीं, पर उनकी तुलना नहीं हो सकी — YAML पार्स नहीं हुआ। दोनों संस्करण जैसे लिखे थे वैसे ही दिखाए जा रहे हैं।"
 
-msgid "The provenance, trust, and lifecycle families: sources, generated, verified, status, and stale_after. Every field is optional, and absence is never an error."
-msgstr "उत्पत्ति, विश्वास और जीवनचक्र परिवार: sources, generated, verified, status, और stale_after। प्रत्येक क्षेत्र वैकल्पिक है, और अनुपस्थिति कभी भी कोई त्रुटि नहीं होती है।"
-
 msgid "The provider asks to slow down. Wait a minute and try again."
 msgstr ""
 
@@ -7334,9 +7286,6 @@ msgstr ""
 
 msgid "The server stopped."
 msgstr "सर्वर बंद हो गया।"
-
-msgid "The shapes of title, description, resource, and tags when you use them. None are required; declaring one only pins its type, so tags written as a comma-separated string is flagged."
-msgstr "जब आप title, description, resource, और tags का उपयोग करते हैं तो उनकी आकृतियाँ। किसी की भी आवश्यकता नहीं है; किसी को घोषित करने से केवल उसके प्रकार का पता चलता है, इसलिए अल्पविराम से अलग की गई स्ट्रिंग के रूप में लिखे गए tags को चिह्नित किया जाता है।"
 
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
@@ -7529,9 +7478,6 @@ msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
-
-msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
-msgstr "इसे आपकी फ़ाइलों को देखने की ज़रूरत है, न कि केवल खुले दस्तावेज़ को, इसलिए यह तब दिखाई देता है जब आप टाइप करते समय प्रोजेक्ट ऑडिट चलाते हैं।"
 
 msgid "This pack is already set up here."
 msgstr "यह पैक यहाँ पहले से सेट अप है।"
@@ -8255,9 +8201,6 @@ msgstr "विकी लिंक"
 
 msgid "Wiki link suggestions"
 msgstr "विकी लिंक सुझाव"
-
-msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
-msgstr "[[Page]] जैसे विकी-लिंक - यहां लिंक करने का एक समर्थित तरीका है, लेकिन एक बाहरी पाठक कुछ भी हल नहीं करता है और कोष्ठक दिखाता है।"
 
 msgid "Will be created as <0>{sanitizedName}</0>"
 msgstr "<0>{sanitizedName}</0> के रूप में बनाया जाएगा"

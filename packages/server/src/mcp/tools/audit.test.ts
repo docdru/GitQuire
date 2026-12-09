@@ -218,7 +218,7 @@ beforeAll(async () => {
             warningCount: 0,
             warnings: Array.from({ length: AUDIT_WARNING_CAP + 5 }, (_, i) =>
               i === AUDIT_WARNING_CAP + 4
-                ? 'source family "okf" validation failed: EACCES'
+                ? 'source family "frontmatter" validation failed: EACCES'
                 : `could not read dir-${i}: EACCES`,
             ),
           });
@@ -495,7 +495,7 @@ describe('audit — degradation visibility', () => {
     const result = await getTool().handler({ path: 'many-warnings' });
     const s = result.structuredContent as { warnings?: string[]; omittedWarningCount?: number };
     expect(s.warnings).toHaveLength(AUDIT_WARNING_CAP);
-    expect(s.warnings?.[0]).toBe('source family "okf" validation failed: EACCES');
+    expect(s.warnings?.[0]).toBe('source family "frontmatter" validation failed: EACCES');
     expect(s.omittedWarningCount).toBe(5);
     expect(result.content[0]?.text ?? '').toContain('… and 5 more warnings');
   });
@@ -537,7 +537,6 @@ describe('audit — output cap', () => {
     expect(text).toContain('… and 3 more problems');
     expect(text).toContain('lint({ document: "doc-00.md" })');
     expect(text).toContain('links({ kind: "dead", sourceDocuments: ["doc-00.md"] })');
-    expect(text).toContain('Project-tree OKF findings remain capped');
     expect(text).toContain('… and 2 more files with problems');
     expect(text).toContain('Narrow path to reduce competing files; per-file caps still apply');
     expect(text).toContain('markdownlint/MD010');

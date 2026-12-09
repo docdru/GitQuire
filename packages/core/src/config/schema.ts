@@ -1023,37 +1023,10 @@ export const ConfigSchema = z.looseObject({
             .default([]),
         })
         .default({ enabled: false, schemas: [] }),
-      okf: z
-        .object({
-          enabled: z
-            .boolean()
-            .register(fieldRegistry, {
-              scope: 'project',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project',
-              description:
-                'Whether the OKF plugin (Open Knowledge Format portability + conformance rules) contributes diagnostics. Advisory warnings; never blocks a write.',
-            })
-            .default(false),
-          rules: z
-            .record(z.string(), z.boolean())
-            .register(fieldRegistry, {
-              scope: 'project',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project',
-              description:
-                'Per-rule opt-outs for the OKF plugin, keyed by rule id (e.g. no-wiki-links). Omit a rule to leave it enabled; set false to silence it while keeping the plugin on.',
-            })
-            .optional(),
-        })
-        .default({ enabled: false }),
     })
     .default({
       markdownlint: { enabled: false },
       frontmatter: { enabled: false, schemas: [] },
-      okf: { enabled: false },
     }),
   validation: z
     .looseObject({

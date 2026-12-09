@@ -9,12 +9,6 @@ describe('resolveLeafSchema', () => {
     expect(resolveLeafSchema(z.set(z.boolean()), ['key'])).toBeUndefined();
   });
 
-  test('resolves boolean content-rule entries without inventing leaf metadata', () => {
-    const path = ['contentRules', 'okf', 'rules', 'custom-rule'];
-    expect(resolveLeafSchema(ConfigSchema, path)?.safeParse(true).success).toBe(true);
-    expect(resolveLeafSchema(ConfigSchema, path)?.safeParse('true').success).toBe(false);
-    expect(getLeafFieldMeta(ConfigSchema, path)).toBeUndefined();
-  });
   test('descends through .default() wrappers to top-level section', () => {
     const leaf = resolveLeafSchema(ConfigSchema, ['content']);
     expect(leaf).toBeDefined();
