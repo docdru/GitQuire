@@ -96,7 +96,7 @@ agent text; it lands last. (There is no WP5: disk edits were dropped, see below.
 
 ## Decisions (owner, 2026-12-08)
 
-- **D1 Matching rule:** conservative. A heading counts as renamed only if it kept its place and level among the other headings.
+- **D1 Matching rule:** conservative. A heading counts as renamed only if it kept its place and level among the other headings. When no heading of the page keeps its text, a heading counts as renamed only if the content below it is unchanged, so a page whose headings were all replaced leaves its links broken.
 - **D2 Pull-only wikis (sync mode `follow`):** no rewrite; links show the missing-heading warning.
 - **D3 After a push:** one GitQuire follow-up commit per pull that fixes the links, pushed back.
   - *As built:* the generator writer makes one history (shadow) commit that carries the subject. The fixed files reach the branch in the normal auto-save commit that the next push carries (in Manual mode, the next manual push).

@@ -158,20 +158,22 @@ function changeBetween(from: HeadingEntry, to: HeadingEntry): HeadingSlugChange 
   };
 }
 
+type AlignableHeading = HeadingEntry & { section?: string };
+
 function gapRenames(
-  oldGap: readonly HeadingEntry[],
-  newGap: readonly HeadingEntry[],
+  oldGap: readonly AlignableHeading[],
+  newGap: readonly AlignableHeading[],
+  anchored: boolean,
 ): HeadingSlugChange[] {
   if (oldGap.length === 0 || oldGap.length !== newGap.length) return [];
   if (oldGap.some((heading, index) => heading.level !== newGap[index]?.level)) return [];
   return oldGap.flatMap((heading, index) => {
     const next = newGap[index];
-    const change = next ? changeBetween(heading, next) : null;
+    if (!next || (!anchored && (heading.section ?? '') !== (next.section ?? ''))) return [];
+    const change = changeBetween(heading, next);
     return change ? [change] : [];
   });
 }
-
-type AlignableHeading = HeadingEntry & { section?: string };
 
 function alignmentKey(heading: AlignableHeading): AlignmentKey {
   return { key: toWikiLinkSlug(heading.text), section: heading.section ?? '' };
@@ -183,12 +185,17 @@ export function detectHeadingRenamesBetween(
 ): HeadingSlugChange[] {
   const pairs = alignByKey(before.map(alignmentKey), after.map(alignmentKey));
   if (pairs === null) return [];
+  const anchored = pairs.length > 0;
   const changes: HeadingSlugChange[] = [];
   let oldStart = 0;
   let newStart = 0;
   for (const pair of [...pairs, { before: before.length, after: after.length }]) {
     changes.push(
-      ...gapRenames(before.slice(oldStart, pair.before), after.slice(newStart, pair.after)),
+      ...gapRenames(
+        before.slice(oldStart, pair.before),
+        after.slice(newStart, pair.after),
+        anchored,
+      ),
     );
     const matchedOld = before[pair.before];
     const matchedNew = after[pair.after];
