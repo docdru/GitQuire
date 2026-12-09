@@ -43,7 +43,7 @@ export function startUiTextHint(): string {
   return `No UI is running for this project. Start one to see the preview: \`${currentCliCommandName()} start\` (terminal), or open the project in OK Electron.`;
 }
 function attachPreviewOnceMessage(): string {
-  return `No browser is attached to the preview. Open the result's \`previewUrl\` (a route on the running UI) in your host's surface, then drive your in-app browser (Claude Code Desktop: \`preview_start({url})\` to open the pane, then \`navigate({url})\` to move; Cursor: \`Navigate\`; Codex desktop: \`@Browser\`); on a stdio CLI with no browser, \`${currentCliCommandName()} open <doc>\`.`;
+  return `No browser is attached to the preview. Append the result's \`previewUrl\` (a route such as \`/#/<doc>\`, with no host) to the wiki's address and open that in your host's surface, then drive your in-app browser (Claude Code Desktop: \`preview_start({url})\` to open the pane, then \`navigate({url})\` to move; Cursor: \`Navigate\`; Codex desktop: \`@Browser\`); on a stdio CLI with no browser, \`${currentCliCommandName()} open <doc>\`.`;
 }
 
 export function buildPreviewAttachWarning(
