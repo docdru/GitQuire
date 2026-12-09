@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { ChatWebhookHostsError, chatWebhookHosts } from '../chat-webhook-hosts.ts';
 import { HostListError, type HostSettings, hostKeys, hostList } from './hosts.ts';
 import { refuseOldSettings, refuseTrailingComments } from './old-settings.ts';
 
@@ -125,6 +126,12 @@ export function resolveFrontDoorSettings(
     throw new FrontDoorConfigError(
       `GITQUIRE_SESSION_SECRET must be at least ${MIN_SESSION_SECRET_LENGTH} characters. Generate one with: openssl rand -hex 32`,
     );
+  }
+  try {
+    chatWebhookHosts(env);
+  } catch (err) {
+    if (err instanceof ChatWebhookHostsError) throw new FrontDoorConfigError(err.message);
+    throw err;
   }
   let externalUrl: URL | undefined;
   if (externalRaw !== undefined) {

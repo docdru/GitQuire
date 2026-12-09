@@ -18,7 +18,6 @@ import {
   type WorkspaceSearchRanking,
   type WorkspaceSearchScope,
 } from '@gitquire/core';
-import { z } from 'zod';
 import { fetchGitHubReference, GitHubRateLimitHolds } from '../github-reference/fetch-reference.ts';
 import { GitHubReferenceCache } from '../github-reference/reference-cache.ts';
 import {
@@ -42,20 +41,6 @@ import { methodRouter } from './method-router.ts';
 import { respondUnsupportedMediaType, withValidation } from './request-validation.ts';
 import { successResponse } from './success-response.ts';
 
-const GeneratedIndexSettingsStatusSchema = z.object({
-  enabled: z.boolean(),
-  active: z.boolean(),
-  git: z.object({
-    state: z.enum(['not-applicable', 'ready', 'missing', 'conflict', 'unavailable']),
-    ownership: z.enum(['open-knowledge', 'existing']).optional(),
-  }),
-  applied: z.boolean().optional(),
-  reason: z.enum(['git-conflict', 'git-unavailable', 'config-write']).optional(),
-});
-const GeneratedIndexSettingsRequestSchema = z.object({ enabled: z.boolean() }).strict();
-
-export type GeneratedIndexSettingsStatus = z.infer<typeof GeneratedIndexSettingsStatusSchema>;
-
 export interface WorkspaceToolsRouteDeps {
   contentDir: string;
   projectDir: string | undefined;
@@ -68,10 +53,6 @@ export interface WorkspaceToolsRouteDeps {
   declaredGitHubHosts: ReadonlySet<string>;
   resolveGitHubToken: ((host: string) => Promise<string | null>) | undefined;
   githubReferenceFetch: typeof fetch | undefined;
-  getGeneratedIndexSettingsStatus: (() => GeneratedIndexSettingsStatus) | undefined;
-  setGeneratedIndexEnabled:
-    | ((enabled: boolean) => Promise<GeneratedIndexSettingsStatus>)
-    | undefined;
 }
 
 function loopbackJsonGate(handler: string): (req: IncomingMessage, res: ServerResponse) => boolean {
@@ -103,8 +84,6 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
     declaredGitHubHosts,
     resolveGitHubToken,
     githubReferenceFetch,
-    getGeneratedIndexSettingsStatus,
-    setGeneratedIndexEnabled,
   } = deps;
 
   const handleSavedThemesList = withValidation(
@@ -561,52 +540,6 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
     },
   );
 
-  const handleGetGeneratedIndexSettings = withValidation(
-    EmptyRequestSchema,
-    async (_req, res) => {
-      if (!getGeneratedIndexSettingsStatus) {
-        errorResponse(res, 404, 'urn:ok:error:not-found', 'Not found.', {
-          handler: 'generated-index-settings-get',
-        });
-        return;
-      }
-      successResponse(
-        res,
-        200,
-        GeneratedIndexSettingsStatusSchema,
-        getGeneratedIndexSettingsStatus(),
-        {
-          handler: 'generated-index-settings-get',
-          extraHeaders: { 'Cache-Control': 'no-store' },
-        },
-      );
-    },
-    { handler: 'generated-index-settings-get', method: 'GET', skipBodyParse: true },
-  );
-
-  const handleSetGeneratedIndexSettings = withValidation(
-    GeneratedIndexSettingsRequestSchema,
-    async (_req, res, body) => {
-      if (!setGeneratedIndexEnabled) {
-        errorResponse(res, 404, 'urn:ok:error:not-found', 'Not found.', {
-          handler: 'generated-index-settings-set',
-        });
-        return;
-      }
-      const result = await setGeneratedIndexEnabled(body.enabled);
-      successResponse(res, 200, GeneratedIndexSettingsStatusSchema, result, {
-        handler: 'generated-index-settings-set',
-        extraHeaders: { 'Cache-Control': 'no-store' },
-      });
-    },
-    { handler: 'generated-index-settings-set', method: 'POST' },
-  );
-
-  const handleGeneratedIndexSettings = methodRouter(
-    { GET: handleGetGeneratedIndexSettings, POST: handleSetGeneratedIndexSettings },
-    { handler: 'generated-index-settings' },
-  );
-
   return createApiRouteGroup(
     {
       '/api/search': handleSearch,
@@ -614,8 +547,7 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
       '/api/github-reference': handleGitHubReference,
       '/api/saved-themes': handleSavedThemesList,
       '/api/saved-theme': handleSavedTheme,
-      '/api/generated-index/settings': handleGeneratedIndexSettings,
     },
-    { mutating: ['/api/saved-theme', '/api/generated-index/settings'] },
+    { mutating: ['/api/saved-theme'] },
   );
 }

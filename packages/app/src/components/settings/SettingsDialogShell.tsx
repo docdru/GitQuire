@@ -308,6 +308,17 @@ function SettingsDialogFrame({
             { id: 'sharing', label: t`Config sharing`, anchor: 'section:sharing' },
           ] satisfies SidebarSubsection[],
         },
+        {
+          id: 'chat-notifications',
+          label: t`Chat notifications`,
+          keywords: [
+            'Slack',
+            'Teams',
+            'Discord',
+            'Mattermost',
+            t({ message: 'webhook', context: 'settings search keyword' }),
+          ],
+        },
         { id: 'plugins-manage', label: t`Plugins` },
         ...(isFileProtocolRenderer ? [] : [{ id: 'link-previews', label: t`Link previews` }]),
         { id: 'project-templates', label: t`Templates` },

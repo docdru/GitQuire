@@ -191,7 +191,6 @@ export interface BootedServer {
   contentDir: string;
   port: number;
   ready: Promise<void>;
-  generatedIndexSweepReady: ServerInstance['generatedIndexSweepReady'];
   degraded: readonly string[];
   didAutoInit: boolean;
   serverInstance: ServerInstance;
@@ -850,7 +849,6 @@ async function bootServerInner(
     contentDir: opts.contentDir,
     port: realPort,
     ready,
-    generatedIndexSweepReady: serverInstance.generatedIndexSweepReady,
     degraded,
     didAutoInit,
     serverInstance,
