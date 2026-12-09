@@ -42,13 +42,6 @@ const ORIGIN_UNDO_CONTRACT: Record<string, UndoRow> = {
     contract:
       'attribution-sweep-coverage.test.ts (identity threading), source-undo-mode-flip.test.ts',
   },
-  GENERATED_ARTIFACT_ORIGIN: {
-    undo: 'system-not-undoable',
-    clearsSourceUndoOnModeReturn: true,
-    why: 'Machine-maintained generated documents are reconciled through a paired system write and are tracked by no UndoManager. The paired write reaches Y.Text(source), so one landing while source mode is inactive clears the source undo history on return.',
-    contract:
-      'generated-artifact.test.ts, server-factory.test.ts (generated index wiring), source-undo-mode-flip.test.ts',
-  },
   MERMAID_SOURCE_ORIGIN: {
     undo: 'system-not-undoable',
     why: 'Full Y.Text(source) seed/reconcile for standalone Mermaid, Excalidraw, and editable-text documents; system origin, markdown bridge gated off. A full replacement clears the Mermaid diagram UndoManager so stale label edits cannot replay into it; the editable-text pane exposes view-local CodeMirror history and the Excalidraw canvas its own scene history, so neither is reached by that clear.',

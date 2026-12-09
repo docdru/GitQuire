@@ -35,13 +35,11 @@ const KNOWN_PAIRED_WRITE_ORIGINS = new Set<string>([
   'ROLLBACK_ORIGIN',
   'FILE_WATCHER_ORIGIN',
   'AGENT_WRITE_ORIGIN',
-  'GENERATED_ARTIFACT_ORIGIN',
 ]);
 
 const KNOWN_PAIRED_WRITE_ORIGIN_PROPS = new Set<string>([
   'session.origin',
   'templateSession.origin',
-  'env.origin',
 ]);
 
 interface TransactCall {

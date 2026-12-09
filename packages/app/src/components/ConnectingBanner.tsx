@@ -81,9 +81,7 @@ export function ConnectingBanner() {
           ) : (
             <Trans>
               Couldn't reach collab server — {errorDetail}. Try{' '}
-              <code className="bg-background/20 px-1 rounded">{cliCommand} status</code> or collect
-              logs with{' '}
-              <code className="bg-background/20 px-1 rounded">{cliCommand} diagnose bundle</code>.
+              <code className="bg-background/20 px-1 rounded">{cliCommand} status</code>.
             </Trans>
           )}
         </span>

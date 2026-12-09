@@ -172,6 +172,9 @@ msgstr "{0, plural, other {專案政策從此次稽核中隱藏了 # 個失效�
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
+
 msgid "{0} added, {1} removed"
 msgstr "新增 {0} 項，移除 {1} 項"
 
@@ -997,6 +1000,9 @@ msgstr "已經有 git 儲存庫了？在這個專案的資料夾中用 <0>git re
 msgid "Already open"
 msgstr "已經開啟"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "發生了非預期的錯誤。"
 
@@ -1209,6 +1215,12 @@ msgstr "自動同步已暫停：你沒有向此儲存庫推送的權限。切換
 
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "自動同步會定期對你的遠端 git 儲存庫執行 fetch、pull 和 push，讓你的編輯在多台電腦之間保持同步。"
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Available"
 msgstr "可用"
@@ -1435,6 +1447,9 @@ msgstr "字元"
 msgid "Chat"
 msgstr ""
 
+msgid "Chat notifications"
+msgstr ""
+
 msgid "Chat with Claude or Mistral about the wiki"
 msgstr ""
 
@@ -1482,6 +1497,9 @@ msgstr "帶核取方塊的清單。"
 
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "根據 Open Knowledge Format 檢查您的項目。隨時在“設定”中將其關閉。"
+
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "選擇顏色"
@@ -2062,8 +2080,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "無法重新讀取檔案。請再試一次。"
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "無法連上協作伺服器——{errorDetail}。可以試試 <0>{cliCommand} status</0>，或使用 <1>{cliCommand} diagnose bundle</1> 收集記錄檔。"
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "無法連上協作伺服器——{errorDetail}。可以試試 <0>{cliCommand} status</0>。"
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "無法連上 GitHub。要再試一次嗎？"
@@ -2807,9 +2825,6 @@ msgstr "啟用自動（僅拉取）"
 msgid "Enable Auto (Pull only)?"
 msgstr "啟用自動（僅拉取）？"
 
-msgid "Enable indexes"
-msgstr "啟用索引"
-
 msgid "Enable plugins"
 msgstr "啟用外掛"
 
@@ -2818,9 +2833,6 @@ msgstr "開啟語意搜尋"
 
 msgid "Enable Themes"
 msgstr "啟用主題"
-
-msgid "Enabling index generation"
-msgstr "啟用索引生成"
 
 msgid "End"
 msgstr ""
@@ -3345,6 +3357,9 @@ msgstr "註腳"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "Format"
+msgstr ""
+
 msgid "Formatting"
 msgstr ""
 
@@ -3378,9 +3393,6 @@ msgstr "遊戲結束 · 按<0>空白鍵</0>再玩一次"
 msgid "General"
 msgstr "一般"
 
-msgid "Generated files"
-msgstr "產生的文件"
-
 msgid "Get an API key"
 msgstr ""
 
@@ -3410,9 +3422,6 @@ msgstr "git 主機"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "還沒設定 git 身分——提交會用預設作者。設定你自己的身分，隊友才看得到你的名字。"
-
-msgid "Git merge rule"
-msgstr "Git 合併規則"
 
 msgid "Git sync"
 msgstr "Git 同步"
@@ -3458,12 +3467,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire 無法連線到專案伺服器以檢查索引維護。專案重新連線後，狀態就會更新。"
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire 在包含 Markdown 的每個資料夾中建立並維護名為 index.md 的導覽檔案。"
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire 沒有為這個主機儲存任何憑證。請在「設定」中新增一個權杖，或者讓 git 使用它已有的憑證。"
 
@@ -3472,9 +3475,6 @@ msgstr "GitQuire 正在使用這個 GitHub 帳戶。"
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire 會持續重試，並在檔案可以讀取後立即顯示這些設定。"
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire 在包含 Markdown 的每個資料夾中維護一個名為 index.md 的導航文件，每個資料夾按類型列出該資料夾的文件並連結到其子資料夾。當您的文件發生更改時，它會重寫這些文件，並且您自己編輯到其中的任何內容都會被替換。"
 
 msgid "GitQuire on GitHub"
 msgstr "GitHub 上的 GitQuire"
@@ -3487,9 +3487,6 @@ msgstr "這台電腦上的 GitQuire 現在是 v{serverVersion}，但這個分頁
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire 會接收透過同步傳入的變更。如果有人直接在伺服器上變更了內容資料夾中的檔案，請在此重新讀取。"
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "當文件變更時，GitQuire 會重寫這些 index.md 文件，因此對它們的手動編輯將會被取代。"
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire 會自動建立提交並推送到你的遠端。如果你不希望 git 記錄中出現自動提交，就不該啟用自動同步。"
@@ -3803,12 +3800,6 @@ msgstr "在索引文件中：條目位於節標題下，每個條目都帶有連
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "在 Git 專案中，GitQuire 會在儲存庫根目錄的 .gitattributes 檔案中新增一條限定範圍的規則，以便合併並行的索引變更。"
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "在 Git 專案中，GitQuire 也新增了一個作用域 .gitattributes 規則，以便在下一次重建之前合併並發索引變更。"
-
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
 
@@ -3838,18 +3829,6 @@ msgstr "用來引用的縮排引言區塊。"
 
 msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
 msgstr "索引文件不包含 frontmatter，除了知識庫根目錄中的 frontmatter 。日誌文件不被覆蓋－OKF不限制它們的frontmatter。"
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "索引維護已暫停，因為另一個 Git 屬性控制 index.md。更新 .gitattributes 以便作用域 index.md 路徑使用 merge=union，然後重試。"
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "索引維護已暫停，因為 GitQuire 無法確認所需的 Git 合併規則。檢查 Git 和 .gitattributes，然後再試一次。"
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "索引維護停止，因為 GitQuire 無法到達專案伺服器。當項目重新連接時重試。"
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "由於無法保存項目設置，索引維護已停止。檢查專案檔案權限，然後重試。"
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "已索引 {total} 個頁面中的 {embedded} 個。"
@@ -4035,6 +4014,9 @@ msgid "Largest files"
 msgstr ""
 
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
+msgstr ""
+
+msgid "Last post on {0}: {1}"
 msgstr ""
 
 msgid "Later"
@@ -4279,12 +4261,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "在每個資料夾中維護 generated 索引？"
-
-msgid "Maintain index.md"
-msgstr "維護index.md"
 
 msgid "Make it an action item"
 msgstr ""
@@ -5093,6 +5069,9 @@ msgstr "物件"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} 的出現位置"
 
+msgid "Off"
+msgstr ""
+
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5141,6 +5120,9 @@ msgstr "僅支援 PNG、JPEG、GIF 和 WebP 圖片（收到 {mimeType}）。"
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "只允許 PNG、JPEG 或 WebP 圖片。"
 
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
+
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "只有目前這份文件用到 <0>#{tag}</0>。"
 
@@ -5151,6 +5133,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5323,6 +5308,9 @@ msgstr "孤立頁"
 
 msgid "Other"
 msgstr "其他"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "其他 Git 主機"
@@ -5582,6 +5570,15 @@ msgstr "外掛"
 
 msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
 msgstr "把語意搜尋指向任何相容 OpenAI 的嵌入端點——自架的伺服器或別家供應商都行。上面的 API 金鑰是給你在這裡設定的端點用的。"
+
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "偏好設定"
@@ -5961,6 +5958,9 @@ msgstr "刪除路徑結尾的斜線。"
 msgid "Remove the spaces at the start or end of the path."
 msgstr "刪除路徑開頭或結尾的空格。"
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "已移除"
 
@@ -6011,6 +6011,9 @@ msgstr "取代"
 
 msgid "Replace {keyName}"
 msgstr "取代 {keyName}"
+
+msgid "Replace address…"
+msgstr ""
 
 msgid "Replace all matches"
 msgstr "取代所有相符項"
@@ -6448,6 +6451,9 @@ msgstr "傳送"
 msgid "Send a new code"
 msgstr ""
 
+msgid "Send a test message"
+msgstr ""
+
 msgid "Send code"
 msgstr ""
 
@@ -6488,6 +6494,9 @@ msgid "Set a monthly spending limit at the provider (links below). It stops the 
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6718,6 +6727,9 @@ msgstr "大小限制"
 msgid "Skip"
 msgstr "略過"
 
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
+
 msgid "Slash command menu"
 msgstr "斜線指令選單"
 
@@ -6847,9 +6859,6 @@ msgstr "起點"
 msgid "Start here: what this is and how it's organized."
 msgstr "從這裡開始：這是什麼，以及它是怎麼安排的。"
 
-msgid "Start maintaining index.md"
-msgstr "開始維護 index.md"
-
 msgid "Start source completion"
 msgstr "啟動原始碼自動完成"
 
@@ -6891,9 +6900,6 @@ msgstr "停止修正檔案"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "停止修正。已經修正好的檔案會維持原狀。"
-
-msgid "Stop maintaining index.md"
-msgstr "停止維護 index.md"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7108,6 +7114,9 @@ msgstr "可用的範本"
 msgid "Test connection"
 msgstr "測試連線"
 
+msgid "Test message sent. Check the channel."
+msgstr ""
+
 msgid "Testing"
 msgstr "正在測試"
 
@@ -7135,6 +7144,9 @@ msgstr "該衝突已不再可用。"
 msgid "That did not go through. Check the server logs and try again."
 msgstr "操作沒有成功。請查看伺服器記錄後再試一次。"
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "無法將這段內容解析為 YAML 或 JSON，請檢查第 {0} 行。"
 
@@ -7155,6 +7167,9 @@ msgstr "解析成功，但這不是 base16 主題。"
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "用這個範本建立的每份文件會得到的 <0>type</0>（例如 <1>research-note</1>）。讓新文件符合 Open Knowledge Format。"
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "代理的人設、價值觀和語氣。"
@@ -7196,6 +7211,9 @@ msgid "The chat could not be deleted."
 msgstr ""
 
 msgid "The chat could not be opened."
+msgstr ""
+
+msgid "The chat setting could not be read."
 msgstr ""
 
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
@@ -7251,9 +7269,6 @@ msgstr "資料夾和範本都已經在這裡了，沒有東西要加。"
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "公式 <0>c = √(a² + b²)</0> 會以行內形式顯示。"
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "索引檔案保留在原處。 GitQuire 僅刪除它所新增的 Git 規則。"
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "介面仍是你先前閱讀的語言。請檢查網路連線，然後重新載入再試一次。"
@@ -7351,6 +7366,9 @@ msgstr "結構描述檔案不存在或載入失敗——新增欄位就會建立
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "伺服器無法讀取此專案的同步狀態，因此已隱藏同步選項。同步狀態一載入完成，選項就會顯示在這裡；關閉並重新開啟設定也會重試。"
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "伺服器有回應，但 server.lock 裡還沒有連接埠"
 
@@ -7375,11 +7393,20 @@ msgstr "隊友第一次開啟此專案時採用的同步模式。它保存在專
 msgid "The template's filename (without `.md`)."
 msgstr "範本的檔案名稱（不含 `.md`）。"
 
+msgid "The test message was not posted: {0}"
+msgstr ""
+
 msgid "The token needs the repo and read:user scopes."
 msgstr "這個權杖需要 repo 和 read:user 權限範圍。"
 
 msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
 msgstr "git 隨權杖一起傳送的使用者名稱。有些主機要求填寫固定值：Bitbucket API 權杖填 <0>x-bitbucket-api-token-auth</0>，Bitbucket 儲存庫或工作區存取權杖填 <1>x-token-auth</1>，GitLab 填 <2>oauth2</2>。Gitea 請填你的 Gitea 使用者名稱。Azure DevOps 可填任意值。"
+
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "工作區在不載入它的情況下開啟，讓應用程式能夠啟動。"
@@ -7430,6 +7457,9 @@ msgid "Thinking…"
 msgstr "思考中…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7522,6 +7552,9 @@ msgstr "這個資料夾還不在 GitHub 上。在推送之前連結不會生效�
 msgid "This GitHub URL can't be shared."
 msgstr "無法分享此 GitHub URL。"
 
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
+
 msgid "This isn’t a regular theme file"
 msgstr "這不是一般的主題檔案"
 
@@ -7606,6 +7639,9 @@ msgstr ""
 msgid "This server does not send mail to that domain."
 msgstr ""
 
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
+msgstr ""
+
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
 msgstr ""
 
@@ -7640,6 +7676,12 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -7758,6 +7800,9 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "此頁面的即時引用過多。此畫板未載入。"
 
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
+
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
@@ -7779,6 +7824,9 @@ msgstr "再試一次"
 msgid "Turn it off any time in Settings."
 msgstr "隨時在“設定”中將其關閉。"
 
+msgid "Turn off"
+msgstr ""
+
 msgid "Turn off auto-sync"
 msgstr "關閉自動同步"
 
@@ -7796,21 +7844,6 @@ msgstr "要開啟語意搜尋嗎？"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "把你讀過的東西變成清楚可信的文章。先存下來源，弄懂它的意思，再留下最終版本，之後就能放心引用。"
-
-msgid "Turning it off"
-msgstr "將其關閉"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "關閉索引維護失敗，因為 GitQuire 無法連線到專案伺服器。專案重新連線後再試一次。"
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "關閉索引維護失敗，因為 GitQuire 無法更新 Git 合併規則。檢查 Git 和 .gitattributes，然後再試一次。"
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "關閉索引維護失敗，因為 .gitattributes 中的 GitQuire 區段已被編輯或不完整。移除該區段，然後再試一次。"
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "關閉索引維護失敗，因為無法儲存專案設定。檢查專案檔案權限，然後再試一次。"
 
 msgid "Type"
 msgstr "類型"
@@ -8043,8 +8076,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "資料夾名稱之間只用一個斜線。"
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "使用對方的版本"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8157,6 +8196,13 @@ msgstr "我們會建立一個儲存庫並開始同步——不必用終端機。
 msgid "We’ll create a safe theme ID from this name."
 msgstr "我們會根據這個名稱建立安全的主題 ID。"
 
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
+
 msgid "What gets created"
 msgstr "會建立什麼"
 
@@ -8207,6 +8253,9 @@ msgstr ""
 
 msgid "Where should it live?"
 msgstr "它應該放在哪裡？"
+
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""
