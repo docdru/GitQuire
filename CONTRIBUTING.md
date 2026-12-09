@@ -165,7 +165,7 @@ you leave a P0 or P1 as it is.
 - The Mistral job needs the repository secret `MISTRAL_API_KEY`, the Claude job
   `ANTHROPIC_API_KEY`. A job whose secret is not set ends green with a notice and posts nothing, so
   adding or removing a secret switches that reviewer on or off. An invalid key fails the job.
-- Pull requests with more than 50 changed files get a "review skipped" comment.
+- Pull requests with more than 250 changed files get a "review skipped" comment. Generated files and translation catalogs do not count.
 
 ## What CI runs
 

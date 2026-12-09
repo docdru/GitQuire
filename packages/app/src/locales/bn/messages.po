@@ -1929,6 +1929,9 @@ msgstr "সিঙ্ক পছন্দ সংরক্ষণ করা যা�
 msgid "Could not start creating a new item"
 msgstr "নতুন আইটেম তৈরি শুরু করা যায়নি"
 
+msgid "Could not update links to the renamed heading"
+msgstr "নতুন নাম দেওয়া শিরোনামের লিংক হালনাগাদ করা যায়নি"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "অন্য পাতাগুলোতে নতুন নাম দেওয়া শিরোনামের লিংক হালনাগাদ করা যায়নি"
 
