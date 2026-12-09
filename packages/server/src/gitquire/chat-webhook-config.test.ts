@@ -9,6 +9,7 @@ import {
   createChatWebhookKey,
   createChatWebhooks,
   DAMAGED_WEBHOOK_TEXT,
+  KEY_UNAVAILABLE_TEXT,
   serverChatInfo,
   UNREADABLE_WEBHOOK_TEXT,
 } from './chat-webhook-config.ts';
@@ -188,14 +189,15 @@ describe('the key that seals the address', () => {
   it('asks again a minute after a failure and reports it meanwhile', async () => {
     let clock = 0;
     let answer: () => Promise<string> = async () => {
-      throw new Error('door closed');
+      throw new Error('connect ENOENT /tmp/door/token.sock');
     };
     const key = createChatWebhookKey(
       () => answer(),
       () => clock,
     );
     expect(await key.ready()).toBeUndefined();
-    expect(key.problem()).toContain('door closed');
+    expect(key.problem()).toBe(KEY_UNAVAILABLE_TEXT);
+    expect(key.problem()).not.toContain('token.sock');
     answer = async () => SECRET;
     expect(await key.ready()).toBeUndefined();
     clock += 61_000;
@@ -206,7 +208,7 @@ describe('the key that seals the address', () => {
   it('refuses a short key and has none outside the front door', async () => {
     const short = createChatWebhookKey(async () => 'short');
     expect(await short.ready()).toBeUndefined();
-    expect(short.problem()).toContain('too short');
+    expect(short.problem()).toBe(KEY_UNAVAILABLE_TEXT);
     const alone = createChatWebhookKey(undefined);
     expect(await alone.ready()).toBeUndefined();
     expect(alone.problem()).toContain('front door');
