@@ -282,7 +282,7 @@ export function serializeIndexToString(index: RenameLogIndex): string {
   return lines.length > 0 ? `${lines.join('\n')}\n` : '';
 }
 
-function parseGitTimeoutMs(): number {
+export function parseGitTimeoutMs(): number {
   const raw = process.env.GITQUIRE_GIT_TIMEOUT_MS;
   if (!raw) return 30_000;
   const parsed = Number.parseInt(raw, 10);
