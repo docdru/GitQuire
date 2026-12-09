@@ -382,12 +382,6 @@
   "packages/app/src/hooks/use-conflicts.dom.test.tsx": {
     "open-knowledge": 2
   },
-  "packages/app/src/hooks/use-generated-index-settings.dom.test.tsx": {
-    "open-knowledge": 1
-  },
-  "packages/app/src/hooks/use-generated-index-settings.ts": {
-    "open-knowledge": 1
-  },
   "packages/app/src/lib/create-file-events.ts": {
     "open-knowledge": 1
   },
@@ -712,9 +706,6 @@
   "packages/cli/src/commands/clean.ts": {
     "open-knowledge": 1
   },
-  "packages/cli/src/commands/diagnose.ts": {
-    "open-knowledge": 1
-  },
   "packages/cli/src/commands/init.test.ts": {
     "open-knowledge": 1
   },
@@ -738,9 +729,6 @@
   },
   "packages/cli/src/commands/sync-credential-helper.test.ts": {
     "open-knowledge": 41
-  },
-  "packages/cli/src/diagnose/bundle.test.ts": {
-    "ok-env": 1
   },
   "packages/cli/src/github/folder-validator.test.ts": {
     "open-knowledge": 40
@@ -873,18 +861,6 @@
     "open-knowledge": 4,
     "ok-folder": 2
   },
-  "packages/server/src/content/generate-index-literal-metadata.test.ts": {
-    "open-knowledge": 1
-  },
-  "packages/server/src/content/generated-artifact.test.ts": {
-    "open-knowledge": 1
-  },
-  "packages/server/src/content/generated-index-git-attributes.test.ts": {
-    "open-knowledge": 4
-  },
-  "packages/server/src/content/generated-index-git-attributes.ts": {
-    "open-knowledge": 4
-  },
   "packages/server/src/git-handle.test.ts": {
     "open-knowledge": 4
   },
@@ -1014,9 +990,6 @@
   },
   "packages/server/src/shadow-branch-gc.ts": {
     "open-knowledge": 2
-  },
-  "packages/server/src/shadow-repo-stats.test.ts": {
-    "open-knowledge": 1
   },
   "packages/server/src/shadow-repo.test.ts": {
     "open-knowledge": 27

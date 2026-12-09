@@ -85,7 +85,6 @@ export function isRecoverableGitSignal(value: unknown): boolean {
     msg.includes('GIT_PROBE_TIMEOUT') ||
     msg.includes('GIT_TOO_OLD') ||
     msg.includes('GitQuire needs Git') ||
-    msg.includes('GitQuire requires Git') ||
-    msg.includes('gq diagnose health')
+    msg.includes('GitQuire requires Git')
   );
 }
