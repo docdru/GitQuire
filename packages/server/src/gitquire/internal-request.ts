@@ -2,6 +2,7 @@ import type { ChildProcess, StdioOptions } from 'node:child_process';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { closeSync, fstatSync, readFileSync } from 'node:fs';
 import type { IncomingMessage } from 'node:http';
+import { posix } from 'node:path';
 
 export const INTERNAL_REQUEST_HEADER = 'x-gitquire-internal';
 export const INTERNAL_SECRET_FD_ENV = 'GITQUIRE_INTERNAL_SECRET_FD';
@@ -65,6 +66,32 @@ export function isInternalRequest(req: Pick<IncomingMessage, 'headers'>): boolea
   const secret = handed().secret;
   const given = Buffer.from(value);
   return given.length === secret.length && timingSafeEqual(given, secret);
+}
+
+export function isDirectInternalRequest(req: Pick<IncomingMessage, 'headers'>): boolean {
+  if (!isInternalRequest(req)) return false;
+  return !Object.keys(req.headers).some((name) => {
+    const lower = name.toLowerCase();
+    return lower.startsWith('x-gitquire-') && lower !== INTERNAL_REQUEST_HEADER;
+  });
+}
+
+export const INTERNAL_ONLY_PATHS: ReadonlySet<string> = new Set([
+  '/api/gitquire/stop-state',
+  '/api/gitquire/status',
+  '/api/gitquire/sync-now',
+]);
+
+export function isInternalOnlyPath(path: string): boolean {
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(path);
+  } catch {
+    return true;
+  }
+  if (decoded.includes('\\')) return true;
+  const normalized = posix.normalize(decoded).replace(/\/+$/, '');
+  return INTERNAL_ONLY_PATHS.has(normalized);
 }
 
 export const SECRET_PIPE_STDIO: StdioOptions = ['inherit', 'inherit', 'inherit', 'pipe'];

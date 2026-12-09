@@ -44,6 +44,8 @@ export interface DraftInstances {
   touch: (slug: string) => void;
   hold: (slug: string) => () => void;
   isRunning: (slug: string) => boolean;
+  running: () => string[];
+  pid: (slug: string) => number | undefined;
   stop: (slug: string) => Promise<void>;
   remove: (slug: string) => Promise<void>;
   halt: (slug: string) => Promise<void>;
@@ -139,6 +141,8 @@ export function createDraftInstances(deps: DraftInstancesDeps): DraftInstances {
     touch: pool.touch,
     hold: pool.hold,
     isRunning: pool.isRunning,
+    running: pool.running,
+    pid: pool.pid,
     stop: pool.stop,
     remove: (slug) => pool.exclusive(slug, () => remove(slug)),
     halt: pool.halt,
