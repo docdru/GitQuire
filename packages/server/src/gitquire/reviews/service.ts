@@ -15,6 +15,13 @@ import {
   type VerdictKind,
 } from './model.ts';
 import { type ReviewStore, ReviewStoreFullError } from './store.ts';
+import type { HostVerdictRecord } from './sync-store.ts';
+
+export interface ReviewMirror {
+  readonly mirrored: boolean;
+  nudge: (slug: string) => void;
+  hostVerdicts: (slug: string) => HostVerdictRecord[];
+}
 
 const COMMIT_SHA_RE = /^[0-9a-f]{40,64}$/;
 
@@ -42,6 +49,7 @@ export interface ReviewServiceDeps {
   runGit: RunGit;
   log: GateLogger;
   now?: () => Date;
+  mirror?: ReviewMirror;
 }
 
 export interface ReviewService {
@@ -80,6 +88,15 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
   const { drafts, store, runGit } = deps;
   const now = deps.now ?? (() => new Date());
   const changeCache = new Map<string, Set<string> | null>();
+  const mirror = deps.mirror;
+
+  function changed(slug: string): void {
+    mirror?.nudge(slug);
+  }
+
+  function waitForHost(thread: ReviewThread): void {
+    if (thread.host !== undefined) thread.host.synced = 'pending';
+  }
 
   function stamp(): string {
     return now().toISOString();
@@ -171,7 +188,18 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
   function verdicts(draft: DraftRecord): Verdict[] {
     const head = headSha(draft);
     const pages = changedPagePaths(draft);
-    return draft.reviews.map((review): Verdict => {
+    const host = (mirror?.hostVerdicts(draft.slug) ?? []).map((review) => ({
+      ...review,
+      source: 'host' as const,
+    }));
+    const local = draft.reviews.map((review) => ({ ...review, source: 'gitquire' as const }));
+    const latest = new Map<string, (typeof local)[number] | (typeof host)[number]>();
+    for (const review of [...local, ...host]) {
+      const key = review.login.toLowerCase();
+      const before = latest.get(key);
+      if (before === undefined || before.at <= review.at) latest.set(key, review);
+    }
+    return [...latest.values()].map((review): Verdict => {
       const atSha = review.atSha;
       let stale = false;
       if (atSha !== undefined && atSha !== head) {
@@ -185,7 +213,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
         note: review.note,
         at: review.at,
         ...(atSha === undefined ? {} : { atSha }),
-        source: 'gitquire',
+        source: review.source,
         stale,
       };
     });
@@ -265,8 +293,12 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
         ? {}
         : { suggestion: { replace: input.suggestion.replace, status: 'open' as const } }),
       comments: [comment],
+      ...(mirror?.mirrored
+        ? { host: { threadId: '', pull: draft.pull ?? 0, synced: 'pending' as const } }
+        : {}),
     };
     put(thread, { comment, by: actor.user });
+    changed(slug);
     return thread;
   }
 
@@ -277,7 +309,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     }
     const comment = commentBy(actor.user, body);
     thread.comments.push(comment);
+    waitForHost(thread);
     put(thread, { comment, by: actor.user });
+    changed(slug);
     return thread;
   }
 
@@ -292,7 +326,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     const index = ownComment(thread, commentId, actor);
     const comment = thread.comments[index] as ReviewComment;
     thread.comments[index] = { ...comment, body, editedAt: stamp() };
+    waitForHost(thread);
     put(thread);
+    changed(slug);
     return thread;
   }
 
@@ -301,7 +337,11 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     const index = ownComment(thread, commentId, actor);
     thread.comments.splice(index, 1);
     if (thread.comments.length === 0) store.deleteThread(slug, id);
-    else put(thread);
+    else {
+      waitForHost(thread);
+      put(thread);
+    }
+    changed(slug);
   }
 
   function resolve(slug: string, id: string, actor: ReviewActor, resolved: boolean): ReviewThread {
@@ -309,7 +349,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     const thread = openThread(slug, id);
     if (resolved) thread.resolved = { by: actor.user.login, at: stamp() };
     else delete thread.resolved;
+    waitForHost(thread);
     put(thread);
+    changed(slug);
     return thread;
   }
 
@@ -321,6 +363,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
   ): { draft: DraftRecord; verdicts: Verdict[] } {
     refuseAgent(actor, 'approve or ask for changes');
     const draft = drafts.review(slug, actor.user, kind, note, headSha(drafts.requireOpen(slug)));
+    changed(slug);
     return { draft, verdicts: verdicts(draft) };
   }
 

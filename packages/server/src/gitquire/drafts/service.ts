@@ -152,6 +152,7 @@ export interface DraftService {
   setAgentMode: (userId: number, mode: AgentMode) => void;
   reviewMentions: () => Mention[];
   followRemote: () => Promise<void>;
+  ensurePull: (slug: string) => Promise<number | undefined>;
 }
 
 export function createDraftService(deps: DraftServiceDeps): DraftService {
@@ -548,6 +549,21 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     return reviewMentionsOf(store.all(), hostNames().idPrefix);
   }
 
+  async function ensurePull(slug: string): Promise<number | undefined> {
+    const draft = requireOpen(slug);
+    if (draft.pull !== undefined) return draft.pull;
+    const body = `Draft "${draft.title}" from GitQuire, started by @${draft.author.login}.`;
+    const pull = await remote.openReview(draft, body);
+    if (pull === undefined) return undefined;
+    const fresh = store.get(slug);
+    if (fresh === undefined || !isOpen(fresh)) return undefined;
+    if (fresh.pull === undefined) {
+      fresh.pull = pull;
+      save(fresh);
+    }
+    return fresh.pull;
+  }
+
   async function followRemote(): Promise<void> {
     for (const draft of store.all().filter(isOpen)) {
       try {
@@ -588,5 +604,6 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     setAgentMode: (userId, mode) => store.setAgentMode(userId, mode),
     reviewMentions,
     followRemote,
+    ensurePull,
   };
 }

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { SERVICE_WRITER } from '../../shadow-repo.ts';
 import type { GitHubDraftsClient } from '../github-pulls.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
+import type { HostReviewApi } from '../reviews/host.ts';
 import type { GitIdentity } from './git-ops.ts';
 import type { DraftRecord } from './model.ts';
 
@@ -21,6 +22,7 @@ export interface DraftRemote {
   close: (draft: DraftRecord) => Promise<void>;
   closedElsewhere: (draft: DraftRecord) => Promise<'merged' | 'closed' | undefined>;
   pullUrl: (draft: DraftRecord) => string | undefined;
+  reviews?: HostReviewApi;
 }
 
 export function gitHubRemote(
@@ -53,6 +55,7 @@ export function gitHubRemote(
 
   return {
     kind: 'github',
+    ...(client.reviews === undefined ? {} : { reviews: client.reviews }),
     headSha: (branch) => client.branchSha(branch),
     createBranch: (branch, sha) => client.createBranchAt(branch, sha),
     deleteBranch: (branch) => client.deleteBranch(branch),

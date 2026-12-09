@@ -1,5 +1,7 @@
 import { GitHubUnavailableError, type RetryOptions, retryWhileUnavailable } from './github-app.ts';
+import { createGitHubReviews } from './github-reviews.ts';
 import type { GitHubRepoRef } from './repo-ref.ts';
+import type { HostReviewApi } from './reviews/host.ts';
 
 const GITHUB_API_VERSION = '2022-11-28';
 
@@ -10,6 +12,49 @@ export class GitHubRequestError extends Error {
     this.name = 'GitHubRequestError';
     this.status = status;
   }
+}
+
+export class HostRateLimitError extends GitHubUnavailableError {
+  readonly untilMs: number;
+  constructor(message: string, untilMs: number) {
+    super(message);
+    this.name = 'HostRateLimitError';
+    this.untilMs = untilMs;
+  }
+}
+
+export interface HostCallInit {
+  method?: string;
+  body?: unknown;
+  accept?: string;
+  url?: string;
+}
+
+export interface HostAnswer {
+  status: number;
+  body: unknown;
+  text: string;
+}
+
+export type HostCall = (path: string, init?: HostCallInit) => Promise<HostAnswer>;
+
+const SECONDARY_LIMIT_MS = 60_000;
+
+export function rateLimitUntil(
+  status: number,
+  headers: Headers,
+  text: string,
+  nowMs: number,
+): number | undefined {
+  if (status !== 403 && status !== 429) return undefined;
+  const retryAfter = Number(headers.get('retry-after') ?? '');
+  if (Number.isFinite(retryAfter) && retryAfter > 0) return nowMs + retryAfter * 1000;
+  if (headers.get('x-ratelimit-remaining') === '0') {
+    const reset = Number(headers.get('x-ratelimit-reset') ?? '');
+    return Number.isFinite(reset) && reset > 0 ? reset * 1000 : nowMs + SECONDARY_LIMIT_MS;
+  }
+  if (/rate limit/i.test(text) || status === 429) return nowMs + SECONDARY_LIMIT_MS;
+  return undefined;
 }
 
 export interface PullRequestSummary {
@@ -59,6 +104,7 @@ export interface GitHubDraftsClient extends GitHubPullsClient {
   deleteBranch: (branch: string) => Promise<void>;
   pullState: (number: number) => Promise<PullRequestState>;
   closePull: (number: number) => Promise<void>;
+  reviews?: HostReviewApi;
 }
 
 export interface GitHubPullsDeps {
@@ -101,20 +147,17 @@ export function createGitHubPullsClient(
   const apiUrl = (deps.apiUrl ?? 'https://api.github.com').replace(/\/+$/, '');
   const repoPath = `/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}`;
 
-  async function call(
-    path: string,
-    init: { method?: string; body?: unknown } = {},
-  ): Promise<{ status: number; body: unknown }> {
+  async function call(path: string, init: HostCallInit = {}): Promise<HostAnswer> {
     const token = deps.token();
     if (token === undefined) {
       throw new GitHubUnavailableError('No GitHub App installation token is available yet.');
     }
     let response: Response;
     try {
-      response = await doFetch(`${apiUrl}${path}`, {
+      response = await doFetch(init.url ?? `${apiUrl}${path}`, {
         method: init.method ?? 'GET',
         headers: {
-          Accept: 'application/vnd.github+json',
+          Accept: init.accept ?? 'application/vnd.github+json',
           Authorization: `Bearer ${token}`,
           'User-Agent': 'GitQuire',
           'X-GitHub-Api-Version': GITHUB_API_VERSION,
@@ -127,17 +170,21 @@ export function createGitHubPullsClient(
         `Could not reach GitHub: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
-    if (response.status >= 500 || response.status === 429) {
+    if (response.status >= 500) {
       throw new GitHubUnavailableError(`GitHub answered HTTP ${response.status}.`);
     }
     const text = await response.text();
+    const until = rateLimitUntil(response.status, response.headers, text, Date.now());
+    if (until !== undefined) {
+      throw new HostRateLimitError(`GitHub rate limit (HTTP ${response.status}).`, until);
+    }
     let body: unknown;
     try {
       body = text === '' ? undefined : JSON.parse(text);
     } catch {
       body = undefined;
     }
-    return { status: response.status, body };
+    return { status: response.status, body, text };
   }
 
   function fail(status: number, body: unknown, what: string): never {
@@ -295,5 +342,10 @@ export function createGitHubPullsClient(
     deleteBranch: (branch) => retryWhileUnavailable(() => deleteBranch(branch), deps.retry),
     pullState: (number) => retryWhileUnavailable(() => pullState(number), deps.retry),
     closePull: (number) => retryWhileUnavailable(() => closePull(number), deps.retry),
+    reviews: createGitHubReviews(call, repo, graphqlUrl(apiUrl)),
   };
+}
+
+function graphqlUrl(apiUrl: string): string {
+  return apiUrl.endsWith('/api/v3') ? `${apiUrl.slice(0, -2)}graphql` : `${apiUrl}/graphql`;
 }
