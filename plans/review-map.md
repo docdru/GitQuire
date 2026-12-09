@@ -188,3 +188,11 @@ Plan `plans/perf-code.md`, requirements Q1–Q7. Each block is a pull request in
 | --- | --- | --- |
 | P0 | `.github/workflows/docker.yml`, `.github/scripts/check-sqlite-fts5.sh` | Test-only. Both image builds check that `node:sqlite` has FTS5 with the `unicode61 remove_diacritics 2` tokenizer (P5 depends on it) |
 | P3 | `front-door/app-files.ts`, `front-door/server.ts`, `cli front-door`, `packages/app/scripts/precompress-dist.mjs` | **Contract.** The front door serves the built app: hashed files immutable for a year, the rest `no-cache` with a strong ETag per coding, `br`/`gzip` by q, HTML with the CSP of `createAppShellPolicies`. Exact built paths only. **Seam:** `index.html` is served without starting the wiki, after `decide()`, only for a connected wiki and a plain load
+
+## Heading renames from every source (`heading-renames` branch)
+
+Plan `plans/heading-renames.md`, work packages WP1–WP7. Rows are added by the pull request that changes the module.
+
+| Block | Module | Notes |
+| --- | --- | --- |
+| WP1 | `packages/core/src/gitquire/heading-renames.ts`, `managed-rename-rewrite.ts` (`rewriteHeadingLinks`, `headingRenameCommitSubject`), `link-syntax.ts` (`readWikiLinkAt` with `samePage`), `api-extension.ts` (`_performHeadingRename`), `http/file-ops-routes.ts` (`/api/rename-heading`) | **Contract.** `detectHeadingRenames(before, after)` reads headings as the editor does (one frontmatter strip, same slugs and duplicate numbering) and returns only renames it can pair: same count and level between unchanged headings, or a duplicate slug that shifted; [] on parse error or past the alignment cap. With `includeSourcePage` the renamed page's own `[[#…]]` and `(#…)` links follow, read by the shared wiki grammar; the backlink index still ignores same-page links. The route takes origin `editor` or `source-mode` only (400 otherwise); `agent` and `git` are passed by server code to `_performHeadingRename`, which never commits itself |
