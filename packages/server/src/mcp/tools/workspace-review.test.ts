@@ -289,6 +289,23 @@ describe('workspace review threads', () => {
     });
     expect(result.isError).toBe(true);
     expect(result.text).toContain('only its beginning can be quoted');
+    writeFileSync(
+      join(draftDir, 'hello.md'),
+      `${'word '.repeat(39_998)}last one ${'more '.repeat(9)}`,
+    );
+    git(
+      ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-qam', 'edge'],
+      draftDir,
+    );
+    const near = await workspace({
+      review: 'comment',
+      page: 'hello.md',
+      quote: 'last one',
+      body: 'x',
+    });
+    expect(near.isError).toBeUndefined();
+    const anchor = (reviewOf(near).thread as { anchor: { suffix: string } }).anchor;
+    expect(anchor.suffix).toBe(' m');
   });
 
   test('assistants cannot resolve threads or give verdicts', async () => {

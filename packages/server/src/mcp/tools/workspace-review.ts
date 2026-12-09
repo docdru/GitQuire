@@ -208,9 +208,10 @@ async function startThread(
   if (page.after === null) {
     return failure(`${page.path} is deleted in this draft; there is no passage to comment on.`);
   }
-  const anchored = anchorIn(page.after, args.quote, args.prefix, args.suffix);
+  const clipped = page.after.endsWith(CLIPPED_END);
+  const visible = clipped ? page.after.slice(0, -CLIPPED_END.length) : page.after;
+  const anchored = anchorIn(visible, args.quote, args.prefix, args.suffix);
   if (!anchored.ok) {
-    const clipped = page.after.endsWith(CLIPPED_END);
     return failure(clipped ? `${anchored.message} ${CLIPPED_NOTE}` : anchored.message);
   }
   const body =
