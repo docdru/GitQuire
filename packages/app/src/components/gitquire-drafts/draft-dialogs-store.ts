@@ -9,7 +9,6 @@ export type DraftDialog =
   | { kind: 'publish'; draft: DraftSummary }
   | { kind: 'discard'; draft: DraftSummary }
   | { kind: 'rename'; draft: DraftSummary }
-  | { kind: 'changes'; draft: DraftSummary }
   | { kind: 'conflicts'; draft: DraftSummary; files: FileConflict[] }
   | { kind: 'overview' };
 

@@ -5,8 +5,11 @@ export interface DiffSegment {
   text: string;
 }
 
-interface KeyedSegment extends DiffSegment {
+export interface KeyedSegment extends DiffSegment {
   key: string;
+  oldAt: number;
+  newAt: number;
+  size: number;
 }
 
 export interface DiffBlock {
@@ -39,9 +42,16 @@ export function diffBlocks(before: string, after: string): DiffBlock[] {
   const blocks: DiffBlock[] = [];
   let current: KeyedSegment[] = [];
   let counter = 0;
-  const push = (kind: DiffSegment['kind'], text: string) => {
+  let oldAt = 0;
+  let newAt = 0;
+  const advance = (kind: DiffSegment['kind'], size: number) => {
+    if (kind !== 'added') oldAt += size;
+    if (kind !== 'removed') newAt += size;
+  };
+  const push = (kind: DiffSegment['kind'], text: string, size = text.length) => {
     counter += 1;
-    current.push({ kind, text, key: `s${counter}` });
+    current.push({ kind, text, key: `s${counter}`, oldAt, newAt, size });
+    advance(kind, size);
   };
   const flush = () => {
     if (current.length === 0) return;
@@ -59,8 +69,9 @@ export function diffBlocks(before: string, after: string): DiffBlock[] {
       if (/^\n\s*\n$/.test(piece)) {
         if (segment.kind === 'same') {
           flush();
+          advance('same', piece.length);
         } else {
-          push(segment.kind, '¶');
+          push(segment.kind, '¶', piece.length);
         }
         continue;
       }
@@ -74,9 +85,12 @@ export function diffBlocks(before: string, after: string): DiffBlock[] {
 export function collapseUnchanged(
   blocks: readonly DiffBlock[],
   context = 1,
+  pinned: ReadonlySet<string> = new Set(),
 ): Array<DiffBlock | DiffGap> {
-  const keep = blocks.map((_block, index) =>
-    blocks.slice(Math.max(0, index - context), index + context + 1).some((near) => near.changed),
+  const keep = blocks.map(
+    (block, index) =>
+      pinned.has(block.key) ||
+      blocks.slice(Math.max(0, index - context), index + context + 1).some((near) => near.changed),
   );
   const out: Array<DiffBlock | DiffGap> = [];
   let gap = 0;

@@ -31,6 +31,9 @@ msgstr "— सिवाय"
 msgid ".gitquire folders"
 msgstr ".gitquire फ़ोल्डर"
 
+msgid "· page {number} of {total}"
+msgstr ""
+
 msgid "\"{0}\" is live."
 msgstr ""
 
@@ -60,6 +63,9 @@ msgstr "\"{docName}\" में बहुत समय लगा। अपना
 
 msgid "\"{name}\""
 msgstr "\"{name}\""
+
+msgid "“{quote}”"
+msgstr ""
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" यहाँ पहले से मौजूद है"
@@ -280,6 +286,9 @@ msgstr "{count, plural, one {# और क्रॉस-दस्तावेज�
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, one {# और प्रतिभागी} other {# और प्रतिभागी}}"
 
+msgid "{count, plural, one {# open thread} other {# open threads}}"
+msgstr ""
+
 msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
 msgstr "{count, plural, one {# समस्या तुरंत ठीक करता है जिसका ज्ञात स्वचालित समाधान है।} other {# समस्याएँ तुरंत ठीक करता है जिनके ज्ञात स्वचालित समाधान हैं।}}"
 
@@ -446,6 +455,9 @@ msgstr "{packName} आरंभ किया गया ({projectEntries, plural,
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} पहले ही सेट अप हो चुका था। कुछ करने को नहीं।"
 
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr ""
+
 msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
 msgstr "{pageCount, plural, one {आपके 1 पेज का पूरा पाठ फिर से एम्बेड होते समय <0>{host}</0> को भेजा जाएगा।} other {सभी {pageCount} पेजों का पूरा पाठ फिर से एम्बेड होते समय <1>{host}</1> को भेजा जाएगा।}}"
 
@@ -469,6 +481,9 @@ msgstr "{propertyCount, plural, one {# प्रॉपर्टी} other {# प
 
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "{propPanelDescriptorLabel} प्रॉपर्टी"
+
+msgid "{resolvedCount} resolved"
+msgstr ""
 
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
@@ -517,6 +532,9 @@ msgstr "{userName} · {tabCount, plural, one {# टैब} other {# टैब}}"
 
 msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent tabs}}"
 msgstr "{userName}, {tabCount, plural, one {# समवर्ती टैब} other {# समवर्ती टैब}}"
+
+msgid "{viewed} of {total} pages viewed"
+msgstr ""
 
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}। {0}"
@@ -734,6 +752,9 @@ msgstr ""
 
 msgid "Above"
 msgstr "ऊपर"
+
+msgid "Accept"
+msgstr ""
 
 msgid "Accept both"
 msgstr "दोनों स्वीकारें"
@@ -1005,6 +1026,12 @@ msgstr "पहले से एक git रिपॉज़िटरी है? �
 msgid "Already open"
 msgstr "पहले से खुला है"
 
+msgid "also on {host}"
+msgstr ""
+
+msgid "Also on the pull request"
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "एक अप्रत्याशित त्रुटि हुई।"
 
@@ -1077,8 +1104,14 @@ msgstr "स्वीकृति दें"
 msgid "Approve \"{0}\""
 msgstr ""
 
+msgid "approved"
+msgstr ""
+
 msgid "Approved"
 msgstr "स्वीकृत"
+
+msgid "approved an earlier version"
+msgstr ""
 
 msgid "Approved by {approvers}"
 msgstr ""
@@ -1134,6 +1167,12 @@ msgstr ""
 msgid "Ask the AI chat about this page…"
 msgstr ""
 
+msgid "asked for changes"
+msgstr ""
+
+msgid "asked for changes on an earlier version"
+msgstr ""
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
@@ -1151,6 +1190,9 @@ msgstr "एसेट सुझाव"
 
 msgid "Asset: {title}"
 msgstr "एसेट: {title}"
+
+msgid "assistant"
+msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -1232,6 +1274,9 @@ msgstr ""
 
 msgid "Back to editor"
 msgstr "संपादक पर वापस"
+
+msgid "Back to the draft"
+msgstr ""
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1355,6 +1400,9 @@ msgstr "बुलेट सूची"
 msgid "Bulleted list"
 msgstr ""
 
+msgid "by {author}"
+msgstr ""
+
 msgid "By meaning"
 msgstr "अर्थ के अनुसार"
 
@@ -1409,10 +1457,13 @@ msgstr "यहाँ और रिमोट दोनों पर बदले 
 msgid "Changed in this draft"
 msgstr ""
 
-msgid "Changes"
+msgid "Changed pages"
 msgstr ""
 
-msgid "Changes in \"{0}\""
+msgid "Changed since your last look"
+msgstr ""
+
+msgid "Changed since your last look:"
 msgstr ""
 
 msgid "Changes requested"
@@ -1426,6 +1477,9 @@ msgstr "बदलाव अपने आप सहेजे जाते है�
 
 msgid "Changes saved automatically."
 msgstr "बदलाव अपने आप सहेज दिए गए।"
+
+msgid "Changes the draft right away"
+msgstr ""
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1671,6 +1725,9 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
+msgid "Coming soon"
+msgstr ""
+
 msgid "Command failed."
 msgstr "कमांड विफल।"
 
@@ -1686,8 +1743,14 @@ msgstr "टिप्पणी करें"
 msgid "Comment on selection"
 msgstr "चयन पर टिप्पणी"
 
+msgid "Comment on this paragraph"
+msgstr ""
+
 msgid "Comment on this selection"
 msgstr "इस चयन पर टिप्पणी करें"
+
+msgid "Comment only"
+msgstr ""
 
 msgid "Comment thread"
 msgstr ""
@@ -1696,6 +1759,9 @@ msgid "Comment threads"
 msgstr ""
 
 msgid "Comment to @{login}"
+msgstr ""
+
+msgid "commented"
 msgstr ""
 
 msgid "Comments"
@@ -1983,6 +2049,9 @@ msgstr ""
 msgid "Couldn't change the status."
 msgstr ""
 
+msgid "Couldn't change the thread."
+msgstr ""
+
 msgid "Couldn't clear the key — please try again."
 msgstr "कुंजी साफ़ नहीं की जा सकी — कृपया फिर कोशिश करें।"
 
@@ -2012,6 +2081,9 @@ msgstr "{0} नहीं हटाया जा सका। फिर से �
 
 msgid "Couldn't delete template: {error}"
 msgstr "टेम्पलेट नहीं हटाया जा सका: {error}"
+
+msgid "Couldn't delete the comment."
+msgstr ""
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "यह थीम नहीं हटाई जा सकी। रीफ़्रेश करके फिर से कोशिश करें।"
@@ -2160,7 +2232,16 @@ msgstr ""
 msgid "Couldn't save the view."
 msgstr ""
 
+msgid "Couldn't save the viewed mark."
+msgstr ""
+
+msgid "Couldn't save your comment."
+msgstr ""
+
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't send your reply."
 msgstr ""
 
 msgid "Couldn't start a comment here."
@@ -2445,6 +2526,9 @@ msgstr ""
 msgid "Discard draft…"
 msgstr ""
 
+msgid "Discard your comment?"
+msgstr ""
+
 msgid "Discarded"
 msgstr ""
 
@@ -2624,6 +2708,9 @@ msgstr "{keyName} संपादित करें"
 
 msgid "Edit {tag}"
 msgstr "{tag} संपादित करें"
+
+msgid "Edit comment"
+msgstr ""
 
 msgid "Edit in config file"
 msgstr "कॉन्फ़िग फ़ाइल में संपादित करें"
@@ -3286,6 +3373,12 @@ msgstr "अगला मेल खोजें"
 
 msgid "Find previous match"
 msgstr "पिछला मेल खोजें"
+
+msgid "Finish review"
+msgstr ""
+
+msgid "Finish your review"
+msgstr ""
 
 msgid "First file name"
 msgstr "पहली फ़ाइल का नाम"
@@ -4018,6 +4111,9 @@ msgstr "इस प्रोजेक्ट को अपने git रिमो�
 msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
 msgstr "आप जिन लोगों और कंपनियों के साथ काम करते हैं और उनके साथ होने वाली बैठकों पर नज़र रखें। यह याद रखने के लिए अच्छा कि कोई कौन है, आप उसे कैसे जानते हैं, और आपकी आख़िरी बात किस पर हुई थी।"
 
+msgid "Keep writing"
+msgstr ""
+
 msgid "Keep: {title}"
 msgstr ""
 
@@ -4726,11 +4822,11 @@ msgstr ""
 msgid "New mentions are emailed to {otherInUse}"
 msgstr ""
 
-msgid "New page"
-msgstr ""
-
 msgid "New property name"
 msgstr "नई प्रॉपर्टी का नाम"
+
+msgid "New review comment"
+msgstr ""
 
 msgid "New schema"
 msgstr "नई स्कीमा"
@@ -4751,6 +4847,9 @@ msgid "Next match"
 msgstr "अगला मेल"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next page"
 msgstr ""
 
 msgid "Next slide"
@@ -4910,6 +5009,12 @@ msgid "No mirror source block in {docName} matches the text in this field. Clear
 msgstr ""
 
 msgid "No mirror source blocks in {docName}"
+msgstr ""
+
+msgid "No open threads on this page."
+msgstr ""
+
+msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
 msgstr ""
 
 msgid "No Outgoing"
@@ -5074,6 +5179,9 @@ msgstr "अभी नहीं"
 msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
 msgstr "<0>{endpointHost}</0> जैसे लूपबैक एंडपॉइंट के लिए ज़रूरी नहीं — अधिकतर स्थानीय सर्वर इसे अनदेखा करते हैं। केवल तभी जोड़ें जब आपके सर्वर को इसकी ज़रूरत हो।"
 
+msgid "Not yet on {host}"
+msgstr ""
+
 msgid "Note"
 msgstr ""
 
@@ -5145,6 +5253,9 @@ msgstr "चालू — किसी बाहरी लिंक पर मा
 
 msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "चालू — आपकी खोज क्वेरी और मेल खाते पेजों का पाठ एम्बेडिंग बनाने के लिए आपके एम्बेडिंग प्रदाता (डिफ़ॉल्ट रूप से OpenAI) को भेजा जाता है।"
+
+msgid "on {host}"
+msgstr ""
 
 msgid "On {host}"
 msgstr "{host} पर"
@@ -5378,6 +5489,9 @@ msgid "Other wikis, {0} unread"
 msgstr "अन्य विकी, {0} अपठित"
 
 msgid "Out"
+msgstr ""
+
+msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
 msgid "Outdent"
@@ -5675,6 +5789,9 @@ msgstr "पिछला बदलाव"
 msgid "Previous match"
 msgstr "पिछला मेल"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Previous slide"
 msgstr ""
 
@@ -5930,6 +6047,9 @@ msgstr "पुनर्प्राप्त सामग्री"
 msgid "Redo"
 msgstr "फिर से करें"
 
+msgid "Reject"
+msgstr ""
+
 msgid "Relation {name}, {uses}"
 msgstr ""
 
@@ -6041,6 +6161,9 @@ msgstr "रेंडर त्रुटि"
 msgid "Rendered"
 msgstr "रेंडर किया गया"
 
+msgid "Reopen"
+msgstr ""
+
 msgid "Reopen this window to sign in with your browser"
 msgstr "अपने ब्राउज़र से साइन इन करने के लिए यह विंडो दोबारा खोलें"
 
@@ -6086,6 +6209,9 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
+msgid "Reply, also posted on {host}"
+msgstr ""
+
 msgid "Report an issue"
 msgstr ""
 
@@ -6114,6 +6240,9 @@ msgid "Repository size"
 msgstr ""
 
 msgid "Request failed (HTTP {status})."
+msgstr ""
+
+msgid "requested"
 msgstr ""
 
 msgctxt "settings search keyword"
@@ -6171,6 +6300,9 @@ msgstr "हटाने से पहले {files} का विरोध ह�
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "हटाने से पहले {files} और {overflow} अन्य फ़ाइलों का विरोध हल करें।"
 
+msgid "Resolved by {resolver}"
+msgstr ""
+
 msgid "Resolving deltas"
 msgstr "डेल्टा सुलझाए जा रहे हैं"
 
@@ -6224,6 +6356,24 @@ msgstr "यदि पहले से मौजूद है तो पुन: �
 
 msgid "Review"
 msgstr "समीक्षा करें"
+
+msgid "Review “{title}”"
+msgstr ""
+
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "Review thread"
+msgstr ""
+
+msgid "Review threads"
+msgstr ""
+
+msgid "Review threads · {openCount} open"
+msgstr ""
+
+msgid "Reviewers"
+msgstr ""
 
 msgid "Role"
 msgstr "भूमिका"
@@ -6470,6 +6620,9 @@ msgstr "चयनित ग्राफ़ आइटम"
 
 msgid "Selected in graph"
 msgstr "ग्राफ़ में चयनित"
+
+msgid "Selected text"
+msgstr ""
 
 msgid "Selected: {innermostLabel}"
 msgstr "चुना गया: {innermostLabel}"
@@ -6987,11 +7140,23 @@ msgstr "सदस्यता ली जा रही है…"
 msgid "Subscriptions aren't available right now."
 msgstr "सदस्यता अभी उपलब्ध नहीं है।"
 
+msgid "Suggest a change"
+msgstr ""
+
+msgid "suggested a change"
+msgstr ""
+
+msgid "Suggestion accepted"
+msgstr ""
+
 msgid "Suggestion menu navigation"
 msgstr "सुझाव मेन्यू नेविगेशन"
 
 msgid "Suggestion menu open"
 msgstr "सुझाव मेन्यू खुला"
+
+msgid "Suggestion rejected"
+msgstr ""
 
 msgid "Swap file sidebar and document panel"
 msgstr "फ़ाइल साइडबार और दस्तावेज़ पैनल की जगह बदलें"
@@ -7261,6 +7426,9 @@ msgid "The chat shows how many tokens each conversation used. Long chats cost mo
 msgstr ""
 
 msgid "The code has expired. Ask for a new one."
+msgstr ""
+
+msgid "The comment you are writing has not been saved."
 msgstr ""
 
 msgid "The confirmation mail could not be sent. Check the address and try again."
@@ -8171,6 +8339,9 @@ msgstr "स्रोत markdown में देखें"
 msgid "View only"
 msgstr "केवल देखने के लिए"
 
+msgid "Viewed: {label}"
+msgstr ""
+
 msgid "Views"
 msgstr ""
 
@@ -8251,9 +8422,6 @@ msgstr ""
 
 msgid "What the agent may read, write, and surface."
 msgstr "एजेंट क्या पढ़, लिख और सामने ला सकता है।"
-
-msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
-msgstr ""
 
 msgid "What would you like to create?"
 msgstr "आप क्या बनाना चाहेंगे?"
@@ -8339,6 +8507,9 @@ msgstr "कार्यक्षेत्र कमांड पैलेट"
 msgid "Wrap long lines in the markdown source editor."
 msgstr "markdown स्रोत संपादक में लंबी पंक्तियाँ लपेटें।"
 
+msgid "Write a comment. Type @ to mention someone."
+msgstr ""
+
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
 
@@ -8362,6 +8533,9 @@ msgstr ""
 
 msgid "yesterday"
 msgstr "कल"
+
+msgid "you"
+msgstr ""
 
 msgid "You are here"
 msgstr ""
@@ -8399,6 +8573,9 @@ msgstr ""
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "आपने <0>{filePath}</0> स्थानीय रूप से बदली, पर उसे अपस्ट्रीम में हटा दिया गया था।"
 
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr ""
+
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "आप अपडेट जाँचने की तुलना में ज़्यादा बार पुश कर रहे हैं। अगर इस रिपॉज़िटरी में दूसरे लोग भी लिखते हैं, तो पुश को अक्सर पहले बदलाव खींचकर दोबारा कोशिश करनी होगी।"
 
@@ -8418,6 +8595,9 @@ msgid "Your change is still being saved — run the test again in a moment."
 msgstr "आपका बदलाव अब भी सहेजा जा रहा है — कुछ देर बाद परीक्षण फिर चलाएँ।"
 
 msgid "Your chats (kept {0} days)"
+msgstr ""
+
+msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
 msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
@@ -8479,6 +8659,9 @@ msgstr ""
 
 msgid "Your user settings could not be read"
 msgstr "आपकी उपयोगकर्ता सेटिंग पढ़ी नहीं जा सकीं"
+
+msgid "Your verdict"
+msgstr ""
 
 msgid "Your version"
 msgstr ""

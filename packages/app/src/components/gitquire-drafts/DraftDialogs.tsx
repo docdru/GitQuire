@@ -35,7 +35,6 @@ import {
   reviewDraft,
 } from '@/lib/gitquire/drafts-api';
 import { refreshDrafts } from '@/lib/gitquire/drafts-store';
-import { DraftChangesDialog } from './DraftChangesDialog';
 import { DraftConflictsDialog } from './DraftConflictsDialog';
 import { DraftsOverviewDialog } from './DraftsOverviewDialog';
 import { discardAndLeave, failureCopy, pageLabel, publishAndLeave } from './draft-actions';
@@ -72,8 +71,6 @@ function DialogFor({ dialog }: { dialog: DraftDialog }) {
       return <PublishDialog draft={dialog.draft} />;
     case 'discard':
       return <DiscardDialog draft={dialog.draft} />;
-    case 'changes':
-      return <DraftChangesDialog draft={dialog.draft} />;
     case 'conflicts':
       return <DraftConflictsDialog draft={dialog.draft} files={dialog.files} />;
     case 'overview':
