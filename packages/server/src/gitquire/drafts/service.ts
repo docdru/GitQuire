@@ -28,6 +28,7 @@ import {
   type DraftRecord,
   isOpen,
   isPagePath,
+  proposalNumber,
   uniqueSlug,
 } from './model.ts';
 import type { DraftRemote } from './remote.ts';
@@ -61,7 +62,7 @@ export interface DraftServiceDeps {
   onLiveFilesChanged?: () => void;
 }
 
-interface DraftSummary {
+export interface DraftSummary {
   slug: string;
   branch: string;
   title: string;
@@ -79,9 +80,22 @@ interface DraftSummary {
   closedBy: DraftPerson | null;
 }
 
-interface PageChange extends ChangedPage {
+export interface PageChange extends ChangedPage {
   before: string | null;
   after: string | null;
+}
+
+export interface AdoptInput {
+  slug: string;
+  pull: number;
+  branch: string;
+  fork: boolean;
+  title: string;
+  base: string;
+  baseSha: string;
+  author: DraftPerson;
+  reviews: DraftRecord['reviews'];
+  requests: DraftRecord['requests'];
 }
 
 interface LiveDrift {
@@ -154,6 +168,7 @@ export interface DraftService {
   followRemote: () => Promise<void>;
   ensurePull: (slug: string) => Promise<number | undefined>;
   pushDraft: (slug: string) => Promise<void>;
+  adopt: (input: AdoptInput) => Promise<DraftRecord>;
 }
 
 export function createDraftService(deps: DraftServiceDeps): DraftService {
@@ -254,7 +269,10 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
       );
     }
     const taken = new Set(store.all().map((draft) => draft.slug));
-    const slug = uniqueSlug(title, (candidate) => taken.has(candidate));
+    const slug = uniqueSlug(
+      title,
+      (candidate) => taken.has(candidate) || proposalNumber(candidate) !== undefined,
+    );
     const branch = `${DRAFT_BRANCH_PREFIX}${slug}`;
     if ((await remote.headSha(branch)) !== undefined) {
       throw new DraftError(409, 'branch-exists', `A branch named ${branch} already exists.`);
@@ -594,6 +612,53 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     });
   }
 
+  async function adopt(input: AdoptInput): Promise<DraftRecord> {
+    if (input.fork) {
+      throw new DraftError(
+        403,
+        'review-only',
+        'This change comes from another repository. It can be reviewed, not opened as a draft.',
+      );
+    }
+    if (proposalNumber(input.slug) !== input.pull || input.branch.startsWith(DRAFT_BRANCH_PREFIX)) {
+      throw new DraftError(
+        400,
+        'invalid-proposal',
+        'This pull request cannot be opened as a draft.',
+      );
+    }
+    const open = store.all().filter(isOpen);
+    if (open.some((draft) => draft.slug === input.slug || draft.pull === input.pull)) {
+      throw new DraftError(409, 'already-a-draft', 'This pull request is already a draft.');
+    }
+    if ((await remote.headSha(input.branch)) === undefined) {
+      throw new DraftError(409, 'branch-gone', `The branch ${input.branch} no longer exists.`);
+    }
+    const at = stamp();
+    const draft: DraftRecord = {
+      slug: input.slug,
+      branch: input.branch,
+      title: input.title,
+      base: input.base,
+      baseSha: input.baseSha,
+      author: input.author,
+      createdAt: at,
+      updatedAt: at,
+      status: 'review',
+      pull: input.pull,
+      reviews: input.reviews,
+      requests: input.requests,
+      adopted: true,
+    };
+    pageCache.delete(draft.slug);
+    store.put(draft);
+    deps.log.info(
+      { draft: draft.slug, pull: input.pull },
+      '[gitquire-drafts] opened a pull request as a draft',
+    );
+    return draft;
+  }
+
   async function followRemote(): Promise<void> {
     for (const draft of store.all().filter(isOpen)) {
       try {
@@ -636,5 +701,6 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     followRemote,
     ensurePull,
     pushDraft,
+    adopt,
   };
 }

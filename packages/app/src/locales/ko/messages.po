@@ -997,6 +997,9 @@ msgstr "보기 필터로 모든 파일이 숨겨져 있습니다."
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1367,6 +1370,9 @@ msgstr "{fileName}에 두 버전을 모두 유지했습니다. 동기화가 여�
 
 msgid "Branch"
 msgstr "브랜치"
+
+msgid "branch {0}"
+msgstr ""
 
 msgid "breadcrumb"
 msgstr "이동 경로"
@@ -2140,6 +2146,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "문서를 열지 못했습니다"
 
+msgid "Couldn't open it as a draft."
+msgstr ""
+
 msgid "Couldn't prepare this project for publish."
 msgstr "이 프로젝트를 게시할 준비를 할 수 없습니다."
 
@@ -2639,6 +2648,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3467,6 +3479,9 @@ msgstr "서식이 잘못 표시됨"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "포워드 링크 응답 형식이 예상과 일치하지 않습니다."
+
+msgid "from a fork"
+msgstr ""
 
 msgid "From template"
 msgstr "템플릿에서"
@@ -5342,6 +5357,9 @@ msgstr "{tooltipName} 활동 패널 열기, {realCurrentDoc} 편집 중"
 msgid "Open agents"
 msgstr "에이전트 열기"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "보드 열기"
 
@@ -5862,6 +5880,15 @@ msgstr "속성 값"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "보호된 브랜치. 푸시할 수 없음"
 
@@ -5912,6 +5939,9 @@ msgstr "풀 및 푸시"
 
 msgid "Pull brings in"
 msgstr "풀로 들어옴"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "{pulled} 풀"
@@ -6365,6 +6395,9 @@ msgid "Review “{title}”"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "review only: changes come from another repository"
 msgstr ""
 
 msgid "Review thread"
@@ -8388,6 +8421,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "인증 대기 중"
 
+msgid "Waiting for me"
+msgstr ""
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -8642,6 +8678,9 @@ msgstr "원격 URL에는 {declaredLogin}이(가) 지정되어 있지만, 해당 
 
 msgid "Your repositories"
 msgstr "내 저장소"
+
+msgid "your review is requested"
+msgstr ""
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "검색어와 일치하는 페이지의 전체 텍스트가 임베딩 제공업체(OpenAI가 기본값)로 전송되어 임베딩을 계산합니다."

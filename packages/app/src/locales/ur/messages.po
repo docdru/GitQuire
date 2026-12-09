@@ -997,6 +997,9 @@ msgstr "تمام فائلیں ویو فلٹرز سے چھپی ہوئی ہیں۔"
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1367,6 +1370,9 @@ msgstr "{fileName} میں دونوں ورژن رکھے گئے۔ ایک سنک ن
 
 msgid "Branch"
 msgstr "برانچ"
+
+msgid "branch {0}"
+msgstr ""
 
 msgid "breadcrumb"
 msgstr "بریڈ کرمب"
@@ -2140,6 +2146,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "دستاویز نہیں کھل سکی"
 
+msgid "Couldn't open it as a draft."
+msgstr ""
+
 msgid "Couldn't prepare this project for publish."
 msgstr "اس پروجیکٹ کو اشاعت کے لیے تیار نہیں کیا جا سکا۔"
 
@@ -2639,6 +2648,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3467,6 +3479,9 @@ msgstr "فارمیٹنگ غلط لگی"
 
 msgid "Forward-links response did not match expected shape."
 msgstr "باہر جانے والے لنکس کا جواب متوقع ساخت سے میل نہیں کھایا۔"
+
+msgid "from a fork"
+msgstr ""
 
 msgid "From template"
 msgstr "ٹیمپلیٹ سے"
@@ -5342,6 +5357,9 @@ msgstr "{tooltipName} کے لیے سرگرمی کا پینل کھولیں، {rea
 msgid "Open agents"
 msgstr "ایجنٹس کھولیں"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "بورڈ کھولیں"
 
@@ -5862,6 +5880,15 @@ msgstr "خصوصیت کی قدر"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "محفوظ برانچ — پُش نہیں ہو سکتا"
 
@@ -5912,6 +5939,9 @@ msgstr "کھینچیں اور پُش کریں"
 
 msgid "Pull brings in"
 msgstr "کھینچنے سے آئے گا"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "{pulled} کھینچا گیا"
@@ -6365,6 +6395,9 @@ msgid "Review “{title}”"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "review only: changes come from another repository"
 msgstr ""
 
 msgid "Review thread"
@@ -8388,6 +8421,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "اجازت کا انتظار ہے"
 
+msgid "Waiting for me"
+msgstr ""
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -8642,6 +8678,9 @@ msgstr "آپ کے ریموٹ URL میں {declaredLogin} درج ہے، لیکن �
 
 msgid "Your repositories"
 msgstr "آپ کی ریپازٹریز"
+
+msgid "your review is requested"
+msgstr ""
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "آپ کے تلاش استفسارات اور مماثل صفحات کا مکمل متن ایمبیڈنگز شمار کرنے کے لیے آپ کے ایمبیڈنگز فراہم کنندہ (طے شدہ طور پر OpenAI) کو بھیجے جاتے ہیں۔"

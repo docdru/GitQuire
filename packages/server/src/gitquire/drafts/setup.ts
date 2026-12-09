@@ -22,6 +22,14 @@ import { fileAt, headSha } from './git-ops.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { createDraftInstances, DRAFT_INSTANCE_ENV, type DraftInstances } from './instances.ts';
 import { type DraftRecord, isOpen } from './model.ts';
+import {
+  createProposalStore,
+  createProposals,
+  type Proposals,
+  proposalsDir,
+  proposalsStatePath,
+  withProposals,
+} from './proposals.ts';
 import { type DraftRemote, forgejoRemote, gitHubRemote, plainGitRemote } from './remote.ts';
 import { createDraftService, type DraftService } from './service.ts';
 import { createDraftStore, draftsDir, draftsStatePath } from './store.ts';
@@ -57,6 +65,7 @@ export interface Drafts {
   service: DraftService;
   reviews: ReviewService;
   instances: DraftInstances;
+  proposals?: Proposals;
   stop: () => Promise<void>;
 }
 
@@ -255,24 +264,44 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     onPublished: () => pullLiveSoon(deps.env, deps.liveServer),
     onLiveFilesChanged: () => rereadLiveSoon(deps.env, deps.liveServer),
   });
+  const proposals: Proposals | undefined =
+    deps.client?.openPulls !== undefined && hostRemote.kind !== 'git'
+      ? createProposals({
+          host: hostRemote.kind,
+          client: deps.client,
+          store: createProposalStore(proposalsStatePath(deps.projectDir)),
+          drafts: () => store.all(),
+          baseBranch,
+          projectDir: deps.projectDir,
+          checkoutDir: proposalsDir(deps.projectDir),
+          runGit,
+          authEnv,
+          beforeRemote,
+          log: deps.log,
+        })
+      : undefined;
+  const reviewDrafts = proposals === undefined ? service : withProposals(service, proposals);
   const reviewStore = createReviewStore(reviewsStatePath(deps.projectDir));
   const draftGit = (slug: string): string | undefined => {
-    const dir = instances.dir(slug);
+    const dir = proposals?.has(slug) ? proposals.dir(slug) : instances.dir(slug);
     return existsSync(join(dir, '.git')) ? dir : undefined;
   };
   const sync: ReviewSync = createReviewSync({
-    drafts: service,
-    openSlugs: () =>
-      store
+    drafts: reviewDrafts,
+    openSlugs: () => [
+      ...store
         .all()
         .filter(isOpen)
         .map((draft) => draft.slug),
+      ...(proposals?.openedSlugs() ?? []),
+    ],
     store: reviewStore,
     syncStore: createReviewSyncStore(reviewSyncStatePath(deps.projectDir)),
     api: remote.reviews,
-    remoteHead: (branch) => remote.headSha(branch),
-    openPull: (slug) => service.ensurePull(slug),
-    pushDraft: (slug) => service.pushDraft(slug),
+    remoteHead: async (branch, slug) =>
+      proposals?.has(slug) ? proposals.head(slug) : remote.headSha(branch),
+    openPull: (slug) => reviewDrafts.ensurePull(slug),
+    pushDraft: (slug) => reviewDrafts.pushDraft(slug),
     localHead: (slug) => {
       const dir = draftGit(slug);
       if (dir === undefined) return undefined;
@@ -289,9 +318,9 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     log: deps.log,
   });
   const reviews = createReviewService({
-    drafts: service,
+    drafts: reviewDrafts,
     store: reviewStore,
-    draftDir: (slug) => instances.dir(slug),
+    draftDir: (slug) => (proposals?.has(slug) ? proposals.dir(slug) : instances.dir(slug)),
     runGit,
     log: deps.log,
     mirror: sync,
@@ -303,10 +332,13 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     agentOwner: deps.agentOwner,
     log: deps.log,
     reviews,
+    ...(proposals === undefined ? {} : { proposals }),
   });
   const follow = setInterval(() => {
     service
       .followRemote()
+      .catch(() => undefined)
+      .then(() => proposals?.follow())
       .catch(() => undefined)
       .then(() => sync.follow())
       .catch(() => undefined);
@@ -319,6 +351,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     service,
     reviews,
     instances,
+    ...(proposals === undefined ? {} : { proposals }),
     stop: async () => {
       clearInterval(follow);
       sync.stop();
