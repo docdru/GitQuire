@@ -649,9 +649,9 @@ the events with the administrator's login.
 - **Sync now** asks a running wiki to pull and push right away instead of waiting for the next
   round, for example after you fixed a token. An asleep wiki syncs when someone next opens it.
 
-**Recent events** lists the last 200 of (the same busy answer to the same person at most once a
-minute): wikis put to sleep, started or failing to start, busy
-answers, disconnected wikis and the buttons above. A failing push shows as a "needs a look"
+**Recent events** lists the last 200 events: wikis put to sleep, started or failing to start, busy
+answers (the same busy answer to the same person at most once a minute), disconnected wikis and
+the buttons above. A failing push shows as a "needs a look"
 notice and in the wiki's row instead. They are kept in memory since
 GitQuire last started and are gone after a restart. The full log is still
 `docker compose logs gitquire`.

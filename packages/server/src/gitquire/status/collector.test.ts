@@ -4,6 +4,7 @@ import type { LiveWiki } from '../front-door/wiki-processes.ts';
 import type { WikiRecord } from '../front-door/wiki-table.ts';
 import type { SocketAnswer } from '../process-pool/pool.ts';
 import { createStatusCollector, type StatusCollectorDeps } from './collector.ts';
+import { createStatusEvents } from './events.ts';
 import {
   PUSH_FAILING_ATTENTION_MS,
   STATUS_CACHE_MS,
@@ -370,14 +371,29 @@ describe('front-door status collector', () => {
     expect(recorded).toEqual([
       {
         kind: 'busy',
-        text: 'Answered "server busy" to a draft of github/team/a that could not start.',
+        text: 'Answered "server busy" to a draft of github/team/a that could not start (1 since the wiki started).',
         wiki: 'github-1',
       },
       {
         kind: 'busy',
-        text: 'Answered "server busy" to a draft of github/team/a that could not start.',
+        text: 'Answered "server busy" to a draft of github/team/a that could not start (2 since the wiki started).',
         wiki: 'github-1',
       },
     ]);
+  });
+
+  it('counts every new draft busy answer in the real event log', async () => {
+    let total = 0;
+    const r = rig([wiki(1, 'a')], [live('github-1')], async () => ({
+      status: 200,
+      body: JSON.stringify({ ...wikiProcessStatusFixture(), draftBusyAnswers: total }),
+    }));
+    const events = createStatusEvents({ now: () => NOW });
+    const collector = createStatusCollector({ ...r.deps, events, cacheMs: 0 });
+    await collector.collect();
+    total = 3;
+    const report = await collector.collect();
+    expect(report.server.busy.today).toBe(3);
+    expect(report.events.filter((event) => event.kind === 'busy')).toHaveLength(3);
   });
 });

@@ -67,6 +67,7 @@ type Env = Readonly<Record<string, string | undefined>>;
 
 const WIKI_CHECK_MS = 10 * 60 * 1000;
 const MAIL_ROUND_MS = 60 * 1000;
+const STATUS_ROUND_MS = 60 * 1000;
 
 function branchWatchMs(env: Env): number {
   const seconds = Number(env.GITQUIRE_BRANCH_WATCH_SECONDS ?? '');
@@ -540,6 +541,12 @@ export async function startFrontDoor(
     mcpSessions: () => agents.mcpSessions(),
     events,
   });
+  const statusRounds = setInterval(() => {
+    statusCollector.collect().catch((err: unknown) => {
+      log.warn({ err }, '[gitquire-status] collecting the server status failed');
+    });
+  }, STATUS_ROUND_MS);
+  statusRounds.unref();
   const door = createFrontDoor({
     collectStatus: statusCollector.collect,
     settings,
@@ -613,6 +620,7 @@ export async function startFrontDoor(
       clearInterval(usagePurge);
       clearInterval(branchRounds);
       clearInterval(checks);
+      clearInterval(statusRounds);
       await new Promise<void>((resolve) => {
         server.close(() => resolve());
         server.closeAllConnections();

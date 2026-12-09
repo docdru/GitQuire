@@ -272,13 +272,11 @@ export function createStatusCollector(deps: StatusCollectorDeps): StatusCollecto
     const before = draftBusySeen.get(wiki.key);
     const seen = before !== undefined && before.pid === live.pid ? before.count : 0;
     draftBusySeen.set(wiki.key, { pid: live.pid, count: Math.max(seen, total) });
-    const added = total - seen;
-    if (added <= 0) return;
     const record = deps.events?.record;
-    for (let i = 0; i < added; i++) {
+    for (let n = seen + 1; n <= total; n++) {
       record?.(
         'busy',
-        `Answered "server busy" to a draft of ${wikiName(wiki)} that could not start.`,
+        `Answered "server busy" to a draft of ${wikiName(wiki)} that could not start (${n} since the wiki started).`,
         wiki.key,
       );
     }
