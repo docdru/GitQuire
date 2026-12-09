@@ -1845,7 +1845,11 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       return;
     }
     const resolved = resolveWiki(address);
-    if (resolved === undefined || resolved.rest === '') {
+    if (
+      resolved === undefined ||
+      resolved.rest === '' ||
+      isInternalOnlyPath(rawPathAndSearch(resolved.rest).path)
+    ) {
       refuseUpgrade(socket, '404 Not Found');
       return;
     }
