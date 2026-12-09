@@ -14,6 +14,8 @@ import {
 } from '../process-pool/pool.ts';
 import { authHeaderEnv, ensureAutoSyncMode, type RunGit, runGitSync } from '../repo-bootstrap.ts';
 import { type RepoPin, withGitConfig } from '../repo-pin.ts';
+import { createReviewService, type ReviewService } from '../reviews/service.ts';
+import { createReviewStore, reviewsStatePath } from '../reviews/store.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { createDraftInstances, DRAFT_INSTANCE_ENV, type DraftInstances } from './instances.ts';
 import { type DraftRecord, isOpen } from './model.ts';
@@ -50,6 +52,7 @@ export interface RepoSyncConfig extends Pick<GitHubAppConfig, 'repo' | 'branch' 
 export interface Drafts {
   http: DraftsHttp;
   service: DraftService;
+  reviews: ReviewService;
   instances: DraftInstances;
   stop: () => Promise<void>;
 }
@@ -248,12 +251,20 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     onPublished: () => pullLiveSoon(deps.env, deps.liveServer),
     onLiveFilesChanged: () => rereadLiveSoon(deps.env, deps.liveServer),
   });
+  const reviews = createReviewService({
+    drafts: service,
+    store: createReviewStore(reviewsStatePath(deps.projectDir)),
+    draftDir: (slug) => instances.dir(slug),
+    runGit,
+    log: deps.log,
+  });
   const http = createDraftsHttp({
     service,
     instances,
     sessionUser: deps.sessionUser,
     agentOwner: deps.agentOwner,
     log: deps.log,
+    reviews,
   });
   const follow = setInterval(() => {
     service.followRemote().catch(() => undefined);
@@ -264,6 +275,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
   return {
     http,
     service,
+    reviews,
     instances,
     stop: async () => {
       clearInterval(follow);

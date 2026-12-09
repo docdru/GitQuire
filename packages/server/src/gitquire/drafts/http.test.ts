@@ -2,6 +2,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { join } from 'node:path';
 import { Duplex, Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { MCP_HOSTED_AGENT_HEADER } from '../../mcp/agent-identity.ts';
 import type { SessionUser } from '../access-gate.ts';
 import {
   INTERNAL_REQUEST_HEADER,
@@ -16,6 +17,7 @@ import {
   PROXIED_PRINCIPAL_HEADER,
   proxiedUser,
 } from '../request-person.ts';
+import { REVIEW_AGENT_HEADER } from '../reviews/http.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { plainGitRemote } from './remote.ts';
 import { createDraftService, type DraftService } from './service.ts';
@@ -23,6 +25,7 @@ import { createDraftStore } from './store.ts';
 import { createTestRepos, fakeInstances, type TestRepos } from './test-repo.test-helper.ts';
 
 const ALICE: SessionUser = { id: 42, login: 'alice', name: 'Alice A', avatarUrl: '' };
+const BOB: SessionUser = { id: 43, login: 'bob', avatarUrl: '' };
 const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
 
 interface FakeResponse {
@@ -188,6 +191,37 @@ describe('drafts HTTP', () => {
     expect(out.headers[FORWARDED_VIEW_HEADER]).toBe('plan');
     const live = await call('/?draft=live', { headers: { accept: 'text/html' } });
     expect(live.headers[FORWARDED_VIEW_HEADER]).toBe('');
+  });
+
+  it('refuses verdicts from assistants but takes them from people', async () => {
+    await service.create(ALICE, 'Plan');
+    for (const header of [REVIEW_AGENT_HEADER, MCP_HOSTED_AGENT_HEADER]) {
+      const refused = await call('/api/gitquire/drafts/plan/review', {
+        method: 'POST',
+        body: { verdict: 'approved', note: '' },
+        headers: { [header]: '1' },
+      });
+      expect(refused.status).toBe(403);
+    }
+    expect(service.get('plan')?.reviews).toEqual([]);
+    signedIn = BOB;
+    const given = await call('/api/gitquire/drafts/plan/review', {
+      method: 'POST',
+      body: { verdict: 'comment', note: 'Looks fine' },
+    });
+    expect(given.status).toBe(200);
+    expect(service.get('plan')?.reviews).toMatchObject([{ login: 'bob', verdict: 'comment' }]);
+  });
+
+  it('refuses a verdict from the author on their own draft', async () => {
+    await service.create(ALICE, 'Plan');
+    const refused = await call('/api/gitquire/drafts/plan/review', {
+      method: 'POST',
+      body: { verdict: 'approved', note: '' },
+    });
+    expect(refused.status).toBe(403);
+    expect(refused.json()).toMatchObject({ error: 'own-draft' });
+    expect(service.get('plan')?.reviews).toEqual([]);
   });
 
   it('leaves the live wiki alone when no draft is open', async () => {

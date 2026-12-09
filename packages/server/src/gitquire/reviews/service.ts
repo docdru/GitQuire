@@ -1,0 +1,376 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { GateLogger, SessionUser } from '../access-gate.ts';
+import { headSha as gitHead } from '../drafts/git-ops.ts';
+import { type DraftRecord, isOpen, isPagePath } from '../drafts/model.ts';
+import { DraftError, type DraftService } from '../drafts/service.ts';
+import type { RunGit } from '../repo-bootstrap.ts';
+import {
+  type AnchorInput,
+  newId,
+  type ReviewComment,
+  type ReviewState,
+  type ReviewThread,
+  type StoredReviewComment,
+  type StoredReviewThread,
+  type Verdict,
+  type VerdictKind,
+} from './model.ts';
+import { type ReviewStore, ReviewStoreFullError } from './store.ts';
+
+const COMMIT_SHA_RE = /^[0-9a-f]{40,64}$/;
+
+export interface ReviewActor {
+  user: SessionUser;
+  agent: boolean;
+}
+
+export interface NewThread {
+  path: string;
+  anchor: AnchorInput;
+  body: string;
+  suggestion?: { replace: string };
+}
+
+export interface ViewedState {
+  viewed: Record<string, string>;
+  changedSinceViewed: string[];
+}
+
+export interface ReviewServiceDeps {
+  drafts: DraftService;
+  store: ReviewStore;
+  draftDir: (slug: string) => string;
+  runGit: RunGit;
+  log: GateLogger;
+  now?: () => Date;
+}
+
+export interface ReviewService {
+  state: (slug: string, user: SessionUser) => ReviewState;
+  createThread: (slug: string, actor: ReviewActor, input: NewThread) => ReviewThread;
+  reply: (slug: string, id: string, actor: ReviewActor, body: string) => ReviewThread;
+  editComment: (
+    slug: string,
+    id: string,
+    commentId: string,
+    actor: ReviewActor,
+    body: string,
+  ) => ReviewThread;
+  deleteComment: (slug: string, id: string, commentId: string, actor: ReviewActor) => void;
+  resolve: (slug: string, id: string, actor: ReviewActor, resolved: boolean) => ReviewThread;
+  verdict: (
+    slug: string,
+    actor: ReviewActor,
+    verdict: VerdictKind,
+    note: string,
+  ) => { draft: DraftRecord; verdicts: Verdict[] };
+  verdicts: (draft: DraftRecord) => Verdict[];
+  setViewed: (slug: string, actor: ReviewActor, path: string, viewed: boolean) => ViewedState;
+  headSha: (draft: DraftRecord) => string;
+}
+
+const MAX_THREADS_PER_DRAFT = 1000;
+const MAX_COMMENTS_PER_THREAD = 500;
+const CHANGE_CACHE_SIZE = 500;
+
+function personKey(user: SessionUser): string {
+  return String(user.id);
+}
+
+export function createReviewService(deps: ReviewServiceDeps): ReviewService {
+  const { drafts, store, runGit } = deps;
+  const now = deps.now ?? (() => new Date());
+  const changeCache = new Map<string, Set<string> | null>();
+
+  function stamp(): string {
+    return now().toISOString();
+  }
+
+  function put(
+    thread: StoredReviewThread,
+    added?: { comment: StoredReviewComment; by: SessionUser },
+  ): void {
+    try {
+      store.putThread(
+        thread,
+        added === undefined ? undefined : { commentId: added.comment.id, personId: added.by.id },
+      );
+    } catch (err) {
+      if (err instanceof ReviewStoreFullError) {
+        throw new DraftError(507, 'reviews-full', 'There is no room for more review comments.');
+      }
+      throw err;
+    }
+  }
+
+  function refuseAgent(actor: ReviewActor, what: string): void {
+    if (actor.agent) {
+      throw new DraftError(403, 'agents-not-allowed', `Assistants cannot ${what}.`);
+    }
+  }
+
+  function present(thread: StoredReviewThread, user: SessionUser): ReviewThread {
+    return {
+      ...thread,
+      comments: thread.comments.map(
+        (comment): ReviewComment => ({
+          ...comment,
+          mine: comment.origin === 'gitquire' && store.authorOf(comment.id) === user.id,
+        }),
+      ),
+    };
+  }
+
+  function anyDraft(slug: string): DraftRecord {
+    const draft = drafts.get(slug);
+    if (draft === undefined) {
+      throw new DraftError(404, 'draft-not-found', 'There is no such draft.');
+    }
+    return draft;
+  }
+
+  function gitDir(slug: string): string | undefined {
+    const dir = deps.draftDir(slug);
+    return existsSync(join(dir, '.git')) ? dir : undefined;
+  }
+
+  function headSha(draft: DraftRecord): string {
+    const dir = isOpen(draft) ? gitDir(draft.slug) : undefined;
+    if (dir !== undefined) {
+      try {
+        const sha = gitHead(runGit, dir);
+        store.rememberHead(draft.slug, sha);
+        return sha;
+      } catch (err) {
+        deps.log.warn({ err, draft: draft.slug }, '[gitquire-reviews] could not read the head');
+      }
+    }
+    return store.lastHead(draft.slug) ?? draft.baseSha;
+  }
+
+  function changedBetween(slug: string, from: string, to: string): Set<string> | null {
+    const dir = gitDir(slug);
+    if (dir === undefined || !COMMIT_SHA_RE.test(from) || !COMMIT_SHA_RE.test(to)) return null;
+    const key = `${dir}\0${from}\0${to}`;
+    const cached = changeCache.get(key);
+    if (cached !== undefined) return cached;
+    let result: Set<string> | null;
+    try {
+      result = new Set(
+        runGit(['diff', '--name-only', '--no-renames', from, to], dir)
+          .split('\n')
+          .map((line) => line.trim())
+          .filter((line) => line !== ''),
+      );
+    } catch {
+      result = null;
+    }
+    if (changeCache.size >= CHANGE_CACHE_SIZE) {
+      const oldest = changeCache.keys().next().value;
+      if (oldest !== undefined) changeCache.delete(oldest);
+    }
+    changeCache.set(key, result);
+    return result;
+  }
+
+  function pageChanged(slug: string, from: string, to: string, path: string): boolean {
+    if (from === to) return false;
+    const changed = changedBetween(slug, from, to);
+    return changed === null ? true : changed.has(path);
+  }
+
+  function changedPagePaths(draft: DraftRecord): string[] {
+    if (!isOpen(draft)) return [];
+    return drafts.summary(draft).pages.map((page) => page.path);
+  }
+
+  function verdicts(draft: DraftRecord): Verdict[] {
+    const head = headSha(draft);
+    const pages = changedPagePaths(draft);
+    return draft.reviews.map((review): Verdict => {
+      const atSha = review.atSha;
+      let stale = false;
+      if (atSha !== undefined && atSha !== head) {
+        const changed = changedBetween(draft.slug, atSha, head);
+        stale = changed === null || !isOpen(draft) || pages.some((path) => changed.has(path));
+      }
+      return {
+        login: review.login,
+        ...(review.name ? { name: review.name } : {}),
+        verdict: review.verdict,
+        note: review.note,
+        at: review.at,
+        ...(atSha === undefined ? {} : { atSha }),
+        source: 'gitquire',
+        stale,
+      };
+    });
+  }
+
+  function viewedState(draft: DraftRecord, user: SessionUser): ViewedState {
+    const viewed = store.viewedBy(draft.slug, personKey(user));
+    const pages = new Set(changedPagePaths(draft));
+    const head = headSha(draft);
+    const changedSinceViewed = Object.entries(viewed)
+      .filter(([path, sha]) => pages.has(path) && pageChanged(draft.slug, sha, head, path))
+      .map(([path]) => path)
+      .sort();
+    return { viewed, changedSinceViewed };
+  }
+
+  function state(slug: string, user: SessionUser): ReviewState {
+    const draft = anyDraft(slug);
+    return {
+      slug,
+      headSha: headSha(draft),
+      threads: store.threadsOf(slug).map((thread) => present(thread, user)),
+      verdicts: verdicts(draft),
+      ...viewedState(draft, user),
+    };
+  }
+
+  function requireChangedPage(draft: DraftRecord, path: string): void {
+    if (!isPagePath(path) || !changedPagePaths(draft).includes(path)) {
+      throw new DraftError(400, 'invalid-path', 'Choose a page this draft changes.');
+    }
+  }
+
+  function commentBy(actor: ReviewActor, body: string): StoredReviewComment {
+    const { user } = actor;
+    return {
+      id: newId('rc', store.hasCommentId),
+      login: user.login,
+      ...(user.name && user.name !== user.login ? { name: user.name } : {}),
+      at: stamp(),
+      body,
+      origin: 'gitquire',
+      ...(actor.agent ? { agent: true } : {}),
+    };
+  }
+
+  function openThread(slug: string, id: string): StoredReviewThread {
+    drafts.requireOpen(slug);
+    const thread = store.thread(slug, id);
+    if (thread === undefined) {
+      throw new DraftError(404, 'thread-not-found', 'There is no such review thread.');
+    }
+    return thread;
+  }
+
+  function ownComment(thread: StoredReviewThread, commentId: string, actor: ReviewActor): number {
+    const index = thread.comments.findIndex((comment) => comment.id === commentId);
+    const comment = thread.comments[index];
+    if (comment === undefined) {
+      throw new DraftError(404, 'comment-not-found', 'There is no such comment.');
+    }
+    if (comment.origin !== 'gitquire' || store.authorOf(commentId) !== actor.user.id) {
+      throw new DraftError(403, 'not-your-comment', 'You can only change your own comments.');
+    }
+    if (actor.agent && comment.agent !== true) {
+      throw new DraftError(
+        403,
+        'agents-not-allowed',
+        'Assistants can only change comments an assistant wrote.',
+      );
+    }
+    return index;
+  }
+
+  function createThread(slug: string, actor: ReviewActor, input: NewThread): ReviewThread {
+    const draft = drafts.requireOpen(slug);
+    requireChangedPage(draft, input.path);
+    if (store.threadsOf(slug).length >= MAX_THREADS_PER_DRAFT) {
+      throw new DraftError(409, 'too-many-threads', 'This draft has too many review threads.');
+    }
+    const comment = commentBy(actor, input.body);
+    const thread: StoredReviewThread = {
+      id: newId('r', store.hasThreadId),
+      draft: slug,
+      path: input.path,
+      anchor: { ...input.anchor, atSha: headSha(draft) },
+      ...(input.suggestion === undefined
+        ? {}
+        : { suggestion: { replace: input.suggestion.replace, status: 'open' as const } }),
+      comments: [comment],
+    };
+    put(thread, { comment, by: actor.user });
+    return present(thread, actor.user);
+  }
+
+  function reply(slug: string, id: string, actor: ReviewActor, body: string): ReviewThread {
+    const thread = openThread(slug, id);
+    if (thread.comments.length >= MAX_COMMENTS_PER_THREAD) {
+      throw new DraftError(409, 'too-many-comments', 'This thread has too many comments.');
+    }
+    const comment = commentBy(actor, body);
+    thread.comments.push(comment);
+    put(thread, { comment, by: actor.user });
+    return present(thread, actor.user);
+  }
+
+  function editComment(
+    slug: string,
+    id: string,
+    commentId: string,
+    actor: ReviewActor,
+    body: string,
+  ): ReviewThread {
+    const thread = openThread(slug, id);
+    const index = ownComment(thread, commentId, actor);
+    const comment = thread.comments[index] as StoredReviewComment;
+    thread.comments[index] = { ...comment, body, editedAt: stamp() };
+    put(thread);
+    return present(thread, actor.user);
+  }
+
+  function deleteComment(slug: string, id: string, commentId: string, actor: ReviewActor): void {
+    const thread = openThread(slug, id);
+    const index = ownComment(thread, commentId, actor);
+    thread.comments.splice(index, 1);
+    if (thread.comments.length === 0) store.deleteThread(slug, id);
+    else put(thread);
+  }
+
+  function resolve(slug: string, id: string, actor: ReviewActor, resolved: boolean): ReviewThread {
+    refuseAgent(actor, 'resolve review threads');
+    const thread = openThread(slug, id);
+    if (resolved) thread.resolved = { by: actor.user.login, at: stamp() };
+    else delete thread.resolved;
+    put(thread);
+    return present(thread, actor.user);
+  }
+
+  function verdict(
+    slug: string,
+    actor: ReviewActor,
+    kind: VerdictKind,
+    note: string,
+  ): { draft: DraftRecord; verdicts: Verdict[] } {
+    refuseAgent(actor, 'approve or ask for changes');
+    const draft = drafts.review(slug, actor.user, kind, note, headSha(drafts.requireOpen(slug)));
+    return { draft, verdicts: verdicts(draft) };
+  }
+
+  function setViewed(slug: string, actor: ReviewActor, path: string, viewed: boolean): ViewedState {
+    refuseAgent(actor, 'mark pages as viewed');
+    const draft = drafts.requireOpen(slug);
+    if (viewed) requireChangedPage(draft, path);
+    else if (!isPagePath(path)) throw new DraftError(400, 'invalid-path', 'Choose a page.');
+    store.setViewed(slug, personKey(actor.user), path, viewed ? headSha(draft) : undefined);
+    return viewedState(draft, actor.user);
+  }
+
+  return {
+    state,
+    createThread,
+    reply,
+    editComment,
+    deleteComment,
+    resolve,
+    verdict,
+    verdicts,
+    setViewed,
+    headSha,
+  };
+}
