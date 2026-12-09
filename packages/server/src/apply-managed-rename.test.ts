@@ -453,6 +453,7 @@ describe('applyGitPageRenameMap — a page Git already moved', () => {
     expect(applyGitPageRenameMap(page, 'archive/a', 'notes/a', context, targets)).toEqual({
       markdown: page,
       rewrites: 0,
+      renamedFrom: new Set(),
     });
   });
 
@@ -463,5 +464,39 @@ describe('applyGitPageRenameMap — a page Git already moved', () => {
     );
     const fixed = 'See [A](archive/a.md#x) and [[archive/a]].\n';
     expect(applyGitPageRenameMap(fixed, 'guide', undefined, context, targets).rewrites).toBe(0);
+  });
+
+  test('names the moves whose links it rewrote', () => {
+    const two = createWikiRenameContext(
+      ['notes/a', 'notes/b', 'guide', 'hub'],
+      new Map([
+        ['notes/a', 'archive/a'],
+        ['notes/b', 'archive/b'],
+      ]),
+    );
+    const onlyA = applyGitPageRenameMap(
+      'See [[notes/a]] and [g](guide.md).\n',
+      'hub',
+      undefined,
+      two,
+      targets,
+    );
+    expect([...onlyA.renamedFrom]).toEqual(['notes/a']);
+    const both = applyGitPageRenameMap(
+      'See [A](notes/a.md) and [B](notes/b.md).\n',
+      'hub',
+      undefined,
+      two,
+      targets,
+    );
+    expect([...both.renamedFrom].sort()).toEqual(['notes/a', 'notes/b']);
+    const moved = applyGitPageRenameMap(
+      '[g](../guide.md) and [B](b.md).\n',
+      'archive/a',
+      'notes/a',
+      context,
+      targets,
+    );
+    expect([...moved.renamedFrom]).toEqual(['notes/a']);
   });
 });

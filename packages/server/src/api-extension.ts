@@ -127,6 +127,7 @@ import {
   applyRenameMap,
   BacklinkIndexRequiredError,
   buildRenameMap,
+  type GitPageRenameRewrite,
   ManagedRenameDestinationExistsError,
   ManagedRenameInvalidRequestError,
   ManagedRenameMissingDocumentError,
@@ -2933,6 +2934,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
 
   async function _performGitPageRenames(
     renames: readonly RenamedDocMapping[],
+    shouldStop: () => boolean = () => false,
   ): Promise<GitPageRenamesResult> {
     return runSerialized(async () =>
       withSpan(
@@ -3000,6 +3002,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
           for (const docName of movedFrom.keys()) scanSet.add(docName);
           const candidates: string[] = [];
           for (const docName of docNames) {
+            if (shouldStop()) break;
             if (!scanSet.has(docName)) continue;
             if (isPersistenceExcludedDoc(docName) || isDocNameContentExcluded(docName)) continue;
             const content = readCurrentDocumentContent(docName);
@@ -3010,6 +3013,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
           const skippedInConflict: string[] = [];
           const pending: string[] = [];
           for (const docName of candidates) {
+            if (shouldStop()) break;
             if (conflicts.findByDocName(docName) !== undefined) {
               skippedInConflict.push(docName);
               continue;
@@ -3034,9 +3038,15 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
 
           const rewrittenDocs: ManagedRenameRewrittenDoc[] = [];
           const derivedMutations: DerivedDocumentIndexMutation[] = [];
+          const appliedFrom = new Set<string>();
           for (const docName of pending) {
+            if (shouldStop()) break;
             const document = hocuspocus.documents.get(docName);
-            let result: ManagedRenameRewriteSummary = { markdown: '', rewrites: 0 };
+            let result: GitPageRenameRewrite = {
+              markdown: '',
+              rewrites: 0,
+              renamedFrom: new Set(),
+            };
             if (document) {
               document.transact(() => {
                 result = rewrite(docName, document.getText('source').toString());
@@ -3055,10 +3065,12 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
               markdown: result.markdown,
             });
             rewrittenDocs.push({ docName, rewrites: result.rewrites });
+            for (const from of result.renamedFrom) appliedFrom.add(from);
           }
           await recordDerivedMutationsBestEffort(derivedMutations, 'git-page-rename');
           span.setAttribute('rename.rewrite_count', rewrittenDocs.length);
-          return { appliedRenames: pairs, rewrittenDocs, skippedInConflict };
+          const appliedRenames = pairs.filter(({ fromDocName }) => appliedFrom.has(fromDocName));
+          return { appliedRenames, rewrittenDocs, skippedInConflict };
         },
       ),
     );

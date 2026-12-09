@@ -54,7 +54,10 @@ export interface GitPageRenamesResult {
 }
 
 export interface GitMoveLinkRewriter {
-  performPageRenames: (renames: readonly RenamedDocMapping[]) => Promise<GitPageRenamesResult>;
+  performPageRenames: (
+    renames: readonly RenamedDocMapping[],
+    shouldStop: () => boolean,
+  ) => Promise<GitPageRenamesResult>;
   performHeadingRename: (
     rename: HeadingRename,
     options: HeadingRenameOptions,
@@ -254,10 +257,11 @@ async function applyGitPageRenames(
   rewriter: GitMoveLinkRewriter,
   outcome: GitMoveLinkOutcome,
   rewritten: Set<string>,
+  shouldStop: () => boolean,
 ): Promise<RenamedDocMapping[]> {
   if (pageRenames.length === 0) return [];
   try {
-    const result = await rewriter.performPageRenames(pageRenames);
+    const result = await rewriter.performPageRenames(pageRenames, shouldStop);
     for (const docName of result.skippedInConflict) {
       outcome.skippedInConflict.push(docName);
       log.warn(
@@ -292,7 +296,7 @@ export async function applyGitMoveLinkWork(
   const rewritten = new Set<string>();
   const movedPagesApplied = shouldStop()
     ? []
-    : await applyGitPageRenames(work.pageRenames, rewriter, outcome, rewritten);
+    : await applyGitPageRenames(work.pageRenames, rewriter, outcome, rewritten, shouldStop);
   for (const [index, rename] of work.headingRenames.entries()) {
     if (shouldStop()) {
       log.info(

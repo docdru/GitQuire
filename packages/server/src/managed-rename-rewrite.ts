@@ -915,10 +915,15 @@ export function wikiLinkRenameDestination(
 export function rewriteWikiLinksForRenameMap(
   markdown: string,
   context: WikiRenameContext,
+  onRewrite?: (originalTarget: string) => void,
 ): RenameRewriteResult {
   return rewriteWikiLinksForDocumentRename(markdown, '', '', (link, inTable) => {
     const desired = wikiLinkRenameDestination(link.target, context);
     if (desired === null) return null;
+    if (onRewrite) {
+      const originalTarget = resolveWikiLinkTargetDocName(link.target, context.before);
+      if (originalTarget !== undefined) onRewrite(originalTarget);
+    }
     const suffix = link.target.match(/\.(md|mdx)$/i)?.[0];
     const withSuffix = suffix ? `${desired}${suffix}` : desired;
     const nextTarget =

@@ -25,6 +25,7 @@ const linkStep = vi.hoisted(() => ({
   gate: null as Promise<void> | null,
   entered: 0,
   events: [] as string[],
+  stopWhen: null as (() => boolean) | null,
 }));
 
 vi.mock('./git-heading-renames.ts', async (importOriginal) => {
@@ -36,7 +37,13 @@ vi.mock('./git-heading-renames.ts', async (importOriginal) => {
     ): ReturnType<typeof actual.applyGitMoveLinkWork> => {
       linkStep.entered++;
       if (linkStep.gate !== null) await linkStep.gate;
-      const outcome = await actual.applyGitMoveLinkWork(...args);
+      const [work, rewriter, shouldStop = () => false] = args;
+      const stopWhen = linkStep.stopWhen;
+      const outcome = await actual.applyGitMoveLinkWork(
+        work,
+        rewriter,
+        stopWhen === null ? shouldStop : () => shouldStop() || stopWhen(),
+      );
       linkStep.events.push('links-rewritten');
       return outcome;
     },
@@ -69,6 +76,7 @@ afterEach(async () => {
   linkStep.gate = null;
   linkStep.entered = 0;
   linkStep.events.length = 0;
+  linkStep.stopWhen = null;
   for (const server of servers.splice(0)) await server.destroy();
   loggerFactory.reset();
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -493,6 +501,40 @@ describe('applyGitMoveLinkWork', () => {
     expect(committed).toEqual([['a']]);
   });
 
+  test('hands the stop check to the page rewrite and commits the pages it rewrote before stopping', async () => {
+    const committed: string[][] = [];
+    let stopping = false;
+    let stopSeenByPages = false;
+    const outcome = await applyGitMoveLinkWork(
+      {
+        pageRenames: [{ fromDocName: 'guide', toDocName: 'manual' }],
+        headingRenames: [{ docName: 'manual', renames: [setup] }],
+      },
+      {
+        performPageRenames: async (renames, shouldStop) => {
+          stopping = true;
+          stopSeenByPages = shouldStop();
+          return {
+            appliedRenames: [...renames],
+            rewrittenDocs: [{ docName: 'other', rewrites: 1 }],
+            skippedInConflict: [],
+          };
+        },
+        performHeadingRename: async () => {
+          throw new Error('should not run after the stop');
+        },
+        commitLinkRewrites: async (entries) => {
+          committed.push(entries.map((entry) => entry.docName));
+        },
+      },
+      () => stopping,
+    );
+    expect(stopSeenByPages).toBe(true);
+    expect(outcome.rewrittenDocs).toEqual(['other']);
+    expect(outcome.subject).toBe('Update links to guide → manual moved in Git');
+    expect(committed).toEqual([['other']]);
+  });
+
   test('makes no commit when nothing needed rewriting', async () => {
     let commits = 0;
     const outcome = await applyGitMoveLinkWork(
@@ -815,5 +857,96 @@ describe('links follow pages that Git renamed or moved', () => {
     expect(await generatorMessages(wiki, 'hub.md')).toEqual([GIT_PAGE_RENAMES_COMBINED_SUBJECT]);
     await server.syncEngine?.pushOnce();
     expect(originCommitCount(wiki)).toBe(before + 1);
+  }, 60_000);
+
+  test('the subject names only the moved page whose links were rewritten', async () => {
+    const wiki = wikiWithRemote('off', { 'lonely.md': '# Lonely\n\nNo links here.\n' });
+    const server = await boot(wiki);
+    pushFromSender(wiki, {}, 'Rename the guide and the lonely page', [
+      ['guide.md', 'manual.md'],
+      ['lonely.md', 'alone.md'],
+    ]);
+
+    expect(await pullNow(server)).toBe('succeeded');
+    await server.settleGitMoveLinks();
+
+    expect(read(wiki, 'other.md')).toBe(OTHER_AFTER_MOVE);
+    expect(read(wiki, 'alone.md')).toBe('# Lonely\n\nNo links here.\n');
+    expect(await generatorMessages(wiki, 'other.md')).toEqual([
+      'Update links to guide → manual moved in Git',
+    ]);
+  }, 60_000);
+
+  test('a stop during a folder move keeps and commits the pages already rewritten', async () => {
+    const wiki = wikiWithRemote('off', {
+      'notes/a.md': NOTE_A,
+      'notes/b.md': NOTE_B,
+      'hub.md': HUB,
+      'pic.png': 'png',
+    });
+    const server = await boot(wiki);
+    linkStep.stopWhen = () => read(wiki, 'archive/notes/a.md') !== NOTE_A;
+    pushFromSender(wiki, {}, 'Archive the notes', [['notes', 'archive/notes']]);
+
+    expect(await pullNow(server)).toBe('succeeded');
+    await server.settleGitMoveLinks();
+
+    expect(read(wiki, 'archive/notes/a.md')).toBe(NOTE_A_AFTER_MOVE);
+    expect(read(wiki, 'archive/notes/b.md')).toBe(NOTE_B);
+    expect(read(wiki, 'hub.md')).toBe(HUB);
+    expect(await generatorMessages(wiki, 'archive/notes/a.md')).toEqual([
+      'Update links to notes/a → archive/notes/a moved in Git',
+    ]);
+  }, 60_000);
+
+  test('swapping two pages in Git leaves the links to both alone', async () => {
+    const wiki = wikiWithRemote('off', {
+      'alpha.md': '# Alpha\n\nFirst page.\n',
+      'beta.md': '# Beta\n\nSecond page.\n',
+      'hub.md': '# Hub\n\n[[alpha]] and [B](beta.md).\n',
+    });
+    const server = await boot(wiki);
+    pushFromSender(wiki, {}, 'Swap alpha and beta', [
+      ['alpha.md', 'swap.md'],
+      ['beta.md', 'alpha.md'],
+      ['swap.md', 'beta.md'],
+    ]);
+
+    expect(await pullNow(server)).toBe('succeeded');
+    await server.settleGitMoveLinks();
+
+    expect(read(wiki, 'alpha.md')).toBe('# Beta\n\nSecond page.\n');
+    expect(read(wiki, 'hub.md')).toBe('# Hub\n\n[[alpha]] and [B](beta.md).\n');
+    expect(await generatorMessages(wiki, 'hub.md')).toEqual([]);
+    expect(git(['status', '--porcelain'], wiki.project)).toBe('');
+  }, 60_000);
+
+  test('a page renamed while a new page takes its old name leaves the links alone', async () => {
+    const wiki = wikiWithRemote('off');
+    const server = await boot(wiki);
+    pushFromSender(wiki, { 'guide.md': '# Guide\n\nA new guide.\n' }, 'Replace the guide', [
+      ['guide.md', 'manual.md'],
+    ]);
+
+    expect(await pullNow(server)).toBe('succeeded');
+    await server.settleGitMoveLinks();
+
+    expect(read(wiki, 'manual.md')).toBe(GUIDE);
+    expect(read(wiki, 'other.md')).toBe(OTHER);
+    expect(await generatorMessages(wiki, 'other.md')).toEqual([]);
+    expect(git(['status', '--porcelain'], wiki.project)).toBe('');
+  }, 60_000);
+
+  test('a page moved into a hidden folder leaves the links alone', async () => {
+    const wiki = wikiWithRemote('off');
+    const server = await boot(wiki);
+    pushFromSender(wiki, {}, 'Hide the guide', [['guide.md', '.archive/guide.md']]);
+
+    expect(await pullNow(server)).toBe('succeeded');
+    await server.settleGitMoveLinks();
+
+    expect(read(wiki, 'other.md')).toBe(OTHER);
+    expect(await generatorMessages(wiki, 'other.md')).toEqual([]);
+    expect(git(['status', '--porcelain'], wiki.project)).toBe('');
   }, 60_000);
 });
