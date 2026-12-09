@@ -42,6 +42,8 @@ describe('chat webhook hosts a server admin allows on a private network', () => 
     ['https://hooks.slack.com/services/T0/B0/secret-token', /scheme/],
     ['chat.example.org/hooks/secret-token', /path/],
     ['bot:secret-token@chat.example.org', /user name and password/],
+    ['bot:secret-token', /port/],
+    ['hooks.example.org:secret-token', /port/],
   ])('refuses %s by its position, without quoting it', (entry, why) => {
     const read = () =>
       chatWebhookHosts({ GITQUIRE_CHAT_WEBHOOK_HOSTS: `ok.example.org, ${entry}` });

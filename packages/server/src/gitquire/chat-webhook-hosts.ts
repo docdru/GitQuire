@@ -38,7 +38,7 @@ function whatIsWrong(entry: string): string {
   return 'use a host name such as chat.example.org';
 }
 
-const QUOTABLE_ENTRY_RE = /^[a-z0-9._:[\] -]{1,300}$/i;
+const QUOTABLE_ENTRY_RE = /^(?:[a-z0-9._ -]{1,253}(?::\d{1,5})?|\[?[0-9a-f:.]{2,45}\]?)$/i;
 
 function nameEntry(entry: string, position: number): string {
   return QUOTABLE_ENTRY_RE.test(entry) ? `"${entry}"` : `entry ${position}`;
