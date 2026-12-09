@@ -1030,6 +1030,9 @@ msgstr "پہلے سے git ریپازٹری موجود ہے؟ اس پروجیکٹ
 msgid "Already open"
 msgstr "پہلے سے کھلا ہے"
 
+msgid "also on {host}"
+msgstr ""
+
 msgid "Also on the pull request"
 msgstr ""
 
@@ -1191,6 +1194,9 @@ msgstr "اثاثوں کی تجاویز"
 
 msgid "Asset: {title}"
 msgstr "اثاثہ: {title}"
+
+msgid "assistant"
+msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -8570,6 +8576,9 @@ msgstr ""
 
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "آپ نے <0>{filePath}</0> میں مقامی طور پر ترمیم کی، مگر اپ سٹریم یہ حذف ہو گئی۔"
+
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr ""
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "آپ اپ ڈیٹس دیکھنے سے زیادہ بار پُش کر رہے ہیں۔ اگر اس ریپو میں دوسرے لوگ بھی لکھتے ہیں، تو پُش کو اکثر پہلے تبدیلیاں کھینچ کر دوبارہ کوشش کرنی پڑے گی۔"

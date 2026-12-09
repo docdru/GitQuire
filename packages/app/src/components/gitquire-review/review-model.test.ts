@@ -7,7 +7,9 @@ import {
 } from './review-fixtures.test-helper';
 import {
   changedSinceLook,
+  commentOrigin,
   openThreadCount,
+  ownsComment,
   pageViewState,
   reviewerChips,
   syncWaiting,
@@ -94,5 +96,24 @@ describe('host links', () => {
     );
     expect(webLink('javascript:alert(1)')).toBeNull();
     expect(webLink('not a url')).toBeNull();
+  });
+});
+
+describe('comment ownership and origin', () => {
+  test('the server flag decides who may edit, even against the login', () => {
+    expect(ownsComment({ login: 'dora', mine: false }, 'dora')).toBe(false);
+    expect(ownsComment({ login: 'ben', mine: true }, 'dora')).toBe(true);
+  });
+
+  test('without the flag the login decides, ignoring case, and an unknown person owns nothing', () => {
+    expect(ownsComment({ login: 'Dora' }, 'dora')).toBe(true);
+    expect(ownsComment({ login: 'ben' }, 'dora')).toBe(false);
+    expect(ownsComment({ login: '' }, '')).toBe(false);
+  });
+
+  test('only comments marked host come from the host', () => {
+    expect(commentOrigin({ login: 'a', origin: 'host' })).toBe('host');
+    expect(commentOrigin({ login: 'a', origin: 'gitquire' })).toBe('gitquire');
+    expect(commentOrigin({ login: 'a' })).toBe('gitquire');
   });
 });

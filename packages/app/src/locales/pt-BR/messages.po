@@ -1026,6 +1026,9 @@ msgstr "Já tem um repositório git? Adicione-o com <0>git remote add origin <ur
 msgid "Already open"
 msgstr "Já está aberto"
 
+msgid "also on {host}"
+msgstr ""
+
 msgid "Also on the pull request"
 msgstr ""
 
@@ -1187,6 +1190,9 @@ msgstr "Sugestões de recursos"
 
 msgid "Asset: {title}"
 msgstr "Recurso: {title}"
+
+msgid "assistant"
+msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -8566,6 +8572,9 @@ msgstr ""
 
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "Você modificou <0>{filePath}</0> localmente, mas ele foi excluído no remoto."
+
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr ""
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "Você está enviando com mais frequência do que verifica atualizações. Se outras pessoas também escrevem neste repositório, os pushes muitas vezes terão que buscar as alterações e tentar de novo."

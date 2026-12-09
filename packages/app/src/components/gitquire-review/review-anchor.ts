@@ -3,6 +3,9 @@ import type { DiffBlock, KeyedSegment } from '@/lib/gitquire/draft-diff';
 import type { NewReviewAnchor, ReviewAnchor, ReviewSide } from '@/lib/gitquire/reviews-api';
 
 const CONTEXT_CHARS = 32;
+const QUOTE_LIMIT = 10_000;
+const CONTEXT_LIMIT = 1_000;
+const SHORT_QUOTE_CHARS = 500;
 
 export interface PageTexts {
   before: string;
@@ -90,6 +93,13 @@ function trimRange(text: string, start: number, end: number): [number, number] {
   return [from, to];
 }
 
+function shortQuoteEnd(text: string, from: number, to: number): number {
+  const lineEnd = text.indexOf('\n', from);
+  const cut = Math.min(to, from + SHORT_QUOTE_CHARS, lineEnd === -1 ? to : lineEnd);
+  const [, end] = trimRange(text, from, cut);
+  return end > from ? end : Math.min(to, from + SHORT_QUOTE_CHARS);
+}
+
 function anchorAt(
   texts: PageTexts,
   side: ReviewSide,
@@ -98,12 +108,14 @@ function anchorAt(
   paragraph: SideRange,
 ): NewReviewAnchor | null {
   const full = textOf(texts, side);
-  const [from, to] = trimRange(full, start, end);
-  if (from >= to) return null;
+  const [from, whole] = trimRange(full, start, end);
+  if (from >= whole) return null;
+  const to = whole - from > QUOTE_LIMIT ? shortQuoteEnd(full, from, whole) : whole;
+  const context = Math.min(CONTEXT_CHARS, CONTEXT_LIMIT);
   return {
     quote: full.slice(from, to),
-    prefix: full.slice(Math.max(0, from - CONTEXT_CHARS), from),
-    suffix: full.slice(to, to + CONTEXT_CHARS),
+    prefix: full.slice(Math.max(0, from - context), from),
+    suffix: full.slice(to, to + context),
     side,
     lines: [
       lineAt(full, paragraph.start),

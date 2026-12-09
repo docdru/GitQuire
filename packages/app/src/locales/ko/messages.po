@@ -1030,6 +1030,9 @@ msgstr "이미 git 저장소가 있나요? 프로젝트 폴더에서 <0>git remo
 msgid "Already open"
 msgstr "이미 열려 있음"
 
+msgid "also on {host}"
+msgstr ""
+
 msgid "Also on the pull request"
 msgstr ""
 
@@ -1191,6 +1194,9 @@ msgstr "에셋 제안"
 
 msgid "Asset: {title}"
 msgstr "에셋: {title}"
+
+msgid "assistant"
+msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -8570,6 +8576,9 @@ msgstr ""
 
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "로컬에서 <0>{filePath}</0>을 수정했지만, 원격에서 삭제되었습니다."
+
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr ""
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "업데이트를 확인하는 것보다 더 자주 푸시하고 있습니다. 다른 사람도 이 저장소에 쓴다면, 푸시가 먼저 변경 사항을 가져온 뒤 다시 시도해야 하는 경우가 잦아집니다."

@@ -109,6 +109,49 @@ describe('paragraphAnchor', () => {
   });
 });
 
+describe('anchors on very long passages stay within the server limits', () => {
+  const row = (n: number) => `| row ${n} | ${'x'.repeat(80)} |`;
+  const table = [
+    '| name | value |',
+    '| --- | --- |',
+    ...Array.from({ length: 200 }, (_, n) => row(n)),
+  ].join('\n');
+  const before = 'Intro.\n\nOld.\n';
+  const after = `Intro.\n\n${table}\n`;
+  const blocks = diffBlocks(before, after);
+  const tableBlock = blockWith(blocks, '| name |');
+
+  test('a paragraph over 10,000 characters falls back to its first line plus its lines', () => {
+    expect(table.length).toBeGreaterThan(10_000);
+    const anchor = paragraphAnchor(tableBlock, { before, after });
+    expect(anchor).toMatchObject({ quote: '| name | value |', side: 'new', lines: [3, 204] });
+    expect(anchor?.prefix.length).toBeLessThanOrEqual(1_000);
+    expect(anchor?.suffix.length).toBeLessThanOrEqual(1_000);
+    expect(after.includes(`${anchor?.prefix}${anchor?.quote}${anchor?.suffix}`)).toBe(true);
+    if (anchor === null) throw new Error('no anchor');
+    const range = locateAnchor(anchor, { before, after });
+    expect(range && after.slice(range.start, range.end)).toBe('| name | value |');
+  });
+
+  test('a selection over 10,000 characters on one line is cut to a short quote', () => {
+    const line = 'word '.repeat(2_500).trim();
+    const longAfter = `Intro.\n\n${line}\n`;
+    const block = blockWith(diffBlocks(before, longAfter), 'word word');
+    const anchor = paragraphAnchor(block, { before, after: longAfter });
+    expect(anchor?.quote.length).toBeGreaterThan(0);
+    expect(anchor?.quote.length).toBeLessThanOrEqual(500);
+    expect(line.startsWith(anchor?.quote ?? '?')).toBe(true);
+    expect(anchor?.lines).toEqual([3, 3]);
+  });
+
+  test('a selection of exactly 10,000 characters is kept whole', () => {
+    const line = 'y'.repeat(10_000);
+    const exactAfter = `Intro.\n\n${line}\n`;
+    const block = blockWith(diffBlocks(before, exactAfter), 'yyyy');
+    expect(paragraphAnchor(block, { before, after: exactAfter })?.quote).toBe(line);
+  });
+});
+
 describe('locateAnchor', () => {
   test('picks the occurrence whose context matches', () => {
     const after = 'A cat sat.\n\nThe dog sat. The cat ran.\n';

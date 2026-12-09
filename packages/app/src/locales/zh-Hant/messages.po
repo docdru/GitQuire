@@ -1030,6 +1030,9 @@ msgstr "已經有 git 儲存庫了？在這個專案的資料夾中用 <0>git re
 msgid "Already open"
 msgstr "已經開啟"
 
+msgid "also on {host}"
+msgstr ""
+
 msgid "Also on the pull request"
 msgstr ""
 
@@ -1191,6 +1194,9 @@ msgstr "資源建議"
 
 msgid "Asset: {title}"
 msgstr "資產：{title}"
+
+msgid "assistant"
+msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -8570,6 +8576,9 @@ msgstr ""
 
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "你在本機修改了 <0>{filePath}</0>，但它在上游被刪除了。"
+
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr ""
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "你推送的頻率高於檢查更新的頻率。如果其他人也在這個儲存庫裡寫入，推送往往需要先拉取變更再重試。"

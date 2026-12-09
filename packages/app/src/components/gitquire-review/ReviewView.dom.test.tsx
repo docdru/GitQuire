@@ -1,8 +1,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { DraftSummary } from '@/lib/gitquire/drafts-api';
-import type { ReviewState } from '@/lib/gitquire/reviews-api';
+import type { ReviewComment, ReviewState } from '@/lib/gitquire/reviews-api';
 import { ReviewView } from './ReviewView';
 import {
   draftFixture,
@@ -25,6 +26,7 @@ const calls: Call[] = [];
 let review: ReviewState;
 let draft: DraftSummary;
 let reviewFails: boolean;
+let verdictRefused: boolean;
 
 function json(value: unknown, status = 200): Response {
   return new Response(JSON.stringify(value), {
@@ -49,6 +51,7 @@ beforeEach(() => {
   calls.length = 0;
   draft = draftFixture();
   reviewFails = false;
+  verdictRefused = false;
   review = stateFixture({
     threads: [
       threadFixture({
@@ -59,6 +62,8 @@ beforeEach(() => {
             at: '2026-12-08T08:00:00Z',
             body: 'Could you add the source of the rates?',
             host: { id: 991, url: 'https://github.com/acme/handbook/pull/7#r991' },
+            origin: 'host',
+            mine: false,
           },
         ],
         host: { threadId: 'PRRT_1', pull: 7, synced: 'yes' },
@@ -67,14 +72,30 @@ beforeEach(() => {
         id: 'r-0000b2',
         anchor: { quote: 'six', prefix: 'under ', suffix: ' hours', side: 'new', atSha: 'head1' },
         comments: [
-          { id: 'rc-000002', login: 'dora', at: '2026-12-08T09:00:00Z', body: 'Why six?' },
+          {
+            id: 'rc-000002',
+            login: 'dora',
+            at: '2026-12-08T09:00:00Z',
+            body: 'Why six?',
+            origin: 'gitquire',
+            mine: true,
+          },
         ],
         host: { threadId: '', pull: 7, synced: 'pending' },
       }),
       threadFixture({
         id: 'r-0000c3',
         resolved: { by: 'anna', at: '2026-12-08T09:30:00Z' },
-        comments: [{ id: 'rc-000003', login: 'ben', at: '2026-12-08T07:00:00Z', body: 'Done.' }],
+        comments: [
+          {
+            id: 'rc-000003',
+            login: 'ben',
+            at: '2026-12-08T07:00:00Z',
+            body: 'Done.',
+            origin: 'gitquire',
+            mine: false,
+          },
+        ],
       }),
     ],
     verdicts: [
@@ -110,6 +131,9 @@ beforeEach(() => {
         return reviewFails ? json({ error: 'not-found', message: 'Unknown.' }, 404) : json(review);
       }
       if (url.pathname === `${base}/review`) {
+        if (verdictRefused) {
+          return json({ error: 'own-draft', message: 'You cannot review your own draft.' }, 403);
+        }
         review = {
           ...review,
           verdicts: [...review.verdicts, verdictFixture({ login: 'dora', verdict: body.verdict })],
@@ -125,7 +149,14 @@ beforeEach(() => {
             id: 'r-0000d4',
             anchor: { ...body.anchor, atSha: 'head1' },
             comments: [
-              { id: 'rc-000004', login: 'dora', at: '2026-12-08T10:00:00Z', body: body.body },
+              {
+                id: 'rc-000004',
+                login: 'dora',
+                at: '2026-12-08T10:00:00Z',
+                body: body.body,
+                origin: 'gitquire',
+                mine: true,
+              },
             ],
           }),
         );
@@ -139,6 +170,7 @@ afterEach(() => {
   act(() => closeReview());
   cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   window.history.replaceState(null, '', '/');
 });
 
@@ -232,6 +264,133 @@ describe('review view', () => {
     expect(threads.queryByText('Done.')).toBeNull();
     await userEvent.click(threads.getByRole('button', { name: /1 resolved/ }));
     expect(threads.getByText('Done.')).toBeTruthy();
+  });
+
+  test('offers Edit and Delete only on comments the server marks as mine', async () => {
+    review = stateFixture({
+      threads: [
+        threadFixture({
+          host: { threadId: 'PRRT_1', pull: 7, synced: 'yes' },
+          comments: [
+            {
+              id: 'rc-000011',
+              login: 'dora',
+              at: '2026-12-08T08:00:00Z',
+              body: 'Written on GitHub by the same login.',
+              host: { id: 11, url: 'https://github.com/acme/handbook/pull/7#r11' },
+              origin: 'host',
+              mine: false,
+            },
+            {
+              id: 'rc-000012',
+              login: 'dora',
+              at: '2026-12-08T08:10:00Z',
+              body: 'Written here and mirrored.',
+              host: { id: 12, url: 'https://github.com/acme/handbook/pull/7#r12' },
+              origin: 'gitquire',
+              mine: true,
+            },
+            {
+              id: 'rc-000013',
+              login: 'dora',
+              name: 'Dora',
+              at: '2026-12-08T08:20:00Z',
+              body: 'Written by an assistant for Dora.',
+              origin: 'gitquire',
+              agent: true,
+              mine: false,
+            },
+          ],
+        }),
+      ],
+    });
+    await openTravelReview();
+    const fromHost = within(
+      (await screen.findByText('Written on GitHub by the same login.')).closest(
+        '[data-review-comment]',
+      ) as HTMLElement,
+    );
+    expect(fromHost.getByTestId('review-host-tag').textContent).toContain('on GitHub');
+    expect(fromHost.queryByRole('button', { name: 'Edit this comment' })).toBeNull();
+    expect(fromHost.queryByRole('button', { name: 'Delete comment' })).toBeNull();
+    expect(fromHost.queryByTestId('review-agent-label')).toBeNull();
+
+    const mirrored = within(
+      screen
+        .getByText('Written here and mirrored.')
+        .closest('[data-review-comment]') as HTMLElement,
+    );
+    expect(mirrored.queryByTestId('review-host-tag')).toBeNull();
+    expect(mirrored.getByTestId('review-mirror-link').textContent).toBe('also on GitHub');
+    expect(mirrored.getByTestId('review-mirror-link').getAttribute('href')).toBe(
+      'https://github.com/acme/handbook/pull/7#r12',
+    );
+    expect(mirrored.getByRole('button', { name: 'Edit this comment' })).toBeTruthy();
+    expect(mirrored.getByRole('button', { name: 'Delete comment' })).toBeTruthy();
+
+    const byAgent = within(
+      screen
+        .getByText('Written by an assistant for Dora.')
+        .closest('[data-review-comment]') as HTMLElement,
+    );
+    expect(byAgent.getByTestId('review-agent-label').textContent).toBe('assistant');
+    expect(byAgent.getByText('Dora')).toBeTruthy();
+    expect(byAgent.queryByRole('button', { name: 'Edit this comment' })).toBeNull();
+  });
+
+  test('falls back to the login and treats comments as GitQuire ones from an older server', async () => {
+    review = stateFixture({
+      threads: [
+        threadFixture({
+          comments: [
+            {
+              id: 'rc-000021',
+              login: 'Dora',
+              at: '2026-12-08T08:00:00Z',
+              body: 'Old server, my comment.',
+              host: { id: 21, url: 'https://github.com/acme/handbook/pull/7#r21' },
+            },
+            {
+              id: 'rc-000022',
+              login: 'ben',
+              at: '2026-12-08T08:10:00Z',
+              body: 'Old server, Ben’s comment.',
+            },
+          ] as unknown as ReviewComment[],
+        }),
+      ],
+    });
+    await openTravelReview();
+    const mine = within(
+      (await screen.findByText('Old server, my comment.')).closest(
+        '[data-review-comment]',
+      ) as HTMLElement,
+    );
+    expect(mine.getByRole('button', { name: 'Edit this comment' })).toBeTruthy();
+    expect(mine.queryByTestId('review-host-tag')).toBeNull();
+    expect(mine.getByTestId('review-mirror-link')).toBeTruthy();
+    const bens = within(
+      screen
+        .getByText('Old server, Ben’s comment.')
+        .closest('[data-review-comment]') as HTMLElement,
+    );
+    expect(bens.queryByRole('button', { name: 'Edit this comment' })).toBeNull();
+  });
+
+  test('explains a verdict the server refuses because the draft is your own', async () => {
+    verdictRefused = true;
+    const failed = vi.spyOn(toast, 'error');
+    await openTravelReview();
+    await userEvent.click(screen.getByRole('button', { name: 'Finish review' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Finish your review' }));
+    await userEvent.click(dialog.getByRole('button', { name: 'Finish review' }));
+    await waitFor(() =>
+      expect(failed).toHaveBeenCalledWith("Couldn't save your review.", {
+        description:
+          "You wrote this draft, so you can't give it a review. Ask someone else to review it.",
+      }),
+    );
+    expect(screen.getByRole('dialog', { name: 'Finish your review' })).toBeTruthy();
   });
 
   test('highlights thread anchors in the diff', async () => {

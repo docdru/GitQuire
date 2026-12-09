@@ -1030,6 +1030,9 @@ msgstr "已经有 git 仓库了？在这个项目的文件夹中用 <0>git remot
 msgid "Already open"
 msgstr "已经打开"
 
+msgid "also on {host}"
+msgstr ""
+
 msgid "Also on the pull request"
 msgstr ""
 
@@ -1191,6 +1194,9 @@ msgstr "资源建议"
 
 msgid "Asset: {title}"
 msgstr "资源：{title}"
+
+msgid "assistant"
+msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -8570,6 +8576,9 @@ msgstr ""
 
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "你在本地修改了 <0>{filePath}</0>，但它在上游被删除了。"
+
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr ""
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "你推送的频率高于检查更新的频率。如果其他人也在这个仓库里写入，推送往往需要先拉取更改再重试。"

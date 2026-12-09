@@ -7,7 +7,7 @@ import { MentionTextarea } from '@/gitquire-people/MentionTextarea';
 import type { NewReviewAnchor, ReviewComment, ReviewThread } from '@/lib/gitquire/reviews-api';
 import { cn } from '@/lib/utils';
 import { ReviewAvatar } from './ReviewAvatar';
-import { syncWaiting, webLink } from './review-model';
+import { commentOrigin, ownsComment, syncWaiting, webLink } from './review-model';
 
 export interface ThreadActions {
   me: string;
@@ -21,10 +21,6 @@ export interface ThreadActions {
 
 const QUOTE_CLASS =
   'line-clamp-2 border-s-2 border-border ps-2 text-start font-serif text-muted-foreground text-sm';
-
-function sameLogin(a: string, b: string): boolean {
-  return a.toLowerCase() === b.toLowerCase();
-}
 
 const TAG_CLASS =
   'inline-flex items-center gap-0.5 rounded-full border px-1.5 text-[0.65rem] leading-4 text-muted-foreground';
@@ -53,6 +49,23 @@ function HostTag({ host, url }: { host: string; url: string }) {
   );
 }
 
+function MirrorLink({ host, url }: { host: string; url: string }) {
+  const { t } = useLingui();
+  const href = webLink(url);
+  if (href === null) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="text-muted-foreground/80 underline-offset-2 hover:text-foreground hover:underline"
+      data-testid="review-mirror-link"
+    >
+      {t`also on ${host}`}
+    </a>
+  );
+}
+
 function CommentRow({
   thread,
   comment,
@@ -67,7 +80,8 @@ function CommentRow({
   const { t } = useLingui();
   const [draft, setDraft] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const mine = actions.canAct && sameLogin(comment.login, actions.me);
+  const mine = actions.canAct && ownsComment(comment, actions.me);
+  const fromHost = commentOrigin(comment) === 'host';
   const who = comment.name ?? comment.login;
 
   async function save() {
@@ -86,14 +100,20 @@ function CommentRow({
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <div className="flex flex-wrap items-center gap-x-1.5 text-muted-foreground text-xs">
           <span className="font-medium text-foreground">{who}</span>
-          {comment.host === undefined ? null : (
-            <HostTag host={actions.host} url={comment.host.url} />
-          )}
+          {comment.agent === true ? (
+            <span className={TAG_CLASS} data-testid="review-agent-label">
+              {t`assistant`}
+            </span>
+          ) : null}
+          {fromHost ? <HostTag host={actions.host} url={comment.host?.url ?? ''} /> : null}
           <span>
             {suggested ? `${t`suggested a change`} · ` : ''}
             {formatRelativeAge(comment.at)}
           </span>
           {comment.editedAt === undefined ? null : <span>{t`edited`}</span>}
+          {!fromHost && comment.host !== undefined ? (
+            <MirrorLink host={actions.host} url={comment.host.url} />
+          ) : null}
           {mine && draft === null ? (
             <span className="ms-auto flex gap-0.5 opacity-0 focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100">
               <Button

@@ -1030,6 +1030,9 @@ msgstr "Already have a git repository? Add it with <0>git remote add origin <url
 msgid "Already open"
 msgstr "Already open"
 
+msgid "also on {host}"
+msgstr "also on {host}"
+
 msgid "Also on the pull request"
 msgstr "Also on the pull request"
 
@@ -1191,6 +1194,9 @@ msgstr "Asset suggestions"
 
 msgid "Asset: {title}"
 msgstr "Asset: {title}"
+
+msgid "assistant"
+msgstr "assistant"
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
@@ -8570,6 +8576,9 @@ msgstr "You have no recent edits on this page, or someone else edited it after y
 
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "You modified <0>{filePath}</0> locally, but it was deleted upstream."
+
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr "You wrote this draft, so you can't give it a review. Ask someone else to review it."
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."

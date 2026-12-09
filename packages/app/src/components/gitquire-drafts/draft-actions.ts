@@ -32,6 +32,8 @@ export function failureCopy(failure: unknown): string {
       return t`Sign in again to continue.`;
     case 'draft-unavailable':
       return t`The draft could not be opened right now. Try again in a moment.`;
+    case 'own-draft':
+      return t`You wrote this draft, so you can't give it a review. Ask someone else to review it.`;
     case 'invalid-title':
       return t`Give the draft a name of up to 120 characters.`;
     case 'invalid-people': {

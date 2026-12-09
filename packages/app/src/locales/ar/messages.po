@@ -1030,6 +1030,9 @@ msgstr "هل لديك مستودع git بالفعل؟ أضفه بالأمر <0>g
 msgid "Already open"
 msgstr "مفتوح بالفعل"
 
+msgid "also on {host}"
+msgstr ""
+
 msgid "Also on the pull request"
 msgstr ""
 
@@ -1191,6 +1194,9 @@ msgstr "اقتراحات الأصول"
 
 msgid "Asset: {title}"
 msgstr "الأصل: {title}"
+
+msgid "assistant"
+msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -8570,6 +8576,9 @@ msgstr ""
 
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "عدّلت <0>{filePath}</0> محليًا، لكنه حُذف في المستودع البعيد."
+
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr ""
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "أنت تدفع تعديلاتك أكثر مما تتحقق من التحديثات. إذا كان آخرون يكتبون في هذا المستودع أيضًا، فسيضطر الدفع غالبًا إلى جلب التغييرات ثم المحاولة مرة أخرى."

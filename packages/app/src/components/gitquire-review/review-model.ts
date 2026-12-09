@@ -1,5 +1,6 @@
 import type { DraftSummary } from '@/lib/gitquire/drafts-api';
 import type {
+  ReviewComment,
   ReviewState,
   ReviewThread,
   Verdict,
@@ -75,6 +76,17 @@ export interface ReviewerChip {
 
 function sameLogin(a: string, b: string): boolean {
   return a.toLowerCase() === b.toLowerCase();
+}
+
+type CommentFlags = Pick<ReviewComment, 'login'> & Partial<Pick<ReviewComment, 'origin' | 'mine'>>;
+
+export function commentOrigin(comment: CommentFlags): ReviewComment['origin'] {
+  return comment.origin === 'host' ? 'host' : 'gitquire';
+}
+
+export function ownsComment(comment: CommentFlags, me: string): boolean {
+  if (typeof comment.mine === 'boolean') return comment.mine;
+  return me !== '' && sameLogin(comment.login, me);
 }
 
 export function reviewerChips(

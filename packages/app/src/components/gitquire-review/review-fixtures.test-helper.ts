@@ -73,6 +73,8 @@ export function threadFixture(overrides: Partial<ReviewThread> = {}): ReviewThre
         login: 'ben',
         at: '2026-12-08T08:00:00Z',
         body: 'Is 30 € still right? Finance said 28 € for 2027.',
+        origin: 'gitquire',
+        mine: false,
       },
     ],
     ...overrides,

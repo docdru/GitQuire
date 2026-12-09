@@ -22,6 +22,9 @@ export interface ReviewComment {
   body: string;
   editedAt?: string;
   host?: { id: number; url: string };
+  origin: 'gitquire' | 'host';
+  agent?: boolean;
+  mine: boolean;
 }
 
 export interface ReviewSuggestion {
