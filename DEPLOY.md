@@ -658,6 +658,10 @@ longer reads is set, even to an empty value, and names the new one (exit code 78
 | `GITQUIRE_PORT` | `PORT` |
 | Any `OK_*` | `GITQUIRE_*` with the same rest of the name |
 
+The settings of the removed search by meaning (`GITQUIRE_SEMANTIC_SEARCH`, `GITQUIRE_EMBEDDINGS_*`)
+do not stop the start: the front door logs a warning naming them. Delete them, and revoke the
+embeddings API key.
+
 ### From a several-wikis volume
 
 A volume made with `GITQUIRE_WIKIS=on` by an earlier image starts with only the settings renamed

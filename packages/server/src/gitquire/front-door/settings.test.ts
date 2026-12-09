@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { oldSettingsIn, refuseTrailingComments } from './old-settings.ts';
+import { ignoredSettingsIn, oldSettingsIn, refuseTrailingComments } from './old-settings.ts';
 import {
   FrontDoorConfigError,
   FrontDoorSetupNeeded,
@@ -205,6 +205,15 @@ describe('old settings (O3)', () => {
       'GITQUIRE_HOST_URL → GITQUIRE_HOST_FORGEJO_URL',
       'GITQUIRE_HOST_TOKEN_FILE → GITQUIRE_HOST_FORGEJO_TOKEN_FILE',
       "GITQUIRE_HOST_REPO_TOKEN → removed: a server administrator enters each wiki's token in the app",
+    ]);
+  });
+
+  it('only warns about the settings of search by meaning', () => {
+    const env = { GITQUIRE_SEMANTIC_SEARCH: 'on', GITQUIRE_EMBEDDINGS_API_KEY_FILE: '/run/k' };
+    expect(oldSettingsIn(env)).toEqual([]);
+    expect(ignoredSettingsIn(env)).toEqual([
+      'GITQUIRE_SEMANTIC_SEARCH',
+      'GITQUIRE_EMBEDDINGS_API_KEY_FILE',
     ]);
   });
 
