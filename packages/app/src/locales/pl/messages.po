@@ -2843,9 +2843,6 @@ msgstr "Włącz Auto (tylko pobieranie)"
 msgid "Enable Auto (Pull only)?"
 msgstr "Włącz Auto (tylko pobieranie)?"
 
-msgid "Enable indexes"
-msgstr "Włącz indeksy"
-
 msgid "Enable plugins"
 msgstr "Włącz wtyczki"
 
@@ -2854,9 +2851,6 @@ msgstr "Włącz wyszukiwanie semantyczne"
 
 msgid "Enable Themes"
 msgstr "Włącz motywy"
-
-msgid "Enabling index generation"
-msgstr "Włączanie generowania indeksów"
 
 msgid "End"
 msgstr ""
@@ -3423,9 +3417,6 @@ msgstr "Koniec gry · naciśnij <0>spację</0>, aby zagrać ponownie"
 msgid "General"
 msgstr "Ogólne"
 
-msgid "Generated files"
-msgstr "Wygenerowane pliki"
-
 msgid "Get an API key"
 msgstr ""
 
@@ -3455,9 +3446,6 @@ msgstr "host gita"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "Tożsamość Gita nie jest ustawiona — commity używają domyślnego autora. Ustaw swoją, aby współpracownicy widzieli Twoje imię."
-
-msgid "Git merge rule"
-msgstr "Reguła scalania Gita"
 
 msgid "Git sync"
 msgstr "Synchronizacja Git"
@@ -3503,12 +3491,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire nie mogło połączyć się z serwerem projektu, aby sprawdzić konserwację indeksu. Stan zaktualizuje się, gdy projekt ponownie się połączy."
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire tworzy i utrzymuje plik nawigacyjny o nazwie index.md w każdym folderze zawierającym Markdown."
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire nie ma zapisanych danych logowania dla tego hosta. Dodaj token w Ustawieniach albo pozwól git użyć danych logowania, które już ma."
 
@@ -3517,9 +3499,6 @@ msgstr "GitQuire korzysta z tego konta GitHub."
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire ponawia próby i wyświetli je, gdy tylko plik będzie można odczytać."
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire utrzymuje plik nawigacyjny o nazwie index.md w każdym folderze zawierającym Markdown, który zawiera listę dokumentów tego folderu według typu i odnośniki do jego podfolderów. Pliki te są przepisywane, gdy Twoje dokumenty się zmieniają, a wszystko, co w nich sam edytujesz, zostaje zastąpione."
 
 msgid "GitQuire on GitHub"
 msgstr "GitQuire na GitHub"
@@ -3532,9 +3511,6 @@ msgstr "GitQuire na tym komputerze ma teraz wersję v{serverVersion}, ale ta kar
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire przyjmuje zmiany, które przychodzą przez synchronizację. Jeśli ktoś zmienił pliki w folderze z treścią bezpośrednio na serwerze, wczytaj je tutaj ponownie."
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "GitQuire przepisuje te pliki index.md, gdy dokumenty się zmieniają, więc ręczne w nich poprawki są zastępowane."
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire będzie automatycznie tworzyć commity i wysyłać je do zdalnego repozytorium. Jeśli nie chcesz automatycznych commitów w historii git, nie włączaj synchronizacji automatycznej."
@@ -3848,12 +3824,6 @@ msgstr "W dokumencie indeksu: wpisy znajdują się pod nagłówkiem sekcji i ka�
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "W projektach Git GitQuire dodaje regułę ograniczoną zakresem do pliku .gitattributes w katalogu głównym repozytorium, aby równoległe zmiany indeksu były łączone."
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "W projektach Git GitQuire dodaje również regułę ograniczoną zakresem w pliku .gitattributes, aby równoległe zmiany indeksu były łączone przed kolejną przebudową."
-
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
 
@@ -3883,18 +3853,6 @@ msgstr "Wcięty cytat blokowy do cytowania."
 
 msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
 msgstr "Dokumenty indeksu nie zawierają frontmatter, z wyjątkiem tego w korzeniu Twojej bazy wiedzy. Dokumenty dziennika nie są objęte — OKF nie ogranicza ich frontmatter."
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "Konserwacja indeksu jest wstrzymana, ponieważ inny atrybut Git kontroluje index.md. Zaktualizuj .gitattributes, aby ścieżki index.md objęte zakresem używały merge=union, a następnie spróbuj ponownie."
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "Konserwacja indeksu jest wstrzymana, ponieważ GitQuire nie potwierdziło wymaganej reguły scalania Git. Sprawdź Git i .gitattributes, a następnie spróbuj ponownie."
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "Konserwacja indeksu pozostała wyłączona, ponieważ GitQuire nie mogło połączyć się z serwerem projektu. Spróbuj ponownie, gdy projekt się połączy."
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "Konserwacja indeksu pozostała wyłączona, ponieważ nie udało się zapisać ustawienia projektu. Sprawdź uprawnienia plików projektu, a następnie spróbuj ponownie."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "Zindeksowano {embedded} z {total} stron."
@@ -4333,12 +4291,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "Utrzymywać generowane indeksy w każdym folderze?"
-
-msgid "Maintain index.md"
-msgstr "Utrzymuj index.md"
 
 msgid "Make it an action item"
 msgstr ""
@@ -6973,9 +6925,6 @@ msgstr "Zacznij od"
 msgid "Start here: what this is and how it's organized."
 msgstr "Zacznij tutaj: co to jest i jak to jest zorganizowane."
 
-msgid "Start maintaining index.md"
-msgstr "Zacznij utrzymywać index.md"
-
 msgid "Start source completion"
 msgstr "Uruchom uzupełnianie w źródle"
 
@@ -7017,9 +6966,6 @@ msgstr "Zatrzymaj naprawianie plików"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "Zatrzymaj naprawianie. Już naprawione pliki pozostają naprawione."
-
-msgid "Stop maintaining index.md"
-msgstr "Przestań utrzymywać index.md"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7389,9 +7335,6 @@ msgstr "Foldery i szablony są już tutaj, więc nie ma nic do dodania."
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "Wzór <0>c = √(a² + b²)</0> renderuje się w tekście."
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "Pliki indeksu pozostają na miejscu. GitQuire usuwa tylko dodaną przez siebie regułę Git."
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "Interfejs nadal jest w języku, w którym czytałeś. Sprawdź połączenie, a następnie przeładuj, aby spróbować ponownie."
@@ -7967,21 +7910,6 @@ msgstr "Włączyć wyszukiwanie semantyczne?"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "Zamień to, co czytasz, w przejrzyste, godne zaufania artykuły. Zapisz źródło, ustal, co oznacza, a następnie zachowaj ostateczną wersję, aby móc polegać na niej później."
-
-msgid "Turning it off"
-msgstr "Wyłączanie"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "Nie udało się wyłączyć konserwacji indeksu, ponieważ GitQuire nie mogło połączyć się z serwerem projektu. Spróbuj ponownie, gdy projekt ponownie się połączy."
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "Nie udało się wyłączyć konserwacji indeksu, ponieważ GitQuire nie mogło zaktualizować reguły scalania Git. Sprawdź Git i .gitattributes, a następnie spróbuj ponownie."
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "Nie udało się wyłączyć konserwacji indeksu, ponieważ sekcja GitQuire w pliku .gitattributes została zmieniona lub jest niekompletna. Usuń tę sekcję, a następnie spróbuj ponownie."
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "Nie udało się wyłączyć konserwacji indeksu, ponieważ nie można było zapisać ustawienia projektu. Sprawdź uprawnienia plików projektu, a następnie spróbuj ponownie."
 
 msgid "Type"
 msgstr "Typ"

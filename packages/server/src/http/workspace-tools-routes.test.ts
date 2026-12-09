@@ -16,13 +16,11 @@ function buildGroup() {
     declaredGitHubHosts: new Set<string>(),
     resolveGitHubToken: undefined,
     githubReferenceFetch: undefined,
-    getGeneratedIndexSettingsStatus: undefined,
-    setGeneratedIndexEnabled: undefined,
   });
 }
 
 describe('createWorkspaceToolsRoutes table', () => {
-  test('registers exactly the six workspace-tool paths', () => {
+  test('registers exactly the five workspace-tool paths', () => {
     expect([...buildGroup().paths].sort()).toEqual(
       [
         '/api/search',
@@ -30,14 +28,13 @@ describe('createWorkspaceToolsRoutes table', () => {
         '/api/github-reference',
         '/api/saved-themes',
         '/api/saved-theme',
-        '/api/generated-index/settings',
       ].sort(),
     );
   });
 
   test('legacy MUTATING_ROUTES members are mutating on every verb; the reads are not', () => {
     const { table } = buildGroup();
-    for (const path of ['/api/saved-theme', '/api/generated-index/settings']) {
+    for (const path of ['/api/saved-theme']) {
       expect(table.isMutating(path), path).toBe(true);
     }
     for (const path of ['/api/search', '/api/link-preview', '/api/saved-themes']) {

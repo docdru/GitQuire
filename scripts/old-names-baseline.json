@@ -391,12 +391,6 @@
   "packages/app/src/hooks/use-conflicts.dom.test.tsx": {
     "open-knowledge": 2
   },
-  "packages/app/src/hooks/use-generated-index-settings.dom.test.tsx": {
-    "open-knowledge": 1
-  },
-  "packages/app/src/hooks/use-generated-index-settings.ts": {
-    "open-knowledge": 1
-  },
   "packages/app/src/lib/create-file-events.ts": {
     "open-knowledge": 1
   },
@@ -896,18 +890,6 @@
   "packages/server/src/content-filter.ts": {
     "open-knowledge": 4,
     "ok-folder": 2
-  },
-  "packages/server/src/content/generate-index-literal-metadata.test.ts": {
-    "open-knowledge": 1
-  },
-  "packages/server/src/content/generated-artifact.test.ts": {
-    "open-knowledge": 1
-  },
-  "packages/server/src/content/generated-index-git-attributes.test.ts": {
-    "open-knowledge": 4
-  },
-  "packages/server/src/content/generated-index-git-attributes.ts": {
-    "open-knowledge": 4
   },
   "packages/server/src/git-handle.test.ts": {
     "open-knowledge": 4
