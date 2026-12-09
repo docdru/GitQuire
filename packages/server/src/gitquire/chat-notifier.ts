@@ -1,7 +1,13 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { GateLogger } from './access-gate.ts';
-import { draftLink, pageLink } from './mention-mailer.ts';
+import {
+  draftLink,
+  pageLink,
+  reviewAction,
+  reviewAuthorName,
+  reviewLink,
+} from './mention-mailer.ts';
 import type { Mention, MentionIndex } from './mentions.ts';
 import { wikiNameFromEnv } from './wiki-name.ts';
 
@@ -90,6 +96,8 @@ function slackEscape(text: string): string {
 
 export interface ChatMessage {
   review?: boolean;
+  again?: boolean;
+  activity?: string;
   who: string;
   page: string;
   docName: string;
@@ -105,10 +113,24 @@ export function chatMessage(
   mention: Mention,
 ): ChatMessage {
   const wiki = config.wiki === undefined ? {} : { wiki: config.wiki };
+  if (mention.review !== undefined) {
+    return {
+      ...wiki,
+      activity: reviewAction(mention.review, undefined),
+      who: clip(reviewAuthorName(mention)),
+      page: clip(mention.review.title),
+      docName: mention.review.title,
+      link: reviewLink(config.externalUrl, mention.review),
+      mentioned: mention.logins.map((login) => `@${login}`),
+      quote: mention.review.event === 'verdict' ? '' : clip(mention.quote),
+      comment: clip(mention.body),
+    };
+  }
   if (mention.draft !== undefined) {
     return {
       ...wiki,
       review: true,
+      ...(mention.draft.again === true ? { again: true } : {}),
       who: clip(mention.author.name?.trim() || mention.author.login || '') || 'Someone',
       page: clip(mention.draft.title),
       docName: mention.draft.title,
@@ -131,12 +153,20 @@ export function chatMessage(
 }
 
 function headline(message: ChatMessage): string {
+  if (message.activity !== undefined) return `${message.who} ${message.activity}`;
   const verb = message.review === true ? 'asked' : 'mentioned';
   return `${message.who} ${verb} ${message.mentioned.join(', ')}`;
 }
 
 function preposition(message: ChatMessage): string {
-  return message.review === true ? 'to review' : 'in';
+  if (message.activity !== undefined) return '';
+  if (message.review === true) return message.again === true ? 'to look again at' : 'to review';
+  return 'in';
+}
+
+function lead(message: ChatMessage): string {
+  const word = preposition(message);
+  return word === '' ? headline(message) : `${headline(message)} ${word}`;
 }
 
 function pageLabel(message: ChatMessage): string {
@@ -146,7 +176,7 @@ function pageLabel(message: ChatMessage): string {
 function plainText(message: ChatMessage): string {
   const page = pageLabel(message);
   const where = message.link === undefined ? page : `${page} (${message.link})`;
-  const head = `${headline(message)} ${preposition(message)} ${where}`;
+  const head = `${lead(message)} ${where}`;
   return message.comment === '' ? head : `${head}: "${message.comment}"`;
 }
 
@@ -156,8 +186,7 @@ export function chatPayload(format: ChatFormat, message: ChatMessage): unknown {
       message.link === undefined
         ? `*${slackEscape(pageLabel(message))}*`
         : `<${message.link}|${slackEscape(pageLabel(message))}>`;
-    const who = slackEscape(headline(message));
-    const lines = [`${who} ${preposition(message)} ${page}`];
+    const lines = [`${slackEscape(lead(message))} ${page}`];
     if (message.comment !== '') lines.push(`> ${slackEscape(message.comment)}`);
     return { text: lines.join('\n') };
   }
@@ -168,7 +197,7 @@ export function chatPayload(format: ChatFormat, message: ChatMessage): unknown {
     const body: unknown[] = [
       {
         type: 'TextBlock',
-        text: `${headline(message)} ${preposition(message)} ${pageLabel(message)}`,
+        text: `${lead(message)} ${pageLabel(message)}`,
         weight: 'Bolder',
         wrap: true,
       },
@@ -186,7 +215,12 @@ export function chatPayload(format: ChatFormat, message: ChatMessage): unknown {
     ];
     const open = {
       type: 'Action.OpenUrl',
-      title: message.review === true ? 'Open draft' : 'Open page',
+      title:
+        message.activity !== undefined
+          ? 'Open review'
+          : message.review === true
+            ? 'Open draft'
+            : 'Open page',
       url: message.link,
     };
     const actions = message.link === undefined ? [] : [open];
@@ -208,7 +242,12 @@ export function chatPayload(format: ChatFormat, message: ChatMessage): unknown {
   }
   return {
     text: plainText(message),
-    event: message.review === true ? 'review-request' : 'mention',
+    event:
+      message.activity !== undefined
+        ? 'review-activity'
+        : message.review === true
+          ? 'review-request'
+          : 'mention',
     author: message.who,
     mentioned: message.mentioned,
     page: message.page,

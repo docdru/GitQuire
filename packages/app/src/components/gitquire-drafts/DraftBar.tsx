@@ -25,13 +25,19 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Spinner } from '@/components/ui/spinner';
 import { leaveClosedDraft, reloadInto, takeLeaveNotice } from '@/lib/gitquire/draft-handover';
-import { type DraftSummary, markDraft, reviewState, updateDraft } from '@/lib/gitquire/drafts-api';
+import {
+  type DraftSummary,
+  markDraft,
+  reviewOverview,
+  updateDraft,
+} from '@/lib/gitquire/drafts-api';
 import { onDraftClosed, refreshDrafts, useDraftState } from '@/lib/gitquire/drafts-store';
 import { ReviewView } from '../gitquire-review/ReviewView';
 import { openReview, useReviewSlug } from '../gitquire-review/review-view-store';
 import { DraftDialogs } from './DraftDialogs';
 import { failureCopy, switchView } from './draft-actions';
 import { openDraftDialog } from './draft-dialogs-store';
+import { ReviewSummary } from './ReviewSummary';
 import { StatusPill } from './StatusPill';
 
 export function DraftBar() {
@@ -91,8 +97,8 @@ function DraftBarContent({
   const { t } = useLingui();
   const [updating, setUpdating] = useState(false);
   const mine = draft.author.login.toLowerCase() === me.toLowerCase();
-  const verdict = reviewState(draft);
   const myReview = draft.reviews.find((review) => review.login.toLowerCase() === me.toLowerCase());
+  const canGiveVerdict = !mine && (myReview === undefined || reviewOverview(draft).requested);
 
   async function update() {
     setUpdating(true);
@@ -139,14 +145,7 @@ function DraftBarContent({
           <span className="hidden shrink-0 text-xs text-muted-foreground lg:inline">
             {pages === 0 ? t`No changes yet · not live` : t`${pages} changed · not live yet`}
           </span>
-          {verdict === 'approved' ? (
-            <span className="flex items-center gap-1 text-xs text-success">
-              <Check aria-hidden="true" className="size-3.5" />
-              {t`Approved`}
-            </span>
-          ) : verdict === 'changes' ? (
-            <span className="text-xs text-destructive">{t`Changes requested`}</span>
-          ) : null}
+          <ReviewSummary draft={draft} className="min-w-0" />
         </div>
         <div className="flex flex-wrap items-center gap-1">
           <Button size="sm" variant="ghost" onClick={() => openReview(draft.slug)}>
@@ -162,7 +161,7 @@ function DraftBarContent({
               <Send aria-hidden="true" />
               {t`Ready for review`}
             </Button>
-          ) : !mine && myReview === undefined ? (
+          ) : canGiveVerdict ? (
             <>
               <Button
                 size="sm"

@@ -436,3 +436,41 @@ describe('verdicts', () => {
     expect(drafts.get(slug)?.reviews).toEqual([]);
   });
 });
+
+describe('review overview and notifications', () => {
+  it('counts an approval given before the pages changed as stale', async () => {
+    const { slug } = await draftWith({ 'hello.md': '# Hello\n\nFirst paragraph!\n' });
+    await drafts.markReady(slug, ALICE, ['bob'], '');
+    reviews.verdict(slug, bob, 'approved', '');
+    const record = () => {
+      const found = drafts.get(slug);
+      if (found === undefined) throw new Error('The draft is gone.');
+      return found;
+    };
+    expect(reviews.overview(record(), ALICE)).toMatchObject({ approvals: 1, staleApprovals: 0 });
+    commitInDraft(slug, { 'hello.md': '# Hello\n\nFirst paragraph?\n' });
+    expect(reviews.overview(record(), ALICE)).toMatchObject({ approvals: 0, staleApprovals: 1 });
+  });
+
+  it('lists review activity for every draft the store knows', async () => {
+    const { slug } = await draftWith({ 'hello.md': '# Hello\n\nFirst paragraph!\n' });
+    const store = createReviewStore(reviewsFile);
+    const withMentions = createReviewService({
+      drafts,
+      store,
+      draftDir: (name) => instances.dir(name),
+      runGit: runGitSync,
+      log: silentLog,
+      allDrafts: () => drafts.list().flatMap((entry) => drafts.get(entry.slug) ?? []),
+      idPrefix: () => 'github-',
+    });
+    withMentions.createThread(slug, bob, { path: 'hello.md', anchor: ANCHOR, body: 'Hm @carol' });
+    expect(withMentions.mentions()).toEqual([
+      expect.objectContaining({
+        logins: ['alice', 'carol'],
+        author: { id: 'github-43', login: 'bob' },
+        review: expect.objectContaining({ slug, event: 'thread', mentioned: ['carol'] }),
+      }),
+    ]);
+  });
+});

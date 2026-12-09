@@ -19,7 +19,18 @@ export interface InboxMention {
   quote: string;
   resolved: boolean;
   read: boolean;
-  draft?: { slug: string; title: string };
+  draft?: { slug: string; title: string; again?: boolean };
+  review?: ReviewNotice;
+}
+
+export interface ReviewNotice {
+  slug: string;
+  title: string;
+  thread?: string;
+  event: 'thread' | 'reply' | 'verdict';
+  verdict?: 'approved' | 'changes' | 'comment';
+  mentioned: string[];
+  agent?: boolean;
 }
 
 export type AccountAddressProblem = 'none' | 'refused' | 'unreachable' | 'domain' | 'not-read';

@@ -27,6 +27,7 @@ interface ReviewRequest {
   logins: string[];
   note: string;
   at: string;
+  again?: boolean;
 }
 
 export interface DraftRecord {

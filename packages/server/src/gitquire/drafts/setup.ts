@@ -257,6 +257,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     draftDir: (slug) => instances.dir(slug),
     runGit,
     log: deps.log,
+    allDrafts: () => store.all(),
   });
   const http = createDraftsHttp({
     service,

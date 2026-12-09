@@ -132,6 +132,7 @@ export interface DraftService {
     note: string,
   ) => Promise<DraftRecord>;
   markDraft: (slug: string) => DraftRecord;
+  askAgain: (slug: string, user: SessionUser, logins: string[], note: string) => DraftRecord;
   review: (
     slug: string,
     user: SessionUser,
@@ -371,6 +372,38 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     return save(draft);
   }
 
+  function askAgain(slug: string, user: SessionUser, logins: string[], note: string): DraftRecord {
+    const draft = requireOpen(slug);
+    if (draft.author.id !== user.id) {
+      throw new DraftError(
+        403,
+        'not-your-draft',
+        'Only the author can ask reviewers to look again.',
+      );
+    }
+    if (draft.status !== 'review') {
+      throw new DraftError(409, 'not-in-review', 'Mark the draft ready for review first.');
+    }
+    const unique = [...new Set(logins.map((login) => login.toLowerCase()))].filter(
+      (login) => login !== user.login.toLowerCase(),
+    );
+    if (unique.length === 0) {
+      throw new DraftError(400, 'invalid-logins', 'Choose who should look again.');
+    }
+    draft.requests = [
+      ...draft.requests,
+      {
+        id: randomUUID(),
+        by: personOf(user),
+        logins: unique,
+        note: note.trim(),
+        at: stamp(),
+        again: true,
+      },
+    ];
+    return save(draft);
+  }
+
   function review(
     slug: string,
     user: SessionUser,
@@ -581,6 +614,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     drift,
     markReady,
     markDraft,
+    askAgain,
     review,
     publish,
     discard,

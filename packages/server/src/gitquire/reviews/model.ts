@@ -74,6 +74,14 @@ export interface ReviewState {
   changedSinceViewed: string[];
 }
 
+export interface ReviewOverview {
+  approvals: number;
+  staleApprovals: number;
+  changes: number;
+  openThreads: number;
+  requested: boolean;
+}
+
 export const MAX_REVIEW_BODY = 10_000;
 export const MAX_QUOTE = 10_000;
 export const MAX_CONTEXT = 1_000;

@@ -6,6 +6,7 @@ import {
   verdictFixture,
 } from './review-fixtures.test-helper';
 import {
+  canAskAgain,
   changedSinceLook,
   commentOrigin,
   openThreadCount,
@@ -82,9 +83,39 @@ describe('reviewer chips', () => {
       'Dora',
     );
     expect(chips).toEqual([
-      { login: 'ben', kind: 'approved', stale: true, me: false },
-      { login: 'chris', kind: 'changes', stale: false, me: false },
-      { login: 'dora', kind: 'requested', stale: false, me: true },
+      { login: 'ben', kind: 'approved', stale: true, me: false, askedAgain: false },
+      { login: 'chris', kind: 'changes', stale: false, me: false, askedAgain: false },
+      { login: 'dora', kind: 'requested', stale: false, me: true, askedAgain: false },
+    ]);
+    expect(chips.map(canAskAgain)).toEqual([true, true, false]);
+  });
+
+  test('remembers when the author asked a reviewer to look again after their verdict', () => {
+    const draft = draftFixture({
+      requests: [
+        {
+          id: 'q2',
+          by: { id: 1, login: 'anna' },
+          logins: ['ben'],
+          note: '',
+          at: '2026-12-08T10:00:00Z',
+          again: true,
+        },
+      ],
+    });
+    const chips = reviewerChips(
+      [
+        verdictFixture({ login: 'ben', stale: true }),
+        verdictFixture({ login: 'chris', stale: true, at: '2026-12-08T11:00:00Z' }),
+        verdictFixture({ login: 'dora', stale: false }),
+      ],
+      draft,
+      'anna',
+    );
+    expect(chips.map((chip) => [chip.login, chip.askedAgain, canAskAgain(chip)])).toEqual([
+      ['ben', true, false],
+      ['chris', false, true],
+      ['dora', false, false],
     ]);
   });
 });
