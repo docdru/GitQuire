@@ -189,7 +189,7 @@ either with [`deploy/compose.yaml`](./deploy/compose.yaml) (`docker compose up -
 `docker run`:
 
 ```bash
-docker run --rm -p 8080:8080 --env-file gitquire.env \
+docker run --rm -p 127.0.0.1:8080:8080 --stop-timeout 60 --env-file gitquire.env \
   -v "$PWD/app.pem:/run/secrets/app.pem:ro" \
   -v gitquire-data:/data \
   ghcr.io/docdru/gitquire:latest
