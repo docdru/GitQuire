@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { AgentWriteBatchSuccessSchema } from '@gitquire/core';
 import { parseWriterId, resolveShadowDir } from '@gitquire/core/shadow-repo-layout';
 import { afterEach, describe, expect, test } from 'vitest';
-import { createTestServer, getServerState, type TestServer } from './test-harness';
+import { createTestServer, type TestServer } from './test-harness';
 
 interface BatchResponseBody {
   timestamp: string;
@@ -257,29 +257,6 @@ describe('agent-write-batch', () => {
     expect(body.results[1].summary?.value).toBe(`${'x'.repeat(79)}…`);
     expect(body.results[1].summary?.truncatedFrom).toBe(120);
     expect(body.results[2].summary).toBeUndefined();
-  }, 30_000);
-
-  test('undo after a batch write flows through the normal per-session path', async () => {
-    server = await createTestServer();
-    const agentId = 'batch-undo';
-    const docName = 'batch-undo/target';
-
-    const writeRes = await postBatch(server.port, {
-      agentId,
-      docs: [{ docName, markdown: '# Undo target\n', position: 'replace' }],
-    });
-    expect(writeRes.status).toBe(200);
-    expect(getServerState(server, docName)?.ytext.toString()).toContain('# Undo target');
-
-    const undoRes = await fetch(`${server.baseUrl}/api/agent-undo`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ docName, connectionId: `agent-${agentId}`, scope: 'session' }),
-    });
-    expect(undoRes.status).toBe(200);
-    const undoBody = (await undoRes.json()) as { undone: boolean };
-    expect(undoBody.undone).toBe(true);
-    expect(getServerState(server, docName)?.ytext.toString()).not.toContain('# Undo target');
   }, 30_000);
 
   test('response echoes a well-formed incoming x-request-id', async () => {

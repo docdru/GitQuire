@@ -49,8 +49,7 @@ const flightObserver = vi.spyOn(singleFlight, 'createSingleFlight').mockImplemen
 beforeAll(async () => {
   const contentDir = realpathSync(mkdtempSync(join(tmpdir(), 'ok-audit-scope-http-')));
   const seeds = {
-    '.gitquire/config.yml':
-      'contentRules:\n  markdownlint:\n    enabled: true\n  okf:\n    enabled: true\n',
+    '.gitquire/config.yml': 'contentRules:\n  markdownlint:\n    enabled: true\n',
     '.gitignore': 'ignored/\nparity/ignored.txt\n',
     'guides/solo.md': '# Solo\n\nA\ttab.\n\nSee [[scope-solo-ghost]].\n',
     'guides/second.mdx': '# Second\n\nA\ttab.\n\nSee [[scope-second-ghost]].\n',
@@ -170,9 +169,7 @@ describe('scope parity through HTTP and registered MCP tools', () => {
           full.files[0]?.diagnostics.filter((d) => d.source === 'links').map((d) => d.linkTarget),
         ).toContain('scope-mdx-ghost');
       expect(full.files.map((file) => file.file)).toEqual([explicit]);
-      expect(full.ran).toEqual(
-        name === 'audit' ? ['markdownlint', 'okf', 'links'] : ['markdownlint', 'okf'],
-      );
+      expect(full.ran).toEqual(name === 'audit' ? ['markdownlint', 'links'] : ['markdownlint']);
       expect(full.files[0]?.diagnostics.some((diagnostic) => diagnostic.code === 'MD010')).toBe(
         true,
       );
@@ -279,7 +276,7 @@ describe('scope parity through HTTP and registered MCP tools', () => {
         expect(body.files).toEqual([]);
         expect(body.errorCount).toBe(0);
         expect(body.warningCount).toBe(0);
-        expect(body.ran).toEqual(endpoint === '/api/audit' ? ['links', 'okf'] : []);
+        expect(body.ran).toEqual(endpoint === '/api/audit' ? ['links'] : []);
         expect(body.warnings).toEqual([expect.stringContaining(warning)]);
       }
       const response = await fetch(`${server.baseUrl}${endpoint}?path=..%2Foutside`);

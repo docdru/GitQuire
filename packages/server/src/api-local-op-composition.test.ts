@@ -1,6 +1,6 @@
-import { existsSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
-import { homedir, tmpdir } from 'node:os';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
@@ -11,7 +11,6 @@ const HEARTBEAT_MS = 150;
 const CHILD_BACKSTOP_MS = 15_000;
 
 let tmpRoot: string;
-let homeScratch: string;
 let server: BootedServer;
 let sigtermMarker: string;
 let completedMarker: string;
@@ -47,7 +46,6 @@ function releaseGatedDeviceFlowCli(): string[] {
 
 beforeAll(async () => {
   tmpRoot = await mkdtemp(resolve(tmpdir(), 'ok-local-op-native-'));
-  homeScratch = realpathSync(mkdtempSync(join(homedir(), '.ok-local-op-native-')));
   const contentDir = mkdtempSync(resolve(tmpRoot, 'content-'));
   sigtermMarker = join(tmpRoot, 'sigterm');
   completedMarker = join(tmpRoot, 'completed');
@@ -66,21 +64,13 @@ afterAll(async () => {
   try {
     await server?.destroy();
   } finally {
-    await Promise.allSettled([
-      rm(tmpRoot, { recursive: true, force: true }),
-      rm(homeScratch, { recursive: true, force: true }),
-    ]);
+    await rm(tmpRoot, { recursive: true, force: true });
   }
 });
 
 describe('local-op group over the composed listener — served natively', () => {
   test('the family is registered natively (GET → 405 + Allow: POST, x-request-id echoed)', async () => {
-    for (const path of [
-      '/api/local-op/clone',
-      '/api/local-op/ok-init',
-      '/api/local-op/auth/login',
-      '/api/local-op/auth/status',
-    ]) {
+    for (const path of ['/api/local-op/auth/login', '/api/local-op/auth/status']) {
       const res = await fetch(`http://127.0.0.1:${server.port}${path}`);
       expect(res.status, path).toBe(405);
       expect(res.headers.get('allow'), path).toBe('POST');
@@ -89,7 +79,7 @@ describe('local-op group over the composed listener — served natively', () => 
   });
 
   test('the family refuses a rebound Host with 403 over the composed listener', async () => {
-    for (const path of ['/api/local-op/clone', '/api/local-op/auth/status']) {
+    for (const path of ['/api/local-op/auth/set-identity', '/api/local-op/auth/status']) {
       const res = await rawRequest(server.port, path, {
         method: 'POST',
         headers: { Host: 'evil.example' },
@@ -109,28 +99,14 @@ describe('local-op group over the composed listener — served natively', () => 
     expect(((await res.json()) as { type?: string }).type).toBe('urn:ok:error:not-found');
   });
 
-  test('a POST reaches the real handler (ok-init gates on absolute-path discipline, then git-worktree shape)', async () => {
-    const relative = await fetch(`http://127.0.0.1:${server.port}/api/local-op/ok-init`, {
+  test('a POST reaches the real handler (set-identity validates its body)', async () => {
+    const res = await fetch(`http://127.0.0.1:${server.port}/api/local-op/auth/set-identity`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ projectPath: 'not/absolute' }),
+      body: JSON.stringify({ name: '', email: '' }),
     });
-    expect(relative.status).toBe(400);
-    expect(((await relative.json()) as { type?: string }).type).toBe(
-      'urn:ok:error:invalid-request',
-    );
-
-    const nonGit = mkdtempSync(join(homeScratch, 'non-git-'));
-    const res = await fetch(`http://127.0.0.1:${server.port}/api/local-op/ok-init`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ projectPath: nonGit }),
-    });
-    expect(res.status).toBe(200);
-    expect((await res.json()) as Record<string, unknown>).toMatchObject({
-      ok: false,
-      reason: 'not-a-git-worktree',
-    });
+    expect(res.status).toBe(400);
+    expect(((await res.json()) as { type?: string }).type).toBe('urn:ok:error:invalid-request');
   });
 
   test('a forwarding header trips the proxied-request refusal on the family', async () => {

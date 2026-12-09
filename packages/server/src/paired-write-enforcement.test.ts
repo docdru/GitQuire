@@ -13,11 +13,7 @@ import {
 import { beforeAll, describe, expect, test } from 'vitest';
 import { SERVER_SCAN_ROOT } from './paired-write-enforcement.reads.ts';
 
-const SANCTIONED_PRIMITIVES = new Set<string>([
-  'composeAndWriteRawBody',
-  'replaceRawBody',
-  'deriveFragmentFromYtext',
-]);
+const SANCTIONED_PRIMITIVES = new Set<string>(['composeAndWriteRawBody', 'replaceRawBody']);
 
 const TRANSITIVE_PRIMITIVE_CALLERS = new Set<string>([
   'applyDiskContentToDoc',
@@ -39,12 +35,10 @@ const KNOWN_PAIRED_WRITE_ORIGINS = new Set<string>([
   'ROLLBACK_ORIGIN',
   'FILE_WATCHER_ORIGIN',
   'AGENT_WRITE_ORIGIN',
-  'undoOrigin',
 ]);
 
 const KNOWN_PAIRED_WRITE_ORIGIN_PROPS = new Set<string>([
   'session.origin',
-  'session.undoOrigin',
   'templateSession.origin',
 ]);
 
@@ -200,7 +194,7 @@ describe('paired-write enforcement', () => {
             `${relative(SERVER_SRC_DIR, file)}:${call.line} — paired-write origin "${call.originExpr}" ` +
               `does not route through any sanctioned primitive ` +
               `(${[...SANCTIONED_PRIMITIVES, ...TRANSITIVE_PRIMITIVE_CALLERS].join(', ')}). ` +
-              `Refactor to call composeAndWriteRawBody / replaceRawBody / deriveFragmentFromYtext.`,
+              `Refactor to call composeAndWriteRawBody / replaceRawBody.`,
           );
         } else {
           const known =

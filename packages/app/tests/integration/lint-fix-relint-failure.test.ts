@@ -35,8 +35,20 @@ vi.mock('@gitquire/core', async (importOriginal) => {
             message: 'source exploded on the pre-fix text',
           });
           return [
-            { range: at, severity: 'warning', source: 'okf', code: 'OKF001', message: 'one' },
-            { range: at, severity: 'warning', source: 'okf', code: 'OKF002', message: 'two' },
+            {
+              range: at,
+              severity: 'warning',
+              source: 'frontmatter',
+              code: 'FM001',
+              message: 'one',
+            },
+            {
+              range: at,
+              severity: 'warning',
+              source: 'frontmatter',
+              code: 'FM002',
+              message: 'two',
+            },
           ];
         }
         return [

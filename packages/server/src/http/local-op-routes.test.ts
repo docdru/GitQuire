@@ -16,12 +16,8 @@ import type { SyncEngine } from '../sync-engine.ts';
 import { createLocalOpRoutes, resumeSyncOnAuthEvent } from './local-op-routes.ts';
 
 const LOCAL_OP_PATHS = [
-  '/api/local-op/clone',
-  '/api/local-op/ok-init',
   '/api/local-op/auth/login',
   '/api/local-op/auth/status',
-  '/api/local-op/auth/pat',
-  '/api/local-op/auth/token',
   '/api/local-op/auth/gh-login',
   '/api/local-op/auth/cancel',
   '/api/local-op/auth/repos',
@@ -238,13 +234,11 @@ describe('auth-login stream displacement (a second start orphans the first clien
       for (const path of [
         '/api/local-op/auth/status',
         '/api/local-op/auth/login',
-        '/api/local-op/auth/pat',
         '/api/local-op/auth/gh-login',
         '/api/local-op/auth/repos',
         '/api/local-op/auth/signout',
       ]) {
-        const body = path.endsWith('/pat') ? { token: 'ghp_test' } : {};
-        const res = await postJson(baseUrl, path, body);
+        const res = await postJson(baseUrl, path, {});
         expect(res.status, path).toBe(409);
         expect(await res.json(), path).toMatchObject({
           type: 'urn:ok:error:non-github-origin',
@@ -354,10 +348,9 @@ describe('auth-login stream displacement (a second start orphans the first clien
     try {
       const localOpCliArgs = [process.execPath, '-e', 'process.exit(0)'];
       const baseUrl = await serveLocalOpGroup({ projectDir, localOpCliArgs });
-      for (const verb of ['login', 'status', 'pat', 'repos']) {
+      for (const verb of ['login', 'status', 'repos']) {
         const response = await postJson(baseUrl, `/api/local-op/auth/${verb}`, {
           host: 'git.example.test',
-          ...(verb === 'pat' ? { token: 'test-token' } : {}),
         });
         expect(response.status, verb).toBe(409);
         expect(await response.json()).toMatchObject({ host: 'git.example.test' });
@@ -374,15 +367,11 @@ describe('auth-login stream displacement (a second start orphans the first clien
   test('a dev build without its workspace CLI answers every Stable-changing route with the same refusal', async () => {
     vi.stubEnv('GITQUIRE_CHANNEL', 'dev');
     vi.stubEnv('PATH', join(tmpdir(), 'ok-no-cli-on-path'));
-    const homeDir = mkdtempSync(join(tmpdir(), 'ok-dev-fallback-clone-'));
     try {
       const baseUrl = await serveLocalOpGroup({ localOpCliArgs: undefined });
       const requests: Array<[string, Record<string, unknown>]> = [
         ['/api/local-op/auth/login', { host: 'github.com', json: true }],
-        ['/api/local-op/auth/pat', { host: 'github.com', token: 'test-token' }],
-        ['/api/local-op/auth/token', { host: 'github.com', username: 'u', token: 'test-token' }],
         ['/api/local-op/auth/signout', { host: 'github.com' }],
-        ['/api/local-op/clone', { url: 'https://github.com/o/r.git', dir: join(homeDir, 'r') }],
       ];
       for (const [path, body] of requests) {
         const response = await postJson(baseUrl, path, body);
@@ -394,7 +383,6 @@ describe('auth-login stream displacement (a second start orphans the first clien
       }
     } finally {
       vi.unstubAllEnvs();
-      rmSync(homeDir, { recursive: true, force: true });
     }
   });
 
@@ -432,12 +420,8 @@ describe('auth-login stream displacement (a second start orphans the first clien
       `,
       ];
       const baseUrl = await serveLocalOpGroup({ projectDir, localOpCliArgs });
-      for (const verb of ['login', 'status', 'pat', 'repos', 'signout']) {
-        const response = await postJson(
-          baseUrl,
-          `/api/local-op/auth/${verb}`,
-          verb === 'pat' ? { token: 'ghp_test' } : {},
-        );
+      for (const verb of ['login', 'status', 'repos', 'signout']) {
+        const response = await postJson(baseUrl, `/api/local-op/auth/${verb}`, {});
         expect(response.status, verb).toBe(200);
         await response.text();
         expect(readFileSync(join(projectDir, `${verb}.cwd`), 'utf8'), verb).toBe(projectDir);
@@ -478,118 +462,4 @@ describe('auth-login stream displacement (a second start orphans the first clien
     for await (const line of ndjsonLines(second.body)) secondLines.push(line);
     expect(secondLines.some((line) => line.type === 'verification')).toBe(true);
   }, 30_000);
-});
-
-const ECHO_TOKEN_STDIN_CLI = `
-let d='';
-process.stdin.on('data', c => { d += c; });
-process.stdin.on('end', () => {
-  if (d.trim() === 'good-token') {
-    process.stdout.write(JSON.stringify({ type: 'complete', host: 'ghes.test', login: process.argv[process.argv.indexOf('--username') + 1] }) + '\\n');
-    process.exit(0);
-  }
-  process.stdout.write(JSON.stringify({ type: 'error', message: 'Could not store the token for ghes.test' }) + '\\n');
-  process.exit(1);
-});
-`;
-
-const tokenCli = (): string[] => [process.execPath, '-e', ECHO_TOKEN_STDIN_CLI];
-
-describe('POST /api/local-op/auth/token', () => {
-  test('stores the host-scoped token and returns the supplied login', async () => {
-    const baseUrl = await serveLocalOpGroup({ localOpCliArgs: tokenCli() });
-
-    const res = await postJson(baseUrl, '/api/local-op/auth/token', {
-      host: 'ghes.test',
-      username: 'alice',
-      token: 'good-token',
-    });
-
-    expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ host: 'ghes.test', login: 'alice' });
-  });
-
-  test('stays open on a project whose origin is not a GitHub host', async () => {
-    const projectDir = mkdtempSync(join(tmpdir(), 'ok-local-op-token-non-github-'));
-    try {
-      execFileSync('git', ['init', '-q'], { cwd: projectDir });
-      execFileSync('git', ['remote', 'add', 'origin', 'https://gitlab.example.com/team/kb.git'], {
-        cwd: projectDir,
-      });
-      const baseUrl = await serveLocalOpGroup({ projectDir, localOpCliArgs: tokenCli() });
-
-      const res = await postJson(baseUrl, '/api/local-op/auth/token', {
-        host: 'gitlab.example.com',
-        username: 'oauth2',
-        token: 'good-token',
-      });
-
-      expect(res.status).toBe(200);
-      expect(await res.json()).toMatchObject({ login: 'oauth2' });
-    } finally {
-      rmSync(projectDir, { recursive: true, force: true });
-    }
-  });
-
-  test('a stored token rebuilds the sync credential chain; a refused one does not', async () => {
-    const notifyCredentialsChanged = vi.fn(async () => {});
-    const refreshPushPermission = vi.fn(async () => null);
-    const engine = { notifyCredentialsChanged, refreshPushPermission } as unknown as SyncEngine;
-    const baseUrl = await serveLocalOpGroup({
-      localOpCliArgs: tokenCli(),
-      getSyncEngine: () => engine,
-    });
-
-    const refused = await postJson(baseUrl, '/api/local-op/auth/token', {
-      host: 'ghes.test',
-      username: 'alice',
-      token: 'wrong-token',
-    });
-    expect(refused.status).toBe(400);
-    expect(notifyCredentialsChanged).not.toHaveBeenCalled();
-
-    const stored = await postJson(baseUrl, '/api/local-op/auth/token', {
-      host: 'ghes.test',
-      username: 'alice',
-      token: 'good-token',
-    });
-    expect(stored.status).toBe(200);
-    expect(notifyCredentialsChanged).toHaveBeenCalledTimes(1);
-  });
-
-  test('surfaces a CLI failure as a 400 auth-failed problem', async () => {
-    const baseUrl = await serveLocalOpGroup({ localOpCliArgs: tokenCli() });
-
-    const res = await postJson(baseUrl, '/api/local-op/auth/token', {
-      host: 'ghes.test',
-      username: 'alice',
-      token: 'wrong-token',
-    });
-
-    expect(res.status).toBe(400);
-    expect(await res.json()).toMatchObject({
-      type: 'urn:ok:error:auth-failed',
-      title: 'Could not store the token for ghes.test',
-    });
-  });
-
-  test('rejects a body with no host rather than defaulting to the origin host', async () => {
-    const baseUrl = await serveLocalOpGroup({ localOpCliArgs: tokenCli() });
-
-    const res = await postJson(baseUrl, '/api/local-op/auth/token', {
-      username: 'alice',
-      token: 'good-token',
-    });
-
-    expect(res.status).toBe(400);
-    expect(await res.json()).toMatchObject({ type: 'urn:ok:error:invalid-request' });
-  });
-
-  test('rejects a GET with 405', async () => {
-    const baseUrl = await serveLocalOpGroup({ localOpCliArgs: tokenCli() });
-
-    const res = await fetch(`${baseUrl}/api/local-op/auth/token`);
-
-    expect(res.status).toBe(405);
-  });
 });

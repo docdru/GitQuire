@@ -199,7 +199,6 @@ import {
   isPeerAdmitted,
 } from './ingress-policy.ts';
 import type { LinkAdvisoryPolicy } from './link-advisory-policy.ts';
-import { ensureOkfSchemaFiles } from './lint/write-okf-schemas.ts';
 import { createLiveDerivedIndexExtension } from './live-derived-index.ts';
 import { wikiFilePath } from './local-target-assessment.ts';
 import {
@@ -1244,9 +1243,7 @@ export function createServer(options: ServerOptions): ServerInstance {
       warn: (message) => log.warn({ message }, '[config] could not read project config for linter'),
     });
     const persisted = project.value.contentRules as PersistedLinterConfig | undefined;
-    const base = persisted ? toEffectiveBase(persisted) : DEFAULT_LINTER_CONFIG;
-    ensureOkfSchemaFiles(projectDir, base.plugins.okf);
-    return base;
+    return persisted ? toEffectiveBase(persisted) : DEFAULT_LINTER_CONFIG;
   }
 
   function readLinkAdvisoryPolicy(): LinkAdvisoryPolicy {
