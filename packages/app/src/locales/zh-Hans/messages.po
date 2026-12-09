@@ -262,9 +262,6 @@ msgstr ""
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, other {# 个文档}}"
 
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, other {已附加 # 张图片}}"
-
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, other {另有 # 位跨文档参与者}}"
 
@@ -1120,17 +1117,11 @@ msgstr "资源：{title}"
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
-msgid "Attach images"
-msgstr "附加图片"
-
 msgid "Attachment details aren't available yet."
 msgstr ""
 
 msgid "Attachments"
 msgstr "附件"
-
-msgid "Attachments must total under 3 MB."
-msgstr "附件总大小必须小于 3 MB。"
 
 msgid "Authenticated as {login}."
 msgstr "已以 {login} 身份验证。"
@@ -2533,9 +2524,6 @@ msgstr "拖动 {patternText} 以重新排序"
 msgid "Drag item {0} to reorder"
 msgstr "拖动项目 {0} 以重新排序"
 
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "拖放、粘贴或附加最多 {MAX_ATTACHMENTS} 张图片。"
-
 msgid "Due {label}"
 msgstr ""
 
@@ -2691,9 +2679,6 @@ msgstr "元素类型"
 
 msgid "Email"
 msgstr "电子邮件"
-
-msgid "Email address"
-msgstr "邮箱地址"
 
 msgid "Email for mentions is not set up."
 msgstr ""
@@ -3150,9 +3135,6 @@ msgstr "上传文件失败"
 msgid "Fastest, cheapest"
 msgstr ""
 
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "反馈功能暂时不可用。请稍后再试。"
-
 msgid "Fenced code block with monospace text."
 msgstr "使用等宽字体的围栏代码块。"
 
@@ -3324,9 +3306,6 @@ msgstr ""
 msgid "Formatting"
 msgstr ""
 
-msgid "Formatting looked wrong"
-msgstr "排版看起来不对"
-
 msgid "Forward-links response did not match expected shape."
 msgstr "出链响应的结构与预期不符。"
 
@@ -3356,9 +3335,6 @@ msgstr "通用"
 
 msgid "Get an API key"
 msgstr ""
-
-msgid "Get product updates in your inbox."
-msgstr "把产品动态发到你的邮箱。"
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3482,9 +3458,6 @@ msgstr "跳转到第 {0} 行"
 msgid "Go to line {0} in {1}"
 msgstr "跳转到 {1} 的第 {0} 行"
 
-msgid "Good"
-msgstr "良好"
-
 msgid "Graph"
 msgstr "关系图"
 
@@ -3511,9 +3484,6 @@ msgstr "guides/install 或 https://example.com"
 
 msgid "Hard break"
 msgstr "强制换行"
-
-msgid "Hard to use"
-msgstr "不好用"
 
 msgid "Header column on/off"
 msgstr ""
@@ -3649,9 +3619,6 @@ msgstr "主机"
 
 msgid "Hotkeys"
 msgstr "快捷键"
-
-msgid "How do you like GitQuire?"
-msgstr "你觉得 GitQuire 怎么样？"
 
 msgid "How does sharing work?"
 msgstr "共享是怎么运作的？"
@@ -4238,9 +4205,6 @@ msgstr ""
 msgid "Match case"
 msgstr "区分大小写"
 
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "最多 {MAX_ATTACHMENTS} 个附件"
-
 msgid "Maximum text chunks per indexing request"
 msgstr "每次索引请求的最大文本块数"
 
@@ -4318,9 +4282,6 @@ msgstr "缺失"
 
 msgid "Missing {0} slot(s): {1}"
 msgstr "缺少 {0} 个颜色槽位：{1}"
-
-msgid "Missing a feature"
-msgstr "缺少某个功能"
 
 msgid "Missing file {identity}. Go to reference."
 msgstr "文件 {identity} 不存在。转到引用位置。"
@@ -4501,9 +4462,6 @@ msgstr "已上移。"
 
 msgid "Multiple files use this theme name"
 msgstr "多个文件使用了此主题名称"
-
-msgid "my@email.com"
-msgstr "my@email.com"
 
 msgid "name"
 msgstr "名称"
@@ -4742,9 +4700,6 @@ msgstr "还没有中枢页面。当页面积累起入链后，中枢页就会出
 msgid "No icons match."
 msgstr "没有匹配的图标。"
 
-msgid "No images added."
-msgstr "未添加任何图片。"
-
 msgid "No Incoming"
 msgstr "无入链"
 
@@ -4931,9 +4886,6 @@ msgstr ""
 msgid "Not connected"
 msgstr "未连接"
 
-msgid "Not great"
-msgstr "不太好"
-
 msgid "Not in sidebar"
 msgstr "不在侧边栏中"
 
@@ -5050,9 +5002,6 @@ msgstr "仅显示已修改的"
 
 msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 msgstr "仅支持 PNG、JPEG、GIF 和 WebP 图像（收到 {mimeType}）。"
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "只允许 PNG、JPEG 或 WebP 图片。"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -5248,9 +5197,6 @@ msgstr "孤立页模式"
 
 msgid "Orphans"
 msgstr "孤立页"
-
-msgid "Other"
-msgstr "其他"
 
 msgid "Other (plain JSON)"
 msgstr ""
@@ -5496,15 +5442,6 @@ msgstr "纯文本"
 msgid "Play Blob Run"
 msgstr "玩 Blob Run"
 
-msgid "Please choose Good or Not great."
-msgstr "请选择「良好」或「不太好」。"
-
-msgid "Please enter a valid email address."
-msgstr "请输入有效的电子邮件地址。"
-
-msgid "Please enter a valid email."
-msgstr "请输入有效的邮箱。"
-
 msgid "Plugins"
 msgstr "插件"
 
@@ -5727,9 +5664,6 @@ msgstr ""
 msgid "Quote"
 msgstr "引用"
 
-msgid "Rate your experience"
-msgstr "为你的体验打分"
-
 msgid "Re-authenticate with GitHub"
 msgstr "重新通过 GitHub 认证"
 
@@ -5840,9 +5774,6 @@ msgstr "重新加载这个标签页即可更新到最新。重新加载前会先
 
 msgid "Remove"
 msgstr "移除"
-
-msgid "Remove {0}"
-msgstr "移除 {0}"
 
 msgid "Remove {chip}"
 msgstr "移除 {chip}"
@@ -6394,9 +6325,6 @@ msgstr ""
 msgid "Send feedback"
 msgstr "发送反馈"
 
-msgid "Sending"
-msgstr "正在发送"
-
 msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 msgstr "会发送到 <0>{endpointHost}</0> 以生成你内容的嵌入向量。保存在项目外。"
 
@@ -6492,9 +6420,6 @@ msgstr "共享文件夹"
 
 msgid "Share URL"
 msgstr "共享 URL"
-
-msgid "Share your email for followups"
-msgstr "留下你的邮箱以便我们跟进"
 
 msgid "Shared default"
 msgstr "共享的默认值"
@@ -6694,9 +6619,6 @@ msgstr "部分模板可能未列出，因为此知识库的文件夹太多，无
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "可能已有人解决了 {filePath} 的冲突 — 请先查看文档的当前内容，再重做你的编辑。"
 
-msgid "Something broke"
-msgstr "有东西坏了"
-
 msgid "Something went wrong"
 msgstr "出了点问题"
 
@@ -6709,14 +6631,8 @@ msgstr "打开“{docName}”时出了点问题。"
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "打开这个文件时出了点问题（HTTP {status}）。"
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "发送你的反馈时出了点问题。请重试。"
-
 msgid "Something went wrong."
 msgstr ""
-
-msgid "Something went wrong. Please try again."
-msgstr "出了点问题。请重试。"
 
 msgid "Sort"
 msgstr ""
@@ -6808,9 +6724,6 @@ msgstr "状态"
 msgid "Status"
 msgstr "状态"
 
-msgid "Stay in the loop"
-msgstr "保持关注"
-
 msgid "Still loading"
 msgstr "仍在加载"
 
@@ -6846,15 +6759,6 @@ msgstr ""
 
 msgid "Style"
 msgstr "样式"
-
-msgid "Subscribe"
-msgstr "订阅"
-
-msgid "Subscribing..."
-msgstr "正在订阅…"
-
-msgid "Subscriptions aren't available right now."
-msgstr "订阅功能暂时不可用。"
 
 msgid "Suggestion menu navigation"
 msgstr "建议菜单导航"
@@ -7000,9 +6904,6 @@ msgstr "任务清单"
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
 
-msgid "Tell us more (optional)"
-msgstr "再多说一些（可选）"
-
 msgid "Template \"{label}\" deleted"
 msgstr "已删除模板“{label}”"
 
@@ -7041,12 +6942,6 @@ msgstr "正在测试"
 
 msgid "Text"
 msgstr "文本"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "感谢订阅。请留意你的邮箱，我们会发送产品动态。"
-
-msgid "Thanks for the feedback!"
-msgstr "感谢你的反馈！"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr ""
@@ -7716,9 +7611,6 @@ msgstr ""
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
-msgid "Too slow"
-msgstr "太慢了"
-
 msgid "Top linked pages"
 msgstr "被链接最多的页面"
 
@@ -8122,9 +8014,6 @@ msgstr ""
 msgid "Webhook address"
 msgstr ""
 
-msgid "What got in the way?"
-msgstr "是什么妨碍了你？"
-
 msgid "What is this knowledge base for?"
 msgstr "这个知识库是做什么用的？"
 
@@ -8239,9 +8128,6 @@ msgstr "昨天"
 msgid "You are here"
 msgstr ""
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "你最多可以附加 {MAX_ATTACHMENTS} 张图片。"
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "之后可以在<0>「设置 → 同步」</0>中更改。"
 
@@ -8277,12 +8163,6 @@ msgstr "你推送的频率高于检查更新的频率。如果其他人也在这
 
 msgid "You're signed out — sign in to resume syncing."
 msgstr "你已退出登录——请登录以继续同步。"
-
-msgid "You're subscribed!"
-msgstr "订阅成功！"
-
-msgid "you@company.com"
-msgstr "you@company.com"
 
 msgid "Your {providerLabel} key"
 msgstr ""

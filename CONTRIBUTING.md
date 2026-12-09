@@ -220,11 +220,17 @@ A release is one merged pull request that changes the version.
 1. On a branch from `main`, run `node scripts/release-version.mjs 1.3.0`. It writes the version to the
    four packages, the docs package and `THIRD_PARTY_NOTICES.md`, and refuses a version that is not
    newer than the current one. A pre-release is written as `1.3.0-rc.1`.
-2. Commit as `Release 1.3.0`, open a pull request and merge it when `ci-ok` is green.
-3. The run on `main` builds and smoke-tests the amd64 and arm64 images as for every commit. Its `release` job then
+2. In the same pull request, add the release summary as a new section at the top of
+   `docs/content/gitquire/changelog.mdx`: version, the day you plan to merge, the summary you will
+   put at the top of the release notes, and a link to `releases/tag/v1.3.0`, which works once the
+   release exists. If the release happens on another day, correct the date afterwards.
+3. Commit as `Release 1.3.0`, open a pull request and merge it when `ci-ok` is green.
+4. The run on `main` builds and smoke-tests the amd64 and arm64 images as for every commit. Its `release` job then
    sees a version without a tag and
    - tags the tested image as `1.3.0` and `1.3` (a pre-release gets only its own tag),
    - creates the Git tag `v1.3.0` and a GitHub release with generated notes.
+5. Edit that GitHub release and paste the same summary as in the changelog at the top of the
+   generated notes.
 
 Nothing is released while the packages carry `0.0.0-unknown`, or when the version's tag already
 exists. If the run on `main` is cancelled by a later push, the next run makes the release from its

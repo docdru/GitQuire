@@ -79,7 +79,6 @@ export interface PaletteCommandContext {
   openExternalUrl(url: string): void;
   closePalette(): void;
   openNewItemDialog(kind: 'file' | 'folder'): void;
-  openFeedbackDialog(): void;
   openBlobRun(): void;
 }
 

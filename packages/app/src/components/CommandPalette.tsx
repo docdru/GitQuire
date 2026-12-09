@@ -58,7 +58,6 @@ import {
   TAG_QUERY_PREFIX,
   type TagDocEntry,
 } from '@/components/command-palette-tag-search';
-import { FeedbackFormDialog } from '@/components/FeedbackFormDialog';
 import { FileEntryIcon } from '@/components/file-entry-icon';
 import { defaultInitialDir } from '@/components/file-tree-utils';
 import { NewItemDialog } from '@/components/NewItemDialog';
@@ -267,7 +266,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const [recentNavigation, setRecentNavigation] = useState<OmnibarRecentEntry[]>([]);
   const [createDialogKind, setCreateDialogKind] = useState<'file' | 'folder' | null>(null);
 
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const openBlobRunner = useOpenBlobRunner();
   const [tagsList, setTagsList] = useState<TagSummaryEntry[]>([]);
   const [tagsListStatus, setTagsListStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
@@ -599,7 +597,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     openExternalUrl,
     closePalette: () => onOpenChange(false),
     openNewItemDialog: (kind) => setCreateDialogKind(kind),
-    openFeedbackDialog: () => setFeedbackOpen(true),
     openBlobRun: () => openBlobRunner?.(),
   };
   const visibleFixedCommands = inExclusiveMode
@@ -1197,11 +1194,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         }}
         kind="folder"
         initialDir={initialCreateDir}
-      />
-      <FeedbackFormDialog
-        open={feedbackOpen}
-        onOpenChange={setFeedbackOpen}
-        source="command_palette"
       />
     </>
   );
