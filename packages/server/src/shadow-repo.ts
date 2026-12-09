@@ -19,6 +19,7 @@ import {
   formatImportSubject,
   formatOkActor,
   formatParkSubject,
+  GQ_GENERATOR_WRITER_ID,
   type GqActorEntry,
   type ParsedCheckpoint,
   parseCheckpoint,
@@ -663,6 +664,12 @@ export const SERVICE_WRITER: WriterIdentity = {
   id: 'openknowledge-service',
   name: SYSTEM_WRITER_DISPLAY_NAMES.service,
   email: 'service@openknowledge.local',
+};
+
+export const GQ_GENERATOR_WRITER: WriterIdentity = {
+  id: GQ_GENERATOR_WRITER_ID,
+  name: SYSTEM_WRITER_DISPLAY_NAMES.generator,
+  email: `${GQ_GENERATOR_WRITER_ID}@openknowledge.local`,
 };
 
 const UPSTREAM_WRITER: WriterIdentity = GIT_UPSTREAM_WRITER;
