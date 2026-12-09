@@ -20,6 +20,7 @@
     "views",
     "phones-and-tablets",
     "security",
-    "architecture"
+    "architecture",
+    "known-limits"
   ]
 }

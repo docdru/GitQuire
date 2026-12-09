@@ -335,6 +335,7 @@ interface SyncEngineOptions {
   conflicts: ConflictAuthority;
   onStateChange?: (state: SyncState) => void;
   setBatchInProgress?: (value: boolean) => void | Promise<void>;
+  onInterimCommit?: (commit: string) => void;
   onAutoDisable?: (reason: 'protected-branch') => void | Promise<void>;
   checkpointBeforeStrandedConversion?: (context: {
     branch: string;
@@ -415,6 +416,7 @@ export class SyncEngine {
   private cc1Broadcaster: Pick<CC1Broadcaster, 'signal'> | null;
   private onStateChange: ((state: SyncState) => void) | undefined;
   private setBatchInProgress: ((value: boolean) => void | Promise<void>) | undefined;
+  private readonly onInterimCommit: ((commit: string) => void) | undefined;
   private onAutoDisable: ((reason: 'protected-branch') => void | Promise<void>) | undefined;
   private checkpointBeforeStrandedConversion:
     | ((context: { branch: string; ahead: number }) => void | Promise<void>)
@@ -506,6 +508,7 @@ export class SyncEngine {
     this.cc1Broadcaster = options.cc1Broadcaster ?? null;
     this.onStateChange = options.onStateChange;
     this.setBatchInProgress = options.setBatchInProgress;
+    this.onInterimCommit = options.onInterimCommit;
     this.onAutoDisable = options.onAutoDisable;
     this.checkpointBeforeStrandedConversion = options.checkpointBeforeStrandedConversion;
     this.checkpointBeforeOverlayRestore = options.checkpointBeforeOverlayRestore;
@@ -721,6 +724,10 @@ export class SyncEngine {
     this.pushIntervalSeconds = pushIntervalSeconds;
     if (pullChanged && this.pullTimer !== null) this.schedulePull();
     if (pushChanged && this.pushTimer !== null) this.schedulePush();
+  }
+
+  getMode(): SyncMode {
+    return this.mode;
   }
 
   async setMode(mode: SyncMode, source: SyncModeChangeSource = 'config'): Promise<void> {
@@ -2487,6 +2494,7 @@ export class SyncEngine {
         newCommitSha,
         headSha,
       ]);
+      this.onInterimCommit?.(newCommitSha);
 
       await this.resetRealIndexForPaths(changedProjectRelPaths, op, handle);
 
