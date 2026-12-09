@@ -259,6 +259,15 @@ export const REMOVED_KEYS: readonly RemovedKey[] = [
       ].join(' ');
     },
   },
+  {
+    path: ['contentRules', 'markdownlint'],
+    get redirect() {
+      return [
+        'contentRules.markdownlint has been removed with the markdownlint body checks.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
 ];
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
