@@ -1,6 +1,6 @@
 import type { SessionUser } from '../../gitquire/access-gate.ts';
 import type { ReviewApi, ReviewApiAnswer } from '../../gitquire/reviews/agent-api.ts';
-import type { AnchorInput, ReviewThread } from '../../gitquire/reviews/model.ts';
+import type { AnchorInput, ReviewComment, ReviewThread } from '../../gitquire/reviews/model.ts';
 
 export const REVIEW_ACTIONS = ['list', 'comment', 'reply', 'suggest'] as const;
 export type ReviewAction = (typeof REVIEW_ACTIONS)[number];
@@ -35,7 +35,7 @@ interface ChangedPage {
 }
 
 export const REVIEW_SEPARATE_NOTE =
-  'Review threads are comments on the draft’s changes. They are separate from page comments (the `[^c-…]` footnotes) and are never written into pages. You may list, comment, reply and suggest; only people resolve threads, approve, accept suggestions or publish.';
+  'Review threads are comments on the draft’s changes. They are separate from page comments (the `[^c-…]` footnotes) and are never written into pages. You may list, comment, reply and suggest; only people resolve threads, approve, accept suggestions or publish. Each comment says who wrote it: an assistant (such as you), a person, or the pull request on GitHub or Forgejo; the person you work for is marked.';
 
 const CONTEXT_CHARS = 32;
 const SUGGESTION_BODY = 'Suggested change.';
@@ -136,6 +136,13 @@ function oneLine(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
 }
 
+function writerOf(comment: ReviewComment): string {
+  const who = `@${comment.login}`;
+  if (comment.origin === 'host') return `${who} on the pull request`;
+  const yours = comment.mine ? ' (the person you work for)' : '';
+  return comment.agent === true ? `an assistant for ${who}${yours}` : `${who}${yours}`;
+}
+
 export function describeThread(thread: ReviewThread): string {
   const lines = [`${thread.id} · ${thread.path} · ${statusOf(thread)}`];
   lines.push(`  on "${oneLine(thread.anchor.quote)}"`);
@@ -145,7 +152,7 @@ export function describeThread(thread: ReviewThread): string {
     );
   }
   for (const comment of thread.comments) {
-    lines.push(`  - @${comment.login} · ${comment.at} — ${comment.body}`);
+    lines.push(`  - ${writerOf(comment)} · ${comment.at} — ${comment.body}`);
   }
   return lines.join('\n');
 }

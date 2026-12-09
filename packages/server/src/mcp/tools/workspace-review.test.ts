@@ -30,10 +30,11 @@ import { agentReviewHeaders, type ReviewApi } from '../../gitquire/reviews/agent
 import { createReviewService } from '../../gitquire/reviews/service.ts';
 import { createReviewStore } from '../../gitquire/reviews/store.ts';
 import { register } from './workspace.ts';
-import { anchorIn } from './workspace-review.ts';
+import { anchorIn, describeThread } from './workspace-review.ts';
 
 const makeTempDir = createTempDirFactory(afterAll);
 const ALICE: SessionUser = { id: 42, login: 'alice', name: 'Alice A', avatarUrl: '' };
+const BOB: SessionUser = { id: 43, login: 'bob', name: 'Bob B', avatarUrl: '' };
 const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
 const PAGE = '# Hello\n\nFirst paragraph, changed.\n\nSecond paragraph.\n';
 
@@ -194,8 +195,11 @@ describe('workspace review threads', () => {
         side: 'new',
         lines: [3, 3],
       },
-      comments: [{ login: 'alice', body: 'Say what changed.' }],
+      comments: [
+        { login: 'alice', body: 'Say what changed.', origin: 'gitquire', agent: true, mine: true },
+      ],
     });
+    expect(result.text).toContain('- an assistant for @alice (the person you work for)');
     expect(seen.every((call) => call.headers['x-gitquire-agent'] === '1')).toBe(true);
     expect(readFileSync(join(draftDir, 'hello.md'), 'utf8')).toBe(PAGE);
   });
@@ -225,7 +229,7 @@ describe('workspace review threads', () => {
     expect(listed.text).toContain('1 open, 0 resolved');
     expect(listed.text).toContain('separate from page comments');
     expect(listed.text).toContain('never written into pages');
-    expect(listed.text).toContain('- @alice');
+    expect(listed.text).toContain('- an assistant for @alice (the person you work for)');
     expect(readFileSync(join(draftDir, 'hello.md'), 'utf8')).toBe(PAGE);
   });
 
@@ -308,7 +312,7 @@ describe('workspace review threads', () => {
     expect(anchor.suffix).toBe(' m');
   });
 
-  test('assistants cannot resolve threads or give verdicts', async () => {
+  test('assistants cannot resolve threads, give verdicts or mark pages viewed', async () => {
     const created = await workspace({
       review: 'comment',
       page: 'hello.md',
@@ -321,11 +325,18 @@ describe('workspace review threads', () => {
     });
     expect(resolve.status).toBe(403);
     expect(resolve.body).toMatchObject({ error: 'agents-not-allowed' });
-    const verdict = await api('POST', '/api/gitquire/drafts/plan/review', ALICE, {
+    const verdict = await api('POST', '/api/gitquire/drafts/plan/review', BOB, {
       verdict: 'approved',
       note: '',
     });
     expect(verdict.status).toBe(403);
+    expect(verdict.body).toMatchObject({ error: 'agents-not-allowed' });
+    const viewed = await api('POST', '/api/gitquire/drafts/plan/viewed', BOB, {
+      path: 'hello.md',
+      viewed: true,
+    });
+    expect(viewed.status).toBe(403);
+    expect(viewed.body).toMatchObject({ error: 'agents-not-allowed' });
 
     const server = new McpServer({ name: 'workspace-review-test', version: '1' });
     register(server, { resolveCwd: async () => liveDir(), reviewApi: () => api });
@@ -343,6 +354,56 @@ describe('workspace review threads', () => {
     } finally {
       await client.close();
     }
+  });
+});
+
+describe('describeThread', () => {
+  test('tells the assistant’s, the person’s, others’ and host comments apart', () => {
+    const at = '2026-12-09T10:00:00.000Z';
+    const text = describeThread({
+      id: 'r-abcdef',
+      draft: 'plan',
+      path: 'hello.md',
+      anchor: { quote: 'changed', prefix: '', suffix: '', side: 'new', atSha: 'abc' },
+      comments: [
+        { id: 'rc-000001', login: 'alice', at, body: 'a', origin: 'gitquire', mine: true },
+        {
+          id: 'rc-000002',
+          login: 'alice',
+          at,
+          body: 'b',
+          origin: 'gitquire',
+          agent: true,
+          mine: true,
+        },
+        { id: 'rc-000003', login: 'bob', at, body: 'c', origin: 'gitquire', mine: false },
+        {
+          id: 'rc-000004',
+          login: 'bob',
+          at,
+          body: 'd',
+          origin: 'gitquire',
+          agent: true,
+          mine: false,
+        },
+        {
+          id: 'rc-000005',
+          login: 'carol',
+          at,
+          body: 'e',
+          origin: 'host',
+          host: { id: 7, url: 'https://example.com/7' },
+          mine: false,
+        },
+      ],
+    });
+    expect(text.split('\n').slice(2)).toEqual([
+      `  - @alice (the person you work for) · ${at} — a`,
+      `  - an assistant for @alice (the person you work for) · ${at} — b`,
+      `  - @bob · ${at} — c`,
+      `  - an assistant for @bob · ${at} — d`,
+      `  - @carol on the pull request · ${at} — e`,
+    ]);
   });
 });
 
