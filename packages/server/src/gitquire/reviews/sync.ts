@@ -17,8 +17,8 @@ import {
 import {
   COMMENT_ID_RE,
   newId,
-  type ReviewComment,
-  type ReviewThread,
+  type StoredReviewComment,
+  type StoredReviewThread,
   THREAD_ID_RE,
   type VerdictKind,
 } from './model.ts';
@@ -73,7 +73,7 @@ interface RunContext {
   failed: boolean;
 }
 
-function signature(thread: ReviewThread): string {
+function signature(thread: StoredReviewThread): string {
   return JSON.stringify([
     thread.comments.map((comment) => [comment.id, comment.body]),
     thread.resolved !== undefined,
@@ -145,7 +145,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     return bot === undefined ? comment.bot : sameLogin(comment.login, bot);
   }
 
-  function mutate(slug: string, id: string, change: (thread: ReviewThread) => void): void {
+  function mutate(slug: string, id: string, change: (thread: StoredReviewThread) => void): void {
     const thread = store.thread(slug, id);
     if (thread === undefined) return;
     change(thread);
@@ -160,7 +160,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     });
   }
 
-  function fullySynced(thread: ReviewThread, sync: DraftSync): boolean {
+  function fullySynced(thread: StoredReviewThread, sync: DraftSync): boolean {
     if (thread.host === undefined || thread.host.threadId === '') return false;
     const entry = sync.threads[thread.id];
     if ((entry?.resolvedSent ?? false) !== (thread.resolved !== undefined)) return false;
@@ -237,7 +237,11 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     return ctx.diff?.get(path);
   }
 
-  function linesFor(ctx: RunContext, thread: ReviewThread, head: string): LineRange | undefined {
+  function linesFor(
+    ctx: RunContext,
+    thread: StoredReviewThread,
+    head: string,
+  ): LineRange | undefined {
     const sha = thread.anchor.side === 'old' ? ctx.draft.baseSha : head;
     const text = deps.fileAt(ctx.draft.slug, sha, thread.path);
     if (text === null) return thread.anchor.lines;
@@ -245,7 +249,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     return locate(text, thread.anchor);
   }
 
-  function threadRef(thread: ReviewThread, sync: DraftSync): HostThreadRef {
+  function threadRef(thread: StoredReviewThread, sync: DraftSync): HostThreadRef {
     const root = thread.comments
       .map((comment) => sync.links[comment.id])
       .find((link) => link !== undefined && link.gone !== true);
@@ -260,7 +264,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     if (login !== undefined && login !== '') syncStore.setBotLogin(login);
   }
 
-  async function postRoot(ctx: RunContext, thread: ReviewThread): Promise<void> {
+  async function postRoot(ctx: RunContext, thread: StoredReviewThread): Promise<void> {
     const root = thread.comments[0];
     if (root === undefined) return;
     const head = await headOf(ctx);
@@ -310,7 +314,11 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     });
   }
 
-  function bodyFor(thread: ReviewThread, comment: ReviewComment, sync: DraftSync): string {
+  function bodyFor(
+    thread: StoredReviewThread,
+    comment: StoredReviewComment,
+    sync: DraftSync,
+  ): string {
     const root = thread.comments[0]?.id === comment.id && sync.links[comment.id] !== undefined;
     if (!root) return hostBody(comment.login, comment.body, [comment.id]);
     const quoted = sync.threads[thread.id]?.quoted === true;
@@ -470,7 +478,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     }
   }
 
-  function importedComment(comment: HostComment, taken: Set<string>): ReviewComment {
+  function importedComment(comment: HostComment, taken: Set<string>): StoredReviewComment {
     const id = newId('rc', (candidate) => taken.has(candidate) || store.hasCommentId(candidate));
     taken.add(id);
     return {
@@ -482,6 +490,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
         ? { editedAt: comment.updatedAt }
         : {}),
       host: { id: comment.id, url: comment.url },
+      origin: 'host',
     };
   }
 
@@ -521,7 +530,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     const taken = new Set<string>();
     const local = comments.map((comment) => importedComment(comment, taken));
     const resolved = host.resolvedBy === undefined ? false : host.resolvedBy !== null;
-    const thread: ReviewThread = {
+    const thread: StoredReviewThread = {
       id: newId('r', store.hasThreadId),
       draft: slug,
       path: host.path,
@@ -539,7 +548,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     store.putThread(thread);
     syncStore.update(slug, (sync) => {
       comments.forEach((comment, index) => {
-        sync.links[(local[index] as ReviewComment).id] = hostLink(
+        sync.links[(local[index] as StoredReviewComment).id] = hostLink(
           thread.id,
           comment,
           host.threadId,
@@ -554,7 +563,11 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     });
   }
 
-  function matchLocal(slug: string, host: HostThread, sync: DraftSync): ReviewThread | undefined {
+  function matchLocal(
+    slug: string,
+    host: HostThread,
+    sync: DraftSync,
+  ): StoredReviewThread | undefined {
     const threads = store.threadsOf(slug);
     const byId = threads.find((thread) => thread.host?.threadId === host.threadId);
     if (byId !== undefined) return byId;

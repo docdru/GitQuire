@@ -237,6 +237,61 @@ describe('review HTTP', () => {
       headers: agent,
     });
     expect(verdict.status).toBe(403);
+    const viewed = await call(`${base()}/viewed`, {
+      method: 'POST',
+      body: { path: 'hello.md', viewed: true },
+      headers: agent,
+    });
+    expect(viewed.status).toBe(403);
+  });
+
+  it('lets agents change only comments an agent wrote, and tells each person which are theirs', async () => {
+    const agent = { [REVIEW_AGENT_HEADER]: '1' };
+    const created = await call(`${base()}/threads`, {
+      method: 'POST',
+      body: { path: 'hello.md', anchor: ANCHOR, body: 'By hand' },
+    });
+    const id = created.json.id as string;
+    const own = (created.json.comments as { id: string }[])[0]?.id as string;
+    const replied = await call(`${base()}/threads/${id}/comments`, {
+      method: 'POST',
+      body: { body: 'By an assistant' },
+      headers: agent,
+    });
+    expect(replied.json.comments).toEqual([
+      expect.objectContaining({ origin: 'gitquire', mine: true }),
+      expect.objectContaining({ origin: 'gitquire', agent: true, mine: true }),
+    ]);
+    const byAgent = (replied.json.comments as { id: string }[])[1]?.id as string;
+
+    const edit = await call(`${base()}/threads/${id}/comments/${own}`, {
+      method: 'PATCH',
+      body: { body: 'changed by an assistant' },
+      headers: agent,
+    });
+    expect(edit.status).toBe(403);
+    const remove = await call(`${base()}/threads/${id}/comments/${own}`, {
+      method: 'DELETE',
+      headers: agent,
+    });
+    expect(remove.status).toBe(403);
+    const editAgent = await call(`${base()}/threads/${id}/comments/${byAgent}`, {
+      method: 'PATCH',
+      body: { body: 'tidied' },
+      headers: agent,
+    });
+    expect(editAgent.status).toBe(200);
+
+    signedIn = BOB;
+    const state = await call(`${base()}/review-state`);
+    const comments = (state.json.threads as { comments: { mine: boolean }[] }[])[0]?.comments;
+    expect(comments?.map((comment) => comment.mine)).toEqual([false, false]);
+  });
+
+  it('refuses a verdict from the draft author', async () => {
+    const out = await call(`${base()}/review`, { method: 'POST', body: { verdict: 'approved' } });
+    expect(out.status).toBe(403);
+    expect(out.json).toMatchObject({ error: 'own-draft' });
   });
 
   it('keeps threads readable after the draft is discarded, but refuses changes', async () => {

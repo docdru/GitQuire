@@ -11,6 +11,8 @@ import {
   type ReviewComment,
   type ReviewState,
   type ReviewThread,
+  type StoredReviewComment,
+  type StoredReviewThread,
   type Verdict,
   type VerdictKind,
 } from './model.ts';
@@ -94,7 +96,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     mirror?.nudge(slug);
   }
 
-  function waitForHost(thread: ReviewThread): void {
+  function waitForHost(thread: StoredReviewThread): void {
     if (thread.host !== undefined) thread.host.synced = 'pending';
   }
 
@@ -102,7 +104,10 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     return now().toISOString();
   }
 
-  function put(thread: ReviewThread, added?: { comment: ReviewComment; by: SessionUser }): void {
+  function put(
+    thread: StoredReviewThread,
+    added?: { comment: StoredReviewComment; by: SessionUser },
+  ): void {
     try {
       store.putThread(
         thread,
@@ -120,6 +125,18 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     if (actor.agent) {
       throw new DraftError(403, 'agents-not-allowed', `Assistants cannot ${what}.`);
     }
+  }
+
+  function present(thread: StoredReviewThread, user: SessionUser): ReviewThread {
+    return {
+      ...thread,
+      comments: thread.comments.map(
+        (comment): ReviewComment => ({
+          ...comment,
+          mine: comment.origin === 'gitquire' && store.authorOf(comment.id) === user.id,
+        }),
+      ),
+    };
   }
 
   function anyDraft(slug: string): DraftRecord {
@@ -237,7 +254,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     return {
       slug,
       headSha: headSha(draft),
-      threads: store.threadsOf(slug),
+      threads: store.threadsOf(slug).map((thread) => present(thread, user)),
       verdicts: verdicts(draft),
       ...viewedState(draft, user),
     };
@@ -249,17 +266,20 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     }
   }
 
-  function commentBy(user: SessionUser, body: string): ReviewComment {
+  function commentBy(actor: ReviewActor, body: string): StoredReviewComment {
+    const { user } = actor;
     return {
       id: newId('rc', store.hasCommentId),
       login: user.login,
       ...(user.name && user.name !== user.login ? { name: user.name } : {}),
       at: stamp(),
       body,
+      origin: 'gitquire',
+      ...(actor.agent ? { agent: true } : {}),
     };
   }
 
-  function openThread(slug: string, id: string): ReviewThread {
+  function openThread(slug: string, id: string): StoredReviewThread {
     drafts.requireOpen(slug);
     const thread = store.thread(slug, id);
     if (thread === undefined) {
@@ -268,13 +288,21 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     return thread;
   }
 
-  function ownComment(thread: ReviewThread, commentId: string, actor: ReviewActor): number {
+  function ownComment(thread: StoredReviewThread, commentId: string, actor: ReviewActor): number {
     const index = thread.comments.findIndex((comment) => comment.id === commentId);
-    if (index === -1) {
+    const comment = thread.comments[index];
+    if (comment === undefined) {
       throw new DraftError(404, 'comment-not-found', 'There is no such comment.');
     }
-    if (store.authorOf(commentId) !== actor.user.id) {
+    if (comment.origin !== 'gitquire' || store.authorOf(commentId) !== actor.user.id) {
       throw new DraftError(403, 'not-your-comment', 'You can only change your own comments.');
+    }
+    if (actor.agent && comment.agent !== true) {
+      throw new DraftError(
+        403,
+        'agents-not-allowed',
+        'Assistants can only change comments an assistant wrote.',
+      );
     }
     return index;
   }
@@ -285,8 +313,8 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     if (store.threadsOf(slug).length >= MAX_THREADS_PER_DRAFT) {
       throw new DraftError(409, 'too-many-threads', 'This draft has too many review threads.');
     }
-    const comment = commentBy(actor.user, input.body);
-    const thread: ReviewThread = {
+    const comment = commentBy(actor, input.body);
+    const thread: StoredReviewThread = {
       id: newId('r', store.hasThreadId),
       draft: slug,
       path: input.path,
@@ -301,7 +329,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     };
     put(thread, { comment, by: actor.user });
     changed(slug);
-    return thread;
+    return present(thread, actor.user);
   }
 
   function reply(slug: string, id: string, actor: ReviewActor, body: string): ReviewThread {
@@ -309,12 +337,12 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     if (thread.comments.length >= MAX_COMMENTS_PER_THREAD) {
       throw new DraftError(409, 'too-many-comments', 'This thread has too many comments.');
     }
-    const comment = commentBy(actor.user, body);
+    const comment = commentBy(actor, body);
     thread.comments.push(comment);
     waitForHost(thread);
     put(thread, { comment, by: actor.user });
     changed(slug);
-    return thread;
+    return present(thread, actor.user);
   }
 
   function editComment(
@@ -326,12 +354,12 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
   ): ReviewThread {
     const thread = openThread(slug, id);
     const index = ownComment(thread, commentId, actor);
-    const comment = thread.comments[index] as ReviewComment;
+    const comment = thread.comments[index] as StoredReviewComment;
     thread.comments[index] = { ...comment, body, editedAt: stamp() };
     waitForHost(thread);
     put(thread);
     changed(slug);
-    return thread;
+    return present(thread, actor.user);
   }
 
   function deleteComment(slug: string, id: string, commentId: string, actor: ReviewActor): void {
@@ -354,7 +382,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     waitForHost(thread);
     put(thread);
     changed(slug);
-    return thread;
+    return present(thread, actor.user);
   }
 
   function verdict(
@@ -370,6 +398,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
   }
 
   function setViewed(slug: string, actor: ReviewActor, path: string, viewed: boolean): ViewedState {
+    refuseAgent(actor, 'mark pages as viewed');
     const draft = drafts.requireOpen(slug);
     if (viewed) requireChangedPage(draft, path);
     else if (!isPagePath(path)) throw new DraftError(400, 'invalid-path', 'Choose a page.');

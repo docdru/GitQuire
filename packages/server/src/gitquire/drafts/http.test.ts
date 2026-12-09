@@ -25,6 +25,7 @@ import { createDraftStore } from './store.ts';
 import { createTestRepos, fakeInstances, type TestRepos } from './test-repo.test-helper.ts';
 
 const ALICE: SessionUser = { id: 42, login: 'alice', name: 'Alice A', avatarUrl: '' };
+const BOB: SessionUser = { id: 43, login: 'bob', avatarUrl: '' };
 const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
 
 interface FakeResponse {
@@ -203,12 +204,24 @@ describe('drafts HTTP', () => {
       expect(refused.status).toBe(403);
     }
     expect(service.get('plan')?.reviews).toEqual([]);
+    signedIn = BOB;
     const given = await call('/api/gitquire/drafts/plan/review', {
       method: 'POST',
       body: { verdict: 'comment', note: 'Looks fine' },
     });
     expect(given.status).toBe(200);
-    expect(service.get('plan')?.reviews).toMatchObject([{ login: 'alice', verdict: 'comment' }]);
+    expect(service.get('plan')?.reviews).toMatchObject([{ login: 'bob', verdict: 'comment' }]);
+  });
+
+  it('refuses a verdict from the author on their own draft', async () => {
+    await service.create(ALICE, 'Plan');
+    const refused = await call('/api/gitquire/drafts/plan/review', {
+      method: 'POST',
+      body: { verdict: 'approved', note: '' },
+    });
+    expect(refused.status).toBe(403);
+    expect(refused.json()).toMatchObject({ error: 'own-draft' });
+    expect(service.get('plan')?.reviews).toEqual([]);
   });
 
   it('leaves the live wiki alone when no draft is open', async () => {

@@ -101,7 +101,73 @@ describe('review threads', () => {
       '# Hello\n\nFirst paragraph!\n',
     );
     expect(git(['status', '--porcelain'], instances.dir(slug))).toBe('');
-    expect(makeReviews().state(slug, ALICE).threads).toEqual([thread]);
+    expect(makeReviews().state(slug, BOB).threads).toEqual([thread]);
+  });
+
+  it('marks comments written in GitQuire, and says per person which are theirs', async () => {
+    const { slug } = await draftWith({ 'hello.md': 'changed\n' });
+    const thread = reviews.createThread(slug, alice, {
+      path: 'hello.md',
+      anchor: ANCHOR,
+      body: 'A',
+    });
+    expect(thread.comments[0]).toMatchObject({ origin: 'gitquire', mine: true });
+    expect(thread.comments[0]).not.toHaveProperty('agent');
+    const replied = reviews.reply(slug, thread.id, bob, 'B');
+    expect(replied.comments.map((comment) => comment.mine)).toEqual([false, true]);
+    expect(reviews.state(slug, ALICE).threads[0]?.comments.map((c) => c.mine)).toEqual([
+      true,
+      false,
+    ]);
+    const stored = JSON.parse(readFileSync(reviewsFile, 'utf8'));
+    expect(stored.threads[0].comments[0]).not.toHaveProperty('mine');
+    expect(stored.threads[0].comments[0].origin).toBe('gitquire');
+  });
+
+  it('reads comments stored before origin existed as written in GitQuire', async () => {
+    const { slug } = await draftWith({ 'hello.md': 'changed\n' });
+    const thread = reviews.createThread(slug, alice, {
+      path: 'hello.md',
+      anchor: ANCHOR,
+      body: 'Old',
+    });
+    const stored = JSON.parse(readFileSync(reviewsFile, 'utf8'));
+    delete stored.threads[0].comments[0].origin;
+    writeFileSync(reviewsFile, JSON.stringify(stored));
+
+    const fresh = makeReviews();
+    expect(fresh.state(slug, ALICE).threads[0]?.comments[0]).toMatchObject({
+      origin: 'gitquire',
+      mine: true,
+    });
+    expect(fresh.state(slug, BOB).threads[0]?.comments[0]?.mine).toBe(false);
+    const first = thread.comments[0]?.id as string;
+    expect(fresh.editComment(slug, thread.id, first, alice, 'Edited').comments[0]).toMatchObject({
+      body: 'Edited',
+      origin: 'gitquire',
+    });
+  });
+
+  it("never counts a comment from the host as anyone's own", async () => {
+    const { slug } = await draftWith({ 'hello.md': 'changed\n' });
+    const thread = reviews.createThread(slug, alice, {
+      path: 'hello.md',
+      anchor: ANCHOR,
+      body: 'A',
+    });
+    const stored = JSON.parse(readFileSync(reviewsFile, 'utf8'));
+    stored.threads[0].comments[0].origin = 'host';
+    writeFileSync(reviewsFile, JSON.stringify(stored));
+
+    const fresh = makeReviews();
+    expect(fresh.state(slug, ALICE).threads[0]?.comments[0]).toMatchObject({
+      origin: 'host',
+      mine: false,
+    });
+    const first = thread.comments[0]?.id as string;
+    expect(() => fresh.editComment(slug, thread.id, first, alice, 'x')).toThrow(
+      expect.objectContaining({ status: 403 }),
+    );
   });
 
   it('refuses a page the draft does not change, or a path that is not a page', async () => {
@@ -176,6 +242,39 @@ describe('review threads', () => {
     expect(small.state(slug, ALICE).threads[0]?.comments).toHaveLength(1);
   });
 
+  it('lets agents change only comments an agent wrote for the same person', async () => {
+    const { slug } = await draftWith({ 'hello.md': 'changed\n' });
+    const thread = reviews.createThread(slug, alice, {
+      path: 'hello.md',
+      anchor: ANCHOR,
+      body: 'By hand',
+    });
+    const own = thread.comments[0]?.id as string;
+    const byAgent = reviews.reply(slug, thread.id, aliceAgent, 'By an agent');
+    const agentComment = byAgent.comments[1]?.id as string;
+    expect(byAgent.comments[1]).toMatchObject({ origin: 'gitquire', agent: true, mine: true });
+    const bobAgent: ReviewActor = { user: BOB, agent: true };
+    const bobsAgentReply = reviews.reply(slug, thread.id, bobAgent, 'Bob agent').comments[2];
+
+    expect(() => reviews.editComment(slug, thread.id, own, aliceAgent, 'x')).toThrow(
+      expect.objectContaining({ status: 403, code: 'agents-not-allowed' }),
+    );
+    expect(() => reviews.deleteComment(slug, thread.id, own, aliceAgent)).toThrow(
+      expect.objectContaining({ status: 403, code: 'agents-not-allowed' }),
+    );
+    expect(() =>
+      reviews.editComment(slug, thread.id, bobsAgentReply?.id as string, aliceAgent, 'x'),
+    ).toThrow(expect.objectContaining({ status: 403, code: 'not-your-comment' }));
+
+    const edited = reviews.editComment(slug, thread.id, agentComment, aliceAgent, 'Agent, edited');
+    expect(edited.comments[1]).toMatchObject({ body: 'Agent, edited', agent: true });
+    reviews.deleteComment(slug, thread.id, agentComment, aliceAgent);
+    expect(reviews.state(slug, ALICE).threads[0]?.comments.map((c) => c.body)).toEqual([
+      'By hand',
+      'Bob agent',
+    ]);
+  });
+
   it('lets people resolve and reopen threads, but not agents', async () => {
     const { slug } = await draftWith({ 'hello.md': 'changed\n' });
     const thread = reviews.createThread(slug, aliceAgent, {
@@ -238,6 +337,16 @@ describe('viewed marks', () => {
     expect(again.changedSinceViewed).toEqual([]);
     expect(reviews.setViewed(slug, bob, 'other.md', false).viewed).not.toHaveProperty('other.md');
     expect(() => reviews.setViewed(slug, bob, 'nope.md', true)).toThrow(DraftError);
+  });
+
+  it('refuses viewed marks from agents', async () => {
+    const { slug } = await draftWith({ 'hello.md': 'changed\n' });
+    for (const viewed of [true, false]) {
+      expect(() => reviews.setViewed(slug, aliceAgent, 'hello.md', viewed)).toThrow(
+        expect.objectContaining({ status: 403, code: 'agents-not-allowed' }),
+      );
+    }
+    expect(reviews.state(slug, ALICE).viewed).toEqual({});
   });
 });
 
@@ -307,6 +416,16 @@ describe('verdicts', () => {
     const [verdict] = reviews.state(slug, ALICE).verdicts;
     expect(verdict).toMatchObject({ login: 'bob', stale: true });
     expect(existsSync(join(instances.dir(slug), 'leak.txt'))).toBe(false);
+  });
+
+  it('refuses a verdict from the draft author on their own draft', async () => {
+    const { slug } = await draftWith({ 'hello.md': 'changed\n' });
+    for (const kind of ['approved', 'changes', 'comment'] as const) {
+      expect(() => reviews.verdict(slug, alice, kind, '')).toThrow(
+        expect.objectContaining({ status: 403, code: 'own-draft' }),
+      );
+    }
+    expect(drafts.get(slug)?.reviews).toEqual([]);
   });
 
   it('refuses verdicts from agents', async () => {

@@ -31,6 +31,8 @@ import { createReviewSyncStore } from './sync-store.ts';
 
 const ANNA: SessionUser = { id: 42, login: 'anna', name: 'Anna', avatarUrl: '' };
 const anna: ReviewActor = { user: ANNA, agent: false };
+const BOB: SessionUser = { id: 43, login: 'bob', name: 'Bob', avatarUrl: '' };
+const bob: ReviewActor = { user: BOB, agent: false };
 const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
 const BOT = 'gitquire[bot]';
 
@@ -543,11 +545,11 @@ describe('review mirror on GitHub', () => {
   it('posts verdicts once as comments and shows host approvals as host verdicts', async () => {
     const slug = await draftWithPage();
     await drafts.ensurePull(slug);
-    reviews.verdict(slug, anna, 'approved', 'Looks good');
+    reviews.verdict(slug, bob, 'approved', 'Looks good');
     const head = headSha(runGitSync, draftDir(slug));
     host?.hostVerdicts.push({
       id: 1,
-      login: 'bob',
+      login: 'carol',
       verdict: 'changes',
       body: 'Fix the title',
       at: '2026-12-08T13:00:00Z',
@@ -556,14 +558,14 @@ describe('review mirror on GitHub', () => {
     await mirror().run(slug);
     await mirror().run(slug);
     expect(host?.verdictBodies).toEqual([
-      '**@anna** (via GitQuire):\n\nApproved this draft.\n\nLooks good\n\n<!-- gq:v -->',
+      '**@bob** (via GitQuire):\n\nApproved this draft.\n\nLooks good\n\n<!-- gq:v -->',
     ]);
     const verdicts = reviews.verdicts(drafts.get(slug) as DraftRecord);
     expect(verdicts).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ login: 'anna', verdict: 'approved', source: 'gitquire' }),
+        expect.objectContaining({ login: 'bob', verdict: 'approved', source: 'gitquire' }),
         expect.objectContaining({
-          login: 'bob',
+          login: 'carol',
           verdict: 'changes',
           note: 'Fix the title',
           source: 'host',

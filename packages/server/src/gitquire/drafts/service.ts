@@ -380,6 +380,9 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     atSha?: string,
   ): DraftRecord {
     const draft = requireOpen(slug);
+    if (draft.author.id === user.id) {
+      throw new DraftError(403, 'own-draft', 'You cannot give a verdict on your own draft.');
+    }
     const login = user.login.toLowerCase();
     draft.reviews = [
       ...draft.reviews.filter((entry) => entry.login.toLowerCase() !== login),
