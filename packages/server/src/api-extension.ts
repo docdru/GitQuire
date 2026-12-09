@@ -3763,15 +3763,12 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     docName: string,
     slugs: readonly string[],
   ): Promise<MissingHeadingLinks> {
-    if (!derivedDocumentIndex || slugs.length === 0) return { headings: [], pages: 0 };
-    const sources = new Set(
-      (await derivedDocumentIndex.getBacklinks(docName)).map((entry) => entry.source),
-    );
-    sources.delete(docName);
-    if (sources.size === 0) return { headings: [], pages: 0 };
-    const lookup = buildProjectWikiLinkLookup(
-      [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b)),
-    );
+    if (slugs.length === 0) return { headings: [], pages: 0 };
+    const docNames = [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b));
+    const scanSet = await headingRenameScanSet(docName, docNames);
+    const sources = docNames.filter((source) => source !== docName && scanSet.has(source));
+    if (sources.length === 0) return { headings: [], pages: 0 };
+    const lookup = buildProjectWikiLinkLookup(docNames);
     const counts = new Map(slugs.map((slug) => [slug, { links: 0, pages: 0 }]));
     const pagesWithMissing = new Set<string>();
     for (const source of sources) {

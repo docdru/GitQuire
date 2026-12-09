@@ -47,6 +47,8 @@ function seed(dir: string): void {
     'utf-8',
   );
   writeFileSync(join(dir, 'gone-other.md'), 'Also [[gone-guide#faq]].\n', 'utf-8');
+  writeFileSync(join(dir, 'fresh-guide.md'), guide('Install', 'install'), 'utf-8');
+  writeFileSync(join(dir, 'fresh-plan.md'), 'Nothing yet.\n', 'utf-8');
 }
 
 async function request(path: string, body?: object): Promise<Record<string, unknown>> {
@@ -204,6 +206,19 @@ describe('agent writes that rename a heading update the links to it', () => {
       },
     ]);
     expect(read('gone-plan')).toBe('See [[gone-guide#faq]] and [faq](gone-guide.md#faq).\n');
+  });
+
+  test('a link saved to disk but not indexed yet still counts when the heading goes', async () => {
+    writeFileSync(join(root, 'fresh-plan.md'), 'See [[fresh-guide#faq]].\n', 'utf-8');
+    const body = await request('/api/agent-write-md', {
+      docName: 'fresh-guide',
+      markdown: '# Guide\n\n## Install\n\nSee [[#install]].\n',
+      position: 'replace',
+    });
+
+    expect(headingWarnings(body.warnings).map((w) => w.message)).toEqual([
+      '1 link in 1 page points to #faq, which no longer exists',
+    ]);
   });
 
   test('a write that leaves the headings alone adds no heading lines', async () => {
