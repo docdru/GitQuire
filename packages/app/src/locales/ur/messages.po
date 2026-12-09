@@ -1908,6 +1908,9 @@ msgstr "مطابقت پذیری کی ترجیح محفوظ نہیں ہو سکی:
 msgid "Could not start creating a new item"
 msgstr "نیا آئٹم بنانا شروع نہیں ہو سکا"
 
+msgid "Could not update links to the renamed heading"
+msgstr "نئے نام والے عنوان کے لنکس اپ ڈیٹ نہیں ہو سکے"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "دوسرے صفحات میں نئے نام والے عنوان کے لنکس اپ ڈیٹ نہیں ہو سکے"
 

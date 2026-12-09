@@ -1908,6 +1908,9 @@ msgstr "Could not save sync preference: {detail}"
 msgid "Could not start creating a new item"
 msgstr "Could not start creating a new item"
 
+msgid "Could not update links to the renamed heading"
+msgstr "Could not update links to the renamed heading"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "Could not update links to the renamed heading in other pages"
 

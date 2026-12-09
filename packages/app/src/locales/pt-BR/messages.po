@@ -1904,6 +1904,9 @@ msgstr "Não foi possível salvar a preferência de sincronização: {detail}"
 msgid "Could not start creating a new item"
 msgstr "Não foi possível começar a criar um novo item"
 
+msgid "Could not update links to the renamed heading"
+msgstr "Não foi possível atualizar os links para o título renomeado"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "Não foi possível atualizar os links para o título renomeado em outras páginas"
 
