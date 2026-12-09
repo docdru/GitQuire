@@ -172,6 +172,9 @@ msgstr "{0, plural, other {프로젝트 정책이 이 감사에서 깨진 링크
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
+
 msgid "{0} added, {1} removed"
 msgstr "{0}개 추가, {1}개 제거"
 
@@ -1009,6 +1012,9 @@ msgstr "이미 git 저장소가 있나요? 프로젝트 폴더에서 <0>git remo
 msgid "Already open"
 msgstr "이미 열려 있음"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "예기치 않은 오류가 발생했습니다."
 
@@ -1221,6 +1227,12 @@ msgstr "자동 동기화가 일시 중지되었습니다. 이 저장소에 푸�
 
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "자동 동기화는 원격 git 저장소에서 커밋을 주기적으로 가져오고 풀하고 푸시하여 여러 컴퓨터에서 편집 내용이 동기화된 상태로 유지되도록 합니다."
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Available"
 msgstr "사용 가능"
@@ -1450,6 +1462,9 @@ msgstr "문자"
 msgid "Chat"
 msgstr ""
 
+msgid "Chat notifications"
+msgstr ""
+
 msgid "Chat with Claude or Mistral about the wiki"
 msgstr ""
 
@@ -1497,6 +1512,9 @@ msgstr "체크박스가 있는 체크리스트입니다."
 
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "Open Knowledge Format에 맞춰 프로젝트를 검사합니다. 설정에서 언제든지 끌 수 있습니다."
+
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "색상 선택"
@@ -3369,6 +3387,9 @@ msgstr "각주"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "Format"
+msgstr ""
+
 msgid "Formatting"
 msgstr ""
 
@@ -4059,6 +4080,9 @@ msgid "Largest files"
 msgstr ""
 
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
+msgstr ""
+
+msgid "Last post on {0}: {1}"
 msgstr ""
 
 msgid "Later"
@@ -5138,6 +5162,9 @@ msgstr "객체"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} 발생 횟수"
 
+msgid "Off"
+msgstr ""
+
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5186,6 +5213,9 @@ msgstr "PNG, JPEG, GIF, WebP 이미지만 지원됩니다({mimeType}을(를) 받
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "PNG, JPEG 또는 WebP 이미지만 허용됩니다."
 
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
+
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "현재 문서만 <0>#{tag}</0>을 사용합니다."
 
@@ -5196,6 +5226,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5377,6 +5410,9 @@ msgstr "고아"
 
 msgid "Other"
 msgstr "기타"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "기타 Git 호스트"
@@ -5636,6 +5672,15 @@ msgstr "플러그인"
 
 msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
 msgstr "의미 기반 검색을 OpenAI 호환 임베딩 엔드포인트에 연결합니다. 자체 호스팅 서버나 다른 제공업체를 사용할 수 있습니다. 위의 API 키는 여기서 설정한 엔드포인트에 사용됩니다."
+
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "환경설정"
@@ -6015,6 +6060,9 @@ msgstr "경로 끝의 슬래시를 지우세요."
 msgid "Remove the spaces at the start or end of the path."
 msgstr "경로 앞이나 뒤의 공백을 지우세요."
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "제거됨"
 
@@ -6065,6 +6113,9 @@ msgstr "바꾸기"
 
 msgid "Replace {keyName}"
 msgstr "{keyName} 바꾸기"
+
+msgid "Replace address…"
+msgstr ""
 
 msgid "Replace all matches"
 msgstr "일치 항목 모두 바꾸기"
@@ -6508,6 +6559,9 @@ msgstr "전송"
 msgid "Send a new code"
 msgstr ""
 
+msgid "Send a test message"
+msgstr ""
+
 msgid "Send code"
 msgstr ""
 
@@ -6554,6 +6608,9 @@ msgid "Set a monthly spending limit at the provider (links below). It stops the 
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6783,6 +6840,9 @@ msgstr "크기 제한"
 
 msgid "Skip"
 msgstr "건너뛰기"
+
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
 
 msgid "Slash command menu"
 msgstr "슬래시 명령 메뉴"
@@ -7174,6 +7234,9 @@ msgstr "사용 가능한 템플릿"
 msgid "Test connection"
 msgstr "연결 테스트"
 
+msgid "Test message sent. Check the channel."
+msgstr ""
+
 msgid "Testing"
 msgstr "테스트"
 
@@ -7201,6 +7264,9 @@ msgstr "해당 충돌은 더 이상 사용할 수 없습니다."
 msgid "That did not go through. Check the server logs and try again."
 msgstr "처리되지 않았습니다. 서버 로그를 확인한 뒤 다시 시도하세요."
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "YAML 또는 JSON으로 해석할 수 없습니다. {0}번째 줄을 확인하세요."
 
@@ -7221,6 +7287,9 @@ msgstr "해석했지만 base16 테마가 아닙니다."
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "이 템플릿으로 만든 모든 문서에 설정되는 <0>type</0>입니다(예: <1>research-note</1>). 새 문서를 Open Knowledge Format에 맞게 유지합니다."
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "에이전트의 페르소나, 가치관, 말투입니다."
@@ -7262,6 +7331,9 @@ msgid "The chat could not be deleted."
 msgstr ""
 
 msgid "The chat could not be opened."
+msgstr ""
+
+msgid "The chat setting could not be read."
 msgstr ""
 
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
@@ -7417,6 +7489,9 @@ msgstr "스키마 파일이 없거나 불러오지 못했습니다. 필드를 �
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "서버가 이 프로젝트의 동기화 상태를 읽을 수 없어 동기화 옵션을 숨겼습니다. 동기화 상태를 불러오는 즉시 여기에 표시되며, 설정을 닫았다가 다시 열어도 다시 시도합니다."
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "서버 응답 완료. server.lock에 포트 없음"
 
@@ -7441,11 +7516,20 @@ msgstr "팀원이 이 프로젝트를 처음 열 때 시작하는 동기화 모�
 msgid "The template's filename (without `.md`)."
 msgstr "템플릿 파일 이름입니다(`.md` 제외)."
 
+msgid "The test message was not posted: {0}"
+msgstr ""
+
 msgid "The token needs the repo and read:user scopes."
 msgstr "토큰에 repo 및 read:user 범위가 필요합니다."
 
 msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
 msgstr "git이 토큰과 함께 보내는 사용자 이름입니다. 일부 호스트는 고정된 값을 요구합니다. Bitbucket API 토큰이면 <0>x-bitbucket-api-token-auth</0>, Bitbucket 저장소 또는 워크스페이스 액세스 토큰이면 <1>x-token-auth</1>, GitLab이면 <2>oauth2</2>를 입력하세요. Gitea는 Gitea 사용자 이름을 사용합니다. Azure DevOps는 아무 값이나 허용합니다."
+
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "앱을 시작할 수 있도록 해당 문서 없이 워크스페이스를 열었습니다."
@@ -7496,6 +7580,9 @@ msgid "Thinking…"
 msgstr "생각 중…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7588,6 +7675,9 @@ msgstr "이 폴더는 아직 GitHub에 없습니다. 푸시해야 링크가 작�
 msgid "This GitHub URL can't be shared."
 msgstr "이 GitHub URL은 공유할 수 없습니다."
 
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
+
 msgid "This isn’t a regular theme file"
 msgstr "일반 테마 파일이 아닙니다"
 
@@ -7672,6 +7762,9 @@ msgstr ""
 msgid "This server does not send mail to that domain."
 msgstr ""
 
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
+msgstr ""
+
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
 msgstr ""
 
@@ -7706,6 +7799,12 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -7824,6 +7923,9 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "이 페이지에 라이브 참조가 너무 많습니다. 이 보드는 불러오지 않았습니다."
 
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
+
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
@@ -7844,6 +7946,9 @@ msgstr "다시 시도"
 
 msgid "Turn it off any time in Settings."
 msgstr "설정에서 언제든지 끌 수 있습니다."
+
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "자동 동기화 끄기"
@@ -8124,8 +8229,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "폴더 이름 사이에는 슬래시를 하나만 쓰세요."
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "상대 버전 사용"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8241,6 +8352,13 @@ msgstr "저장소를 만들고 동기화를 시작합니다. 터미널은 필요
 msgid "We’ll create a safe theme ID from this name."
 msgstr "이 이름으로 안전한 테마 ID를 만듭니다."
 
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
+
 msgid "What gets created"
 msgstr "생성되는 항목"
 
@@ -8291,6 +8409,9 @@ msgstr ""
 
 msgid "Where should it live?"
 msgstr "어디에 둘까요?"
+
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""

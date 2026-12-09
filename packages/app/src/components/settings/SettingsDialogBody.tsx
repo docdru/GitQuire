@@ -6,6 +6,7 @@ import { type ComponentType, lazy } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AiChatSettings } from '@/gitquire-chat/AiChatSettings';
 import { AgentsSettings } from '@/gitquire-settings/AgentsSettings';
+import { ChatWebhookSetting } from '@/gitquire-settings/ChatWebhookSetting';
 import { MentionEmailSettings } from '@/gitquire-settings/MentionEmailSettings';
 import { WikiAdminGate } from '@/gitquire-settings/WikiAdminGate';
 import { lazyWithPreload } from '@/lib/lazy-with-preload';
@@ -197,6 +198,9 @@ function SettingsDialogSection({
         <SyncSection />
       </section>
     );
+  }
+  if (activeId === 'chat-notifications') {
+    return <ChatWebhookSetting />;
   }
   if (activeId === 'search') {
     return <SearchSection />;

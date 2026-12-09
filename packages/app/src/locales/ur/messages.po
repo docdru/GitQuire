@@ -172,6 +172,9 @@ msgstr "{0, plural, one {پروجیکٹ پالیسی اس آڈٹ سے خراب �
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
+
 msgid "{0} added, {1} removed"
 msgstr "{0} شامل، {1} ہٹائے گئے"
 
@@ -1009,6 +1012,9 @@ msgstr "پہلے سے git ریپازٹری موجود ہے؟ اس پروجیکٹ
 msgid "Already open"
 msgstr "پہلے سے کھلا ہے"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "ایک غیر متوقع خرابی پیش آئی۔"
 
@@ -1221,6 +1227,12 @@ msgstr "خودکار مطابقت پذیری روکی گئی ہے: آپ کو ا�
 
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "خودکار مطابقت پذیری وقتاً فوقتاً آپ کی ریموٹ git ریپازٹری سے کمٹس لاتی، کھینچتی اور بھیجتی ہے تاکہ آپ کی ترامیم مشینوں کے درمیان ہم آہنگ رہیں۔"
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Available"
 msgstr "دستیاب"
@@ -1450,6 +1462,9 @@ msgstr "حروف"
 msgid "Chat"
 msgstr ""
 
+msgid "Chat notifications"
+msgstr ""
+
 msgid "Chat with Claude or Mistral about the wiki"
 msgstr ""
 
@@ -1497,6 +1512,9 @@ msgstr "چیک باکسز کے ساتھ چیک لسٹ۔"
 
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "آپ کے پروجیکٹ کو Open Knowledge Format کے خلاف چیک کرتا ہے۔ اسے کسی بھی وقت ترتیبات میں بند کریں۔"
+
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "رنگ منتخب کریں"
@@ -3369,6 +3387,9 @@ msgstr "فٹ نوٹ"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "Format"
+msgstr ""
+
 msgid "Formatting"
 msgstr ""
 
@@ -4059,6 +4080,9 @@ msgid "Largest files"
 msgstr ""
 
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
+msgstr ""
+
+msgid "Last post on {0}: {1}"
 msgstr ""
 
 msgid "Later"
@@ -5138,6 +5162,9 @@ msgstr "آبجیکٹ"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} کے واقعات"
 
+msgid "Off"
+msgstr ""
+
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5186,6 +5213,9 @@ msgstr "صرف PNG، JPEG، GIF اور WebP تصاویر معاون ہیں ({mim
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "صرف PNG، JPEG یا WebP تصاویر کی اجازت ہے۔"
 
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
+
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "صرف موجودہ دستاویز <0>#{tag}</0> استعمال کرتی ہے۔"
 
@@ -5196,6 +5226,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5377,6 +5410,9 @@ msgstr "یتیم صفحات"
 
 msgid "Other"
 msgstr "دیگر"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "دیگر Git ہوسٹس"
@@ -5636,6 +5672,15 @@ msgstr "پلگ اِنز"
 
 msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
 msgstr "معنوی تلاش کو OpenAI سے ہم آہنگ کسی بھی ایمبیڈنگز اینڈ پوائنٹ کی طرف موڑیں — خود میزبان سرور یا کوئی دوسرا فراہم کنندہ۔ اوپر دی گئی API کلید اسی اینڈ پوائنٹ کے لیے ہے جو آپ یہاں مقرر کریں۔"
+
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "ترجیحات"
@@ -6015,6 +6060,9 @@ msgstr "راستے کے آخر سے سلیش ہٹا دیں۔"
 msgid "Remove the spaces at the start or end of the path."
 msgstr "راستے کے شروع یا آخر کی خالی جگہیں ہٹا دیں۔"
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "ہٹا دیا گیا"
 
@@ -6065,6 +6113,9 @@ msgstr "تبدیل کریں"
 
 msgid "Replace {keyName}"
 msgstr "{keyName} تبدیل کریں"
+
+msgid "Replace address…"
+msgstr ""
 
 msgid "Replace all matches"
 msgstr "تمام مماثلتیں تبدیل کریں"
@@ -6508,6 +6559,9 @@ msgstr "بھیجیں"
 msgid "Send a new code"
 msgstr ""
 
+msgid "Send a test message"
+msgstr ""
+
 msgid "Send code"
 msgstr ""
 
@@ -6554,6 +6608,9 @@ msgid "Set a monthly spending limit at the provider (links below). It stops the 
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6783,6 +6840,9 @@ msgstr "حجم کی حد"
 
 msgid "Skip"
 msgstr "چھوڑ دیں"
+
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
 
 msgid "Slash command menu"
 msgstr "سلیش کمانڈ کا مینو"
@@ -7174,6 +7234,9 @@ msgstr "دستیاب ٹیمپلیٹس"
 msgid "Test connection"
 msgstr "کنکشن جانچیں"
 
+msgid "Test message sent. Check the channel."
+msgstr ""
+
 msgid "Testing"
 msgstr "جانچا جا رہا ہے"
 
@@ -7201,6 +7264,9 @@ msgstr "وہ کنفلکٹ اب دستیاب نہیں ہے۔"
 msgid "That did not go through. Check the server logs and try again."
 msgstr "یہ مکمل نہیں ہوا۔ سرور لاگ دیکھیں اور دوبارہ کوشش کریں۔"
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "اسے YAML یا JSON کے طور پر پارس نہیں کیا جا سکتا — سطر {0} دیکھیں۔"
 
@@ -7221,6 +7287,9 @@ msgstr "یہ پارس ہو گیا، لیکن یہ base16 تھیم نہیں ہے�
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "وہ <0>type</0> جو اس ٹیمپلیٹ سے بننے والی ہر دستاویز کو ملتا ہے (مثلاً <1>research-note</1>)۔ نئی دستاویزات کو Open Knowledge Format سے ہم آہنگ رکھتا ہے۔"
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "ایجنٹ کی شخصیت، اقدار اور لہجہ۔"
@@ -7262,6 +7331,9 @@ msgid "The chat could not be deleted."
 msgstr ""
 
 msgid "The chat could not be opened."
+msgstr ""
+
+msgid "The chat setting could not be read."
 msgstr ""
 
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
@@ -7417,6 +7489,9 @@ msgstr "اسکیما فائل موجود نہیں یا لوڈ نہیں ہو سک
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "سرور اس پروجیکٹ کی مطابقت پذیری کی حالت نہیں پڑھ سکا، اس لیے مطابقت پذیری کے اختیارات چھپا دیے گئے ہیں۔ مطابقت پذیری کی حالت لوڈ ہوتے ہی وہ یہاں ظاہر ہوں گے؛ ترتیبات بند کر کے پھر سے کھولنے سے بھی دوبارہ کوشش ہوتی ہے۔"
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "سرور نے جواب دیا مگر server.lock میں ابھی کوئی پورٹ نہیں"
 
@@ -7441,11 +7516,20 @@ msgstr "وہ مطابقت پذیری موڈ جس سے ساتھی اس پروجی
 msgid "The template's filename (without `.md`)."
 msgstr "ٹیمپلیٹ کی فائل کا نام (`.md` کے بغیر)۔"
 
+msgid "The test message was not posted: {0}"
+msgstr ""
+
 msgid "The token needs the repo and read:user scopes."
 msgstr "ٹوکن کو repo اور read:user دائرہ کار درکار ہیں۔"
 
 msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
 msgstr "وہ صارف نام جو git ٹوکن کے ساتھ بھیجتا ہے۔ کچھ ہوسٹس ایک مقررہ قدر کی توقع کرتے ہیں: Bitbucket API ٹوکن کے لیے <0>x-bitbucket-api-token-auth</0>، Bitbucket ریپوزٹری یا ورک اسپیس رسائی ٹوکن کے لیے <1>x-token-auth</1>، یا GitLab کے لیے <2>oauth2</2> لکھیں۔ Gitea کے لیے اپنا Gitea صارف نام استعمال کریں۔ Azure DevOps کوئی بھی قدر قبول کرتا ہے۔"
+
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "ایپ شروع ہو سکے اس لیے ورک اسپیس اس کے بغیر کھلی۔"
@@ -7496,6 +7580,9 @@ msgid "Thinking…"
 msgstr "سوچا جا رہا ہے…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7588,6 +7675,9 @@ msgstr "یہ فولڈر ابھی GitHub پر نہیں ہے۔ پُش ہونے ت�
 msgid "This GitHub URL can't be shared."
 msgstr "اس GitHub URL کا اشتراک نہیں کیا جا سکتا۔"
 
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
+
 msgid "This isn’t a regular theme file"
 msgstr "یہ عام تھیم فائل نہیں ہے"
 
@@ -7672,6 +7762,9 @@ msgstr ""
 msgid "This server does not send mail to that domain."
 msgstr ""
 
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
+msgstr ""
+
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
 msgstr ""
 
@@ -7706,6 +7799,12 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -7824,6 +7923,9 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "اس صفحے پر بہت زیادہ لائیو حوالے ہیں۔ یہ بورڈ لوڈ نہیں کیا گیا۔"
 
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
+
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
@@ -7844,6 +7946,9 @@ msgstr "دوبارہ کوشش کریں"
 
 msgid "Turn it off any time in Settings."
 msgstr "اسے کسی بھی وقت ترتیبات میں بند کریں۔"
+
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "خودکار مطابقت پذیری بند کریں"
@@ -8124,8 +8229,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "فولڈر کے ناموں کے درمیان ایک سلیش استعمال کریں۔"
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "ان کا ورژن لیں"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8241,6 +8352,13 @@ msgstr "ہم ایک ریپازٹری بنا کر مطابقت پذیری شرو�
 msgid "We’ll create a safe theme ID from this name."
 msgstr "ہم اس نام سے ایک محفوظ تھیم ID بنائیں گے۔"
 
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
+
 msgid "What gets created"
 msgstr "کیا بنتا ہے"
 
@@ -8291,6 +8409,9 @@ msgstr ""
 
 msgid "Where should it live?"
 msgstr "یہ کہاں رہنا چاہیے؟"
+
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""
