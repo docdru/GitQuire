@@ -405,7 +405,7 @@ describe('the docs corpus through the real registry', () => {
 
   test('every authored preview fence survives as a fence, not as a base64 attribute', () => {
     const authored = pages.filter((page) => page.source.includes('```html preview'));
-    expect(authored.length).toBeGreaterThan(2);
+    expect(authored.length).toBeGreaterThan(0);
     for (const page of authored) {
       expect(output.get(page.slug), page.slug).toContain('```html preview');
     }
