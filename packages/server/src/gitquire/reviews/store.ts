@@ -1,12 +1,12 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { isThread, type ReviewThread } from './model.ts';
+import { type StoredReviewThread, storedThread } from './model.ts';
 
 type ViewedMarks = Record<string, Record<string, Record<string, string>>>;
 
 interface StoreFile {
   version: 1;
-  threads: ReviewThread[];
+  threads: StoredReviewThread[];
   viewed: ViewedMarks;
   heads: Record<string, string>;
   authors: Record<string, number>;
@@ -21,11 +21,11 @@ export class ReviewStoreFullError extends Error {
 }
 
 export interface ReviewStore {
-  threadsOf: (slug: string) => ReviewThread[];
-  thread: (slug: string, id: string) => ReviewThread | undefined;
+  threadsOf: (slug: string) => StoredReviewThread[];
+  thread: (slug: string, id: string) => StoredReviewThread | undefined;
   hasThreadId: (id: string) => boolean;
   hasCommentId: (id: string) => boolean;
-  putThread: (thread: ReviewThread, author?: { commentId: string; personId: number }) => void;
+  putThread: (thread: StoredReviewThread, author?: { commentId: string; personId: number }) => void;
   authorOf: (commentId: string) => number | undefined;
   deleteThread: (slug: string, id: string) => void;
   viewedBy: (slug: string, person: string) => Record<string, string>;
@@ -83,7 +83,9 @@ function load(file: string): StoreFile {
     if (!isRecord(parsed)) return emptyFile();
     return {
       version: 1,
-      threads: Array.isArray(parsed.threads) ? parsed.threads.filter(isThread) : [],
+      threads: Array.isArray(parsed.threads)
+        ? parsed.threads.flatMap((raw) => storedThread(raw) ?? [])
+        : [],
       viewed: viewedMarks(parsed.viewed),
       heads: stringMap(parsed.heads),
       authors: numberMap(parsed.authors),
@@ -93,7 +95,7 @@ function load(file: string): StoreFile {
   }
 }
 
-function copyThread(thread: ReviewThread): ReviewThread {
+function copyThread(thread: StoredReviewThread): StoredReviewThread {
   return structuredClone(thread);
 }
 
@@ -115,7 +117,7 @@ export function createReviewStore(file: string, maxBytes = MAX_STORE_BYTES): Rev
     write(serialized());
   }
 
-  function forgetAuthors(thread: ReviewThread | undefined, keep: ReadonlySet<string>): void {
+  function forgetAuthors(thread: StoredReviewThread | undefined, keep: ReadonlySet<string>): void {
     for (const comment of thread?.comments ?? []) {
       if (!keep.has(comment.id)) delete state.authors[comment.id];
     }
@@ -129,7 +131,7 @@ export function createReviewStore(file: string, maxBytes = MAX_STORE_BYTES): Rev
     threadsOf: (slug) => state.threads.filter((thread) => thread.draft === slug).map(copyThread),
     thread: (slug, id) => {
       const index = indexOf(slug, id);
-      return index === -1 ? undefined : copyThread(state.threads[index] as ReviewThread);
+      return index === -1 ? undefined : copyThread(state.threads[index] as StoredReviewThread);
     },
     hasThreadId: (id) => state.threads.some((thread) => thread.id === id),
     hasCommentId: (id) =>
@@ -137,10 +139,11 @@ export function createReviewStore(file: string, maxBytes = MAX_STORE_BYTES): Rev
     putThread: (thread, author) => {
       const before = { threads: state.threads.slice(), authors: { ...state.authors } };
       const index = indexOf(thread.draft, thread.id);
-      if (index === -1) state.threads.push(copyThread(thread));
+      const stored = storedThread(copyThread(thread)) ?? copyThread(thread);
+      if (index === -1) state.threads.push(stored);
       else {
         forgetAuthors(state.threads[index], new Set(thread.comments.map((comment) => comment.id)));
-        state.threads[index] = copyThread(thread);
+        state.threads[index] = stored;
       }
       if (author !== undefined) state.authors[author.commentId] = author.personId;
       const text = serialized();

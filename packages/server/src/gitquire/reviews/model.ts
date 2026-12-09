@@ -11,7 +11,9 @@ export interface ReviewAnchor {
   atSha: string;
 }
 
-export interface ReviewComment {
+export type CommentOrigin = 'gitquire' | 'host';
+
+export interface StoredReviewComment {
   id: string;
   login: string;
   name?: string;
@@ -19,6 +21,12 @@ export interface ReviewComment {
   body: string;
   editedAt?: string;
   host?: { id: number; url: string };
+  origin: CommentOrigin;
+  agent?: boolean;
+}
+
+export interface ReviewComment extends StoredReviewComment {
+  mine: boolean;
 }
 
 export interface ReviewSuggestion {
@@ -28,16 +36,20 @@ export interface ReviewSuggestion {
   decidedAt?: string;
 }
 
-export interface ReviewThread {
+export interface StoredReviewThread {
   id: string;
   draft: string;
   path: string;
   anchor: ReviewAnchor;
   suggestion?: ReviewSuggestion;
-  comments: ReviewComment[];
+  comments: StoredReviewComment[];
   resolved?: { by: string; at: string };
   host?: { threadId: string; pull: number; synced: 'yes' | 'pending' | 'failed' };
   outdated?: boolean;
+}
+
+export interface ReviewThread extends Omit<StoredReviewThread, 'comments'> {
+  comments: ReviewComment[];
 }
 
 export type VerdictKind = 'approved' | 'changes' | 'comment';
@@ -153,24 +165,47 @@ export function checkSuggestion(value: unknown): Checked<{ replace: string } | u
   return { ok: true, value: { replace } };
 }
 
-export function isThread(value: unknown): value is ReviewThread {
+function isStoredComment(value: unknown): boolean {
   if (typeof value !== 'object' || value === null) return false;
   const raw = value as Record<string, unknown>;
   return (
     typeof raw.id === 'string' &&
-    THREAD_ID_RE.test(raw.id) &&
-    typeof raw.draft === 'string' &&
-    typeof raw.path === 'string' &&
-    typeof raw.anchor === 'object' &&
-    raw.anchor !== null &&
-    Array.isArray(raw.comments) &&
-    raw.comments.every(
-      (comment: unknown) =>
-        typeof comment === 'object' &&
-        comment !== null &&
-        typeof (comment as Record<string, unknown>).id === 'string' &&
-        typeof (comment as Record<string, unknown>).login === 'string' &&
-        typeof (comment as Record<string, unknown>).body === 'string',
-    )
+    typeof raw.login === 'string' &&
+    typeof raw.body === 'string' &&
+    (raw.origin === undefined || raw.origin === 'gitquire' || raw.origin === 'host')
   );
+}
+
+function storedComment(raw: Record<string, unknown>): StoredReviewComment {
+  const comment = { ...raw };
+  delete comment.mine;
+  delete comment.agent;
+  return {
+    ...(comment as unknown as StoredReviewComment),
+    origin: raw.origin === 'host' ? 'host' : 'gitquire',
+    ...(raw.agent === true ? { agent: true } : {}),
+  };
+}
+
+export function storedThread(value: unknown): StoredReviewThread | undefined {
+  if (typeof value !== 'object' || value === null) return undefined;
+  const raw = value as Record<string, unknown>;
+  if (
+    !(
+      typeof raw.id === 'string' &&
+      THREAD_ID_RE.test(raw.id) &&
+      typeof raw.draft === 'string' &&
+      typeof raw.path === 'string' &&
+      typeof raw.anchor === 'object' &&
+      raw.anchor !== null &&
+      Array.isArray(raw.comments) &&
+      raw.comments.every(isStoredComment)
+    )
+  ) {
+    return undefined;
+  }
+  return {
+    ...(raw as unknown as StoredReviewThread),
+    comments: (raw.comments as Record<string, unknown>[]).map(storedComment),
+  };
 }
