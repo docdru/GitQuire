@@ -389,15 +389,17 @@ notifications**:
 
 - **Use the server's channel**: posts go to `GITQUIRE_CHAT_WEBHOOK_URL`. This is what a wiki does
   until someone chooses, so a server with that variable set behaves as before. Without the variable
-  the choice is greyed out and the wiki posts nothing.
+  the choice is greyed out and the wiki posts nothing. **Send a test message** then posts into the
+  server's channel, so every wiki's administrators can post a test there.
 - **Use this wiki's own channel**: paste the webhook address, and optionally pick the format; **Send
   a test message** checks it. After saving, the page shows only the service, the host and a masked
   path, who set it and when, and whether the last post went through. To change it, choose **Replace
-  address…** or **Remove** (back to the server's channel).
+  address…** or **Remove** (back to the server's channel). Choosing the server's channel or Off
+  also removes the saved address, after a confirmation.
 - **Off**: this wiki posts nothing to chat, even when the server has a channel. The inbox and mention
   emails are not affected.
 
-A change applies within a minute, without a restart. Everyone else sees the page
+A change applies within a minute, without a restart. Each wiki can send 5 test messages a minute. Everyone else sees the page
 read-only, as the rest of [Wiki administration](#wiki-administration).
 
 **Where it is kept:** in the wiki's folder on the volume,
