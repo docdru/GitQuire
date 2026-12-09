@@ -4,6 +4,7 @@ const entry = {
   index: 'src/index.ts',
   'git-repository': 'src/git-repository.ts',
   'gitquire-comment-threads': 'src/gitquire/comment-threads.ts',
+  'gitquire-heading-renames': 'src/gitquire/heading-renames.ts',
   'gitquire-mascot': 'src/gitquire/mascot.ts',
   'gitquire-naming': 'src/gitquire/naming.ts',
   'gitquire-pdf-embed': 'src/gitquire/pdf-embed.ts',

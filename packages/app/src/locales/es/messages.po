@@ -1921,6 +1921,9 @@ msgstr "No se pudo guardar la preferencia de sincronización: {detail}"
 msgid "Could not start creating a new item"
 msgstr "No se pudo empezar a crear un elemento nuevo"
 
+msgid "Could not update links to the renamed heading"
+msgstr "No se pudieron actualizar los enlaces al encabezado renombrado"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "No se pudieron actualizar los enlaces al encabezado renombrado en otras páginas"
 

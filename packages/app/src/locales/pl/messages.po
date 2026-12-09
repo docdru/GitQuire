@@ -1921,6 +1921,9 @@ msgstr "Nie udało się zapisać ustawienia synchronizacji: {detail}"
 msgid "Could not start creating a new item"
 msgstr "Nie udało się rozpocząć tworzenia nowego elementu"
 
+msgid "Could not update links to the renamed heading"
+msgstr "Nie udało się zaktualizować linków do nagłówka o zmienionej nazwie"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "Nie udało się zaktualizować linków do nagłówka o zmienionej nazwie na innych stronach"
 
