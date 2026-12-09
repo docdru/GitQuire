@@ -28,11 +28,9 @@ const renames: [string, string, string, unknown[]][] = [];
 vi.doMock('@/editor/lint-config-client', () => ({
   emitLintConfigChanged: () => {},
   subscribeToLintConfigChanged: () => () => {},
-  runLintAudit: async () => null,
   useDocLintConfig: () => ({ data: null }),
   useProjectLintConfig: () => ({ data: mockLintData }),
   fetchEffectiveLintConfig: async () => null,
-  writeMarkdownlintRule: async () => ({ ok: false, errorDetail: null }),
   writeFrontmatterSchemaField: async (
     file: string,
     field: string,
