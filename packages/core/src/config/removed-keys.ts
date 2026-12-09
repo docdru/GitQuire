@@ -103,6 +103,15 @@ export const REMOVED_KEYS: readonly RemovedKey[] = [
     },
   },
   {
+    path: ['contentRules', 'okf', 'generate'],
+    get redirect() {
+      return [
+        'contentRules.okf.generate has been removed with the generated index pages it configured.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
     path: ['bridge', 'backgroundThrottle'],
     get redirect() {
       return [

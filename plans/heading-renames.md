@@ -75,9 +75,10 @@ agent text; it lands last. (There is no WP5: disk edits were dropped, see below.
 ### WP4 — Git changes (pulls, published drafts, Git run by hand)
 
 - In `endHandedGitMove`, for `batchKind === 'within-branch'` with `oldHead !== newHead`: for each changed Markdown page (use `-M` so a page renamed and edited in the same push keeps its pairs), read the old blob and the new blob, run the detector, collect the renames.
-- After the re-read of the batch has finished, run `_performHeadingRename(..., { includeSourcePage: true, origin: 'git' })` for each page, then one GitQuire commit `Update links to renamed headings` that the normal push carries back. In a draft instance the same happens on the draft branch.
+- After the re-read of the batch has finished, run `_performHeadingRename(..., { includeSourcePage: true, origin: 'git' })` for each page, then one history (shadow) commit as the generator writer whose subject names the rename (`Renamed page#old → #new in Git` for one rename, `Update links to renamed headings` for several). The rewritten files reach the project branch in the normal auto-save commit, which the next push carries back. In a draft instance the same happens on the draft branch.
 - Skip pages in conflict (the existing `assertRewriteTargetsNotConflicted` path) and skip the whole step for branch switches.
 - Sync mode `follow` (pull only): skip the step (D2).
+- Compare only incoming changes: when the sync engine wrote its `Auto-save: interim before merge` commit of local edits during the move, compare from that commit, not from `oldHead`, so a heading renamed in the editor is not taken for a Git rename. The step is queued after the move is released, so the sync cycle that made the move does not wait for it; the next Git move (a sync pull, a push retry or a hand-run move) waits for it before it starts, so its snapshot of local edits holds the rewritten pages. On stop it starts nothing new and stops between pages.
 - Performance: cap the number of pages compared per pull (e.g. 500) and log when the cap cuts in; reading blobs uses one `git cat-file --batch`.
 - Tests with the sync-engine test repos: push a rename from a second clone, pull, check links and the follow-up commit; push that already fixes the links gives no extra commit.
 
@@ -98,6 +99,7 @@ agent text; it lands last. (There is no WP5: disk edits were dropped, see below.
 - **D1 Matching rule:** conservative. A heading counts as renamed only if it kept its place and level among the other headings. When no heading of the page keeps its text, a heading counts as renamed only if the content below it is unchanged, so a page whose headings were all replaced leaves its links broken.
 - **D2 Pull-only wikis (sync mode `follow`):** no rewrite; links show the missing-heading warning.
 - **D3 After a push:** one GitQuire follow-up commit per pull that fixes the links, pushed back.
+  - *As built:* the generator writer makes one history (shadow) commit that carries the subject. The fixed files reach the branch in the normal auto-save commit that the next push carries (in Manual mode, the next manual push).
 - **Scope:** WP7 (pages renamed by Git) is in. Disk edits (old WP5) dropped, since disk edits outside GitQuire are not supported (2026-11-16).
 
 ## Not in this plan

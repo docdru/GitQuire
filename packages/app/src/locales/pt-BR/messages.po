@@ -172,6 +172,9 @@ msgstr "{0, plural, one {A política do projeto oculta # ocorrência de link que
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
+
 msgid "{0} added, {1} removed"
 msgstr "{0} adicionados, {1} removidos"
 
@@ -1002,6 +1005,9 @@ msgstr "Já tem um repositório git? Adicione-o com <0>git remote add origin <ur
 msgid "Already open"
 msgstr "Já está aberto"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "Ocorreu um erro inesperado."
 
@@ -1211,6 +1217,12 @@ msgstr "A sincronização automática está pausada: você não tem permissão p
 
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "A sincronização automática faz fetch, pull e push de commits para seu repositório git remoto de tempos em tempos, para que suas edições fiquem em sincronia entre computadores."
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Available"
 msgstr "Disponível"
@@ -1440,6 +1452,9 @@ msgstr "caracteres"
 msgid "Chat"
 msgstr ""
 
+msgid "Chat notifications"
+msgstr ""
+
 msgid "Chat with Claude or Mistral about the wiki"
 msgstr ""
 
@@ -1484,6 +1499,9 @@ msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "Lista de verificação com caixas de seleção."
+
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "Escolher cor"
@@ -2067,8 +2085,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "Não foi possível reler os arquivos. Tente novamente."
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "Não deu para contatar o servidor de colaboração — {errorDetail}. Tente <0>{cliCommand} status</0> ou colete os logs com <1>{cliCommand} diagnose bundle</1>."
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "Não deu para contatar o servidor de colaboração — {errorDetail}. Tente <0>{cliCommand} status</0>."
 
 msgid "Couldn't reach GitHub. Try again?"
 msgstr "Não deu para contatar o GitHub. Tentar de novo?"
@@ -3338,6 +3356,9 @@ msgstr "Nota de rodapé"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "Format"
+msgstr ""
+
 msgid "Formatting"
 msgstr ""
 
@@ -3977,6 +3998,9 @@ msgid "Largest files"
 msgstr ""
 
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
+msgstr ""
+
+msgid "Last post on {0}: {1}"
 msgstr ""
 
 msgid "Later"
@@ -5050,6 +5074,9 @@ msgstr "Objeto"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "Ocorrências de {localizedFirstMessage}"
 
+msgid "Off"
+msgstr ""
+
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5095,6 +5122,9 @@ msgstr "Apenas imagens PNG, JPEG, GIF e WebP são compatíveis (recebido {mimeTy
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "Só são aceitas imagens PNG, JPEG ou WebP."
 
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
+
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "Só o documento atual usa <0>#{tag}</0>."
 
@@ -5105,6 +5135,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5286,6 +5319,9 @@ msgstr "Órfãs"
 
 msgid "Other"
 msgstr "Outro"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "Outros hosts Git"
@@ -5545,6 +5581,15 @@ msgstr "Plugins"
 
 msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
 msgstr "Aponte a busca semântica para qualquer endpoint de embeddings compatível com a OpenAI — um servidor próprio ou outro provedor. A chave de API acima vale para o endpoint que você definir aqui."
+
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "Preferências"
@@ -5924,6 +5969,9 @@ msgstr "Remova a barra no fim do caminho."
 msgid "Remove the spaces at the start or end of the path."
 msgstr "Remova os espaços no início ou no fim do caminho."
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "Removido"
 
@@ -5974,6 +6022,9 @@ msgstr "Substituir"
 
 msgid "Replace {keyName}"
 msgstr "Substituir {keyName}"
+
+msgid "Replace address…"
+msgstr ""
 
 msgid "Replace all matches"
 msgstr "Substituir todas as ocorrências"
@@ -6414,6 +6465,9 @@ msgstr "Enviar"
 msgid "Send a new code"
 msgstr ""
 
+msgid "Send a test message"
+msgstr ""
+
 msgid "Send code"
 msgstr ""
 
@@ -6460,6 +6514,9 @@ msgid "Set a monthly spending limit at the provider (links below). It stops the 
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6689,6 +6746,9 @@ msgstr "limite de tamanho"
 
 msgid "Skip"
 msgstr "Pular"
+
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
 
 msgid "Slash command menu"
 msgstr "Menu de comandos de barra"
@@ -7074,6 +7134,9 @@ msgstr "Modelos disponíveis"
 msgid "Test connection"
 msgstr "Testar conexão"
 
+msgid "Test message sent. Check the channel."
+msgstr ""
+
 msgid "Testing"
 msgstr "Testando"
 
@@ -7101,6 +7164,9 @@ msgstr "Esse conflito não está mais disponível."
 msgid "That did not go through. Check the server logs and try again."
 msgstr "Isso não foi concluído. Verifique os logs do servidor e tente de novo."
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "Não foi possível interpretar como YAML ou JSON — verifique a linha {0}."
 
@@ -7121,6 +7187,9 @@ msgstr "O conteúdo foi interpretado, mas não é um tema base16."
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "O <0>type</0> que cada documento criado a partir deste modelo recebe (ex.: <1>research-note</1>). Mantém os novos documentos em conformidade com o Open Knowledge Format."
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "A personalidade, os valores e a voz do agente."
@@ -7159,6 +7228,9 @@ msgid "The chat could not be deleted."
 msgstr ""
 
 msgid "The chat could not be opened."
+msgstr ""
+
+msgid "The chat setting could not be read."
 msgstr ""
 
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
@@ -7308,6 +7380,9 @@ msgstr "O arquivo de esquema não existe ou falhou ao carregar — adicionar um 
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "O servidor não conseguiu ler o status de sincronização deste projeto, então as opções de sincronização estão ocultas. Elas aparecem aqui assim que o status de sincronização carregar; fechar e abrir as Configurações de novo também tenta outra vez."
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "o servidor respondeu, mas o server.lock ainda não tem porta"
 
@@ -7329,11 +7404,20 @@ msgstr "O modo de sincronização com que os colegas começam na primeira vez qu
 msgid "The template's filename (without `.md`)."
 msgstr "O nome do arquivo do modelo (sem `.md`)."
 
+msgid "The test message was not posted: {0}"
+msgstr ""
+
 msgid "The token needs the repo and read:user scopes."
 msgstr "O token precisa dos escopos repo e read:user."
 
 msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
 msgstr "O nome de usuário que o git envia com o token. Alguns hosts esperam um valor fixo: digite <0>x-bitbucket-api-token-auth</0> para um token de API do Bitbucket, <1>x-token-auth</1> para um token de acesso de repositório ou de workspace do Bitbucket, ou <2>oauth2</2> para o GitLab. No Gitea, use seu nome de usuário do Gitea. O Azure DevOps aceita qualquer valor."
+
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "O espaço de trabalho abriu sem ele para que o aplicativo pudesse iniciar."
@@ -7384,6 +7468,9 @@ msgid "Thinking…"
 msgstr "Pensando…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7476,6 +7563,9 @@ msgstr "Esta pasta ainda não está no GitHub. O link não vai funcionar até el
 msgid "This GitHub URL can't be shared."
 msgstr "Não é possível compartilhar esta URL do GitHub."
 
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
+
 msgid "This isn’t a regular theme file"
 msgstr "Este não é um arquivo de tema comum"
 
@@ -7557,6 +7647,9 @@ msgstr ""
 msgid "This server does not send mail to that domain."
 msgstr ""
 
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
+msgstr ""
+
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
 msgstr ""
 
@@ -7591,6 +7684,12 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -7709,6 +7808,9 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "Referências ao vivo demais nesta página. Este quadro não foi carregado."
 
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
+
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
@@ -7729,6 +7831,9 @@ msgstr "Tente de novo"
 
 msgid "Turn it off any time in Settings."
 msgstr "Desligue-o a qualquer momento nas Configurações."
+
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "Desativar a sincronização automática"
@@ -7994,8 +8099,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "Use uma única barra entre os nomes de pasta."
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "Usar a versão deles"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8111,6 +8222,13 @@ msgstr "Vamos criar um repositório e começar a sincronizar — sem precisar de
 msgid "We’ll create a safe theme ID from this name."
 msgstr "Criaremos um ID de tema seguro a partir deste nome."
 
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
+
 msgid "What gets created"
 msgstr "O que é criado"
 
@@ -8161,6 +8279,9 @@ msgstr ""
 
 msgid "Where should it live?"
 msgstr "Onde ela deve ficar?"
+
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""

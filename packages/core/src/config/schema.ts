@@ -673,7 +673,7 @@ export const ConfigSchema = z.looseObject({
               reload: 'live',
               defaultScope: 'project',
               description:
-                'Write per-project diagnostic spans + logs under the user-level GitQuire logs directory for `gq diagnose bundle`. Files stay local unless shared, including in a support bundle. Set false for sensitive workspaces. Shared across collaborators.',
+                'Write per-project diagnostic spans + logs under the user-level GitQuire logs directory. Files stay local. Set false for sensitive workspaces. Shared across collaborators.',
             })
             .default(true),
           spans: z
@@ -743,7 +743,7 @@ export const ConfigSchema = z.looseObject({
           reload: 'live',
           defaultScope: 'project',
           description:
-            'Record bridge loss-class events (content-free) under .gitquire/local/loss-capture/ for `gq diagnose bundle`. Local-only — never leaves the machine until you run bundle. Set false for sensitive workspaces. Shared across collaborators.',
+            'Record bridge loss-class events (content-free) under .gitquire/local/loss-capture/. Local-only — never leaves the machine. Set false for sensitive workspaces. Shared across collaborators.',
         })
         .default(true),
       maxBytes: z
@@ -1023,25 +1023,6 @@ export const ConfigSchema = z.looseObject({
             .default([]),
         })
         .default({ enabled: false, schemas: [] }),
-      okf: z
-        .object({
-          generate: z
-            .object({
-              index: z
-                .boolean()
-                .register(fieldRegistry, {
-                  scope: 'project',
-                  agentSettable: false,
-                  reload: 'live',
-                  defaultScope: 'project',
-                  description:
-                    'Whether OK generates and maintains a navigation index.md in every folder that contains Markdown, each listing the documents in that folder grouped by frontmatter type and linking to its subfolders. OK owns these files: edits to them are replaced on the next rebuild.',
-                })
-                .default(false),
-            })
-            .default({ index: false }),
-        })
-        .optional(),
     })
     .default({
       markdownlint: { enabled: false },

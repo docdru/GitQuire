@@ -32,7 +32,8 @@ their own: a value that ends in `# …` is refused.
 | `GITQUIRE_NAMING` | `slug` | `off` keeps new page names exactly as typed ([page names](./page-names.mdx)) |
 | `GITQUIRE_SMTP_URL`, `GITQUIRE_MAIL_FROM` | unset | Mail server and sender for mention email ([mentions](./mentions.mdx#set-up-email)) |
 | `GITQUIRE_MAIL_DOMAINS` | unset | Optional domains mention email may go to |
-| `GITQUIRE_CHAT_WEBHOOK_URL`, `GITQUIRE_CHAT_FORMAT` | unset | Post new mentions to a team chat ([mentions](./mentions.mdx#team-chat)) |
+| `GITQUIRE_CHAT_WEBHOOK_URL`, `GITQUIRE_CHAT_FORMAT` | unset | The server's team chat channel, the default for every wiki ([mentions](./mentions.mdx#team-chat)) |
+| `GITQUIRE_CHAT_WEBHOOK_HOSTS` | unset | Chat servers on your own network that wikis may post to ([mentions](./mentions.mdx#team-chat)) |
 | `GITQUIRE_MCP_CONNECTORS` | unset | `on` lets Claude and Le Chat connect as connectors ([Connect AI](./connect-ai.mdx)) |
 | `GITQUIRE_UPLOAD_MAX_MB` | `25` | Largest file one upload may have ([files and PDFs](../features/files-and-pdfs.mdx)) |
 
