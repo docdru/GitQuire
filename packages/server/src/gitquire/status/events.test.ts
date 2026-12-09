@@ -114,16 +114,17 @@ describe('createStatusEvents', () => {
     expect(events.busy()).toMatchObject({ today: 5, last7Days: 5 });
   });
 
-  it('records the same busy answer once a minute, so one page load does not fill the list', () => {
+  it('records the same busy answer once a minute, so one page load does not fill the list, but counts every one', () => {
     const c = clock(Date.UTC(2026, 11, 8, 9, 0));
     const events = createStatusEvents({ now: c.now });
     for (let i = 0; i < 4; i += 1) events.record('busy', 'Answered "server busy" to alice.', 'w1');
     events.record('busy', 'Answered "server busy" to bob.', 'w1');
     expect(events.list()).toHaveLength(2);
-    expect(events.busy()).toMatchObject({ today: 2 });
+    expect(events.busy()).toMatchObject({ today: 5 });
     c.set(Date.UTC(2026, 11, 8, 9, 1));
     events.record('busy', 'Answered "server busy" to alice.', 'w1');
-    expect(events.busy()).toMatchObject({ today: 3 });
+    expect(events.list()).toHaveLength(3);
+    expect(events.busy()).toMatchObject({ today: 6 });
   });
 });
 

@@ -72,6 +72,7 @@ export function createStatusEvents({
   return {
     record(kind, text, wiki) {
       const at = now();
+      if (kind === 'busy') countBusy(at);
       if (kind === 'busy' && repeatedBusy(`${wiki ?? ''} ${text}`, at)) return;
       ring.push({
         at: new Date(at).toISOString(),
@@ -80,7 +81,6 @@ export function createStatusEvents({
         text: cleanText(text),
       });
       while (ring.length > Math.max(1, limit)) ring.shift();
-      if (kind === 'busy') countBusy(at);
     },
     list: () => [...ring].reverse(),
     busy() {
