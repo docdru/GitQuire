@@ -60,6 +60,18 @@ beforeAll(async () => {
         '# Beta\n\nSee [[alpha]] and the missing [[gamma-nowhere]].\n',
         'utf-8',
       );
+      for (const side of ['local', 'httpx']) {
+        writeFileSync(
+          resolve(contentDir, `heading-${side}.md`),
+          '# Heading\n\n## Install\n\n## Mid\n\n## FAQ\n',
+          'utf-8',
+        );
+        writeFileSync(
+          resolve(contentDir, `heading-${side}-link.md`),
+          `See [[heading-${side}#install]] and [[heading-${side}#faq]].\n`,
+          'utf-8',
+        );
+      }
       writeFileSync(resolve(contentDir, 'del-local.md'), '# Doomed\n\nSame body.\n', 'utf-8');
       writeFileSync(resolve(contentDir, 'del-http.md'), '# Doomed\n\nSame body.\n', 'utf-8');
     },
@@ -195,6 +207,30 @@ describe('MCP local-dispatch transport parity (same server, two sessions)', () =
     const [viaLocal, viaHttp] = await callBoth('write', { folder: { path: 'made/by-local' } });
     expect(viaLocal).toEqual(viaHttp);
     expect((viaLocal as { isError: boolean }).isError).toBe(true);
+  });
+
+  test('edit — a heading rename and a heading removal report the links the same way', async () => {
+    const editOn = async (client: Client, side: string): Promise<unknown> => {
+      const result = (await client.callTool({
+        name: 'edit',
+        arguments: {
+          document: {
+            path: `heading-${side}`,
+            find: '## Install\n\n## Mid\n\n## FAQ\n',
+            replace: '## Setup\n\n## Mid\n',
+          },
+        },
+      })) as ToolResult;
+      return JSON.parse(
+        JSON.stringify(maskVolatile(result)).replaceAll(`heading-${side}`, '<doc>'),
+      );
+    };
+    const viaLocal = await editOn(localClient, 'local');
+    const viaHttp = await editOn(httpClient, 'httpx');
+    expect(viaLocal).toEqual(viaHttp);
+    expect((viaLocal as { text: string }).text).toContain(
+      'Updated links to renamed headings in: <doc>-link.md\n⚠ 1 link in 1 page points to #faq, which no longer exists',
+    );
   });
 
   test('install — unknown skill error surfaces identically', async () => {

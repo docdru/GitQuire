@@ -67,6 +67,8 @@ function buildGroup(overrides: Partial<Deps> = {}) {
     docTreePathCandidates: notDispatched,
     stripDefaultPathTruncation: notDispatched,
     renameAttributionCounter: notDispatched,
+    followAgentHeadingRenames: notDispatched,
+    agentHeadingLinkActor: notDispatched,
     ...overrides,
   } satisfies Deps;
   return createAgentWriteRoutes(deps);
