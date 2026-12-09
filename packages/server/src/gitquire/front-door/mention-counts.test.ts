@@ -115,9 +115,7 @@ describe('mention counts at the front door', () => {
       createdAt: '2026-11-20T09:00:00.000Z',
       updatedAt: '2026-11-20T09:00:00.000Z',
       status: 'review',
-      reviews: [
-        { login: 'dave', verdict: 'approved', note: '', at: '2026-11-20T11:00:00.000Z' },
-      ],
+      reviews: [{ login: 'dave', verdict: 'approved', note: '', at: '2026-11-20T11:00:00.000Z' }],
       requests: [],
     };
     const thread = {

@@ -225,6 +225,18 @@ describe('stale verdicts', () => {
     });
     expect(window.location.search).toBe('?review=q4-travel');
   });
+
+  test('still shows the changes when the focused thread is on a page that no longer changed', async () => {
+    review = {
+      ...review,
+      threads: [...review.threads, threadFixture({ id: 'r-0000d4', path: 'travel/old.md' })],
+    };
+    window.history.replaceState(null, '', '/?review=q4-travel&thread=r-0000d4');
+    render(<ReviewView />);
+    await waitFor(() => expect(window.location.search).toBe('?review=q4-travel'));
+    expect(await screen.findByTestId('review-diff')).toBeTruthy();
+    expect(screen.queryByText('Nothing has changed in this draft yet.')).toBeNull();
+  });
 });
 
 describe('review summary', () => {

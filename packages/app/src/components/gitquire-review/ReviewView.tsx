@@ -294,7 +294,7 @@ function ReviewLoaded({
         }
       : undefined;
   const canFinish = canAct && !mine;
-  const page = pages?.find((entry) => entry.path === selected) ?? null;
+  const page = pages?.find((entry) => entry.path === selected) ?? pages?.[0] ?? null;
 
   let body: ReactNode;
   if (error !== null) {
