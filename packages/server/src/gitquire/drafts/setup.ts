@@ -16,6 +16,9 @@ import { authHeaderEnv, ensureAutoSyncMode, type RunGit, runGitSync } from '../r
 import { type RepoPin, withGitConfig } from '../repo-pin.ts';
 import { createReviewService, type ReviewService } from '../reviews/service.ts';
 import { createReviewStore, reviewsStatePath } from '../reviews/store.ts';
+import { createReviewSync, type ReviewSync } from '../reviews/sync.ts';
+import { createReviewSyncStore, reviewSyncStatePath } from '../reviews/sync-store.ts';
+import { fileAt, headSha } from './git-ops.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { createDraftInstances, DRAFT_INSTANCE_ENV, type DraftInstances } from './instances.ts';
 import { type DraftRecord, isOpen } from './model.ts';
@@ -137,6 +140,7 @@ export function pinnedRemote(remote: DraftRemote, beforeRemote: () => Promise<vo
     close: first(remote.close),
     closedElsewhere: first(remote.closedElsewhere),
     pullUrl: remote.pullUrl,
+    ...(remote.reviews === undefined ? {} : { reviews: remote.reviews }),
   };
 }
 
@@ -251,12 +255,46 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     onPublished: () => pullLiveSoon(deps.env, deps.liveServer),
     onLiveFilesChanged: () => rereadLiveSoon(deps.env, deps.liveServer),
   });
+  const reviewStore = createReviewStore(reviewsStatePath(deps.projectDir));
+  const draftGit = (slug: string): string | undefined => {
+    const dir = instances.dir(slug);
+    return existsSync(join(dir, '.git')) ? dir : undefined;
+  };
+  const sync: ReviewSync = createReviewSync({
+    drafts: service,
+    openSlugs: () =>
+      store
+        .all()
+        .filter(isOpen)
+        .map((draft) => draft.slug),
+    store: reviewStore,
+    syncStore: createReviewSyncStore(reviewSyncStatePath(deps.projectDir)),
+    api: remote.reviews,
+    remoteHead: (branch) => remote.headSha(branch),
+    openPull: (slug) => service.ensurePull(slug),
+    pushDraft: (slug) => service.pushDraft(slug),
+    localHead: (slug) => {
+      const dir = draftGit(slug);
+      if (dir === undefined) return undefined;
+      try {
+        return headSha(runGit, dir);
+      } catch {
+        return undefined;
+      }
+    },
+    fileAt: (slug, sha, path) => {
+      const dir = draftGit(slug);
+      return dir === undefined ? null : fileAt(runGit, dir, sha, path);
+    },
+    log: deps.log,
+  });
   const reviews = createReviewService({
     drafts: service,
-    store: createReviewStore(reviewsStatePath(deps.projectDir)),
+    store: reviewStore,
     draftDir: (slug) => instances.dir(slug),
     runGit,
     log: deps.log,
+    mirror: sync,
     allDrafts: () => store.all(),
   });
   const http = createDraftsHttp({
@@ -268,7 +306,11 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     reviews,
   });
   const follow = setInterval(() => {
-    service.followRemote().catch(() => undefined);
+    service
+      .followRemote()
+      .catch(() => undefined)
+      .then(() => sync.follow())
+      .catch(() => undefined);
   }, FOLLOW_REMOTE_MS);
   follow.unref();
   markDraftsAvailable();
@@ -280,6 +322,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     instances,
     stop: async () => {
       clearInterval(follow);
+      sync.stop();
       await instances.stopAll();
     },
   };

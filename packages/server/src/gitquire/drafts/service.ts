@@ -153,6 +153,8 @@ export interface DraftService {
   setAgentMode: (userId: number, mode: AgentMode) => void;
   reviewMentions: () => Mention[];
   followRemote: () => Promise<void>;
+  ensurePull: (slug: string) => Promise<number | undefined>;
+  pushDraft: (slug: string) => Promise<void>;
 }
 
 export function createDraftService(deps: DraftServiceDeps): DraftService {
@@ -584,6 +586,47 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     return reviewMentionsOf(store.all(), hostNames().idPrefix);
   }
 
+  function authorIdentity(draft: DraftRecord): GitIdentity {
+    return {
+      name: draft.author.name || draft.author.login,
+      email: noreplyEmail({ id: draft.author.id, login: draft.author.login }),
+    };
+  }
+
+  async function ensurePull(slug: string): Promise<number | undefined> {
+    const known = requireOpen(slug);
+    if (known.pull !== undefined) return known.pull;
+    const pull = await instances.exclusive(slug, async () => {
+      const draft = requireOpen(slug);
+      if (draft.pull !== undefined) return draft.pull;
+      if (!changesExist(draft)) return undefined;
+      await saveAndPush(draft, authorIdentity(draft));
+      const body = `Draft "${draft.title}" from GitQuire, started by @${draft.author.login}.`;
+      return remote.openReview(draft, body);
+    });
+    if (pull === undefined) return undefined;
+    const fresh = store.get(slug);
+    if (fresh === undefined || !isOpen(fresh)) return undefined;
+    if (fresh.pull === undefined) {
+      fresh.pull = pull;
+      save(fresh);
+    }
+    return fresh.pull;
+  }
+
+  async function pushDraft(slug: string): Promise<void> {
+    await deps.beforeRemote?.();
+    await instances.exclusive(slug, async () => {
+      const draft = requireOpen(slug);
+      const dir = instances.dir(slug);
+      if (!existsSync(join(dir, '.git'))) return;
+      if (!instances.isRunning(slug)) {
+        commitPending(runGit, dir, 'Save draft edits', authorIdentity(draft));
+      }
+      pushBranch(runGit, dir, draft.branch, deps.authEnv());
+    });
+  }
+
   async function followRemote(): Promise<void> {
     for (const draft of store.all().filter(isOpen)) {
       try {
@@ -625,5 +668,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     setAgentMode: (userId, mode) => store.setAgentMode(userId, mode),
     reviewMentions,
     followRemote,
+    ensurePull,
+    pushDraft,
   };
 }

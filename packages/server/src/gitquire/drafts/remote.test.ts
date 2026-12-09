@@ -4,8 +4,9 @@ import {
   GitHubRequestError,
   type PullRequestSummary,
 } from '../github-pulls.ts';
+import type { HostReviewApi } from '../reviews/host.ts';
 import type { DraftRecord } from './model.ts';
-import { forgejoRemote, gitHubRemote } from './remote.ts';
+import { forgejoRemote, gitHubRemote, plainGitRemote } from './remote.ts';
 
 function draft(): DraftRecord {
   return {
@@ -120,5 +121,21 @@ describe('gitHubRemote pullUrl', () => {
   it('has no link before a pull request exists', () => {
     const remote = gitHubRemote({} as GitHubDraftsClient, repo, 'https://github.com', git);
     expect(remote.pullUrl(draft())).toBeUndefined();
+  });
+});
+
+describe('review mirror seam', () => {
+  it('hands the host review API on for GitHub and Forgejo, and has none on plain Git (V2)', () => {
+    const reviews = { kind: 'github' } as HostReviewApi;
+    const base = { ...client([], new GitHubRequestError(500, 'x')), reviews };
+    expect(gitHubRemote(base, repo, 'https://github.com', git).reviews).toBe(reviews);
+    expect(forgejoRemote(base, repo, 'https://forgejo.example', git).reviews).toBe(reviews);
+    expect(
+      plainGitRemote(
+        '/nowhere',
+        () => '',
+        () => ({}),
+      ).reviews,
+    ).toBeUndefined();
   });
 });
