@@ -3,6 +3,7 @@
   "icon": "LuGitBranch",
   "pages": [
     "overview",
+    "compare",
     "run-with-docker",
     "github-sign-in",
     "repository-sync",
@@ -18,6 +19,7 @@
     "typed-links",
     "views",
     "phones-and-tablets",
-    "security"
+    "security",
+    "architecture"
   ]
 }
