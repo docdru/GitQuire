@@ -35,7 +35,7 @@ test.each(['status', 'repos', 'signout'])(
   },
 );
 
-test.each(['pat', 'status', 'repos', 'signout'])(
+test.each(['status', 'repos', 'signout'])(
   'a pending auth %s request after server destruction starts no subprocess',
   async (operation) => {
     const fixture = await createControlledAuthCli();
@@ -51,7 +51,6 @@ test.each(['pat', 'status', 'repos', 'signout'])(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           host: 'github.com',
-          ...(operation === 'pat' ? { token: 'fixture-token' } : {}),
         }),
         signal: controller.signal,
       })

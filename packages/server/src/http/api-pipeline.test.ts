@@ -500,10 +500,10 @@ describe('createApiRouteGroup', () => {
 
   test('mutatingPrefixes protect a namespace family by default, matching the legacy prefix rule', () => {
     const group = createApiRouteGroup(
-      { '/api/local-op/clone': handler },
+      { '/api/local-op/auth/status': handler },
       { mutatingPrefixes: ['/api/local-op/'] },
     );
-    expect(group.table.isMutating('/api/local-op/clone')).toBe(true);
+    expect(group.table.isMutating('/api/local-op/auth/status')).toBe(true);
     expect(group.table.isMutating('/api/local-op/brand-new-route')).toBe(true);
     expect(group.table.isMutating('/api/alpha')).toBe(false);
   });
@@ -527,13 +527,13 @@ describe('createApiRouteGroup', () => {
   test('a malformed or orphaned mutatingPrefixes entry fails at construction', () => {
     expect(() =>
       createApiRouteGroup(
-        { '/api/local-op/clone': handler },
+        { '/api/local-op/auth/status': handler },
         { mutatingPrefixes: ['/api/local-op'] },
       ),
     ).toThrow(/must end in '\/'/);
     expect(() =>
       createApiRouteGroup(
-        { '/api/local-op/clone': handler },
+        { '/api/local-op/auth/status': handler },
         { mutatingPrefixes: ['/api/loca-op/'] },
       ),
     ).toThrow(/covers no registered route/);
@@ -562,7 +562,7 @@ describe('createApiRouteGroup', () => {
   test('a bare dynamic.prefix fails at construction — its wildcard would swallow unrelated siblings', () => {
     expect(() =>
       createApiRouteGroup(
-        { '/api/local-op/clone': handler },
+        { '/api/local-op/auth/status': handler },
         {
           dynamic: {
             prefix: '/api/local-op',

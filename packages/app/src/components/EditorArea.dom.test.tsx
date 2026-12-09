@@ -10,12 +10,7 @@ import {
 } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { DEFAULT_DOCK_TREE, type DockNode, moveDockPane } from '@/lib/dock-tree';
-import {
-  __resetPaneVisibilityStoreForTests,
-  type PaneId,
-  type PaneVisibilityRequest,
-  paneVisibilityStore,
-} from '@/lib/pane-visibility-store';
+import type { PaneId } from '@/lib/pane-visibility-store';
 import { SIDEBAR_PINS_KEY } from '@/lib/sidebar-pin-store';
 import { swapEditorSidebars } from '@/lib/sidebar-side-store';
 import type { PanelTab } from './DocPanel';
@@ -49,61 +44,35 @@ vi.doMock('@/lib/config-provider', () => ({
   useConfigContext: () => ({ projectBinding: null }),
 }));
 
-let closeActivityPanelCalls = 0;
-const closeActivityPanel = () => {
-  closeActivityPanelCalls += 1;
-};
-
 const FOLDER_DOC_CTX = {
   activeDocName: 'folder/index',
   activeProvider: null,
   activeTarget: { kind: 'folder', target: 'folder', folderPath: 'folder' },
   recycleDocument: () => {},
-  closeActivityPanel,
-  docPanelMode: 'timeline',
-  docPanelAgentId: null,
-  docPanelExpandSignal: 0,
 };
 const EMPTY_DOC_CTX = {
   activeDocName: null,
   activeProvider: null,
   activeTarget: null,
   recycleDocument: () => {},
-  closeActivityPanel,
-  docPanelMode: 'timeline',
-  docPanelAgentId: null,
-  docPanelExpandSignal: 0,
 };
 const LARGE_FILE_DOC_CTX = {
   activeDocName: 'big',
   activeProvider: null,
   activeTarget: { kind: 'large-file', docName: 'big', size: 9_999_999, limit: 1_000_000 },
   recycleDocument: () => {},
-  closeActivityPanel,
-  docPanelMode: 'timeline',
-  docPanelAgentId: null,
-  docPanelExpandSignal: 0,
 };
 const ASSET_DOC_CTX = {
   activeDocName: null,
   activeProvider: null,
   activeTarget: { kind: 'asset', assetPath: 'images/diagram.png', mediaKind: 'image' },
   recycleDocument: () => {},
-  closeActivityPanel,
-  docPanelMode: 'timeline',
-  docPanelAgentId: null,
-  docPanelExpandSignal: 0,
 };
 const FOLDER_LIVE_CTX = {
   ...FOLDER_DOC_CTX,
   activeProvider: {
     configuration: { name: 'docs/notes' },
   } as unknown as HocuspocusProvider,
-};
-const FOLDER_AGENT_CTX = {
-  ...FOLDER_DOC_CTX,
-  docPanelMode: 'agent',
-  docPanelAgentId: 'conn-1',
 };
 const DOC_LIVE_CTX = {
   ...FOLDER_LIVE_CTX,
@@ -115,15 +84,10 @@ const DOC_COLD_CTX = {
   activeProvider: null,
   activeTarget: { kind: 'doc', target: 'some-doc', docName: 'some-doc' },
   recycleDocument: () => {},
-  closeActivityPanel,
-  docPanelMode: 'timeline',
-  docPanelAgentId: null,
-  docPanelExpandSignal: 0,
 };
 let docCtx:
   | typeof FOLDER_DOC_CTX
   | typeof FOLDER_LIVE_CTX
-  | typeof FOLDER_AGENT_CTX
   | typeof DOC_LIVE_CTX
   | typeof EMPTY_DOC_CTX
   | typeof LARGE_FILE_DOC_CTX
@@ -459,10 +423,6 @@ vi.doMock('@/components/FolderOverview', () => ({
   ),
 }));
 
-vi.doMock('@/components/ActivityModeContent', () => ({
-  ActivityModeContent: () => <div data-testid="activity-mode-content" />,
-}));
-
 vi.doMock('@/components/AssetPreview', () => ({
   AssetPreview: ({ assetPath }: { assetPath: string }) => (
     <div data-testid="asset-preview">{assetPath}</div>
@@ -532,8 +492,16 @@ function EditorArea({
   return <DockedEditorArea dockTree={dockTree} onDockTreeChange={onDockTreeChange} {...props} />;
 }
 
+function TestProviders({ children }: { children: ReactNode }) {
+  return (
+    <SidebarProvider>
+      <TooltipProvider>{children}</TooltipProvider>
+    </SidebarProvider>
+  );
+}
+
 function render(ui: ReactNode) {
-  return rtlRender(ui, { wrapper: SidebarProvider });
+  return rtlRender(ui, { wrapper: TestProviders });
 }
 
 function renderEditorArea() {
@@ -798,7 +766,6 @@ describe('EditorArea document panel slot', () => {
       DOC_LIVE_CTX,
       EMPTY_DOC_CTX,
       FOLDER_DOC_CTX,
-      FOLDER_AGENT_CTX,
       ASSET_DOC_CTX,
       LARGE_FILE_DOC_CTX,
     ]) {
@@ -1066,51 +1033,6 @@ describe('EditorArea document panel slot', () => {
     expect(refilled?.['doc-panel']).toBeCloseTo(pctOf(320), 3);
     expect(lastInnerWritePx('doc-panel')).toBeCloseTo(320, 3);
     expect(refilled?.['workspace-main']).toBeCloseTo(100 - pctOf(320), 3);
-  });
-
-  test('folder-view agent activity fills the shared slot, not a panel of its own', () => {
-    setViewportWidth(1400);
-    docCtx = FOLDER_AGENT_CTX;
-    render(<EditorArea {...baseProps} />);
-
-    expect(document.getElementById('agent-panel')).toBeNull();
-    expect(document.getElementById('doc-panel')?.childElementCount).toBe(1);
-  });
-
-  test('a folder-view avatar click opens the slot even when the pane was collapsed', async () => {
-    setViewportWidth(1024);
-    docCtx = FOLDER_DOC_CTX;
-    const view = render(<EditorArea {...baseProps} />);
-    innerSetLayoutCalls = [];
-
-    docCtx = { ...FOLDER_AGENT_CTX, docPanelExpandSignal: 1 };
-    view.rerender(<EditorArea {...baseProps} />);
-    await act(async () => {});
-
-    const opened = innerSetLayoutCalls.at(-1);
-    expect(opened?.['doc-panel']).toBeCloseTo(pctOf(320), 3);
-    expect(lastInnerWritePx('doc-panel')).toBeCloseTo(320, 3);
-  });
-
-  test('an avatar click with the editor hidden shows the editor, then opens the side panel', async () => {
-    setViewportWidth(1024);
-    docCtx = FOLDER_DOC_CTX;
-    __resetPaneVisibilityStoreForTests();
-    const requests: PaneVisibilityRequest[] = [];
-    paneVisibilityStore.subscribeRequests((request) => requests.push(request));
-    const view = render(<EditorArea {...baseProps} editorVisible={false} />);
-    await act(async () => {});
-    innerSetLayoutCalls = [];
-
-    docCtx = { ...FOLDER_AGENT_CTX, docPanelExpandSignal: 1 };
-    view.rerender(<EditorArea {...baseProps} editorVisible={false} />);
-    await act(async () => {});
-    expect(requests).toEqual([{ pane: 'editor', open: true }]);
-
-    view.rerender(<EditorArea {...baseProps} />);
-    await act(async () => {});
-    expect(lastInnerWritePx('doc-panel')).toBeCloseTo(320, 3);
-    __resetPaneVisibilityStoreForTests();
   });
 
   test('a view with no document pane pins the slot shut and ignores the toggle', async () => {
@@ -1431,7 +1353,7 @@ describe('EditorArea document panel host ownership', () => {
       <EditorArea
         editorMode="wysiwyg"
         onModeChange={() => {}}
-        activeTab="outline"
+        activeTab="timeline"
         onActiveTabChange={() => {}}
       />,
     );
@@ -1537,7 +1459,7 @@ describe('EditorArea doc-panel tab requests', () => {
       SIDEBAR_PINS_KEY,
       JSON.stringify({ right: { above: 'collapsed', below: 'collapsed', embedded: 'collapsed' } }),
     );
-    docCtx = { ...DOC_LIVE_CTX, docPanelMode: 'doc' };
+    docCtx = DOC_LIVE_CTX;
     innerLayout = { ...INNER_LAYOUT_DOC_CLOSED };
     mockEditorUnitPx = 1360;
     Object.defineProperty(window, 'innerWidth', {
@@ -1547,7 +1469,6 @@ describe('EditorArea doc-panel tab requests', () => {
     });
     panelIsCollapsed = true;
     deliverDocPanelResizeAfterLayout = true;
-    closeActivityPanelCalls = 0;
   });
 
   test('a doc-scoped problems request opens the Problems tab and expands the collapsed rail', async () => {
@@ -1595,17 +1516,6 @@ describe('EditorArea doc-panel tab requests', () => {
     } finally {
       resizeObserver.restore();
     }
-  });
-
-  test('a tab request takes the rail back from the agent drill-in', () => {
-    docCtx = { ...DOC_LIVE_CTX, docPanelMode: 'agent', docPanelAgentId: 'agent-1' };
-    const { resizeObserver } = mountTabHost('timeline');
-    expect(screen.queryByRole('tabpanel')).toBeNull();
-
-    act(() => requestDocPanelTab('problems', { scope: 'doc' }));
-
-    expect(closeActivityPanelCalls).toBe(1);
-    resizeObserver.restore();
   });
 
   test('re-rendering does not stack the subscription, and unmounting drops it', () => {

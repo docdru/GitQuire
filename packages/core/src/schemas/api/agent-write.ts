@@ -52,21 +52,6 @@ export const AgentPatchRequestSchema = z
   .loose() satisfies StandardSchemaV1;
 export type AgentPatchRequest = z.infer<typeof AgentPatchRequestSchema>;
 
-export const AgentUndoRequestSchema = z
-  .object({
-    docName: safeDocNameField,
-    connectionId: z.string().min(1),
-    scope: z.enum(['last', 'session', 'file', 'count']).optional(),
-    count: z.number().int().positive().optional(),
-    ...agentIdentityFields,
-  })
-  .loose()
-  .refine((body) => body.scope !== 'count' || body.count !== undefined, {
-    message: "count is required when scope is 'count'",
-    path: ['count'],
-  }) satisfies StandardSchemaV1;
-export type AgentUndoRequest = z.infer<typeof AgentUndoRequestSchema>;
-
 export const SummaryResponseFieldSchema = z
   .object({
     value: z.string(),
@@ -329,16 +314,6 @@ export const AgentPatchSuccessSchema = z
   })
   .loose() satisfies StandardSchemaV1;
 export type AgentPatchSuccess = z.infer<typeof AgentPatchSuccessSchema>;
-
-export const AgentUndoSuccessSchema = z
-  .object({
-    ...agentWriteOutcomeWireFields,
-    docName: z.string().min(1),
-    scope: z.enum(['last', 'session', 'count']),
-    undone: z.boolean(),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type AgentUndoSuccess = z.infer<typeof AgentUndoSuccessSchema>;
 
 export const AGENT_WRITE_BATCH_MAX_DOCS = 100;
 

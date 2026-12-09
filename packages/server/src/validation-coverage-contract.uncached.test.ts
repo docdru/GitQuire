@@ -70,16 +70,7 @@ describe('validation coverage source contract', () => {
   });
 
   test('every surface distinguishes document lint from project audit scope', () => {
-    expect(LINT_DESCRIPTION).toContain(
-      'Project-tree OKF checks and link validation run only through',
-    );
-    expect(AUDIT_DESCRIPTION).toContain('document and project-tree OKF checks here');
-    expect(mcpReferenceRow('audit')).toContain(
-      'Document and project-tree OKF checks share the `okf` family',
-    );
-    expect(CONTENT_RULES_OVERVIEW).toContain(
-      "OKF's document and project-tree checks share the public `okf` family",
-    );
+    expect(LINT_DESCRIPTION).toContain('Link validation runs only through audit');
   });
 
   test('every capped agent surface documents the warning ceiling and omission signal', () => {

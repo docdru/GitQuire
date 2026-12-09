@@ -52,7 +52,6 @@ const EMPTY_DOCNAME_CASES: Array<{ route: string; body: Record<string, unknown> 
   },
   { route: '/api/frontmatter-patch', body: { docName: '', patch: { title: 'x' } } },
   { route: '/api/agent-patch', body: { docName: '', find: 'a', replace: 'b' } },
-  { route: '/api/agent-undo', body: { docName: '', connectionId: 'agent-test' } },
 ];
 
 describe('empty docName rejection', () => {

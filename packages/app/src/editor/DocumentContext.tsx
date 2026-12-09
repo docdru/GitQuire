@@ -3,7 +3,6 @@ import { PrincipalSuccessSchema } from '@gitquire/core/schemas/api';
 import type { Principal } from '@gitquire/core/types/principal';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import { createContext, type ReactNode, use, useEffect, useRef, useState } from 'react';
-import { isDocPanelOnScreen } from '@/components/doc-panel-visibility';
 import type { ResolvedNavigationTarget } from '@/components/navigation-targets';
 import { docNameForNavigationTarget } from '@/components/navigation-targets';
 import { consumePrewarmClick } from '@/components/prewarm-correlation';
@@ -193,11 +192,6 @@ interface DocumentContextValue {
   retryCollab: () => void;
   contentRecycleNotice: ContentRecycleNotice | null;
   dismissContentRecycleNotice: () => void;
-  docPanelMode: 'doc' | 'agent';
-  docPanelAgentId: string | null;
-  docPanelExpandSignal: number;
-  openActivityPanel: (connectionId: string, targetDoc: string | null) => void;
-  closeActivityPanel: () => void;
 }
 
 export interface OpenTargetOptions {
@@ -479,9 +473,6 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
   const restoreOutcomeRef = useRef<TabSessionRestoreOutcome>('unread');
   const [principal, setPrincipal] = useState<Principal | null>(null);
   const [systemProvider, setSystemProvider] = useState<HocuspocusProvider | null>(null);
-  const [docPanelMode, setDocPanelModeState] = useState<'doc' | 'agent'>('doc');
-  const [docPanelAgentId, setDocPanelAgentId] = useState<string | null>(null);
-  const [docPanelExpandSignal, setDocPanelExpandSignal] = useState<number>(0);
   const {
     collabUrl,
     terminal: collabTerminal,
@@ -1671,29 +1662,6 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
     dismissContentRecycleNotice: () => setContentRecycleNotice(null),
     collabLastError,
     retryCollab,
-    docPanelMode,
-    docPanelAgentId,
-    docPanelExpandSignal,
-    openActivityPanel: (connectionId: string, targetDoc: string | null) => {
-      if (!activeDocName && targetDoc) {
-        navigateToHash(hashFromDocName(targetDoc));
-        setDocPanelAgentId(connectionId);
-        setDocPanelModeState('agent');
-        setDocPanelExpandSignal((prev) => prev + 1);
-        return;
-      }
-      if (docPanelMode === 'agent' && docPanelAgentId === connectionId && isDocPanelOnScreen()) {
-        setDocPanelModeState('doc');
-        return;
-      }
-      setDocPanelAgentId(connectionId);
-      setDocPanelModeState('agent');
-      setDocPanelExpandSignal((prev) => prev + 1);
-    },
-    closeActivityPanel: () => {
-      setDocPanelModeState('doc');
-      setDocPanelAgentId(null);
-    },
   };
 
   return <DocumentContext value={value}>{children}</DocumentContext>;

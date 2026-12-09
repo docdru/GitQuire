@@ -45,16 +45,4 @@ describe('oracle (e) expectation walk — refused-op accounting', () => {
     expect(preMarkerLines.get(markerPrefixOf('M0-anchor words'))).toBe('M0-anchor words');
     expect(preMarkerLines.has(markerPrefixOf('M9-delta'))).toBe(false);
   });
-
-  test('a refused agent-undo does not clear previously applied markers', () => {
-    const ops: OracleEOp[] = [
-      { kind: 'agent-write', position: 'replace', marker: 'M0-anchor words' },
-      { kind: 'agent-undo' },
-    ];
-    const notAppliedOpIndices = new Set([1]);
-
-    const { preMarkerLines } = buildOracleEExpectations(ops, notAppliedOpIndices);
-
-    expect(preMarkerLines.get(markerPrefixOf('M0-anchor words'))).toBe('M0-anchor words');
-  });
 });

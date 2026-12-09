@@ -129,7 +129,6 @@ describe('paired-intake detection classification (fail-closed sweep)', () => {
 
   it('runs the detector for content-preserving origins and suppresses replacements', () => {
     expect(shouldRunPairedIntakeDetection('agent-write')).toBe(true);
-    expect(shouldRunPairedIntakeDetection('agent-undo')).toBe(true);
     expect(shouldRunPairedIntakeDetection('file-watcher')).toBe(true);
     expect(shouldRunPairedIntakeDetection('rollback-apply')).toBe(false);
     expect(shouldRunPairedIntakeDetection('managed-rename')).toBe(false);

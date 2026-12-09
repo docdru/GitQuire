@@ -51,12 +51,6 @@ export function openNotificationSettings(): void {
   openSettingsSection(NOTIFICATIONS_SECTION);
 }
 
-const ACCOUNT_SECTION = 'account';
-
-export function openAccountSettings(): void {
-  openSettingsSection(ACCOUNT_SECTION);
-}
-
 const PROJECT_SYNC_SECTION = 'sync';
 
 let pendingSyncAdvanced = false;
