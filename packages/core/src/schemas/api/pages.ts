@@ -1,6 +1,10 @@
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 import { z } from 'zod';
-import { toWikiLinkSlug } from '../../utils/slug.ts';
+import {
+  HEADING_RENAME_MAX_SLUG_LENGTH,
+  HEADING_RENAME_MAX_TEXT_LENGTH,
+  toWikiLinkSlug,
+} from '../../utils/slug.ts';
 import { agentIdentityFields, summaryField } from './_shared.ts';
 import { AdvisoryWarningsSchema, SummaryResponseFieldSchema } from './agent-write.ts';
 import { agentWriteOutcomeWireFields } from './agent-write-outcome.ts';
@@ -143,21 +147,26 @@ export type RenamePathSuccess = z.infer<typeof RenamePathSuccessSchema>;
 const HeadingSlugSchema = z
   .string()
   .min(1)
-  .max(500)
+  .max(HEADING_RENAME_MAX_SLUG_LENGTH)
   .refine((slug) => toWikiLinkSlug(slug) === slug, { message: 'not a heading slug' });
 
 export const HeadingSlugChangeSchema = z
   .object({
     fromSlug: HeadingSlugSchema,
     toSlug: HeadingSlugSchema,
-    toText: z.string().max(1000),
+    toText: z.string().max(HEADING_RENAME_MAX_TEXT_LENGTH),
   })
   .loose() satisfies StandardSchemaV1;
+
+export const HeadingRenameOriginSchema = z.enum(['editor', 'source-mode', 'agent', 'git']);
+export type HeadingRenameOrigin = z.infer<typeof HeadingRenameOriginSchema>;
 
 export const RenameHeadingRequestSchema = z
   .object({
     docName: z.string().min(1),
     renames: z.array(HeadingSlugChangeSchema).min(1).max(100),
+    includeSourcePage: z.boolean().optional(),
+    origin: HeadingRenameOriginSchema.extract(['editor', 'source-mode']).optional(),
   })
   .loose() satisfies StandardSchemaV1;
 export type RenameHeadingRequest = z.infer<typeof RenameHeadingRequestSchema>;

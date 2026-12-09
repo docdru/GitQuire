@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 
-import { MarkdownManager, sharedExtensions } from '@gitquire/core';
+import { type HeadingSlugChange, MarkdownManager, sharedExtensions } from '@gitquire/core';
 import { Editor } from '@tiptap/core';
 import { TextSelection } from '@tiptap/pm/state';
 import { ySyncPluginKey } from '@tiptap/y-tiptap';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { setEditorDocName } from '../editor/extensions/doc-context';
 import { __resetPageListCacheForTests } from '../editor/page-list-cache';
-import { HeadingRename, type HeadingSlugChange, rewriteLinksOnPage } from './heading-rename';
+import { HeadingRename, rewriteLinksOnPage } from './heading-rename';
 
 const markdown = new MarkdownManager({ extensions: sharedExtensions });
 
@@ -135,6 +135,21 @@ describe('renaming a heading', () => {
     moveToEnd(e);
     await settle();
     expect(sent).toEqual([]);
+  });
+
+  test('a rename made in source mode reaches this editor through Y and is left to source mode', async () => {
+    const e = await mount('## Install\n\nSee [[#install]].\n');
+    e.view.dispatch(
+      e.state.tr.setSelection(TextSelection.create(e.state.doc, headingEnd(e, 'Install'))),
+    );
+    const tr = e.state.tr.insertText(' it', headingEnd(e, 'Install'));
+    tr.setMeta(ySyncPluginKey, { isChangeOrigin: true, isUndoRedoOperation: false });
+    e.view.dispatch(tr);
+    moveToEnd(e);
+    e.view.dom.dispatchEvent(new FocusEvent('blur'));
+    await settle();
+    expect(sent).toEqual([]);
+    expect(saved(e)).toBe('## Install it\n\nSee [[#install]].\n');
   });
 
   test('a new duplicate above shifts the old heading’s slug, and links follow it', async () => {

@@ -1942,6 +1942,9 @@ msgstr "無法儲存同步偏好設定：{detail}"
 msgid "Could not start creating a new item"
 msgstr "無法開始建立新項目"
 
+msgid "Could not update links to the renamed heading"
+msgstr "無法更新指向重新命名標題的連結"
+
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "無法更新其他頁面中指向重新命名標題的連結"
 

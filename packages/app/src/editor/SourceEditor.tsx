@@ -25,6 +25,10 @@ import {
   lightTheme,
 } from '@/editor/extensions/nested-cm-extensions';
 import type { RawMdxNavDetail } from '@/editor/extensions/raw-mdx-nav-event';
+import {
+  settleSourceHeadingRenames,
+  sourceHeadingRename,
+} from '@/gitquire-links/heading-rename-source';
 import { useConfigContext } from '@/lib/config-provider';
 import { emitDiagnosticBreadcrumb } from '@/lib/diagnostic-breadcrumb';
 import { EDITOR_TOOLBAR_HEIGHT } from '@/lib/editor-toolbar-overlap';
@@ -77,12 +81,16 @@ interface SourceEditorProps {
 
 function cleanupSourceEditorEntry(docName: string, entry: CmCacheEntry): void {
   try {
-    setSourceViewUndoFlipActive(entry.view, false);
+    settleSourceHeadingRenames(entry.view);
   } finally {
     try {
-      parkCmEditor(entry);
+      setSourceViewUndoFlipActive(entry.view, false);
     } finally {
-      unregisterFullPageCmView(docName, entry.view);
+      try {
+        parkCmEditor(entry);
+      } finally {
+        unregisterFullPageCmView(docName, entry.view);
+      }
     }
   }
 }
@@ -226,6 +234,7 @@ export function SourceEditor({
                 yCollab(ytext, provider.awareness, { undoManager }),
                 keymap.of(yUndoManagerKeymap),
                 createSourceUndoFlipExtension({ docName: resolvedDocName, ytext, undoManager }),
+                sourceHeadingRename({ docName: resolvedDocName, ytext, undoManager }),
                 ...createNestedCMExtensions({
                   themeCompartment,
                   resolvedTheme,
@@ -322,6 +331,7 @@ export function SourceEditor({
     sourceModeActiveRef.current = isSourceModeActive;
     const view = viewRef.current;
     if (!view) return;
+    if (!isSourceModeActive) settleSourceHeadingRenames(view);
     setSourceViewUndoFlipActive(view, isSourceModeActive);
   }, [isSourceModeActive]);
 
