@@ -36,20 +36,6 @@ function api(pathAndQuery: string): string {
 }
 
 describe('GET /api/audit', () => {
-  test('okf enabled reaches ran through the real config lift', async () => {
-    const okfServer = await createTestServer({
-      seedProjectConfigYml: 'contentRules:\n  okf:\n    enabled: true\nvalidation:\n  links: off\n',
-    });
-    try {
-      const res = await fetch(`http://127.0.0.1:${okfServer.port}/api/audit`);
-      expect(res.status).toBe(200);
-      const body = ValidationAuditResponseSchema.parse(await res.json());
-      expect(body.ran).toEqual(['okf']);
-    } finally {
-      await okfServer.cleanup();
-    }
-  });
-
   test('all validation sources off returns an explicit empty selection', async () => {
     const disabledServer = await createTestServer({
       seedProjectConfigYml: 'validation:\n  links: off\n',

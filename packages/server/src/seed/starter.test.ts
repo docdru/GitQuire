@@ -7,7 +7,6 @@ import {
 import {
   buildStarterFolderFrontmatterYaml,
   listStarterPacks,
-  OKF_RESERVED_FILENAMES,
   STARTER_FOLDER_FRONTMATTER_FILENAME,
   STARTER_PACK_IDS,
   STARTER_PACKS,
@@ -63,7 +62,7 @@ describe('STARTER_FOLDERS — Karpathy three-layer starter pack', () => {
     expect(entry?.starterTemplate).toBe('clip');
   });
 
-  test('research description references research tool + OKF draft status + sources + grounding rule', () => {
+  test('research description references research tool + draft status + sources + grounding rule', () => {
     const entry = STARTER_FOLDERS.find((f) => f.path === 'research');
     expect(entry).toBeDefined();
     expect(entry?.description).toContain('Provisional analysis');
@@ -75,7 +74,7 @@ describe('STARTER_FOLDERS — Karpathy three-layer starter pack', () => {
     expect(entry?.starterTemplate).toBe('research-log');
   });
 
-  test('articles description references consolidate + OKF stable status + supersedes chain + traceable evidence', () => {
+  test('articles description references consolidate + stable status + supersedes chain + traceable evidence', () => {
     const entry = STARTER_FOLDERS.find((f) => f.path === 'articles');
     expect(entry).toBeDefined();
     expect(entry?.description).toContain('Canonical knowledge');
@@ -116,7 +115,7 @@ describe('STARTER_TEMPLATES', () => {
     }
   });
 
-  test('knowledge lifecycle templates use OKF v0.2 statuses', () => {
+  test('knowledge lifecycle templates use draft and stable statuses', () => {
     expect(documentFrontmatter(STARTER_TEMPLATES['research-log'] ?? '')).toContain('status: draft');
     expect(documentFrontmatter(STARTER_TEMPLATES.article ?? '')).toContain('status: stable');
   });
@@ -147,13 +146,12 @@ describe('STARTER_FOLDER_FRONTMATTER_FILENAME', () => {
 });
 
 describe('STARTER_PACKS — all packs structural validation', () => {
-  test('STARTER_PACK_IDS contains exactly the 8 expected packs (pinned to detect silent additions/deletions)', () => {
-    expect(STARTER_PACK_IDS.length).toBe(8);
+  test('STARTER_PACK_IDS contains exactly the 7 expected packs (pinned to detect silent additions/deletions)', () => {
+    expect(STARTER_PACK_IDS.length).toBe(7);
     expect([...STARTER_PACK_IDS].sort()).toEqual([
       'codebase-wiki',
       'entity-vault',
       'knowledge-base',
-      'okf',
       'plain-notes',
       'software-lifecycle',
       'worldbuilding',
@@ -281,12 +279,9 @@ describe('STARTER_PACKS — all packs structural validation', () => {
     }
   });
 
-  const OKF_RESERVED_ROOTFILES = new Set(OKF_RESERVED_FILENAMES);
-
   test('every non-reserved rootFile body has frontmatter with a non-empty title', () => {
     for (const pack of Object.values(STARTER_PACKS)) {
       for (const [filename, body] of Object.entries(pack.rootFiles ?? {})) {
-        if (pack.id === 'okf' && OKF_RESERVED_ROOTFILES.has(filename)) continue;
         expect(
           body.startsWith('---\n'),
           `Pack "${pack.id}" rootFile "${filename}" missing frontmatter`,

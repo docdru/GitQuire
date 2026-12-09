@@ -292,8 +292,7 @@ that arrives over the wire, in two shapes. Directly, at the two GET query parame
 `/api/history`'s (`http/history-routes.ts:102`) and `/api/git/branch-info`'s
 (`http/git-routes.ts:121`). Inside the request schema, at every POST body's `branch` field —
 `CheckoutRequestSchema` through the `refineBranchName` helper
-(`packages/core/src/schemas/api/share.ts:17`), and `LocalOpCloneRequestSchema` through a bare
-`.refine(isValidBranchName, ...)` (`packages/core/src/schemas/api/_envelope.ts:171`). The refinement
+(`packages/core/src/schemas/api/share.ts:17`). The refinement
 on the schema, not a hand-written call in the handler, is the idiom for a new route. Outside
 `packages/server` the contract also gates the desktop worktree checkout
 (`packages/desktop/src/main/worktree-service.ts:139`).

@@ -6,7 +6,6 @@ import {
   type AgentWriteLossDetect,
   agentWritePreDrain,
   applyAgentMarkdownWrite,
-  applyAgentUndo,
 } from './agent-sessions.ts';
 import type { BridgeDeriveLossReporter } from './bridge-loss-detector.ts';
 import {
@@ -44,7 +43,6 @@ export interface WiredPreDrainRig {
   readonly session: {
     dc: AgentDirectConnection;
     origin: unknown;
-    um: Y.UndoManager;
     docName: string;
     agentId: string;
   };
@@ -55,7 +53,6 @@ export interface WiredPreDrainRig {
     markdown: string,
     position: 'append' | 'prepend' | 'replace' | 'patch',
   ): void;
-  agentUndo(scope?: 'last' | 'session' | 'count', count?: number): boolean;
   stageUnpropagatedKeystroke(): void;
   cleanup(): Promise<void>;
 }
@@ -74,7 +71,6 @@ export async function createWiredPreDrainRig(
   const session = (await manager.getSession(docName, 'agent-1')) as unknown as {
     dc: AgentDirectConnection;
     origin: unknown;
-    um: Y.UndoManager;
     docName: string;
     agentId: string;
   };
@@ -106,7 +102,6 @@ export async function createWiredPreDrainRig(
         applyAgentMarkdownWrite(document, markdown, position, undefined, undefined, lossDetect);
       }, session.origin);
     },
-    agentUndo: (scope = 'last', count) => applyAgentUndo(session as never, scope, undefined, count),
     stageUnpropagatedKeystroke: () => {
       rig.externalYtextEdit('poke', (yt) => yt.insert(yt.length, '\nTrailing note.\n'));
       rig.echoFragmentEdit(rig.ytext.toString(), WIRED_STALE_LINE, WIRED_PENDING_LINE, {

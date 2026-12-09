@@ -2,15 +2,13 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import password from '@inquirer/password';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { configureTestGitRepository } from '../../../../../test-support/configure-git-fixture.test-helper.ts';
 import { clearStoredToken, FileBackend } from '../../auth/token-store.ts';
-import { patCommand } from './pat.ts';
+import { loginCommand } from './login.ts';
 import { signoutCommand } from './signout.ts';
 import { statusCommand } from './status.ts';
 
-vi.mock('@inquirer/password', () => ({ default: vi.fn() }));
 vi.mock('../../auth/gh-detect.ts', () => ({ detectGh: () => ({ available: false }) }));
 vi.mock('../../auth/token-store.ts', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../auth/token-store.ts')>()),
@@ -111,31 +109,15 @@ test.each(['/tmp/local-repository.git', 'file:///tmp/local-repository.git'])(
   },
 );
 
-test('PAT prompt names the resolved enterprise destination before reading a token', async () => {
-  execFileSync('git', ['remote', 'add', 'origin', 'https://ghes.example.com/team/kb.git'], {
-    cwd: projectDir,
-  });
-  declareInUserConfig('ghes.example.com');
-  vi.mocked(password).mockRejectedValue(new Error('prompt cancelled'));
-  const store = new FileBackend(join(projectDir, 'auth.yml'));
-  const save = vi.spyOn(store, 'set');
-  await expect(patCommand(async () => store).parseAsync([], { from: 'user' })).rejects.toThrow(
-    'prompt cancelled',
-  );
-  expect(password).toHaveBeenCalledWith({ message: 'Enter PAT for ghes.example.com:' });
-  expect(save).not.toHaveBeenCalled();
-});
-
-test('PAT refuses an undeclared explicit host before opening the token prompt', async () => {
+test('login refuses an undeclared explicit host before opening the token store', async () => {
   vi.spyOn(process, 'exit').mockImplementation(() => {
     throw new Error('exit');
   });
   const getStore = vi.fn(async () => new FileBackend(join(projectDir, 'auth.yml')));
   await expect(
-    patCommand(getStore).parseAsync(['--host', 'undeclared.example.com'], { from: 'user' }),
+    loginCommand(getStore).parseAsync(['--host', 'undeclared.example.com'], { from: 'user' }),
   ).rejects.toThrow('exit');
   expect(getStore).not.toHaveBeenCalled();
-  expect(password).not.toHaveBeenCalled();
 });
 
 test('status on an explicit non-GitHub host reports the stored token without asking GitHub', async () => {
@@ -181,7 +163,7 @@ test('status with no --host on a non-GitHub origin reports the stored token for 
   });
 });
 
-test('status with no --host on a non-GitHub origin with nothing stored names gq auth token', async () => {
+test('status with no --host on a non-GitHub origin with nothing stored says so', async () => {
   execFileSync('git', ['remote', 'add', 'origin', 'git@gitea.internal:team/kb.git'], {
     cwd: projectDir,
   });
@@ -196,7 +178,7 @@ test('status with no --host on a non-GitHub origin with nothing stored names gq 
     .mocked(process.stderr.write)
     .mock.calls.map((c) => String(c[0]))
     .join('');
-  expect(written).toContain('gq auth token --host gitea.internal --username <username>');
+  expect(written).toContain('No token stored for gitea.internal.');
   expect(written).not.toContain('declare it in');
   expect(exit).toHaveBeenCalledWith(1);
 });
@@ -236,7 +218,7 @@ test('status with no --host on a ported origin with nothing stored names the hos
     .mocked(process.stderr.write)
     .mock.calls.map((c) => String(c[0]))
     .join('');
-  expect(written).toContain('gq auth token --host git.corp.example:8443 --username <username>');
+  expect(written).toContain('No token stored for git.corp.example:8443.');
 });
 
 test('status with no --host on an origin URL deeper than owner/repo still finds the host', async () => {
@@ -278,7 +260,7 @@ test('status --host on a non-GitHub host matches the stored key regardless of ca
   });
 });
 
-test('PAT on a ported non-GitHub origin names gq auth token with the port kept', async () => {
+test('login on a ported non-GitHub origin names the host without its port', async () => {
   execFileSync('git', ['remote', 'add', 'origin', 'https://git.corp.example:8443/team/kb.git'], {
     cwd: projectDir,
   });
@@ -286,7 +268,7 @@ test('PAT on a ported non-GitHub origin names gq auth token with the port kept',
     throw new Error('exit');
   });
   await expect(
-    patCommand(async () => new FileBackend(join(projectDir, 'auth.yml'))).parseAsync([], {
+    loginCommand(async () => new FileBackend(join(projectDir, 'auth.yml'))).parseAsync([], {
       from: 'user',
     }),
   ).rejects.toThrow('exit');
@@ -295,11 +277,9 @@ test('PAT on a ported non-GitHub origin names gq auth token with the port kept',
     .mock.calls.map((c) => String(c[0]))
     .join('');
   expect(written).toContain("this project's git remote is git.corp.example,");
-  expect(written).toContain('gq auth token --host git.corp.example:8443 --username <username>');
-  expect(password).not.toHaveBeenCalled();
 });
 
-test('PAT on an origin deeper than owner/repo names the host and gq auth token', async () => {
+test('login on an origin deeper than owner/repo names the host', async () => {
   execFileSync('git', ['remote', 'add', 'origin', 'https://gitlab.corp.example/group/sub/kb.git'], {
     cwd: projectDir,
   });
@@ -307,7 +287,7 @@ test('PAT on an origin deeper than owner/repo names the host and gq auth token',
     throw new Error('exit');
   });
   await expect(
-    patCommand(async () => new FileBackend(join(projectDir, 'auth.yml'))).parseAsync([], {
+    loginCommand(async () => new FileBackend(join(projectDir, 'auth.yml'))).parseAsync([], {
       from: 'user',
     }),
   ).rejects.toThrow('exit');
@@ -318,10 +298,8 @@ test('PAT on an origin deeper than owner/repo names the host and gq auth token',
   expect(written).toContain(
     "this project's git remote is gitlab.corp.example, which is not a GitHub host",
   );
-  expect(written).toContain('gq auth token --host gitlab.corp.example --username <username>');
   expect(written).not.toContain('Cannot determine');
   expect(written).not.toContain('declare it in');
-  expect(password).not.toHaveBeenCalled();
 });
 
 test('implicit signout on an origin deeper than owner/repo names the host in the lead', async () => {

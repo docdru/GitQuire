@@ -1,8 +1,5 @@
 import { type SpawnOptions, spawn } from 'node:child_process';
-import { realpathSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { basename, isAbsolute, resolve } from 'node:path';
-import { setTimeout as wait } from 'node:timers/promises';
 import {
   DEFAULT_EMBEDDINGS_BASE_URL,
   DEFAULT_EMBEDDINGS_MODEL,
@@ -12,26 +9,16 @@ import {
   LocalOpAuthEmptySuccessSchema,
   type LocalOpAuthHostRequest,
   LocalOpAuthHostRequestSchema,
-  LocalOpAuthPatRequestSchema,
-  LocalOpAuthPatSuccessSchema,
   LocalOpAuthSetIdentityRequestSchema,
   LocalOpAuthStatusSuccessSchema,
-  LocalOpAuthTokenRequestSchema,
-  LocalOpAuthTokenSuccessSchema,
-  type LocalOpCloneRequest,
-  LocalOpCloneRequestSchema,
   LocalOpEmbeddingsMutationSuccessSchema,
   LocalOpEmbeddingsSetKeyRequestSchema,
   type LocalOpEmbeddingsTestResponse,
   LocalOpEmbeddingsTestResponseSchema,
-  LocalOpOkInitRequestSchema,
-  LocalOpOkInitResponseSchema,
   okUserHomeDisplayPath,
   type ProblemType,
 } from '@gitquire/core';
-import { resolveGitDirDetailed } from '@gitquire/core/shadow-repo-layout';
 import { LOCAL_OP_PIPE_STDIO_OPTIONS } from '../child-process-options.ts';
-import { getLocalDir } from '../config/paths.ts';
 import { EmbeddingsCredentialStoreError } from '../embeddings/embedder.ts';
 import {
   createEmbeddingsSecretStore,
@@ -40,32 +27,18 @@ import {
   resolveEmbeddingsCredential,
   type SemanticSearchService,
 } from '../embeddings/index.ts';
-import { isProjectRoot } from '../fs/find-project-root.ts';
-import { withParentLock } from '../git-handle.ts';
 import { writeGitIdentity } from '../git-identity.ts';
-import { initContent } from '../init-project.ts';
-import {
-  type ConcurrencyGuard,
-  expandTilde,
-  isAllowedGitUrl,
-  isSafeLocalPath,
-} from '../local-op-security.ts';
+import type { ConcurrencyGuard } from '../local-op-security.ts';
 import {
   type AuthEvent,
-  classifyCloneError,
   createGhBinaryPathResolver,
-  runAuthTokenSubprocess,
-  runCloneSubprocess,
   runDeviceFlowSubprocess,
   runGhDeviceLoginSubprocess,
-  runPatSubprocess,
 } from '../local-ops/index.ts';
 import { LocalOpSubprocessLifetime } from '../local-ops/subprocess-lifetime.ts';
 import type { PinoLogger } from '../logger.ts';
 import { readDeclaredGitHubHosts, resolveGitHubAuthHost } from '../share/git-context.ts';
-import { redactShareSubprocessStderr } from '../share/redact-stderr.ts';
 import type { SyncEngine } from '../sync-engine.ts';
-import { resolveUiRedirectPort } from '../ui-redirect-port.ts';
 import { type ApiRouteGroup, type ApiRouteRecord, createApiRouteGroup } from './api-pipeline.ts';
 import { catchErrors } from './catch-errors.ts';
 import { createStreamingErrorWriter, errorResponse } from './error-response.ts';
@@ -140,389 +113,15 @@ export function createLocalOpRoutes(
   const subprocessLifetime = new LocalOpSubprocessLifetime();
   const resolveGhBinaryPath = createGhBinaryPathResolver(subprocessLifetime);
 
-  const LOCAL_OP_CLONE_KEY = '/api/local-op/clone';
-  const LOCAL_OP_OK_INIT_KEY = '/api/local-op/ok-init';
   const LOCAL_OP_TIMEOUT_MS = 10 * 60 * 1000;
-  const LOCAL_OP_OPEN_TIMEOUT_MS = 45_000;
-  const LOCAL_OP_STDERR_ONLY_OPTIONS: { stdio: ['ignore', 'ignore', 'pipe'] } = {
-    stdio: ['ignore', 'ignore', 'pipe'],
-  };
   const LOCAL_OP_IGNORED_STDIO_OPTIONS: Pick<SpawnOptions, 'stdio'> = {
     stdio: 'ignore',
   };
-
-  const HANDLE_LOCAL_OP_CLONE = 'local-op-clone';
-  const handleLocalOpClone = withValidation(LocalOpCloneRequestSchema, handleLocalOpCloneInner, {
-    handler: HANDLE_LOCAL_OP_CLONE,
-    method: 'POST',
-    preBodyGate: (req, res) => checkLocalOpSecurity(req, res, { handler: HANDLE_LOCAL_OP_CLONE }),
-  });
-  async function handleLocalOpCloneInner(
-    _req: IncomingMessage,
-    res: ServerResponse,
-    body: LocalOpCloneRequest,
-  ): Promise<void> {
-    const { url, dir, branch } = body;
-    if (rejectDevFallback(res, HANDLE_LOCAL_OP_CLONE, 'urn:ok:error:clone-failed', ['clone'])) {
-      return;
-    }
-
-    if (!isAllowedGitUrl(url)) {
-      errorResponse(
-        res,
-        400,
-        'urn:ok:error:url-not-allowed',
-        'URL protocol is not allowed for clone.',
-        { handler: HANDLE_LOCAL_OP_CLONE, cause: new Error(`url=${url}`) },
-      );
-      return;
-    }
-    if (!isSafeLocalPath(dir)) {
-      errorResponse(
-        res,
-        400,
-        'urn:ok:error:dir-outside-home',
-        'Clone destination must be within the user home directory.',
-        { handler: HANDLE_LOCAL_OP_CLONE, cause: new Error(`dir=${dir}`) },
-      );
-      return;
-    }
-
-    if (!localOpGuard.tryAcquire(LOCAL_OP_CLONE_KEY)) {
-      errorResponse(
-        res,
-        429,
-        'urn:ok:error:concurrent-operation',
-        'A clone operation is already in progress.',
-        { handler: HANDLE_LOCAL_OP_CLONE, extraHeaders: { 'Retry-After': '30' } },
-      );
-      return;
-    }
-
-    res.writeHead(200, {
-      'Content-Type': 'application/x-ndjson',
-      'Transfer-Encoding': 'chunked',
-      'X-Content-Type-Options': 'nosniff',
-      'Cache-Control': 'no-cache',
-    });
-
-    const writeStreamError = createStreamingErrorWriter(res, HANDLE_LOCAL_OP_CLONE);
-
-    let cloneCompleteDir: string | null = null;
-
-    const flow = runCloneSubprocess({
-      cli: okCli,
-      url,
-      dir,
-      branch,
-      timeoutMs: LOCAL_OP_TIMEOUT_MS,
-      onEvent: (event) => {
-        if (event.type === 'complete') {
-          cloneCompleteDir = event.dir;
-          return;
-        }
-        if (event.type === 'error' && event.code === 'unsafe-symlinks') {
-          log.warn(
-            { url, dir, refusedSymlinkPaths: event.refusedSymlinkPaths ?? [] },
-            '[local-op/clone] clone refused: the repository has unsafe symlinks',
-          );
-          writeStreamError(500, 'urn:ok:error:clone-failed', event.message);
-          return;
-        }
-        if (event.type === 'error') {
-          if (event.message) {
-            log.warn(
-              { stderr: redactShareSubprocessStderr(event.message), url, dir },
-              '[local-op/clone] clone failed',
-            );
-          }
-          const classification = classifyCloneError(event.message ?? '');
-          writeStreamError(500, 'urn:ok:error:clone-failed', classification.title, {
-            detail: classification.detail || undefined,
-            cause: event.message
-              ? new Error(redactShareSubprocessStderr(event.message))
-              : undefined,
-          });
-          return;
-        }
-        if (!res.writableEnded && !res.destroyed) {
-          try {
-            res.write(`${JSON.stringify(event)}\n`);
-          } catch {}
-        }
-      },
-    });
-
-    void (async () => {
-      try {
-        await flow.done;
-        if (cloneCompleteDir && !res.writableEnded && !res.destroyed) {
-          const result = await startServerAtDirAndGetPort(cloneCompleteDir);
-          if (!res.writableEnded && !res.destroyed) {
-            if ('port' in result) {
-              res.write(
-                `${JSON.stringify({ type: 'complete', port: result.port, dir: cloneCompleteDir })}\n`,
-              );
-            } else {
-              writeStreamError(
-                500,
-                'urn:ok:error:server-start-failed',
-                'Cloned successfully but failed to start the project server.',
-                { cause: new Error(result.error) },
-              );
-            }
-          }
-        }
-      } catch (err) {
-        if (!res.writableEnded && !res.destroyed) {
-          writeStreamError(
-            500,
-            'urn:ok:error:internal-server-error',
-            'Unexpected error during clone post-processing.',
-            { cause: err },
-          );
-        } else {
-          log.error(
-            { err, handler: HANDLE_LOCAL_OP_CLONE },
-            'clone IIFE rejected after stream ended',
-          );
-        }
-      } finally {
-        if (!res.writableEnded) res.end();
-        localOpGuard.release(LOCAL_OP_CLONE_KEY);
-      }
-    })();
-
-    res.on('close', () => {
-      flow.cancel();
-    });
-  }
-
-  const SERVER_WITHOUT_UI_ERROR =
-    'A server is already running for this directory without a web UI (started with `--only server`, or from a build without the bundled editor). Restart it with plain `gq start` from an install that includes the web UI.';
-
-  async function startServerAtDirAndGetPort(
-    dir: string,
-  ): Promise<{ port: number } | { error: string }> {
-    const absDir = resolve(expandTilde(dir));
-    const lockDir = getLocalDir(absDir);
-
-    const existing = resolveUiRedirectPort(lockDir);
-    if (existing === 'no-ui') return { error: SERVER_WITHOUT_UI_ERROR };
-    if (existing !== null) return { port: existing };
-
-    const startInvocation = okCli.spawn(['start'], {
-      ...process.env,
-      GITQUIRE_LOCK_KIND: 'interactive',
-    });
-    if ('refused' in startInvocation) return { error: startInvocation.refused };
-
-    const spawnAndAwaitServer = async (): Promise<{ port: number } | { error: string }> => {
-      const child = spawn(startInvocation.command, startInvocation.args, {
-        ...LOCAL_OP_STDERR_ONLY_OPTIONS,
-        cwd: absDir,
-        detached: true,
-        env: startInvocation.env,
-      });
-
-      const stderrChunks: Buffer[] = [];
-      child.stderr?.on('data', (chunk: Buffer) => {
-        stderrChunks.push(chunk);
-        log.warn(
-          { cwd: absDir, msg: chunk.toString('utf-8').trim() },
-          '[local-op/clone] child stderr',
-        );
-      });
-
-      let earlyExitCode: number | null = null;
-      let earlyExitSignal: NodeJS.Signals | null = null;
-      let spawnErrorMessage: string | null = null;
-      child.on('exit', (code, signal) => {
-        earlyExitCode = code ?? -1;
-        earlyExitSignal = signal ?? null;
-      });
-      child.on('error', (err) => {
-        spawnErrorMessage = err.message;
-        earlyExitCode = -1;
-        log.error({ cwd: absDir, err }, '[local-op/clone] failed to spawn child');
-      });
-
-      child.unref();
-
-      const deadline = Date.now() + LOCAL_OP_OPEN_TIMEOUT_MS;
-      while (Date.now() < deadline) {
-        await wait(500);
-        const state = resolveUiRedirectPort(lockDir);
-        if (state === 'no-ui') return { error: SERVER_WITHOUT_UI_ERROR };
-        if (state !== null) return { port: state };
-        if (earlyExitCode !== null) {
-          const stderr = Buffer.concat(stderrChunks).toString('utf-8').trim();
-          const cause = spawnErrorMessage
-            ? `spawn failed: ${spawnErrorMessage}`
-            : earlyExitSignal
-              ? `killed by ${earlyExitSignal}`
-              : `code ${earlyExitCode}`;
-          const winner = resolveUiRedirectPort(lockDir);
-          if (winner === 'no-ui') return { error: SERVER_WITHOUT_UI_ERROR };
-          if (winner !== null) return { port: winner };
-          return {
-            error: `\`gq start\` exited (${cause})${stderr ? ` — ${stderr}` : ''}`,
-          };
-        }
-      }
-      const stderr = Buffer.concat(stderrChunks).toString('utf-8').trim();
-      return {
-        error: `Server did not start within the expected time${stderr ? ` — ${stderr}` : ''}`,
-      };
-    };
-
-    return spawnAndAwaitServer();
-  }
-
-  const HANDLE_LOCAL_OP_OK_INIT = 'local-op-ok-init';
-  const handleLocalOpOkInit = withValidation(
-    LocalOpOkInitRequestSchema,
-    async (_req, res, body) => {
-      const { projectPath } = body;
-
-      if (!isAbsolute(projectPath)) {
-        errorResponse(
-          res,
-          400,
-          'urn:ok:error:invalid-request',
-          'projectPath must be an absolute path.',
-          {
-            handler: HANDLE_LOCAL_OP_OK_INIT,
-            cause: new Error(`projectPath=${projectPath}`),
-          },
-        );
-        return;
-      }
-
-      let canonicalPath: string;
-      try {
-        canonicalPath = realpathSync(projectPath);
-      } catch (err) {
-        successResponse(
-          res,
-          200,
-          LocalOpOkInitResponseSchema,
-          {
-            ok: false,
-            reason: 'not-a-git-worktree',
-            message: `projectPath does not exist or is not accessible: ${(err as Error).message}`,
-          },
-          { handler: HANDLE_LOCAL_OP_OK_INIT },
-        );
-        return;
-      }
-
-      if (!isSafeLocalPath(canonicalPath)) {
-        errorResponse(
-          res,
-          400,
-          'urn:ok:error:dir-outside-home',
-          'projectPath must be within the user home directory.',
-          {
-            handler: HANDLE_LOCAL_OP_OK_INIT,
-            cause: new Error(`projectPath=${projectPath}`),
-          },
-        );
-        return;
-      }
-
-      const gitDirKind = resolveGitDirDetailed(canonicalPath).kind;
-      if (gitDirKind !== 'directory' && gitDirKind !== 'linked') {
-        log.warn(
-          { project: basename(canonicalPath), result: 'not-a-git-worktree', kind: gitDirKind },
-          `[ok-init] action=init project=${basename(canonicalPath)} result=not-a-git-worktree kind=${gitDirKind}`,
-        );
-        successResponse(
-          res,
-          200,
-          LocalOpOkInitResponseSchema,
-          {
-            ok: false,
-            reason: 'not-a-git-worktree',
-            message: `projectPath is not a git working tree (.git is ${gitDirKind}).`,
-          },
-          { handler: HANDLE_LOCAL_OP_OK_INIT },
-        );
-        return;
-      }
-
-      if (isProjectRoot(canonicalPath)) {
-        log.warn(
-          { project: basename(canonicalPath), result: 'already-initialized' },
-          `[ok-init] action=init project=${basename(canonicalPath)} result=already-initialized`,
-        );
-        successResponse(
-          res,
-          200,
-          LocalOpOkInitResponseSchema,
-          { ok: true, projectPath: canonicalPath },
-          { handler: HANDLE_LOCAL_OP_OK_INIT },
-        );
-        return;
-      }
-
-      if (!localOpGuard.tryAcquire(LOCAL_OP_OK_INIT_KEY)) {
-        errorResponse(
-          res,
-          429,
-          'urn:ok:error:concurrent-operation',
-          'An ok-init operation is already in progress.',
-          { handler: HANDLE_LOCAL_OP_OK_INIT, extraHeaders: { 'Retry-After': '2' } },
-        );
-        return;
-      }
-
-      try {
-        await withParentLock(async () => {
-          initContent(canonicalPath);
-        });
-        log.warn(
-          { project: basename(canonicalPath), result: 'success' },
-          `[ok-init] action=init project=${basename(canonicalPath)} result=success`,
-        );
-        successResponse(
-          res,
-          200,
-          LocalOpOkInitResponseSchema,
-          { ok: true, projectPath: canonicalPath },
-          { handler: HANDLE_LOCAL_OP_OK_INIT },
-        );
-      } catch (err) {
-        const message = err instanceof Error ? err.message : String(err);
-        log.warn(
-          { project: basename(canonicalPath), result: 'failed', reason: message },
-          `[ok-init] action=init project=${basename(canonicalPath)} result=failed reason=${message}`,
-        );
-        successResponse(
-          res,
-          200,
-          LocalOpOkInitResponseSchema,
-          { ok: false, reason: 'init-failed', message },
-          { handler: HANDLE_LOCAL_OP_OK_INIT },
-        );
-      } finally {
-        localOpGuard.release(LOCAL_OP_OK_INIT_KEY);
-      }
-    },
-    {
-      handler: HANDLE_LOCAL_OP_OK_INIT,
-      method: 'POST',
-      preBodyGate: (req, res) =>
-        checkLocalOpSecurity(req, res, { handler: HANDLE_LOCAL_OP_OK_INIT }),
-    },
-  );
 
   const LOCAL_OP_AUTH_LOGIN_KEY = '/api/local-op/auth/login';
   const LOCAL_OP_AUTH_STATUS_KEY = '/api/local-op/auth/status';
   const LOCAL_OP_AUTH_REPOS_KEY = '/api/local-op/auth/repos';
   const LOCAL_OP_AUTH_SIGNOUT_KEY = '/api/local-op/auth/signout';
-  const LOCAL_OP_AUTH_PAT_KEY = '/api/local-op/auth/pat';
-  const LOCAL_OP_AUTH_TOKEN_KEY = '/api/local-op/auth/token';
   const LOCAL_OP_AUTH_GH_LOGIN_KEY = '/api/local-op/auth/gh-login';
 
   const LOCAL_OP_AUTH_SUBPROCESS_TIMEOUT_MS = 30_000;
@@ -942,143 +541,6 @@ export function createLocalOpRoutes(
       method: 'POST',
       preBodyGate: (req, res) =>
         checkLocalOpSecurity(req, res, { handler: HANDLE_LOCAL_OP_AUTH_STATUS }),
-    },
-  );
-
-  const HANDLE_LOCAL_OP_AUTH_PAT = 'local-op-auth-pat';
-  const handleLocalOpAuthPat = withValidation(
-    LocalOpAuthPatRequestSchema,
-    async (_req, res, body) => {
-      if (rejectShuttingDown(res, HANDLE_LOCAL_OP_AUTH_PAT)) return;
-      const host = resolveAuthHost(res, HANDLE_LOCAL_OP_AUTH_PAT, body.host);
-      if (host === null) return;
-      if (
-        rejectDevFallback(res, HANDLE_LOCAL_OP_AUTH_PAT, 'urn:ok:error:auth-failed', [
-          'auth',
-          'pat',
-        ])
-      ) {
-        return;
-      }
-
-      if (!localOpGuard.tryAcquire(LOCAL_OP_AUTH_PAT_KEY)) {
-        errorResponse(
-          res,
-          429,
-          'urn:ok:error:concurrent-operation',
-          'An auth operation is already in progress.',
-          { handler: HANDLE_LOCAL_OP_AUTH_PAT, extraHeaders: { 'Retry-After': '5' } },
-        );
-        return;
-      }
-
-      const finish = subprocessLifetime.begin();
-      try {
-        const result = await runPatSubprocess({
-          lifetime: subprocessLifetime,
-          cli: okCli,
-          cwd: authProjectDir,
-          host,
-          token: body.token,
-        });
-        if (rejectShuttingDown(res, HANDLE_LOCAL_OP_AUTH_PAT)) return;
-        if (result.ok) {
-          onAuthCredentialLanded(getSyncEngine);
-          successResponse(
-            res,
-            200,
-            LocalOpAuthPatSuccessSchema,
-            { host: result.host, login: result.login },
-            { handler: HANDLE_LOCAL_OP_AUTH_PAT },
-          );
-        } else {
-          errorResponse(res, 400, 'urn:ok:error:auth-failed', result.error, {
-            handler: HANDLE_LOCAL_OP_AUTH_PAT,
-          });
-        }
-      } catch (err) {
-        if (rejectShuttingDown(res, HANDLE_LOCAL_OP_AUTH_PAT, err)) return;
-        errorResponse(res, 500, 'urn:ok:error:auth-failed', 'Storing the token failed.', {
-          handler: HANDLE_LOCAL_OP_AUTH_PAT,
-          cause: err,
-        });
-      } finally {
-        localOpGuard.release(LOCAL_OP_AUTH_PAT_KEY);
-        finish();
-      }
-    },
-    {
-      handler: HANDLE_LOCAL_OP_AUTH_PAT,
-      method: 'POST',
-      preBodyGate: (req, res) =>
-        checkLocalOpSecurity(req, res, { handler: HANDLE_LOCAL_OP_AUTH_PAT }),
-    },
-  );
-
-  const HANDLE_LOCAL_OP_AUTH_TOKEN = 'local-op-auth-token';
-  const handleLocalOpAuthToken = withValidation(
-    LocalOpAuthTokenRequestSchema,
-    async (_req, res, body) => {
-      if (rejectShuttingDown(res, HANDLE_LOCAL_OP_AUTH_TOKEN)) return;
-      if (
-        rejectDevFallback(res, HANDLE_LOCAL_OP_AUTH_TOKEN, 'urn:ok:error:auth-failed', [
-          'auth',
-          'token',
-        ])
-      ) {
-        return;
-      }
-      if (!localOpGuard.tryAcquire(LOCAL_OP_AUTH_TOKEN_KEY)) {
-        errorResponse(
-          res,
-          429,
-          'urn:ok:error:concurrent-operation',
-          'An auth operation is already in progress.',
-          { handler: HANDLE_LOCAL_OP_AUTH_TOKEN, extraHeaders: { 'Retry-After': '5' } },
-        );
-        return;
-      }
-
-      const finish = subprocessLifetime.begin();
-      try {
-        const result = await runAuthTokenSubprocess({
-          lifetime: subprocessLifetime,
-          cli: okCli,
-          host: body.host,
-          username: body.username,
-          token: body.token,
-        });
-        if (rejectShuttingDown(res, HANDLE_LOCAL_OP_AUTH_TOKEN)) return;
-        if (result.ok) {
-          onAuthCredentialLanded(getSyncEngine);
-          successResponse(
-            res,
-            200,
-            LocalOpAuthTokenSuccessSchema,
-            { host: result.host, login: result.login },
-            { handler: HANDLE_LOCAL_OP_AUTH_TOKEN },
-          );
-        } else {
-          errorResponse(res, 400, 'urn:ok:error:auth-failed', result.error, {
-            handler: HANDLE_LOCAL_OP_AUTH_TOKEN,
-          });
-        }
-      } catch (err) {
-        if (rejectShuttingDown(res, HANDLE_LOCAL_OP_AUTH_TOKEN, err)) return;
-        errorResponse(res, 500, 'urn:ok:error:auth-failed', 'Storing the token failed.', {
-          handler: HANDLE_LOCAL_OP_AUTH_TOKEN,
-          cause: err,
-        });
-      } finally {
-        localOpGuard.release(LOCAL_OP_AUTH_TOKEN_KEY);
-        finish();
-      }
-    },
-    {
-      handler: HANDLE_LOCAL_OP_AUTH_TOKEN,
-      method: 'POST',
-      preBodyGate: (req, res) =>
-        checkLocalOpSecurity(req, res, { handler: HANDLE_LOCAL_OP_AUTH_TOKEN }),
     },
   );
 
@@ -1580,12 +1042,8 @@ export function createLocalOpRoutes(
   );
 
   const routes = {
-    '/api/local-op/clone': handleLocalOpClone,
-    '/api/local-op/ok-init': handleLocalOpOkInit,
     '/api/local-op/auth/login': handleLocalOpAuthLogin,
     '/api/local-op/auth/status': handleLocalOpAuthStatus,
-    '/api/local-op/auth/pat': handleLocalOpAuthPat,
-    '/api/local-op/auth/token': handleLocalOpAuthToken,
     '/api/local-op/auth/gh-login': handleLocalOpAuthGhLogin,
     '/api/local-op/auth/cancel': handleLocalOpAuthCancel,
     '/api/local-op/auth/repos': handleLocalOpAuthRepos,

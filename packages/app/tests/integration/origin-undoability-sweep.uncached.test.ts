@@ -4,8 +4,6 @@ import { describe, expect, test } from 'vitest';
 import { isTestOnlySourceFile } from '../../../../test-support/test-only-source-file.mjs';
 
 type UndoClass =
-  | 'agent-session-um'
-  | 'agent-undo-system'
   | 'client-editor-um'
   | 'system-not-undoable'
   | 'no-undo-manager'
@@ -20,11 +18,10 @@ interface UndoRow {
 
 const ORIGIN_UNDO_CONTRACT: Record<string, UndoRow> = {
   AGENT_WRITE_ORIGIN: {
-    undo: 'agent-session-um',
+    undo: 'system-not-undoable',
     clearsSourceUndoOnModeReturn: true,
-    why: 'Typed exemplar for the agent-write origin; real writes carry the per-session session.origin. Undoable only by the server per-session UndoManager, never by a human Cmd+Z. The paired write reaches Y.Text(source), so one landing while source mode is inactive clears the source undo history on return.',
-    contract:
-      'session-undo-manager.test.ts, integration/agent-undo.test.ts, source-undo-mode-flip.test.ts',
+    why: 'Typed exemplar for the agent-write origin; real writes carry the per-session session.origin. Never undoable by a human Cmd+Z; an earlier version comes back through page history. The paired write reaches Y.Text(source), so one landing while source mode is inactive clears the source undo history on return.',
+    contract: 'write-surface-undo-exclusion.test.ts, source-undo-mode-flip.test.ts',
   },
   FILE_WATCHER_ORIGIN: {
     undo: 'system-not-undoable',
@@ -83,18 +80,10 @@ const ORIGIN_UNDO_CONTRACT: Record<string, UndoRow> = {
 
 const FACTORY_ORIGIN_ROWS: Record<string, UndoRow> = {
   createSessionOrigin: {
-    undo: 'agent-session-um',
+    undo: 'system-not-undoable',
     clearsSourceUndoOnModeReturn: true,
-    why: 'Mints the per-session frozen agent-write origin (session.origin); object-identity-unique, added to the session UndoManager trackedOrigins so only that session can undo its writes. Its paired writes reach Y.Text(source), so one landing while source mode is inactive clears the source undo history on return.',
-    contract:
-      'session-undo-manager.test.ts, integration/agent-undo.test.ts, source-undo-mode-flip.test.ts',
-  },
-  createUndoOrigin: {
-    undo: 'agent-undo-system',
-    clearsSourceUndoOnModeReturn: true,
-    why: 'Mints the per-session agent-undo origin (session.undoOrigin); filtered out of its own stack so undo-of-undo never stacks. Idle-LRU eviction destroys the session UndoManager, and a later undo gets the loud no-active-session refusal rather than a wrong-frame pop. Its undo writes reach Y.Text(source), so one landing while source mode is inactive clears the source undo history on return.',
-    contract:
-      'integration/agent-undo.test.ts, agent-sessions.eviction.test.ts, source-undo-mode-flip.test.ts',
+    why: 'Mints the per-session frozen agent-write origin (session.origin); object-identity-unique, so each write is attributed to its session. Never undoable by a human Cmd+Z; an earlier version comes back through page history. Its paired writes reach Y.Text(source), so one landing while source mode is inactive clears the source undo history on return.',
+    contract: 'agent-sessions.test.ts, source-undo-mode-flip.test.ts',
   },
 };
 
@@ -235,7 +224,7 @@ describe('origin-undoability sweep', () => {
     expect(stale).toEqual([]);
   });
 
-  test('the per-session factory write + undo origins are present', () => {
+  test('the per-session factory write origin is present', () => {
     const source = readFileSync(AGENT_SESSIONS_PATH, 'utf8');
     for (const factory of Object.keys(FACTORY_ORIGIN_ROWS)) {
       expect(source).toContain(`function ${factory}`);
@@ -259,7 +248,7 @@ describe('origin-undoability sweep', () => {
   });
 
   test('every ruling that promises a source-undo clear cites the mode-flip contract', () => {
-    expect(rowsPromisingSourceUndoClear().length).toBeGreaterThanOrEqual(10);
+    expect(rowsPromisingSourceUndoClear().length).toBeGreaterThanOrEqual(8);
     const missing = rowsPromisingSourceUndoClear()
       .filter(([, row]) => !row.contract.includes('source-undo-mode-flip.test.ts'))
       .map(([owner]) => owner);

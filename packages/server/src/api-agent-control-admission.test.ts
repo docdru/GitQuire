@@ -95,7 +95,7 @@ describe.each(routes)('$path decoded control admission', ({ path, body }) => {
     expect.soft(__formatContributorsForTests()).toBe(contributors);
   });
 
-  test('refuses without changing existing source, disk, attribution, or undo', async () => {
+  test('refuses without changing existing source, disk, or attribution', async () => {
     const docName = nextName();
     const agentId = `existing-${docName}`;
     const original = '# Existing\n\nA target stays unchanged.\n';
@@ -104,17 +104,13 @@ describe.each(routes)('$path decoded control admission', ({ path, body }) => {
       docName,
       `agent-${agentId}`,
     );
-    session.um.stopCapturing();
-    expect(session.um.undoStack.length).toBeGreaterThan(0);
     const document = Y.encodeStateAsUpdate(session.dc.document);
-    const undo = [...session.um.undoStack];
     const contributors = __formatContributorsForTests();
     const response = await post(path, { ...body(docName), agentId, summary: 'Rejected write' });
     expectRefusal(response.status, response.body);
     expect.soft(session.dc.document.getText('source').toString()).toBe(original);
     expect.soft(Y.encodeStateAsUpdate(session.dc.document)).toEqual(document);
     expect.soft(readFileSync(join(root, `${docName}.md`), 'utf8')).toBe(original);
-    expect.soft(session.um.undoStack).toEqual(undo);
     expect.soft(__formatContributorsForTests()).toBe(contributors);
   });
 });
@@ -171,7 +167,7 @@ test('allowed markdown, patch replacements and batch entries remain byte-exact o
   expect(readFileSync(join(root, `${batchName}.md`), 'utf8')).toBe(allowed);
 });
 
-test('historical pollution loads, permits clean deltas and partial repair, and survives undo and rollback', async () => {
+test('historical pollution loads, permits clean deltas and partial repair, and survives rollback', async () => {
   const docName = 'historical';
   const agentId = 'historical-repair';
   const session = await server.serverInstance.sessionManager.getSession(
@@ -195,7 +191,6 @@ test('historical pollution loads, permits clean deltas and partial repair, and s
   expect(cleanDelta.status, cleanDelta.body).toBe(200);
   const edited = polluted.replace('Before', 'Edited before');
   expect(readFileSync(join(root, `${docName}.md`), 'utf8')).toBe(edited);
-  session.um.stopCapturing();
   const repaired = await post('/api/agent-patch', {
     docName,
     agentId,
@@ -206,15 +201,6 @@ test('historical pollution loads, permits clean deltas and partial repair, and s
   expect(readFileSync(join(root, `${docName}.md`), 'utf8')).toBe(
     edited.replace(String.fromCharCode(0), '\\u0000'),
   );
-  const undone = await post('/api/agent-undo', {
-    docName,
-    agentId,
-    connectionId: `agent-${agentId}`,
-    scope: 'last',
-  });
-  expect(undone.status, undone.body).toBe(200);
-  expect(JSON.parse(undone.body)).toMatchObject({ undone: true });
-  expect(readFileSync(join(root, `${docName}.md`), 'utf8')).toBe(edited);
   const rollback = await post('/api/rollback', {
     docName,
     agentId,

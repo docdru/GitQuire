@@ -6,7 +6,7 @@ description: A non-blocking linting layer over your project's markdown — probl
 
 Content rules are a lightweight linting layer over your project's markdown. **Enable a linter for a project** and it checks your markdown as you write. Findings are **non-blocking**: they surface as warnings, never stop a save, and never gate an agent's edit.
 
-Three linters ship today. [markdownlint](/docs/advanced/content-rules/markdownlint) is the standard engine for markdown style — hard tabs, heading increments, list markers, and the rest. [Frontmatter schemas](/docs/advanced/content-rules/frontmatter) validates each doc's frontmatter against standard JSON Schema files. [OKF](/docs/plugins/okf) checks portability to the Open Knowledge Format. The system is pluggable and more linters are planned.
+Two linters ship today. [markdownlint](/docs/advanced/content-rules/markdownlint) is the standard engine for markdown style — hard tabs, heading increments, list markers, and the rest. [Frontmatter schemas](/docs/advanced/content-rules/frontmatter) validates each doc's frontmatter against standard JSON Schema files. The system is pluggable and more linters are planned.
 
 This page covers what's the same whatever linter runs; each linter's page covers its own rules and configuration.
 
@@ -170,7 +170,7 @@ Unlike `gq lint`, `gq audit` needs the wiki's process running — the links vali
 }
 ```
 
-The audit's top-level `ran` array reports the selected source families: enabled document linters plus `links` unless link validation is `off`. OKF's document and project-tree checks share the public `okf` family, so `ran` reports selection, not the number of internal validators or a pass verdict.
+The audit's top-level `ran` array reports the selected source families: enabled document linters plus `links` unless link validation is `off`. `ran` reports selection, not a pass verdict.
 
 Broken links are warnings by default. The project's `validation.links` setting — **Settings ▸ Wiki administration ▸ Preferences ▸ Content rules** — decides both whether they appear and at what severity: `warning` (the default), `error` to gate CI on them with `--errors-only`, or `off` to drop them from the plane entirely. Content-rule findings keep their own severities, so `--errors-only` covers both planes at once. Skill documents are the one exception: their link findings are always excluded, whatever this setting says, because a skill's links name files it creates only at runtime.
 
@@ -207,7 +207,7 @@ The structured content is close to `gq lint --json`, with four differences:
 | Cap fields | — | `omittedFileCount`, per-file `omittedDiagnosticCount`, `omittedWarningCount` |
 | Fix-mode keys | — | `diagnosticsArePreFix`, `reLintFailure` (only when the post-write re-lint could not report) |
 
-Everything else matches: `files[].diagnostics` with 0-based `range`, `severity`, `source`, `code`, `message`, plus `errorCount`, `warningCount`, `fileCount` on an audit, configuration or degradation `warnings`, and `ran` for the selected source families. Audit output is capped project-wide at 10 warnings, plus 10 files × 10 diagnostics per file — the text channel marks the remainder with "… and N more", the structured channel with the three cap fields above. Counts always reflect the full scan. A narrower `path` reduces competing files but does not lift per-file caps. For all lint findings in one document, call `lint({ document: "file" })`; project-tree OKF findings remain capped. With `fix: true` the summary reports what was applied and what remains: `Fixed 1 problem in docs/guide.md.` followed by the unfixable findings.
+Everything else matches: `files[].diagnostics` with 0-based `range`, `severity`, `source`, `code`, `message`, plus `errorCount`, `warningCount`, `fileCount` on an audit, configuration or degradation `warnings`, and `ran` for the selected source families. Audit output is capped project-wide at 10 warnings, plus 10 files × 10 diagnostics per file — the text channel marks the remainder with "… and N more", the structured channel with the three cap fields above. Counts always reflect the full scan. A narrower `path` reduces competing files but does not lift per-file caps. For all lint findings in one document, call `lint({ document: "file" })`. With `fix: true` the summary reports what was applied and what remains: `Fixed 1 problem in docs/guide.md.` followed by the unfixable findings.
 
 When the fix landed but the post-write re-lint could not report, the response carries `diagnosticsArePreFix: true` and explains itself in `reLintFailure`: `reason` is the machine-readable discriminant (`re-lint-threw` or `source-went-blind`) and `message` is the prose. The diagnostics and counts are then the PRE-fix set and `fixedCount` is 0, so re-run `lint` to see what remains rather than reading 0 as nothing fixed.
 
@@ -215,7 +215,7 @@ When the fix landed but the post-write re-lint could not report, the response ca
 
 The agent-side `gq audit` — content-rule problems and broken links in one read-only call, grouped by file, same 10 × 10 + 10-warning cap with `omittedWarningCount` when warnings are dropped, no fix shape. Its text and structured results both report `ran`. If the reserved-log policy withholds one or more link findings, `brokenLinkSuppression: { reason: "reserved-log-policy", count: N }` makes that filtered result explicit without exposing paths or hrefs; the text result says the same. If a selected validator degrades, its family remains in `ran` and the `warnings` channel explains why; a partial degradation may still have contributed findings.
 
-The `path` scope follows the same file, directory, extension fallback, and valid-empty rules as the CLI. To inspect omitted findings for one file, use `lint({ document: "file" })` for document lint and `links({ kind: "dead", sourceDocuments: ["file"] })` for raw dead links. The raw link query also includes links excluded by audit policy. Narrowing the audit does not remove its per-file caps, and project-tree OKF findings remain capped.
+The `path` scope follows the same file, directory, extension fallback, and valid-empty rules as the CLI. To inspect omitted findings for one file, use `lint({ document: "file" })` for document lint and `links({ kind: "dead", sourceDocuments: ["file"] })` for raw dead links. The raw link query also includes links excluded by audit policy. Narrowing the audit does not remove its per-file caps.
 
 ### Write responses
 

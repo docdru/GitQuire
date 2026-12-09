@@ -175,10 +175,7 @@ describe('GqCliCommand', () => {
 
   it.each([
     [['auth', 'login', '--json']],
-    [['auth', 'pat', '--token-stdin']],
-    [['auth', 'token']],
     [['auth', 'signout', '--host', 'github.com']],
-    [['clone', '--json', 'https://github.com/o/r.git', '/tmp/r']],
     [['start', '--port', '0']],
   ])('refuses %j on every path when a dev build falls back to the CLI on PATH', (args) => {
     const cli = GqCliCommand.resolve({ env: { GITQUIRE_CHANNEL: 'dev' } });

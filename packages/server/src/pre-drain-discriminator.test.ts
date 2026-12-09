@@ -40,7 +40,6 @@ const canon = (md: string): string => mdManager.serialize(mdManager.parse(md));
 
 interface Scenario {
   readonly id: string;
-  readonly harmful: boolean;
   readonly expectedPreDrain: boolean;
   readonly base: string;
   readonly stage: (rig: DiscriminatorRig) => PreDrainVerdict;
@@ -48,158 +47,7 @@ interface Scenario {
 
 const SCENARIOS: readonly Scenario[] = [
   {
-    id: 'U1 pending new paragraph after an agent append',
-    harmful: false,
-    expectedPreDrain: true,
-    base: FIVE_PARA,
-    stage: (rig) => {
-      rig.agentWrite('agent line', 'append');
-      rig.stageKeystroke((md) => `${md.trimEnd()}\n\nfresh keystroke`);
-      return rig.discriminateUndo();
-    },
-  },
-  {
-    id: 'U2 keystroke inside the agent-appended line',
-    harmful: true,
-    expectedPreDrain: false,
-    base: FIVE_PARA,
-    stage: (rig) => {
-      rig.agentWrite('agent line', 'append');
-      rig.stageKeystroke((md) => md.replace('agent line', 'agent XXline'));
-      return rig.discriminateUndo();
-    },
-  },
-  {
-    id: 'U3 typing in the agent-patched paragraph',
-    harmful: true,
-    expectedPreDrain: false,
-    base: FIVE_PARA,
-    stage: (rig) => {
-      rig.agentWrite(
-        canon(FIVE_PARA.replace('para two beta', 'para two beta agent-suffix')),
-        'patch',
-      );
-      rig.stageKeystroke((md) =>
-        md.replace('para two beta agent-suffix', 'para two beta agent-suffix typed'),
-      );
-      return rig.discriminateUndo();
-    },
-  },
-  {
-    id: 'U4 pending edit two blocks away from the patch target',
-    harmful: false,
-    expectedPreDrain: true,
-    base: FIVE_PARA,
-    stage: (rig) => {
-      rig.agentWrite(
-        canon(FIVE_PARA.replace('para three gamma', 'para three gamma EDIT')),
-        'patch',
-      );
-      rig.stageKeystroke((md) => md.replace('para one alpha', 'para one alpha X'));
-      return rig.discriminateUndo();
-    },
-  },
-  {
-    id: 'U5 pending edit in the adjacent block',
-    harmful: false,
-    expectedPreDrain: true,
-    base: FIVE_PARA,
-    stage: (rig) => {
-      rig.agentWrite(
-        canon(FIVE_PARA.replace('para three gamma', 'para three gamma EDIT')),
-        'patch',
-      );
-      rig.stageKeystroke((md) => md.replace('para two beta', 'para two beta X'));
-      return rig.discriminateUndo();
-    },
-  },
-  {
-    id: 'U6 pending edit in the last paragraph, agent appended after',
-    harmful: false,
-    expectedPreDrain: true,
-    base: FIVE_PARA,
-    stage: (rig) => {
-      rig.agentWrite('agent line', 'append');
-      rig.stageKeystroke((md) => md.replace('para five epsilon', 'para five epsilon X'));
-      return rig.discriminateUndo();
-    },
-  },
-  {
-    id: 'U7 non-contiguous pending (first + last), target the middle',
-    harmful: true,
-    expectedPreDrain: false,
-    base: FIVE_PARA,
-    stage: (rig) => {
-      rig.agentWrite(
-        canon(FIVE_PARA.replace('para three gamma', 'para three gamma EDIT')),
-        'patch',
-      );
-      rig.stageKeystroke((md) =>
-        md
-          .replace('para one alpha', 'para one alpha X')
-          .replace('para five epsilon', 'para five epsilon X'),
-      );
-      return rig.discriminateUndo();
-    },
-  },
-  {
-    id: 'U8a empty doc, keystroke inside the agent first block',
-    harmful: true,
-    expectedPreDrain: false,
-    base: '',
-    stage: (rig) => {
-      rig.agentWrite('first block', 'append');
-      rig.stageKeystroke((md) => md.replace('first block', 'first XXblock'));
-      return rig.discriminateUndo();
-    },
-  },
-  {
-    id: 'U8b empty doc, pending new paragraph after the agent first block',
-    harmful: false,
-    expectedPreDrain: true,
-    base: '',
-    stage: (rig) => {
-      rig.agentWrite('first block', 'append');
-      rig.stageKeystroke((md) => `${md.trimEnd()}\n\nfresh keystroke`);
-      return rig.discriminateUndo();
-    },
-  },
-  {
-    id: 'U9 target spans two blocks, pending in an adjacent block',
-    harmful: false,
-    expectedPreDrain: true,
-    base: FIVE_PARA,
-    stage: (rig) => {
-      rig.agentWrite(
-        canon(
-          FIVE_PARA.replace(
-            'para two beta\n\npara three gamma',
-            'para two BETA\n\npara three GAMMA',
-          ),
-        ),
-        'patch',
-      );
-      rig.stageKeystroke((md) => md.replace('para four delta', 'para four delta X'));
-      return rig.discriminateUndo();
-    },
-  },
-  {
-    id: 'U10 pending pure-insert between distant blocks',
-    harmful: false,
-    expectedPreDrain: true,
-    base: FIVE_PARA,
-    stage: (rig) => {
-      rig.agentWrite(
-        canon(FIVE_PARA.replace('para five epsilon', 'para five epsilon EDIT')),
-        'patch',
-      );
-      rig.stageKeystroke((md) => md.replace('para one alpha', 'para one alpha\n\ninserted para'));
-      return rig.discriminateUndo();
-    },
-  },
-  {
     id: 'E1 second agent append, pending appended paragraph',
-    harmful: false,
     expectedPreDrain: true,
     base: FIVE_PARA,
     stage: (rig) => {
@@ -210,7 +58,6 @@ const SCENARIOS: readonly Scenario[] = [
   },
   {
     id: 'E2 agent patch of the paragraph the user is typing in',
-    harmful: false,
     expectedPreDrain: false,
     base: FIVE_PARA,
     stage: (rig) => {
@@ -236,7 +83,6 @@ describe('cost gate: cheap fail-closed guards short-circuit before the localizer
   const baseInput = {
     body: 'para one\n\npara two',
     fragmentPmJson: {},
-    fmPrefixLen: 0,
     mdManager: throwingMdManager,
     lineEnding: '\n',
     op: { kind: 'agent-write', composedBody: 'x', writeKind: 'prepend' } as const,
@@ -276,7 +122,6 @@ describe('cost gate: cheap fail-closed guards short-circuit before the localizer
       witnessMatched: true,
       body,
       fragmentPmJson: mdManager.parse('para one!\n\npara two\n\npara three\n'),
-      fmPrefixLen: 0,
       mdManager,
       lineEnding: '\r\n',
       op: { kind: 'agent-write', writeKind: 'append' },
@@ -298,7 +143,6 @@ describe('cost gate: cheap fail-closed guards short-circuit before the localizer
       witnessMatched: true,
       body,
       fragmentPmJson: mdManager.parse('Alpha.\n\nBeta.\n'),
-      fmPrefixLen: '---\r\ntitle: t\r\n---\r\n'.length,
       mdManager,
       lineEnding: '\r\n',
       op: { kind: 'agent-write', writeKind: 'append' },
@@ -318,17 +162,6 @@ describe('same-block discriminator corpus (splice+graze)', () => {
   it.each(SCENARIOS)('$id → classified as measured', async (scenario) => {
     const verdict = await runScenario(scenario);
     expect(verdict.preDrain).toBe(scenario.expectedPreDrain);
-  });
-
-  it('zero-harmful-direction bar: no measured-harmful scenario is admitted to pre-drain', async () => {
-    const harmful = SCENARIOS.filter((s) => s.harmful);
-    for (const scenario of harmful) {
-      const verdict = await runScenario(scenario);
-      expect(
-        verdict.preDrain,
-        `harmful scenario admitted to pre-drain: ${scenario.id} (${verdict.reason})`,
-      ).toBe(false);
-    }
   });
 });
 
@@ -429,7 +262,6 @@ describe('full-body-overwrite positions are structurally inert', () => {
         body,
         fragmentPmJson: pendingFragment,
         witnessMatched: true,
-        fmPrefixLen: 0,
         op: { kind: 'agent-write', writeKind: position },
         mdManager,
         lineEnding: '\n',
@@ -446,7 +278,6 @@ describe('full-body-overwrite positions are structurally inert', () => {
       body,
       fragmentPmJson: pendingFragment,
       witnessMatched: true,
-      fmPrefixLen: 0,
       op: { kind: 'agent-write', writeKind: 'append' },
       mdManager,
       lineEnding: '\n',

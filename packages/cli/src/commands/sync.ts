@@ -32,7 +32,7 @@ import {
   formatDeclaredAccountMiss,
   resolveCloneAuth,
   resolveSelfCliArgs,
-} from './clone.ts';
+} from './git-remote-auth.ts';
 
 function emit(json: boolean, obj: Record<string, unknown>): void {
   if (json) process.stdout.write(`${JSON.stringify(obj)}\n`);
@@ -209,7 +209,7 @@ function describeSignInUsed(
     case 'scope-mismatch': {
       const rescope = viaGh
         ? `run: gh auth refresh --hostname ${host} --scopes repo`
-        : `create a token with that scope at https://${host}/settings/tokens and run: ${currentCliCommandName()} auth pat --host ${host}`;
+        : `sign in again with: ${currentCliCommandName()} auth login --host ${host}`;
       return `${used} If its token is missing a required OAuth scope, likely repo, ${rescope}`;
     }
     case 'ssh-auth':

@@ -22,7 +22,6 @@ import { getCliLogger, initCliLogger } from './cli-logger.ts';
 import { auditCommand } from './commands/audit.ts';
 import { authCommand } from './commands/auth/index.ts';
 import { cleanCommand } from './commands/clean.ts';
-import { cloneCommand } from './commands/clone.ts';
 import { commentsCommand } from './commands/comments.ts';
 import { configCommand, shouldAnnounceRemovedKeys } from './commands/config.ts';
 import { embeddingsCommand } from './commands/embeddings/index.ts';
@@ -97,8 +96,7 @@ program
     const actionName = actionCommand.name();
     if (
       actionOpts.json === true &&
-      (actionName === 'clone' ||
-        actionName === 'init' ||
+      (actionName === 'init' ||
         (actionName === 'status' && actionCommand.parent?.name() === 'embeddings'))
     ) {
       loggerFactory.configure({ pinoConfig: { consoleDestination: 2 } });
@@ -183,8 +181,6 @@ program.addCommand(configCommand());
 program.addCommand(authCommand(getCliLogger));
 
 program.addCommand(embeddingsCommand());
-
-program.addCommand(cloneCommand(() => resolvedConfig));
 
 program.addCommand(syncCommand(() => resolvedConfig));
 program.addCommand(pushCommand(() => resolvedConfig));

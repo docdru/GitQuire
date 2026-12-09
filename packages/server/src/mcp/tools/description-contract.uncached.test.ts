@@ -134,8 +134,7 @@ test('validation family and coverage pins survive on the served descriptions', (
     expect(text).not.toContain('scoped to a folder or file to see what was omitted');
   }
   expect(audit).toContain('may still have contributed findings');
-  expect(audit).toContain('document and project-tree OKF checks here');
-  expect(lint).toContain('Project-tree OKF checks and link validation run only through');
+  expect(lint).toContain('Link validation runs only through audit');
 });
 
 test('formerly CI-skipped navigation, validation and summary pins execute against the listing', () => {
@@ -257,7 +256,6 @@ test('published scope guidance preserves selection, error, empty-scope and trunc
     'valid zero-document scopes exit 0',
     'zero documents checked and an informational warning',
     'does not lift per-file caps',
-    'Project-tree OKF findings in MCP audit results remain capped',
   ])
     expect(reference).toContain(pin);
   for (const pin of [
@@ -267,7 +265,6 @@ test('published scope guidance preserves selection, error, empty-scope and trunc
     'exits with code 1, before `--fix` can change files',
     'zero findings, an informational warning, and exit code 0',
     'RFC 9457 problem response object',
-    'project-tree OKF findings remain capped',
   ])
     expect(overview).toContain(pin);
 });
@@ -299,7 +296,6 @@ function withoutGitConflictSections(markdown: string): string {
 function agentFacingGuidance(root: string): Array<{ path: string; text: string }> {
   const docs = [
     'docs/content/reference/mcp.mdx',
-    'docs/content/features/agent-activity.mdx',
     ...['docs/content/integrations', 'docs/content/remote-control']
       .filter((dir) => existsSync(join(root, dir)))
       .flatMap((dir) =>
