@@ -721,9 +721,6 @@ msgstr "يوجد بالفعل قالب باسم <0>{trimmedSlug}</0> هنا. ا�
 msgid "A title, description, tags — anything that describes this folder."
 msgstr "عنوان، وصف، وسوم — أي شيء يصف هذا المجلد."
 
-msgid "A token added here only applies to HTTPS remotes, and this project's remote doesn't use HTTPS."
-msgstr "الرمز المضاف هنا ينطبق فقط على المستودعات البعيدة عبر HTTPS، والمستودع البعيد لهذا المشروع لا يستخدم HTTPS."
-
 msgid "A variable needs two braces on each side, such as {filenameVariable}."
 msgstr "يحتاج المتغير إلى قوسين معقوفين على كل جانب، مثل {filenameVariable}."
 
@@ -759,9 +756,6 @@ msgstr "قبول حذفهم"
 
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
-
-msgid "Access token"
-msgstr "رمز الوصول"
 
 msgid "Action item"
 msgstr ""
@@ -813,9 +807,6 @@ msgstr "إضافة حزمة بداية"
 
 msgid "Add a wiki"
 msgstr "إضافة ويكي"
-
-msgid "Add an access token for a GitLab, Gitea, Bitbucket, Azure DevOps or self-hosted git server. Without one, git uses the credentials it already has saved for that host; with one, GitQuire uses the token instead."
-msgstr "أضف رمز وصول لخادم GitLab أو Gitea أو Bitbucket أو Azure DevOps أو خادم git مستضاف ذاتيًا. بدونه، يستخدم git بيانات الاعتماد المحفوظة لديه لهذا المضيف؛ ومعه، يستخدم GitQuire الرمز بدلًا منها."
 
 msgid "Add an API key"
 msgstr ""
@@ -886,9 +877,6 @@ msgstr "إضافة وسم"
 msgid "Add the next matching source selection."
 msgstr "أضف تحديد المصدر المطابق التالي."
 
-msgid "Add token"
-msgstr "إضافة رمز"
-
 msgid "Add value"
 msgstr "إضافة قيمة"
 
@@ -897,9 +885,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "أُضيف"
-
-msgid "Adding"
-msgstr "يجري الإضافة"
 
 msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
 msgstr "اضبط حجم طلب الفهرسة ومهلته لخوادم التضمينات البطيئة أو المحدودة الذاكرة. ينبغي لمعظم الإعدادات الإبقاء على القيم الافتراضية."
@@ -1165,9 +1150,6 @@ msgstr "المرفقات"
 msgid "Authenticated as {login}."
 msgstr "تمت المصادقة باسم {login}."
 
-msgid "Authentication failed for this git host. Add a token for it in Settings, or replace the one stored."
-msgstr "فشلت المصادقة مع مضيف git هذا. أضف رمزًا له في الإعدادات، أو استبدل الرمز المخزّن."
-
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "محتوى مرجعي؛ يُعكس حرفيًا في كل مكان يُشار إليه فيه."
 
@@ -1277,10 +1259,6 @@ msgstr "عنوان قسم كبير."
 msgid "Bird wiki"
 msgstr "ويكي الطيور"
 
-msgctxt "settings search keyword"
-msgid "Bitbucket"
-msgstr "Bitbucket"
-
 msgid "Blank note"
 msgstr "ملاحظة فارغة"
 
@@ -1337,9 +1315,6 @@ msgstr ""
 
 msgid "Browse hundreds of themes"
 msgstr "تصفّح مئات السمات"
-
-msgid "Browse your repos:"
-msgstr "استعرض مستودعاتك:"
 
 msgid "Build a competitor research knowledge base. Start with an overview page, then add cross-linked pages for each competitor, their products and pricing, and the sources behind every claim."
 msgstr "ابنِ قاعدة معرفة لبحث المنافسين. ابدأ بصفحة نظرة عامة، ثم أضف صفحات مترابطة لكل منافس، ومنتجاته وأسعاره، والمصادر وراء كل ادعاء."
@@ -1477,9 +1452,6 @@ msgstr "يجري التحقق من التحديثات"
 msgid "Checking links"
 msgstr "جارٍ التحقق من الروابط"
 
-msgid "Checking out files"
-msgstr "يجري سحب الملفات"
-
 msgid "Checking sign-in status"
 msgstr "يجري التحقق من حالة تسجيل الدخول"
 
@@ -1557,36 +1529,6 @@ msgstr "انقر لإضافتها وتعبئتها"
 
 msgid "Click to expand"
 msgstr "انقر للتوسيع"
-
-msgid "Clone"
-msgstr "استنساخ"
-
-msgid "Clone complete — opening project"
-msgstr "اكتمل الاستنساخ — يجري فتح المشروع"
-
-msgid "Clone failed — check the URL and try again ({status})"
-msgstr "فشل الاستنساخ — تحقق من الرابط وحاول مرة أخرى ({status})"
-
-msgid "Clone failed — connection error"
-msgstr "فشل الاستنساخ — خطأ في الاتصال"
-
-msgid "Clone failed — empty response body"
-msgstr "فشل الاستنساخ — نص الاستجابة فارغ"
-
-msgid "Clone failed: {cloneError}"
-msgstr "فشل الاستنساخ: {cloneError}"
-
-msgid "Clone failed: {title}"
-msgstr "فشل الاستنساخ: {title}"
-
-msgid "Clone from GitHub"
-msgstr "استنساخ من GitHub"
-
-msgid "Clone stream ended unexpectedly — check if the clone completed"
-msgstr "انتهى بث الاستنساخ على نحو غير متوقع — تحقق مما إذا كان الاستنساخ قد اكتمل"
-
-msgid "Cloning"
-msgstr "يجري الاستنساخ"
 
 msgid "Close"
 msgstr "إغلاق"
@@ -1723,9 +1665,6 @@ msgstr "المجتمع"
 msgid "Competitor research"
 msgstr "بحث المنافسين"
 
-msgid "Complete"
-msgstr "مكتمل"
-
 msgid "Component boundary navigation"
 msgstr "التنقل بين حدود المكوّنات"
 
@@ -1761,9 +1700,6 @@ msgstr "التعارضات"
 
 msgid "Conflicts remaining: {liveRemaining}."
 msgstr "التعارضات المتبقية: {liveRemaining}."
-
-msgid "Connect"
-msgstr "اتصال"
 
 msgid "Connect a GitHub account to browse and publish GitHub repositories."
 msgstr "اربط حساب GitHub لاستعراض مستودعات GitHub ونشرها."
@@ -1830,9 +1766,6 @@ msgstr "قواعد المحتوى"
 
 msgid "Content rules not yet loaded — try again in a moment"
 msgstr "لم تُحمَّل قواعد المحتوى بعد — أعد المحاولة بعد قليل"
-
-msgid "Continue in browser"
-msgstr "المتابعة في المتصفح"
 
 msgid "Convert"
 msgstr "تحويل"
@@ -2214,9 +2147,6 @@ msgstr "أنشئ ملفًا من سياق المستند أو المجلد ال�
 
 msgid "Create a new list item from the current list item."
 msgstr "أنشئ عنصر قائمة جديدًا من عنصر القائمة الحالي."
-
-msgid "Create a token on {host}"
-msgstr "أنشئ رمزًا على {host}"
 
 msgid "Create and open"
 msgstr ""
@@ -2858,9 +2788,6 @@ msgstr ""
 msgid "Enter a number of seconds between {minimum} and {maximum}."
 msgstr "أدخل عددًا من الثواني بين {minimum} و{maximum}."
 
-msgid "Enter a repository URL or owner/repo"
-msgstr "أدخل رابط مستودع أو owner/repo"
-
 msgid "Enter a title for this template."
 msgstr "أدخل عنوانًا لهذا القالب."
 
@@ -2881,9 +2808,6 @@ msgstr "أدخل 3 أحرف على الأقل للبحث حسب المعنى."
 
 msgid "Enter it again"
 msgstr ""
-
-msgid "Enter the host name git connects to, with an optional :port and no scheme or path, for example git.example.com."
-msgstr "أدخل اسم المضيف الذي يتصل به git، مع :port اختياري ودون مخطط أو مسار، مثل git.example.com."
 
 msgctxt "settings search keyword"
 msgid "enterprise"
@@ -3140,9 +3064,6 @@ msgstr "فشل حفظ إعداد السمة"
 
 msgid "Failed to start sign-in — try again"
 msgstr "فشل بدء تسجيل الدخول — أعد المحاولة"
-
-msgid "Failed to store the token — try again"
-msgstr "فشل تخزين الرمز — أعد المحاولة"
 
 msgid "Failed to update attachment location — {detail}"
 msgstr "فشل تحديث موقع المرفقات — {detail}"
@@ -3430,10 +3351,6 @@ msgstr "تسجيل الدخول إلى GitHub مفقود أو منتهي الص�
 msgid "github.com is always recognized, so it doesn't need to be added."
 msgstr "يُتعرَّف على github.com دائمًا، لذا لا حاجة إلى إضافته."
 
-msgctxt "settings search keyword"
-msgid "GitLab"
-msgstr "GitLab"
-
 msgid "GitQuire can't sign in to GitHub for this project."
 msgstr "لا يمكن لـ GitQuire تسجيل الدخول إلى GitHub لهذا المشروع."
 
@@ -3442,9 +3359,6 @@ msgstr ""
 
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
-
-msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "لا يملك GitQuire أي بيانات اعتماد مخزّنة لهذا المضيف. أضف رمزًا في الإعدادات، أو دع git يستخدم بيانات الاعتماد الموجودة لديه بالفعل."
 
 msgid "GitQuire is using this GitHub account."
 msgstr "يستخدم GitQuire حساب GitHub هذا."
@@ -3659,9 +3573,6 @@ msgstr "شريط أقراص أفقي مع اللوحة النشطة أدناه؛
 msgid "Horizontal rule that divides sections."
 msgstr "خط أفقي يفصل بين الأقسام."
 
-msgid "Host"
-msgstr "المضيف"
-
 msgid "Hotkeys"
 msgstr "اختصارات المفاتيح"
 
@@ -3688,9 +3599,6 @@ msgstr "HTML"
 
 msgid "HTML preview"
 msgstr "معاينة HTML"
-
-msgid "https://github.com/owner/repo or owner/repo"
-msgstr "https://github.com/owner/repo أو owner/repo"
 
 msgid "Hubs"
 msgstr "المحاور"
@@ -3821,9 +3729,6 @@ msgstr "فشلت التهيئة: {errorDetail}"
 msgid "Initialize starter pack"
 msgstr "تهيئة حزمة البداية"
 
-msgid "Initializing project"
-msgstr "تجري تهيئة المشروع"
-
 msgid "Inline code"
 msgstr "كود مضمَّن"
 
@@ -3883,9 +3788,6 @@ msgstr ""
 
 msgid "Insert, delete, move, copy, and indent source editor lines through CodeMirror's default keymap."
 msgstr "أدرج أسطر محرر المصدر واحذفها وانقلها وانسخها وأزحها عبر خريطة مفاتيح CodeMirror الافتراضية."
-
-msgid "Install the gh CLI"
-msgstr "ثبّت واجهة gh السطرية"
 
 msgid "Invalid color value"
 msgstr "قيمة لون غير صالحة"
@@ -4151,9 +4053,6 @@ msgstr "يجري تحميل المعاينة"
 msgid "Loading relation names"
 msgstr ""
 
-msgid "Loading repositories"
-msgstr "يجري تحميل المستودعات"
-
 msgid "Loading settings"
 msgstr "يجري تحميل الإعدادات"
 
@@ -4192,9 +4091,6 @@ msgstr "تعذّر مسح بيانات التعاون المحلية لـ «{doc
 
 msgid "Local commits are keeping this copy from updating"
 msgstr "تمنع الإيداعات المحلية هذه النسخة من التحديث"
-
-msgid "Local path"
-msgstr "مسار محلي"
 
 msgid "Lone ! — negation needs a pattern after it."
 msgstr ""
@@ -4709,9 +4605,6 @@ msgstr "لا تغييرات في المحتوى في هذه النسخة."
 msgid "No content changes in this version"
 msgstr "لا تغييرات في المحتوى في هذه النسخة"
 
-msgid "No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "لا توجد بيانات اعتماد مخزّنة لمضيف git هذا. أضف رمزًا في الإعدادات، أو دع git يستخدم بيانات الاعتماد الموجودة لديه بالفعل."
-
 msgid "No disconnected pages. Pages appear here only when they have no incoming and no outgoing graph edges."
 msgstr "لا توجد صفحات منفصلة. تظهر الصفحات هنا فقط عندما لا تكون لها حواف واردة ولا صادرة في الرسم البياني."
 
@@ -4802,9 +4695,6 @@ msgstr "لا توجد مستندات مطابقة"
 msgid "No matching paths"
 msgstr "لا توجد مسارات مطابقة"
 
-msgid "No matching repositories."
-msgstr "لا توجد مستودعات مطابقة."
-
 msgid "No mentions in pages match."
 msgstr ""
 
@@ -4876,9 +4766,6 @@ msgstr ""
 
 msgid "No relation is named like \"{trimmed}\" yet. Keep typing to use it as a new one."
 msgstr ""
-
-msgid "No repositories found on your GitHub account."
-msgstr "لم يُعثر على مستودعات في حساب GitHub الخاص بك."
 
 msgid "no response"
 msgstr "لا استجابة"
@@ -5234,20 +5121,11 @@ msgstr ""
 msgid "Opening the live wiki…"
 msgstr ""
 
-msgid "Opens a folder picker to choose where to clone the repository."
-msgstr "يفتح منتقي مجلدات لاختيار مكان استنساخ المستودع."
-
 msgid "Opens in a new tab"
 msgstr "يفتح في تبويب جديد"
 
 msgid "or create a new file <0/>"
 msgstr "أو أنشئ ملفًا جديدًا <0/>"
-
-msgid "or paste a token"
-msgstr "أو الصق رمزًا"
-
-msgid "Or to use browser sign-in instead:"
-msgstr "أو لاستخدام تسجيل الدخول عبر المتصفح بدلًا من ذلك:"
 
 msgid "Ordered list"
 msgstr "قائمة مرتّبة"
@@ -5272,9 +5150,6 @@ msgstr "اليتامى"
 
 msgid "Other (plain JSON)"
 msgstr ""
-
-msgid "Other Git hosts"
-msgstr "مضيفات Git أخرى"
 
 msgid "Other wikis, {0} unread"
 msgstr "ويكيات أخرى، {0} غير مقروءة"
@@ -5390,9 +5265,6 @@ msgstr "فشل التحليل"
 msgid "Paste a base16 theme"
 msgstr "الصق سمة base16"
 
-msgid "Paste a personal access token for <0>{host}</0>."
-msgstr "الصق رمز وصول شخصيًا لـ <0>{host}</0>."
-
 msgid "Paste duplicate"
 msgstr "لصق نسخة"
 
@@ -5404,9 +5276,6 @@ msgstr "الصق رابط صورة أو انقر «رفع»"
 
 msgid "Paste link"
 msgstr "لصق الرابط"
-
-msgid "Paste URL, owner/repo, or search your repos"
-msgstr "الصق رابطًا أو owner/repo، أو ابحث في مستودعاتك"
 
 msgid "Paste was incomplete — {chunksCompleted} of {totalChunks} chunks landed.{restoreSuffix}"
 msgstr "كان اللصق ناقصًا — وصل {chunksCompleted} من {totalChunks} مقطع.{restoreSuffix}"
@@ -5471,9 +5340,6 @@ msgstr "أداء"
 
 msgid "Person"
 msgstr ""
-
-msgid "Personal access token"
-msgstr "رمز وصول شخصي"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "خاص بهذا الجهاز. ينطبق على كل مشروع تفتحه هنا ولا يُشارك مع المتعاونين أبدًا."
@@ -5583,9 +5449,6 @@ msgstr ""
 msgid "Private"
 msgstr "خاص"
 
-msgid "Private repository"
-msgstr "مستودع خاص"
-
 msgid "Problem indicators in the file explorer"
 msgstr "مؤشرات المشكلات في مستعرض الملفات"
 
@@ -5654,9 +5517,6 @@ msgstr "مؤقت"
 
 msgid "Public"
 msgstr "عام"
-
-msgid "Public repository"
-msgstr "مستودع عام"
 
 msgid "Publish"
 msgstr "نشر"
@@ -5796,9 +5656,6 @@ msgstr "مجلدات وقوالب جاهزة لتبدأ بسرعة. اختر ح�
 msgid "Ready?"
 msgstr ""
 
-msgid "Receiving objects"
-msgstr "يجري استقبال الكائنات"
-
 msgid "Recently closed"
 msgstr ""
 
@@ -5810,9 +5667,6 @@ msgstr "إعادة الاتصال مطلوبة"
 
 msgid "Reconnect required to keep syncing."
 msgstr "يلزم إعادة الاتصال لمتابعة المزامنة."
-
-msgid "Reconnect required to keep syncing. Add a token for this host in Settings, or replace the one stored."
-msgstr "يلزم إعادة الاتصال لمتابعة المزامنة. أضف رمزًا لهذا المضيف في الإعدادات، أو استبدل الرمز المخزّن."
 
 msgid "Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host."
 msgstr "يلزم إعادة الاتصال لمتابعة المزامنة. تحقق من مفتاح SSH أو بيانات الاعتماد المحفوظة التي يستخدمها git لهذا المضيف."
@@ -5940,9 +5794,6 @@ msgstr "خطأ في العرض"
 msgid "Rendered"
 msgstr "معروض"
 
-msgid "Reopen this window to sign in with your browser"
-msgstr "أعد فتح هذه النافذة لتسجيل الدخول عبر متصفحك"
-
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -6069,9 +5920,6 @@ msgstr "احسم التعارض في {files} قبل الحذف."
 
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "احسم التعارض في {files} و{overflow} ملفات أخرى قبل الحذف."
-
-msgid "Resolving deltas"
-msgstr "يجري حل الفروق"
 
 msgid "Resources"
 msgstr "الموارد"
@@ -6811,9 +6659,6 @@ msgstr "محتوى البداية"
 msgid "starter pack"
 msgstr "حزمة بداية"
 
-msgid "Starting clone"
-msgstr "يجري بدء الاستنساخ"
-
 msgid "Starting sign-in flow"
 msgstr "يجري بدء تدفق تسجيل الدخول"
 
@@ -7147,6 +6992,9 @@ msgstr ""
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr ""
 
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr "بيانات الاعتماد التي يستخدمها git لهذا المضيف تفتقر إلى الأذونات اللازمة للدفع."
+
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "الفرع الافتراضي محمي — يتطلب الدفع طلب سحب."
 
@@ -7294,9 +7142,6 @@ msgstr "توقّف الخادم."
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
 
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "ينقص الرمز المخزّن الصلاحيات التي يحتاجها هذا المضيف للدفع."
-
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "وضع المزامنة الذي يبدأ به زملاؤك عند فتح هذا المشروع لأول مرة. يُحفظ في إعدادات GitQuire الخاصة بالمشروع، لذا لا يصل إليهم إلا عندما تكون مشاركة الإعدادات أدناه مضبوطة على مشترك."
 
@@ -7305,12 +7150,6 @@ msgstr "اسم ملف القالب (بدون `.md`)."
 
 msgid "The test message was not posted: {0}"
 msgstr ""
-
-msgid "The token needs the repo and read:user scopes."
-msgstr "يحتاج الرمز إلى نطاقي repo وread:user."
-
-msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
-msgstr "اسم المستخدم الذي يرسله git مع الرمز. بعض المضيفات تتوقع قيمة ثابتة: اكتب <0>x-bitbucket-api-token-auth</0> لرمز API في Bitbucket، أو <1>x-token-auth</1> لرمز وصول المستودع أو مساحة العمل في Bitbucket، أو <2>oauth2</2> في GitLab. في Gitea، استخدم اسم المستخدم الخاص بك في Gitea. يقبل Azure DevOps أي قيمة."
 
 msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
 msgstr ""
@@ -7591,9 +7430,6 @@ msgstr ""
 msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
-msgid "This window can't store a token — open Settings from the main app window."
-msgstr "لا تستطيع هذه النافذة تخزين رمز — افتح الإعدادات من نافذة التطبيق الرئيسية."
-
 msgid "Timeline"
 msgstr "الخط الزمني"
 
@@ -7684,13 +7520,6 @@ msgstr "بدّل تنسيق التسطير."
 
 msgid "Toggles the pattern {0}/**"
 msgstr "يبدّل النمط {0}/**"
-
-msgctxt "settings search keyword"
-msgid "token"
-msgstr "رمز"
-
-msgid "Token stored for {login} on {host}. To remove it, run <0>{cliCommand} auth signout --host {host}</0>."
-msgstr "تم تخزين الرمز لـ {login} على {host}. لإزالته، شغّل <0>{cliCommand} auth signout --host {host}</0>."
 
 msgid "Tokens and connected apps"
 msgstr ""
@@ -7974,9 +7803,6 @@ msgstr "استخدم الامتداد .yaml أو .yml بأحرف صغيرة"
 msgid "Use a starter pack"
 msgstr "استخدم حزمة بداية"
 
-msgid "Use a token instead"
-msgstr "استخدم رمزًا بدلًا من ذلك"
-
 msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
 msgstr "استخدم رابط https:// — لا يُسمح بـ http:// إلا لنقاط نهاية loopback."
 
@@ -8012,9 +7838,6 @@ msgstr "المستخدم"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "إضافات المستخدم خاصة بهذا الجهاز — شغّلها أو أوقفها هنا. تحصل كل إضافة مفعّلة على صفحتها الخاصة تحت «الإضافات» في الشريط الجانبي للإعدادات."
-
-msgid "Username"
-msgstr "اسم المستخدم"
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "يُستخدم متغير البيئة <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (مُدار خارج GitQuire)."
@@ -8334,9 +8157,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "عنوان URL البعيد لديك يشير إلى {declaredLogin}، لكن تعذّر استخدام بيانات اعتماد ذلك الحساب."
-
-msgid "Your repositories"
-msgstr "مستودعاتك"
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "تُرسل استعلامات بحثك والنص الكامل للصفحات المطابقة إلى مزوّد التضمينات لديك (OpenAI افتراضيًا) لحساب التضمينات."

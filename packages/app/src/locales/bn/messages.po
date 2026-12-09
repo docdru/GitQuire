@@ -717,9 +717,6 @@ msgstr "<0>{trimmedSlug}</0> নামের একটি টেমপ্লে�
 msgid "A title, description, tags — anything that describes this folder."
 msgstr "একটি শিরোনাম, বিবরণ, ট্যাগ — এই ফোল্ডারকে বর্ণনা করে এমন যা কিছু।"
 
-msgid "A token added here only applies to HTTPS remotes, and this project's remote doesn't use HTTPS."
-msgstr "এখানে যোগ করা টোকেন শুধু HTTPS রিমোটে প্রযোজ্য, আর এই প্রকল্পের রিমোট HTTPS ব্যবহার করে না।"
-
 msgid "A variable needs two braces on each side, such as {filenameVariable}."
 msgstr "একটি ভেরিয়েবলের প্রতিটি পাশে দুটি বন্ধনী লাগে, যেমন {filenameVariable}।"
 
@@ -755,9 +752,6 @@ msgstr "তাদের মুছে ফেলা গ্রহণ করুন"
 
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
-
-msgid "Access token"
-msgstr "প্রবেশ টোকেন"
 
 msgid "Action item"
 msgstr ""
@@ -809,9 +803,6 @@ msgstr "একটি স্টার্টার প্যাক যোগ ক�
 
 msgid "Add a wiki"
 msgstr "উইকি যোগ করুন"
-
-msgid "Add an access token for a GitLab, Gitea, Bitbucket, Azure DevOps or self-hosted git server. Without one, git uses the credentials it already has saved for that host; with one, GitQuire uses the token instead."
-msgstr "GitLab, Gitea, Bitbucket, Azure DevOps বা স্ব-হোস্ট করা git সার্ভারের জন্য একটি প্রবেশ টোকেন যোগ করুন। টোকেন না থাকলে git ওই হোস্টের জন্য আগে থেকে সংরক্ষিত শংসাপত্র ব্যবহার করে; টোকেন থাকলে GitQuire তার বদলে টোকেনটি ব্যবহার করে।"
 
 msgid "Add an API key"
 msgstr ""
@@ -882,9 +873,6 @@ msgstr "ট্যাগ যোগ করুন"
 msgid "Add the next matching source selection."
 msgstr "পরবর্তী মিলে যাওয়া সোর্স নির্বাচন যোগ করুন।"
 
-msgid "Add token"
-msgstr "টোকেন যোগ করুন"
-
 msgid "Add value"
 msgstr "মান যোগ করুন"
 
@@ -893,9 +881,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "যোগ করা হয়েছে"
-
-msgid "Adding"
-msgstr "যোগ করা হচ্ছে"
 
 msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
 msgstr "ধীর বা কম মেমোরির এমবেডিং সার্ভারের জন্য ইনডেক্সিং অনুরোধের আকার ও সময়সীমা সমন্বয় করুন। বেশিরভাগ ক্ষেত্রে ডিফল্ট মানই রাখা উচিত।"
@@ -1161,9 +1146,6 @@ msgstr "সংযুক্তি"
 msgid "Authenticated as {login}."
 msgstr "{login} হিসেবে প্রমাণীকৃত।"
 
-msgid "Authentication failed for this git host. Add a token for it in Settings, or replace the one stored."
-msgstr "এই git হোস্টের জন্য প্রমাণীকরণ ব্যর্থ হয়েছে। সেটিং-এ এর জন্য একটি টোকেন যোগ করুন, নয়তো সংরক্ষিত টোকেনটি বদলে দিন।"
-
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "প্রামাণিক বিষয়বস্তু; যেখানেই উল্লেখ করা হোক হুবহু প্রতিফলিত।"
 
@@ -1273,10 +1255,6 @@ msgstr "বড় বিভাগ শিরোনাম।"
 msgid "Bird wiki"
 msgstr "পাখি উইকি"
 
-msgctxt "settings search keyword"
-msgid "Bitbucket"
-msgstr "Bitbucket"
-
 msgid "Blank note"
 msgstr "খালি নোট"
 
@@ -1333,9 +1311,6 @@ msgstr ""
 
 msgid "Browse hundreds of themes"
 msgstr "শত শত থিম দেখুন"
-
-msgid "Browse your repos:"
-msgstr "আপনার রিপোজিটরি ব্রাউজ করুন:"
 
 msgid "Build a competitor research knowledge base. Start with an overview page, then add cross-linked pages for each competitor, their products and pricing, and the sources behind every claim."
 msgstr "প্রতিযোগী গবেষণার একটি জ্ঞানভাণ্ডার গড়ুন। একটি সংক্ষিপ্তসার পাতা দিয়ে শুরু করুন, তারপর প্রতিটি প্রতিযোগী, তাদের পণ্য ও মূল্য, এবং প্রতিটি দাবির পেছনের উৎসের জন্য পরস্পর-যুক্ত পাতা যোগ করুন।"
@@ -1473,9 +1448,6 @@ msgstr "হালনাগাদ দেখা হচ্ছে"
 msgid "Checking links"
 msgstr "লিংক যাচাই করা হচ্ছে"
 
-msgid "Checking out files"
-msgstr "ফাইল চেক আউট করা হচ্ছে"
-
 msgid "Checking sign-in status"
 msgstr "সাইন-ইন অবস্থা পরীক্ষা করা হচ্ছে"
 
@@ -1553,36 +1525,6 @@ msgstr "এগুলি যোগ করে পূরণ করতে ক্ল�
 
 msgid "Click to expand"
 msgstr "প্রসারিত করতে ক্লিক করুন"
-
-msgid "Clone"
-msgstr "ক্লোন করুন"
-
-msgid "Clone complete — opening project"
-msgstr "ক্লোন সম্পূর্ণ — প্রকল্প খোলা হচ্ছে"
-
-msgid "Clone failed — check the URL and try again ({status})"
-msgstr "ক্লোন ব্যর্থ — URL যাচাই করে আবার চেষ্টা করুন ({status})"
-
-msgid "Clone failed — connection error"
-msgstr "ক্লোন ব্যর্থ — সংযোগ ত্রুটি"
-
-msgid "Clone failed — empty response body"
-msgstr "ক্লোন ব্যর্থ — রেসপন্স বডি খালি"
-
-msgid "Clone failed: {cloneError}"
-msgstr "ক্লোন ব্যর্থ: {cloneError}"
-
-msgid "Clone failed: {title}"
-msgstr "ক্লোন ব্যর্থ: {title}"
-
-msgid "Clone from GitHub"
-msgstr "GitHub থেকে ক্লোন করুন"
-
-msgid "Clone stream ended unexpectedly — check if the clone completed"
-msgstr "ক্লোন স্ট্রিম অপ্রত্যাশিতভাবে শেষ হয়েছে — ক্লোন সম্পূর্ণ হয়েছে কি না দেখুন"
-
-msgid "Cloning"
-msgstr "ক্লোন করা হচ্ছে"
 
 msgid "Close"
 msgstr "বন্ধ করুন"
@@ -1719,9 +1661,6 @@ msgstr "সম্প্রদায়"
 msgid "Competitor research"
 msgstr "প্রতিযোগী গবেষণা"
 
-msgid "Complete"
-msgstr "সম্পূর্ণ"
-
 msgid "Component boundary navigation"
 msgstr "কম্পোনেন্ট সীমানা নেভিগেশন"
 
@@ -1757,9 +1696,6 @@ msgstr "দ্বন্দ্ব"
 
 msgid "Conflicts remaining: {liveRemaining}."
 msgstr "বাকি কনফ্লিক্ট: {liveRemaining}টি।"
-
-msgid "Connect"
-msgstr "যুক্ত করুন"
 
 msgid "Connect a GitHub account to browse and publish GitHub repositories."
 msgstr "GitHub রিপোজিটরি ব্রাউজ ও প্রকাশ করতে একটি GitHub অ্যাকাউন্ট যুক্ত করুন।"
@@ -1826,9 +1762,6 @@ msgstr "বিষয়বস্তুর নিয়ম"
 
 msgid "Content rules not yet loaded — try again in a moment"
 msgstr "বিষয়বস্তুর নিয়ম এখনও লোড হয়নি — একটু পরে আবার চেষ্টা করুন"
-
-msgid "Continue in browser"
-msgstr "ব্রাউজারে চালিয়ে যান"
 
 msgid "Convert"
 msgstr "রূপান্তর করুন"
@@ -2210,9 +2143,6 @@ msgstr "বর্তমান নথি বা ফোল্ডারের প�
 
 msgid "Create a new list item from the current list item."
 msgstr "বর্তমান তালিকা আইটেম থেকে একটি নতুন তালিকা আইটেম তৈরি করুন।"
-
-msgid "Create a token on {host}"
-msgstr "{host}-এ একটি টোকেন তৈরি করুন"
 
 msgid "Create and open"
 msgstr ""
@@ -2854,9 +2784,6 @@ msgstr ""
 msgid "Enter a number of seconds between {minimum} and {maximum}."
 msgstr "{minimum} থেকে {maximum} এর মধ্যে সেকেন্ডের সংখ্যা লিখুন।"
 
-msgid "Enter a repository URL or owner/repo"
-msgstr "একটি রিপোজিটরি URL বা owner/repo দিন"
-
 msgid "Enter a title for this template."
 msgstr "এই টেমপ্লেটের জন্য একটি শিরোনাম দিন।"
 
@@ -2877,9 +2804,6 @@ msgstr "অর্থের ভিত্তিতে অনুসন্ধান 
 
 msgid "Enter it again"
 msgstr ""
-
-msgid "Enter the host name git connects to, with an optional :port and no scheme or path, for example git.example.com."
-msgstr "git যে হোস্ট নামে সংযোগ করে সেটি লিখুন, ঐচ্ছিক :port সহ এবং কোনো স্কিম বা পাথ ছাড়া, যেমন git.example.com।"
 
 msgctxt "settings search keyword"
 msgid "enterprise"
@@ -3136,9 +3060,6 @@ msgstr "থিমের সেটিং সংরক্ষণ করতে ব�
 
 msgid "Failed to start sign-in — try again"
 msgstr "সাইন-ইন শুরু করতে ব্যর্থ — আবার চেষ্টা করুন"
-
-msgid "Failed to store the token — try again"
-msgstr "টোকেন সংরক্ষণ করতে ব্যর্থ — আবার চেষ্টা করুন"
 
 msgid "Failed to update attachment location — {detail}"
 msgstr "সংযুক্তির জায়গা হালনাগাদ করতে ব্যর্থ — {detail}"
@@ -3426,10 +3347,6 @@ msgstr "GitHub সাইন-ইন অনুপস্থিত বা এর ম
 msgid "github.com is always recognized, so it doesn't need to be added."
 msgstr "github.com সবসময় চেনা হয়, তাই এটি যোগ করার দরকার নেই।"
 
-msgctxt "settings search keyword"
-msgid "GitLab"
-msgstr "GitLab"
-
 msgid "GitQuire can't sign in to GitHub for this project."
 msgstr "GitQuire এই প্রকল্পের জন্য GitHub-এ সাইন ইন করতে পারে না।"
 
@@ -3438,9 +3355,6 @@ msgstr ""
 
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
-
-msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "GitQuire এই হোস্টের জন্য কোনো ক্রেডেনশিয়াল সংরক্ষণ করেনি। সেটিং-এ একটি টোকেন যোগ করুন, নয়তো git-কে তার আগে থেকেই থাকা ক্রেডেনশিয়াল ব্যবহার করতে দিন।"
 
 msgid "GitQuire is using this GitHub account."
 msgstr "GitQuire এই GitHub অ্যাকাউন্টটি ব্যবহার করছে।"
@@ -3655,9 +3569,6 @@ msgstr "অনুভূমিক পিল স্ট্রিপ + নিচে 
 msgid "Horizontal rule that divides sections."
 msgstr "বিভাগ ভাগ করে দেওয়া অনুভূমিক রেখা।"
 
-msgid "Host"
-msgstr "হোস্ট"
-
 msgid "Hotkeys"
 msgstr "হটকি"
 
@@ -3684,9 +3595,6 @@ msgstr "HTML"
 
 msgid "HTML preview"
 msgstr "HTML প্রাকদর্শন"
-
-msgid "https://github.com/owner/repo or owner/repo"
-msgstr "https://github.com/owner/repo বা owner/repo"
 
 msgid "Hubs"
 msgstr "হাব"
@@ -3817,9 +3725,6 @@ msgstr "চালু করা ব্যর্থ: {errorDetail}"
 msgid "Initialize starter pack"
 msgstr "স্টার্টার প্যাক চালু করুন"
 
-msgid "Initializing project"
-msgstr "প্রকল্প চালু করা হচ্ছে"
-
 msgid "Inline code"
 msgstr "ইনলাইন কোড"
 
@@ -3879,9 +3784,6 @@ msgstr ""
 
 msgid "Insert, delete, move, copy, and indent source editor lines through CodeMirror's default keymap."
 msgstr "CodeMirror-এর ডিফল্ট কীম্যাপ দিয়ে সোর্স সম্পাদকের লাইন ঢোকান, মুছুন, সরান, কপি করুন ও ভেতরে নিন।"
-
-msgid "Install the gh CLI"
-msgstr "gh CLI ইনস্টল করুন"
 
 msgid "Invalid color value"
 msgstr "অবৈধ রঙের মান"
@@ -4147,9 +4049,6 @@ msgstr "প্রাকদর্শন লোড হচ্ছে"
 msgid "Loading relation names"
 msgstr ""
 
-msgid "Loading repositories"
-msgstr "রিপোজিটরি লোড হচ্ছে"
-
 msgid "Loading settings"
 msgstr "সেটিং লোড হচ্ছে"
 
@@ -4188,9 +4087,6 @@ msgstr "\"{docName}\"-এর স্থানীয় সহযোগিতা �
 
 msgid "Local commits are keeping this copy from updating"
 msgstr "স্থানীয় কমিটগুলো এই অনুলিপিকে হালনাগাদ হতে দিচ্ছে না"
-
-msgid "Local path"
-msgstr "স্থানীয় পথ"
 
 msgid "Lone ! — negation needs a pattern after it."
 msgstr ""
@@ -4705,9 +4601,6 @@ msgstr "এই সংস্করণে বিষয়বস্তুর কো
 msgid "No content changes in this version"
 msgstr "এই সংস্করণে বিষয়বস্তুর কোনো পরিবর্তন নেই"
 
-msgid "No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "এই git হোস্টের জন্য কোনো ক্রেডেনশিয়াল সংরক্ষিত নেই। সেটিং-এ একটি টোকেন যোগ করুন, নয়তো git-কে তার আগে থেকেই থাকা ক্রেডেনশিয়াল ব্যবহার করতে দিন।"
-
 msgid "No disconnected pages. Pages appear here only when they have no incoming and no outgoing graph edges."
 msgstr "কোনো বিচ্ছিন্ন পাতা নেই। পাতা এখানে কেবল তখনই দেখা যায় যখন তার কোনো আগত ও কোনো বহির্গামী গ্রাফ প্রান্ত থাকে না।"
 
@@ -4798,9 +4691,6 @@ msgstr "মিলে যাওয়া কোনো নথি নেই"
 msgid "No matching paths"
 msgstr "মিলে যাওয়া কোনো পথ নেই"
 
-msgid "No matching repositories."
-msgstr "মিলে যাওয়া কোনো রিপোজিটরি নেই।"
-
 msgid "No mentions in pages match."
 msgstr ""
 
@@ -4872,9 +4762,6 @@ msgstr ""
 
 msgid "No relation is named like \"{trimmed}\" yet. Keep typing to use it as a new one."
 msgstr ""
-
-msgid "No repositories found on your GitHub account."
-msgstr "আপনার GitHub অ্যাকাউন্টে কোনো রিপোজিটরি পাওয়া যায়নি।"
 
 msgid "no response"
 msgstr "কোনো সাড়া নেই"
@@ -5230,20 +5117,11 @@ msgstr ""
 msgid "Opening the live wiki…"
 msgstr ""
 
-msgid "Opens a folder picker to choose where to clone the repository."
-msgstr "রিপোজিটরিটি কোথায় ক্লোন করবেন তা বাছতে একটি ফোল্ডার নির্বাচক খোলে।"
-
 msgid "Opens in a new tab"
 msgstr "নতুন ট্যাবে খোলে"
 
 msgid "or create a new file <0/>"
 msgstr "নয়তো একটি নতুন ফাইল তৈরি করুন <0/>"
-
-msgid "or paste a token"
-msgstr "নয়তো একটি টোকেন পেস্ট করুন"
-
-msgid "Or to use browser sign-in instead:"
-msgstr "নয়তো বদলে ব্রাউজার সাইন-ইন ব্যবহার করতে:"
 
 msgid "Ordered list"
 msgstr "ক্রমিক তালিকা"
@@ -5268,9 +5146,6 @@ msgstr "অনাথ"
 
 msgid "Other (plain JSON)"
 msgstr ""
-
-msgid "Other Git hosts"
-msgstr "অন্যান্য Git হোস্ট"
 
 msgid "Other wikis, {0} unread"
 msgstr "অন্যান্য উইকি, {0}টি অপঠিত"
@@ -5386,9 +5261,6 @@ msgstr "পার্স ব্যর্থ"
 msgid "Paste a base16 theme"
 msgstr "একটি base16 থিম পেস্ট করুন"
 
-msgid "Paste a personal access token for <0>{host}</0>."
-msgstr "<0>{host}</0>-এর জন্য একটি ব্যক্তিগত প্রবেশ টোকেন পেস্ট করুন।"
-
 msgid "Paste duplicate"
 msgstr "প্রতিলিপি পেস্ট করুন"
 
@@ -5400,9 +5272,6 @@ msgstr "ছবির URL পেস্ট করুন বা আপলোডে 
 
 msgid "Paste link"
 msgstr "লিংক পেস্ট করুন"
-
-msgid "Paste URL, owner/repo, or search your repos"
-msgstr "URL, owner/repo পেস্ট করুন, বা আপনার রিপোজিটরি খুঁজুন"
 
 msgid "Paste was incomplete — {chunksCompleted} of {totalChunks} chunks landed.{restoreSuffix}"
 msgstr "পেস্ট অসম্পূর্ণ ছিল — {totalChunks}টি খণ্ডের মধ্যে {chunksCompleted}টি পৌঁছেছে।{restoreSuffix}"
@@ -5467,9 +5336,6 @@ msgstr "কর্মক্ষমতা"
 
 msgid "Person"
 msgstr ""
-
-msgid "Personal access token"
-msgstr "ব্যক্তিগত প্রবেশ টোকেন"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "এই যন্ত্রেই সীমাবদ্ধ। এখানে আপনি যে প্রকল্পই খুলুন তাতেই প্রযোজ্য এবং কখনও সহযোগীদের সঙ্গে ভাগ করা হয় না।"
@@ -5579,9 +5445,6 @@ msgstr ""
 msgid "Private"
 msgstr "ব্যক্তিগত"
 
-msgid "Private repository"
-msgstr "ব্যক্তিগত রিপোজিটরি"
-
 msgid "Problem indicators in the file explorer"
 msgstr "ফাইল এক্সপ্লোরারে সমস্যার সূচক"
 
@@ -5650,9 +5513,6 @@ msgstr "সাময়িক"
 
 msgid "Public"
 msgstr "সর্বজনীন"
-
-msgid "Public repository"
-msgstr "সর্বজনীন রিপোজিটরি"
 
 msgid "Publish"
 msgstr "প্রকাশ করুন"
@@ -5792,9 +5652,6 @@ msgstr "দ্রুত শুরু করার জন্য তৈরি ফ�
 msgid "Ready?"
 msgstr ""
 
-msgid "Receiving objects"
-msgstr "অবজেক্ট গ্রহণ করা হচ্ছে"
-
 msgid "Recently closed"
 msgstr ""
 
@@ -5806,9 +5663,6 @@ msgstr "পুনরায় যুক্ত হওয়া দরকার"
 
 msgid "Reconnect required to keep syncing."
 msgstr "সিঙ্ক চালিয়ে যেতে আবার সংযোগ করতে হবে।"
-
-msgid "Reconnect required to keep syncing. Add a token for this host in Settings, or replace the one stored."
-msgstr "সিঙ্ক চালিয়ে যেতে আবার সংযোগ করতে হবে। সেটিং-এ এই হোস্টের জন্য একটি টোকেন যোগ করুন, নয়তো সংরক্ষিত টোকেনটি বদলে দিন।"
 
 msgid "Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host."
 msgstr "সিঙ্ক চালিয়ে যেতে আবার সংযোগ করতে হবে। এই হোস্টের জন্য git যে SSH কী বা সংরক্ষিত শংসাপত্র ব্যবহার করে তা পরীক্ষা করুন।"
@@ -5936,9 +5790,6 @@ msgstr "রেন্ডার ত্রুটি"
 msgid "Rendered"
 msgstr "রেন্ডার করা"
 
-msgid "Reopen this window to sign in with your browser"
-msgstr "আপনার ব্রাউজার দিয়ে সাইন ইন করতে এই জানালাটি আবার খুলুন"
-
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -6065,9 +5916,6 @@ msgstr "মোছার আগে {files}-এর দ্বন্দ্ব মি
 
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "মোছার আগে {files} এবং আরও {overflow}টি ফাইলের দ্বন্দ্ব মিটিয়ে নিন।"
-
-msgid "Resolving deltas"
-msgstr "ডেল্টা মীমাংসা করা হচ্ছে"
 
 msgid "Resources"
 msgstr "সম্পদ"
@@ -6807,9 +6655,6 @@ msgstr "শুরুর বিষয়বস্তু"
 msgid "starter pack"
 msgstr "স্টার্টার প্যাক"
 
-msgid "Starting clone"
-msgstr "ক্লোন শুরু করা হচ্ছে"
-
 msgid "Starting sign-in flow"
 msgstr "সাইন-ইন প্রক্রিয়া শুরু করা হচ্ছে"
 
@@ -7143,6 +6988,9 @@ msgstr ""
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr ""
 
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr "এই হোস্টের জন্য git যে শংসাপত্র ব্যবহার করে তাতে পুশ করার প্রয়োজনীয় অনুমতি নেই।"
+
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "ডিফল্ট ব্রাঞ্চটি সুরক্ষিত — পাঠাতে একটি পুল রিকোয়েস্ট লাগে।"
 
@@ -7290,9 +7138,6 @@ msgstr "সার্ভার বন্ধ হয়ে গেছে।"
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
 
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "সংরক্ষিত টোকেনে সেই অনুমতিগুলো নেই যা পুশ করতে এই হোস্টের দরকার।"
-
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "সহকর্মীরা প্রথমবার এই প্রকল্প খুললে যে সিঙ্ক মোড দিয়ে শুরু করেন। এটি প্রকল্পের GitQuire সেটিংয়ে সংরক্ষিত থাকে, তাই নিচের কনফিগ ভাগাভাগি ভাগ করা-তে সেট থাকলেই কেবল এটি তাঁদের কাছে পৌঁছায়।"
 
@@ -7301,12 +7146,6 @@ msgstr "টেমপ্লেটের ফাইলের নাম (`.md` ছ�
 
 msgid "The test message was not posted: {0}"
 msgstr ""
-
-msgid "The token needs the repo and read:user scopes."
-msgstr "টোকেনটির repo ও read:user স্কোপ দরকার।"
-
-msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
-msgstr "টোকেনের সাথে git যে ব্যবহারকারীর নাম পাঠায়। কিছু হোস্ট একটি নির্দিষ্ট মান আশা করে: Bitbucket API টোকেনের জন্য <0>x-bitbucket-api-token-auth</0>, Bitbucket রিপোজিটরি বা ওয়ার্কস্পেস প্রবেশ টোকেনের জন্য <1>x-token-auth</1>, অথবা GitLab-এর জন্য <2>oauth2</2> লিখুন। Gitea-র জন্য আপনার Gitea ব্যবহারকারীর নাম দিন। Azure DevOps যেকোনো মান গ্রহণ করে।"
 
 msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
 msgstr ""
@@ -7587,9 +7426,6 @@ msgstr ""
 msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
-msgid "This window can't store a token — open Settings from the main app window."
-msgstr "এই জানালাটি কোনো টোকেন সংরক্ষণ করতে পারে না — মূল অ্যাপ জানালা থেকে Settings খুলুন।"
-
 msgid "Timeline"
 msgstr "কালানুক্রম"
 
@@ -7680,13 +7516,6 @@ msgstr "নিম্নরেখার বিন্যাস চালু বা
 
 msgid "Toggles the pattern {0}/**"
 msgstr "প্যাটার্ন {0}/** টগল করুন"
-
-msgctxt "settings search keyword"
-msgid "token"
-msgstr "টোকেন"
-
-msgid "Token stored for {login} on {host}. To remove it, run <0>{cliCommand} auth signout --host {host}</0>."
-msgstr "{host}-এ {login}-এর জন্য টোকেন সংরক্ষিত হয়েছে। এটি সরাতে <0>{cliCommand} auth signout --host {host}</0> চালান।"
 
 msgid "Tokens and connected apps"
 msgstr ""
@@ -7970,9 +7799,6 @@ msgstr "ছোট হাতের .yaml বা .yml এক্সটেনশন 
 msgid "Use a starter pack"
 msgstr "একটি স্টার্টার প্যাক ব্যবহার করুন"
 
-msgid "Use a token instead"
-msgstr "বদলে একটি টোকেন ব্যবহার করুন"
-
 msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
 msgstr "একটি https:// URL ব্যবহার করুন — http:// কেবল loopback এন্ডপয়েন্টের জন্য অনুমোদিত।"
 
@@ -8008,9 +7834,6 @@ msgstr "ব্যবহারকারী"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "ব্যবহারকারী প্লাগইন এই যন্ত্রেই সীমাবদ্ধ — সেগুলো এখানে চালু বা বন্ধ করুন। চালু করা প্রতিটি প্লাগইন সেটিং সাইডবারে Plugins-এর নিচে নিজের পাতা পায়।"
-
-msgid "Username"
-msgstr "ব্যবহারকারীর নাম"
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "<0>GITQUIRE_EMBEDDINGS_API_KEY</0> পরিবেশ চলক ব্যবহার করা হচ্ছে (GitQuire-এর বাইরে পরিচালিত)।"
@@ -8330,9 +8153,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "আপনার রিমোট URL-এ {declaredLogin} উল্লেখ করা আছে, কিন্তু সেই অ্যাকাউন্টের ক্রেডেনশিয়াল ব্যবহার করা যায়নি।"
-
-msgid "Your repositories"
-msgstr "আপনার রিপোজিটরি"
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "আপনার অনুসন্ধানের প্রশ্ন ও মিলে যাওয়া পাতাগুলোর পূর্ণ লেখা এমবেডিং হিসাব করতে আপনার এমবেডিং সরবরাহকারীর (ডিফল্টে OpenAI) কাছে পাঠানো হয়।"

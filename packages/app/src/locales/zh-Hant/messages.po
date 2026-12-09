@@ -721,9 +721,6 @@ msgstr "這裡已存在名為 <0>{trimmedSlug}</0> 的範本。儲存會建立�
 msgid "A title, description, tags — anything that describes this folder."
 msgstr "標題、描述、標籤——任何能描述這個資料夾的資訊。"
 
-msgid "A token added here only applies to HTTPS remotes, and this project's remote doesn't use HTTPS."
-msgstr "在此新增的權杖只適用於 HTTPS 遠端儲存庫，而此專案的遠端儲存庫不使用 HTTPS。"
-
 msgid "A variable needs two braces on each side, such as {filenameVariable}."
 msgstr "變數兩側各需要兩個大括號，例如 {filenameVariable}。"
 
@@ -759,9 +756,6 @@ msgstr "接受對方的刪除"
 
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
-
-msgid "Access token"
-msgstr "存取權杖"
 
 msgid "Action item"
 msgstr ""
@@ -813,9 +807,6 @@ msgstr "加入入門套件"
 
 msgid "Add a wiki"
 msgstr "新增 wiki"
-
-msgid "Add an access token for a GitLab, Gitea, Bitbucket, Azure DevOps or self-hosted git server. Without one, git uses the credentials it already has saved for that host; with one, GitQuire uses the token instead."
-msgstr "為 GitLab、Gitea、Bitbucket、Azure DevOps 或自架 git 伺服器新增存取權杖。沒有權杖時，git 會使用它已為該主機儲存的憑證；新增權杖後，GitQuire 改用該權杖。"
 
 msgid "Add an API key"
 msgstr ""
@@ -886,9 +877,6 @@ msgstr "新增標籤"
 msgid "Add the next matching source selection."
 msgstr "加入下一處與所選來源相符的內容。"
 
-msgid "Add token"
-msgstr "新增權杖"
-
 msgid "Add value"
 msgstr "新增值"
 
@@ -897,9 +885,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "已新增"
-
-msgid "Adding"
-msgstr "正在新增"
 
 msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
 msgstr "為速度較慢或記憶體受限的嵌入伺服器調整索引請求的大小與逾時時間。大多數情況下應保持預設值。"
@@ -1165,9 +1150,6 @@ msgstr "附件"
 msgid "Authenticated as {login}."
 msgstr "已以 {login} 身分驗證。"
 
-msgid "Authentication failed for this git host. Add a token for it in Settings, or replace the one stored."
-msgstr "這個 git 主機的驗證失敗。請在「設定」中為它新增權杖，或者取代已儲存的權杖。"
-
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "權威內容；在所有被參照的地方逐字鏡像。"
 
@@ -1277,10 +1259,6 @@ msgstr "大型章節標題。"
 msgid "Bird wiki"
 msgstr "鳥類維基"
 
-msgctxt "settings search keyword"
-msgid "Bitbucket"
-msgstr "Bitbucket"
-
 msgid "Blank note"
 msgstr "空白筆記"
 
@@ -1337,9 +1315,6 @@ msgstr ""
 
 msgid "Browse hundreds of themes"
 msgstr "瀏覽數百個主題"
-
-msgid "Browse your repos:"
-msgstr "瀏覽你的儲存庫："
 
 msgid "Build a competitor research knowledge base. Start with an overview page, then add cross-linked pages for each competitor, their products and pricing, and the sources behind every claim."
 msgstr "建立一個競品研究知識庫。先寫一頁總覽，再為每個競爭對手、他們的產品與定價，以及每項說法背後的來源，加上互相連結的頁面。"
@@ -1477,9 +1452,6 @@ msgstr "正在檢查更新"
 msgid "Checking links"
 msgstr "正在檢查連結"
 
-msgid "Checking out files"
-msgstr "正在簽出檔案"
-
 msgid "Checking sign-in status"
 msgstr "正在檢查登入狀態"
 
@@ -1557,36 +1529,6 @@ msgstr "點擊新增並填寫"
 
 msgid "Click to expand"
 msgstr "點擊展開"
-
-msgid "Clone"
-msgstr "複製"
-
-msgid "Clone complete — opening project"
-msgstr "複製完成——正在開啟專案"
-
-msgid "Clone failed — check the URL and try again ({status})"
-msgstr "複製失敗——請檢查 URL 後重試（{status}）"
-
-msgid "Clone failed — connection error"
-msgstr "複製失敗——連線出錯"
-
-msgid "Clone failed — empty response body"
-msgstr "複製失敗——回應內容為空"
-
-msgid "Clone failed: {cloneError}"
-msgstr "複製失敗：{cloneError}"
-
-msgid "Clone failed: {title}"
-msgstr "複製失敗：{title}"
-
-msgid "Clone from GitHub"
-msgstr "從 GitHub 複製"
-
-msgid "Clone stream ended unexpectedly — check if the clone completed"
-msgstr "複製串流意外中斷——請確認複製是否已完成"
-
-msgid "Cloning"
-msgstr "正在複製"
 
 msgid "Close"
 msgstr "關閉"
@@ -1723,9 +1665,6 @@ msgstr "社群"
 msgid "Competitor research"
 msgstr "競品研究"
 
-msgid "Complete"
-msgstr "完成"
-
 msgid "Component boundary navigation"
 msgstr "元件邊界導覽"
 
@@ -1761,9 +1700,6 @@ msgstr "衝突"
 
 msgid "Conflicts remaining: {liveRemaining}."
 msgstr "剩餘衝突：{liveRemaining} 個。"
-
-msgid "Connect"
-msgstr "連接"
 
 msgid "Connect a GitHub account to browse and publish GitHub repositories."
 msgstr "連接一個 GitHub 帳戶，以瀏覽和發布 GitHub 儲存庫。"
@@ -1830,9 +1766,6 @@ msgstr "內容規則"
 
 msgid "Content rules not yet loaded — try again in a moment"
 msgstr "內容規則尚未載入——請稍候再試"
-
-msgid "Continue in browser"
-msgstr "在瀏覽器中繼續"
 
 msgid "Convert"
 msgstr "轉換"
@@ -2214,9 +2147,6 @@ msgstr "依目前的文件或資料夾情境建立一個檔案。"
 
 msgid "Create a new list item from the current list item."
 msgstr "從目前的清單項目建立一個新的清單項目。"
-
-msgid "Create a token on {host}"
-msgstr "在 {host} 上建立一個權杖"
 
 msgid "Create and open"
 msgstr ""
@@ -2858,9 +2788,6 @@ msgstr ""
 msgid "Enter a number of seconds between {minimum} and {maximum}."
 msgstr "請輸入介於 {minimum} 和 {maximum} 之間的秒數。"
 
-msgid "Enter a repository URL or owner/repo"
-msgstr "請輸入儲存庫 URL 或 owner/repo"
-
 msgid "Enter a title for this template."
 msgstr "請為這個範本輸入標題。"
 
@@ -2881,9 +2808,6 @@ msgstr "輸入至少 3 個字元以依含義搜尋。"
 
 msgid "Enter it again"
 msgstr ""
-
-msgid "Enter the host name git connects to, with an optional :port and no scheme or path, for example git.example.com."
-msgstr "輸入 git 連線的主機名稱，可加上選用的 :port，不要包含協定或路徑，例如 git.example.com。"
 
 msgctxt "settings search keyword"
 msgid "enterprise"
@@ -3140,9 +3064,6 @@ msgstr "儲存主題設定失敗"
 
 msgid "Failed to start sign-in — try again"
 msgstr "啟動登入失敗——請再試一次"
-
-msgid "Failed to store the token — try again"
-msgstr "儲存權杖失敗——請再試一次"
 
 msgid "Failed to update attachment location — {detail}"
 msgstr "更新附件位置失敗——{detail}"
@@ -3430,10 +3351,6 @@ msgstr "GitHub 登入不存在或已過期。請重新連接以繼續同步。"
 msgid "github.com is always recognized, so it doesn't need to be added."
 msgstr "github.com 一律會被辨識，不需要新增。"
 
-msgctxt "settings search keyword"
-msgid "GitLab"
-msgstr "GitLab"
-
 msgid "GitQuire can't sign in to GitHub for this project."
 msgstr "GitQuire 無法為此專案登入 GitHub。"
 
@@ -3442,9 +3359,6 @@ msgstr ""
 
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
-
-msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "GitQuire 沒有為這個主機儲存任何憑證。請在「設定」中新增一個權杖，或者讓 git 使用它已有的憑證。"
 
 msgid "GitQuire is using this GitHub account."
 msgstr "GitQuire 正在使用這個 GitHub 帳戶。"
@@ -3659,9 +3573,6 @@ msgstr "水平膠囊列，作用中的面板在下方；點一下膠囊即可切
 msgid "Horizontal rule that divides sections."
 msgstr "用來分隔章節的水平分隔線。"
 
-msgid "Host"
-msgstr "主機"
-
 msgid "Hotkeys"
 msgstr "快速鍵"
 
@@ -3688,9 +3599,6 @@ msgstr "HTML"
 
 msgid "HTML preview"
 msgstr "HTML 預覽"
-
-msgid "https://github.com/owner/repo or owner/repo"
-msgstr "https://github.com/owner/repo 或 owner/repo"
 
 msgid "Hubs"
 msgstr "樞紐頁"
@@ -3821,9 +3729,6 @@ msgstr "初始化失敗：{errorDetail}"
 msgid "Initialize starter pack"
 msgstr "初始化入門套件"
 
-msgid "Initializing project"
-msgstr "正在初始化專案"
-
 msgid "Inline code"
 msgstr "行內程式碼"
 
@@ -3883,9 +3788,6 @@ msgstr ""
 
 msgid "Insert, delete, move, copy, and indent source editor lines through CodeMirror's default keymap."
 msgstr "透過 CodeMirror 的預設按鍵對應，在原始碼編輯器中插入、刪除、移動、複製和縮排行。"
-
-msgid "Install the gh CLI"
-msgstr "安裝 gh CLI"
 
 msgid "Invalid color value"
 msgstr "無效的色彩值"
@@ -4151,9 +4053,6 @@ msgstr "正在載入預覽"
 msgid "Loading relation names"
 msgstr ""
 
-msgid "Loading repositories"
-msgstr "正在載入儲存庫"
-
 msgid "Loading settings"
 msgstr "正在載入設定"
 
@@ -4192,9 +4091,6 @@ msgstr "無法清除「{docName}」的本機協作資料。請重新載入後再
 
 msgid "Local commits are keeping this copy from updating"
 msgstr "本機的提交讓這份副本無法更新"
-
-msgid "Local path"
-msgstr "本機路徑"
 
 msgid "Lone ! — negation needs a pattern after it."
 msgstr ""
@@ -4709,9 +4605,6 @@ msgstr "這個版本沒有內容變更。"
 msgid "No content changes in this version"
 msgstr "這個版本沒有內容變更"
 
-msgid "No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "沒有為這個 git 主機儲存任何憑證。請在「設定」中新增一個權杖，或者讓 git 使用它已有的憑證。"
-
 msgid "No disconnected pages. Pages appear here only when they have no incoming and no outgoing graph edges."
 msgstr "沒有孤立的頁面。只有既沒有連入也沒有連出關係圖邊的頁面才會出現在這裡。"
 
@@ -4802,9 +4695,6 @@ msgstr "沒有相符的文件"
 msgid "No matching paths"
 msgstr "沒有相符的路徑"
 
-msgid "No matching repositories."
-msgstr "沒有相符的儲存庫。"
-
 msgid "No mentions in pages match."
 msgstr ""
 
@@ -4876,9 +4766,6 @@ msgstr ""
 
 msgid "No relation is named like \"{trimmed}\" yet. Keep typing to use it as a new one."
 msgstr ""
-
-msgid "No repositories found on your GitHub account."
-msgstr "在你的 GitHub 帳戶中找不到儲存庫。"
 
 msgid "no response"
 msgstr "沒有回應"
@@ -5234,20 +5121,11 @@ msgstr ""
 msgid "Opening the live wiki…"
 msgstr ""
 
-msgid "Opens a folder picker to choose where to clone the repository."
-msgstr "開啟資料夾選擇器，挑一個地方把儲存庫複製過去。"
-
 msgid "Opens in a new tab"
 msgstr "在新分頁中開啟"
 
 msgid "or create a new file <0/>"
 msgstr "或者新增一個檔案 <0/>"
-
-msgid "or paste a token"
-msgstr "或者貼上一個權杖"
-
-msgid "Or to use browser sign-in instead:"
-msgstr "或者改用瀏覽器登入："
 
 msgid "Ordered list"
 msgstr "編號清單"
@@ -5272,9 +5150,6 @@ msgstr "孤立頁"
 
 msgid "Other (plain JSON)"
 msgstr ""
-
-msgid "Other Git hosts"
-msgstr "其他 Git 主機"
 
 msgid "Other wikis, {0} unread"
 msgstr "其他 wiki，{0} 則未讀"
@@ -5390,9 +5265,6 @@ msgstr "解析失敗"
 msgid "Paste a base16 theme"
 msgstr "貼上 base16 主題"
 
-msgid "Paste a personal access token for <0>{host}</0>."
-msgstr "貼上用於 <0>{host}</0> 的個人存取權杖。"
-
 msgid "Paste duplicate"
 msgstr "貼上副本"
 
@@ -5404,9 +5276,6 @@ msgstr "貼上圖片 URL，或點一下上傳"
 
 msgid "Paste link"
 msgstr "貼上連結"
-
-msgid "Paste URL, owner/repo, or search your repos"
-msgstr "貼上 URL、owner/repo，或搜尋你的儲存庫"
 
 msgid "Paste was incomplete — {chunksCompleted} of {totalChunks} chunks landed.{restoreSuffix}"
 msgstr "貼上不完整——{totalChunks} 個區塊中只完成了 {chunksCompleted} 個。{restoreSuffix}"
@@ -5471,9 +5340,6 @@ msgstr "效能"
 
 msgid "Person"
 msgstr ""
-
-msgid "Personal access token"
-msgstr "個人存取權杖"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "只限這台裝置。對你在這裡打開的每個專案都生效，而且絕不會分享給協作者。"
@@ -5583,9 +5449,6 @@ msgstr ""
 msgid "Private"
 msgstr "私人"
 
-msgid "Private repository"
-msgstr "私人儲存庫"
-
 msgid "Problem indicators in the file explorer"
 msgstr "檔案總管中的問題標記"
 
@@ -5654,9 +5517,6 @@ msgstr "暫定"
 
 msgid "Public"
 msgstr "公開"
-
-msgid "Public repository"
-msgstr "公開儲存庫"
 
 msgid "Publish"
 msgstr "發布"
@@ -5796,9 +5656,6 @@ msgstr "現成的資料夾和範本，幫你快速上手。選一個套件可以
 msgid "Ready?"
 msgstr ""
 
-msgid "Receiving objects"
-msgstr "正在接收物件"
-
 msgid "Recently closed"
 msgstr ""
 
@@ -5810,9 +5667,6 @@ msgstr "需要重新連接"
 
 msgid "Reconnect required to keep syncing."
 msgstr "需要重新連線才能繼續同步。"
-
-msgid "Reconnect required to keep syncing. Add a token for this host in Settings, or replace the one stored."
-msgstr "需要重新連線才能繼續同步。請在「設定」中為這個主機新增權杖，或者取代已儲存的權杖。"
 
 msgid "Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host."
 msgstr "需要重新連線才能繼續同步。請檢查 git 為此主機使用的 SSH 金鑰或已儲存的憑證。"
@@ -5940,9 +5794,6 @@ msgstr "算繪錯誤"
 msgid "Rendered"
 msgstr "已顯示"
 
-msgid "Reopen this window to sign in with your browser"
-msgstr "重新開啟這個視窗，就能用瀏覽器登入"
-
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -6069,9 +5920,6 @@ msgstr "刪除前請先解決 {files} 上的衝突。"
 
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "刪除前請先解決 {files} 以及另外 {overflow} 個檔案上的衝突。"
-
-msgid "Resolving deltas"
-msgstr "正在解析差異"
 
 msgid "Resources"
 msgstr "資源"
@@ -6811,9 +6659,6 @@ msgstr "起始內容"
 msgid "starter pack"
 msgstr "入門套件"
 
-msgid "Starting clone"
-msgstr "正在開始複製"
-
 msgid "Starting sign-in flow"
 msgstr "正在啟動登入流程"
 
@@ -7147,6 +6992,9 @@ msgstr ""
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr ""
 
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr "git 為此主機使用的憑證缺少推送所需的權限。"
+
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "預設分支受保護——推送需要透過 pull request。"
 
@@ -7294,9 +7142,6 @@ msgstr "伺服器已停止。"
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
 
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "儲存的權杖缺少這個主機推送所需的權限。"
-
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "隊友第一次開啟此專案時採用的同步模式。它保存在專案的 GitQuire 設定中，因此只有當下方的設定分享設為已分享時才會傳給他們。"
 
@@ -7305,12 +7150,6 @@ msgstr "範本的檔案名稱（不含 `.md`）。"
 
 msgid "The test message was not posted: {0}"
 msgstr ""
-
-msgid "The token needs the repo and read:user scopes."
-msgstr "這個權杖需要 repo 和 read:user 權限範圍。"
-
-msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
-msgstr "git 隨權杖一起傳送的使用者名稱。有些主機要求填寫固定值：Bitbucket API 權杖填 <0>x-bitbucket-api-token-auth</0>，Bitbucket 儲存庫或工作區存取權杖填 <1>x-token-auth</1>，GitLab 填 <2>oauth2</2>。Gitea 請填你的 Gitea 使用者名稱。Azure DevOps 可填任意值。"
 
 msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
 msgstr ""
@@ -7591,9 +7430,6 @@ msgstr ""
 msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
-msgid "This window can't store a token — open Settings from the main app window."
-msgstr "這個視窗無法儲存權杖——請從應用程式主視窗開啟「設定」。"
-
 msgid "Timeline"
 msgstr "時間軸"
 
@@ -7684,13 +7520,6 @@ msgstr "切換底線格式。"
 
 msgid "Toggles the pattern {0}/**"
 msgstr "切換模式 {0}/**"
-
-msgctxt "settings search keyword"
-msgid "token"
-msgstr "權杖"
-
-msgid "Token stored for {login} on {host}. To remove it, run <0>{cliCommand} auth signout --host {host}</0>."
-msgstr "已為 {host} 上的 {login} 儲存權杖。要移除它，請執行 <0>{cliCommand} auth signout --host {host}</0>。"
 
 msgid "Tokens and connected apps"
 msgstr ""
@@ -7974,9 +7803,6 @@ msgstr "使用小寫的 .yaml 或 .yml 副檔名"
 msgid "Use a starter pack"
 msgstr "用入門套件"
 
-msgid "Use a token instead"
-msgstr "改用權杖"
-
 msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
 msgstr "請使用 https:// 的 URL——http:// 只允許用在回環端點。"
 
@@ -8012,9 +7838,6 @@ msgstr "使用者"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "使用者外掛只屬於這台裝置——在這裡開啟或關閉它們。每個啟用的外掛在設定側邊欄的「外掛」底下都有自己的頁面。"
-
-msgid "Username"
-msgstr "使用者名稱"
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "正在使用 <0>GITQUIRE_EMBEDDINGS_API_KEY</0> 環境變數（在 GitQuire 之外管理）。"
@@ -8334,9 +8157,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "你的遠端 URL 中指定了 {declaredLogin}，但無法使用該帳戶的憑證。"
-
-msgid "Your repositories"
-msgstr "你的儲存庫"
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "你的搜尋查詢和相符頁面的全文會送到你的嵌入服務供應商（預設是 OpenAI）來計算嵌入向量。"

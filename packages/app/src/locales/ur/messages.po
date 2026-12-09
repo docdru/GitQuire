@@ -721,9 +721,6 @@ msgstr "<0>{trimmedSlug}</0> نام کا ٹیمپلیٹ یہاں پہلے سے �
 msgid "A title, description, tags — anything that describes this folder."
 msgstr "عنوان، تفصیل، ٹیگز — کوئی بھی چیز جو اس فولڈر کو بیان کرے۔"
 
-msgid "A token added here only applies to HTTPS remotes, and this project's remote doesn't use HTTPS."
-msgstr "یہاں شامل کیا گیا ٹوکن صرف HTTPS ریموٹس پر لاگو ہوتا ہے، اور اس پروجیکٹ کا ریموٹ HTTPS استعمال نہیں کرتا۔"
-
 msgid "A variable needs two braces on each side, such as {filenameVariable}."
 msgstr "متغیر کے ہر طرف دو قوسین درکار ہیں، جیسے {filenameVariable}۔"
 
@@ -759,9 +756,6 @@ msgstr "ان کا حذف قبول کریں"
 
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
-
-msgid "Access token"
-msgstr "رسائی ٹوکن"
 
 msgid "Action item"
 msgstr ""
@@ -813,9 +807,6 @@ msgstr "ابتدائی پیک شامل کریں"
 
 msgid "Add a wiki"
 msgstr "وکی شامل کریں"
-
-msgid "Add an access token for a GitLab, Gitea, Bitbucket, Azure DevOps or self-hosted git server. Without one, git uses the credentials it already has saved for that host; with one, GitQuire uses the token instead."
-msgstr "GitLab، Gitea، Bitbucket، Azure DevOps یا خود میزبانی والے git سرور کے لیے رسائی ٹوکن شامل کریں۔ ٹوکن کے بغیر git اس ہوسٹ کے لیے پہلے سے محفوظ اسناد استعمال کرتا ہے؛ ٹوکن ہونے پر GitQuire ان کی جگہ ٹوکن استعمال کرتا ہے۔"
 
 msgid "Add an API key"
 msgstr ""
@@ -886,9 +877,6 @@ msgstr "ٹیگ شامل کریں"
 msgid "Add the next matching source selection."
 msgstr "اگلا مماثل سورس انتخاب شامل کریں۔"
 
-msgid "Add token"
-msgstr "ٹوکن شامل کریں"
-
 msgid "Add value"
 msgstr "قدر شامل کریں"
 
@@ -897,9 +885,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "شامل کر دیا گیا"
-
-msgid "Adding"
-msgstr "شامل کیا جا رہا ہے"
 
 msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
 msgstr "سست یا محدود میموری والے ایمبیڈنگ سرورز کے لیے انڈیکسنگ درخواست کا حجم اور ٹائم آؤٹ ایڈجسٹ کریں۔ زیادہ تر سیٹ اپ میں طے شدہ اقدار ہی رکھنی چاہییں۔"
@@ -1165,9 +1150,6 @@ msgstr "منسلکات"
 msgid "Authenticated as {login}."
 msgstr "{login} کے طور پر تصدیق کی گئی۔"
 
-msgid "Authentication failed for this git host. Add a token for it in Settings, or replace the one stored."
-msgstr "اس git ہوسٹ کے لیے تصدیق ناکام رہی۔ ترتیبات میں اس کے لیے ٹوکن شامل کریں، یا محفوظ ٹوکن بدل دیں۔"
-
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "مستند مواد؛ جہاں بھی اس کا حوالہ ہو وہاں لفظ بہ لفظ منعکس ہوتا ہے۔"
 
@@ -1277,10 +1259,6 @@ msgstr "بڑا سیکشن عنوان۔"
 msgid "Bird wiki"
 msgstr "پرندوں کی وکی"
 
-msgctxt "settings search keyword"
-msgid "Bitbucket"
-msgstr "Bitbucket"
-
 msgid "Blank note"
 msgstr "خالی نوٹ"
 
@@ -1337,9 +1315,6 @@ msgstr ""
 
 msgid "Browse hundreds of themes"
 msgstr "سینکڑوں تھیمز دیکھیں"
-
-msgid "Browse your repos:"
-msgstr "اپنی ریپوز براؤز کریں:"
 
 msgid "Build a competitor research knowledge base. Start with an overview page, then add cross-linked pages for each competitor, their products and pricing, and the sources behind every claim."
 msgstr "حریفوں کی تحقیق کا نالج بیس بنائیں۔ ایک جائزہ صفحے سے شروع کریں، پھر ہر حریف، ان کی مصنوعات اور قیمتوں، اور ہر دعوے کے پیچھے موجود مآخذ کے لیے باہم مربوط صفحات شامل کریں۔"
@@ -1477,9 +1452,6 @@ msgstr "اپ ڈیٹس دیکھے جا رہے ہیں"
 msgid "Checking links"
 msgstr "لنکس کی جانچ ہو رہی ہے"
 
-msgid "Checking out files"
-msgstr "فائلیں چیک آؤٹ کی جا رہی ہیں"
-
 msgid "Checking sign-in status"
 msgstr "سائن اِن کی حالت جانچی جا رہی ہے"
 
@@ -1557,36 +1529,6 @@ msgstr "انہیں شامل کرنے اور بھرنے کے لیے کلک کری
 
 msgid "Click to expand"
 msgstr "پھیلانے کے لیے کلک کریں"
-
-msgid "Clone"
-msgstr "کلون"
-
-msgid "Clone complete — opening project"
-msgstr "کلون مکمل — پروجیکٹ کھولا جا رہا ہے"
-
-msgid "Clone failed — check the URL and try again ({status})"
-msgstr "کلون ناکام — URL جانچیں اور دوبارہ کوشش کریں ({status})"
-
-msgid "Clone failed — connection error"
-msgstr "کلون ناکام — کنکشن کی خرابی"
-
-msgid "Clone failed — empty response body"
-msgstr "کلون ناکام — جوابی مواد خالی ہے"
-
-msgid "Clone failed: {cloneError}"
-msgstr "کلون ناکام: {cloneError}"
-
-msgid "Clone failed: {title}"
-msgstr "کلون ناکام: {title}"
-
-msgid "Clone from GitHub"
-msgstr "GitHub سے کلون کریں"
-
-msgid "Clone stream ended unexpectedly — check if the clone completed"
-msgstr "کلون کی سٹریم غیر متوقع طور پر ختم ہو گئی — دیکھیں کہ کلون مکمل ہوا یا نہیں"
-
-msgid "Cloning"
-msgstr "کلون کیا جا رہا ہے"
 
 msgid "Close"
 msgstr "بند کریں"
@@ -1723,9 +1665,6 @@ msgstr "کمیونٹی"
 msgid "Competitor research"
 msgstr "حریفوں کی تحقیق"
 
-msgid "Complete"
-msgstr "مکمل"
-
 msgid "Component boundary navigation"
 msgstr "جزو کی حد میں نیویگیشن"
 
@@ -1761,9 +1700,6 @@ msgstr "تنازعات"
 
 msgid "Conflicts remaining: {liveRemaining}."
 msgstr "باقی کنفلکٹس: {liveRemaining}۔"
-
-msgid "Connect"
-msgstr "منسلک کریں"
 
 msgid "Connect a GitHub account to browse and publish GitHub repositories."
 msgstr "GitHub ریپازٹریز براؤز کرنے اور شائع کرنے کے لیے کوئی GitHub اکاؤنٹ جوڑیں۔"
@@ -1830,9 +1766,6 @@ msgstr "مواد کے قواعد"
 
 msgid "Content rules not yet loaded — try again in a moment"
 msgstr "مواد کے قواعد ابھی لوڈ نہیں ہوئے — تھوڑی دیر بعد دوبارہ کوشش کریں"
-
-msgid "Continue in browser"
-msgstr "براؤزر میں جاری رکھیں"
 
 msgid "Convert"
 msgstr "تبدیل کریں"
@@ -2214,9 +2147,6 @@ msgstr "موجودہ دستاویز یا فولڈر کے سیاق سے فائل 
 
 msgid "Create a new list item from the current list item."
 msgstr "موجودہ فہرست آئٹم سے نیا فہرست آئٹم بنائیں۔"
-
-msgid "Create a token on {host}"
-msgstr "{host} پر ٹوکن بنائیں"
 
 msgid "Create and open"
 msgstr ""
@@ -2858,9 +2788,6 @@ msgstr ""
 msgid "Enter a number of seconds between {minimum} and {maximum}."
 msgstr "{minimum} اور {maximum} کے درمیان سیکنڈ کی تعداد درج کریں۔"
 
-msgid "Enter a repository URL or owner/repo"
-msgstr "ریپازٹری کا URL یا owner/repo درج کریں"
-
 msgid "Enter a title for this template."
 msgstr "اس ٹیمپلیٹ کے لیے عنوان درج کریں۔"
 
@@ -2881,9 +2808,6 @@ msgstr "معنی کے لحاظ سے تلاش کرنے کے لیے کم از کم
 
 msgid "Enter it again"
 msgstr ""
-
-msgid "Enter the host name git connects to, with an optional :port and no scheme or path, for example git.example.com."
-msgstr "وہ ہوسٹ نام درج کریں جس سے git جڑتا ہے، اختیاری :port کے ساتھ اور بغیر اسکیم یا پاتھ کے، مثلاً git.example.com۔"
 
 msgctxt "settings search keyword"
 msgid "enterprise"
@@ -3140,9 +3064,6 @@ msgstr "تھیم کی ترتیب محفوظ نہیں ہو سکی"
 
 msgid "Failed to start sign-in — try again"
 msgstr "سائن اِن شروع نہیں ہو سکا — دوبارہ کوشش کریں"
-
-msgid "Failed to store the token — try again"
-msgstr "ٹوکن محفوظ نہیں ہو سکا — دوبارہ کوشش کریں"
 
 msgid "Failed to update attachment location — {detail}"
 msgstr "منسلکات کا مقام تازہ نہیں ہو سکا — {detail}"
@@ -3430,10 +3351,6 @@ msgstr "GitHub کا سائن اِن غائب یا میعاد ختم ہے۔ مط�
 msgid "github.com is always recognized, so it doesn't need to be added."
 msgstr "github.com ہمیشہ پہچانا جاتا ہے، اس لیے اسے شامل کرنے کی ضرورت نہیں۔"
 
-msgctxt "settings search keyword"
-msgid "GitLab"
-msgstr "GitLab"
-
 msgid "GitQuire can't sign in to GitHub for this project."
 msgstr "GitQuire اس پروجیکٹ کے لیے GitHub میں سائن اِن نہیں کر سکتا۔"
 
@@ -3442,9 +3359,6 @@ msgstr ""
 
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
-
-msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "GitQuire نے اس ہوسٹ کے لیے کوئی کریڈینشل محفوظ نہیں کیا۔ ترتیبات میں ٹوکن شامل کریں، یا git کو وہ کریڈینشلز استعمال کرنے دیں جو اس کے پاس پہلے سے ہیں۔"
 
 msgid "GitQuire is using this GitHub account."
 msgstr "GitQuire یہی GitHub اکاؤنٹ استعمال کر رہا ہے۔"
@@ -3659,9 +3573,6 @@ msgstr "افقی پِل سٹرپ + نیچے فعال پینل؛ پینل بدل�
 msgid "Horizontal rule that divides sections."
 msgstr "افقی لکیر جو سیکشنز کو الگ کرتی ہے۔"
 
-msgid "Host"
-msgstr "ہوسٹ"
-
 msgid "Hotkeys"
 msgstr "شارٹ کٹ کلیدیں"
 
@@ -3688,9 +3599,6 @@ msgstr "HTML"
 
 msgid "HTML preview"
 msgstr "HTML کا پیش منظر"
-
-msgid "https://github.com/owner/repo or owner/repo"
-msgstr "https://github.com/owner/repo یا owner/repo"
 
 msgid "Hubs"
 msgstr "مراکز"
@@ -3821,9 +3729,6 @@ msgstr "ابتدائیہ ناکام: {errorDetail}"
 msgid "Initialize starter pack"
 msgstr "ابتدائی پیک کا ابتدائیہ کریں"
 
-msgid "Initializing project"
-msgstr "پروجیکٹ کا ابتدائیہ ہو رہا ہے"
-
 msgid "Inline code"
 msgstr "اِن لائن کوڈ"
 
@@ -3883,9 +3788,6 @@ msgstr ""
 
 msgid "Insert, delete, move, copy, and indent source editor lines through CodeMirror's default keymap."
 msgstr "CodeMirror کے طے شدہ کی میپ کے ذریعے سورس ایڈیٹر کی سطریں داخل کریں، حذف کریں، منتقل کریں، نقل کریں اور کھسکائیں۔"
-
-msgid "Install the gh CLI"
-msgstr "gh CLI نصب کریں"
 
 msgid "Invalid color value"
 msgstr "رنگ کی قدر درست نہیں"
@@ -4151,9 +4053,6 @@ msgstr "پیش منظر لوڈ ہو رہا ہے"
 msgid "Loading relation names"
 msgstr ""
 
-msgid "Loading repositories"
-msgstr "ریپازٹریز لوڈ ہو رہی ہیں"
-
 msgid "Loading settings"
 msgstr "ترتیبات لوڈ ہو رہی ہیں"
 
@@ -4192,9 +4091,6 @@ msgstr "«{docName}» کا مقامی اشتراکی ڈیٹا صاف نہیں ہ
 
 msgid "Local commits are keeping this copy from updating"
 msgstr "مقامی کمٹس اس نقل کو تازہ ہونے سے روک رہے ہیں"
-
-msgid "Local path"
-msgstr "مقامی راستہ"
 
 msgid "Lone ! — negation needs a pattern after it."
 msgstr ""
@@ -4709,9 +4605,6 @@ msgstr "اس ورژن میں مواد کی کوئی تبدیلی نہیں۔"
 msgid "No content changes in this version"
 msgstr "اس ورژن میں مواد کی کوئی تبدیلی نہیں"
 
-msgid "No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "اس git ہوسٹ کے لیے کوئی کریڈینشل محفوظ نہیں ہے۔ ترتیبات میں ٹوکن شامل کریں، یا git کو وہ کریڈینشلز استعمال کرنے دیں جو اس کے پاس پہلے سے ہیں۔"
-
 msgid "No disconnected pages. Pages appear here only when they have no incoming and no outgoing graph edges."
 msgstr "کوئی منقطع صفحہ نہیں۔ صفحات یہاں صرف اسی وقت ظاہر ہوتے ہیں جب ان کے گراف میں نہ آنے والے اور نہ جانے والے کنارے ہوں۔"
 
@@ -4802,9 +4695,6 @@ msgstr "کوئی مماثل دستاویز نہیں"
 msgid "No matching paths"
 msgstr "کوئی مماثل راستہ نہیں"
 
-msgid "No matching repositories."
-msgstr "کوئی مماثل ریپازٹری نہیں۔"
-
 msgid "No mentions in pages match."
 msgstr ""
 
@@ -4876,9 +4766,6 @@ msgstr ""
 
 msgid "No relation is named like \"{trimmed}\" yet. Keep typing to use it as a new one."
 msgstr ""
-
-msgid "No repositories found on your GitHub account."
-msgstr "آپ کے GitHub اکاؤنٹ پر کوئی ریپازٹری نہیں ملی۔"
 
 msgid "no response"
 msgstr "کوئی جواب نہیں"
@@ -5234,20 +5121,11 @@ msgstr ""
 msgid "Opening the live wiki…"
 msgstr ""
 
-msgid "Opens a folder picker to choose where to clone the repository."
-msgstr "ریپازٹری کہاں کلون کرنی ہے، یہ منتخب کرنے کے لیے فولڈر منتخب کنندہ کھولتا ہے۔"
-
 msgid "Opens in a new tab"
 msgstr "نئے ٹیب میں کھلتا ہے"
 
 msgid "or create a new file <0/>"
 msgstr "یا نئی فائل بنائیں <0/>"
-
-msgid "or paste a token"
-msgstr "یا کوئی ٹوکن چسپاں کریں"
-
-msgid "Or to use browser sign-in instead:"
-msgstr "یا اس کے بجائے براؤزر سے سائن اِن کرنے کے لیے:"
 
 msgid "Ordered list"
 msgstr "مرتب فہرست"
@@ -5272,9 +5150,6 @@ msgstr "یتیم صفحات"
 
 msgid "Other (plain JSON)"
 msgstr ""
-
-msgid "Other Git hosts"
-msgstr "دیگر Git ہوسٹس"
 
 msgid "Other wikis, {0} unread"
 msgstr "دیگر وکی، {0} غیر پڑھی ہوئی"
@@ -5390,9 +5265,6 @@ msgstr "پارس ناکام"
 msgid "Paste a base16 theme"
 msgstr "ایک base16 تھیم چسپاں کریں"
 
-msgid "Paste a personal access token for <0>{host}</0>."
-msgstr "<0>{host}</0> کے لیے ذاتی رسائی ٹوکن چسپاں کریں۔"
-
 msgid "Paste duplicate"
 msgstr "نقل چسپاں کریں"
 
@@ -5404,9 +5276,6 @@ msgstr "تصویر کا URL چسپاں کریں یا اپ لوڈ پر کلک ک�
 
 msgid "Paste link"
 msgstr "لنک چسپاں کریں"
-
-msgid "Paste URL, owner/repo, or search your repos"
-msgstr "URL، owner/repo چسپاں کریں، یا اپنی ریپوز میں تلاش کریں"
 
 msgid "Paste was incomplete — {chunksCompleted} of {totalChunks} chunks landed.{restoreSuffix}"
 msgstr "چسپاں کرنا نامکمل رہا — {totalChunks} میں سے {chunksCompleted} حصے پہنچے۔{restoreSuffix}"
@@ -5471,9 +5340,6 @@ msgstr "کارکردگی"
 
 msgid "Person"
 msgstr ""
-
-msgid "Personal access token"
-msgstr "ذاتی رسائی ٹوکن"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "اسی آلے تک محدود۔ یہاں آپ جو بھی پروجیکٹ کھولیں اس پر لاگو ہوتا ہے اور کبھی ساتھیوں کے ساتھ مشترک نہیں ہوتا۔"
@@ -5583,9 +5449,6 @@ msgstr ""
 msgid "Private"
 msgstr "نجی"
 
-msgid "Private repository"
-msgstr "نجی ریپازٹری"
-
 msgid "Problem indicators in the file explorer"
 msgstr "فائل ایکسپلورر میں مسائل کے اشارے"
 
@@ -5654,9 +5517,6 @@ msgstr "عارضی"
 
 msgid "Public"
 msgstr "عوامی"
-
-msgid "Public repository"
-msgstr "عوامی ریپازٹری"
 
 msgid "Publish"
 msgstr "شائع کریں"
@@ -5796,9 +5656,6 @@ msgstr "جلد شروع کرنے کے لیے تیار شدہ فولڈرز اور
 msgid "Ready?"
 msgstr ""
 
-msgid "Receiving objects"
-msgstr "اشیاء وصول کی جا رہی ہیں"
-
 msgid "Recently closed"
 msgstr ""
 
@@ -5810,9 +5667,6 @@ msgstr "دوبارہ منسلک ہونا ضروری ہے"
 
 msgid "Reconnect required to keep syncing."
 msgstr "مطابقت پذیری جاری رکھنے کے لیے دوبارہ منسلک ہونا ضروری ہے۔"
-
-msgid "Reconnect required to keep syncing. Add a token for this host in Settings, or replace the one stored."
-msgstr "مطابقت پذیری جاری رکھنے کے لیے دوبارہ منسلک ہونا ضروری ہے۔ ترتیبات میں اس ہوسٹ کے لیے ٹوکن شامل کریں، یا محفوظ ٹوکن بدل دیں۔"
 
 msgid "Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host."
 msgstr "مطابقت پذیری جاری رکھنے کے لیے دوبارہ منسلک ہونا ضروری ہے۔ اس ہوسٹ کے لیے git جو SSH کلید یا محفوظ اسناد استعمال کرتا ہے، انہیں چیک کریں۔"
@@ -5940,9 +5794,6 @@ msgstr "رینڈر کی خرابی"
 msgid "Rendered"
 msgstr "رینڈر شدہ"
 
-msgid "Reopen this window to sign in with your browser"
-msgstr "اپنے براؤزر سے سائن اِن کرنے کے لیے یہ ونڈو دوبارہ کھولیں"
-
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -6069,9 +5920,6 @@ msgstr "حذف کرنے سے پہلے {files} کا تنازع حل کریں۔"
 
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "حذف کرنے سے پہلے {files} اور مزید {overflow} فائلوں کا تنازع حل کریں۔"
-
-msgid "Resolving deltas"
-msgstr "ڈیلٹا حل کیے جا رہے ہیں"
 
 msgid "Resources"
 msgstr "وسائل"
@@ -6811,9 +6659,6 @@ msgstr "ابتدائی مواد"
 msgid "starter pack"
 msgstr "ابتدائی پیک"
 
-msgid "Starting clone"
-msgstr "کلون شروع کیا جا رہا ہے"
-
 msgid "Starting sign-in flow"
 msgstr "سائن اِن کا عمل شروع کیا جا رہا ہے"
 
@@ -7147,6 +6992,9 @@ msgstr ""
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr ""
 
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr "اس ہوسٹ کے لیے git جو اسناد استعمال کرتا ہے ان میں پُش کرنے کے لیے درکار اجازتیں نہیں ہیں۔"
+
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "طے شدہ برانچ محفوظ ہے — پُش کے لیے پُل ریکویسٹ درکار ہے۔"
 
@@ -7294,9 +7142,6 @@ msgstr "سرور رک گیا۔"
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
 
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "محفوظ ٹوکن میں وہ اجازتیں نہیں ہیں جو اس ہوسٹ کو پُش کرنے کے لیے درکار ہیں۔"
-
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "وہ مطابقت پذیری موڈ جس سے ساتھی اس پروجیکٹ کو پہلی بار کھولنے پر شروع کرتے ہیں۔ یہ پروجیکٹ کی GitQuire ترتیبات میں محفوظ ہوتا ہے، اس لیے یہ ان تک صرف تب پہنچتا ہے جب نیچے کنفیگ کا اشتراک مشترک پر سیٹ ہو۔"
 
@@ -7305,12 +7150,6 @@ msgstr "ٹیمپلیٹ کی فائل کا نام (`.md` کے بغیر)۔"
 
 msgid "The test message was not posted: {0}"
 msgstr ""
-
-msgid "The token needs the repo and read:user scopes."
-msgstr "ٹوکن کو repo اور read:user دائرہ کار درکار ہیں۔"
-
-msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
-msgstr "وہ صارف نام جو git ٹوکن کے ساتھ بھیجتا ہے۔ کچھ ہوسٹس ایک مقررہ قدر کی توقع کرتے ہیں: Bitbucket API ٹوکن کے لیے <0>x-bitbucket-api-token-auth</0>، Bitbucket ریپوزٹری یا ورک اسپیس رسائی ٹوکن کے لیے <1>x-token-auth</1>، یا GitLab کے لیے <2>oauth2</2> لکھیں۔ Gitea کے لیے اپنا Gitea صارف نام استعمال کریں۔ Azure DevOps کوئی بھی قدر قبول کرتا ہے۔"
 
 msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
 msgstr ""
@@ -7591,9 +7430,6 @@ msgstr ""
 msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
-msgid "This window can't store a token — open Settings from the main app window."
-msgstr "یہ ونڈو ٹوکن محفوظ نہیں کر سکتی — ایپ کی مرکزی ونڈو سے ترتیبات کھولیں۔"
-
 msgid "Timeline"
 msgstr "ٹائم لائن"
 
@@ -7684,13 +7520,6 @@ msgstr "خطِ تحت کی فارمیٹنگ بدلیں۔"
 
 msgid "Toggles the pattern {0}/**"
 msgstr "پیٹرن {0}/** ٹوگل کریں"
-
-msgctxt "settings search keyword"
-msgid "token"
-msgstr "ٹوکن"
-
-msgid "Token stored for {login} on {host}. To remove it, run <0>{cliCommand} auth signout --host {host}</0>."
-msgstr "{host} پر {login} کے لیے ٹوکن محفوظ کر لیا گیا۔ اسے ہٹانے کے لیے <0>{cliCommand} auth signout --host {host}</0> چلائیں۔"
 
 msgid "Tokens and connected apps"
 msgstr ""
@@ -7974,9 +7803,6 @@ msgstr "چھوٹے حروف والی .yaml یا .yml ایکسٹینشن استع
 msgid "Use a starter pack"
 msgstr "کوئی ابتدائی پیک استعمال کریں"
 
-msgid "Use a token instead"
-msgstr "اس کے بجائے ٹوکن استعمال کریں"
-
 msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
 msgstr "https:// والا URL استعمال کریں — http:// کی اجازت صرف loopback اینڈ پوائنٹس کے لیے ہے۔"
 
@@ -8012,9 +7838,6 @@ msgstr "صارف"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "صارف کے پلگ اِنز اسی آلے تک محدود ہیں — انہیں یہاں فعال یا بند کریں۔ ہر فعال پلگ اِن کو ترتیبات کے سائیڈ بار میں پلگ اِنز کے تحت اپنا صفحہ ملتا ہے۔"
-
-msgid "Username"
-msgstr "صارف نام"
 
 msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 msgstr "<0>GITQUIRE_EMBEDDINGS_API_KEY</0> ماحولیاتی متغیر استعمال ہو رہا ہے (GitQuire سے باہر سنبھالا جاتا ہے)۔"
@@ -8334,9 +8157,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "آپ کے ریموٹ URL میں {declaredLogin} درج ہے، لیکن اس اکاؤنٹ کی کریڈینشلز استعمال نہیں ہو سکیں۔"
-
-msgid "Your repositories"
-msgstr "آپ کی ریپازٹریز"
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "آپ کے تلاش استفسارات اور مماثل صفحات کا مکمل متن ایمبیڈنگز شمار کرنے کے لیے آپ کے ایمبیڈنگز فراہم کنندہ (طے شدہ طور پر OpenAI) کو بھیجے جاتے ہیں۔"

@@ -22,19 +22,10 @@ function declarationRemedy(host: string): string {
   return `${okUserHomeDisplayPath('global.yml')}:\n\n  git:\n    hosts:\n      ${host}:\n        provider: github\n`;
 }
 
-export function tokenCommandLine(host: string): string {
-  return `  ${currentCliCommandName()} auth token --host ${host} --username <username>`;
-}
-
-function tokenRemedy(host: string): string {
-  return `If ${host} is not a GitHub host, store an access token for git with:\n\n${tokenCommandLine(host)}\n`;
-}
-
 function explicitGitHubHostRejection(host: string): string {
   return (
     `${errorColor('Error:')} ${host} is not a known GitHub host.\n` +
-    `To use a GitHub Enterprise Server host, declare it in ${declarationRemedy(host)}\n` +
-    tokenRemedy(host)
+    `To use a GitHub Enterprise Server host, declare it in ${declarationRemedy(host)}\n`
   );
 }
 
@@ -71,8 +62,7 @@ function nonGitHubOriginRejection(
     : '.\n';
   return (
     `${errorColor('Error:')} this project's git remote is ${host}, which is not a GitHub host, so GitHub sign-in does not apply here.\n` +
-    `Pass --host <hostname> to target a GitHub host explicitly${declaration}` +
-    tokenRemedy(credentialHost)
+    `Pass --host <hostname> to target a GitHub host explicitly${declaration}`
   );
 }
 
