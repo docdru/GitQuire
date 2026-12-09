@@ -3,9 +3,11 @@ import { prependFrontmatter, stripFrontmatter } from '@gitquire/core';
 import {
   type CanonicalDocName,
   canonicalDocNameBeforeRename,
+  type GitMovedPageLinkTargets,
   rewriteJsxSrcRefsForDocumentRename,
   rewriteMarkdownLinksForDocumentRename,
   rewriteOutboundMarkdownLinksForSourceMove,
+  rewriteRelativeLinksOfGitMovedPage,
   rewriteWikiLinksForRenameMap,
   type WikiRenameContext,
 } from './managed-rename-rewrite.ts';
@@ -159,10 +161,11 @@ export function applyRenameMap(
   content: string,
   currentDocName: string,
   wikiContext: WikiRenameContext,
+  onRewrite?: (fromDocName: string) => void,
 ): ManagedRenameRewriteSummary {
   const { frontmatter, body } = stripFrontmatter(content);
-  const frontmatterRewrite = rewriteWikiLinksForRenameMap(frontmatter, wikiContext);
-  const wikiRewrite = rewriteWikiLinksForRenameMap(body, wikiContext);
+  const frontmatterRewrite = rewriteWikiLinksForRenameMap(frontmatter, wikiContext, onRewrite);
+  const wikiRewrite = rewriteWikiLinksForRenameMap(body, wikiContext, onRewrite);
   const canonical = canonicalDocNameBeforeRename(wikiContext);
   let markdown = prependFrontmatter(frontmatterRewrite.markdown, wikiRewrite.markdown);
   let rewrites = frontmatterRewrite.rewrites + wikiRewrite.rewrites;
@@ -188,6 +191,7 @@ export function applyRenameMap(
     );
     markdown = selfPass.markdown;
     rewrites += selfPass.rewrites;
+    if (selfPass.rewrites > 0) onRewrite?.(currentDocName);
 
     const { frontmatter: fm2, body: body2 } = stripFrontmatter(markdown);
     const outboundPass = rewriteOutboundMarkdownLinksForSourceMove(
@@ -215,6 +219,7 @@ export function applyRenameMap(
       markdown = phase1.markdown;
       rewrites += phase1.rewrites;
       placeholderToFinal.set(placeholder, to);
+      onRewrite?.(from);
     }
   }
 
@@ -230,4 +235,26 @@ export function applyRenameMap(
   }
 
   return { markdown, rewrites };
+}
+
+export interface GitPageRenameRewrite extends ManagedRenameRewriteSummary {
+  renamedFrom: ReadonlySet<string>;
+}
+
+export function applyGitPageRenameMap(
+  content: string,
+  docName: string,
+  movedFrom: string | undefined,
+  wikiContext: WikiRenameContext,
+  targets: GitMovedPageLinkTargets,
+): GitPageRenameRewrite {
+  const renamedFrom = new Set<string>();
+  const renamed = applyRenameMap(content, docName, wikiContext, (from) => renamedFrom.add(from));
+  const moved =
+    movedFrom === undefined
+      ? { markdown: renamed.markdown, rewrites: 0 }
+      : rewriteRelativeLinksOfGitMovedPage(renamed.markdown, movedFrom, docName, targets);
+  if (moved.markdown === content) return { markdown: content, rewrites: 0, renamedFrom: new Set() };
+  if (movedFrom !== undefined && moved.rewrites > 0) renamedFrom.add(movedFrom);
+  return { markdown: moved.markdown, rewrites: renamed.rewrites + moved.rewrites, renamedFrom };
 }

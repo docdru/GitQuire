@@ -63,13 +63,6 @@ export function isInAppAgentPath(path: string): boolean {
   );
 }
 
-const ADMIN_ONLY_WRITE_PREFIXES = ['/api/generated-index/'];
-
-function isAdminOnlyApi(path: string, method: string | undefined): boolean {
-  if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return false;
-  return ADMIN_ONLY_WRITE_PREFIXES.some((prefix) => path.startsWith(prefix));
-}
-
 export function refuseForPerson(
   req: IncomingMessage,
   res: ServerResponse,
@@ -91,10 +84,6 @@ export function refuseForPerson(
   }
   if (isInAppAgentPath(path)) {
     sendJson(res, 403, { error: 'in-app-agents-removed' });
-    return true;
-  }
-  if (isAdminOnlyApi(path, req.method) && !admin) {
-    sendJson(res, 403, { error: 'admin-only' });
     return true;
   }
   if (path.startsWith('/api/local-op/')) {
