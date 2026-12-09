@@ -48,6 +48,7 @@ import {
 } from './gitquire/index.ts';
 import { startedByFrontDoor } from './gitquire/internal-request.ts';
 import { listenOnUnixSocket, unixSocketFromEnv } from './gitquire/process-pool/socket-listener.ts';
+import type { SyncStatusSource } from './gitquire/status/sync-summary.ts';
 import { stopWikiAndDrafts } from './gitquire/stop-order.ts';
 import { createShellHeaderSetter } from './http/shell-csp.ts';
 import {
@@ -192,7 +193,6 @@ export interface BootedServer {
   contentDir: string;
   port: number;
   ready: Promise<void>;
-  generatedIndexSweepReady: ServerInstance['generatedIndexSweepReady'];
   degraded: readonly string[];
   didAutoInit: boolean;
   serverInstance: ServerInstance;
@@ -321,8 +321,10 @@ async function bootServerInner(
   );
   const accessGate = createAccessGateFromEnv(process.env, log);
   const liveServer: LiveServerHandle = {};
+  const liveSync: { status?: () => SyncStatusSource | null } = {};
   const gitquireHttp = createGitQuireHttp(process.env, {
     liveServer,
+    syncStatus: () => liveSync.status?.(),
     projectDir: opts.projectDir ?? opts.contentDir,
     contentDir: opts.contentDir,
     gate: accessGate,
@@ -464,7 +466,16 @@ async function bootServerInner(
   liveServer.current = {
     pull: () => serverInstance.syncEngine?.trigger('pull') ?? Promise.resolve(),
     reread: () => serverInstance.recheckDisk(),
+    sync: () => {
+      const engine = serverInstance.syncEngine;
+      if (engine === null) return false;
+      void engine.trigger('sync').catch((err: unknown) => {
+        log.error({ err }, '[sync] sync asked for by an admin failed');
+      });
+      return true;
+    },
   };
+  liveSync.status = () => serverInstance.syncEngine?.getStatus() ?? null;
   gitquireHttp.useContentFilter({
     isExcluded: (rel) => serverInstance.contentFilter.isExcluded(rel),
     isDirExcluded: (rel) => serverInstance.contentFilter.isDirExcluded(rel),
@@ -852,7 +863,6 @@ async function bootServerInner(
     contentDir: opts.contentDir,
     port: realPort,
     ready,
-    generatedIndexSweepReady: serverInstance.generatedIndexSweepReady,
     degraded,
     didAutoInit,
     serverInstance,

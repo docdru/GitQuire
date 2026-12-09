@@ -685,57 +685,6 @@ test('persisted Y.Text transport fallback warns once', async () => {
   }
 }, 30_000);
 
-test('generated-index settings do not repeat an unrelated project-local fallback warning', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'ok-sem-fallback-generated-index-'));
-  const warn = vi.spyOn(getLogger('server'), 'warn');
-  let srv: ServerInstance | undefined;
-  try {
-    writeFileSync(join(dir, 'note.md'), '# Note\n', 'utf-8');
-    mkdirSync(join(dir, '.gitquire', 'local'), { recursive: true });
-    const localPath = join(dir, '.gitquire', 'local', 'config.yml');
-    writeFileSync(localPath, 'search:\n  semantic:\n    docTimeoutMs: 900000\n', 'utf-8');
-    writeFileSync(
-      join(dir, '.gitquire', 'config.yml'),
-      'contentRules:\n  okf:\n    generate:\n      index: false\n',
-      'utf-8',
-    );
-    srv = createServer({
-      contentDir: dir,
-      projectDir: dir,
-      quiet: true,
-      debounce: 60_000,
-      gitEnabled: false,
-      shadowRepo: await initShadowRepo(dir),
-      skipStateManifestCheck: true,
-      destroyTimeoutMs: 500,
-      configHomedirOverride: dir,
-    });
-    const activeServer = srv;
-    await activeServer.ready;
-    const fallbackWarnings = () =>
-      warn.mock.calls.filter(
-        ([details]) =>
-          typeof details === 'object' &&
-          details !== null &&
-          'code' in details &&
-          details.code === 'VALUE_FALLBACK',
-      );
-    expect(fallbackWarnings()).toHaveLength(1);
-    warn.mockClear();
-    expect(
-      await callViaServer(activeServer, 'POST', '/api/generated-index/settings', { enabled: true }),
-    ).toMatchObject({ enabled: true, applied: true });
-    expect(await callViaServer(activeServer, 'GET', '/api/config/diagnostics')).toMatchObject({
-      diagnostics: [{ code: 'VALUE_FALLBACK', scope: 'project-local', file: localPath }],
-    });
-    expect(fallbackWarnings()).toHaveLength(0);
-  } finally {
-    await srv?.destroy();
-    warn.mockRestore();
-    rmSync(dir, { recursive: true, force: true });
-  }
-}, 30_000);
-
 describe('createServer boot — similarityFloor config reaches core ranking', () => {
   test('a high project-local similarityFloor gates out a vector-only match the default would surface', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'ok-sem-floor-'));

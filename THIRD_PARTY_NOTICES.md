@@ -2775,11 +2775,6 @@ Homepage: https://github.com/feross/buffer
 
 Copyright (c) Feross Aboukhadijeh, and other contributors.
 
-### `buffer-crc32@1.0.0`
-Homepage: https://github.com/brianloveswords/buffer-crc32
-
-Copyright (c) 2013-2024 Brian J. Brennan
-
 ### `buffer-image-size@0.6.4`
 Homepage: https://github.com/evidentpoint/buffer-image-size
 
@@ -5699,11 +5694,6 @@ Copyright (c) 2014 - Kevin Jahns <kevin.jahns@rwth-aachen.de>. - Chair of Comput
 Homepage: https://github.com/yjs/y-protocols#readme
 
 Copyright (c) 2019 Kevin Jahns <kevin.jahns@protonmail.com>.
-
-### `yazl@3.3.1`
-Homepage: https://github.com/thejoshwolfe/yazl
-
-Copyright (c) 2014 Josh Wolfe
 
 ### `yjs@13.6.31`
 Homepage: https://docs.yjs.dev

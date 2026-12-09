@@ -254,10 +254,7 @@ import { createShareRoutes } from './http/share-routes.ts';
 import { successResponse } from './http/success-response.ts';
 import { createSyncRoutes } from './http/sync-routes.ts';
 import { createSystemActionsRoutes } from './http/system-actions-routes.ts';
-import {
-  createWorkspaceToolsRoutes,
-  type GeneratedIndexSettingsStatus,
-} from './http/workspace-tools-routes.ts';
+import { createWorkspaceToolsRoutes } from './http/workspace-tools-routes.ts';
 import {
   buildIngressPolicy,
   type IngressPolicy,
@@ -1232,8 +1229,6 @@ interface ApiExtensionBaseOptions {
   contentDir: string;
   assertContentPath?: (path: string) => void;
   assertContentSubtree?: (path: string) => void;
-  getGeneratedIndexSettingsStatus?: () => GeneratedIndexSettingsStatus;
-  setGeneratedIndexEnabled?: (enabled: boolean) => Promise<GeneratedIndexSettingsStatus>;
   serverInstanceId: string;
   getFileIndex: () => ReadonlyMap<string, FileIndexEntry>;
   getAttachmentFolderPath?: () => string;
@@ -1691,8 +1686,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     hocuspocus,
     sessionManager,
     contentDir,
-    getGeneratedIndexSettingsStatus,
-    setGeneratedIndexEnabled,
     serverInstanceId,
     getFileIndex,
     getAttachmentFolderPath,
@@ -5084,8 +5077,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     declaredGitHubHosts,
     resolveGitHubToken,
     githubReferenceFetch,
-    getGeneratedIndexSettingsStatus,
-    setGeneratedIndexEnabled,
   });
   const docNoticeRoutes = createDocNoticeRoutes({
     docNotices: options.docNotices ?? null,

@@ -205,7 +205,6 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
       'contentRules.frontmatter.schemas',
       'contentRules.markdownlint.enabled',
       'contentRules.okf.enabled',
-      'contentRules.okf.generate.index',
       'contentRules.okf.rules',
       'lossCapture.enabled',
       'lossCapture.maxBytes',
