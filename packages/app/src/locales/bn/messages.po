@@ -5672,6 +5672,9 @@ msgstr ""
 msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
 msgstr ""
 
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
 msgid "Preferences"
 msgstr "পছন্দ"
 
@@ -7479,6 +7482,9 @@ msgstr "স্কিমা ফাইলটি নেই বা লোড কর�
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "সার্ভার এই প্রকল্পের সিঙ্ক অবস্থা পড়তে পারেনি, তাই সিঙ্কের বিকল্পগুলো লুকানো আছে। সিঙ্কের অবস্থা লোড হওয়ামাত্র সেগুলো এখানে দেখা যাবে; সেটিং বন্ধ করে আবার খুললেও আবার চেষ্টা হয়।"
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "সার্ভার সাড়া দিয়েছে কিন্তু server.lock-এ এখনো কোনো পোর্ট নেই"
 
@@ -7788,6 +7794,9 @@ msgstr ""
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
 
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
 msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
@@ -7930,6 +7939,9 @@ msgstr "আবার চেষ্টা করুন"
 
 msgid "Turn it off any time in Settings."
 msgstr "সেটিংস থেকে যেকোনো সময় এটি বন্ধ করুন।"
+
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "স্বয়ংক্রিয় সিঙ্ক বন্ধ করুন"

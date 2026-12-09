@@ -69,6 +69,9 @@ function problemText(err: unknown, t: Translate): string {
     );
   }
   if (code === 'bad-format') return t(msg`Choose a format from the list.`);
+  if (code === 'locked') {
+    return t(msg`The server is not ready to save the address yet. Try again in a minute.`);
+  }
   if (status === 403) return t(msg`Only wiki admins can change this setting.`);
   if (status === 429) return t(msg`Too many requests. Wait a minute and try again.`);
   return t(msg`That did not work. Try again.`);
@@ -144,6 +147,7 @@ function ChatWebhookChoices({
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<Outcome>(null);
   const [confirmRemove, setConfirmRemove] = useState(false);
+  const [confirmSwitch, setConfirmSwitch] = useState<'server' | 'off' | null>(null);
   const editable = hook.canEdit;
 
   useEffect(() => {
@@ -163,14 +167,24 @@ function ChatWebhookChoices({
   async function choose(next: string) {
     const mode = next as ChatWebhookMode;
     setOutcome(null);
-    setChoice(mode);
     if (mode === 'own' || mode === hook.mode) {
+      setChoice(mode);
       setReplacing(false);
       return;
     }
+    if (hook.mode === 'own' && hook.own !== undefined) {
+      setConfirmSwitch(mode);
+      return;
+    }
+    await switchTo(mode);
+  }
+
+  async function switchTo(mode: 'server' | 'off') {
+    setChoice(mode);
     setBusy(true);
     try {
       await onWritten(await saveChatWebhook({ mode }));
+      setConfirmSwitch(null);
     } catch (err) {
       setChoice(hook.mode);
       toast.error(problemText(err, t));
@@ -356,6 +370,31 @@ function ChatWebhookChoices({
             <AlertDialogCancel disabled={busy}>{t`Cancel`}</AlertDialogCancel>
             <Button variant="destructive" disabled={busy} onClick={() => void remove()}>
               {t`Remove`}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog
+        open={confirmSwitch !== null}
+        onOpenChange={(open) => !busy && !open && setConfirmSwitch(null)}
+      >
+        <AlertDialogContent data-testid="chat-webhook-switch-confirm">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t`Remove this wiki's chat address?`}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {confirmSwitch === 'server'
+                ? t`Posts go to the server's channel, and the saved address is removed. To use it again, paste it again.`
+                : t`This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again.`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={busy}>{t`Cancel`}</AlertDialogCancel>
+            <Button
+              variant="destructive"
+              disabled={busy}
+              onClick={() => confirmSwitch !== null && void switchTo(confirmSwitch)}
+            >
+              {confirmSwitch === 'server' ? t`Use the server's channel` : t`Turn off`}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -5676,6 +5676,9 @@ msgstr ""
 msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
 msgstr ""
 
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
 msgid "Preferences"
 msgstr "ترجیحات"
 
@@ -7483,6 +7486,9 @@ msgstr "اسکیما فائل موجود نہیں یا لوڈ نہیں ہو سک
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "سرور اس پروجیکٹ کی مطابقت پذیری کی حالت نہیں پڑھ سکا، اس لیے مطابقت پذیری کے اختیارات چھپا دیے گئے ہیں۔ مطابقت پذیری کی حالت لوڈ ہوتے ہی وہ یہاں ظاہر ہوں گے؛ ترتیبات بند کر کے پھر سے کھولنے سے بھی دوبارہ کوشش ہوتی ہے۔"
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "سرور نے جواب دیا مگر server.lock میں ابھی کوئی پورٹ نہیں"
 
@@ -7792,6 +7798,9 @@ msgstr ""
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
 
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
 msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
@@ -7934,6 +7943,9 @@ msgstr "دوبارہ کوشش کریں"
 
 msgid "Turn it off any time in Settings."
 msgstr "اسے کسی بھی وقت ترتیبات میں بند کریں۔"
+
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "خودکار مطابقت پذیری بند کریں"

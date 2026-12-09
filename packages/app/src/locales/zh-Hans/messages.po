@@ -5676,6 +5676,9 @@ msgstr ""
 msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
 msgstr ""
 
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
 msgid "Preferences"
 msgstr "偏好设置"
 
@@ -7483,6 +7486,9 @@ msgstr "架构文件不存在或加载失败——添加字段会自动创建它
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "服务器无法读取此项目的同步状态，因此已隐藏同步选项。同步状态一加载完成，选项就会显示在这里；关闭并重新打开设置也会重试。"
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "服务器有响应，但 server.lock 中还没有端口"
 
@@ -7792,6 +7798,9 @@ msgstr ""
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
 
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
 msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
@@ -7934,6 +7943,9 @@ msgstr "重试"
 
 msgid "Turn it off any time in Settings."
 msgstr "随时在“设置”中将其关闭。"
+
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "关闭自动同步"

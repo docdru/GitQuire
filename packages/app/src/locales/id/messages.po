@@ -5672,6 +5672,9 @@ msgstr ""
 msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
 msgstr ""
 
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
 msgid "Preferences"
 msgstr "Preferensi"
 
@@ -7479,6 +7482,9 @@ msgstr "Berkas skemanya tidak ada atau gagal dimuat — menambahkan sebuah bidan
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "Server tidak dapat membaca status sinkronisasi proyek ini, jadi opsi sinkronisasi disembunyikan. Opsi akan muncul di sini begitu status sinkronisasi dimuat; menutup lalu membuka kembali Pengaturan juga akan mencoba lagi."
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "server merespons tetapi server.lock belum memiliki port"
 
@@ -7788,6 +7794,9 @@ msgstr ""
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
 
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
 msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
@@ -7930,6 +7939,9 @@ msgstr "Coba lagi"
 
 msgid "Turn it off any time in Settings."
 msgstr "Matikan kapan saja di Pengaturan."
+
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "Matikan sinkronisasi otomatis"

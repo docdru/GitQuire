@@ -284,6 +284,39 @@ describe('ChatWebhookSetting', () => {
     expect(screen.queryByTestId('chat-webhook-saved')).toBeNull();
   });
 
+  test.each([
+    ['Off', 'off', 'Turn off', 'This wiki posts nothing to chat'],
+    [
+      "Use the server's channel",
+      'server',
+      "Use the server's channel",
+      "Posts go to the server's channel",
+    ],
+  ])('asks before leaving a saved own channel for %s', async (choice, mode, confirm, explains) => {
+    const user = userEvent.setup();
+    hook = make({ mode: 'own', own: SAVED_OWN });
+    await renderReady();
+    await user.click(radio(choice));
+    const dialog = await screen.findByTestId('chat-webhook-switch-confirm');
+    expect(dialog.textContent).toContain(explains);
+    expect(dialog.textContent).toContain('the saved address is removed');
+    expect(calls.some((call) => call.method === 'PUT')).toBe(false);
+    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByTestId('chat-webhook-switch-confirm')).toBeNull());
+    expect(calls.some((call) => call.method === 'PUT')).toBe(false);
+    expect(screen.getByTestId('chat-webhook-saved')).toBeTruthy();
+    expect(radio("Use this wiki's own channel").getAttribute('aria-checked')).toBe('true');
+
+    await user.click(radio(choice));
+    const again = await screen.findByTestId('chat-webhook-switch-confirm');
+    await user.click(within(again).getByRole('button', { name: confirm }));
+    await waitFor(() => expect(radio(choice).getAttribute('aria-checked')).toBe('true'));
+    expect(calls.filter((call) => call.method === 'PUT')).toEqual([
+      { method: 'PUT', path: '/api/gitquire/chat-webhook', body: { mode } },
+    ]);
+    expect(screen.queryByTestId('chat-webhook-switch-confirm')).toBeNull();
+  });
+
   test('switching to Off saves right away', async () => {
     const user = userEvent.setup();
     await renderReady();
@@ -400,6 +433,7 @@ describe('ChatWebhookSetting', () => {
   test.each([
     [429, 'rate-limited', 'Too many requests. Wait a minute and try again.'],
     [400, 'invalid-mode', 'That did not work. Try again.'],
+    [503, 'locked', 'The server is not ready to save the address yet. Try again in a minute.'],
   ])(
     'a %s %s answer to a switch shows a message and keeps the choice',
     async (status, error, message) => {

@@ -5676,6 +5676,9 @@ msgstr "Post mentions in comments and action items, and review requests, from th
 msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
 msgstr "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
 
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+
 msgid "Preferences"
 msgstr "Preferences"
 
@@ -7483,6 +7486,9 @@ msgstr "The schema file does not exist or failed to load — adding a field crea
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr "The server is not ready to save the address yet. Try again in a minute."
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "the server responded but server.lock has no port yet"
 
@@ -7792,6 +7798,9 @@ msgstr "This wiki has more mentions than the list can show; it is cut off."
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr "This wiki has more pages than a view can show; the list is cut off."
 
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+
 msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr "This wiki posts nothing to chat. The inbox and email are not affected."
 
@@ -7934,6 +7943,9 @@ msgstr "Try again"
 
 msgid "Turn it off any time in Settings."
 msgstr "Turn it off any time in Settings."
+
+msgid "Turn off"
+msgstr "Turn off"
 
 msgid "Turn off auto-sync"
 msgstr "Turn off auto-sync"
