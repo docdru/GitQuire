@@ -9,12 +9,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import {
-  AgentUndoSuccessSchema,
-  LINT_PLUGINS,
-  LintFixResultSchema,
-  PrincipalSuccessSchema,
-} from '@gitquire/core';
+import { LINT_PLUGINS, LintFixResultSchema, PrincipalSuccessSchema } from '@gitquire/core';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import {
   __formatContributorsForTests,
@@ -156,30 +151,6 @@ describe('lint fix live-write preservation', () => {
       expect(
         server.instance.agentPresenceBroadcaster.getPresenceMap()['agent-lint-live'],
       ).toMatchObject({ currentDoc: docName, mode: 'idle' });
-
-      const undoResponse = await fetch(`${server.baseUrl}/api/agent-undo`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          docName,
-          connectionId: 'agent-lint-live',
-          agentId: 'lint-live',
-          agentName: 'Codex Live',
-          clientName: 'codex',
-          scope: 'last',
-        }),
-      });
-      expect(undoResponse.status).toBe(200);
-      expect(AgentUndoSuccessSchema.parse(await undoResponse.json())).toMatchObject({
-        docName,
-        scope: 'last',
-        undone: true,
-      });
-      const undone = await awaitConvergedServerText(server, writer);
-      await assertAllConverged(clients);
-      expect(undone).toContain('\tindented with a hard tab');
-      expect(undone).toContain('Live peer edit.');
-      expect(readFileSync(file, 'utf-8')).toBe(undone);
     } finally {
       session.dc.document.getText('source').unobserve(observeOrigin);
     }
@@ -220,8 +191,6 @@ describe('lint fix live-write preservation', () => {
     const session = server.instance.sessionManager.getLiveSession(docName, principal.id);
     if (!session) throw new Error('Expected the principal lint session');
     expect(session.origin.context.session_id).toBe(principal.id);
-    expect(session.um.trackedOrigins.has(session.origin)).toBe(true);
-    expect(session.um.undoStack.length).toBeGreaterThan(0);
     expect(server.instance.agentPresenceBroadcaster.getPresenceMap()[principal.id]).toBeUndefined();
   });
 
@@ -250,8 +219,6 @@ describe('lint fix live-write preservation', () => {
     const session = server.instance.sessionManager.getLiveSession(docName, 'principal-anonymous');
     if (!session) throw new Error('Expected the anonymous lint session');
     expect(session.origin.context.session_id).toBe('principal-anonymous');
-    expect(session.um.trackedOrigins.has(session.origin)).toBe(true);
-    expect(session.um.undoStack.length).toBeGreaterThan(0);
     expect(
       server.instance.agentPresenceBroadcaster.getPresenceMap()['principal-anonymous'],
     ).toBeUndefined();

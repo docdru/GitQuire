@@ -5,7 +5,6 @@ import { describe, expect, test } from 'vitest';
 import {
   AgentSessionManager,
   applyAgentMarkdownWrite,
-  applyAgentUndo,
 } from '../../../server/src/agent-sessions.ts';
 import { DocInConflictError } from '../../../server/src/conflict-errors.ts';
 import {
@@ -28,7 +27,6 @@ const REQUIRED_HANDLERS = [
   'handleAgentWriteMd',
   'handleAgentWriteBatch',
   'handleAgentPatch',
-  'handleAgentUndo',
   'handleRollback',
   'handleRenamePath',
   'handleRenameHeading',
@@ -104,8 +102,6 @@ const EXEMPT_HANDLERS = new Set([
   'handlePrincipal',
   'handleInstalledAgentsRoute',
   'handleServerInfo',
-  'handleAgentActivity',
-  'handleAgentBurstDiff',
   'handleTemplateGet',
   'handleLocalOpAuthLogin',
   'handleLocalOpAuthStatus',
@@ -184,13 +180,12 @@ describe('conflict-gate coverage (FR9)', () => {
       }
       const directGate =
         body.includes('respondDocInConflict(') || body.includes('checkTemplateConflictGate(');
-      const spineRouting =
-        body.includes('applyAgentMarkdownWrite(') || body.includes('applyAgentUndo(');
+      const spineRouting = body.includes('applyAgentMarkdownWrite(');
       const dispatcherRouting =
         /\b(?:handleTemplatePut|handleTemplateDelete|handleTemplateMove)\b/.test(body);
       if (!directGate && !spineRouting && !dispatcherRouting) {
         failures.push(
-          `${handler}: missing conflict gate — must call respondDocInConflict(...) directly, route through applyAgentMarkdownWrite/applyAgentUndo, or dispatch to a gated sub-handler`,
+          `${handler}: missing conflict gate — must call respondDocInConflict(...) directly, route through applyAgentMarkdownWrite, or dispatch to a gated sub-handler`,
         );
       }
     }
@@ -204,19 +199,11 @@ describe('conflict-gate coverage (FR9)', () => {
     expect(untracked).toEqual([]);
   });
 
-  test('spine-level gate refuses writes and undo before any document transaction', async () => {
+  test('spine-level gate refuses writes before any document transaction', async () => {
     const server = await createTestServer();
     const manager = new AgentSessionManager(server.instance.hocuspocus);
     try {
-      for (const operation of [
-        'append',
-        'prepend',
-        'replace',
-        'patch',
-        'last',
-        'session',
-        'count',
-      ] as const) {
+      for (const operation of ['append', 'prepend', 'replace', 'patch'] as const) {
         const label = `${operation} must be refused with DocInConflictError`;
         const docName = `conflict-gate-${randomUUID()}`;
         const session = await manager.getSession(docName, 'conflict-gate');
@@ -224,12 +211,9 @@ describe('conflict-gate coverage (FR9)', () => {
         document.transact(() => {
           applyAgentMarkdownWrite(document, 'Before conflict.\n', 'replace');
         }, session.origin);
-        session.um.stopCapturing();
         const before = document.getText('source').toString();
         const fragmentBefore = document.getXmlFragment('default').toJSON();
-        const undoBefore = session.um.undoStack.length;
         expect(before, label).toBe('Before conflict.\n');
-        expect(undoBefore, label).toBeGreaterThan(0);
         server.instance.conflicts.raise({
           kind: 'reconcile',
           file: `${docName}.md`,
@@ -243,16 +227,11 @@ describe('conflict-gate coverage (FR9)', () => {
         };
         document.on('beforeTransaction', observe);
         try {
-          expect(() => {
-            if (operation === 'last' || operation === 'session' || operation === 'count') {
-              applyAgentUndo(session, operation, undefined, 1);
-            } else {
-              applyAgentMarkdownWrite(document, 'Forbidden.\n', operation);
-            }
-          }, label).toThrow(DocInConflictError);
+          expect(() => applyAgentMarkdownWrite(document, 'Forbidden.\n', operation), label).toThrow(
+            DocInConflictError,
+          );
           expect(document.getText('source').toString(), label).toBe(before);
           expect(document.getXmlFragment('default').toJSON(), label).toBe(fragmentBefore);
-          expect(session.um.undoStack, label).toHaveLength(undoBefore);
           expect(transactions, label).toBe(0);
         } finally {
           document.off('beforeTransaction', observe);

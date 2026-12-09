@@ -54,7 +54,7 @@ The structure you and the agent author (folders, titles, backlinks, a one-line p
 
 The rest of this guide builds one end to end. The pattern is Andrej Karpathy's, from [his April 2026 gist on LLM-curated wikis](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). GitQuire ships the **Knowledge base** starter pack as a direct implementation, with one extension Karpathy doesn't formalize: **the wiki layer is split** into `research/` (provisional work stored as `status: draft`) and `articles/` (canonical knowledge stored as `status: stable`), with the `consolidate` procedure as the explicit promotion step, so premature canonicalization becomes a thing you opt into rather than something that drifts in.
 
-The point of this guide is to show how **GitQuire's features compose** to make the pattern feel native: the starter-pack picker scaffolds the layout in one click; per-folder templates + agent-readable folder frontmatter teach the LLM the conventions (Karpathy's centralized `CLAUDE.md` / `AGENTS.md` schema, distributed per-folder); the platform skill's `ingest` procedure plus the pack's `research` and `consolidate` skills cover the sources → provisional → canonical pipeline; the WYSIWYG editor + CRDT keep editing frictionless; the activity panel attributes every write; the `links` tool keeps the source graph clean. Every step uses three or four of these together. That's the product.
+The point of this guide is to show how **GitQuire's features compose** to make the pattern feel native: the starter-pack picker scaffolds the layout in one click; per-folder templates + agent-readable folder frontmatter teach the LLM the conventions (Karpathy's centralized `CLAUDE.md` / `AGENTS.md` schema, distributed per-folder); the platform skill's `ingest` procedure plus the pack's `research` and `consolidate` skills cover the sources → provisional → canonical pipeline; the WYSIWYG editor + CRDT keep editing frictionless; the timeline attributes every write; the `links` tool keeps the source graph clean. Every step uses three or four of these together. That's the product.
 
 If you're new to LLM-curated PKM, the draw is an agent that remembers your context without the vault turning into a junk drawer of unprocessed clips — notes that compound instead of rotting. If you're already practicing Karpathy's pattern in Obsidian, plain folders, or Claude projects, the question is what GitQuire does differently and what carries over.
 
@@ -211,7 +211,7 @@ You don't consolidate yet in our scenario; the team hasn't decided. Maybe in two
 
 The `consolidate` procedure starts with a STOP gate asking whether the decision is actually made. If yes, it writes `articles/agent-framework-evaluation.md` with `type: article`, `status: stable`, and a `supersedes:` chain pointing back to the research log. That `research/` doc isn't deleted; it becomes `status: deprecated` and points forward with `superseded_by`, so the evidence chain stays intact.
 
-**What just composed.** Five sources became one canonical article via: the **Knowledge base starter pack** (three folders, three templates, agent-readable folder frontmatter, one click), the **`ingest` / `research` / `consolidate`** ways of working the folders describe (mapping 1:1 to Karpathy's layers), the **agent activity panel** (every fetch + write attributed), the **wikilink graph + frontmatter `sources:` arrays** (citation chain audit-able doc by doc), and the **WYSIWYG editor** (review and refine without leaving the same surface). The same vault, the same product, the whole stack working as one thing.
+**What just composed.** Five sources became one canonical article via: the **Knowledge base starter pack** (three folders, three templates, agent-readable folder frontmatter, one click), the **`ingest` / `research` / `consolidate`** ways of working the folders describe (mapping 1:1 to Karpathy's layers), the **timeline** (every write attributed), the **wikilink graph + frontmatter `sources:` arrays** (citation chain audit-able doc by doc), and the **WYSIWYG editor** (review and refine without leaving the same surface). The same vault, the same product, the whole stack working as one thing.
 
 ## The promotion rhythm
 
@@ -234,7 +234,7 @@ When to use each tool, and when *not* to:
 
 | When | Do | Composes |
 |---|---|---|
-| **As sources arrive** | `ingest` (30 sec per source) | `external-sources/.gitquire/` frontmatter + `clip` template + agent activity panel |
+| **As sources arrive** | `ingest` (30 sec per source) | `external-sources/.gitquire/` frontmatter + `clip` template + timeline |
 | **Weekly** | A `research` pass to synthesize recent ingests; ask the agent to flag contradictions | `research` procedure + folder frontmatter discipline + wikilink graph |
 | **Per-decision** | `consolidate` to canonical | `consolidate` procedure + supersedes chain + `articles/` template |
 | **Monthly** | *"find stale claims in `articles/`, orphans, missing cross-refs"* | `links` (orphans, dead links, backlinks) |
@@ -259,7 +259,7 @@ This guide is the **source-grounded** posture: bring sources, the LLM curates th
 
 ### GitQuire internals that support this workflow
 
-- **[Agent activity](../features/agent-activity.mdx).** How every agent edit lands in the shadow repo with attribution.
+- **[Timeline and recovery](../features/timeline-and-recovery.mdx).** How every agent edit lands in the shadow repo with attribution.
 - **[Claude Code](../gitquire/connect-ai.mdx)**, **[Cursor](../gitquire/connect-ai.mdx)**, **[Codex](../gitquire/connect-ai.mdx)**, **[OpenCode](../gitquire/connect-ai.mdx)**, **[OpenClaw](../gitquire/connect-ai.mdx).** Agent-assistant integrations.
 - **[`STARTER_PACKS` registry](https://github.com/docdru/GitQuire/blob/main/packages/server/src/seed/starter.ts).** Canonical source for the Knowledge base pack content.
 

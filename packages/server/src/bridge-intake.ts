@@ -1,7 +1,7 @@
 /**
- * The three sibling write-side primitives for the Y.Text-is-truth contract (precedent #38):
- * `composeAndWriteRawBody`, `replaceRawBody` and `deriveFragmentFromYtext`, each owning one
- * paired-write semantics. No primitive calls `doc.transact()`; the caller wraps.
+ * The two sibling write-side primitives for the Y.Text-is-truth contract (precedent #38):
+ * `composeAndWriteRawBody` and `replaceRawBody`, each owning one paired-write semantics. No
+ * primitive calls `doc.transact()`; the caller wraps.
  */
 import { applyFastDiff, composeWithDerivedBody, stripFrontmatter } from '@gitquire/core';
 import type { JSONContent } from '@tiptap/core';
@@ -87,12 +87,7 @@ function reportPairedDeriveLoss(
  * XmlFragment via parse. Must run inside an outer `doc.transact(..., origin)` block for atomicity
  * and the per-session frozen origin identity (precedent #24).
  */
-export type ComposeWriteSurface =
-  | 'agent'
-  | 'file-watcher'
-  | 'managed-rename'
-  | 'undo'
-  | 'frontmatter';
+export type ComposeWriteSurface = 'agent' | 'file-watcher' | 'managed-rename' | 'frontmatter';
 
 export function composeAndWriteRawBody(
   document: Y.Doc,
@@ -189,48 +184,4 @@ export function replaceRawBody(
       }
     },
   );
-}
-
-/**
- * Pre-state contract: `Y.UndoManager.undo()` has already mutated ytext to the post-undo bytes
- * (those bytes ARE the user's intended post-undo source form per Y.Text-is-truth, precedent #38).
- */
-export function deriveFragmentFromYtext(
-  document: Y.Doc,
-  embedResolver?: EmbedResolverArg,
-  detect?: DeriveLossDetectOptions,
-): void {
-  const xmlFragment = document.getXmlFragment('default');
-  const ytext = document.getText('source');
-
-  const fullMd = ytext.toString();
-  const { frontmatter, body } = stripFrontmatter(fullMd);
-  const parseOpts = buildParseOpts(embedResolver);
-  const parsedJson = mdManager.parseWithFallback(body, parseOpts);
-  const pmNode = schema.nodeFromJSON(parsedJson);
-
-  const pendingBody = detect
-    ? mdManager.serialize(yXmlFragmentToProseMirrorRootNode(xmlFragment, schema).toJSON())
-    : undefined;
-
-  const meta = { mapping: new Map(), isOMark: new Map() };
-  updateYFragment(document, xmlFragment, pmNode, meta);
-
-  if (detect && pendingBody !== undefined) {
-    const rebuiltBody = mdManager.serialize(
-      yXmlFragmentToProseMirrorRootNode(xmlFragment, schema).toJSON(),
-    );
-    const ytextDerivedBody = mdManager.serialize(parsedJson as JSONContent);
-    const { body: baselineRawBody } = stripFrontmatter(detect.baselineFullMd);
-    const baselineBody = mdManager.serialize(
-      mdManager.parseWithFallback(baselineRawBody, parseOpts),
-    );
-    detect.report({
-      pendingBody,
-      baselineBody,
-      ytextDerivedBody,
-      rebuiltBody,
-      restorePayload: composeWithDerivedBody(frontmatter, pendingBody).md,
-    });
-  }
 }

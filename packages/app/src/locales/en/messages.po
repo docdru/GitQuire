@@ -386,9 +386,6 @@ msgstr "{label} enabled"
 msgid "{label} problems"
 msgstr "{label} problems"
 
-msgid "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-msgstr "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-
 msgid "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 msgstr "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 
@@ -475,9 +472,6 @@ msgstr "{rowCount, plural, one {# page} other {# pages}}"
 
 msgid "{seconds} seconds"
 msgstr "{seconds} seconds"
-
-msgid "{seconds}s ago"
-msgstr "{seconds}s ago"
 
 msgid "{settingsDescriptorLabel} properties"
 msgstr "{settingsDescriptorLabel} properties"
@@ -772,9 +766,6 @@ msgstr "Actions for {label}"
 msgid "Activate new tab"
 msgstr "Activate new tab"
 
-msgid "Active"
-msgstr "Active"
-
 msgid "Active panel content for the selected tab shows here."
 msgstr "Active panel content for the selected tab shows here."
 
@@ -903,9 +894,6 @@ msgstr "After"
 
 msgid "Agent"
 msgstr "Agent"
-
-msgid "Agent activity"
-msgstr "Agent activity"
 
 msgid "Agent configuration file"
 msgstr "Agent configuration file"
@@ -1206,9 +1194,6 @@ msgstr "Available"
 
 msgid "Back"
 msgstr "Back"
-
-msgid "Back to document view"
-msgstr "Back to document view"
 
 msgid "Back to draft"
 msgstr "Back to draft"
@@ -1520,9 +1505,6 @@ msgstr "Clearing local collaboration data for \"{docName}\" before reconnecting.
 
 msgid "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
 msgstr "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
-
-msgid "Click an agent's avatar in the presence bar to view their session."
-msgstr "Click an agent's avatar in the presence bar to view their session."
 
 msgid "Click to add and fill them in"
 msgstr "Click to add and fill them in"
@@ -2752,9 +2734,6 @@ msgstr "Enable Themes"
 msgid "End"
 msgstr "End"
 
-msgid "Ended"
-msgstr "Ended"
-
 msgid "Endpoint"
 msgstr "Endpoint"
 
@@ -2968,9 +2947,6 @@ msgstr "Failed to fetch repositories"
 
 msgid "Failed to import template"
 msgstr "Failed to import template"
-
-msgid "Failed to load activity"
-msgstr "Failed to load activity"
 
 msgid "Failed to load attachments"
 msgstr "Failed to load attachments"
@@ -3879,9 +3855,6 @@ msgstr "Last post on {0}: {1}"
 msgid "Later"
 msgstr "Later"
 
-msgid "Latest edit"
-msgstr "Latest edit"
-
 msgid "Le Chat"
 msgstr "Le Chat"
 
@@ -4004,9 +3977,6 @@ msgstr "Loading"
 
 msgid "Loading {fileName}"
 msgstr "Loading {fileName}"
-
-msgid "Loading agent activity"
-msgstr "Loading agent activity"
 
 msgid "Loading conflict for {filePath}"
 msgstr "Loading conflict for {filePath}"
@@ -4455,9 +4425,6 @@ msgstr "name@example.com"
 msgid "Navigate CodeMirror source search results or dismiss the search panel."
 msgstr "Navigate CodeMirror source search results or dismiss the search panel."
 
-msgid "Navigate to {docName}"
-msgstr "Navigate to {docName}"
-
 msgid "Navigation and suggestions"
 msgstr "Navigation and suggestions"
 
@@ -4572,9 +4539,6 @@ msgstr "No API key is set for this endpoint. Add one above."
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 
-msgid "No body changes at this version."
-msgstr "No body changes at this version."
-
 msgid "No body changes in this version"
 msgstr "No body changes in this version"
 
@@ -4599,9 +4563,6 @@ msgstr "No common ancestor — both branches added this file (add/add conflict).
 msgid "No conflict is tracked for this path."
 msgstr "No conflict is tracked for this path."
 
-msgid "No content changes at this version."
-msgstr "No content changes at this version."
-
 msgid "No content changes in this version"
 msgstr "No content changes in this version"
 
@@ -4613,12 +4574,6 @@ msgstr "No docs registered under #{tagDocsName}."
 
 msgid "No due date"
 msgstr "No due date"
-
-msgid "No edit session yet"
-msgstr "No edit session yet"
-
-msgid "No edits yet."
-msgstr "No edits yet."
 
 msgid "No emoji found."
 msgstr "No emoji found."
@@ -5007,12 +4962,6 @@ msgstr "Open a project first."
 msgid "Open a project to edit."
 msgstr "Open a project to edit."
 
-msgid "Open activity panel for {tooltipName}"
-msgstr "Open activity panel for {tooltipName}"
-
-msgid "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-msgstr "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-
 msgid "Open agents"
 msgstr "Open agents"
 
@@ -5138,9 +5087,6 @@ msgstr "Organize my existing specs into a linked index grouped by area, and flag
 
 msgid "Organize specs"
 msgstr "Organize specs"
-
-msgid "Original file — before this agent's edits."
-msgstr "Original file — before this agent's edits."
 
 msgid "Orphan mode"
 msgstr "Orphan mode"
@@ -5933,12 +5879,6 @@ msgstr "Restore failed"
 msgid "Restore failed — document unchanged"
 msgstr "Restore failed — document unchanged"
 
-msgid "Restore to edit {burstNumber} of {docName}"
-msgstr "Restore to edit {burstNumber} of {docName}"
-
-msgid "Restore to this edit"
-msgstr "Restore to this edit"
-
 msgid "Restore to this point"
 msgstr "Restore to this point"
 
@@ -6283,12 +6223,6 @@ msgstr "Server returned an incomplete templates response."
 
 msgid "Server switched to branch <0>{branch}</0> — reloading content"
 msgstr "Server switched to branch <0>{branch}</0> — reloading content"
-
-msgid "Session ended"
-msgstr "Session ended"
-
-msgid "Session ended — undo unavailable"
-msgstr "Session ended — undo unavailable"
 
 msgid "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
 msgstr "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
@@ -7602,20 +7536,8 @@ msgstr "Uncommitted changes"
 msgid "Underline"
 msgstr "Underline"
 
-msgid "Undid {dropCount} edits on {docName}"
-msgstr "Undid {dropCount} edits on {docName}"
-
-msgid "Undid the last edit on {docName}"
-msgstr "Undid the last edit on {docName}"
-
 msgid "Undo"
 msgstr "Undo"
-
-msgid "Undo buttons are disabled — per-session state has been garbage-collected."
-msgstr "Undo buttons are disabled — per-session state has been garbage-collected."
-
-msgid "Undo failed: {message}"
-msgstr "Undo failed: {message}"
 
 msgid "Undo or redo"
 msgstr "Undo or redo"
@@ -7625,9 +7547,6 @@ msgstr "Undo or redo visual-editor changes through TipTap collaboration history.
 
 msgid "Undo or redo your own edits, leaving edits from collaborators and agents in place."
 msgstr "Undo or redo your own edits, leaving edits from collaborators and agents in place."
-
-msgid "Undo to this edit?"
-msgstr "Undo to this edit?"
 
 msgid "Undo your resolutions to change this."
 msgstr "Undo your resolutions to change this."
@@ -7869,9 +7788,6 @@ msgstr "View"
 msgid "View as text"
 msgstr "View as text"
 
-msgid "View diff for edit {burstNumber} of {docName}"
-msgstr "View diff for edit {burstNumber} of {docName}"
-
 msgid "View in source markdown"
 msgstr "View in source markdown"
 
@@ -8055,9 +7971,6 @@ msgstr "Write a reply. Type @ to mention someone."
 
 msgid "Write it myself"
 msgstr "Write it myself"
-
-msgid "writing"
-msgstr "writing"
 
 msgid "Wrote {detail}"
 msgstr "Wrote {detail}"

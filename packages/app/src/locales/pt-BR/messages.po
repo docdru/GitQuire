@@ -386,9 +386,6 @@ msgstr "{label} ativado"
 msgid "{label} problems"
 msgstr "{label} problemas"
 
-msgid "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-msgstr "{laterEdits, plural, one {Remove # edição mais recente deste arquivo.} many {Remove # edições mais recentes deste arquivo.} other {Remove # edições mais recentes deste arquivo.}}"
-
 msgid "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 msgstr "{laterEdits, plural, one {Reverte # edição posterior.} many {Reverte # edições posteriores.} other {Reverte # edições posteriores.}}"
 
@@ -475,9 +472,6 @@ msgstr ""
 
 msgid "{seconds} seconds"
 msgstr "{seconds} segundos"
-
-msgid "{seconds}s ago"
-msgstr "há {seconds} s"
 
 msgid "{settingsDescriptorLabel} properties"
 msgstr "Propriedades de {settingsDescriptorLabel}"
@@ -768,9 +762,6 @@ msgstr "Ações de {label}"
 msgid "Activate new tab"
 msgstr "Ativar nova aba"
 
-msgid "Active"
-msgstr "Ativo"
-
 msgid "Active panel content for the selected tab shows here."
 msgstr "O conteúdo do painel ativo da aba selecionada aparece aqui."
 
@@ -899,9 +890,6 @@ msgstr "Depois"
 
 msgid "Agent"
 msgstr "Agente"
-
-msgid "Agent activity"
-msgstr "Atividade do agente"
 
 msgid "Agent configuration file"
 msgstr "Arquivo de configuração do agente"
@@ -1202,9 +1190,6 @@ msgstr "Disponível"
 
 msgid "Back"
 msgstr "Voltar"
-
-msgid "Back to document view"
-msgstr "Voltar para a visualização do documento"
 
 msgid "Back to draft"
 msgstr ""
@@ -1516,9 +1501,6 @@ msgstr "Limpando os dados locais de colaboração de \"{docName}\" antes de reco
 
 msgid "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
 msgstr ""
-
-msgid "Click an agent's avatar in the presence bar to view their session."
-msgstr "Clique no avatar de um agente na barra de presença para ver a sessão dele."
 
 msgid "Click to add and fill them in"
 msgstr "Clique para adicioná-los e preenchê-los"
@@ -2748,9 +2730,6 @@ msgstr "Ativar os temas"
 msgid "End"
 msgstr ""
 
-msgid "Ended"
-msgstr "Encerrado"
-
 msgid "Endpoint"
 msgstr "Endpoint"
 
@@ -2964,9 +2943,6 @@ msgstr "Falha ao obter os repositórios"
 
 msgid "Failed to import template"
 msgstr "Falha ao importar o modelo"
-
-msgid "Failed to load activity"
-msgstr "Falha ao carregar a atividade"
 
 msgid "Failed to load attachments"
 msgstr ""
@@ -3875,9 +3851,6 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-msgid "Latest edit"
-msgstr "Última edição"
-
 msgid "Le Chat"
 msgstr ""
 
@@ -4000,9 +3973,6 @@ msgstr "Carregando"
 
 msgid "Loading {fileName}"
 msgstr "Carregando {fileName}"
-
-msgid "Loading agent activity"
-msgstr "Carregando a atividade do agente"
 
 msgid "Loading conflict for {filePath}"
 msgstr "Carregando o conflito de {filePath}"
@@ -4451,9 +4421,6 @@ msgstr ""
 msgid "Navigate CodeMirror source search results or dismiss the search panel."
 msgstr "Percorre os resultados de busca do CodeMirror ou fecha o painel de busca."
 
-msgid "Navigate to {docName}"
-msgstr "Ir para {docName}"
-
 msgid "Navigation and suggestions"
 msgstr "Navegação e sugestões"
 
@@ -4568,9 +4535,6 @@ msgstr "Nenhuma chave de API definida para este endpoint. Adicione uma acima."
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "Nenhum quadro selecionado. Insira o caminho de um documento .excalidraw nas propriedades deste bloco."
 
-msgid "No body changes at this version."
-msgstr "Nenhuma alteração no corpo nesta versão."
-
 msgid "No body changes in this version"
 msgstr "Nenhuma alteração no corpo nesta versão"
 
@@ -4595,9 +4559,6 @@ msgstr "Sem ancestral comum: os dois ramos adicionaram este arquivo (conflito ad
 msgid "No conflict is tracked for this path."
 msgstr "Nenhum conflito está sendo rastreado para este caminho."
 
-msgid "No content changes at this version."
-msgstr "Nenhuma alteração de conteúdo nesta versão."
-
 msgid "No content changes in this version"
 msgstr "Nenhuma alteração de conteúdo nesta versão"
 
@@ -4609,12 +4570,6 @@ msgstr "Nenhum documento registrado sob #{tagDocsName}."
 
 msgid "No due date"
 msgstr ""
-
-msgid "No edit session yet"
-msgstr "Ainda não há sessão de edição"
-
-msgid "No edits yet."
-msgstr "Ainda não há edições."
 
 msgid "No emoji found."
 msgstr "Nenhum emoji encontrado."
@@ -5003,12 +4958,6 @@ msgstr "Abra um projeto primeiro."
 msgid "Open a project to edit."
 msgstr "Abra um projeto para editar."
 
-msgid "Open activity panel for {tooltipName}"
-msgstr "Abrir o painel de atividade de {tooltipName}"
-
-msgid "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-msgstr "Abrir o painel de atividade de {tooltipName}, que está editando {realCurrentDoc}"
-
 msgid "Open agents"
 msgstr "Abrir agentes"
 
@@ -5134,9 +5083,6 @@ msgstr "Organize minhas especificações existentes em um índice interligado e 
 
 msgid "Organize specs"
 msgstr "Organizar as especificações"
-
-msgid "Original file — before this agent's edits."
-msgstr "Arquivo original — antes das edições deste agente."
 
 msgid "Orphan mode"
 msgstr "Modo órfãs"
@@ -5929,12 +5875,6 @@ msgstr "Falha ao restaurar"
 msgid "Restore failed — document unchanged"
 msgstr "Falha ao restaurar — o documento não mudou"
 
-msgid "Restore to edit {burstNumber} of {docName}"
-msgstr "Restaurar até a edição {burstNumber} de {docName}"
-
-msgid "Restore to this edit"
-msgstr "Restaurar até esta edição"
-
 msgid "Restore to this point"
 msgstr "Restaurar até este ponto"
 
@@ -6279,12 +6219,6 @@ msgstr "O servidor retornou uma resposta de modelos incompleta."
 
 msgid "Server switched to branch <0>{branch}</0> — reloading content"
 msgstr "O servidor mudou para a branch <0>{branch}</0> — recarregando o conteúdo"
-
-msgid "Session ended"
-msgstr "A sessão terminou"
-
-msgid "Session ended — undo unavailable"
-msgstr "A sessão terminou — não é possível desfazer"
 
 msgid "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
 msgstr ""
@@ -7598,20 +7532,8 @@ msgstr "Alterações sem commit"
 msgid "Underline"
 msgstr "Sublinhado"
 
-msgid "Undid {dropCount} edits on {docName}"
-msgstr "{dropCount} edições desfeitas em {docName}"
-
-msgid "Undid the last edit on {docName}"
-msgstr "A última edição em {docName} foi desfeita"
-
 msgid "Undo"
 msgstr "Desfazer"
-
-msgid "Undo buttons are disabled — per-session state has been garbage-collected."
-msgstr "Os botões de desfazer estão desativados — o estado por sessão foi liberado da memória."
-
-msgid "Undo failed: {message}"
-msgstr "Falha ao desfazer: {message}"
 
 msgid "Undo or redo"
 msgstr "Desfazer ou refazer"
@@ -7621,9 +7543,6 @@ msgstr "Desfaz ou refaz alterações do editor visual pelo histórico de colabor
 
 msgid "Undo or redo your own edits, leaving edits from collaborators and agents in place."
 msgstr "Desfaz ou refaz suas próprias edições, deixando intactas as de colaboradores e agentes."
-
-msgid "Undo to this edit?"
-msgstr "Desfazer até esta edição?"
 
 msgid "Undo your resolutions to change this."
 msgstr "Desfaça suas resoluções para alterar isto."
@@ -7865,9 +7784,6 @@ msgstr "Ver"
 msgid "View as text"
 msgstr "Ver como texto"
 
-msgid "View diff for edit {burstNumber} of {docName}"
-msgstr "Ver as diferenças da edição {burstNumber} de {docName}"
-
 msgid "View in source markdown"
 msgstr "Ver no markdown de origem"
 
@@ -8051,9 +7967,6 @@ msgstr ""
 
 msgid "Write it myself"
 msgstr ""
-
-msgid "writing"
-msgstr "escrita"
 
 msgid "Wrote {detail}"
 msgstr ""

@@ -309,7 +309,6 @@ function withoutGitConflictSections(markdown: string): string {
 function agentFacingGuidance(root: string): Array<{ path: string; text: string }> {
   const docs = [
     'docs/content/reference/mcp.mdx',
-    'docs/content/features/agent-activity.mdx',
     ...['docs/content/integrations', 'docs/content/remote-control']
       .filter((dir) => existsSync(join(root, dir)))
       .flatMap((dir) =>
