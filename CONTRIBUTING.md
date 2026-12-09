@@ -9,6 +9,8 @@ pull requests are all welcome.
 - **Want to change something?** Open a pull request. For anything larger than a small fix, open
   an issue first so we can agree on the approach before you spend time on it.
 - **Security problem?** Please don't open a public issue; see [SECURITY.md](./.github/SECURITY.md).
+- **New to the code?** Read [Architecture in 10 minutes](./docs/content/gitquire/architecture.mdx)
+  first: it shows how the processes fit together and where to start for common changes.
 
 ## How GitQuire relates to OpenKnowledge
 
@@ -165,7 +167,7 @@ you leave a P0 or P1 as it is.
 - The Mistral job needs the repository secret `MISTRAL_API_KEY`, the Claude job
   `ANTHROPIC_API_KEY`. A job whose secret is not set ends green with a notice and posts nothing, so
   adding or removing a secret switches that reviewer on or off. An invalid key fails the job.
-- Pull requests with more than 50 changed files get a "review skipped" comment.
+- Pull requests with more than 250 changed files get a "review skipped" comment. Generated files and translation catalogs do not count.
 
 ## What CI runs
 
