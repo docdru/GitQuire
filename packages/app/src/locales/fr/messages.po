@@ -31,6 +31,9 @@ msgstr "— sauf"
 msgid ".gitquire folders"
 msgstr "Dossiers .gitquire"
 
+msgid "· page {number} of {total}"
+msgstr ""
+
 msgid "\"{0}\" is live."
 msgstr ""
 
@@ -60,6 +63,9 @@ msgstr "« {docName} » a pris trop de temps. Vérifiez votre connexion."
 
 msgid "\"{name}\""
 msgstr "« {name} »"
+
+msgid "“{quote}”"
+msgstr ""
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "« {trimmed} » existe déjà ici"
@@ -280,6 +286,9 @@ msgstr "{count, plural, one {# participant inter-documents de plus} many {# part
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, one {# participant de plus} many {# participants de plus} other {# participants de plus}}"
 
+msgid "{count, plural, one {# open thread} other {# open threads}}"
+msgstr ""
+
 msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
 msgstr "{count, plural, one {Corrige immédiatement le # problème qui a une correction automatique connue.} many {Corrige immédiatement les # problèmes qui ont une correction automatique connue.} other {Corrige immédiatement les # problèmes qui ont une correction automatique connue.}}"
 
@@ -446,6 +455,9 @@ msgstr "{packName} initialisé ({projectEntries, plural, one {# entrée} many {#
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} était déjà configuré. Rien à faire."
 
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr ""
+
 msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
 msgstr "{pageCount, plural, one {Le texte intégral de votre page sera envoyé à <0>{host}</0> lors du recalcul de son embedding.} many {Le texte intégral des {pageCount} pages sera envoyé à <1>{host}</1> lors du recalcul de leurs embeddings.} other {Le texte intégral des {pageCount} pages sera envoyé à <1>{host}</1> lors du recalcul de leurs embeddings.}}"
 
@@ -469,6 +481,9 @@ msgstr "{propertyCount, plural, one {# propriété} many {# propriétés} other 
 
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "Propriétés de {propPanelDescriptorLabel}"
+
+msgid "{resolvedCount} resolved"
+msgstr ""
 
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
@@ -517,6 +532,9 @@ msgstr "{userName} · {tabCount, plural, one {# onglet} many {# onglets} other {
 
 msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent tabs}}"
 msgstr "{userName}, {tabCount, plural, one {# onglet simultané} many {# onglets simultanés} other {# onglets simultanés}}"
+
+msgid "{viewed} of {total} pages viewed"
+msgstr ""
 
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}. {0}"
@@ -738,6 +756,9 @@ msgstr ""
 
 msgid "Above"
 msgstr "Au-dessus"
+
+msgid "Accept"
+msgstr ""
 
 msgid "Accept both"
 msgstr "Accepter les deux"
@@ -1009,6 +1030,12 @@ msgstr "Vous avez déjà un dépôt git ? Ajoutez-le avec <0>git remote add orig
 msgid "Already open"
 msgstr "Déjà ouvert"
 
+msgid "also on {host}"
+msgstr ""
+
+msgid "Also on the pull request"
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "Une erreur inattendue s'est produite."
 
@@ -1081,8 +1108,14 @@ msgstr "Approuver"
 msgid "Approve \"{0}\""
 msgstr ""
 
+msgid "approved"
+msgstr ""
+
 msgid "Approved"
 msgstr "Approuvé"
+
+msgid "approved an earlier version"
+msgstr ""
 
 msgid "Approved by {approvers}"
 msgstr ""
@@ -1138,6 +1171,12 @@ msgstr ""
 msgid "Ask the AI chat about this page…"
 msgstr ""
 
+msgid "asked for changes"
+msgstr ""
+
+msgid "asked for changes on an earlier version"
+msgstr ""
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
@@ -1155,6 +1194,9 @@ msgstr "Suggestions de ressources"
 
 msgid "Asset: {title}"
 msgstr "Ressource : {title}"
+
+msgid "assistant"
+msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -1236,6 +1278,9 @@ msgstr ""
 
 msgid "Back to editor"
 msgstr "Retour à l'éditeur"
+
+msgid "Back to the draft"
+msgstr ""
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1359,6 +1404,9 @@ msgstr "Liste à puces"
 msgid "Bulleted list"
 msgstr ""
 
+msgid "by {author}"
+msgstr ""
+
 msgid "By meaning"
 msgstr "Par le sens"
 
@@ -1413,10 +1461,13 @@ msgstr "Modifiés ici et sur le distant"
 msgid "Changed in this draft"
 msgstr ""
 
-msgid "Changes"
+msgid "Changed pages"
 msgstr ""
 
-msgid "Changes in \"{0}\""
+msgid "Changed since your last look"
+msgstr ""
+
+msgid "Changed since your last look:"
 msgstr ""
 
 msgid "Changes requested"
@@ -1430,6 +1481,9 @@ msgstr "Les modifications sont enregistrées automatiquement."
 
 msgid "Changes saved automatically."
 msgstr "Modifications enregistrées automatiquement."
+
+msgid "Changes the draft right away"
+msgstr ""
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1675,6 +1729,9 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
+msgid "Coming soon"
+msgstr ""
+
 msgid "Command failed."
 msgstr "La commande a échoué."
 
@@ -1690,8 +1747,14 @@ msgstr "Commenter"
 msgid "Comment on selection"
 msgstr "Commenter la sélection"
 
+msgid "Comment on this paragraph"
+msgstr ""
+
 msgid "Comment on this selection"
 msgstr "Commenter cette sélection"
+
+msgid "Comment only"
+msgstr ""
 
 msgid "Comment thread"
 msgstr ""
@@ -1700,6 +1763,9 @@ msgid "Comment threads"
 msgstr ""
 
 msgid "Comment to @{login}"
+msgstr ""
+
+msgid "commented"
 msgstr ""
 
 msgid "Comments"
@@ -1987,6 +2053,9 @@ msgstr ""
 msgid "Couldn't change the status."
 msgstr ""
 
+msgid "Couldn't change the thread."
+msgstr ""
+
 msgid "Couldn't clear the key — please try again."
 msgstr "Impossible d'effacer la clé — veuillez réessayer."
 
@@ -2016,6 +2085,9 @@ msgstr "Impossible de supprimer {0}. Réessayez."
 
 msgid "Couldn't delete template: {error}"
 msgstr "Impossible de supprimer le modèle : {error}"
+
+msgid "Couldn't delete the comment."
+msgstr ""
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "Impossible de supprimer ce thème. Actualisez la page et réessayez."
@@ -2164,7 +2236,16 @@ msgstr ""
 msgid "Couldn't save the view."
 msgstr ""
 
+msgid "Couldn't save the viewed mark."
+msgstr ""
+
+msgid "Couldn't save your comment."
+msgstr ""
+
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't send your reply."
 msgstr ""
 
 msgid "Couldn't start a comment here."
@@ -2449,6 +2530,9 @@ msgstr ""
 msgid "Discard draft…"
 msgstr ""
 
+msgid "Discard your comment?"
+msgstr ""
+
 msgid "Discarded"
 msgstr ""
 
@@ -2628,6 +2712,9 @@ msgstr "Modifier {keyName}"
 
 msgid "Edit {tag}"
 msgstr "Modifier {tag}"
+
+msgid "Edit comment"
+msgstr ""
 
 msgid "Edit in config file"
 msgstr "Modifier dans le fichier de configuration"
@@ -3290,6 +3377,12 @@ msgstr "Occurrence suivante"
 
 msgid "Find previous match"
 msgstr "Occurrence précédente"
+
+msgid "Finish review"
+msgstr ""
+
+msgid "Finish your review"
+msgstr ""
 
 msgid "First file name"
 msgstr "Nom du premier fichier"
@@ -4022,6 +4115,9 @@ msgstr "Gardez ce projet synchronisé avec votre dépôt distant. Auto (Tirer se
 msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
 msgstr "Gardez la trace des personnes et des entreprises avec lesquelles vous travaillez et des réunions que vous avez avec elles. Utile pour se rappeler qui est quelqu'un, comment vous le connaissez, et de quoi vous avez parlé la dernière fois."
 
+msgid "Keep writing"
+msgstr ""
+
 msgid "Keep: {title}"
 msgstr ""
 
@@ -4730,11 +4826,11 @@ msgstr ""
 msgid "New mentions are emailed to {otherInUse}"
 msgstr ""
 
-msgid "New page"
-msgstr ""
-
 msgid "New property name"
 msgstr "Nom de la nouvelle propriété"
+
+msgid "New review comment"
+msgstr ""
 
 msgid "New schema"
 msgstr "Nouveau schéma"
@@ -4755,6 +4851,9 @@ msgid "Next match"
 msgstr "Occurrence suivante"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next page"
 msgstr ""
 
 msgid "Next slide"
@@ -4914,6 +5013,12 @@ msgid "No mirror source block in {docName} matches the text in this field. Clear
 msgstr ""
 
 msgid "No mirror source blocks in {docName}"
+msgstr ""
+
+msgid "No open threads on this page."
+msgstr ""
+
+msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
 msgstr ""
 
 msgid "No Outgoing"
@@ -5078,6 +5183,9 @@ msgstr "Pas maintenant"
 msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
 msgstr "Pas nécessaire pour un point de terminaison de bouclage comme <0>{endpointHost}</0> — la plupart des serveurs locaux l'ignorent. N'en ajoutez une que si le vôtre l'exige."
 
+msgid "Not yet on {host}"
+msgstr ""
+
 msgid "Note"
 msgstr ""
 
@@ -5149,6 +5257,9 @@ msgstr "Activé — survoler un lien externe envoie son URL au site de destinati
 
 msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "Activé — vos requêtes de recherche et le texte des pages correspondantes sont envoyés à votre fournisseur d'embeddings (OpenAI par défaut) pour calculer les embeddings."
+
+msgid "on {host}"
+msgstr ""
 
 msgid "On {host}"
 msgstr "Sur {host}"
@@ -5382,6 +5493,9 @@ msgid "Other wikis, {0} unread"
 msgstr "Autres wikis, {0} non lues"
 
 msgid "Out"
+msgstr ""
+
+msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
 msgid "Outdent"
@@ -5679,6 +5793,9 @@ msgstr "Modification précédente"
 msgid "Previous match"
 msgstr "Occurrence précédente"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Previous slide"
 msgstr ""
 
@@ -5934,6 +6051,9 @@ msgstr "Contenu récupéré"
 msgid "Redo"
 msgstr "Rétablir"
 
+msgid "Reject"
+msgstr ""
+
 msgid "Relation {name}, {uses}"
 msgstr ""
 
@@ -6045,6 +6165,9 @@ msgstr "erreur de rendu"
 msgid "Rendered"
 msgstr "Rendu"
 
+msgid "Reopen"
+msgstr ""
+
 msgid "Reopen this window to sign in with your browser"
 msgstr "Rouvrez cette fenêtre pour vous connecter avec votre navigateur"
 
@@ -6090,6 +6213,9 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
+msgid "Reply, also posted on {host}"
+msgstr ""
+
 msgid "Report an issue"
 msgstr ""
 
@@ -6118,6 +6244,9 @@ msgid "Repository size"
 msgstr ""
 
 msgid "Request failed (HTTP {status})."
+msgstr ""
+
+msgid "requested"
 msgstr ""
 
 msgctxt "settings search keyword"
@@ -6175,6 +6304,9 @@ msgstr "Résolvez le conflit sur {files} avant de supprimer."
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "Résolvez le conflit sur {files} et {overflow} autres fichiers avant de supprimer."
 
+msgid "Resolved by {resolver}"
+msgstr ""
+
 msgid "Resolving deltas"
 msgstr "Résolution des deltas"
 
@@ -6228,6 +6360,24 @@ msgstr "Réutilisé s'il existe déjà, créé sinon."
 
 msgid "Review"
 msgstr "Examiner"
+
+msgid "Review “{title}”"
+msgstr ""
+
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "Review thread"
+msgstr ""
+
+msgid "Review threads"
+msgstr ""
+
+msgid "Review threads · {openCount} open"
+msgstr ""
+
+msgid "Reviewers"
+msgstr ""
 
 msgid "Role"
 msgstr "Rôle"
@@ -6474,6 +6624,9 @@ msgstr "Élément du graphe sélectionné"
 
 msgid "Selected in graph"
 msgstr "Sélectionné dans le graphe"
+
+msgid "Selected text"
+msgstr ""
 
 msgid "Selected: {innermostLabel}"
 msgstr "Sélection : {innermostLabel}"
@@ -6991,11 +7144,23 @@ msgstr "Abonnement…"
 msgid "Subscriptions aren't available right now."
 msgstr "Les abonnements ne sont pas disponibles pour le moment."
 
+msgid "Suggest a change"
+msgstr ""
+
+msgid "suggested a change"
+msgstr ""
+
+msgid "Suggestion accepted"
+msgstr ""
+
 msgid "Suggestion menu navigation"
 msgstr "Navigation dans le menu de suggestions"
 
 msgid "Suggestion menu open"
 msgstr "Menu de suggestions ouvert"
+
+msgid "Suggestion rejected"
+msgstr ""
 
 msgid "Swap file sidebar and document panel"
 msgstr "Intervertir la barre latérale des fichiers et le panneau du document"
@@ -7265,6 +7430,9 @@ msgid "The chat shows how many tokens each conversation used. Long chats cost mo
 msgstr ""
 
 msgid "The code has expired. Ask for a new one."
+msgstr ""
+
+msgid "The comment you are writing has not been saved."
 msgstr ""
 
 msgid "The confirmation mail could not be sent. Check the address and try again."
@@ -8175,6 +8343,9 @@ msgstr "Voir dans la source markdown"
 msgid "View only"
 msgstr "Affichage seul"
 
+msgid "Viewed: {label}"
+msgstr ""
+
 msgid "Views"
 msgstr ""
 
@@ -8255,9 +8426,6 @@ msgstr ""
 
 msgid "What the agent may read, write, and surface."
 msgstr "Ce que l'agent peut lire, écrire et faire remonter."
-
-msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
-msgstr ""
 
 msgid "What would you like to create?"
 msgstr "Que souhaitez-vous créer ?"
@@ -8343,6 +8511,9 @@ msgstr "Palette de commandes de l'espace de travail"
 msgid "Wrap long lines in the markdown source editor."
 msgstr "Renvoie les lignes longues à la ligne dans l'éditeur de source markdown."
 
+msgid "Write a comment. Type @ to mention someone."
+msgstr ""
+
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
 
@@ -8366,6 +8537,9 @@ msgstr ""
 
 msgid "yesterday"
 msgstr "hier"
+
+msgid "you"
+msgstr ""
 
 msgid "You are here"
 msgstr ""
@@ -8403,6 +8577,9 @@ msgstr ""
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "Vous avez modifié <0>{filePath}</0> en local, mais il a été supprimé en amont."
 
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr ""
+
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "Vous poussez plus souvent que vous ne recherchez des mises à jour. Si d'autres personnes écrivent aussi dans ce dépôt, les push devront souvent récupérer les modifications et réessayer."
 
@@ -8422,6 +8599,9 @@ msgid "Your change is still being saved — run the test again in a moment."
 msgstr "Votre modification est encore en cours d'enregistrement — relancez le test dans un instant."
 
 msgid "Your chats (kept {0} days)"
+msgstr ""
+
+msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
 msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
@@ -8483,6 +8663,9 @@ msgstr ""
 
 msgid "Your user settings could not be read"
 msgstr "Impossible de lire vos paramètres utilisateur"
+
+msgid "Your verdict"
+msgstr ""
 
 msgid "Your version"
 msgstr ""

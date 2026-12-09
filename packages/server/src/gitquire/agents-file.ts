@@ -68,6 +68,17 @@ Comments are footnotes whose label starts with \`c-\`.
   above.
 - Real footnotes (labels not starting with \`c-\`) are page content.
 
+## Review threads on drafts
+A draft can also have review threads: comments on its changes. They are not
+footnotes and are never written into pages. Read and write them with the
+\`workspace\` tool (\`review: "list"\`, \`"comment"\`, \`"reply"\`, \`"suggest"\`).
+
+- **Read them first.** Before changing a passage in a draft, list its review
+  threads; they may ask for exactly that change.
+- **Reply** in the thread saying what you changed.
+- **Do not resolve** threads, approve, accept suggestions or publish; people
+  do that.
+
 ${agentsFileSections()}
 
 ## Committing

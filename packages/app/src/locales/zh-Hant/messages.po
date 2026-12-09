@@ -31,6 +31,9 @@ msgstr "— 除了"
 msgid ".gitquire folders"
 msgstr ".gitquire 資料夾"
 
+msgid "· page {number} of {total}"
+msgstr ""
+
 msgid "\"{0}\" is live."
 msgstr ""
 
@@ -60,6 +63,9 @@ msgstr "「{docName}」耗時過久。請檢查你的網路連線。"
 
 msgid "\"{name}\""
 msgstr "「{name}」"
+
+msgid "“{quote}”"
+msgstr ""
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "「{trimmed}」在這裡已存在"
@@ -280,6 +286,9 @@ msgstr "{count, plural, other {另有 # 位跨文件參與者}}"
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, other {另有 # 位參與者}}"
 
+msgid "{count, plural, one {# open thread} other {# open threads}}"
+msgstr ""
+
 msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
 msgstr "{count, plural, other {立即修正有已知自動修正方式的 # 個問題。}}"
 
@@ -446,6 +455,9 @@ msgstr "{packName} 已初始化（{projectEntries, plural, other {# 個項目}}�
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} 先前已設定完成，不必再操作。"
 
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr ""
+
 msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
 msgstr "{pageCount, plural, other {重新建立嵌入時，全部 {pageCount} 個頁面的完整內容都會送到 <1>{host}</1>。}}"
 
@@ -469,6 +481,9 @@ msgstr "{propertyCount, plural, other {# 項屬性}}"
 
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "{propPanelDescriptorLabel} 屬性"
+
+msgid "{resolvedCount} resolved"
+msgstr ""
 
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
@@ -517,6 +532,9 @@ msgstr "{userName} · {tabCount, plural, other {# 個分頁}}"
 
 msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent tabs}}"
 msgstr "{userName}，{tabCount, plural, other {# 個同時開啟的分頁}}"
+
+msgid "{viewed} of {total} pages viewed"
+msgstr ""
 
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}。{0}"
@@ -738,6 +756,9 @@ msgstr ""
 
 msgid "Above"
 msgstr "上方"
+
+msgid "Accept"
+msgstr ""
 
 msgid "Accept both"
 msgstr "兩者都採用"
@@ -1009,6 +1030,12 @@ msgstr "已經有 git 儲存庫了？在這個專案的資料夾中用 <0>git re
 msgid "Already open"
 msgstr "已經開啟"
 
+msgid "also on {host}"
+msgstr ""
+
+msgid "Also on the pull request"
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "發生了非預期的錯誤。"
 
@@ -1081,8 +1108,14 @@ msgstr "核准"
 msgid "Approve \"{0}\""
 msgstr ""
 
+msgid "approved"
+msgstr ""
+
 msgid "Approved"
 msgstr "已核准"
+
+msgid "approved an earlier version"
+msgstr ""
 
 msgid "Approved by {approvers}"
 msgstr ""
@@ -1138,6 +1171,12 @@ msgstr ""
 msgid "Ask the AI chat about this page…"
 msgstr ""
 
+msgid "asked for changes"
+msgstr ""
+
+msgid "asked for changes on an earlier version"
+msgstr ""
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
@@ -1155,6 +1194,9 @@ msgstr "資源建議"
 
 msgid "Asset: {title}"
 msgstr "資產：{title}"
+
+msgid "assistant"
+msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -1236,6 +1278,9 @@ msgstr ""
 
 msgid "Back to editor"
 msgstr "返回編輯器"
+
+msgid "Back to the draft"
+msgstr ""
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1359,6 +1404,9 @@ msgstr "項目符號清單"
 msgid "Bulleted list"
 msgstr ""
 
+msgid "by {author}"
+msgstr ""
+
 msgid "By meaning"
 msgstr "依語意"
 
@@ -1413,10 +1461,13 @@ msgstr "本機和遠端都有變更"
 msgid "Changed in this draft"
 msgstr ""
 
-msgid "Changes"
+msgid "Changed pages"
 msgstr ""
 
-msgid "Changes in \"{0}\""
+msgid "Changed since your last look"
+msgstr ""
+
+msgid "Changed since your last look:"
 msgstr ""
 
 msgid "Changes requested"
@@ -1430,6 +1481,9 @@ msgstr "變更會自動儲存。"
 
 msgid "Changes saved automatically."
 msgstr "變更已自動儲存。"
+
+msgid "Changes the draft right away"
+msgstr ""
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1675,6 +1729,9 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
+msgid "Coming soon"
+msgstr ""
+
 msgid "Command failed."
 msgstr "指令執行失敗。"
 
@@ -1690,8 +1747,14 @@ msgstr "註解"
 msgid "Comment on selection"
 msgstr "對選取內容加上註解"
 
+msgid "Comment on this paragraph"
+msgstr ""
+
 msgid "Comment on this selection"
 msgstr "為選取內容新增註解"
+
+msgid "Comment only"
+msgstr ""
 
 msgid "Comment thread"
 msgstr ""
@@ -1700,6 +1763,9 @@ msgid "Comment threads"
 msgstr ""
 
 msgid "Comment to @{login}"
+msgstr ""
+
+msgid "commented"
 msgstr ""
 
 msgid "Comments"
@@ -1987,6 +2053,9 @@ msgstr ""
 msgid "Couldn't change the status."
 msgstr ""
 
+msgid "Couldn't change the thread."
+msgstr ""
+
 msgid "Couldn't clear the key — please try again."
 msgstr "無法清除金鑰——請再試一次。"
 
@@ -2016,6 +2085,9 @@ msgstr "無法刪除 {0}。請再試一次。"
 
 msgid "Couldn't delete template: {error}"
 msgstr "無法刪除範本：{error}"
+
+msgid "Couldn't delete the comment."
+msgstr ""
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "無法刪除這個主題。請重新整理後再試一次。"
@@ -2164,7 +2236,16 @@ msgstr ""
 msgid "Couldn't save the view."
 msgstr ""
 
+msgid "Couldn't save the viewed mark."
+msgstr ""
+
+msgid "Couldn't save your comment."
+msgstr ""
+
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't send your reply."
 msgstr ""
 
 msgid "Couldn't start a comment here."
@@ -2449,6 +2530,9 @@ msgstr ""
 msgid "Discard draft…"
 msgstr ""
 
+msgid "Discard your comment?"
+msgstr ""
+
 msgid "Discarded"
 msgstr ""
 
@@ -2628,6 +2712,9 @@ msgstr "編輯 {keyName}"
 
 msgid "Edit {tag}"
 msgstr "編輯 {tag}"
+
+msgid "Edit comment"
+msgstr ""
 
 msgid "Edit in config file"
 msgstr "在設定檔中編輯"
@@ -3290,6 +3377,12 @@ msgstr "尋找下一個相符項"
 
 msgid "Find previous match"
 msgstr "尋找上一個相符項"
+
+msgid "Finish review"
+msgstr ""
+
+msgid "Finish your review"
+msgstr ""
 
 msgid "First file name"
 msgstr "第一個檔案名稱"
@@ -4022,6 +4115,9 @@ msgstr "讓此專案與你的 git 遠端儲存庫保持同步。自動（僅拉�
 msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
 msgstr "記錄你往來的人和公司，以及你們之間的會面。適合用來記住某人是誰、你怎麼認識他們，還有上次聊了什麼。"
 
+msgid "Keep writing"
+msgstr ""
+
 msgid "Keep: {title}"
 msgstr ""
 
@@ -4730,11 +4826,11 @@ msgstr ""
 msgid "New mentions are emailed to {otherInUse}"
 msgstr ""
 
-msgid "New page"
-msgstr ""
-
 msgid "New property name"
 msgstr "新屬性名稱"
+
+msgid "New review comment"
+msgstr ""
 
 msgid "New schema"
 msgstr "新增結構描述"
@@ -4755,6 +4851,9 @@ msgid "Next match"
 msgstr "下一個相符項"
 
 msgid "Next Monday"
+msgstr ""
+
+msgid "Next page"
 msgstr ""
 
 msgid "Next slide"
@@ -4914,6 +5013,12 @@ msgid "No mirror source block in {docName} matches the text in this field. Clear
 msgstr ""
 
 msgid "No mirror source blocks in {docName}"
+msgstr ""
+
+msgid "No open threads on this page."
+msgstr ""
+
+msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
 msgstr ""
 
 msgid "No Outgoing"
@@ -5078,6 +5183,9 @@ msgstr "現在不用"
 msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
 msgstr "像 <0>{endpointHost}</0> 這樣的回環端點不需要——大多數本機伺服器會忽略它。只有你的伺服器需要時才加。"
 
+msgid "Not yet on {host}"
+msgstr ""
+
 msgid "Note"
 msgstr ""
 
@@ -5149,6 +5257,9 @@ msgstr "開啟——把游標停在外部連結上時，會把它的 URL 送到�
 
 msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "開啟——你的搜尋查詢和相符頁面的內容會送到你的嵌入服務供應商（預設是 OpenAI）來計算嵌入向量。"
+
+msgid "on {host}"
+msgstr ""
 
 msgid "On {host}"
 msgstr "在 {host} 上"
@@ -5382,6 +5493,9 @@ msgid "Other wikis, {0} unread"
 msgstr "其他 wiki，{0} 則未讀"
 
 msgid "Out"
+msgstr ""
+
+msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
 msgid "Outdent"
@@ -5679,6 +5793,9 @@ msgstr "上一處變更"
 msgid "Previous match"
 msgstr "上一個相符項"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Previous slide"
 msgstr ""
 
@@ -5934,6 +6051,9 @@ msgstr "已復原的內容"
 msgid "Redo"
 msgstr "重做"
 
+msgid "Reject"
+msgstr ""
+
 msgid "Relation {name}, {uses}"
 msgstr ""
 
@@ -6045,6 +6165,9 @@ msgstr "算繪錯誤"
 msgid "Rendered"
 msgstr "已顯示"
 
+msgid "Reopen"
+msgstr ""
+
 msgid "Reopen this window to sign in with your browser"
 msgstr "重新開啟這個視窗，就能用瀏覽器登入"
 
@@ -6090,6 +6213,9 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
+msgid "Reply, also posted on {host}"
+msgstr ""
+
 msgid "Report an issue"
 msgstr ""
 
@@ -6118,6 +6244,9 @@ msgid "Repository size"
 msgstr ""
 
 msgid "Request failed (HTTP {status})."
+msgstr ""
+
+msgid "requested"
 msgstr ""
 
 msgctxt "settings search keyword"
@@ -6175,6 +6304,9 @@ msgstr "刪除前請先解決 {files} 上的衝突。"
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "刪除前請先解決 {files} 以及另外 {overflow} 個檔案上的衝突。"
 
+msgid "Resolved by {resolver}"
+msgstr ""
+
 msgid "Resolving deltas"
 msgstr "正在解析差異"
 
@@ -6228,6 +6360,24 @@ msgstr "如果已經存在就重複使用，否則就建立。"
 
 msgid "Review"
 msgstr "檢視"
+
+msgid "Review “{title}”"
+msgstr ""
+
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr ""
+
+msgid "Review thread"
+msgstr ""
+
+msgid "Review threads"
+msgstr ""
+
+msgid "Review threads · {openCount} open"
+msgstr ""
+
+msgid "Reviewers"
+msgstr ""
 
 msgid "Role"
 msgstr "角色"
@@ -6474,6 +6624,9 @@ msgstr "選取的關係圖項目"
 
 msgid "Selected in graph"
 msgstr "在關係圖中已選取"
+
+msgid "Selected text"
+msgstr ""
 
 msgid "Selected: {innermostLabel}"
 msgstr "已選取：{innermostLabel}"
@@ -6991,11 +7144,23 @@ msgstr "正在訂閱…"
 msgid "Subscriptions aren't available right now."
 msgstr "訂閱功能目前無法使用。"
 
+msgid "Suggest a change"
+msgstr ""
+
+msgid "suggested a change"
+msgstr ""
+
+msgid "Suggestion accepted"
+msgstr ""
+
 msgid "Suggestion menu navigation"
 msgstr "建議選單導覽"
 
 msgid "Suggestion menu open"
 msgstr "建議選單已開啟"
+
+msgid "Suggestion rejected"
+msgstr ""
 
 msgid "Swap file sidebar and document panel"
 msgstr "交換檔案側邊欄與文件面板的位置"
@@ -7265,6 +7430,9 @@ msgid "The chat shows how many tokens each conversation used. Long chats cost mo
 msgstr ""
 
 msgid "The code has expired. Ask for a new one."
+msgstr ""
+
+msgid "The comment you are writing has not been saved."
 msgstr ""
 
 msgid "The confirmation mail could not be sent. Check the address and try again."
@@ -8175,6 +8343,9 @@ msgstr "在 markdown 原始碼中檢視"
 msgid "View only"
 msgstr "僅供檢視"
 
+msgid "Viewed: {label}"
+msgstr ""
+
 msgid "Views"
 msgstr ""
 
@@ -8255,9 +8426,6 @@ msgstr ""
 
 msgid "What the agent may read, write, and surface."
 msgstr "代理可以讀取、寫入和呈現的內容。"
-
-msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
-msgstr ""
 
 msgid "What would you like to create?"
 msgstr "你想建立什麼？"
@@ -8343,6 +8511,9 @@ msgstr "工作區指令面板"
 msgid "Wrap long lines in the markdown source editor."
 msgstr "在 markdown 原始碼編輯器中把過長的行自動換行。"
 
+msgid "Write a comment. Type @ to mention someone."
+msgstr ""
+
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
 
@@ -8366,6 +8537,9 @@ msgstr ""
 
 msgid "yesterday"
 msgstr "昨天"
+
+msgid "you"
+msgstr ""
 
 msgid "You are here"
 msgstr ""
@@ -8403,6 +8577,9 @@ msgstr ""
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "你在本機修改了 <0>{filePath}</0>，但它在上游被刪除了。"
 
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr ""
+
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "你推送的頻率高於檢查更新的頻率。如果其他人也在這個儲存庫裡寫入，推送往往需要先拉取變更再重試。"
 
@@ -8422,6 +8599,9 @@ msgid "Your change is still being saved — run the test again in a moment."
 msgstr "你的變更還在儲存中——請等一下再執行一次測試。"
 
 msgid "Your chats (kept {0} days)"
+msgstr ""
+
+msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
 msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
@@ -8483,6 +8663,9 @@ msgstr ""
 
 msgid "Your user settings could not be read"
 msgstr "無法讀取你的使用者設定"
+
+msgid "Your verdict"
+msgstr ""
 
 msgid "Your version"
 msgstr ""

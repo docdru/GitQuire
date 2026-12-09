@@ -343,6 +343,15 @@ describe('drafts HTTP', () => {
     expect(out.body).toBe('draft instance saw /mcp');
   });
 
+  it('keeps the draft its person has open when an assistant reads a review', async () => {
+    agent = ALICE;
+    await service.create(ALICE, 'Plan');
+    await call('/api/gitquire/drafts', { headers: { ...VIEW_PLAN } });
+    await call('/api/gitquire/drafts/plan/changes', { headers: { [REVIEW_AGENT_HEADER]: '1' } });
+    const out = await call('/mcp', { method: 'POST' });
+    expect(out.body).toBe('draft instance saw /mcp');
+  });
+
   it('keeps a session where it started when its person looks elsewhere', async () => {
     agent = ALICE;
     await service.create(ALICE, 'Plan');

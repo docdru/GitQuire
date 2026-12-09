@@ -5,6 +5,7 @@ import { containerMemory, makeRoom, type ReadMemory } from '../process-pool/memo
 import {
   createProcessPool,
   type ProcessPool,
+  SOCKET_ENV,
   type SocketGet,
   type SpawnFn,
   type StopState,
@@ -16,6 +17,7 @@ type Env = Readonly<Record<string, string | undefined>>;
 
 export const DRAFT_INSTANCE_ENV = DRAFT_SLUG_ENV;
 export const STOP_DEADLINE_ENV = 'GITQUIRE_STOP_DEADLINE_MS';
+export const LIVE_SOCKET_ENV = 'GITQUIRE_LIVE_SOCKET';
 const DRAFT_STOP_DEADLINE_MS = 25_000;
 const DRAFT_STOP_GRACE_MS = 30_000;
 
@@ -116,6 +118,7 @@ export function createDraftInstances(deps: DraftInstancesDeps): DraftInstances {
           [DRAFT_TITLE_ENV]: draft.title,
           [DRAFT_BASE_ENV]: draft.base,
           [STOP_DEADLINE_ENV]: String(DRAFT_STOP_DEADLINE_MS),
+          [LIVE_SOCKET_ENV]: deps.env[SOCKET_ENV],
         },
         secret: deps.internalSecret,
       };

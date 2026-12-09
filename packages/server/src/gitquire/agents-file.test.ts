@@ -40,6 +40,13 @@ describe('AGENTS.md section', () => {
     expect(AGENTS_SECTION).toContain('- **@alice** · 2026-11-14 10:32 — Where do these come from?');
   });
 
+  test('the section gives the review thread rules', () => {
+    expect(AGENTS_SECTION).toContain('## Review threads on drafts');
+    expect(AGENTS_SECTION).toContain('never written into pages');
+    expect(AGENTS_SECTION).toContain('Reply** in the thread saying what you changed');
+    expect(AGENTS_SECTION).toContain('Do not resolve');
+  });
+
   test('writes once, then leaves an up-to-date file alone, and can be turned off', () => {
     dir = mkdtempSync(join(tmpdir(), 'gq-agents-'));
     expect(ensureAgentsFile(dir, {})).toBe('created');
