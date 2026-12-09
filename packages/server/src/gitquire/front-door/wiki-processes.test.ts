@@ -135,6 +135,15 @@ describe('wiki settings the operator sets once for all wikis', () => {
     expect(env.GITQUIRE_AGENTS_FILE).toBe('off');
   });
 
+  it('passes the chat webhook hosts the server admin allows on a private network', () => {
+    const env = wikiEnv(
+      { PATH: '/bin', GITQUIRE_CHAT_WEBHOOK_HOSTS: 'mattermost.internal, chat.example.org' },
+      record(),
+      { externalUrl: new URL('https://wiki.example.org'), tokenSocket: '/tmp/d/door.sock' },
+    );
+    expect(env.GITQUIRE_CHAT_WEBHOOK_HOSTS).toBe('mattermost.internal, chat.example.org');
+  });
+
   it("tells each wiki GitQuire's own account, so people cannot mention it", () => {
     const options = {
       externalUrl: new URL('https://wiki.example.org'),

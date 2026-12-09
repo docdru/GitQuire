@@ -96,8 +96,8 @@ they are saved.
 
 An **@** inbox in the header lists every comment thread and open action item where someone mentioned
 you, and a second tab lists where you are named in the text of a page. Mentions can also
-go out by email (after the address is confirmed) or be posted to Slack, Teams, Discord, Mattermost
-or Rocket.Chat.
+go out by email (after the address is confirmed) or be posted to a Slack, Teams, Discord,
+Mattermost or Rocket.Chat channel, which each wiki's admins can choose.
 
 ### 🗂️ Pages as objects
 
