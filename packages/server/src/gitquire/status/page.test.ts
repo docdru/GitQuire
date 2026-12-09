@@ -97,6 +97,11 @@ describe('renderStatusPage', () => {
     const odd = renderStatusPage(statusReportFixture(), viewer, NOW, '<script>x</script>');
     expect(odd).not.toContain('<script>x');
     expect(odd).not.toContain('class="notice done"');
+    for (const inherited of ['constructor', 'toString', '__proto__']) {
+      expect(renderStatusPage(statusReportFixture(), viewer, NOW, inherited)).not.toContain(
+        'class="notice done"',
+      );
+    }
   });
 
   test('copes with a server that cannot read memory, the volume or MCP sessions', () => {

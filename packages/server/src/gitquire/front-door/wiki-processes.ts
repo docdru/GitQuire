@@ -481,6 +481,10 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       deps.log.info({ wiki: key, why }, '[gitquire-wikis] not stopping: not pushed and clean yet');
       return false;
     }
+    if ((holds.get(key) ?? 0) > 0) {
+      deps.log.info({ wiki: key, why }, '[gitquire-wikis] not stopping: people are connected');
+      return false;
+    }
     deps.log.info({ wiki: key, why }, '[gitquire-wikis] stopping a wiki process');
     await pool.stop(key);
     return true;

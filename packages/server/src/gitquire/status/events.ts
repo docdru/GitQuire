@@ -13,7 +13,7 @@ const MINUTE_MS = 60 * 1000;
 const MAX_TEXT_LENGTH = 300;
 
 export interface StatusEvents {
-  record: (kind: StatusEventKind, text: string, wiki?: string) => void;
+  record: (kind: StatusEventKind, text: string, wiki?: string, count?: number) => void;
   list: () => StatusEvent[];
   busy: () => BusyCounts;
 }
@@ -62,17 +62,17 @@ export function createStatusEvents({
     }
   }
 
-  function countBusy(at: number): void {
+  function countBusy(at: number, count: number): void {
     const minute = Math.floor(at / MINUTE_MS);
-    busyMinutes.set(minute, (busyMinutes.get(minute) ?? 0) + 1);
+    busyMinutes.set(minute, (busyMinutes.get(minute) ?? 0) + Math.max(1, Math.floor(count)));
     lastBusyAt = lastBusyAt === undefined ? at : Math.max(lastBusyAt, at);
     forgetOldBusy(at);
   }
 
   return {
-    record(kind, text, wiki) {
+    record(kind, text, wiki, count = 1) {
       const at = now();
-      if (kind === 'busy') countBusy(at);
+      if (kind === 'busy') countBusy(at, count);
       if (kind === 'busy' && repeatedBusy(`${wiki ?? ''} ${text}`, at)) return;
       ring.push({
         at: new Date(at).toISOString(),

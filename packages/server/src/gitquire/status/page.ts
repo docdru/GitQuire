@@ -381,7 +381,8 @@ const ACTION_NOTICES: Readonly<Record<string, string>> = {
 };
 
 function actionNotice(done: string | undefined): string {
-  const text = done === undefined ? undefined : ACTION_NOTICES[done];
+  const text =
+    done === undefined || !Object.hasOwn(ACTION_NOTICES, done) ? undefined : ACTION_NOTICES[done];
   return text === undefined
     ? ''
     : `<div class="notice done" role="status"><span>${escapeHtml(text)}</span></div>`;

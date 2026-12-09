@@ -348,24 +348,26 @@ describe('front-door status collector', () => {
     expect(report.server.busy).toEqual(events.busy());
   });
 
-  it('turns new draft busy answers of a running wiki into busy events, once each', async () => {
+  it('turns new draft busy answers of a running wiki into one busy event per round, with the count', async () => {
     let total = 0;
     const r = rig([wiki(1, 'a')], [live('github-1')], async () => ({
       status: 200,
       body: JSON.stringify({ ...wikiProcessStatusFixture(), draftBusyAnswers: total }),
     }));
-    const recorded: Array<{ kind: string; text: string; wiki?: string }> = [];
+    const recorded: Array<{ kind: string; text: string; wiki?: string; count?: number }> = [];
     const events = {
       list: () => [],
       busy: () => ({ today: 0, last7Days: 0, lastAt: null }),
-      record: (kind: 'busy', text: string, key?: string) => {
-        recorded.push({ kind, text, ...(key === undefined ? {} : { wiki: key }) });
+      record: (kind: 'busy', text: string, key?: string, count?: number) => {
+        recorded.push({ kind, text, ...(key === undefined ? {} : { wiki: key }), count });
       },
     };
     const collector = createStatusCollector({ ...r.deps, events, cacheMs: 0 });
     await collector.collect();
     expect(recorded).toEqual([]);
-    total = 2;
+    total = 1;
+    await collector.collect();
+    total = 3;
     await collector.collect();
     await collector.collect();
     expect(recorded).toEqual([
@@ -373,11 +375,13 @@ describe('front-door status collector', () => {
         kind: 'busy',
         text: 'Answered "server busy" to a draft of github/team/a that could not start (1 since the wiki started).',
         wiki: 'github-1',
+        count: 1,
       },
       {
         kind: 'busy',
-        text: 'Answered "server busy" to a draft of github/team/a that could not start (2 since the wiki started).',
+        text: 'Answered "server busy" to 2 drafts of github/team/a that could not start (3 since the wiki started).',
         wiki: 'github-1',
+        count: 2,
       },
     ]);
   });
@@ -394,6 +398,6 @@ describe('front-door status collector', () => {
     total = 3;
     const report = await collector.collect();
     expect(report.server.busy.today).toBe(3);
-    expect(report.events.filter((event) => event.kind === 'busy')).toHaveLength(3);
+    expect(report.events.filter((event) => event.kind === 'busy')).toHaveLength(1);
   });
 });
