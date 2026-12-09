@@ -44,6 +44,7 @@ import {
   respondFrontmatterMalformed,
 } from '../frontmatter-malformed-error.ts';
 import { assertNoSymlinkEscape, isContainmentRejection } from '../fs-safety.ts';
+import type { FollowAgentHeadingRenames } from '../gitquire/agent-heading-links.ts';
 import { lintAndFixSource } from '../lint/audit.ts';
 import {
   createEmptyFrontmatterSchemaFile,
@@ -107,6 +108,7 @@ export interface LintWriteRouteDeps {
   respondPersistenceFailure: (res: ServerResponse, failure: StoreFailure, handler: string) => void;
   respondStaleExternalWrite: (res: ServerResponse, handler: string, docName: string) => void;
   flushDocToDisk: (docName: string, label: string) => void;
+  followAgentHeadingRenames: FollowAgentHeadingRenames;
   log: PinoLogger;
 }
 
@@ -133,6 +135,7 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
     respondPersistenceFailure,
     respondStaleExternalWrite,
     flushDocToDisk,
+    followAgentHeadingRenames,
     log,
   } = deps;
 
@@ -337,6 +340,8 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
           });
 
           let after = before;
+          let fixedSource = source;
+          const headingLinkMessages: string[] = [];
           let reLintFailure: ReLintFailure | undefined;
           let fixOutcome: AgentWriteOutcomeFields | undefined;
           const reLintFailures: LintPluginFailure[] = [];
@@ -366,6 +371,7 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
                   suppliedWriterId,
                 );
               }, session.origin);
+              fixedSource = session.dc.document.getText('source').toString();
               markAgentWriteStore(resolvedDocName);
 
               if (actor.kind !== 'anonymous') {
@@ -403,6 +409,15 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
               return;
             }
             flushDocToDisk(resolvedDocName, 'lint-fix');
+            if (flushOutcome?.kind !== 'failure') {
+              const headingLinkWarnings = await followAgentHeadingRenames({
+                docName: resolvedDocName,
+                before: source,
+                after: fixedSource,
+                actor,
+              });
+              headingLinkMessages.push(...headingLinkWarnings.map((warning) => warning.message));
+            }
 
             try {
               after = await lintDocument(
@@ -459,6 +474,7 @@ export function createLintWriteRoutes(deps: LintWriteRouteDeps): ApiRouteGroup {
             before.filter(comparable).length - after.filter(comparable).length,
           );
           const responseWarnings = [
+            ...headingLinkMessages,
             ...configWarnings,
             ...summarizeLintPluginFailures([...failures, ...reLintFailures]),
           ];

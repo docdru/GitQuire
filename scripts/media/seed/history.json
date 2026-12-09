@@ -1,0 +1,49 @@
+{
+  "project-atlas": [
+    {
+      "author": "alice",
+      "date": "2026-11-20T09:00:00Z",
+      "message": "Set up the Project Atlas wiki"
+    },
+    {
+      "author": "bob",
+      "date": "2026-11-26T10:41:00Z",
+      "message": "Weekly sync: pilot status and carrier quotes",
+      "lines": {
+        "meetings/weekly-sync-2026-11-26.md": [
+          "- All five pilot shops are booking now.",
+          "- [ ] Ask two carriers for new quotes @bob due: 2026-12-05"
+        ]
+      }
+    },
+    {
+      "author": "carla",
+      "date": "2026-11-26T10:52:00Z",
+      "message": "Weekly sync: freight costs",
+      "lines": {
+        "meetings/weekly-sync-2026-11-26.md": [
+          "- Since October, freight costs rose 4 % for pallets, less for parcels.",
+          "- [ ] Update the budget with the new freight rates @carla due: 2026-12-10"
+        ]
+      }
+    },
+    {
+      "author": "alice",
+      "date": "2026-11-26T11:05:00Z",
+      "message": "Weekly sync: schedule and action items",
+      "lines": {
+        "meetings/weekly-sync-2026-11-26.md": [
+          "- The schedule still holds: see [[Project Atlas overview#Timeline]].",
+          "- [ ] Send the freight numbers to carla @alice due: 2026-12-12"
+        ]
+      }
+    }
+  ],
+  "atlas-design": [
+    {
+      "author": "bob",
+      "date": "2026-11-18T14:00:00Z",
+      "message": "Start the design notes"
+    }
+  ]
+}

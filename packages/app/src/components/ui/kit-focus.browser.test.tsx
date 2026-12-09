@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { describe, expect, onTestFinished, test } from 'vitest';
 import { cdp, userEvent } from 'vitest/browser';
 import { renderWithI18n } from '../../../tests/foundation/render-with-i18n.test-helper';
-import { Attachment, AttachmentContent, AttachmentTitle, AttachmentTrigger } from './attachment';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
 import {
@@ -642,19 +641,6 @@ const scenarios: Scenario[] = [
         index + 1,
       ),
   })),
-  {
-    name: 'AttachmentTrigger',
-    prepare: () =>
-      prepare(
-        <Attachment>
-          <AttachmentTrigger aria-label="Open attachment" />
-          <AttachmentContent>
-            <AttachmentTitle>sample.txt</AttachmentTitle>
-          </AttachmentContent>
-        </Attachment>,
-        () => screen.getByRole('button', { name: 'Open attachment' }),
-      ),
-  },
   {
     name: 'TabsContent',
     prepare: () =>
