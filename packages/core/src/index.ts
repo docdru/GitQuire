@@ -55,10 +55,6 @@ export {
   toBridgeInvariantLog,
   tryLineLevelCombine,
 } from './bridge/index.ts';
-export {
-  REPORT_SENT_MARKER_SUFFIX,
-  REPORT_SIDECAR_BUNDLE_DIR,
-} from './bug-report-sidecar/schema.ts';
 export type { ParsedCheckpoint } from './checkpoint-kinds.ts';
 export {
   CHECKPOINT_KINDS,
@@ -201,7 +197,6 @@ export {
   DEFAULT_SIGTERM_GRACE_MS,
   PROJECT_DIAGNOSTIC_FILES,
   SERVER_CRASH_LOG,
-  SERVER_EXIT_LOG,
   SPAWN_ERROR_LOG,
 } from './constants/lifecycle.ts';
 export {
@@ -343,12 +338,7 @@ export {
   resolveLocale,
 } from './i18n/resolve-locale.ts';
 export type {
-  BundleManifest,
-  BundleRedaction,
-  GqBugReportCreateResult,
   Loggable,
-  ReportBundleLevel,
-  ReportBundleSummary,
   SerializedError,
   SerializedErrorTruncation,
 } from './logger-types.ts';
@@ -463,7 +453,6 @@ export {
   maskNonRenderingContextLines,
   skipInlineCode,
 } from './markdown/non-rendering-contexts.ts';
-export { isMutatingParserReservation } from './markdown/parser-reservations.ts';
 export { normalizeReferenceLabel } from './markdown/reference-label.ts';
 export { normalizeDocRelativeAssetUrl } from './markdown/resolve-image-url.ts';
 export { SAFE_URL_SCHEMES } from './markdown/safe-url.ts';

@@ -309,6 +309,17 @@ function SettingsDialogFrame({
           ] satisfies SidebarSubsection[],
         },
         {
+          id: 'chat-notifications',
+          label: t`Chat notifications`,
+          keywords: [
+            'Slack',
+            'Teams',
+            'Discord',
+            'Mattermost',
+            t({ message: 'webhook', context: 'settings search keyword' }),
+          ],
+        },
+        {
           id: 'search',
           label: t`Search`,
           subsections: [

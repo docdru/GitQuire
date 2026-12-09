@@ -51,12 +51,11 @@ The plugin:
 
 - checks document structure, frontmatter, reserved files, links, and `.mdx` use;
 - advertises generated OKF schemas to agents so they can read the contract before writing;
-- offers the companion OKF agent skill when it is not already in the project;
-- can optionally maintain an `index.md` in every Markdown folder.
+- offers the companion OKF agent skill when it is not already in the project.
 
-Open **Settings → Plugins → OKF** to tune its rules or generated indexes. See the [OKF plugin](/docs/plugins/okf) page for the controls and complete rule reference.
+Open **Settings → Plugins → OKF** to tune its rules. See the [OKF plugin](/docs/plugins/okf) page for the controls and complete rule reference.
 
-You can also enable the plugin in an existing project without seeding the starter pack. It reports portability gaps but does not rewrite your documents. Index generation is a separate opt-in because those files are machine-owned.
+You can also enable the plugin in an existing project without seeding the starter pack. It reports portability gaps but does not rewrite your documents.
 
 ## Work with agents
 
@@ -70,6 +69,6 @@ The plugin checks the resulting shape. The skill guides the content decision.
 
 ## Further reading
 
-- **[OKF plugin](/docs/plugins/okf).** Enable the plugin, install its recommended skill, tune rules, and opt into generated indexes.
+- **[OKF plugin](/docs/plugins/okf).** Enable the plugin, install its recommended skill, and tune rules.
 - **[Content rules overview](/docs/advanced/content-rules/overview).** Where warnings appear in the editor, CLI, and agent tools.
 - **[Open Knowledge Format v0.2 specification](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md).** The portable format GitQuire implements.

@@ -55,17 +55,7 @@ export interface AsyncSubscription {
 
 type MarkdownDiskEvent =
   | { kind: 'create'; path: string; docName: string; content: string }
-  | {
-      kind: 'update';
-      path: string;
-      docName: string;
-      content: string;
-      previousIndexedFields?: {
-        title?: string;
-        description?: string;
-        type?: string;
-      };
-    }
+  | { kind: 'update'; path: string; docName: string; content: string }
   | { kind: 'delete'; path: string; docName: string }
   | {
       kind: 'rename';
@@ -2977,19 +2967,6 @@ async function handleRawEventsInternal(
       let isSelf = false;
       let indexEvent = event;
 
-      const previousIndexedFields =
-        event.kind === 'update'
-          ? (() => {
-              const previous = fileIndex.get(event.docName);
-              if (previous?.kind !== 'markdown') return undefined;
-              return {
-                title: previous.title,
-                description: previous.description,
-                type: previous.type,
-              };
-            })()
-          : undefined;
-
       if (event.kind !== 'delete' && event.kind !== 'rename') {
         const hash = contentHash(event.content);
         const checkPath = observedPathKey(event.path);
@@ -3006,10 +2983,6 @@ async function handleRawEventsInternal(
         isSelf = isSelfRemoval(event.path);
       }
 
-      const dispatchedEvent =
-        event.kind === 'update' && previousIndexedFields !== undefined
-          ? { ...event, previousIndexedFields }
-          : event;
       const staleNamespace =
         (event.kind === 'delete' || event.kind === 'rename') &&
         getMarkdownRemovalCurrentness(event)?.() === false;
@@ -3086,7 +3059,7 @@ async function handleRawEventsInternal(
             'disk.path.role': classifyFsPath(rawPath),
           },
         },
-        async () => onDiskEvent(dispatchedEvent),
+        async () => onDiskEvent(event),
       );
     }
   } finally {

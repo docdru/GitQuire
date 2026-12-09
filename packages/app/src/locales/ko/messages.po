@@ -172,6 +172,9 @@ msgstr "{0, plural, other {프로젝트 정책이 이 감사에서 깨진 링크
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
+
 msgid "{0} added, {1} removed"
 msgstr "{0}개 추가, {1}개 제거"
 
@@ -1003,6 +1006,9 @@ msgstr "이미 git 저장소가 있나요? 프로젝트 폴더에서 <0>git remo
 msgid "Already open"
 msgstr "이미 열려 있음"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "예기치 않은 오류가 발생했습니다."
 
@@ -1209,6 +1215,12 @@ msgstr "자동 동기화가 일시 중지되었습니다. 이 저장소에 푸�
 
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "자동 동기화는 원격 git 저장소에서 커밋을 주기적으로 가져오고 풀하고 푸시하여 여러 컴퓨터에서 편집 내용이 동기화된 상태로 유지되도록 합니다."
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Back"
 msgstr "뒤로"
@@ -1429,6 +1441,9 @@ msgstr "문자"
 msgid "Chat"
 msgstr ""
 
+msgid "Chat notifications"
+msgstr ""
+
 msgid "Chat with Claude or Mistral about the wiki"
 msgstr ""
 
@@ -1473,6 +1488,9 @@ msgstr "체크박스가 있는 체크리스트입니다."
 
 msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
 msgstr "Open Knowledge Format에 맞춰 프로젝트를 검사합니다. 설정에서 언제든지 끌 수 있습니다."
+
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "색상 선택"
@@ -2029,8 +2047,8 @@ msgstr ""
 msgid "Couldn't re-read the files. Try again."
 msgstr "파일을 다시 읽지 못했습니다. 다시 시도하세요."
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "협업 서버 연결 실패: {errorDetail}. <0>{cliCommand} status</0>를 시도하거나 <1>{cliCommand} diagnose bundle</1>로 로그를 수집하세요."
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "협업 서버 연결 실패: {errorDetail}. <0>{cliCommand} status</0>를 시도하세요."
 
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "클립보드에 접근하지 못했습니다. 테마는 아래 상자에 있습니다."
@@ -2765,9 +2783,6 @@ msgstr "자동(풀만) 활성화"
 msgid "Enable Auto (Pull only)?"
 msgstr "자동(풀만)을 활성화할까요?"
 
-msgid "Enable indexes"
-msgstr "인덱스 사용"
-
 msgid "Enable plugins"
 msgstr "플러그인 활성화"
 
@@ -2776,9 +2791,6 @@ msgstr "의미 기반 검색 사용"
 
 msgid "Enable Themes"
 msgstr "테마 사용"
-
-msgid "Enabling index generation"
-msgstr "인덱스 생성 활성화 중"
 
 msgid "End"
 msgstr ""
@@ -3306,6 +3318,9 @@ msgstr "각주"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "Format"
+msgstr ""
+
 msgid "Formatting"
 msgstr ""
 
@@ -3339,9 +3354,6 @@ msgstr "게임 종료 · <0>스페이스</0>를 눌러 다시 시작"
 msgid "General"
 msgstr "일반"
 
-msgid "Generated files"
-msgstr "생성된 파일"
-
 msgid "Get an API key"
 msgstr ""
 
@@ -3368,9 +3380,6 @@ msgstr "git 호스트"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "Git 사용자 정보가 설정되지 않았습니다. 커밋에 기본 작성자가 사용됩니다. 팀원이 이름을 볼 수 있도록 사용자 정보를 설정하세요."
-
-msgid "Git merge rule"
-msgstr "Git 병합 규칙"
 
 msgid "Git sync"
 msgstr "Git 동기화"
@@ -3410,12 +3419,6 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire가 프로젝트 서버에 연결할 수 없어 인덱스 유지 관리 상태를 확인하지 못했습니다. 프로젝트가 다시 연결되면 상태가 업데이트됩니다."
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire는 Markdown이 있는 모든 폴더에 index.md라는 탐색 파일을 만들고 유지합니다."
-
 msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
 msgstr "GitQuire에 이 호스트용으로 저장된 자격 증명이 없습니다. 설정에서 토큰을 추가하거나, git이 이미 가지고 있는 자격 증명을 사용하도록 두세요."
 
@@ -3424,9 +3427,6 @@ msgstr "GitQuire가 이 GitHub 계정을 사용 중입니다."
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire가 계속 다시 시도하며, 파일을 읽을 수 있게 되면 바로 표시합니다."
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire는 Markdown이 있는 모든 폴더에 index.md라는 탐색 파일을 유지합니다. 각 파일에는 해당 폴더의 문서가 유형별로 나열되고 하위 폴더 링크가 포함됩니다. 문서가 변경되면 파일을 다시 작성하며, 직접 편집한 내용은 대체됩니다."
 
 msgid "GitQuire on GitHub"
 msgstr "GitHub에서 GitQuire 열기"
@@ -3439,9 +3439,6 @@ msgstr "이 컴퓨터의 GitQuire는 이제 v{serverVersion}이지만 이 탭은
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire는 동기화로 들어오는 변경 사항을 가져옵니다. 누군가 서버에서 콘텐츠 폴더의 파일을 직접 변경했다면 여기에서 다시 읽으세요."
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "문서가 변경되면 GitQuire가 index.md 파일을 다시 작성하므로 직접 편집한 내용은 대체됩니다."
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire는 자동으로 커밋을 생성해 원격에 푸시합니다. git 기록에 자동 커밋을 남기고 싶지 않다면 자동 동기화를 사용하지 마세요."
@@ -3687,7 +3684,7 @@ msgid "If an update arrives for something you are editing, you choose which vers
 msgstr "편집 중인 항목에 업데이트가 도착하면 병합 충돌처럼 유지할 버전을 선택합니다."
 
 msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
-msgstr "GitHub Enterprise Server를 사용한다면 여기에 호스트를 추가하세요. 그러면 GitQuire가 로그인하고 그곳에 호스팅된 저장소의 푸시 권한을 확인할 수 있습니다."
+msgstr ""
 
 msgid "Ignore broken links in log.md"
 msgstr "log.md의 손상된 링크 무시"
@@ -3749,12 +3746,6 @@ msgstr "인덱스 문서에서는 항목이 섹션 제목 아래에 있고 각 �
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "Git 프로젝트에서 GitQuire는 저장소 루트의 .gitattributes 파일에 범위를 지정한 규칙을 추가하여 동시에 변경한 인덱스를 결합합니다."
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "Git 프로젝트에서 GitQuire는 다음 재빌드 전에 동시에 변경한 인덱스를 결합할 수 있도록 .gitattributes 규칙도 범위를 지정해 추가합니다."
-
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
 
@@ -3784,18 +3775,6 @@ msgstr "인용을 위한 들여쓰기 블록 인용입니다."
 
 msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
 msgstr "인덱스 문서에는 frontmatter가 없으며, 지식 베이스 루트에 있는 문서만 예외입니다. 로그 문서에는 적용되지 않습니다. OKF는 로그 문서의 frontmatter를 제한하지 않습니다."
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "다른 Git 속성이 index.md를 제어하므로 인덱스 유지 관리가 일시 중지되었습니다. 범위가 지정된 index.md 경로가 merge=union을 사용하도록 .gitattributes를 업데이트한 후 다시 시도합니다."
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "GitQuire가 필요한 Git 병합 규칙을 확인하지 못해 인덱스 유지 관리가 일시 중지되었습니다. Git과 .gitattributes를 확인한 후 다시 시도합니다."
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "프로젝트 서버에 연결할 수 없어 인덱스 유지 관리가 중단된 상태입니다. 프로젝트가 다시 연결되면 시도합니다."
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "프로젝트 설정을 저장하지 못해 인덱스 유지 관리가 중단된 상태입니다. 프로젝트 파일 권한을 확인한 후 다시 시도합니다."
 
 msgid "Indexed {embedded} of {total} pages."
 msgstr "인덱싱됨: {embedded}/{total}페이지"
@@ -3981,6 +3960,9 @@ msgid "Largest files"
 msgstr ""
 
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
+msgstr ""
+
+msgid "Last post on {0}: {1}"
 msgstr ""
 
 msgid "Later"
@@ -4222,12 +4204,6 @@ msgstr ""
 
 msgid "Mail"
 msgstr ""
-
-msgid "Maintain generated indexes in every folder?"
-msgstr "모든 폴더에서 생성된 인덱스를 유지하시겠습니까?"
-
-msgid "Maintain index.md"
-msgstr "index.md 유지"
 
 msgid "Make it an action item"
 msgstr ""
@@ -5051,6 +5027,9 @@ msgstr "객체"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} 발생 횟수"
 
+msgid "Off"
+msgstr ""
+
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
@@ -5096,6 +5075,9 @@ msgstr "PNG, JPEG, GIF, WebP 이미지만 지원됩니다({mimeType}을(를) 받
 msgid "Only PNG, JPEG, or WebP images are allowed."
 msgstr "PNG, JPEG 또는 WebP 이미지만 허용됩니다."
 
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
+
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "현재 문서만 <0>#{tag}</0>을 사용합니다."
 
@@ -5106,6 +5088,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5281,6 +5266,9 @@ msgstr "고아"
 
 msgid "Other"
 msgstr "기타"
+
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other Git hosts"
 msgstr "기타 Git 호스트"
@@ -5534,6 +5522,15 @@ msgstr "플러그인"
 
 msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
 msgstr "의미 기반 검색을 OpenAI 호환 임베딩 엔드포인트에 연결합니다. 자체 호스팅 서버나 다른 제공업체를 사용할 수 있습니다. 위의 API 키는 여기서 설정한 엔드포인트에 사용됩니다."
+
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "환경설정"
@@ -5889,6 +5886,9 @@ msgstr "경로 끝의 슬래시를 지우세요."
 msgid "Remove the spaces at the start or end of the path."
 msgstr "경로 앞이나 뒤의 공백을 지우세요."
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "제거됨"
 
@@ -5939,6 +5939,9 @@ msgstr "바꾸기"
 
 msgid "Replace {keyName}"
 msgstr "{keyName} 바꾸기"
+
+msgid "Replace address…"
+msgstr ""
 
 msgid "Replace all matches"
 msgstr "일치 항목 모두 바꾸기"
@@ -6376,6 +6379,9 @@ msgstr "전송"
 msgid "Send a new code"
 msgstr ""
 
+msgid "Send a test message"
+msgstr ""
+
 msgid "Send code"
 msgstr ""
 
@@ -6422,6 +6428,9 @@ msgid "Set a monthly spending limit at the provider (links below). It stops the 
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6631,6 +6640,9 @@ msgstr "크기 제한"
 msgid "Skip"
 msgstr "건너뛰기"
 
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
+
 msgid "Slash command menu"
 msgstr "슬래시 명령 메뉴"
 
@@ -6760,9 +6772,6 @@ msgstr "시작 위치"
 msgid "Start here: what this is and how it's organized."
 msgstr "여기서 시작: 이것이 무엇이며 어떻게 구성되어 있는지 확인합니다."
 
-msgid "Start maintaining index.md"
-msgstr "index.md 유지 관리 시작"
-
 msgid "Start source completion"
 msgstr "소스 자동 완성 시작"
 
@@ -6804,9 +6813,6 @@ msgstr "파일 수정 중지"
 
 msgid "Stop fixing. Files already fixed stay fixed."
 msgstr "수정을 중지합니다. 이미 수정한 파일은 그대로 유지됩니다."
-
-msgid "Stop maintaining index.md"
-msgstr "index.md 유지 관리 중지"
 
 msgid "Stop presenting"
 msgstr ""
@@ -7006,6 +7012,9 @@ msgstr "사용 가능한 템플릿"
 msgid "Test connection"
 msgstr "연결 테스트"
 
+msgid "Test message sent. Check the channel."
+msgstr ""
+
 msgid "Testing"
 msgstr "테스트"
 
@@ -7033,6 +7042,9 @@ msgstr "해당 충돌은 더 이상 사용할 수 없습니다."
 msgid "That did not go through. Check the server logs and try again."
 msgstr "처리되지 않았습니다. 서버 로그를 확인한 뒤 다시 시도하세요."
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "YAML 또는 JSON으로 해석할 수 없습니다. {0}번째 줄을 확인하세요."
 
@@ -7053,6 +7065,9 @@ msgstr "해석했지만 base16 테마가 아닙니다."
 
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "이 템플릿으로 만든 모든 문서에 설정되는 <0>type</0>입니다(예: <1>research-note</1>). 새 문서를 Open Knowledge Format에 맞게 유지합니다."
+
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The agent's persona, values, and voice."
 msgstr "에이전트의 페르소나, 가치관, 말투입니다."
@@ -7094,6 +7109,9 @@ msgid "The chat could not be deleted."
 msgstr ""
 
 msgid "The chat could not be opened."
+msgstr ""
+
+msgid "The chat setting could not be read."
 msgstr ""
 
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
@@ -7149,9 +7167,6 @@ msgstr "폴더와 템플릿이 이미 있으므로 추가할 항목이 없습니
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "수식 <0>c = √(a² + b²)</0>이 인라인으로 렌더링됩니다."
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "인덱스 파일은 그대로 유지됩니다. GitQuire가 추가한 Git 규칙만 제거합니다."
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "인터페이스가 아직 읽고 있던 언어로 표시됩니다. 연결을 확인한 다음 다시 로드하여 시도하세요."
@@ -7249,6 +7264,9 @@ msgstr "스키마 파일이 없거나 불러오지 못했습니다. 필드를 �
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "서버가 이 프로젝트의 동기화 상태를 읽을 수 없어 동기화 옵션을 숨겼습니다. 동기화 상태를 불러오는 즉시 여기에 표시되며, 설정을 닫았다가 다시 열어도 다시 시도합니다."
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "서버 응답 완료. server.lock에 포트 없음"
 
@@ -7273,11 +7291,20 @@ msgstr "팀원이 이 프로젝트를 처음 열 때 시작하는 동기화 모�
 msgid "The template's filename (without `.md`)."
 msgstr "템플릿 파일 이름입니다(`.md` 제외)."
 
+msgid "The test message was not posted: {0}"
+msgstr ""
+
 msgid "The token needs the repo and read:user scopes."
 msgstr "토큰에 repo 및 read:user 범위가 필요합니다."
 
 msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
 msgstr "git이 토큰과 함께 보내는 사용자 이름입니다. 일부 호스트는 고정된 값을 요구합니다. Bitbucket API 토큰이면 <0>x-bitbucket-api-token-auth</0>, Bitbucket 저장소 또는 워크스페이스 액세스 토큰이면 <1>x-token-auth</1>, GitLab이면 <2>oauth2</2>를 입력하세요. Gitea는 Gitea 사용자 이름을 사용합니다. Azure DevOps는 아무 값이나 허용합니다."
+
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "앱을 시작할 수 있도록 해당 문서 없이 워크스페이스를 열었습니다."
@@ -7328,6 +7355,9 @@ msgid "Thinking…"
 msgstr "생각 중…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7398,6 +7428,9 @@ msgstr "이 파일은 수신 브랜치에서 삭제되었습니다 (modify-delet
 
 msgid "This folder is empty."
 msgstr "이 폴더는 비어 있습니다."
+
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
 
 msgid "This isn’t a regular theme file"
 msgstr "일반 테마 파일이 아닙니다"
@@ -7480,6 +7513,9 @@ msgstr ""
 msgid "This server does not send mail to that domain."
 msgstr ""
 
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
+msgstr ""
+
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
 msgstr ""
 
@@ -7514,6 +7550,12 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -7632,6 +7674,9 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "이 페이지에 라이브 참조가 너무 많습니다. 이 보드는 불러오지 않았습니다."
 
+msgid "Too many requests. Wait a minute and try again."
+msgstr ""
+
 msgid "Too many wrong codes. Ask for a new one."
 msgstr ""
 
@@ -7653,6 +7698,9 @@ msgstr "다시 시도"
 msgid "Turn it off any time in Settings."
 msgstr "설정에서 언제든지 끌 수 있습니다."
 
+msgid "Turn off"
+msgstr ""
+
 msgid "Turn off auto-sync"
 msgstr "자동 동기화 끄기"
 
@@ -7670,21 +7718,6 @@ msgstr "의미 기반 검색을 켜시겠습니까?"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "읽은 내용을 명확하고 신뢰할 수 있는 문서로 바꿉니다. 소스를 저장하고 의미를 파악한 뒤, 나중에 의지할 수 있도록 최종본을 보관합니다."
-
-msgid "Turning it off"
-msgstr "끄는 중"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "GitQuire가 프로젝트 서버에 연결할 수 없어 인덱스 유지 관리를 끄지 못했습니다. 프로젝트가 다시 연결되면 다시 시도합니다."
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "GitQuire가 Git 병합 규칙을 업데이트하지 못해 인덱스 유지 관리를 끄지 못했습니다. Git과 .gitattributes를 확인한 후 다시 시도합니다."
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr ".gitattributes의 GitQuire 섹션이 편집되었거나 불완전하여 인덱스 유지 관리를 끄지 못했습니다. 해당 섹션을 제거한 후 다시 시도합니다."
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "프로젝트 설정을 저장하지 못해 인덱스 유지 관리를 끄지 못했습니다. 프로젝트 파일 권한을 확인한 후 다시 시도합니다."
 
 msgid "Type"
 msgstr "유형"
@@ -7929,8 +7962,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "폴더 이름 사이에는 슬래시를 하나만 쓰세요."
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "상대 버전 사용"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8040,6 +8079,13 @@ msgstr ""
 msgid "We’ll create a safe theme ID from this name."
 msgstr "이 이름으로 안전한 테마 ID를 만듭니다."
 
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
+
 msgid "What gets created"
 msgstr "생성되는 항목"
 
@@ -8087,6 +8133,9 @@ msgstr ""
 
 msgid "Where should it live?"
 msgstr "어디에 둘까요?"
+
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""
