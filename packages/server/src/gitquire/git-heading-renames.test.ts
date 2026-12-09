@@ -82,7 +82,8 @@ afterEach(async () => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
-const GUIDE = '# Guide\n\n## Setup\n\nSee [[#setup]] above.\n\n## Usage\n\nText.\n';
+const GUIDE =
+  '# Guide\n\n## Setup\n\nSee [[#setup]] above.\n\n## Usage\n\nText.\n\nRun the tool from the project folder and read its report in the terminal.\nEach run also writes a short summary next to the input files, so keep them together.\n';
 const GUIDE_RENAMED = GUIDE.replace('## Setup', '## Installation');
 const OTHER = '# Other\n\nRead [[guide#setup]] and [the steps](guide.md#setup).\n';
 const OTHER_FIXED =
@@ -202,7 +203,7 @@ describe('parseRawDiff', () => {
     const raw = [
       `:100644 100644 ${a} ${b} M`,
       'notes/page.md',
-      `:100644 100644 ${a} ${b} R087`,
+      `:100644 100644 ${a} ${b} R093`,
       'old.md',
       'moved/new.md',
       `:000000 100644 ${zero} ${b} A`,
@@ -225,6 +226,26 @@ describe('parseRawDiff', () => {
       },
       { status: 'renamed', fromPath: 'old.md', toPath: 'moved/new.md', fromBlob: a, toBlob: b },
     ]);
+  });
+
+  test('takes a pair below the similarity bar for a deleted and an added page', () => {
+    const raw = [
+      `:100644 100644 ${a} ${b} R089`,
+      'standup-2026-12-01.md',
+      'standup-2026-12-08.md',
+      `:100644 100644 ${a} ${b} R`,
+      'x.md',
+      'y.md',
+      `:100644 100644 ${a} ${b} M`,
+      'page.md',
+      '',
+    ].join('\0');
+    expect(parseRawDiff(raw)).toEqual({
+      changedPages: [
+        { status: 'modified', fromPath: 'page.md', toPath: 'page.md', fromBlob: a, toBlob: b },
+      ],
+      pageRenames: [],
+    });
   });
 
   test('lists every renamed page, also pure renames, but no renamed assets', () => {
@@ -934,6 +955,35 @@ describe('links follow pages that Git renamed or moved', () => {
     expect(read(wiki, 'manual.md')).toBe(GUIDE);
     expect(read(wiki, 'other.md')).toBe(OTHER);
     expect(await generatorMessages(wiki, 'other.md')).toEqual([]);
+    expect(git(['status', '--porcelain'], wiki.project)).toBe('');
+  }, 60_000);
+
+  test('a deleted page and a template-similar new page pulled together leave the links alone', async () => {
+    const standup = (date: string, yesterday: string): string =>
+      `---\ntype: standup\ndate: ${date}\n---\n# Standup ${date}\n\n## Yesterday\n\n- ${yesterday}\n\n## Today\n\n- Review PRs\n\n## Blockers\n\n- None\n`;
+    const hub = '# Hub\n\n[[standup-2026-12-01]] and [notes](standup-2026-12-01.md#today).\n';
+    const wiki = wikiWithRemote('off', {
+      'standup-2026-12-01.md': standup('2026-12-01', 'Fixed the login bug'),
+      'hub.md': hub,
+    });
+    const server = await boot(wiki);
+    const oldHead = git(['rev-parse', 'HEAD'], wiki.project);
+    git(['rm', '--quiet', 'standup-2026-12-01.md'], wiki.sender);
+    git(['commit', '--quiet', '-m', 'Drop the old standup'], wiki.sender);
+    pushFromSender(
+      wiki,
+      { 'standup-2026-12-08.md': standup('2026-12-08', 'Wrote the release notes') },
+      'Add this week standup',
+    );
+    expect(git(['diff', '--name-status', '-M', oldHead, 'main'], wiki.origin)).toMatch(
+      /^R\d+\tstandup-2026-12-01\.md\tstandup-2026-12-08\.md$/m,
+    );
+
+    expect(await pullNow(server)).toBe('succeeded');
+    await server.settleGitMoveLinks();
+
+    expect(read(wiki, 'hub.md')).toBe(hub);
+    expect(await generatorMessages(wiki, 'hub.md')).toEqual([]);
     expect(git(['status', '--porcelain'], wiki.project)).toBe('');
   }, 60_000);
 

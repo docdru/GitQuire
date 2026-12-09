@@ -15,6 +15,7 @@ import { parseGitTimeoutMs } from '../rename-log.ts';
 const log = getLogger('git-heading-renames');
 
 const GIT_MOVE_PAGE_COMPARE_LIMIT = 500;
+export const GIT_PAGE_MOVE_MIN_SIMILARITY = 90;
 export const GIT_HEADING_RENAMES_COMBINED_SUBJECT = 'Update links to renamed headings';
 export const GIT_PAGE_RENAMES_COMBINED_SUBJECT = 'Update links to pages moved in Git';
 export const GIT_LINK_REWRITES_COMBINED_SUBJECT =
@@ -136,6 +137,7 @@ export function parseRawDiff(raw: string): GitMoveChanges {
     const toPath = pathCount === 2 ? (fields[i + 2] ?? '') : fromPath;
     i += pathCount;
     if (kind !== 'M' && kind !== 'R') continue;
+    if (kind === 'R' && !(Number(status.slice(1)) >= GIT_PAGE_MOVE_MIN_SIMILARITY)) continue;
     if (!isComparablePage(fromPath) || !isComparablePage(toPath)) continue;
     const fromDocName = stripDocExtension(fromPath);
     const toDocName = stripDocExtension(toPath);
