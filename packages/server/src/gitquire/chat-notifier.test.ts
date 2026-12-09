@@ -4,12 +4,16 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  CHAT_DELIVERED_TEXT,
   ChatPostError,
+  type ChatTargetAnswer,
   chatMessage,
   chatPayload,
+  chatTargetId,
   createChatNotifier,
   guessChatFormat,
   postToChat,
+  readChatDelivery,
   resolveChatConfig,
 } from './chat-notifier.ts';
 import type { Mention } from './mentions.ts';
@@ -152,7 +156,14 @@ describe('chat notifier', () => {
     const state = { mentions, fail: undefined as ChatPostError | undefined, clock: 0 };
     const notifier = createChatNotifier({
       index: { all: () => state.mentions },
-      config: { url: 'https://chat.example.com/hooks/x', format: 'generic', externalUrl: external },
+      config: () => ({
+        kind: 'post',
+        config: {
+          url: 'https://chat.example.com/hooks/x',
+          format: 'generic',
+          externalUrl: external,
+        },
+      }),
       stateFile: join(dir, 'chat.json'),
       post: async (_url, payload) => {
         if (state.fail !== undefined) throw state.fail;
@@ -252,6 +263,241 @@ describe('chat notifier', () => {
       state.mentions = [...many, mention('new:c', '2026-11-12T09:00:00Z')];
       expect(await notifier.round()).toBe(1);
       expect(posts).toHaveLength(1);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('chat notifier with a changing target', () => {
+  const first = 'https://chat.example.com/hooks/first';
+  const second = 'https://chat.example.com/hooks/second';
+
+  function setup(savedState?: string) {
+    const dir = mkdtempSync(join(tmpdir(), 'gq-chat-target-'));
+    const stateFile = join(dir, 'chat.json');
+    if (savedState !== undefined) writeFileSync(stateFile, savedState);
+    const posts: { url: string; payload: unknown }[] = [];
+    const state = {
+      mentions: [] as Mention[],
+      answer: { kind: 'none' } as ChatTargetAnswer,
+      fail: undefined as ChatPostError | undefined,
+      clock: Date.parse('2026-12-08T10:00:00Z'),
+      indexReads: 0,
+    };
+    const notifier = createChatNotifier({
+      index: {
+        all: () => {
+          state.indexReads += 1;
+          return state.mentions;
+        },
+      },
+      config: () => state.answer,
+      stateFile,
+      post: async (url, payload) => {
+        if (state.fail !== undefined) throw state.fail;
+        posts.push({ url, payload });
+      },
+      log: silentLog,
+      now: () => state.clock,
+    });
+    const to = (url: string, format: 'generic' | 'slack' = 'generic'): ChatTargetAnswer => ({
+      kind: 'post',
+      config: { url, format, externalUrl: external },
+    });
+    const saved = () => JSON.parse(readFileSync(stateFile, 'utf8'));
+    return { dir, stateFile, posts, state, notifier, to, saved };
+  }
+
+  it('starts from now when a wiki moves to another channel, without replaying old mentions', async () => {
+    const { dir, posts, state, notifier, to, saved } = setup();
+    try {
+      state.answer = to(first);
+      await notifier.round();
+      state.mentions = [mention('t1:c1', '2026-12-08T10:01:00Z')];
+      expect(await notifier.round()).toBe(1);
+      state.answer = { kind: 'wait' };
+      state.mentions = [...state.mentions, mention('t2:c2', '2026-12-08T10:02:00Z')];
+      expect(await notifier.round()).toBe(0);
+      state.answer = to(second);
+      state.clock += 60_000;
+      expect(await notifier.round()).toBe(0);
+      expect(saved()).toMatchObject({
+        target: chatTargetId(second),
+        since: '2026-12-08T10:01:00.000Z',
+      });
+      expect(saved().last).toBeUndefined();
+      state.mentions = [...state.mentions, mention('t3:c3', '2026-12-08T10:03:00Z', 'third')];
+      expect(await notifier.round()).toBe(1);
+      expect(posts.map((post) => post.url)).toEqual([first, second]);
+      expect(posts[1]?.payload).toMatchObject({ comment: 'third' });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps going when only the format changes', async () => {
+    const { dir, posts, state, notifier, to } = setup();
+    try {
+      state.answer = to(first);
+      await notifier.round();
+      state.answer = to(first, 'slack');
+      state.mentions = [mention('t1:c1', '2026-12-08T10:01:00Z')];
+      expect(await notifier.round()).toBe(1);
+      expect(posts[0]?.payload).toHaveProperty('text');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('does not replay what was said while chat was off', async () => {
+    const { dir, posts, state, notifier, to, saved } = setup();
+    try {
+      state.answer = to(first);
+      await notifier.round();
+      state.answer = { kind: 'none' };
+      state.mentions = [mention('t1:c1', '2026-12-08T10:01:00Z')];
+      expect(await notifier.round()).toBe(0);
+      expect(saved().target).toBeNull();
+      state.answer = to(first);
+      expect(await notifier.round()).toBe(0);
+      state.mentions = [...state.mentions, mention('t2:c2', '2026-12-08T10:02:00Z')];
+      expect(await notifier.round()).toBe(1);
+      expect(posts).toHaveLength(1);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('does not read the mention index while chat stays off', async () => {
+    const { dir, state, notifier, saved } = setup();
+    try {
+      state.mentions = [mention('t1:c1', '2026-12-08T09:00:00Z')];
+      expect(await notifier.round()).toBe(0);
+      expect(saved()).toMatchObject({ target: null, posted: [] });
+      await notifier.round();
+      await notifier.round();
+      expect(state.indexReads).toBe(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('takes over the state of a version that did not record the target', async () => {
+    const { dir, posts, state, notifier, to, saved } = setup(
+      JSON.stringify({ version: 1, since: '2026-12-01T00:00:00Z', posted: [] }),
+    );
+    try {
+      state.answer = to(first);
+      state.mentions = [mention('t1:c1', '2026-12-08T09:00:00Z')];
+      expect(await notifier.round()).toBe(1);
+      expect(saved().target).toBe(chatTargetId(first));
+      expect(posts).toHaveLength(1);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps the last result, and since when it has been failing', async () => {
+    const { dir, stateFile, state, notifier, to } = setup();
+    try {
+      expect(readChatDelivery(stateFile)).toBeUndefined();
+      state.answer = to(first);
+      await notifier.round();
+      state.mentions = [mention('t1:c1', '2026-12-08T10:01:00Z')];
+      await notifier.round();
+      expect(readChatDelivery(stateFile)).toEqual({
+        at: '2026-12-08T10:00:00.000Z',
+        ok: true,
+        text: CHAT_DELIVERED_TEXT,
+      });
+      state.mentions = [...state.mentions, mention('t2:c2', '2026-12-08T10:02:00Z')];
+      state.fail = new ChatPostError(
+        'The chat webhook answered 404: no hook at /services/T1/B2/s3cr3t.',
+        404,
+      );
+      state.clock += 60_000;
+      await notifier.round();
+      state.clock += 10 * 60_000;
+      await notifier.round();
+      expect(readChatDelivery(stateFile)).toEqual({
+        at: '2026-12-08T10:11:00.000Z',
+        ok: false,
+        text: 'The chat webhook answered 404: the chat service does not know this address.',
+        failingSince: '2026-12-08T10:01:00.000Z',
+      });
+      state.fail = undefined;
+      state.clock += 10 * 60_000;
+      expect(await notifier.round()).toBe(1);
+      expect(readChatDelivery(stateFile)).toEqual({
+        at: '2026-12-08T10:21:00.000Z',
+        ok: true,
+        text: CHAT_DELIVERED_TEXT,
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps no part of a failure message that could carry the address', async () => {
+    const { dir, stateFile, state, notifier, to } = setup();
+    try {
+      state.answer = to(first);
+      await notifier.round();
+      state.mentions = [mention('t1:c1', '2026-12-08T10:01:00Z')];
+      state.fail = new Error('connect to https://hooks.example.org/s3cr3t failed (ECONNREFUSED)');
+      await notifier.round();
+      expect(readChatDelivery(stateFile)?.text).toBe(
+        'The chat webhook could not be reached (ECONNREFUSED).',
+      );
+      state.clock += 2 * 60 * 60_000;
+      state.fail = new Error('https://hooks.example.org/s3cr3t said no');
+      await notifier.round();
+      expect(readChatDelivery(stateFile)?.text).toBe('A mention could not be posted.');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('records why it waits, once, without moving on', async () => {
+    const { dir, stateFile, state, notifier, to, saved } = setup();
+    try {
+      state.answer = to(first);
+      await notifier.round();
+      state.answer = { kind: 'wait', problem: 'cannot open the address' };
+      expect(await notifier.round()).toBe(0);
+      const before = readFileSync(stateFile, 'utf8');
+      state.clock += 60_000;
+      await notifier.round();
+      expect(readFileSync(stateFile, 'utf8')).toBe(before);
+      expect(saved()).toMatchObject({
+        target: chatTargetId(first),
+        last: {
+          ok: false,
+          text: 'cannot open the address',
+          failingSince: '2026-12-08T10:00:00.000Z',
+        },
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("uses the target's own poster", async () => {
+    const { dir, state, notifier, to } = setup();
+    try {
+      const own: string[] = [];
+      state.answer = to(first);
+      await notifier.round();
+      state.answer = {
+        ...(to(first) as Extract<ChatTargetAnswer, { kind: 'post' }>),
+        post: async (url) => {
+          own.push(url);
+        },
+      };
+      state.mentions = [mention('t1:c1', '2026-12-08T10:01:00Z')];
+      expect(await notifier.round()).toBe(1);
+      expect(own).toEqual([first]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

@@ -2,7 +2,11 @@ import { chmodSync, mkdirSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { join, resolve } from 'node:path';
 import type { GateLogger } from '../access-gate.ts';
-import { deriveChatKeySecret, derivePeopleKeySecret } from '../chat/key-secret.ts';
+import {
+  deriveChatKeySecret,
+  deriveChatWebhookSecret,
+  derivePeopleKeySecret,
+} from '../chat/key-secret.ts';
 import { createAppJwt } from '../github-app.ts';
 import type { DoorHost, HostPerson } from '../host/types.ts';
 import { isSameOriginRequest } from '../http-util.ts';
@@ -487,6 +491,7 @@ export async function startFrontDoor(
   const tokenSocket = await listenTokenSocket({
     person: personSocket,
     wikiOfSecret: processes.wikiOfSecret,
+    chatWebhookKeyOf: (key) => deriveChatWebhookSecret(settings.sessionSecret, key),
     repoOf: (key) => {
       const wiki = table.byKey(key);
       return wiki === undefined || wiki.state !== 'on' ? undefined : wiki;
