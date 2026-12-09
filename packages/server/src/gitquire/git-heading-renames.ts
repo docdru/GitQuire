@@ -6,7 +6,7 @@ import {
 import { DocInConflictError } from '../conflict-errors.ts';
 import { isSupportedDocFile, stripDocExtension } from '../doc-extensions.ts';
 import { buildGitEnv } from '../git-handle.ts';
-import type { ManagedRenameRewrittenDoc } from '../http/file-ops-routes.ts';
+import type { ManagedRenameRewrittenDoc, RenamedDocMapping } from '../http/file-ops-routes.ts';
 import { getLogger } from '../logger.ts';
 import type { HeadingRename, HeadingRenameOptions } from '../managed-rename-rewrite.ts';
 import { headingRenameCommitSubject } from '../managed-rename-rewrite.ts';
@@ -15,7 +15,11 @@ import { parseGitTimeoutMs } from '../rename-log.ts';
 const log = getLogger('git-heading-renames');
 
 const GIT_MOVE_PAGE_COMPARE_LIMIT = 500;
+export const GIT_PAGE_MOVE_MIN_SIMILARITY = 90;
 export const GIT_HEADING_RENAMES_COMBINED_SUBJECT = 'Update links to renamed headings';
+export const GIT_PAGE_RENAMES_COMBINED_SUBJECT = 'Update links to pages moved in Git';
+export const GIT_LINK_REWRITES_COMBINED_SUBJECT =
+  'Update links to pages moved and headings renamed in Git';
 
 const NULL_OBJECT = /^0+$/;
 
@@ -27,7 +31,13 @@ export interface GitMoveChangedPage {
   toBlob: string;
 }
 
+export interface GitMoveChanges {
+  changedPages: GitMoveChangedPage[];
+  pageRenames: RenamedDocMapping[];
+}
+
 export interface GitMoveLinkWork {
+  pageRenames: RenamedDocMapping[];
   headingRenames: HeadingRename[];
 }
 
@@ -38,7 +48,17 @@ export interface CollectGitMoveLinkWorkInput {
   pageLimit?: number;
 }
 
+export interface GitPageRenamesResult {
+  appliedRenames: RenamedDocMapping[];
+  rewrittenDocs: ManagedRenameRewrittenDoc[];
+  skippedInConflict: string[];
+}
+
 export interface GitMoveLinkRewriter {
+  performPageRenames: (
+    renames: readonly RenamedDocMapping[],
+    shouldStop: () => boolean,
+  ) => Promise<GitPageRenamesResult>;
   performHeadingRename: (
     rename: HeadingRename,
     options: HeadingRenameOptions,
@@ -103,9 +123,10 @@ function isComparablePage(contentRelPath: string): boolean {
   return isSupportedDocFile(contentRelPath);
 }
 
-export function parseRawDiff(raw: string): GitMoveChangedPage[] {
+export function parseRawDiff(raw: string): GitMoveChanges {
   const fields = raw.split('\0');
   const pages: GitMoveChangedPage[] = [];
+  const pageRenames: RenamedDocMapping[] = [];
   for (let i = 0; i < fields.length; i++) {
     const header = fields[i];
     if (!header?.startsWith(':')) continue;
@@ -116,8 +137,12 @@ export function parseRawDiff(raw: string): GitMoveChangedPage[] {
     const toPath = pathCount === 2 ? (fields[i + 2] ?? '') : fromPath;
     i += pathCount;
     if (kind !== 'M' && kind !== 'R') continue;
-    if (NULL_OBJECT.test(fromBlob) || NULL_OBJECT.test(toBlob) || fromBlob === toBlob) continue;
+    if (kind === 'R' && !(Number(status.slice(1)) >= GIT_PAGE_MOVE_MIN_SIMILARITY)) continue;
     if (!isComparablePage(fromPath) || !isComparablePage(toPath)) continue;
+    const fromDocName = stripDocExtension(fromPath);
+    const toDocName = stripDocExtension(toPath);
+    if (kind === 'R' && fromDocName !== toDocName) pageRenames.push({ fromDocName, toDocName });
+    if (NULL_OBJECT.test(fromBlob) || NULL_OBJECT.test(toBlob) || fromBlob === toBlob) continue;
     pages.push({
       status: kind === 'R' ? 'renamed' : 'modified',
       fromPath,
@@ -126,14 +151,14 @@ export function parseRawDiff(raw: string): GitMoveChangedPage[] {
       toBlob,
     });
   }
-  return pages;
+  return { changedPages: pages, pageRenames };
 }
 
 async function listChangedPages(
   contentDir: string,
   oldHead: string,
   newHead: string,
-): Promise<GitMoveChangedPage[]> {
+): Promise<GitMoveChanges> {
   const raw = await runGit(contentDir, [
     'diff',
     '--raw',
@@ -175,7 +200,18 @@ export async function collectGitMoveLinkWork(
   input: CollectGitMoveLinkWorkInput,
 ): Promise<GitMoveLinkWork> {
   const limit = input.pageLimit ?? GIT_MOVE_PAGE_COMPARE_LIMIT;
-  const changed = await listChangedPages(input.contentDir, input.oldHead, input.newHead);
+  const { changedPages: changed, pageRenames: renamedPages } = await listChangedPages(
+    input.contentDir,
+    input.oldHead,
+    input.newHead,
+  );
+  const pageRenames = renamedPages.length > limit ? [] : renamedPages;
+  if (renamedPages.length > limit) {
+    log.warn(
+      { renamed: renamedPages.length, limit },
+      `[git-heading-renames] ${renamedPages.length} pages moved in one Git move; links to moved pages are left alone above ${limit}`,
+    );
+  }
   const compared = changed.slice(0, limit);
   if (changed.length > limit) {
     log.warn(
@@ -196,13 +232,55 @@ export async function collectGitMoveLinkWork(
     if (renames.length === 0) continue;
     headingRenames.push({ docName: stripDocExtension(page.toPath), renames });
   }
-  return { headingRenames };
+  return { pageRenames, headingRenames };
 }
 
-function gitHeadingRenamesSubject(renamed: readonly HeadingRename[]): string {
-  const [only] = renamed;
-  if (renamed.length === 1 && only !== undefined) return headingRenameCommitSubject(only, 'git');
+function gitLinkRewritesSubject(
+  movedPages: readonly RenamedDocMapping[],
+  renamedHeadings: readonly HeadingRename[],
+): string {
+  if (movedPages.length > 0 && renamedHeadings.length > 0) {
+    return GIT_LINK_REWRITES_COMBINED_SUBJECT;
+  }
+  const [onlyPage] = movedPages;
+  if (movedPages.length === 1 && onlyPage !== undefined) {
+    return `Update links to ${onlyPage.fromDocName} → ${onlyPage.toDocName} moved in Git`;
+  }
+  if (movedPages.length > 1) return GIT_PAGE_RENAMES_COMBINED_SUBJECT;
+  const [onlyHeading] = renamedHeadings;
+  if (renamedHeadings.length === 1 && onlyHeading !== undefined) {
+    return headingRenameCommitSubject(onlyHeading, 'git');
+  }
   return GIT_HEADING_RENAMES_COMBINED_SUBJECT;
+}
+
+async function applyGitPageRenames(
+  pageRenames: readonly RenamedDocMapping[],
+  rewriter: GitMoveLinkRewriter,
+  outcome: GitMoveLinkOutcome,
+  rewritten: Set<string>,
+  shouldStop: () => boolean,
+): Promise<RenamedDocMapping[]> {
+  if (pageRenames.length === 0) return [];
+  try {
+    const result = await rewriter.performPageRenames(pageRenames, shouldStop);
+    for (const docName of result.skippedInConflict) {
+      outcome.skippedInConflict.push(docName);
+      log.warn(
+        { docName },
+        `[git-heading-renames] skipped links to moved pages in ${docName}: the page is in conflict`,
+      );
+    }
+    for (const entry of result.rewrittenDocs) rewritten.add(entry.docName);
+    return result.rewrittenDocs.length > 0 ? result.appliedRenames : [];
+  } catch (err) {
+    outcome.failed.push(...pageRenames.map(({ toDocName }) => toDocName));
+    log.error(
+      { err, pages: pageRenames.length },
+      '[git-heading-renames] updating links to pages moved in Git failed',
+    );
+    return [];
+  }
 }
 
 export async function applyGitMoveLinkWork(
@@ -218,6 +296,9 @@ export async function applyGitMoveLinkWork(
   };
   const applied: HeadingRename[] = [];
   const rewritten = new Set<string>();
+  const movedPagesApplied = shouldStop()
+    ? []
+    : await applyGitPageRenames(work.pageRenames, rewriter, outcome, rewritten, shouldStop);
   for (const [index, rename] of work.headingRenames.entries()) {
     if (shouldStop()) {
       log.info(
@@ -251,13 +332,13 @@ export async function applyGitMoveLinkWork(
     }
   }
   if (rewritten.size === 0) return outcome;
-  const subject = gitHeadingRenamesSubject(applied);
+  const subject = gitLinkRewritesSubject(movedPagesApplied, applied);
   outcome.subject = subject;
   outcome.rewrittenDocs = [...rewritten].sort((a, b) => a.localeCompare(b));
   await rewriter.commitLinkRewrites(outcome.rewrittenDocs.map((docName) => ({ docName, subject })));
   log.info(
     { docs: outcome.rewrittenDocs.length, subject },
-    `[git-heading-renames] updated links to renamed headings in ${outcome.rewrittenDocs.length} page(s)`,
+    `[git-heading-renames] updated links to moved pages or renamed headings in ${outcome.rewrittenDocs.length} page(s)`,
   );
   return outcome;
 }

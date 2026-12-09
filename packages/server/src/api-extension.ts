@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { readdir, realpath, stat } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { dirname, extname, join, posix, relative, resolve, sep } from 'node:path';
 import {
   type AdvisoryWarning,
   AGENT_ICON_COLORS,
@@ -27,6 +27,7 @@ import {
   DEFAULT_LINTER_CONFIG,
   type DocumentListEntry,
   type DocumentRereadSuccess,
+  encodeHrefPathSegment,
   type HeadingEntry,
   type InlineAssetMediaKind,
   type LinterConfig,
@@ -37,6 +38,7 @@ import {
   type ProblemType,
   parseFrontmatterRecord,
   readFmMap,
+  resolveName,
   scanHeadingLine,
   stripFrontmatter,
   type ValidationDiagnostic,
@@ -121,9 +123,11 @@ import {
   REFUSAL_OUTCOMES,
 } from './agent-write-outcome.ts';
 import {
+  applyGitPageRenameMap,
   applyRenameMap,
   BacklinkIndexRequiredError,
   buildRenameMap,
+  type GitPageRenameRewrite,
   ManagedRenameDestinationExistsError,
   ManagedRenameInvalidRequestError,
   ManagedRenameMissingDocumentError,
@@ -205,7 +209,7 @@ import {
 import { tracedMkdirSync, tracedRenameSync, tracedWriteFileSync } from './fs-traced.ts';
 import { withParentLock } from './git-handle.ts';
 import { isPathTrackedInGit } from './git-tracked-paths.ts';
-import type { GitMoveLinkRewriter } from './gitquire/git-heading-renames.ts';
+import type { GitMoveLinkRewriter, GitPageRenamesResult } from './gitquire/git-heading-renames.ts';
 import {
   AGENT_SESSION_CAPACITY_DETAIL,
   AGENT_SESSION_CAPACITY_EXTENSIONS,
@@ -2785,17 +2789,32 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     return renamedAssets;
   }
 
-  async function headingRenameScanSet(
+  function headingRenameScanSet(
     targetDocName: string,
     docNames: readonly string[],
   ): Promise<ReadonlySet<string>> {
+    return renameScanSet([targetDocName], docNames);
+  }
+
+  async function renameScanSet(
+    targetDocNames: readonly string[],
+    docNames: readonly string[],
+    linksByWikiTarget?: (wikiTargets: readonly string[]) => boolean,
+  ): Promise<ReadonlySet<string>> {
     if (!derivedDocumentIndex) return new Set(docNames);
     const scan = new Set<string>(hocuspocus.documents.keys());
-    for (const entry of await derivedDocumentIndex.getBacklinks(targetDocName)) {
-      scan.add(entry.source);
+    for (const targetDocName of targetDocNames) {
+      for (const entry of await derivedDocumentIndex.getBacklinks(targetDocName)) {
+        scan.add(entry.source);
+      }
     }
     const inventory = await derivedDocumentIndex.getRenameSourceInventory();
     const indexed = new Map(inventory.map((entry) => [entry.docName, entry.indexedMtimeMs]));
+    if (linksByWikiTarget) {
+      for (const { docName, wikiTargets } of inventory) {
+        if (linksByWikiTarget(wikiTargets)) scan.add(docName);
+      }
+    }
     const unchecked = docNames.filter((docName) => !scan.has(docName));
     for (let offset = 0; offset < unchecked.length; offset += 128) {
       const batch = unchecked.slice(offset, offset + 128);
@@ -2907,6 +2926,158 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
           await recordDerivedMutationsBestEffort(derivedMutations, 'heading-rename');
           span.setAttribute('rename.rewrite_count', rewrittenDocs.length);
           return { rewrittenDocs };
+        },
+      ),
+    );
+  }
+
+  function contentAssetExists(assetPath: string): boolean {
+    try {
+      return existsSync(resolveContentEntryPath(contentDir, 'folder', assetPath));
+    } catch {
+      return false;
+    }
+  }
+
+  async function _performGitPageRenames(
+    renames: readonly RenamedDocMapping[],
+    shouldStop: () => boolean = () => false,
+  ): Promise<GitPageRenamesResult> {
+    return runSerialized(async () =>
+      withSpan(
+        'rename.executeGitPageRewrites',
+        { attributes: { 'rename.kind': 'git-page', 'rename.affected_docs': renames.length } },
+        async (span) => {
+          const docNames = [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b));
+          const present = new Set(docNames);
+          const fromNames = new Set(renames.map(({ fromDocName }) => fromDocName));
+          const pairs = renames.filter(
+            ({ fromDocName, toDocName }) =>
+              fromDocName !== toDocName &&
+              present.has(toDocName) &&
+              !present.has(fromDocName) &&
+              !fromNames.has(toDocName),
+          );
+          if (pairs.length === 0) {
+            return { appliedRenames: [], rewrittenDocs: [], skippedInConflict: [] };
+          }
+          const movedFrom = new Map(
+            pairs.map(({ fromDocName, toDocName }) => [toDocName, fromDocName]),
+          );
+          const wikiContext = createWikiRenameContext(
+            docNames.map((docName) => movedFrom.get(docName) ?? docName),
+            buildRenameMap(
+              pairs.map(({ fromDocName, toDocName }) => ({ from: fromDocName, to: toDocName })),
+            ),
+          );
+          const targets = {
+            pageExists: (docName: string) =>
+              resolveName(wikiContext.after.pages, docName) !== undefined,
+            pageDestination: (oldTarget: string) => {
+              const before = resolveName(wikiContext.before.pages, oldTarget);
+              if (before === undefined) return null;
+              const destination = wikiContext.renames.get(before) ?? before;
+              return resolveName(wikiContext.after.pages, destination) !== undefined
+                ? destination
+                : null;
+            },
+            assetExists: contentAssetExists,
+          };
+          const needles = new Set<string>();
+          for (const { fromDocName } of pairs) {
+            const leaf = posix.basename(fromDocName).toLowerCase();
+            needles.add(leaf);
+            needles.add(encodeHrefPathSegment(leaf).toLowerCase());
+          }
+          const mayLinkToMovedPage = (content: string): boolean => {
+            const lower = content.toLowerCase();
+            for (const needle of needles) if (lower.includes(needle)) return true;
+            return rewriteWikiLinksForRenameMap(content, wikiContext).rewrites > 0;
+          };
+          const rewrite = (docName: string, content: string) =>
+            applyGitPageRenameMap(content, docName, movedFrom.get(docName), wikiContext, targets);
+          const scanSet = new Set(
+            await renameScanSet(
+              pairs.flatMap(({ fromDocName, toDocName }) => [fromDocName, toDocName]),
+              docNames,
+              (wikiTargets) =>
+                wikiTargets.some(
+                  (target) => wikiLinkRenameDestination(target, wikiContext) !== null,
+                ),
+            ),
+          );
+          for (const docName of movedFrom.keys()) scanSet.add(docName);
+          const candidates: string[] = [];
+          for (const docName of docNames) {
+            if (shouldStop()) break;
+            if (!scanSet.has(docName)) continue;
+            if (isPersistenceExcludedDoc(docName) || isDocNameContentExcluded(docName)) continue;
+            const content = readCurrentDocumentContent(docName);
+            if (typeof content !== 'string') continue;
+            if (!movedFrom.has(docName) && !mayLinkToMovedPage(content)) continue;
+            if (rewrite(docName, content).rewrites > 0) candidates.push(docName);
+          }
+          const skippedInConflict: string[] = [];
+          const pending: string[] = [];
+          for (const docName of candidates) {
+            if (shouldStop()) break;
+            if (conflicts.findByDocName(docName) !== undefined) {
+              skippedInConflict.push(docName);
+              continue;
+            }
+            await reconcileDiskBeforeAgentWrite(
+              durabilityState,
+              hocuspocus,
+              docName,
+              contentDir,
+              undefined,
+              getBridgeLossReporter?.(),
+              conflicts,
+              mergeHistory,
+            );
+            if (conflicts.findByDocName(docName) !== undefined) {
+              skippedInConflict.push(docName);
+              continue;
+            }
+            pending.push(docName);
+          }
+          span.setAttribute('rename.rewrite_candidates', pending.length);
+
+          const rewrittenDocs: ManagedRenameRewrittenDoc[] = [];
+          const derivedMutations: DerivedDocumentIndexMutation[] = [];
+          const appliedFrom = new Set<string>();
+          for (const docName of pending) {
+            if (shouldStop()) break;
+            const document = hocuspocus.documents.get(docName);
+            let result: GitPageRenameRewrite = {
+              markdown: '',
+              rewrites: 0,
+              renamedFrom: new Set(),
+            };
+            if (document) {
+              document.transact(() => {
+                result = rewrite(docName, document.getText('source').toString());
+                if (result.rewrites === 0) return;
+                composeAndWriteRawBody(document, result.markdown, 'managed-rename', false);
+              }, MANAGED_RENAME_ORIGIN);
+            } else {
+              const latest = readCurrentDocumentContent(docName);
+              if (typeof latest === 'string') result = rewrite(docName, latest);
+            }
+            if (result.rewrites === 0) continue;
+            writeManagedRenameDocumentToDisk(docName, result.markdown, document);
+            derivedMutations.push({
+              kind: 'link-rewrite',
+              documentName: docName,
+              markdown: result.markdown,
+            });
+            rewrittenDocs.push({ docName, rewrites: result.rewrites });
+            for (const from of result.renamedFrom) appliedFrom.add(from);
+          }
+          await recordDerivedMutationsBestEffort(derivedMutations, 'git-page-rename');
+          span.setAttribute('rename.rewrite_count', rewrittenDocs.length);
+          const appliedRenames = pairs.filter(({ fromDocName }) => appliedFrom.has(fromDocName));
+          return { appliedRenames, rewrittenDocs, skippedInConflict };
         },
       ),
     );
@@ -5099,6 +5270,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     nativeApi,
     localApi,
     gitMoveLinkRewriter: {
+      performPageRenames: _performGitPageRenames,
       performHeadingRename: _performHeadingRename,
       commitLinkRewrites: commitGitMoveLinkRewrites,
     },

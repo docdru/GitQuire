@@ -1004,10 +1004,10 @@ export function createServer(options: ServerOptions): ServerInstance {
         newHead: range.to,
       });
     } catch (err) {
-      log.warn({ err, owner }, '[batch] could not compare headings across a Git move');
+      log.warn({ err, owner }, '[batch] could not compare pages across a Git move');
       return;
     }
-    if (work.headingRenames.length === 0) return;
+    if (work.headingRenames.length === 0 && work.pageRenames.length === 0) return;
     try {
       await applyGitMoveLinkWork(work, rewriter, () => gitMoveLinksClosed);
     } catch (err) {
