@@ -78,6 +78,17 @@ export function commitPending(
   return true;
 }
 
+export function commitPage(
+  runGit: RunGit,
+  dir: string,
+  path: string,
+  message: string,
+  who: GitIdentity,
+): void {
+  runGit(['add', ...pathspecArgs([path])], dir);
+  runGit([...identityArgs(who), 'commit', '--quiet', '-m', message, ...pathspecArgs([path])], dir);
+}
+
 export function pushBranch(runGit: RunGit, dir: string, branch: string, env: Env): void {
   runGit(['push', '--quiet', 'origin', `HEAD:refs/heads/${branch}`], dir, env);
 }

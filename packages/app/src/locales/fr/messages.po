@@ -781,6 +781,9 @@ msgstr "Accepter la version entrante pour le conflit {0}"
 msgid "Accept their deletion"
 msgstr "Accepter leur suppression"
 
+msgid "Accepted by {decider}"
+msgstr ""
+
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
 
@@ -822,6 +825,9 @@ msgstr "Ajouter un hôte"
 
 msgid "Add a key"
 msgstr "Ajouter une clé"
+
+msgid "Add a note (optional)."
+msgstr ""
 
 msgid "Add a property"
 msgstr "Ajouter une propriété"
@@ -1729,9 +1735,6 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
-msgid "Coming soon"
-msgstr ""
-
 msgid "Command failed."
 msgstr "La commande a échoué."
 
@@ -2047,6 +2050,9 @@ msgstr "Impossible de mettre à jour les liens vers le titre renommé dans les a
 msgid "Could not update sidebar settings"
 msgstr "Impossible de mettre à jour les paramètres de la barre latérale"
 
+msgid "Couldn't accept the suggestion."
+msgstr ""
+
 msgid "Couldn't cancel."
 msgstr ""
 
@@ -2185,6 +2191,12 @@ msgstr "Impossible de lire ce thème ({0})"
 msgid "Couldn't reconnect after server restart"
 msgstr "Impossible de se reconnecter après le redémarrage du serveur"
 
+msgid "Couldn't reject the suggestion."
+msgstr ""
+
+msgid "Couldn't reload the changes."
+msgstr ""
+
 msgid "Couldn't rename template: {0}"
 msgstr "Impossible de renommer le modèle : {0}"
 
@@ -2243,6 +2255,9 @@ msgid "Couldn't save your comment."
 msgstr ""
 
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't save your suggestion."
 msgstr ""
 
 msgid "Couldn't send your reply."
@@ -4835,6 +4850,9 @@ msgstr ""
 msgid "New schema"
 msgstr "Nouveau schéma"
 
+msgid "New suggested change"
+msgstr ""
+
 msgid "New tab"
 msgstr "Nouvel onglet"
 
@@ -5495,6 +5513,9 @@ msgstr "Autres wikis, {0} non lues"
 msgid "Out"
 msgstr ""
 
+msgid "Outdated: the passage changed"
+msgstr ""
+
 msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
@@ -6052,6 +6073,9 @@ msgid "Redo"
 msgstr "Rétablir"
 
 msgid "Reject"
+msgstr ""
+
+msgid "Rejected by {decider}"
 msgstr ""
 
 msgid "Relation {name}, {uses}"
@@ -7144,10 +7168,22 @@ msgstr "Abonnement…"
 msgid "Subscriptions aren't available right now."
 msgstr "Les abonnements ne sont pas disponibles pour le moment."
 
+msgid "Suggest"
+msgstr ""
+
 msgid "Suggest a change"
 msgstr ""
 
+msgid "Suggest changes on the new text only"
+msgstr ""
+
 msgid "suggested a change"
+msgstr ""
+
+msgid "Suggested change."
+msgstr ""
+
+msgid "Suggested wording"
 msgstr ""
 
 msgid "Suggestion accepted"
@@ -7523,6 +7559,9 @@ msgid "The page shows this view live, for everyone, and is committed like any pa
 msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
+msgstr ""
+
+msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr ""
 
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."

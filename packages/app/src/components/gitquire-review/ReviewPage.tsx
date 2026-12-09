@@ -22,6 +22,7 @@ export interface ComposerAt {
   blockKey: string;
   anchor: NewReviewAnchor;
   body: string;
+  suggestion?: string;
 }
 
 export interface PlacedThread {
@@ -136,6 +137,7 @@ export function ReviewPage({
   onActivate,
   onCompose,
   onComposerBody,
+  onComposerSuggestion,
   onCancelCompose,
   onSubmitCompose,
 }: {
@@ -146,8 +148,9 @@ export function ReviewPage({
   composer: ComposerAt | null;
   creating: boolean;
   onActivate: (id: string | null) => void;
-  onCompose: (blockKey: string, anchor: NewReviewAnchor) => void;
+  onCompose: (blockKey: string, anchor: NewReviewAnchor, suggest: boolean) => void;
   onComposerBody: (body: string) => void;
+  onComposerSuggestion: (replace: string) => void;
   onCancelCompose: () => void;
   onSubmitCompose: (body: string) => void;
 }) {
@@ -239,8 +242,10 @@ export function ReviewPage({
                   <ReviewComposer
                     anchor={pageComposer.anchor}
                     body={pageComposer.body}
+                    suggestion={pageComposer.suggestion}
                     busy={creating}
                     onBodyChange={onComposerBody}
+                    onSuggestionChange={onComposerSuggestion}
                     onCancel={onCancelCompose}
                     onSubmit={onSubmitCompose}
                   />

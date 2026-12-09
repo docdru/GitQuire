@@ -3,19 +3,25 @@ import { MCP_HOSTED_AGENT_HEADER } from '../../mcp/agent-identity.ts';
 import type { SessionUser } from '../access-gate.ts';
 import { DraftError } from '../drafts/service.ts';
 import { sendJson } from '../http-util.ts';
-import { type Checked, checkAnchor, checkBody, checkSuggestion } from './model.ts';
+import {
+  type Checked,
+  checkAnchor,
+  checkBody,
+  checkSuggestion,
+  isSuggestionDecision,
+} from './model.ts';
 import type { ReviewActor, ReviewService } from './service.ts';
 
 export const REVIEW_AGENT_HEADER = 'x-gitquire-agent';
 
 const ROUTE_RE =
-  /^\/api\/gitquire\/drafts\/([a-z0-9-]+)\/(review-state|viewed|threads)(?:\/(r-[0-9a-f]{6})(?:\/(comments|resolve)(?:\/(rc-[0-9a-f]{6}))?)?)?$/;
+  /^\/api\/gitquire\/drafts\/([a-z0-9-]+)\/(review-state|viewed|threads)(?:\/(r-[0-9a-f]{6})(?:\/(comments|resolve|suggestion)(?:\/(rc-[0-9a-f]{6}))?)?)?$/;
 
 interface ReviewRoute {
   slug: string;
   kind: 'review-state' | 'viewed' | 'threads';
   thread?: string;
-  sub?: 'comments' | 'resolve';
+  sub?: 'comments' | 'resolve' | 'suggestion';
   comment?: string;
 }
 
@@ -26,7 +32,7 @@ export function reviewRoute(path: string): ReviewRoute | undefined {
     slug: match[1] as string,
     kind: match[2] as ReviewRoute['kind'],
     ...(match[3] === undefined ? {} : { thread: match[3] }),
-    ...(match[4] === undefined ? {} : { sub: match[4] as 'comments' | 'resolve' }),
+    ...(match[4] === undefined ? {} : { sub: match[4] as NonNullable<ReviewRoute['sub']> }),
     ...(match[5] === undefined ? {} : { comment: match[5] }),
   };
 }
@@ -97,6 +103,15 @@ export async function handleReviewRequest(
       throw new DraftError(400, 'invalid-resolved', 'Say whether the thread is resolved.');
     }
     sendJson(res, 200, reviews.resolve(slug, id, actor, body.resolved));
+    return;
+  }
+  if (route.sub === 'suggestion' && route.comment === undefined) {
+    if (method !== 'POST') notAllowed();
+    const body = await readBody();
+    if (!isSuggestionDecision(body.decision)) {
+      throw new DraftError(400, 'invalid-decision', 'Choose "accept" or "reject".');
+    }
+    sendJson(res, 200, await reviews.decideSuggestion(slug, id, actor, body.decision));
     return;
   }
   if (route.sub === 'comments' && route.comment === undefined) {

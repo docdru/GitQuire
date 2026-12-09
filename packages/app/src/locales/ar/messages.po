@@ -781,6 +781,9 @@ msgstr "قبول النسخة الواردة للتعارض {0}"
 msgid "Accept their deletion"
 msgstr "قبول حذفهم"
 
+msgid "Accepted by {decider}"
+msgstr ""
+
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
 
@@ -822,6 +825,9 @@ msgstr "إضافة مضيف"
 
 msgid "Add a key"
 msgstr "إضافة مفتاح"
+
+msgid "Add a note (optional)."
+msgstr ""
 
 msgid "Add a property"
 msgstr "إضافة خاصية"
@@ -1729,9 +1735,6 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
-msgid "Coming soon"
-msgstr ""
-
 msgid "Command failed."
 msgstr "فشل الأمر."
 
@@ -2047,6 +2050,9 @@ msgstr "تعذر تحديث الروابط إلى العنوان المعاد ت
 msgid "Could not update sidebar settings"
 msgstr "تعذّر تحديث إعدادات الشريط الجانبي"
 
+msgid "Couldn't accept the suggestion."
+msgstr ""
+
 msgid "Couldn't cancel."
 msgstr ""
 
@@ -2185,6 +2191,12 @@ msgstr "تعذّرت قراءة هذه السمة ({0})"
 msgid "Couldn't reconnect after server restart"
 msgstr "تعذّرت إعادة الاتصال بعد إعادة تشغيل الخادم"
 
+msgid "Couldn't reject the suggestion."
+msgstr ""
+
+msgid "Couldn't reload the changes."
+msgstr ""
+
 msgid "Couldn't rename template: {0}"
 msgstr "تعذّرت إعادة تسمية القالب: {0}"
 
@@ -2243,6 +2255,9 @@ msgid "Couldn't save your comment."
 msgstr ""
 
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't save your suggestion."
 msgstr ""
 
 msgid "Couldn't send your reply."
@@ -4835,6 +4850,9 @@ msgstr ""
 msgid "New schema"
 msgstr "مخطط جديد"
 
+msgid "New suggested change"
+msgstr ""
+
 msgid "New tab"
 msgstr "تبويب جديد"
 
@@ -5495,6 +5513,9 @@ msgstr "ويكيات أخرى، {0} غير مقروءة"
 msgid "Out"
 msgstr ""
 
+msgid "Outdated: the passage changed"
+msgstr ""
+
 msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
@@ -6052,6 +6073,9 @@ msgid "Redo"
 msgstr "إعادة"
 
 msgid "Reject"
+msgstr ""
+
+msgid "Rejected by {decider}"
 msgstr ""
 
 msgid "Relation {name}, {uses}"
@@ -7144,10 +7168,22 @@ msgstr "يجري الاشتراك..."
 msgid "Subscriptions aren't available right now."
 msgstr "الاشتراكات غير متاحة الآن."
 
+msgid "Suggest"
+msgstr ""
+
 msgid "Suggest a change"
 msgstr ""
 
+msgid "Suggest changes on the new text only"
+msgstr ""
+
 msgid "suggested a change"
+msgstr ""
+
+msgid "Suggested change."
+msgstr ""
+
+msgid "Suggested wording"
 msgstr ""
 
 msgid "Suggestion accepted"
@@ -7523,6 +7559,9 @@ msgid "The page shows this view live, for everyone, and is committed like any pa
 msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
+msgstr ""
+
+msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr ""
 
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."

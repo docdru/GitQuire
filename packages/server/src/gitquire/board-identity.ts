@@ -1,5 +1,11 @@
 import type { IncomingMessage } from 'node:http';
-import { sanitizeDisplayName, sessionPrincipal } from './principal-directory.ts';
+import { principalFromUser } from './access-gate.ts';
+import {
+  type GitQuirePrincipal,
+  sanitizeDisplayName,
+  sessionPrincipal,
+} from './principal-directory.ts';
+import { proxiedCoAuthor } from './request-person.ts';
 
 export const BOARD_CLIENT_NAME = 'gitquire-board';
 
@@ -33,4 +39,16 @@ export function boardWriterIdentity(
     label: undefined,
     principalId: person.id,
   };
+}
+
+export function boardCoAuthor(
+  req: IncomingMessage,
+  clientName: string | undefined,
+): GitQuirePrincipal | undefined {
+  if (clientName !== BOARD_CLIENT_NAME) return undefined;
+  const writer = sessionPrincipal(req);
+  const coAuthor = proxiedCoAuthor(req);
+  if (writer === undefined || coAuthor === undefined) return undefined;
+  const principal = principalFromUser(coAuthor);
+  return principal.id === writer.id ? undefined : principal;
 }
