@@ -1,8 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const seedDir = new URL('../seed/', import.meta.url).pathname;
+export const seedDir = fileURLToPath(new URL('../seed/', import.meta.url));
 
 export function readSeedConfig() {
   return {

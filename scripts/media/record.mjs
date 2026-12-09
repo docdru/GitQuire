@@ -3,13 +3,14 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync 
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { buildSeedRepos, readSeedConfig } from './lib/seed.mjs';
 import { authorityIn, makeAuthority, startDoor, startFake, stopAll } from './lib/servers.mjs';
 import { signIn, waitForWiki } from './lib/sign-in.mjs';
 import { createStudio } from './lib/studio.mjs';
 
-const here = new URL('.', import.meta.url).pathname;
+const here = fileURLToPath(new URL('.', import.meta.url));
 const sceneDir = join(here, 'scenes');
 const available = readdirSync(sceneDir)
   .filter((name) => name.endsWith('.mjs'))
@@ -67,7 +68,7 @@ function prepareWork(given) {
   return given;
 }
 
-const isParent = process.env.GQ_MEDIA_CA === undefined;
+const isParent = process.env.MEDIA_CA_CHILD === undefined;
 const work = isParent ? prepareWork(values.work) : values.work;
 
 if (isParent) {
@@ -78,12 +79,15 @@ if (isParent) {
     .filter((arg, i, all) => arg !== '--work' && all[i - 1] !== '--work');
   const child = spawnSync(process.execPath, [process.argv[1], ...rest, '--work', work], {
     stdio: 'inherit',
-    env: { ...process.env, GQ_MEDIA_CA: authority.dir, NODE_EXTRA_CA_CERTS: authority.cert },
+    env: { ...process.env, MEDIA_CA_CHILD: authority.dir, NODE_EXTRA_CA_CERTS: authority.cert },
   });
-  process.exit(child.status ?? 1);
+  const status = child.status ?? 1;
+  if (status === 0 && values.work === undefined) rmSync(work, { recursive: true, force: true });
+  else if (status !== 0) console.error(`work folder kept for debugging: ${work}`);
+  process.exit(status);
 }
 
-const ca = authorityIn(process.env.GQ_MEDIA_CA);
+const ca = authorityIn(process.env.MEDIA_CA_CHILD);
 const logDir = join(work, 'logs');
 mkdirSync(logDir, { recursive: true });
 const outDir = values.out;

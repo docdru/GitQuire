@@ -70,16 +70,22 @@ scripts/media/convert.sh scripts/media/out
 | `MEDIA_CLI` | The built CLI, default `packages/cli/dist/cli.mjs` |
 | `MEDIA_DOOR_IMAGE` | Run the front door from this Docker image instead of the built CLI (CI does this) |
 
-Use a new `--work` folder for every run: a wiki process left over from a crashed run keeps its
-folder locked.
+Without `--work`, the temporary folder is removed when the run succeeds and kept when it fails, so
+its logs can be read; the run prints its path. Use a new `--work` folder for every run: a wiki
+process left over from a crashed run keeps its folder locked.
 
 ## Run it in CI
 
 **Actions → Media → Run workflow** (`.github/workflows/media.yml`, manual only). It builds the
 Docker image like the browser tests do, records the scenes given in `scenes`, converts them and
-commits the stills, MP4s and GIFs to the orphan branch `media-results`, in
-`runs/<date>-<time>-<commit>/<scene>/`, with a line in `history.md`. The run's summary links to the
-folder, and the outputs are also kept as the run's `media` artifact. Fetch it with:
+uploads everything as the run's `media` artifact.
+
+| Output | Where it lives |
+| --- | --- |
+| Stills (`.png`) and GIFs | The run's `media` artifact, and committed to the orphan branch `media-results` in `runs/<date>-<time>-<commit>/<scene>/`, with a line in `history.md` |
+| MP4s | Only the run's `media` artifact, kept for 90 days; they are not committed, so clones stay small |
+
+The run's summary links to the folder on `media-results`. Fetch the stills and GIFs with:
 
 ```bash
 git fetch origin media-results && git checkout FETCH_HEAD -- runs/<folder>

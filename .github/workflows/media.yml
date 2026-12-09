@@ -12,7 +12,7 @@ on:
         options: ['1920x1080', '1280x720']
         default: '1920x1080'
       store:
-        description: Commit the outputs to the media-results branch
+        description: Commit the stills and GIFs to the media-results branch
         type: boolean
         default: true
 
@@ -106,6 +106,7 @@ jobs:
             /tmp/media/**/*.mp4
             /tmp/media/**/*.gif
           if-no-files-found: warn
+          retention-days: 90
 
   store:
     needs: record
@@ -137,10 +138,10 @@ jobs:
             "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           if git fetch -q --depth 1 origin media-results; then git checkout -q FETCH_HEAD -b work; else git checkout -q --orphan work; fi
           mkdir -p "runs/$stamp"
-          (cd /tmp/media && find . -type f \( -name '*.png' -o -name '*.mp4' -o -name '*.gif' \) -print0 | cpio -0pdm --quiet "/tmp/store/runs/$stamp")
+          (cd /tmp/media && find . -type f \( -name '*.png' -o -name '*.gif' \) -print0 | cpio -0pdm --quiet "/tmp/store/runs/$stamp")
           printf -- '- [%s](runs/%s) scenes: %s, size: %s\n' "$stamp" "$stamp" "$SCENES" "$SIZE" >> history.md
           git add -A
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -qm "Media $stamp"
           git push -q origin HEAD:media-results
-          echo "Stored in https://github.com/$GITHUB_REPOSITORY/tree/media-results/runs/$stamp" >> "$GITHUB_STEP_SUMMARY"
+          echo "Stills and GIFs stored in https://github.com/$GITHUB_REPOSITORY/tree/media-results/runs/$stamp; MP4s are in the run's media artifact" >> "$GITHUB_STEP_SUMMARY"

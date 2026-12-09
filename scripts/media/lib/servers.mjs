@@ -1,8 +1,10 @@
 import { execFileSync, spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { chmodSync, closeSync, mkdirSync, openSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const repoRoot = new URL('../../../', import.meta.url).pathname;
+const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
 
 const children = [];
 const containers = [];
@@ -134,7 +136,7 @@ function doorSettings({ port, fakeUrl, config, caPaths }) {
     PORT: String(port),
     GITQUIRE_BIND: '127.0.0.1',
     GITQUIRE_EXTERNAL_URL: `http://127.0.0.1:${port}`,
-    GITQUIRE_SESSION_SECRET: '0123456789abcdef0123456789abcdef',
+    GITQUIRE_SESSION_SECRET: randomBytes(32).toString('hex'),
     GITQUIRE_HOSTS: 'github',
     GITQUIRE_HOST_GITHUB_URL: fakeUrl,
     GITQUIRE_HOST_GITHUB_API_URL: `${fakeUrl}/api/v3`,
@@ -175,7 +177,6 @@ export async function startDoor({ port, fakeUrl, config, ca, dataDir, logDir, im
       config,
       caPaths: { cert: '/ca/cert.pem', app: '/ca/app.pem' },
     });
-    settings.GITQUIRE_BIND = '0.0.0.0';
     const envArgs = Object.entries(settings).flatMap(([key, value]) => ['-e', `${key}=${value}`]);
     quietly('docker', ['rm', '-f', name]);
     quietly('docker', ['volume', 'rm', '-f', volume]);
