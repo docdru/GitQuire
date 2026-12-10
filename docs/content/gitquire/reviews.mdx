@@ -105,8 +105,9 @@ request. The first review comment opens the pull request if the draft has none y
   threads, with an "on GitHub" or "on Forgejo" tag, and a reply written in GitQuire goes back there.
   Approvals and requests for changes that people give on the host show as their verdicts.
 - **Verdicts.** A verdict given in GitQuire is posted on the pull request as a comment that names the
-  person, with the note. It is never a real approval on the host, so GitQuire's app or bot can't
-  satisfy a branch protection rule on someone's behalf.
+  person, with the note. It is never a real approval on the host. On Forgejo, for example, an
+  approval by the bot would count toward branch protection like anyone's; GitQuire never sends one,
+  so its app or bot can't satisfy a branch protection rule on someone's behalf.
 - **Resolve.** On GitHub, resolving and reopening works both ways. Forgejo has no way to resolve a
   thread through its API: a thread resolved in GitQuire gets a reply "Resolved in GitQuire by @login"
   there, and a conversation resolved on Forgejo shows as resolved in GitQuire.

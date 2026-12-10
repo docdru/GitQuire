@@ -360,12 +360,16 @@ def review_round(alice, post):
           f"opening the draft makes its working copy, which lists the page as changed -> view {status}, pages {changed}")
 
     body = f"Is the second quarter fixed? {stamp}"
-    status, thread, _ = gq("POST", f"{WIKI}/api/gitquire/drafts/{slug}/threads", alice, {
-        "path": REVIEW_PAGE,
-        "anchor": {"quote": REVIEW_QUOTE, "prefix": "The plan stays as it is.\n\n",
-                   "suffix": "\n\nEverything else waits.", "side": "new"},
-        "body": body,
-    }, post)
+    for _ in range(15):
+        status, thread, _ = gq("POST", f"{WIKI}/api/gitquire/drafts/{slug}/threads", alice, {
+            "path": REVIEW_PAGE,
+            "anchor": {"quote": REVIEW_QUOTE, "prefix": "The plan stays as it is.\n\n",
+                       "suffix": "\n\nEverything else waits.", "side": "new"},
+            "body": body,
+        }, post)
+        if not (status == 400 and isinstance(thread, dict) and thread.get("error") == "invalid-path"):
+            break
+        time.sleep(3)
     thread_id = thread.get("id") if isinstance(thread, dict) else None
     check("H5 review", status in (200, 201) and thread_id is not None,
           f"alice comments on a passage in GitQuire -> {status} {thread if status not in (200, 201) else thread_id}")
