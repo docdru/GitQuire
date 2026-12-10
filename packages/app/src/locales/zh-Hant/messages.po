@@ -434,9 +434,6 @@ msgstr "{packName} 已初始化（{projectEntries, plural, other {# 個項目}}�
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} 先前已設定完成，不必再操作。"
 
-msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
-msgstr "{pageCount, plural, other {重新建立嵌入時，全部 {pageCount} 個頁面的完整內容都會送到 <1>{host}</1>。}}"
-
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -631,9 +628,6 @@ msgstr "有一份文件發生衝突——請解決衝突，讓它保持在最新
 msgid "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 msgstr ""
 
-msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-msgstr "金鑰已設定，但嵌入服務供應商拒絕了它或無法連線——搜尋已退回關鍵字比對。可在「自訂端點」下用<0>測試連線</0>看看是哪裡出了問題。"
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "一行帶註腳<0><1>[1]</1></0>的文字，定義顯示在下方。"
 
@@ -736,9 +730,6 @@ msgstr "對衝突 {0} 採用傳入版本"
 msgid "Accept their deletion"
 msgstr "接受對方的刪除"
 
-msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-msgstr ""
-
 msgid "Action item"
 msgstr ""
 
@@ -768,9 +759,6 @@ msgstr ""
 
 msgid "Add a host"
 msgstr "新增主機"
-
-msgid "Add a key"
-msgstr "新增索引鍵"
 
 msgid "Add a property"
 msgstr "新增屬性"
@@ -829,9 +817,6 @@ msgstr "為 {keyName} 新增項目"
 msgid "Add link"
 msgstr "新增連結"
 
-msgid "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-msgstr "為搜尋加入以語意為基礎的排序，這樣即使沒有共同關鍵字，概念相關的頁面也能被找出來。"
-
 msgid "Add pattern"
 msgstr "新增模式"
 
@@ -864,9 +849,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "已新增"
-
-msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
-msgstr "為速度較慢或記憶體受限的嵌入伺服器調整索引請求的大小與逾時時間。大多數情況下應保持預設值。"
 
 msgid "Admiral"
 msgstr ""
@@ -1003,9 +985,6 @@ msgstr "任何人都看得到"
 msgid "API key"
 msgstr ""
 
-msgid "API key set"
-msgstr "API 金鑰已設定"
-
 msgid "Append-only log of what changed."
 msgstr "記錄變更內容的唯附加記錄檔。"
 
@@ -1029,9 +1008,6 @@ msgstr "套用變更"
 
 msgid "Apply link"
 msgstr "套用連結"
-
-msgid "Applying your change"
-msgstr "正在套用你的變更"
 
 msgid "Approve"
 msgstr "核准"
@@ -1189,10 +1165,6 @@ msgstr "反向連結的回應結構與預期不符。"
 msgid "Balanced"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "batch"
-msgstr "批次"
-
 msgid "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
 msgstr "當有人用這個範本建立文件時，這會成為那份文件的內容。輸入 <0>{dateToken}</0> 或 <1>{userToken}</1> 可自動填入今天的日期或作者姓名。"
 
@@ -1292,14 +1264,8 @@ msgstr "項目符號清單"
 msgid "Bulleted list"
 msgstr ""
 
-msgid "By meaning"
-msgstr "依語意"
-
 msgid "By tag"
 msgstr "依標籤"
-
-msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
-msgstr "快取的嵌入向量屬於產生它們的端點和模型，所以這會從頭重建索引。"
 
 msgid "Callout"
 msgstr ""
@@ -1327,12 +1293,6 @@ msgstr "無法上傳：目前沒有開啟任何文件"
 
 msgid "Change"
 msgstr "變更"
-
-msgid "Change provider"
-msgstr "更換供應商"
-
-msgid "Change the embeddings provider?"
-msgstr "要更換嵌入服務供應商嗎？"
 
 msgid "Changed"
 msgstr "已修改"
@@ -1372,13 +1332,6 @@ msgstr ""
 
 msgid "Changes to {pageName}"
 msgstr ""
-
-msgid "Character budget per indexing request"
-msgstr "每次索引請求的字元預算"
-
-msgctxt "settings search keyword"
-msgid "characters"
-msgstr "字元"
 
 msgid "Chat"
 msgstr ""
@@ -1458,17 +1411,11 @@ msgstr "清除"
 msgid "Clear {keyName}"
 msgstr "清除 {keyName}"
 
-msgid "Clear a field to restore its default value."
-msgstr "清空欄位即可還原預設值。"
-
 msgid "Clear color"
 msgstr "清除顏色"
 
 msgid "Clear icon"
 msgstr ""
-
-msgid "Clear the field to reset back to the default OpenAI endpoint."
-msgstr "把這個欄位清空，就會恢復成預設的 OpenAI 端點。"
 
 msgid "cleared folder properties"
 msgstr "已清除資料夾屬性"
@@ -1674,9 +1621,6 @@ msgstr "連接到 GitHub"
 msgid "Connect to GitHub Enterprise Server"
 msgstr "連接到 GitHub Enterprise Server"
 
-msgid "Connected — this endpoint returns {0}-dimension vectors."
-msgstr "已連線——這個端點傳回 {0} 維向量。"
-
 msgid "Connected as @{login}"
 msgstr "已以 @{login} 的身分連接"
 
@@ -1812,9 +1756,6 @@ msgstr ""
 msgid "Copying..."
 msgstr "正在複製…"
 
-msgid "Could not access the saved API key. Check the local credential files, then try again."
-msgstr "無法存取已儲存的 API 金鑰。請檢查本機憑證檔案，然後再試一次。"
-
 msgid "Could not complete delete"
 msgstr "無法完成刪除"
 
@@ -1868,12 +1809,6 @@ msgstr ""
 
 msgid "Couldn't change the status."
 msgstr ""
-
-msgid "Couldn't clear the key — please try again."
-msgstr "無法清除金鑰——請再試一次。"
-
-msgid "Couldn't complete semantic search — retry"
-msgstr "無法完成語意搜尋 — 重試"
 
 msgid "Couldn't confirm the address."
 msgstr ""
@@ -1971,12 +1906,6 @@ msgstr "無法存取剪貼簿 — 主題內容已顯示在下方方塊中。"
 msgid "Couldn’t reach the clipboard."
 msgstr "無法存取剪貼簿。"
 
-msgid "Couldn't reach the embeddings provider — retry"
-msgstr "無法連上嵌入服務供應商——請再試一次"
-
-msgid "Couldn't reach the endpoint. Check the URL and that the server is up."
-msgstr "無法連上這個端點。請檢查 URL，並確認伺服器已啟動。"
-
 msgid "Couldn't reach the GitQuire server to upload {fileName}."
 msgstr "無法連上 GitQuire 伺服器來上傳 {fileName}。"
 
@@ -2010,9 +1939,6 @@ msgstr "無法還原 {0}。這個名稱已在使用中。"
 msgid "Couldn’t restore {0}. Try again."
 msgstr "無法還原 {0}。請再試一次。"
 
-msgid "Couldn't run the test. Check that GitQuire is still running."
-msgstr "無法執行測試。請確認 GitQuire 仍在執行。"
-
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "無法儲存變更。請再編輯一次色彩。"
 
@@ -2033,9 +1959,6 @@ msgstr ""
 
 msgid "Couldn't save the email address."
 msgstr ""
-
-msgid "Couldn't save the key — please try again."
-msgstr "無法儲存金鑰——請再試一次。"
 
 msgid "Couldn't save the resolution for {filePath}."
 msgstr "無法儲存 {filePath} 的解決結果。"
@@ -2150,9 +2073,6 @@ msgstr "正在建立…"
 
 msgid "Custom display text"
 msgstr "自訂顯示文字"
-
-msgid "Custom endpoint"
-msgstr "自訂端點"
 
 msgid "Custom HTML with a live preview pane (sandboxed iframe)."
 msgstr "帶即時預覽窗格的自訂 HTML（沙箱 iframe）。"
@@ -2303,9 +2223,6 @@ msgstr "停用 {0}"
 
 msgid "Disable {file}"
 msgstr "停用 {file}"
-
-msgid "Disable semantic search"
-msgstr "關閉語意搜尋"
 
 msgid "Disable Themes"
 msgstr "停用主題"
@@ -2625,19 +2542,6 @@ msgstr ""
 msgid "Embedded line break — the row spans multiple lines."
 msgstr ""
 
-msgid "Embedding request settings"
-msgstr "嵌入請求設定"
-
-msgctxt "settings search keyword"
-msgid "embeddings"
-msgstr "嵌入"
-
-msgid "Embeddings API key"
-msgstr "嵌入服務 API 金鑰"
-
-msgid "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-msgstr "嵌入向量只在執行搜尋時計算，並快取在本機的 <0>.gitquire/local</0> 底下。"
-
 msgid "Emoji"
 msgstr "表情符號"
 
@@ -2680,26 +2584,17 @@ msgstr "啟用自動（僅拉取）？"
 msgid "Enable plugins"
 msgstr "啟用外掛"
 
-msgid "Enable semantic search"
-msgstr "開啟語意搜尋"
-
 msgid "Enable Themes"
 msgstr "啟用主題"
 
 msgid "End"
 msgstr ""
 
-msgid "Endpoint"
-msgstr "端點"
-
 msgid "Eng specs"
 msgstr "工程規格"
 
 msgid "Engineer"
 msgstr ""
-
-msgid "Enter"
-msgstr "Enter"
 
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "請輸入 6 位十六進位值，例如 #1A2B3C"
@@ -2719,9 +2614,6 @@ msgstr ""
 msgid "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 msgstr ""
 
-msgid "Enter a number of seconds between {minimum} and {maximum}."
-msgstr "請輸入介於 {minimum} 和 {maximum} 之間的秒數。"
-
 msgid "Enter a title for this template."
 msgstr "請為這個範本輸入標題。"
 
@@ -2730,15 +2622,6 @@ msgstr ""
 
 msgid "Enter a valid theme name."
 msgstr "輸入有效的主題名稱。"
-
-msgid "Enter a valid URL (for example https://api.openai.com/v1)."
-msgstr "請輸入有效的 URL（例如 https://api.openai.com/v1）。"
-
-msgid "Enter a whole number between {minimum} and {maximum}."
-msgstr "請輸入介於 {minimum} 和 {maximum} 之間的整數。"
-
-msgid "Enter at least 3 characters to search by meaning."
-msgstr "輸入至少 3 個字元以依含義搜尋。"
 
 msgid "Enter it again"
 msgstr ""
@@ -2879,9 +2762,6 @@ msgstr "刪除屬性失敗"
 msgid "Failed to disable link previews — {detail}"
 msgstr "關閉連結預覽失敗——{detail}"
 
-msgid "Failed to disable semantic search — {detail}"
-msgstr "關閉語意搜尋失敗——{detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "關閉同步失敗——{detail}"
 
@@ -2890,9 +2770,6 @@ msgstr "複製路徑失敗"
 
 msgid "Failed to enable link previews — {detail}"
 msgstr "開啟連結預覽失敗——{detail}"
-
-msgid "Failed to enable semantic search — {detail}"
-msgstr "開啟語意搜尋失敗——{detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "開啟同步失敗——{detail}"
@@ -2999,9 +2876,6 @@ msgstr "啟動登入失敗——請再試一次"
 msgid "Failed to update attachment location — {detail}"
 msgstr "更新附件位置失敗——{detail}"
 
-msgid "Failed to update performance setting — {detail}"
-msgstr "更新效能設定失敗——{detail}"
-
 msgid "Failed to update property"
 msgstr "更新屬性失敗"
 
@@ -3010,9 +2884,6 @@ msgstr "更新同步設定失敗——{detail}"
 
 msgid "Failed to update sync mode — {detail}"
 msgstr "更新同步模式失敗——{detail}"
-
-msgid "Failed to update the embeddings provider — {detail}"
-msgstr "更新嵌入服務供應商失敗——{detail}"
 
 msgid "Failed to update the project sync default — {detail}"
 msgstr "更新專案同步預設值失敗——{detail}"
@@ -3480,9 +3351,6 @@ msgstr "快速鍵"
 msgid "How does sharing work?"
 msgstr "分享是怎麼運作的？"
 
-msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-msgstr "GitQuire 建立索引時等待每個嵌入請求的時間。搜尋請求每次嘗試的逾時時間固定為 8 秒，不受此設定影響。"
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "如何在「問題」、編輯器診斷、稽核和代理工具中報告缺少的專案本機文件、檔案和影像。"
 
@@ -3596,12 +3464,6 @@ msgstr "增加或減少目前清單項目的縮排。"
 
 msgid "Indented blockquote for citations."
 msgstr "用來引用的縮排引言區塊。"
-
-msgid "Indexed {embedded} of {total} pages."
-msgstr "已索引 {total} 個頁面中的 {embedded} 個。"
-
-msgid "Indexing request timeout (seconds)"
-msgstr "索引請求逾時（秒）"
 
 msgid "inherited"
 msgstr "繼承"
@@ -3744,9 +3606,6 @@ msgstr "記錄你往來的人和公司，以及你們之間的會面。適合用
 msgid "Keep: {title}"
 msgstr ""
 
-msgid "Key ending in {keyHint}"
-msgstr "以 {keyHint} 結尾的金鑰"
-
 msgid "Key removed for {0}."
 msgstr ""
 
@@ -3809,9 +3668,6 @@ msgstr "淺色"
 
 msgid "Light, dark, or follow the OS."
 msgstr "淺色、深色，或跟隨系統。"
-
-msgid "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-msgstr "限制每個請求傳送的文字總量。超出預算的單一區塊會單獨傳送，文件不會再次分割。"
 
 msgid "line {displayLine}"
 msgstr "第 {displayLine} 行"
@@ -4002,9 +3858,6 @@ msgstr ""
 msgid "Lost connection to \"{docName}\"."
 msgstr "與「{docName}」的連線已中斷。"
 
-msgid "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
-msgstr "調低此值可減少每個請求的記憶體占用與工作量。批次越小，請求越多，整體索引速度可能變慢。"
-
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
 
@@ -4061,9 +3914,6 @@ msgstr ""
 
 msgid "Match case"
 msgstr "區分大小寫"
-
-msgid "Maximum text chunks per indexing request"
-msgstr "每次索引請求的最大文字區塊數"
 
 msgid "MCP"
 msgstr ""
@@ -4155,9 +4005,6 @@ msgstr "頁面不存在——點一下可建立"
 msgid "Missing page: {linkTitle}. Click to create."
 msgstr "頁面不存在：{linkTitle}。點一下可建立。"
 
-msgid "Missing pages are indexed when you search. Search again for fuller results."
-msgstr "尚未建立索引的頁面會在搜尋時建立索引。再次搜尋可取得更完整的結果。"
-
 msgid "Missing palette colors"
 msgstr "缺少色盤色彩"
 
@@ -4172,9 +4019,6 @@ msgstr ""
 
 msgid "Model"
 msgstr "模型"
-
-msgid "Model: <0>{0}</0>"
-msgstr "模型：<0>{0}</0>"
 
 msgid "Modified"
 msgstr "已修改"
@@ -4449,9 +4293,6 @@ msgstr "下一則原始碼診斷"
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
-msgid "No API key is set for this endpoint. Add one above."
-msgstr "這個端點還沒有設定 API 金鑰。請在上面加一個。"
-
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "尚未選擇畫板。在此區塊的屬性中輸入 .excalidraw 文件的路徑。"
 
@@ -4611,9 +4452,6 @@ msgstr "還沒有頁面連到這裡。"
 msgid "No pages match this view."
 msgstr ""
 
-msgid "No pages matched \"{semanticQueryText}\" by meaning."
-msgstr "按語意沒有頁面與「{semanticQueryText}」相符。"
-
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "還沒有任何模式。在下面輸入資料夾或檔案名稱，就能開始隱藏檔案。"
 
@@ -4722,9 +4560,6 @@ msgstr "未合併"
 msgid "Not now"
 msgstr "現在不用"
 
-msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-msgstr "像 <0>{endpointHost}</0> 這樣的回環端點不需要——大多數本機伺服器會忽略它。只有你的伺服器需要時才加。"
-
 msgid "Note"
 msgstr ""
 
@@ -4788,17 +4623,11 @@ msgstr ""
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
-msgid "Off — search ranks by keyword only. No content leaves this computer."
-msgstr "關閉——搜尋只按關鍵字排序。不會有任何內容離開這台電腦。"
-
 msgid "Offline"
 msgstr "離線"
 
 msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
 msgstr "開啟——把游標停在外部連結上時，會把它的 URL 送到目標網站以取得預覽；在智慧代理對話中停在 GitHub 參照上時，會向 GitHub 查詢。"
-
-msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "開啟——你的搜尋查詢和相符頁面的內容會送到你的嵌入服務供應商（預設是 OpenAI）來計算嵌入向量。"
 
 msgid "On {host}"
 msgstr "在 {host} 上"
@@ -5070,14 +4899,8 @@ msgstr ""
 msgid "Pages and people"
 msgstr ""
 
-msgid "Pages are embedded the first time a search needs them."
-msgstr "頁面會在搜尋第一次需要它們的時候產生嵌入向量。"
-
 msgid "Pages as cards in columns, by status or another property."
 msgstr ""
-
-msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
-msgstr "已建立索引的頁面：{semanticIndexedCount} / {semanticTotalCount}。"
 
 msgid "Pages to link"
 msgstr ""
@@ -5136,9 +4959,6 @@ msgstr "貼上不完整——{totalChunks} 個區塊中只完成了 {chunksCompl
 msgid "Paste your {0} API key"
 msgstr ""
 
-msgid "Paste your API key"
-msgstr "貼上你的 API 金鑰"
-
 msgid "Pasted as plain text — some formatting could not be converted."
 msgstr ""
 
@@ -5187,10 +5007,6 @@ msgstr ""
 msgid "People and pages"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "performance"
-msgstr "效能"
-
 msgid "Person"
 msgstr ""
 
@@ -5238,9 +5054,6 @@ msgstr "玩 Blob Run"
 
 msgid "Plugins"
 msgstr "外掛"
-
-msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-msgstr "把語意搜尋指向任何相容 OpenAI 的嵌入端點——自架的伺服器或別家供應商都行。上面的 API 金鑰是給你在這裡設定的端點用的。"
 
 msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
 msgstr ""
@@ -5458,9 +5271,6 @@ msgstr "重新用 GitHub 驗證"
 msgid "Re-authenticate with GitHub Enterprise Server"
 msgstr "重新用 GitHub Enterprise Server 驗證"
 
-msgid "Re-embedding happens as searches run, so coverage restarts at zero and refills."
-msgstr "重新產生嵌入向量會隨著搜尋進行，所以涵蓋率會從零重新累積。"
-
 msgid "Re-read files"
 msgstr "重新讀取檔案"
 
@@ -5677,9 +5487,6 @@ msgstr "用輸入框中的內容取代目前的相符項"
 msgid "Replace file"
 msgstr ""
 
-msgid "Replace key"
-msgstr "更換金鑰"
-
 msgid "Replace the active match from the replace field."
 msgstr "用取代輸入框中的內容取代目前的相符項。"
 
@@ -5721,10 +5528,6 @@ msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "requests"
-msgstr "請求"
 
 msgid "required"
 msgstr "必填"
@@ -5885,9 +5688,6 @@ msgstr ""
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "已儲存。請重新啟動 GitQuire 以套用變更。"
 
-msgid "Saving"
-msgstr "正在儲存"
-
 msgid "Saving changes…"
 msgstr "正在儲存變更…"
 
@@ -5914,15 +5714,6 @@ msgstr "範圍： "
 
 msgid "Search"
 msgstr "搜尋"
-
-msgid "Search \"{semanticSubmitQuery}\" by meaning"
-msgstr "按語意搜尋「{semanticSubmitQuery}」"
-
-msgid "Search by meaning"
-msgstr "按語意搜尋"
-
-msgid "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
-msgstr ""
 
 msgid "Search emoji"
 msgstr "搜尋表情符號"
@@ -5966,9 +5757,6 @@ msgstr "搜尋結構描述"
 msgid "Search settings"
 msgstr "搜尋設定"
 
-msgid "Search settings not yet loaded — try again in a moment"
-msgstr "搜尋設定尚未載入——請稍候再試"
-
 msgid "Search templates"
 msgstr "搜尋範本"
 
@@ -5980,9 +5768,6 @@ msgstr ""
 
 msgid "Searching"
 msgstr "正在搜尋"
-
-msgid "Searching by meaning"
-msgstr "正在按語意搜尋"
 
 msgid "Searching docs"
 msgstr "正在搜尋文件"
@@ -6062,18 +5847,6 @@ msgstr "已選取：{innermostLabel}，在 {parentLabel} 中的第 {position} �
 msgid "Selection statistics"
 msgstr "選取範圍統計"
 
-msgid "Semantic ranking activates the first time an agent runs a search."
-msgstr "語意排序會在代理第一次執行搜尋時啟用。"
-
-msgid "Semantic search"
-msgstr "語意搜尋"
-
-msgid "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-msgstr "語意搜尋會為搜尋工具加上以語意為基礎的排序，即使沒有共同關鍵字，概念相關的頁面也能被找出來。"
-
-msgid "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-msgstr "語意搜尋已開啟，但沒有設定 API 金鑰——搜尋會退回關鍵字比對。請在下面加一個。"
-
 msgid "Send"
 msgstr "傳送"
 
@@ -6088,9 +5861,6 @@ msgstr ""
 
 msgid "Send feedback"
 msgstr "傳送意見回饋"
-
-msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
-msgstr "會送到 <0>{endpointHost}</0> 來產生你內容的嵌入向量。儲存在專案之外。"
 
 msgid "Server can't open documents"
 msgstr "伺服器無法開啟文件"
@@ -6292,9 +6062,6 @@ msgstr ""
 
 msgid "Show where I am mentioned"
 msgstr ""
-
-msgid "Showing results for \"{semanticResultsLabel}\""
-msgstr "正在顯示「{semanticResultsLabel}」的結果"
 
 msgid "Showing the first {MAX_ROWS} items."
 msgstr ""
@@ -6695,14 +6462,8 @@ msgstr "範本"
 msgid "Templates available"
 msgstr "可用的範本"
 
-msgid "Test connection"
-msgstr "測試連線"
-
 msgid "Test message sent. Check the channel."
 msgstr ""
-
-msgid "Testing"
-msgstr "正在測試"
 
 msgid "Text"
 msgstr "文字"
@@ -6730,9 +6491,6 @@ msgstr "無法將這段內容解析為 YAML 或 JSON，請檢查第 {0} 行。"
 
 msgid "That doesn’t parse as YAML or JSON."
 msgstr "無法將這段內容解析為 YAML 或 JSON。"
-
-msgid "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "無法使用那個端點。請輸入 https:// 的 URL——http:// 只允許用在回環端點。"
 
 msgid "That host is already in the list."
 msgstr "這個主機已在清單中。"
@@ -6824,15 +6582,6 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
-msgid "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-msgstr "嵌入提供商的向量大小不斷變動。在 GitQuire 重新啟動前，語意搜尋將保持關閉。"
-
-msgid "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-msgstr "端點有回應，但傳回的不是相容 OpenAI 的嵌入回應。請檢查基底 URL。"
-
-msgid "The endpoint didn't respond in time."
-msgstr "端點沒有及時回應。"
-
 msgid "The file on disk, and the id agents use."
 msgstr "磁碟上的檔案，以及代理使用的 id。"
 
@@ -6875,9 +6624,6 @@ msgstr ""
 msgid "The menu label agents pick this template by (required)."
 msgstr "代理挑選這個範本時看到的選單標籤（必填）。"
 
-msgid "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-msgstr "你的端點提供的模型 id。它的向量維度會自動偵測——把欄位清空就會恢復成 {DEFAULT_EMBEDDINGS_MODEL}。"
-
 msgid "The page could not be saved."
 msgstr ""
 
@@ -6904,18 +6650,6 @@ msgstr ""
 
 msgid "The provider is busy. Try again in a moment."
 msgstr ""
-
-msgid "The provider is rate-limiting this key. Try again in a moment."
-msgstr "供應商正在對這把金鑰限流。請稍候再試。"
-
-msgid "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-msgstr "供應商拒絕了這個要求（HTTP {0}）。請檢查 API 金鑰和模型 id。"
-
-msgid "The provider rejected the request. Check the API key and the model id."
-msgstr "供應商拒絕了這個要求。請檢查 API 金鑰和模型 id。"
-
-msgid "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
-msgstr "提供商的向量大小不斷變動。請重新啟動 GitQuire，再依含義搜尋。"
 
 msgid "The quoted text is no longer in the page."
 msgstr ""
@@ -7070,9 +6804,6 @@ msgstr ""
 msgid "This draft was already published or discarded."
 msgstr ""
 
-msgid "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
-msgstr "這個端點忽略了你設定的向量維度。移除 <0>search.semantic.dimensions</0> 就會改用模型自己的維度。"
-
 msgid "This field carries additional schema keywords the editor does not show — they are preserved on save."
 msgstr "這個欄位帶有編輯器沒有顯示的額外結構描述關鍵字——儲存時會保留下來。"
 
@@ -7184,9 +6915,6 @@ msgstr "這個儲存庫還沒有任何提交——重新開啟專案即可建立
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "這個結構描述帶有編輯器沒有顯示的根層級進階規則（{0}）——它們仍然會參與驗證，而且每次編輯後都會保留。開啟結構描述檔案就能看到它們。"
 
-msgid "This sends content off your machine"
-msgstr "這會把內容送出你的電腦"
-
 msgid "This sends link addresses from the server to other sites"
 msgstr ""
 
@@ -7207,9 +6935,6 @@ msgstr ""
 
 msgid "This setting applies to everyone using this wiki."
 msgstr ""
-
-msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
-msgstr "這項設定按每台電腦生效，不會分享給協作者。除非你的端點是不需要金鑰的本機伺服器，否則需要一把 API 金鑰（在下面設定）。"
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "此分頁無法確認你的編輯已儲存，因此沒有重新載入。你的編輯仍然保留在這裡。"
@@ -7246,10 +6971,6 @@ msgstr "時間軸"
 
 msgid "Timeline view"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "timeout"
-msgstr "逾時"
 
 msgid "Tint and badge files that have lint or link problems, without opening them."
 msgstr "為有檢查或連結問題的檔案上色並加上標記，不必開啟它們。"
@@ -7383,9 +7104,6 @@ msgstr "開啟"
 msgid "Turn on external link previews?"
 msgstr "要開啟外部連結預覽嗎？"
 
-msgid "Turn on semantic search?"
-msgstr "要開啟語意搜尋嗎？"
-
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "把你讀過的東西變成清楚可信的文章。先存下來源，弄懂它的意思，再留下最終版本，之後就能放心引用。"
 
@@ -7394,9 +7112,6 @@ msgstr "類型"
 
 msgid "Type '/' for commands"
 msgstr "輸入「/」開啟命令"
-
-msgid "Type a query, then press <0>↵</0> to search your pages by meaning."
-msgstr "輸入查詢內容，然後按 <0>↵</0> 就能按語意搜尋你的頁面。"
 
 msgid "Type changed"
 msgstr "類型已變更"
@@ -7599,9 +7314,6 @@ msgstr "使用小寫的 .yaml 或 .yml 副檔名"
 msgid "Use a starter pack"
 msgstr "用入門套件"
 
-msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "請使用 https:// 的 URL——http:// 只允許用在回環端點。"
-
 msgid "Use another address"
 msgstr ""
 
@@ -7634,9 +7346,6 @@ msgstr "使用者"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "使用者外掛只屬於這台裝置——在這裡開啟或關閉它們。每個啟用的外掛在設定側邊欄的「外掛」底下都有自己的頁面。"
-
-msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
-msgstr "正在使用 <0>GITQUIRE_EMBEDDINGS_API_KEY</0> 環境變數（在 GitQuire 之外管理）。"
 
 msgid "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
 msgstr "依 JSON Schema 檔案驗證文件的 frontmatter，並用 glob 限定適用的文件集。"
@@ -7903,9 +7612,6 @@ msgstr "你已登出——請登入以繼續同步。"
 msgid "Your {providerLabel} key"
 msgstr ""
 
-msgid "Your change is still being saved — run the test again in a moment."
-msgstr "你的變更還在儲存中——請等一下再執行一次測試。"
-
 msgid "Your chats (kept {0} days)"
 msgstr ""
 
@@ -7944,9 +7650,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "你的遠端 URL 中指定了 {declaredLogin}，但無法使用該帳戶的憑證。"
-
-msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "你的搜尋查詢和相符頁面的全文會送到你的嵌入服務供應商（預設是 OpenAI）來計算嵌入向量。"
 
 msgid "Your settings could not be saved."
 msgstr ""

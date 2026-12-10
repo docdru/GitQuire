@@ -434,9 +434,6 @@ msgstr "{packName} 초기화됨 ({projectEntries, plural, other {#개 항목}})"
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName}은 이미 설정되어 있습니다. 수행할 작업이 없습니다."
 
-msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
-msgstr "{pageCount, plural, other {{pageCount}개 페이지의 전체 텍스트를 <1>{host}</1>로 보내 다시 임베딩합니다.}}"
-
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -631,9 +628,6 @@ msgstr "문서에 충돌이 있습니다. 최신 상태로 유지하려면 충�
 msgid "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 msgstr ""
 
-msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-msgstr "키가 설정되어 있지만 임베딩 제공업체가 요청을 거부했거나 연결할 수 없어 검색이 키워드 매칭으로 대체되었습니다. 사용자 지정 엔드포인트에서 <0>연결 테스트</0>를 사용해 원인을 확인합니다."
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "각주<0><1>[1]</1></0>와 아래에 표시되는 정의가 있는 줄입니다."
 
@@ -736,9 +730,6 @@ msgstr "충돌 {0}에 수신 버전 적용"
 msgid "Accept their deletion"
 msgstr "삭제를 수락"
 
-msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-msgstr ""
-
 msgid "Action item"
 msgstr ""
 
@@ -768,9 +759,6 @@ msgstr ""
 
 msgid "Add a host"
 msgstr "호스트 추가"
-
-msgid "Add a key"
-msgstr "키 추가"
 
 msgid "Add a property"
 msgstr "속성 추가"
@@ -829,9 +817,6 @@ msgstr "{keyName}에 항목 추가"
 msgid "Add link"
 msgstr "링크 추가"
 
-msgid "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-msgstr "검색에 의미 기반 순위를 추가하여 공통 키워드가 없어도 개념적으로 관련된 페이지가 나타나게 합니다."
-
 msgid "Add pattern"
 msgstr "패턴 추가"
 
@@ -864,9 +849,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "추가됨"
-
-msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
-msgstr "느리거나 메모리가 제한된 임베딩 서버에 맞게 인덱싱 요청 크기와 시간 제한을 조정합니다. 대부분의 환경에서는 기본값을 유지하는 것이 좋습니다."
 
 msgid "Admiral"
 msgstr ""
@@ -1003,9 +985,6 @@ msgstr "누구나 볼 수 있음"
 msgid "API key"
 msgstr ""
 
-msgid "API key set"
-msgstr "API 키 설정됨"
-
 msgid "Append-only log of what changed."
 msgstr "변경 사항의 추가 전용 로그입니다."
 
@@ -1029,9 +1008,6 @@ msgstr "변경 사항 적용"
 
 msgid "Apply link"
 msgstr "링크 적용"
-
-msgid "Applying your change"
-msgstr "변경사항 적용 중"
 
 msgid "Approve"
 msgstr "승인"
@@ -1189,10 +1165,6 @@ msgstr "백링크 응답 형식이 예상과 일치하지 않습니다."
 msgid "Balanced"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "batch"
-msgstr "배치"
-
 msgid "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
 msgstr "누군가 이 템플릿으로 문서를 만들면 문서 내용이 됩니다. <0>{dateToken}</0> 또는 <1>{userToken}</1>을 입력하면 오늘 날짜나 작성자 이름이 자동으로 채워집니다."
 
@@ -1292,14 +1264,8 @@ msgstr "글머리 기호 목록"
 msgid "Bulleted list"
 msgstr ""
 
-msgid "By meaning"
-msgstr "의미순"
-
 msgid "By tag"
 msgstr "태그순"
-
-msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
-msgstr "캐시된 임베딩은 이를 생성한 엔드포인트와 모델에 속하므로, 인덱스를 처음부터 다시 빌드합니다."
 
 msgid "Callout"
 msgstr ""
@@ -1327,12 +1293,6 @@ msgstr "업로드할 수 없습니다. 열린 문서가 없습니다"
 
 msgid "Change"
 msgstr "변경"
-
-msgid "Change provider"
-msgstr "제공업체 변경"
-
-msgid "Change the embeddings provider?"
-msgstr "임베딩 제공업체를 변경하시겠습니까?"
 
 msgid "Changed"
 msgstr "변경됨"
@@ -1372,13 +1332,6 @@ msgstr ""
 
 msgid "Changes to {pageName}"
 msgstr ""
-
-msgid "Character budget per indexing request"
-msgstr "인덱싱 요청당 문자 예산"
-
-msgctxt "settings search keyword"
-msgid "characters"
-msgstr "문자"
 
 msgid "Chat"
 msgstr ""
@@ -1458,17 +1411,11 @@ msgstr "지우기"
 msgid "Clear {keyName}"
 msgstr "{keyName} 지우기"
 
-msgid "Clear a field to restore its default value."
-msgstr "필드를 비우면 기본값으로 복원됩니다."
-
 msgid "Clear color"
 msgstr "색상 지우기"
 
 msgid "Clear icon"
 msgstr ""
-
-msgid "Clear the field to reset back to the default OpenAI endpoint."
-msgstr "필드를 지우면 기본 OpenAI 엔드포인트로 돌아갑니다."
 
 msgid "cleared folder properties"
 msgstr "폴더 속성 지움"
@@ -1674,9 +1621,6 @@ msgstr "GitHub에 연결"
 msgid "Connect to GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server에 연결"
 
-msgid "Connected — this endpoint returns {0}-dimension vectors."
-msgstr "연결됨. 이 엔드포인트가 {0}차원 벡터를 반환합니다."
-
 msgid "Connected as @{login}"
 msgstr "계정 @{login}으로 연결됨"
 
@@ -1812,9 +1756,6 @@ msgstr ""
 msgid "Copying..."
 msgstr "복사 중…"
 
-msgid "Could not access the saved API key. Check the local credential files, then try again."
-msgstr "저장된 API 키에 접근할 수 없습니다. 로컬 자격 증명 파일을 확인한 후 다시 시도하세요."
-
 msgid "Could not complete delete"
 msgstr "삭제를 완료하지 못했습니다"
 
@@ -1868,12 +1809,6 @@ msgstr ""
 
 msgid "Couldn't change the status."
 msgstr ""
-
-msgid "Couldn't clear the key — please try again."
-msgstr "키를 지우지 못했습니다. 다시 시도합니다."
-
-msgid "Couldn't complete semantic search — retry"
-msgstr "시맨틱 검색을 완료할 수 없습니다 — 다시 시도"
 
 msgid "Couldn't confirm the address."
 msgstr ""
@@ -1971,12 +1906,6 @@ msgstr "클립보드에 접근하지 못했습니다. 테마는 아래 상자에
 msgid "Couldn’t reach the clipboard."
 msgstr "클립보드에 접근하지 못했습니다."
 
-msgid "Couldn't reach the embeddings provider — retry"
-msgstr "임베딩 제공업체에 연결하지 못했습니다. 다시 시도하세요."
-
-msgid "Couldn't reach the endpoint. Check the URL and that the server is up."
-msgstr "엔드포인트에 연결하지 못했습니다. URL과 서버 실행 여부를 확인합니다."
-
 msgid "Couldn't reach the GitQuire server to upload {fileName}."
 msgstr "{fileName} 파일을 업로드하려고 GitQuire 서버에 연결할 수 없습니다."
 
@@ -2010,9 +1939,6 @@ msgstr "{0} 복원에 실패했습니다. 이미 사용 중인 이름입니다."
 msgid "Couldn’t restore {0}. Try again."
 msgstr "{0} 복원에 실패했습니다. 다시 시도합니다."
 
-msgid "Couldn't run the test. Check that GitQuire is still running."
-msgstr "테스트를 실행하지 못했습니다. GitQuire가 계속 실행 중인지 확인합니다."
-
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "변경사항을 저장하지 못했습니다. 색상을 다시 편집합니다."
 
@@ -2033,9 +1959,6 @@ msgstr ""
 
 msgid "Couldn't save the email address."
 msgstr ""
-
-msgid "Couldn't save the key — please try again."
-msgstr "키를 저장하지 못했습니다. 다시 시도합니다."
 
 msgid "Couldn't save the resolution for {filePath}."
 msgstr "{filePath}의 해결 결과를 저장하지 못했습니다."
@@ -2150,9 +2073,6 @@ msgstr "만드는 중…"
 
 msgid "Custom display text"
 msgstr "사용자 지정 표시 텍스트"
-
-msgid "Custom endpoint"
-msgstr "사용자 지정 엔드포인트"
 
 msgid "Custom HTML with a live preview pane (sandboxed iframe)."
 msgstr "실시간 미리보기 창이 있는 사용자 지정 HTML입니다. 샌드박스 처리된 iframe입니다."
@@ -2303,9 +2223,6 @@ msgstr "{0} 비활성화"
 
 msgid "Disable {file}"
 msgstr "{file} 비활성화"
-
-msgid "Disable semantic search"
-msgstr "의미 기반 검색 사용 안 함"
 
 msgid "Disable Themes"
 msgstr "테마 사용 안 함"
@@ -2625,19 +2542,6 @@ msgstr ""
 msgid "Embedded line break — the row spans multiple lines."
 msgstr ""
 
-msgid "Embedding request settings"
-msgstr "임베딩 요청 설정"
-
-msgctxt "settings search keyword"
-msgid "embeddings"
-msgstr "임베딩"
-
-msgid "Embeddings API key"
-msgstr "임베딩 API 키"
-
-msgid "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-msgstr "검색을 실행할 때만 임베딩을 계산하며, <0>.gitquire/local</0>에 로컬로 캐시합니다."
-
 msgid "Emoji"
 msgstr "이모지"
 
@@ -2680,26 +2584,17 @@ msgstr "자동(풀만)을 활성화할까요?"
 msgid "Enable plugins"
 msgstr "플러그인 활성화"
 
-msgid "Enable semantic search"
-msgstr "의미 기반 검색 사용"
-
 msgid "Enable Themes"
 msgstr "테마 사용"
 
 msgid "End"
 msgstr ""
 
-msgid "Endpoint"
-msgstr "엔드포인트"
-
 msgid "Eng specs"
 msgstr "엔지니어링 사양"
 
 msgid "Engineer"
 msgstr ""
-
-msgid "Enter"
-msgstr "Enter"
 
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "6자리 16진수 입력, 예: #1A2B3C"
@@ -2719,9 +2614,6 @@ msgstr ""
 msgid "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 msgstr ""
 
-msgid "Enter a number of seconds between {minimum} and {maximum}."
-msgstr "{minimum}에서 {maximum} 사이의 초 단위 값을 입력하세요."
-
 msgid "Enter a title for this template."
 msgstr "이 템플릿의 제목을 입력하세요."
 
@@ -2730,15 +2622,6 @@ msgstr ""
 
 msgid "Enter a valid theme name."
 msgstr "유효한 테마 이름을 입력합니다."
-
-msgid "Enter a valid URL (for example https://api.openai.com/v1)."
-msgstr "유효한 URL 입력, 예: https://api.openai.com/v1"
-
-msgid "Enter a whole number between {minimum} and {maximum}."
-msgstr "{minimum}에서 {maximum} 사이의 정수를 입력하세요."
-
-msgid "Enter at least 3 characters to search by meaning."
-msgstr "의미로 검색하려면 3자 이상 입력하세요."
 
 msgid "Enter it again"
 msgstr ""
@@ -2879,9 +2762,6 @@ msgstr "속성 삭제 실패"
 msgid "Failed to disable link previews — {detail}"
 msgstr "링크 미리보기를 끄지 못했습니다: {detail}"
 
-msgid "Failed to disable semantic search — {detail}"
-msgstr "의미 기반 검색을 끄지 못했습니다: {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "동기화를 사용 중지하지 못했습니다. {detail}"
 
@@ -2890,9 +2770,6 @@ msgstr "경로를 복제하지 못했습니다"
 
 msgid "Failed to enable link previews — {detail}"
 msgstr "링크 미리보기를 켜지 못했습니다: {detail}"
-
-msgid "Failed to enable semantic search — {detail}"
-msgstr "의미 기반 검색을 켜지 못했습니다: {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "동기화를 사용 설정하지 못했습니다. {detail}"
@@ -2999,9 +2876,6 @@ msgstr "로그인을 시작하지 못했습니다. 다시 시도하세요"
 msgid "Failed to update attachment location — {detail}"
 msgstr "첨부 파일 위치를 업데이트하지 못했습니다: {detail}"
 
-msgid "Failed to update performance setting — {detail}"
-msgstr "성능 설정을 업데이트하지 못했습니다: {detail}"
-
 msgid "Failed to update property"
 msgstr "속성 업데이트 실패"
 
@@ -3010,9 +2884,6 @@ msgstr "동기화를 업데이트하지 못했습니다. {detail}"
 
 msgid "Failed to update sync mode — {detail}"
 msgstr "동기화 모드를 업데이트하지 못했습니다. {detail}"
-
-msgid "Failed to update the embeddings provider — {detail}"
-msgstr "임베딩 제공업체를 업데이트하지 못했습니다: {detail}"
 
 msgid "Failed to update the project sync default — {detail}"
 msgstr "프로젝트 동기화 기본값을 업데이트하지 못했습니다: {detail}"
@@ -3480,9 +3351,6 @@ msgstr "단축키"
 msgid "How does sharing work?"
 msgstr "공유는 어떻게 작동하나요?"
 
-msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-msgstr "색인 생성 중 GitQuire가 각 임베딩 요청을 기다리는 시간입니다. 검색 요청의 시간 제한은 시도당 8초로 고정되어 있으며 이 설정의 영향을 받지 않습니다."
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "프로젝트 로컬 문서, 파일, 이미지의 누락을 Problems, 편집기 진단, 감사, 에이전트 도구에서 보고하는 방식을 설정합니다."
 
@@ -3596,12 +3464,6 @@ msgstr "현재 목록 항목의 들여쓰기 또는 내어쓰기를 조정합니
 
 msgid "Indented blockquote for citations."
 msgstr "인용을 위한 들여쓰기 블록 인용입니다."
-
-msgid "Indexed {embedded} of {total} pages."
-msgstr "인덱싱됨: {embedded}/{total}페이지"
-
-msgid "Indexing request timeout (seconds)"
-msgstr "인덱싱 요청 시간 제한(초)"
 
 msgid "inherited"
 msgstr "상속됨"
@@ -3744,9 +3606,6 @@ msgstr "함께 일하는 사람과 회사, 그들과의 회의를 기록합니�
 msgid "Keep: {title}"
 msgstr ""
 
-msgid "Key ending in {keyHint}"
-msgstr "끝이 {keyHint}인 키"
-
 msgid "Key removed for {0}."
 msgstr ""
 
@@ -3809,9 +3668,6 @@ msgstr "밝은 테마"
 
 msgid "Light, dark, or follow the OS."
 msgstr "밝은 테마, 어두운 테마 또는 운영 체제 설정을 따릅니다."
-
-msgid "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-msgstr "각 요청에 담기는 전체 텍스트 양을 제한합니다. 예산보다 큰 청크는 단독으로 전송되며, 문서를 다시 분할하지는 않습니다."
 
 msgid "line {displayLine}"
 msgstr "줄 {displayLine}"
@@ -4002,9 +3858,6 @@ msgstr ""
 msgid "Lost connection to \"{docName}\"."
 msgstr "\"{docName}\" 연결이 끊겼습니다."
 
-msgid "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
-msgstr "이 값을 낮추면 요청당 메모리 사용량과 작업량이 줄어듭니다. 배치가 작을수록 요청 수가 늘어 전체 인덱싱이 느려질 수 있습니다."
-
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
 
@@ -4061,9 +3914,6 @@ msgstr ""
 
 msgid "Match case"
 msgstr "대소문자 구분"
-
-msgid "Maximum text chunks per indexing request"
-msgstr "인덱싱 요청당 최대 텍스트 청크 수"
 
 msgid "MCP"
 msgstr ""
@@ -4155,9 +4005,6 @@ msgstr "누락된 페이지, 클릭하여 만들기"
 msgid "Missing page: {linkTitle}. Click to create."
 msgstr "누락된 페이지: {linkTitle}. 클릭하여 만듭니다."
 
-msgid "Missing pages are indexed when you search. Search again for fuller results."
-msgstr "검색할 때 아직 인덱싱되지 않은 페이지를 인덱싱합니다. 더 많은 결과를 보려면 다시 검색하세요."
-
 msgid "Missing palette colors"
 msgstr "팔레트 색상 누락"
 
@@ -4172,9 +4019,6 @@ msgstr ""
 
 msgid "Model"
 msgstr "모델"
-
-msgid "Model: <0>{0}</0>"
-msgstr "모델: <0>{0}</0>"
 
 msgid "Modified"
 msgstr "수정됨"
@@ -4449,9 +4293,6 @@ msgstr "다음 소스 진단으로 이동"
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
-msgid "No API key is set for this endpoint. Add one above."
-msgstr "이 엔드포인트에 API 키가 설정되지 않았습니다. 위에서 추가합니다."
-
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "선택된 보드가 없습니다. 이 블록의 속성에 .excalidraw 문서 경로를 입력하세요."
 
@@ -4611,9 +4452,6 @@ msgstr "아직 이곳으로 연결되는 페이지가 없습니다."
 msgid "No pages match this view."
 msgstr ""
 
-msgid "No pages matched \"{semanticQueryText}\" by meaning."
-msgstr "의미상 “{semanticQueryText}”와 일치하는 페이지가 없습니다."
-
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "아직 패턴이 없습니다. 아래에 폴더 또는 파일 이름을 입력하면 파일 숨기기를 시작합니다."
 
@@ -4722,9 +4560,6 @@ msgstr "병합되지 않음"
 msgid "Not now"
 msgstr "나중에"
 
-msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-msgstr "<0>{endpointHost}</0> 같은 루프백 엔드포인트에는 필요하지 않습니다. 대부분의 로컬 서버는 키를 무시합니다. 필요할 때만 추가합니다."
-
 msgid "Note"
 msgstr ""
 
@@ -4788,17 +4623,11 @@ msgstr ""
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
-msgid "Off — search ranks by keyword only. No content leaves this computer."
-msgstr "꺼짐, 검색은 키워드로만 순위를 매깁니다. 이 컴퓨터 밖으로 콘텐츠가 전송되지 않습니다."
-
 msgid "Offline"
 msgstr "오프라인"
 
 msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
 msgstr "켜짐, 외부 링크 위에 마우스를 올리면 미리보기를 가져오기 위해 URL을 대상 사이트로 전송하고, 에이전트 채팅의 GitHub 참조 위에 마우스를 올리면 GitHub에 요청합니다."
-
-msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "켜짐, 검색어와 일치하는 페이지의 텍스트가 임베딩 제공업체(OpenAI가 기본값)로 전송되어 임베딩을 계산합니다."
 
 msgid "On {host}"
 msgstr "{host}에서"
@@ -5070,14 +4899,8 @@ msgstr ""
 msgid "Pages and people"
 msgstr ""
 
-msgid "Pages are embedded the first time a search needs them."
-msgstr "검색에 필요할 때 페이지를 처음 임베딩합니다."
-
 msgid "Pages as cards in columns, by status or another property."
 msgstr ""
-
-msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
-msgstr "인덱싱된 페이지: {semanticTotalCount}개 중 {semanticIndexedCount}개."
 
 msgid "Pages to link"
 msgstr ""
@@ -5136,9 +4959,6 @@ msgstr "붙여넣기가 완료되지 않았습니다. {chunksCompleted}/{totalCh
 msgid "Paste your {0} API key"
 msgstr ""
 
-msgid "Paste your API key"
-msgstr "API 키 붙여넣기"
-
 msgid "Pasted as plain text — some formatting could not be converted."
 msgstr ""
 
@@ -5187,10 +5007,6 @@ msgstr ""
 msgid "People and pages"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "performance"
-msgstr "성능"
-
 msgid "Person"
 msgstr ""
 
@@ -5238,9 +5054,6 @@ msgstr "Blob Run 재생"
 
 msgid "Plugins"
 msgstr "플러그인"
-
-msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-msgstr "의미 기반 검색을 OpenAI 호환 임베딩 엔드포인트에 연결합니다. 자체 호스팅 서버나 다른 제공업체를 사용할 수 있습니다. 위의 API 키는 여기서 설정한 엔드포인트에 사용됩니다."
 
 msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
 msgstr ""
@@ -5458,9 +5271,6 @@ msgstr "GitHub 재인증"
 msgid "Re-authenticate with GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server 재인증"
 
-msgid "Re-embedding happens as searches run, so coverage restarts at zero and refills."
-msgstr "검색을 실행하면 다시 임베딩되므로, 적용 범위가 0부터 다시 채워집니다."
-
 msgid "Re-read files"
 msgstr "파일 다시 읽기"
 
@@ -5677,9 +5487,6 @@ msgstr "필드에서 현재 일치 항목 바꾸기"
 msgid "Replace file"
 msgstr ""
 
-msgid "Replace key"
-msgstr "키 교체"
-
 msgid "Replace the active match from the replace field."
 msgstr "바꾸기 필드에서 활성 일치 항목을 바꿉니다."
 
@@ -5721,10 +5528,6 @@ msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "requests"
-msgstr "요청"
 
 msgid "required"
 msgstr "필수"
@@ -5885,9 +5688,6 @@ msgstr ""
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "저장되었습니다. 변경 사항을 적용하려면 GitQuire를 다시 시작하세요."
 
-msgid "Saving"
-msgstr "저장 중"
-
 msgid "Saving changes…"
 msgstr "변경사항 저장 중…"
 
@@ -5914,15 +5714,6 @@ msgstr "범위: "
 
 msgid "Search"
 msgstr "검색"
-
-msgid "Search \"{semanticSubmitQuery}\" by meaning"
-msgstr "“{semanticSubmitQuery}”를 의미로 검색"
-
-msgid "Search by meaning"
-msgstr "의미로 검색"
-
-msgid "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
-msgstr ""
 
 msgid "Search emoji"
 msgstr "이모지 검색"
@@ -5966,9 +5757,6 @@ msgstr "스키마 검색"
 msgid "Search settings"
 msgstr "설정 검색"
 
-msgid "Search settings not yet loaded — try again in a moment"
-msgstr "검색 설정을 아직 불러오지 못했습니다. 잠시 후 다시 시도합니다."
-
 msgid "Search templates"
 msgstr "템플릿 검색"
 
@@ -5980,9 +5768,6 @@ msgstr ""
 
 msgid "Searching"
 msgstr "검색 중"
-
-msgid "Searching by meaning"
-msgstr "의미로 검색 중"
 
 msgid "Searching docs"
 msgstr "문서 검색 중"
@@ -6062,18 +5847,6 @@ msgstr "선택됨: {innermostLabel}, {parentLabel}에서 {total}개 중 {positio
 msgid "Selection statistics"
 msgstr "선택 영역 통계"
 
-msgid "Semantic ranking activates the first time an agent runs a search."
-msgstr "에이전트가 처음 검색을 실행하면 의미 기반 순위가 활성화됩니다."
-
-msgid "Semantic search"
-msgstr "의미 기반 검색"
-
-msgid "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-msgstr "의미 기반 검색은 검색 도구에 의미 기반 순위를 추가하여 공통 키워드가 없어도 개념적으로 관련된 페이지가 나타나게 합니다."
-
-msgid "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-msgstr "의미 기반 검색이 켜져 있지만 API 키가 설정되지 않아 검색이 키워드 매칭으로 대체됩니다. 아래에 추가합니다."
-
 msgid "Send"
 msgstr "전송"
 
@@ -6088,9 +5861,6 @@ msgstr ""
 
 msgid "Send feedback"
 msgstr "피드백 보내기"
-
-msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
-msgstr "콘텐츠를 임베딩하기 위해 <0>{endpointHost}</0>로 전송합니다. 프로젝트 외부에 저장합니다."
 
 msgid "Server can't open documents"
 msgstr "서버에서 문서를 열 수 없습니다"
@@ -6292,9 +6062,6 @@ msgstr ""
 
 msgid "Show where I am mentioned"
 msgstr ""
-
-msgid "Showing results for \"{semanticResultsLabel}\""
-msgstr "“{semanticResultsLabel}”에 대한 결과 표시"
 
 msgid "Showing the first {MAX_ROWS} items."
 msgstr ""
@@ -6695,14 +6462,8 @@ msgstr "템플릿"
 msgid "Templates available"
 msgstr "사용 가능한 템플릿"
 
-msgid "Test connection"
-msgstr "연결 테스트"
-
 msgid "Test message sent. Check the channel."
 msgstr ""
-
-msgid "Testing"
-msgstr "테스트"
 
 msgid "Text"
 msgstr "텍스트"
@@ -6730,9 +6491,6 @@ msgstr "YAML 또는 JSON으로 해석할 수 없습니다. {0}번째 줄을 확�
 
 msgid "That doesn’t parse as YAML or JSON."
 msgstr "YAML 또는 JSON으로 해석할 수 없습니다."
-
-msgid "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "이 엔드포인트는 사용할 수 없습니다. https:// URL을 입력합니다. http://는 루프백 엔드포인트에만 사용할 수 있습니다."
 
 msgid "That host is already in the list."
 msgstr "이미 목록에 있는 호스트입니다."
@@ -6824,15 +6582,6 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
-msgid "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-msgstr "임베딩 제공업체의 벡터 크기가 계속 변경되었습니다. GitQuire를 다시 시작할 때까지 시맨틱 검색이 꺼집니다."
-
-msgid "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-msgstr "엔드포인트가 응답했지만 OpenAI 호환 임베딩 응답이 아닙니다. 기본 URL을 확인합니다."
-
-msgid "The endpoint didn't respond in time."
-msgstr "엔드포인트가 제때 응답하지 않았습니다."
-
 msgid "The file on disk, and the id agents use."
 msgstr "디스크의 파일과 에이전트가 사용하는 ID입니다."
 
@@ -6875,9 +6624,6 @@ msgstr ""
 msgid "The menu label agents pick this template by (required)."
 msgstr "에이전트가 이 템플릿을 선택할 때 사용하는 메뉴 레이블입니다(필수)."
 
-msgid "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-msgstr "엔드포인트가 제공하는 모델 ID입니다. 벡터 크기는 자동으로 감지됩니다. 필드를 지우면 {DEFAULT_EMBEDDINGS_MODEL}로 돌아갑니다."
-
 msgid "The page could not be saved."
 msgstr ""
 
@@ -6904,18 +6650,6 @@ msgstr ""
 
 msgid "The provider is busy. Try again in a moment."
 msgstr ""
-
-msgid "The provider is rate-limiting this key. Try again in a moment."
-msgstr "제공업체가 이 키의 요청 속도를 제한하고 있습니다. 잠시 후 다시 시도합니다."
-
-msgid "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-msgstr "제공업체가 요청을 거부했습니다 (HTTP {0}). API 키와 모델 ID를 확인합니다."
-
-msgid "The provider rejected the request. Check the API key and the model id."
-msgstr "제공업체가 요청을 거부했습니다. API 키와 모델 ID를 확인합니다."
-
-msgid "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
-msgstr "제공업체의 벡터 크기가 계속 변경되었습니다. 의미로 다시 검색하기 전에 GitQuire를 다시 시작하세요."
 
 msgid "The quoted text is no longer in the page."
 msgstr ""
@@ -7070,9 +6804,6 @@ msgstr ""
 msgid "This draft was already published or discarded."
 msgstr ""
 
-msgid "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
-msgstr "이 엔드포인트는 설정한 벡터 크기를 무시했습니다. <0>search.semantic.dimensions</0>를 제거하면 모델의 자체 크기를 사용합니다."
-
 msgid "This field carries additional schema keywords the editor does not show — they are preserved on save."
 msgstr "이 필드에는 편집기에 표시되지 않는 추가 스키마 키워드가 있으며, 저장할 때 보존됩니다."
 
@@ -7184,9 +6915,6 @@ msgstr "이 저장소에는 아직 커밋이 없습니다. 프로젝트를 다�
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "이 스키마에는 편집기에 표시되지 않는 루트 수준 고급 규칙({0})이 있으며, 편집할 때마다 검증되고 유지됩니다. 스키마 파일을 열어 확인합니다."
 
-msgid "This sends content off your machine"
-msgstr "이 컴퓨터 밖으로 콘텐츠를 전송합니다"
-
 msgid "This sends link addresses from the server to other sites"
 msgstr ""
 
@@ -7207,9 +6935,6 @@ msgstr ""
 
 msgid "This setting applies to everyone using this wiki."
 msgstr ""
-
-msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
-msgstr "이 설정은 컴퓨터별로 적용되며 공동 작업자와 공유되지 않습니다. 엔드포인트가 키를 요구하지 않는 로컬 서버가 아니면 API 키(아래에서 설정)가 필요합니다."
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "이 탭에서 편집 내용이 저장되었는지 확인하지 못해 새로 고치지 않았습니다. 편집 내용은 그대로 있습니다."
@@ -7246,10 +6971,6 @@ msgstr "타임라인"
 
 msgid "Timeline view"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "timeout"
-msgstr "시간 제한"
 
 msgid "Tint and badge files that have lint or link problems, without opening them."
 msgstr "파일을 열지 않고 lint 또는 링크 문제가 있는 파일에 색조와 배지를 적용합니다."
@@ -7383,9 +7104,6 @@ msgstr "켜기"
 msgid "Turn on external link previews?"
 msgstr "외부 링크 미리보기를 켜시겠습니까?"
 
-msgid "Turn on semantic search?"
-msgstr "의미 기반 검색을 켜시겠습니까?"
-
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "읽은 내용을 명확하고 신뢰할 수 있는 문서로 바꿉니다. 소스를 저장하고 의미를 파악한 뒤, 나중에 의지할 수 있도록 최종본을 보관합니다."
 
@@ -7394,9 +7112,6 @@ msgstr "유형"
 
 msgid "Type '/' for commands"
 msgstr "명령을 사용하려면 '/' 입력"
-
-msgid "Type a query, then press <0>↵</0> to search your pages by meaning."
-msgstr "쿼리를 입력한 다음 <0>↵</0> 키를 눌러 페이지를 의미로 검색합니다."
 
 msgid "Type changed"
 msgstr "유형 변경됨"
@@ -7599,9 +7314,6 @@ msgstr ".yaml 또는 .yml 확장자를 소문자로 사용합니다."
 msgid "Use a starter pack"
 msgstr "스타터 팩 사용"
 
-msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "https:// URL을 사용합니다. http://는 루프백 엔드포인트에만 허용됩니다."
-
 msgid "Use another address"
 msgstr ""
 
@@ -7634,9 +7346,6 @@ msgstr "사용자"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "사용자 플러그인은 이 기기에만 적용됩니다. 여기에서 켜거나 끌 수 있습니다. 활성화된 각 플러그인은 설정 사이드바의 플러그인 아래에 전용 페이지가 생깁니다."
-
-msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
-msgstr "GitQuire 외부에서 관리되는 <0>GITQUIRE_EMBEDDINGS_API_KEY</0> 환경 변수를 사용합니다."
 
 msgid "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
 msgstr "glob으로 범위를 지정한 문서 세트에 대해 JSON Schema 파일로 문서 frontmatter를 검증합니다."
@@ -7903,9 +7612,6 @@ msgstr "로그아웃된 상태입니다. 동기화를 계속하려면 로그인�
 msgid "Your {providerLabel} key"
 msgstr ""
 
-msgid "Your change is still being saved — run the test again in a moment."
-msgstr "변경사항을 아직 저장 중입니다. 잠시 후 테스트를 다시 실행합니다."
-
 msgid "Your chats (kept {0} days)"
 msgstr ""
 
@@ -7944,9 +7650,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "원격 URL에는 {declaredLogin}이(가) 지정되어 있지만, 해당 계정의 자격 증명을 사용할 수 없었습니다."
-
-msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "검색어와 일치하는 페이지의 전체 텍스트가 임베딩 제공업체(OpenAI가 기본값)로 전송되어 임베딩을 계산합니다."
 
 msgid "Your settings could not be saved."
 msgstr ""

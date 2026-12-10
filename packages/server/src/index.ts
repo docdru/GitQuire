@@ -126,29 +126,6 @@ export {
   type StoreFailure,
   type StorePublishOutcome,
 } from './document-durability-state.ts';
-export { EmbeddingsSecretStoreError } from './embeddings/credential-errors.ts';
-export {
-  canonicalProjectKey,
-  clearAllEmbeddingsKeys,
-  createEmbeddingsSecretStore,
-  DEFAULT_EMBEDDINGS_DIMENSIONS,
-  describeStoredEmbeddingsKey,
-  EMBEDDINGS_API_KEY_ENV,
-  type EmbeddingsCredentialSource,
-  type EmbeddingsKeyPresence,
-  type EmbeddingsKeyReader,
-  type EmbeddingsKeySource,
-  type EmbeddingsKeyStore,
-  type EmbeddingsProjectListing,
-  type EmbeddingsSecretStore,
-  FileEmbeddingsBackend,
-  makeLazyEmbeddingsKeyStore,
-  type ResolvedEmbeddingsCredential,
-  type ResolvedEmbeddingsKey,
-  type ResolvedSemanticConfig,
-  readProjectLocalSemanticConfig,
-  resolveEmbeddingsCredential,
-} from './embeddings/index.ts';
 export {
   applyExternalChange,
   createExternalChangeHandler,

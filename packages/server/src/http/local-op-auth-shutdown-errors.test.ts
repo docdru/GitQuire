@@ -62,9 +62,6 @@ async function createRecordingServer(getSyncEngine?: () => SyncEngine | null) {
     localOpGuard: createConcurrencyGuard(),
     getSyncEngine,
     authStreamHeartbeatMs: undefined,
-    embeddingsSecretsFile: undefined,
-    readSemanticProviderConfig: undefined,
-    semanticSearch: undefined,
   });
   const server = createServer((req, res) => {
     const dispatch = group.table.resolve(req.url ?? '/')?.dispatch;
@@ -373,9 +370,6 @@ test('shutdown settles after a synchronous repos launch failure', async () => {
     localOpGuard: createConcurrencyGuard(),
     getSyncEngine: undefined,
     authStreamHeartbeatMs: undefined,
-    embeddingsSecretsFile: undefined,
-    readSemanticProviderConfig: undefined,
-    semanticSearch: undefined,
   });
   const failed = Promise.withResolvers<unknown>();
   const server = createServer((req, res) => {

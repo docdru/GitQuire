@@ -1,13 +1,6 @@
 import type { Command } from 'commander';
 
-const WRITING_COMMANDS = new Set([
-  'embeddings set-url',
-  'embeddings clear-url',
-  'embeddings set-model',
-  'embeddings clear-model',
-  'config migrate',
-  'comments convert',
-]);
+const WRITING_COMMANDS = new Set(['config migrate', 'comments convert']);
 
 function commandPath(command: Command): string {
   const names: string[] = [];

@@ -240,12 +240,6 @@
     "rule": "untyped-schema"
   },
   {
-    "tool": "search",
-    "schema": "outputSchema",
-    "path": "properties.semantic.additionalProperties",
-    "rule": "untyped-schema"
-  },
-  {
     "tool": "write",
     "schema": "inputSchema",
     "path": "properties.document.properties.frontmatter.additionalProperties.anyOf[3].items",
