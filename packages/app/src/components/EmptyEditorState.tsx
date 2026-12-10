@@ -1,29 +1,19 @@
 import { DocumentListSuccessSchema, type TemplatesListSuccess } from '@gitquire/core/schemas/api';
-import { Trans, useLingui } from '@lingui/react/macro';
-import { Info } from 'lucide-react';
+import { useLingui } from '@lingui/react/macro';
 import { useEffect, useRef, useState } from 'react';
 import { CopyablePromptList } from '@/components/empty-state/CopyablePromptList';
 import { CreateView, FileCreationActions } from '@/components/empty-state/CreateView';
 import { EmptyStateHeader } from '@/components/empty-state/EmptyStateHeader';
 import { getEmptyStateCopy } from '@/components/empty-state/empty-state-copy';
 import { filterVisibleEntries } from '@/components/file-tree-utils';
-import { PackCardGrid } from '@/components/PackCardGrid';
-import { SeedDialog } from '@/components/SeedDialog';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { type AsyncState, useAllTemplates } from '@/hooks/use-folder-config';
 import { useIsEmbedded } from '@/hooks/use-is-embedded';
-import { emitCreateTopLevelFile } from '@/lib/create-file-events';
-import type { GqPackId } from '@/lib/desktop-bridge-types';
 import { subscribeToDocumentsChanged } from '@/lib/documents-events';
 import { fetchDocumentListShared } from '@/lib/documents-fetch';
 import { cn } from '@/lib/utils';
 
 export function EmptyEditorState({ agentsOpen = false }: { agentsOpen?: boolean }) {
   const templatesState = useAllTemplates();
-  const [seedDialogOpen, setSeedDialogOpen] = useState(false);
-  const [seedDialogInitialPackId, setSeedDialogInitialPackId] = useState<GqPackId | undefined>(
-    undefined,
-  );
   const [documentCount, setDocumentCount] = useState<number | null>(null);
   const documentCountResolvedRef = useRef(false);
 
@@ -61,25 +51,8 @@ export function EmptyEditorState({ agentsOpen = false }: { agentsOpen?: boolean 
     };
   }, []);
 
-  function handleSeedApplied() {
-    fetchDocumentListShared()
-      .then(({ ok, body }) => {
-        if (!ok) return;
-        const success = DocumentListSuccessSchema.safeParse(body);
-        if (success.success) {
-          setDocumentCount(countEntries(success.data.documents));
-        }
-      })
-      .catch(() => {});
-  }
-
   const messageReady = documentCount !== null;
   const isOnboarding = documentCount === 0;
-
-  function handleDialogOpenChange(next: boolean) {
-    setSeedDialogOpen(next);
-    if (!next) setSeedDialogInitialPackId(undefined);
-  }
 
   if (agentsOpen) {
     return (
@@ -109,27 +82,11 @@ export function EmptyEditorState({ agentsOpen = false }: { agentsOpen?: boolean 
       <div className="flex w-full flex-1 flex-col items-center px-4 @md/emptystate:px-10 @2xl/emptystate:px-16">
         {messageReady ? (
           isOnboarding ? (
-            <OnboardingView
-              onPackSelect={(packId) => {
-                setSeedDialogInitialPackId(packId);
-                setSeedDialogOpen(true);
-              }}
-            />
+            <OnboardingView templatesState={templatesState} />
           ) : (
-            <CreateView
-              templatesState={templatesState}
-              onAddStarterPack={() => {
-                setSeedDialogOpen(true);
-              }}
-            />
+            <CreateView templatesState={templatesState} />
           )
         ) : null}
-        <SeedDialog
-          open={seedDialogOpen}
-          onOpenChange={handleDialogOpenChange}
-          onSeedApplied={handleSeedApplied}
-          initialPackId={seedDialogInitialPackId}
-        />
       </div>
     </div>
   );
@@ -161,7 +118,7 @@ function PanelEmptyState({
   );
 }
 
-function OnboardingView({ onPackSelect }: { onPackSelect: (packId: GqPackId) => void }) {
+function OnboardingView({ templatesState }: { templatesState: AsyncState<TemplatesListSuccess> }) {
   const { t } = useLingui();
   const isEmbedded = useIsEmbedded();
   const { title, subtitle } = getEmptyStateCopy({ isOnboarding: true, isEmbedded });
@@ -169,42 +126,7 @@ function OnboardingView({ onPackSelect }: { onPackSelect: (packId: GqPackId) => 
     <div className="flex w-full flex-col gap-10 py-12 max-w-5xl my-auto">
       <EmptyStateHeader title={t(title)} subtitle={t(subtitle)} />
       {isEmbedded ? <CopyablePromptList scenario="new-project" /> : null}
-      <div className="flex w-full flex-col gap-3">
-        <TemplateDivider label={t`Use a starter pack`} />
-        <PackCardGrid
-          onPackSelect={onPackSelect}
-          onCreateBlankFile={() => emitCreateTopLevelFile()}
-          collapsedPackIds={['entity-vault']}
-        />
-      </div>
-    </div>
-  );
-}
-
-function TemplateDivider({ label }: { label: string }) {
-  const { t } = useLingui();
-  return (
-    <div className="flex items-center gap-1.5">
-      <span className="font-mono text-2xs uppercase tracking-wider text-muted-foreground whitespace-nowrap">
-        {label}
-      </span>
-      <Tooltip>
-        <TooltipTrigger
-          className="text-muted-foreground transition-colors hover:text-foreground"
-          aria-label={t`What is a starter pack?`}
-          data-testid="starter-pack-info"
-        >
-          <Info className="size-3.5" aria-hidden />
-        </TooltipTrigger>
-        <TooltipContent className="max-w-xs">
-          <p className="leading-relaxed wrap-break-word">
-            <Trans>
-              Ready-made folders and templates to get you started quickly. Select a pack to preview
-              what gets created, then add it to your project.
-            </Trans>
-          </p>
-        </TooltipContent>
-      </Tooltip>
+      <FileCreationActions templatesState={templatesState} />
     </div>
   );
 }

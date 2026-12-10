@@ -136,9 +136,6 @@ msgstr "{0, plural, other {# hasil}}"
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, other {# templat tersedia}}"
 
-msgid "{0, plural, one {# template} other {# templates}}"
-msgstr "{0, plural, other {# templat}}"
-
 msgid "{0, plural, one {# use} other {# uses}}"
 msgstr "{0, plural, other {# penggunaan}}"
 
@@ -151,20 +148,11 @@ msgstr "{0, plural, other {Setidaknya # templat ditemukan}}"
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, other {Hapus # item}}"
 
-msgid "{0, plural, one {File} other {Files}}"
-msgstr "{0, plural, other {Berkas}}"
-
-msgid "{0, plural, one {Folder} other {Folders}}"
-msgstr "{0, plural, other {Folder}}"
-
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, other {Saat ini cocok dengan {3} dari {4} dokumen.}}"
 
 msgid "{0, plural, one {No problems across # document.} other {No problems across # documents.}}"
 msgstr "{0, plural, other {Tidak ada masalah di # dokumen.}}"
-
-msgid "{0, plural, one {Plugin} other {Plugins}}"
-msgstr "{0, plural, other {Plugin}}"
 
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, other {Kebijakan proyek menyembunyikan # temuan tautan rusak dari audit ini.}}"
@@ -332,12 +320,6 @@ msgstr "{file} tidak disimpan. File berubah di disk, dan versi itu tidak dapat d
 msgid "{fileCount, plural, one {# file} other {# files}}"
 msgstr "{fileCount, plural, other {# berkas}}"
 
-msgid "{fileCount, plural, one {file} other {files}}"
-msgstr "{fileCount, plural, other {berkas}}"
-
-msgid "{folderCount, plural, one {folder} other {folders}}"
-msgstr "{folderCount, plural, other {folder}}"
-
 msgid "{formatted} GitHub stars"
 msgstr "{formatted} bintang GitHub"
 
@@ -419,12 +401,6 @@ msgstr "{others, plural, other {# lainnya}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
-msgstr "{packName} diinisialisasi ({projectEntries, plural, other {# entri}})"
-
-msgid "{packName} was already set up. Nothing to do."
-msgstr "{packName} sudah disiapkan. Tidak ada yang perlu dilakukan."
-
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -433,9 +409,6 @@ msgstr ""
 
 msgid "{percent}% from top"
 msgstr "{percent}% dari atas"
-
-msgid "{pluginCount, plural, one {plugin} other {plugins}}"
-msgstr "{pluginCount, plural, other {plugin}}"
 
 msgid "{problemCount, plural, one {# property does not match the schema} other {# properties do not match the schema}}"
 msgstr "{problemCount, plural, other {# properti tidak sesuai skema}}"
@@ -469,9 +442,6 @@ msgstr "{strandedCommitCount, plural, other {Anda punya # perubahan yang belum d
 
 msgid "{summary} in this file. Open the Problems panel for details."
 msgstr "{summary} di file ini. Buka panel Masalah untuk detailnya."
-
-msgid "{templateCount, plural, one {template} other {templates}}"
-msgstr "{templateCount, plural, other {templat}}"
 
 msgid "{tokens, plural, one {token} other {tokens}}"
 msgstr "{tokens, plural, other {token}}"
@@ -657,9 +627,6 @@ msgstr "Tema tersimpan lain sudah menggunakan nama ini."
 msgid "A short line shown under the title in the template list."
 msgstr "Satu baris singkat yang ditampilkan di bawah judul pada daftar templat."
 
-msgid "A simple place to write, with one file per topic and a daily journal. Pick this if you just want to start writing and let the links between notes build up over time."
-msgstr "Tempat sederhana untuk menulis, dengan satu berkas per topik dan jurnal harian. Pilih ini jika Anda hanya ingin mulai menulis dan membiarkan tautan antarcatatan tumbuh seiring waktu."
-
 msgid "A synced change to {fileName} could not be merged, so this version stayed. The synced version is in the timeline."
 msgstr "Perubahan tersinkron pada {fileName} tidak dapat digabungkan, jadi versi ini dipertahankan. Versi tersinkron ada di linimasa."
 
@@ -756,9 +723,6 @@ msgstr ""
 msgid "Add a sort level"
 msgstr ""
 
-msgid "Add a starter pack"
-msgstr "Tambahkan paket awal"
-
 msgid "Add a wiki"
 msgstr "Tambahkan wiki"
 
@@ -791,9 +755,6 @@ msgstr ""
 
 msgid "Add host"
 msgstr "Tambahkan host"
-
-msgid "Add it directly to this project."
-msgstr "Tambahkan langsung ke proyek ini."
 
 msgid "Add item"
 msgstr "Tambahkan item"
@@ -969,9 +930,6 @@ msgstr ""
 msgid "API key"
 msgstr ""
 
-msgid "Append-only log of what changed."
-msgstr "Log tambah-saja tentang apa yang berubah."
-
 msgid "Application"
 msgstr "Aplikasi"
 
@@ -1134,9 +1092,6 @@ msgstr ""
 msgid "Automatic · {0}"
 msgstr ""
 
-msgid "Back"
-msgstr "Kembali"
-
 msgid "Back to draft"
 msgstr ""
 
@@ -1238,9 +1193,6 @@ msgstr "Bangun basis pengetahuan riset pesaing. Mulai dengan halaman ikhtisar, l
 
 msgid "Build a knowledge wiki about the different types of flightless birds. Start with an overview page, then add cross-linked pages for each major group (ratites like ostriches, emus, and kiwis; penguins; and flightless rails), the regions they live in, and a timeline of how flightlessness evolved."
 msgstr "Bangun wiki pengetahuan tentang berbagai jenis burung yang tidak bisa terbang. Mulai dengan halaman ikhtisar, lalu tambahkan halaman yang saling tertaut untuk tiap kelompok besar (ratit seperti burung unta, emu, dan kiwi; penguin; serta mandar yang tidak bisa terbang), wilayah tempat mereka hidup, dan lini masa bagaimana ketidakmampuan terbang itu berkembang."
-
-msgid "Build and keep track of the world behind your story. A home for your characters, places, factions, and the lore that ties them together, so details stay consistent as you write."
-msgstr "Bangun dan pantau dunia di balik cerita Anda. Rumah bagi tokoh, tempat, faksi, dan latar cerita yang mengikat semuanya, agar detailnya tetap konsisten selama Anda menulis."
 
 msgid "Bullet list"
 msgstr "Daftar berpoin"
@@ -1823,9 +1775,6 @@ msgstr "Dokumen tidak bisa dimuat — ketik @ lagi untuk mencoba ulang"
 
 msgid "Couldn't load document"
 msgstr "Dokumen tidak bisa dimuat"
-
-msgid "Couldn't load starter packs: {error}"
-msgstr "Paket awal tidak bisa dimuat: {error}"
 
 msgid "Couldn't load templates"
 msgstr "Templat tidak bisa dimuat"
@@ -2562,9 +2511,6 @@ msgstr ""
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "Masukkan nilai heksa 6 digit seperti #1A2B3C"
 
-msgid "Enter a folder name (e.g. brain)."
-msgstr "Masukkan nama folder (mis. otak)."
-
 msgid "Enter a hostname, such as github.example.com."
 msgstr "Masukkan nama host, misalnya github.example.com."
 
@@ -2667,9 +2613,6 @@ msgstr "Mode graf terbentang"
 
 msgid "Expires in {timeLabel}"
 msgstr "Kedaluwarsa dalam {timeLabel}"
-
-msgid "Explain how your codebase works so teammates and AI agents can find their way around. Good for documenting the architecture, the main parts, and the questions new contributors always ask."
-msgstr "Jelaskan cara kerja basis kode Anda agar rekan tim dan agen AI bisa menemukan arah. Cocok untuk mendokumentasikan arsitektur, bagian-bagian utamanya, dan pertanyaan yang selalu diajukan kontributor baru."
 
 msgid "Explore"
 msgstr "Jelajahi"
@@ -3290,12 +3233,6 @@ msgstr "Menyoroti tip, peringatan, dan catatan."
 msgid "History unavailable"
 msgstr "Riwayat tidak tersedia"
 
-msgid "Home page and entry point."
-msgstr "Halaman utama dan titik masuk."
-
-msgid "Home page and navigation hub."
-msgstr "Halaman utama dan pusat navigasi."
-
 msgid "Horizontal pill strip + active panel below; click a pill to switch panels."
 msgstr "Deretan pil mendatar + panel aktif di bawahnya; klik sebuah pil untuk berganti panel."
 
@@ -3377,9 +3314,6 @@ msgstr "Impor sebagai templat"
 msgid "In"
 msgstr ""
 
-msgid "In a subfolder"
-msgstr "Di subfolder"
-
 msgid "In a week"
 msgstr ""
 
@@ -3424,21 +3358,6 @@ msgstr "Diwarisi dari {path}"
 
 msgid "Inherited templates can't be renamed here — rename it in the folder that owns it."
 msgstr "Templat warisan tidak bisa diganti namanya di sini — ganti namanya di folder yang memilikinya."
-
-msgid "Initialize"
-msgstr "Inisialisasi"
-
-msgid "Initialize {selectedPackName}"
-msgstr "Inisialisasi {selectedPackName}"
-
-msgid "Initialize a starter pack"
-msgstr "Inisialisasi sebuah paket awal"
-
-msgid "Initialize failed: {errorDetail}"
-msgstr "Inisialisasi gagal: {errorDetail}"
-
-msgid "Initialize starter pack"
-msgstr "Inisialisasi paket awal"
 
 msgid "Inline code"
 msgstr "Kode sebaris"
@@ -3521,9 +3440,6 @@ msgstr ""
 msgid "just now"
 msgstr "baru saja"
 
-msgid "Keep a written record of how your product gets built. A home for proposing ideas, recording decisions, writing specs, and capturing what you learned after something broke."
-msgstr "Simpan catatan tertulis tentang bagaimana produk Anda dibangun. Rumah untuk mengusulkan ide, mencatat keputusan, menulis spesifikasi, dan merekam apa yang Anda pelajari setelah sesuatu rusak."
-
 msgid "Keep both"
 msgstr "Simpan keduanya"
 
@@ -3547,9 +3463,6 @@ msgstr ""
 
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "Jaga proyek ini tetap sinkron dengan remote git Anda. Otomatis (hanya Pull) membawa pembaruan tanpa push; Otomatis (Pull dan Push) juga mengirim suntingan Anda. Mengaktifkan sinkronisasi otomatis memerlukan konfirmasi."
-
-msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
-msgstr "Catat orang dan perusahaan yang bekerja dengan Anda serta pertemuan yang Anda adakan dengan mereka. Cocok untuk mengingat siapa seseorang, dari mana Anda mengenalnya, dan apa yang terakhir Anda bicarakan."
 
 msgid "Keep: {title}"
 msgstr ""
@@ -3734,17 +3647,11 @@ msgstr "Memuat halaman"
 msgid "Loading paths…"
 msgstr "Memuat jalur…"
 
-msgid "Loading preview"
-msgstr "Memuat pratinjau"
-
 msgid "Loading relation names"
 msgstr ""
 
 msgid "Loading settings"
 msgstr "Memuat pengaturan"
-
-msgid "Loading starter packs"
-msgstr "Memuat paket awal"
 
 msgid "Loading sync status"
 msgstr "Memuat status sinkronisasi"
@@ -3802,15 +3709,6 @@ msgstr ""
 
 msgid "Make it an action item"
 msgstr ""
-
-msgid "Malformed apply response"
-msgstr "Respons apply salah bentuk"
-
-msgid "Malformed listPacks response"
-msgstr "Respons listPacks salah bentuk"
-
-msgid "Malformed plan response"
-msgstr "Respons plan salah bentuk"
 
 msgid "Manage hidden files in Settings → Ignore patterns."
 msgstr "Kelola berkas tersembunyi di Pengaturan → Pola abaikan."
@@ -4433,9 +4331,6 @@ msgstr "Tidak ada skema yang cocok dengan pencarian Anda."
 msgid "No settings found"
 msgstr "Tidak ada pengaturan yang ditemukan"
 
-msgid "No starter packs available."
-msgstr "Tidak ada paket awal yang tersedia."
-
 msgid "No tags match \"{tagListQuery}\"."
 msgstr "Tidak ada tag yang cocok dengan \"{tagListQuery}\"."
 
@@ -4943,9 +4838,6 @@ msgstr ""
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "Pilih satu palet untuk mode terang dan satu untuk mode gelap. Pengaturan tema di Preferensi memilih di antara keduanya — pada “Sistem”, sistem operasi Anda yang memilih."
 
-msgid "Pick a starter pack, or start with a blank page."
-msgstr ""
-
 msgid "Pick a theme or create your own."
 msgstr "Pilih tema atau buat tema Anda sendiri."
 
@@ -5197,12 +5089,6 @@ msgstr "Membaca working tree"
 
 msgid "Ready for review"
 msgstr ""
-
-msgid "Ready-made folders and templates to get you started quickly."
-msgstr "Folder dan templat siap pakai agar Anda cepat memulai."
-
-msgid "Ready-made folders and templates to get you started quickly. Select a pack to preview what gets created, then add it to your project."
-msgstr "Folder dan templat siap pakai agar Anda cepat memulai. Pilih sebuah paket untuk melihat apa yang akan dibuat, lalu tambahkan ke proyek Anda."
 
 msgid "Ready?"
 msgstr ""
@@ -5498,9 +5384,6 @@ msgstr "Hasil dibatasi — ruang kerja ini punya lebih banyak berkas daripada ya
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "Pakai ulang satu tab saat Anda mengeklik lewat bilah sisi. Bila mati, setiap klik terbuka di tabnya sendiri."
 
-msgid "Reused if it already exists, created if not."
-msgstr "Dipakai ulang jika sudah ada, dibuat jika belum."
-
 msgid "Review"
 msgstr "Tinjau"
 
@@ -5684,9 +5567,6 @@ msgstr "Lihat <0>#design-docs</0> untuk spesifikasi terbaru."
 msgid "See <0>Architecture</0> for the system overview."
 msgstr "Lihat <0>Arsitektur</0> untuk ikhtisar sistemnya."
 
-msgid "See what's added"
-msgstr "Lihat yang ditambahkan"
-
 msgid "Select {name}"
 msgstr "Pilih {name}"
 
@@ -5807,9 +5687,6 @@ msgstr "Siapkan di halamannya sendiri di bawah Plugin."
 msgid "Set where pasted and dropped files are stored."
 msgstr "Tentukan tempat berkas yang ditempel dan dijatuhkan disimpan."
 
-msgid "Setting up"
-msgstr "Menyiapkan"
-
 msgid "Settings"
 msgstr "Pengaturan"
 
@@ -5852,9 +5729,6 @@ msgstr "Tampilkan"
 msgid "Show .gitquire folders"
 msgstr "Tampilkan folder .gitquire"
 
-msgid "Show {0} more"
-msgstr "Tampilkan {0} lagi"
-
 msgid "Show {hidden} more"
 msgstr "Tampilkan {hidden} lagi"
 
@@ -5893,9 +5767,6 @@ msgstr "Tampilkan berkas tersembunyi"
 
 msgid "Show HTML preview"
 msgstr "Tampilkan pratinjau HTML"
-
-msgid "Show less"
-msgstr "Tampilkan lebih sedikit"
 
 msgid "Show only markdown files"
 msgstr "Tampilkan hanya berkas markdown"
@@ -6107,9 +5978,6 @@ msgstr ""
 msgid "Start from"
 msgstr "Mulai dari"
 
-msgid "Start here: what this is and how it's organized."
-msgstr "Mulai di sini: apa ini dan bagaimana penataannya."
-
 msgid "Start source completion"
 msgstr "Mulai pelengkapan sumber"
 
@@ -6118,9 +5986,6 @@ msgstr "Mulai menulis untuk membuat halaman ini"
 
 msgid "Starter content"
 msgstr "Isi awal"
-
-msgid "starter pack"
-msgstr "paket awal"
 
 msgid "Starting sign-in flow"
 msgstr "Memulai alur masuk"
@@ -6166,9 +6031,6 @@ msgstr ""
 
 msgid "Style"
 msgstr "Gaya"
-
-msgid "Subfolder name"
-msgstr "Nama subfolder"
 
 msgid "Suggestion menu navigation"
 msgstr "Navigasi menu saran"
@@ -6293,9 +6155,6 @@ msgstr "nama-tag"
 msgid "Tags matching \"{tagListQuery}\""
 msgstr "Tag yang cocok dengan \"{tagListQuery}\""
 
-msgid "Take a piece of writing from a rough idea to a finished draft to something you're ready to share. Good for blog posts, essays, or anything you want to move through clear stages."
-msgstr "Bawa sebuah tulisan dari ide kasar menjadi draf jadi lalu menjadi sesuatu yang siap Anda bagikan. Cocok untuk pos blog, esai, atau apa pun yang ingin Anda jalankan lewat tahapan yang jelas."
-
 msgid "Task list"
 msgstr "Daftar tugas"
 
@@ -6373,9 +6232,6 @@ msgstr "<0>type</0> yang didapat setiap dokumen yang dibuat dari templat ini (mi
 
 msgid "The address must start with https://."
 msgstr ""
-
-msgid "The agent's persona, values, and voice."
-msgstr "Kepribadian, nilai, dan gaya bicara agen."
 
 msgid "The AI chat could not be loaded."
 msgstr ""
@@ -6457,9 +6313,6 @@ msgstr "Berkas dipulihkan ke versi yang lebih lama. Yang sekarang adalah versi y
 
 msgid "The file was restored to an older version. Open it to choose which version to keep."
 msgstr "Berkas dipulihkan ke versi yang lebih lama. Buka berkas untuk memilih versi yang ingin dipertahankan."
-
-msgid "The folders and templates are already here, so there's nothing to add."
-msgstr "Folder dan templatnya sudah ada di sini, jadi tidak ada yang perlu ditambahkan."
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "Rumus <0>c = √(a² + b²)</0> dirender sebaris."
@@ -6713,9 +6566,6 @@ msgstr ""
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
 
-msgid "This pack is already set up here."
-msgstr "Paket ini sudah disiapkan di sini."
-
 msgid "This page"
 msgstr "Halaman ini"
 
@@ -6926,9 +6776,6 @@ msgstr "Opsi tampilan pohon"
 msgid "Try again"
 msgstr "Coba lagi"
 
-msgid "Turn it off any time in Settings."
-msgstr "Matikan kapan saja di Pengaturan."
-
 msgid "Turn off"
 msgstr ""
 
@@ -6937,9 +6784,6 @@ msgstr "Matikan sinkronisasi otomatis"
 
 msgid "Turn off Only markdown files"
 msgstr "Matikan Hanya berkas markdown"
-
-msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
-msgstr "Ubah apa yang Anda baca menjadi artikel yang jelas dan tepercaya. Simpan sebuah sumber, cari tahu maknanya, lalu simpan versi finalnya agar bisa Anda andalkan nanti."
 
 msgid "Type"
 msgstr "Tipe"
@@ -7139,9 +6983,6 @@ msgstr "Gunakan {filenameVariable} paling banyak sekali di setiap nama folder."
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "Pakai ekstensi .yaml atau .yml dalam huruf kecil"
 
-msgid "Use a starter pack"
-msgstr "Pakai paket awal"
-
 msgid "Use another address"
 msgstr ""
 
@@ -7272,17 +7113,8 @@ msgstr ""
 msgid "Webhook address"
 msgstr ""
 
-msgid "What gets created"
-msgstr "Apa yang dibuat"
-
-msgid "What is a starter pack?"
-msgstr "Apa itu paket awal?"
-
 msgid "What should reviewers look at?"
 msgstr ""
-
-msgid "What the agent may read, write, and surface."
-msgstr "Apa yang boleh dibaca, ditulis, dan ditampilkan agen."
 
 msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
 msgstr ""
@@ -7302,17 +7134,11 @@ msgstr ""
 msgid "When someone mentions you in a comment or an action item, it shows up under the @ button. You can also get it by email. This setting is the same in all wikis you open with this account."
 msgstr ""
 
-msgid "When the agent runs its scheduled work."
-msgstr "Kapan agennya menjalankan pekerjaan terjadwalnya."
-
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
-
-msgid "Where should it live?"
-msgstr "Di mana ia sebaiknya berada?"
 
 msgid "Where this wiki posts"
 msgstr ""
@@ -7328,9 +7154,6 @@ msgstr "Spasi"
 
 msgid "Who should review?"
 msgstr ""
-
-msgid "Who you are, so the agent has your context."
-msgstr "Siapa Anda, agar agennya punya konteks Anda."
 
 msgid "Whole wiki"
 msgstr ""

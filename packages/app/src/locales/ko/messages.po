@@ -136,9 +136,6 @@ msgstr "{0, plural, other {#개 결과}}"
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, other {템플릿 #개 사용 가능}}"
 
-msgid "{0, plural, one {# template} other {# templates}}"
-msgstr "{0, plural, other {템플릿 #개}}"
-
 msgid "{0, plural, one {# use} other {# uses}}"
 msgstr "{0, plural, other {#회 사용}}"
 
@@ -151,20 +148,11 @@ msgstr "{0, plural, other {템플릿 최소 #개 찾음}}"
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, other {#개 항목 삭제}}"
 
-msgid "{0, plural, one {File} other {Files}}"
-msgstr "{0, plural, other {파일}}"
-
-msgid "{0, plural, one {Folder} other {Folders}}"
-msgstr "{0, plural, other {폴더}}"
-
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, other {현재 {3}/{4}개 문서가 일치합니다.}}"
 
 msgid "{0, plural, one {No problems across # document.} other {No problems across # documents.}}"
 msgstr "{0, plural, other {#개 문서 전체에 문제가 없습니다.}}"
-
-msgid "{0, plural, one {Plugin} other {Plugins}}"
-msgstr "{0, plural, other {플러그인}}"
 
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, other {프로젝트 정책이 이 감사에서 깨진 링크 결과 #개를 숨깁니다.}}"
@@ -332,12 +320,6 @@ msgstr "{file}이(가) 저장되지 않았습니다. 디스크에서 바뀌었�
 msgid "{fileCount, plural, one {# file} other {# files}}"
 msgstr "{fileCount, plural, other {파일 #개}}"
 
-msgid "{fileCount, plural, one {file} other {files}}"
-msgstr "{fileCount, plural, other {파일}}"
-
-msgid "{folderCount, plural, one {folder} other {folders}}"
-msgstr "{folderCount, plural, other {폴더}}"
-
 msgid "{formatted} GitHub stars"
 msgstr "{formatted} GitHub 스타"
 
@@ -419,12 +401,6 @@ msgstr "{others, plural, other {다른 파일 #개}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
-msgstr "{packName} 초기화됨 ({projectEntries, plural, other {#개 항목}})"
-
-msgid "{packName} was already set up. Nothing to do."
-msgstr "{packName}은 이미 설정되어 있습니다. 수행할 작업이 없습니다."
-
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -433,9 +409,6 @@ msgstr ""
 
 msgid "{percent}% from top"
 msgstr "위에서부터 {percent}%"
-
-msgid "{pluginCount, plural, one {plugin} other {plugins}}"
-msgstr "{pluginCount, plural, other {플러그인}}"
 
 msgid "{problemCount, plural, one {# property does not match the schema} other {# properties do not match the schema}}"
 msgstr "{problemCount, plural, other {스키마와 일치하지 않는 속성 #개}}"
@@ -469,9 +442,6 @@ msgstr "{strandedCommitCount, plural, other {공유하지 않은 변경 사항�
 
 msgid "{summary} in this file. Open the Problems panel for details."
 msgstr "이 파일에 {summary}가 있습니다. 자세한 내용은 문제 패널을 여세요."
-
-msgid "{templateCount, plural, one {template} other {templates}}"
-msgstr "{templateCount, plural, other {템플릿}}"
 
 msgid "{tokens, plural, one {token} other {tokens}}"
 msgstr "{tokens, plural, other {토큰}}"
@@ -661,9 +631,6 @@ msgstr "이미 이 이름을 사용하는 저장된 테마가 있습니다."
 msgid "A short line shown under the title in the template list."
 msgstr "템플릿 목록에서 제목 아래에 표시되는 짧은 문장입니다."
 
-msgid "A simple place to write, with one file per topic and a daily journal. Pick this if you just want to start writing and let the links between notes build up over time."
-msgstr "주제별 파일 하나와 일일 저널을 제공하는 간단한 작성 공간입니다. 글쓰기를 시작하고 시간이 지나며 노트 사이의 링크를 쌓고 싶다면 이것을 선택하세요."
-
 msgid "A synced change to {fileName} could not be merged, so this version stayed. The synced version is in the timeline."
 msgstr "{fileName}의 동기화된 변경 사항을 병합할 수 없어 이 버전을 유지했습니다. 동기화된 버전은 타임라인에 있습니다."
 
@@ -760,9 +727,6 @@ msgstr ""
 msgid "Add a sort level"
 msgstr ""
 
-msgid "Add a starter pack"
-msgstr "스타터 팩 추가"
-
 msgid "Add a wiki"
 msgstr "위키 추가"
 
@@ -795,9 +759,6 @@ msgstr ""
 
 msgid "Add host"
 msgstr "호스트 추가"
-
-msgid "Add it directly to this project."
-msgstr "이 프로젝트에 직접 추가합니다."
 
 msgid "Add item"
 msgstr "항목 추가"
@@ -973,9 +934,6 @@ msgstr ""
 msgid "API key"
 msgstr ""
 
-msgid "Append-only log of what changed."
-msgstr "변경 사항의 추가 전용 로그입니다."
-
 msgid "Application"
 msgstr "애플리케이션"
 
@@ -1138,9 +1096,6 @@ msgstr ""
 msgid "Automatic · {0}"
 msgstr ""
 
-msgid "Back"
-msgstr "뒤로"
-
 msgid "Back to draft"
 msgstr ""
 
@@ -1242,9 +1197,6 @@ msgstr "경쟁사 조사를 위한 지식 베이스를 구축합니다. 개요 �
 
 msgid "Build a knowledge wiki about the different types of flightless birds. Start with an overview page, then add cross-linked pages for each major group (ratites like ostriches, emus, and kiwis; penguins; and flightless rails), the regions they live in, and a timeline of how flightlessness evolved."
 msgstr "날지 못하는 새의 다양한 유형에 대한 지식 위키를 구축합니다. 개요 페이지로 시작한 다음, 주요 그룹(타조, 에뮤, 키위 같은 주금류, 펭귄, 날지 못하는 뜸부기류), 서식 지역, 날지 못하는 성질이 진화한 과정을 보여 주는 타임라인을 서로 연결된 페이지로 추가합니다."
-
-msgid "Build and keep track of the world behind your story. A home for your characters, places, factions, and the lore that ties them together, so details stay consistent as you write."
-msgstr "이야기 속 세계를 만들고 관리합니다. 캐릭터, 장소, 세력, 그리고 이들을 연결하는 설정을 한곳에 모아 글을 쓰는 동안 세부 정보가 일관되게 유지되도록 합니다."
 
 msgid "Bullet list"
 msgstr "글머리 기호 목록"
@@ -1827,9 +1779,6 @@ msgstr "문서를 불러오지 못했습니다. 다시 시도하려면 @를 입�
 
 msgid "Couldn't load document"
 msgstr "문서를 불러오지 못했습니다"
-
-msgid "Couldn't load starter packs: {error}"
-msgstr "스타터 팩을 불러오지 못했습니다: {error}"
 
 msgid "Couldn't load templates"
 msgstr "템플릿을 불러오지 못했습니다"
@@ -2566,9 +2515,6 @@ msgstr ""
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "6자리 16진수 입력, 예: #1A2B3C"
 
-msgid "Enter a folder name (e.g. brain)."
-msgstr "폴더 이름을 입력하세요(예: brain)."
-
 msgid "Enter a hostname, such as github.example.com."
 msgstr "github.example.com과 같은 호스트 이름을 입력하세요."
 
@@ -2671,9 +2617,6 @@ msgstr "그래프 확장 모드"
 
 msgid "Expires in {timeLabel}"
 msgstr "{timeLabel} 후 만료"
-
-msgid "Explain how your codebase works so teammates and AI agents can find their way around. Good for documenting the architecture, the main parts, and the questions new contributors always ask."
-msgstr "팀원과 AI 에이전트가 코드베이스를 파악할 수 있도록 작동 방식을 설명하세요. 아키텍처, 주요 구성 요소, 새 기여자가 자주 묻는 질문을 문서화하는 데 유용합니다."
 
 msgid "Explore"
 msgstr "탐색"
@@ -3294,12 +3237,6 @@ msgstr "팁, 경고, 노트를 강조합니다."
 msgid "History unavailable"
 msgstr "기록을 사용할 수 없음"
 
-msgid "Home page and entry point."
-msgstr "홈 페이지 및 진입점입니다."
-
-msgid "Home page and navigation hub."
-msgstr "홈 페이지 및 탐색 허브입니다."
-
 msgid "Horizontal pill strip + active panel below; click a pill to switch panels."
 msgstr "가로 필 스트립과 아래의 활성 패널입니다. 필을 클릭해 패널을 전환하세요."
 
@@ -3381,9 +3318,6 @@ msgstr "템플릿으로 가져오기"
 msgid "In"
 msgstr ""
 
-msgid "In a subfolder"
-msgstr "하위 폴더에서"
-
 msgid "In a week"
 msgstr ""
 
@@ -3428,21 +3362,6 @@ msgstr "{path}에서 상속됨"
 
 msgid "Inherited templates can't be renamed here — rename it in the folder that owns it."
 msgstr "상속된 템플릿은 여기에서 이름을 바꿀 수 없습니다. 소유한 폴더에서 이름을 바꾸세요."
-
-msgid "Initialize"
-msgstr "초기화"
-
-msgid "Initialize {selectedPackName}"
-msgstr "{selectedPackName} 초기화"
-
-msgid "Initialize a starter pack"
-msgstr "스타터 팩 초기화"
-
-msgid "Initialize failed: {errorDetail}"
-msgstr "초기화 실패: {errorDetail}"
-
-msgid "Initialize starter pack"
-msgstr "스타터 팩 초기화"
 
 msgid "Inline code"
 msgstr "인라인 코드"
@@ -3525,9 +3444,6 @@ msgstr ""
 msgid "just now"
 msgstr "방금"
 
-msgid "Keep a written record of how your product gets built. A home for proposing ideas, recording decisions, writing specs, and capturing what you learned after something broke."
-msgstr "제품이 만들어지는 과정을 기록합니다. 아이디어 제안, 결정 기록, 사양 작성, 문제가 생긴 뒤 배운 점을 담는 공간입니다."
-
 msgid "Keep both"
 msgstr "둘 다 유지"
 
@@ -3551,9 +3467,6 @@ msgstr ""
 
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "이 프로젝트를 git 원격과 동기화 상태로 유지합니다. 자동(풀만)은 푸시 없이 업데이트를 가져오고, 자동(풀 및 푸시)은 편집 내용도 보냅니다. 자동 동기화를 켜려면 확인이 필요합니다."
-
-msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
-msgstr "함께 일하는 사람과 회사, 그들과의 회의를 기록합니다. 누군지, 어떻게 알게 되었는지, 마지막으로 무엇을 이야기했는지 기억하는 데 유용합니다."
 
 msgid "Keep: {title}"
 msgstr ""
@@ -3738,17 +3651,11 @@ msgstr "페이지를 불러오는 중"
 msgid "Loading paths…"
 msgstr "경로를 불러오는 중…"
 
-msgid "Loading preview"
-msgstr "미리보기 불러오는 중"
-
 msgid "Loading relation names"
 msgstr ""
 
 msgid "Loading settings"
 msgstr "설정 불러오는 중"
-
-msgid "Loading starter packs"
-msgstr "스타터 팩 불러오는 중"
 
 msgid "Loading sync status"
 msgstr "동기화 상태 로드 중"
@@ -3806,15 +3713,6 @@ msgstr ""
 
 msgid "Make it an action item"
 msgstr ""
-
-msgid "Malformed apply response"
-msgstr "잘못된 apply 응답"
-
-msgid "Malformed listPacks response"
-msgstr "잘못된 listPacks 응답"
-
-msgid "Malformed plan response"
-msgstr "잘못된 plan 응답"
 
 msgid "Manage hidden files in Settings → Ignore patterns."
 msgstr "설정 → 무시 패턴에서 숨김 파일을 관리합니다."
@@ -4437,9 +4335,6 @@ msgstr "검색과 일치하는 스키마 없음."
 msgid "No settings found"
 msgstr "설정을 찾을 수 없습니다"
 
-msgid "No starter packs available."
-msgstr "스타터 팩을 사용할 수 없습니다."
-
 msgid "No tags match \"{tagListQuery}\"."
 msgstr "“{tagListQuery}”와 일치하는 태그가 없습니다."
 
@@ -4947,9 +4842,6 @@ msgstr ""
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "라이트 모드와 다크 모드에 사용할 팔레트를 선택합니다. 환경설정의 테마 설정은 이 팔레트 중 하나를 선택합니다. “시스템”에서는 운영 체제 설정도 따릅니다."
 
-msgid "Pick a starter pack, or start with a blank page."
-msgstr ""
-
 msgid "Pick a theme or create your own."
 msgstr "테마를 선택하거나 직접 만듭니다."
 
@@ -5201,12 +5093,6 @@ msgstr "작업 트리를 읽는 중"
 
 msgid "Ready for review"
 msgstr ""
-
-msgid "Ready-made folders and templates to get you started quickly."
-msgstr "빠르게 시작할 수 있는 미리 준비된 폴더와 템플릿입니다."
-
-msgid "Ready-made folders and templates to get you started quickly. Select a pack to preview what gets created, then add it to your project."
-msgstr "바로 사용할 수 있는 폴더와 템플릿으로 빠르게 시작합니다. 팩을 선택해 무엇이 생성되는지 미리 본 다음 프로젝트에 추가하세요."
 
 msgid "Ready?"
 msgstr ""
@@ -5502,9 +5388,6 @@ msgstr "결과가 제한되었습니다. 이 워크스페이스에는 검색에�
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "사이드바를 클릭할 때 탭 하나를 재사용합니다. 끄면 클릭할 때마다 자체 탭에서 엽니다."
 
-msgid "Reused if it already exists, created if not."
-msgstr "이미 있으면 재사용하고, 없으면 생성합니다."
-
 msgid "Review"
 msgstr "검토"
 
@@ -5688,9 +5571,6 @@ msgstr "최신 사양은 <0>#design-docs</0>에서 확인하세요."
 msgid "See <0>Architecture</0> for the system overview."
 msgstr "시스템 개요는 <0>Architecture</0>에서 확인하세요."
 
-msgid "See what's added"
-msgstr "추가되는 항목 보기"
-
 msgid "Select {name}"
 msgstr "{name} 선택"
 
@@ -5811,9 +5691,6 @@ msgstr "플러그인 아래의 자체 페이지에서 설정합니다."
 msgid "Set where pasted and dropped files are stored."
 msgstr "붙여넣거나 드롭한 파일의 저장 위치를 설정합니다."
 
-msgid "Setting up"
-msgstr "설정 중"
-
 msgid "Settings"
 msgstr "설정"
 
@@ -5856,9 +5733,6 @@ msgstr "표시"
 msgid "Show .gitquire folders"
 msgstr ".gitquire 폴더 표시"
 
-msgid "Show {0} more"
-msgstr "{0}개 더 보기"
-
 msgid "Show {hidden} more"
 msgstr "{hidden}개 더 보기"
 
@@ -5897,9 +5771,6 @@ msgstr "숨김 파일 표시"
 
 msgid "Show HTML preview"
 msgstr "HTML 미리보기 표시"
-
-msgid "Show less"
-msgstr "적게 보기"
 
 msgid "Show only markdown files"
 msgstr "Markdown 파일만 보기"
@@ -6111,9 +5982,6 @@ msgstr ""
 msgid "Start from"
 msgstr "시작 위치"
 
-msgid "Start here: what this is and how it's organized."
-msgstr "여기서 시작: 이것이 무엇이며 어떻게 구성되어 있는지 확인합니다."
-
 msgid "Start source completion"
 msgstr "소스 자동 완성 시작"
 
@@ -6122,9 +5990,6 @@ msgstr "이 페이지를 만들려면 쓰기 시작하세요"
 
 msgid "Starter content"
 msgstr "시작 콘텐츠"
-
-msgid "starter pack"
-msgstr "스타터 팩"
 
 msgid "Starting sign-in flow"
 msgstr "로그인 흐름 시작 중"
@@ -6170,9 +6035,6 @@ msgstr ""
 
 msgid "Style"
 msgstr "스타일"
-
-msgid "Subfolder name"
-msgstr "하위 폴더 이름"
 
 msgid "Suggestion menu navigation"
 msgstr "제안 메뉴 탐색"
@@ -6297,9 +6159,6 @@ msgstr "tag-name"
 msgid "Tags matching \"{tagListQuery}\""
 msgstr "“{tagListQuery}”와 일치하는 태그"
 
-msgid "Take a piece of writing from a rough idea to a finished draft to something you're ready to share. Good for blog posts, essays, or anything you want to move through clear stages."
-msgstr "글을 거친 아이디어에서 완성된 초안으로, 공유할 준비가 된 결과물로 발전시킵니다. 블로그 게시물, 에세이 등 명확한 단계를 거쳐 발전시키고 싶은 글에 유용합니다."
-
 msgid "Task list"
 msgstr "작업 목록"
 
@@ -6377,9 +6236,6 @@ msgstr "이 템플릿으로 만든 모든 문서에 설정되는 <0>type</0>입�
 
 msgid "The address must start with https://."
 msgstr ""
-
-msgid "The agent's persona, values, and voice."
-msgstr "에이전트의 페르소나, 가치관, 말투입니다."
 
 msgid "The AI chat could not be loaded."
 msgstr ""
@@ -6461,9 +6317,6 @@ msgstr "파일이 이전 버전으로 복원되었습니다. 현재 항목은 Gi
 
 msgid "The file was restored to an older version. Open it to choose which version to keep."
 msgstr "파일이 이전 버전으로 복원되었습니다. 유지할 버전을 선택하려면 파일을 여세요."
-
-msgid "The folders and templates are already here, so there's nothing to add."
-msgstr "폴더와 템플릿이 이미 있으므로 추가할 항목이 없습니다."
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "수식 <0>c = √(a² + b²)</0>이 인라인으로 렌더링됩니다."
@@ -6717,9 +6570,6 @@ msgstr ""
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
 
-msgid "This pack is already set up here."
-msgstr "이 팩은 여기에서 이미 설정되어 있습니다."
-
 msgid "This page"
 msgstr "이 페이지"
 
@@ -6930,9 +6780,6 @@ msgstr "트리 보기 옵션"
 msgid "Try again"
 msgstr "다시 시도"
 
-msgid "Turn it off any time in Settings."
-msgstr "설정에서 언제든지 끌 수 있습니다."
-
 msgid "Turn off"
 msgstr ""
 
@@ -6941,9 +6788,6 @@ msgstr "자동 동기화 끄기"
 
 msgid "Turn off Only markdown files"
 msgstr "Markdown 파일만 끄기"
-
-msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
-msgstr "읽은 내용을 명확하고 신뢰할 수 있는 문서로 바꿉니다. 소스를 저장하고 의미를 파악한 뒤, 나중에 의지할 수 있도록 최종본을 보관합니다."
 
 msgid "Type"
 msgstr "유형"
@@ -7143,9 +6987,6 @@ msgstr "각 폴더 이름에는 {filenameVariable}을(를) 한 번만 사용하�
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr ".yaml 또는 .yml 확장자를 소문자로 사용합니다."
 
-msgid "Use a starter pack"
-msgstr "스타터 팩 사용"
-
 msgid "Use another address"
 msgstr ""
 
@@ -7276,17 +7117,8 @@ msgstr ""
 msgid "Webhook address"
 msgstr ""
 
-msgid "What gets created"
-msgstr "생성되는 항목"
-
-msgid "What is a starter pack?"
-msgstr "스타터 팩이란?"
-
 msgid "What should reviewers look at?"
 msgstr ""
-
-msgid "What the agent may read, write, and surface."
-msgstr "에이전트가 읽고, 쓰고, 표시할 수 있는 항목입니다."
 
 msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
 msgstr ""
@@ -7306,17 +7138,11 @@ msgstr ""
 msgid "When someone mentions you in a comment or an action item, it shows up under the @ button. You can also get it by email. This setting is the same in all wikis you open with this account."
 msgstr ""
 
-msgid "When the agent runs its scheduled work."
-msgstr "에이전트가 예약된 작업을 실행할 때"
-
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
-
-msgid "Where should it live?"
-msgstr "어디에 둘까요?"
 
 msgid "Where this wiki posts"
 msgstr ""
@@ -7332,9 +7158,6 @@ msgstr "공백"
 
 msgid "Who should review?"
 msgstr ""
-
-msgid "Who you are, so the agent has your context."
-msgstr "에이전트가 사용자의 컨텍스트를 가질 수 있도록 사용자가 누구인지 알려 줍니다."
 
 msgid "Whole wiki"
 msgstr ""

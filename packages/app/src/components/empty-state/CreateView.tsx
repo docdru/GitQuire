@@ -1,7 +1,7 @@
 import type { TemplatesListEntry, TemplatesListSuccess } from '@gitquire/core/schemas/api';
 import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { ArrowRightIcon, Info, Plus } from 'lucide-react';
+import { ArrowRightIcon, Info } from 'lucide-react';
 import { CopyablePromptList } from '@/components/empty-state/CopyablePromptList';
 import { EmptyStateHeader } from '@/components/empty-state/EmptyStateHeader';
 import { getEmptyStateCopy } from '@/components/empty-state/empty-state-copy';
@@ -15,10 +15,9 @@ import { cn } from '@/lib/utils';
 
 interface CreateViewProps {
   readonly templatesState: AsyncState<TemplatesListSuccess>;
-  readonly onAddStarterPack: () => void;
 }
 
-export function CreateView({ templatesState, onAddStarterPack }: CreateViewProps) {
+export function CreateView({ templatesState }: CreateViewProps) {
   const { t } = useLingui();
   const isEmbedded = useIsEmbedded();
   const { title, subtitle } = getEmptyStateCopy({ isOnboarding: false, isEmbedded });
@@ -29,7 +28,7 @@ export function CreateView({ templatesState, onAddStarterPack }: CreateViewProps
 
       {isEmbedded ? <CopyablePromptList scenario="existing-repo" /> : null}
 
-      <FileCreationActions templatesState={templatesState} onAddStarterPack={onAddStarterPack} />
+      <FileCreationActions templatesState={templatesState} />
     </div>
   );
 }
@@ -37,14 +36,9 @@ export function CreateView({ templatesState, onAddStarterPack }: CreateViewProps
 interface FileCreationActionsProps {
   readonly templatesState: AsyncState<TemplatesListSuccess>;
   readonly compact?: boolean;
-  readonly onAddStarterPack?: () => void;
 }
 
-export function FileCreationActions({
-  templatesState,
-  compact = false,
-  onAddStarterPack,
-}: FileCreationActionsProps) {
+export function FileCreationActions({ templatesState, compact = false }: FileCreationActionsProps) {
   const initialDir = '';
 
   const templates = templatesState.status === 'ready' ? templatesState.data.templates : [];
@@ -74,17 +68,6 @@ export function FileCreationActions({
           templatesSectionVisible && '-mt-6',
         )}
       >
-        {onAddStarterPack ? (
-          <Button
-            onClick={onAddStarterPack}
-            variant="link-muted"
-            size="xs"
-            className="me-auto font-mono text-xs uppercase tracking-wider"
-          >
-            <Plus aria-hidden="true" className="size-3" />
-            <Trans>Add a starter pack</Trans>
-          </Button>
-        ) : null}
         <Button
           variant="link-muted"
           size="sm"

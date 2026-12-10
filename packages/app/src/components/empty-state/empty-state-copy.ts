@@ -12,7 +12,7 @@ export function getEmptyStateCopy({
     return isOnboarding
       ? {
           title: msg`What would you like to create?`,
-          subtitle: msg`Pick a starter pack, or start with a blank page.`,
+          subtitle: msg`Start a blank page, or scaffold one from a template.`,
         }
       : {
           title: msg`Create something great.`,

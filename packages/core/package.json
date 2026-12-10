@@ -515,12 +515,6 @@
       "types": "./dist/search-workspace-search.d.mts",
       "default": "./dist/search-workspace-search.mjs"
     },
-    "./seed-plan-work": {
-      "@gitquire/source": "./src/seed-plan-work.ts",
-      "development": "./src/seed-plan-work.ts",
-      "types": "./dist/seed-plan-work.d.mts",
-      "default": "./dist/seed-plan-work.mjs"
-    },
     "./sync-paused-reason": {
       "@gitquire/source": "./src/sync-paused-reason.ts",
       "development": "./src/sync-paused-reason.ts",

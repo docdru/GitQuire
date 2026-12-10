@@ -248,7 +248,6 @@ import { createLocalOpRoutes } from './http/local-op-routes.ts';
 import { createMetricsRoutes } from './http/metrics-routes.ts';
 import { getRequestId } from './http/request-id.ts';
 import { withValidation } from './http/request-validation.ts';
-import { createSeedRoutes } from './http/seed-routes.ts';
 import { successResponse } from './http/success-response.ts';
 import { createSyncRoutes } from './http/sync-routes.ts';
 import { createSystemActionsRoutes } from './http/system-actions-routes.ts';
@@ -5114,10 +5113,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     _performHeadingRename,
     isValidRelativeContentPath,
   });
-  const seedRoutes = createSeedRoutes({
-    contentDir,
-    checkLocalOpSecurity,
-  });
   const systemActionsRoutes = createSystemActionsRoutes({
     checkLocalOpSecurity,
   });
@@ -5243,7 +5238,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     gitRoutes,
     localOpRoutes,
     fileOpsRoutes,
-    seedRoutes,
     systemActionsRoutes,
     folderTemplateRoutes,
   ];

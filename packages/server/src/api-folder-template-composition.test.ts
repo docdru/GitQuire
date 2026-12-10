@@ -316,7 +316,7 @@ describe('folder-template group over the composed listener — served natively',
   test('sibling native groups still answer on the same server (multi-group dispatch)', async () => {
     const linkGraph = await fetch(`http://127.0.0.1:${server.port}/api/backlinks?docName=alpha`);
     expect(linkGraph.status).toBe(200);
-    const packs = await fetch(`http://127.0.0.1:${server.port}/api/seed/packs`);
-    expect(packs.status).toBe(200);
+    const documents = await fetch(`http://127.0.0.1:${server.port}/api/documents`);
+    expect(documents.status).toBe(200);
   });
 });

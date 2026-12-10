@@ -136,9 +136,6 @@ msgstr "{0, plural, other {# 筆結果}}"
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, other {有 # 個範本可用}}"
 
-msgid "{0, plural, one {# template} other {# templates}}"
-msgstr "{0, plural, other {# 個範本}}"
-
 msgid "{0, plural, one {# use} other {# uses}}"
 msgstr "{0, plural, other {# 次使用}}"
 
@@ -151,20 +148,11 @@ msgstr "{0, plural, other {至少找到 # 個範本}}"
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, other {刪除 # 個項目}}"
 
-msgid "{0, plural, one {File} other {Files}}"
-msgstr "{0, plural, other {檔案}}"
-
-msgid "{0, plural, one {Folder} other {Folders}}"
-msgstr "{0, plural, other {資料夾}}"
-
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, other {目前符合 {4} 個文件中的 {3} 個。}}"
 
 msgid "{0, plural, one {No problems across # document.} other {No problems across # documents.}}"
 msgstr "{0, plural, other {# 份文件都沒有問題。}}"
-
-msgid "{0, plural, one {Plugin} other {Plugins}}"
-msgstr "{0, plural, other {外掛程式}}"
 
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, other {專案政策從此次稽核中隱藏了 # 個失效連結問題。}}"
@@ -332,12 +320,6 @@ msgstr "{file} 未儲存。它在磁碟上發生了變更，而該版本無法�
 msgid "{fileCount, plural, one {# file} other {# files}}"
 msgstr "{fileCount, plural, other {# 個檔案}}"
 
-msgid "{fileCount, plural, one {file} other {files}}"
-msgstr "{fileCount, plural, other {檔案}}"
-
-msgid "{folderCount, plural, one {folder} other {folders}}"
-msgstr "{folderCount, plural, other {資料夾}}"
-
 msgid "{formatted} GitHub stars"
 msgstr "{formatted} 個 GitHub star"
 
@@ -419,12 +401,6 @@ msgstr "{others, plural, other {其他 # 個檔案}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
-msgstr "{packName} 已初始化（{projectEntries, plural, other {# 個項目}}）"
-
-msgid "{packName} was already set up. Nothing to do."
-msgstr "{packName} 先前已設定完成，不必再操作。"
-
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -433,9 +409,6 @@ msgstr ""
 
 msgid "{percent}% from top"
 msgstr "距頂端 {percent}%"
-
-msgid "{pluginCount, plural, one {plugin} other {plugins}}"
-msgstr "{pluginCount, plural, other {外掛程式}}"
 
 msgid "{problemCount, plural, one {# property does not match the schema} other {# properties do not match the schema}}"
 msgstr "{problemCount, plural, other {# 個屬性不符合結構描述}}"
@@ -469,9 +442,6 @@ msgstr "{strandedCommitCount, plural, other {你有 # 處變更尚未分享，�
 
 msgid "{summary} in this file. Open the Problems panel for details."
 msgstr "此檔案中有 {summary}。開啟問題面板查看詳情。"
-
-msgid "{templateCount, plural, one {template} other {templates}}"
-msgstr "{templateCount, plural, other {範本}}"
 
 msgid "{tokens, plural, one {token} other {tokens}}"
 msgstr "{tokens, plural, other {token}}"
@@ -661,9 +631,6 @@ msgstr "已有已儲存的主題使用這個名稱。"
 msgid "A short line shown under the title in the template list."
 msgstr "在範本清單中顯示在標題下方的簡短說明。"
 
-msgid "A simple place to write, with one file per topic and a daily journal. Pick this if you just want to start writing and let the links between notes build up over time."
-msgstr "一個單純的寫作空間，每個主題一個檔案，外加一份日誌。如果你只想先動筆，讓筆記之間的連結慢慢長出來，請選這個。"
-
 msgid "A synced change to {fileName} could not be merged, so this version stayed. The synced version is in the timeline."
 msgstr "{fileName} 的同步變更無法合併，因此保留了此版本。同步的版本在時間軸中。"
 
@@ -760,9 +727,6 @@ msgstr ""
 msgid "Add a sort level"
 msgstr ""
 
-msgid "Add a starter pack"
-msgstr "加入入門套件"
-
 msgid "Add a wiki"
 msgstr "新增 wiki"
 
@@ -795,9 +759,6 @@ msgstr ""
 
 msgid "Add host"
 msgstr "新增主機"
-
-msgid "Add it directly to this project."
-msgstr "直接把它加到這個專案。"
 
 msgid "Add item"
 msgstr "新增項目"
@@ -973,9 +934,6 @@ msgstr ""
 msgid "API key"
 msgstr ""
 
-msgid "Append-only log of what changed."
-msgstr "記錄變更內容的唯附加記錄檔。"
-
 msgid "Application"
 msgstr "應用程式"
 
@@ -1138,9 +1096,6 @@ msgstr ""
 msgid "Automatic · {0}"
 msgstr ""
 
-msgid "Back"
-msgstr "返回"
-
 msgid "Back to draft"
 msgstr ""
 
@@ -1242,9 +1197,6 @@ msgstr "建立一個競品研究知識庫。先寫一頁總覽，再為每個競
 
 msgid "Build a knowledge wiki about the different types of flightless birds. Start with an overview page, then add cross-linked pages for each major group (ratites like ostriches, emus, and kiwis; penguins; and flightless rails), the regions they live in, and a timeline of how flightlessness evolved."
 msgstr "建立一個關於各種不會飛的鳥類的知識維基。先寫一頁總覽，再為每個主要類群（鴕鳥、鴯鶓、奇異鳥等平胸鳥；企鵝；以及不會飛的秧雞）、牠們分布的區域，以及失去飛行能力的演化時間軸，加上互相連結的頁面。"
-
-msgid "Build and keep track of the world behind your story. A home for your characters, places, factions, and the lore that ties them together, so details stay consistent as you write."
-msgstr "建立並掌握你故事背後的世界。一個安放角色、地點、勢力，以及把它們串起來的設定的地方，讓細節在寫作過程中保持一致。"
 
 msgid "Bullet list"
 msgstr "項目符號清單"
@@ -1827,9 +1779,6 @@ msgstr "無法載入文件——再輸入一次 @ 重試"
 
 msgid "Couldn't load document"
 msgstr "無法載入文件"
-
-msgid "Couldn't load starter packs: {error}"
-msgstr "無法載入入門套件：{error}"
 
 msgid "Couldn't load templates"
 msgstr "無法載入範本"
@@ -2566,9 +2515,6 @@ msgstr ""
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "請輸入 6 位十六進位值，例如 #1A2B3C"
 
-msgid "Enter a folder name (e.g. brain)."
-msgstr "請輸入資料夾名稱（例如 brain）。"
-
 msgid "Enter a hostname, such as github.example.com."
 msgstr "請輸入主機名稱，例如 github.example.com。"
 
@@ -2671,9 +2617,6 @@ msgstr "關係圖展開模式"
 
 msgid "Expires in {timeLabel}"
 msgstr "{timeLabel}後到期"
-
-msgid "Explain how your codebase works so teammates and AI agents can find their way around. Good for documenting the architecture, the main parts, and the questions new contributors always ask."
-msgstr "說清楚你的程式碼庫是怎麼運作的，讓隊友和 AI 代理都找得到方向。適合用來記錄架構、主要組成，以及新貢獻者一定會問的問題。"
 
 msgid "Explore"
 msgstr "探索"
@@ -3294,12 +3237,6 @@ msgstr "凸顯提示、警告和備註。"
 msgid "History unavailable"
 msgstr "無法取得記錄"
 
-msgid "Home page and entry point."
-msgstr "首頁兼進入點。"
-
-msgid "Home page and navigation hub."
-msgstr "首頁兼導覽樞紐。"
-
 msgid "Horizontal pill strip + active panel below; click a pill to switch panels."
 msgstr "水平膠囊列，作用中的面板在下方；點一下膠囊即可切換面板。"
 
@@ -3381,9 +3318,6 @@ msgstr "當成範本匯入"
 msgid "In"
 msgstr ""
 
-msgid "In a subfolder"
-msgstr "在子資料夾中"
-
 msgid "In a week"
 msgstr ""
 
@@ -3428,21 +3362,6 @@ msgstr "繼承自 {path}"
 
 msgid "Inherited templates can't be renamed here — rename it in the folder that owns it."
 msgstr "繼承來的範本無法在這裡重新命名——請到擁有它的那個資料夾中重新命名。"
-
-msgid "Initialize"
-msgstr "初始化"
-
-msgid "Initialize {selectedPackName}"
-msgstr "初始化 {selectedPackName}"
-
-msgid "Initialize a starter pack"
-msgstr "初始化一個入門套件"
-
-msgid "Initialize failed: {errorDetail}"
-msgstr "初始化失敗：{errorDetail}"
-
-msgid "Initialize starter pack"
-msgstr "初始化入門套件"
 
 msgid "Inline code"
 msgstr "行內程式碼"
@@ -3525,9 +3444,6 @@ msgstr ""
 msgid "just now"
 msgstr "剛剛"
 
-msgid "Keep a written record of how your product gets built. A home for proposing ideas, recording decisions, writing specs, and capturing what you learned after something broke."
-msgstr "為你的產品是怎麼做出來的留下書面記錄。一個提出想法、記錄決策、撰寫規格，以及在出事之後總結心得的地方。"
-
 msgid "Keep both"
 msgstr "兩個都保留"
 
@@ -3551,9 +3467,6 @@ msgstr ""
 
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "讓此專案與你的 git 遠端儲存庫保持同步。自動（僅拉取）只帶來更新而不推送；自動（拉取與推送）還會傳送你的編輯。開啟自動同步需要確認。"
-
-msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
-msgstr "記錄你往來的人和公司，以及你們之間的會面。適合用來記住某人是誰、你怎麼認識他們，還有上次聊了什麼。"
 
 msgid "Keep: {title}"
 msgstr ""
@@ -3738,17 +3651,11 @@ msgstr "正在載入頁面"
 msgid "Loading paths…"
 msgstr "正在載入路徑…"
 
-msgid "Loading preview"
-msgstr "正在載入預覽"
-
 msgid "Loading relation names"
 msgstr ""
 
 msgid "Loading settings"
 msgstr "正在載入設定"
-
-msgid "Loading starter packs"
-msgstr "正在載入入門套件"
 
 msgid "Loading sync status"
 msgstr "正在載入同步狀態"
@@ -3806,15 +3713,6 @@ msgstr ""
 
 msgid "Make it an action item"
 msgstr ""
-
-msgid "Malformed apply response"
-msgstr "套用回應格式錯誤"
-
-msgid "Malformed listPacks response"
-msgstr "listPacks 回應格式錯誤"
-
-msgid "Malformed plan response"
-msgstr "計畫回應格式錯誤"
 
 msgid "Manage hidden files in Settings → Ignore patterns."
 msgstr "在「設定 → 忽略模式」中管理隱藏的檔案。"
@@ -4437,9 +4335,6 @@ msgstr "沒有結構描述符合你的搜尋。"
 msgid "No settings found"
 msgstr "找不到設定項目"
 
-msgid "No starter packs available."
-msgstr "沒有可用的入門套件。"
-
 msgid "No tags match \"{tagListQuery}\"."
 msgstr "沒有標籤符合「{tagListQuery}」。"
 
@@ -4947,9 +4842,6 @@ msgstr ""
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "為淺色模式和深色模式各挑一個配色方案。「偏好設定」中的主題設定會決定用哪一個；選「系統」時，則由你的作業系統決定。"
 
-msgid "Pick a starter pack, or start with a blank page."
-msgstr ""
-
 msgid "Pick a theme or create your own."
 msgstr "選擇主題或建立自己的主題。"
 
@@ -5201,12 +5093,6 @@ msgstr "正在讀取工作區"
 
 msgid "Ready for review"
 msgstr ""
-
-msgid "Ready-made folders and templates to get you started quickly."
-msgstr "現成的資料夾和範本，幫你快速上手。"
-
-msgid "Ready-made folders and templates to get you started quickly. Select a pack to preview what gets created, then add it to your project."
-msgstr "現成的資料夾和範本，幫你快速上手。選一個套件可以先看會建立哪些東西，再把它加到你的專案。"
 
 msgid "Ready?"
 msgstr ""
@@ -5502,9 +5388,6 @@ msgstr "結果已被截斷——這個工作區的檔案數超過搜尋能索引
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "在側邊欄中一路點下去時重複使用同一個分頁。關掉之後，每次點擊都會開新分頁。"
 
-msgid "Reused if it already exists, created if not."
-msgstr "如果已經存在就重複使用，否則就建立。"
-
 msgid "Review"
 msgstr "檢視"
 
@@ -5688,9 +5571,6 @@ msgstr "最新的規格見 <0>#design-docs</0>。"
 msgid "See <0>Architecture</0> for the system overview."
 msgstr "系統總覽見<0>架構</0>。"
 
-msgid "See what's added"
-msgstr "查看將新增的內容"
-
 msgid "Select {name}"
 msgstr "選取 {name}"
 
@@ -5811,9 +5691,6 @@ msgstr "在「外掛」底下它自己的頁面中設定。"
 msgid "Set where pasted and dropped files are stored."
 msgstr "設定貼上和拖入的檔案要存在哪裡。"
 
-msgid "Setting up"
-msgstr "正在設定"
-
 msgid "Settings"
 msgstr "設定"
 
@@ -5856,9 +5733,6 @@ msgstr "顯示"
 msgid "Show .gitquire folders"
 msgstr "顯示 .gitquire 資料夾"
 
-msgid "Show {0} more"
-msgstr "再顯示 {0} 個"
-
 msgid "Show {hidden} more"
 msgstr "再顯示 {hidden} 個"
 
@@ -5897,9 +5771,6 @@ msgstr "顯示隱藏的檔案"
 
 msgid "Show HTML preview"
 msgstr "顯示 HTML 預覽"
-
-msgid "Show less"
-msgstr "收合"
 
 msgid "Show only markdown files"
 msgstr "只顯示 markdown 檔案"
@@ -6111,9 +5982,6 @@ msgstr ""
 msgid "Start from"
 msgstr "起點"
 
-msgid "Start here: what this is and how it's organized."
-msgstr "從這裡開始：這是什麼，以及它是怎麼安排的。"
-
 msgid "Start source completion"
 msgstr "啟動原始碼自動完成"
 
@@ -6122,9 +5990,6 @@ msgstr "開始寫點東西就能建立這個頁面"
 
 msgid "Starter content"
 msgstr "起始內容"
-
-msgid "starter pack"
-msgstr "入門套件"
 
 msgid "Starting sign-in flow"
 msgstr "正在啟動登入流程"
@@ -6170,9 +6035,6 @@ msgstr ""
 
 msgid "Style"
 msgstr "樣式"
-
-msgid "Subfolder name"
-msgstr "子資料夾名稱"
 
 msgid "Suggestion menu navigation"
 msgstr "建議選單導覽"
@@ -6297,9 +6159,6 @@ msgstr "tag-name"
 msgid "Tags matching \"{tagListQuery}\""
 msgstr "符合「{tagListQuery}」的標籤"
 
-msgid "Take a piece of writing from a rough idea to a finished draft to something you're ready to share. Good for blog posts, essays, or anything you want to move through clear stages."
-msgstr "把一段文字從粗略的想法帶到完成的初稿，再到可以拿出去分享的成品。適合部落格文章、隨筆，或任何你想分階段推進的寫作。"
-
 msgid "Task list"
 msgstr "工作清單"
 
@@ -6377,9 +6236,6 @@ msgstr "用這個範本建立的每份文件會得到的 <0>type</0>（例如 <1
 
 msgid "The address must start with https://."
 msgstr ""
-
-msgid "The agent's persona, values, and voice."
-msgstr "代理的人設、價值觀和語氣。"
 
 msgid "The AI chat could not be loaded."
 msgstr ""
@@ -6461,9 +6317,6 @@ msgstr "檔案已還原為較舊的版本。目前版本是 GitQuire 保護的�
 
 msgid "The file was restored to an older version. Open it to choose which version to keep."
 msgstr "檔案已還原為較舊的版本。開啟它以選擇要保留的版本。"
-
-msgid "The folders and templates are already here, so there's nothing to add."
-msgstr "資料夾和範本都已經在這裡了，沒有東西要加。"
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "公式 <0>c = √(a² + b²)</0> 會以行內形式顯示。"
@@ -6717,9 +6570,6 @@ msgstr ""
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
 
-msgid "This pack is already set up here."
-msgstr "這個套件在這裡已經設定好了。"
-
 msgid "This page"
 msgstr "本頁"
 
@@ -6930,9 +6780,6 @@ msgstr "樹狀檢視選項"
 msgid "Try again"
 msgstr "再試一次"
 
-msgid "Turn it off any time in Settings."
-msgstr "隨時在“設定”中將其關閉。"
-
 msgid "Turn off"
 msgstr ""
 
@@ -6941,9 +6788,6 @@ msgstr "關閉自動同步"
 
 msgid "Turn off Only markdown files"
 msgstr "關閉「只顯示 markdown 檔案」"
-
-msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
-msgstr "把你讀過的東西變成清楚可信的文章。先存下來源，弄懂它的意思，再留下最終版本，之後就能放心引用。"
 
 msgid "Type"
 msgstr "類型"
@@ -7143,9 +6987,6 @@ msgstr "每個資料夾名稱中最多使用一次 {filenameVariable}。"
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "使用小寫的 .yaml 或 .yml 副檔名"
 
-msgid "Use a starter pack"
-msgstr "用入門套件"
-
 msgid "Use another address"
 msgstr ""
 
@@ -7276,17 +7117,8 @@ msgstr ""
 msgid "Webhook address"
 msgstr ""
 
-msgid "What gets created"
-msgstr "會建立什麼"
-
-msgid "What is a starter pack?"
-msgstr "什麼是入門套件？"
-
 msgid "What should reviewers look at?"
 msgstr ""
-
-msgid "What the agent may read, write, and surface."
-msgstr "代理可以讀取、寫入和呈現的內容。"
 
 msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
 msgstr ""
@@ -7306,17 +7138,11 @@ msgstr ""
 msgid "When someone mentions you in a comment or an action item, it shows up under the @ button. You can also get it by email. This setting is the same in all wikis you open with this account."
 msgstr ""
 
-msgid "When the agent runs its scheduled work."
-msgstr "代理執行排程工作的時間。"
-
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
-
-msgid "Where should it live?"
-msgstr "它應該放在哪裡？"
 
 msgid "Where this wiki posts"
 msgstr ""
@@ -7332,9 +7158,6 @@ msgstr "空白字元"
 
 msgid "Who should review?"
 msgstr ""
-
-msgid "Who you are, so the agent has your context."
-msgstr "你是誰，好讓代理知道你的背景。"
 
 msgid "Whole wiki"
 msgstr ""
