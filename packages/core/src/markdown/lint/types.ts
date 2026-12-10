@@ -1,7 +1,6 @@
 import type { BrokenLinkReason } from '../../schemas/api/agent-write.ts';
-import type { OkfRuleId } from './okf-rule-meta.ts';
 
-export const LINT_PLUGIN_IDS = ['frontmatter', 'okf'] as const;
+export const LINT_PLUGIN_IDS = ['frontmatter'] as const;
 export type LintPluginId = (typeof LINT_PLUGIN_IDS)[number];
 
 export type LintSeverity = 'error' | 'warning' | 'info' | 'hint';
@@ -96,9 +95,4 @@ export interface ResolvedFrontmatterSchemaEntry extends FrontmatterSchemaMapping
 export interface FrontmatterSlice {
   enabled: boolean;
   schemas: ResolvedFrontmatterSchemaEntry[];
-}
-
-export interface OkfSlice {
-  enabled: boolean;
-  rules?: Partial<Record<OkfRuleId, boolean>>;
 }

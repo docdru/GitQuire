@@ -587,22 +587,6 @@ export async function agentPatch(
   return { ok: true };
 }
 
-export async function agentUndo(
-  port: number,
-  opts: { docName?: string; connectionId: string; scope?: 'last' | 'session' },
-): Promise<void> {
-  const res = await fetch(`http://127.0.0.1:${port}/api/agent-undo`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      docName: opts.docName,
-      connectionId: opts.connectionId,
-      scope: opts.scope ?? 'last',
-    }),
-  });
-  if (!res.ok) throw new Error(`agent-undo failed: ${res.status}`);
-}
-
 export async function testReset(port: number, docName?: string): Promise<void> {
   const url = docName
     ? `http://127.0.0.1:${port}/api/test-reset?docName=${encodeURIComponent(docName)}`

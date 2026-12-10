@@ -270,17 +270,6 @@ function SettingsDialogFrame({
                 t({ message: 'git host', context: 'settings search keyword' }),
               ],
             },
-            {
-              id: 'host-tokens',
-              label: t`Other Git hosts`,
-              anchor: 'section:host-tokens',
-              keywords: [
-                t({ message: 'token', context: 'settings search keyword' }),
-                t({ message: 'GitLab', context: 'settings search keyword' }),
-                t({ message: 'Bitbucket', context: 'settings search keyword' }),
-                t({ message: 'git host', context: 'settings search keyword' }),
-              ],
-            },
           ] satisfies SidebarSubsection[],
         },
         { id: 'user-plugins-manage', label: t`Plugins` },

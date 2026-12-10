@@ -21,7 +21,6 @@ import { type FC, useEffect, useRef, useState } from 'react';
 import { AgentIcon } from '@/components/icons/AgentIcon';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { useDocumentContext } from '@/editor/DocumentContext';
 import type { AwarenessUser } from './identity.ts';
 import type { AgentParticipant, HumanParticipant, Participant, usePresence } from './use-presence';
 
@@ -158,17 +157,11 @@ function useWritingPulse(mode: AgentPresenceEntry['mode']): boolean {
 function AgentAvatar({
   participant,
   crossDoc,
-  scoped,
-  onClickAgent,
 }: {
   participant: AgentParticipant;
   crossDoc: boolean;
-  scoped: boolean;
-  onClickAgent: (connectionId: string, targetDoc: string | null) => void;
 }) {
-  const { t } = useLingui();
-  const { activeDocName } = useDocumentContext();
-  const { presence, agentId } = participant;
+  const { presence } = participant;
   const tooltipName = agentTooltipName(presence);
   const heldWriting = useWritingPulse(presence.mode);
   const writing = !crossDoc && heldWriting;
@@ -178,43 +171,18 @@ function AgentAvatar({
       ? presence.currentDoc
       : null;
 
-  const interactive = activeDocName !== null || realCurrentDoc !== null;
-
   const sharedClasses = [
-    'inline-flex size-7 shrink-0 items-center justify-center rounded-full ring-2',
-    interactive ? 'cursor-pointer' : 'cursor-default opacity-50',
-    scoped ? 'ring-primary ring-offset-2 ring-offset-background' : 'ring-background',
-    writing && !scoped ? 'ring-primary/40 animate-pulse' : '',
+    'inline-flex size-7 shrink-0 items-center justify-center rounded-full ring-2 ring-background',
+    writing ? 'ring-primary/40 animate-pulse' : '',
   ]
     .filter(Boolean)
     .join(' ');
-  const dataAttrs = {
-    'data-presence-badge': 'agent',
-    'data-presence-mode': presence.mode,
-    'data-presence-crossdoc': crossDoc ? 'true' : undefined,
-    'data-presence-scoped': scoped ? 'true' : undefined,
-    'data-presence-inert': interactive ? undefined : 'true',
-  };
 
-  const ariaLabel =
-    crossDoc && realCurrentDoc
-      ? t`Open activity panel for ${tooltipName}, editing ${realCurrentDoc}`
-      : t`Open activity panel for ${tooltipName}`;
-
-  const avatar = interactive ? (
-    <button
-      type="button"
-      {...dataAttrs}
-      aria-label={ariaLabel}
-      className={sharedClasses}
-      style={{ backgroundColor: presence.color }}
-      onClick={() => onClickAgent(agentId, realCurrentDoc)}
-    >
-      <AgentIcon icon={presence.icon} width={16} height={16} className="text-white" aria-hidden />
-    </button>
-  ) : (
+  const avatar = (
     <div
-      {...dataAttrs}
+      data-presence-badge="agent"
+      data-presence-mode={presence.mode}
+      data-presence-crossdoc={crossDoc ? 'true' : undefined}
       role="img"
       aria-label={tooltipName}
       className={sharedClasses}
@@ -243,14 +211,10 @@ function OverflowChip({
   count,
   remainder,
   crossDoc,
-  scopedAgentId,
-  onClickAgent,
 }: {
   count: number;
   remainder: Participant[];
   crossDoc: boolean;
-  scopedAgentId: string | null;
-  onClickAgent: (connectionId: string, targetDoc: string | null) => void;
 }) {
   const overflowLabel = crossDoc
     ? plural(count, {
@@ -279,15 +243,7 @@ function OverflowChip({
                 <HumanAvatar key={p.clientId} user={p.user} mode={p.mode} tabCount={p.tabCount} />
               );
             }
-            return (
-              <AgentAvatar
-                key={p.agentId}
-                participant={p}
-                crossDoc={crossDoc}
-                scoped={scopedAgentId === p.agentId}
-                onClickAgent={onClickAgent}
-              />
-            );
+            return <AgentAvatar key={p.agentId} participant={p} crossDoc={crossDoc} />;
           })}
         </div>
       </PopoverContent>
@@ -295,29 +251,14 @@ function OverflowChip({
   );
 }
 
-function renderParticipant(
-  p: Participant,
-  onClickAgent: (connectionId: string, targetDoc: string | null) => void,
-  crossDoc: boolean,
-  scopedAgentId: string | null,
-) {
+function renderParticipant(p: Participant, crossDoc: boolean) {
   if (p.kind === 'human') {
     return <HumanAvatar key={p.clientId} user={p.user} mode={p.mode} tabCount={p.tabCount} />;
   }
-  return (
-    <AgentAvatar
-      key={p.agentId}
-      participant={p}
-      crossDoc={crossDoc}
-      scoped={scopedAgentId === p.agentId}
-      onClickAgent={onClickAgent}
-    />
-  );
+  return <AgentAvatar key={p.agentId} participant={p} crossDoc={crossDoc} />;
 }
 
 export function PresenceBar({ current, crossDoc }: ReturnType<typeof usePresence>) {
-  const { openActivityPanel, docPanelMode, docPanelAgentId } = useDocumentContext();
-
   if (current.length === 0 && crossDoc.length === 0) return null;
 
   const currentPrimary = current.slice(0, M_CURRENT_PRIMARY);
@@ -325,34 +266,27 @@ export function PresenceBar({ current, crossDoc }: ReturnType<typeof usePresence
   const crossDocPrimary = crossDoc.slice(0, K_CROSSDOC_PRIMARY);
   const crossDocRemainder = crossDoc.slice(K_CROSSDOC_PRIMARY);
 
-  const onClickAgent = openActivityPanel;
-  const scopedAgentId = docPanelMode === 'agent' ? docPanelAgentId : null;
-
   return (
     <div data-slot="presence-bar" className="flex items-center px-1 py-1.5">
       <div className="flex items-center gap-1.5" data-presence-section="current">
-        {currentPrimary.map((p) => renderParticipant(p, onClickAgent, false, scopedAgentId))}
+        {currentPrimary.map((p) => renderParticipant(p, false))}
         {currentRemainder.length > 0 ? (
           <OverflowChip
             count={currentRemainder.length}
             remainder={currentRemainder}
             crossDoc={false}
-            scopedAgentId={scopedAgentId}
-            onClickAgent={onClickAgent}
           />
         ) : null}
       </div>
 
       {crossDoc.length > 0 ? (
         <div className="ml-1.5 flex items-center gap-1.5" data-presence-section="crossdoc">
-          {crossDocPrimary.map((p) => renderParticipant(p, onClickAgent, true, scopedAgentId))}
+          {crossDocPrimary.map((p) => renderParticipant(p, true))}
           {crossDocRemainder.length > 0 ? (
             <OverflowChip
               count={crossDocRemainder.length}
               remainder={crossDocRemainder}
               crossDoc={true}
-              scopedAgentId={scopedAgentId}
-              onClickAgent={onClickAgent}
             />
           ) : null}
         </div>

@@ -10,12 +10,10 @@ import {
   rawRequest,
 } from './composition-rig.test-helper.ts';
 
-const READS = ['/api/agent-activity', '/api/agent-burst-diff'];
 const WRITES = [
   '/api/agent-write-md',
   '/api/frontmatter-patch',
   '/api/agent-patch',
-  '/api/agent-undo',
   '/api/save-version',
   '/api/rollback',
 ];
@@ -47,7 +45,7 @@ afterAll(async () => {
 
 test('native ownership is exclusive and the remaining legacy registry matches its explicit owners', () => {
   for (const server of [enabled, disabled]) {
-    for (const path of [...READS, ...WRITES, ...LINT_WRITES, '/api/asset', '/api/asset-text'])
+    for (const path of [...WRITES, ...LINT_WRITES, '/api/asset', '/api/asset-text'])
       expect(server.serverInstance.nativeApi.paths.filter((entry) => entry === path)).toHaveLength(
         1,
       );
@@ -67,14 +65,7 @@ test('native ownership is exclusive and the remaining legacy registry matches it
 });
 
 test('ingress rejects every migrated route before method or malformed-body admission', async () => {
-  for (const path of [
-    ...READS,
-    ...WRITES,
-    ...LINT_WRITES,
-    ...TEST_PATHS,
-    '/api/asset',
-    '/api/asset-text',
-  ]) {
+  for (const path of [...WRITES, ...LINT_WRITES, ...TEST_PATHS, '/api/asset', '/api/asset-text']) {
     for (const [headers, type] of [
       [{ Host: 'evil.example' }, 'urn:ok:error:host-not-allowed'],
       [{ Origin: 'https://evil.example' }, 'urn:ok:error:invalid-origin'],
@@ -97,8 +88,7 @@ test('ingress rejects every migrated route before method or malformed-body admis
 });
 
 test('methods, preflight, HEAD and request IDs retain the transport contracts', async () => {
-  for (const path of [...READS, ...WRITES, ...LINT_WRITES, ...TEST_PATHS]) {
-    const allowed = READS.includes(path) ? 'GET' : 'POST';
+  for (const path of [...WRITES, ...LINT_WRITES, ...TEST_PATHS]) {
     const wrong = await rawRequest(enabled.port, path, {
       method: 'PATCH',
       headers: {
@@ -108,7 +98,7 @@ test('methods, preflight, HEAD and request IDs retain the transport contracts', 
       body: '{',
     });
     expect(wrong.status, `${path}: ${wrong.body}`).toBe(405);
-    expect(wrong.headers.allow).toBe(allowed);
+    expect(wrong.headers.allow).toBe('POST');
     expect(wrong.headers['x-request-id']).toBe('spine-method');
     expect(wrong.headers['access-control-allow-origin']).toBe('http://localhost:5173');
     expect(parseProblem(wrong.body).type).toBe('urn:ok:error:method-not-allowed');

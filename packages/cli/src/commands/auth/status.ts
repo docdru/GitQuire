@@ -3,7 +3,7 @@ import { Command } from 'commander';
 import { describeAuthFailure } from '../../auth/describe-auth-error.ts';
 import { detectGh } from '../../auth/gh-detect.ts';
 import type { TokenStore } from '../../auth/token-store.ts';
-import { resolveStatusHost, tokenCommandLine } from './validate-host.ts';
+import { resolveStatusHost } from './validate-host.ts';
 
 interface StatusOptions {
   host: string;
@@ -67,7 +67,7 @@ export async function resolveStoredEntryStatus(
 
 export function formatStoredEntryStatus(outcome: StoredEntryOutcome, host: string): string {
   if (outcome.unverified !== true) {
-    return `No token stored for ${host}. Store one with:\n\n${tokenCommandLine(host)}`;
+    return `No token stored for ${host}.`;
   }
   return (
     `Token stored for ${outcome.login} on ${host}. ${host} is not a GitHub host, so ` +

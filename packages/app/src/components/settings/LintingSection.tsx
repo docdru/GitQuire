@@ -3,17 +3,10 @@ import { humanFormat } from '@gitquire/core/config/errors';
 import type { ConfigPatch } from '@gitquire/core/config/schema';
 import {
   type AppliesToPatternSummary,
-  assertNeverOkfRuleGroupId,
-  assertNeverOkfRuleId,
   type FrontmatterSchemaMapping,
   findZeroMatchAppliesToPatterns,
   isFrontmatterSchemaAsset,
-  isOkfRuleEnabled,
   type LintPluginId,
-  OKF_RULE_GROUPS,
-  OKF_RULE_IDS,
-  type OkfRuleGroupId,
-  type OkfRuleId,
   summarizeAppliesTo,
 } from '@gitquire/core/markdown/lint';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
@@ -38,7 +31,6 @@ import {
 } from '@/editor/lint-config-client';
 import { useConfigContext } from '@/lib/config-provider';
 import { hashFromAssetPath } from '@/lib/doc-hash';
-import { isLintPluginOffered } from '@/lib/gitquire/settings-visibility';
 import { requestSchemaFieldsView } from '@/lib/schema-fields-view-intent';
 import { countMatchingDocs } from './applies-to-folder-globs';
 import { AppliesToFolderPicker } from './applies-to-folder-picker';
@@ -82,8 +74,6 @@ function PluginManageDescription({ id }: { id: LintPluginId }) {
           Validate document frontmatter against JSON Schema files, scoped to doc sets by glob.
         </Trans>
       );
-    case 'okf':
-      return <Trans>Keeps your knowledge base aligned with the Open Knowledge Format.</Trans>;
   }
 }
 
@@ -109,7 +99,7 @@ export function ProjectPluginsManageSection() {
       </SettingsSectionHeader>
 
       <div className="divide-y rounded-md border" data-testid="settings-plugins-list">
-        {LINT_PLUGIN_META.filter(isLintPluginOffered).map((plugin) => {
+        {LINT_PLUGIN_META.map((plugin) => {
           const on = contentRules?.[plugin.id]?.enabled === true;
           const descriptionId = `settings-plugin-toggle-${plugin.id}-description`;
           return (
@@ -217,202 +207,6 @@ function pluginDocUrl(id: LintPluginId): string | undefined {
 
 function pluginIsBeta(id: LintPluginId): boolean {
   return LINT_PLUGIN_META.find((plugin) => plugin.id === id)?.beta === true;
-}
-
-function OkfRuleDescription({ id }: { id: OkfRuleId }) {
-  switch (id) {
-    case 'no-wiki-links':
-      return (
-        <Trans>
-          Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves
-          nothing and shows the brackets.
-        </Trans>
-      );
-    case 'log-shape':
-      return (
-        <Trans>
-          In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many
-          titles you use, and whether entries are bullets, is up to you.
-        </Trans>
-      );
-    case 'index-shape':
-      return (
-        <Trans>
-          In an index document: entries sit under a section heading and each one carries a link.
-          Prose around the lists is fine.
-        </Trans>
-      );
-    case 'reserved-casing':
-      return (
-        <Trans>
-          Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem,
-          Index.md is read as an ordinary document and loses its meaning.
-        </Trans>
-      );
-    case 'frontmatter-required':
-      return (
-        <Trans>
-          Every concept document carries a non-empty type. This is the whole of OKF's conformance
-          floor — a document with only a type is fully conformant.
-        </Trans>
-      );
-    case 'frontmatter-recommended':
-      return (
-        <Trans>
-          The shapes of title, description, resource, and tags when you use them. None are required;
-          declaring one only pins its type, so tags written as a comma-separated string is flagged.
-        </Trans>
-      );
-    case 'frontmatter-provenance':
-      return (
-        <Trans>
-          The provenance, trust, and lifecycle families: sources, generated, verified, status, and
-          stale_after. Every field is optional, and absence is never an error.
-        </Trans>
-      );
-    case 'frontmatter-computation':
-      return (
-        <Trans>
-          The attested-computation contract. Only applies to documents typed Attested Computation,
-          where OKF requires a runtime; ordinary concepts are unaffected.
-        </Trans>
-      );
-    case 'frontmatter-reserved-index':
-      return (
-        <Trans>
-          Index documents carry no frontmatter, except the one at your knowledge base's root. Log
-          documents are not covered — OKF does not constrain their frontmatter.
-        </Trans>
-      );
-    case 'frontmatter-root-index':
-      return (
-        <Trans>
-          On the root index, okf_version is written as a quoted string like "0.2". Unquoted, YAML
-          reads it as a number and 0.10 silently becomes 0.1.
-        </Trans>
-      );
-    case 'project-no-mdx':
-      return (
-        <Trans>
-          Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and
-          if a .md of the same name exists, reads that one instead.
-        </Trans>
-      );
-    default:
-      return assertNeverOkfRuleId(id);
-  }
-}
-
-function OkfGroupLabel({ id }: { id: OkfRuleGroupId }) {
-  switch (id) {
-    case 'structure':
-      return <Trans>Document structure</Trans>;
-    case 'frontmatter':
-      return <Trans>Frontmatter</Trans>;
-    case 'project':
-      return <Trans>Project</Trans>;
-    default:
-      return assertNeverOkfRuleGroupId(id);
-  }
-}
-
-function OkfGroupNote({ id }: { id: OkfRuleGroupId }) {
-  if (id !== 'project') return null;
-  return (
-    <p className="text-sm text-muted-foreground">
-      <Trans>
-        This one needs to see your files, not just the open document, so it appears when you run a
-        project audit rather than while you type.
-      </Trans>
-    </p>
-  );
-}
-
-export function OkfPluginSection() {
-  const { t } = useLingui();
-  const { contentRules, bindingReady, write } = useLinterConfig();
-  const rules = contentRules?.okf?.rules;
-  const enabledCount = OKF_RULE_IDS.filter((id) => isOkfRuleEnabled(rules, id)).length;
-
-  function toggleRule(id: OkfRuleId, next: boolean): void {
-    const rules: Partial<Record<OkfRuleId, boolean | null>> = {};
-    rules[id] = next ? null : false;
-    if (write({ okf: { rules } })) {
-      emitLintConfigChanged();
-    }
-  }
-
-  return (
-    <section
-      aria-labelledby="settings-plugin-okf-title"
-      className="space-y-4"
-      data-testid="settings-plugin-okf"
-    >
-      <SettingsSectionHeader
-        titleId="settings-plugin-okf-title"
-        title="OKF"
-        scope="project"
-        beta={pluginIsBeta('okf')}
-        docUrl={pluginDocUrl('okf')}
-      >
-        <Trans>Keeps your knowledge base aligned with the Open Knowledge Format.</Trans>
-      </SettingsSectionHeader>
-
-      <div className="flex items-center justify-between">
-        <h4 className="text-sm font-medium">
-          <Trans>Rules</Trans>
-        </h4>
-        <span className="text-xs text-muted-foreground">
-          <Trans>
-            {enabledCount}/{OKF_RULE_IDS.length} on
-          </Trans>
-        </span>
-      </div>
-
-      <div className="space-y-4" data-testid="settings-okf-rules-list">
-        {OKF_RULE_GROUPS.map((group) => (
-          <div
-            key={group.id}
-            className="space-y-2"
-            data-testid={`settings-okf-rule-group-${group.id}`}
-          >
-            <h5 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              <OkfGroupLabel id={group.id} />
-            </h5>
-            <OkfGroupNote id={group.id} />
-            <div className="divide-y rounded-md border">
-              {group.ids.map((id) => {
-                const on = isOkfRuleEnabled(rules, id);
-                return (
-                  <div key={id} className="flex items-center justify-between gap-3 px-3 py-2">
-                    <div className="min-w-0">
-                      <Label
-                        htmlFor={`settings-okf-rule-toggle-${id}`}
-                        className="text-sm font-medium"
-                      >
-                        {id}
-                      </Label>
-                      <p className="text-sm text-muted-foreground">
-                        <OkfRuleDescription id={id} />
-                      </p>
-                    </div>
-                    <Switch
-                      id={`settings-okf-rule-toggle-${id}`}
-                      checked={on}
-                      disabled={!bindingReady}
-                      onCheckedChange={(next) => toggleRule(id, next)}
-                      aria-label={on ? t`Disable ${id}` : t`Enable ${id}`}
-                      data-testid={`settings-okf-rule-toggle-${id}`}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
 }
 
 function appliesToList(appliesTo: FrontmatterSchemaMapping['appliesTo']): string[] {

@@ -3,20 +3,11 @@ import {
   selectApplicableFrontmatterSchemas,
   validateFrontmatterSource,
 } from './frontmatter-validate.ts';
-import {
-  OKF_FRONTMATTER_ONLY_TOGGLES,
-  okfAdvertisedSchemaMappings,
-  runOkfFrontmatterRules,
-  selectOkfFrontmatterSchemas,
-} from './okf-frontmatter/registry.ts';
-import { selectEnabledOkfRules } from './okf-rules.ts';
-import { runOkfRules } from './okf-runner.ts';
 import type {
   FrontmatterSchemaMapping,
   FrontmatterSlice,
   LintDiagnostic,
   LintPluginId,
-  OkfSlice,
 } from './types.ts';
 
 export interface GoverningFrontmatterSchema {
@@ -63,30 +54,7 @@ const frontmatterPlugin: LintPlugin<'frontmatter', FrontmatterSlice> = {
   },
 };
 
-const okfPlugin: LintPlugin<'okf', OkfSlice> = {
-  id: 'okf',
-  sliceSchema: z.object({
-    enabled: z.boolean(),
-    rules: z.record(z.string(), z.boolean()).optional(),
-  }),
-  defaultSlice: { enabled: false },
-  async lint(text, slice, ctx) {
-    return [
-      ...runOkfRules(text, selectEnabledOkfRules(slice.rules), ctx.docName),
-      ...runOkfFrontmatterRules(text, slice.rules, ctx.docName),
-    ];
-  },
-  frontmatter: {
-    schemasForDoc: (slice, docName) => selectOkfFrontmatterSchemas(slice.rules, docName),
-    narrowSliceToFrontmatter: (slice) => ({
-      ...slice,
-      rules: { ...slice.rules, ...OKF_FRONTMATTER_ONLY_TOGGLES },
-    }),
-    advertisedMappings: (slice) => okfAdvertisedSchemaMappings(slice.rules),
-  },
-};
-
-export const LINT_PLUGINS = [frontmatterPlugin, okfPlugin] as const;
+export const LINT_PLUGINS = [frontmatterPlugin] as const;
 
 type LintPluginEntry = (typeof LINT_PLUGINS)[number];
 

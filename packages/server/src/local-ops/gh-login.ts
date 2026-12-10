@@ -156,9 +156,7 @@ export function runGhDeviceLoginSubprocess(
     deadlineExpired = true;
     opts.onEvent({
       type: 'error',
-      message:
-        'Could not start the browser sign-in — try updating the GitHub CLI (gh), ' +
-        'or use a personal access token instead',
+      message: 'Could not start the browser sign-in — try updating the GitHub CLI (gh)',
     });
     proc.cancel();
   }, opts.verificationDeadlineMs ?? VERIFICATION_DEADLINE_MS);

@@ -3,7 +3,6 @@ import {
   BrokenLinkSuppressionSchema,
   LocalTargetDiagnosticEvidenceSchema,
 } from '../../schemas/api/agent-write.ts';
-import type { OkfRuleId } from './okf-rule-meta.ts';
 import { LINT_PLUGINS, type LinterConfig } from './plugins.ts';
 import type { FrontmatterSchemaMapping } from './types.ts';
 import { FRONTMATTER_SCOPES } from './types.ts';
@@ -12,14 +11,9 @@ interface PersistedFrontmatterSlice {
   enabled: boolean;
   schemas?: FrontmatterSchemaMapping[];
 }
-interface PersistedOkfSlice {
-  enabled: boolean;
-  rules?: Partial<Record<OkfRuleId, boolean>>;
-}
 export interface PersistedLinterConfig {
   enabled?: boolean;
   frontmatter?: PersistedFrontmatterSlice;
-  okf?: PersistedOkfSlice;
 }
 
 export function toEffectiveBase(persisted: PersistedLinterConfig): LinterConfig {
@@ -29,10 +23,6 @@ export function toEffectiveBase(persisted: PersistedLinterConfig): LinterConfig 
       frontmatter: {
         enabled: persisted.frontmatter?.enabled ?? false,
         schemas: persisted.frontmatter?.schemas ?? [],
-      },
-      okf: {
-        enabled: persisted.okf?.enabled ?? false,
-        ...(persisted.okf?.rules === undefined ? {} : { rules: persisted.okf.rules }),
       },
     },
   };

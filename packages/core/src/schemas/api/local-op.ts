@@ -1,36 +1,5 @@
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 import { z } from 'zod';
-import { isGitCredentialHost } from '../../constants/github.ts';
-
-export const LocalOpOkInitRequestSchema = z
-  .object({
-    projectPath: z.string().min(1),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type LocalOpOkInitRequest = z.infer<typeof LocalOpOkInitRequestSchema>;
-
-export const LocalOpOkInitFailureReasonSchema = z.enum([
-  'not-a-git-worktree',
-  'init-failed',
-]) satisfies StandardSchemaV1;
-export type LocalOpOkInitFailureReason = z.infer<typeof LocalOpOkInitFailureReasonSchema>;
-
-export const LocalOpOkInitResponseSchema = z.discriminatedUnion('ok', [
-  z
-    .object({
-      ok: z.literal(true),
-      projectPath: z.string().min(1),
-    })
-    .loose(),
-  z
-    .object({
-      ok: z.literal(false),
-      reason: LocalOpOkInitFailureReasonSchema,
-      message: z.string().min(1),
-    })
-    .loose(),
-]) satisfies StandardSchemaV1;
-export type LocalOpOkInitResponse = z.infer<typeof LocalOpOkInitResponseSchema>;
 
 export const LocalOpAuthHostRequestSchema = z
   .object({
@@ -38,41 +7,6 @@ export const LocalOpAuthHostRequestSchema = z
   })
   .loose() satisfies StandardSchemaV1;
 export type LocalOpAuthHostRequest = z.infer<typeof LocalOpAuthHostRequestSchema>;
-
-export const LocalOpAuthPatRequestSchema = z
-  .object({
-    host: z.string().min(1).optional(),
-    token: z.string().min(1),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type LocalOpAuthPatRequest = z.infer<typeof LocalOpAuthPatRequestSchema>;
-
-export const LocalOpAuthPatSuccessSchema = z
-  .object({
-    host: z.string(),
-    login: z.string(),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type LocalOpAuthPatSuccess = z.infer<typeof LocalOpAuthPatSuccessSchema>;
-
-export const LocalOpAuthTokenRequestSchema = z
-  .object({
-    host: z.string().refine(isGitCredentialHost, {
-      message: 'Host must be a hostname with an optional :port, with no scheme or path',
-    }),
-    username: z.string().min(1),
-    token: z.string().min(1),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type LocalOpAuthTokenRequest = z.infer<typeof LocalOpAuthTokenRequestSchema>;
-
-export const LocalOpAuthTokenSuccessSchema = z
-  .object({
-    host: z.string(),
-    login: z.string(),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type LocalOpAuthTokenSuccess = z.infer<typeof LocalOpAuthTokenSuccessSchema>;
 
 export const LocalOpEmbeddingsSetKeyRequestSchema = z
   .object({

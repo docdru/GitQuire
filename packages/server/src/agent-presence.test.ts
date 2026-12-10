@@ -328,9 +328,9 @@ describe('AgentPresenceBroadcaster', () => {
     for (const file of files) {
       const src = readFileSync(resolve(dir, file), 'utf-8');
       const NOT_AN_AGENT_WRITE = 'presence-exempt: no CRDT write, no agent identity';
-      const handlerCallSites = [
-        ...src.matchAll(/apply(?:AgentMarkdownWrite|AgentUndo|PatchToFm)\(/g),
-      ].filter((m) => !src.slice(Math.max(0, m.index - 200), m.index).includes(NOT_AN_AGENT_WRITE));
+      const handlerCallSites = [...src.matchAll(/apply(?:AgentMarkdownWrite|PatchToFm)\(/g)].filter(
+        (m) => !src.slice(Math.max(0, m.index - 200), m.index).includes(NOT_AN_AGENT_WRITE),
+      );
       const expectedCount = handlerCallSites.length;
       totalCallSites += expectedCount;
 

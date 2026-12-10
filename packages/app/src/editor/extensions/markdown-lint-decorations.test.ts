@@ -17,15 +17,28 @@ import {
 } from '../scroll-restore-coordination.ts';
 import { MarkdownLintDecorations, mapDiagnosticsToBlocks } from './markdown-lint-decorations.ts';
 
+const bodyDiagnostics = vi.hoisted(() => ({ value: null as LintDiagnostic[] | null }));
+
+vi.mock('@gitquire/core/markdown/lint', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@gitquire/core/markdown/lint')>();
+  return {
+    ...actual,
+    lintDocument: (...args: Parameters<typeof actual.lintDocument>) =>
+      bodyDiagnostics.value === null
+        ? actual.lintDocument(...args)
+        : Promise.resolve(bodyDiagnostics.value),
+  };
+});
+
 const md = new MarkdownManager({ extensions: coreExtensions });
 
 function diag(line: number, over: Partial<LintDiagnostic> = {}): LintDiagnostic {
   return {
     range: { start: { line: line - 1, character: 0 }, end: { line: line - 1, character: 1 } },
     severity: 'warning',
-    source: 'okf',
-    code: 'no-wiki-links',
-    message: 'No wiki links',
+    source: 'frontmatter',
+    code: 'required',
+    message: 'Missing owner',
     ...over,
   };
 }
@@ -367,7 +380,10 @@ describe('hover callout — keyboard dismissal unwinds the pointer grace', () =>
     enabled: true,
     plugins: {
       ...DEFAULT_LINTER_CONFIG.plugins,
-      okf: { enabled: true },
+      frontmatter: {
+        enabled: true,
+        schemas: [{ file: 'owner.schema.json', schema: { type: 'object', required: ['owner'] } }],
+      },
     },
   };
   let editor: Editor | null = null;
@@ -376,6 +392,7 @@ describe('hover callout — keyboard dismissal unwinds the pointer grace', () =>
   let originalElementFromPoint: PropertyDescriptor | undefined;
 
   beforeEach(() => {
+    bodyDiagnostics.value = [diag(5)];
     originalFetch = globalThis.fetch;
     globalThis.fetch = vi.fn(async () =>
       Response.json({ effective: ENABLED_CONFIG }),
@@ -402,6 +419,7 @@ describe('hover callout — keyboard dismissal unwinds the pointer grace', () =>
   });
 
   afterEach(() => {
+    bodyDiagnostics.value = null;
     editor?.destroy();
     editor = null;
     host?.remove();
@@ -451,7 +469,10 @@ describe('decoration recovery after a content-equal rebuild', () => {
     enabled: true,
     plugins: {
       ...DEFAULT_LINTER_CONFIG.plugins,
-      okf: { enabled: true },
+      frontmatter: {
+        enabled: true,
+        schemas: [{ file: 'owner.schema.json', schema: { type: 'object', required: ['owner'] } }],
+      },
     },
   };
   let editor: Editor | null = null;
@@ -459,6 +480,7 @@ describe('decoration recovery after a content-equal rebuild', () => {
   let originalFetch: typeof globalThis.fetch;
 
   beforeEach(() => {
+    bodyDiagnostics.value = [diag(5)];
     originalFetch = globalThis.fetch;
     globalThis.fetch = vi.fn(async () =>
       Response.json({ effective: ENABLED_CONFIG }),
@@ -476,6 +498,7 @@ describe('decoration recovery after a content-equal rebuild', () => {
   });
 
   afterEach(() => {
+    bodyDiagnostics.value = null;
     editor?.destroy();
     editor = null;
     host?.remove();

@@ -87,7 +87,6 @@ function lintConfigWith(plugins: { frontmatter: boolean }): unknown {
       enabled: true,
       plugins: {
         frontmatter: { enabled: plugins.frontmatter, schemas: [] },
-        okf: { enabled: false },
       },
     },
     configProblems: [],

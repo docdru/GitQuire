@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { SidebarGroup } from '@/components/settings/settings-sidebar-types';
-import {
-  isLintPluginOffered,
-  isWikiAdminSetting,
-  withoutHiddenSettings,
-} from './settings-visibility';
+import { isWikiAdminSetting, withoutHiddenSettings } from './settings-visibility';
 
 const groups: SidebarGroup[] = [
   {
@@ -63,12 +59,5 @@ describe('isWikiAdminSetting', () => {
     for (const id of ['preferences', 'hotkeys', 'agent-connections', 'plugin:theme']) {
       expect(isWikiAdminSetting(id)).toBe(false);
     }
-  });
-});
-
-describe('isLintPluginOffered', () => {
-  test('hides the inherited Open Knowledge Format plugin', () => {
-    expect(isLintPluginOffered({ id: 'okf' })).toBe(false);
-    expect(isLintPluginOffered({ id: 'frontmatter' })).toBe(true);
   });
 });

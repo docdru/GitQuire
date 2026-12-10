@@ -182,26 +182,9 @@
     }
   }
 
-  /* Undo button nudge — scale + glow when transitioning to enabled */
-  @keyframes undo-ready {
-    0% {
-      transform: scale(0.95);
-      box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-    }
-    40% {
-      transform: scale(1.02);
-      box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.15);
-    }
-    100% {
-      transform: scale(1);
-      box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-    }
-  }
-
   --animate-agent-flash: agent-flash 2s var(--ease-out-strong) forwards;
   --animate-agent-insert-flash: agent-insert-flash 1.4s var(--ease-out-strong) forwards;
   --animate-agent-breathing: agent-breathing 2.4s ease-in-out infinite;
-  --animate-undo-ready: undo-ready 600ms var(--ease-out-strong) forwards;
 
   @keyframes agent-ready-settle {
     from {
@@ -3074,13 +3057,6 @@ body[data-editor-tab-dragging] * {
   }
 }
 
-/* Undo button — scale nudge + glow ring when transitioning to enabled.
-   The `data-undo-state` attribute is set by AgentUndoButton based on canUndo polling.
-   The animation only fires when state transitions from 'disabled' to 'ready' — not on every render. */
-[data-undo-state="ready"][data-undo-just-enabled="true"] {
-  animation: undo-ready 600ms var(--ease-out-strong) forwards;
-}
-
 /* Button press feedback — every interactive button gets scale(0.97) on :active.
    Emil principle: "Buttons must feel responsive to press." */
 button {
@@ -3348,9 +3324,6 @@ button:active:not(:disabled) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-undo-state="ready"][data-undo-just-enabled="true"] {
-    animation: none;
-  }
   button:active:not(:disabled) {
     transform: none;
   }
@@ -5872,21 +5845,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   }
 }
 
-@keyframes undo-ready-dark {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-  }
-  40% {
-    transform: scale(1.02);
-    box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.3);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-  }
-}
-
 /* Full motion only: under reduced motion the agent flash is the accent-bar
    fade in both themes. */
 @media (prefers-reduced-motion: no-preference) {
@@ -5913,10 +5871,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
    still stands). */
 .dark .ok-landing-flash {
   animation-name: agent-flash-dark;
-}
-
-.dark [data-undo-state="ready"][data-undo-just-enabled="true"] {
-  animation-name: undo-ready-dark;
 }
 
 /* ========================================================================

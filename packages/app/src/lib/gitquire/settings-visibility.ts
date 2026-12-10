@@ -47,9 +47,3 @@ export function isWikiAdminSetting(itemId: string): boolean {
   if (WIKI_ADMIN_ITEMS.has(itemId)) return true;
   return itemId.startsWith('plugin:') && !PERSONAL_PLUGIN_ITEMS.has(itemId);
 }
-
-const HIDDEN_LINT_PLUGINS = new Set(['okf']);
-
-export function isLintPluginOffered(plugin: { id: string }): boolean {
-  return !HIDDEN_LINT_PLUGINS.has(plugin.id);
-}

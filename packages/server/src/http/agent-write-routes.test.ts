@@ -58,7 +58,6 @@ function buildGroup(overrides: Partial<Deps> = {}) {
     flushDocToGit: notDispatched,
     flushGitCommit: undefined,
     commitOkArtifactWrite: notDispatched,
-    isSafeDocName: notDispatched,
     shadowRef: undefined,
     getPrincipal: undefined,
     contentRoot: undefined,
@@ -78,21 +77,18 @@ const WRITES = [
   '/api/agent-write-md',
   '/api/frontmatter-patch',
   '/api/agent-patch',
-  '/api/agent-undo',
   '/api/save-version',
   '/api/rollback',
 ];
-const READS = ['/api/agent-activity', '/api/agent-burst-diff'];
 
 describe('createAgentWriteRoutes table', () => {
-  test('registers exactly the eight agent-write paths', () => {
-    expect([...buildGroup().paths].sort()).toEqual([...WRITES, ...READS].sort());
+  test('registers exactly the five agent-write paths', () => {
+    expect([...buildGroup().paths].sort()).toEqual([...WRITES].sort());
   });
 
-  test('classifies the six writes as mutating and the two reads as non-mutating', () => {
+  test('classifies all five writes as mutating', () => {
     const { table } = buildGroup();
     for (const path of WRITES) expect(table.isMutating(path), path).toBe(true);
-    for (const path of READS) expect(table.isMutating(path), path).toBe(false);
   });
 });
 

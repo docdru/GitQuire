@@ -101,8 +101,7 @@ export type GqPackId =
   | 'plain-notes'
   | 'worldbuilding'
   | 'writing-pipeline'
-  | 'entity-vault'
-  | 'okf';
+  | 'entity-vault';
 
 export interface GqSeedPackFolderInfo {
   path: string;
@@ -153,17 +152,6 @@ export type GqLocalOpAuthEvent =
       avatarUrl?: string;
     }
   | { type: 'error'; message: string };
-
-export type GqLocalOpCloneEvent =
-  | { type: 'progress'; phase: string; pct: number }
-  | { type: 'complete'; dir: string }
-  | { type: 'branch-fallback'; branch: string }
-  | {
-      type: 'error';
-      message: string;
-      code?: 'unsafe-symlinks';
-      refusedSymlinkPaths?: string[];
-    };
 
 export type GqLocalOpAuthStatusResponse =
   | {

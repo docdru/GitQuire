@@ -789,7 +789,7 @@ export const ConfigSchema = z.looseObject({
               reload: 'live',
               defaultScope: 'project',
               description:
-                'Detect content the bridge silently dropped at its reconciliation boundary (an Observer-A apply arm or a paired agent-undo derive) and write a recovery checkpoint plus a content-free loss event. Detection only — never blocks a write. Default ON — disable only to isolate a suspected regression.',
+                'Detect content the bridge silently dropped at its reconciliation boundary (an Observer-A apply arm or a paired agent-write or file-watcher intake) and write a recovery checkpoint plus a content-free loss event. Detection only — never blocks a write. Default ON — disable only to isolate a suspected regression.',
             })
             .default(true),
         })
@@ -1009,36 +1009,9 @@ export const ConfigSchema = z.looseObject({
             .default([]),
         })
         .default({ enabled: false, schemas: [] }),
-      okf: z
-        .object({
-          enabled: z
-            .boolean()
-            .register(fieldRegistry, {
-              scope: 'project',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project',
-              description:
-                'Whether the OKF plugin (Open Knowledge Format portability + conformance rules) contributes diagnostics. Advisory warnings; never blocks a write.',
-            })
-            .default(false),
-          rules: z
-            .record(z.string(), z.boolean())
-            .register(fieldRegistry, {
-              scope: 'project',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project',
-              description:
-                'Per-rule opt-outs for the OKF plugin, keyed by rule id (e.g. no-wiki-links). Omit a rule to leave it enabled; set false to silence it while keeping the plugin on.',
-            })
-            .optional(),
-        })
-        .default({ enabled: false }),
     })
     .default({
       frontmatter: { enabled: false, schemas: [] },
-      okf: { enabled: false },
     }),
   validation: z
     .looseObject({

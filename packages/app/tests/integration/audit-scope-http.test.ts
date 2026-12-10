@@ -48,7 +48,7 @@ beforeAll(async () => {
   const contentDir = realpathSync(mkdtempSync(join(tmpdir(), 'ok-audit-scope-http-')));
   const seeds = {
     '.gitquire/config.yml':
-      'contentRules:\n  frontmatter:\n    enabled: true\n    schemas:\n      - file: ".gitquire/schemas/owner.schema.json"\n  okf:\n    enabled: true\n',
+      'contentRules:\n  frontmatter:\n    enabled: true\n    schemas:\n      - file: ".gitquire/schemas/owner.schema.json"\n',
     '.gitquire/schemas/owner.schema.json': '{"type":"object","required":["owner"]}\n',
     '.gitignore': 'ignored/\nparity/ignored.txt\n',
     'guides/solo.md': '# Solo\n\nA\ttab.\n\nSee [[scope-solo-ghost]].\n',
@@ -160,7 +160,7 @@ describe('scope parity through HTTP', () => {
         full.files[0]?.diagnostics.filter((d) => d.source === 'links').map((d) => d.linkTarget),
       ).toContain('scope-mdx-ghost');
     expect(full.files.map((file) => file.file)).toEqual([explicit]);
-    expect(full.ran).toEqual(['frontmatter', 'okf', 'links']);
+    expect(full.ran).toEqual(['frontmatter', 'links']);
     expect(hasMissingOwner(full)).toBe(true);
     expect(full.files[0]?.diagnostics.some((diagnostic) => diagnostic.source === 'links')).toBe(
       true,
@@ -229,7 +229,7 @@ describe('scope parity through HTTP', () => {
       expect(body.files).toEqual([]);
       expect(body.errorCount).toBe(0);
       expect(body.warningCount).toBe(0);
-      expect(body.ran).toEqual(['links', 'okf']);
+      expect(body.ran).toEqual(['links']);
       expect(body.warnings).toEqual([expect.stringContaining(warning)]);
     }
     const response = await fetch(`${server.baseUrl}/api/audit?path=..%2Foutside`);

@@ -39,7 +39,7 @@ async function runSessionBatch(
   return { durationMs, heapDeltaBytes };
 }
 
-describe('NFR-7: per-session UndoManager proportional cost', () => {
+describe('NFR-7: per-session agent session proportional cost', () => {
   test('N=10 sessions × 100 transacts completes within proportional bounds vs single-session baseline', async () => {
     const TRANSACTS = 100;
 

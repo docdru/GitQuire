@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react';
-import { FrontmatterPluginSection, OkfPluginSection } from './LintingSection';
+import { FrontmatterPluginSection } from './LintingSection';
 import { LINT_PLUGIN_META, type LintPluginMeta } from './lint-plugin-meta';
 
 type PluginSection = () => ReactNode;
 
 const SECTIONS: Record<LintPluginMeta['id'], PluginSection> = {
   frontmatter: FrontmatterPluginSection,
-  okf: OkfPluginSection,
 };
 
 export interface LintPluginUi extends LintPluginMeta {

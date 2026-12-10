@@ -101,33 +101,6 @@ export {
   selectApplicableFrontmatterSchemas,
 } from './frontmatter-validate.ts';
 export {
-  OKF_SCHEMA_DIR,
-  type OkfSchemaFile,
-  okfSchemaPathFor,
-  renderOkfSchemaFiles,
-} from './okf-frontmatter/materialize.ts';
-export {
-  OKF_FRONTMATTER_REGISTRY,
-  okfAdvertisedSchemaMappings,
-  runOkfFrontmatterRules,
-  selectOkfFrontmatterSchemas,
-} from './okf-frontmatter/registry.ts';
-export {
-  OKF_PROJECT_REGISTRY,
-  type OkfProjectFinding,
-  runOkfProjectRules,
-} from './okf-project/rules.ts';
-export {
-  assertNeverOkfRuleGroupId,
-  assertNeverOkfRuleId,
-  isOkfRuleEnabled,
-  OKF_RULE_GROUPS,
-  OKF_RULE_IDS,
-  type OkfRuleGroupId,
-  type OkfRuleId,
-  type OkfRuleToggles,
-} from './okf-rule-meta.ts';
-export {
   type LintPluginFailure,
   type LintPluginFailureReporter,
   summarizeLintPluginFailures,
@@ -157,7 +130,6 @@ export type {
   LocalTargetResolutionMethod,
   LocalTargetRole,
   LocalTargetSourceForm,
-  OkfSlice,
   ResolvedFrontmatterSchemaEntry,
   ValidationDiagnostic,
   ValidationSource,

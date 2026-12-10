@@ -16,7 +16,6 @@ const SCAN_ROOTS = [
 const BODY_WRITE_PRIMITIVES = new Set<string>([
   'composeAndWriteRawBody',
   'replaceRawBody',
-  'deriveFragmentFromYtext',
   'applyAgentMarkdownWrite',
   'applyDiskContentToDoc',
   'applyDiskContent',

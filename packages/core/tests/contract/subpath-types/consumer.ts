@@ -277,8 +277,6 @@ export type {
 } from '@gitquire/core/markdown/html-to-mdast';
 export type {
   AppliesToPatternSummary,
-  assertNeverOkfRuleGroupId,
-  assertNeverOkfRuleId,
   compileAppliesTo,
   countDiagnosticsBySource,
   DEFAULT_LINKS_VALIDATION,
@@ -292,7 +290,6 @@ export type {
   isAuditEmptyScopeWarning,
   isFrontmatterSchemaAsset,
   isFrontmatterScoped,
-  isOkfRuleEnabled,
   LINT_PLUGINS,
   LinksValidationSetting,
   LintConfigResponse,
@@ -302,10 +299,6 @@ export type {
   LintPluginId,
   LintPosition,
   lintDocument,
-  OKF_RULE_GROUPS,
-  OKF_RULE_IDS,
-  OkfRuleGroupId,
-  OkfRuleId,
   PersistedLinterConfig,
   SchemaParentPathSegment,
   selectFrontmatterOnlyConfig,
@@ -357,11 +350,6 @@ export type {
   PropDefString,
 } from '@gitquire/core/registry/types';
 export type {
-  ActivityAgentHeader,
-  ActivityBurst,
-  ActivityFile,
-  AgentActivitySuccessSchema,
-  AgentBurstDiffSuccessSchema,
   assertNeverSemanticQueryOutcome,
   BacklinkCountsSuccessSchema,
   BacklinkEntry,

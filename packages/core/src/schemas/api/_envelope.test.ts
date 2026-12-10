@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'vitest';
 import {
-  LocalOpCloneRequestSchema,
   PrincipalSuccessSchema,
   ProblemDetailsSchema,
   ProblemTypeSchema,
@@ -138,21 +137,6 @@ describe('ProblemTypeSchema', () => {
 
   test('accepts the local-op security gate URN tokens', () => {
     const tokens = ['urn:ok:error:loopback-required', 'urn:ok:error:invalid-origin'];
-    for (const t of tokens) {
-      const result = ProblemTypeSchema.safeParse(t);
-      expect(result.success).toBe(true);
-    }
-  });
-
-  test('accepts the local-op clone URN tokens (US-005)', () => {
-    const tokens = [
-      'urn:ok:error:url-not-allowed',
-      'urn:ok:error:dir-outside-home',
-      'urn:ok:error:concurrent-operation',
-      'urn:ok:error:clone-failed',
-      'urn:ok:error:clone-timeout',
-      'urn:ok:error:server-start-failed',
-    ];
     for (const t of tokens) {
       const result = ProblemTypeSchema.safeParse(t);
       expect(result.success).toBe(true);
@@ -376,98 +360,16 @@ describe('UploadRequestSchema', () => {
   });
 });
 
-describe('LocalOpCloneRequestSchema (US-005)', () => {
-  test('parses a valid request with url + dir', () => {
-    const result = LocalOpCloneRequestSchema.safeParse({
-      url: 'https://github.com/owner/repo',
-      dir: '~/Documents/repo',
-    });
-    expect(result.success).toBe(true);
-    if (result.success) {
-      expect(result.data.url).toBe('https://github.com/owner/repo');
-      expect(result.data.dir).toBe('~/Documents/repo');
-    }
-  });
-
-  test('preserves unknown fields for forward-compat (.loose())', () => {
-    const result = LocalOpCloneRequestSchema.safeParse({
-      url: 'git@github.com:owner/repo',
-      dir: '~/work/repo',
-      branch: 'main',
-    });
-    expect(result.success).toBe(true);
-  });
-
-  test('fails when url is missing', () => {
-    const result = LocalOpCloneRequestSchema.safeParse({ dir: '~/Documents/repo' });
-    expect(result.success).toBe(false);
-  });
-
-  test('fails when dir is missing', () => {
-    const result = LocalOpCloneRequestSchema.safeParse({ url: 'https://github.com/owner/repo' });
-    expect(result.success).toBe(false);
-  });
-
-  test('fails when url is empty', () => {
-    const result = LocalOpCloneRequestSchema.safeParse({ url: '', dir: '~/Documents/repo' });
-    expect(result.success).toBe(false);
-  });
-
-  test('fails when dir is empty', () => {
-    const result = LocalOpCloneRequestSchema.safeParse({
-      url: 'https://github.com/owner/repo',
-      dir: '',
-    });
-    expect(result.success).toBe(false);
-  });
-
-  test('rejects a leading-dash branch (git CLI flag injection)', () => {
-    const result = LocalOpCloneRequestSchema.safeParse({
-      url: 'https://github.com/owner/repo',
-      dir: '~/Documents/repo',
-      branch: '--upload-pack=evil',
-    });
-    expect(result.success).toBe(false);
-  });
-
-  test('rejects a branch containing colon (refspec separator)', () => {
-    const result = LocalOpCloneRequestSchema.safeParse({
-      url: 'https://github.com/owner/repo',
-      dir: '~/Documents/repo',
-      branch: 'HEAD:refs/heads/evil',
-    });
-    expect(result.success).toBe(false);
-  });
-
-  test('rejects a branch containing whitespace', () => {
-    const result = LocalOpCloneRequestSchema.safeParse({
-      url: 'https://github.com/owner/repo',
-      dir: '~/Documents/repo',
-      branch: 'main injected',
-    });
-    expect(result.success).toBe(false);
-  });
-
-  test('rejects a branch containing `..` segment', () => {
-    const result = LocalOpCloneRequestSchema.safeParse({
-      url: 'https://github.com/owner/repo',
-      dir: '~/Documents/repo',
-      branch: 'feat/../escape',
-    });
-    expect(result.success).toBe(false);
-  });
-});
-
 describe('StreamingProblemEventSchema (US-005, D36 c)', () => {
   test('parses a valid mid-stream error event with full ProblemDetails', () => {
     const result = StreamingProblemEventSchema.safeParse({
       type: 'error',
       problem: {
-        type: 'urn:ok:error:clone-failed',
-        title: 'Clone subprocess exited with non-zero status.',
+        type: 'urn:ok:error:auth-failed',
+        title: 'Sign-in subprocess exited with non-zero status.',
         status: 500,
         instance: 'urn:uuid:01234567-89ab-4def-8123-456789abcdef',
-        detail: 'fatal: repository not found',
+        detail: 'gh exited with status 1',
       },
     });
     expect(result.success).toBe(true);
@@ -477,9 +379,9 @@ describe('StreamingProblemEventSchema (US-005, D36 c)', () => {
     const result = StreamingProblemEventSchema.safeParse({
       type: 'error',
       problem: {
-        type: 'urn:ok:error:clone-timeout',
-        title: 'Clone timed out after 10 minutes.',
-        status: 504,
+        type: 'urn:ok:error:concurrent-operation',
+        title: 'Sign-in was replaced by a newer sign-in attempt.',
+        status: 409,
       },
     });
     expect(result.success).toBe(true);
@@ -488,7 +390,7 @@ describe('StreamingProblemEventSchema (US-005, D36 c)', () => {
   test('fails when outer type is not "error" (streaming protocol discriminator)', () => {
     const result = StreamingProblemEventSchema.safeParse({
       type: 'progress',
-      problem: { type: 'urn:ok:error:clone-failed', title: 'foo', status: 500 },
+      problem: { type: 'urn:ok:error:auth-failed', title: 'foo', status: 500 },
     });
     expect(result.success).toBe(false);
   });

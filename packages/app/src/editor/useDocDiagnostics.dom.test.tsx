@@ -32,14 +32,6 @@ const enabled: LinterConfig = {
   },
 };
 
-const frontmatterAndOkfEnabled: LinterConfig = {
-  ...enabled,
-  plugins: {
-    ...enabled.plugins,
-    okf: { ...enabled.plugins.okf, enabled: true },
-  },
-};
-
 const editableTextCases = [
   { docName: 'reference/data/glossary.csv', source: 'name,\tvalue\nfoo,bar\n' },
   { docName: 'settings.json', source: '{"name":\t"foo"}\n' },
@@ -79,22 +71,20 @@ describe('useDocDiagnostics', () => {
   });
 
   test.each(editableTextCases)(
-    '$docName stays outside frontmatter and OKF diagnostics',
+    '$docName stays outside frontmatter diagnostics',
     async ({ docName, source }) => {
       expect(isEditableTextDocFile(docName)).toBe(true);
 
       const markdownProvider = fakeProvider(source, 'notes').provider;
       const editableTextProvider = fakeProvider(source, docName).provider;
       const { result, rerender } = renderHook(
-        ({ provider }: { provider: HocuspocusProvider }) =>
-          useDocDiagnostics(provider, frontmatterAndOkfEnabled),
+        ({ provider }: { provider: HocuspocusProvider }) => useDocDiagnostics(provider, enabled),
         { initialProps: { provider: markdownProvider } },
       );
 
       await waitFor(() => {
         const sources = new Set(result.current.map((diagnostic) => diagnostic.source));
         expect(sources.has('frontmatter')).toBe(true);
-        expect(sources.has('okf')).toBe(true);
       });
 
       rerender({ provider: editableTextProvider });
@@ -104,7 +94,6 @@ describe('useDocDiagnostics', () => {
       await waitFor(() => {
         const sources = new Set(result.current.map((diagnostic) => diagnostic.source));
         expect(sources.has('frontmatter')).toBe(true);
-        expect(sources.has('okf')).toBe(true);
       });
     },
   );

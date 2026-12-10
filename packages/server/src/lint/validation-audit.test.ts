@@ -228,19 +228,15 @@ describe('runValidationAudit', () => {
     index.updateDocumentFromMarkdown('guide', source);
     localTargets.setSource('guide', source);
     admitted.add('guide');
-    const config: LinterConfig = {
-      ...lintOn,
-      plugins: { ...lintOn.plugins, okf: { enabled: true } },
-    };
 
-    const result = await runValidationAudit(createProjectValidators(deps({ baseConfig: config })), {
+    const result = await runValidationAudit(createProjectValidators(deps({ baseConfig: lintOn })), {
       targetPath: 'guide',
     });
 
     expect(result.fileCount).toBe(1);
     expect(result.files.map((file) => file.file)).toEqual(['guide.mdx']);
     expect(result.files[0]?.diagnostics.map((diagnostic) => diagnostic.source)).toEqual(
-      expect.arrayContaining(['frontmatter', 'links', 'okf']),
+      expect.arrayContaining(['frontmatter', 'links']),
     );
   });
 
@@ -319,11 +315,11 @@ describe('runValidationAudit', () => {
   });
 
   test('a validator that throws degrades to a warning without discarding the others', async () => {
-    seedDoc('dirty', DIRTY_DOC);
+    seedDoc('dirty', `${DIRTY_DOC}\nSee [[ghost]].\n`);
     const boom = {
       id: 'boom',
-      sourceFamilies: ['okf'] as const,
-      failureSourceFamily: 'okf' as const,
+      sourceFamilies: ['frontmatter'] as const,
+      failureSourceFamily: 'frontmatter' as const,
       run: async () => {
         throw new Error('kaboom');
       },
@@ -332,9 +328,9 @@ describe('runValidationAudit', () => {
     const result = await runValidationAudit([...createProjectValidators(deps()), boom]);
 
     expect(result.files.map((f) => f.file)).toEqual(['dirty.md']);
-    expect(result.files[0]?.diagnostics.some((d) => d.code === 'enum')).toBe(true);
-    expect(result.warnings).toContain('source family "okf" validation failed: kaboom');
-    expect(result.ran).toEqual(['frontmatter', 'links', 'okf']);
+    expect(result.files[0]?.diagnostics.some((d) => d.source === 'links')).toBe(true);
+    expect(result.warnings).toContain('source family "frontmatter" validation failed: kaboom');
+    expect(result.ran).toEqual(['frontmatter', 'links']);
   });
 
   test('a lint-walk failure keeps its label whatever the enabled plugin count is', async () => {
@@ -356,34 +352,11 @@ describe('runValidationAudit', () => {
 
     const twoFamilies = {
       ...lintOn,
-      plugins: { ...lintOn.plugins, okf: { enabled: true } },
+      plugins: { ...lintOn.plugins, frontmatter: { enabled: true, schemas: [] } },
     } as LinterConfig;
 
     expect(await walkFailure(lintOn)).toEqual(['validator "lint" failed: EACCES']);
     expect(await walkFailure(twoFamilies)).toEqual(['validator "lint" failed: EACCES']);
-  });
-
-  test('a project-validator failure reports under its public source family', async () => {
-    const okfOn = {
-      ...lintOn,
-      plugins: { ...lintOn.plugins, okf: { enabled: true } },
-    } as LinterConfig;
-    const validators = createProjectValidators(
-      deps({ baseConfig: okfOn, linkPolicy: linkPolicy({ links: 'off' }) }),
-    );
-    const okfProject = validators.find((validator) => validator.id === 'okf-project');
-    if (!okfProject) throw new Error('okf project validator missing');
-    const failing: ProjectValidator = {
-      ...okfProject,
-      run: async () => {
-        throw new Error('kaboom');
-      },
-    };
-
-    const result = await runValidationAudit([failing]);
-
-    expect(result.warnings).toEqual(['source family "okf" validation failed: kaboom']);
-    expect(result.ran).toEqual(['okf']);
   });
 
   test('a dead link from an admitted-but-unsaved source still names a file', async () => {
@@ -765,149 +738,6 @@ describe('local-target findings (files, images, reference-style)', () => {
       warnings: [],
     };
     expect(ValidationAuditResponseSchema.parse(legacy)).toEqual(legacy);
-  });
-});
-
-describe('the OKF project validator', () => {
-  const okfOnly: LinterConfig = {
-    ...DEFAULT_LINTER_CONFIG,
-    plugins: {
-      ...DEFAULT_LINTER_CONFIG.plugins,
-      okf: { enabled: true },
-    },
-  } as LinterConfig;
-
-  function writeFile(rel: string, body = '---\ntype: Note\n---\n\nBody.\n'): void {
-    const abs = join(root, rel);
-    mkdirSync(join(abs, '..'), { recursive: true });
-    writeFileSync(abs, body, 'utf-8');
-  }
-
-  const auditOkf = async (overrides: Partial<ValidationAuditDeps> = {}) =>
-    runValidationAudit(
-      createProjectValidators(
-        deps({ baseConfig: okfOnly, linkPolicy: linkPolicy({ links: 'off' }), ...overrides }),
-      ),
-    );
-
-  test('reports okf in ran exactly once — the lint and tree validators share the family', async () => {
-    writeFile('index.md', '# Index\n\n* [a](a.md) - a\n');
-    writeFile('a.md');
-    const result = await auditOkf();
-    expect(result.ran).toEqual(['okf']);
-  });
-
-  test('a mis-cased reserved file reaches the plane under the okf source', async () => {
-    writeFile('Index.md', '# Index\n\n* [a](a.md) - a\n');
-    const result = await auditOkf();
-    const row = result.files.find((f) => f.file === 'Index.md');
-    expect(row?.diagnostics.map((d) => d.code)).toContain('reserved-casing');
-    expect(row?.diagnostics.every((d) => d.source === 'okf')).toBe(true);
-  });
-
-  test('a DOC-SCOPED audit still reports — the shape the Problems panel asks for', async () => {
-    writeFile('guide.md');
-    writeFile('guide.mdx');
-    const scoped = await runValidationAudit(
-      createProjectValidators(
-        deps({ baseConfig: okfOnly, linkPolicy: linkPolicy({ links: 'off' }) }),
-      ),
-      { targetPath: 'guide.mdx' },
-    );
-    expect(scoped.files.flatMap((f) => f.diagnostics).map((d) => d.code)).toEqual([
-      'project-no-mdx',
-    ]);
-    expect(scoped.warnings).toEqual([]);
-  });
-
-  test('a doc-scoped audit keeps its sibling context', async () => {
-    writeFile('guide.md');
-    writeFile('guide.mdx');
-    const scoped = await runValidationAudit(
-      createProjectValidators(
-        deps({ baseConfig: okfOnly, linkPolicy: linkPolicy({ links: 'off' }) }),
-      ),
-      { targetPath: 'guide.mdx' },
-    );
-    const message = scoped.files.flatMap((f) => f.diagnostics)[0]?.message ?? '';
-    expect(message).toContain("won't be picked up");
-    expect(message).toContain('shadowed by');
-  });
-
-  test('a doc-scoped audit reports only that document', async () => {
-    writeFile('one.mdx');
-    writeFile('two.mdx');
-    const scoped = await runValidationAudit(
-      createProjectValidators(
-        deps({ baseConfig: okfOnly, linkPolicy: linkPolicy({ links: 'off' }) }),
-      ),
-      { targetPath: 'one.mdx' },
-    );
-    expect(scoped.files.map((f) => f.file)).toEqual(['one.mdx']);
-  });
-
-  test('an .mdx beside its .md is flagged, and the .md is not', async () => {
-    writeFile('guide.md');
-    writeFile('guide.mdx');
-    const result = await auditOkf();
-    expect(result.files.find((f) => f.file === 'guide.mdx')?.diagnostics[0]?.code).toBe(
-      'project-no-mdx',
-    );
-    expect(result.files.find((f) => f.file === 'guide.md')).toBeUndefined();
-  });
-
-  test('a clean project produces no okf findings', async () => {
-    writeFile('index.md', '# Index\n\n* [a](a.md) - a\n');
-    writeFile('a.md');
-    const result = await auditOkf();
-    const okf = result.files.flatMap((f) => f.diagnostics).filter((d) => d.source === 'okf');
-    expect(okf).toEqual([]);
-  });
-
-  test('the plugin switched off is a clean empty contribution, not a warning', async () => {
-    writeFile('Index.md');
-    const off = {
-      ...okfOnly,
-      plugins: { ...okfOnly.plugins, okf: { enabled: false } },
-    } as LinterConfig;
-    const result = await auditOkf({ baseConfig: off });
-    expect(result.files.flatMap((f) => f.diagnostics)).toEqual([]);
-    expect(result.warnings).toEqual([]);
-  });
-
-  test('a single rule can be switched off without silencing its siblings', async () => {
-    writeFile('Index.md');
-    writeFile('guide.mdx');
-    const oneOff = {
-      ...okfOnly,
-      plugins: {
-        ...okfOnly.plugins,
-        okf: { enabled: true, rules: { 'reserved-casing': false } },
-      },
-    } as LinterConfig;
-    const result = await auditOkf({ baseConfig: oneOff });
-    const codes = result.files.flatMap((f) => f.diagnostics).map((d) => d.code);
-    expect(codes).toContain('project-no-mdx');
-    expect(codes).not.toContain('reserved-casing');
-  });
-
-  test('a scoped audit sees only its subtree', async () => {
-    writeFile('Index.md');
-    mkdirSync(join(root, 'sub'), { recursive: true });
-    writeFile('sub/keeper.md');
-
-    const whole = await auditOkf();
-    expect(whole.files.flatMap((f) => f.diagnostics).map((d) => d.code)).toContain(
-      'reserved-casing',
-    );
-
-    const scoped = await runValidationAudit(
-      createProjectValidators(
-        deps({ baseConfig: okfOnly, linkPolicy: linkPolicy({ links: 'off' }) }),
-      ),
-      { targetPath: 'sub' },
-    );
-    expect(scoped.files.flatMap((f) => f.diagnostics)).toEqual([]);
   });
 });
 
