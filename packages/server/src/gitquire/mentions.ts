@@ -13,6 +13,16 @@ const MAX_QUOTE_CHARS = 140;
 const MAX_READ_IDS = 5000;
 const SEEN_WRITE_GAP_MS = 24 * 60 * 60 * 1000;
 
+export interface ReviewNotice {
+  slug: string;
+  title: string;
+  thread?: string;
+  event: 'thread' | 'reply' | 'verdict';
+  verdict?: 'approved' | 'changes' | 'comment';
+  mentioned: string[];
+  agent?: boolean;
+}
+
 export interface Mention {
   id: string;
   kind?: 'comment' | 'task';
@@ -27,7 +37,8 @@ export interface Mention {
   quote: string;
   resolved: boolean;
   logins: string[];
-  draft?: { slug: string; title: string };
+  draft?: { slug: string; title: string; again?: boolean };
+  review?: ReviewNotice;
 }
 
 interface InboxMention extends Omit<Mention, 'logins' | 'quiet'> {
@@ -461,6 +472,7 @@ export function buildInbox(
     quote: mention.quote,
     resolved: mention.resolved,
     ...(mention.draft === undefined ? {} : { draft: mention.draft }),
+    ...(mention.review === undefined ? {} : { review: mention.review }),
     read: read.has(mention.id) || mention.quiet === true,
   }));
   return {

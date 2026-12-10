@@ -1,11 +1,12 @@
 import { useSyncExternalStore } from 'react';
-import type { DraftReview, DraftSummary, FileConflict } from '@/lib/gitquire/drafts-api';
+import type { DraftSummary, FileConflict } from '@/lib/gitquire/drafts-api';
+import type { VerdictKind } from '@/lib/gitquire/reviews-api';
 
 export type DraftDialog =
   | { kind: 'new'; title: string }
   | { kind: 'move'; path: string; title: string }
   | { kind: 'ready'; draft: DraftSummary }
-  | { kind: 'review'; draft: DraftSummary; verdict: DraftReview['verdict'] }
+  | { kind: 'review'; draft: DraftSummary; verdict: VerdictKind }
   | { kind: 'publish'; draft: DraftSummary }
   | { kind: 'discard'; draft: DraftSummary }
   | { kind: 'rename'; draft: DraftSummary }

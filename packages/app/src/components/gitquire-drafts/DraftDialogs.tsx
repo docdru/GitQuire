@@ -32,9 +32,9 @@ import {
   markReady,
   moveRecentEdits,
   renameDraft,
-  reviewDraft,
 } from '@/lib/gitquire/drafts-api';
 import { refreshDrafts } from '@/lib/gitquire/drafts-store';
+import { FinishReviewDialog } from '../gitquire-review/FinishReviewDialog';
 import { DraftConflictsDialog } from './DraftConflictsDialog';
 import { DraftsOverviewDialog } from './DraftsOverviewDialog';
 import { discardAndLeave, failureCopy, pageLabel, publishAndLeave } from './draft-actions';
@@ -66,7 +66,13 @@ function DialogFor({ dialog }: { dialog: DraftDialog }) {
     case 'ready':
       return <ReadyDialog draft={dialog.draft} />;
     case 'review':
-      return <ReviewDialog draft={dialog.draft} verdict={dialog.verdict} />;
+      return (
+        <FinishReviewDialog
+          draft={dialog.draft}
+          initial={dialog.verdict}
+          onClose={closeDraftDialog}
+        />
+      );
     case 'publish':
       return <PublishDialog draft={dialog.draft} />;
     case 'discard':
@@ -247,70 +253,6 @@ function ReadyDialog({ draft }: { draft: DraftSummary }) {
             </Button>
             <Button type="submit" disabled={busy}>
               {busy ? t`Working…` : t`Mark ready for review`}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function ReviewDialog({
-  draft,
-  verdict,
-}: {
-  draft: DraftSummary;
-  verdict: 'approved' | 'changes';
-}) {
-  const { t } = useLingui();
-  const noteId = useId();
-  const [note, setNote] = useState('');
-  const [busy, setBusy] = useState(false);
-
-  async function submit(event: { preventDefault: () => void }) {
-    event.preventDefault();
-    setBusy(true);
-    try {
-      await reviewDraft(draft.slug, verdict, note);
-      await refreshDrafts();
-      closeDraftDialog();
-    } catch (failure) {
-      toast.error(t`Couldn't save your review.`, { description: failureCopy(failure) });
-      setBusy(false);
-    }
-  }
-
-  return (
-    <Dialog open onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <form onSubmit={(event) => void submit(event)}>
-          <DialogHeader>
-            <DialogTitle>
-              {verdict === 'approved' ? t`Approve "${draft.title}"` : t`Ask for changes`}
-            </DialogTitle>
-            <DialogDescription>
-              {verdict === 'approved'
-                ? t`Let ${draft.author.name ?? draft.author.login} know the draft looks good.`
-                : t`Say what should change. For a specific sentence, you can also leave a comment on the page.`}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogBody className="space-y-1.5">
-            <Label htmlFor={noteId}>{t`Note`}</Label>
-            <Textarea
-              id={noteId}
-              rows={3}
-              maxLength={2000}
-              value={note}
-              autoFocus
-              onChange={(event) => setNote(event.target.value)}
-            />
-          </DialogBody>
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={closeDraftDialog}>
-              {t`Cancel`}
-            </Button>
-            <Button type="submit" disabled={busy || (verdict === 'changes' && note.trim() === '')}>
-              {verdict === 'approved' ? t`Approve` : t`Send`}
             </Button>
           </DialogFooter>
         </form>

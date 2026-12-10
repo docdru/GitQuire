@@ -100,8 +100,20 @@ msgstr "(루트)"
 msgid "(some may already be hidden by other rules)"
 msgstr "(다른 규칙으로 이미 숨겨진 항목이 있을 수 있습니다)"
 
+msgid "{0, plural, one {# approval} other {# approvals}}"
+msgstr ""
+
+msgid "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
+msgstr ""
+
+msgid "{0, plural, one {# asked for changes} other {# asked for changes}}"
+msgstr ""
+
 msgid "{0, plural, one {# backlink} other {# backlinks}}"
 msgstr "{0, plural, other {#개 백링크}}"
+
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr ""
 
 msgid "{0, plural, one {# doc} other {# docs}}"
 msgstr "{0, plural, other {#개 문서}}"
@@ -127,6 +139,9 @@ msgstr ""
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
+msgid "{0, plural, one {# open} other {# open}}"
+msgstr ""
+
 msgid "{0, plural, one {# option set} other {# options set}}"
 msgstr "{0, plural, other {#개 옵션을 설정했습니다}}"
 
@@ -138,6 +153,9 @@ msgstr "{0, plural, other {미리보기 보안 정책으로 요청 #개가 차�
 
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {#개 결과}}"
+
+msgid "{0, plural, one {# suggested change} other {# suggested changes}}"
+msgstr ""
 
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, other {템플릿 #개 사용 가능}}"
@@ -234,6 +252,9 @@ msgstr "{ahead}개 앞서 있음"
 
 msgid "{ahead} ahead, {behind} behind"
 msgstr "{ahead}개 앞서 있고 {behind}개 뒤처져 있음"
+
+msgid "{author} is asked to change the draft before it is published."
+msgstr ""
 
 msgid "{basename} — text editor"
 msgstr "{basename} 텍스트 편집기"
@@ -557,6 +578,9 @@ msgstr ""
 msgid "@{login} ({open} open)"
 msgstr ""
 
+msgid "@{login} is asked to look again."
+msgstr ""
+
 msgid "@anna @ben"
 msgstr ""
 
@@ -826,6 +850,9 @@ msgstr "호스트 추가"
 msgid "Add a key"
 msgstr "키 추가"
 
+msgid "Add a note (optional)"
+msgstr ""
+
 msgid "Add a note (optional)."
 msgstr ""
 
@@ -1003,6 +1030,9 @@ msgstr "보기 필터로 모든 파일이 숨겨져 있습니다."
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1035,6 +1065,9 @@ msgstr "이미 git 저장소가 있나요? 프로젝트 폴더에서 <0>git remo
 
 msgid "Already open"
 msgstr "이미 열려 있음"
+
+msgid "Also added to the pull request on {host}, as a comment from GitQuire that names you."
+msgstr ""
 
 msgid "also on {host}"
 msgstr ""
@@ -1111,19 +1144,10 @@ msgstr "변경사항 적용 중"
 msgid "Approve"
 msgstr "승인"
 
-msgid "Approve \"{0}\""
-msgstr ""
-
 msgid "approved"
 msgstr ""
 
-msgid "Approved"
-msgstr "승인됨"
-
 msgid "approved an earlier version"
-msgstr ""
-
-msgid "Approved by {approvers}"
 msgstr ""
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
@@ -1177,16 +1201,25 @@ msgstr ""
 msgid "Ask the AI chat about this page…"
 msgstr ""
 
+msgid "Ask to look again"
+msgstr ""
+
 msgid "asked for changes"
 msgstr ""
 
 msgid "asked for changes on an earlier version"
 msgstr ""
 
+msgid "asked to look again"
+msgstr ""
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
-msgid "asks you to review \"{0}\""
+msgid "asks you to look again at \"{draftTitle}\""
+msgstr ""
+
+msgid "asks you to review \"{draftTitle}\""
 msgstr ""
 
 msgid "Asset"
@@ -1202,6 +1235,9 @@ msgid "Asset: {title}"
 msgstr "에셋: {title}"
 
 msgid "assistant"
+msgstr ""
+
+msgid "assistant for {person}"
 msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
@@ -1374,6 +1410,9 @@ msgstr "{fileName}에 두 버전을 모두 유지했습니다. 동기화가 여�
 msgid "Branch"
 msgstr "브랜치"
 
+msgid "branch {0}"
+msgstr ""
+
 msgid "breadcrumb"
 msgstr "이동 경로"
 
@@ -1475,9 +1514,6 @@ msgstr ""
 
 msgid "Changed since your last look:"
 msgstr ""
-
-msgid "Changes requested"
-msgstr "변경 요청됨"
 
 msgid "Changes save automatically to this theme."
 msgstr "변경사항이 이 테마에 자동으로 저장됩니다."
@@ -2053,6 +2089,9 @@ msgstr "사이드바 설정을 업데이트하지 못했습니다"
 msgid "Couldn't accept the suggestion."
 msgstr ""
 
+msgid "Couldn't ask for another look."
+msgstr ""
+
 msgid "Couldn't cancel."
 msgstr ""
 
@@ -2145,6 +2184,9 @@ msgstr ""
 
 msgid "Couldn't open document"
 msgstr "문서를 열지 못했습니다"
+
+msgid "Couldn't open it as a draft."
+msgstr ""
 
 msgid "Couldn't prepare this project for publish."
 msgstr "이 프로젝트를 게시할 준비를 할 수 없습니다."
@@ -2654,6 +2696,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3483,6 +3528,9 @@ msgstr "서식이 잘못 표시됨"
 msgid "Forward-links response did not match expected shape."
 msgstr "포워드 링크 응답 형식이 예상과 일치하지 않습니다."
 
+msgid "from a fork"
+msgstr ""
+
 msgid "From template"
 msgstr "템플릿에서"
 
@@ -4189,9 +4237,6 @@ msgstr "{title} 자세히 알아보기"
 
 msgid "Leave the broken links written inside a log.md or log.mdx at any folder depth out of Problems, file explorer indicators, editor diagnostics, audits, and agent write advisories. What counts is the file a link is written in, not the file it points at, and LOG.md is an ordinary document. The Links panel and the editor still show them."
 msgstr "어떤 폴더 깊이에 있든 log.md 또는 log.mdx 안에 작성된 깨진 링크를 문제, 파일 탐색기 표시, 편집기 진단, 감사 및 에이전트 쓰기 알림에서 제외합니다. 링크가 가리키는 파일이 아니라 링크가 작성된 파일을 기준으로 하며, LOG.md는 일반 문서입니다. 링크 패널과 편집기에는 계속 표시됩니다."
-
-msgid "Let {0} know the draft looks good."
-msgstr ""
 
 msgid "Let an AI assistant work in this wiki with you. Its edits appear live for everyone and are committed with you as the author, and it sees the open comment threads on each page."
 msgstr ""
@@ -5153,6 +5198,9 @@ msgstr ""
 msgid "No value"
 msgstr ""
 
+msgid "No verdict. {author} sees your comments."
+msgstr ""
+
 msgid "No workspace"
 msgstr "워크스페이스 없음"
 
@@ -5360,6 +5408,9 @@ msgstr "{tooltipName} 활동 패널 열기, {realCurrentDoc} 편집 중"
 msgid "Open agents"
 msgstr "에이전트 열기"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "보드 열기"
 
@@ -5439,6 +5490,9 @@ msgid "Open the insert menu in an empty or active text position."
 msgstr "비어 있거나 활성화된 텍스트 위치에서 삽입 메뉴를 엽니다."
 
 msgid "Open the page at this mention"
+msgstr ""
+
+msgid "Open the review."
 msgstr ""
 
 msgid "Open this document in the editor and collapse the graph."
@@ -5883,6 +5937,15 @@ msgstr "속성 값"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "보호된 브랜치. 푸시할 수 없음"
 
@@ -5933,6 +5996,9 @@ msgstr "풀 및 푸시"
 
 msgid "Pull brings in"
 msgstr "풀로 들어옴"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "{pulled} 풀"
@@ -6391,6 +6457,9 @@ msgstr ""
 msgid "Review comments can't be loaded right now. You can still read the changes."
 msgstr ""
 
+msgid "review only: changes come from another repository"
+msgstr ""
+
 msgid "Review thread"
 msgstr ""
 
@@ -6490,7 +6559,7 @@ msgstr "새로 고치기 전에 편집 내용을 저장하는 중…"
 msgid "Saving…"
 msgstr ""
 
-msgid "Say what should change. For a specific sentence, you can also leave a comment on the page."
+msgid "Say what should change"
 msgstr ""
 
 msgid "schema {deleteTarget}"
@@ -8427,6 +8496,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "인증 대기 중"
 
+msgid "Waiting for me"
+msgstr ""
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -8580,6 +8652,9 @@ msgstr "어제"
 msgid "you"
 msgstr ""
 
+msgid "You are fine with publishing this draft."
+msgstr ""
+
 msgid "You are here"
 msgstr ""
 
@@ -8613,6 +8688,18 @@ msgstr "이 저장소에 쓰기 권한이 없습니다."
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
+msgid "You left {comments} and {suggestions}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left {comments}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left {suggestions}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left no comments. {author} sees your verdict and note."
+msgstr ""
+
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "로컬에서 <0>{filePath}</0>을 수정했지만, 원격에서 삭제되었습니다."
 
@@ -8640,7 +8727,7 @@ msgstr "변경사항을 아직 저장 중입니다. 잠시 후 테스트를 다�
 msgid "Your chats (kept {0} days)"
 msgstr ""
 
-msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
+msgid "Your comments are already sent."
 msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
@@ -8681,6 +8768,9 @@ msgstr "원격 URL에는 {declaredLogin}이(가) 지정되어 있지만, 해당 
 
 msgid "Your repositories"
 msgstr "내 저장소"
+
+msgid "your review is requested"
+msgstr ""
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "검색어와 일치하는 페이지의 전체 텍스트가 임베딩 제공업체(OpenAI가 기본값)로 전송되어 임베딩을 계산합니다."

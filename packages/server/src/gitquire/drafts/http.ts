@@ -14,7 +14,7 @@ import {
   PROXIED_PRINCIPAL_HEADER,
 } from '../request-person.ts';
 import { handleReviewRequest, isAgentRequest, reviewRoute } from '../reviews/http.ts';
-import { isVerdictKind } from '../reviews/model.ts';
+import { isVerdictKind, type ReviewOverview } from '../reviews/model.ts';
 import type { ReviewService } from '../reviews/service.ts';
 import { isSameOrigin } from '../routes.ts';
 import type { DraftInstances } from './instances.ts';
@@ -29,6 +29,8 @@ import {
   isSlug,
   servedByLive,
 } from './model.ts';
+import type { Proposals } from './proposals.ts';
+import { handleProposalRequest, proposalPathSlug } from './proposals-http.ts';
 import { DraftError, type DraftService } from './service.ts';
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024;
@@ -47,6 +49,7 @@ export interface DraftsHttpDeps {
   agentOwner: (req: IncomingMessage) => SessionUser | undefined;
   log: GateLogger;
   reviews?: ReviewService;
+  proposals?: Proposals;
 }
 
 export interface DraftsHttp {
@@ -146,6 +149,20 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
     return draft !== undefined && isOpen(draft) ? draft : undefined;
   }
 
+  function withReview<T extends { slug: string }>(
+    summary: T,
+    user: SessionUser,
+  ): T & { review?: ReviewOverview } {
+    const draft = service.get(summary.slug);
+    if (deps.reviews === undefined || draft === undefined || !isOpen(draft)) return summary;
+    try {
+      return { ...summary, review: deps.reviews.overview(draft, user) };
+    } catch (err) {
+      deps.log.warn({ err, draft: draft.slug }, '[gitquire-reviews] could not sum up the review');
+      return summary;
+    }
+  }
+
   function requireUser(req: IncomingMessage): SessionUser {
     const user = deps.sessionUser(req);
     if (user === undefined) throw new DraftError(401, 'sign-in-required', 'Sign in to use drafts.');
@@ -175,7 +192,7 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
         enabled: true,
         me: user.login,
         viewing: openDraft(viewing)?.slug ?? null,
-        drafts: service.list(),
+        drafts: service.list().map((summary) => withReview(summary, user)),
       });
       return;
     }
@@ -228,7 +245,7 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
         return;
       }
       sendJson(res, 200, {
-        viewing: draft === undefined ? null : service.summary(draft),
+        viewing: draft === undefined ? null : withReview(service.summary(draft), user),
         drift: draft === undefined ? null : service.drift(draft.slug),
         closing: draft === undefined ? false : service.isClosing(draft.slug),
         closed: null,
@@ -245,6 +262,35 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
       if (wanted !== null) service.requireOpen(wanted);
       lastView.set(user.id, wanted);
       sendJson(res, 200, { viewing: wanted }, viewHeaders(wanted));
+      return;
+    }
+
+    if (path === '/api/gitquire/drafts/proposals' && method === 'GET') {
+      sendJson(res, 200, {
+        host: deps.proposals?.host ?? null,
+        proposals: deps.proposals === undefined ? [] : await deps.proposals.list(user),
+      });
+      return;
+    }
+    const proposalSlug = proposalPathSlug(path);
+    if (
+      proposalSlug !== undefined &&
+      deps.proposals !== undefined &&
+      openDraft(proposalSlug) === undefined
+    ) {
+      await handleProposalRequest(
+        {
+          proposals: deps.proposals,
+          drafts: service,
+          reviews: deps.reviews,
+          user,
+          readBody: () => readBody(req),
+        },
+        req,
+        res,
+        path,
+        proposalSlug,
+      );
       return;
     }
 
@@ -280,6 +326,14 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
       }
       case 'ready': {
         const draft = await service.markReady(slug, user, logins(body.logins), note(body.note));
+        sendJson(res, 200, { draft: service.summary(draft) });
+        return;
+      }
+      case 'again': {
+        if (isAgentRequest(req)) {
+          throw new DraftError(403, 'agents-not-allowed', 'Assistants cannot ask for a review.');
+        }
+        const draft = service.askAgain(slug, user, logins(body.logins), note(body.note));
         sendJson(res, 200, { draft: service.summary(draft) });
         return;
       }

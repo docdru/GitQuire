@@ -100,8 +100,20 @@ msgstr "(root)"
 msgid "(some may already be hidden by other rules)"
 msgstr "(some may already be hidden by other rules)"
 
+msgid "{0, plural, one {# approval} other {# approvals}}"
+msgstr "{0, plural, one {# approval} other {# approvals}}"
+
+msgid "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
+msgstr "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
+
+msgid "{0, plural, one {# asked for changes} other {# asked for changes}}"
+msgstr "{0, plural, one {# asked for changes} other {# asked for changes}}"
+
 msgid "{0, plural, one {# backlink} other {# backlinks}}"
 msgstr "{0, plural, one {# backlink} other {# backlinks}}"
+
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# comment} other {# comments}}"
 
 msgid "{0, plural, one {# doc} other {# docs}}"
 msgstr "{0, plural, one {# doc} other {# docs}}"
@@ -127,6 +139,9 @@ msgstr "{0, plural, one {# more} other {# more}}"
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr "{0, plural, one {# open item} other {# open items}}"
 
+msgid "{0, plural, one {# open} other {# open}}"
+msgstr "{0, plural, one {# open} other {# open}}"
+
 msgid "{0, plural, one {# option set} other {# options set}}"
 msgstr "{0, plural, one {# option set} other {# options set}}"
 
@@ -138,6 +153,9 @@ msgstr "{0, plural, one {# request blocked by the preview's security policy} oth
 
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# result} other {# results}}"
+
+msgid "{0, plural, one {# suggested change} other {# suggested changes}}"
+msgstr "{0, plural, one {# suggested change} other {# suggested changes}}"
 
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, one {# template available} other {# templates available}}"
@@ -234,6 +252,9 @@ msgstr "{ahead} ahead"
 
 msgid "{ahead} ahead, {behind} behind"
 msgstr "{ahead} ahead, {behind} behind"
+
+msgid "{author} is asked to change the draft before it is published."
+msgstr "{author} is asked to change the draft before it is published."
 
 msgid "{basename} — text editor"
 msgstr "{basename} — text editor"
@@ -557,6 +578,9 @@ msgstr "@{login} ({count})"
 msgid "@{login} ({open} open)"
 msgstr "@{login} ({open} open)"
 
+msgid "@{login} is asked to look again."
+msgstr "@{login} is asked to look again."
+
 msgid "@anna @ben"
 msgstr "@anna @ben"
 
@@ -826,6 +850,9 @@ msgstr "Add a host"
 msgid "Add a key"
 msgstr "Add a key"
 
+msgid "Add a note (optional)"
+msgstr "Add a note (optional)"
+
 msgid "Add a note (optional)."
 msgstr "Add a note (optional)."
 
@@ -1003,6 +1030,9 @@ msgstr "All files are hidden by view filters."
 msgid "All mentions of @{login}"
 msgstr "All mentions of @{login}"
 
+msgid "All open"
+msgstr "All open"
+
 msgid "All pages with properties"
 msgstr "All pages with properties"
 
@@ -1035,6 +1065,9 @@ msgstr "Already have a git repository? Add it with <0>git remote add origin <url
 
 msgid "Already open"
 msgstr "Already open"
+
+msgid "Also added to the pull request on {host}, as a comment from GitQuire that names you."
+msgstr "Also added to the pull request on {host}, as a comment from GitQuire that names you."
 
 msgid "also on {host}"
 msgstr "also on {host}"
@@ -1111,20 +1144,11 @@ msgstr "Applying your change"
 msgid "Approve"
 msgstr "Approve"
 
-msgid "Approve \"{0}\""
-msgstr "Approve \"{0}\""
-
 msgid "approved"
 msgstr "approved"
 
-msgid "Approved"
-msgstr "Approved"
-
 msgid "approved an earlier version"
 msgstr "approved an earlier version"
-
-msgid "Approved by {approvers}"
-msgstr "Approved by {approvers}"
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
 msgstr "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
@@ -1177,17 +1201,26 @@ msgstr "Ask the AI chat about this folder…"
 msgid "Ask the AI chat about this page…"
 msgstr "Ask the AI chat about this page…"
 
+msgid "Ask to look again"
+msgstr "Ask to look again"
+
 msgid "asked for changes"
 msgstr "asked for changes"
 
 msgid "asked for changes on an earlier version"
 msgstr "asked for changes on an earlier version"
 
+msgid "asked to look again"
+msgstr "asked to look again"
+
 msgid "Asked: {waitingFor}"
 msgstr "Asked: {waitingFor}"
 
-msgid "asks you to review \"{0}\""
-msgstr "asks you to review \"{0}\""
+msgid "asks you to look again at \"{draftTitle}\""
+msgstr "asks you to look again at \"{draftTitle}\""
+
+msgid "asks you to review \"{draftTitle}\""
+msgstr "asks you to review \"{draftTitle}\""
 
 msgid "Asset"
 msgstr "Asset"
@@ -1203,6 +1236,9 @@ msgstr "Asset: {title}"
 
 msgid "assistant"
 msgstr "assistant"
+
+msgid "assistant for {person}"
+msgstr "assistant for {person}"
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
@@ -1374,6 +1410,9 @@ msgstr "Both versions were kept in {fileName}. A sync changed it in the same pla
 msgid "Branch"
 msgstr "Branch"
 
+msgid "branch {0}"
+msgstr "branch {0}"
+
 msgid "breadcrumb"
 msgstr "breadcrumb"
 
@@ -1475,9 +1514,6 @@ msgstr "Changed since your last look"
 
 msgid "Changed since your last look:"
 msgstr "Changed since your last look:"
-
-msgid "Changes requested"
-msgstr "Changes requested"
 
 msgid "Changes save automatically to this theme."
 msgstr "Changes save automatically to this theme."
@@ -2053,6 +2089,9 @@ msgstr "Could not update sidebar settings"
 msgid "Couldn't accept the suggestion."
 msgstr "Couldn't accept the suggestion."
 
+msgid "Couldn't ask for another look."
+msgstr "Couldn't ask for another look."
+
 msgid "Couldn't cancel."
 msgstr "Couldn't cancel."
 
@@ -2145,6 +2184,9 @@ msgstr "Couldn't move the page. The board was reloaded."
 
 msgid "Couldn't open document"
 msgstr "Couldn't open document"
+
+msgid "Couldn't open it as a draft."
+msgstr "Couldn't open it as a draft."
 
 msgid "Couldn't prepare this project for publish."
 msgstr "Couldn't prepare this project for publish."
@@ -2655,6 +2697,9 @@ msgstr "Draft: {0}"
 
 msgid "Drafts"
 msgstr "Drafts"
+
+msgid "Drafts and reviews"
+msgstr "Drafts and reviews"
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
 msgstr "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3483,6 +3528,9 @@ msgstr "Formatting looked wrong"
 msgid "Forward-links response did not match expected shape."
 msgstr "Forward-links response did not match expected shape."
 
+msgid "from a fork"
+msgstr "from a fork"
+
 msgid "From template"
 msgstr "From template"
 
@@ -4189,9 +4237,6 @@ msgstr "Learn more about {title}"
 
 msgid "Leave the broken links written inside a log.md or log.mdx at any folder depth out of Problems, file explorer indicators, editor diagnostics, audits, and agent write advisories. What counts is the file a link is written in, not the file it points at, and LOG.md is an ordinary document. The Links panel and the editor still show them."
 msgstr "Leave the broken links written inside a log.md or log.mdx at any folder depth out of Problems, file explorer indicators, editor diagnostics, audits, and agent write advisories. What counts is the file a link is written in, not the file it points at, and LOG.md is an ordinary document. The Links panel and the editor still show them."
-
-msgid "Let {0} know the draft looks good."
-msgstr "Let {0} know the draft looks good."
 
 msgid "Let an AI assistant work in this wiki with you. Its edits appear live for everyone and are committed with you as the author, and it sees the open comment threads on each page."
 msgstr "Let an AI assistant work in this wiki with you. Its edits appear live for everyone and are committed with you as the author, and it sees the open comment threads on each page."
@@ -5153,6 +5198,9 @@ msgstr "No tokens used in the last {days} days."
 msgid "No value"
 msgstr "No value"
 
+msgid "No verdict. {author} sees your comments."
+msgstr "No verdict. {author} sees your comments."
+
 msgid "No workspace"
 msgstr "No workspace"
 
@@ -5360,6 +5408,9 @@ msgstr "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
 msgid "Open agents"
 msgstr "Open agents"
 
+msgid "Open as draft"
+msgstr "Open as draft"
+
 msgid "Open board"
 msgstr "Open board"
 
@@ -5440,6 +5491,9 @@ msgstr "Open the insert menu in an empty or active text position."
 
 msgid "Open the page at this mention"
 msgstr "Open the page at this mention"
+
+msgid "Open the review."
+msgstr "Open the review."
 
 msgid "Open this document in the editor and collapse the graph."
 msgstr "Open this document in the editor and collapse the graph."
@@ -5883,6 +5937,15 @@ msgstr "Property value"
 msgid "Propose changes to this page…"
 msgstr "Propose changes to this page…"
 
+msgid "Proposed on {host}"
+msgstr "Proposed on {host}"
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+
 msgid "Protected branch — cannot push"
 msgstr "Protected branch — cannot push"
 
@@ -5933,6 +5996,9 @@ msgstr "Pull and Push"
 
 msgid "Pull brings in"
 msgstr "Pull brings in"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr "Pull requests opened on {host} that change pages"
 
 msgid "Pulled {pulled}"
 msgstr "Pulled {pulled}"
@@ -6391,6 +6457,9 @@ msgstr "Review “{title}”"
 msgid "Review comments can't be loaded right now. You can still read the changes."
 msgstr "Review comments can't be loaded right now. You can still read the changes."
 
+msgid "review only: changes come from another repository"
+msgstr "review only: changes come from another repository"
+
 msgid "Review thread"
 msgstr "Review thread"
 
@@ -6490,8 +6559,8 @@ msgstr "Saving your edits before reloading…"
 msgid "Saving…"
 msgstr "Saving…"
 
-msgid "Say what should change. For a specific sentence, you can also leave a comment on the page."
-msgstr "Say what should change. For a specific sentence, you can also leave a comment on the page."
+msgid "Say what should change"
+msgstr "Say what should change"
 
 msgid "schema {deleteTarget}"
 msgstr "schema {deleteTarget}"
@@ -8427,6 +8496,9 @@ msgstr "Wait a minute before asking for another code."
 msgid "Waiting for authorization"
 msgstr "Waiting for authorization"
 
+msgid "Waiting for me"
+msgstr "Waiting for me"
+
 msgid "Waiting for someone to check"
 msgstr "Waiting for someone to check"
 
@@ -8580,6 +8652,9 @@ msgstr "yesterday"
 msgid "you"
 msgstr "you"
 
+msgid "You are fine with publishing this draft."
+msgstr "You are fine with publishing this draft."
+
 msgid "You are here"
 msgstr "You are here"
 
@@ -8613,6 +8688,18 @@ msgstr "You don't have write access to this repo."
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr "You have no recent edits on this page, or someone else edited it after you."
 
+msgid "You left {comments} and {suggestions}. They are already visible to {author}."
+msgstr "You left {comments} and {suggestions}. They are already visible to {author}."
+
+msgid "You left {comments}. They are already visible to {author}."
+msgstr "You left {comments}. They are already visible to {author}."
+
+msgid "You left {suggestions}. They are already visible to {author}."
+msgstr "You left {suggestions}. They are already visible to {author}."
+
+msgid "You left no comments. {author} sees your verdict and note."
+msgstr "You left no comments. {author} sees your verdict and note."
+
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 
@@ -8640,8 +8727,8 @@ msgstr "Your change is still being saved — run the test again in a moment."
 msgid "Your chats (kept {0} days)"
 msgstr "Your chats (kept {0} days)"
 
-msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
-msgstr "Your comments are already sent. Say what you think of \"{title}\" overall."
+msgid "Your comments are already sent."
+msgstr "Your comments are already sent."
 
 msgid "Your current version is saved first, so this is reversible."
 msgstr "Your current version is saved first, so this is reversible."
@@ -8681,6 +8768,9 @@ msgstr "Your remote URL names {declaredLogin}, but that account's credentials co
 
 msgid "Your repositories"
 msgstr "Your repositories"
+
+msgid "your review is requested"
+msgstr "your review is requested"
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."

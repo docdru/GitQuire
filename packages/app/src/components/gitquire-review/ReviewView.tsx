@@ -14,12 +14,19 @@ import {
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import {
+  askToLookAgain,
   type DraftSummary,
   fetchDraftChanges,
   isOpenDraft,
   type PageChange,
 } from '@/lib/gitquire/drafts-api';
-import { useDraftState } from '@/lib/gitquire/drafts-store';
+import { refreshDrafts, useDraftState } from '@/lib/gitquire/drafts-store';
+import {
+  isProposalSlug,
+  type ProposalSummary,
+  proposalAsDraft,
+} from '@/lib/gitquire/proposals-api';
+import { useProposals } from '@/lib/gitquire/proposals-store';
 import { useHostLabel } from '@/lib/gitquire/repository';
 import {
   createThread,
@@ -36,13 +43,19 @@ import {
 import { useCompactViewport } from '@/lib/gitquire/use-compact-viewport';
 import { failureCopy, switchView } from '../gitquire-drafts/draft-actions';
 import { FinishReviewDialog } from './FinishReviewDialog';
+import { ProposalNotice } from './ProposalNotice';
 import { ReviewHeader } from './ReviewHeader';
 import { type ComposerAt, ReviewPage } from './ReviewPage';
 import { ReviewPageList } from './ReviewPageList';
 import { type PhoneSheet, ReviewPhone } from './ReviewPhone';
 import { isOutdatedSuggestion, type ThreadActions } from './ReviewThreadCard';
 import { reviewerChips, withoutComment, withThread, withViewed } from './review-model';
-import { closeReview, openReviewFromAddress, useReviewSlug } from './review-view-store';
+import {
+  closeReview,
+  openReviewFromAddress,
+  takeFocusThread,
+  useReviewSlug,
+} from './review-view-store';
 
 const REFRESH_MS = 30_000;
 
@@ -60,6 +73,9 @@ export function ReviewView() {
 
   if (slug === null || list === null || !list.enabled) return null;
   const draft = list.drafts.find((entry) => entry.slug === slug) ?? null;
+  if (draft === null && isProposalSlug(slug)) {
+    return <ProposalReview key={slug} slug={slug} me={list.me} />;
+  }
   return (
     <ReviewWindow
       key={slug}
@@ -112,10 +128,12 @@ function ReviewLoaded({
   draft,
   me,
   viewing,
+  proposal,
 }: {
   draft: DraftSummary;
   me: string;
   viewing: string | null;
+  proposal?: ProposalSummary;
 }) {
   const { t } = useLingui();
   const compact = useCompactViewport();
@@ -160,6 +178,12 @@ function ReviewLoaded({
           if (stale || changes.current !== before) return;
           setState(review);
           setReviewMissing(false);
+          const wanted = takeFocusThread();
+          const focus = review.threads.find((thread) => thread.id === wanted);
+          if (focus !== undefined) {
+            setSelected(focus.path);
+            setActive(focus.id);
+          }
         },
         () => {
           if (stale || !first) return;
@@ -286,7 +310,7 @@ function ReviewLoaded({
 
   function leave() {
     closeReview();
-    if (viewing !== slug && isOpenDraft(draft)) void switchView(slug);
+    if (viewing !== slug && isOpenDraft(draft) && proposal === undefined) void switchView(slug);
   }
 
   function back() {
@@ -306,8 +330,23 @@ function ReviewLoaded({
 
   const chips = state === null ? [] : reviewerChips(state.verdicts, draft, me);
   const mine = draft.author.login.toLowerCase() === me.toLowerCase();
+  const askAgain =
+    mine && canAct && draft.status === 'review'
+      ? (login: string) => {
+          askToLookAgain(slug, [login], '').then(
+            () => {
+              toast.success(t`@${login} is asked to look again.`);
+              void refreshDrafts();
+            },
+            (failure: unknown) =>
+              toast.error(t`Couldn't ask for another look.`, {
+                description: failureCopy(failure),
+              }),
+          );
+        }
+      : undefined;
   const canFinish = canAct && !mine;
-  const page = pages?.find((entry) => entry.path === selected) ?? null;
+  const page = pages?.find((entry) => entry.path === selected) ?? pages?.[0] ?? null;
 
   let body: ReactNode;
   if (error !== null) {
@@ -395,7 +434,9 @@ function ReviewLoaded({
         canFinish={canFinish}
         onBack={back}
         onFinish={() => setFinishing(true)}
+        {...(askAgain === undefined ? {} : { onAskAgain: askAgain })}
       />
+      {proposal === undefined ? null : <ProposalNotice proposal={proposal} />}
       {reviewMissing ? (
         <p role="status" className="border-b px-4 py-2 text-muted-foreground text-sm">
           {t`Review comments can't be loaded right now. You can still read the changes.`}
@@ -419,6 +460,7 @@ function ReviewLoaded({
       {finishing ? (
         <FinishReviewDialog
           draft={draft}
+          {...(state === null ? {} : { threads: state.threads })}
           onClose={() => setFinishing(false)}
           onDone={(verdicts) => {
             if (verdicts !== undefined) changed((value) => ({ ...value, verdicts }));
@@ -427,5 +469,15 @@ function ReviewLoaded({
         />
       ) : null}
     </Frame>
+  );
+}
+
+function ProposalReview({ slug, me }: { slug: string; me: string }) {
+  const proposals = useProposals();
+  if (proposals === null) return null;
+  const proposal = proposals.proposals.find((entry) => entry.slug === slug);
+  if (proposal === undefined) return <ReviewWindow draft={null} me={me} viewing={null} />;
+  return (
+    <ReviewLoaded draft={proposalAsDraft(proposal)} me={me} viewing={null} proposal={proposal} />
   );
 }

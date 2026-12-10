@@ -359,4 +359,63 @@ describe('review HTTP', () => {
     });
     expect(reply.status).toBe(409);
   });
+
+  it('sums up the review state on each open draft for the signed-in person', async () => {
+    await drafts.markReady(slug, ALICE, ['bob'], '');
+    signedIn = BOB;
+    let list = await call('/api/gitquire/drafts');
+    let draft = (list.json.drafts as Array<Record<string, unknown>>)[0];
+    expect(draft?.review).toEqual({
+      approvals: 0,
+      staleApprovals: 0,
+      changes: 0,
+      openThreads: 0,
+      requested: true,
+    });
+    await call(`${base()}/threads`, {
+      method: 'POST',
+      body: { path: 'hello.md', anchor: ANCHOR, body: 'Hm' },
+    });
+    await call(`${base()}/review`, { method: 'POST', body: { verdict: 'approved' } });
+    list = await call('/api/gitquire/drafts');
+    draft = (list.json.drafts as Array<Record<string, unknown>>)[0];
+    expect(draft?.review).toEqual({
+      approvals: 1,
+      staleApprovals: 0,
+      changes: 0,
+      openThreads: 1,
+      requested: false,
+    });
+    signedIn = ALICE;
+    list = await call('/api/gitquire/drafts');
+    draft = (list.json.drafts as Array<Record<string, unknown>>)[0];
+    expect(draft?.review).toMatchObject({ approvals: 1, requested: false });
+  });
+
+  it('lets the author ask a reviewer to look again', async () => {
+    const early = await call(`${base()}/again`, { method: 'POST', body: { logins: ['bob'] } });
+    expect(early.status).toBe(409);
+    await drafts.markReady(slug, ALICE, [], '');
+    signedIn = BOB;
+    await call(`${base()}/review`, { method: 'POST', body: { verdict: 'changes', note: 'No' } });
+    const notAuthor = await call(`${base()}/again`, { method: 'POST', body: { logins: ['bob'] } });
+    expect(notAuthor.status).toBe(403);
+    signedIn = ALICE;
+    const agent = await call(`${base()}/again`, {
+      method: 'POST',
+      body: { logins: ['bob'] },
+      headers: { [REVIEW_AGENT_HEADER]: '1' },
+    });
+    expect(agent.status).toBe(403);
+    const empty = await call(`${base()}/again`, { method: 'POST', body: { logins: [] } });
+    expect(empty.status).toBe(400);
+    const out = await call(`${base()}/again`, { method: 'POST', body: { logins: ['@Bob'] } });
+    expect(out.status).toBe(200);
+    const requests = (out.json.draft as { requests: Array<Record<string, unknown>> }).requests;
+    expect(requests.at(-1)).toMatchObject({ logins: ['bob'], again: true });
+    signedIn = BOB;
+    const list = await call('/api/gitquire/drafts');
+    const draft = (list.json.drafts as Array<Record<string, unknown>>)[0];
+    expect(draft?.review).toMatchObject({ changes: 1, requested: true });
+  });
 });

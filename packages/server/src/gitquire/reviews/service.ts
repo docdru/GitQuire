@@ -5,11 +5,14 @@ import { headSha as gitHead } from '../drafts/git-ops.ts';
 import { type DraftRecord, isOpen, isPagePath } from '../drafts/model.ts';
 import { isMarkdownPage, type TextSpan } from '../drafts/page-edit.ts';
 import { DraftError, type DraftService } from '../drafts/service.ts';
+import { hostNames } from '../host/names.ts';
+import type { Mention } from '../mentions.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
 import {
   type AnchorInput,
   newId,
   type ReviewComment,
+  type ReviewOverview,
   type ReviewState,
   type ReviewThread,
   type StoredReviewComment,
@@ -18,7 +21,15 @@ import {
   type Verdict,
   type VerdictKind,
 } from './model.ts';
+import { reviewActivityMentions } from './notifications.ts';
 import { type ReviewStore, ReviewStoreFullError } from './store.ts';
+import type { HostVerdictRecord } from './sync-store.ts';
+
+export interface ReviewMirror {
+  readonly mirrored: boolean;
+  nudge: (slug: string) => void;
+  hostVerdicts: (slug: string) => HostVerdictRecord[];
+}
 
 const COMMIT_SHA_RE = /^[0-9a-f]{40,64}$/;
 
@@ -45,7 +56,10 @@ export interface ReviewServiceDeps {
   draftDir: (slug: string) => string;
   runGit: RunGit;
   log: GateLogger;
+  allDrafts?: () => readonly DraftRecord[];
+  idPrefix?: () => string;
   now?: () => Date;
+  mirror?: ReviewMirror;
 }
 
 export interface ReviewService {
@@ -76,6 +90,8 @@ export interface ReviewService {
   verdicts: (draft: DraftRecord) => Verdict[];
   setViewed: (slug: string, actor: ReviewActor, path: string, viewed: boolean) => ViewedState;
   headSha: (draft: DraftRecord) => string;
+  overview: (draft: DraftRecord, user: SessionUser) => ReviewOverview;
+  mentions: () => Mention[];
 }
 
 const MAX_THREADS_PER_DRAFT = 1000;
@@ -112,6 +128,15 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
   const now = deps.now ?? (() => new Date());
   const changeCache = new Map<string, Set<string> | null>();
   const deciding = new Set<string>();
+  const mirror = deps.mirror;
+
+  function changed(slug: string): void {
+    mirror?.nudge(slug);
+  }
+
+  function waitForHost(thread: StoredReviewThread): void {
+    if (thread.host !== undefined) thread.host.synced = 'pending';
+  }
 
   function stamp(): string {
     return now().toISOString();
@@ -218,7 +243,20 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
   function verdicts(draft: DraftRecord): Verdict[] {
     const head = headSha(draft);
     const pages = changedPagePaths(draft);
-    return draft.reviews.map((review): Verdict => {
+    const host = (mirror?.hostVerdicts(draft.slug) ?? []).map((review) => ({
+      ...review,
+      source: 'host' as const,
+    }));
+    const local = draft.reviews.map((review) => ({ ...review, source: 'gitquire' as const }));
+    const latest = new Map<string, (typeof local)[number] | (typeof host)[number]>();
+    for (const review of [...local, ...host]) {
+      const key = review.login.toLowerCase();
+      const before = latest.get(key);
+      if (before === undefined || (Date.parse(before.at) || 0) <= (Date.parse(review.at) || 0)) {
+        latest.set(key, review);
+      }
+    }
+    return [...latest.values()].map((review): Verdict => {
       const atSha = review.atSha;
       let stale = false;
       if (atSha !== undefined && atSha !== head) {
@@ -232,7 +270,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
         note: review.note,
         at: review.at,
         ...(atSha === undefined ? {} : { atSha }),
-        source: 'gitquire',
+        source: review.source,
         stale,
       };
     });
@@ -333,8 +371,12 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
         ? {}
         : { suggestion: { replace: input.suggestion.replace, status: 'open' as const } }),
       comments: [comment],
+      ...(mirror?.mirrored
+        ? { host: { threadId: '', pull: draft.pull ?? 0, synced: 'pending' as const } }
+        : {}),
     };
     put(thread, { comment, by: actor.user });
+    changed(slug);
     return present(thread, actor.user);
   }
 
@@ -345,7 +387,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     }
     const comment = commentBy(actor, body);
     thread.comments.push(comment);
+    waitForHost(thread);
     put(thread, { comment, by: actor.user });
+    changed(slug);
     return present(thread, actor.user);
   }
 
@@ -360,7 +404,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     const index = ownComment(thread, commentId, actor);
     const comment = thread.comments[index] as StoredReviewComment;
     thread.comments[index] = { ...comment, body, editedAt: stamp() };
+    waitForHost(thread);
     put(thread);
+    changed(slug);
     return present(thread, actor.user);
   }
 
@@ -369,7 +415,11 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     const index = ownComment(thread, commentId, actor);
     thread.comments.splice(index, 1);
     if (thread.comments.length === 0) store.deleteThread(slug, id);
-    else put(thread);
+    else {
+      waitForHost(thread);
+      put(thread);
+    }
+    changed(slug);
   }
 
   function resolve(slug: string, id: string, actor: ReviewActor, resolved: boolean): ReviewThread {
@@ -377,7 +427,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     const thread = openThread(slug, id);
     if (resolved) thread.resolved = { by: actor.user.login, at: stamp() };
     else delete thread.resolved;
+    waitForHost(thread);
     put(thread);
+    changed(slug);
     return present(thread, actor.user);
   }
 
@@ -449,7 +501,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
         decidedAt: at,
       };
       current.resolved = { by: actor.user.login, at };
+      waitForHost(current);
       put(current);
+      changed(slug);
       return present(current, actor.user);
     } finally {
       deciding.delete(key);
@@ -464,6 +518,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
   ): { draft: DraftRecord; verdicts: Verdict[] } {
     refuseAgent(actor, 'approve or ask for changes');
     const draft = drafts.review(slug, actor.user, kind, note, headSha(drafts.requireOpen(slug)));
+    changed(slug);
     return { draft, verdicts: verdicts(draft) };
   }
 
@@ -476,7 +531,44 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     return viewedState(draft, actor.user);
   }
 
+  function overview(draft: DraftRecord, user: SessionUser): ReviewOverview {
+    const all = isOpen(draft) ? verdicts(draft) : [];
+    const me = user.login.toLowerCase();
+    const mine = all.find((entry) => entry.login.toLowerCase() === me);
+    const asked = draft.requests
+      .filter((request) => request.logins.some((login) => login.toLowerCase() === me))
+      .map((request) => request.at)
+      .sort()
+      .at(-1);
+    const requested =
+      draft.status === 'review' &&
+      draft.author.id !== user.id &&
+      asked !== undefined &&
+      (mine === undefined || mine.at < asked);
+    return {
+      approvals: all.filter((entry) => entry.verdict === 'approved' && !entry.stale).length,
+      staleApprovals: all.filter((entry) => entry.verdict === 'approved' && entry.stale).length,
+      changes: all.filter((entry) => entry.verdict === 'changes').length,
+      openThreads: store
+        .allThreads()
+        .filter((thread) => thread.draft === draft.slug && thread.resolved === undefined).length,
+      requested,
+    };
+  }
+
+  function mentions(): Mention[] {
+    if (deps.allDrafts === undefined) return [];
+    return reviewActivityMentions({
+      drafts: deps.allDrafts(),
+      threads: store.allThreads(),
+      authorOf: store.authorOf,
+      idPrefix: (deps.idPrefix ?? (() => hostNames().idPrefix))(),
+    });
+  }
+
   return {
+    overview,
+    mentions,
     state,
     createThread,
     reply,

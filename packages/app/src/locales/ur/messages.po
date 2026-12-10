@@ -100,8 +100,20 @@ msgstr "(جڑ)"
 msgid "(some may already be hidden by other rules)"
 msgstr "(کچھ پہلے ہی دوسرے قواعد سے چھپے ہو سکتے ہیں)"
 
+msgid "{0, plural, one {# approval} other {# approvals}}"
+msgstr ""
+
+msgid "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
+msgstr ""
+
+msgid "{0, plural, one {# asked for changes} other {# asked for changes}}"
+msgstr ""
+
 msgid "{0, plural, one {# backlink} other {# backlinks}}"
 msgstr "{0, plural, one {# بیک لنک} other {# بیک لنکس}}"
+
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr ""
 
 msgid "{0, plural, one {# doc} other {# docs}}"
 msgstr "{0, plural, one {# دستاویز} other {# دستاویزات}}"
@@ -127,6 +139,9 @@ msgstr ""
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
+msgid "{0, plural, one {# open} other {# open}}"
+msgstr ""
+
 msgid "{0, plural, one {# option set} other {# options set}}"
 msgstr "{0, plural, one {# آپشن مقرر} other {# آپشنز مقرر}}"
 
@@ -138,6 +153,9 @@ msgstr "{0, plural, one {# درخواست پیش منظر کی سیکیورٹی 
 
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# نتیجہ} other {# نتائج}}"
+
+msgid "{0, plural, one {# suggested change} other {# suggested changes}}"
+msgstr ""
 
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, one {# ٹیمپلیٹ دستیاب} other {# ٹیمپلیٹس دستیاب}}"
@@ -234,6 +252,9 @@ msgstr "{ahead} آگے"
 
 msgid "{ahead} ahead, {behind} behind"
 msgstr "{ahead} آگے، {behind} پیچھے"
+
+msgid "{author} is asked to change the draft before it is published."
+msgstr ""
 
 msgid "{basename} — text editor"
 msgstr "{basename} — ٹیکسٹ ایڈیٹر"
@@ -557,6 +578,9 @@ msgstr ""
 msgid "@{login} ({open} open)"
 msgstr ""
 
+msgid "@{login} is asked to look again."
+msgstr ""
+
 msgid "@anna @ben"
 msgstr ""
 
@@ -826,6 +850,9 @@ msgstr "ہوسٹ شامل کریں"
 msgid "Add a key"
 msgstr "کلید شامل کریں"
 
+msgid "Add a note (optional)"
+msgstr ""
+
 msgid "Add a note (optional)."
 msgstr ""
 
@@ -1003,6 +1030,9 @@ msgstr "تمام فائلیں ویو فلٹرز سے چھپی ہوئی ہیں۔"
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1035,6 +1065,9 @@ msgstr "پہلے سے git ریپازٹری موجود ہے؟ اس پروجیکٹ
 
 msgid "Already open"
 msgstr "پہلے سے کھلا ہے"
+
+msgid "Also added to the pull request on {host}, as a comment from GitQuire that names you."
+msgstr ""
 
 msgid "also on {host}"
 msgstr ""
@@ -1111,19 +1144,10 @@ msgstr "آپ کی تبدیلی لاگو کی جا رہی ہے"
 msgid "Approve"
 msgstr "منظوری دیں"
 
-msgid "Approve \"{0}\""
-msgstr ""
-
 msgid "approved"
 msgstr ""
 
-msgid "Approved"
-msgstr "منظور شدہ"
-
 msgid "approved an earlier version"
-msgstr ""
-
-msgid "Approved by {approvers}"
 msgstr ""
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
@@ -1177,16 +1201,25 @@ msgstr ""
 msgid "Ask the AI chat about this page…"
 msgstr ""
 
+msgid "Ask to look again"
+msgstr ""
+
 msgid "asked for changes"
 msgstr ""
 
 msgid "asked for changes on an earlier version"
 msgstr ""
 
+msgid "asked to look again"
+msgstr ""
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
-msgid "asks you to review \"{0}\""
+msgid "asks you to look again at \"{draftTitle}\""
+msgstr ""
+
+msgid "asks you to review \"{draftTitle}\""
 msgstr ""
 
 msgid "Asset"
@@ -1202,6 +1235,9 @@ msgid "Asset: {title}"
 msgstr "اثاثہ: {title}"
 
 msgid "assistant"
+msgstr ""
+
+msgid "assistant for {person}"
 msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
@@ -1374,6 +1410,9 @@ msgstr "{fileName} میں دونوں ورژن رکھے گئے۔ ایک سنک ن
 msgid "Branch"
 msgstr "برانچ"
 
+msgid "branch {0}"
+msgstr ""
+
 msgid "breadcrumb"
 msgstr "بریڈ کرمب"
 
@@ -1475,9 +1514,6 @@ msgstr ""
 
 msgid "Changed since your last look:"
 msgstr ""
-
-msgid "Changes requested"
-msgstr "تبدیلیوں کی درخواست کی گئی"
 
 msgid "Changes save automatically to this theme."
 msgstr "تبدیلیاں خودکار طور پر اس تھیم میں محفوظ ہو جاتی ہیں۔"
@@ -2053,6 +2089,9 @@ msgstr "سائیڈ بار کی ترتیبات تازہ نہیں ہو سکیں"
 msgid "Couldn't accept the suggestion."
 msgstr ""
 
+msgid "Couldn't ask for another look."
+msgstr ""
+
 msgid "Couldn't cancel."
 msgstr ""
 
@@ -2145,6 +2184,9 @@ msgstr ""
 
 msgid "Couldn't open document"
 msgstr "دستاویز نہیں کھل سکی"
+
+msgid "Couldn't open it as a draft."
+msgstr ""
 
 msgid "Couldn't prepare this project for publish."
 msgstr "اس پروجیکٹ کو اشاعت کے لیے تیار نہیں کیا جا سکا۔"
@@ -2654,6 +2696,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3483,6 +3528,9 @@ msgstr "فارمیٹنگ غلط لگی"
 msgid "Forward-links response did not match expected shape."
 msgstr "باہر جانے والے لنکس کا جواب متوقع ساخت سے میل نہیں کھایا۔"
 
+msgid "from a fork"
+msgstr ""
+
 msgid "From template"
 msgstr "ٹیمپلیٹ سے"
 
@@ -4189,9 +4237,6 @@ msgstr "{title} کے بارے میں مزید جانیں"
 
 msgid "Leave the broken links written inside a log.md or log.mdx at any folder depth out of Problems, file explorer indicators, editor diagnostics, audits, and agent write advisories. What counts is the file a link is written in, not the file it points at, and LOG.md is an ordinary document. The Links panel and the editor still show them."
 msgstr "کسی بھی فولڈر کی گہرائی میں log.md یا log.mdx کے اندر لکھے خراب لنکس کو مسائل، فائل ایکسپلورر کے اشاروں، ایڈیٹر کی تشخیص، آڈٹس اور ایجنٹ تحریری مشوروں سے باہر رکھیں۔ اہم وہ فائل ہے جس میں لنک لکھا گیا ہے، نہ کہ وہ فائل جس کی طرف لنک اشارہ کرتا ہے، اور LOG.md ایک عام دستاویز ہے۔ لنکس پینل اور ایڈیٹر میں یہ لنکس پھر بھی دکھائی دیتے ہیں۔"
-
-msgid "Let {0} know the draft looks good."
-msgstr ""
 
 msgid "Let an AI assistant work in this wiki with you. Its edits appear live for everyone and are committed with you as the author, and it sees the open comment threads on each page."
 msgstr ""
@@ -5153,6 +5198,9 @@ msgstr ""
 msgid "No value"
 msgstr ""
 
+msgid "No verdict. {author} sees your comments."
+msgstr ""
+
 msgid "No workspace"
 msgstr "کوئی ورک اسپیس نہیں"
 
@@ -5360,6 +5408,9 @@ msgstr "{tooltipName} کے لیے سرگرمی کا پینل کھولیں، {rea
 msgid "Open agents"
 msgstr "ایجنٹس کھولیں"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "بورڈ کھولیں"
 
@@ -5439,6 +5490,9 @@ msgid "Open the insert menu in an empty or active text position."
 msgstr "خالی یا فعال متن کی جگہ پر داخل کرنے کا مینو کھولیں۔"
 
 msgid "Open the page at this mention"
+msgstr ""
+
+msgid "Open the review."
 msgstr ""
 
 msgid "Open this document in the editor and collapse the graph."
@@ -5883,6 +5937,15 @@ msgstr "خصوصیت کی قدر"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "محفوظ برانچ — پُش نہیں ہو سکتا"
 
@@ -5933,6 +5996,9 @@ msgstr "کھینچیں اور پُش کریں"
 
 msgid "Pull brings in"
 msgstr "کھینچنے سے آئے گا"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "{pulled} کھینچا گیا"
@@ -6391,6 +6457,9 @@ msgstr ""
 msgid "Review comments can't be loaded right now. You can still read the changes."
 msgstr ""
 
+msgid "review only: changes come from another repository"
+msgstr ""
+
 msgid "Review thread"
 msgstr ""
 
@@ -6490,7 +6559,7 @@ msgstr "دوبارہ لوڈ کرنے سے پہلے آپ کی ترامیم محف
 msgid "Saving…"
 msgstr ""
 
-msgid "Say what should change. For a specific sentence, you can also leave a comment on the page."
+msgid "Say what should change"
 msgstr ""
 
 msgid "schema {deleteTarget}"
@@ -8427,6 +8496,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "اجازت کا انتظار ہے"
 
+msgid "Waiting for me"
+msgstr ""
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -8580,6 +8652,9 @@ msgstr "کل"
 msgid "you"
 msgstr ""
 
+msgid "You are fine with publishing this draft."
+msgstr ""
+
 msgid "You are here"
 msgstr ""
 
@@ -8613,6 +8688,18 @@ msgstr "آپ کو اس ریپو میں لکھنے کی رسائی نہیں۔"
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
+msgid "You left {comments} and {suggestions}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left {comments}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left {suggestions}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left no comments. {author} sees your verdict and note."
+msgstr ""
+
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "آپ نے <0>{filePath}</0> میں مقامی طور پر ترمیم کی، مگر اپ سٹریم یہ حذف ہو گئی۔"
 
@@ -8640,7 +8727,7 @@ msgstr "آپ کی تبدیلی ابھی محفوظ ہو رہی ہے — تھوڑ
 msgid "Your chats (kept {0} days)"
 msgstr ""
 
-msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
+msgid "Your comments are already sent."
 msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
@@ -8681,6 +8768,9 @@ msgstr "آپ کے ریموٹ URL میں {declaredLogin} درج ہے، لیکن �
 
 msgid "Your repositories"
 msgstr "آپ کی ریپازٹریز"
+
+msgid "your review is requested"
+msgstr ""
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "آپ کے تلاش استفسارات اور مماثل صفحات کا مکمل متن ایمبیڈنگز شمار کرنے کے لیے آپ کے ایمبیڈنگز فراہم کنندہ (طے شدہ طور پر OpenAI) کو بھیجے جاتے ہیں۔"

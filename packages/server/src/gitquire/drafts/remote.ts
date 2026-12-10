@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { SERVICE_WRITER } from '../../shadow-repo.ts';
 import type { GitHubDraftsClient } from '../github-pulls.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
+import type { HostReviewApi } from '../reviews/host.ts';
 import type { GitIdentity } from './git-ops.ts';
 import type { DraftRecord } from './model.ts';
 
@@ -21,6 +22,7 @@ export interface DraftRemote {
   close: (draft: DraftRecord) => Promise<void>;
   closedElsewhere: (draft: DraftRecord) => Promise<'merged' | 'closed' | undefined>;
   pullUrl: (draft: DraftRecord) => string | undefined;
+  reviews?: HostReviewApi;
 }
 
 export function gitHubRemote(
@@ -46,6 +48,19 @@ export function gitHubRemote(
     }
   }
 
+  async function mergeOnHost(draft: DraftRecord, title: string): Promise<PublishResult> {
+    if (draft.pull === undefined || client.mergePull === undefined) {
+      throw new Error('This draft has no pull request to merge.');
+    }
+    const head = await client.branchSha(draft.branch);
+    const result = await client.mergePull(draft.pull, {
+      title: `${title} (#${draft.pull})`,
+      ...(head === undefined ? {} : { sha: head }),
+    });
+    if (!result.ok) return result;
+    return { ok: true, sha: result.sha ?? (await client.branchSha(draft.base)) ?? '' };
+  }
+
   async function openPullFor(draft: DraftRecord): Promise<number | undefined> {
     const pulls = await client.listOpenPullRequests();
     return pulls.find((pull) => pull.head === draft.branch && pull.base === draft.base)?.number;
@@ -53,11 +68,13 @@ export function gitHubRemote(
 
   return {
     kind: 'github',
+    ...(client.reviews === undefined ? {} : { reviews: client.reviews }),
     headSha: (branch) => client.branchSha(branch),
     createBranch: (branch, sha) => client.createBranchAt(branch, sha),
     deleteBranch: (branch) => client.deleteBranch(branch),
     openReview: (draft, body) => ensurePull(draft, body),
     publish: async (draft, title, who) => {
+      if (draft.adopted === true) return mergeOnHost(draft, title);
       const number = await ensurePull(draft, `Published from GitQuire.`);
       draft.pull = number;
       const result = squashPublish(git, draft, `${title} (#${number})`, who);
@@ -67,6 +84,7 @@ export function gitHubRemote(
       return result;
     },
     close: async (draft) => {
+      if (draft.adopted === true) return;
       const pull = draft.pull ?? (await openPullFor(draft).catch(() => undefined));
       if (pull !== undefined) await client.closePull(pull);
       await client.deleteBranch(draft.branch);

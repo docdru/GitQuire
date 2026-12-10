@@ -100,8 +100,20 @@ msgstr "(raíz)"
 msgid "(some may already be hidden by other rules)"
 msgstr "(puede que otras reglas ya oculten algunos)"
 
+msgid "{0, plural, one {# approval} other {# approvals}}"
+msgstr ""
+
+msgid "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
+msgstr ""
+
+msgid "{0, plural, one {# asked for changes} other {# asked for changes}}"
+msgstr ""
+
 msgid "{0, plural, one {# backlink} other {# backlinks}}"
 msgstr "{0, plural, one {# retroenlace} many {# retroenlaces} other {# retroenlaces}}"
+
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr ""
 
 msgid "{0, plural, one {# doc} other {# docs}}"
 msgstr "{0, plural, one {# documento} many {# documentos} other {# documentos}}"
@@ -127,6 +139,9 @@ msgstr ""
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
+msgid "{0, plural, one {# open} other {# open}}"
+msgstr ""
+
 msgid "{0, plural, one {# option set} other {# options set}}"
 msgstr "{0, plural, one {# opción definida} many {# opciones definidas} other {# opciones definidas}}"
 
@@ -138,6 +153,9 @@ msgstr "{0, plural, one {# solicitud bloqueada por la política de seguridad de 
 
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# resultado} many {# resultados} other {# resultados}}"
+
+msgid "{0, plural, one {# suggested change} other {# suggested changes}}"
+msgstr ""
 
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, one {# plantilla disponible} many {# plantillas disponibles} other {# plantillas disponibles}}"
@@ -234,6 +252,9 @@ msgstr "{ahead} por delante"
 
 msgid "{ahead} ahead, {behind} behind"
 msgstr "{ahead} por delante, {behind} por detrás"
+
+msgid "{author} is asked to change the draft before it is published."
+msgstr ""
 
 msgid "{basename} — text editor"
 msgstr "{basename} — editor de texto"
@@ -557,6 +578,9 @@ msgstr ""
 msgid "@{login} ({open} open)"
 msgstr ""
 
+msgid "@{login} is asked to look again."
+msgstr ""
+
 msgid "@anna @ben"
 msgstr ""
 
@@ -826,6 +850,9 @@ msgstr "Agregar un host"
 msgid "Add a key"
 msgstr "Añadir una clave"
 
+msgid "Add a note (optional)"
+msgstr ""
+
 msgid "Add a note (optional)."
 msgstr ""
 
@@ -1003,6 +1030,9 @@ msgstr "Los filtros de vista ocultan todos los archivos."
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr ""
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -1035,6 +1065,9 @@ msgstr "¿Ya tienes un repositorio git? Añádelo con <0>git remote add origin <
 
 msgid "Already open"
 msgstr "Ya está abierto"
+
+msgid "Also added to the pull request on {host}, as a comment from GitQuire that names you."
+msgstr ""
 
 msgid "also on {host}"
 msgstr ""
@@ -1111,19 +1144,10 @@ msgstr "Aplicando tu cambio"
 msgid "Approve"
 msgstr "Aprobar"
 
-msgid "Approve \"{0}\""
-msgstr ""
-
 msgid "approved"
 msgstr ""
 
-msgid "Approved"
-msgstr "Aprobado"
-
 msgid "approved an earlier version"
-msgstr ""
-
-msgid "Approved by {approvers}"
 msgstr ""
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
@@ -1177,16 +1201,25 @@ msgstr ""
 msgid "Ask the AI chat about this page…"
 msgstr ""
 
+msgid "Ask to look again"
+msgstr ""
+
 msgid "asked for changes"
 msgstr ""
 
 msgid "asked for changes on an earlier version"
 msgstr ""
 
+msgid "asked to look again"
+msgstr ""
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
-msgid "asks you to review \"{0}\""
+msgid "asks you to look again at \"{draftTitle}\""
+msgstr ""
+
+msgid "asks you to review \"{draftTitle}\""
 msgstr ""
 
 msgid "Asset"
@@ -1202,6 +1235,9 @@ msgid "Asset: {title}"
 msgstr "Recurso: {title}"
 
 msgid "assistant"
+msgstr ""
+
+msgid "assistant for {person}"
 msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
@@ -1374,6 +1410,9 @@ msgstr "Se conservaron ambas versiones en {fileName}. Una sincronización lo cam
 msgid "Branch"
 msgstr "Rama"
 
+msgid "branch {0}"
+msgstr ""
+
 msgid "breadcrumb"
 msgstr "ruta de navegación"
 
@@ -1475,9 +1514,6 @@ msgstr ""
 
 msgid "Changed since your last look:"
 msgstr ""
-
-msgid "Changes requested"
-msgstr "Cambios solicitados"
 
 msgid "Changes save automatically to this theme."
 msgstr "Los cambios se guardan automáticamente en este tema."
@@ -2053,6 +2089,9 @@ msgstr "No se pudieron actualizar los ajustes de la barra lateral"
 msgid "Couldn't accept the suggestion."
 msgstr ""
 
+msgid "Couldn't ask for another look."
+msgstr ""
+
 msgid "Couldn't cancel."
 msgstr ""
 
@@ -2145,6 +2184,9 @@ msgstr ""
 
 msgid "Couldn't open document"
 msgstr "No se pudo abrir el documento"
+
+msgid "Couldn't open it as a draft."
+msgstr ""
 
 msgid "Couldn't prepare this project for publish."
 msgstr "No se pudo preparar este proyecto para publicarlo."
@@ -2654,6 +2696,9 @@ msgid "Draft: {0}"
 msgstr ""
 
 msgid "Drafts"
+msgstr ""
+
+msgid "Drafts and reviews"
 msgstr ""
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
@@ -3483,6 +3528,9 @@ msgstr "El formato se veía mal"
 msgid "Forward-links response did not match expected shape."
 msgstr "La respuesta de enlaces salientes no tenía la forma esperada."
 
+msgid "from a fork"
+msgstr ""
+
 msgid "From template"
 msgstr "Desde plantilla"
 
@@ -4189,9 +4237,6 @@ msgstr "Más información sobre {title}"
 
 msgid "Leave the broken links written inside a log.md or log.mdx at any folder depth out of Problems, file explorer indicators, editor diagnostics, audits, and agent write advisories. What counts is the file a link is written in, not the file it points at, and LOG.md is an ordinary document. The Links panel and the editor still show them."
 msgstr "Deja fuera de Problemas, de los indicadores del explorador de archivos, de los diagnósticos del editor, de las auditorías y de los avisos de escritura para agentes los enlaces rotos escritos dentro de un log.md o log.mdx en cualquier nivel de carpeta. Lo que cuenta es el archivo donde está escrito el enlace, no el archivo al que apunta, y LOG.md es un documento normal. El panel Enlaces y el editor siguen mostrándolos."
-
-msgid "Let {0} know the draft looks good."
-msgstr ""
 
 msgid "Let an AI assistant work in this wiki with you. Its edits appear live for everyone and are committed with you as the author, and it sees the open comment threads on each page."
 msgstr ""
@@ -5153,6 +5198,9 @@ msgstr ""
 msgid "No value"
 msgstr ""
 
+msgid "No verdict. {author} sees your comments."
+msgstr ""
+
 msgid "No workspace"
 msgstr "Sin espacio de trabajo"
 
@@ -5360,6 +5408,9 @@ msgstr "Abrir el panel de actividad de {tooltipName}, que está editando {realCu
 msgid "Open agents"
 msgstr "Abrir agentes"
 
+msgid "Open as draft"
+msgstr ""
+
 msgid "Open board"
 msgstr "Abrir la pizarra"
 
@@ -5439,6 +5490,9 @@ msgid "Open the insert menu in an empty or active text position."
 msgstr "Abre el menú de inserción en una posición de texto vacía o activa."
 
 msgid "Open the page at this mention"
+msgstr ""
+
+msgid "Open the review."
 msgstr ""
 
 msgid "Open this document in the editor and collapse the graph."
@@ -5883,6 +5937,15 @@ msgstr "Valor de la propiedad"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr ""
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr ""
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr ""
+
 msgid "Protected branch — cannot push"
 msgstr "Rama protegida: no se puede hacer push"
 
@@ -5933,6 +5996,9 @@ msgstr "Pull y Push"
 
 msgid "Pull brings in"
 msgstr "Pull trae"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr ""
 
 msgid "Pulled {pulled}"
 msgstr "Traído {pulled}"
@@ -6391,6 +6457,9 @@ msgstr ""
 msgid "Review comments can't be loaded right now. You can still read the changes."
 msgstr ""
 
+msgid "review only: changes come from another repository"
+msgstr ""
+
 msgid "Review thread"
 msgstr ""
 
@@ -6490,7 +6559,7 @@ msgstr "Guardando tus ediciones antes de recargar…"
 msgid "Saving…"
 msgstr ""
 
-msgid "Say what should change. For a specific sentence, you can also leave a comment on the page."
+msgid "Say what should change"
 msgstr ""
 
 msgid "schema {deleteTarget}"
@@ -8427,6 +8496,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "Esperando la autorización"
 
+msgid "Waiting for me"
+msgstr ""
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -8580,6 +8652,9 @@ msgstr "ayer"
 msgid "you"
 msgstr ""
 
+msgid "You are fine with publishing this draft."
+msgstr ""
+
 msgid "You are here"
 msgstr ""
 
@@ -8613,6 +8688,18 @@ msgstr "No tienes acceso de escritura a este repositorio."
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
+msgid "You left {comments} and {suggestions}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left {comments}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left {suggestions}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left no comments. {author} sees your verdict and note."
+msgstr ""
+
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "Modificaste <0>{filePath}</0> en local, pero se eliminó en el remoto."
 
@@ -8640,7 +8727,7 @@ msgstr "Tu cambio todavía se está guardando; vuelve a ejecutar la prueba en un
 msgid "Your chats (kept {0} days)"
 msgstr ""
 
-msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
+msgid "Your comments are already sent."
 msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
@@ -8681,6 +8768,9 @@ msgstr "Tu URL remota indica {declaredLogin}, pero no se pudieron usar las crede
 
 msgid "Your repositories"
 msgstr "Tus repositorios"
+
+msgid "your review is requested"
+msgstr ""
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "Tus consultas de búsqueda y el texto completo de las páginas que coinciden se envían a tu proveedor de embeddings (OpenAI por defecto) para calcular los embeddings."

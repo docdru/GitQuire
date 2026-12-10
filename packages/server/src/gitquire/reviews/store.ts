@@ -22,6 +22,7 @@ export class ReviewStoreFullError extends Error {
 
 export interface ReviewStore {
   threadsOf: (slug: string) => StoredReviewThread[];
+  allThreads: () => readonly StoredReviewThread[];
   thread: (slug: string, id: string) => StoredReviewThread | undefined;
   hasThreadId: (id: string) => boolean;
   hasCommentId: (id: string) => boolean;
@@ -128,6 +129,7 @@ export function createReviewStore(file: string, maxBytes = MAX_STORE_BYTES): Rev
   }
 
   return {
+    allThreads: () => state.threads,
     threadsOf: (slug) => state.threads.filter((thread) => thread.draft === slug).map(copyThread),
     thread: (slug, id) => {
       const index = indexOf(slug, id);

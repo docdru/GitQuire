@@ -30,6 +30,7 @@ import {
   type DraftRecord,
   isOpen,
   isPagePath,
+  proposalNumber,
   uniqueSlug,
 } from './model.ts';
 import {
@@ -71,7 +72,7 @@ export interface DraftServiceDeps {
   instanceRequest?: InstanceRequest;
 }
 
-interface DraftSummary {
+export interface DraftSummary {
   slug: string;
   branch: string;
   title: string;
@@ -89,9 +90,22 @@ interface DraftSummary {
   closedBy: DraftPerson | null;
 }
 
-interface PageChange extends ChangedPage {
+export interface PageChange extends ChangedPage {
   before: string | null;
   after: string | null;
+}
+
+export interface AdoptInput {
+  slug: string;
+  pull: number;
+  branch: string;
+  fork: boolean;
+  title: string;
+  base: string;
+  baseSha: string;
+  author: DraftPerson;
+  reviews: DraftRecord['reviews'];
+  requests: DraftRecord['requests'];
 }
 
 interface LiveDrift {
@@ -142,6 +156,7 @@ export interface DraftService {
     note: string,
   ) => Promise<DraftRecord>;
   markDraft: (slug: string) => DraftRecord;
+  askAgain: (slug: string, user: SessionUser, logins: string[], note: string) => DraftRecord;
   review: (
     slug: string,
     user: SessionUser,
@@ -163,6 +178,9 @@ export interface DraftService {
   setAgentMode: (userId: number, mode: AgentMode) => void;
   reviewMentions: () => Mention[];
   followRemote: () => Promise<void>;
+  ensurePull: (slug: string) => Promise<number | undefined>;
+  pushDraft: (slug: string) => Promise<void>;
+  adopt: (input: AdoptInput) => Promise<DraftRecord>;
 }
 
 export function createDraftService(deps: DraftServiceDeps): DraftService {
@@ -263,7 +281,10 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
       );
     }
     const taken = new Set(store.all().map((draft) => draft.slug));
-    const slug = uniqueSlug(title, (candidate) => taken.has(candidate));
+    const slug = uniqueSlug(
+      title,
+      (candidate) => taken.has(candidate) || proposalNumber(candidate) !== undefined,
+    );
     const branch = `${DRAFT_BRANCH_PREFIX}${slug}`;
     if ((await remote.headSha(branch)) !== undefined) {
       throw new DraftError(409, 'branch-exists', `A branch named ${branch} already exists.`);
@@ -379,6 +400,38 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
   function markDraft(slug: string): DraftRecord {
     const draft = requireOpen(slug);
     draft.status = 'draft';
+    return save(draft);
+  }
+
+  function askAgain(slug: string, user: SessionUser, logins: string[], note: string): DraftRecord {
+    const draft = requireOpen(slug);
+    if (draft.author.id !== user.id) {
+      throw new DraftError(
+        403,
+        'not-your-draft',
+        'Only the author can ask reviewers to look again.',
+      );
+    }
+    if (draft.status !== 'review') {
+      throw new DraftError(409, 'not-in-review', 'Mark the draft ready for review first.');
+    }
+    const unique = [...new Set(logins.map((login) => login.toLowerCase()))].filter(
+      (login) => login !== user.login.toLowerCase(),
+    );
+    if (unique.length === 0) {
+      throw new DraftError(400, 'invalid-logins', 'Choose who should look again.');
+    }
+    draft.requests = [
+      ...draft.requests,
+      {
+        id: randomUUID(),
+        by: personOf(user),
+        logins: unique,
+        note: note.trim(),
+        at: stamp(),
+        again: true,
+      },
+    ];
     return save(draft);
   }
 
@@ -611,6 +664,94 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     return reviewMentionsOf(store.all(), hostNames().idPrefix);
   }
 
+  function authorIdentity(draft: DraftRecord): GitIdentity {
+    return {
+      name: draft.author.name || draft.author.login,
+      email: noreplyEmail({ id: draft.author.id, login: draft.author.login }),
+    };
+  }
+
+  async function ensurePull(slug: string): Promise<number | undefined> {
+    const known = requireOpen(slug);
+    if (known.pull !== undefined) return known.pull;
+    const pull = await instances.exclusive(slug, async () => {
+      const draft = requireOpen(slug);
+      if (draft.pull !== undefined) return draft.pull;
+      if (!changesExist(draft)) return undefined;
+      await saveAndPush(draft, authorIdentity(draft));
+      const body = `Draft "${draft.title}" from GitQuire, started by @${draft.author.login}.`;
+      return remote.openReview(draft, body);
+    });
+    if (pull === undefined) return undefined;
+    const fresh = store.get(slug);
+    if (fresh === undefined || !isOpen(fresh)) return undefined;
+    if (fresh.pull === undefined) {
+      fresh.pull = pull;
+      save(fresh);
+    }
+    return fresh.pull;
+  }
+
+  async function pushDraft(slug: string): Promise<void> {
+    await deps.beforeRemote?.();
+    await instances.exclusive(slug, async () => {
+      const draft = requireOpen(slug);
+      const dir = instances.dir(slug);
+      if (!existsSync(join(dir, '.git'))) return;
+      if (!instances.isRunning(slug)) {
+        commitPending(runGit, dir, 'Save draft edits', authorIdentity(draft));
+      }
+      pushBranch(runGit, dir, draft.branch, deps.authEnv());
+    });
+  }
+
+  async function adopt(input: AdoptInput): Promise<DraftRecord> {
+    if (input.fork) {
+      throw new DraftError(
+        403,
+        'review-only',
+        'This change comes from another repository. It can be reviewed, not opened as a draft.',
+      );
+    }
+    if (proposalNumber(input.slug) !== input.pull || input.branch.startsWith(DRAFT_BRANCH_PREFIX)) {
+      throw new DraftError(
+        400,
+        'invalid-proposal',
+        'This pull request cannot be opened as a draft.',
+      );
+    }
+    const open = store.all().filter(isOpen);
+    if (open.some((draft) => draft.slug === input.slug || draft.pull === input.pull)) {
+      throw new DraftError(409, 'already-a-draft', 'This pull request is already a draft.');
+    }
+    if ((await remote.headSha(input.branch)) === undefined) {
+      throw new DraftError(409, 'branch-gone', `The branch ${input.branch} no longer exists.`);
+    }
+    const at = stamp();
+    const draft: DraftRecord = {
+      slug: input.slug,
+      branch: input.branch,
+      title: input.title,
+      base: input.base,
+      baseSha: input.baseSha,
+      author: input.author,
+      createdAt: at,
+      updatedAt: at,
+      status: 'review',
+      pull: input.pull,
+      reviews: input.reviews,
+      requests: input.requests,
+      adopted: true,
+    };
+    pageCache.delete(draft.slug);
+    store.put(draft);
+    deps.log.info(
+      { draft: draft.slug, pull: input.pull },
+      '[gitquire-drafts] opened a pull request as a draft',
+    );
+    return draft;
+  }
+
   async function followRemote(): Promise<void> {
     for (const draft of store.all().filter(isOpen)) {
       try {
@@ -641,6 +782,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     drift,
     markReady,
     markDraft,
+    askAgain,
     review,
     publish,
     discard,
@@ -652,5 +794,8 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     setAgentMode: (userId, mode) => store.setAgentMode(userId, mode),
     reviewMentions,
     followRemote,
+    ensurePull,
+    pushDraft,
+    adopt,
   };
 }
