@@ -1,10 +1,17 @@
 import { formatRelativeAge } from '@gitquire/core/utils/relative-time';
 import { useLingui } from '@lingui/react/macro';
 import { Check, ExternalLink, Pencil, RotateCcw, Trash2 } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { type KeyboardEvent, type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
 import { MentionTextarea } from '@/gitquire-people/MentionTextarea';
-import type { NewReviewAnchor, ReviewComment, ReviewThread } from '@/lib/gitquire/reviews-api';
+import { GitQuireApiError } from '@/lib/gitquire/branch-api';
+import type {
+  NewReviewAnchor,
+  ReviewComment,
+  ReviewThread,
+  SuggestionDecision,
+} from '@/lib/gitquire/reviews-api';
 import { cn } from '@/lib/utils';
 import { ReviewAvatar } from './ReviewAvatar';
 import { commentOrigin, ownsComment, syncWaiting, webLink } from './review-model';
@@ -17,6 +24,11 @@ export interface ThreadActions {
   resolve: (threadId: string, resolved: boolean) => Promise<void>;
   edit: (threadId: string, commentId: string, body: string) => Promise<void>;
   remove: (threadId: string, commentId: string) => Promise<void>;
+  decide: (threadId: string, decision: SuggestionDecision) => Promise<void>;
+}
+
+export function isOutdatedSuggestion(failure: unknown): boolean {
+  return failure instanceof GitQuireApiError && failure.code === 'suggestion-outdated';
 }
 
 const QUOTE_CLASS =
@@ -171,40 +183,93 @@ function CommentRow({
   );
 }
 
-function SuggestionBlock({ thread }: { thread: ReviewThread }) {
+function SuggestionBlock({
+  thread,
+  actions,
+  placed,
+}: {
+  thread: ReviewThread;
+  actions: ThreadActions;
+  placed: boolean;
+}) {
   const { t } = useLingui();
+  const [busy, setBusy] = useState<SuggestionDecision | null>(null);
+  const [refused, setRefused] = useState(false);
   const suggestion = thread.suggestion;
   if (suggestion === undefined) return null;
+  const outdated = refused || thread.outdated === true || !placed;
+  const decider = suggestion.decidedBy;
+
+  async function decide(decision: SuggestionDecision) {
+    if (busy !== null) return;
+    setBusy(decision);
+    await actions.decide(thread.id, decision).catch((failure: unknown) => {
+      if (isOutdatedSuggestion(failure)) setRefused(true);
+    });
+    setBusy(null);
+  }
+
   return (
     <div className="flex flex-col gap-2">
       <div
         className="overflow-hidden rounded-md border font-serif text-sm"
         data-testid="review-suggestion"
       >
-        <del className="block bg-destructive/15 px-2 py-1 text-foreground decoration-destructive">
+        <del className="block whitespace-pre-wrap bg-destructive/15 px-2 py-1 text-foreground decoration-destructive">
           {thread.anchor.quote}
         </del>
-        <ins className="block bg-success/20 px-2 py-1 text-foreground no-underline">
+        <ins className="block whitespace-pre-wrap bg-success/20 px-2 py-1 text-foreground no-underline">
           {suggestion.replace}
         </ins>
       </div>
-      {suggestion.status === 'open' ? (
+      {suggestion.status !== 'open' ? (
+        <p className="text-muted-foreground text-xs" data-testid="review-suggestion-status">
+          {suggestion.status === 'accepted'
+            ? decider === undefined
+              ? t`Suggestion accepted`
+              : t`Accepted by ${decider}`
+            : decider === undefined
+              ? t`Suggestion rejected`
+              : t`Rejected by ${decider}`}
+        </p>
+      ) : actions.canAct ? (
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" size="sm" disabled title={t`Coming soon`}>
+          <Button
+            type="button"
+            size="sm"
+            disabled={busy !== null || outdated}
+            title={
+              outdated
+                ? t`The passage changed, so this suggestion can no longer be applied.`
+                : undefined
+            }
+            onClick={() => void decide('accept')}
+          >
             {t`Accept`}
           </Button>
-          <Button type="button" size="sm" variant="outline" disabled title={t`Coming soon`}>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={busy !== null}
+            onClick={() => void decide('reject')}
+          >
             {t`Reject`}
           </Button>
-          <span className="ms-auto text-muted-foreground text-xs">
-            {t`Changes the draft right away`}
-          </span>
+          {outdated ? (
+            <span
+              className="ms-auto rounded-full bg-muted px-1.5 text-[0.65rem] text-muted-foreground"
+              data-testid="review-suggestion-outdated"
+            >
+              {t`Outdated: the passage changed`}
+            </span>
+          ) : (
+            <span className="ms-auto text-muted-foreground text-xs">
+              {t`Changes the draft right away`}
+            </span>
+          )}
         </div>
-      ) : (
-        <p className="text-muted-foreground text-xs">
-          {suggestion.status === 'accepted' ? t`Suggestion accepted` : t`Suggestion rejected`}
-        </p>
-      )}
+      ) : null}
     </div>
   );
 }
@@ -276,7 +341,9 @@ export function ReviewThreadCard({
           </span>
         ) : null}
       </ThreadQuote>
-      {thread.suggestion === undefined ? null : <SuggestionBlock thread={thread} />}
+      {thread.suggestion === undefined ? null : (
+        <SuggestionBlock thread={thread} actions={actions} placed={placed} />
+      )}
       <div className="flex flex-col gap-3">
         {thread.comments.map((comment, index) => (
           <CommentRow
@@ -368,47 +435,69 @@ function SyncNote({
 export function ReviewComposer({
   anchor,
   body,
+  suggestion,
   busy,
   onBodyChange,
+  onSuggestionChange,
   onCancel,
   onSubmit,
 }: {
   anchor: NewReviewAnchor;
   body: string;
+  suggestion?: string;
   busy: boolean;
   onBodyChange: (body: string) => void;
+  onSuggestionChange?: (replace: string) => void;
   onCancel: () => void;
   onSubmit: (body: string) => void;
 }) {
   const { t } = useLingui();
+  const suggesting = suggestion !== undefined;
+  const ready = suggesting
+    ? suggestion.trim() !== '' && suggestion !== anchor.quote
+    : body.trim() !== '';
   const send = () => {
-    if (body.trim() !== '' && !busy) onSubmit(body.trim());
+    if (ready && !busy) onSubmit(body.trim());
+  };
+  const keys = (event: KeyboardEvent) => {
+    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) send();
+    if (event.key === 'Escape') onCancel();
   };
   return (
     <section
-      aria-label={t`New review comment`}
+      aria-label={suggesting ? t`New suggested change` : t`New review comment`}
       data-testid="review-composer"
       className="flex flex-col gap-3 rounded-lg border border-primary bg-background p-3 text-sm shadow-sm"
     >
       <ThreadQuote quote={anchor.quote} />
+      {suggesting ? (
+        <Textarea
+          rows={3}
+          value={suggestion}
+          autoFocus
+          className="font-serif"
+          aria-label={t`Suggested wording`}
+          onChange={(event) => onSuggestionChange?.(event.target.value)}
+          onKeyDown={keys}
+        />
+      ) : null}
       <MentionTextarea
-        rows={3}
+        rows={suggesting ? 2 : 3}
         value={body}
-        autoFocus
-        placeholder={t`Write a comment. Type @ to mention someone.`}
-        aria-label={t`Comment`}
+        autoFocus={!suggesting}
+        placeholder={
+          suggesting ? t`Add a note (optional).` : t`Write a comment. Type @ to mention someone.`
+        }
+        aria-label={suggesting ? t`Note` : t`Comment`}
         onValueChange={onBodyChange}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) send();
-          if (event.key === 'Escape') onCancel();
-        }}
+        onKeyDown={keys}
       />
       <div className="flex justify-end gap-2">
         <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
           {t`Cancel`}
         </Button>
-        <Button type="button" size="sm" disabled={busy || body.trim() === ''} onClick={send}>
-          {t`Comment`}
+        <Button type="button" size="sm" disabled={busy || !ready} onClick={send}>
+          {suggesting ? t`Suggest` : t`Comment`}
         </Button>
       </div>
     </section>

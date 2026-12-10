@@ -85,6 +85,7 @@ export interface ReviewOverview {
 export const MAX_REVIEW_BODY = 10_000;
 export const MAX_QUOTE = 10_000;
 export const MAX_CONTEXT = 1_000;
+export const MAX_SUGGESTION = 10_000;
 
 export const THREAD_ID_RE = /^r-[0-9a-f]{6}$/;
 export const COMMENT_ID_RE = /^rc-[0-9a-f]{6}$/;
@@ -166,11 +167,23 @@ export function checkSuggestion(value: unknown): Checked<{ replace: string } | u
   if (typeof value !== 'object' || Array.isArray(value)) {
     return { ok: false, message: 'A suggestion needs the new wording.' };
   }
-  const replace = boundedText((value as Record<string, unknown>).replace, MAX_QUOTE);
-  if (replace === undefined) {
-    return { ok: false, message: 'The suggested wording is missing or too long.' };
+  const replace = (value as Record<string, unknown>).replace;
+  if (typeof replace !== 'string' || replace.trim() === '') {
+    return { ok: false, message: 'Write the new wording.' };
+  }
+  if (replace.length > MAX_SUGGESTION) {
+    return {
+      ok: false,
+      message: `A suggestion can have up to ${MAX_SUGGESTION} characters.`,
+    };
   }
   return { ok: true, value: { replace } };
+}
+
+export type SuggestionDecision = 'accept' | 'reject';
+
+export function isSuggestionDecision(value: unknown): value is SuggestionDecision {
+  return value === 'accept' || value === 'reject';
 }
 
 function isStoredComment(value: unknown): boolean {

@@ -805,6 +805,9 @@ msgstr "對衝突 {0} 採用傳入版本"
 msgid "Accept their deletion"
 msgstr "接受對方的刪除"
 
+msgid "Accepted by {decider}"
+msgstr ""
+
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
 
@@ -848,6 +851,9 @@ msgid "Add a key"
 msgstr "新增索引鍵"
 
 msgid "Add a note (optional)"
+msgstr ""
+
+msgid "Add a note (optional)."
 msgstr ""
 
 msgid "Add a property"
@@ -1765,9 +1771,6 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
-msgid "Coming soon"
-msgstr ""
-
 msgid "Command failed."
 msgstr "指令執行失敗。"
 
@@ -2083,6 +2086,9 @@ msgstr "無法更新其他頁面中指向重新命名標題的連結"
 msgid "Could not update sidebar settings"
 msgstr "無法更新側邊欄設定"
 
+msgid "Couldn't accept the suggestion."
+msgstr ""
+
 msgid "Couldn't ask for another look."
 msgstr ""
 
@@ -2227,6 +2233,12 @@ msgstr "無法讀取這個主題（{0}）"
 msgid "Couldn't reconnect after server restart"
 msgstr "伺服器重新啟動後無法重新連線"
 
+msgid "Couldn't reject the suggestion."
+msgstr ""
+
+msgid "Couldn't reload the changes."
+msgstr ""
+
 msgid "Couldn't rename template: {0}"
 msgstr "無法重新命名範本：{0}"
 
@@ -2285,6 +2297,9 @@ msgid "Couldn't save your comment."
 msgstr ""
 
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't save your suggestion."
 msgstr ""
 
 msgid "Couldn't send your reply."
@@ -4880,6 +4895,9 @@ msgstr ""
 msgid "New schema"
 msgstr "新增結構描述"
 
+msgid "New suggested change"
+msgstr ""
+
 msgid "New tab"
 msgstr "新增分頁"
 
@@ -5549,6 +5567,9 @@ msgstr "其他 wiki，{0} 則未讀"
 msgid "Out"
 msgstr ""
 
+msgid "Outdated: the passage changed"
+msgstr ""
+
 msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
@@ -6118,6 +6139,9 @@ msgid "Redo"
 msgstr "重做"
 
 msgid "Reject"
+msgstr ""
+
+msgid "Rejected by {decider}"
 msgstr ""
 
 msgid "Relation {name}, {uses}"
@@ -7213,10 +7237,22 @@ msgstr "正在訂閱…"
 msgid "Subscriptions aren't available right now."
 msgstr "訂閱功能目前無法使用。"
 
+msgid "Suggest"
+msgstr ""
+
 msgid "Suggest a change"
 msgstr ""
 
+msgid "Suggest changes on the new text only"
+msgstr ""
+
 msgid "suggested a change"
+msgstr ""
+
+msgid "Suggested change."
+msgstr ""
+
+msgid "Suggested wording"
 msgstr ""
 
 msgid "Suggestion accepted"
@@ -7592,6 +7628,9 @@ msgid "The page shows this view live, for everyone, and is committed like any pa
 msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
+msgstr ""
+
+msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr ""
 
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."

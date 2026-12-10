@@ -3,12 +3,14 @@ import { existsSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from 'node:f
 import { dirname, join } from 'node:path';
 import { pathspecArgs } from '@gitquire/core';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
-import { noreplyEmail } from '../access-gate.ts';
+import { noreplyEmail, principalFromUser } from '../access-gate.ts';
 import { hostNames } from '../host/names.ts';
 import type { Mention } from '../mentions.ts';
+import { withCoAuthorTrailers } from '../principal-directory.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
 import {
   changedPages,
+  commitPage,
   commitPending,
   commitsTouching,
   type FileConflict,
@@ -31,6 +33,13 @@ import {
   proposalNumber,
   uniqueSlug,
 } from './model.ts';
+import {
+  applySpan,
+  type InstanceRequest,
+  type PageEditOutcome,
+  type PageReplacement,
+  replaceThroughInstance,
+} from './page-edit.ts';
 import type { DraftRemote } from './remote.ts';
 import { reviewMentionsOf } from './review-mentions.ts';
 import type { AgentMode, DraftStore } from './store.ts';
@@ -60,6 +69,7 @@ export interface DraftServiceDeps {
   now?: () => Date;
   onPublished?: () => void;
   onLiveFilesChanged?: () => void;
+  instanceRequest?: InstanceRequest;
 }
 
 export interface DraftSummary {
@@ -162,6 +172,7 @@ export interface DraftService {
     resolved?: Record<string, string>,
   ) => Promise<UpdateResult>;
   moveRecentEdits: (user: SessionUser, path: string, title: string) => Promise<DraftRecord>;
+  replaceInPage: (slug: string, edit: PageReplacement) => Promise<PageEditOutcome>;
   agentDraft: (user: SessionUser) => Promise<DraftRecord>;
   agentMode: (userId: number) => AgentMode;
   setAgentMode: (userId: number, mode: AgentMode) => void;
@@ -594,6 +605,55 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     return draft;
   }
 
+  function replaceInFile(draft: DraftRecord, edit: PageReplacement): PageEditOutcome {
+    const dir = instances.dir(draft.slug);
+    const text = workingFile(dir, edit.path);
+    const span = text === null ? undefined : edit.locate(text);
+    if (text === null || span === undefined) return { kind: 'outdated' };
+    writeFileSync(join(dir, edit.path), applySpan(text, span, edit.replace));
+    const message =
+      edit.coAuthor === undefined
+        ? edit.summary
+        : withCoAuthorTrailers(edit.summary, [
+            principalFromUser(edit.by),
+            principalFromUser(edit.coAuthor),
+          ]);
+    commitPage(runGit, dir, edit.path, message, identityOf(edit.by));
+    pageCache.delete(draft.slug);
+    try {
+      pushBranch(runGit, dir, draft.branch, deps.authEnv());
+    } catch (err) {
+      deps.log.warn({ err, draft: draft.slug }, '[gitquire-drafts] could not push the draft yet');
+    }
+    return { kind: 'applied' };
+  }
+
+  async function replaceInPage(slug: string, edit: PageReplacement): Promise<PageEditOutcome> {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const draft = requireOpen(slug);
+      if (instances.isRunning(slug)) {
+        const socket = await instances.ensure(draft);
+        const release = instances.hold(slug);
+        try {
+          const outcome = await replaceThroughInstance(socket, edit, deps.instanceRequest);
+          if (outcome.kind === 'applied') pageCache.delete(slug);
+          return outcome;
+        } finally {
+          release();
+        }
+      }
+      const outcome = await instances.exclusive(slug, async () => {
+        const current = requireOpen(slug);
+        if (instances.isRunning(slug)) return undefined;
+        await deps.beforeRemote?.();
+        await instances.prepareDir(current);
+        return replaceInFile(current, edit);
+      });
+      if (outcome !== undefined) return outcome;
+    }
+    throw new DraftError(503, 'draft-busy', 'The draft is starting. Try again in a moment.');
+  }
+
   async function agentDraft(user: SessionUser): Promise<DraftRecord> {
     const existing = store.all().find((draft) => draft.agentFor === user.id && isOpen(draft));
     if (existing !== undefined) return existing;
@@ -728,6 +788,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     discard,
     update,
     moveRecentEdits,
+    replaceInPage,
     agentDraft,
     agentMode: (userId) => store.agentMode(userId),
     setAgentMode: (userId, mode) => store.setAgentMode(userId, mode),

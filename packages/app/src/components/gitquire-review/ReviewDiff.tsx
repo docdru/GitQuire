@@ -49,7 +49,7 @@ export function ReviewDiff({
   activeThread: string | null;
   canComment: boolean;
   onPickThread: (id: string) => void;
-  onCompose: (blockKey: string, anchor: NewReviewAnchor) => void;
+  onCompose: (blockKey: string, anchor: NewReviewAnchor, suggest: boolean) => void;
 }) {
   const { t } = useLingui();
   const container = useRef<HTMLDivElement>(null);
@@ -102,10 +102,10 @@ export function ReviewDiff({
     return () => document.removeEventListener('selectionchange', update);
   });
 
-  function compose(blockKey: string, anchor: NewReviewAnchor) {
+  function compose(blockKey: string, anchor: NewReviewAnchor, suggest = false) {
     document.getSelection()?.removeAllRanges();
     setOffered(null);
-    onCompose(blockKey, anchor);
+    onCompose(blockKey, anchor, suggest);
   }
 
   return (
@@ -175,7 +175,17 @@ export function ReviewDiff({
             <MessageSquarePlus aria-hidden="true" />
             {t`Comment`}
           </Button>
-          <Button type="button" size="sm" variant="ghost" disabled title={t`Coming soon`}>
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            disabled={offered.anchor.side !== 'new'}
+            title={
+              offered.anchor.side === 'new' ? undefined : t`Suggest changes on the new text only`
+            }
+            onPointerDown={(event) => event.preventDefault()}
+            onClick={() => compose(offered.blockKey, offered.anchor, true)}
+          >
             <PencilLine aria-hidden="true" />
             {t`Suggest a change`}
           </Button>

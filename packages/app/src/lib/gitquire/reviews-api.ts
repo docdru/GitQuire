@@ -174,3 +174,18 @@ export function markViewed(
     deps,
   );
 }
+
+export type SuggestionDecision = 'accept' | 'reject';
+
+export function decideSuggestion(
+  slug: string,
+  threadId: string,
+  decision: SuggestionDecision,
+  deps: ApiDeps = {},
+): Promise<ReviewThread> {
+  return gitquireRequest(
+    reviewPath(slug, 'threads', threadId, 'suggestion'),
+    { method: 'POST', body: { decision } },
+    deps,
+  );
+}

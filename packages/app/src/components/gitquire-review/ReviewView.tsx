@@ -30,6 +30,7 @@ import { useProposals } from '@/lib/gitquire/proposals-store';
 import { useHostLabel } from '@/lib/gitquire/repository';
 import {
   createThread,
+  decideSuggestion,
   deleteReviewComment,
   editReviewComment,
   fetchReviewState,
@@ -47,7 +48,7 @@ import { ReviewHeader } from './ReviewHeader';
 import { type ComposerAt, ReviewPage } from './ReviewPage';
 import { ReviewPageList } from './ReviewPageList';
 import { type PhoneSheet, ReviewPhone } from './ReviewPhone';
-import type { ThreadActions } from './ReviewThreadCard';
+import { isOutdatedSuggestion, type ThreadActions } from './ReviewThreadCard';
 import { reviewerChips, withoutComment, withThread, withViewed } from './review-model';
 import {
   closeReview,
@@ -152,6 +153,12 @@ function ReviewLoaded({
   const slug = draft.slug;
   const title = draft.title;
 
+  function reloadPages() {
+    fetchDraftChanges(slug).then(setPages, (failure: unknown) =>
+      toast.error(t`Couldn't reload the changes.`, { description: failureCopy(failure) }),
+    );
+  }
+
   useEffect(() => {
     let stale = false;
     fetchDraftChanges(slug).then(
@@ -234,6 +241,18 @@ function ReviewLoaded({
       );
       changed((value) => withoutComment(value, threadId, commentId));
     },
+    decide: async (threadId, decision) => {
+      const thread = await decideSuggestion(slug, threadId, decision).catch((failure: unknown) => {
+        if (isOutdatedSuggestion(failure)) throw failure;
+        return failed(
+          decision === 'accept'
+            ? t`Couldn't accept the suggestion.`
+            : t`Couldn't reject the suggestion.`,
+        )(failure);
+      });
+      changed((value) => withThread(value, thread));
+      if (decision === 'accept') reloadPages();
+    },
   };
 
   function viewed(path: string, value: boolean) {
@@ -244,24 +263,41 @@ function ReviewLoaded({
     );
   }
 
-  function compose(path: string, blockKey: string, anchor: NewReviewAnchor) {
+  function compose(path: string, blockKey: string, anchor: NewReviewAnchor, suggest: boolean) {
     setActive(null);
+    const suggestion = suggest ? { suggestion: anchor.quote } : {};
     setComposer((current) =>
-      current?.path === path && current.blockKey === blockKey
-        ? { ...current, anchor }
-        : { path, blockKey, anchor, body: '' },
+      current?.path === path &&
+      current.blockKey === blockKey &&
+      (current.suggestion !== undefined) === suggest
+        ? { ...current, anchor, ...suggestion }
+        : { path, blockKey, anchor, body: '', ...suggestion },
+    );
+  }
+
+  function composerSuggestion(replace: string) {
+    setComposer((current) =>
+      current === null || current.suggestion === undefined
+        ? current
+        : { ...current, suggestion: replace },
     );
   }
 
   async function submitComposer(body: string) {
     if (composer === null || creating) return;
     setCreating(true);
+    const suggesting = composer.suggestion !== undefined;
     const thread = await createThread(slug, {
       path: composer.path,
       anchor: composer.anchor,
-      body,
+      body: body === '' && suggesting ? t`Suggested change.` : body,
+      ...(composer.suggestion === undefined
+        ? {}
+        : { suggestion: { replace: composer.suggestion } }),
     }).catch((failure: unknown) => {
-      toast.error(t`Couldn't save your comment.`, { description: failureCopy(failure) });
+      toast.error(suggesting ? t`Couldn't save your suggestion.` : t`Couldn't save your comment.`, {
+        description: failureCopy(failure),
+      });
       return null;
     });
     setCreating(false);
@@ -278,7 +314,11 @@ function ReviewLoaded({
   }
 
   function back() {
-    if (composer !== null && composer.body.trim() !== '') setLeaving(true);
+    const unsaved =
+      composer !== null &&
+      (composer.body.trim() !== '' ||
+        (composer.suggestion !== undefined && composer.suggestion !== composer.anchor.quote));
+    if (unsaved) setLeaving(true);
     else leave();
   }
 
@@ -338,10 +378,11 @@ function ReviewLoaded({
         onViewed={canAct ? viewed : null}
         onSheet={setSheet}
         onActivate={setActive}
-        onCompose={(blockKey, anchor) => compose(page.path, blockKey, anchor)}
+        onCompose={(blockKey, anchor, suggest) => compose(page.path, blockKey, anchor, suggest)}
         onComposerBody={(text) =>
           setComposer((current) => (current === null ? current : { ...current, body: text }))
         }
+        onComposerSuggestion={composerSuggestion}
         onCancelCompose={() => setComposer(null)}
         onSubmitCompose={(text) => void submitComposer(text)}
         onFinish={() => {
@@ -371,10 +412,11 @@ function ReviewLoaded({
             composer={composer}
             creating={creating}
             onActivate={setActive}
-            onCompose={(blockKey, anchor) => compose(page.path, blockKey, anchor)}
+            onCompose={(blockKey, anchor, suggest) => compose(page.path, blockKey, anchor, suggest)}
             onComposerBody={(text) =>
               setComposer((current) => (current === null ? current : { ...current, body: text }))
             }
+            onComposerSuggestion={composerSuggestion}
             onCancelCompose={() => setComposer(null)}
             onSubmitCompose={(text) => void submitComposer(text)}
           />

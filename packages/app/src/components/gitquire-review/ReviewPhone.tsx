@@ -44,6 +44,7 @@ export function ReviewPhone({
   onActivate,
   onCompose,
   onComposerBody,
+  onComposerSuggestion,
   onCancelCompose,
   onSubmitCompose,
   onFinish,
@@ -62,8 +63,9 @@ export function ReviewPhone({
   onViewed: ((path: string, viewed: boolean) => void) | null;
   onSheet: (sheet: PhoneSheet | null) => void;
   onActivate: (id: string | null) => void;
-  onCompose: (blockKey: string, anchor: NewReviewAnchor) => void;
+  onCompose: (blockKey: string, anchor: NewReviewAnchor, suggest: boolean) => void;
   onComposerBody: (body: string) => void;
+  onComposerSuggestion: (replace: string) => void;
   onCancelCompose: () => void;
   onSubmitCompose: (body: string) => void;
   onFinish: () => void;
@@ -149,8 +151,8 @@ export function ReviewPhone({
             onActivate(id);
             onSheet({ kind: 'thread', id });
           }}
-          onCompose={(blockKey, anchor) => {
-            onCompose(blockKey, anchor);
+          onCompose={(blockKey, anchor, suggest) => {
+            onCompose(blockKey, anchor, suggest);
             onSheet({ kind: 'composer' });
           }}
         />
@@ -168,8 +170,10 @@ export function ReviewPhone({
             <ReviewComposer
               anchor={pageComposer.anchor}
               body={pageComposer.body}
+              suggestion={pageComposer.suggestion}
               busy={creating}
               onBodyChange={onComposerBody}
+              onSuggestionChange={onComposerSuggestion}
               onCancel={() => {
                 onCancelCompose();
                 onSheet(null);

@@ -1,13 +1,20 @@
 import type { IncomingMessage } from 'node:http';
 import { afterEach, describe, expect, it } from 'vitest';
 import { resolveWriterFromOrigin } from '../persistence.ts';
-import { BOARD_CLIENT_NAME, boardAgentId, boardWriterIdentity } from './board-identity.ts';
+import {
+  BOARD_CLIENT_NAME,
+  boardAgentId,
+  boardCoAuthor,
+  boardWriterIdentity,
+} from './board-identity.ts';
+import { internalRequestHeaders } from './internal-request.ts';
 import {
   rememberPrincipal,
   resetPrincipalDirectory,
   setSessionPrincipalResolver,
   takeCommitAuthors,
 } from './principal-directory.ts';
+import { encodeProxiedUser, PROXIED_CO_AUTHOR_HEADER } from './request-person.ts';
 
 const alice = { id: 'github-1', login: 'alice', name: 'Alice\nAdmin', email: 'alice@example.com' };
 
@@ -61,5 +68,38 @@ describe('board writer identity', () => {
     expect(stranger?.id).toBe('agent-board-github-1');
     const agent = resolveWriterFromOrigin(origin({ session_id: 'claude-1' }));
     expect(agent?.id).toBe('agent-claude-1');
+  });
+});
+
+describe('board co-author', () => {
+  const bob = { id: 7, login: 'bob', name: 'Bob B', avatarUrl: '' };
+
+  function withCoAuthor(internal: boolean, coAuthor = bob): IncomingMessage {
+    return {
+      headers: {
+        cookie: 'gq_session=a',
+        [PROXIED_CO_AUTHOR_HEADER]: encodeProxiedUser(coAuthor),
+        ...(internal ? internalRequestHeaders() : {}),
+      },
+    } as unknown as IncomingMessage;
+  }
+
+  it('names the co-author the front door sends with a board edit', () => {
+    setSessionPrincipalResolver(aliceWithCookie);
+    expect(boardCoAuthor(withCoAuthor(true), BOARD_CLIENT_NAME)).toMatchObject({
+      login: 'bob',
+      name: 'Bob B',
+    });
+  });
+
+  it('ignores a co-author from outside, on other writers, or the writer themselves', () => {
+    setSessionPrincipalResolver(aliceWithCookie);
+    expect(boardCoAuthor(withCoAuthor(false), BOARD_CLIENT_NAME)).toBeUndefined();
+    expect(boardCoAuthor(withCoAuthor(true), 'claude-code')).toBeUndefined();
+    const self = { id: 1, login: 'alice', name: 'Alice', avatarUrl: '' };
+    setSessionPrincipalResolver((req) =>
+      req.headers.cookie === 'gq_session=a' ? { ...alice, id: 'github-1' } : undefined,
+    );
+    expect(boardCoAuthor(withCoAuthor(true, self), BOARD_CLIENT_NAME)).toBeUndefined();
   });
 });

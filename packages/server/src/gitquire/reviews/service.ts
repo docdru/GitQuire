@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { headSha as gitHead } from '../drafts/git-ops.ts';
 import { type DraftRecord, isOpen, isPagePath } from '../drafts/model.ts';
+import { isMarkdownPage, type TextSpan } from '../drafts/page-edit.ts';
 import { DraftError, type DraftService } from '../drafts/service.ts';
 import { hostNames } from '../host/names.ts';
 import type { Mention } from '../mentions.ts';
@@ -16,6 +17,7 @@ import {
   type ReviewThread,
   type StoredReviewComment,
   type StoredReviewThread,
+  type SuggestionDecision,
   type Verdict,
   type VerdictKind,
 } from './model.ts';
@@ -73,6 +75,12 @@ export interface ReviewService {
   ) => ReviewThread;
   deleteComment: (slug: string, id: string, commentId: string, actor: ReviewActor) => void;
   resolve: (slug: string, id: string, actor: ReviewActor, resolved: boolean) => ReviewThread;
+  decideSuggestion: (
+    slug: string,
+    id: string,
+    actor: ReviewActor,
+    decision: SuggestionDecision,
+  ) => Promise<ReviewThread>;
   verdict: (
     slug: string,
     actor: ReviewActor,
@@ -94,10 +102,32 @@ function personKey(user: SessionUser): string {
   return String(user.id);
 }
 
+export function locatePassage(
+  text: string,
+  anchor: Pick<AnchorInput, 'quote' | 'prefix' | 'suffix'>,
+): TextSpan | undefined {
+  const { quote, prefix, suffix } = anchor;
+  if (quote === '') return undefined;
+  const spans: TextSpan[] = [];
+  for (let at = text.indexOf(quote); at !== -1; at = text.indexOf(quote, at + 1)) {
+    spans.push({ start: at, end: at + quote.length });
+  }
+  if (spans.length === 1) return spans[0];
+  const fitting = spans.filter(
+    (span) => text.slice(0, span.start).endsWith(prefix) && text.slice(span.end).startsWith(suffix),
+  );
+  return fitting.length === 1 ? fitting[0] : undefined;
+}
+
+function invalidSuggestion(message: string): never {
+  throw new DraftError(400, 'invalid-suggestion', message);
+}
+
 export function createReviewService(deps: ReviewServiceDeps): ReviewService {
   const { drafts, store, runGit } = deps;
   const now = deps.now ?? (() => new Date());
   const changeCache = new Map<string, Set<string> | null>();
+  const deciding = new Set<string>();
   const mirror = deps.mirror;
 
   function changed(slug: string): void {
@@ -321,6 +351,16 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     if (store.threadsOf(slug).length >= MAX_THREADS_PER_DRAFT) {
       throw new DraftError(409, 'too-many-threads', 'This draft has too many review threads.');
     }
+    if (input.suggestion !== undefined) {
+      if (input.anchor.side !== 'new') {
+        invalidSuggestion('Suggest a change on the new text of the page.');
+      }
+      if (!isMarkdownPage(input.path)) invalidSuggestion('Suggestions work on pages only.');
+      if (input.anchor.quote.trim() === '') invalidSuggestion('Select the words to change.');
+      if (input.suggestion.replace === input.anchor.quote) {
+        invalidSuggestion('The suggestion is the same as the current text.');
+      }
+    }
     const comment = commentBy(actor, input.body);
     const thread: StoredReviewThread = {
       id: newId('r', store.hasThreadId),
@@ -393,6 +433,83 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     return present(thread, actor.user);
   }
 
+  function suggesterOf(thread: StoredReviewThread, actor: ReviewActor): SessionUser | undefined {
+    const first = thread.comments[0];
+    if (first === undefined || first.origin !== 'gitquire') return undefined;
+    const id = store.authorOf(first.id);
+    if (id === undefined || id === actor.user.id) return undefined;
+    return { id, login: first.login, name: first.name ?? first.login, avatarUrl: '' };
+  }
+
+  async function applySuggestion(thread: StoredReviewThread, actor: ReviewActor): Promise<void> {
+    const suggestion = thread.suggestion as NonNullable<StoredReviewThread['suggestion']>;
+    const outdated = () =>
+      new DraftError(
+        409,
+        'suggestion-outdated',
+        'The passage changed since the suggestion was made, so it cannot be applied.',
+      );
+    if (thread.anchor.side !== 'new') throw outdated();
+    const coAuthor = suggesterOf(thread, actor);
+    const by = thread.comments[0]?.login;
+    const outcome = await drafts.replaceInPage(thread.draft, {
+      path: thread.path,
+      by: actor.user,
+      ...(coAuthor === undefined ? {} : { coAuthor }),
+      locate: (text) => locatePassage(text, thread.anchor),
+      replace: suggestion.replace,
+      summary: `Accept ${by === undefined ? 'a' : `@${by}'s`} suggestion on ${thread.path}`,
+    });
+    if (outcome.kind === 'outdated') throw outdated();
+    if (outcome.kind === 'failed') {
+      throw new DraftError(409, 'suggestion-failed', outcome.message);
+    }
+  }
+
+  async function decideSuggestion(
+    slug: string,
+    id: string,
+    actor: ReviewActor,
+    decision: SuggestionDecision,
+  ): Promise<ReviewThread> {
+    refuseAgent(actor, 'accept or reject suggestions');
+    const thread = openThread(slug, id);
+    const suggestion = thread.suggestion;
+    if (suggestion === undefined) {
+      throw new DraftError(404, 'no-suggestion', 'This thread does not suggest a change.');
+    }
+    if (suggestion.status !== 'open') {
+      throw new DraftError(
+        409,
+        'suggestion-decided',
+        `The suggestion was already ${suggestion.status}.`,
+      );
+    }
+    const key = `${slug}\0${id}`;
+    if (deciding.has(key)) {
+      throw new DraftError(409, 'suggestion-busy', 'Someone is deciding on this suggestion.');
+    }
+    deciding.add(key);
+    try {
+      if (decision === 'accept') await applySuggestion(thread, actor);
+      const current = store.thread(slug, id) ?? thread;
+      const at = stamp();
+      current.suggestion = {
+        ...(current.suggestion ?? suggestion),
+        status: decision === 'accept' ? 'accepted' : 'rejected',
+        decidedBy: actor.user.login,
+        decidedAt: at,
+      };
+      current.resolved = { by: actor.user.login, at };
+      waitForHost(current);
+      put(current);
+      changed(slug);
+      return present(current, actor.user);
+    } finally {
+      deciding.delete(key);
+    }
+  }
+
   function verdict(
     slug: string,
     actor: ReviewActor,
@@ -458,6 +575,7 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     editComment,
     deleteComment,
     resolve,
+    decideSuggestion,
     verdict,
     verdicts,
     setViewed,

@@ -27,6 +27,7 @@ let review: ReviewState;
 let draft: DraftSummary;
 let reviewFails: boolean;
 let verdictRefused: boolean;
+let suggestionOutdated: boolean;
 
 function json(value: unknown, status = 200): Response {
   return new Response(JSON.stringify(value), {
@@ -52,6 +53,7 @@ beforeEach(() => {
   draft = draftFixture();
   reviewFails = false;
   verdictRefused = false;
+  suggestionOutdated = false;
   review = stateFixture({
     threads: [
       threadFixture({
@@ -142,6 +144,24 @@ beforeEach(() => {
       }
       if (url.pathname === `${base}/viewed`) {
         return json({ viewed: { ...review.viewed, [body.path]: 'head1' }, changedSinceViewed: [] });
+      }
+      const decided = /\/threads\/(r-[0-9a-f]{6})\/suggestion$/.exec(url.pathname);
+      if (decided !== null) {
+        if (suggestionOutdated) {
+          return json({ error: 'suggestion-outdated', message: 'The passage changed.' }, 409);
+        }
+        const thread = review.threads.find((entry) => entry.id === decided[1]);
+        if (thread?.suggestion === undefined) return json({}, 404);
+        return json({
+          ...thread,
+          suggestion: {
+            ...thread.suggestion,
+            status: body.decision === 'accept' ? 'accepted' : 'rejected',
+            decidedBy: 'dora',
+            decidedAt: '2026-12-08T11:00:00Z',
+          },
+          resolved: { by: 'dora', at: '2026-12-08T11:00:00Z' },
+        });
       }
       if (url.pathname === `${base}/threads`) {
         return json(
@@ -455,7 +475,7 @@ describe('review view', () => {
     expect(reviewSlugSnapshot()).toBeNull();
   });
 
-  test('selecting words offers Comment and a disabled Suggest a change', async () => {
+  test('selecting removed words offers Comment, and Suggest a change only on new text', async () => {
     const diff = await openTravelReview();
     const piece = Array.from(diff.querySelectorAll('del')).find(
       (element) => element.textContent === 'five',
@@ -481,7 +501,180 @@ describe('review view', () => {
   });
 });
 
+function selectWord(diff: HTMLElement, tag: 'ins' | 'del' | 'span', word: string) {
+  const piece = Array.from(diff.querySelectorAll(tag)).find(
+    (element) => element.textContent === word,
+  );
+  const text = piece?.firstChild;
+  if (text === null || text === undefined) throw new Error(`no ${word}`);
+  act(() => {
+    const range = document.createRange();
+    range.setStart(text, 0);
+    range.setEnd(text, word.length);
+    document.getSelection()?.removeAllRanges();
+    document.getSelection()?.addRange(range);
+    document.dispatchEvent(new Event('selectionchange'));
+  });
+}
+
+function withSuggestion() {
+  review = {
+    ...review,
+    threads: [
+      threadFixture({
+        id: 'r-0000e5',
+        suggestion: { replace: '28 € a day', status: 'open' },
+        comments: [
+          {
+            id: 'rc-000005',
+            login: 'chris',
+            at: '2026-12-08T08:30:00Z',
+            body: 'Finance said 28 €.',
+            origin: 'gitquire',
+            mine: false,
+          },
+        ],
+      }),
+    ],
+  };
+}
+
+function changeLoads(): number {
+  return calls.filter((call) => call.path.endsWith('/changes')).length;
+}
+
+describe('suggested changes', () => {
+  test('suggests new wording for selected words, with the selection to edit and a note', async () => {
+    const diff = await openTravelReview();
+    selectWord(diff, 'ins', 'six');
+    const toolbar = within(await screen.findByTestId('review-selection-toolbar'));
+    fireEvent.click(toolbar.getByRole('button', { name: 'Suggest a change' }));
+    const composer = within(screen.getByRole('region', { name: 'New suggested change' }));
+    const wording = composer.getByRole('textbox', { name: 'Suggested wording' });
+    expect(wording).toHaveProperty('value', 'six');
+    const send = composer.getByRole('button', { name: 'Suggest' });
+    expect(send).toHaveProperty('disabled', true);
+    await userEvent.clear(wording);
+    await userEvent.type(wording, 'seven');
+    await userEvent.type(composer.getByRole('combobox', { name: 'Note' }), 'Matches the rail rule');
+    await userEvent.click(send);
+    await waitFor(() => expect(screen.queryByTestId('review-composer')).toBeNull());
+    const created = calls.find((call) => call.method === 'POST' && call.path.endsWith('/threads'));
+    expect(created?.body).toMatchObject({
+      path: TRAVEL.path,
+      body: 'Matches the rail rule',
+      suggestion: { replace: 'seven' },
+      anchor: { quote: 'six', side: 'new' },
+    });
+  });
+
+  test('a suggestion without a note gets a plain body', async () => {
+    const diff = await openTravelReview();
+    selectWord(diff, 'ins', 'six');
+    fireEvent.click(
+      within(await screen.findByTestId('review-selection-toolbar')).getByRole('button', {
+        name: 'Suggest a change',
+      }),
+    );
+    const composer = within(screen.getByTestId('review-composer'));
+    const wording = composer.getByRole('textbox', { name: 'Suggested wording' });
+    await userEvent.clear(wording);
+    await userEvent.type(wording, 'eight');
+    await userEvent.click(composer.getByRole('button', { name: 'Suggest' }));
+    await waitFor(() => expect(screen.queryByTestId('review-composer')).toBeNull());
+    const created = calls.find((call) => call.method === 'POST' && call.path.endsWith('/threads'));
+    expect(created?.body).toMatchObject({
+      body: 'Suggested change.',
+      suggestion: { replace: 'eight' },
+    });
+  });
+
+  test('shows old and new wording, and accepting applies it and reloads the diff', async () => {
+    withSuggestion();
+    await openTravelReview();
+    const card = within(screen.getByRole('region', { name: 'Review thread' }));
+    const block = card.getByTestId('review-suggestion');
+    expect(block.querySelector('del')?.textContent).toBe('30 € a day');
+    expect(block.querySelector('ins')?.textContent).toBe('28 € a day');
+    expect(card.getByText(/suggested a change/)).toBeTruthy();
+    const before = changeLoads();
+    await userEvent.click(card.getByRole('button', { name: 'Accept' }));
+    await waitFor(() => expect(changeLoads()).toBe(before + 1));
+    expect(calls.find((call) => call.path.endsWith('/threads/r-0000e5/suggestion'))?.body).toEqual({
+      decision: 'accept',
+    });
+    expect(screen.queryByRole('button', { name: 'Accept' })).toBeNull();
+    expect(screen.getByText('Review threads · 0 open')).toBeTruthy();
+  });
+
+  test('rejecting records the decision without reloading the diff', async () => {
+    withSuggestion();
+    await openTravelReview();
+    const card = within(screen.getByRole('region', { name: 'Review thread' }));
+    const before = changeLoads();
+    await userEvent.click(card.getByRole('button', { name: 'Reject' }));
+    await userEvent.click(await screen.findByRole('button', { name: '1 resolved' }));
+    expect(
+      await within(screen.getByTestId('review-resolved-threads')).findByText('Rejected by dora'),
+    ).toBeTruthy();
+    expect(calls.find((call) => call.path.endsWith('/threads/r-0000e5/suggestion'))?.body).toEqual({
+      decision: 'reject',
+    });
+    expect(changeLoads()).toBe(before);
+  });
+
+  test('marks a suggestion outdated when the passage changed, without an error toast', async () => {
+    withSuggestion();
+    suggestionOutdated = true;
+    const failed = vi.spyOn(toast, 'error');
+    await openTravelReview();
+    const card = within(screen.getByRole('region', { name: 'Review thread' }));
+    await userEvent.click(card.getByRole('button', { name: 'Accept' }));
+    expect(await card.findByTestId('review-suggestion-outdated')).toBeTruthy();
+    expect(card.getByRole('button', { name: 'Accept' })).toHaveProperty('disabled', true);
+    expect(card.getByRole('button', { name: 'Reject' })).toHaveProperty('disabled', false);
+    expect(failed).not.toHaveBeenCalled();
+  });
+
+  test('keeps decisions away from closed drafts', async () => {
+    withSuggestion();
+    draft = draftFixture({ status: 'published' });
+    await openTravelReview();
+    expect(screen.getByTestId('review-suggestion')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Accept' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Reject' })).toBeNull();
+  });
+});
+
 describe('review view on a phone', () => {
+  test('accepts a suggestion from the bottom sheet', async () => {
+    setCompact(true);
+    withSuggestion();
+    await openTravelReview();
+    await userEvent.click(screen.getByRole('button', { name: '1 open thread' }));
+    const sheet = within(await screen.findByRole('dialog', { name: 'Travel policy' }));
+    await userEvent.click(sheet.getByRole('button', { name: 'Accept' }));
+    await waitFor(() =>
+      expect(calls.some((call) => call.path.endsWith('/threads/r-0000e5/suggestion'))).toBe(true),
+    );
+  });
+
+  test('suggests a change from a selection in the bottom sheet', async () => {
+    setCompact(true);
+    const diff = await openTravelReview();
+    selectWord(diff, 'ins', 'six');
+    fireEvent.click(
+      within(await screen.findByTestId('review-selection-toolbar')).getByRole('button', {
+        name: 'Suggest a change',
+      }),
+    );
+    const sheet = within(await screen.findByRole('dialog', { name: 'Travel policy' }));
+    expect(sheet.getByRole('textbox', { name: 'Suggested wording' })).toHaveProperty(
+      'value',
+      'six',
+    );
+  });
+
   test('shows one page at a time and threads in a bottom sheet', async () => {
     setCompact(true);
     await openTravelReview();

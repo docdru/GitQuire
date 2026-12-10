@@ -233,6 +233,33 @@ describe('workspace review threads', () => {
     expect(readFileSync(join(draftDir, 'hello.md'), 'utf8')).toBe(PAGE);
   });
 
+  test('cannot accept or reject a suggestion: only people decide', async () => {
+    const suggested = await workspace({
+      review: 'suggest',
+      page: 'hello.md',
+      quote: 'Second paragraph.',
+      replace: 'Second paragraph, shorter.',
+    });
+    const id = (reviewOf(suggested).thread as { id: string }).id;
+    expect(await workspace({ review: 'accept', thread: id })).toMatchObject({ isError: true });
+    for (const decision of ['accept', 'reject']) {
+      const answer = await api(
+        'POST',
+        `/api/gitquire/drafts/plan/threads/${id}/suggestion`,
+        ALICE,
+        {
+          decision,
+        },
+      );
+      expect(answer).toMatchObject({ status: 403, body: { error: 'agents-not-allowed' } });
+    }
+    const listed = await workspace({ review: 'list' });
+    const threads = reviewOf(listed).threads as Record<string, unknown>[];
+    expect(threads[0]).toMatchObject({ suggestion: { status: 'open' } });
+    expect(threads[0]).not.toHaveProperty('resolved');
+    expect(readFileSync(join(draftDir, 'hello.md'), 'utf8')).toBe(PAGE);
+  });
+
   test('uses the draft the session works in when none is named', async () => {
     vi.stubEnv('GITQUIRE_DRAFT', 'plan');
     const result = await workspaceHandler()({ review: 'list' }, AS_ALICE);

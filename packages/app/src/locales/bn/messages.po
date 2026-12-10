@@ -801,6 +801,9 @@ msgstr "কনফ্লিক্ট {0}-এর জন্য আগত সংস�
 msgid "Accept their deletion"
 msgstr "তাদের মুছে ফেলা গ্রহণ করুন"
 
+msgid "Accepted by {decider}"
+msgstr ""
+
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
 
@@ -844,6 +847,9 @@ msgid "Add a key"
 msgstr "একটি কী যোগ করুন"
 
 msgid "Add a note (optional)"
+msgstr ""
+
+msgid "Add a note (optional)."
 msgstr ""
 
 msgid "Add a property"
@@ -1761,9 +1767,6 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
-msgid "Coming soon"
-msgstr ""
-
 msgid "Command failed."
 msgstr "কমান্ড ব্যর্থ।"
 
@@ -2079,6 +2082,9 @@ msgstr "অন্য পাতাগুলোতে নতুন নাম দ�
 msgid "Could not update sidebar settings"
 msgstr "সাইডবারের সেটিং হালনাগাদ করা যায়নি"
 
+msgid "Couldn't accept the suggestion."
+msgstr ""
+
 msgid "Couldn't ask for another look."
 msgstr ""
 
@@ -2223,6 +2229,12 @@ msgstr "এই থিমটি পড়া যায়নি ({0})"
 msgid "Couldn't reconnect after server restart"
 msgstr "সার্ভার পুনরায় চালুর পর আবার যুক্ত হওয়া যায়নি"
 
+msgid "Couldn't reject the suggestion."
+msgstr ""
+
+msgid "Couldn't reload the changes."
+msgstr ""
+
 msgid "Couldn't rename template: {0}"
 msgstr "টেমপ্লেটের নাম বদলানো যায়নি: {0}"
 
@@ -2281,6 +2293,9 @@ msgid "Couldn't save your comment."
 msgstr ""
 
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't save your suggestion."
 msgstr ""
 
 msgid "Couldn't send your reply."
@@ -4876,6 +4891,9 @@ msgstr ""
 msgid "New schema"
 msgstr "নতুন স্কিমা"
 
+msgid "New suggested change"
+msgstr ""
+
 msgid "New tab"
 msgstr "নতুন ট্যাব"
 
@@ -5545,6 +5563,9 @@ msgstr "অন্যান্য উইকি, {0}টি অপঠিত"
 msgid "Out"
 msgstr ""
 
+msgid "Outdated: the passage changed"
+msgstr ""
+
 msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
@@ -6114,6 +6135,9 @@ msgid "Redo"
 msgstr "পুনরায় করুন"
 
 msgid "Reject"
+msgstr ""
+
+msgid "Rejected by {decider}"
 msgstr ""
 
 msgid "Relation {name}, {uses}"
@@ -7209,10 +7233,22 @@ msgstr "সদস্য করা হচ্ছে…"
 msgid "Subscriptions aren't available right now."
 msgstr "সদস্যতা এখন পাওয়া যাচ্ছে না।"
 
+msgid "Suggest"
+msgstr ""
+
 msgid "Suggest a change"
 msgstr ""
 
+msgid "Suggest changes on the new text only"
+msgstr ""
+
 msgid "suggested a change"
+msgstr ""
+
+msgid "Suggested change."
+msgstr ""
+
+msgid "Suggested wording"
 msgstr ""
 
 msgid "Suggestion accepted"
@@ -7588,6 +7624,9 @@ msgid "The page shows this view live, for everyone, and is committed like any pa
 msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
+msgstr ""
+
+msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr ""
 
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."

@@ -805,6 +805,9 @@ msgstr "Accept incoming version for conflict {0}"
 msgid "Accept their deletion"
 msgstr "Accept their deletion"
 
+msgid "Accepted by {decider}"
+msgstr "Accepted by {decider}"
+
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 
@@ -849,6 +852,9 @@ msgstr "Add a key"
 
 msgid "Add a note (optional)"
 msgstr "Add a note (optional)"
+
+msgid "Add a note (optional)."
+msgstr "Add a note (optional)."
 
 msgid "Add a property"
 msgstr "Add a property"
@@ -1765,9 +1771,6 @@ msgstr "Columns"
 msgid "Columns from"
 msgstr "Columns from"
 
-msgid "Coming soon"
-msgstr "Coming soon"
-
 msgid "Command failed."
 msgstr "Command failed."
 
@@ -2083,6 +2086,9 @@ msgstr "Could not update links to the renamed heading in other pages"
 msgid "Could not update sidebar settings"
 msgstr "Could not update sidebar settings"
 
+msgid "Couldn't accept the suggestion."
+msgstr "Couldn't accept the suggestion."
+
 msgid "Couldn't ask for another look."
 msgstr "Couldn't ask for another look."
 
@@ -2227,6 +2233,12 @@ msgstr "Couldn’t read this theme ({0})"
 msgid "Couldn't reconnect after server restart"
 msgstr "Couldn't reconnect after server restart"
 
+msgid "Couldn't reject the suggestion."
+msgstr "Couldn't reject the suggestion."
+
+msgid "Couldn't reload the changes."
+msgstr "Couldn't reload the changes."
+
 msgid "Couldn't rename template: {0}"
 msgstr "Couldn't rename template: {0}"
 
@@ -2286,6 +2298,9 @@ msgstr "Couldn't save your comment."
 
 msgid "Couldn't save your review."
 msgstr "Couldn't save your review."
+
+msgid "Couldn't save your suggestion."
+msgstr "Couldn't save your suggestion."
 
 msgid "Couldn't send your reply."
 msgstr "Couldn't send your reply."
@@ -4880,6 +4895,9 @@ msgstr "New review comment"
 msgid "New schema"
 msgstr "New schema"
 
+msgid "New suggested change"
+msgstr "New suggested change"
+
 msgid "New tab"
 msgstr "New tab"
 
@@ -5549,6 +5567,9 @@ msgstr "Other wikis, {0} unread"
 msgid "Out"
 msgstr "Out"
 
+msgid "Outdated: the passage changed"
+msgstr "Outdated: the passage changed"
+
 msgid "Outdated: this passage is no longer in the draft"
 msgstr "Outdated: this passage is no longer in the draft"
 
@@ -6119,6 +6140,9 @@ msgstr "Redo"
 
 msgid "Reject"
 msgstr "Reject"
+
+msgid "Rejected by {decider}"
+msgstr "Rejected by {decider}"
 
 msgid "Relation {name}, {uses}"
 msgstr "Relation {name}, {uses}"
@@ -7213,11 +7237,23 @@ msgstr "Subscribing..."
 msgid "Subscriptions aren't available right now."
 msgstr "Subscriptions aren't available right now."
 
+msgid "Suggest"
+msgstr "Suggest"
+
 msgid "Suggest a change"
 msgstr "Suggest a change"
 
+msgid "Suggest changes on the new text only"
+msgstr "Suggest changes on the new text only"
+
 msgid "suggested a change"
 msgstr "suggested a change"
+
+msgid "Suggested change."
+msgstr "Suggested change."
+
+msgid "Suggested wording"
+msgstr "Suggested wording"
 
 msgid "Suggestion accepted"
 msgstr "Suggestion accepted"
@@ -7593,6 +7629,9 @@ msgstr "The page shows this view live, for everyone, and is committed like any p
 
 msgid "The page was created, but the view couldn't be written into it."
 msgstr "The page was created, but the view couldn't be written into it."
+
+msgid "The passage changed, so this suggestion can no longer be applied."
+msgstr "The passage changed, so this suggestion can no longer be applied."
 
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."

@@ -191,6 +191,57 @@ describe('review HTTP', () => {
     expect(missing.status).toBe(404);
   });
 
+  it('validates suggestions: wording, length and side', async () => {
+    const cases: unknown[] = [
+      { replace: '' },
+      { replace: '   ' },
+      { replace: 'x'.repeat(10_001) },
+      {},
+    ];
+    for (const suggestion of cases) {
+      const out = await call(`${base()}/threads`, {
+        method: 'POST',
+        body: { path: 'hello.md', anchor: ANCHOR, body: 'x', suggestion },
+      });
+      expect([out.status, out.json.error]).toEqual([400, 'invalid-suggestion']);
+    }
+    const old = await call(`${base()}/threads`, {
+      method: 'POST',
+      body: {
+        path: 'hello.md',
+        anchor: { ...ANCHOR, side: 'old' },
+        body: 'x',
+        suggestion: { replace: 'Last' },
+      },
+    });
+    expect([old.status, old.json.error]).toEqual([400, 'invalid-suggestion']);
+  });
+
+  it('decides on a suggestion, and refuses assistants and odd decisions', async () => {
+    const created = await call(`${base()}/threads`, {
+      method: 'POST',
+      body: { path: 'hello.md', anchor: ANCHOR, body: 'x', suggestion: { replace: 'Last' } },
+    });
+    const id = created.json.id as string;
+    const path = `${base()}/threads/${id}/suggestion`;
+    const odd = await call(path, { method: 'POST', body: { decision: 'maybe' } });
+    expect([odd.status, odd.json.error]).toEqual([400, 'invalid-decision']);
+    expect((await call(path)).status).toBe(405);
+    const agent = await call(path, {
+      method: 'POST',
+      body: { decision: 'accept' },
+      headers: { [REVIEW_AGENT_HEADER]: '1' },
+    });
+    expect([agent.status, agent.json.error]).toEqual([403, 'agents-not-allowed']);
+    signedIn = BOB;
+    const rejected = await call(path, { method: 'POST', body: { decision: 'reject' } });
+    expect(rejected.status).toBe(200);
+    expect(rejected.json).toMatchObject({
+      suggestion: { status: 'rejected', decidedBy: 'bob' },
+      resolved: { by: 'bob' },
+    });
+  });
+
   it('records viewed marks per person', async () => {
     const out = await call(`${base()}/viewed`, {
       method: 'POST',

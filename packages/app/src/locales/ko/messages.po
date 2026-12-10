@@ -805,6 +805,9 @@ msgstr "충돌 {0}에 수신 버전 적용"
 msgid "Accept their deletion"
 msgstr "삭제를 수락"
 
+msgid "Accepted by {decider}"
+msgstr ""
+
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
 
@@ -848,6 +851,9 @@ msgid "Add a key"
 msgstr "키 추가"
 
 msgid "Add a note (optional)"
+msgstr ""
+
+msgid "Add a note (optional)."
 msgstr ""
 
 msgid "Add a property"
@@ -1765,9 +1771,6 @@ msgstr ""
 msgid "Columns from"
 msgstr ""
 
-msgid "Coming soon"
-msgstr ""
-
 msgid "Command failed."
 msgstr "명령에 실패했습니다."
 
@@ -2083,6 +2086,9 @@ msgstr "다른 페이지에서 이름이 바뀐 제목으로 가는 링크를 �
 msgid "Could not update sidebar settings"
 msgstr "사이드바 설정을 업데이트하지 못했습니다"
 
+msgid "Couldn't accept the suggestion."
+msgstr ""
+
 msgid "Couldn't ask for another look."
 msgstr ""
 
@@ -2227,6 +2233,12 @@ msgstr "이 테마를 읽지 못했습니다 ({0})"
 msgid "Couldn't reconnect after server restart"
 msgstr "서버를 다시 시작한 후 다시 연결하지 못했습니다"
 
+msgid "Couldn't reject the suggestion."
+msgstr ""
+
+msgid "Couldn't reload the changes."
+msgstr ""
+
 msgid "Couldn't rename template: {0}"
 msgstr "템플릿 이름을 바꾸지 못했습니다: {0}"
 
@@ -2285,6 +2297,9 @@ msgid "Couldn't save your comment."
 msgstr ""
 
 msgid "Couldn't save your review."
+msgstr ""
+
+msgid "Couldn't save your suggestion."
 msgstr ""
 
 msgid "Couldn't send your reply."
@@ -4880,6 +4895,9 @@ msgstr ""
 msgid "New schema"
 msgstr "새 스키마"
 
+msgid "New suggested change"
+msgstr ""
+
 msgid "New tab"
 msgstr "새 탭"
 
@@ -5549,6 +5567,9 @@ msgstr "다른 위키, 읽지 않음 {0}개"
 msgid "Out"
 msgstr ""
 
+msgid "Outdated: the passage changed"
+msgstr ""
+
 msgid "Outdated: this passage is no longer in the draft"
 msgstr ""
 
@@ -6118,6 +6139,9 @@ msgid "Redo"
 msgstr "다시 실행"
 
 msgid "Reject"
+msgstr ""
+
+msgid "Rejected by {decider}"
 msgstr ""
 
 msgid "Relation {name}, {uses}"
@@ -7213,10 +7237,22 @@ msgstr "구독 중…"
 msgid "Subscriptions aren't available right now."
 msgstr "지금은 구독을 사용할 수 없습니다."
 
+msgid "Suggest"
+msgstr ""
+
 msgid "Suggest a change"
 msgstr ""
 
+msgid "Suggest changes on the new text only"
+msgstr ""
+
 msgid "suggested a change"
+msgstr ""
+
+msgid "Suggested change."
+msgstr ""
+
+msgid "Suggested wording"
 msgstr ""
 
 msgid "Suggestion accepted"
@@ -7592,6 +7628,9 @@ msgid "The page shows this view live, for everyone, and is committed like any pa
 msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
+msgstr ""
+
+msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr ""
 
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."

@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { GitQuireApiError } from './branch-api';
 import {
   createThread,
+  decideSuggestion,
   deleteReviewComment,
   editReviewComment,
   fetchReviewState,
@@ -74,6 +75,29 @@ describe('reviews api', () => {
         body: { path: 'x.md', viewed: false },
       },
     ]);
+  });
+
+  test('accepts and rejects suggestions, and reports an outdated one', async () => {
+    const { calls, deps } = recorder({ ok: true });
+    await decideSuggestion('plan', 'r-000001', 'accept', deps);
+    await decideSuggestion('plan', 'r-000001', 'reject', deps);
+    expect(calls).toEqual([
+      {
+        url: '/api/gitquire/drafts/plan/threads/r-000001/suggestion',
+        method: 'POST',
+        body: { decision: 'accept' },
+      },
+      {
+        url: '/api/gitquire/drafts/plan/threads/r-000001/suggestion',
+        method: 'POST',
+        body: { decision: 'reject' },
+      },
+    ]);
+    const outdated = recorder({ error: 'suggestion-outdated', message: 'Changed.' }, 409);
+    const failure = await decideSuggestion('plan', 'r-000001', 'accept', outdated.deps).catch(
+      (e: unknown) => e,
+    );
+    expect(failure).toMatchObject({ status: 409, code: 'suggestion-outdated' });
   });
 
   test('reports failures with the drafts error shape', async () => {
