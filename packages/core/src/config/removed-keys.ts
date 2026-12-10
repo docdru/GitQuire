@@ -286,6 +286,15 @@ export const REMOVED_KEYS: readonly RemovedKey[] = [
       ].join(' ');
     },
   },
+  {
+    path: ['search', 'semantic'],
+    get redirect() {
+      return [
+        'search.semantic has been removed with search by meaning; search uses full-text ranking only.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
 ];
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
