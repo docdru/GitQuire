@@ -46,8 +46,6 @@ export const INTERNAL = new Map([
   ['GITQUIRE_RETHROW_BRIDGE_LOSS', 'developer diagnostics'],
   ['GITQUIRE_DISABLE_LOCAL_SINK', 'developer diagnostics'],
   ['GITQUIRE_E2E_COVERAGE_DIR', 'build of the coverage bundle for browser tests'],
-  ['GITQUIRE_EMBEDDINGS_BASE_URL', 'the search-by-meaning evaluation script, not the server'],
-  ['GITQUIRE_EMBEDDINGS_DIMENSIONS', 'the search-by-meaning evaluation script, not the server'],
 ]);
 
 export const NOT_ENVIRONMENT = new Set(['GITQUIRE_COMMENTS_NODE', 'GITQUIRE_COMMENT_MARK_NODE']);

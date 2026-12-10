@@ -80,7 +80,6 @@ import {
 } from './conflict-errors.ts';
 import { toContentDivergenceWarning } from './content-divergence-gate.ts';
 import { recordContributor } from './contributor-tracker.ts';
-import type { ResolvedSemanticConfig, SemanticSearchService } from './embeddings/index.ts';
 import {
   FrontmatterMalformedError,
   frontmatterRefusalDetail,
@@ -1285,10 +1284,6 @@ interface ApiExtensionBaseOptions {
   recentlyRemovedDocs?: RecentlyRemovedDocs;
   serializeDoc?: (docName: string) => string | null;
   evictManagedArtifactLkg?: (docName: string) => void;
-  semanticSearch?: SemanticSearchService;
-  getSemanticSimilarityFloor?: () => number | undefined;
-  embeddingsSecretsFile?: string;
-  readSemanticProviderConfig?: () => ResolvedSemanticConfig;
   getLinterBaseConfig?: () => LinterConfig;
   getLinkAdvisoryPolicy: () => LinkAdvisoryPolicy;
   getProjectConfigEpoch: () => number;
@@ -1732,10 +1727,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     recentlyRemovedDocs,
     serializeDoc,
     evictManagedArtifactLkg,
-    semanticSearch,
-    getSemanticSimilarityFloor,
-    embeddingsSecretsFile,
-    readSemanticProviderConfig,
     getLinterBaseConfig,
     getLinkAdvisoryPolicy,
     getProjectConfigEpoch,
@@ -4829,8 +4820,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     getAllFilesIndex,
     getFileIndexGeneration,
     getSearchMaxEntries,
-    semanticSearch,
-    getSemanticSimilarityFloor,
     ready,
     parseFrontmatterDoc,
   });
@@ -4995,10 +4984,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     isRoutePeerAdmitted,
     isAllowedWorkspaceHostHeader,
     getPrincipal,
-    semanticSearch,
-    readSemanticProviderConfig,
-    embeddingsSecretsFile,
-    getFileIndex,
     shadowRef,
     getCurrentBranch,
     getReportedBranch,
@@ -5111,9 +5096,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     localOpGuard,
     getSyncEngine,
     authStreamHeartbeatMs,
-    embeddingsSecretsFile,
-    readSemanticProviderConfig,
-    semanticSearch,
   });
   const fileOpsRoutes = createFileOpsRoutes({
     takeInPaths,

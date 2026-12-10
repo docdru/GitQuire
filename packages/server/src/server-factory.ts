@@ -136,17 +136,6 @@ import {
   type DocumentRefreshTrigger,
 } from './document-refresh.ts';
 import {
-  type Embedder,
-  type EmbeddingsKeyStore,
-  type LoadOpenAiEmbedderInput,
-  loadOpenAiEmbedder,
-  normalizeProviderId,
-  type ResolvedSemanticConfig,
-  readProjectLocalSemanticConfig,
-  SemanticSearchService,
-  secretsFilePath,
-} from './embeddings/index.ts';
-import {
   applyExternalChange,
   FILE_WATCHER_ORIGIN,
   type FrozenResidentRevival,
@@ -419,8 +408,6 @@ export interface ServerOptions {
   checkPushPermissionFn?: (opts: CheckPushPermissionOptions) => Promise<PushPermission>;
   pullIntervalSeconds?: number;
   pushIntervalSeconds?: number;
-  embeddingsKeyStore?: EmbeddingsKeyStore | null;
-  embedderLoader?: (input: LoadOpenAiEmbedderInput) => Promise<Embedder | null>;
   watcherClock?: WatcherClock;
   mergeHistoryWriter?: MergeHistoryWriter;
 }
@@ -1271,13 +1258,6 @@ export function createServer(options: ServerOptions): ServerInstance {
     };
   }
 
-  function readSemanticSearchConfig(): ResolvedSemanticConfig {
-    return readProjectLocalSemanticConfig(projectDir, {
-      configHomedirOverride,
-      onWarn: (message) => log.warn({ message }, '[config] could not read project-local config'),
-    });
-  }
-
   function readConfigDiagnostics(): ConfigDiagnosticsReport {
     return collectConfigDiagnostics({
       cwd: projectDir,
@@ -1320,14 +1300,6 @@ export function createServer(options: ServerOptions): ServerInstance {
     }
   }
 
-  function semanticProviderFingerprint(cfg: ResolvedSemanticConfig): string {
-    return `${normalizeProviderId(cfg.baseUrl)}|${cfg.model}|${cfg.dimensions ?? 'auto'}`;
-  }
-
-  function semanticTransportFingerprint(cfg: ResolvedSemanticConfig): string {
-    return `${cfg.maxBatchSize}|${cfg.maxBatchChars}|${cfg.docTimeoutMs}`;
-  }
-
   let lastAppliedAttachmentFolderPath: string | undefined;
   let projectConfigEpoch = 0;
 
@@ -1363,13 +1335,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       const intervals = readProjectAutoSyncIntervals();
       syncEngine?.setIntervals(intervals.pullIntervalSeconds, intervals.pushIntervalSeconds);
     }
-    const semCfg = readSemanticSearchConfig();
-    semanticSearch.applyConfig({
-      enabled: semCfg.enabled,
-      providerFingerprint: semanticProviderFingerprint(semCfg),
-      transportFingerprint: semanticTransportFingerprint(semCfg),
-      maxBatchSize: semCfg.maxBatchSize,
-    });
     if (configDocName === CONFIG_DOC_NAME_PROJECT) {
       projectConfigEpoch += 1;
       try {
@@ -1397,7 +1362,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       {
         docName: configDocName,
         autoSyncMode: appliedAutoSyncMode,
-        semanticEnabled: semCfg.enabled,
       },
       '[config] applied persisted config to in-process consumers',
     );
@@ -1535,29 +1499,6 @@ export function createServer(options: ServerOptions): ServerInstance {
   let agentPresenceBroadcaster: AgentPresenceBroadcaster | null = null;
   let invalidateReferencedAssetsCache: (() => void) | null = null;
   let stalenessWatchdog: StalenessWatchdogHandle | null = null;
-
-  const initialSemanticConfig = readSemanticSearchConfig();
-  const semanticSearch = new SemanticSearchService({
-    loadEmbedder: () => {
-      const cfg = readSemanticSearchConfig();
-      const input: LoadOpenAiEmbedderInput = {
-        keyStore: options.embeddingsKeyStore ?? null,
-        projectDir,
-        config: { baseUrl: cfg.baseUrl, model: cfg.model, dimensions: cfg.dimensions },
-        options: {
-          maxBatchSize: cfg.maxBatchSize,
-          maxBatchChars: cfg.maxBatchChars,
-          docTimeoutMs: cfg.docTimeoutMs,
-        },
-      };
-      return (options.embedderLoader ?? loadOpenAiEmbedder)(input);
-    },
-    cacheDir: join(getLocalDir(projectDir), 'embeddings'),
-    enabled: initialSemanticConfig.enabled,
-    providerFingerprint: semanticProviderFingerprint(initialSemanticConfig),
-    transportFingerprint: semanticTransportFingerprint(initialSemanticConfig),
-    maxBatchSize: initialSemanticConfig.maxBatchSize,
-  });
 
   let loadedPrincipal: Principal | null = null;
   const forceUnloadRequests = new Map<Document, Set<() => boolean>>();
@@ -2578,14 +2519,10 @@ export function createServer(options: ServerOptions): ServerInstance {
       ready,
       recentlyRemovedDocs,
       serializeDoc,
-      semanticSearch,
-      getSemanticSimilarityFloor: () => readSemanticSearchConfig().similarityFloor,
       getLinterBaseConfig: () => readLinterBaseConfig(),
       getLinkAdvisoryPolicy: readLinkAdvisoryPolicy,
       getProjectConfigEpoch: () => projectConfigEpoch,
       getConfigDiagnostics: readConfigDiagnostics,
-      embeddingsSecretsFile: secretsFilePath(configHomedirOverride),
-      readSemanticProviderConfig: readSemanticSearchConfig,
       onReferencedAssetsCacheInvalidator: (invalidate) => {
         invalidateReferencedAssetsCache = invalidate;
       },

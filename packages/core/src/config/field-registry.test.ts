@@ -218,7 +218,7 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
     ]);
   });
 
-  test('project-local-strict fields cover autoSync.mode + autoSync.enabled + appearance.sidebar.* + search.semantic.* + terminal.*', () => {
+  test('project-local-strict fields cover autoSync.mode + autoSync.enabled + appearance.sidebar.* + terminal.*', () => {
     const leaves: { path: string[]; schema: unknown }[] = [];
     walkLeaves(ConfigSchema, [], leaves);
     const projectLocalStrict = leaves
@@ -234,14 +234,6 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
       'autoSync.pullIntervalSeconds',
       'autoSync.pushIntervalSeconds',
       'autoSync.resumeMode',
-      'search.semantic.baseUrl',
-      'search.semantic.dimensions',
-      'search.semantic.docTimeoutMs',
-      'search.semantic.enabled',
-      'search.semantic.maxBatchChars',
-      'search.semantic.maxBatchSize',
-      'search.semantic.model',
-      'search.semantic.similarityFloor',
       'server.allowExternal',
       'server.bind',
       'server.idleShutdown',

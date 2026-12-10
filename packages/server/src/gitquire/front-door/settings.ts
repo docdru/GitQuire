@@ -72,7 +72,6 @@ function nonEmpty(value: string | undefined): string | undefined {
 const SECRETS_ALSO_AS_FILES = [
   'GITQUIRE_SESSION_SECRET',
   'GITQUIRE_SMTP_URL',
-  'GITQUIRE_EMBEDDINGS_API_KEY',
   'GITQUIRE_CHAT_WEBHOOK_URL',
 ] as const;
 

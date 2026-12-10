@@ -443,9 +443,6 @@ msgstr "{packName} diinisialisasi ({projectEntries, plural, other {# entri}})"
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} sudah disiapkan. Tidak ada yang perlu dilakukan."
 
-msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
-msgstr "{pageCount, plural, other {Teks lengkap dari seluruh {pageCount} halaman akan dikirim ke <1>{host}</1> saat di-embed ulang.}}"
-
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -639,9 +636,6 @@ msgstr "Sebuah dokumen mengalami konflik — selesaikan agar tetap mutakhir."
 msgid "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 msgstr ""
 
-msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-msgstr "Kuncinya sudah disetel, tetapi penyedia embedding menolaknya atau tidak dapat dihubungi — pencarian kembali ke pencocokan kata kunci. Gunakan <0>Uji koneksi</0> di Endpoint khusus untuk melihat apa yang salah."
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "Sebuah baris dengan catatan kaki<0><1>[1]</1></0> dan definisi yang ditampilkan di bawah."
 
@@ -744,9 +738,6 @@ msgstr "Terima versi masuk untuk konflik {0}"
 msgid "Accept their deletion"
 msgstr "Terima penghapusan mereka"
 
-msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-msgstr ""
-
 msgid "Action item"
 msgstr ""
 
@@ -776,9 +767,6 @@ msgstr ""
 
 msgid "Add a host"
 msgstr "Tambahkan host"
-
-msgid "Add a key"
-msgstr "Tambahkan kunci"
 
 msgid "Add a property"
 msgstr "Tambahkan properti"
@@ -837,9 +825,6 @@ msgstr "Tambahkan item ke {keyName}"
 msgid "Add link"
 msgstr "Tambahkan tautan"
 
-msgid "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-msgstr "Menambahkan pemeringkatan berbasis makna ke pencarian agar halaman yang berkaitan secara konsep tetap muncul meski tidak berbagi kata kunci."
-
 msgid "Add pattern"
 msgstr "Tambahkan pola"
 
@@ -872,9 +857,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "Ditambahkan"
-
-msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
-msgstr "Sesuaikan ukuran dan batas waktu permintaan pengindeksan untuk server embedding yang lambat atau terbatas memori. Sebagian besar penyiapan sebaiknya mempertahankan nilai bawaan."
 
 msgid "Admiral"
 msgstr ""
@@ -1011,9 +993,6 @@ msgstr "Siapa pun bisa melihat"
 msgid "API key"
 msgstr ""
 
-msgid "API key set"
-msgstr "Kunci API disetel"
-
 msgid "Append-only log of what changed."
 msgstr "Log tambah-saja tentang apa yang berubah."
 
@@ -1037,9 +1016,6 @@ msgstr "Terapkan perubahan"
 
 msgid "Apply link"
 msgstr "Terapkan tautan"
-
-msgid "Applying your change"
-msgstr "Menerapkan perubahan Anda"
 
 msgid "Approve"
 msgstr "Setujui"
@@ -1209,10 +1185,6 @@ msgstr "Respons tautan balik tidak sesuai bentuk yang diharapkan."
 msgid "Balanced"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "batch"
-msgstr "batch"
-
 msgid "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
 msgstr "Menjadi isi dokumen ketika seseorang membuat dokumen dari templat ini. Ketik <0>{dateToken}</0> atau <1>{userToken}</1> untuk mengisi tanggal hari ini atau nama penulis secara otomatis."
 
@@ -1312,14 +1284,8 @@ msgstr "Daftar berpoin"
 msgid "Bulleted list"
 msgstr ""
 
-msgid "By meaning"
-msgstr "Berdasarkan makna"
-
 msgid "By tag"
 msgstr "Berdasarkan tag"
-
-msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
-msgstr "Embedding dalam cache milik endpoint dan model yang menghasilkannya, jadi ini membangun ulang indeksnya dari nol."
 
 msgid "Callout"
 msgstr ""
@@ -1347,12 +1313,6 @@ msgstr "Tidak bisa mengunggah: tidak ada dokumen yang terbuka"
 
 msgid "Change"
 msgstr "Ubah"
-
-msgid "Change provider"
-msgstr "Ganti penyedia"
-
-msgid "Change the embeddings provider?"
-msgstr "Ganti penyedia embedding?"
 
 msgid "Changed"
 msgstr "Diubah"
@@ -1392,13 +1352,6 @@ msgstr ""
 
 msgid "Changes to {pageName}"
 msgstr ""
-
-msgid "Character budget per indexing request"
-msgstr "Anggaran karakter per permintaan pengindeksan"
-
-msgctxt "settings search keyword"
-msgid "characters"
-msgstr "karakter"
 
 msgid "Chat"
 msgstr ""
@@ -1481,17 +1434,11 @@ msgstr "Bersihkan"
 msgid "Clear {keyName}"
 msgstr "Bersihkan {keyName}"
 
-msgid "Clear a field to restore its default value."
-msgstr "Kosongkan kolom untuk mengembalikan nilai defaultnya."
-
 msgid "Clear color"
 msgstr "Hapus warna"
 
 msgid "Clear icon"
 msgstr ""
-
-msgid "Clear the field to reset back to the default OpenAI endpoint."
-msgstr "Kosongkan bidang ini untuk kembali ke endpoint OpenAI bawaan."
 
 msgid "cleared folder properties"
 msgstr "properti folder dibersihkan"
@@ -1703,9 +1650,6 @@ msgstr "Hubungkan ke GitHub"
 msgid "Connect to GitHub Enterprise Server"
 msgstr "Hubungkan ke GitHub Enterprise Server"
 
-msgid "Connected — this endpoint returns {0}-dimension vectors."
-msgstr "Terhubung — endpoint ini mengembalikan vektor berdimensi {0}."
-
 msgid "Connected as @{login}"
 msgstr "Terhubung sebagai @{login}"
 
@@ -1841,9 +1785,6 @@ msgstr ""
 msgid "Copying..."
 msgstr "Menyalin..."
 
-msgid "Could not access the saved API key. Check the local credential files, then try again."
-msgstr "Tidak dapat mengakses kunci API yang disimpan. Periksa file kredensial lokal, lalu coba lagi."
-
 msgid "Could not complete delete"
 msgstr "Penghapusan tidak dapat diselesaikan"
 
@@ -1900,12 +1841,6 @@ msgstr ""
 
 msgid "Couldn't change the status."
 msgstr ""
-
-msgid "Couldn't clear the key — please try again."
-msgstr "Kuncinya tidak bisa dibersihkan — silakan coba lagi."
-
-msgid "Couldn't complete semantic search — retry"
-msgstr "Pencarian semantik tidak dapat diselesaikan — coba lagi"
 
 msgid "Couldn't confirm the address."
 msgstr ""
@@ -2003,12 +1938,6 @@ msgstr "Papan klip tidak dapat diakses — tema ada di kotak di bawah."
 msgid "Couldn’t reach the clipboard."
 msgstr "Papan klip tidak dapat diakses."
 
-msgid "Couldn't reach the embeddings provider — retry"
-msgstr "Penyedia embedding tidak bisa dihubungi — coba lagi"
-
-msgid "Couldn't reach the endpoint. Check the URL and that the server is up."
-msgstr "Endpoint tidak bisa dihubungi. Periksa URL-nya dan pastikan servernya menyala."
-
 msgid "Couldn't reach the GitQuire server to upload {fileName}."
 msgstr "Server GitQuire tidak bisa dihubungi untuk mengunggah {fileName}."
 
@@ -2042,9 +1971,6 @@ msgstr "{0} tidak dapat dipulihkan. Nama itu sudah digunakan."
 msgid "Couldn’t restore {0}. Try again."
 msgstr "{0} tidak dapat dipulihkan. Coba lagi."
 
-msgid "Couldn't run the test. Check that GitQuire is still running."
-msgstr "Pengujiannya tidak bisa dijalankan. Pastikan GitQuire masih berjalan."
-
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "Perubahan tidak dapat disimpan. Coba sunting warna lagi."
 
@@ -2065,9 +1991,6 @@ msgstr ""
 
 msgid "Couldn't save the email address."
 msgstr ""
-
-msgid "Couldn't save the key — please try again."
-msgstr "Kuncinya tidak bisa disimpan — silakan coba lagi."
 
 msgid "Couldn't save the resolution for {filePath}."
 msgstr "Penyelesaian untuk {filePath} tidak bisa disimpan."
@@ -2182,9 +2105,6 @@ msgstr "Membuat…"
 
 msgid "Custom display text"
 msgstr "Teks tampilan khusus"
-
-msgid "Custom endpoint"
-msgstr "Endpoint khusus"
 
 msgid "Custom HTML with a live preview pane (sandboxed iframe)."
 msgstr "HTML khusus dengan panel pratinjau langsung (iframe tersekat)."
@@ -2338,9 +2258,6 @@ msgstr "Nonaktifkan {0}"
 
 msgid "Disable {file}"
 msgstr "Nonaktifkan {file}"
-
-msgid "Disable semantic search"
-msgstr "Nonaktifkan pencarian semantik"
 
 msgid "Disable Themes"
 msgstr "Nonaktifkan Tema"
@@ -2666,19 +2583,6 @@ msgstr ""
 msgid "Embedded line break — the row spans multiple lines."
 msgstr ""
 
-msgid "Embedding request settings"
-msgstr "Pengaturan permintaan embedding"
-
-msgctxt "settings search keyword"
-msgid "embeddings"
-msgstr "embedding"
-
-msgid "Embeddings API key"
-msgstr "Kunci API embedding"
-
-msgid "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-msgstr "Embedding hanya dihitung ketika sebuah pencarian berjalan dan disimpan dalam cache lokal di <0>.gitquire/local</0>."
-
 msgid "Emoji"
 msgstr "Emoji"
 
@@ -2721,26 +2625,17 @@ msgstr "Aktifkan Otomatis (hanya Pull)?"
 msgid "Enable plugins"
 msgstr "Aktifkan plugin"
 
-msgid "Enable semantic search"
-msgstr "Aktifkan pencarian semantik"
-
 msgid "Enable Themes"
 msgstr "Aktifkan Tema"
 
 msgid "End"
 msgstr ""
 
-msgid "Endpoint"
-msgstr "Endpoint"
-
 msgid "Eng specs"
 msgstr "Spesifikasi teknik"
 
 msgid "Engineer"
 msgstr ""
-
-msgid "Enter"
-msgstr "Enter"
 
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "Masukkan nilai heksa 6 digit seperti #1A2B3C"
@@ -2760,9 +2655,6 @@ msgstr ""
 msgid "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 msgstr ""
 
-msgid "Enter a number of seconds between {minimum} and {maximum}."
-msgstr "Masukkan jumlah detik antara {minimum} dan {maximum}."
-
 msgid "Enter a title for this template."
 msgstr "Masukkan judul untuk templat ini."
 
@@ -2771,15 +2663,6 @@ msgstr ""
 
 msgid "Enter a valid theme name."
 msgstr "Masukkan nama tema yang valid."
-
-msgid "Enter a valid URL (for example https://api.openai.com/v1)."
-msgstr "Masukkan URL yang valid (misalnya https://api.openai.com/v1)."
-
-msgid "Enter a whole number between {minimum} and {maximum}."
-msgstr "Masukkan bilangan bulat antara {minimum} dan {maximum}."
-
-msgid "Enter at least 3 characters to search by meaning."
-msgstr "Masukkan minimal 3 karakter untuk mencari berdasarkan makna."
 
 msgid "Enter it again"
 msgstr ""
@@ -2872,6 +2755,15 @@ msgstr "Jelajahi"
 msgid "External link"
 msgstr "Tautan eksternal"
 
+msgid "External link previews"
+msgstr "Pratinjau tautan eksternal"
+
+msgid "External link previews and GitHub reference cards"
+msgstr "Pratinjau tautan eksternal dan kartu referensi GitHub"
+
+msgid "External link previews show a card with the site name, page title, and description when you hover a link."
+msgstr "Pratinjau tautan eksternal menampilkan kartu berisi nama situs, judul halaman, dan deskripsi saat Anda mengarahkan kursor ke sebuah tautan."
+
 msgid "External wiki link"
 msgstr "Tautan wiki eksternal"
 
@@ -2908,8 +2800,8 @@ msgstr "Gagal menghapus jalur"
 msgid "Failed to delete property"
 msgstr "Gagal menghapus properti"
 
-msgid "Failed to disable semantic search — {detail}"
-msgstr "Gagal menonaktifkan pencarian semantik — {detail}"
+msgid "Failed to disable link previews — {detail}"
+msgstr "Gagal menonaktifkan pratinjau tautan — {detail}"
 
 msgid "Failed to disable sync — {detail}"
 msgstr "Gagal menonaktifkan sinkronisasi — {detail}"
@@ -2917,8 +2809,8 @@ msgstr "Gagal menonaktifkan sinkronisasi — {detail}"
 msgid "Failed to duplicate path"
 msgstr "Gagal menggandakan jalur"
 
-msgid "Failed to enable semantic search — {detail}"
-msgstr "Gagal mengaktifkan pencarian semantik — {detail}"
+msgid "Failed to enable link previews — {detail}"
+msgstr "Gagal mengaktifkan pratinjau tautan — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "Gagal mengaktifkan sinkronisasi — {detail}"
@@ -3028,9 +2920,6 @@ msgstr "Gagal memperbarui lokasi lampiran — {detail}"
 msgid "Failed to update markdownlint rules"
 msgstr "Gagal memperbarui aturan markdownlint"
 
-msgid "Failed to update performance setting — {detail}"
-msgstr "Gagal memperbarui pengaturan performa — {detail}"
-
 msgid "Failed to update property"
 msgstr "Gagal memperbarui properti"
 
@@ -3039,9 +2928,6 @@ msgstr "Gagal memperbarui sinkronisasi — {detail}"
 
 msgid "Failed to update sync mode — {detail}"
 msgstr "Gagal memperbarui mode sinkronisasi — {detail}"
-
-msgid "Failed to update the embeddings provider — {detail}"
-msgstr "Gagal memperbarui penyedia embedding — {detail}"
 
 msgid "Failed to update the project sync default — {detail}"
 msgstr "Gagal memperbarui sinkronisasi bawaan proyek — {detail}"
@@ -3536,9 +3422,6 @@ msgstr "Tombol pintas"
 msgid "How does sharing work?"
 msgstr "Bagaimana cara kerja berbagi?"
 
-msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-msgstr "Berapa lama GitQuire menunggu setiap permintaan embedding saat pengindeksan. Permintaan pencarian memiliki batas waktu tetap 8 detik per percobaan, yang tidak berubah oleh pengaturan ini."
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "Cara dokumen, file, dan gambar lokal proyek yang hilang dilaporkan di Masalah, diagnostik editor, audit, dan alat agen."
 
@@ -3620,6 +3503,9 @@ msgstr "Di subfolder"
 msgid "In a week"
 msgstr ""
 
+msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
+msgstr "Di chat agen, mengarahkan kursor ke tautan pull request atau issue GitHub meminta statusnya dari GitHub, dengan login GitHub Anda jika GitQuire dapat menggunakannya."
+
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
@@ -3649,12 +3535,6 @@ msgstr "Menambah atau mengurangi indentasi item daftar saat ini."
 
 msgid "Indented blockquote for citations."
 msgstr "Kutipan blok berindentasi untuk mengutip sumber."
-
-msgid "Indexed {embedded} of {total} pages."
-msgstr "{embedded} dari {total} halaman terindeks."
-
-msgid "Indexing request timeout (seconds)"
-msgstr "Batas waktu permintaan pengindeksan (detik)"
 
 msgid "inherited"
 msgstr "diwarisi"
@@ -3797,9 +3677,6 @@ msgstr "Catat orang dan perusahaan yang bekerja dengan Anda serta pertemuan yang
 msgid "Keep: {title}"
 msgstr ""
 
-msgid "Key ending in {keyHint}"
-msgstr "Kunci yang berakhiran {keyHint}"
-
 msgid "Key removed for {0}."
 msgstr ""
 
@@ -3863,9 +3740,6 @@ msgstr "Terang"
 msgid "Light, dark, or follow the OS."
 msgstr "Terang, gelap, atau ikuti sistem."
 
-msgid "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-msgstr "Membatasi total teks yang dikirim dalam setiap permintaan. Potongan yang lebih besar dikirim sendiri; dokumen tidak dipecah lagi."
-
 msgid "line {displayLine}"
 msgstr "baris {displayLine}"
 
@@ -3874,6 +3748,12 @@ msgstr "Tautan"
 
 msgid "Link copied."
 msgstr "Tautan disalin."
+
+msgid "Link preview settings not yet loaded — try again in a moment"
+msgstr "Pengaturan pratinjau tautan belum dimuat — coba lagi sebentar"
+
+msgid "Link previews"
+msgstr "Pratinjau tautan"
 
 msgid "Link ready but could not copy to clipboard."
 msgstr "Tautan siap, tetapi tidak dapat disalin ke papan klip."
@@ -4052,9 +3932,6 @@ msgstr ""
 msgid "Lost connection to \"{docName}\"."
 msgstr "Koneksi ke \"{docName}\" terputus."
 
-msgid "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
-msgstr "Turunkan nilai ini untuk mengurangi penggunaan memori dan beban per permintaan. Batch yang lebih kecil mengirim lebih banyak permintaan dan dapat memperlambat pengindeksan secara keseluruhan."
-
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
 
@@ -4114,9 +3991,6 @@ msgstr ""
 
 msgid "Match case"
 msgstr "Cocokkan huruf besar-kecil"
-
-msgid "Maximum text chunks per indexing request"
-msgstr "Maksimum potongan teks per permintaan pengindeksan"
 
 msgid "MCP"
 msgstr ""
@@ -4208,9 +4082,6 @@ msgstr "Halaman belum ada — klik untuk membuat"
 msgid "Missing page: {linkTitle}. Click to create."
 msgstr "Halaman belum ada: {linkTitle}. Klik untuk membuat."
 
-msgid "Missing pages are indexed when you search. Search again for fuller results."
-msgstr "Halaman yang belum terindeks akan diindeks saat Anda mencari. Cari lagi untuk mendapatkan hasil yang lebih lengkap."
-
 msgid "Missing palette colors"
 msgstr "Warna palet tidak lengkap"
 
@@ -4225,9 +4096,6 @@ msgstr ""
 
 msgid "Model"
 msgstr "Model"
-
-msgid "Model: <0>{0}</0>"
-msgstr "Model: <0>{0}</0>"
 
 msgid "Modified"
 msgstr "Diubah"
@@ -4505,9 +4373,6 @@ msgstr "Belum ada berkas <0>.markdownlint.*</0> — setiap aturan berjalan denga
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
-msgid "No API key is set for this endpoint. Add one above."
-msgstr "Tidak ada kunci API yang disetel untuk endpoint ini. Tambahkan satu di atas."
-
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "Belum ada papan yang dipilih. Masukkan path dokumen .excalidraw di properti blok ini."
 
@@ -4667,9 +4532,6 @@ msgstr "Belum ada halaman yang menaut ke sini."
 msgid "No pages match this view."
 msgstr ""
 
-msgid "No pages matched \"{semanticQueryText}\" by meaning."
-msgstr "Tidak ada halaman yang cocok dengan \"{semanticQueryText}\" berdasarkan makna."
-
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "Belum ada pola. Ketik nama folder atau berkas di bawah untuk mulai menyembunyikan berkas."
 
@@ -4784,9 +4646,6 @@ msgstr "Tidak digabungkan"
 msgid "Not now"
 msgstr "Nanti saja"
 
-msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-msgstr "Tidak diperlukan untuk endpoint loopback seperti <0>{endpointHost}</0> — kebanyakan server lokal mengabaikannya. Tambahkan hanya jika milik Anda memerlukannya."
-
 msgid "Note"
 msgstr ""
 
@@ -4847,14 +4706,14 @@ msgstr "Kemunculan {localizedFirstMessage}"
 msgid "Off"
 msgstr ""
 
-msgid "Off — search ranks by keyword only. No content leaves this computer."
-msgstr "Mati — pencarian hanya memeringkat berdasarkan kata kunci. Tidak ada konten yang keluar dari komputer ini."
+msgid "Off — external links show only their URL. The server sends no requests."
+msgstr ""
 
 msgid "Offline"
 msgstr "Luring"
 
-msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "Aktif — kueri pencarian Anda dan teks halaman yang cocok dikirim ke penyedia embedding Anda (OpenAI secara bawaan) untuk menghitung embedding."
+msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
+msgstr "Aktif — mengarahkan kursor ke tautan eksternal mengirim URL-nya ke situs tujuan untuk mengambil pratinjau, dan mengarahkan kursor ke referensi GitHub di chat agen memintanya dari GitHub."
 
 msgid "On {host}"
 msgstr "Di {host}"
@@ -4864,6 +4723,9 @@ msgstr ""
 
 msgid "Only collaborators"
 msgstr "Hanya kolaborator"
+
+msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
+msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5126,14 +4988,8 @@ msgstr ""
 msgid "Pages and people"
 msgstr ""
 
-msgid "Pages are embedded the first time a search needs them."
-msgstr "Halaman di-embed pertama kali ketika sebuah pencarian membutuhkannya."
-
 msgid "Pages as cards in columns, by status or another property."
 msgstr ""
-
-msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
-msgstr "Halaman terindeks: {semanticIndexedCount} dari {semanticTotalCount}."
 
 msgid "Pages to link"
 msgstr ""
@@ -5192,9 +5048,6 @@ msgstr "Penempelan belum lengkap — {chunksCompleted} dari {totalChunks} potong
 msgid "Paste your {0} API key"
 msgstr ""
 
-msgid "Paste your API key"
-msgstr "Tempelkan kunci API Anda"
-
 msgid "Pasted as plain text — some formatting could not be converted."
 msgstr ""
 
@@ -5242,10 +5095,6 @@ msgstr ""
 
 msgid "People and pages"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "performance"
-msgstr "performa"
 
 msgid "Person"
 msgstr ""
@@ -5295,9 +5144,6 @@ msgstr "Mainkan Blob Run"
 msgid "Plugins"
 msgstr "Plugin"
 
-msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-msgstr "Arahkan pencarian semantik ke endpoint embedding mana pun yang kompatibel dengan OpenAI — server milik sendiri atau penyedia lain. Kunci API di atas berlaku untuk endpoint mana pun yang Anda setel di sini."
-
 msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
 msgstr ""
 
@@ -5342,6 +5188,9 @@ msgstr "Pratinjau {filename}"
 
 msgid "Preview tabs"
 msgstr "Tab pratinjau"
+
+msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
+msgstr "Pratinjau tautan ke dokumen lain di proyek ini selalu aktif dan dibaca dari indeks lokal — untuk yang itu, tidak ada yang keluar dari komputer Anda."
 
 msgid "Previous change"
 msgstr "Perubahan sebelumnya"
@@ -5510,9 +5359,6 @@ msgstr "Autentikasi ulang dengan GitHub"
 
 msgid "Re-authenticate with GitHub Enterprise Server"
 msgstr "Autentikasi ulang dengan GitHub Enterprise Server"
-
-msgid "Re-embedding happens as searches run, so coverage restarts at zero and refills."
-msgstr "Embedding dihitung ulang seiring pencarian berjalan, jadi cakupannya dimulai lagi dari nol lalu terisi kembali."
 
 msgid "Re-read files"
 msgstr "Baca ulang file"
@@ -5730,9 +5576,6 @@ msgstr "Ganti kecocokan saat ini dari bidangnya"
 msgid "Replace file"
 msgstr ""
 
-msgid "Replace key"
-msgstr "Ganti kunci"
-
 msgid "Replace the active match from the replace field."
 msgstr "Mengganti kecocokan yang aktif dengan isi bidang penggantian."
 
@@ -5774,10 +5617,6 @@ msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "requests"
-msgstr "permintaan"
 
 msgid "required"
 msgstr "wajib"
@@ -5947,9 +5786,6 @@ msgstr ""
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "Tersimpan. Mulai ulang GitQuire untuk menerapkan perubahan."
 
-msgid "Saving"
-msgstr "Menyimpan"
-
 msgid "Saving changes…"
 msgstr "Menyimpan perubahan…"
 
@@ -5976,15 +5812,6 @@ msgstr "Cakupan: "
 
 msgid "Search"
 msgstr "Cari"
-
-msgid "Search \"{semanticSubmitQuery}\" by meaning"
-msgstr "Cari \"{semanticSubmitQuery}\" berdasarkan makna"
-
-msgid "Search by meaning"
-msgstr "Cari berdasarkan makna"
-
-msgid "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
-msgstr ""
 
 msgid "Search emoji"
 msgstr "Cari emoji"
@@ -6034,9 +5861,6 @@ msgstr "Cari skema"
 msgid "Search settings"
 msgstr "Cari di pengaturan"
 
-msgid "Search settings not yet loaded — try again in a moment"
-msgstr "Pengaturan pencarian belum dimuat — coba lagi sebentar"
-
 msgid "Search templates"
 msgstr "Cari templat"
 
@@ -6048,9 +5872,6 @@ msgstr ""
 
 msgid "Searching"
 msgstr "Mencari"
-
-msgid "Searching by meaning"
-msgstr "Mencari berdasarkan makna"
 
 msgid "Searching docs"
 msgstr "Mencari dokumen"
@@ -6130,18 +5951,6 @@ msgstr "Dipilih: {innermostLabel}, {position} dari {total} dalam {parentLabel}"
 msgid "Selection statistics"
 msgstr "Statistik pilihan"
 
-msgid "Semantic ranking activates the first time an agent runs a search."
-msgstr "Pemeringkatan semantik aktif pertama kali ketika sebuah agen menjalankan pencarian."
-
-msgid "Semantic search"
-msgstr "Pencarian semantik"
-
-msgid "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-msgstr "Pencarian semantik menambahkan pemeringkatan berbasis makna ke alat pencarian agar halaman yang berkaitan secara konsep tetap muncul meski tanpa kata kunci yang sama."
-
-msgid "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-msgstr "Pencarian semantik aktif, tetapi tidak ada kunci API yang disetel — pencarian kembali ke pencocokan kata kunci. Tambahkan satu di bawah."
-
 msgid "Send"
 msgstr "Kirim"
 
@@ -6156,9 +5965,6 @@ msgstr ""
 
 msgid "Send feedback"
 msgstr "Kirim masukan"
-
-msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
-msgstr "Dikirim ke <0>{endpointHost}</0> untuk meng-embed konten Anda. Disimpan di luar proyek."
 
 msgid "Server can't open documents"
 msgstr "Server tidak bisa membuka dokumen"
@@ -6280,6 +6086,9 @@ msgstr "Tampilkan {0} lagi"
 msgid "Show {hidden} more"
 msgstr "Tampilkan {hidden} lagi"
 
+msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
+msgstr "Menampilkan kartu pratinjau saat Anda mengarahkan kursor ke tautan eksternal di penyunting atau ke pull request atau issue GitHub di chat agen."
+
 msgid "Show advanced"
 msgstr "Tampilkan opsi lanjutan"
 
@@ -6357,9 +6166,6 @@ msgstr ""
 
 msgid "Show where I am mentioned"
 msgstr ""
-
-msgid "Showing results for \"{semanticResultsLabel}\""
-msgstr "Menampilkan hasil untuk \"{semanticResultsLabel}\""
 
 msgid "Showing the first {MAX_ROWS} items."
 msgstr ""
@@ -6772,14 +6578,8 @@ msgstr "Templat"
 msgid "Templates available"
 msgstr "Templat tersedia"
 
-msgid "Test connection"
-msgstr "Uji koneksi"
-
 msgid "Test message sent. Check the channel."
 msgstr ""
-
-msgid "Testing"
-msgstr "Menguji"
 
 msgid "Text"
 msgstr "Teks"
@@ -6807,9 +6607,6 @@ msgstr "Ini tidak dapat diurai sebagai YAML atau JSON — periksa baris {0}."
 
 msgid "That doesn’t parse as YAML or JSON."
 msgstr "Ini tidak dapat diurai sebagai YAML atau JSON."
-
-msgid "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "Endpoint itu tidak bisa dipakai. Masukkan URL https:// — http:// hanya diizinkan untuk endpoint loopback."
 
 msgid "That host is already in the list."
 msgstr "Host tersebut sudah ada di daftar."
@@ -6901,15 +6698,6 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
-msgid "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-msgstr "Ukuran vektor penyedia embedding terus berubah. Pencarian semantik dinonaktifkan hingga GitQuire dimulai ulang."
-
-msgid "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-msgstr "Endpoint-nya menjawab, tetapi bukan dengan respons embedding yang kompatibel dengan OpenAI. Periksa URL dasarnya."
-
-msgid "The endpoint didn't respond in time."
-msgstr "Endpoint-nya tidak merespons tepat waktu."
-
 msgid "The file on disk, and the id agents use."
 msgstr "Berkas di disk, dan id yang dipakai agen."
 
@@ -6952,9 +6740,6 @@ msgstr ""
 msgid "The menu label agents pick this template by (required)."
 msgstr "Label menu yang dipakai agen untuk memilih templat ini (wajib)."
 
-msgid "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-msgstr "Id model yang dilayani endpoint Anda. Ukuran vektornya terdeteksi otomatis — kosongkan bidang ini untuk kembali ke {DEFAULT_EMBEDDINGS_MODEL}."
-
 msgid "The page could not be saved."
 msgstr ""
 
@@ -6981,18 +6766,6 @@ msgstr ""
 
 msgid "The provider is busy. Try again in a moment."
 msgstr ""
-
-msgid "The provider is rate-limiting this key. Try again in a moment."
-msgstr "Penyedianya sedang membatasi laju kunci ini. Coba lagi sebentar."
-
-msgid "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-msgstr "Penyedianya menolak permintaannya (HTTP {0}). Periksa kunci API dan id modelnya."
-
-msgid "The provider rejected the request. Check the API key and the model id."
-msgstr "Penyedianya menolak permintaannya. Periksa kunci API dan id modelnya."
-
-msgid "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
-msgstr "Ukuran vektor penyedia terus berubah. Mulai ulang GitQuire sebelum mencari berdasarkan makna lagi."
 
 msgid "The quoted text is no longer in the page."
 msgstr ""
@@ -7150,9 +6923,6 @@ msgstr ""
 msgid "This draft was already published or discarded."
 msgstr ""
 
-msgid "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
-msgstr "Endpoint ini mengabaikan ukuran vektor yang Anda atur. Hapus <0>search.semantic.dimensions</0> untuk memakai ukuran milik modelnya sendiri."
-
 msgid "This field carries additional schema keywords the editor does not show — they are preserved on save."
 msgstr "Bidang ini membawa kata kunci skema tambahan yang tidak ditampilkan penyunting — semuanya dipertahankan saat disimpan."
 
@@ -7264,8 +7034,8 @@ msgstr "Repositori ini belum punya commit — buka lagi proyeknya untuk membuat 
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "Skema ini membawa aturan lanjutan tingkat akar yang tidak ditampilkan penyunting ({0}) — semuanya tetap memvalidasi dan bertahan pada setiap suntingan. Buka berkas skemanya untuk melihatnya."
 
-msgid "This sends content off your machine"
-msgstr "Ini mengirim konten keluar dari komputer Anda"
+msgid "This sends link addresses from the server to other sites"
+msgstr ""
 
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
@@ -7282,8 +7052,8 @@ msgstr ""
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
 msgstr ""
 
-msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
-msgstr "Pengaturan ini berlaku per komputer dan tidak dibagikan dengan kolaborator. Ia memerlukan kunci API (setel di bawah) kecuali endpoint Anda adalah server lokal yang tidak memerlukannya."
+msgid "This setting applies to everyone using this wiki."
+msgstr ""
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "Tab ini tidak dapat memastikan suntingan Anda sudah tersimpan, jadi tidak dimuat ulang. Suntingan Anda masih ada di sini."
@@ -7320,10 +7090,6 @@ msgstr "Lini masa"
 
 msgid "Timeline view"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "timeout"
-msgstr "batas waktu"
 
 msgid "Tint and badge files that have lint or link problems, without opening them."
 msgstr "Mewarnai dan menandai berkas yang punya masalah lint atau tautan, tanpa perlu membukanya."
@@ -7454,8 +7220,8 @@ msgstr "Matikan Hanya berkas markdown"
 msgid "Turn on"
 msgstr "Nyalakan"
 
-msgid "Turn on semantic search?"
-msgstr "Nyalakan pencarian semantik?"
+msgid "Turn on external link previews?"
+msgstr "Nyalakan pratinjau tautan eksternal?"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "Ubah apa yang Anda baca menjadi artikel yang jelas dan tepercaya. Simpan sebuah sumber, cari tahu maknanya, lalu simpan versi finalnya agar bisa Anda andalkan nanti."
@@ -7465,9 +7231,6 @@ msgstr "Tipe"
 
 msgid "Type '/' for commands"
 msgstr "Ketik '/' untuk melihat perintah"
-
-msgid "Type a query, then press <0>↵</0> to search your pages by meaning."
-msgstr "Ketik sebuah kueri, lalu tekan <0>↵</0> untuk mencari di halaman Anda berdasarkan makna."
 
 msgid "Type changed"
 msgstr "Tipe berubah"
@@ -7670,9 +7433,6 @@ msgstr "Pakai ekstensi .yaml atau .yml dalam huruf kecil"
 msgid "Use a starter pack"
 msgstr "Pakai paket awal"
 
-msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "Pakai URL https:// — http:// hanya diizinkan untuk endpoint loopback."
-
 msgid "Use another address"
 msgstr ""
 
@@ -7705,9 +7465,6 @@ msgstr "Pengguna"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "Plugin pengguna bersifat pribadi untuk perangkat ini — nyalakan atau matikan di sini. Setiap plugin yang aktif mendapat halamannya sendiri di bawah Plugin pada bilah sisi pengaturan."
-
-msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
-msgstr "Memakai variabel lingkungan <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (dikelola di luar GitQuire)."
 
 msgid "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
 msgstr "Memvalidasi frontmatter dokumen terhadap berkas JSON Schema, dibatasi ke kumpulan dokumen lewat glob."
@@ -7851,6 +7608,9 @@ msgstr "Kapan agennya menjalankan pekerjaan terjadwalnya."
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
 
+msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
+msgstr "Ketika Anda mengarahkan kursor ke tautan eksternal, URL-nya dikirim ke situs tujuan untuk mengambil metadata pratinjau halaman itu — satu permintaan per tautan yang dipratinjau."
+
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
 
@@ -7974,9 +7734,6 @@ msgstr "Anda sudah keluar — masuk untuk melanjutkan sinkronisasi."
 msgid "Your {providerLabel} key"
 msgstr ""
 
-msgid "Your change is still being saved — run the test again in a moment."
-msgstr "Perubahan Anda masih disimpan — jalankan pengujiannya lagi sebentar."
-
 msgid "Your chats (kept {0} days)"
 msgstr ""
 
@@ -8015,9 +7772,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "URL remote Anda menyebut {declaredLogin}, tetapi kredensial akun itu tidak dapat digunakan."
-
-msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "Kueri pencarian Anda dan teks lengkap halaman yang cocok dikirim ke penyedia embedding Anda (OpenAI secara bawaan) untuk menghitung embedding."
 
 msgid "Your settings could not be saved."
 msgstr ""
