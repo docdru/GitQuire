@@ -14,7 +14,7 @@ Forgejo has no GitHub App, so GitQuire acts through a **bot account** with two k
 | Token | Where it is set | Used for | Scopes |
 | --- | --- | --- | --- |
 | The bot's unlimited token | `GITQUIRE_HOST_FORGEJO_TOKEN` | Asking Forgejo whether a person still has access. Nothing else | `read:repository`, `read:user` |
-| One token per wiki, limited to its repository | Entered by a server administrator when adding the wiki | Git (clone, pull, push) and drafts (branches and pull requests) | `write:repository`, limited to that one repository |
+| One token per wiki, limited to its repository | Entered by a server administrator when adding the wiki | Git (clone, pull, push), drafts (branches and pull requests) and reviews on those pull requests | `write:repository` and `write:issue`, limited to that one repository |
 
 A token limited to one repository cannot ask about other people's access, which is why there are
 two kinds. A wiki's processes get only its limited token.
@@ -64,8 +64,8 @@ code 78).
 1. Make the bot an **Administrator** collaborator of the repository. With write access only,
    Forgejo refuses to tell GitQuire whether someone lost access, and GitQuire would never cut
    anyone off.
-2. Sign in as the bot and create a token with `write:repository`, **Specific repositories**, and
-   only this repository.
+2. Sign in as the bot and create a token with `write:repository` and `write:issue`, **Specific
+   repositories**, and only this repository.
 3. As a server administrator, open **Add a wiki**, enter the token next to the repository and
    choose **Make this a wiki**.
 
@@ -76,3 +76,29 @@ new one in the wiki list.
 
 If Forgejo uses a certificate from a private authority, mount the authority's certificate and set
 `NODE_EXTRA_CA_CERTS` and `GIT_SSL_CAINFO` to its path.
+
+## Reviews on Forgejo
+
+[Reviews](./reviews.mdx) are mirrored with the draft's pull request as on GitHub, with what Forgejo 15
+offers through its API:
+
+- `write:repository` is enough to post review comments, reply, delete comments, post verdicts and
+  read everything back. Editing a comment needs `write:issue`. A token without it still works:
+  GitQuire then deletes the comment on Forgejo and posts the new text again.
+- Each GitQuire thread is its own review with one comment on one line: the last line of the
+  paragraph, or the nearest changed line with the passage quoted. Forgejo has no comments on a range
+  of lines or on a whole file.
+- Forgejo cannot resolve a conversation through its API. A thread resolved in GitQuire gets a reply
+  "Resolved in GitQuire by @login"; a conversation resolved in Forgejo's web shows as resolved in
+  GitQuire.
+- Forgejo does not mark comments as outdated after a new push and leaves them at their old line;
+  GitQuire works out which threads are outdated itself.
+- Forgejo has no suggested changes. A suggestion appears there as the suggested wording in a code
+  block and is accepted or rejected in GitQuire.
+- The bot posts verdicts only as comments. On its own pull requests Forgejo refuses approvals by the
+  bot anyway, and on other pull requests an approval by the bot would count for branch protection.
+
+A wiki added with a `write:repository` token only keeps working. To let GitQuire edit comments in
+place, sign in as the bot, create a new token with both scopes for the repository and delete the old
+one. The wiki then shows as disconnected with "token refused", and a server administrator enters the
+new token in the wiki list.
