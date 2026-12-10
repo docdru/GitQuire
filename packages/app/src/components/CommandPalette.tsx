@@ -64,7 +64,7 @@ import {
 } from '@/components/ui/command';
 import { Kbd } from '@/components/ui/kbd';
 import { Spinner } from '@/components/ui/spinner';
-import { useDocumentContext, useOpenBlobRunner } from '@/editor/DocumentContext';
+import { useDocumentContext } from '@/editor/DocumentContext';
 import type { TagSummaryEntry } from '@/editor/extensions/tag-suggestion';
 import { rememberPdfPage } from '@/gitquire-pdf/pdf-page-intent';
 import type { GqMenuAction } from '@/lib/desktop-bridge-types';
@@ -251,7 +251,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const [createDialogKind, setCreateDialogKind] = useState<'file' | 'folder' | null>(null);
   const [seedDialogOpen, setSeedDialogOpen] = useState(false);
 
-  const openBlobRunner = useOpenBlobRunner();
   const [tagsList, setTagsList] = useState<TagSummaryEntry[]>([]);
   const [tagsListStatus, setTagsListStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
     'idle',
@@ -526,7 +525,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     closePalette: () => onOpenChange(false),
     openNewItemDialog: (kind) => setCreateDialogKind(kind),
     openSeedDialog: () => setSeedDialogOpen(true),
-    openBlobRun: () => openBlobRunner?.(),
   };
   const visibleFixedCommands = inExclusiveMode
     ? []

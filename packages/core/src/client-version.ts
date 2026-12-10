@@ -1,9 +1,9 @@
 import type { EmbeddedHost } from './constants/embedded-host.ts';
 import { PROTOCOL_VERSION } from './protocol-version.ts';
 
-export type ClientSurface = 'desktop' | 'browser' | `embedded:${NonNullable<EmbeddedHost>}`;
+export type ClientSurface = 'browser' | `embedded:${NonNullable<EmbeddedHost>}`;
 
-export type ClientKind = ClientSurface | 'mcp' | 'desktop-main' | 'cli';
+export type ClientKind = ClientSurface | 'mcp' | 'cli';
 
 export const CLIENT_SURFACE_ATTRIBUTE = 'ok.client.surface';
 
@@ -27,12 +27,10 @@ export interface ClientVersionTokenFields {
 }
 
 interface ClientSurfaceSignals {
-  readonly hasDesktopBridge: boolean;
   readonly embeddedHost: EmbeddedHost;
 }
 
 const KNOWN_CLIENT_SURFACES: Readonly<Record<ClientSurface, true>> = {
-  desktop: true,
   browser: true,
   'embedded:cursor': true,
   'embedded:codex': true,
@@ -41,7 +39,6 @@ const KNOWN_CLIENT_SURFACES: Readonly<Record<ClientSurface, true>> = {
 
 const NON_SURFACE_CLIENT_KINDS: Readonly<Record<Exclude<ClientKind, ClientSurface>, true>> = {
   mcp: true,
-  'desktop-main': true,
   cli: true,
 };
 
@@ -51,11 +48,7 @@ function isClientSurface(value: string): value is ClientSurface {
   return Object.hasOwn(KNOWN_CLIENT_SURFACES, value);
 }
 
-export function deriveClientSurface({
-  hasDesktopBridge,
-  embeddedHost,
-}: ClientSurfaceSignals): ClientSurface {
-  if (hasDesktopBridge) return 'desktop';
+export function deriveClientSurface({ embeddedHost }: ClientSurfaceSignals): ClientSurface {
   if (embeddedHost !== null) return `embedded:${embeddedHost}`;
   return 'browser';
 }

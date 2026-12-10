@@ -51,22 +51,6 @@ export type GqMenuAction =
   | 'switch-worktree'
   | 'send-feedback';
 
-export type GqCheckTargetExistsResult = 'exists' | 'missing' | 'unreadable';
-
-export interface GqHeadBranchInfo {
-  readonly currentBranch: string | null;
-  readonly headSha: string | null;
-  readonly detached: boolean;
-}
-
-export interface GqUpdateRelaunchFailedInfo {
-  readonly version: string;
-  readonly message?: string;
-  readonly downloadUrl?: string;
-  readonly dismissPending?: boolean;
-  readonly reason?: 'no-longer-pending';
-}
-
 export interface GqScaffoldFileEntry {
   path: string;
   kind: 'folder' | 'file';
@@ -196,66 +180,3 @@ export interface GqEditorViewMenuStateSnapshot {
   readonly canViewInSource?: boolean;
   readonly hasEditorSelection?: boolean;
 }
-
-export interface GqEditorWideVisibility {
-  readonly editorVisible?: boolean;
-  readonly agentPanelVisible?: boolean;
-}
-
-type GqEditorDockVisibilityKey = keyof GqEditorWideVisibility;
-
-type GqEditorOnlyPane<K extends GqEditorDockVisibilityKey> = { readonly [P in K]: boolean } & {
-  readonly [P in Exclude<GqEditorDockVisibilityKey, K>]?: never;
-};
-
-type GqEditorDockVisibilityChange = {
-  [K in GqEditorDockVisibilityKey]: GqEditorOnlyPane<K> & {
-    readonly wideIntent: GqEditorOnlyPane<K>;
-  };
-}[GqEditorDockVisibilityKey];
-
-export type GqEditorViewMenuStateChange = Partial<
-  Omit<GqEditorViewMenuStateSnapshot, GqEditorDockVisibilityKey>
-> &
-  (
-    | GqEditorDockVisibilityChange
-    | ({ readonly [K in GqEditorDockVisibilityKey]?: never } & { readonly wideIntent?: never })
-  );
-
-export type GqAssetOpenRefusalReason =
-  | 'extension-blocked'
-  | 'not-a-file'
-  | 'path-escape'
-  | 'not-found'
-  | 'resolve-error';
-
-export function assetOpenRefusalRevealsInstead(reason: GqAssetOpenRefusalReason): boolean {
-  switch (reason) {
-    case 'extension-blocked':
-    case 'not-a-file':
-      return true;
-    case 'path-escape':
-    case 'not-found':
-    case 'resolve-error':
-      return false;
-    default: {
-      const _unknownFromNewerDesktop: never = reason;
-      return false;
-    }
-  }
-}
-
-export interface CopyImageRequest {
-  readonly src: string;
-}
-
-export type CopyImageFailureReason =
-  | 'fetch-failed'
-  | 'path-escape'
-  | 'empty-image'
-  | 'read-error'
-  | 'write-error';
-
-export type CopyImageResult =
-  | { ok: true }
-  | { ok: false; reason: CopyImageFailureReason; detail?: string };

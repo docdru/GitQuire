@@ -8,7 +8,7 @@ GitQuire reads settings from three places:
 
 - **Project**: the wiki's `.gitquire/config.yml`, changed under **Wiki administration** in Settings. It is committed to the repository when **Config sharing** is set to **Shared**, otherwise kept on the server.
 - **User**: your personal settings, changed under **User** in Settings and kept with your other data on the server, the same in every wiki you open with that account.
-- **Project-local**: the wiki's `.gitquire/local/config.yml` on the server, never committed. It holds settings of this server's copy, such as `autoSync.mode` and link previews, and is maintained by the editor (sync popover, **Sync & sharing**); you don't normally hand-edit it.
+- **Project-local**: the wiki's `.gitquire/local/config.yml` on the server, never committed. It holds settings of this server's copy, such as `autoSync.mode`, and is maintained by the editor (sync popover, **Sync & sharing**); you don't normally hand-edit it.
 
 All of them are optional; defaults cover everything.
 
@@ -68,7 +68,6 @@ A key set in a file more specific than its scope (a user-scope key in `.gitquire
 | `telemetry.localSink.logs.maxBytes` | number | `26214400` (~25 MB) | project | Max size of the local diagnostic logs file before it rotates. |
 | `telemetry.localSink.attributeDenylist` | `string[]` | 8 credential keys | project | Attribute keys whose values are redacted (`[REDACTED]`) before any local span/log is written. Extends the built-in denylist (`authorization`, `password`, `cookie`, etc.). |
 | `autolinks` | list | `[]` | project | Turn ticket references in Agents-panel chat messages into links. Each entry pairs a `prefix` (for example `PRD-`) with a `url` template containing `<num>` (for example `https://linear.app/inkeep/issue/PRD-<num>`); the prefix followed by digits links to that URL with the digits in place of `<num>`. Case-sensitive, and references inside code are left alone. An entry with an invalid `prefix` or `url` is skipped with a warning naming its position, and the other entries still apply. Qualified GitHub references (`owner/repo#123`) link without any configuration. Shared with collaborators. |
-| `linkPreviews.enabled` | boolean | `true` | project-local | Show a rich preview card (site name, page title, description, favicon) when you hover an external link in the editor, and a status card when you hover a GitHub pull request or issue link in an agent chat. Default on (set to `false` to opt out). **When on, hovering an external link sends that link's URL to the destination site** to fetch its preview metadata, and hovering a GitHub reference asks your GitHub host's API for it, signed in as you when a GitHub sign-in is available — outbound egress, one request per previewed link. Previews of links to other documents in the project are read from the local index with no network request and are always on. See [Link previews](#link-previews) below. |
 
 ## Removed keys
 
@@ -114,17 +113,7 @@ Every server setting, from the Git hosts to mail and AI, is an environment varia
 
 ## Link previews
 
-Hovering a link in the editor shows a preview card. For **internal links** (other documents in your project) the card — title, folder, tags, last-edited time, backlink count, and a short excerpt — is built entirely from the local index and file contents: always on, no configuration, and nothing leaves the machine.
-
-For **external links**, a card shows the destination's site name, page title, description, and favicon. It is **on by default**; turn it off per machine in Settings.
-
-In an **agent chat**, the same setting covers links to GitHub pull requests and issues: hovering one shows its title, state, and author, and a pull request also shows its lines changed and whether it can merge. The server asks github.com's API, or your GitHub Enterprise host's for hosts declared under `git.hosts`, using your GitHub sign-in when there is one (the `gh` CLI's login, then the account you connected in GitQuire). With a sign-in, an open pull request also shows what it is waiting on, such as its place in the merge queue, a requested review, or failing checks. Answers are kept briefly in memory, and a reference the server can't read stays a plain link.
-
-<Callout type="warn">
-  **Egress.** When `linkPreviews.enabled` is on, two kinds of hover make a request from your machine. Hovering an external link sends that link's URL to the destination site — one metadata request per previewed link, with no cookies or credentials attached. Responses are size- and time-capped, results are cached locally under `.gitquire/local/`, and requests that resolve to private or internal addresses are refused. Hovering a GitHub pull request or issue link in an agent chat sends the repository and number to github.com's API, or to your GitHub Enterprise host's, **with your GitHub sign-in when one is available**, so private repositories you can read preview too; the sign-in is only used for requests from this machine, never for a remote-access client. Internal-link cards never touch the network.
-</Callout>
-
-To turn it off (per machine): the **Settings → Wiki administration → Link previews** toggle, which sets `linkPreviews.enabled: false` in project-local config (`<project>/.gitquire/local/config.yml`), picked up live by a running server. The setting is enforced by the local server, so with it off no external request is made. A preview that can't be fetched (offline, timeout, the site blocks it) quietly falls back to the plain URL pill.
+Hovering a link to another document in your project shows a preview card: title, folder, tags, last-edited time, backlink count, and a short excerpt. It is built entirely from the local index and file contents: always on, no configuration, and nothing leaves the machine. Links to outside sites show no preview card.
 
 ## Verifying changes
 

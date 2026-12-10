@@ -28,7 +28,6 @@ import {
 } from '../../components/ui/dialog';
 import { Input } from '../../components/ui/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
-import { useConfigContext } from '../../lib/config-provider';
 import { type CreatePageSeed, createPageFromSeedAndUpdate } from '../../lib/create-page';
 import { hashFromDocName } from '../../lib/doc-hash';
 import { normalizeDocNameInput } from '../../lib/doc-paths';
@@ -44,9 +43,7 @@ import {
   LinkPathSuggestionInput,
   preventLinkPathSuggestionDialogDismiss,
 } from '../link-path-suggestions';
-import { ExternalLinkPreviewCard } from '../link-preview/ExternalLinkPreviewCard.tsx';
 import { InternalDocPreviewCard } from '../link-preview/InternalDocPreviewCard.tsx';
-import { useExternalLinkPreview } from '../link-preview/use-external-link-preview.ts';
 import { useInternalDocPreview } from '../link-preview/use-internal-doc-preview.ts';
 import { isSafeNavigationUrl } from '../safe-navigation-url';
 import { CopyButton } from './LinkPropPanelCopy';
@@ -342,11 +339,6 @@ export function InternalLinkPropPanel({
         : null,
     anchor: target?.kind === 'doc' ? target.anchor : null,
     enabled: true,
-  });
-  const { projectLocalConfig } = useConfigContext();
-  const externalPreview = useExternalLinkPreview({
-    url: target?.kind === 'external' ? target.url : null,
-    enabled: projectLocalConfig?.linkPreviews?.enabled ?? false,
   });
 
   if (!info) {
@@ -685,7 +677,6 @@ export function InternalLinkPropPanel({
         </div>
 
         {docPreview ? <InternalDocPreviewCard preview={docPreview} /> : null}
-        {externalPreview ? <ExternalLinkPreviewCard metadata={externalPreview} /> : null}
       </InteractionPropPanel>
     </>
   );

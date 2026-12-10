@@ -1,4 +1,4 @@
-import { ALL_WIKIS_PAGE, MASCOT, PAGE_BASE_STYLE, REASON_TEXT } from '../front-door/pages.ts';
+import { ALL_WIKIS_PAGE, PAGE_BASE_STYLE, REASON_TEXT } from '../front-door/pages.ts';
 import { escapeHtml, htmlDocument } from '../http-util.ts';
 import {
   ADMIN_STATUS_API,
@@ -397,7 +397,7 @@ export function renderStatusPage(
   const running = duration(now - Date.parse(report.server.startedAt));
   const updated = relativeTime(report.generatedAt, now);
   const subtitle = `GitQuire ${escapeHtml(report.server.version)} · running for ${escapeHtml(running)} · updated ${escapeHtml(updated)} · <a href="${ADMIN_STATUS_PAGE}">Refresh</a>`;
-  const header = `<header>${MASCOT}<div><h1>Server status</h1><p>${subtitle}</p></div></header>`;
+  const header = `<header><div><h1>Server status</h1><p>${subtitle}</p></div></header>`;
   const server = `<section aria-labelledby="server-label"><p class="label" id="server-label">Server</p><div class="tiles">${memoryTile(report)}${wikisTile(report.wikis)}${draftsTile(report.wikis)}${busyTile(report)}${volumeTile(report)}${assistantsTile(report)}</div></section>`;
   const footer = `<footer><p>${escapeHtml(adminsSentence(viewer))}</p><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a> · <a href="${ADMIN_STATUS_API}">As JSON</a></p></footer>`;
   const body = `<main>${header}${actionNotice(done)}${notices(report.attention, report.wikis)}${server}${wikisSection(report.wikis, now)}${eventsSection(report, now)}${footer}</main>${RELOAD_SCRIPT}`;

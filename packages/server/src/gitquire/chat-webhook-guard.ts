@@ -1,12 +1,12 @@
 import { request as httpRequest, type IncomingMessage } from 'node:http';
 import { request as httpsRequest, type RequestOptions } from 'node:https';
+import { classifyHost, isPublicUnicastIp } from '@gitquire/core/server';
 import {
   type HostResolver,
   pinnedLookup,
   type ResolvedAddress,
   resolveHostAddresses,
-} from '../link-preview/guarded-fetch.ts';
-import { classifyHost, isPublicUnicastIp } from '../link-preview/ip-classifier.ts';
+} from '../net/resolve-host.ts';
 import { type ChatPost, ChatPostError } from './chat-notifier.ts';
 import { ChatWebhookHostsError, chatWebhookHosts } from './chat-webhook-hosts.ts';
 

@@ -181,7 +181,6 @@ describe('onRequest request identity + access log', () => {
 
   test('the access line carries the client surface the app sends on x-ok-client-kind', async () => {
     for (const surface of [
-      'desktop',
       'browser',
       'embedded:cursor',
       'embedded:codex',
@@ -201,9 +200,6 @@ describe('onRequest request identity + access log', () => {
     expect((await accessLineFor({})).clientSurface).toBeUndefined();
     expect((await accessLineFor({ 'x-ok-client-kind': 'mcp' })).clientSurface).toBeUndefined();
     expect((await accessLineFor({ 'x-ok-client-kind': 'cli' })).clientSurface).toBeUndefined();
-    expect(
-      (await accessLineFor({ 'x-ok-client-kind': 'desktop-main' })).clientSurface,
-    ).toBeUndefined();
   });
 
   test('the HTTP server span carries ok.client.surface', async () => {

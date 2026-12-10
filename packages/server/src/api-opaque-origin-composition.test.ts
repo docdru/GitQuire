@@ -169,13 +169,10 @@ describe('writes on the real server take JSON from a site origin only', () => {
   });
 
   test('every JSON write route refuses a text/plain body with 415, direct body readers included', async () => {
-    for (const path of ['/api/create-page', '/api/agent-write', '/api/link-preview']) {
+    for (const path of ['/api/create-page', '/api/agent-write']) {
       const res = await rawRequest(server.port, path, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain',
-          ...(path === '/api/link-preview' ? { Origin: LOOPBACK_ORIGIN } : {}),
-        },
+        headers: { 'Content-Type': 'text/plain' },
         body: 'not json',
       });
       expect(res.status, `${path}: ${res.body}`).toBe(415);

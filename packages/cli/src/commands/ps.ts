@@ -38,15 +38,6 @@ interface PsEntry {
   lockPath: string;
   binary: string | null;
   command: string | null;
-  isDesktop: boolean;
-}
-
-export function isDesktopCommand(command: string | null): boolean {
-  if (command == null) return false;
-  return (
-    command.includes('--type=utility') &&
-    command.includes('--utility-sub-type=node.mojom.NodeService')
-  );
 }
 
 export function startedCell(isoString: string | null, now = Date.now()): string {
@@ -91,7 +82,6 @@ function buildEntry(
       lockPath: serverState.lockPath,
       binary: null,
       command: null,
-      isDesktop: false,
     };
   }
   const serverLock = serverState.lock;
@@ -121,11 +111,10 @@ function buildEntry(
     lockPath: serverState.lockPath,
     binary: command == null ? null : extractOkBinaryPath(command),
     command,
-    isDesktop: isDesktopCommand(command),
   };
 }
 
-type DisplayStatus = 'running' | 'desktop' | 'foreign' | 'stale' | 'unverified';
+type DisplayStatus = 'running' | 'foreign' | 'stale' | 'unverified';
 
 function displayStatus(entry: PsEntry): DisplayStatus {
   const serverStatus = entry.server.status;
@@ -133,9 +122,9 @@ function displayStatus(entry: PsEntry): DisplayStatus {
     case 'unverified-owner':
       return 'unverified';
     case 'alive':
-      return entry.isDesktop ? 'desktop' : 'running';
+      return 'running';
     case 'foreign-host':
-      return entry.isDesktop ? 'desktop' : 'foreign';
+      return 'foreign';
     case 'dead-pid':
     case 'reused-pid':
       return 'stale';
@@ -146,19 +135,12 @@ function displayStatus(entry: PsEntry): DisplayStatus {
   }
 }
 
-const DEFAULT_VISIBLE: ReadonlySet<DisplayStatus> = new Set([
-  'running',
-  'desktop',
-  'foreign',
-  'unverified',
-]);
+const DEFAULT_VISIBLE: ReadonlySet<DisplayStatus> = new Set(['running', 'foreign', 'unverified']);
 
 function colorStatus(label: DisplayStatus): string {
   switch (label) {
     case 'running':
       return pc.green(label);
-    case 'desktop':
-      return pc.blue(label);
     case 'foreign':
       return pc.cyan(label);
     case 'unverified':

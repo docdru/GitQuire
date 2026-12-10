@@ -253,18 +253,6 @@ msgstr "{conflictCount, plural, other {# 处冲突}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, other {# 个文件有冲突}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} 超过 {capKb} KB，无法随消息发送。请先添加到项目中，再用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} 超过 {capKb} KB，无法随消息发送。只要文件在项目中，就可以用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} 不是文本文件，无法随消息发送。请先添加到项目中，再用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} 不是文本文件，无法随消息发送。只要文件在项目中，就可以用 @ 提及。}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -567,9 +555,6 @@ msgstr "<0>找不到镜像名称。</0><2>{src}</2> 中不存在 <1>{mirrorSourc
 
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>镜像来源已被移除。</0>文档 <1>{src}</1> 已不可用。"
-
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>空格</0>跳跃 · <1>↓</1>下蹲"
 
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>此页面的实时引用过多。</0><1>{src}</1> 的此镜像未加载。"
@@ -1179,9 +1164,6 @@ msgstr "鸟类维基"
 
 msgid "Blank note"
 msgstr "空白笔记"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "由 LaTeX 源码经 KaTeX 渲染的独立数学公式。"
@@ -2654,15 +2636,6 @@ msgstr "探索"
 msgid "External link"
 msgstr "外部链接"
 
-msgid "External link previews"
-msgstr "外部链接预览"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "外部链接预览和 GitHub 引用卡片"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "开启后，把鼠标悬停在链接上会显示一张卡片，包含站点名称、页面标题和描述。"
-
 msgid "External wiki link"
 msgstr "外部维基链接"
 
@@ -2699,17 +2672,11 @@ msgstr "删除路径失败"
 msgid "Failed to delete property"
 msgstr "删除属性失败"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "关闭链接预览失败——{detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "关闭同步失败——{detail}"
 
 msgid "Failed to duplicate path"
 msgstr "复制路径失败"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "开启链接预览失败——{detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "开启同步失败——{detail}"
@@ -2873,9 +2840,6 @@ msgstr "文件拖放区"
 msgid "File duplicated"
 msgstr "已创建文件副本"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "文件过大（{sizeKb} KB）— 每个附件上限为 {limitKb} KB。请裁剪或缩小后重试。"
-
 msgid "File name"
 msgstr "文件名"
 
@@ -3001,9 +2965,6 @@ msgstr "完整路径"
 
 msgid "Full screen"
 msgstr ""
-
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "游戏结束 · 按<0>空格</0>再玩一次"
 
 msgid "General"
 msgstr "通用"
@@ -3186,9 +3147,6 @@ msgstr "注意"
 msgid "Hello, world!"
 msgstr "你好，世界！"
 
-msgid "HI"
-msgstr "最高"
-
 msgid "Hidden “{basename}”"
 msgstr "已隐藏“{basename}”"
 
@@ -3353,9 +3311,6 @@ msgstr "在子文件夹中"
 
 msgid "In a week"
 msgstr ""
-
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "在智能体对话中，把鼠标悬停在指向 GitHub 拉取请求或议题的链接上时，会向 GitHub 查询其状态；GitQuire 能使用你的 GitHub 登录时会以你的身份查询。"
 
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
@@ -3596,12 +3551,6 @@ msgstr "第 {displayLine} 行"
 
 msgid "Link"
 msgstr "链接"
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "链接预览设置尚未加载——请稍后再试"
-
-msgid "Link previews"
-msgstr "链接预览"
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -4122,9 +4071,6 @@ msgstr "网络错误（`{cliCommand} start` 在运行吗？）"
 msgid "New"
 msgstr "新建"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "新纪录 · 按<0>空格</0>再玩一次"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "来自远程的新改动会自动出现在你的副本中。"
 
@@ -4533,22 +4479,13 @@ msgstr "{localizedFirstMessage} 的出现位置"
 msgid "Off"
 msgstr ""
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Offline"
 msgstr "离线"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "开启——把鼠标悬停在外部链接上时，会把它的 URL 发送到目标站点以获取预览；在智能体对话中悬停在 GitHub 引用上时，会向 GitHub 查询。"
 
 msgid "On {host}"
 msgstr "在 {host} 上"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
-msgstr ""
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
@@ -4559,9 +4496,6 @@ msgstr ""
 
 msgid "Only markdown files"
 msgstr "仅 markdown 文件"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "仅支持 PNG、JPEG、GIF 和 WebP 图像（收到 {mimeType}）。"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -4947,9 +4881,6 @@ msgstr "纯文本"
 msgid "Plain text"
 msgstr "纯文本"
 
-msgid "Play Blob Run"
-msgstr "玩 Blob Run"
-
 msgid "Plugins"
 msgstr "插件"
 
@@ -4977,9 +4908,6 @@ msgstr ""
 msgid "Presenting {title}"
 msgstr ""
 
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "按<0>空格</0>或点击 blob 开始"
-
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "按空格键拾取标签页。使用方向键在标签栏内移动，然后按空格键或回车键放下。按 Shift+F10 或菜单键打开标签页的右键菜单，其中包含拆分、关闭、固定等操作。"
 
@@ -4991,9 +4919,6 @@ msgstr "{filename} 预览"
 
 msgid "Preview tabs"
 msgstr "预览标签页"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "指向本项目其他文档的链接预览始终开启，并从本地索引读取——这类预览不会有任何内容离开你的电脑。"
 
 msgid "Previous change"
 msgstr "上一处改动"
@@ -5829,9 +5754,6 @@ msgstr "再显示 {0} 个"
 msgid "Show {hidden} more"
 msgstr "再显示 {hidden} 个"
 
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "在编辑器中把鼠标悬停在外部链接上，或在智能体对话中悬停在 GitHub 拉取请求或议题上时显示预览卡片。"
-
 msgid "Show advanced"
 msgstr "显示高级选项"
 
@@ -6062,9 +5984,6 @@ msgstr "源码搜索"
 
 msgid "Source undo or redo"
 msgstr "源码撤销或重做"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "空格跳跃，下方向键下蹲。整个游戏就这么简单。"
 
 msgid "Spending limit"
 msgstr ""
@@ -6723,9 +6642,6 @@ msgstr "此仓库还没有任何提交——重新打开项目即可创建第一
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "这个架构带有编辑器不显示的根级高级规则（{0}）——它们仍然参与校验，并在每次编辑后保留。打开架构文件即可查看。"
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -6739,9 +6655,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
@@ -6906,12 +6819,6 @@ msgstr "关闭自动同步"
 msgid "Turn off Only markdown files"
 msgstr "关闭「只显示 markdown 文件」"
 
-msgid "Turn on"
-msgstr "开启"
-
-msgid "Turn on external link previews?"
-msgstr "要开启外部链接预览吗？"
-
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "把你读过的东西变成清晰可信的文章。保存来源，弄清它的含义，再留下最终版本，以便日后可以放心引用。"
 
@@ -7013,9 +6920,6 @@ msgstr "无法解析图片 {identity}。转到引用位置。"
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "不支持的文件类型：{fileType}。"
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""
@@ -7284,9 +7188,6 @@ msgstr "智能体执行定时任务的时间。"
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "把鼠标悬停在外部链接上时，它的 URL 会发送到目标站点以获取页面的预览元数据——每个被预览的链接一次请求。"
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""

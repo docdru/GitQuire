@@ -85,17 +85,6 @@ describe('getLeafFieldMeta', () => {
     });
   });
 
-  test('returns project-local metadata for the linkPreviews.enabled egress opt-in', () => {
-    const meta = getLeafFieldMeta(ConfigSchema, ['linkPreviews', 'enabled']);
-    expect(meta).toEqual({
-      scope: 'project-local',
-      agentSettable: false,
-      reload: 'live',
-      defaultScope: 'project-local',
-      description: expect.any(String),
-    });
-  });
-
   test('resolves metadata for the project-local autoSync.mode enum leaf (.register before wrappers)', () => {
     const meta = getLeafFieldMeta(ConfigSchema, ['autoSync', 'mode']);
     expect(meta).toEqual({

@@ -1,6 +1,6 @@
 import { createServer, type Server } from 'node:http';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { ResolvedAddress } from '../link-preview/guarded-fetch.ts';
+import type { ResolvedAddress } from '../net/resolve-host.ts';
 import { ChatPostError } from './chat-notifier.ts';
 import {
   admitChatWebhook,

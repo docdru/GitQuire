@@ -78,9 +78,7 @@ describe('memberSettingsChangeAllowed', () => {
 
   test('refuses anything else', () => {
     expect(memberSettingsChangeAllowed(base, base.replace('full', 'off'))).toBe(false);
-    expect(memberSettingsChangeAllowed(base, `${base}linkPreviews:\n  enabled: true\n`)).toBe(
-      false,
-    );
+    expect(memberSettingsChangeAllowed(base, `${base}editor:\n  previewTabs: false\n`)).toBe(false);
     expect(memberSettingsChangeAllowed(base, 'autoSync: [')).toBe(false);
   });
 });

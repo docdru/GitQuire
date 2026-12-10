@@ -26,9 +26,6 @@ const ContentRulesSection = lazySection(
 );
 const SectionSkeleton = lazySection(async () => (await import('./field-controls')).SectionSkeleton);
 const HotkeysSection = lazySection(async () => (await import('./HotkeysSection')).HotkeysSection);
-const LinkPreviewsSection = lazySection(
-  async () => (await import('./LinkPreviewsSection')).LinkPreviewsSection,
-);
 const ProjectPluginsManageSection = lazySection(
   async () => (await import('./LintingSection')).ProjectPluginsManageSection,
 );
@@ -195,9 +192,6 @@ function SettingsDialogSection({
   }
   if (activeId === 'chat-notifications') {
     return <ChatWebhookSetting />;
-  }
-  if (activeId === 'link-previews') {
-    return <LinkPreviewsSection />;
   }
   if (activeId === 'plugins-manage') {
     return <ProjectPluginsManageSection />;

@@ -27,9 +27,6 @@ export interface ProjectRuntime {
   readonly background: {
     readonly maintenanceCoordinator: ServerInstance['maintenanceCoordinator'];
   };
-  readonly config: {
-    readonly getLinkPreviewsEnabled: ServerInstance['getLinkPreviewsEnabled'];
-  };
   readonly ready: ServerInstance['ready'];
   readonly degraded: ServerInstance['degraded'];
   readonly destroy: ServerInstance['destroy'];
@@ -67,9 +64,6 @@ export function createProjectRuntime(
     },
     background: {
       maintenanceCoordinator: instance.maintenanceCoordinator,
-    },
-    config: {
-      getLinkPreviewsEnabled: instance.getLinkPreviewsEnabled,
     },
     ready: instance.ready,
     get degraded() {
