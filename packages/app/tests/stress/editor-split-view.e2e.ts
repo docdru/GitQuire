@@ -446,7 +446,7 @@ test.describe('vertical editor splits', () => {
     await page.goto(`/#/${docs[0].name}`);
     await waitForActiveProviderSynced(page);
     await expect(editorForDoc(page, docs[0].name)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Share doc' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Settings', exact: true })).toBeVisible();
 
     for (const doc of docs.slice(1)) {
       await page
@@ -1158,7 +1158,7 @@ test.describe('vertical editor splits', () => {
     await page.goto(`/#/${docs[0].name}`);
     await waitForActiveProviderSynced(page);
     await expect(editorForDoc(page, docs[0].name)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Share doc' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Settings', exact: true })).toBeVisible();
 
     for (const doc of docs.slice(1)) {
       await page

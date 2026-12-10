@@ -145,9 +145,7 @@ describe('MCP outputSchema strictness — auto-discovered registerTool sweep (no
     'palette',
     'workspace',
     'config',
-    'preview_url',
     'search',
-    'share_link',
     'history',
     'checkpoint',
     'restore_version',
@@ -194,77 +192,5 @@ describe('MCP outputSchema strictness — auto-discovered registerTool sweep (no
     const validate = validator.getValidator(jsonSchema);
     const probe = { text: 'mirror body' };
     return validate(probe) as { valid: boolean; errorMessage?: string };
-  }
-});
-
-describe('share_link outputSchema admits emitted success and error payloads', () => {
-  function shareLinkOutputJsonSchema(): Record<string, unknown> {
-    const cwd = newProject();
-    const captured: Array<{ name: string; outputSchema?: unknown }> = [];
-    const server = {
-      registerTool(name: string, cfg: { outputSchema?: unknown }) {
-        captured.push({ name, outputSchema: cfg.outputSchema });
-      },
-      tool() {},
-    } as unknown as ServerInstance;
-    registerAllTools(server, {
-      config: BASE_CONFIG,
-      resolveCwd: async () => cwd,
-      serverUrl: undefined,
-    });
-    const shareLink = captured.find((r) => r.name === 'share_link');
-    if (!shareLink?.outputSchema) {
-      throw new Error('share_link tool did not register an outputSchema');
-    }
-    return compileOutputSchemaForClient(shareLink.outputSchema);
-  }
-
-  const base = {
-    ok: true,
-    shareUrl: 'https://openknowledge.ai/d/enc',
-    sharedUrl: 'https://github.com/o/r/blob/main/notes.md',
-    branch: 'main',
-    resolvedKind: 'doc',
-    previewUrl: null,
-  };
-  const withFreshness = {
-    ...base,
-    freshness: 'stale',
-    text: 'This doc has unpushed changes. Recipients will see the last pushed version.\n\nShare link for doc `notes` on branch `main`:\nhttps://openknowledge.ai/d/enc',
-  };
-  const withoutFreshness = {
-    ...base,
-    text: 'Share link for doc `notes` on branch `main`:\nhttps://openknowledge.ai/d/enc',
-  };
-  const withEmptyFreshness = {
-    ...base,
-    sharedUrl: 'https://github.com/o/r/tree/main/hollow',
-    resolvedKind: 'folder',
-    freshness: 'empty',
-    text: "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document.\n\nShare link for folder `hollow` on branch `main`:\nhttps://openknowledge.ai/d/enc",
-  };
-  const withUnsupportedUrlError = {
-    ok: false,
-    error: 'unsupported-share-url',
-    message:
-      'The GitHub URL cannot be represented by the share-link format. Use a canonical DNS GitHub host and a shorter repository path.',
-    text: 'Error: The GitHub URL cannot be represented by the share-link format. Use a canonical DNS GitHub host and a shorter repository path.',
-  };
-
-  for (const [label, payload] of [
-    ['success with freshness', withFreshness],
-    ['success without freshness (happy-path passthrough)', withoutFreshness],
-    ['success with the empty-folder verdict', withEmptyFreshness],
-    ['unsupported share URL error', withUnsupportedUrlError],
-  ] as const) {
-    test(`${label} structuredContent validates against the compiled share_link schema`, () => {
-      const validator = new AjvJsonSchemaValidator();
-      const validate = validator.getValidator(shareLinkOutputJsonSchema());
-      const result = validate(payload) as { valid: boolean; errorMessage?: string };
-      expect(result.valid).toBe(true);
-      if (!result.valid) {
-        expect(result.errorMessage).not.toMatch(/additional propert/i);
-      }
-    });
   }
 });

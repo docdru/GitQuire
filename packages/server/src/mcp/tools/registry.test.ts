@@ -49,6 +49,8 @@ const RETIRED_TOOL_NAMES = [
   'get_history',
   'get_config',
   'get_preview_url',
+  'preview_url',
+  'share_link',
   'lint',
   'audit',
 ] as const;

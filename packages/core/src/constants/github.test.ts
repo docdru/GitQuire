@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'vitest';
 import {
-  classifyGitHubShareHost,
   credentialHostFromRemoteUrl,
   declaredGitHubHostsFrom,
   gitCredentialHostKey,
@@ -104,20 +103,6 @@ describe('declaredGitHubHostsFrom', () => {
 
   test('skips a hostname that normalizes to empty', () => {
     expect([...declaredGitHubHostsFrom({ '': { provider: 'github' } })]).toEqual([]);
-  });
-});
-
-describe('classifyGitHubShareHost', () => {
-  test('still rejects gitlab.com', () => {
-    expect(classifyGitHubShareHost('gitlab.com')).toBeNull();
-  });
-
-  test('still admits an unknown enterprise host', () => {
-    expect(classifyGitHubShareHost('ghes.example.com')).toBe('ghes.example.com');
-  });
-
-  test('still folds www.github.com', () => {
-    expect(classifyGitHubShareHost('www.github.com')).toBe('github.com');
   });
 });
 
