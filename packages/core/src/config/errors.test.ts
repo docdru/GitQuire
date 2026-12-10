@@ -158,13 +158,13 @@ describe('humanFormat', () => {
       code: 'VALUE_FALLBACK',
       issues: [
         {
-          path: ['search', 'semantic', 'maxBatchSize'],
-          message: 'Expected an integer between 1 and 2048; using default 96.',
+          path: ['git', 'hosts', 'h', 'provider'],
+          message: 'Invalid option; ignoring this git-host declaration.',
           source: {
             file: '/project/.gitquire/local/config.yml',
             line: 3,
             column: 19,
-            snippet: 'maxBatchSize: PRIVATE_INVALID_VALUE',
+            snippet: 'provider: PRIVATE_INVALID_VALUE',
           },
         },
       ],
@@ -177,8 +177,8 @@ describe('humanFormat', () => {
     const output = humanFormat(diagnostic);
     expect(output).toContain('Configuration loaded with defaults for invalid settings:');
     expect(output).toContain('/project/.gitquire/local/config.yml:3:19');
-    expect(output).toContain('search.semantic.maxBatchSize: Expected an integer');
-    expect(output).toContain('using default 96.');
+    expect(output).toContain('git.hosts.h.provider: Invalid option');
+    expect(output).toContain('ignoring this git-host declaration.');
     expect(output).not.toContain('Invalid configuration');
     expect(output).not.toContain('PRIVATE_INVALID_VALUE');
   });
@@ -190,9 +190,14 @@ describe('humanFormat', () => {
     expect(
       humanFormat({
         code: 'VALUE_FALLBACK',
-        issues: [{ path: ['search', 'semantic', 'maxBatchSize'], message: 'Using default 96.' }],
+        issues: [
+          {
+            path: ['git', 'hosts', 'h', 'provider'],
+            message: 'Ignoring this git-host declaration.',
+          },
+        ],
       }),
-    ).toContain('search.semantic.maxBatchSize: Using default 96.');
+    ).toContain('git.hosts.h.provider: Ignoring this git-host declaration.');
   });
 
   test('scoped fallback diagnostics preserve safe field details and discard raw-value fields', () => {
@@ -204,8 +209,8 @@ describe('humanFormat', () => {
           file: '/project/.gitquire/local/config.yml',
           issues: [
             {
-              path: ['search', 'semantic', 'maxBatchSize'],
-              message: 'Expected an integer between 1 and 2048; using default 96.',
+              path: ['git', 'hosts', 'h', 'provider'],
+              message: 'Invalid option; ignoring this git-host declaration.',
               line: 3,
               column: 19,
               snippet: 'PRIVATE_INVALID_VALUE',
@@ -217,7 +222,7 @@ describe('humanFormat', () => {
     });
     expect(report.diagnostics[0]).toMatchObject({
       code: 'VALUE_FALLBACK',
-      issues: [{ path: ['search', 'semantic', 'maxBatchSize'], line: 3, column: 19 }],
+      issues: [{ path: ['git', 'hosts', 'h', 'provider'], line: 3, column: 19 }],
     });
     expect(JSON.stringify(report)).not.toContain('PRIVATE_INVALID_VALUE');
   });

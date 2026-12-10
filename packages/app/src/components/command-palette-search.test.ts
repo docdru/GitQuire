@@ -383,7 +383,7 @@ describe('fetchWorkspaceSearchEntries', () => {
       );
     }) as typeof fetch;
 
-    const { entries, truncated, semantic } = await fetchWorkspaceSearchEntries('homepage');
+    const { entries, truncated } = await fetchWorkspaceSearchEntries('homepage');
 
     expect(requestBody).toEqual({
       query: 'homepage',
@@ -391,7 +391,6 @@ describe('fetchWorkspaceSearchEntries', () => {
       ranking: 'navigation',
       scopes: ['page', 'folder', 'content', 'file'],
       limit: 50,
-      source: 'omnibar',
     });
     expect(entries).toEqual([
       {
@@ -405,7 +404,6 @@ describe('fetchWorkspaceSearchEntries', () => {
       { kind: 'folder', path: 'docs', name: 'docs', title: 'docs', score: 12 },
     ]);
     expect(truncated).toBe(false);
-    expect(semantic).toBeNull();
   });
 
   test('a PDF hit keeps its snippet and the page of the match', async () => {
@@ -438,62 +436,6 @@ describe('fetchWorkspaceSearchEntries', () => {
         page: 2,
       },
     ]);
-  });
-
-  test('semantic submit adds semantic:true (keeps full_text + scopes + source:omnibar)', async () => {
-    let requestBody: unknown = null;
-    globalThis.fetch = (async (_input, init) => {
-      requestBody = JSON.parse(String(init?.body));
-      return new Response(
-        JSON.stringify({
-          results: [],
-          semantic: {
-            capable: true,
-            applied: true,
-            outcome: 'applied',
-            coverage: { embedded: 3, total: 3 },
-          },
-        }),
-        { status: 200 },
-      );
-    }) as typeof fetch;
-
-    const result = await fetchWorkspaceSearchEntries('auth retries', { semantic: true });
-
-    expect(requestBody).toEqual({
-      query: 'auth retries',
-      intent: 'full_text',
-      ranking: 'relevance',
-      scopes: ['page', 'folder', 'content', 'file'],
-      limit: 50,
-      source: 'omnibar',
-      semantic: true,
-    });
-    expect(result.semantic).toEqual({
-      capable: true,
-      applied: true,
-      outcome: 'applied',
-      coverage: { embedded: 3, total: 3 },
-    });
-  });
-
-  test('rejects an invalid semantic status at the response boundary', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    globalThis.fetch = (async () =>
-      new Response(
-        JSON.stringify({
-          results: [],
-          semantic: { capable: true, applied: false },
-        }),
-        { status: 200 },
-      )) as typeof fetch;
-
-    const result = await fetchWorkspaceSearchEntries('auth retries', { semantic: true });
-
-    expect(result.semantic).toBeNull();
-    expect(warn).toHaveBeenCalledWith(
-      '[semantic-search] response returned an invalid semantic status',
-    );
   });
 
   test('maps a kind:file server row to a client kind:file name-only entry', async () => {

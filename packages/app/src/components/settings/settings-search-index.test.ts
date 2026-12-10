@@ -32,14 +32,14 @@ function groupsFixture(opts: {
       items: [
         { id: 'sync', label: 'Sync' },
         {
-          id: 'search',
-          label: 'Search',
+          id: 'git-hosts',
+          label: 'Git hosts',
           subsections: [
             {
-              id: 'performance',
-              label: 'Embedding request settings',
-              anchor: 'search.semantic.maxBatchSize',
-              keywords: ['batch', 'characters', 'timeout', 'embeddings', 'Ollama'],
+              id: 'enterprise-hosts',
+              label: 'Enterprise hosts',
+              anchor: 'git.hosts',
+              keywords: ['GHES', 'enterprise', 'git host'],
             },
           ],
         },
@@ -268,13 +268,12 @@ describe('buildSettingsSearchIndex + matchesCommandQuery', () => {
     expect(find('Sync').some((e) => e.kind === 'section' && e.sectionId === 'sync')).toBe(true);
   });
 
-  test.each(['batch', 'characters', 'timeout', 'embeddings', 'Ollama'])(
-    'embedding performance is found by the %s keyword',
+  test.each(['GHES', 'enterprise', 'git host'])(
+    'a subsection is found by the %s keyword',
     (query) => {
       expect(
         find(query).some(
-          (entry) =>
-            entry.sectionId === 'search' && entry.targetField === 'search.semantic.maxBatchSize',
+          (entry) => entry.sectionId === 'git-hosts' && entry.targetField === 'git.hosts',
         ),
       ).toBe(true);
     },

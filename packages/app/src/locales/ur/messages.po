@@ -437,9 +437,6 @@ msgstr "{packName} کا ابتدائیہ مکمل ({projectEntries, plural, one 
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} پہلے ہی ترتیب دی جا چکی تھی۔ کچھ کرنے کو نہیں۔"
 
-msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
-msgstr "{pageCount, plural, one {آپ کے 1 صفحے کا مکمل متن <0>{host}</0> کو بھیجا جائے گا جب اسے دوبارہ ایمبیڈ کیا جائے گا۔} other {تمام {pageCount} صفحات کا مکمل متن <1>{host}</1> کو بھیجا جائے گا جب انہیں دوبارہ ایمبیڈ کیا جائے گا۔}}"
-
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -637,9 +634,6 @@ msgstr "ایک دستاویز میں تصادم ہے — اسے تازہ رکھ�
 msgid "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 msgstr ""
 
-msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-msgstr "ایک کلید مقرر ہے، مگر ایمبیڈنگز فراہم کنندہ نے اسے مسترد کر دیا یا وہ ناقابلِ رسائی تھا — تلاش کلیدی الفاظ کی مماثلت پر واپس آ گئی۔ خرابی جاننے کے لیے «حسبِ ضرورت اینڈ پوائنٹ» کے تحت <0>کنکشن جانچیں</0> استعمال کریں۔"
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "ایک سطر جس میں فٹ نوٹ<0><1>[1]</1></0> اور نیچے دکھائی گئی تعریف ہے۔"
 
@@ -742,9 +736,6 @@ msgstr "کنفلکٹ {0} کے لیے آنے والا ورژن قبول کریں"
 msgid "Accept their deletion"
 msgstr "ان کا حذف قبول کریں"
 
-msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-msgstr ""
-
 msgid "Action item"
 msgstr ""
 
@@ -774,9 +765,6 @@ msgstr ""
 
 msgid "Add a host"
 msgstr "ہوسٹ شامل کریں"
-
-msgid "Add a key"
-msgstr "کلید شامل کریں"
 
 msgid "Add a property"
 msgstr "خصوصیت شامل کریں"
@@ -835,9 +823,6 @@ msgstr "{keyName} میں آئٹم شامل کریں"
 msgid "Add link"
 msgstr "لنک شامل کریں"
 
-msgid "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-msgstr "تلاش میں معنی پر مبنی درجہ بندی شامل کریں تاکہ تصوراتی طور پر متعلقہ صفحات اس وقت بھی سامنے آئیں جب ان میں کوئی مشترک کلیدی الفاظ نہ ہوں۔"
-
 msgid "Add pattern"
 msgstr "پیٹرن شامل کریں"
 
@@ -870,9 +855,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "شامل کر دیا گیا"
-
-msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
-msgstr "سست یا محدود میموری والے ایمبیڈنگ سرورز کے لیے انڈیکسنگ درخواست کا حجم اور ٹائم آؤٹ ایڈجسٹ کریں۔ زیادہ تر سیٹ اپ میں طے شدہ اقدار ہی رکھنی چاہییں۔"
 
 msgid "Admiral"
 msgstr ""
@@ -1006,9 +988,6 @@ msgstr ""
 msgid "API key"
 msgstr ""
 
-msgid "API key set"
-msgstr "API کلید مقرر ہے"
-
 msgid "Append-only log of what changed."
 msgstr "کیا بدلا اس کا صرف اضافے والا لاگ۔"
 
@@ -1032,9 +1011,6 @@ msgstr "تبدیلیاں لاگو کریں"
 
 msgid "Apply link"
 msgstr "لنک لاگو کریں"
-
-msgid "Applying your change"
-msgstr "آپ کی تبدیلی لاگو کی جا رہی ہے"
 
 msgid "Approve"
 msgstr "منظوری دیں"
@@ -1198,10 +1174,6 @@ msgstr "بیک لنکس کا جواب متوقع ساخت سے میل نہیں �
 msgid "Balanced"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "batch"
-msgstr "بیچ"
-
 msgid "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
 msgstr "جب کوئی اس ٹیمپلیٹ سے دستاویز بناتا ہے تو یہ دستاویز کا مواد بن جاتا ہے۔ آج کی تاریخ یا مصنف کا نام خودکار بھرنے کے لیے <0>{dateToken}</0> یا <1>{userToken}</1> لکھیں۔"
 
@@ -1298,14 +1270,8 @@ msgstr "بلٹ فہرست"
 msgid "Bulleted list"
 msgstr ""
 
-msgid "By meaning"
-msgstr "معنی کے لحاظ سے"
-
 msgid "By tag"
 msgstr "ٹیگ کے لحاظ سے"
-
-msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
-msgstr "محفوظ شدہ ایمبیڈنگز اسی اینڈ پوائنٹ اور ماڈل سے تعلق رکھتی ہیں جس نے انہیں بنایا، اس لیے یہ اشاریہ سرے سے دوبارہ بناتا ہے۔"
 
 msgid "Callout"
 msgstr ""
@@ -1330,12 +1296,6 @@ msgstr "اپ لوڈ نہیں ہو سکتا: کوئی دستاویز کھلی ن�
 
 msgid "Change"
 msgstr "تبدیل کریں"
-
-msgid "Change provider"
-msgstr "فراہم کنندہ بدلیں"
-
-msgid "Change the embeddings provider?"
-msgstr "ایمبیڈنگز فراہم کنندہ بدلیں؟"
 
 msgid "Changed"
 msgstr "تبدیل شدہ"
@@ -1375,13 +1335,6 @@ msgstr ""
 
 msgid "Changes to {pageName}"
 msgstr ""
-
-msgid "Character budget per indexing request"
-msgstr "فی انڈیکسنگ درخواست حروف کا بجٹ"
-
-msgctxt "settings search keyword"
-msgid "characters"
-msgstr "حروف"
 
 msgid "Chat"
 msgstr ""
@@ -1461,17 +1414,11 @@ msgstr "صاف کریں"
 msgid "Clear {keyName}"
 msgstr "{keyName} صاف کریں"
 
-msgid "Clear a field to restore its default value."
-msgstr "کسی فیلڈ کی ڈیفالٹ قدر بحال کرنے کے لیے اسے خالی کریں۔"
-
 msgid "Clear color"
 msgstr "رنگ ہٹائیں"
 
 msgid "Clear icon"
 msgstr ""
-
-msgid "Clear the field to reset back to the default OpenAI endpoint."
-msgstr "طے شدہ OpenAI اینڈ پوائنٹ پر واپس جانے کے لیے فیلڈ صاف کریں۔"
 
 msgid "cleared folder properties"
 msgstr "فولڈر کی خصوصیات صاف کیں"
@@ -1674,9 +1621,6 @@ msgstr "GitHub منسلک کریں"
 msgid "Connect to GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server سے منسلک ہوں"
 
-msgid "Connected — this endpoint returns {0}-dimension vectors."
-msgstr "منسلک — یہ اینڈ پوائنٹ {0} ابعاد والے ویکٹرز لوٹاتا ہے۔"
-
 msgid "Connected as @{login}"
 msgstr "@{login} کے طور پر منسلک"
 
@@ -1806,9 +1750,6 @@ msgstr "فوکس شدہ فائل ٹری آئٹم نقل کریں تاکہ «چس
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Could not access the saved API key. Check the local credential files, then try again."
-msgstr "محفوظ API کلید تک رسائی نہیں ہو سکی۔ مقامی کریڈینشل فائلیں چیک کریں، پھر دوبارہ کوشش کریں۔"
-
 msgid "Could not complete delete"
 msgstr "حذف مکمل نہیں ہو سکا"
 
@@ -1862,12 +1803,6 @@ msgstr ""
 
 msgid "Couldn't change the status."
 msgstr ""
-
-msgid "Couldn't clear the key — please try again."
-msgstr "کلید صاف نہیں ہو سکی — براہِ کرم دوبارہ کوشش کریں۔"
-
-msgid "Couldn't complete semantic search — retry"
-msgstr "معنوی تلاش مکمل نہیں ہو سکی — دوبارہ کوشش کریں"
 
 msgid "Couldn't confirm the address."
 msgstr ""
@@ -1953,12 +1888,6 @@ msgstr "کلپ بورڈ تک رسائی نہیں ہو سکی — تھیم نیچ
 msgid "Couldn’t reach the clipboard."
 msgstr "کلپ بورڈ تک رسائی نہیں ہو سکی۔"
 
-msgid "Couldn't reach the embeddings provider — retry"
-msgstr "ایمبیڈنگز فراہم کنندہ تک رسائی نہیں ہو سکی — دوبارہ کوشش کریں"
-
-msgid "Couldn't reach the endpoint. Check the URL and that the server is up."
-msgstr "اینڈ پوائنٹ تک رسائی نہیں ہو سکی۔ URL دیکھیں اور یہ کہ سرور چل رہا ہے۔"
-
 msgid "Couldn't reach the GitQuire server to upload {fileName}."
 msgstr "{fileName} اپ لوڈ کرنے کے لیے GitQuire سرور تک رسائی نہیں ہو سکی۔"
 
@@ -1992,9 +1921,6 @@ msgstr "{0} بحال نہیں کیا جا سکا۔ یہ نام پہلے سے ا�
 msgid "Couldn’t restore {0}. Try again."
 msgstr "{0} بحال نہیں کیا جا سکا۔ دوبارہ کوشش کریں۔"
 
-msgid "Couldn't run the test. Check that GitQuire is still running."
-msgstr "ٹیسٹ نہیں چل سکا۔ دیکھیں کہ GitQuire اب بھی چل رہا ہے۔"
-
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "تبدیلیاں محفوظ نہیں ہو سکیں۔ کسی رنگ میں دوبارہ ترمیم کر کے دیکھیں۔"
 
@@ -2015,9 +1941,6 @@ msgstr ""
 
 msgid "Couldn't save the email address."
 msgstr ""
-
-msgid "Couldn't save the key — please try again."
-msgstr "کلید محفوظ نہیں ہو سکی — براہِ کرم دوبارہ کوشش کریں۔"
 
 msgid "Couldn't save the resolution for {filePath}."
 msgstr "{filePath} کا حل محفوظ نہیں ہو سکا۔"
@@ -2129,9 +2052,6 @@ msgstr "بنائی جا رہی ہے…"
 
 msgid "Custom display text"
 msgstr "حسبِ ضرورت ظاہری متن"
-
-msgid "Custom endpoint"
-msgstr "حسبِ ضرورت اینڈ پوائنٹ"
 
 msgid "Custom HTML with a live preview pane (sandboxed iframe)."
 msgstr "براہِ راست پیش منظر کے پین کے ساتھ حسبِ ضرورت HTML (سینڈ باکسڈ iframe)۔"
@@ -2282,9 +2202,6 @@ msgstr "{0} بند کریں"
 
 msgid "Disable {file}"
 msgstr "{file} بند کریں"
-
-msgid "Disable semantic search"
-msgstr "معنوی تلاش بند کریں"
 
 msgid "Disable Themes"
 msgstr "تھیمز بند کریں"
@@ -2610,19 +2527,6 @@ msgstr ""
 msgid "Embedded line break — the row spans multiple lines."
 msgstr ""
 
-msgid "Embedding request settings"
-msgstr "ایمبیڈنگ درخواست کی ترتیبات"
-
-msgctxt "settings search keyword"
-msgid "embeddings"
-msgstr "ایمبیڈنگز"
-
-msgid "Embeddings API key"
-msgstr "ایمبیڈنگز API کلید"
-
-msgid "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-msgstr "ایمبیڈنگز صرف اسی وقت شمار ہوتی ہیں جب کوئی تلاش چلے، اور <0>.gitquire/local</0> کے تحت مقامی طور پر محفوظ ہوتی ہیں۔"
-
 msgid "Emoji"
 msgstr "ایموجی"
 
@@ -2665,26 +2569,17 @@ msgstr "خودکار (صرف کھینچیں) فعال کریں؟"
 msgid "Enable plugins"
 msgstr "پلگ اِنز فعال کریں"
 
-msgid "Enable semantic search"
-msgstr "معنوی تلاش فعال کریں"
-
 msgid "Enable Themes"
 msgstr "تھیمز فعال کریں"
 
 msgid "End"
 msgstr ""
 
-msgid "Endpoint"
-msgstr "اینڈ پوائنٹ"
-
 msgid "Eng specs"
 msgstr "انجینئرنگ اسپیکس"
 
 msgid "Engineer"
 msgstr ""
-
-msgid "Enter"
-msgstr "درج کریں"
 
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "#1A2B3C جیسی 6 ہندسوں کی ہیکس قدر درج کریں"
@@ -2704,9 +2599,6 @@ msgstr ""
 msgid "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 msgstr ""
 
-msgid "Enter a number of seconds between {minimum} and {maximum}."
-msgstr "{minimum} اور {maximum} کے درمیان سیکنڈ کی تعداد درج کریں۔"
-
 msgid "Enter a title for this template."
 msgstr "اس ٹیمپلیٹ کے لیے عنوان درج کریں۔"
 
@@ -2715,15 +2607,6 @@ msgstr ""
 
 msgid "Enter a valid theme name."
 msgstr "درست تھیم نام درج کریں۔"
-
-msgid "Enter a valid URL (for example https://api.openai.com/v1)."
-msgstr "درست URL درج کریں (مثلاً https://api.openai.com/v1)۔"
-
-msgid "Enter a whole number between {minimum} and {maximum}."
-msgstr "{minimum} اور {maximum} کے درمیان ایک صحیح عدد درج کریں۔"
-
-msgid "Enter at least 3 characters to search by meaning."
-msgstr "معنی کے لحاظ سے تلاش کرنے کے لیے کم از کم 3 حروف درج کریں۔"
 
 msgid "Enter it again"
 msgstr ""
@@ -2864,9 +2747,6 @@ msgstr "خصوصیت حذف نہیں ہو سکی"
 msgid "Failed to disable link previews — {detail}"
 msgstr "لنکس کے پیش منظر بند نہیں ہو سکے — {detail}"
 
-msgid "Failed to disable semantic search — {detail}"
-msgstr "معنوی تلاش بند نہیں ہو سکی — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "مطابقت پذیری بند نہیں ہو سکی — {detail}"
 
@@ -2875,9 +2755,6 @@ msgstr "راستے کی نقل نہیں بن سکی"
 
 msgid "Failed to enable link previews — {detail}"
 msgstr "لنکس کے پیش منظر فعال نہیں ہو سکے — {detail}"
-
-msgid "Failed to enable semantic search — {detail}"
-msgstr "معنوی تلاش فعال نہیں ہو سکی — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "مطابقت پذیری فعال نہیں ہو سکی — {detail}"
@@ -2987,9 +2864,6 @@ msgstr "منسلکات کا مقام تازہ نہیں ہو سکا — {detail}"
 msgid "Failed to update markdownlint rules"
 msgstr "markdownlint کے قواعد تازہ نہیں ہو سکے"
 
-msgid "Failed to update performance setting — {detail}"
-msgstr "کارکردگی کی ترتیب تازہ نہیں ہو سکی — {detail}"
-
 msgid "Failed to update property"
 msgstr "خصوصیت تازہ نہیں ہو سکی"
 
@@ -2998,9 +2872,6 @@ msgstr "مطابقت پذیری تازہ نہیں ہو سکی — {detail}"
 
 msgid "Failed to update sync mode — {detail}"
 msgstr "مطابقت پذیری کا موڈ تازہ نہیں ہو سکا — {detail}"
-
-msgid "Failed to update the embeddings provider — {detail}"
-msgstr "ایمبیڈنگز فراہم کنندہ تازہ نہیں ہو سکا — {detail}"
 
 msgid "Failed to update the project sync default — {detail}"
 msgstr "پروجیکٹ کی طے شدہ مطابقت پذیری تازہ نہیں ہو سکی — {detail}"
@@ -3480,9 +3351,6 @@ msgstr "افقی لکیر جو سیکشنز کو الگ کرتی ہے۔"
 msgid "Hotkeys"
 msgstr "شارٹ کٹ کلیدیں"
 
-msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-msgstr "انڈیکس بناتے وقت GitQuire ہر ایمبیڈنگ درخواست کے لیے کتنی دیر انتظار کرتا ہے۔ تلاش کی درخواستوں کے ہر کوشش کے لیے وقت کی حد 8 سیکنڈ مقرر ہے اور یہ سیٹنگ اسے تبدیل نہیں کرتی۔"
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "گم شدہ پروجیکٹ-لوکل دستاویزات، فائلوں اور تصاویر کو مسائل، ایڈیٹر تشخیصات، آڈٹس اور ایجنٹ ٹولز میں کیسے رپورٹ کیا جاتا ہے۔"
 
@@ -3593,12 +3461,6 @@ msgstr "موجودہ فہرست آئٹم کی اندروں یا باہر کی ج
 
 msgid "Indented blockquote for citations."
 msgstr "حوالوں کے لیے اندر کی طرف کھسکا ہوا اقتباس۔"
-
-msgid "Indexed {embedded} of {total} pages."
-msgstr "{total} میں سے {embedded} صفحات اشاریہ بند ہو گئے۔"
-
-msgid "Indexing request timeout (seconds)"
-msgstr "انڈیکسنگ درخواست کا ٹائم آؤٹ (سیکنڈ)"
 
 msgid "inherited"
 msgstr "وراثت میں ملا"
@@ -3741,9 +3603,6 @@ msgstr "ان لوگوں اور کمپنیوں کا حساب رکھیں جن کے
 msgid "Keep: {title}"
 msgstr ""
 
-msgid "Key ending in {keyHint}"
-msgstr "{keyHint} پر ختم ہونے والی کلید"
-
 msgid "Key removed for {0}."
 msgstr ""
 
@@ -3806,9 +3665,6 @@ msgstr "روشن"
 
 msgid "Light, dark, or follow the OS."
 msgstr "روشن، تاریک، یا OS کی پیروی۔"
-
-msgid "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-msgstr "ہر درخواست میں بھیجے جانے والے مجموعی متن کو محدود کرتا ہے۔ بڑا واحد ٹکڑا الگ بھیجا جاتا ہے؛ دستاویزات دوبارہ تقسیم نہیں ہوتیں۔"
 
 msgid "line {displayLine}"
 msgstr "سطر {displayLine}"
@@ -3993,9 +3849,6 @@ msgstr ""
 msgid "Lost connection to \"{docName}\"."
 msgstr "«{docName}» سے رابطہ ختم ہو گیا۔"
 
-msgid "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
-msgstr "فی درخواست میموری کے استعمال اور کام کو کم کرنے کے لیے اسے گھٹائیں۔ چھوٹے بیچ زیادہ درخواستیں بھیجتے ہیں اور مجموعی انڈیکسنگ سست کر سکتے ہیں۔"
-
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
 
@@ -4055,9 +3908,6 @@ msgstr ""
 
 msgid "Match case"
 msgstr "حروف کی حالت ملائیں"
-
-msgid "Maximum text chunks per indexing request"
-msgstr "فی انڈیکسنگ درخواست زیادہ سے زیادہ متن کے ٹکڑے"
 
 msgid "MCP"
 msgstr ""
@@ -4149,9 +3999,6 @@ msgstr "غائب صفحہ — بنانے کے لیے کلک کریں"
 msgid "Missing page: {linkTitle}. Click to create."
 msgstr "غائب صفحہ: {linkTitle}۔ بنانے کے لیے کلک کریں۔"
 
-msgid "Missing pages are indexed when you search. Search again for fuller results."
-msgstr "باقی صفحات تلاش کرتے وقت انڈیکس کیے جاتے ہیں۔ مزید مکمل نتائج کے لیے دوبارہ تلاش کریں۔"
-
 msgid "Missing palette colors"
 msgstr "پیلیٹ کے رنگ غائب ہیں"
 
@@ -4166,9 +4013,6 @@ msgstr ""
 
 msgid "Model"
 msgstr "ماڈل"
-
-msgid "Model: <0>{0}</0>"
-msgstr "ماڈل: <0>{0}</0>"
 
 msgid "Modified"
 msgstr "ترمیم شدہ"
@@ -4446,9 +4290,6 @@ msgstr "ابھی کوئی <0>.markdownlint.*</0> فائل نہیں — ہر قا
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
-msgid "No API key is set for this endpoint. Add one above."
-msgstr "اس اینڈ پوائنٹ کے لیے کوئی API کلید مقرر نہیں۔ اوپر ایک شامل کریں۔"
-
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "کوئی بورڈ منتخب نہیں کیا گیا۔ اس بلاک کی خصوصیات میں کسی ‎.excalidraw دستاویز کا راستہ درج کریں۔"
 
@@ -4608,9 +4449,6 @@ msgstr "ابھی کوئی صفحہ یہاں لنک نہیں کرتا۔"
 msgid "No pages match this view."
 msgstr ""
 
-msgid "No pages matched \"{semanticQueryText}\" by meaning."
-msgstr "«{semanticQueryText}» سے معنی کے لحاظ سے کوئی صفحہ مماثل نہیں ہوا۔"
-
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "ابھی کوئی پیٹرن نہیں۔ فائلیں چھپانا شروع کرنے کے لیے نیچے فولڈر یا فائل کا نام لکھیں۔"
 
@@ -4725,9 +4563,6 @@ msgstr "مرج نہیں ہوا"
 msgid "Not now"
 msgstr "ابھی نہیں"
 
-msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-msgstr "<0>{endpointHost}</0> جیسے loopback اینڈ پوائنٹ کے لیے ضروری نہیں — زیادہ تر مقامی سرورز اسے نظر انداز کرتے ہیں۔ صرف اسی صورت شامل کریں جب آپ کے سرور کو درکار ہو۔"
-
 msgid "Note"
 msgstr ""
 
@@ -4791,17 +4626,11 @@ msgstr ""
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
-msgid "Off — search ranks by keyword only. No content leaves this computer."
-msgstr "بند — تلاش صرف کلیدی الفاظ سے درجہ بندی کرتی ہے۔ کوئی مواد اس کمپیوٹر سے باہر نہیں جاتا۔"
-
 msgid "Offline"
 msgstr "آف لائن"
 
 msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
 msgstr "فعال — بیرونی لنک پر ماؤس لے جانے سے اس کا URL پیش منظر لانے کے لیے منزل کی سائٹ کو بھیجا جاتا ہے، اور ایجنٹ چیٹ میں کسی GitHub حوالے پر ماؤس لے جانے سے GitHub سے پوچھا جاتا ہے۔"
-
-msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "فعال — آپ کے تلاش استفسارات اور مماثل صفحات کا متن ایمبیڈنگز شمار کرنے کے لیے آپ کے ایمبیڈنگز فراہم کنندہ (طے شدہ طور پر OpenAI) کو بھیجے جاتے ہیں۔"
 
 msgid "On {host}"
 msgstr "{host} پر"
@@ -5064,14 +4893,8 @@ msgstr ""
 msgid "Pages and people"
 msgstr ""
 
-msgid "Pages are embedded the first time a search needs them."
-msgstr "صفحات پہلی بار اسی وقت ایمبیڈ ہوتے ہیں جب کسی تلاش کو ان کی ضرورت پڑے۔"
-
 msgid "Pages as cards in columns, by status or another property."
 msgstr ""
-
-msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
-msgstr "انڈیکس شدہ صفحات: {semanticTotalCount} میں سے {semanticIndexedCount}۔"
 
 msgid "Pages to link"
 msgstr ""
@@ -5130,9 +4953,6 @@ msgstr "چسپاں کرنا نامکمل رہا — {totalChunks} میں سے {c
 msgid "Paste your {0} API key"
 msgstr ""
 
-msgid "Paste your API key"
-msgstr "اپنی API کلید چسپاں کریں"
-
 msgid "Pasted as plain text — some formatting could not be converted."
 msgstr ""
 
@@ -5181,10 +5001,6 @@ msgstr ""
 msgid "People and pages"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "performance"
-msgstr "کارکردگی"
-
 msgid "Person"
 msgstr ""
 
@@ -5229,9 +5045,6 @@ msgstr "Blob Run کھیلیں"
 
 msgid "Plugins"
 msgstr "پلگ اِنز"
-
-msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-msgstr "معنوی تلاش کو OpenAI سے ہم آہنگ کسی بھی ایمبیڈنگز اینڈ پوائنٹ کی طرف موڑیں — خود میزبان سرور یا کوئی دوسرا فراہم کنندہ۔ اوپر دی گئی API کلید اسی اینڈ پوائنٹ کے لیے ہے جو آپ یہاں مقرر کریں۔"
 
 msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
 msgstr ""
@@ -5424,9 +5237,6 @@ msgstr "GitHub سے دوبارہ توثیق کریں"
 
 msgid "Re-authenticate with GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server سے دوبارہ توثیق کریں"
-
-msgid "Re-embedding happens as searches run, so coverage restarts at zero and refills."
-msgstr "دوبارہ ایمبیڈنگ تلاش چلنے کے دوران ہوتی ہے، اس لیے احاطہ صفر سے شروع ہو کر دوبارہ بھرتا ہے۔"
 
 msgid "Re-read files"
 msgstr "فائلیں دوبارہ پڑھیں"
@@ -5644,9 +5454,6 @@ msgstr "فیلڈ سے موجودہ مماثلت تبدیل کریں"
 msgid "Replace file"
 msgstr ""
 
-msgid "Replace key"
-msgstr "کلید تبدیل کریں"
-
 msgid "Replace the active match from the replace field."
 msgstr "تبدیلی کے فیلڈ سے فعال مماثلت تبدیل کریں۔"
 
@@ -5685,10 +5492,6 @@ msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "requests"
-msgstr "درخواستیں"
 
 msgid "required"
 msgstr "لازمی"
@@ -5855,9 +5658,6 @@ msgstr ""
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "محفوظ ہو گیا۔ تبدیلی لاگو کرنے کے لیے GitQuire دوبارہ شروع کریں۔"
 
-msgid "Saving"
-msgstr "محفوظ کیا جا رہا ہے"
-
 msgid "Saving changes…"
 msgstr "تبدیلیاں محفوظ ہو رہی ہیں…"
 
@@ -5884,15 +5684,6 @@ msgstr "دائرہ کار: "
 
 msgid "Search"
 msgstr "تلاش"
-
-msgid "Search \"{semanticSubmitQuery}\" by meaning"
-msgstr "«{semanticSubmitQuery}» کو معنی کے لحاظ سے تلاش کریں"
-
-msgid "Search by meaning"
-msgstr "معنی کے لحاظ سے تلاش کریں"
-
-msgid "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
-msgstr ""
 
 msgid "Search emoji"
 msgstr "ایموجی تلاش کریں"
@@ -5942,9 +5733,6 @@ msgstr "اسکیماز تلاش کریں"
 msgid "Search settings"
 msgstr "ترتیبات تلاش کریں"
 
-msgid "Search settings not yet loaded — try again in a moment"
-msgstr "تلاش کی ترتیبات ابھی لوڈ نہیں ہوئیں — تھوڑی دیر بعد دوبارہ کوشش کریں"
-
 msgid "Search templates"
 msgstr "ٹیمپلیٹس تلاش کریں"
 
@@ -5956,9 +5744,6 @@ msgstr ""
 
 msgid "Searching"
 msgstr "تلاش جاری ہے"
-
-msgid "Searching by meaning"
-msgstr "معنی کے لحاظ سے تلاش جاری ہے"
 
 msgid "Searching docs"
 msgstr "دستاویزات تلاش کی جا رہی ہیں"
@@ -6038,18 +5823,6 @@ msgstr "منتخب: {innermostLabel}، {parentLabel} میں {total} میں سے 
 msgid "Selection statistics"
 msgstr "انتخاب کے اعداد و شمار"
 
-msgid "Semantic ranking activates the first time an agent runs a search."
-msgstr "معنوی درجہ بندی پہلی بار اسی وقت فعال ہوتی ہے جب کوئی ایجنٹ تلاش چلائے۔"
-
-msgid "Semantic search"
-msgstr "معنوی تلاش"
-
-msgid "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-msgstr "معنوی تلاش، تلاش کے ٹول میں معنی پر مبنی درجہ بندی شامل کرتی ہے تاکہ تصوراتی طور پر متعلقہ صفحات مشترک کلیدی الفاظ کے بغیر بھی سامنے آئیں۔"
-
-msgid "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-msgstr "معنوی تلاش فعال ہے، مگر کوئی API کلید مقرر نہیں — تلاش کلیدی الفاظ کی مماثلت پر واپس آ جاتی ہے۔ نیچے ایک شامل کریں۔"
-
 msgid "Send"
 msgstr "بھیجیں"
 
@@ -6064,9 +5837,6 @@ msgstr ""
 
 msgid "Send feedback"
 msgstr "رائے بھیجیں"
-
-msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
-msgstr "آپ کا مواد ایمبیڈ کرنے کے لیے <0>{endpointHost}</0> کو بھیجا جاتا ہے۔ پروجیکٹ سے باہر محفوظ ہوتا ہے۔"
 
 msgid "Server can't open documents"
 msgstr "سرور دستاویزات نہیں کھول سکتا"
@@ -6247,9 +6017,6 @@ msgstr ""
 
 msgid "Show where I am mentioned"
 msgstr ""
-
-msgid "Showing results for \"{semanticResultsLabel}\""
-msgstr "«{semanticResultsLabel}» کے نتائج دکھائے جا رہے ہیں"
 
 msgid "Showing the first {MAX_ROWS} items."
 msgstr ""
@@ -6647,14 +6414,8 @@ msgstr "ٹیمپلیٹس"
 msgid "Templates available"
 msgstr "دستیاب ٹیمپلیٹس"
 
-msgid "Test connection"
-msgstr "کنکشن جانچیں"
-
 msgid "Test message sent. Check the channel."
 msgstr ""
-
-msgid "Testing"
-msgstr "جانچا جا رہا ہے"
 
 msgid "Text"
 msgstr "متن"
@@ -6682,9 +6443,6 @@ msgstr "اسے YAML یا JSON کے طور پر پارس نہیں کیا جا س�
 
 msgid "That doesn’t parse as YAML or JSON."
 msgstr "اسے YAML یا JSON کے طور پر پارس نہیں کیا جا سکتا۔"
-
-msgid "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "وہ اینڈ پوائنٹ استعمال نہیں ہو سکتا۔ https:// والا URL درج کریں — http:// کی اجازت صرف loopback اینڈ پوائنٹس کے لیے ہے۔"
 
 msgid "That host is already in the list."
 msgstr "یہ ہوسٹ پہلے سے فہرست میں ہے۔"
@@ -6776,15 +6534,6 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
-msgid "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-msgstr "ایمبیڈنگ فراہم کنندہ کے ویکٹر کا سائز مسلسل بدلتا رہا۔ GitQuire دوبارہ شروع ہونے تک معنوی تلاش بند رہے گی۔"
-
-msgid "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-msgstr "اینڈ پوائنٹ نے جواب دیا، مگر OpenAI سے ہم آہنگ ایمبیڈنگز جواب نہیں۔ بنیادی URL دیکھیں۔"
-
-msgid "The endpoint didn't respond in time."
-msgstr "اینڈ پوائنٹ نے وقت پر جواب نہیں دیا۔"
-
 msgid "The file on disk, and the id agents use."
 msgstr "ڈسک پر موجود فائل، اور وہ شناخت جو ایجنٹس استعمال کرتے ہیں۔"
 
@@ -6827,9 +6576,6 @@ msgstr ""
 msgid "The menu label agents pick this template by (required)."
 msgstr "وہ مینو لیبل جس سے ایجنٹس یہ ٹیمپلیٹ منتخب کرتے ہیں (درکار)۔"
 
-msgid "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-msgstr "وہ ماڈل شناخت جو آپ کا اینڈ پوائنٹ فراہم کرتا ہے۔ اس کا ویکٹر حجم خودکار طور پر معلوم ہو جاتا ہے — {DEFAULT_EMBEDDINGS_MODEL} پر واپس جانے کے لیے فیلڈ صاف کریں۔"
-
 msgid "The page could not be saved."
 msgstr ""
 
@@ -6856,18 +6602,6 @@ msgstr ""
 
 msgid "The provider is busy. Try again in a moment."
 msgstr ""
-
-msgid "The provider is rate-limiting this key. Try again in a moment."
-msgstr "فراہم کنندہ اس کلید کی شرح محدود کر رہا ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔"
-
-msgid "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-msgstr "فراہم کنندہ نے درخواست مسترد کر دی (HTTP {0})۔ API کلید اور ماڈل شناخت دیکھیں۔"
-
-msgid "The provider rejected the request. Check the API key and the model id."
-msgstr "فراہم کنندہ نے درخواست مسترد کر دی۔ API کلید اور ماڈل شناخت دیکھیں۔"
-
-msgid "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
-msgstr "فراہم کنندہ کے ویکٹر کا سائز مسلسل بدلتا رہا۔ معنی کے لحاظ سے دوبارہ تلاش کرنے سے پہلے GitQuire کو دوبارہ شروع کریں۔"
 
 msgid "The quoted text is no longer in the page."
 msgstr ""
@@ -7016,9 +6750,6 @@ msgstr ""
 msgid "This draft was already published or discarded."
 msgstr ""
 
-msgid "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
-msgstr "اس اینڈ پوائنٹ نے آپ کا مقرر کردہ ویکٹر حجم نظر انداز کر دیا۔ ماڈل کا اپنا حجم استعمال کرنے کے لیے <0>search.semantic.dimensions</0> ہٹا دیں۔"
-
 msgid "This field carries additional schema keywords the editor does not show — they are preserved on save."
 msgstr "اس فیلڈ میں اسکیما کے اضافی کلیدی الفاظ ہیں جو ایڈیٹر نہیں دکھاتا — محفوظ کرتے وقت وہ برقرار رہتے ہیں۔"
 
@@ -7115,9 +6846,6 @@ msgstr "اس ریپازٹری میں ابھی کوئی کمٹ نہیں ہے — 
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "اس اسکیما میں جڑ کی سطح کے اعلیٰ قواعد ہیں جو ایڈیٹر نہیں دکھاتا ({0}) — وہ اب بھی توثیق کرتے ہیں اور ہر ترمیم کے بعد باقی رہتے ہیں۔ انہیں دیکھنے کے لیے اسکیما فائل کھولیں۔"
 
-msgid "This sends content off your machine"
-msgstr "یہ مواد آپ کی مشین سے باہر بھیجتا ہے"
-
 msgid "This sends link addresses from the server to other sites"
 msgstr ""
 
@@ -7138,9 +6866,6 @@ msgstr ""
 
 msgid "This setting applies to everyone using this wiki."
 msgstr ""
-
-msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
-msgstr "یہ ترتیب ہر مشین کے لیے الگ ہے اور ساتھیوں کے ساتھ مشترک نہیں ہوتی۔ اسے ایک API کلید درکار ہے (نیچے مقرر کریں) الّا یہ کہ آپ کا اینڈ پوائنٹ کوئی مقامی سرور ہو جسے اس کی ضرورت نہ ہو۔"
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "یہ ٹیب تصدیق نہیں کر سکا کہ آپ کی ترامیم محفوظ ہو گئی ہیں، اس لیے دوبارہ لوڈ نہیں ہوا۔ آپ کی ترامیم ابھی بھی یہیں ہیں۔"
@@ -7177,10 +6902,6 @@ msgstr "ٹائم لائن"
 
 msgid "Timeline view"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "timeout"
-msgstr "وقت کی حد"
 
 msgid "Tint and badge files that have lint or link problems, without opening them."
 msgstr "جن فائلوں میں لِنٹ یا لنک کے مسائل ہوں انہیں کھولے بغیر رنگ اور نشان دیں۔"
@@ -7314,9 +7035,6 @@ msgstr "فعال کریں"
 msgid "Turn on external link previews?"
 msgstr "بیرونی لنکس کے پیش منظر فعال کریں؟"
 
-msgid "Turn on semantic search?"
-msgstr "معنوی تلاش فعال کریں؟"
-
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "جو کچھ آپ پڑھتے ہیں اسے واضح، قابلِ اعتماد مضامین میں بدلیں۔ کوئی ماخذ محفوظ کریں، اس کا مطلب سمجھیں، پھر حتمی ورژن رکھیں تاکہ بعد میں اس پر بھروسہ کر سکیں۔"
 
@@ -7325,9 +7043,6 @@ msgstr "قسم"
 
 msgid "Type '/' for commands"
 msgstr "کمانڈز دیکھنے کے لیے '/' ٹائپ کریں"
-
-msgid "Type a query, then press <0>↵</0> to search your pages by meaning."
-msgstr "کوئی استفسار لکھیں، پھر اپنے صفحات کو معنی کے لحاظ سے تلاش کرنے کے لیے <0>↵</0> دبائیں۔"
 
 msgid "Type changed"
 msgstr "قسم تبدیل ہوئی"
@@ -7527,9 +7242,6 @@ msgstr "چھوٹے حروف والی .yaml یا .yml ایکسٹینشن استع
 msgid "Use a starter pack"
 msgstr "کوئی ابتدائی پیک استعمال کریں"
 
-msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "https:// والا URL استعمال کریں — http:// کی اجازت صرف loopback اینڈ پوائنٹس کے لیے ہے۔"
-
 msgid "Use another address"
 msgstr ""
 
@@ -7562,9 +7274,6 @@ msgstr "صارف"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "صارف کے پلگ اِنز اسی آلے تک محدود ہیں — انہیں یہاں فعال یا بند کریں۔ ہر فعال پلگ اِن کو ترتیبات کے سائیڈ بار میں پلگ اِنز کے تحت اپنا صفحہ ملتا ہے۔"
-
-msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
-msgstr "<0>GITQUIRE_EMBEDDINGS_API_KEY</0> ماحولیاتی متغیر استعمال ہو رہا ہے (GitQuire سے باہر سنبھالا جاتا ہے)۔"
 
 msgid "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
 msgstr "دستاویز کے frontmatter کی توثیق JSON Schema فائلوں سے کریں، جو گلوب کے ذریعے دستاویزات کے مجموعوں تک محدود ہوں۔"
@@ -7819,9 +7528,6 @@ msgstr "آپ سائن آؤٹ ہیں — مطابقت پذیری جاری رکھ�
 msgid "Your {providerLabel} key"
 msgstr ""
 
-msgid "Your change is still being saved — run the test again in a moment."
-msgstr "آپ کی تبدیلی ابھی محفوظ ہو رہی ہے — تھوڑی دیر بعد ٹیسٹ دوبارہ چلائیں۔"
-
 msgid "Your chats (kept {0} days)"
 msgstr ""
 
@@ -7857,9 +7563,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "آپ کے ریموٹ URL میں {declaredLogin} درج ہے، لیکن اس اکاؤنٹ کی کریڈینشلز استعمال نہیں ہو سکیں۔"
-
-msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "آپ کے تلاش استفسارات اور مماثل صفحات کا مکمل متن ایمبیڈنگز شمار کرنے کے لیے آپ کے ایمبیڈنگز فراہم کنندہ (طے شدہ طور پر OpenAI) کو بھیجے جاتے ہیں۔"
 
 msgid "Your settings could not be saved."
 msgstr ""

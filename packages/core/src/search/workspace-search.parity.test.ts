@@ -21,7 +21,7 @@ const fixture = JSON.parse(
   readFileSync(new URL('./workspace-search.baseline.fixture.json', import.meta.url), 'utf-8'),
 ) as Fixture;
 
-describe('flag-OFF parity with the pre-embeddings baseline', () => {
+describe('ranking parity with the recorded baseline', () => {
   const corpus = createWorkspaceSearchCorpus(fixture.documents);
 
   test('fixture is non-trivial', () => {
@@ -37,9 +37,6 @@ describe('flag-OFF parity with the pre-embeddings baseline', () => {
         signals: r.signals,
       }));
       expect(actual).toEqual(c.expected);
-      for (const r of actual) {
-        expect('vector' in r.signals).toBe(false);
-      }
     });
   }
 });

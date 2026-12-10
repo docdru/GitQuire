@@ -437,9 +437,6 @@ msgstr "تمت تهيئة {packName} ({projectEntries, plural, zero {# مدخل}
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} مُعدّ بالفعل. لا شيء لفعله."
 
-msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
-msgstr "{pageCount, plural, zero {سيُرسل النص الكامل لـ {pageCount} صفحة إلى <1>{host}</1> عند إعادة تضمينها.} one {سيُرسل النص الكامل لصفحتك الواحدة إلى <0>{host}</0> عند إعادة تضمينها.} two {سيُرسل النص الكامل لصفحتيك إلى <1>{host}</1> عند إعادة تضمينهما.} few {سيُرسل النص الكامل لكل الصفحات {pageCount} إلى <1>{host}</1> عند إعادة تضمينها.} many {سيُرسل النص الكامل لكل الصفحات {pageCount} إلى <1>{host}</1> عند إعادة تضمينها.} other {سيُرسل النص الكامل لكل الصفحات {pageCount} إلى <1>{host}</1> عند إعادة تضمينها.}}"
-
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -637,9 +634,6 @@ msgstr "يوجد تعارض في أحد المستندات — احلله لإب
 msgid "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 msgstr ""
 
-msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-msgstr "المفتاح مضبوط، لكن مزوّد التضمينات رفضه أو تعذّر الوصول إليه — فعاد البحث إلى مطابقة الكلمات المفتاحية. استخدم <0>اختبار الاتصال</0> ضمن «نقطة نهاية مخصصة» لمعرفة الخطأ."
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "سطر مع حاشية<0><1>[1]</1></0> وتعريف معروض أدناه."
 
@@ -742,9 +736,6 @@ msgstr "قبول النسخة الواردة للتعارض {0}"
 msgid "Accept their deletion"
 msgstr "قبول حذفهم"
 
-msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-msgstr ""
-
 msgid "Action item"
 msgstr ""
 
@@ -774,9 +765,6 @@ msgstr ""
 
 msgid "Add a host"
 msgstr "إضافة مضيف"
-
-msgid "Add a key"
-msgstr "إضافة مفتاح"
 
 msgid "Add a property"
 msgstr "إضافة خاصية"
@@ -835,9 +823,6 @@ msgstr "إضافة عنصر إلى {keyName}"
 msgid "Add link"
 msgstr "إضافة رابط"
 
-msgid "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-msgstr "أضف ترتيبًا قائمًا على المعنى إلى البحث لتظهر الصفحات المرتبطة مفاهيميًا حتى لو لم تشترك في أي كلمات مفتاحية."
-
 msgid "Add pattern"
 msgstr "إضافة نمط"
 
@@ -870,9 +855,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "أُضيف"
-
-msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
-msgstr "اضبط حجم طلب الفهرسة ومهلته لخوادم التضمينات البطيئة أو المحدودة الذاكرة. ينبغي لمعظم الإعدادات الإبقاء على القيم الافتراضية."
 
 msgid "Admiral"
 msgstr ""
@@ -1006,9 +988,6 @@ msgstr ""
 msgid "API key"
 msgstr ""
 
-msgid "API key set"
-msgstr "تم ضبط مفتاح API"
-
 msgid "Append-only log of what changed."
 msgstr "سجل للإلحاق فقط بما تغيّر."
 
@@ -1032,9 +1011,6 @@ msgstr "تطبيق التغييرات"
 
 msgid "Apply link"
 msgstr "تطبيق الرابط"
-
-msgid "Applying your change"
-msgstr "يجري تطبيق تغييرك"
 
 msgid "Approve"
 msgstr "موافقة"
@@ -1198,10 +1174,6 @@ msgstr "لم تطابق استجابة الروابط الخلفية الشكل 
 msgid "Balanced"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "batch"
-msgstr "دفعة"
-
 msgid "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
 msgstr "يصبح محتوى المستند عندما ينشئ أحدهم مستندًا من هذا القالب. اكتب <0>{dateToken}</0> أو <1>{userToken}</1> لملء تاريخ اليوم أو اسم المؤلف تلقائيًا."
 
@@ -1298,14 +1270,8 @@ msgstr "قائمة نقطية"
 msgid "Bulleted list"
 msgstr ""
 
-msgid "By meaning"
-msgstr "حسب المعنى"
-
 msgid "By tag"
 msgstr "حسب الوسم"
-
-msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
-msgstr "ترتبط التضمينات المخزَّنة بنقطة النهاية والنموذج اللذين أنتجاها، لذا يعيد هذا بناء الفهرس من الصفر."
 
 msgid "Callout"
 msgstr ""
@@ -1330,12 +1296,6 @@ msgstr "تعذّر الرفع: لا يوجد مستند مفتوح"
 
 msgid "Change"
 msgstr "تغيير"
-
-msgid "Change provider"
-msgstr "تغيير المزوّد"
-
-msgid "Change the embeddings provider?"
-msgstr "هل تريد تغيير مزوّد التضمينات؟"
 
 msgid "Changed"
 msgstr "تغيّر"
@@ -1375,13 +1335,6 @@ msgstr ""
 
 msgid "Changes to {pageName}"
 msgstr ""
-
-msgid "Character budget per indexing request"
-msgstr "ميزانية الأحرف لكل طلب فهرسة"
-
-msgctxt "settings search keyword"
-msgid "characters"
-msgstr "أحرف"
 
 msgid "Chat"
 msgstr ""
@@ -1461,17 +1414,11 @@ msgstr "مسح"
 msgid "Clear {keyName}"
 msgstr "مسح {keyName}"
 
-msgid "Clear a field to restore its default value."
-msgstr "أفرغ الحقل لاستعادة قيمته الافتراضية."
-
 msgid "Clear color"
 msgstr "إزالة اللون"
 
 msgid "Clear icon"
 msgstr ""
-
-msgid "Clear the field to reset back to the default OpenAI endpoint."
-msgstr "امسح الحقل للعودة إلى نقطة نهاية OpenAI الافتراضية."
 
 msgid "cleared folder properties"
 msgstr "مسح خصائص المجلد"
@@ -1674,9 +1621,6 @@ msgstr "ربط GitHub"
 msgid "Connect to GitHub Enterprise Server"
 msgstr "الاتصال بخادم GitHub Enterprise"
 
-msgid "Connected — this endpoint returns {0}-dimension vectors."
-msgstr "متصل — تُرجع نقطة النهاية هذه متجهات بـ {0} بُعدًا."
-
 msgid "Connected as @{login}"
 msgstr "متصل باسم @{login}"
 
@@ -1806,9 +1750,6 @@ msgstr "انسخ عنصر شجرة الملفات المركَّز عليه لي
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Could not access the saved API key. Check the local credential files, then try again."
-msgstr "تعذّر الوصول إلى مفتاح API المحفوظ. تحقق من ملفات بيانات الاعتماد المحلية، ثم حاول مجددًا."
-
 msgid "Could not complete delete"
 msgstr "تعذّر إتمام الحذف"
 
@@ -1862,12 +1803,6 @@ msgstr ""
 
 msgid "Couldn't change the status."
 msgstr ""
-
-msgid "Couldn't clear the key — please try again."
-msgstr "تعذّر مسح المفتاح — يرجى المحاولة مرة أخرى."
-
-msgid "Couldn't complete semantic search — retry"
-msgstr "تعذر إكمال البحث الدلالي — أعد المحاولة"
 
 msgid "Couldn't confirm the address."
 msgstr ""
@@ -1953,12 +1888,6 @@ msgstr "تعذّر الوصول إلى الحافظة — السمة موجود�
 msgid "Couldn’t reach the clipboard."
 msgstr "تعذّر الوصول إلى الحافظة."
 
-msgid "Couldn't reach the embeddings provider — retry"
-msgstr "تعذّر الوصول إلى مزوّد التضمينات — أعد المحاولة"
-
-msgid "Couldn't reach the endpoint. Check the URL and that the server is up."
-msgstr "تعذّر الوصول إلى نقطة النهاية. تحقق من الرابط ومن أن الخادم يعمل."
-
 msgid "Couldn't reach the GitQuire server to upload {fileName}."
 msgstr "تعذّر الوصول إلى خادم GitQuire لرفع {fileName}."
 
@@ -1992,9 +1921,6 @@ msgstr "تعذّرت استعادة {0}. هذا الاسم مستخدم بالف
 msgid "Couldn’t restore {0}. Try again."
 msgstr "تعذّرت استعادة {0}. حاول مرة أخرى."
 
-msgid "Couldn't run the test. Check that GitQuire is still running."
-msgstr "تعذّر تشغيل الاختبار. تأكد من أن GitQuire لا يزال يعمل."
-
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "تعذّر حفظ التغييرات. حاول تعديل لون مرة أخرى."
 
@@ -2015,9 +1941,6 @@ msgstr ""
 
 msgid "Couldn't save the email address."
 msgstr ""
-
-msgid "Couldn't save the key — please try again."
-msgstr "تعذّر حفظ المفتاح — يرجى المحاولة مرة أخرى."
 
 msgid "Couldn't save the resolution for {filePath}."
 msgstr "تعذّر حفظ الحل لـ {filePath}."
@@ -2129,9 +2052,6 @@ msgstr "جارٍ الإنشاء…"
 
 msgid "Custom display text"
 msgstr "نص عرض مخصص"
-
-msgid "Custom endpoint"
-msgstr "نقطة نهاية مخصصة"
 
 msgid "Custom HTML with a live preview pane (sandboxed iframe)."
 msgstr "HTML مخصص مع لوحة معاينة حية (إطار معزول)."
@@ -2282,9 +2202,6 @@ msgstr "تعطيل {0}"
 
 msgid "Disable {file}"
 msgstr "تعطيل {file}"
-
-msgid "Disable semantic search"
-msgstr "تعطيل البحث الدلالي"
 
 msgid "Disable Themes"
 msgstr "تعطيل السمات"
@@ -2610,19 +2527,6 @@ msgstr ""
 msgid "Embedded line break — the row spans multiple lines."
 msgstr ""
 
-msgid "Embedding request settings"
-msgstr "إعدادات طلبات التضمين"
-
-msgctxt "settings search keyword"
-msgid "embeddings"
-msgstr "تضمينات"
-
-msgid "Embeddings API key"
-msgstr "مفتاح API للتضمينات"
-
-msgid "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-msgstr "تُحسب التضمينات فقط عند تشغيل بحث وتُخزَّن محليًا تحت <0>.gitquire/local</0>."
-
 msgid "Emoji"
 msgstr "رموز تعبيرية"
 
@@ -2665,26 +2569,17 @@ msgstr "تفعيل تلقائي (سحب فقط)؟"
 msgid "Enable plugins"
 msgstr "تفعيل الإضافات"
 
-msgid "Enable semantic search"
-msgstr "تفعيل البحث الدلالي"
-
 msgid "Enable Themes"
 msgstr "تفعيل السمات"
 
 msgid "End"
 msgstr ""
 
-msgid "Endpoint"
-msgstr "نقطة النهاية"
-
 msgid "Eng specs"
 msgstr "مواصفات هندسية"
 
 msgid "Engineer"
 msgstr ""
-
-msgid "Enter"
-msgstr "إدخال"
 
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "أدخل قيمة ست عشرية من 6 خانات مثل #1A2B3C"
@@ -2704,9 +2599,6 @@ msgstr ""
 msgid "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 msgstr ""
 
-msgid "Enter a number of seconds between {minimum} and {maximum}."
-msgstr "أدخل عددًا من الثواني بين {minimum} و{maximum}."
-
 msgid "Enter a title for this template."
 msgstr "أدخل عنوانًا لهذا القالب."
 
@@ -2715,15 +2607,6 @@ msgstr ""
 
 msgid "Enter a valid theme name."
 msgstr "أدخل اسم سمة صالحًا."
-
-msgid "Enter a valid URL (for example https://api.openai.com/v1)."
-msgstr "أدخل رابطًا صالحًا (مثل https://api.openai.com/v1)."
-
-msgid "Enter a whole number between {minimum} and {maximum}."
-msgstr "أدخل عددًا صحيحًا بين {minimum} و{maximum}."
-
-msgid "Enter at least 3 characters to search by meaning."
-msgstr "أدخل 3 أحرف على الأقل للبحث حسب المعنى."
 
 msgid "Enter it again"
 msgstr ""
@@ -2864,9 +2747,6 @@ msgstr "فشل حذف الخاصية"
 msgid "Failed to disable link previews — {detail}"
 msgstr "فشل تعطيل معاينات الروابط — {detail}"
 
-msgid "Failed to disable semantic search — {detail}"
-msgstr "فشل تعطيل البحث الدلالي — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "فشل تعطيل المزامنة — {detail}"
 
@@ -2875,9 +2755,6 @@ msgstr "فشل تكرار المسار"
 
 msgid "Failed to enable link previews — {detail}"
 msgstr "فشل تفعيل معاينات الروابط — {detail}"
-
-msgid "Failed to enable semantic search — {detail}"
-msgstr "فشل تفعيل البحث الدلالي — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "فشل تفعيل المزامنة — {detail}"
@@ -2987,9 +2864,6 @@ msgstr "فشل تحديث موقع المرفقات — {detail}"
 msgid "Failed to update markdownlint rules"
 msgstr "فشل تحديث قواعد markdownlint"
 
-msgid "Failed to update performance setting — {detail}"
-msgstr "فشل تحديث إعداد الأداء — {detail}"
-
 msgid "Failed to update property"
 msgstr "فشل تحديث الخاصية"
 
@@ -2998,9 +2872,6 @@ msgstr "فشل تحديث المزامنة — {detail}"
 
 msgid "Failed to update sync mode — {detail}"
 msgstr "فشل تحديث وضع المزامنة — {detail}"
-
-msgid "Failed to update the embeddings provider — {detail}"
-msgstr "فشل تحديث مزوّد التضمينات — {detail}"
 
 msgid "Failed to update the project sync default — {detail}"
 msgstr "فشل تحديث افتراضي مزامنة المشروع — {detail}"
@@ -3480,9 +3351,6 @@ msgstr "خط أفقي يفصل بين الأقسام."
 msgid "Hotkeys"
 msgstr "اختصارات المفاتيح"
 
-msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-msgstr "المدة التي ينتظرها GitQuire لكل طلب تضمين أثناء الفهرسة. لطلبات البحث مهلة ثابتة تبلغ 8 ثوانٍ لكل محاولة، ولا يغيّرها هذا الإعداد."
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "كيفية الإبلاغ عن مستندات المشروع المحلية والملفات والصور المفقودة في المشكلات وتشخيصات المحرر وعمليات التدقيق وأدوات الوكيل."
 
@@ -3593,12 +3461,6 @@ msgstr "زد أو قلّل إزاحة عنصر القائمة الحالي."
 
 msgid "Indented blockquote for citations."
 msgstr "اقتباس مزاح للاستشهادات."
-
-msgid "Indexed {embedded} of {total} pages."
-msgstr "تمت فهرسة {embedded} من {total} صفحة."
-
-msgid "Indexing request timeout (seconds)"
-msgstr "مهلة طلب الفهرسة (بالثواني)"
 
 msgid "inherited"
 msgstr "موروث"
@@ -3741,9 +3603,6 @@ msgstr "تتبّع الأشخاص والشركات التي تعمل معها و
 msgid "Keep: {title}"
 msgstr ""
 
-msgid "Key ending in {keyHint}"
-msgstr "مفتاح ينتهي بـ {keyHint}"
-
 msgid "Key removed for {0}."
 msgstr ""
 
@@ -3806,9 +3665,6 @@ msgstr "فاتح"
 
 msgid "Light, dark, or follow the OS."
 msgstr "فاتح أو داكن أو تتبع نظام التشغيل."
-
-msgid "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-msgstr "يحدّ من إجمالي النص المُرسل في كل طلب. تُرسل القطعة الأكبر بمفردها، ولا تُقسَّم المستندات من جديد."
 
 msgid "line {displayLine}"
 msgstr "السطر {displayLine}"
@@ -3993,9 +3849,6 @@ msgstr ""
 msgid "Lost connection to \"{docName}\"."
 msgstr "فُقد الاتصال بـ «{docName}»."
 
-msgid "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
-msgstr "اخفض هذه القيمة لتقليل استهلاك الذاكرة والعمل لكل طلب. الدفعات الأصغر ترسل طلبات أكثر وقد تجعل الفهرسة أبطأ إجمالًا."
-
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
 
@@ -4055,9 +3908,6 @@ msgstr ""
 
 msgid "Match case"
 msgstr "مطابقة حالة الأحرف"
-
-msgid "Maximum text chunks per indexing request"
-msgstr "الحد الأقصى لقطع النص لكل طلب فهرسة"
 
 msgid "MCP"
 msgstr ""
@@ -4149,9 +3999,6 @@ msgstr "صفحة مفقودة — انقر لإنشائها"
 msgid "Missing page: {linkTitle}. Click to create."
 msgstr "صفحة مفقودة: {linkTitle}. انقر لإنشائها."
 
-msgid "Missing pages are indexed when you search. Search again for fuller results."
-msgstr "تُفهرس الصفحات المتبقية عند البحث. ابحث مرة أخرى للحصول على نتائج أكثر اكتمالًا."
-
 msgid "Missing palette colors"
 msgstr "ألوان لوحة الألوان مفقودة"
 
@@ -4166,9 +4013,6 @@ msgstr ""
 
 msgid "Model"
 msgstr "النموذج"
-
-msgid "Model: <0>{0}</0>"
-msgstr "النموذج: <0>{0}</0>"
 
 msgid "Modified"
 msgstr "معدَّل"
@@ -4446,9 +4290,6 @@ msgstr "لا يوجد ملف <0>.markdownlint.*</0> بعد — تعمل كل ق�
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
-msgid "No API key is set for this endpoint. Add one above."
-msgstr "لم يُضبط مفتاح API لنقطة النهاية هذه. أضف واحدًا أعلاه."
-
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "لم يتم اختيار لوحة. أدخل مسار مستند ‎.excalidraw في خصائص هذه الكتلة."
 
@@ -4608,9 +4449,6 @@ msgstr "لا توجد صفحات ترتبط بهذه بعد."
 msgid "No pages match this view."
 msgstr ""
 
-msgid "No pages matched \"{semanticQueryText}\" by meaning."
-msgstr "لم تطابق أي صفحة «{semanticQueryText}» من حيث المعنى."
-
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "لا توجد أنماط بعد. اكتب اسم مجلد أو ملف أدناه لبدء إخفاء الملفات."
 
@@ -4725,9 +4563,6 @@ msgstr "لم يُدمج"
 msgid "Not now"
 msgstr "ليس الآن"
 
-msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-msgstr "غير مطلوب لنقطة نهاية loopback مثل <0>{endpointHost}</0> — تتجاهله معظم الخوادم المحلية. أضفه فقط إن كان خادمك يحتاجه."
-
 msgid "Note"
 msgstr ""
 
@@ -4791,17 +4626,11 @@ msgstr ""
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
-msgid "Off — search ranks by keyword only. No content leaves this computer."
-msgstr "معطّل — يرتّب البحث بالكلمات المفتاحية فقط. لا يغادر أي محتوى هذا الجهاز."
-
 msgid "Offline"
 msgstr "غير متصل"
 
 msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
 msgstr "مفعّل — تمرير المؤشر فوق رابط خارجي يرسل رابطه إلى الموقع الوجهة لجلب معاينة، وتمرير المؤشر فوق مرجع GitHub في محادثة مع وكيل يطلبه من GitHub."
-
-msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "مفعّل — تُرسل استعلامات بحثك ونص الصفحات المطابقة إلى مزوّد التضمينات لديك (OpenAI افتراضيًا) لحساب التضمينات."
 
 msgid "On {host}"
 msgstr "على {host}"
@@ -5064,14 +4893,8 @@ msgstr ""
 msgid "Pages and people"
 msgstr ""
 
-msgid "Pages are embedded the first time a search needs them."
-msgstr "تُضمَّن الصفحات أول مرة يحتاجها فيها بحث."
-
 msgid "Pages as cards in columns, by status or another property."
 msgstr ""
-
-msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
-msgstr "الصفحات المفهرسة: {semanticIndexedCount} من {semanticTotalCount}."
 
 msgid "Pages to link"
 msgstr ""
@@ -5130,9 +4953,6 @@ msgstr "كان اللصق ناقصًا — وصل {chunksCompleted} من {totalC
 msgid "Paste your {0} API key"
 msgstr ""
 
-msgid "Paste your API key"
-msgstr "الصق مفتاح API الخاص بك"
-
 msgid "Pasted as plain text — some formatting could not be converted."
 msgstr ""
 
@@ -5181,10 +5001,6 @@ msgstr ""
 msgid "People and pages"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "performance"
-msgstr "أداء"
-
 msgid "Person"
 msgstr ""
 
@@ -5229,9 +5045,6 @@ msgstr "العب Blob Run"
 
 msgid "Plugins"
 msgstr "الإضافات"
-
-msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-msgstr "وجّه البحث الدلالي إلى أي نقطة نهاية تضمينات متوافقة مع OpenAI — خادم ذاتي الاستضافة أو مزوّد آخر. مفتاح API أعلاه يخص أي نقطة نهاية تضبطها هنا."
 
 msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
 msgstr ""
@@ -5424,9 +5237,6 @@ msgstr "أعد المصادقة مع GitHub"
 
 msgid "Re-authenticate with GitHub Enterprise Server"
 msgstr "أعد المصادقة مع خادم GitHub Enterprise"
-
-msgid "Re-embedding happens as searches run, so coverage restarts at zero and refills."
-msgstr "تحدث إعادة التضمين أثناء تشغيل عمليات البحث، لذا تبدأ التغطية من الصفر وتمتلئ من جديد."
 
 msgid "Re-read files"
 msgstr "إعادة قراءة الملفات"
@@ -5644,9 +5454,6 @@ msgstr "استبدال التطابق الحالي من الحقل"
 msgid "Replace file"
 msgstr ""
 
-msgid "Replace key"
-msgstr "استبدال المفتاح"
-
 msgid "Replace the active match from the replace field."
 msgstr "استبدل التطابق النشط من حقل الاستبدال."
 
@@ -5685,10 +5492,6 @@ msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "requests"
-msgstr "طلبات"
 
 msgid "required"
 msgstr "مطلوب"
@@ -5855,9 +5658,6 @@ msgstr ""
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "تم الحفظ. أعد تشغيل GitQuire لتطبيق التغيير."
 
-msgid "Saving"
-msgstr "يجري الحفظ"
-
 msgid "Saving changes…"
 msgstr "جارٍ حفظ التغييرات…"
 
@@ -5884,15 +5684,6 @@ msgstr "النطاق: "
 
 msgid "Search"
 msgstr "بحث"
-
-msgid "Search \"{semanticSubmitQuery}\" by meaning"
-msgstr "ابحث عن «{semanticSubmitQuery}» حسب المعنى"
-
-msgid "Search by meaning"
-msgstr "البحث حسب المعنى"
-
-msgid "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
-msgstr ""
 
 msgid "Search emoji"
 msgstr "البحث في الرموز التعبيرية"
@@ -5942,9 +5733,6 @@ msgstr "البحث في المخططات"
 msgid "Search settings"
 msgstr "البحث في الإعدادات"
 
-msgid "Search settings not yet loaded — try again in a moment"
-msgstr "لم تُحمَّل إعدادات البحث بعد — أعد المحاولة بعد قليل"
-
 msgid "Search templates"
 msgstr "البحث في القوالب"
 
@@ -5956,9 +5744,6 @@ msgstr ""
 
 msgid "Searching"
 msgstr "يجري البحث"
-
-msgid "Searching by meaning"
-msgstr "يجري البحث حسب المعنى"
 
 msgid "Searching docs"
 msgstr "يجري البحث في المستندات"
@@ -6038,18 +5823,6 @@ msgstr "تم التحديد: {innermostLabel}، {position} من {total} في {pa
 msgid "Selection statistics"
 msgstr "إحصاءات التحديد"
 
-msgid "Semantic ranking activates the first time an agent runs a search."
-msgstr "يُفعَّل الترتيب الدلالي أول مرة يشغّل فيها وكيل بحثًا."
-
-msgid "Semantic search"
-msgstr "البحث الدلالي"
-
-msgid "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-msgstr "يضيف البحث الدلالي ترتيبًا قائمًا على المعنى إلى أداة البحث لتظهر الصفحات المرتبطة مفاهيميًا حتى دون كلمات مفتاحية مشتركة."
-
-msgid "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-msgstr "البحث الدلالي مفعّل، لكن لم يُضبط مفتاح API — يعود البحث إلى مطابقة الكلمات المفتاحية. أضف واحدًا أدناه."
-
 msgid "Send"
 msgstr "إرسال"
 
@@ -6064,9 +5837,6 @@ msgstr ""
 
 msgid "Send feedback"
 msgstr "إرسال ملاحظات"
-
-msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
-msgstr "يُرسل إلى <0>{endpointHost}</0> لتضمين محتواك. يُخزَّن خارج المشروع."
 
 msgid "Server can't open documents"
 msgstr "لا يستطيع الخادم فتح المستندات"
@@ -6247,9 +6017,6 @@ msgstr ""
 
 msgid "Show where I am mentioned"
 msgstr ""
-
-msgid "Showing results for \"{semanticResultsLabel}\""
-msgstr "تُعرض نتائج «{semanticResultsLabel}»"
 
 msgid "Showing the first {MAX_ROWS} items."
 msgstr ""
@@ -6647,14 +6414,8 @@ msgstr "القوالب"
 msgid "Templates available"
 msgstr "قوالب متاحة"
 
-msgid "Test connection"
-msgstr "اختبار الاتصال"
-
 msgid "Test message sent. Check the channel."
 msgstr ""
-
-msgid "Testing"
-msgstr "يجري الاختبار"
 
 msgid "Text"
 msgstr "نص"
@@ -6682,9 +6443,6 @@ msgstr "لا يمكن تحليل هذا بتنسيق YAML أو JSON — تحقق
 
 msgid "That doesn’t parse as YAML or JSON."
 msgstr "لا يمكن تحليل هذا بتنسيق YAML أو JSON."
-
-msgid "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "لا يمكن استخدام نقطة النهاية تلك. أدخل رابط https:// — لا يُسمح بـ http:// إلا لنقاط نهاية loopback."
 
 msgid "That host is already in the list."
 msgstr "هذا المضيف موجود بالفعل في القائمة."
@@ -6776,15 +6534,6 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
-msgid "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-msgstr "استمر حجم المتجه لدى موفر التضمينات في التغير. تم إيقاف البحث الدلالي حتى تتم إعادة تشغيل GitQuire."
-
-msgid "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-msgstr "استجابت نقطة النهاية، لكن ليس باستجابة تضمينات متوافقة مع OpenAI. تحقق من الرابط الأساسي."
-
-msgid "The endpoint didn't respond in time."
-msgstr "لم تستجب نقطة النهاية في الوقت المحدد."
-
 msgid "The file on disk, and the id agents use."
 msgstr "الملف على القرص، والمعرّف الذي يستخدمه الوكلاء."
 
@@ -6827,9 +6576,6 @@ msgstr ""
 msgid "The menu label agents pick this template by (required)."
 msgstr "تسمية القائمة التي يختار بها الوكلاء هذا القالب (مطلوبة)."
 
-msgid "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-msgstr "معرّف النموذج الذي تخدمه نقطة نهايتك. يُكتشف حجم متجهه تلقائيًا — امسح الحقل للعودة إلى {DEFAULT_EMBEDDINGS_MODEL}."
-
 msgid "The page could not be saved."
 msgstr ""
 
@@ -6856,18 +6602,6 @@ msgstr ""
 
 msgid "The provider is busy. Try again in a moment."
 msgstr ""
-
-msgid "The provider is rate-limiting this key. Try again in a moment."
-msgstr "المزوّد يحدّ من معدل استخدام هذا المفتاح. أعد المحاولة بعد قليل."
-
-msgid "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-msgstr "رفض المزوّد الطلب (HTTP {0}). تحقق من مفتاح API ومعرّف النموذج."
-
-msgid "The provider rejected the request. Check the API key and the model id."
-msgstr "رفض المزوّد الطلب. تحقق من مفتاح API ومعرّف النموذج."
-
-msgid "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
-msgstr "استمر حجم المتجه لدى موفر الخدمة في التغير. أعد تشغيل GitQuire قبل البحث حسب المعنى مرة أخرى."
 
 msgid "The quoted text is no longer in the page."
 msgstr ""
@@ -7016,9 +6750,6 @@ msgstr ""
 msgid "This draft was already published or discarded."
 msgstr ""
 
-msgid "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
-msgstr "تجاهلت نقطة النهاية هذه حجم المتجه الذي ضبطته. أزل <0>search.semantic.dimensions</0> لاستخدام حجم النموذج نفسه."
-
 msgid "This field carries additional schema keywords the editor does not show — they are preserved on save."
 msgstr "يحمل هذا الحقل كلمات مفتاحية إضافية في المخطط لا يعرضها المحرر — وتُحفظ كما هي عند الحفظ."
 
@@ -7115,9 +6846,6 @@ msgstr "لا يحتوي هذا المستودع على أي إيداعات بع�
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "يحمل هذا المخطط قواعد متقدمة على المستوى الجذري لا يعرضها المحرر ({0}) — وهي لا تزال تتحقق وتبقى بعد كل تعديل. افتح ملف المخطط لرؤيتها."
 
-msgid "This sends content off your machine"
-msgstr "هذا يرسل محتوى خارج جهازك"
-
 msgid "This sends link addresses from the server to other sites"
 msgstr ""
 
@@ -7138,9 +6866,6 @@ msgstr ""
 
 msgid "This setting applies to everyone using this wiki."
 msgstr ""
-
-msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
-msgstr "هذا الإعداد خاص بكل جهاز ولا يُشارك مع المتعاونين. ويحتاج إلى مفتاح API (يُضبط أدناه) ما لم تكن نقطة نهايتك خادمًا محليًا لا يتطلب واحدًا."
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "تعذّر على هذا التبويب التأكد من حفظ تعديلاتك، لذلك لم يُعَد تحميله. تعديلاتك لا تزال هنا."
@@ -7177,10 +6902,6 @@ msgstr "الخط الزمني"
 
 msgid "Timeline view"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "timeout"
-msgstr "مهلة"
 
 msgid "Tint and badge files that have lint or link problems, without opening them."
 msgstr "لوّن وأشِر إلى الملفات التي بها مشكلات فحص أو روابط، دون فتحها."
@@ -7314,9 +7035,6 @@ msgstr "تشغيل"
 msgid "Turn on external link previews?"
 msgstr "هل تشغّل معاينات الروابط الخارجية؟"
 
-msgid "Turn on semantic search?"
-msgstr "هل تشغّل البحث الدلالي؟"
-
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "حوّل ما تقرأه إلى مقالات واضحة موثوقة. احفظ مصدرًا، واستخلص معناه، ثم أبقِ النسخة النهائية لتعتمد عليها لاحقًا."
 
@@ -7325,9 +7043,6 @@ msgstr "النوع"
 
 msgid "Type '/' for commands"
 msgstr "اكتب '/' لعرض الأوامر"
-
-msgid "Type a query, then press <0>↵</0> to search your pages by meaning."
-msgstr "اكتب استعلامًا، ثم اضغط <0>↵</0> للبحث في صفحاتك حسب المعنى."
 
 msgid "Type changed"
 msgstr "تغيّر النوع"
@@ -7527,9 +7242,6 @@ msgstr "استخدم الامتداد .yaml أو .yml بأحرف صغيرة"
 msgid "Use a starter pack"
 msgstr "استخدم حزمة بداية"
 
-msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "استخدم رابط https:// — لا يُسمح بـ http:// إلا لنقاط نهاية loopback."
-
 msgid "Use another address"
 msgstr ""
 
@@ -7562,9 +7274,6 @@ msgstr "المستخدم"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "إضافات المستخدم خاصة بهذا الجهاز — شغّلها أو أوقفها هنا. تحصل كل إضافة مفعّلة على صفحتها الخاصة تحت «الإضافات» في الشريط الجانبي للإعدادات."
-
-msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
-msgstr "يُستخدم متغير البيئة <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (مُدار خارج GitQuire)."
 
 msgid "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
 msgstr "تحقّق من frontmatter المستندات مقابل ملفات JSON Schema، بنطاق محدَّد لمجموعات المستندات بأنماط glob."
@@ -7819,9 +7528,6 @@ msgstr "أنت خارج تسجيل الدخول — سجّل الدخول لاس
 msgid "Your {providerLabel} key"
 msgstr ""
 
-msgid "Your change is still being saved — run the test again in a moment."
-msgstr "لا يزال تغييرك قيد الحفظ — أعد تشغيل الاختبار بعد قليل."
-
 msgid "Your chats (kept {0} days)"
 msgstr ""
 
@@ -7857,9 +7563,6 @@ msgstr ""
 
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "عنوان URL البعيد لديك يشير إلى {declaredLogin}، لكن تعذّر استخدام بيانات اعتماد ذلك الحساب."
-
-msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "تُرسل استعلامات بحثك والنص الكامل للصفحات المطابقة إلى مزوّد التضمينات لديك (OpenAI افتراضيًا) لحساب التضمينات."
 
 msgid "Your settings could not be saved."
 msgstr ""

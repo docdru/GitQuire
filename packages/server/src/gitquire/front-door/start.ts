@@ -45,6 +45,7 @@ import { createForgejoTokenScopeCheck } from './forgejo-token-check.ts';
 import { checkHosts, hostSummary, warnUnknownNames } from './host-checks.ts';
 import { type HostSettings, hostKeyOf } from './hosts.ts';
 import { createMentionCounts } from './mention-counts.ts';
+import { ignoredSettingsIn } from './old-settings.ts';
 import { createPersonSocketHandler } from './person-socket.ts';
 import { openRepoTokenFile, repoTokenKey, repoTokensFile } from './repo-tokens.ts';
 import { createFrontDoor, type ForgejoTokenChecks, RECHECK_MS } from './server.ts';
@@ -190,6 +191,13 @@ export async function startFrontDoor(
   } catch (err) {
     if (!(err instanceof FrontDoorSetupNeeded)) throw err;
     return startSetupPage(err, env, log);
+  }
+  const ignored = ignoredSettingsIn(givenEnv);
+  if (ignored.length > 0) {
+    log.warn(
+      { settings: ignored },
+      '[gitquire-door] search by meaning was removed; these settings are ignored and can be deleted, and the embeddings API key revoked',
+    );
   }
   const heapMb = processHeapSetting(env);
   checkUploadLimit(env);
