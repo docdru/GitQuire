@@ -2,7 +2,6 @@ import type { Config, ConfigBinding } from '@gitquire/core';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { TooltipProvider } from '@/components/ui/tooltip';
 import { LINT_PLUGIN_META } from './lint-plugin-meta';
 import { describedTextOf } from './settings-a11y.test-helper';
 
