@@ -2755,15 +2755,6 @@ msgstr "Jelajahi"
 msgid "External link"
 msgstr "Tautan eksternal"
 
-msgid "External link previews"
-msgstr "Pratinjau tautan eksternal"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "Pratinjau tautan eksternal dan kartu referensi GitHub"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "Pratinjau tautan eksternal menampilkan kartu berisi nama situs, judul halaman, dan deskripsi saat Anda mengarahkan kursor ke sebuah tautan."
-
 msgid "External wiki link"
 msgstr "Tautan wiki eksternal"
 
@@ -2800,17 +2791,11 @@ msgstr "Gagal menghapus jalur"
 msgid "Failed to delete property"
 msgstr "Gagal menghapus properti"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "Gagal menonaktifkan pratinjau tautan — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "Gagal menonaktifkan sinkronisasi — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "Gagal menggandakan jalur"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "Gagal mengaktifkan pratinjau tautan — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "Gagal mengaktifkan sinkronisasi — {detail}"
@@ -3503,9 +3488,6 @@ msgstr "Di subfolder"
 msgid "In a week"
 msgstr ""
 
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "Di chat agen, mengarahkan kursor ke tautan pull request atau issue GitHub meminta statusnya dari GitHub, dengan login GitHub Anda jika GitQuire dapat menggunakannya."
-
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
@@ -3748,12 +3730,6 @@ msgstr "Tautan"
 
 msgid "Link copied."
 msgstr "Tautan disalin."
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "Pengaturan pratinjau tautan belum dimuat — coba lagi sebentar"
-
-msgid "Link previews"
-msgstr "Pratinjau tautan"
 
 msgid "Link ready but could not copy to clipboard."
 msgstr "Tautan siap, tetapi tidak dapat disalin ke papan klip."
@@ -4706,14 +4682,8 @@ msgstr "Kemunculan {localizedFirstMessage}"
 msgid "Off"
 msgstr ""
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Offline"
 msgstr "Luring"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "Aktif — mengarahkan kursor ke tautan eksternal mengirim URL-nya ke situs tujuan untuk mengambil pratinjau, dan mengarahkan kursor ke referensi GitHub di chat agen memintanya dari GitHub."
 
 msgid "On {host}"
 msgstr "Di {host}"
@@ -4723,9 +4693,6 @@ msgstr ""
 
 msgid "Only collaborators"
 msgstr "Hanya kolaborator"
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5188,9 +5155,6 @@ msgstr "Pratinjau {filename}"
 
 msgid "Preview tabs"
 msgstr "Tab pratinjau"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "Pratinjau tautan ke dokumen lain di proyek ini selalu aktif dan dibaca dari indeks lokal — untuk yang itu, tidak ada yang keluar dari komputer Anda."
 
 msgid "Previous change"
 msgstr "Perubahan sebelumnya"
@@ -6085,9 +6049,6 @@ msgstr "Tampilkan {0} lagi"
 
 msgid "Show {hidden} more"
 msgstr "Tampilkan {hidden} lagi"
-
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "Menampilkan kartu pratinjau saat Anda mengarahkan kursor ke tautan eksternal di penyunting atau ke pull request atau issue GitHub di chat agen."
 
 msgid "Show advanced"
 msgstr "Tampilkan opsi lanjutan"
@@ -7034,9 +6995,6 @@ msgstr "Repositori ini belum punya commit — buka lagi proyeknya untuk membuat 
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "Skema ini membawa aturan lanjutan tingkat akar yang tidak ditampilkan penyunting ({0}) — semuanya tetap memvalidasi dan bertahan pada setiap suntingan. Buka berkas skemanya untuk melihatnya."
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -7050,9 +7008,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
@@ -7216,12 +7171,6 @@ msgstr "Matikan sinkronisasi otomatis"
 
 msgid "Turn off Only markdown files"
 msgstr "Matikan Hanya berkas markdown"
-
-msgid "Turn on"
-msgstr "Nyalakan"
-
-msgid "Turn on external link previews?"
-msgstr "Nyalakan pratinjau tautan eksternal?"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "Ubah apa yang Anda baca menjadi artikel yang jelas dan tepercaya. Simpan sebuah sumber, cari tahu maknanya, lalu simpan versi finalnya agar bisa Anda andalkan nanti."
@@ -7607,9 +7556,6 @@ msgstr "Kapan agennya menjalankan pekerjaan terjadwalnya."
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "Ketika Anda mengarahkan kursor ke tautan eksternal, URL-nya dikirim ke situs tujuan untuk mengambil metadata pratinjau halaman itu — satu permintaan per tautan yang dipratinjau."
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""

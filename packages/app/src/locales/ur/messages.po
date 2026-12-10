@@ -2759,15 +2759,6 @@ msgstr "دریافت کریں"
 msgid "External link"
 msgstr "بیرونی لنک"
 
-msgid "External link previews"
-msgstr "بیرونی لنکس کے پیش منظر"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "بیرونی لنکس کے پیش منظر اور GitHub حوالوں کے کارڈ"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "بیرونی لنکس کے پیش منظر لنک پر ماؤس لے جانے پر سائٹ کا نام، صفحے کا عنوان اور تفصیل والا کارڈ دکھاتے ہیں۔"
-
 msgid "External wiki link"
 msgstr "بیرونی وکی لنک"
 
@@ -2804,17 +2795,11 @@ msgstr "راستہ حذف نہیں ہو سکا"
 msgid "Failed to delete property"
 msgstr "خصوصیت حذف نہیں ہو سکی"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "لنکس کے پیش منظر بند نہیں ہو سکے — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "مطابقت پذیری بند نہیں ہو سکی — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "راستے کی نقل نہیں بن سکی"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "لنکس کے پیش منظر فعال نہیں ہو سکے — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "مطابقت پذیری فعال نہیں ہو سکی — {detail}"
@@ -3507,9 +3492,6 @@ msgstr "ذیلی فولڈر میں"
 msgid "In a week"
 msgstr ""
 
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "ایجنٹ چیٹ میں کسی GitHub پُل ریکویسٹ یا ایشو کے لنک پر ماؤس لے جانے سے GitHub سے اس کی حالت پوچھی جاتی ہے، اور جب GitQuire آپ کا GitHub سائن اِن استعمال کر سکے تو آپ کے طور پر۔"
-
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
@@ -3752,12 +3734,6 @@ msgstr "لنک"
 
 msgid "Link copied."
 msgstr "لنک نقل ہو گیا۔"
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "لنک کے پیش منظر کی ترتیبات ابھی لوڈ نہیں ہوئیں — تھوڑی دیر بعد دوبارہ کوشش کریں"
-
-msgid "Link previews"
-msgstr "لنک کے پیش منظر"
 
 msgid "Link ready but could not copy to clipboard."
 msgstr "لنک تیار ہے، مگر کلپ بورڈ پر کاپی نہیں ہو سکا۔"
@@ -4710,14 +4686,8 @@ msgstr "{localizedFirstMessage} کے واقعات"
 msgid "Off"
 msgstr ""
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Offline"
 msgstr "آف لائن"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "فعال — بیرونی لنک پر ماؤس لے جانے سے اس کا URL پیش منظر لانے کے لیے منزل کی سائٹ کو بھیجا جاتا ہے، اور ایجنٹ چیٹ میں کسی GitHub حوالے پر ماؤس لے جانے سے GitHub سے پوچھا جاتا ہے۔"
 
 msgid "On {host}"
 msgstr "{host} پر"
@@ -4727,9 +4697,6 @@ msgstr ""
 
 msgid "Only collaborators"
 msgstr "صرف ساتھی"
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5192,9 +5159,6 @@ msgstr "{filename} کا پیش منظر"
 
 msgid "Preview tabs"
 msgstr "پیش منظر کے ٹیبز"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "اس پروجیکٹ کی دیگر دستاویزات کے لنکس کے پیش منظر ہمیشہ فعال رہتے ہیں اور مقامی اشاریے سے پڑھے جاتے ہیں — ان کے لیے آپ کے کمپیوٹر سے کچھ باہر نہیں جاتا۔"
 
 msgid "Previous change"
 msgstr "پچھلی تبدیلی"
@@ -6089,9 +6053,6 @@ msgstr "{0} مزید دکھائیں"
 
 msgid "Show {hidden} more"
 msgstr "{hidden} مزید دکھائیں"
-
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "ایڈیٹر میں بیرونی لنک پر یا ایجنٹ چیٹ میں کسی GitHub پُل ریکویسٹ یا ایشو پر ماؤس لے جانے پر پیش منظر کا کارڈ دکھائیں۔"
 
 msgid "Show advanced"
 msgstr "اعلیٰ آپشنز دکھائیں"
@@ -7038,9 +6999,6 @@ msgstr "اس ریپازٹری میں ابھی کوئی کمٹ نہیں ہے — 
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "اس اسکیما میں جڑ کی سطح کے اعلیٰ قواعد ہیں جو ایڈیٹر نہیں دکھاتا ({0}) — وہ اب بھی توثیق کرتے ہیں اور ہر ترمیم کے بعد باقی رہتے ہیں۔ انہیں دیکھنے کے لیے اسکیما فائل کھولیں۔"
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -7054,9 +7012,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
@@ -7220,12 +7175,6 @@ msgstr "خودکار مطابقت پذیری بند کریں"
 
 msgid "Turn off Only markdown files"
 msgstr "«صرف Markdown فائلیں» بند کریں"
-
-msgid "Turn on"
-msgstr "فعال کریں"
-
-msgid "Turn on external link previews?"
-msgstr "بیرونی لنکس کے پیش منظر فعال کریں؟"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "جو کچھ آپ پڑھتے ہیں اسے واضح، قابلِ اعتماد مضامین میں بدلیں۔ کوئی ماخذ محفوظ کریں، اس کا مطلب سمجھیں، پھر حتمی ورژن رکھیں تاکہ بعد میں اس پر بھروسہ کر سکیں۔"
@@ -7611,9 +7560,6 @@ msgstr "ایجنٹ اپنا طے شدہ کام کب چلاتا ہے۔"
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "جب آپ کسی بیرونی لنک پر ماؤس لے جاتے ہیں تو صفحے کا پیش منظر ڈیٹا لانے کے لیے اس کا URL منزل کی سائٹ کو بھیجا جاتا ہے — ہر پیش منظر والے لنک کے لیے ایک درخواست۔"
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""

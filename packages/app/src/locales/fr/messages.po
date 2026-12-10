@@ -2759,15 +2759,6 @@ msgstr "Explorer"
 msgid "External link"
 msgstr "Lien externe"
 
-msgid "External link previews"
-msgstr "Aperçus de liens externes"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "Aperçus de liens externes et cartes de références GitHub"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "Les aperçus de liens externes affichent une carte avec le nom du site, le titre de la page et sa description au survol d'un lien."
-
 msgid "External wiki link"
 msgstr "Lien wiki externe"
 
@@ -2804,17 +2795,11 @@ msgstr "Échec de la suppression du chemin"
 msgid "Failed to delete property"
 msgstr "Échec de la suppression de la propriété"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "Échec de la désactivation des aperçus de liens — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "Échec de la désactivation de la synchronisation — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "Échec de la duplication du chemin"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "Échec de l'activation des aperçus de liens — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "Échec de l'activation de la synchronisation — {detail}"
@@ -3507,9 +3492,6 @@ msgstr "Dans un sous-dossier"
 msgid "In a week"
 msgstr ""
 
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "Dans une conversation avec un agent, survoler un lien vers une pull request ou un ticket GitHub demande son statut à GitHub, avec votre connexion GitHub quand GitQuire peut l'utiliser."
-
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
 
@@ -3752,12 +3734,6 @@ msgstr "Lien"
 
 msgid "Link copied."
 msgstr "Lien copié."
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "Les paramètres d'aperçu des liens ne sont pas encore chargés — réessayez dans un instant"
-
-msgid "Link previews"
-msgstr "Aperçus de liens"
 
 msgid "Link ready but could not copy to clipboard."
 msgstr "Le lien est prêt, mais n'a pas pu être copié dans le presse-papiers."
@@ -4710,14 +4686,8 @@ msgstr "Occurrences de {localizedFirstMessage}"
 msgid "Off"
 msgstr ""
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Offline"
 msgstr "Hors ligne"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "Activé — survoler un lien externe envoie son URL au site de destination pour récupérer un aperçu, et survoler une référence GitHub dans une conversation avec un agent la demande à GitHub."
 
 msgid "On {host}"
 msgstr "Sur {host}"
@@ -4727,9 +4697,6 @@ msgstr ""
 
 msgid "Only collaborators"
 msgstr "Collaborateurs uniquement"
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5192,9 +5159,6 @@ msgstr "Aperçu de {filename}"
 
 msgid "Preview tabs"
 msgstr "Onglets d'aperçu"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "Les aperçus des liens vers d'autres documents de ce projet sont toujours actifs et lus depuis l'index local — rien ne quitte votre ordinateur pour ceux-là."
 
 msgid "Previous change"
 msgstr "Modification précédente"
@@ -6089,9 +6053,6 @@ msgstr "Afficher {0} de plus"
 
 msgid "Show {hidden} more"
 msgstr "Afficher {hidden} de plus"
-
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "Affiche une carte d'aperçu au survol d'un lien externe dans l'éditeur ou d'une pull request ou d'un ticket GitHub dans une conversation avec un agent."
 
 msgid "Show advanced"
 msgstr "Afficher les options avancées"
@@ -7038,9 +6999,6 @@ msgstr "Ce dépôt ne contient encore aucun commit — rouvrez le projet pour cr
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "Ce schéma porte des règles avancées de niveau racine que l'éditeur n'affiche pas ({0}) — elles continuent de valider et survivent à chaque modification. Ouvrez le fichier de schéma pour les voir."
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -7054,9 +7012,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
@@ -7220,12 +7175,6 @@ msgstr "Désactiver la synchronisation automatique"
 
 msgid "Turn off Only markdown files"
 msgstr "Désactiver Fichiers markdown uniquement"
-
-msgid "Turn on"
-msgstr "Activer"
-
-msgid "Turn on external link previews?"
-msgstr "Activer les aperçus de liens externes ?"
 
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "Transformez ce que vous lisez en articles clairs et fiables. Enregistrez une source, dégagez-en le sens, puis conservez la version finale pour pouvoir vous y fier plus tard."
@@ -7611,9 +7560,6 @@ msgstr "Quand l'agent effectue son travail planifié."
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "Quand vous survolez un lien externe, son URL est envoyée au site de destination pour récupérer les métadonnées d'aperçu de la page — une requête par lien prévisualisé."
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
