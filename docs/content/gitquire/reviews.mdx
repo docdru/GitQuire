@@ -1,0 +1,180 @@
+---
+title: Reviews
+icon: LuMessageSquareDiff
+description: Review a draft inside GitQuire, comment on its changes, suggest new wording, give a verdict, and keep the pull request on GitHub or Forgejo in step.
+---
+
+A [draft](./drafts.mdx) is reviewed in GitQuire itself. Reviewers read what the draft changes, comment
+on a passage, suggest new wording and finish with a verdict. The pull request behind the draft on
+GitHub or Forgejo shows the same threads, so people who prefer the host can join in there.
+
+## The review view
+
+Choose **Review** in the draft bar, or open the link in a review request, to open the review view of
+a draft. It fills the window:
+
+- **Changed pages** on the left, each with the number of open threads. Tick a page as viewed once
+  you have read it; the list counts how many pages you have viewed. When a page you ticked changes
+  later, it is listed under **Changed since your last look**.
+- The page in the middle, with what the draft changes compared with the live wiki, word by word.
+  Unchanged paragraphs are folded away.
+- **Review threads** on the right, next to the passage each one is about.
+
+The header shows each reviewer and their verdict, and **Finish review**. **Back to the draft**
+closes the view. On a phone you see one page at a time, with **Previous page** and **Next page**,
+and the threads open in a sheet from the bottom of the screen.
+
+`?review=<slug>` added to the wiki's address opens the review view of a draft directly.
+
+## Comments and threads
+
+Hover a changed paragraph and choose **Comment on this paragraph**, or select some words and choose
+**Comment**. Type `@` to mention someone. A comment is sent as soon as you post it; there is no
+pending batch to submit later.
+
+- **Reply** in the thread. You can edit and delete your own comments; deleting the only comment of a
+  thread deletes the thread.
+- **Resolve** a thread when it is settled, and **Reopen** it if it is not.
+- When the draft changes later, a thread moves with its passage. When the passage itself changed it is
+  marked **Outdated: the passage changed**, and when it is gone **Outdated: this passage is no longer
+  in the draft**; the thread then shows the text it was written about.
+
+Review threads are about the change, not the page: they are never written into the page files.
+[Page comments](./comments.mdx) (footnotes in the file) work as before, in drafts too, and are
+published with the page.
+
+## Suggested changes
+
+Select words in the new text and choose **Suggest a change**, then write the wording you propose and,
+if you like, a comment. The thread shows the suggested wording.
+
+Anyone in the draft can **Accept** or **Reject** it. Accepting changes the draft right away, as an
+edit by the person who accepts, with the person who suggested it as co-author of that commit. Open
+editors of the page update at once. When the passage has changed since, the suggestion can no longer
+be applied; write it again on the new text.
+
+Suggestions work on Markdown pages only, and on the draft's new text, not on removed text.
+
+## Verdicts
+
+Choose **Finish review** to give your verdict:
+
+- **Comment only**: no verdict; the author sees your comments.
+- **Approve**: you are fine with publishing the draft.
+- **Ask for changes**: the author is asked to change the draft before it is published.
+
+Add a note if you like. Your comments are already sent, so finishing only adds the verdict. You give
+one verdict per draft; a later one replaces your earlier one. The author of a draft cannot review it.
+
+A verdict belongs to the version of the draft it was given on. When the draft changes afterwards, an
+approval shows as **approved an earlier version**, and a request for changes as **asked for changes
+on an earlier version**. Only approvals of the current version count for the publish rule below.
+
+### Ask to look again
+
+After changing the draft, its author can choose **Ask to look again** next to a reviewer in the
+review view. The reviewer gets a request to look again, like the first review request. This works
+while the draft is ready for review.
+
+## Notifications
+
+Review activity reaches people in their [mention inbox](./mentions.mdx), and by email or in team chat
+where those are set up:
+
+- The draft's author hears about new review threads, replies and verdicts.
+- Everyone who already wrote in a thread hears about replies to it.
+- A person mentioned with `@login` in a review comment hears about it, even when they are not in the
+  thread.
+- **Ready for review** and **Ask to look again** send a review request to the people asked.
+
+The notice links to the review view of the draft.
+
+## On GitHub and Forgejo
+
+When the wiki's repository is on GitHub or Forgejo, the review is mirrored with the draft's pull
+request. The first review comment opens the pull request if the draft has none yet.
+
+- **From GitQuire to the host.** Comments, replies, edits and deletes are posted on the pull request
+  by GitQuire's GitHub App or Forgejo bot. Each starts with **@login (via GitQuire):**, so readers
+  know who wrote it, and carries a hidden marker so GitQuire never imports its own posts again. A
+  comment is placed on the lines of its paragraph where the host allows it; otherwise it is posted
+  on the page with the passage quoted. A suggested change appears on GitHub as a suggested change
+  and on Forgejo, which has none, as the suggested wording in a code block; it is accepted or
+  rejected in GitQuire.
+- **From the host to GitQuire.** Comments and replies written on the pull request come into the same
+  threads, with an "on GitHub" or "on Forgejo" tag, and a reply written in GitQuire goes back there.
+  Approvals and requests for changes that people give on the host show as their verdicts.
+- **Verdicts.** A verdict given in GitQuire is posted on the pull request as a comment that names the
+  person, with the note. It is never a real approval on the host, so GitQuire's app or bot can't
+  satisfy a branch protection rule on someone's behalf.
+- **Resolve.** On GitHub, resolving and reopening works both ways. Forgejo has no way to resolve a
+  thread through its API: a thread resolved in GitQuire gets a reply "Resolved in GitQuire by @login"
+  there, and a conversation resolved on Forgejo shows as resolved in GitQuire.
+- **When the host is slow or down**, commenting in GitQuire keeps working. A thread shows **Not yet
+  on GitHub** (or Forgejo) until it is posted; GitQuire retries.
+
+GitQuire reads the pull request right after each review action and every two minutes. Without a Git
+host that has pull requests (plain Git), everything above works inside GitQuire, only the mirror is
+missing. For the permissions this needs, see [How it works](./drafts.mdx#how-it-works) and, on
+Forgejo, [the wiki's token](./forgejo.mdx#add-a-wiki-on-forgejo).
+
+## Pull requests proposed on the host
+
+**All drafts…** in the draft menu opens **Drafts and reviews**. **Waiting for me** lists the drafts
+and pull requests that wait for your review, and the column **Proposed on GitHub** (or Forgejo)
+lists open pull requests into the live branch that change pages but were not made in GitQuire.
+
+Choose **Review** on one to open it in the review view: comment, suggest and give a verdict as for a
+draft. Its changes are read only there.
+
+- **Open as draft** turns a pull request from a branch of the same repository into a draft, so you can
+  change it in GitQuire and publish it. Publishing it merges the pull request on the host; discarding
+  the draft leaves the pull request and its branch alone.
+- A pull request **from a fork** stays review only: GitQuire never pushes to another repository, so it
+  can't be opened as a draft or published from GitQuire.
+
+## Publishing with checks
+
+**Publish** shows the review checks first: who approved the current version, who approved an earlier
+one, who asked for changes (and whether the draft changed since), and how many threads are still
+open. Open review threads are not copied into the page; they stay on the pull request, which is
+closed when the draft is published.
+
+A wiki administrator can require approvals in **Settings → Wiki administration → Preferences →
+Publishing**: **Approvals needed before publishing**, from 0 to 20. It is stored as
+`drafts.requiredApprovals` in the wiki's `.gitquire/config.yml`.
+
+- With **0** (the default), anyone signed in can publish, and the dialog only warns.
+- With a higher number, only approvals of the draft's current version count. With fewer, publishing
+  is refused, unless the person publishing chooses **Publish anyway**. The server checks this too,
+  not only the dialog.
+
+After publishing, GitQuire posts a summary on the pull request: who approved, who asked for changes,
+how many threads were still open, and whether someone chose Publish anyway.
+
+## AI assistants
+
+Assistants connected over [MCP](./connect-ai.mdx) can take part in a review through the `workspace`
+tool's `review` actions: list the threads of a draft, comment on a passage, reply in a thread and
+suggest new wording. That is all. Resolving threads, verdicts, accepting or rejecting suggestions,
+viewed marks and publishing are for people.
+
+An assistant's comments are marked as written by the assistant for its person, in GitQuire and on
+the host (**@login's assistant (via GitQuire):**), and an assistant can change only comments an
+assistant wrote.
+
+## API
+
+The paths are relative to the wiki's address and start with `/api/gitquire/drafts/<slug>`.
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET …/review-state` | Threads, verdicts and your viewed marks |
+| `POST …/threads` | New thread: `{"path", "anchor": {"quote", "prefix", "suffix", "side"}, "body", "suggestion"?: {"replace"}}` |
+| `POST …/threads/<id>/comments` | Reply: `{"body"}` |
+| `PATCH`, `DELETE …/threads/<id>/comments/<cid>` | Edit or delete your own comment |
+| `POST …/threads/<id>/resolve` | `{"resolved": true \| false}` |
+| `POST …/threads/<id>/suggestion` | `{"decision": "accept" \| "reject"}` |
+| `POST …/review` | Verdict: `{"verdict": "approved" \| "changes" \| "comment", "note"}` |
+| `POST …/viewed` | `{"path", "viewed": true \| false}` |
+| `POST …/publish` | Publish; `{"force": true}` is Publish anyway |

@@ -57,6 +57,16 @@ review, see the changes word by word, and publish with one click. If the live wi
 meantime, GitQuire combines the changes and asks only where the same text changed in both places.
 Under the hood a draft is a branch and a pull request, so nothing is lost and everything stays in Git.
 
+### 🔍 Review inside GitQuire
+
+Review a draft in a full-window view: the changed pages word by word, threads next to the passage
+they are about, and suggested wording that anyone in the draft can accept. Reviewers finish with
+Comment only, Approve or Ask for changes; an approval of an earlier version shows as such, and the
+author can ask a reviewer to look again. The threads are mirrored with the pull request on GitHub or
+Forgejo, so people who review there join the same conversation, and open pull requests made outside
+GitQuire can be reviewed too. A wiki can require approvals before publishing. See
+[Reviews](./docs/content/gitquire/reviews.mdx).
+
 ### 🔗 Links that stay correct
 
 `[[Meeting Notes 2026]]` wiki links, a backlinks panel, and links rewritten automatically when a
@@ -212,11 +222,11 @@ Done:
    Forgejo server, each person sees only the wikis they can write to, and one AI connection per host
    reaches all of them.
 10. **Files and PDFs**: PDFs shown in pages, found by search and read by AI assistants.
+11. **Pull request review**: drafts reviewed fully inside GitQuire, with threads, suggested changes
+    and verdicts mirrored with the pull request on GitHub or Forgejo, and an optional approval rule
+    for publishing.
 
-Next, depending on feedback:
-
-- **Pull request review**: GitHub review comments shown as page threads, or reviewing fully inside
-  GitQuire.
+What comes next depends on feedback.
 
 Ideas and bug reports are welcome in [Issues](https://github.com/docdru/GitQuire/issues).
 

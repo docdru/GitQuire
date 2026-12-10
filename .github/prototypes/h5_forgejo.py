@@ -258,6 +258,8 @@ def run_tests():
     status, _, _ = f.call("GET", f"/repos/team/wiki/branches/{branch}", auth=f.ADMIN)
     check("H5 drafts", status == 404, f"the draft branch is deleted after publishing -> {status}")
 
+    review_round(alice, post)
+
     bob, status, _ = sign_in("bob")
     status, token = gq_agent_token(bob, "h5")
     check("H5 access", status == 200 and token is not None, f"bob creates an agent token at /auth/forgejo/agents -> {status}")
@@ -299,6 +301,130 @@ def run_tests():
                   "echo editor; done", check_ok=False).stdout.split()
     check("H5 R12", seen.count("editor") >= 1 and "leak" not in seen,
           f"editor processes: {seen.count('editor')}, holding the bot token or the session secret: {seen.count('leak')}")
+
+
+REVIEW_PAGE = "review-page.md"
+REVIEW_QUOTE = "The budget moves to the second quarter."
+
+
+def review_pull(branch):
+    status, pulls, _ = f.call("GET", "/repos/team/wiki/pulls?state=open&limit=50", auth=f.ADMIN)
+    if status != 200 or not isinstance(pulls, list):
+        return None
+    return next((p for p in pulls if p.get("head", {}).get("ref") == branch), None)
+
+
+def forgejo_review_comments(number):
+    status, reviews, _ = f.call("GET", f"/repos/team/wiki/pulls/{number}/reviews", auth=f.ADMIN)
+    found = []
+    for review in reviews if status == 200 and isinstance(reviews, list) else []:
+        s, comments, _ = f.call("GET", f"/repos/team/wiki/pulls/{number}/reviews/{review['id']}/comments",
+                                auth=f.ADMIN)
+        if s == 200 and isinstance(comments, list):
+            found.extend((review["id"], c) for c in comments)
+    return found
+
+
+def review_state(op, slug):
+    status, state, _ = gq("GET", f"{WIKI}/api/gitquire/drafts/{slug}/review-state", op)
+    return status, state if isinstance(state, dict) else {}
+
+
+def review_round(alice, post):
+    stamp = int(time.time())
+    status, created, _ = gq("POST", f"{WIKI}/api/gitquire/drafts", alice, {"title": "H5 review", "open": False}, post)
+    draft = created.get("draft", {}) if isinstance(created, dict) else {}
+    slug, branch = draft.get("slug"), draft.get("branch")
+    check("H5 review", status == 201 and slug is not None and branch is not None,
+          f"create a draft for the review round -> {status} {created if status != 201 else slug}")
+    if not slug or not branch:
+        return
+    page = f"# Review page\n\nThe plan stays as it is.\n\n{REVIEW_QUOTE}\n\nEverything else waits.\n"
+    status, _, _ = f.call("POST", f"/repos/team/wiki/contents/{REVIEW_PAGE}", {
+        "content": base64.b64encode(page.encode()).decode(),
+        "message": "Add the page to review", "branch": branch,
+    }, auth=f.ADMIN)
+    check("H5 review", status == 201, f"the draft branch gets a page to review on Forgejo -> {status}")
+
+    status, _, _ = gq("POST", f"{WIKI}/api/gitquire/view", alice, {"slug": slug}, post)
+    changed = []
+    for _ in range(40):
+        gq("GET", f"{WIKI}/api/config", alice)
+        _, answer, _ = gq("GET", f"{WIKI}/api/gitquire/drafts/{slug}/changes", alice)
+        changed = [p.get("path") for p in answer.get("pages", [])] if isinstance(answer, dict) else []
+        if REVIEW_PAGE in changed:
+            break
+        time.sleep(3)
+    gq("POST", f"{WIKI}/api/gitquire/view", alice, {"slug": None}, post)
+    check("H5 review", REVIEW_PAGE in changed,
+          f"opening the draft makes its working copy, which lists the page as changed -> view {status}, pages {changed}")
+
+    body = f"Is the second quarter fixed? {stamp}"
+    status, thread, _ = gq("POST", f"{WIKI}/api/gitquire/drafts/{slug}/threads", alice, {
+        "path": REVIEW_PAGE,
+        "anchor": {"quote": REVIEW_QUOTE, "prefix": "The plan stays as it is.\n\n",
+                   "suffix": "\n\nEverything else waits.", "side": "new"},
+        "body": body,
+    }, post)
+    thread_id = thread.get("id") if isinstance(thread, dict) else None
+    check("H5 review", status in (200, 201) and thread_id is not None,
+          f"alice comments on a passage in GitQuire -> {status} {thread if status not in (200, 201) else thread_id}")
+    if not thread_id:
+        return
+
+    pull, root, review_id = None, None, None
+    for _ in range(60):
+        pull = review_pull(branch)
+        if pull is not None:
+            hit = next(((rid, c) for rid, c in forgejo_review_comments(pull["number"])
+                        if body in c.get("body", "")), None)
+            if hit is not None:
+                review_id, root = hit
+                break
+        time.sleep(3)
+    check("H5 review", pull is not None, f"the first review comment opens the draft's pull request on Forgejo -> {pull and pull.get('number')}")
+    text = root.get("body", "") if root else ""
+    check("H5 review", root is not None and root.get("path") == REVIEW_PAGE
+          and root.get("user", {}).get("login") == "gitquire-bot"
+          and text.startswith("**@alice** (via GitQuire):") and f"<!-- gq:{thread_id}" in text,
+          f"the comment is on Forgejo, on the page, from the bot, naming alice, with the echo marker -> "
+          f"{root and (root.get('path'), root.get('position'), root.get('original_position'), root.get('user', {}).get('login'), text[:120])}")
+    thread_state = {}
+    for _ in range(20):
+        _, state = review_state(alice, slug)
+        thread_state = next((t for t in state.get("threads", []) if t.get("id") == thread_id), {})
+        if thread_state.get("host", {}).get("synced") == "yes":
+            break
+        time.sleep(3)
+    check("H5 review", thread_state.get("host", {}).get("synced") == "yes"
+          and thread_state.get("host", {}).get("pull") == (pull or {}).get("number"),
+          f"GitQuire marks the thread as on Forgejo -> {thread_state.get('host')}")
+    if root is None:
+        return
+
+    reply = f"Yes, the board fixed it. {stamp}"
+    where = ({"new_position": root["position"]} if root.get("position", 0) > 0
+             else {"old_position": root.get("original_position", 0)})
+    status, answered, _ = f.call("POST", f"/repos/team/wiki/pulls/{pull['number']}/reviews/{review_id}/comments",
+                                 {"body": reply, "path": REVIEW_PAGE, **where}, auth=("bob", f.PASSWORD))
+    check("H5 review", status in (200, 201), f"bob replies in that conversation on Forgejo -> {status} {answered if status not in (200, 201) else ''}")
+
+    back = None
+    for _ in range(70):
+        _, state = review_state(alice, slug)
+        thread_state = next((t for t in state.get("threads", []) if t.get("id") == thread_id), {})
+        back = next((c for c in thread_state.get("comments", []) if reply in c.get("body", "")), None)
+        if back is not None:
+            break
+        time.sleep(5)
+    check("H5 review", back is not None and back.get("login") == "bob" and back.get("host", {}).get("id") is not None,
+          f"bob's reply comes back into the same thread in GitQuire -> "
+          f"{back and (back.get('login'), back.get('host'))} after {len(thread_state.get('comments', []))} comments")
+    echoes = [c for _, c in forgejo_review_comments(pull["number"]) if body in c.get("body", "")]
+    check("H5 review", len(echoes) == 1, f"alice's comment is on Forgejo once, not echoed back again (V5) -> {len(echoes)}")
+
+    status, _, _ = gq("POST", f"{WIKI}/api/gitquire/drafts/{slug}/discard", alice, {}, post)
+    check("H5 review", status == 200, f"discard the review draft -> {status}")
 
 
 def door_setup():
