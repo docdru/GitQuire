@@ -8,7 +8,6 @@
     "ignore-patterns",
     "timeline-and-recovery",
     "git",
-    "share",
     "presentations"
   ]
 }

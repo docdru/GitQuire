@@ -431,12 +431,6 @@ msgstr "{others, plural, one {mais #} many {mais #} other {mais #}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} já existe"
-
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name} já existe. Escolha outro nome."
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "{packName} inicializado ({projectEntries, plural, one {# entrada} many {# entradas} other {# entradas}})"
 
@@ -987,9 +981,6 @@ msgstr ""
 msgid "Anyone"
 msgstr ""
 
-msgid "Anyone can see"
-msgstr "Qualquer pessoa pode ver"
-
 msgid "API key"
 msgstr ""
 
@@ -1113,9 +1104,6 @@ msgstr "Autenticado como {login}."
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "Conteúdo autoritativo; espelhado literalmente em todo lugar onde for referenciado."
 
-msgid "Authorize in browser"
-msgstr "Autorizar no navegador"
-
 msgid "Auto (Pull and Push)"
 msgstr "Automático (Pull e Push)"
 
@@ -1160,9 +1148,6 @@ msgstr ""
 
 msgid "Automatic · {0}"
 msgstr ""
-
-msgid "Available"
-msgstr "Disponível"
 
 msgid "Back"
 msgstr "Voltar"
@@ -1248,9 +1233,6 @@ msgstr "As duas versões são idênticas. Escolher Aceitar atual mantém a prote
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "As duas versões foram mantidas em {fileName}. Uma sincronização o mudou no mesmo lugar que aqui, então a versão sincronizada está logo abaixo desta."
 
-msgid "Branch"
-msgstr "Ramo"
-
 msgid "breadcrumb"
 msgstr "trilha de navegação"
 
@@ -1292,9 +1274,6 @@ msgstr ""
 
 msgid "Callouts draw attention to key information."
 msgstr "Os destaques chamam atenção para as informações principais."
-
-msgid "Can't share this path."
-msgstr "Não é possível compartilhar este caminho."
 
 msgid "Cancel"
 msgstr "Cancelar"
@@ -1391,9 +1370,6 @@ msgstr "Verificando o estado da sessão"
 
 msgid "Checking your GitHub connection"
 msgstr "Verificando sua conexão com o GitHub"
-
-msgid "Checking..."
-msgstr "Verificando..."
 
 msgid "Checking…"
 msgstr ""
@@ -1638,15 +1614,6 @@ msgstr "Conectar um repositório existente"
 msgid "Connect GitHub"
 msgstr "Conectar GitHub"
 
-msgid "Connect GitHub to continue."
-msgstr "Conecte o GitHub para continuar."
-
-msgid "Connect this project to GitHub to share."
-msgstr "Conecte este projeto ao GitHub para compartilhar."
-
-msgid "Connect to GitHub"
-msgstr "Conectar ao GitHub"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "Conectar ao GitHub Enterprise Server"
 
@@ -1770,9 +1737,6 @@ msgstr ""
 msgid "Copy selected file or folder"
 msgstr "Copiar o arquivo ou a pasta selecionados"
 
-msgid "Copy share link"
-msgstr "Copiar link de compartilhamento"
-
 msgid "Copy source"
 msgstr "Copiar o código fonte"
 
@@ -1782,14 +1746,8 @@ msgstr "Copia o item em foco na árvore de arquivos para que Colar possa duplic�
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Copying..."
-msgstr "Copiando..."
-
 msgid "Could not complete delete"
 msgstr "Não foi possível concluir a exclusão"
-
-msgid "Could not construct share URL."
-msgstr "Não foi possível montar a URL de compartilhamento."
 
 msgid "Could not copy full path"
 msgstr "Não foi possível copiar o caminho completo"
@@ -1844,12 +1802,6 @@ msgstr ""
 
 msgid "Couldn't confirm the address."
 msgstr ""
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "Não deu para montar a URL de compartilhamento. Toque em Concluído e compartilhe de novo."
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "Não deu para copiar. Selecione a URL acima para copiá-la à mão."
 
 msgid "Couldn't create template: {error}"
 msgstr "Não deu para criar o modelo: {error}"
@@ -1917,9 +1869,6 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "Não deu para abrir o documento"
 
-msgid "Couldn't prepare this project for publish."
-msgstr "Não foi possível preparar este projeto para publicação."
-
 msgid "Couldn't publish the draft."
 msgstr ""
 
@@ -1928,9 +1877,6 @@ msgstr "Não foi possível reler os arquivos. Tente novamente."
 
 msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
 msgstr "Não deu para contatar o servidor de colaboração — {errorDetail}. Tente <0>{cliCommand} status</0>."
-
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "Não deu para contatar o GitHub. Tentar de novo?"
 
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "Não foi possível acessar a área de transferência — o tema está na caixa abaixo."
@@ -2076,9 +2022,6 @@ msgstr "Criar modelo"
 msgid "Create your first file"
 msgstr "Crie seu primeiro arquivo"
 
-msgid "Created {owner}/{name}, push failed."
-msgstr "{owner}/{name} foi criado, mas o envio falhou."
-
 msgid "Created {target}"
 msgstr "{target} criado"
 
@@ -2222,9 +2165,6 @@ msgstr "descrição"
 
 msgid "Description"
 msgstr "Descrição"
-
-msgid "Description (optional)"
-msgstr "Descrição (opcional)"
 
 msgid "Description for {field}"
 msgstr "Descrição de {field}"
@@ -3094,9 +3034,6 @@ msgstr "O caminho da pasta deve começar com {documentPrefix} ou {rootPrefix} e 
 msgid "Folder properties"
 msgstr "Propriedades da pasta"
 
-msgid "Folder share link copied."
-msgstr "Link de compartilhamento da pasta copiado."
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "Pasta de destino: {linkTitle}. Clique para abrir a visão geral."
 
@@ -3150,9 +3087,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "O git não consegue rastrear esta pasta — ela está vazia ou só tem arquivos ignorados. O link não vai funcionar até você adicionar um documento rastreado."
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "O git não conseguiu se autenticar neste host. Verifique a chave SSH ou as credenciais salvas que o git usa para ele."
 
@@ -3178,12 +3112,6 @@ msgstr "Falha na autenticação com o GitHub. Tente entrar de novo."
 msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
-
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "A conexão com o GitHub expirou. Conecte-se novamente para continuar."
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "O GitHub negou a solicitação. Talvez você precise autorizar o GitQuire para {owner} no seu navegador."
 
 msgid "GitHub Enterprise Server hosts"
 msgstr "Hosts do GitHub Enterprise Server"
@@ -3419,17 +3347,11 @@ msgstr "Linha horizontal que separa seções."
 msgid "Hotkeys"
 msgstr "Atalhos de teclado"
 
-msgid "How does sharing work?"
-msgstr "Como funciona o compartilhamento?"
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "Como documentos, arquivos e imagens locais do projeto ausentes são informados em Problemas, diagnósticos do editor, auditorias e ferramentas de agente."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
-
-msgid "How to push manually"
-msgstr "Como enviar manualmente"
 
 msgid "How validation findings surface across the project."
 msgstr "Como os achados de validação aparecem no projeto."
@@ -3452,8 +3374,8 @@ msgstr "ID: {0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "Se chegar uma atualização de algo que você está editando, você escolhe qual versão manter, como em um conflito de mesclagem."
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "Se você usa um GitHub Enterprise Server, adicione o host dele aqui para que o GitQuire possa fazer login, verificar a permissão de push e criar links de compartilhamento para os repositórios hospedados nele."
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "Se você usa um GitHub Enterprise Server, adicione o host dele aqui para que o GitQuire possa fazer login e verificar a permissão de push para os repositórios hospedados nele."
 
 msgid "Ignore broken links in log.md"
 msgstr "Ignorar links quebrados em log.md"
@@ -3746,17 +3668,11 @@ msgstr "linha {displayLine}"
 msgid "Link"
 msgstr "Link"
 
-msgid "Link copied."
-msgstr "Link copiado."
-
 msgid "Link preview settings not yet loaded — try again in a moment"
 msgstr "As configurações de pré-visualização de links ainda não carregaram — tente de novo em instantes"
 
 msgid "Link previews"
 msgstr "Pré-visualização de links"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "O link está pronto, mas não foi possível copiá-lo para a área de transferência."
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -3892,9 +3808,6 @@ msgstr "Carregando modelos"
 
 msgid "Loading timeline history"
 msgstr "Carregando o histórico da linha do tempo"
-
-msgid "Loading..."
-msgstr "Carregando..."
 
 msgid "Loading…"
 msgstr ""
@@ -4721,9 +4634,6 @@ msgstr "No {host}"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "Only collaborators"
-msgstr "Somente colaboradores"
-
 msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr ""
 
@@ -4777,12 +4687,6 @@ msgstr ""
 
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "Abra <0><1>{verificationUri}</1><2/></0> e digite este código:"
-
-msgid "Open a doc to share its URL."
-msgstr "Abra um documento para compartilhar a URL dele."
-
-msgid "Open a project first."
-msgstr "Abra um projeto primeiro."
 
 msgid "Open a project to edit."
 msgstr "Abra um projeto para editar."
@@ -4949,9 +4853,6 @@ msgstr ""
 msgid "Overlapping edits"
 msgstr "Edições sobrepostas"
 
-msgid "Owner"
-msgstr "Dono"
-
 msgid "Page"
 msgstr "Página"
 
@@ -5105,9 +5006,6 @@ msgstr "Pessoal deste dispositivo. Vale para todos os projetos que você abrir a
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr ""
 
-msgid "Pick a name"
-msgstr "Escolha um nome"
-
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "Escolha uma paleta para o modo claro e outra para o escuro. A opção de tema em Preferências escolhe entre elas — em “Sistema”, quem escolhe é o seu SO."
 
@@ -5159,9 +5057,6 @@ msgstr "Preferências"
 msgid "Preparing search"
 msgstr "Preparando a busca"
 
-msgid "Preparing share URL..."
-msgstr "Preparando a URL de compartilhamento..."
-
 msgid "Present"
 msgstr ""
 
@@ -5180,9 +5075,6 @@ msgstr "Pressione Espaço para pegar uma aba. Use as setas para movê-la dentro 
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "Pressione o sol ou a lua em “Custom” acima para usar este tema."
 
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "Navegadores de pré-visualização não conseguem copiar sozinhos. Use Cmd/Ctrl+C na URL acima ou abra o OK no app de desktop."
-
 msgid "Preview of {filename}"
 msgstr "Pré-visualização de {filename}"
 
@@ -5200,9 +5092,6 @@ msgstr "Ocorrência anterior"
 
 msgid "Previous slide"
 msgstr ""
-
-msgid "Private"
-msgstr "Privado"
 
 msgid "Problem indicators in the file explorer"
 msgstr "Indicadores de problemas no explorador de arquivos"
@@ -5270,17 +5159,11 @@ msgstr "Fornecido pela CLI do GitHub (<0>gh</0>) neste computador. Para trocar d
 msgid "provisional"
 msgstr "provisório"
 
-msgid "Public"
-msgstr "Público"
-
 msgid "Publish"
 msgstr "Publicar"
 
 msgid "Publish \"{0}\"?"
 msgstr ""
-
-msgid "Publish to GitHub"
-msgstr "Publicar no GitHub"
 
 msgid "Published"
 msgstr "Publicado"
@@ -5293,9 +5176,6 @@ msgstr "Publicado no {host}"
 
 msgid "Published or discarded"
 msgstr ""
-
-msgid "Publishing..."
-msgstr "Publicando..."
 
 msgid "Publishing…"
 msgstr ""
@@ -5324,9 +5204,6 @@ msgstr "O pull pode sobrescrever edições sem commit nos seus arquivos locais."
 msgid "Push"
 msgstr "Push"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "Envie o ramo {branch} para o GitHub antes de compartilhar."
-
 msgid "Push failed — check the server logs for details."
 msgstr "Falha no push — veja os logs do servidor para os detalhes."
 
@@ -5338,9 +5215,6 @@ msgstr "Enviar minhas edições a cada"
 
 msgid "Push skips"
 msgstr "O Push ignora"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "Envie este ramo para o GitHub antes de compartilhar."
 
 msgid "Pushed {pushed}"
 msgstr "Enviado {pushed}"
@@ -5600,9 +5474,6 @@ msgstr "Os repositórios que você já clonou podem continuar sincronizando pela
 msgid "Repository"
 msgstr "Repositório"
 
-msgid "Repository name"
-msgstr "Nome do repositório"
-
 msgid "Repository not found"
 msgstr "Repositório não encontrado"
 
@@ -5698,9 +5569,6 @@ msgstr "A versão de {0} foi restaurada"
 
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "Resultados limitados — este espaço de trabalho tem mais arquivos do que a busca consegue indexar. Um arquivo que falte pode ser efeito do limite, não um erro de digitação."
-
-msgid "Retry push"
-msgstr "Tentar o push de novo"
 
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "Reaproveita uma aba quando você vai clicando pelas barras laterais. Desligado, cada clique abre uma aba própria."
@@ -6011,9 +5879,6 @@ msgstr ""
 msgid "Set it up on its own page under Plugins."
 msgstr "Configure na página própria dele, em Plugins."
 
-msgid "Set up syncing"
-msgstr "Configurar a sincronização"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "Defina onde os arquivos colados e soltos ficam guardados."
 
@@ -6044,29 +5909,11 @@ msgstr "As configurações em {fileName} mudaram em uma sincronização e já va
 msgid "Settings sections"
 msgstr "Seções das configurações"
 
-msgid "Share"
-msgstr "Compartilhar"
-
-msgid "Share doc"
-msgstr "Compartilhar o documento"
-
-msgid "Share folder"
-msgstr "Compartilhar a pasta"
-
-msgid "Share URL"
-msgstr "URL de compartilhamento"
-
 msgid "Shared default"
 msgstr "Padrão compartilhado"
 
 msgid "Shared repositories"
 msgstr "Repositórios compartilhados"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "Compartilhar um documento exige um repositório do GitHub. Crie um para este projeto."
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "O compartilhamento só funciona com remotos do GitHub."
 
 msgid "Shell session"
 msgstr "Sessão de shell"
@@ -6416,9 +6263,6 @@ msgstr "Trocar de lado a barra lateral de arquivos e o painel do documento"
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "Alterna entre o editor visual e o de código, mantendo seu lugar."
 
-msgid "Switch to a branch to share."
-msgstr "Mude para um ramo para compartilhar."
-
 msgid "Switch to Auto (Pull only)"
 msgstr "Mudar para Automático (somente Pull)"
 
@@ -6436,9 +6280,6 @@ msgstr "Sincronização e compartilhamento"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "Falha na sincronização — veja os logs do servidor para os detalhes."
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "A sincronização está falhando. Veja o status de sincronização para os detalhes."
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "A sincronização está pausada porque as alterações recebidas deixam um link simbólico apontando para fora do repositório ou para arquivos privados, ou com um destino que não pode ser verificado. Peça a quem as enviou que corrija o link, ou atualize o Git se a sua versão for anterior à 2.38. Depois, a sincronização automática é retomada; no modo Manual, faça pull novamente."
@@ -6463,9 +6304,6 @@ msgstr ""
 
 msgid "Sync mode"
 msgstr "Modo de sincronização"
-
-msgid "Sync now"
-msgstr "Sincronizar agora"
 
 msgid "Sync paused"
 msgstr "Sincronização pausada"
@@ -6499,12 +6337,6 @@ msgstr "Sincronizado a partir do disco"
 
 msgid "Synced version"
 msgstr "Versão sincronizada"
-
-msgid "Synced. The link is up to date."
-msgstr "Sincronizado. O link está atualizado."
-
-msgid "Syncing"
-msgstr "Sincronizando"
 
 msgid "System"
 msgstr "Sistema"
@@ -6899,15 +6731,6 @@ msgstr "Este componente foi removido."
 msgid "This doc"
 msgstr "Este documento"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "Este documento tem alterações não enviadas. Quem receber vai ver a última versão enviada."
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "Este documento ainda não sincronizou com o GitHub. O link vai funcionar depois da próxima sincronização."
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "Este documento ainda não está no GitHub. O link não vai funcionar até ele ser enviado."
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "Este documento já está ativo no editor. Use Abrir para recolher o grafo."
 
@@ -6947,20 +6770,8 @@ msgstr "Este arquivo foi excluído no ramo atual (conflito delete-modify)."
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "Este arquivo foi excluído no ramo recebido (conflito modify-delete)."
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "Esta pasta tem alterações não enviadas. Quem receber vai ver a última versão enviada."
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "Esta pasta ainda não sincronizou com o GitHub. O link vai funcionar depois da próxima sincronização."
-
 msgid "This folder is empty."
 msgstr "Esta pasta está vazia."
-
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "Esta pasta ainda não está no GitHub. O link não vai funcionar até ela ser enviada."
-
-msgid "This GitHub URL can't be shared."
-msgstr "Não é possível compartilhar esta URL do GitHub."
 
 msgid "This is not a web address. Paste the whole webhook address."
 msgstr ""
@@ -7018,9 +6829,6 @@ msgstr "Isto remove definitivamente {path}. Os agentes que citarem este modelo p
 
 msgid "This project"
 msgstr "Este projeto"
-
-msgid "This project has no GitHub remote."
-msgstr "Este projeto não tem nenhum remoto do GitHub."
 
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "Este projeto vive só neste computador. Conecte-o ao GitHub para fazer backup e compartilhar com outras pessoas."
@@ -7424,9 +7232,6 @@ msgstr "Usar {0} no modo claro ativo"
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "Use {filenameVariable} no máximo uma vez em cada nome de pasta."
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr ""
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "Use uma extensão .yaml ou .yml em letras minúsculas"
 
@@ -7505,9 +7310,6 @@ msgstr ""
 msgid "Vimeo video player"
 msgstr ""
 
-msgid "Visibility"
-msgstr "Visibilidade"
-
 msgid "Visual"
 msgstr "Visual"
 
@@ -7556,9 +7358,6 @@ msgstr "Não foi possível verificar sua conexão com o GitHub."
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr ""
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "Vamos criar um repositório e começar a sincronizar — sem precisar de terminal."
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "Criaremos um ID de tema seguro a partir deste nome."
 
@@ -7574,9 +7373,6 @@ msgstr "O que é criado"
 
 msgid "What is a starter pack?"
 msgstr "O que é um pacote inicial?"
-
-msgid "What is this knowledge base for?"
-msgstr "Para que serve esta base de conhecimento?"
 
 msgid "What should reviewers look at?"
 msgstr ""
@@ -7650,9 +7446,6 @@ msgstr "Link wiki"
 msgid "Wiki link suggestions"
 msgstr "Sugestões de link wiki"
 
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "Será criado como <0>{sanitizedName}</0>"
-
 msgid "Will notify: {0}"
 msgstr ""
 
@@ -7716,9 +7509,6 @@ msgstr "Você não tem permissão para enviar a este repositório."
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "Você não tem permissão para fazer push neste repositório. Automático (somente Pull) ainda pode manter sua cópia atualizada."
 
-msgid "You don't have write access to this repo."
-msgstr "Você não tem acesso de escrita a este repositório."
-
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
@@ -7761,9 +7551,6 @@ msgstr "Sua sessão do GitHub expirou — entre de novo para verificar o acesso 
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "Faltam escopos obrigatórios no seu token do GitHub. Tente entrar de novo."
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "Sua base de conhecimento já está no GitHub, em <0>{ownerLogin}/{repoName}</0>."
-
 msgid "Your last open document couldn't be restored."
 msgstr "Não foi possível restaurar seu último documento aberto."
 
@@ -7775,9 +7562,6 @@ msgstr "Sua URL remota indica {declaredLogin}, mas as credenciais dessa conta n�
 
 msgid "Your settings could not be saved."
 msgstr ""
-
-msgid "Your share link is ready below."
-msgstr "Seu link de compartilhamento está pronto abaixo."
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr ""

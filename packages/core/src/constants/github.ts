@@ -4,15 +4,6 @@ export const GIT_HOST_PROVIDERS = ['github'] as const;
 
 export type GitHostProvider = (typeof GIT_HOST_PROVIDERS)[number];
 
-const KNOWN_NON_GITHUB_GIT_HOSTS: ReadonlySet<string> = new Set([
-  'gitlab.com',
-  'bitbucket.org',
-  'codeberg.org',
-  'gitea.com',
-  'sr.ht',
-  'sourcehut.org',
-]);
-
 const GIT_CREDENTIAL_HOST_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?(?::\d{1,5})?$/;
 
 export function isGitCredentialHost(host: string): boolean {
@@ -60,10 +51,4 @@ export function declaredGitHubHostsFrom(
     if (normalized) declared.add(normalized);
   }
   return declared;
-}
-
-export function classifyGitHubShareHost(hostname: string): string | null {
-  const host = hostname.toLowerCase();
-  const folded = host === 'www.github.com' ? 'github.com' : host;
-  return KNOWN_NON_GITHUB_GIT_HOSTS.has(folded) ? null : folded;
 }

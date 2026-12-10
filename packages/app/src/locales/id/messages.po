@@ -431,12 +431,6 @@ msgstr "{others, plural, other {# lainnya}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} sudah ada"
-
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name} sudah ada. Pilih nama lain."
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "{packName} diinisialisasi ({projectEntries, plural, other {# entri}})"
 
@@ -987,9 +981,6 @@ msgstr ""
 msgid "Anyone"
 msgstr ""
 
-msgid "Anyone can see"
-msgstr "Siapa pun bisa melihat"
-
 msgid "API key"
 msgstr ""
 
@@ -1113,9 +1104,6 @@ msgstr "Diautentikasi sebagai {login}."
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "Konten otoritatif; dicerminkan apa adanya di mana pun ia dirujuk."
 
-msgid "Authorize in browser"
-msgstr "Beri izin di peramban"
-
 msgid "Auto (Pull and Push)"
 msgstr "Otomatis (Pull dan Push)"
 
@@ -1160,9 +1148,6 @@ msgstr ""
 
 msgid "Automatic · {0}"
 msgstr ""
-
-msgid "Available"
-msgstr "Tersedia"
 
 msgid "Back"
 msgstr "Kembali"
@@ -1248,9 +1233,6 @@ msgstr "Kedua versi identik. Memilih Terima yang sekarang membuat perlindungan G
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "Kedua versi dipertahankan di {fileName}. Sinkronisasi mengubahnya di tempat yang sama dengan di sini, jadi versi tersinkron ada tepat di bawah versi ini."
 
-msgid "Branch"
-msgstr "Cabang"
-
 msgid "breadcrumb"
 msgstr "remah roti"
 
@@ -1292,9 +1274,6 @@ msgstr ""
 
 msgid "Callouts draw attention to key information."
 msgstr "Kotak sorot menarik perhatian ke informasi penting."
-
-msgid "Can't share this path."
-msgstr "Tidak dapat membagikan jalur ini."
 
 msgid "Cancel"
 msgstr "Batal"
@@ -1391,9 +1370,6 @@ msgstr "Memeriksa status masuk"
 
 msgid "Checking your GitHub connection"
 msgstr "Memeriksa koneksi GitHub Anda"
-
-msgid "Checking..."
-msgstr "Memeriksa..."
 
 msgid "Checking…"
 msgstr ""
@@ -1638,15 +1614,6 @@ msgstr "Hubungkan repositori yang sudah ada"
 msgid "Connect GitHub"
 msgstr "Hubungkan GitHub"
 
-msgid "Connect GitHub to continue."
-msgstr "Hubungkan GitHub untuk melanjutkan."
-
-msgid "Connect this project to GitHub to share."
-msgstr "Hubungkan proyek ini ke GitHub untuk membagikannya."
-
-msgid "Connect to GitHub"
-msgstr "Hubungkan ke GitHub"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "Hubungkan ke GitHub Enterprise Server"
 
@@ -1770,9 +1737,6 @@ msgstr ""
 msgid "Copy selected file or folder"
 msgstr "Salin berkas atau folder terpilih"
 
-msgid "Copy share link"
-msgstr "Salin tautan berbagi"
-
 msgid "Copy source"
 msgstr "Salin sumber"
 
@@ -1782,14 +1746,8 @@ msgstr "Menyalin item pohon berkas yang sedang difokus agar Tempel bisa menggand
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Copying..."
-msgstr "Menyalin..."
-
 msgid "Could not complete delete"
 msgstr "Penghapusan tidak dapat diselesaikan"
-
-msgid "Could not construct share URL."
-msgstr "URL berbagi tidak dapat disusun."
 
 msgid "Could not copy full path"
 msgstr "Jalur lengkap tidak dapat disalin"
@@ -1844,12 +1802,6 @@ msgstr ""
 
 msgid "Couldn't confirm the address."
 msgstr ""
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "URL berbagi tidak bisa disusun. Tekan Selesai lalu bagikan ulang."
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "Tidak bisa menyalin. Pilih URL di atas untuk menyalinnya secara manual."
 
 msgid "Couldn't create template: {error}"
 msgstr "Templat tidak bisa dibuat: {error}"
@@ -1917,9 +1869,6 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "Dokumen tidak bisa dibuka"
 
-msgid "Couldn't prepare this project for publish."
-msgstr "Tidak dapat menyiapkan proyek ini untuk diterbitkan."
-
 msgid "Couldn't publish the draft."
 msgstr ""
 
@@ -1928,9 +1877,6 @@ msgstr "Tidak dapat membaca ulang file. Coba lagi."
 
 msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
 msgstr "Server kolaborasi tidak bisa dihubungi — {errorDetail}. Coba <0>{cliCommand} status</0>."
-
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "GitHub tidak bisa dihubungi. Coba lagi?"
 
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "Papan klip tidak dapat diakses — tema ada di kotak di bawah."
@@ -2076,9 +2022,6 @@ msgstr "Buat templat"
 msgid "Create your first file"
 msgstr "Buat berkas pertama Anda"
 
-msgid "Created {owner}/{name}, push failed."
-msgstr "{owner}/{name} dibuat, tetapi push gagal."
-
 msgid "Created {target}"
 msgstr "{target} dibuat"
 
@@ -2222,9 +2165,6 @@ msgstr "deskripsi"
 
 msgid "Description"
 msgstr "Deskripsi"
-
-msgid "Description (optional)"
-msgstr "Deskripsi (opsional)"
 
 msgid "Description for {field}"
 msgstr "Deskripsi untuk {field}"
@@ -3094,9 +3034,6 @@ msgstr "Jalur folder harus diawali {documentPrefix} atau {rootPrefix} dan tidak 
 msgid "Folder properties"
 msgstr "Properti folder"
 
-msgid "Folder share link copied."
-msgstr "Tautan berbagi folder disalin."
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "Folder tujuan: {linkTitle}. Klik untuk membuka ikhtisarnya."
 
@@ -3150,9 +3087,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "Git tidak bisa melacak folder ini — folder ini kosong atau hanya berisi berkas yang diabaikan. Tautannya tidak akan berfungsi sampai Anda menambahkan dokumen yang dilacak."
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "git tidak dapat mengautentikasi ke host ini. Periksa kunci SSH atau kredensial tersimpan yang dipakai git untuk host tersebut."
 
@@ -3178,12 +3112,6 @@ msgstr "Autentikasi GitHub gagal. Coba masuk lagi."
 msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
-
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "Koneksi GitHub kedaluwarsa. Hubungkan lagi untuk melanjutkan."
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "GitHub menolak permintaan ini. Anda mungkin perlu mengizinkan GitQuire untuk {owner} di peramban Anda."
 
 msgid "GitHub Enterprise Server hosts"
 msgstr "Host GitHub Enterprise Server"
@@ -3419,17 +3347,11 @@ msgstr "Garis mendatar yang memisahkan bagian."
 msgid "Hotkeys"
 msgstr "Tombol pintas"
 
-msgid "How does sharing work?"
-msgstr "Bagaimana cara kerja berbagi?"
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "Cara dokumen, file, dan gambar lokal proyek yang hilang dilaporkan di Masalah, diagnostik editor, audit, dan alat agen."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
-
-msgid "How to push manually"
-msgstr "Cara push manual"
 
 msgid "How validation findings surface across the project."
 msgstr "Bagaimana temuan validasi muncul di seluruh proyek."
@@ -3452,8 +3374,8 @@ msgstr "ID: {0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "Jika sebuah pembaruan datang untuk hal yang sedang Anda sunting, Anda memilih versi mana yang disimpan, seperti konflik penggabungan."
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "Jika Anda menggunakan GitHub Enterprise Server, tambahkan host-nya di sini agar GitQuire dapat masuk, memeriksa izin push, dan membuat tautan berbagi untuk repositori yang dihosting di sana."
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "Jika Anda menggunakan GitHub Enterprise Server, tambahkan host-nya di sini agar GitQuire dapat masuk dan memeriksa izin push untuk repositori yang dihosting di sana."
 
 msgid "Ignore broken links in log.md"
 msgstr "Abaikan tautan rusak di log.md"
@@ -3746,17 +3668,11 @@ msgstr "baris {displayLine}"
 msgid "Link"
 msgstr "Tautan"
 
-msgid "Link copied."
-msgstr "Tautan disalin."
-
 msgid "Link preview settings not yet loaded — try again in a moment"
 msgstr "Pengaturan pratinjau tautan belum dimuat — coba lagi sebentar"
 
 msgid "Link previews"
 msgstr "Pratinjau tautan"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "Tautan siap, tetapi tidak dapat disalin ke papan klip."
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -3892,9 +3808,6 @@ msgstr "Memuat templat"
 
 msgid "Loading timeline history"
 msgstr "Memuat riwayat lini masa"
-
-msgid "Loading..."
-msgstr "Memuat..."
 
 msgid "Loading…"
 msgstr ""
@@ -4721,9 +4634,6 @@ msgstr "Di {host}"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "Only collaborators"
-msgstr "Hanya kolaborator"
-
 msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr ""
 
@@ -4777,12 +4687,6 @@ msgstr ""
 
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "Buka <0><1>{verificationUri}</1><2/></0> lalu masukkan kode ini:"
-
-msgid "Open a doc to share its URL."
-msgstr "Buka sebuah dokumen untuk membagikan URL-nya."
-
-msgid "Open a project first."
-msgstr "Buka proyek terlebih dahulu."
 
 msgid "Open a project to edit."
 msgstr "Buka sebuah proyek untuk menyunting."
@@ -4949,9 +4853,6 @@ msgstr ""
 msgid "Overlapping edits"
 msgstr "Suntingan bertumpang tindih"
 
-msgid "Owner"
-msgstr "Pemilik"
-
 msgid "Page"
 msgstr "Halaman"
 
@@ -5105,9 +5006,6 @@ msgstr "Pribadi untuk perangkat ini. Berlaku untuk setiap proyek yang Anda buka 
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr ""
 
-msgid "Pick a name"
-msgstr "Pilih sebuah nama"
-
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "Pilih satu palet untuk mode terang dan satu untuk mode gelap. Pengaturan tema di Preferensi memilih di antara keduanya — pada “Sistem”, sistem operasi Anda yang memilih."
 
@@ -5159,9 +5057,6 @@ msgstr "Preferensi"
 msgid "Preparing search"
 msgstr "Menyiapkan pencarian"
 
-msgid "Preparing share URL..."
-msgstr "Menyiapkan URL berbagi..."
-
 msgid "Present"
 msgstr ""
 
@@ -5180,9 +5075,6 @@ msgstr "Tekan Spasi untuk mengambil tab. Gunakan tombol panah untuk memindahkann
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "Tekan ikon matahari atau bulan pada “Custom” di atas untuk memakai tema ini."
 
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "Peramban pratinjau tidak bisa menyalin otomatis. Gunakan Cmd/Ctrl+C pada URL di atas, atau buka OK di aplikasi desktop."
-
 msgid "Preview of {filename}"
 msgstr "Pratinjau {filename}"
 
@@ -5200,9 +5092,6 @@ msgstr "Kecocokan sebelumnya"
 
 msgid "Previous slide"
 msgstr ""
-
-msgid "Private"
-msgstr "Pribadi"
 
 msgid "Problem indicators in the file explorer"
 msgstr "Penanda masalah di penjelajah berkas"
@@ -5270,17 +5159,11 @@ msgstr "Disediakan oleh GitHub CLI (<0>gh</0>) di komputer ini. Untuk berganti a
 msgid "provisional"
 msgstr "sementara"
 
-msgid "Public"
-msgstr "Publik"
-
 msgid "Publish"
 msgstr "Terbitkan"
 
 msgid "Publish \"{0}\"?"
 msgstr ""
-
-msgid "Publish to GitHub"
-msgstr "Terbitkan ke GitHub"
 
 msgid "Published"
 msgstr "Diterbitkan"
@@ -5293,9 +5176,6 @@ msgstr "Diterbitkan di {host}"
 
 msgid "Published or discarded"
 msgstr ""
-
-msgid "Publishing..."
-msgstr "Menerbitkan..."
 
 msgid "Publishing…"
 msgstr ""
@@ -5324,9 +5204,6 @@ msgstr "Pull bisa menimpa suntingan yang belum di-commit di berkas lokal Anda."
 msgid "Push"
 msgstr "Push"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "Push cabang {branch} ke GitHub sebelum berbagi."
-
 msgid "Push failed — check the server logs for details."
 msgstr "Push gagal — periksa log server untuk detailnya."
 
@@ -5338,9 +5215,6 @@ msgstr "Kirim suntingan saya setiap"
 
 msgid "Push skips"
 msgstr "Push melewati"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "Push cabang ini ke GitHub sebelum berbagi."
 
 msgid "Pushed {pushed}"
 msgstr "Dikirim {pushed}"
@@ -5600,9 +5474,6 @@ msgstr "Repositori yang sudah Anda kloning mungkin tetap tersinkron lewat kreden
 msgid "Repository"
 msgstr "Repositori"
 
-msgid "Repository name"
-msgstr "Nama repositori"
-
 msgid "Repository not found"
 msgstr "Repositori tidak ditemukan"
 
@@ -5698,9 +5569,6 @@ msgstr "Dipulihkan ke versi dari {0}"
 
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "Hasil dibatasi — ruang kerja ini punya lebih banyak berkas daripada yang bisa diindeks pencarian. Berkas yang hilang bisa jadi efek batasan itu, bukan salah ketik."
-
-msgid "Retry push"
-msgstr "Coba push lagi"
 
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "Pakai ulang satu tab saat Anda mengeklik lewat bilah sisi. Bila mati, setiap klik terbuka di tabnya sendiri."
@@ -6011,9 +5879,6 @@ msgstr ""
 msgid "Set it up on its own page under Plugins."
 msgstr "Siapkan di halamannya sendiri di bawah Plugin."
 
-msgid "Set up syncing"
-msgstr "Siapkan sinkronisasi"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "Tentukan tempat berkas yang ditempel dan dijatuhkan disimpan."
 
@@ -6044,29 +5909,11 @@ msgstr "Pengaturan di {fileName} berubah dalam sinkronisasi dan kini berlaku. Sa
 msgid "Settings sections"
 msgstr "Bagian pengaturan"
 
-msgid "Share"
-msgstr "Bagikan"
-
-msgid "Share doc"
-msgstr "Bagikan dokumen"
-
-msgid "Share folder"
-msgstr "Bagikan folder"
-
-msgid "Share URL"
-msgstr "URL berbagi"
-
 msgid "Shared default"
 msgstr "Bawaan bersama"
 
 msgid "Shared repositories"
 msgstr "Repositori bersama"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "Membagikan sebuah dokumen memerlukan repositori GitHub. Buat satu untuk proyek ini."
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "Berbagi hanya mendukung remote GitHub."
 
 msgid "Shell session"
 msgstr "Sesi shell"
@@ -6416,9 +6263,6 @@ msgstr "Tukar posisi bilah sisi berkas dan panel dokumen"
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "Beralih antara penyunting visual dan sumber, tanpa kehilangan posisi Anda."
 
-msgid "Switch to a branch to share."
-msgstr "Beralih ke sebuah cabang untuk berbagi."
-
 msgid "Switch to Auto (Pull only)"
 msgstr "Beralih ke Otomatis (hanya Pull)"
 
@@ -6436,9 +6280,6 @@ msgstr "Sinkronisasi & berbagi"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "Sinkronisasi gagal — periksa log server untuk detailnya."
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "Sinkronisasi sedang gagal. Lihat status sinkronisasi untuk detailnya."
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "Sinkronisasi dijeda karena perubahan yang masuk membuat symlink mengarah ke luar repositori atau ke berkas pribadi, atau targetnya tidak dapat diperiksa. Minta orang yang melakukan push untuk memperbaiki tautannya, atau perbarui Git jika versi Anda lebih lama dari 2.38. Setelah itu sinkronisasi otomatis berlanjut; dalam mode Manual, lakukan pull lagi."
@@ -6463,9 +6304,6 @@ msgstr ""
 
 msgid "Sync mode"
 msgstr "Mode sinkronisasi"
-
-msgid "Sync now"
-msgstr "Sinkronkan sekarang"
 
 msgid "Sync paused"
 msgstr "Sinkronisasi dijeda"
@@ -6499,12 +6337,6 @@ msgstr "Tersinkron dari disk"
 
 msgid "Synced version"
 msgstr "Versi tersinkron"
-
-msgid "Synced. The link is up to date."
-msgstr "Tersinkron. Tautannya sudah mutakhir."
-
-msgid "Syncing"
-msgstr "Menyinkronkan"
 
 msgid "System"
 msgstr "Sistem"
@@ -6899,15 +6731,6 @@ msgstr "Komponen ini telah dihapus."
 msgid "This doc"
 msgstr "Dokumen ini"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "Dokumen ini punya perubahan yang belum dikirim. Penerima akan melihat versi terakhir yang dikirim."
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "Dokumen ini belum tersinkron ke GitHub. Tautannya akan berfungsi setelah sinkronisasi berikutnya."
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "Dokumen ini belum ada di GitHub. Tautannya tidak akan berfungsi sampai ia dikirim."
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "Dokumen ini sudah aktif di penyunting. Gunakan Buka untuk menciutkan graf."
 
@@ -6947,20 +6770,8 @@ msgstr "Berkas ini dihapus di cabang saat ini (konflik delete-modify)."
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "Berkas ini dihapus di cabang masuk (konflik modify-delete)."
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "Folder ini punya perubahan yang belum dikirim. Penerima akan melihat versi terakhir yang dikirim."
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "Folder ini belum tersinkron ke GitHub. Tautannya akan berfungsi setelah sinkronisasi berikutnya."
-
 msgid "This folder is empty."
 msgstr "Folder ini kosong."
-
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "Folder ini belum ada di GitHub. Tautannya tidak akan berfungsi sampai ia dikirim."
-
-msgid "This GitHub URL can't be shared."
-msgstr "URL GitHub ini tidak dapat dibagikan."
 
 msgid "This is not a web address. Paste the whole webhook address."
 msgstr ""
@@ -7018,9 +6829,6 @@ msgstr "Ini menghapus {path} secara permanen. Agen yang merujuk templat ini berd
 
 msgid "This project"
 msgstr "Proyek ini"
-
-msgid "This project has no GitHub remote."
-msgstr "Proyek ini tidak memiliki remote GitHub."
 
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "Proyek ini hanya ada di komputer ini. Hubungkan ke GitHub untuk mencadangkannya dan membagikannya dengan orang lain."
@@ -7424,9 +7232,6 @@ msgstr "Pakai {0} untuk mode terang yang aktif"
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "Gunakan {filenameVariable} paling banyak sekali di setiap nama folder."
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr ""
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "Pakai ekstensi .yaml atau .yml dalam huruf kecil"
 
@@ -7505,9 +7310,6 @@ msgstr ""
 msgid "Vimeo video player"
 msgstr ""
 
-msgid "Visibility"
-msgstr "Visibilitas"
-
 msgid "Visual"
 msgstr "Visual"
 
@@ -7556,9 +7358,6 @@ msgstr "Kami tidak bisa memeriksa koneksi GitHub Anda."
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr ""
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "Kami akan membuat sebuah repositori dan mulai menyinkronkan — tanpa perlu terminal."
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "Kami akan membuat ID tema yang aman dari nama ini."
 
@@ -7574,9 +7373,6 @@ msgstr "Apa yang dibuat"
 
 msgid "What is a starter pack?"
 msgstr "Apa itu paket awal?"
-
-msgid "What is this knowledge base for?"
-msgstr "Untuk apa basis pengetahuan ini?"
 
 msgid "What should reviewers look at?"
 msgstr ""
@@ -7650,9 +7446,6 @@ msgstr "Tautan wiki"
 msgid "Wiki link suggestions"
 msgstr "Saran tautan wiki"
 
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "Akan dibuat sebagai <0>{sanitizedName}</0>"
-
 msgid "Will notify: {0}"
 msgstr ""
 
@@ -7716,9 +7509,6 @@ msgstr "Anda tidak punya izin push ke repo ini."
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "Anda tidak punya izin push ke repositori ini. Otomatis (hanya Pull) tetap bisa menjaga salinan Anda mutakhir."
 
-msgid "You don't have write access to this repo."
-msgstr "Anda tidak punya akses tulis ke repo ini."
-
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
@@ -7761,9 +7551,6 @@ msgstr "Sesi GitHub Anda kedaluwarsa — masuk lagi untuk memverifikasi akses pu
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "Token GitHub Anda kehilangan cakupan yang wajib. Coba masuk lagi."
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "Basis pengetahuan Anda kini ada di GitHub di <0>{ownerLogin}/{repoName}</0>."
-
 msgid "Your last open document couldn't be restored."
 msgstr "Dokumen terakhir yang Anda buka tidak dapat dipulihkan."
 
@@ -7775,9 +7562,6 @@ msgstr "URL remote Anda menyebut {declaredLogin}, tetapi kredensial akun itu tid
 
 msgid "Your settings could not be saved."
 msgstr ""
-
-msgid "Your share link is ready below."
-msgstr "Tautan berbagi Anda sudah siap di bawah."
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr ""

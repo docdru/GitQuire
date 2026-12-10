@@ -431,12 +431,6 @@ msgstr "{others, plural, zero {# ملف آخر} one {ملف آخر} two {ملف�
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} موجود بالفعل"
-
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name} موجود بالفعل. اختر اسمًا آخر."
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "تمت تهيئة {packName} ({projectEntries, plural, zero {# مدخل} one {مدخل واحد} two {مدخلان} few {# مداخل} many {# مدخلًا} other {# مدخل}})"
 
@@ -991,9 +985,6 @@ msgstr ""
 msgid "Anyone"
 msgstr ""
 
-msgid "Anyone can see"
-msgstr "يمكن لأي شخص الاطلاع"
-
 msgid "API key"
 msgstr ""
 
@@ -1117,9 +1108,6 @@ msgstr "تمت المصادقة باسم {login}."
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "محتوى مرجعي؛ يُعكس حرفيًا في كل مكان يُشار إليه فيه."
 
-msgid "Authorize in browser"
-msgstr "التفويض في المتصفح"
-
 msgid "Auto (Pull and Push)"
 msgstr "تلقائي (سحب ودفع)"
 
@@ -1164,9 +1152,6 @@ msgstr ""
 
 msgid "Automatic · {0}"
 msgstr ""
-
-msgid "Available"
-msgstr "متاح"
 
 msgid "Back"
 msgstr "رجوع"
@@ -1252,9 +1237,6 @@ msgstr "النسختان متطابقتان. اختيار قبول الحالي 
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "احتُفظ بالنسختين في {fileName}. غيّرته مزامنة في المكان نفسه الموجود هنا، لذلك النسخة المتزامنة أسفل هذه النسخة مباشرةً."
 
-msgid "Branch"
-msgstr "فرع"
-
 msgid "breadcrumb"
 msgstr "مسار التنقل"
 
@@ -1296,9 +1278,6 @@ msgstr ""
 
 msgid "Callouts draw attention to key information."
 msgstr "تلفت المربعات التنبيهية الانتباه إلى المعلومات الأساسية."
-
-msgid "Can't share this path."
-msgstr "تعذّرت مشاركة هذا المسار."
 
 msgid "Cancel"
 msgstr "إلغاء"
@@ -1395,9 +1374,6 @@ msgstr "يجري التحقق من حالة تسجيل الدخول"
 
 msgid "Checking your GitHub connection"
 msgstr "يجري التحقق من اتصالك بـ GitHub"
-
-msgid "Checking..."
-msgstr "يجري التحقق..."
 
 msgid "Checking…"
 msgstr ""
@@ -1642,15 +1618,6 @@ msgstr "ربط مستودع موجود"
 msgid "Connect GitHub"
 msgstr "ربط GitHub"
 
-msgid "Connect GitHub to continue."
-msgstr "اربط GitHub للمتابعة."
-
-msgid "Connect this project to GitHub to share."
-msgstr "اربط هذا المشروع بـ GitHub للمشاركة."
-
-msgid "Connect to GitHub"
-msgstr "الاتصال بـ GitHub"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "الاتصال بخادم GitHub Enterprise"
 
@@ -1774,9 +1741,6 @@ msgstr ""
 msgid "Copy selected file or folder"
 msgstr "نسخ الملف أو المجلد المحدد"
 
-msgid "Copy share link"
-msgstr "نسخ رابط المشاركة"
-
 msgid "Copy source"
 msgstr "نسخ المصدر"
 
@@ -1786,14 +1750,8 @@ msgstr "انسخ عنصر شجرة الملفات المركَّز عليه لي
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Copying..."
-msgstr "يجري النسخ..."
-
 msgid "Could not complete delete"
 msgstr "تعذّر إتمام الحذف"
-
-msgid "Could not construct share URL."
-msgstr "تعذّر إنشاء رابط المشاركة."
 
 msgid "Could not copy full path"
 msgstr "تعذّر نسخ المسار الكامل"
@@ -1848,12 +1806,6 @@ msgstr ""
 
 msgid "Couldn't confirm the address."
 msgstr ""
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "تعذّر إنشاء رابط المشاركة. جرّب «تم» ثم أعد المشاركة."
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "تعذّر النسخ. حدد الرابط أعلاه لنسخه يدويًا."
 
 msgid "Couldn't create template: {error}"
 msgstr "تعذّر إنشاء القالب: {error}"
@@ -1921,9 +1873,6 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "تعذّر فتح المستند"
 
-msgid "Couldn't prepare this project for publish."
-msgstr "تعذّر تجهيز هذا المشروع للنشر."
-
 msgid "Couldn't publish the draft."
 msgstr ""
 
@@ -1932,9 +1881,6 @@ msgstr "تعذّرت إعادة قراءة الملفات. حاول مرة أخ�
 
 msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
 msgstr "تعذّر الوصول إلى خادم التعاون — {errorDetail}. جرّب <0>{cliCommand} status</0>."
-
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "تعذّر الوصول إلى GitHub. هل تعيد المحاولة؟"
 
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "تعذّر الوصول إلى الحافظة — السمة موجودة في المربع أدناه."
@@ -2080,9 +2026,6 @@ msgstr "إنشاء قالب"
 msgid "Create your first file"
 msgstr "أنشئ ملفك الأول"
 
-msgid "Created {owner}/{name}, push failed."
-msgstr "تم إنشاء {owner}/{name}، لكن فشل الدفع."
-
 msgid "Created {target}"
 msgstr "تم إنشاء {target}"
 
@@ -2226,9 +2169,6 @@ msgstr "وصف"
 
 msgid "Description"
 msgstr "الوصف"
-
-msgid "Description (optional)"
-msgstr "الوصف (اختياري)"
 
 msgid "Description for {field}"
 msgstr "وصف {field}"
@@ -3098,9 +3038,6 @@ msgstr "يجب أن يبدأ مسار المجلد بـ {documentPrefix} أو {r
 msgid "Folder properties"
 msgstr "خصائص المجلد"
 
-msgid "Folder share link copied."
-msgstr "تم نسخ رابط مشاركة المجلد."
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "الوجهة المجلدية: {linkTitle}. انقر لفتح النظرة العامة."
 
@@ -3154,9 +3091,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "لا يستطيع Git تتبع هذا المجلد — فهو فارغ أو يحتوي على ملفات متجاهَلة فقط. لن يعمل الرابط حتى تضيف مستندًا متتبَّعًا."
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "تعذّر على git المصادقة مع هذا المضيف. تحقق من مفتاح SSH أو بيانات الاعتماد المحفوظة التي يستخدمها git له."
 
@@ -3182,12 +3116,6 @@ msgstr "فشلت مصادقة GitHub. حاول تسجيل الدخول مرة أ
 msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
-
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "انتهت صلاحية الاتصال بـ GitHub. أعد الاتصال للمتابعة."
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "رفض GitHub الطلب. قد تحتاج إلى منح GitQuire إذنًا لـ {owner} من متصفحك."
 
 msgid "GitHub Enterprise Server hosts"
 msgstr "مضيفو GitHub Enterprise Server"
@@ -3423,17 +3351,11 @@ msgstr "خط أفقي يفصل بين الأقسام."
 msgid "Hotkeys"
 msgstr "اختصارات المفاتيح"
 
-msgid "How does sharing work?"
-msgstr "كيف تعمل المشاركة؟"
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "كيفية الإبلاغ عن مستندات المشروع المحلية والملفات والصور المفقودة في المشكلات وتشخيصات المحرر وعمليات التدقيق وأدوات الوكيل."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
-
-msgid "How to push manually"
-msgstr "كيفية الدفع يدويًا"
 
 msgid "How validation findings surface across the project."
 msgstr "كيف تظهر نتائج التحقق عبر المشروع."
@@ -3456,8 +3378,8 @@ msgstr "المعرّف: {0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "إذا وصل تحديث لشيء تحرّره، فأنت من يختار أي نسخة يُبقي، مثل تعارض الدمج."
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "إذا كنت تستخدم GitHub Enterprise Server، فأضف مضيفه هنا حتى يتمكن GitQuire من تسجيل الدخول، والتحقق من إذن الدفع، وإنشاء روابط مشاركة للمستودعات المستضافة عليه."
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "إذا كنت تستخدم GitHub Enterprise Server، فأضف مضيفه هنا حتى يتمكن GitQuire من تسجيل الدخول والتحقق من إذن الدفع للمستودعات المستضافة عليه."
 
 msgid "Ignore broken links in log.md"
 msgstr "تجاهل الروابط المعطلة في log.md"
@@ -3750,17 +3672,11 @@ msgstr "السطر {displayLine}"
 msgid "Link"
 msgstr "رابط"
 
-msgid "Link copied."
-msgstr "تم نسخ الرابط."
-
 msgid "Link preview settings not yet loaded — try again in a moment"
 msgstr "لم تُحمَّل إعدادات معاينة الروابط بعد — أعد المحاولة بعد قليل"
 
 msgid "Link previews"
 msgstr "معاينات الروابط"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "الرابط جاهز، لكن تعذّر نسخه إلى الحافظة."
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -3896,9 +3812,6 @@ msgstr "يجري تحميل القوالب"
 
 msgid "Loading timeline history"
 msgstr "يجري تحميل سجل الخط الزمني"
-
-msgid "Loading..."
-msgstr "يجري التحميل..."
 
 msgid "Loading…"
 msgstr ""
@@ -4725,9 +4638,6 @@ msgstr "على {host}"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "Only collaborators"
-msgstr "المتعاونون فقط"
-
 msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr ""
 
@@ -4781,12 +4691,6 @@ msgstr ""
 
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "افتح <0><1>{verificationUri}</1><2/></0> وأدخل هذا الرمز:"
-
-msgid "Open a doc to share its URL."
-msgstr "افتح مستندًا لمشاركة رابطه."
-
-msgid "Open a project first."
-msgstr "افتح مشروعًا أولًا."
 
 msgid "Open a project to edit."
 msgstr "افتح مشروعًا للتحرير."
@@ -4953,9 +4857,6 @@ msgstr ""
 msgid "Overlapping edits"
 msgstr "تعديلات متداخلة"
 
-msgid "Owner"
-msgstr "المالك"
-
 msgid "Page"
 msgstr "صفحة"
 
@@ -5109,9 +5010,6 @@ msgstr "خاص بهذا الجهاز. ينطبق على كل مشروع تفتح
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr ""
 
-msgid "Pick a name"
-msgstr "اختر اسمًا"
-
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "اختر لوحة للوضع الفاتح وأخرى للوضع الداكن. يختار إعداد السمة في «التفضيلات» بينهما — وعلى “النظام”، يختار نظام تشغيلك."
 
@@ -5163,9 +5061,6 @@ msgstr "التفضيلات"
 msgid "Preparing search"
 msgstr "يجري تحضير البحث"
 
-msgid "Preparing share URL..."
-msgstr "يجري تحضير رابط المشاركة..."
-
 msgid "Present"
 msgstr ""
 
@@ -5184,9 +5079,6 @@ msgstr "اضغط مفتاح المسافة لالتقاط علامة تبويب.
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "اضغط على الشمس أو القمر بجوار «مخصص» أعلاه لاستخدام هذه السمة."
 
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "لا تستطيع متصفحات المعاينة النسخ تلقائيًا. استخدم Cmd/Ctrl+C على الرابط أعلاه، أو افتح OK في تطبيق سطح المكتب."
-
 msgid "Preview of {filename}"
 msgstr "معاينة {filename}"
 
@@ -5204,9 +5096,6 @@ msgstr "التطابق السابق"
 
 msgid "Previous slide"
 msgstr ""
-
-msgid "Private"
-msgstr "خاص"
 
 msgid "Problem indicators in the file explorer"
 msgstr "مؤشرات المشكلات في مستعرض الملفات"
@@ -5274,17 +5163,11 @@ msgstr "توفّره واجهة GitHub CLI (<0>gh</0>) على هذا الجها�
 msgid "provisional"
 msgstr "مؤقت"
 
-msgid "Public"
-msgstr "عام"
-
 msgid "Publish"
 msgstr "نشر"
 
 msgid "Publish \"{0}\"?"
 msgstr ""
-
-msgid "Publish to GitHub"
-msgstr "النشر على GitHub"
 
 msgid "Published"
 msgstr "منشور"
@@ -5297,9 +5180,6 @@ msgstr "نُشر على {host}"
 
 msgid "Published or discarded"
 msgstr ""
-
-msgid "Publishing..."
-msgstr "يجري النشر..."
 
 msgid "Publishing…"
 msgstr ""
@@ -5328,9 +5208,6 @@ msgstr "قد تستبدل عمليات السحب تعديلات غير مودع
 msgid "Push"
 msgstr "دفع"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "ادفع الفرع {branch} إلى GitHub قبل المشاركة."
-
 msgid "Push failed — check the server logs for details."
 msgstr "فشل الدفع — راجع سجلات الخادم للتفاصيل."
 
@@ -5342,9 +5219,6 @@ msgstr "دفع تعديلاتي كل"
 
 msgid "Push skips"
 msgstr "الدفع يتخطى"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "ادفع هذا الفرع إلى GitHub قبل المشاركة."
 
 msgid "Pushed {pushed}"
 msgstr "تم الدفع {pushed}"
@@ -5604,9 +5478,6 @@ msgstr "قد تستمر المستودعات التي استنسختها بال�
 msgid "Repository"
 msgstr "المستودع"
 
-msgid "Repository name"
-msgstr "اسم المستودع"
-
 msgid "Repository not found"
 msgstr "لم يُعثر على المستودع"
 
@@ -5702,9 +5573,6 @@ msgstr "تمت الاستعادة إلى نسخة {0}"
 
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "النتائج محدودة — تحتوي مساحة العمل هذه على ملفات أكثر مما يستطيع البحث فهرسته. قد يكون الملف المفقود أثرًا للحد، لا خطأً إملائيًا."
-
-msgid "Retry push"
-msgstr "إعادة محاولة الدفع"
 
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "أعد استخدام تبويب واحد عند التنقل بالنقر في الأشرطة الجانبية. عند التعطيل، تُفتح كل نقرة في تبويبها الخاص."
@@ -6015,9 +5883,6 @@ msgstr ""
 msgid "Set it up on its own page under Plugins."
 msgstr "أعدّه في صفحته الخاصة تحت «الإضافات»."
 
-msgid "Set up syncing"
-msgstr "إعداد المزامنة"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "اضبط مكان تخزين الملفات الملصوقة والمفلَتة."
 
@@ -6048,29 +5913,11 @@ msgstr "تغيّرت الإعدادات في {fileName} في مزامنة وأص
 msgid "Settings sections"
 msgstr "أقسام الإعدادات"
 
-msgid "Share"
-msgstr "مشاركة"
-
-msgid "Share doc"
-msgstr "مشاركة المستند"
-
-msgid "Share folder"
-msgstr "مشاركة المجلد"
-
-msgid "Share URL"
-msgstr "رابط المشاركة"
-
 msgid "Shared default"
 msgstr "الافتراضي المشترك"
 
 msgid "Shared repositories"
 msgstr "المستودعات المشتركة"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "تتطلب مشاركة مستند مستودع GitHub. أنشئ واحدًا لهذا المشروع."
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "لا تدعم المشاركة سوى المستودعات البعيدة على GitHub."
 
 msgid "Shell session"
 msgstr "جلسة Shell"
@@ -6420,9 +6267,6 @@ msgstr "تبديل موضعي الشريط الجانبي للملفات ولو�
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "بدّل بين المحرر المرئي ومحرر المصدر مع الاحتفاظ بموضعك."
 
-msgid "Switch to a branch to share."
-msgstr "انتقل إلى أحد الفروع للمشاركة."
-
 msgid "Switch to Auto (Pull only)"
 msgstr "التبديل إلى تلقائي (سحب فقط)"
 
@@ -6440,9 +6284,6 @@ msgstr "المزامنة والمشاركة"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "فشلت المزامنة — راجع سجلات الخادم للتفاصيل."
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "المزامنة تفشل. راجع حالة المزامنة للتفاصيل."
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "المزامنة متوقفة مؤقتًا لأن التغييرات الواردة تترك رابطًا رمزيًا يشير إلى خارج المستودع أو إلى ملفات خاصة، أو بوجهة لا يمكن التحقق منها. اطلب ممن دفعها إصلاح الرابط، أو حدّث Git إذا كان إصدارك أقدم من 2.38. بعد ذلك تُستأنف المزامنة التلقائية؛ وفي الوضع اليدوي، اسحب مرة أخرى."
@@ -6467,9 +6308,6 @@ msgstr ""
 
 msgid "Sync mode"
 msgstr "وضع المزامنة"
-
-msgid "Sync now"
-msgstr "المزامنة الآن"
 
 msgid "Sync paused"
 msgstr "المزامنة موقوفة مؤقتًا"
@@ -6503,12 +6341,6 @@ msgstr "متزامن من القرص"
 
 msgid "Synced version"
 msgstr "النسخة المتزامنة"
-
-msgid "Synced. The link is up to date."
-msgstr "تمت المزامنة. الرابط محدَّث."
-
-msgid "Syncing"
-msgstr "تجري المزامنة"
 
 msgid "System"
 msgstr "النظام"
@@ -6903,15 +6735,6 @@ msgstr "تمت إزالة هذا المكوّن."
 msgid "This doc"
 msgstr "هذا المستند"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "يحتوي هذا المستند على تغييرات غير مدفوعة. سيرى المستلمون آخر نسخة مدفوعة."
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "لم يُزامَن هذا المستند مع GitHub بعد. سيعمل الرابط بعد المزامنة التالية."
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "هذا المستند ليس على GitHub بعد. لن يعمل الرابط حتى يُدفع."
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "هذا المستند نشط بالفعل في المحرر. استخدم «فتح» لطي الرسم البياني."
 
@@ -6951,20 +6774,8 @@ msgstr "تم حذف هذا الملف على الفرع الحالي (تعارض
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "تم حذف هذا الملف على الفرع الوارد (تعارض تعديل/حذف)."
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "يحتوي هذا المجلد على تغييرات غير مدفوعة. سيرى المستلمون آخر نسخة مدفوعة."
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "لم يُزامَن هذا المجلد مع GitHub بعد. سيعمل الرابط بعد المزامنة التالية."
-
 msgid "This folder is empty."
 msgstr "هذا المجلد فارغ."
-
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "هذا المجلد ليس على GitHub بعد. لن يعمل الرابط حتى يُدفع."
-
-msgid "This GitHub URL can't be shared."
-msgstr "لا يمكن مشاركة عنوان URL هذا على GitHub."
 
 msgid "This is not a web address. Paste the whole webhook address."
 msgstr ""
@@ -7022,9 +6833,6 @@ msgstr "يزيل هذا {path} نهائيًا. ستفشل الوكلاء الت�
 
 msgid "This project"
 msgstr "هذا المشروع"
-
-msgid "This project has no GitHub remote."
-msgstr "لا يملك هذا المشروع أي مستودع بعيد على GitHub."
 
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "يعيش هذا المشروع على هذا الجهاز وحده. اربطه بـ GitHub لنسخه احتياطيًا ومشاركته مع آخرين."
@@ -7428,9 +7236,6 @@ msgstr "استخدام {0} للوضع الفاتح النشط"
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "استخدم {filenameVariable} مرة واحدة على الأكثر في كل اسم مجلد."
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr ""
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "استخدم الامتداد .yaml أو .yml بأحرف صغيرة"
 
@@ -7509,9 +7314,6 @@ msgstr ""
 msgid "Vimeo video player"
 msgstr ""
 
-msgid "Visibility"
-msgstr "الظهور"
-
 msgid "Visual"
 msgstr "مرئي"
 
@@ -7560,9 +7362,6 @@ msgstr "تعذّر التحقق من اتصالك بـ GitHub."
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr ""
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "سننشئ مستودعًا ونبدأ المزامنة — بلا حاجة إلى طرفية."
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "سننشئ معرّف سمة آمنًا من هذا الاسم."
 
@@ -7578,9 +7377,6 @@ msgstr "ما الذي يُنشأ"
 
 msgid "What is a starter pack?"
 msgstr "ما حزمة البداية؟"
-
-msgid "What is this knowledge base for?"
-msgstr "ما الغرض من قاعدة المعرفة هذه؟"
 
 msgid "What should reviewers look at?"
 msgstr ""
@@ -7654,9 +7450,6 @@ msgstr "رابط ويكي"
 msgid "Wiki link suggestions"
 msgstr "اقتراحات روابط الويكي"
 
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "سيُنشأ باسم <0>{sanitizedName}</0>"
-
 msgid "Will notify: {0}"
 msgstr ""
 
@@ -7720,9 +7513,6 @@ msgstr "ليس لديك إذن بالدفع إلى هذا المستودع."
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "ليست لديك صلاحية الدفع إلى هذا المستودع. تلقائي (سحب فقط) يمكنه مع ذلك إبقاء نسختك محدثة."
 
-msgid "You don't have write access to this repo."
-msgstr "ليس لديك صلاحية الكتابة في هذا المستودع."
-
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
@@ -7765,9 +7555,6 @@ msgstr "انتهت صلاحية جلسة GitHub لديك — سجّل الدخو
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "ينقص رمز GitHub لديك نطاقات مطلوبة. حاول تسجيل الدخول مرة أخرى."
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "أصبحت قاعدة معرفتك على GitHub في <0>{ownerLogin}/{repoName}</0>."
-
 msgid "Your last open document couldn't be restored."
 msgstr "تعذّر استعادة آخر مستند مفتوح لديك."
 
@@ -7779,9 +7566,6 @@ msgstr "عنوان URL البعيد لديك يشير إلى {declaredLogin}، �
 
 msgid "Your settings could not be saved."
 msgstr ""
-
-msgid "Your share link is ready below."
-msgstr "رابط المشاركة الخاص بك جاهز أدناه."
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr ""

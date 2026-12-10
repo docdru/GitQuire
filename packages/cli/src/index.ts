@@ -12,20 +12,7 @@ export {
 export { runStop } from './commands/stop.ts';
 export { type LoadConfigResult, loadConfig } from './config/loader.ts';
 export { type PreviewResult, previewContent } from './content/preview.ts';
-export {
-  type ExpectedShareRepo,
-  type ShareFolderValidationResult,
-  validateLocalFolderForShare,
-} from './github/folder-validator.ts';
-export {
-  type ParsedGitHubBlobUrl,
-  type ParsedGitHubShareTarget,
-  type ParsedGitHubTreeUrl,
-  parseGitHubBlobUrl,
-  parseGitHubShareUrl,
-  parseGitHubTreeUrl,
-  parseGitUrl,
-} from './github/url.ts';
+export { parseGitUrl } from './github/url.ts';
 export {
   type ResolveProjectRootOptions,
   type ResolveProjectRootResult,
