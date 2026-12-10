@@ -5,7 +5,7 @@ import {
   draftsTouching,
   fetchDrafts,
   resolveConflict,
-  reviewState,
+  reviewOverview,
 } from './drafts-api';
 
 function draft(overrides: Partial<DraftSummary>): DraftSummary {
@@ -40,12 +40,23 @@ describe('drafts helpers', () => {
     expect(draftsTouching([a, b], null)).toEqual([]);
   });
 
-  test('summarises reviews, a request for changes wins', () => {
+  test('sums up reviews from the server, or from the verdicts when the server has none', () => {
     const approved = { login: 'b', verdict: 'approved' as const, note: '', at: '' };
     const changes = { login: 'c', verdict: 'changes' as const, note: '', at: '' };
-    expect(reviewState(draft({}))).toBe('none');
-    expect(reviewState(draft({ reviews: [approved] }))).toBe('approved');
-    expect(reviewState(draft({ reviews: [approved, changes] }))).toBe('changes');
+    const comment = { login: 'd', verdict: 'comment' as const, note: '', at: '', atSha: 'abc' };
+    expect(reviewOverview(draft({}))).toEqual({
+      approvals: 0,
+      staleApprovals: 0,
+      changes: 0,
+      openThreads: 0,
+      requested: false,
+    });
+    expect(reviewOverview(draft({ reviews: [approved, changes, comment] }))).toMatchObject({
+      approvals: 1,
+      changes: 1,
+    });
+    const review = { approvals: 2, staleApprovals: 1, changes: 0, openThreads: 3, requested: true };
+    expect(reviewOverview(draft({ reviews: [approved], review }))).toBe(review);
   });
 
   test('builds the resolved page from the chosen texts', () => {

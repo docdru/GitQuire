@@ -1,6 +1,6 @@
 import { formatRelativeAge } from '@gitquire/core/utils/relative-time';
 import { useLingui } from '@lingui/react/macro';
-import { Check, ExternalLink, Plus } from 'lucide-react';
+import { ExternalLink, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,15 +12,17 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { type DraftSummary, isOpenDraft, reviewState } from '@/lib/gitquire/drafts-api';
+import { type DraftSummary, isOpenDraft } from '@/lib/gitquire/drafts-api';
 import { refreshDrafts, useDraftState } from '@/lib/gitquire/drafts-store';
 import { draftWaitingForMe } from '@/lib/gitquire/proposals-api';
 import { useProposals } from '@/lib/gitquire/proposals-store';
 import { useHostLabel } from '@/lib/gitquire/repository';
 import { cn } from '@/lib/utils';
+import { openReview } from '../gitquire-review/review-view-store';
 import { switchView } from './draft-actions';
 import { closeDraftDialog, openDraftDialog } from './draft-dialogs-store';
 import { ProposalCard } from './ProposalCard';
+import { ReviewSummary } from './ReviewSummary';
 
 type OverviewTab = 'waiting' | 'open' | 'closed';
 
@@ -169,7 +171,6 @@ function DraftCard({ draft, viewing }: { draft: DraftSummary; viewing: boolean }
   const { t } = useLingui();
   const host = useHostLabel();
   const open = draft.status === 'draft' || draft.status === 'review';
-  const verdict = reviewState(draft);
   const who = draft.agent
     ? t`Claude, for ${draft.author.name ?? draft.author.login}`
     : (draft.author.name ?? draft.author.login);
@@ -177,15 +178,12 @@ function DraftCard({ draft, viewing }: { draft: DraftSummary; viewing: boolean }
     .map((login) => `@${login}`)
     .join(', ');
   const publisher = draft.closedBy?.name ?? draft.closedBy?.login;
-  const approvers = draft.reviews
-    .filter((review) => review.verdict === 'approved')
-    .map((review) => review.name ?? review.login)
-    .join(', ');
   return (
     <article
       className={cn(
         'flex flex-col gap-1.5 rounded-md border bg-background p-2.5 text-sm shadow-xs',
         viewing && 'border-warning',
+        !viewing && open && draft.review?.requested === true && 'border-primary',
       )}
     >
       <div className="font-medium leading-snug">{draft.title}</div>
@@ -208,14 +206,7 @@ function DraftCard({ draft, viewing }: { draft: DraftSummary; viewing: boolean }
       {waitingFor !== '' && draft.status === 'review' ? (
         <div className="text-xs">{t`Asked: ${waitingFor}`}</div>
       ) : null}
-      {verdict === 'approved' ? (
-        <div className="flex items-center gap-1 text-xs text-success">
-          <Check aria-hidden="true" className="size-3.5" />
-          {t`Approved by ${approvers}`}
-        </div>
-      ) : verdict === 'changes' ? (
-        <div className="text-xs text-destructive">{t`Changes requested`}</div>
-      ) : null}
+      <ReviewSummary draft={draft} />
       <div className="flex flex-wrap gap-1 pt-1">
         {open ? (
           viewing ? (
@@ -225,6 +216,18 @@ function DraftCard({ draft, viewing }: { draft: DraftSummary; viewing: boolean }
               {t`Open`}
             </Button>
           )
+        ) : null}
+        {open && draft.pages.length > 0 ? (
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              closeDraftDialog();
+              openReview(draft.slug);
+            }}
+          >
+            {t`Review`}
+          </Button>
         ) : null}
         {draft.pullUrl !== null ? (
           <Button size="sm" variant="ghost" asChild>

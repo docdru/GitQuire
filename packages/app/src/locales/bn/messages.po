@@ -100,8 +100,20 @@ msgstr "(রুট)"
 msgid "(some may already be hidden by other rules)"
 msgstr "(কিছু হয়তো অন্য নিয়মে আগেই লুকানো আছে)"
 
+msgid "{0, plural, one {# approval} other {# approvals}}"
+msgstr ""
+
+msgid "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
+msgstr ""
+
+msgid "{0, plural, one {# asked for changes} other {# asked for changes}}"
+msgstr ""
+
 msgid "{0, plural, one {# backlink} other {# backlinks}}"
 msgstr "{0, plural, one {# ব্যাকলিংক} other {# ব্যাকলিংক}}"
+
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr ""
 
 msgid "{0, plural, one {# doc} other {# docs}}"
 msgstr "{0, plural, one {# নথি} other {# নথি}}"
@@ -127,6 +139,9 @@ msgstr ""
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
+msgid "{0, plural, one {# open} other {# open}}"
+msgstr ""
+
 msgid "{0, plural, one {# option set} other {# options set}}"
 msgstr "{0, plural, one {# বিকল্প নির্ধারিত} other {# বিকল্প নির্ধারিত}}"
 
@@ -138,6 +153,9 @@ msgstr "{0, plural, one {প্রাকদর্শনের নিরাপত
 
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# ফলাফল} other {# ফলাফল}}"
+
+msgid "{0, plural, one {# suggested change} other {# suggested changes}}"
+msgstr ""
 
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, one {#টি টেমপ্লেট আছে} other {#টি টেমপ্লেট আছে}}"
@@ -234,6 +252,9 @@ msgstr "{ahead} এগিয়ে"
 
 msgid "{ahead} ahead, {behind} behind"
 msgstr "{ahead} এগিয়ে, {behind} পিছিয়ে"
+
+msgid "{author} is asked to change the draft before it is published."
+msgstr ""
 
 msgid "{basename} — text editor"
 msgstr "{basename} — টেক্সট সম্পাদক"
@@ -557,6 +578,9 @@ msgstr ""
 msgid "@{login} ({open} open)"
 msgstr ""
 
+msgid "@{login} is asked to look again."
+msgstr ""
+
 msgid "@anna @ben"
 msgstr ""
 
@@ -819,6 +843,9 @@ msgstr "একটি হোস্ট যোগ করুন"
 msgid "Add a key"
 msgstr "একটি কী যোগ করুন"
 
+msgid "Add a note (optional)"
+msgstr ""
+
 msgid "Add a property"
 msgstr "একটি প্রপার্টি যোগ করুন"
 
@@ -1029,6 +1056,9 @@ msgstr "আগে থেকেই একটি git রিপোজিটরি �
 msgid "Already open"
 msgstr "আগে থেকেই খোলা"
 
+msgid "Also added to the pull request on {host}, as a comment from GitQuire that names you."
+msgstr ""
+
 msgid "also on {host}"
 msgstr ""
 
@@ -1104,19 +1134,10 @@ msgstr "আপনার পরিবর্তন প্রয়োগ করা
 msgid "Approve"
 msgstr "অনুমোদন করুন"
 
-msgid "Approve \"{0}\""
-msgstr ""
-
 msgid "approved"
 msgstr ""
 
-msgid "Approved"
-msgstr "অনুমোদিত"
-
 msgid "approved an earlier version"
-msgstr ""
-
-msgid "Approved by {approvers}"
 msgstr ""
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
@@ -1170,16 +1191,25 @@ msgstr ""
 msgid "Ask the AI chat about this page…"
 msgstr ""
 
+msgid "Ask to look again"
+msgstr ""
+
 msgid "asked for changes"
 msgstr ""
 
 msgid "asked for changes on an earlier version"
 msgstr ""
 
+msgid "asked to look again"
+msgstr ""
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
-msgid "asks you to review \"{0}\""
+msgid "asks you to look again at \"{draftTitle}\""
+msgstr ""
+
+msgid "asks you to review \"{draftTitle}\""
 msgstr ""
 
 msgid "Asset"
@@ -1195,6 +1225,9 @@ msgid "Asset: {title}"
 msgstr "সম্পদ: {title}"
 
 msgid "assistant"
+msgstr ""
+
+msgid "assistant for {person}"
 msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
@@ -1471,9 +1504,6 @@ msgstr ""
 
 msgid "Changed since your last look:"
 msgstr ""
-
-msgid "Changes requested"
-msgstr "পরিবর্তন চাওয়া হয়েছে"
 
 msgid "Changes save automatically to this theme."
 msgstr "পরিবর্তনগুলি এই থিমে স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।"
@@ -2048,6 +2078,9 @@ msgstr "অন্য পাতাগুলোতে নতুন নাম দ�
 
 msgid "Could not update sidebar settings"
 msgstr "সাইডবারের সেটিং হালনাগাদ করা যায়নি"
+
+msgid "Couldn't ask for another look."
+msgstr ""
 
 msgid "Couldn't cancel."
 msgstr ""
@@ -4186,9 +4219,6 @@ msgstr "{title} সম্পর্কে আরও জানুন"
 msgid "Leave the broken links written inside a log.md or log.mdx at any folder depth out of Problems, file explorer indicators, editor diagnostics, audits, and agent write advisories. What counts is the file a link is written in, not the file it points at, and LOG.md is an ordinary document. The Links panel and the editor still show them."
 msgstr "ফোল্ডারের যেকোনো গভীরতায় থাকা log.md বা log.mdx-এর ভেতরে লেখা ভাঙা লিংকগুলোকে সমস্যা, ফাইল এক্সপ্লোরারের সূচক, এডিটরের ডায়াগনস্টিক, অডিট এবং এজেন্ট লেখার পরামর্শ থেকে বাদ দিন। লিংকটি কোন ফাইলে লেখা হয়েছে সেটিই বিবেচ্য, এটি যে ফাইলকে নির্দেশ করে সেটি নয়; আর LOG.md একটি সাধারণ ডকুমেন্ট। লিংক প্যানেল ও এডিটরে এগুলো তবু দেখা যায়।"
 
-msgid "Let {0} know the draft looks good."
-msgstr ""
-
 msgid "Let an AI assistant work in this wiki with you. Its edits appear live for everyone and are committed with you as the author, and it sees the open comment threads on each page."
 msgstr ""
 
@@ -5146,6 +5176,9 @@ msgstr ""
 msgid "No value"
 msgstr ""
 
+msgid "No verdict. {author} sees your comments."
+msgstr ""
+
 msgid "No workspace"
 msgstr "কোনো ওয়ার্কস্পেস নেই"
 
@@ -5435,6 +5468,9 @@ msgid "Open the insert menu in an empty or active text position."
 msgstr "কোনো খালি বা সক্রিয় লেখার অবস্থানে সন্নিবেশ মেনু খুলুন।"
 
 msgid "Open the page at this mention"
+msgstr ""
+
+msgid "Open the review."
 msgstr ""
 
 msgid "Open this document in the editor and collapse the graph."
@@ -6495,7 +6531,7 @@ msgstr "আবার লোড করার আগে আপনার সম্�
 msgid "Saving…"
 msgstr ""
 
-msgid "Say what should change. For a specific sentence, you can also leave a comment on the page."
+msgid "Say what should change"
 msgstr ""
 
 msgid "schema {deleteTarget}"
@@ -8573,6 +8609,9 @@ msgstr "গতকাল"
 msgid "you"
 msgstr ""
 
+msgid "You are fine with publishing this draft."
+msgstr ""
+
 msgid "You are here"
 msgstr ""
 
@@ -8606,6 +8645,18 @@ msgstr "এই রিপোজিটরিতে আপনার লেখার
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
+msgid "You left {comments} and {suggestions}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left {comments}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left {suggestions}. They are already visible to {author}."
+msgstr ""
+
+msgid "You left no comments. {author} sees your verdict and note."
+msgstr ""
+
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "আপনি <0>{filePath}</0> স্থানীয়ভাবে বদলেছেন, কিন্তু সেটি আপস্ট্রিমে মুছে ফেলা হয়েছিল।"
 
@@ -8633,7 +8684,7 @@ msgstr "আপনার পরিবর্তন এখনও সংরক্ষ
 msgid "Your chats (kept {0} days)"
 msgstr ""
 
-msgid "Your comments are already sent. Say what you think of \"{title}\" overall."
+msgid "Your comments are already sent."
 msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."

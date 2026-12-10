@@ -6,10 +6,13 @@ import type { DraftSummary } from '@/lib/gitquire/drafts-api';
 import { cn } from '@/lib/utils';
 import { StatusPill } from '../gitquire-drafts/StatusPill';
 import { ReviewAvatar } from './ReviewAvatar';
-import type { ReviewerChip } from './review-model';
+import { canAskAgain, type ReviewerChip } from './review-model';
 
 function ChipVerdict({ chip }: { chip: ReviewerChip }) {
   const { t } = useLingui();
+  if (chip.askedAgain && chip.kind !== 'requested') {
+    return <span className="text-muted-foreground">{t`asked to look again`}</span>;
+  }
   if (chip.kind === 'approved') {
     return chip.stale ? (
       <span className="text-muted-foreground">{t`approved an earlier version`}</span>
@@ -31,7 +34,13 @@ function ChipVerdict({ chip }: { chip: ReviewerChip }) {
   return <span className="text-muted-foreground">{t`requested`}</span>;
 }
 
-export function ReviewerChips({ chips }: { chips: readonly ReviewerChip[] }) {
+export function ReviewerChips({
+  chips,
+  onAskAgain,
+}: {
+  chips: readonly ReviewerChip[];
+  onAskAgain?: (login: string) => void;
+}) {
   const { t } = useLingui();
   if (chips.length === 0) return null;
   return (
@@ -49,6 +58,17 @@ export function ReviewerChips({ chips }: { chips: readonly ReviewerChip[] }) {
           <ReviewAvatar login={chip.login} name={chip.name} />
           <span>{chip.me ? t`you` : chip.login}</span>
           <ChipVerdict chip={chip} />
+          {onAskAgain !== undefined && canAskAgain(chip) ? (
+            <Button
+              type="button"
+              variant="link"
+              size="sm"
+              className="h-auto p-0 text-xs"
+              onClick={() => onAskAgain(chip.login)}
+            >
+              {t`Ask to look again`}
+            </Button>
+          ) : null}
         </li>
       ))}
     </ul>
@@ -62,6 +82,7 @@ export function ReviewHeader({
   canFinish,
   onBack,
   onFinish,
+  onAskAgain,
 }: {
   draft: DraftSummary;
   chips: readonly ReviewerChip[];
@@ -69,6 +90,7 @@ export function ReviewHeader({
   canFinish: boolean;
   onBack: () => void;
   onFinish: () => void;
+  onAskAgain?: (login: string) => void;
 }) {
   const { t } = useLingui();
   const title = draft.title;
@@ -101,7 +123,7 @@ export function ReviewHeader({
         {t`by ${author}`} · {pages}
       </span>
       <div className="ms-auto flex flex-wrap items-center gap-2">
-        <ReviewerChips chips={chips} />
+        <ReviewerChips chips={chips} {...(onAskAgain === undefined ? {} : { onAskAgain })} />
         <Button type="button" variant="ghost" onClick={onBack}>
           {t`Back to the draft`}
         </Button>

@@ -72,6 +72,12 @@ export interface ReviewerChip {
   kind: VerdictKind | 'requested';
   stale: boolean;
   me: boolean;
+  askedAgain: boolean;
+}
+
+export function canAskAgain(chip: ReviewerChip): boolean {
+  if (chip.me || chip.askedAgain) return false;
+  return (chip.kind === 'approved' && chip.stale) || chip.kind === 'changes';
 }
 
 function sameLogin(a: string, b: string): boolean {
@@ -100,12 +106,22 @@ export function reviewerChips(
     kind: verdict.verdict,
     stale: verdict.stale,
     me: sameLogin(verdict.login, me),
+    askedAgain: draft.requests.some(
+      (request) =>
+        request.at > verdict.at && request.logins.some((login) => sameLogin(login, verdict.login)),
+    ),
   }));
   for (const request of draft.requests) {
     for (const login of request.logins) {
       if (sameLogin(login, draft.author.login)) continue;
       if (chips.some((chip) => sameLogin(chip.login, login))) continue;
-      chips.push({ login, kind: 'requested', stale: false, me: sameLogin(login, me) });
+      chips.push({
+        login,
+        kind: 'requested',
+        stale: false,
+        me: sameLogin(login, me),
+        askedAgain: false,
+      });
     }
   }
   return chips;

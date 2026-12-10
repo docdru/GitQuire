@@ -14,12 +14,13 @@ import {
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import {
+  askToLookAgain,
   type DraftSummary,
   fetchDraftChanges,
   isOpenDraft,
   type PageChange,
 } from '@/lib/gitquire/drafts-api';
-import { useDraftState } from '@/lib/gitquire/drafts-store';
+import { refreshDrafts, useDraftState } from '@/lib/gitquire/drafts-store';
 import {
   isProposalSlug,
   type ProposalSummary,
@@ -48,7 +49,12 @@ import { ReviewPageList } from './ReviewPageList';
 import { type PhoneSheet, ReviewPhone } from './ReviewPhone';
 import type { ThreadActions } from './ReviewThreadCard';
 import { reviewerChips, withoutComment, withThread, withViewed } from './review-model';
-import { closeReview, openReviewFromAddress, useReviewSlug } from './review-view-store';
+import {
+  closeReview,
+  openReviewFromAddress,
+  takeFocusThread,
+  useReviewSlug,
+} from './review-view-store';
 
 const REFRESH_MS = 30_000;
 
@@ -165,6 +171,12 @@ function ReviewLoaded({
           if (stale || changes.current !== before) return;
           setState(review);
           setReviewMissing(false);
+          const wanted = takeFocusThread();
+          const focus = review.threads.find((thread) => thread.id === wanted);
+          if (focus !== undefined) {
+            setSelected(focus.path);
+            setActive(focus.id);
+          }
         },
         () => {
           if (stale || !first) return;
@@ -278,8 +290,23 @@ function ReviewLoaded({
 
   const chips = state === null ? [] : reviewerChips(state.verdicts, draft, me);
   const mine = draft.author.login.toLowerCase() === me.toLowerCase();
+  const askAgain =
+    mine && canAct && draft.status === 'review'
+      ? (login: string) => {
+          askToLookAgain(slug, [login], '').then(
+            () => {
+              toast.success(t`@${login} is asked to look again.`);
+              void refreshDrafts();
+            },
+            (failure: unknown) =>
+              toast.error(t`Couldn't ask for another look.`, {
+                description: failureCopy(failure),
+              }),
+          );
+        }
+      : undefined;
   const canFinish = canAct && !mine;
-  const page = pages?.find((entry) => entry.path === selected) ?? null;
+  const page = pages?.find((entry) => entry.path === selected) ?? pages?.[0] ?? null;
 
   let body: ReactNode;
   if (error !== null) {
@@ -365,6 +392,7 @@ function ReviewLoaded({
         canFinish={canFinish}
         onBack={back}
         onFinish={() => setFinishing(true)}
+        {...(askAgain === undefined ? {} : { onAskAgain: askAgain })}
       />
       {proposal === undefined ? null : <ProposalNotice proposal={proposal} />}
       {reviewMissing ? (
@@ -390,6 +418,7 @@ function ReviewLoaded({
       {finishing ? (
         <FinishReviewDialog
           draft={draft}
+          {...(state === null ? {} : { threads: state.threads })}
           onClose={() => setFinishing(false)}
           onDone={(verdicts) => {
             if (verdicts !== undefined) changed((value) => ({ ...value, verdicts }));

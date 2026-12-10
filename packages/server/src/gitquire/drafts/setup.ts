@@ -324,6 +324,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     runGit,
     log: deps.log,
     mirror: sync,
+    allDrafts: () => store.all(),
   });
   const http = createDraftsHttp({
     service,

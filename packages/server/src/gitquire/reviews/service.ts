@@ -4,11 +4,14 @@ import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { headSha as gitHead } from '../drafts/git-ops.ts';
 import { type DraftRecord, isOpen, isPagePath } from '../drafts/model.ts';
 import { DraftError, type DraftService } from '../drafts/service.ts';
+import { hostNames } from '../host/names.ts';
+import type { Mention } from '../mentions.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
 import {
   type AnchorInput,
   newId,
   type ReviewComment,
+  type ReviewOverview,
   type ReviewState,
   type ReviewThread,
   type StoredReviewComment,
@@ -16,6 +19,7 @@ import {
   type Verdict,
   type VerdictKind,
 } from './model.ts';
+import { reviewActivityMentions } from './notifications.ts';
 import { type ReviewStore, ReviewStoreFullError } from './store.ts';
 import type { HostVerdictRecord } from './sync-store.ts';
 
@@ -50,6 +54,8 @@ export interface ReviewServiceDeps {
   draftDir: (slug: string) => string;
   runGit: RunGit;
   log: GateLogger;
+  allDrafts?: () => readonly DraftRecord[];
+  idPrefix?: () => string;
   now?: () => Date;
   mirror?: ReviewMirror;
 }
@@ -76,6 +82,8 @@ export interface ReviewService {
   verdicts: (draft: DraftRecord) => Verdict[];
   setViewed: (slug: string, actor: ReviewActor, path: string, viewed: boolean) => ViewedState;
   headSha: (draft: DraftRecord) => string;
+  overview: (draft: DraftRecord, user: SessionUser) => ReviewOverview;
+  mentions: () => Mention[];
 }
 
 const MAX_THREADS_PER_DRAFT = 1000;
@@ -406,7 +414,44 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     return viewedState(draft, actor.user);
   }
 
+  function overview(draft: DraftRecord, user: SessionUser): ReviewOverview {
+    const all = isOpen(draft) ? verdicts(draft) : [];
+    const me = user.login.toLowerCase();
+    const mine = all.find((entry) => entry.login.toLowerCase() === me);
+    const asked = draft.requests
+      .filter((request) => request.logins.some((login) => login.toLowerCase() === me))
+      .map((request) => request.at)
+      .sort()
+      .at(-1);
+    const requested =
+      draft.status === 'review' &&
+      draft.author.id !== user.id &&
+      asked !== undefined &&
+      (mine === undefined || mine.at < asked);
+    return {
+      approvals: all.filter((entry) => entry.verdict === 'approved' && !entry.stale).length,
+      staleApprovals: all.filter((entry) => entry.verdict === 'approved' && entry.stale).length,
+      changes: all.filter((entry) => entry.verdict === 'changes').length,
+      openThreads: store
+        .allThreads()
+        .filter((thread) => thread.draft === draft.slug && thread.resolved === undefined).length,
+      requested,
+    };
+  }
+
+  function mentions(): Mention[] {
+    if (deps.allDrafts === undefined) return [];
+    return reviewActivityMentions({
+      drafts: deps.allDrafts(),
+      threads: store.allThreads(),
+      authorOf: store.authorOf,
+      idPrefix: (deps.idPrefix ?? (() => hostNames().idPrefix))(),
+    });
+  }
+
   return {
+    overview,
+    mentions,
     state,
     createThread,
     reply,

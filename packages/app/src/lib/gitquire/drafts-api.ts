@@ -11,9 +11,10 @@ interface DraftPerson {
 export interface DraftReview {
   login: string;
   name?: string;
-  verdict: 'approved' | 'changes';
+  verdict: 'approved' | 'changes' | 'comment';
   note: string;
   at: string;
+  atSha?: string;
 }
 
 interface ReviewRequest {
@@ -22,6 +23,15 @@ interface ReviewRequest {
   logins: string[];
   note: string;
   at: string;
+  again?: boolean;
+}
+
+export interface DraftReviewOverview {
+  approvals: number;
+  staleApprovals: number;
+  changes: number;
+  openThreads: number;
+  requested: boolean;
 }
 
 export interface ChangedPage {
@@ -41,6 +51,7 @@ export interface DraftSummary {
   pullUrl: string | null;
   reviews: DraftReview[];
   requests: ReviewRequest[];
+  review?: DraftReviewOverview;
   pages: ChangedPage[];
   agent: boolean;
   closedAt: string | null;
@@ -188,13 +199,13 @@ export function markDraft(slug: string, deps: ApiDeps = {}): Promise<DraftSummar
   return draftAction(slug, 'unready', {}, deps);
 }
 
-export function reviewDraft(
+export function askToLookAgain(
   slug: string,
-  verdict: DraftReview['verdict'],
+  logins: string[],
   note: string,
   deps: ApiDeps = {},
 ): Promise<DraftSummary> {
-  return draftAction(slug, 'review', { verdict, note }, deps);
+  return draftAction(slug, 'again', { logins, note }, deps);
 }
 
 export function publishDraft(slug: string, deps: ApiDeps = {}): Promise<DraftSummary> {
@@ -249,10 +260,17 @@ export function draftsTouching(
   );
 }
 
-export function reviewState(draft: Pick<DraftSummary, 'reviews'>): 'approved' | 'changes' | 'none' {
-  if (draft.reviews.some((review) => review.verdict === 'changes')) return 'changes';
-  if (draft.reviews.some((review) => review.verdict === 'approved')) return 'approved';
-  return 'none';
+export function reviewOverview(
+  draft: Pick<DraftSummary, 'reviews' | 'review'>,
+): DraftReviewOverview {
+  if (draft.review !== undefined) return draft.review;
+  return {
+    approvals: draft.reviews.filter((review) => review.verdict === 'approved').length,
+    staleApprovals: 0,
+    changes: draft.reviews.filter((review) => review.verdict === 'changes').length,
+    openThreads: 0,
+    requested: false,
+  };
 }
 
 export function resolveConflict(
