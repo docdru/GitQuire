@@ -256,18 +256,6 @@ msgstr "{conflictCount, plural, one {# conflict} other {# conflicts}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr "{count, plural, one {# dated page} other {# dated pages}}"
 
@@ -576,9 +564,6 @@ msgstr "<0>Mirror name not found.</0> No <1>{mirrorSourceTag}</1> exists in <2>{
 
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
-
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>Space</0> to jump · <1>↓</1> to duck"
 
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
@@ -1203,9 +1188,6 @@ msgstr "Bird wiki"
 
 msgid "Blank note"
 msgstr "Blank note"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "Block math equation rendered with KaTeX from a LaTeX source string."
@@ -2906,9 +2888,6 @@ msgstr "File drop zone"
 msgid "File duplicated"
 msgstr "File duplicated"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-
 msgid "File name"
 msgstr "File name"
 
@@ -3055,9 +3034,6 @@ msgstr "Full path"
 
 msgid "Full screen"
 msgstr "Full screen"
-
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "Game over · press <0>Space</0> to play again"
 
 msgid "General"
 msgstr "General"
@@ -3245,9 +3221,6 @@ msgstr "Heads up: editing any rule or option here creates a <0>.markdownlint.jso
 
 msgid "Hello, world!"
 msgstr "Hello, world!"
-
-msgid "HI"
-msgstr "HI"
 
 msgid "Hidden “{basename}”"
 msgstr "Hidden “{basename}”"
@@ -4179,9 +4152,6 @@ msgstr "network error (is `{cliCommand} start` running?)"
 msgid "New"
 msgstr "New"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "New best · press <0>Space</0> to play again"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "New changes from your remote appear in your copy automatically."
 
@@ -4620,9 +4590,6 @@ msgstr "Only markdown files"
 msgid "Only modified"
 msgstr "Only modified"
 
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 
@@ -5007,9 +4974,6 @@ msgstr "Plain"
 msgid "Plain text"
 msgstr "Plain text"
 
-msgid "Play Blob Run"
-msgstr "Play Blob Run"
-
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -5036,9 +5000,6 @@ msgstr "Present page"
 
 msgid "Presenting {title}"
 msgstr "Presenting {title}"
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "Press <0>Space</0> or tap the blob to start"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
@@ -6132,9 +6093,6 @@ msgstr "Source search"
 msgid "Source undo or redo"
 msgstr "Source undo or redo"
 
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "Space to jump, down arrow to duck. That is the whole game."
-
 msgid "Spending limit"
 msgstr "Spending limit"
 
@@ -7085,9 +7043,6 @@ msgstr "Unresolvable image {identity}. Go to reference."
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr "Unsupported extension .{extension}. Accepts: {accepted}."
-
-msgid "Unsupported file type: {fileType}."
-msgstr "Unsupported file type: {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr "Until then, mentions still go to {0}."

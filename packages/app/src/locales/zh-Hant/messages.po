@@ -256,18 +256,6 @@ msgstr "{conflictCount, plural, other {# 處衝突}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, other {# 個檔案有衝突}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} 超過 {capKb} KB，無法隨訊息傳送。請先加入專案，再用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} 超過 {capKb} KB，無法隨訊息傳送。只要檔案在專案中，就可以用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} 不是文字檔，無法隨訊息傳送。請先加入專案，再用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} 不是文字檔，無法隨訊息傳送。只要檔案在專案中，就可以用 @ 提及。}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -576,9 +564,6 @@ msgstr "<0>找不到鏡像名稱。</0><2>{src}</2> 中不存在 <1>{mirrorSourc
 
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>鏡像來源已移除。</0>文件 <1>{src}</1> 已無法使用。"
-
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>空白鍵</0>跳躍 · <1>↓</1>蹲下"
 
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>此頁面的即時引用過多。</0><1>{src}</1> 的此鏡像未載入。"
@@ -1203,9 +1188,6 @@ msgstr "鳥類維基"
 
 msgid "Blank note"
 msgstr "空白筆記"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "由 LaTeX 原始碼經 KaTeX 顯示的獨立數學公式。"
@@ -2906,9 +2888,6 @@ msgstr "檔案拖放區"
 msgid "File duplicated"
 msgstr "已建立檔案副本"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "檔案過大（{sizeKb} KB）— 每個附件上限為 {limitKb} KB。請裁切或縮小後再試一次。"
-
 msgid "File name"
 msgstr "檔案名稱"
 
@@ -3055,9 +3034,6 @@ msgstr "完整路徑"
 
 msgid "Full screen"
 msgstr ""
-
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "遊戲結束 · 按<0>空白鍵</0>再玩一次"
 
 msgid "General"
 msgstr "一般"
@@ -3245,9 +3221,6 @@ msgstr "提醒：在這裡編輯任何規則或選項，都會在你的專案中
 
 msgid "Hello, world!"
 msgstr "你好，世界！"
-
-msgid "HI"
-msgstr "最高"
 
 msgid "Hidden “{basename}”"
 msgstr "已隱藏「{basename}」"
@@ -4179,9 +4152,6 @@ msgstr "網路錯誤（`{cliCommand} start` 有在執行嗎？）"
 msgid "New"
 msgstr "新增"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "新紀錄 · 按<0>空白鍵</0>再玩一次"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "來自遠端的新變更會自動出現在你的副本裡。"
 
@@ -4620,9 +4590,6 @@ msgstr "只有 markdown 檔案"
 msgid "Only modified"
 msgstr "只顯示已修改的"
 
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "僅支援 PNG、JPEG、GIF 和 WebP 圖片（收到 {mimeType}）。"
-
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
 
@@ -5007,9 +4974,6 @@ msgstr "純文字"
 msgid "Plain text"
 msgstr "純文字"
 
-msgid "Play Blob Run"
-msgstr "玩 Blob Run"
-
 msgid "Plugins"
 msgstr "外掛"
 
@@ -5036,9 +5000,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "按<0>空白鍵</0>或點擊 blob 開始"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "按空白鍵拾取分頁。使用方向鍵在分頁列內移動，然後按空白鍵或 Enter 鍵放下。按 Shift+F10 或選單鍵開啟分頁的快顯功能表，其中包含分割、關閉、釘選等操作。"
@@ -6132,9 +6093,6 @@ msgstr "原始碼搜尋"
 msgid "Source undo or redo"
 msgstr "原始碼復原或重做"
 
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "空白鍵跳躍，下方向鍵蹲下。整個遊戲就這麼簡單。"
-
 msgid "Spending limit"
 msgstr ""
 
@@ -7085,9 +7043,6 @@ msgstr "無法解析圖片 {identity}。前往引用位置。"
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "不支援的檔案類型：{fileType}。"
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""

@@ -149,7 +149,6 @@ vi.doMock('@/components/PageListContext', () => ({
 }));
 
 vi.doMock('@/editor/DocumentContext', () => ({
-  useOpenBlobRunner: () => null,
   useDocumentContext: () => ({
     activeDocName,
     activeTarget,

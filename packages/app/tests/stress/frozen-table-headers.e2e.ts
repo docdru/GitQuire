@@ -339,9 +339,6 @@ test('no freeze before the table reaches the toolbar', async ({
   api,
   workerServer,
 }, testInfo) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('ok-acp-follow-file-v1', '0');
-  });
   await api.seedDocs([{ name: 'frozen-hdr-long-1', markdown: LONG_TABLE_MARKDOWN }]);
   await page.goto(`${workerServer.baseURL}/#/frozen-hdr-long-1`);
   await waitForActiveProviderSynced(page);

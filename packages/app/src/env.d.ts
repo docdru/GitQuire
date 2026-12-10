@@ -58,12 +58,6 @@ declare namespace globalThis {
         isSimulationSettled: () => boolean;
       }
     | undefined;
-  /**
-   * DEV-only: injects synthetic ACP thread frames at the socket boundary so a
-   * browser test can drive the real client, fold, and transcript renderer
-   * without an agent process. Tree-shaken from production bundles by the
-   * `import.meta.env.DEV` guard in `AgentThreadClientBinder.tsx`.
-   */
   var __providerPool: import('@/editor/provider-pool').ProviderPool | undefined;
   var __activeProvider: import('@hocuspocus/provider').HocuspocusProvider | null;
   /**

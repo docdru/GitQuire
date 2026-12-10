@@ -1,4 +1,3 @@
-import { MASCOT_EYES, MASCOT_OUTLINE_PATH } from '@gitquire/core/gitquire/mascot';
 import type { HostKind } from '../host/types.ts';
 import { escapeHtml, htmlDocument } from '../http-util.ts';
 import { ADMIN_STATUS_PAGE } from '../status/report.ts';
@@ -46,13 +45,6 @@ export const PAGE_BASE_STYLE = [
   'header{display:flex;align-items:center;gap:1rem}',
   'h1{margin:0;font-size:1.5rem;font-weight:300;letter-spacing:-.05em;line-height:1.2}',
   'header p{margin:.4rem 0 0;font-size:.875rem;color:var(--muted)}',
-  '.mascot{flex:none;user-select:none}',
-  '.mascot-body{fill:var(--blob);animation:mascot-squish 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}',
-  '.mascot-eye{fill:var(--blob);animation:mascot-blink 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}',
-  '.mascot-eye+.mascot-eye{animation-delay:.04s}',
-  '@keyframes mascot-blink{0%,28%,34%,100%{transform:scaleY(1)}30%,32%{transform:scaleY(.05)}}',
-  '@keyframes mascot-squish{0%,28%,38%,100%{transform:scale(1,1)}30%{transform:scale(1.02,.97)}33%{transform:scale(.99,1.02)}36%{transform:scale(1,1)}}',
-  '@media (prefers-reduced-motion:reduce){.mascot-body,.mascot-eye{animation:none}}',
   '.label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .75rem}',
   'footer{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.8rem;color:var(--muted);border-top:1px solid var(--border);padding-top:1rem}',
   'footer p{margin:0}',
@@ -79,12 +71,6 @@ const HOME_STYLE = `${PAGE_BASE_STYLE}${[
   '.add{border-style:dashed;align-items:center;justify-content:center;flex-direction:row;color:var(--muted);min-height:6.5rem;font-size:.9rem}',
   '.add span{font-size:1.25rem;line-height:1;margin-right:.4rem}',
 ].join('')}`;
-
-function mascotEye(cx: number): string {
-  return `<ellipse class="mascot-eye" cx="${cx}" cy="${MASCOT_EYES.cy}" rx="${MASCOT_EYES.rx}" ry="${MASCOT_EYES.ry}"/>`;
-}
-
-export const MASCOT = `<svg class="mascot" width="64" height="64" viewBox="0 0 30 30" overflow="visible" aria-hidden="true"><path class="mascot-body" d="${MASCOT_OUTLINE_PATH}"/>${mascotEye(MASCOT_EYES.leftCx)}${mascotEye(MASCOT_EYES.rightCx)}</svg>`;
 
 function unreadText(unread: number | undefined): string {
   if (unread === undefined || unread === 0) return '';
@@ -141,7 +127,7 @@ export function homeDocument(input: HomeInput): string {
     input.statusLink === true
       ? `<p><a href="${ADMIN_STATUS_PAGE}">Server status</a> · <a href="/auth/logout">Sign out</a></p>`
       : '<a href="/auth/logout">Sign out</a>';
-  const body = `<main><header>${MASCOT}<div><h1>Your wikis</h1><p>${subtitle}</p></div></header><section aria-labelledby="wikis-label"><p class="label" id="wikis-label">Wikis</p><ul class="wikis">${items}${add}</ul></section><footer><div>${who}<p>${escapeHtml(input.hosts)}</p></div>${signOut}</footer></main>`;
+  const body = `<main><header><div><h1>Your wikis</h1><p>${subtitle}</p></div></header><section aria-labelledby="wikis-label"><p class="label" id="wikis-label">Wikis</p><ul class="wikis">${items}${add}</ul></section><footer><div>${who}<p>${escapeHtml(input.hosts)}</p></div>${signOut}</footer></main>`;
   return htmlDocument('Your wikis', HOME_STYLE, body);
 }
 

@@ -256,18 +256,6 @@ msgstr "{conflictCount, plural, zero {# تعارض} one {تعارض واحد} tw
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, zero {# ملف متعارض} one {ملف واحد متعارض} two {ملفان متعارضان} few {# ملفات متعارضة} many {# ملفًا متعارضًا} other {# ملف متعارض}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, zero {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} one {{files} أكبر من {capKb} KB، لذا لا يمكن إرساله مع الرسالة. أضفه إلى مشروعك، ثم اذكره باستخدام @.} two {{files} أكبر من {capKb} KB لكل منهما، لذا لا يمكن إرسالهما مع الرسالة. أضفهما إلى مشروعك، ثم اذكرهما باستخدام @.} few {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} many {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} other {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, zero {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} one {{files} أكبر من {capKb} KB، لذا لا يمكن إرساله مع الرسالة. اذكره باستخدام @ عندما يكون في مشروعك.} two {{files} أكبر من {capKb} KB لكل منهما، لذا لا يمكن إرسالهما مع الرسالة. اذكرهما باستخدام @ عندما يكونان في مشروعك.} few {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} many {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} other {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, zero {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} one {{files} ليس ملفًا نصيًا، لذا لا يمكن إرساله مع الرسالة. أضفه إلى مشروعك، ثم اذكره باستخدام @.} two {{files} ليسا ملفين نصيين، لذا لا يمكن إرسالهما مع الرسالة. أضفهما إلى مشروعك، ثم اذكرهما باستخدام @.} few {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} many {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} other {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, zero {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} one {{files} ليس ملفًا نصيًا، لذا لا يمكن إرساله مع الرسالة. اذكره باستخدام @ عندما يكون في مشروعك.} two {{files} ليسا ملفين نصيين، لذا لا يمكن إرسالهما مع الرسالة. اذكرهما باستخدام @ عندما يكونان في مشروعك.} few {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} many {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} other {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -576,9 +564,6 @@ msgstr "<0>لم يُعثر على اسم المرآة.</0> لا يوجد <1>{mir
 
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>تمت إزالة مصدر المرآة.</0> لم يعد المستند <1>{src}</1> متاحًا."
-
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>مسافة</0> للقفز · <1>↓</1> للانحناء"
 
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>مراجع مباشرة كثيرة جدًا في هذه الصفحة.</0> لم يتم تحميل مرآة <1>{src}</1> هذه."
@@ -1203,9 +1188,6 @@ msgstr "ويكي الطيور"
 
 msgid "Blank note"
 msgstr "ملاحظة فارغة"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "معادلة رياضية بكتلة مستقلة تُعرض بواسطة KaTeX من نص مصدري بصيغة LaTeX."
@@ -2906,9 +2888,6 @@ msgstr "منطقة إفلات الملفات"
 msgid "File duplicated"
 msgstr "تم تكرار الملف"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "الملف كبير جدًا ({sizeKb} KB) — الحد الأقصى لكل مرفق {limitKb} KB. قص الملف أو صغّر حجمه ثم أعد المحاولة."
-
 msgid "File name"
 msgstr "اسم الملف"
 
@@ -3055,9 +3034,6 @@ msgstr "المسار الكامل"
 
 msgid "Full screen"
 msgstr ""
-
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "انتهت اللعبة · اضغط <0>مسافة</0> للعب مرة أخرى"
 
 msgid "General"
 msgstr "عام"
@@ -3245,9 +3221,6 @@ msgstr "تنبيه: تحرير أي قاعدة أو خيار هنا ينشئ م�
 
 msgid "Hello, world!"
 msgstr "مرحبًا بالعالم!"
-
-msgid "HI"
-msgstr "الأعلى"
 
 msgid "Hidden “{basename}”"
 msgstr "أُخفي “{basename}”"
@@ -4179,9 +4152,6 @@ msgstr "خطأ في الشبكة (هل `{cliCommand} start` يعمل؟)"
 msgid "New"
 msgstr "جديد"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "رقم قياسي جديد · اضغط <0>مسافة</0> للعب مرة أخرى"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "تظهر التغييرات الجديدة من مستودعك البعيد في نسختك تلقائيًا."
 
@@ -4620,9 +4590,6 @@ msgstr "ملفات Markdown فقط"
 msgid "Only modified"
 msgstr "المعدَّل فقط"
 
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "لا تُدعم سوى صور PNG وJPEG وGIF وWebP (تم استلام {mimeType})."
-
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
 
@@ -5007,9 +4974,6 @@ msgstr "عادي"
 msgid "Plain text"
 msgstr "نص عادي"
 
-msgid "Play Blob Run"
-msgstr "العب Blob Run"
-
 msgid "Plugins"
 msgstr "الإضافات"
 
@@ -5036,9 +5000,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "اضغط <0>مسافة</0> أو انقر على الـ blob للبدء"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "اضغط مفتاح المسافة لالتقاط علامة تبويب. استخدم مفاتيح الأسهم لتحريكها داخل شريط علامات التبويب، ثم اضغط المسافة أو Enter لإفلاتها. اضغط Shift+F10 أو مفتاح القائمة لفتح قائمة سياق علامة التبويب، وفيها إجراءات التقسيم والإغلاق والتثبيت وغيرها."
@@ -6132,9 +6093,6 @@ msgstr "بحث المصدر"
 msgid "Source undo or redo"
 msgstr "تراجع أو إعادة في المصدر"
 
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "مسافة للقفز، سهم لأسفل للانحناء. هذه هي اللعبة كلها."
-
 msgid "Spending limit"
 msgstr ""
 
@@ -7085,9 +7043,6 @@ msgstr "تعذّر حل الصورة {identity}. انتقل إلى المرجع.
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "نوع ملف غير مدعوم: {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""

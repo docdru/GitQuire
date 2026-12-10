@@ -256,18 +256,6 @@ msgstr "{conflictCount, plural, one {# conflit} many {# conflits} other {# confl
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, one {# fichier en conflit} many {# fichiers en conflit} other {# fichiers en conflit}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} dépasse {capKb} KB, il ne peut donc pas être envoyé avec le message. Ajoutez-le à votre projet, puis mentionnez-le avec @.} many {{files} dépassent chacun {capKb} KB, ils ne peuvent donc pas être envoyés avec le message. Ajoutez-les à votre projet, puis mentionnez-les avec @.} other {{files} dépassent chacun {capKb} KB, ils ne peuvent donc pas être envoyés avec le message. Ajoutez-les à votre projet, puis mentionnez-les avec @.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} dépasse {capKb} KB, il ne peut donc pas être envoyé avec le message. Mentionnez-le avec @ une fois qu'il est dans votre projet.} many {{files} dépassent chacun {capKb} KB, ils ne peuvent donc pas être envoyés avec le message. Mentionnez-les avec @ une fois qu'ils sont dans votre projet.} other {{files} dépassent chacun {capKb} KB, ils ne peuvent donc pas être envoyés avec le message. Mentionnez-les avec @ une fois qu'ils sont dans votre projet.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} n'est pas un fichier texte, il ne peut donc pas être envoyé avec le message. Ajoutez-le à votre projet, puis mentionnez-le avec @.} many {{files} ne sont pas des fichiers texte, ils ne peuvent donc pas être envoyés avec le message. Ajoutez-les à votre projet, puis mentionnez-les avec @.} other {{files} ne sont pas des fichiers texte, ils ne peuvent donc pas être envoyés avec le message. Ajoutez-les à votre projet, puis mentionnez-les avec @.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} n'est pas un fichier texte, il ne peut donc pas être envoyé avec le message. Mentionnez-le avec @ une fois qu'il est dans votre projet.} many {{files} ne sont pas des fichiers texte, ils ne peuvent donc pas être envoyés avec le message. Mentionnez-les avec @ une fois qu'ils sont dans votre projet.} other {{files} ne sont pas des fichiers texte, ils ne peuvent donc pas être envoyés avec le message. Mentionnez-les avec @ une fois qu'ils sont dans votre projet.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -576,9 +564,6 @@ msgstr "<0>Nom de miroir introuvable.</0> Aucun <1>{mirrorSourceTag}</1> n'exist
 
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>Source du miroir supprimée.</0> Le document <1>{src}</1> n'est plus disponible."
-
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>Espace</0> pour sauter · <1>↓</1> pour s’accroupir"
 
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>Trop de références en direct sur cette page.</0> Ce miroir de <1>{src}</1> n'a pas été chargé."
@@ -1203,9 +1188,6 @@ msgstr "Wiki des oiseaux"
 
 msgid "Blank note"
 msgstr "Note vierge"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "Équation mathématique en bloc rendue avec KaTeX à partir d'une source LaTeX."
@@ -2906,9 +2888,6 @@ msgstr "Zone de dépôt de fichiers"
 msgid "File duplicated"
 msgstr "Fichier dupliqué"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "Le fichier est trop volumineux ({sizeKb} KB) — chaque pièce jointe est limitée à {limitKb} KB. Recadrez-le ou réduisez sa taille, puis réessayez."
-
 msgid "File name"
 msgstr "Nom du fichier"
 
@@ -3055,9 +3034,6 @@ msgstr "Chemin complet"
 
 msgid "Full screen"
 msgstr ""
-
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "Partie terminée · appuyez sur <0>Espace</0> pour rejouer"
 
 msgid "General"
 msgstr "Général"
@@ -3245,9 +3221,6 @@ msgstr "À noter : modifier une règle ou une option ici crée un fichier <0>.ma
 
 msgid "Hello, world!"
 msgstr "Bonjour, tout le monde !"
-
-msgid "HI"
-msgstr "MAX"
 
 msgid "Hidden “{basename}”"
 msgstr "« {basename} » masqué"
@@ -4179,9 +4152,6 @@ msgstr "erreur réseau (`{cliCommand} start` est-il en cours d'exécution ?)"
 msgid "New"
 msgstr "Nouveau"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "Nouveau record · appuyez sur <0>Espace</0> pour rejouer"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "Les nouvelles modifications de votre dépôt distant apparaissent automatiquement dans votre copie."
 
@@ -4620,9 +4590,6 @@ msgstr "Fichiers markdown uniquement"
 msgid "Only modified"
 msgstr "Modifiées uniquement"
 
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "Seules les images PNG, JPEG, GIF et WebP sont prises en charge ({mimeType} reçu)."
-
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
 
@@ -5007,9 +4974,6 @@ msgstr "Simple"
 msgid "Plain text"
 msgstr "Texte brut"
 
-msgid "Play Blob Run"
-msgstr "Jouer à Blob Run"
-
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -5036,9 +5000,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "Appuyez sur <0>Espace</0> ou touchez le blob pour commencer"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "Appuyez sur Espace pour saisir un onglet. Utilisez les touches fléchées pour le déplacer dans la barre d’onglets, puis appuyez sur Espace ou Entrée pour le déposer. Appuyez sur Maj+F10 ou sur la touche Menu pour ouvrir le menu contextuel de l’onglet (fractionner, fermer, épingler et autres actions)."
@@ -6132,9 +6093,6 @@ msgstr "Recherche dans la source"
 msgid "Source undo or redo"
 msgstr "Annuler ou rétablir dans la source"
 
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "Espace pour sauter, flèche bas pour s'accroupir. C'est tout le jeu."
-
 msgid "Spending limit"
 msgstr ""
 
@@ -7085,9 +7043,6 @@ msgstr "Image {identity} impossible à résoudre. Accéder à la référence."
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "Type de fichier non pris en charge : {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""

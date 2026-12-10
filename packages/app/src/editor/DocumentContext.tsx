@@ -162,7 +162,6 @@ interface DocumentContextValue {
   activeNewTabId: string | null;
   isNewTabActive: boolean;
   openNewTab: () => void;
-  openBlobRunner: () => void;
   activateNewTab: (tabId: string) => void;
   closeNewTab: (tabId: string) => void;
   reopenClosedTab: () => void;
@@ -261,23 +260,6 @@ function readInitialLocalTabSession() {
 }
 
 const NEW_TAB_PREFIX = 'new-tab:';
-
-const BLOB_RUNNER_NEW_TAB_PREFIX = 'new-tab:blob-runner:';
-
-export type NewTabSurface = 'files' | 'blob-runner';
-
-const NEW_TAB_PREFIX_BY_SURFACE: Record<NewTabSurface, string> = {
-  files: NEW_TAB_PREFIX,
-  'blob-runner': BLOB_RUNNER_NEW_TAB_PREFIX,
-};
-
-function newTabSurfaceOf(tabId: string): NewTabSurface {
-  if (isBlobRunnerNewTabId(tabId)) return 'blob-runner';
-  return 'files';
-}
-export function isBlobRunnerNewTabId(id: string | null | undefined): boolean {
-  return id?.startsWith(BLOB_RUNNER_NEW_TAB_PREFIX) ?? false;
-}
 
 function hashFromTabId(tabId: string): string {
   const tab = parseEditorTabId(tabId);
@@ -1114,15 +1096,10 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
     openDocument(docName);
   };
 
-  function activateOrOpenSurfaceNewTab(paneId: EditorPaneId, surface: NewTabSurface) {
+  function activateOrOpenNewTab(paneId: EditorPaneId) {
     const pane = workspaceRef.current.panes.find((candidate) => candidate.id === paneId);
     if (!pane) return;
-    const activeOnSurface =
-      pane.activeNewTabId !== null && newTabSurfaceOf(pane.activeNewTabId) === surface
-        ? pane.activeNewTabId
-        : null;
-    const existingTabId =
-      activeOnSurface ?? pane.newTabIds.find((tabId) => newTabSurfaceOf(tabId) === surface);
+    const existingTabId = pane.activeNewTabId ?? pane.newTabIds[0];
     if (existingTabId) {
       updatePaneState(
         pane.id,
@@ -1137,7 +1114,7 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const nextNewTabId = `${NEW_TAB_PREFIX_BY_SURFACE[surface]}${nextNewTabOrdinalRef.current}`;
+    const nextNewTabId = `${NEW_TAB_PREFIX}${nextNewTabOrdinalRef.current}`;
     nextNewTabOrdinalRef.current += 1;
     commitWorkspace(
       transitionEditorWorkspace(workspaceRef.current, {
@@ -1199,11 +1176,6 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
 
   const activateTabById = (tabId: string) =>
     activateTabInPaneById(workspaceRef.current.focusedPaneId, tabId);
-
-  const openBlobRunner = () => {
-    revealEditor();
-    activateOrOpenSurfaceNewTab(workspaceRef.current.focusedPaneId, 'blob-runner');
-  };
 
   const openNewTabInPaneById = (paneId: EditorPaneId) => {
     const pane = workspaceRef.current.panes.find((candidate) => candidate.id === paneId);
@@ -1538,7 +1510,7 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
       const pane = focusedPane(workspaceRef.current);
       if (pane.activeNewTabId !== null) return;
       if (pane.openTabs.length === 0 && pane.newTabIds.length === 0) return;
-      activateOrOpenSurfaceNewTab(pane.id, 'files');
+      activateOrOpenNewTab(pane.id);
     },
     closeDocument: (docName: string) => {
       markTabSessionClosedDuringRestore();
@@ -1562,7 +1534,6 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
     activeNewTabId: surfacePane.activeNewTabId,
     isNewTabActive: surfacePane.activeNewTabId !== null,
     openNewTab: openNewTabById,
-    openBlobRunner,
     activateNewTab: (tabId: string) =>
       activateNewTabInPaneById(workspaceRef.current.focusedPaneId, tabId),
     closeNewTab: closeNewTabById,
@@ -1694,10 +1665,6 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
   };
 
   return <DocumentContext value={value}>{children}</DocumentContext>;
-}
-
-export function useOpenBlobRunner(): (() => void) | null {
-  return use(DocumentContext)?.openBlobRunner ?? null;
 }
 
 export function useDocumentContext(): DocumentContextValue {

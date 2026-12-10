@@ -1,7 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { DEV_HARNESS_SENTINEL } from '../../../scripts/check-dev-harness-absent.mjs';
 
 export const BASELINE_INDEX_GZIPPED_KB = 340.84;
 
@@ -14,7 +13,6 @@ const FORBIDDEN_SENTINELS = [
   '__ok_perf',
   'ok-hdr-histogram-v1',
   'ok-typing-burst-detector-v1',
-  DEV_HARNESS_SENTINEL,
 ] as const;
 
 export interface BundleHealthReport {

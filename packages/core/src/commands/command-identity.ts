@@ -162,13 +162,6 @@ function dockMoveIdentity(command: DockMoveCommand): CommandIdentity {
 
 export const COMMAND_IDENTITIES: readonly CommandIdentity[] = [
   {
-    id: 'open-blob-run',
-    labelKey: 'blobRun',
-    keywords: ['game', 'blob', 'runner', 'play', 'easter egg', 'dino'],
-    availability: {},
-    palette: { group: 'app', visibility: 'search-only' },
-  },
-  {
     id: 'new-file',
     menuActionId: 'new-doc',
     labelKey: 'newFile',

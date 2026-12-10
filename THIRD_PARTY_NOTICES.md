@@ -594,11 +594,6 @@ Apache License
    limitations under the License.
 ```
 
-### `@agentclientprotocol/sdk@1.2.1`
-Homepage: https://github.com/agentclientprotocol/typescript-sdk#readme
-
-Copyright 2025 Zed Industries, Inc. and contributors
-
 ### `@chevrotain/cst-dts-gen@11.0.3`
 Homepage: https://github.com/Chevrotain/chevrotain
 

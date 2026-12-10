@@ -1,10 +1,9 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { extractOkBinaryPath } from '../utils/process-scan.ts';
 import type { LockState } from './lock-state.ts';
-import { isDesktopCommand, renderTable, runPs, startedCell } from './ps.ts';
+import { renderTable, runPs, startedCell } from './ps.ts';
 
-const ELECTRON_UTILITY_COMMAND =
-  '/path/to/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US';
+const UNRELATED_COMMAND = '/usr/bin/python3 -m http.server 5173';
 
 function makeAliveServer(overrides?: {
   worktreeRoot?: string;
@@ -197,121 +196,6 @@ describe('runPs --all', () => {
   });
 });
 
-describe('isDesktopCommand', () => {
-  test('returns true for Electron utility process with NodeService sub-type', () => {
-    expect(isDesktopCommand(ELECTRON_UTILITY_COMMAND)).toBe(true);
-  });
-
-  test('returns false for CLI start command', () => {
-    expect(
-      isDesktopCommand('/usr/local/bin/node /opt/open-knowledge/packages/cli/dist/cli.mjs start'),
-    ).toBe(false);
-  });
-
-  test('returns false for null command', () => {
-    expect(isDesktopCommand(null)).toBe(false);
-  });
-
-  test('returns false for non-Electron Chromium utility (e.g. VS Code, Slack)', () => {
-    expect(
-      isDesktopCommand(
-        '/Applications/Visual Studio Code.app/Contents/Frameworks/Code Helper.app/Contents/MacOS/Code Helper --type=utility --utility-sub-type=network.mojom.NetworkService',
-      ),
-    ).toBe(false);
-    expect(
-      isDesktopCommand(
-        '/Applications/Slack.app/Contents/Frameworks/Slack Helper.app/Contents/MacOS/Slack Helper --type=utility',
-      ),
-    ).toBe(false);
-  });
-});
-
-describe('runPs desktop labeling', () => {
-  test('alive server with --type=utility command shows "desktop" label', async () => {
-    const aliveServerState = makeAliveServer({ worktreeRoot: '/tmp/notes' });
-
-    const lines: string[] = [];
-    await runPs({
-      discover: async () => ['/tmp/notes/.gitquire'],
-      inspect: () => aliveServerState,
-      resolveCommand: () => ELECTRON_UTILITY_COMMAND,
-      log: (msg) => lines.push(msg),
-    });
-
-    const output = lines.join('\n');
-    expect(output).toContain('/tmp/notes');
-    expect(output).toContain('desktop');
-    expect(output).not.toMatch(/\brunning\b/);
-  });
-
-  test('foreign-host server with --type=utility command shows "desktop", not "foreign"', async () => {
-    const foreignServerState = makeForeignServer({ worktreeRoot: '/tmp/vault' });
-
-    const lines: string[] = [];
-    await runPs({
-      discover: async () => ['/tmp/vault/.gitquire'],
-      inspect: () => foreignServerState,
-      resolveCommand: () => ELECTRON_UTILITY_COMMAND,
-      log: (msg) => lines.push(msg),
-    });
-
-    const output = lines.join('\n');
-    expect(output).toContain('/tmp/vault');
-    expect(output).toContain('desktop');
-    expect(output).not.toContain('foreign');
-  });
-
-  test('alive server with non-utility command keeps "running" label', async () => {
-    const aliveServerState = makeAliveServer({ worktreeRoot: '/tmp/notes' });
-
-    const lines: string[] = [];
-    await runPs({
-      discover: async () => ['/tmp/notes/.gitquire'],
-      inspect: () => aliveServerState,
-      resolveCommand: () =>
-        '/usr/local/bin/node /opt/open-knowledge/packages/cli/dist/cli.mjs start',
-      log: (msg) => lines.push(msg),
-    });
-
-    const output = lines.join('\n');
-    expect(output).toContain('running');
-    expect(output).not.toContain('desktop');
-  });
-
-  test('JSON output exposes isDesktop flag', async () => {
-    const aliveServerState = makeAliveServer({ worktreeRoot: '/tmp/notes' });
-
-    const lines: string[] = [];
-    await runPs({
-      discover: async () => ['/tmp/notes/.gitquire'],
-      inspect: () => aliveServerState,
-      resolveCommand: () => ELECTRON_UTILITY_COMMAND,
-      json: true,
-      log: (msg) => lines.push(msg),
-    });
-
-    const parsed = JSON.parse(lines.join('\n')) as Array<{ isDesktop: boolean }>;
-    expect(parsed[0]?.isDesktop).toBe(true);
-  });
-
-  test('dead-pid + Electron command keeps "stale" label (not "desktop")', async () => {
-    const deadServerState = makeDeadServer({ worktreeRoot: '/tmp/notes' });
-
-    const lines: string[] = [];
-    await runPs({
-      discover: async () => ['/tmp/notes/.gitquire'],
-      inspect: () => deadServerState,
-      resolveCommand: () => ELECTRON_UTILITY_COMMAND,
-      all: true,
-      log: (msg) => lines.push(msg),
-    });
-
-    const output = lines.join('\n');
-    expect(output).toContain('stale');
-    expect(output).not.toContain('desktop');
-  });
-});
-
 describe('runPs --json', () => {
   test('includes all statuses unconditionally', async () => {
     const aliveServerState = makeAliveServer({ worktreeRoot: '/tmp/notes' });
@@ -380,7 +264,6 @@ describe('runPs --json', () => {
       lockPath: string;
       binary: string | null;
       command: string | null;
-      isDesktop: boolean;
       displayStatus: string;
     }>;
 
@@ -404,7 +287,6 @@ describe('runPs --json', () => {
     expect(entry.command).toBe(
       '/usr/local/bin/node /tmp/open-knowledge/packages/cli/src/cli.ts start',
     );
-    expect(entry.isDesktop).toBe(false);
     expect(entry.displayStatus).toBe('running');
   });
 
@@ -517,7 +399,7 @@ describe('a lock whose pid now belongs to another process', () => {
     await runPs({
       discover: async () => ['/tmp/restarted/.gitquire/local'],
       inspect: () => reusedPidLock,
-      resolveCommand: () => ELECTRON_UTILITY_COMMAND,
+      resolveCommand: () => UNRELATED_COMMAND,
       resolveUsage: () => ({ cpuPercent: 9.9, memPercent: 8.8 }),
       json: true,
       log: (msg) => lines.push(msg),
@@ -530,7 +412,6 @@ describe('a lock whose pid now belongs to another process', () => {
         displayStatus: 'stale',
         command: null,
         binary: null,
-        isDesktop: false,
         ui: null,
         server: expect.objectContaining({ status: 'reused-pid', pid: 55555, usage: null }),
       }),
@@ -542,7 +423,7 @@ describe('a lock whose pid now belongs to another process', () => {
     await runPs({
       discover: async () => ['/tmp/restarted/.gitquire/local'],
       inspect: () => reusedPidLock,
-      resolveCommand: () => ELECTRON_UTILITY_COMMAND,
+      resolveCommand: () => UNRELATED_COMMAND,
       resolveUsage: () => null,
       log: (msg) => hidden.push(msg),
     });
@@ -550,7 +431,7 @@ describe('a lock whose pid now belongs to another process', () => {
     await runPs({
       discover: async () => ['/tmp/restarted/.gitquire/local'],
       inspect: () => reusedPidLock,
-      resolveCommand: () => ELECTRON_UTILITY_COMMAND,
+      resolveCommand: () => UNRELATED_COMMAND,
       resolveUsage: () => null,
       all: true,
       log: (msg) => shown.push(msg),
@@ -561,7 +442,6 @@ describe('a lock whose pid now belongs to another process', () => {
     expect(row).toContain('/tmp/restarted');
     expect(row).toContain('stale');
     expect(row).toContain('55555');
-    expect(row).not.toContain('desktop');
   });
 });
 
@@ -612,7 +492,6 @@ describe('renderTable', () => {
       lockPath: '/tmp/notes/.gitquire/server.lock',
       binary: '/tmp/open-knowledge/packages/cli/src/cli.ts',
       command: '/usr/local/bin/node /tmp/open-knowledge/packages/cli/src/cli.ts start',
-      isDesktop: false,
     };
 
     const output = renderTable([entry]);
@@ -668,7 +547,6 @@ describe('renderTable stop hint names the running channel CLI', () => {
         lockPath: '/tmp/notes/.gitquire/server.lock',
         binary: null,
         command: null,
-        isDesktop: false,
       },
     ]);
     expect(output).toContain(`To stop a server: ${command} stop <port|pid|directory|all>`);

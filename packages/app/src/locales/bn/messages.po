@@ -256,18 +256,6 @@ msgstr "{conflictCount, plural, one {# দ্বন্দ্ব} other {# দ্
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, one {# ফাইলে দ্বন্দ্ব} other {# ফাইলে দ্বন্দ্ব}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} {capKb} KB-এর চেয়ে বড়, তাই এটি বার্তার সঙ্গে পাঠানো যায় না। এটি আপনার প্রজেক্টে যোগ করুন, তারপর @ দিয়ে এটির উল্লেখ করুন।} other {{files} প্রতিটি {capKb} KB-এর চেয়ে বড়, তাই এগুলো বার্তার সঙ্গে পাঠানো যায় না। এগুলো আপনার প্রজেক্টে যোগ করুন, তারপর @ দিয়ে এগুলোর উল্লেখ করুন।}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} {capKb} KB-এর চেয়ে বড়, তাই এটি বার্তার সঙ্গে পাঠানো যায় না। প্রজেক্টে থাকলে @ দিয়ে এটির উল্লেখ করুন।} other {{files} প্রতিটি {capKb} KB-এর চেয়ে বড়, তাই এগুলো বার্তার সঙ্গে পাঠানো যায় না। প্রজেক্টে থাকলে @ দিয়ে এগুলোর উল্লেখ করুন।}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} টেক্সট ফাইল নয়, তাই এটি বার্তার সঙ্গে পাঠানো যায় না। এটি আপনার প্রজেক্টে যোগ করুন, তারপর @ দিয়ে এটির উল্লেখ করুন।} other {{files} টেক্সট ফাইল নয়, তাই এগুলো বার্তার সঙ্গে পাঠানো যায় না। এগুলো আপনার প্রজেক্টে যোগ করুন, তারপর @ দিয়ে এগুলোর উল্লেখ করুন।}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} টেক্সট ফাইল নয়, তাই এটি বার্তার সঙ্গে পাঠানো যায় না। প্রজেক্টে থাকলে @ দিয়ে এটির উল্লেখ করুন।} other {{files} টেক্সট ফাইল নয়, তাই এগুলো বার্তার সঙ্গে পাঠানো যায় না। প্রজেক্টে থাকলে @ দিয়ে এগুলোর উল্লেখ করুন।}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -572,9 +560,6 @@ msgstr "<0>মিররের নাম পাওয়া যায়নি।
 
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>মিরর উৎস সরানো হয়েছে।</0> <1>{src}</1> নথিটি আর নেই।"
-
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "লাফাতে <0>স্পেস</0> · নিচু হতে <1>↓</1>"
 
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>এই পাতায় অনেক বেশি লাইভ রেফারেন্স।</0> <1>{src}</1>-এর এই মিররটি লোড করা হয়নি।"
@@ -1199,9 +1184,6 @@ msgstr "পাখি উইকি"
 
 msgid "Blank note"
 msgstr "খালি নোট"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "একটি LaTeX সোর্স স্ট্রিং থেকে KaTeX দিয়ে রেন্ডার করা ব্লক গাণিতিক সমীকরণ।"
@@ -2902,9 +2884,6 @@ msgstr "ফাইল ফেলার জায়গা"
 msgid "File duplicated"
 msgstr "ফাইলের প্রতিলিপি হয়েছে"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "ফাইলটি খুব বড় ({sizeKb} KB) — প্রতিটি সংযুক্তির সীমা {limitKb} KB। ফাইলটি ক্রপ করুন বা আকার ছোট করে আবার চেষ্টা করুন।"
-
 msgid "File name"
 msgstr "ফাইলের নাম"
 
@@ -3051,9 +3030,6 @@ msgstr "পূর্ণ পথ"
 
 msgid "Full screen"
 msgstr ""
-
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "খেলা শেষ · আবার খেলতে <0>স্পেস</0> চাপুন"
 
 msgid "General"
 msgstr "সাধারণ"
@@ -3241,9 +3217,6 @@ msgstr "খেয়াল রাখুন: এখানে কোনো নি�
 
 msgid "Hello, world!"
 msgstr "ওহে, বিশ্ব!"
-
-msgid "HI"
-msgstr "সর্বোচ্চ"
 
 msgid "Hidden “{basename}”"
 msgstr "লুকানো “{basename}”"
@@ -4175,9 +4148,6 @@ msgstr "নেটওয়ার্ক ত্রুটি (`{cliCommand} start` 
 msgid "New"
 msgstr "নতুন"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "নতুন রেকর্ড · আবার খেলতে <0>স্পেস</0> চাপুন"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "আপনার রিমোটের নতুন পরিবর্তন আপনার অনুলিপিতে নিজে থেকেই চলে আসে।"
 
@@ -4616,9 +4586,6 @@ msgstr "কেবল markdown ফাইল"
 msgid "Only modified"
 msgstr "কেবল পরিবর্তিত"
 
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "শুধু PNG, JPEG, GIF ও WebP ছবি সমর্থিত ({mimeType} পাওয়া গেছে)।"
-
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
 
@@ -5003,9 +4970,6 @@ msgstr "সাদামাটা"
 msgid "Plain text"
 msgstr "সাধারণ টেক্সট"
 
-msgid "Play Blob Run"
-msgstr "Blob Run খেলুন"
-
 msgid "Plugins"
 msgstr "প্লাগইন"
 
@@ -5032,9 +4996,6 @@ msgstr ""
 
 msgid "Presenting {title}"
 msgstr ""
-
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "শুরু করতে <0>স্পেস</0> চাপুন বা blob-এ ট্যাপ করুন"
 
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "একটি ট্যাব তুলতে Space চাপুন। ট্যাব স্ট্রিপের মধ্যে সরাতে তির চিহ্নের কী ব্যবহার করুন, তারপর নামাতে Space বা Enter চাপুন। বিভাজন, বন্ধ, পিন এবং অন্যান্য ট্যাব ক্রিয়া সহ কনটেক্সট মেনু খুলতে Shift+F10 বা Menu কী চাপুন।"
@@ -6128,9 +6089,6 @@ msgstr "সোর্স অনুসন্ধান"
 msgid "Source undo or redo"
 msgstr "সোর্সে পূর্বাবস্থা বা পুনরায়"
 
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "লাফাতে স্পেস, নিচু হতে নিচের তির। খেলাটা এটুকুই।"
-
 msgid "Spending limit"
 msgstr ""
 
@@ -7081,9 +7039,6 @@ msgstr "সমাধান করা যায় না এমন ছবি {id
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "অসমর্থিত ফাইলের ধরন: {fileType}।"
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""

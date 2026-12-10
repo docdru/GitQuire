@@ -320,7 +320,6 @@
   "tests/meta/catalog-compile-wiring.test.ts": 0,
   "tests/meta/concurrent-overwrite-refusal-predicate.test.ts": 0,
   "tests/meta/copy-excalidraw-assets-concurrency.test.ts": 1.5,
-  "tests/meta/dev-harness-artifact-gate.test.ts": 0.1,
   "tests/meta/dev-server-readiness-exit.test.ts": 2.1,
   "tests/meta/e2e-ci-membership.test.ts": 0,
   "tests/meta/error-filters.test.ts": 0,
