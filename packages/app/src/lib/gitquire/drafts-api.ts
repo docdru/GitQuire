@@ -62,6 +62,7 @@ export interface DraftList {
   enabled: boolean;
   me: string;
   viewing: string | null;
+  requiredApprovals?: number;
   drafts: DraftSummary[];
 }
 
@@ -208,8 +209,12 @@ export function askToLookAgain(
   return draftAction(slug, 'again', { logins, note }, deps);
 }
 
-export function publishDraft(slug: string, deps: ApiDeps = {}): Promise<DraftSummary> {
-  return draftAction(slug, 'publish', {}, deps);
+export function publishDraft(
+  slug: string,
+  options: { force?: boolean } = {},
+  deps: ApiDeps = {},
+): Promise<DraftSummary> {
+  return draftAction(slug, 'publish', options.force === true ? { force: true } : {}, deps);
 }
 
 export function discardDraft(slug: string, deps: ApiDeps = {}): Promise<DraftSummary> {

@@ -154,7 +154,11 @@ export interface DraftService {
     note: string,
     atSha?: string,
   ) => DraftRecord;
-  publish: (slug: string, user: SessionUser) => Promise<DraftRecord>;
+  publish: (
+    slug: string,
+    user: SessionUser,
+    beforePublish?: (draft: DraftRecord) => void,
+  ) => Promise<DraftRecord>;
   discard: (slug: string, user: SessionUser) => Promise<DraftRecord>;
   update: (
     slug: string,
@@ -462,17 +466,27 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     return save(draft);
   }
 
-  async function publish(slug: string, user: SessionUser): Promise<DraftRecord> {
+  async function publish(
+    slug: string,
+    user: SessionUser,
+    beforePublish?: (draft: DraftRecord) => void,
+  ): Promise<DraftRecord> {
     return instances.exclusive(slug, async () => {
       const draft = requireOpen(slug);
-      return whileClosing(slug, () => publishOpen(draft, user));
+      return whileClosing(slug, () => publishOpen(draft, user, beforePublish));
     });
   }
 
-  async function publishOpen(draft: DraftRecord, user: SessionUser): Promise<DraftRecord> {
+  async function publishOpen(
+    draft: DraftRecord,
+    user: SessionUser,
+    beforePublish: ((draft: DraftRecord) => void) | undefined,
+  ): Promise<DraftRecord> {
     const slug = draft.slug;
     const who = identityOf(user);
     await saveAndPush(draft, who);
+    pageCache.delete(slug);
+    beforePublish?.(draft);
     const pullBefore = draft.pull;
     const result = await remote.publish(draft, draft.title, who).catch((err: unknown) => {
       if (draft.pull !== pullBefore) save(draft);

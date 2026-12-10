@@ -15,6 +15,7 @@ import {
 } from '../request-person.ts';
 import { handleReviewRequest, isAgentRequest, reviewRoute } from '../reviews/http.ts';
 import { isVerdictKind, type ReviewOverview } from '../reviews/model.ts';
+import type { PublishDecision, Publishing } from '../reviews/publish.ts';
 import type { ReviewService } from '../reviews/service.ts';
 import { isSameOrigin } from '../routes.ts';
 import type { DraftInstances } from './instances.ts';
@@ -50,6 +51,7 @@ export interface DraftsHttpDeps {
   log: GateLogger;
   reviews?: ReviewService;
   proposals?: Proposals;
+  publishing?: Publishing;
 }
 
 export interface DraftsHttp {
@@ -192,6 +194,7 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
         enabled: true,
         me: user.login,
         viewing: openDraft(viewing)?.slug ?? null,
+        requiredApprovals: deps.publishing?.requiredApprovals() ?? 0,
         drafts: service.list().map((summary) => withReview(summary, user)),
       });
       return;
@@ -366,7 +369,28 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
         return;
       }
       case 'publish': {
-        const draft = await service.publish(slug, user);
+        if (isAgentRequest(req)) {
+          throw new DraftError(403, 'agents-not-allowed', 'Assistants cannot publish drafts.');
+        }
+        if (body.force !== undefined && typeof body.force !== 'boolean') {
+          throw new DraftError(400, 'invalid-force', 'Send "force" as true or false.');
+        }
+        const publishing = deps.publishing;
+        let decision: PublishDecision | undefined;
+        const draft = await service.publish(
+          slug,
+          user,
+          publishing === undefined
+            ? undefined
+            : (open) => {
+                decision = publishing.check(open, user, body.force === true);
+              },
+        );
+        if (publishing !== undefined && decision !== undefined) {
+          void publishing.published(draft, user, decision).catch((err: unknown) => {
+            deps.log.warn({ err, draft: slug }, '[gitquire-reviews] publish summary failed');
+          });
+        }
         if (viewing === slug) lastView.set(user.id, null);
         sendJson(res, 200, { draft: service.summary(draft) }, leave);
         return;

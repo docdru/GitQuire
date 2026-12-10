@@ -14,6 +14,7 @@ import {
 } from '../process-pool/pool.ts';
 import { authHeaderEnv, ensureAutoSyncMode, type RunGit, runGitSync } from '../repo-bootstrap.ts';
 import { type RepoPin, withGitConfig } from '../repo-pin.ts';
+import { createPublishing, projectRequiredApprovals } from '../reviews/publish.ts';
 import { createReviewService, type ReviewService } from '../reviews/service.ts';
 import { createReviewStore, reviewsStatePath } from '../reviews/store.ts';
 import { createReviewSync, type ReviewSync } from '../reviews/sync.ts';
@@ -334,6 +335,12 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     log: deps.log,
     reviews,
     ...(proposals === undefined ? {} : { proposals }),
+    publishing: createPublishing({
+      reviews,
+      requiredApprovals: projectRequiredApprovals(deps.projectDir, deps.log),
+      api: remote.reviews,
+      log: deps.log,
+    }),
   });
   const follow = setInterval(() => {
     service

@@ -350,7 +350,7 @@ describe('SettingsDialogBody section runtime dispatch', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  test('project preferences stacks attachments and content rules under one page title', async () => {
+  test('project preferences stacks attachments, content rules and publishing under one page title', async () => {
     await renderBody({ activeId: 'project-preferences' });
 
     const page = screen.getByTestId('settings-project-preferences');
@@ -361,9 +361,10 @@ describe('SettingsDialogBody section runtime dispatch', () => {
     );
     expect(screen.getByTestId('settings-attachments')).not.toBeNull();
     expect(screen.getByTestId('settings-content-rules')).not.toBeNull();
+    expect(screen.getByTestId('settings-publish-rule')).not.toBeNull();
     expect(screen.queryByTestId('settings-link-previews')).toBeNull();
 
-    expect(screen.getAllByTestId('settings-scope-badge-project').length).toBe(3);
+    expect(screen.getAllByTestId('settings-scope-badge-project').length).toBe(4);
 
     const pageTitles = screen.getAllByRole('heading', { level: 3 });
     expect(pageTitles.length).toBe(1);
@@ -371,6 +372,7 @@ describe('SettingsDialogBody section runtime dispatch', () => {
     const blockTitles = screen.getAllByRole('heading', { level: 4 }).map((h) => h.textContent);
     expect(blockTitles).toContain('Attachments');
     expect(blockTitles).toContain('Content rules');
+    expect(blockTitles).toContain('Publishing');
   });
 
   test('hotkeys section renders from the shared shortcut registry', async () => {

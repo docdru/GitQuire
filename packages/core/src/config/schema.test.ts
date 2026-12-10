@@ -7,6 +7,7 @@ import {
   ConfigSchema,
   checkEmbeddingsBaseUrl,
   isValidAttachmentFolderPath,
+  MAX_REQUIRED_APPROVALS,
   normalizeAttachmentFolderPath,
 } from './schema.ts';
 import { getLeafFieldMeta } from './schema-leaf.ts';
@@ -303,6 +304,37 @@ describe('validation.suppressLogLinkAdvisories (reserved-log advisory policy)', 
     expect(description).toContain('log.mdx');
     expect(description).toContain("the extension's case does not matter");
     expect(description).toContain('LOG.md');
+  });
+});
+
+describe('drafts.requiredApprovals (publish rule)', () => {
+  test('defaults to 0 so publishing works as before', () => {
+    expect(ConfigSchema.parse({}).drafts.requiredApprovals).toBe(0);
+    expect(ConfigSchema.parse({ drafts: {} }).drafts.requiredApprovals).toBe(0);
+  });
+
+  test('accepts whole numbers from 0 to the maximum', () => {
+    expect(ConfigSchema.parse({ drafts: { requiredApprovals: 2 } }).drafts.requiredApprovals).toBe(
+      2,
+    );
+    expect(
+      ConfigSchema.safeParse({ drafts: { requiredApprovals: MAX_REQUIRED_APPROVALS } }).success,
+    ).toBe(true);
+  });
+
+  test('rejects negative, fractional, too large and non-numeric values', () => {
+    for (const value of [-1, 1.5, MAX_REQUIRED_APPROVALS + 1, '2']) {
+      expect(ConfigSchema.safeParse({ drafts: { requiredApprovals: value } }).success).toBe(false);
+    }
+  });
+
+  test('is a project-shared, live field an agent cannot set', () => {
+    expect(getLeafFieldMeta(ConfigSchema, ['drafts', 'requiredApprovals'])).toMatchObject({
+      scope: 'project',
+      defaultScope: 'project',
+      agentSettable: false,
+      reload: 'live',
+    });
   });
 });
 

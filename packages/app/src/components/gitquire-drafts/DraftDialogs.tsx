@@ -37,13 +37,9 @@ import { refreshDrafts } from '@/lib/gitquire/drafts-store';
 import { FinishReviewDialog } from '../gitquire-review/FinishReviewDialog';
 import { DraftConflictsDialog } from './DraftConflictsDialog';
 import { DraftsOverviewDialog } from './DraftsOverviewDialog';
-import { discardAndLeave, failureCopy, pageLabel, publishAndLeave } from './draft-actions';
-import {
-  closeDraftDialog,
-  type DraftDialog,
-  openDraftDialog,
-  useDraftDialog,
-} from './draft-dialogs-store';
+import { discardAndLeave, failureCopy, pageLabel } from './draft-actions';
+import { closeDraftDialog, type DraftDialog, useDraftDialog } from './draft-dialogs-store';
+import { PublishDialog } from './PublishDialog';
 
 export function DraftDialogs() {
   const dialog = useDraftDialog();
@@ -258,56 +254,6 @@ function ReadyDialog({ draft }: { draft: DraftSummary }) {
         </form>
       </DialogContent>
     </Dialog>
-  );
-}
-
-function PublishDialog({ draft }: { draft: DraftSummary }) {
-  const { t } = useLingui();
-  const [busy, setBusy] = useState(false);
-  const pages = draft.pages.length;
-  const unreviewed = draft.status === 'draft' || draft.reviews.length === 0;
-
-  async function publish() {
-    setBusy(true);
-    const outcome = await publishAndLeave(draft);
-    if (outcome.kind === 'closed') {
-      closeDraftDialog();
-      return;
-    }
-    setBusy(false);
-    if (outcome.kind === 'conflicts') {
-      openDraftDialog({ kind: 'conflicts', draft, files: outcome.files });
-      return;
-    }
-    toast.error(t`Couldn't publish the draft.`, { description: failureCopy(outcome.failure) });
-  }
-
-  return (
-    <AlertDialog open onOpenChange={onOpenChange}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{t`Publish "${draft.title}"?`}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {pages === 1
-              ? t`1 page goes live for everyone. The draft is closed afterwards.`
-              : t`${pages} pages go live for everyone. The draft is closed afterwards.`}
-            {unreviewed ? ` ${t`Nobody has reviewed it yet.`}` : ''}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={busy}>{t`Cancel`}</AlertDialogCancel>
-          <AlertDialogAction
-            disabled={busy}
-            onClick={(event) => {
-              event.preventDefault();
-              void publish();
-            }}
-          >
-            {busy ? t`Publishing…` : t`Publish`}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
   );
 }
 

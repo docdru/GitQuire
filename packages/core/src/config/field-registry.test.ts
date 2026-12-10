@@ -207,6 +207,7 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
       'contentRules.okf.enabled',
       'contentRules.okf.generate.index',
       'contentRules.okf.rules',
+      'drafts.requiredApprovals',
       'lossCapture.enabled',
       'lossCapture.maxBytes',
       'server.externalUrl',

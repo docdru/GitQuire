@@ -20,6 +20,10 @@ export function failureCopy(failure: unknown): string {
   switch (failure.code) {
     case 'conflict':
       return t`The live wiki changed in the same places. Update the draft first.`;
+    case 'approvals-needed':
+      return t`This wiki needs more approvals of the current version before publishing.`;
+    case 'agents-not-allowed':
+      return t`Assistants cannot do this. Ask a person to do it.`;
     case 'no-changes':
       return t`Nothing has changed in this draft yet.`;
     case 'no-recent-edits':
@@ -86,9 +90,9 @@ function publishedNotices(draft: DraftSummary): { leave: string; stay: string } 
   };
 }
 
-async function publishOnce(draft: DraftSummary): Promise<CloseOutcome> {
+async function publishOnce(draft: DraftSummary, force: boolean): Promise<CloseOutcome> {
   try {
-    await closeAndLeave(draft, () => publishDraft(draft.slug), publishedNotices(draft));
+    await closeAndLeave(draft, () => publishDraft(draft.slug, { force }), publishedNotices(draft));
     return { kind: 'closed' };
   } catch (failure) {
     if (!(failure instanceof GitQuireApiError && failure.code === 'conflict')) {
@@ -98,17 +102,20 @@ async function publishOnce(draft: DraftSummary): Promise<CloseOutcome> {
   try {
     const result = await updateDraft(draft.slug);
     if (result.kind === 'conflicts') return { kind: 'conflicts', files: result.files };
-    await closeAndLeave(draft, () => publishDraft(draft.slug), publishedNotices(draft));
+    await closeAndLeave(draft, () => publishDraft(draft.slug, { force }), publishedNotices(draft));
     return { kind: 'closed' };
   } catch (failure) {
     return { kind: 'failed', failure };
   }
 }
 
-export async function publishAndLeave(draft: DraftSummary): Promise<CloseOutcome> {
+export async function publishAndLeave(
+  draft: DraftSummary,
+  options: { force?: boolean } = {},
+): Promise<CloseOutcome> {
   const viewing = isViewing(draft);
   if (viewing) beginHandover();
-  const outcome = await publishOnce(draft);
+  const outcome = await publishOnce(draft, options.force === true);
   if (viewing && outcome.kind !== 'closed') endHandover();
   return outcome;
 }

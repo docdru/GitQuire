@@ -133,10 +133,16 @@ msgstr "{0, plural, zero {# مفتاح} one {مفتاح واحد} two {مفتا�
 msgid "{0, plural, one {# link} other {# links}}"
 msgstr ""
 
+msgid "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
+msgstr ""
+
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr ""
 
 msgid "{0, plural, one {# open item} other {# open items}}"
+msgstr ""
+
+msgid "{0, plural, one {# open review thread} other {# open review threads}}"
 msgstr ""
 
 msgid "{0, plural, one {# open} other {# open}}"
@@ -194,6 +200,9 @@ msgid "{0, plural, one {Project policy hides # broken-link finding from this aud
 msgstr "{0, plural, zero {لا تخفي سياسة المشروع أي نتائج لروابط معطلة من هذا التدقيق.} one {تخفي سياسة المشروع نتيجة واحدة لرابط معطل من هذا التدقيق.} two {تخفي سياسة المشروع نتيجتين لرابطين معطلين من هذا التدقيق.} few {تخفي سياسة المشروع # نتائج لروابط معطلة من هذا التدقيق.} many {تخفي سياسة المشروع # نتيجة لرابط معطل من هذا التدقيق.} other {تخفي سياسة المشروع # نتيجة لرابط معطل من هذا التدقيق.}}"
 
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
+msgstr ""
+
+msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
 msgstr ""
 
 msgid "{0} added, {1} removed"
@@ -431,6 +440,9 @@ msgstr "{loadErrorTitle}: {message}"
 msgid "{localizedMessage} at line {displayLine}"
 msgstr "{localizedMessage} في السطر {displayLine}"
 
+msgid "{login} asked for changes {ago}"
+msgstr ""
+
 msgid "{mins, plural, one {# min ago} other {# min ago}}"
 msgstr "{mins, plural, zero {قبل # دقيقة} one {قبل # دقيقة} two {قبل # دقيقة} few {قبل # دقائق} many {قبل # دقيقة} other {قبل # دقيقة}}"
 
@@ -526,6 +538,9 @@ msgstr "لون {slot} — {0}"
 
 msgid "{slot} hex value"
 msgstr "قيمة {slot} الست عشرية"
+
+msgid "{stale} approved an earlier version."
+msgstr ""
 
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, zero {لديك # تغيير لم تشاركه. سيبقى على هذا الجهاز.} one {لديك تغيير واحد لم تشاركه. سيبقى على هذا الجهاز.} two {لديك تغييران لم تشاركهما. سيبقيان على هذا الجهاز.} few {لديك # تغييرات لم تشاركها. ستبقى على هذا الجهاز.} many {لديك # تغييرًا لم تشاركها. ستبقى على هذا الجهاز.} other {لديك # تغيير لم تشاركه. سيبقى على هذا الجهاز.}}"
@@ -1135,6 +1150,9 @@ msgstr "تطبيق الرابط"
 msgid "Applying your change"
 msgstr "يجري تطبيق تغييرك"
 
+msgid "Approvals needed before publishing"
+msgstr ""
+
 msgid "Approve"
 msgstr "موافقة"
 
@@ -1142,6 +1160,9 @@ msgid "approved"
 msgstr ""
 
 msgid "approved an earlier version"
+msgstr ""
+
+msgid "Approved by {current}"
 msgstr ""
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
@@ -1161,6 +1182,9 @@ msgstr ""
 
 msgid "Ask"
 msgstr "اسأل"
+
+msgid "Ask {login} to look again"
+msgstr ""
 
 msgid "Ask about the wiki"
 msgstr ""
@@ -1207,6 +1231,9 @@ msgstr ""
 msgid "asked to look again"
 msgstr ""
 
+msgid "Asked to look again."
+msgstr ""
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
@@ -1232,6 +1259,9 @@ msgid "assistant"
 msgstr ""
 
 msgid "assistant for {person}"
+msgstr ""
+
+msgid "Assistants cannot do this. Ask a person to do it."
 msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
@@ -1572,6 +1602,9 @@ msgstr "يجري سحب الملفات"
 
 msgid "Checking sign-in status"
 msgstr "يجري التحقق من حالة تسجيل الدخول"
+
+msgid "Checking the review…"
+msgstr ""
 
 msgid "Checking your GitHub connection"
 msgstr "يجري التحقق من اتصالك بـ GitHub"
@@ -3285,6 +3318,9 @@ msgstr "فشلت إعادة الترتيب"
 msgid "Failed to save content rules — {0}"
 msgstr "فشل حفظ قواعد المحتوى — {0}"
 
+msgid "Failed to save the publishing settings: {0}"
+msgstr ""
+
 msgid "Failed to save the schema field"
 msgstr "فشل حفظ حقل المخطط"
 
@@ -3685,6 +3721,9 @@ msgstr "الانتقال إلى السطر {0}"
 
 msgid "Go to line {0} in {1}"
 msgstr "الانتقال إلى السطر {0} في {1}"
+
+msgid "Go to the open thread"
+msgstr ""
 
 msgid "Good"
 msgstr "جيد"
@@ -5060,6 +5099,9 @@ msgstr ""
 msgid "No mirror source blocks in {docName}"
 msgstr ""
 
+msgid "No open review threads"
+msgstr ""
+
 msgid "No open threads on this page."
 msgstr ""
 
@@ -5185,6 +5227,9 @@ msgstr ""
 
 msgid "No workspace"
 msgstr "لا مساحة عمل"
+
+msgid "Nobody has approved it yet"
+msgstr ""
 
 msgid "Nobody has mentioned you yet. Mentions in comments and action items show up here."
 msgstr ""
@@ -5317,6 +5362,9 @@ msgstr ""
 
 msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
 msgstr "في الفهرس الجذري، تتم كتابة okf_version كسلسلة مقتبسة مثل \"0.2\". بدون اقتباس، يقرأه YAML كرقم ويصبح 0.10 بصمت 0.1."
+
+msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
+msgstr ""
 
 msgid "Only collaborators"
 msgstr "المتعاونون فقط"
@@ -5452,6 +5500,12 @@ msgstr "افتح بحث المحرر المرئي أو أغلقه."
 
 msgid "Open preview when agent edits"
 msgstr "فتح المعاينة عند تحرير الوكيل"
+
+msgid "Open review threads are not copied into the page."
+msgstr ""
+
+msgid "Open review threads stay on the closed pull request. They are not copied into the page."
+msgstr ""
 
 msgid "Open settings"
 msgstr "فتح الإعدادات"
@@ -5946,6 +6000,9 @@ msgstr "نشر"
 msgid "Publish \"{0}\"?"
 msgstr ""
 
+msgid "Publish anyway"
+msgstr ""
+
 msgid "Publish to GitHub"
 msgstr "النشر على GitHub"
 
@@ -5959,6 +6016,12 @@ msgid "Published on {host}"
 msgstr "نُشر على {host}"
 
 msgid "Published or discarded"
+msgstr ""
+
+msgid "Publishing"
+msgstr ""
+
+msgid "Publishing settings not yet loaded. Try again in a moment."
 msgstr ""
 
 msgid "Publishing..."
@@ -6428,6 +6491,9 @@ msgid "Review"
 msgstr "مراجعة"
 
 msgid "Review “{title}”"
+msgstr ""
+
+msgid "Review checks"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
@@ -7519,7 +7585,13 @@ msgstr "الفرع الافتراضي محمي — يتطلب الدفع طلب 
 msgid "the doc {0}"
 msgstr "المستند {0}"
 
+msgid "The draft changed since then."
+msgstr ""
+
 msgid "The draft could not be opened right now. Try again in a moment."
+msgstr ""
+
+msgid "The draft has not changed since then."
 msgstr ""
 
 msgid "The draft now includes the latest live wiki."
@@ -7637,6 +7709,9 @@ msgid "The repository takes {0} on the server, with its history. Every version o
 msgstr ""
 
 msgid "The repository's size could not be read."
+msgstr ""
+
+msgid "The review could not be read. Publishing still checks the approvals this wiki needs."
 msgstr ""
 
 msgid "The same text changed in both places"
@@ -7940,6 +8015,9 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki needs more approvals of the current version before publishing."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -8480,6 +8558,9 @@ msgstr "سننشئ مستودعًا ونبدأ المزامنة — بلا حا�
 
 msgid "We’ll create a safe theme ID from this name."
 msgstr "سننشئ معرّف سمة آمنًا من هذا الاسم."
+
+msgid "What a draft needs before it goes live."
+msgstr ""
 
 msgid "What gets created"
 msgstr "ما الذي يُنشأ"
