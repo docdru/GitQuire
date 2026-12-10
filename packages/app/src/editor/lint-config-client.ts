@@ -3,7 +3,6 @@ import {
   FrontmatterSchemasListSuccessSchema,
   type LintConfigResponse,
   LintConfigResponseSchema,
-  type LinterConfig,
   type SchemaParentPathSegment,
 } from '@gitquire/core/markdown/lint';
 import { useEffect, useState } from 'react';
@@ -35,11 +34,6 @@ async function fetchLintConfig(docName?: string): Promise<LintConfigResponse | n
   } catch {
     return null;
   }
-}
-
-export async function fetchEffectiveLintConfig(docName: string): Promise<LinterConfig | null> {
-  const response = await fetchLintConfig(docName);
-  return response?.effective ?? null;
 }
 
 async function postFrontmatterSchema(body: {

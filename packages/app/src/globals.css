@@ -5558,38 +5558,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   border-radius: var(--radius-sm, 0.25rem);
 }
 
-/* WYSIWYG markdown-lint decorations (markdown-lint-decorations.ts). Source mode
-   underlines the exact error range; WYSIWYG has no source columns, so we flag
-   the top-level block a diagnostic falls in with the SAME wavy underline visual
-   language — applied to the block's text via a node decoration. No background
-   fill or accent bar (those read as a heavy full-width highlight); just the
-   recognizable squiggle, reusing the --lint-*-color tokens so the two surfaces
-   match in light and dark. The native `title` tooltip the plugin sets on the
-   block lists the rule + message on hover. */
-.ProseMirror .ok-lint-block {
-  text-decoration-line: underline;
-  text-decoration-style: wavy;
-  text-decoration-color: var(--lint-warning-color);
-  text-decoration-skip-ink: none;
-  text-underline-offset: 0.2em;
-}
-.ProseMirror .ok-lint-block.ok-lint-block-error {
-  text-decoration-color: var(--lint-error-color);
-}
-/* Textless blocks (thematic break, block image) carry no inline text, so the
-   wavy text-decoration above paints nothing. Swap it for an outline that reads
-   the same warning/error color. The base .ok-lint-block class stays applied for
-   the hover-tooltip lookup; here we cancel its (invisible) underline. */
-.ProseMirror .ok-lint-block-atom {
-  text-decoration: none;
-  outline: 2px dashed var(--lint-warning-color);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-.ProseMirror .ok-lint-block-atom.ok-lint-block-error {
-  outline-color: var(--lint-error-color);
-}
-
 /* Image failures use the same warning/error language as link audit and source
    diagnostics. A present target that the browser cannot decode is a warning;
    a target proven absent by the project inventory is an error. The labeled
@@ -5626,36 +5594,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
 .ProseMirror td [data-image-error="true"] {
   display: block;
 }
-/* Hover tooltip for a decorated lint block (markdown-lint-decorations.ts). A
-   styled, instant alternative to the native `title` — OK popover tokens,
-   one diagnostic per line. It DOES take pointer events: the enter/leave
-   handlers keep the box alive while the pointer travels to it, so it also
-   swallows clicks on the region it covers (the line above the hovered one).
-   Any keypress retires it. */
-.ok-lint-tooltip {
-  position: absolute;
-  z-index: 50;
-  max-width: 22rem;
-  padding: 0.375rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm, 0.25rem);
-  background-color: var(--popover);
-  color: var(--popover-foreground);
-  box-shadow: var(--shadow-md, 0 2px 8px oklch(0% 0 0 / 0.15));
-  font-size: 0.75rem;
-  line-height: 1.1rem;
-  white-space: pre-line;
-  pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-}
-.ok-lint-tooltip-message {
-  white-space: pre-line;
-}
-.ok-lint-tooltip[hidden] {
-  display: none;
-}
-
 /* Shrink-propagation for pane-clipped suggestion pickers.
 
    The pane cap is an inline `max-width` on the portaled wrapper, and a

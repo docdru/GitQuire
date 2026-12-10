@@ -30,7 +30,6 @@ vi.doMock('@/editor/lint-config-client', () => ({
   subscribeToLintConfigChanged: () => () => {},
   useDocLintConfig: () => ({ data: null }),
   useProjectLintConfig: () => ({ data: mockLintData }),
-  fetchEffectiveLintConfig: async () => null,
   writeFrontmatterSchemaField: async (
     file: string,
     field: string,
