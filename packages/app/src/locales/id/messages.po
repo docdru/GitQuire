@@ -32,7 +32,7 @@ msgid ".gitquire folders"
 msgstr "Folder .gitquire"
 
 msgid "· page {number} of {total}"
-msgstr ""
+msgstr "· halaman {number} dari {total}"
 
 msgid "\"{0}\" is live."
 msgstr ""
@@ -65,7 +65,7 @@ msgid "\"{name}\""
 msgstr "\"{name}\""
 
 msgid "“{quote}”"
-msgstr ""
+msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" sudah ada di sini"
@@ -101,19 +101,19 @@ msgid "(some may already be hidden by other rules)"
 msgstr "(sebagian mungkin sudah disembunyikan oleh aturan lain)"
 
 msgid "{0, plural, one {# approval} other {# approvals}}"
-msgstr ""
+msgstr "{0, plural, other {# persetujuan}}"
 
 msgid "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
-msgstr ""
+msgstr "{0, plural, other {# menyetujui versi sebelumnya}}"
 
 msgid "{0, plural, one {# asked for changes} other {# asked for changes}}"
-msgstr ""
+msgstr "{0, plural, other {# meminta perubahan}}"
 
 msgid "{0, plural, one {# backlink} other {# backlinks}}"
 msgstr "{0, plural, other {# tautan balik}}"
 
 msgid "{0, plural, one {# comment} other {# comments}}"
-msgstr ""
+msgstr "{0, plural, other {# komentar}}"
 
 msgid "{0, plural, one {# doc} other {# docs}}"
 msgstr "{0, plural, other {# dokumen}}"
@@ -134,7 +134,7 @@ msgid "{0, plural, one {# link} other {# links}}"
 msgstr ""
 
 msgid "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
-msgstr ""
+msgstr "{0, plural, other {# utas lain ada pada bagian yang sudah berubah sejak itu.}}"
 
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr ""
@@ -143,10 +143,10 @@ msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
 msgid "{0, plural, one {# open review thread} other {# open review threads}}"
-msgstr ""
+msgstr "{0, plural, other {# utas tinjauan terbuka}}"
 
 msgid "{0, plural, one {# open} other {# open}}"
-msgstr ""
+msgstr "{0, plural, other {# terbuka}}"
 
 msgid "{0, plural, one {# option set} other {# options set}}"
 msgstr "{0, plural, other {# opsi disetel}}"
@@ -161,7 +161,7 @@ msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {# hasil}}"
 
 msgid "{0, plural, one {# suggested change} other {# suggested changes}}"
-msgstr ""
+msgstr "{0, plural, other {# usulan perubahan}}"
 
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, other {# templat tersedia}}"
@@ -203,7 +203,7 @@ msgid "{0, plural, one {The live wiki changed since this draft started (# page u
 msgstr ""
 
 msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
-msgstr ""
+msgstr "{0, plural, other {Wiki ini memerlukan # persetujuan atas versi saat ini sebelum diterbitkan.}}"
 
 msgid "{0} added, {1} removed"
 msgstr "{0} ditambahkan, {1} dihapus"
@@ -263,7 +263,7 @@ msgid "{ahead} ahead, {behind} behind"
 msgstr "{ahead} di depan, {behind} di belakang"
 
 msgid "{author} is asked to change the draft before it is published."
-msgstr ""
+msgstr "{author} diminta mengubah draf sebelum diterbitkan."
 
 msgid "{basename} — text editor"
 msgstr "{basename} — penyunting teks"
@@ -317,7 +317,7 @@ msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, other {# peserta lagi}}"
 
 msgid "{count, plural, one {# open thread} other {# open threads}}"
-msgstr ""
+msgstr "{count, plural, other {# utas terbuka}}"
 
 msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
 msgstr "{count, plural, other {Langsung memperbaiki # masalah yang punya perbaikan otomatis yang diketahui.}}"
@@ -441,7 +441,7 @@ msgid "{localizedMessage} at line {displayLine}"
 msgstr "{localizedMessage} pada baris {displayLine}"
 
 msgid "{login} asked for changes {ago}"
-msgstr ""
+msgstr "{login} meminta perubahan {ago}"
 
 msgid "{mins, plural, one {# min ago} other {# min ago}}"
 msgstr "{mins, plural, other {# mnt lalu}}"
@@ -489,7 +489,7 @@ msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} sudah disiapkan. Tidak ada yang perlu dilakukan."
 
 msgid "{pageCount, plural, one {# page} other {# pages}}"
-msgstr ""
+msgstr "{pageCount, plural, other {# halaman}}"
 
 msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
 msgstr "{pageCount, plural, other {Teks lengkap dari seluruh {pageCount} halaman akan dikirim ke <1>{host}</1> saat di-embed ulang.}}"
@@ -516,7 +516,7 @@ msgid "{propPanelDescriptorLabel} Properties"
 msgstr "Properti {propPanelDescriptorLabel}"
 
 msgid "{resolvedCount} resolved"
-msgstr ""
+msgstr "{resolvedCount} selesai"
 
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
@@ -540,7 +540,7 @@ msgid "{slot} hex value"
 msgstr "Nilai heksa {slot}"
 
 msgid "{stale} approved an earlier version."
-msgstr ""
+msgstr "{stale} menyetujui versi sebelumnya."
 
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, other {Anda punya # perubahan yang belum dibagikan. Semuanya akan tetap di komputer ini.}}"
@@ -570,7 +570,7 @@ msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent
 msgstr "{userName}, {tabCount, plural, other {# tab bersamaan}}"
 
 msgid "{viewed} of {total} pages viewed"
-msgstr ""
+msgstr "{viewed} dari {total} halaman sudah dilihat"
 
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}. {0}"
@@ -594,7 +594,7 @@ msgid "@{login} ({open} open)"
 msgstr ""
 
 msgid "@{login} is asked to look again."
-msgstr ""
+msgstr "@{login} diminta melihat lagi."
 
 msgid "@anna @ben"
 msgstr ""
@@ -793,7 +793,7 @@ msgid "Above"
 msgstr "Di atas"
 
 msgid "Accept"
-msgstr ""
+msgstr "Terima"
 
 msgid "Accept both"
 msgstr "Terima keduanya"
@@ -817,7 +817,7 @@ msgid "Accept their deletion"
 msgstr "Terima penghapusan mereka"
 
 msgid "Accepted by {decider}"
-msgstr ""
+msgstr "Diterima oleh {decider}"
 
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
@@ -862,10 +862,10 @@ msgid "Add a key"
 msgstr "Tambahkan kunci"
 
 msgid "Add a note (optional)"
-msgstr ""
+msgstr "Tambahkan catatan (opsional)"
 
 msgid "Add a note (optional)."
-msgstr ""
+msgstr "Tambahkan catatan (opsional)."
 
 msgid "Add a property"
 msgstr "Tambahkan properti"
@@ -1042,7 +1042,7 @@ msgid "All mentions of @{login}"
 msgstr ""
 
 msgid "All open"
-msgstr ""
+msgstr "Semua terbuka"
 
 msgid "All pages with properties"
 msgstr ""
@@ -1078,13 +1078,13 @@ msgid "Already open"
 msgstr "Sudah terbuka"
 
 msgid "Also added to the pull request on {host}, as a comment from GitQuire that names you."
-msgstr ""
+msgstr "Juga ditambahkan ke pull request di {host}, sebagai komentar dari GitQuire yang menyebut nama Anda."
 
 msgid "also on {host}"
-msgstr ""
+msgstr "juga di {host}"
 
 msgid "Also on the pull request"
-msgstr ""
+msgstr "Juga di pull request"
 
 msgid "An unexpected error occurred."
 msgstr "Terjadi galat yang tidak terduga."
@@ -1153,19 +1153,19 @@ msgid "Applying your change"
 msgstr "Menerapkan perubahan Anda"
 
 msgid "Approvals needed before publishing"
-msgstr ""
+msgstr "Persetujuan yang diperlukan sebelum menerbitkan"
 
 msgid "Approve"
 msgstr "Setujui"
 
 msgid "approved"
-msgstr ""
+msgstr "menyetujui"
 
 msgid "approved an earlier version"
-msgstr ""
+msgstr "menyetujui versi sebelumnya"
 
 msgid "Approved by {current}"
-msgstr ""
+msgstr "Disetujui oleh {current}"
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
 msgstr "Yakin ingin mengubah berkas ini menjadi templat? Berkas aslinya akan dihapus. Tindakan ini tidak bisa dibatalkan."
@@ -1186,7 +1186,7 @@ msgid "Ask"
 msgstr "Tanya"
 
 msgid "Ask {login} to look again"
-msgstr ""
+msgstr "Minta {login} melihat lagi"
 
 msgid "Ask about the wiki"
 msgstr ""
@@ -1222,28 +1222,28 @@ msgid "Ask the AI chat about this page…"
 msgstr ""
 
 msgid "Ask to look again"
-msgstr ""
+msgstr "Minta melihat lagi"
 
 msgid "asked for changes"
-msgstr ""
+msgstr "meminta perubahan"
 
 msgid "asked for changes on an earlier version"
-msgstr ""
+msgstr "meminta perubahan pada versi sebelumnya"
 
 msgid "asked to look again"
-msgstr ""
+msgstr "meminta melihat lagi"
 
 msgid "Asked to look again."
-msgstr ""
+msgstr "Permintaan melihat lagi terkirim."
 
 msgid "Asked: {waitingFor}"
 msgstr ""
 
 msgid "asks you to look again at \"{draftTitle}\""
-msgstr ""
+msgstr "meminta Anda melihat lagi “{draftTitle}”"
 
 msgid "asks you to review \"{draftTitle}\""
-msgstr ""
+msgstr "meminta Anda meninjau “{draftTitle}”"
 
 msgid "Asset"
 msgstr "Aset"
@@ -1258,13 +1258,13 @@ msgid "Asset: {title}"
 msgstr "Aset: {title}"
 
 msgid "assistant"
-msgstr ""
+msgstr "asisten"
 
 msgid "assistant for {person}"
-msgstr ""
+msgstr "asisten untuk {person}"
 
 msgid "Assistants cannot do this. Ask a person to do it."
-msgstr ""
+msgstr "Asisten tidak dapat melakukan ini. Minta seseorang melakukannya."
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -1348,7 +1348,7 @@ msgid "Back to editor"
 msgstr "Kembali ke penyunting"
 
 msgid "Back to the draft"
-msgstr ""
+msgstr "Kembali ke draf"
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1437,7 +1437,7 @@ msgid "Branch"
 msgstr "Cabang"
 
 msgid "branch {0}"
-msgstr ""
+msgstr "cabang {0}"
 
 msgid "breadcrumb"
 msgstr "remah roti"
@@ -1476,7 +1476,7 @@ msgid "Bulleted list"
 msgstr ""
 
 msgid "by {author}"
-msgstr ""
+msgstr "oleh {author}"
 
 msgid "By meaning"
 msgstr "Berdasarkan makna"
@@ -1533,13 +1533,13 @@ msgid "Changed in this draft"
 msgstr ""
 
 msgid "Changed pages"
-msgstr ""
+msgstr "Halaman yang berubah"
 
 msgid "Changed since your last look"
-msgstr ""
+msgstr "Berubah sejak terakhir Anda lihat"
 
 msgid "Changed since your last look:"
-msgstr ""
+msgstr "Berubah sejak terakhir Anda lihat:"
 
 msgid "Changes save automatically to this theme."
 msgstr "Perubahan disimpan otomatis ke tema ini."
@@ -1551,7 +1551,7 @@ msgid "Changes saved automatically."
 msgstr "Perubahan disimpan otomatis."
 
 msgid "Changes the draft right away"
-msgstr ""
+msgstr "Langsung mengubah draf"
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1606,7 +1606,7 @@ msgid "Checking sign-in status"
 msgstr "Memeriksa status masuk"
 
 msgid "Checking the review…"
-msgstr ""
+msgstr "Memeriksa tinjauan…"
 
 msgid "Checking your GitHub connection"
 msgstr "Memeriksa koneksi GitHub Anda"
@@ -1816,13 +1816,13 @@ msgid "Comment on selection"
 msgstr "Komentari pilihan"
 
 msgid "Comment on this paragraph"
-msgstr ""
+msgstr "Komentari paragraf ini"
 
 msgid "Comment on this selection"
 msgstr "Komentari pilihan ini"
 
 msgid "Comment only"
-msgstr ""
+msgstr "Komentar saja"
 
 msgid "Comment thread"
 msgstr ""
@@ -1834,7 +1834,7 @@ msgid "Comment to @{login}"
 msgstr ""
 
 msgid "commented"
-msgstr ""
+msgstr "berkomentar"
 
 msgid "Comments"
 msgstr "Komentar"
@@ -2116,10 +2116,10 @@ msgid "Could not update sidebar settings"
 msgstr "Pengaturan bilah sisi tidak dapat diperbarui"
 
 msgid "Couldn't accept the suggestion."
-msgstr ""
+msgstr "Tidak dapat menerima usulan."
 
 msgid "Couldn't ask for another look."
-msgstr ""
+msgstr "Tidak dapat meminta dilihat lagi."
 
 msgid "Couldn't cancel."
 msgstr ""
@@ -2128,7 +2128,7 @@ msgid "Couldn't change the status."
 msgstr ""
 
 msgid "Couldn't change the thread."
-msgstr ""
+msgstr "Tidak dapat mengubah utas."
 
 msgid "Couldn't clear the key — please try again."
 msgstr "Kuncinya tidak bisa dibersihkan — silakan coba lagi."
@@ -2161,7 +2161,7 @@ msgid "Couldn't delete template: {error}"
 msgstr "Templat tidak bisa dihapus: {error}"
 
 msgid "Couldn't delete the comment."
-msgstr ""
+msgstr "Tidak dapat menghapus komentar."
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "Tema ini tidak dapat dihapus. Muat ulang lalu coba lagi."
@@ -2215,7 +2215,7 @@ msgid "Couldn't open document"
 msgstr "Dokumen tidak bisa dibuka"
 
 msgid "Couldn't open it as a draft."
-msgstr ""
+msgstr "Tidak dapat membukanya sebagai draf."
 
 msgid "Couldn't prepare this project for publish."
 msgstr "Tidak dapat menyiapkan proyek ini untuk diterbitkan."
@@ -2263,10 +2263,10 @@ msgid "Couldn't reconnect after server restart"
 msgstr "Tidak bisa tersambung kembali setelah server dimulai ulang"
 
 msgid "Couldn't reject the suggestion."
-msgstr ""
+msgstr "Tidak dapat menolak usulan."
 
 msgid "Couldn't reload the changes."
-msgstr ""
+msgstr "Tidak dapat memuat ulang perubahan."
 
 msgid "Couldn't rename template: {0}"
 msgstr "Templat tidak bisa diganti namanya: {0}"
@@ -2320,19 +2320,19 @@ msgid "Couldn't save the view."
 msgstr ""
 
 msgid "Couldn't save the viewed mark."
-msgstr ""
+msgstr "Tidak dapat menyimpan tanda sudah dilihat."
 
 msgid "Couldn't save your comment."
-msgstr ""
+msgstr "Tidak dapat menyimpan komentar Anda."
 
 msgid "Couldn't save your review."
 msgstr ""
 
 msgid "Couldn't save your suggestion."
-msgstr ""
+msgstr "Tidak dapat menyimpan usulan Anda."
 
 msgid "Couldn't send your reply."
-msgstr ""
+msgstr "Tidak dapat mengirim balasan Anda."
 
 msgid "Couldn't start a comment here."
 msgstr ""
@@ -2617,7 +2617,7 @@ msgid "Discard draft…"
 msgstr ""
 
 msgid "Discard your comment?"
-msgstr ""
+msgstr "Buang komentar Anda?"
 
 msgid "Discarded"
 msgstr ""
@@ -2728,7 +2728,7 @@ msgid "Drafts"
 msgstr ""
 
 msgid "Drafts and reviews"
-msgstr ""
+msgstr "Draf dan tinjauan"
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
 msgstr ""
@@ -2803,7 +2803,7 @@ msgid "Edit {tag}"
 msgstr "Sunting {tag}"
 
 msgid "Edit comment"
-msgstr ""
+msgstr "Edit komentar"
 
 msgid "Edit in config file"
 msgstr "Sunting di berkas konfigurasi"
@@ -3330,7 +3330,7 @@ msgid "Failed to save content rules — {0}"
 msgstr "Gagal menyimpan aturan konten — {0}"
 
 msgid "Failed to save the publishing settings: {0}"
-msgstr ""
+msgstr "Gagal menyimpan pengaturan penerbitan: {0}"
 
 msgid "Failed to save the schema field"
 msgstr "Gagal menyimpan bidang skema"
@@ -3471,10 +3471,10 @@ msgid "Find previous match"
 msgstr "Cari kecocokan sebelumnya"
 
 msgid "Finish review"
-msgstr ""
+msgstr "Selesaikan tinjauan"
 
 msgid "Finish your review"
-msgstr ""
+msgstr "Selesaikan tinjauan Anda"
 
 msgid "First file name"
 msgstr "Nama berkas pertama"
@@ -3561,7 +3561,7 @@ msgid "Forward-links response did not match expected shape."
 msgstr "Respons tautan keluar tidak sesuai bentuk yang diharapkan."
 
 msgid "from a fork"
-msgstr ""
+msgstr "dari fork"
 
 msgid "From template"
 msgstr "Dari templat"
@@ -3734,7 +3734,7 @@ msgid "Go to line {0} in {1}"
 msgstr "Ke baris {0} di {1}"
 
 msgid "Go to the open thread"
-msgstr ""
+msgstr "Buka utas yang terbuka"
 
 msgid "Good"
 msgstr "Bagus"
@@ -4214,7 +4214,7 @@ msgid "Keep track of the people and companies you work with and the meetings you
 msgstr "Catat orang dan perusahaan yang bekerja dengan Anda serta pertemuan yang Anda adakan dengan mereka. Cocok untuk mengingat siapa seseorang, dari mana Anda mengenalnya, dan apa yang terakhir Anda bicarakan."
 
 msgid "Keep writing"
-msgstr ""
+msgstr "Lanjutkan menulis"
 
 msgid "Keep: {title}"
 msgstr ""
@@ -4925,13 +4925,13 @@ msgid "New property name"
 msgstr "Nama properti baru"
 
 msgid "New review comment"
-msgstr ""
+msgstr "Komentar tinjauan baru"
 
 msgid "New schema"
 msgstr "Skema baru"
 
 msgid "New suggested change"
-msgstr ""
+msgstr "Usulan perubahan baru"
 
 msgid "New tab"
 msgstr "Tab baru"
@@ -4952,7 +4952,7 @@ msgid "Next Monday"
 msgstr ""
 
 msgid "Next page"
-msgstr ""
+msgstr "Halaman berikutnya"
 
 msgid "Next slide"
 msgstr ""
@@ -5114,13 +5114,13 @@ msgid "No mirror source blocks in {docName}"
 msgstr ""
 
 msgid "No open review threads"
-msgstr ""
+msgstr "Tidak ada utas tinjauan terbuka"
 
 msgid "No open threads on this page."
-msgstr ""
+msgstr "Tidak ada utas terbuka di halaman ini."
 
 msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
-msgstr ""
+msgstr "Tidak ada utas terbuka di halaman ini. Arahkan kursor ke paragraf yang berubah atau pilih kata untuk berkomentar."
 
 msgid "No Outgoing"
 msgstr "Tidak Ada Keluar"
@@ -5237,13 +5237,13 @@ msgid "No value"
 msgstr ""
 
 msgid "No verdict. {author} sees your comments."
-msgstr ""
+msgstr "Tanpa keputusan. {author} melihat komentar Anda."
 
 msgid "No workspace"
 msgstr "Tanpa ruang kerja"
 
 msgid "Nobody has approved it yet"
-msgstr ""
+msgstr "Belum ada yang menyetujui"
 
 msgid "Nobody has mentioned you yet. Mentions in comments and action items show up here."
 msgstr ""
@@ -5291,7 +5291,7 @@ msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most 
 msgstr "Tidak diperlukan untuk endpoint loopback seperti <0>{endpointHost}</0> — kebanyakan server lokal mengabaikannya. Tambahkan hanya jika milik Anda memerlukannya."
 
 msgid "Not yet on {host}"
-msgstr ""
+msgstr "Belum ada di {host}"
 
 msgid "Note"
 msgstr ""
@@ -5366,7 +5366,7 @@ msgid "On — your search queries and the text of matching pages are sent to you
 msgstr "Aktif — kueri pencarian Anda dan teks halaman yang cocok dikirim ke penyedia embedding Anda (OpenAI secara bawaan) untuk menghitung embedding."
 
 msgid "on {host}"
-msgstr ""
+msgstr "di {host}"
 
 msgid "On {host}"
 msgstr "Di {host}"
@@ -5378,7 +5378,7 @@ msgid "On the root index, okf_version is written as a quoted string like \"0.2\"
 msgstr "Pada indeks root, okf_version ditulis sebagai string yang dikutip seperti \"0.2\". Tanpa tanda kutip, YAML membacanya sebagai angka dan 0.10 diam-diam menjadi 0.1."
 
 msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
-msgstr ""
+msgstr "Hanya persetujuan atas versi draf saat ini yang dihitung. Jika kurang, penerbitan ditolak kecuali orang yang menerbitkan memilih Tetap terbitkan; asisten tidak pernah bisa. Jika tidak ada yang diperlukan, dialog penerbitan hanya memberi peringatan."
 
 msgid "Only collaborators"
 msgstr "Hanya kolaborator"
@@ -5453,7 +5453,7 @@ msgid "Open agents"
 msgstr "Buka agen"
 
 msgid "Open as draft"
-msgstr ""
+msgstr "Buka sebagai draf"
 
 msgid "Open board"
 msgstr "Buka papan"
@@ -5516,10 +5516,10 @@ msgid "Open preview when agent edits"
 msgstr "Buka pratinjau saat agen menyunting"
 
 msgid "Open review threads are not copied into the page."
-msgstr ""
+msgstr "Utas tinjauan yang terbuka tidak disalin ke halaman."
 
 msgid "Open review threads stay on the closed pull request. They are not copied into the page."
-msgstr ""
+msgstr "Utas tinjauan yang terbuka tetap ada di pull request yang ditutup. Utas tidak disalin ke halaman."
 
 msgid "Open settings"
 msgstr "Buka pengaturan"
@@ -5543,7 +5543,7 @@ msgid "Open the page at this mention"
 msgstr ""
 
 msgid "Open the review."
-msgstr ""
+msgstr "Buka tinjauan."
 
 msgid "Open this document in the editor and collapse the graph."
 msgstr "Membuka dokumen ini di penyunting dan menciutkan graf."
@@ -5618,10 +5618,10 @@ msgid "Out"
 msgstr ""
 
 msgid "Outdated: the passage changed"
-msgstr ""
+msgstr "Usang: bagian ini berubah"
 
 msgid "Outdated: this passage is no longer in the draft"
-msgstr ""
+msgstr "Usang: bagian ini sudah tidak ada di draf"
 
 msgid "Outdent"
 msgstr ""
@@ -5919,7 +5919,7 @@ msgid "Previous match"
 msgstr "Kecocokan sebelumnya"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Halaman sebelumnya"
 
 msgid "Previous slide"
 msgstr ""
@@ -5988,13 +5988,13 @@ msgid "Propose changes to this page…"
 msgstr ""
 
 msgid "Proposed on {host}"
-msgstr ""
+msgstr "Diusulkan di {host}"
 
 msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
-msgstr ""
+msgstr "Diusulkan di {host} dari repositori lain. Anda dapat berkomentar dan memberi keputusan di sini; perubahan hanya untuk ditinjau."
 
 msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
-msgstr ""
+msgstr "Diusulkan di {host}. Anda dapat berkomentar dan memberi keputusan di sini; buka sebagai draf untuk mengubah atau menerbitkannya."
 
 msgid "Protected branch — cannot push"
 msgstr "Cabang terlindungi — tidak bisa push"
@@ -6018,7 +6018,7 @@ msgid "Publish \"{0}\"?"
 msgstr ""
 
 msgid "Publish anyway"
-msgstr ""
+msgstr "Tetap terbitkan"
 
 msgid "Publish to GitHub"
 msgstr "Terbitkan ke GitHub"
@@ -6036,10 +6036,10 @@ msgid "Published or discarded"
 msgstr ""
 
 msgid "Publishing"
-msgstr ""
+msgstr "Penerbitan"
 
 msgid "Publishing settings not yet loaded. Try again in a moment."
-msgstr ""
+msgstr "Pengaturan penerbitan belum dimuat. Coba lagi sebentar lagi."
 
 msgid "Publishing..."
 msgstr "Menerbitkan..."
@@ -6057,7 +6057,7 @@ msgid "Pull brings in"
 msgstr "Pull membawa"
 
 msgid "Pull requests opened on {host} that change pages"
-msgstr ""
+msgstr "Pull request yang dibuka di {host} yang mengubah halaman"
 
 msgid "Pulled {pulled}"
 msgstr "Ditarik {pulled}"
@@ -6198,10 +6198,10 @@ msgid "Redo"
 msgstr "Ulangi"
 
 msgid "Reject"
-msgstr ""
+msgstr "Tolak"
 
 msgid "Rejected by {decider}"
-msgstr ""
+msgstr "Ditolak oleh {decider}"
 
 msgid "Relation {name}, {uses}"
 msgstr ""
@@ -6315,7 +6315,7 @@ msgid "Rendered"
 msgstr "Dirender"
 
 msgid "Reopen"
-msgstr ""
+msgstr "Buka kembali"
 
 msgid "Reopen this window to sign in with your browser"
 msgstr "Buka lagi jendela ini untuk masuk lewat peramban Anda"
@@ -6363,7 +6363,7 @@ msgid "Reply"
 msgstr ""
 
 msgid "Reply, also posted on {host}"
-msgstr ""
+msgstr "Balas, juga dikirim ke {host}"
 
 msgid "Report an issue"
 msgstr ""
@@ -6396,7 +6396,7 @@ msgid "Request failed (HTTP {status})."
 msgstr ""
 
 msgid "requested"
-msgstr ""
+msgstr "diminta"
 
 msgctxt "settings search keyword"
 msgid "requests"
@@ -6454,7 +6454,7 @@ msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "Selesaikan konflik pada {files} dan {overflow} berkas lainnya sebelum menghapus."
 
 msgid "Resolved by {resolver}"
-msgstr ""
+msgstr "Diselesaikan oleh {resolver}"
 
 msgid "Resolving deltas"
 msgstr "Menyelesaikan delta"
@@ -6511,28 +6511,28 @@ msgid "Review"
 msgstr "Tinjau"
 
 msgid "Review “{title}”"
-msgstr ""
+msgstr "Tinjau “{title}”"
 
 msgid "Review checks"
-msgstr ""
+msgstr "Pemeriksaan tinjauan"
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
-msgstr ""
+msgstr "Komentar tinjauan tidak dapat dimuat saat ini. Anda tetap dapat membaca perubahannya."
 
 msgid "review only: changes come from another repository"
-msgstr ""
+msgstr "hanya tinjauan: perubahan berasal dari repositori lain"
 
 msgid "Review thread"
-msgstr ""
+msgstr "Utas tinjauan"
 
 msgid "Review threads"
-msgstr ""
+msgstr "Utas tinjauan"
 
 msgid "Review threads · {openCount} open"
-msgstr ""
+msgstr "Utas tinjauan · {openCount} terbuka"
 
 msgid "Reviewers"
-msgstr ""
+msgstr "Peninjau"
 
 msgid "Role"
 msgstr "Peran"
@@ -6622,7 +6622,7 @@ msgid "Saving…"
 msgstr ""
 
 msgid "Say what should change"
-msgstr ""
+msgstr "Katakan apa yang perlu diubah"
 
 msgid "schema {deleteTarget}"
 msgstr "skema {deleteTarget}"
@@ -6781,7 +6781,7 @@ msgid "Selected in graph"
 msgstr "Terpilih di graf"
 
 msgid "Selected text"
-msgstr ""
+msgstr "Teks yang dipilih"
 
 msgid "Selected: {innermostLabel}"
 msgstr "Dipilih: {innermostLabel}"
@@ -7300,25 +7300,25 @@ msgid "Subscriptions aren't available right now."
 msgstr "Langganan tidak tersedia saat ini."
 
 msgid "Suggest"
-msgstr ""
+msgstr "Usulkan"
 
 msgid "Suggest a change"
-msgstr ""
+msgstr "Usulkan perubahan"
 
 msgid "Suggest changes on the new text only"
-msgstr ""
+msgstr "Usulkan perubahan hanya pada teks baru"
 
 msgid "suggested a change"
-msgstr ""
+msgstr "mengusulkan perubahan"
 
 msgid "Suggested change."
-msgstr ""
+msgstr "Usulan perubahan."
 
 msgid "Suggested wording"
-msgstr ""
+msgstr "Usulan kalimat"
 
 msgid "Suggestion accepted"
-msgstr ""
+msgstr "Usulan diterima"
 
 msgid "Suggestion menu navigation"
 msgstr "Navigasi menu saran"
@@ -7327,7 +7327,7 @@ msgid "Suggestion menu open"
 msgstr "Menu saran terbuka"
 
 msgid "Suggestion rejected"
-msgstr ""
+msgstr "Usulan ditolak"
 
 msgid "Swap file sidebar and document panel"
 msgstr "Tukar posisi bilah sisi berkas dan panel dokumen"
@@ -7600,7 +7600,7 @@ msgid "The code has expired. Ask for a new one."
 msgstr ""
 
 msgid "The comment you are writing has not been saved."
-msgstr ""
+msgstr "Komentar yang sedang Anda tulis belum disimpan."
 
 msgid "The confirmation mail could not be sent. Check the address and try again."
 msgstr ""
@@ -7618,13 +7618,13 @@ msgid "the doc {0}"
 msgstr "dokumen {0}"
 
 msgid "The draft changed since then."
-msgstr ""
+msgstr "Draf sudah berubah sejak itu."
 
 msgid "The draft could not be opened right now. Try again in a moment."
 msgstr ""
 
 msgid "The draft has not changed since then."
-msgstr ""
+msgstr "Draf belum berubah sejak itu."
 
 msgid "The draft now includes the latest live wiki."
 msgstr ""
@@ -7699,7 +7699,7 @@ msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
 
 msgid "The passage changed, so this suggestion can no longer be applied."
-msgstr ""
+msgstr "Bagian ini sudah berubah, jadi usulan ini tidak dapat diterapkan lagi."
 
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "Pratinjau memblokir sumber daya yang tidak memenuhi aturan keamanannya (misalnya URL http:// polos, atau kode yang memakai eval). Konten di atas mungkin dirender tidak lengkap."
@@ -7747,7 +7747,7 @@ msgid "The repository's size could not be read."
 msgstr ""
 
 msgid "The review could not be read. Publishing still checks the approvals this wiki needs."
-msgstr ""
+msgstr "Tinjauan tidak dapat dibaca. Penerbitan tetap memeriksa persetujuan yang diperlukan wiki ini."
 
 msgid "The same text changed in both places"
 msgstr ""
@@ -8053,7 +8053,7 @@ msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
 
 msgid "This wiki needs more approvals of the current version before publishing."
-msgstr ""
+msgstr "Wiki ini memerlukan lebih banyak persetujuan atas versi saat ini sebelum diterbitkan."
 
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "Jendela ini tidak bisa menyimpan token — buka Pengaturan dari jendela utama aplikasi."
@@ -8526,7 +8526,7 @@ msgid "View only"
 msgstr "Hanya lihat"
 
 msgid "Viewed: {label}"
-msgstr ""
+msgstr "Dilihat: {label}"
 
 msgid "Views"
 msgstr ""
@@ -8571,7 +8571,7 @@ msgid "Waiting for authorization"
 msgstr "Menunggu otorisasi"
 
 msgid "Waiting for me"
-msgstr ""
+msgstr "Menunggu saya"
 
 msgid "Waiting for someone to check"
 msgstr ""
@@ -8595,7 +8595,7 @@ msgid "We’ll create a safe theme ID from this name."
 msgstr "Kami akan membuat ID tema yang aman dari nama ini."
 
 msgid "What a draft needs before it goes live."
-msgstr ""
+msgstr "Apa yang diperlukan draf sebelum tayang."
 
 msgid "What gets created"
 msgstr "Apa yang dibuat"
@@ -8700,7 +8700,7 @@ msgid "Wrap long lines in the markdown source editor."
 msgstr "Membungkus baris panjang di penyunting sumber markdown."
 
 msgid "Write a comment. Type @ to mention someone."
-msgstr ""
+msgstr "Tulis komentar. Ketik @ untuk menyebut seseorang."
 
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
@@ -8727,10 +8727,10 @@ msgid "yesterday"
 msgstr "kemarin"
 
 msgid "you"
-msgstr ""
+msgstr "Anda"
 
 msgid "You are fine with publishing this draft."
-msgstr ""
+msgstr "Anda setuju draf ini diterbitkan."
 
 msgid "You are here"
 msgstr ""
@@ -8766,22 +8766,22 @@ msgid "You have no recent edits on this page, or someone else edited it after yo
 msgstr ""
 
 msgid "You left {comments} and {suggestions}. They are already visible to {author}."
-msgstr ""
+msgstr "Anda meninggalkan {comments} dan {suggestions}. {author} sudah dapat melihatnya."
 
 msgid "You left {comments}. They are already visible to {author}."
-msgstr ""
+msgstr "Anda meninggalkan {comments}. {author} sudah dapat melihatnya."
 
 msgid "You left {suggestions}. They are already visible to {author}."
-msgstr ""
+msgstr "Anda meninggalkan {suggestions}. {author} sudah dapat melihatnya."
 
 msgid "You left no comments. {author} sees your verdict and note."
-msgstr ""
+msgstr "Anda tidak meninggalkan komentar. {author} melihat keputusan dan catatan Anda."
 
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "Anda mengubah <0>{filePath}</0> secara lokal, tetapi ia dihapus di remote."
 
 msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
-msgstr ""
+msgstr "Anda menulis draf ini, jadi Anda tidak dapat meninjaunya. Minta orang lain untuk meninjaunya."
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "Anda melakukan push lebih sering daripada memeriksa pembaruan. Jika orang lain juga menulis di repo ini, push sering kali harus menarik perubahan dulu lalu mencoba lagi."
@@ -8805,7 +8805,7 @@ msgid "Your chats (kept {0} days)"
 msgstr ""
 
 msgid "Your comments are already sent."
-msgstr ""
+msgstr "Komentar Anda sudah terkirim."
 
 msgid "Your current version is saved first, so this is reversible."
 msgstr "Versi Anda saat ini disimpan lebih dulu, jadi ini bisa dikembalikan."
@@ -8847,7 +8847,7 @@ msgid "Your repositories"
 msgstr "Repositori Anda"
 
 msgid "your review is requested"
-msgstr ""
+msgstr "tinjauan Anda diminta"
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "Kueri pencarian Anda dan teks lengkap halaman yang cocok dikirim ke penyedia embedding Anda (OpenAI secara bawaan) untuk menghitung embedding."
@@ -8871,7 +8871,7 @@ msgid "Your user settings could not be read"
 msgstr "Pengaturan pengguna Anda tidak dapat dibaca"
 
 msgid "Your verdict"
-msgstr ""
+msgstr "Keputusan Anda"
 
 msgid "Your version"
 msgstr ""
