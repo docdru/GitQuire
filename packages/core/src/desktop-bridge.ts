@@ -1,4 +1,16 @@
-export type { RecentProjectEntry } from './sharing/index.ts';
+export interface RecentProjectEntry {
+  path: string;
+  name: string;
+  lastOpenedAt: string;
+  missing?: boolean;
+  gitRemoteUrl?: string;
+  gitCommonDir?: string;
+  mainRoot?: string;
+  checkoutRoot?: string;
+  projectSubPath?: string;
+  isLinkedWorktree?: boolean;
+  branch?: string | null;
+}
 
 export interface GqMenuActionOrigin {
   readonly launcherBorne: boolean;
@@ -52,10 +64,6 @@ export interface GqUpdateRelaunchFailedInfo {
   readonly dismissPending?: boolean;
   readonly reason?: 'no-longer-pending';
 }
-
-export type ShareTarget =
-  | { readonly kind: 'doc'; readonly docPath: string }
-  | { readonly kind: 'folder'; readonly folderPath: string };
 
 export type GqLocalOpAuthSignoutResponse = { ok: true } | { ok: false; error?: string };
 

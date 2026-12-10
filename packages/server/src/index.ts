@@ -337,11 +337,7 @@ export { getCurrentMcpLogger, McpLogger, runWithMcpLogger } from './mcp/logger.t
 export { installPrettyZodErrors } from './mcp/pretty-zod-errors.ts';
 export { buildExecResult, type ExecStructuredResult } from './mcp/tools/exec.ts';
 export { registerAllTools } from './mcp/tools/index.ts';
-export {
-  encodeDocName,
-  encodeFolderRoute,
-  resolveUiInfo,
-} from './mcp/tools/preview-url.ts';
+export { encodeDocName, resolveUiInfo } from './mcp/tools/preview-url.ts';
 export {
   createMcpHttpHandler,
   type McpHttpHandler,
@@ -515,7 +511,7 @@ export {
   type GitHubAccountSource,
   resolveGitHubAccountFromUrl,
 } from './share/github-account.ts';
-export { redactShareSubprocessStderr } from './share/publish.ts';
+export { redactShareSubprocessStderr } from './share/redact-stderr.ts';
 export { GIT_ALLOWED_ENVIRONMENT, simpleGit } from './simple-git-client.ts';
 export { type SpawnDetachedOutcome, spawnDetached } from './spawn-detached.ts';
 export {

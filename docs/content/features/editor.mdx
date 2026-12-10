@@ -127,7 +127,6 @@ Right-click anywhere in the sidebar to get a context-aware menu. Three shapes sh
 | New File | yes | yes | no |
 | New from template | yes | yes | no |
 | New Folder | yes | yes | no |
-| Share | yes (project root) | yes | yes |
 | Copy full path / Copy Path ▸ | yes (full path of project root) | yes (Full / Relative) | yes (Full / Relative) |
 | Show Hidden Files | yes | yes | no |
 | Expand all / Collapse all | yes (tree-scoped) | yes (subtree-scoped) | no |
@@ -136,9 +135,9 @@ Right-click anywhere in the sidebar to get a context-aware menu. Three shapes sh
 | Hide folder / Hide this file | no | yes | yes |
 | Delete | no | yes | yes |
 
-Asset rows (images, PDFs, other non-markdown files) suppress Share, Duplicate, and Hide; they keep Copy Path, Rename, and Delete.
+Asset rows (images, PDFs, other non-markdown files) suppress Duplicate and Hide; they keep Copy Path, Rename, and Delete.
 
-Expand all and Collapse all only appear when they have work to do: Expand all is hidden when no folder is collapsed; Collapse all is hidden when no folder is expanded. New from template appears when templates are available for the target folder, and also whenever its folder config has not loaded — if the load failed, the item opens to a disabled "Couldn't load templates" row. A symlink, a plain file, or an unreadable directory under `.gitquire/` can drop a folder's templates (hiding the item); a symlink at the folder's own `.gitquire` fails its config load (the disabled row) — see [where templates are stored](../advanced/folders-and-templates.mdx#where-its-stored). Share copies a link to the page or folder; see [Share links](./share.mdx).
+Expand all and Collapse all only appear when they have work to do: Expand all is hidden when no folder is collapsed; Collapse all is hidden when no folder is expanded. New from template appears when templates are available for the target folder, and also whenever its folder config has not loaded — if the load failed, the item opens to a disabled "Couldn't load templates" row. A symlink, a plain file, or an unreadable directory under `.gitquire/` can drop a folder's templates (hiding the item); a symlink at the folder's own `.gitquire` fails its config load (the disabled row) — see [where templates are stored](../advanced/folders-and-templates.mdx#where-its-stored).
 
 ### Creating files and folders
 
@@ -216,7 +215,7 @@ Highlight, quote, code block and **View in source** have no shortcut; use the se
 
 ### When the header runs out of room
 
-At any window width, when the header has no room for all of its controls, the presence avatars for agents and collaborators, **Share**, sync, settings and resources move into a **More actions** menu. The menu sits on the right side of the header, just before the **✨** button (and **Editor** in a narrow window), which always stay outside it. Pages that point to those controls on the right of the header mean this menu while it is showing.
+At any window width, when the header has no room for all of its controls, the presence avatars for agents and collaborators, sync, settings and resources move into a **More actions** menu. The menu sits on the right side of the header, just before the **✨** button (and **Editor** in a narrow window), which always stay outside it. Pages that point to those controls on the right of the header mean this menu while it is showing.
 
 ## Real-time collaboration
 

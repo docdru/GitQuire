@@ -248,7 +248,6 @@ import { createLocalOpRoutes } from './http/local-op-routes.ts';
 import { createMetricsRoutes } from './http/metrics-routes.ts';
 import { getRequestId } from './http/request-id.ts';
 import { withValidation } from './http/request-validation.ts';
-import { createShareRoutes } from './http/share-routes.ts';
 import { successResponse } from './http/success-response.ts';
 import { createSyncRoutes } from './http/sync-routes.ts';
 import { createSystemActionsRoutes } from './http/system-actions-routes.ts';
@@ -5079,18 +5078,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     serializeDoc,
     setBatchInProgress,
   });
-  const shareRoutes = createShareRoutes({
-    declaredGitHubHosts,
-    projectDir,
-    contentDir,
-    log,
-    checkLocalOpSecurity,
-    localOpCliArgs,
-    localOpGuard,
-    getSyncEngine,
-    resolveCredentialConfig: resolveSyncCredentialConfig,
-    toGitRelativePath,
-  });
+
   const gitRoutes = createGitRoutes({
     projectDir,
     contentDir,
@@ -5264,7 +5252,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     workspaceToolsRoutes,
     syncRoutes,
     docNoticeRoutes,
-    shareRoutes,
     gitRoutes,
     localOpRoutes,
     fileOpsRoutes,

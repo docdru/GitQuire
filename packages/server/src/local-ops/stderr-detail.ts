@@ -1,5 +1,5 @@
 import { scrubSecrets } from '@gitquire/core';
-import { redactShareSubprocessStderr } from '../share/publish.ts';
+import { redactShareSubprocessStderr } from '../share/redact-stderr.ts';
 
 const MAX_DETAIL_LEN = 500;
 

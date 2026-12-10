@@ -413,12 +413,6 @@ msgstr "{others, plural, one {আরও #টি} other {আরও #টি}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} আগে থেকেই আছে"
-
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name} আগে থেকেই আছে। অন্য একটি নাম বেছে নিন।"
-
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -948,9 +942,6 @@ msgstr ""
 msgid "Anyone"
 msgstr ""
 
-msgid "Anyone can see"
-msgstr "যে কেউ দেখতে পারে"
-
 msgid "API key"
 msgstr ""
 
@@ -1071,9 +1062,6 @@ msgstr "{login} হিসেবে প্রমাণীকৃত।"
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "প্রামাণিক বিষয়বস্তু; যেখানেই উল্লেখ করা হোক হুবহু প্রতিফলিত।"
 
-msgid "Authorize in browser"
-msgstr "ব্রাউজারে অনুমোদন দিন"
-
 msgid "Auto (Pull and Push)"
 msgstr "স্বয়ংক্রিয় (টানুন ও পাঠান)"
 
@@ -1118,9 +1106,6 @@ msgstr ""
 
 msgid "Automatic · {0}"
 msgstr ""
-
-msgid "Available"
-msgstr "উপলব্ধ"
 
 msgid "Back to draft"
 msgstr ""
@@ -1203,9 +1188,6 @@ msgstr "দুটি সংস্করণ অভিন্ন। বর্তম
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "{fileName}-এ দুটি সংস্করণই রাখা হয়েছে। একটি সিঙ্ক এখানকার একই জায়গায় এটি বদলেছে, তাই সিঙ্ক হওয়া সংস্করণটি ঠিক এর নিচে আছে।"
 
-msgid "Branch"
-msgstr "ব্রাঞ্চ"
-
 msgid "breadcrumb"
 msgstr "ব্রেডক্রাম্ব"
 
@@ -1244,9 +1226,6 @@ msgstr ""
 
 msgid "Callouts draw attention to key information."
 msgstr "কলআউট মূল তথ্যের দিকে মনোযোগ আকর্ষণ করে।"
-
-msgid "Can't share this path."
-msgstr "এই পাথ শেয়ার করা যাচ্ছে না।"
 
 msgid "Cancel"
 msgstr "বাতিল করুন"
@@ -1343,9 +1322,6 @@ msgstr "সাইন-ইন অবস্থা পরীক্ষা করা �
 
 msgid "Checking your GitHub connection"
 msgstr "আপনার GitHub সংযোগ পরীক্ষা করা হচ্ছে"
-
-msgid "Checking..."
-msgstr "পরীক্ষা করা হচ্ছে…"
 
 msgid "Checking…"
 msgstr ""
@@ -1590,15 +1566,6 @@ msgstr "একটি বিদ্যমান রিপোজিটরি যু
 msgid "Connect GitHub"
 msgstr "GitHub যুক্ত করুন"
 
-msgid "Connect GitHub to continue."
-msgstr "চালিয়ে যেতে GitHub যুক্ত করুন।"
-
-msgid "Connect this project to GitHub to share."
-msgstr "ভাগ করতে এই প্রকল্পটি GitHub-এর সঙ্গে যুক্ত করুন।"
-
-msgid "Connect to GitHub"
-msgstr "GitHub-এর সঙ্গে যুক্ত করুন"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server-এর সঙ্গে যুক্ত করুন"
 
@@ -1722,9 +1689,6 @@ msgstr ""
 msgid "Copy selected file or folder"
 msgstr "নির্বাচিত ফাইল বা ফোল্ডার কপি করুন"
 
-msgid "Copy share link"
-msgstr "শেয়ার লিংক কপি করুন"
-
 msgid "Copy source"
 msgstr "সোর্স কপি করুন"
 
@@ -1734,14 +1698,8 @@ msgstr "ফোকাস করা ফাইল-ট্রি আইটেমট�
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Copying..."
-msgstr "কপি করা হচ্ছে…"
-
 msgid "Could not complete delete"
 msgstr "মুছে ফেলা সম্পূর্ণ করা যায়নি"
-
-msgid "Could not construct share URL."
-msgstr "শেয়ার URL তৈরি করা যায়নি।"
 
 msgid "Could not copy full path"
 msgstr "পূর্ণ পথ কপি করা যায়নি"
@@ -1796,12 +1754,6 @@ msgstr ""
 
 msgid "Couldn't confirm the address."
 msgstr ""
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "শেয়ার URL তৈরি করা যায়নি। Done চেপে আবার শেয়ার করুন।"
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "কপি করা যায়নি। হাতে কপি করতে উপরের URL নির্বাচন করুন।"
 
 msgid "Couldn't create template: {error}"
 msgstr "টেমপ্লেট তৈরি করা যায়নি: {error}"
@@ -1866,9 +1818,6 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "নথি খোলা যায়নি"
 
-msgid "Couldn't prepare this project for publish."
-msgstr "এই প্রকল্পটি প্রকাশের জন্য প্রস্তুত করা যায়নি।"
-
 msgid "Couldn't publish the draft."
 msgstr ""
 
@@ -1877,9 +1826,6 @@ msgstr "ফাইলগুলো আবার পড়া যায়নি।
 
 msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
 msgstr "সহযোগিতা সার্ভারের নাগাল পাওয়া যায়নি — {errorDetail}। <0>{cliCommand} status</0> চেষ্টা করুন।"
-
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "GitHub-এর নাগাল পাওয়া যায়নি। আবার চেষ্টা করবেন?"
 
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "ক্লিপবোর্ডে পৌঁছানো যায়নি — থিমটি নিচের বাক্সে আছে।"
@@ -2025,9 +1971,6 @@ msgstr "টেমপ্লেট তৈরি করুন"
 msgid "Create your first file"
 msgstr "আপনার প্রথম ফাইল তৈরি করুন"
 
-msgid "Created {owner}/{name}, push failed."
-msgstr "{owner}/{name} তৈরি হয়েছে, তবে পুশ ব্যর্থ হয়েছে।"
-
 msgid "Created {target}"
 msgstr "{target} তৈরি হয়েছে"
 
@@ -2171,9 +2114,6 @@ msgstr "বিবরণ"
 
 msgid "Description"
 msgstr "বিবরণ"
-
-msgid "Description (optional)"
-msgstr "বিবরণ (ঐচ্ছিক)"
 
 msgid "Description for {field}"
 msgstr "{field}-এর বিবরণ"
@@ -3037,9 +2977,6 @@ msgstr "ফোল্ডারের পাথ {documentPrefix} বা {rootPrefi
 msgid "Folder properties"
 msgstr "ফোল্ডার প্রপার্টি"
 
-msgid "Folder share link copied."
-msgstr "ফোল্ডার শেয়ার লিংক কপি করা হয়েছে।"
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "ফোল্ডার লক্ষ্য: {linkTitle}। সংক্ষিপ্তসার খুলতে ক্লিক করুন।"
 
@@ -3093,9 +3030,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "Git এই ফোল্ডারের হিসাব রাখতে পারে না — এটি খালি বা এতে কেবল উপেক্ষিত ফাইল আছে। আপনি একটি হিসাবভুক্ত নথি যোগ না করা পর্যন্ত লিংকটি কাজ করবে না।"
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "git এই হোস্টে প্রমাণীকরণ করতে পারেনি। এর জন্য git যে SSH কী বা সংরক্ষিত শংসাপত্র ব্যবহার করে তা পরীক্ষা করুন।"
 
@@ -3121,12 +3055,6 @@ msgstr "GitHub প্রমাণীকরণ ব্যর্থ। আবার
 msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
-
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "GitHub সংযোগের মেয়াদ শেষ হয়েছে। চালিয়ে যেতে আবার সংযোগ করুন।"
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "GitHub অনুরোধটি প্রত্যাখ্যান করেছে। আপনাকে হয়তো ব্রাউজারে {owner}-এর জন্য GitQuire-কে অনুমতি দিতে হবে।"
 
 msgid "GitHub Enterprise Server hosts"
 msgstr "GitHub Enterprise Server হোস্ট"
@@ -3356,17 +3284,11 @@ msgstr "বিভাগ ভাগ করে দেওয়া অনুভূ�
 msgid "Hotkeys"
 msgstr "হটকি"
 
-msgid "How does sharing work?"
-msgstr "ভাগাভাগি কীভাবে কাজ করে?"
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "অনুপস্থিত প্রজেক্ট-লোকাল ডকুমেন্ট, ফাইল ও ছবিগুলো সমস্যা, এডিটর ডায়াগনস্টিকস, অডিট এবং এজেন্ট টুলে কীভাবে রিপোর্ট করা হয়।"
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
-
-msgid "How to push manually"
-msgstr "হাতে কীভাবে পাঠাবেন"
 
 msgid "How validation findings surface across the project."
 msgstr "যাচাইয়ের ফলাফল প্রকল্প জুড়ে কীভাবে সামনে আসে।"
@@ -3389,8 +3311,8 @@ msgstr "আইডি: {0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "আপনি যা সম্পাদনা করছেন তার জন্য কোনো হালনাগাদ এলে আপনি বেছে নেন কোন সংস্করণটি রাখবেন, ঠিক মার্জ দ্বন্দ্বের মতো।"
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "আপনি যদি GitHub Enterprise Server ব্যবহার করেন, তবে এখানে তার হোস্ট যোগ করুন, যাতে GitQuire সাইন ইন করতে, push অনুমতি যাচাই করতে এবং সেখানে হোস্ট করা রিপোজিটরির জন্য শেয়ার লিংক তৈরি করতে পারে।"
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "আপনি যদি GitHub Enterprise Server ব্যবহার করেন, তবে এখানে তার হোস্ট যোগ করুন, যাতে GitQuire সাইন ইন করতে এবং সেখানে হোস্ট করা রিপোজিটরির push অনুমতি যাচাই করতে পারে।"
 
 msgid "Ignore broken links in log.md"
 msgstr "log.md-এ ভাঙা লিংক উপেক্ষা করুন"
@@ -3659,17 +3581,11 @@ msgstr "লাইন {displayLine}"
 msgid "Link"
 msgstr "লিংক"
 
-msgid "Link copied."
-msgstr "লিংক কপি হয়েছে।"
-
 msgid "Link preview settings not yet loaded — try again in a moment"
 msgstr "লিংক প্রাকদর্শনের সেটিং এখনও লোড হয়নি — একটু পরে আবার চেষ্টা করুন"
 
 msgid "Link previews"
 msgstr "লিংক প্রাকদর্শন"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "লিংক প্রস্তুত, কিন্তু ক্লিপবোর্ডে কপি করা যায়নি।"
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -3799,9 +3715,6 @@ msgstr "টেমপ্লেট লোড হচ্ছে"
 
 msgid "Loading timeline history"
 msgstr "কালানুক্রমের ইতিহাস লোড হচ্ছে"
-
-msgid "Loading..."
-msgstr "লোড হচ্ছে…"
 
 msgid "Loading…"
 msgstr ""
@@ -4616,9 +4529,6 @@ msgstr "{host}-এ"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "Only collaborators"
-msgstr "কেবল সহযোগীরা"
-
 msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr ""
 
@@ -4672,12 +4582,6 @@ msgstr ""
 
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "<0><1>{verificationUri}</1><2/></0> খুলুন এবং এই কোডটি দিন:"
-
-msgid "Open a doc to share its URL."
-msgstr "কোনো নথির URL ভাগ করতে সেটি খুলুন।"
-
-msgid "Open a project first."
-msgstr "আগে একটি প্রকল্প খুলুন।"
 
 msgid "Open a project to edit."
 msgstr "সম্পাদনা করতে একটি প্রকল্প খুলুন।"
@@ -4844,9 +4748,6 @@ msgstr ""
 msgid "Overlapping edits"
 msgstr "পরস্পরে মিলে যাওয়া সম্পাদনা"
 
-msgid "Owner"
-msgstr "মালিক"
-
 msgid "Page"
 msgstr "পাতা"
 
@@ -5000,9 +4901,6 @@ msgstr "এই যন্ত্রেই সীমাবদ্ধ। এখান
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr ""
 
-msgid "Pick a name"
-msgstr "একটি নাম বাছুন"
-
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "হালকা মোডের জন্য একটি প্যালেট আর গাঢ় মোডের জন্য একটি বাছুন। Preferences-এর থিম সেটিং এদের মধ্যে বেছে নেয় — “System”-এ থাকলে আপনার OS-ও তাই করে।"
 
@@ -5051,9 +4949,6 @@ msgstr "পছন্দ"
 msgid "Preparing search"
 msgstr "অনুসন্ধান প্রস্তুত করা হচ্ছে"
 
-msgid "Preparing share URL..."
-msgstr "শেয়ার URL প্রস্তুত করা হচ্ছে…"
-
 msgid "Present"
 msgstr ""
 
@@ -5072,9 +4967,6 @@ msgstr "একটি ট্যাব তুলতে Space চাপুন। �
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "এই থিম ব্যবহার করতে উপরের “কাস্টম”-এ সূর্য বা চাঁদ চাপুন।"
 
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "প্রাকদর্শন ব্রাউজার নিজে থেকে কপি করতে পারে না। উপরের URL-এ Cmd/Ctrl+C ব্যবহার করুন, নয়তো OK ডেস্কটপ অ্যাপে খুলুন।"
-
 msgid "Preview of {filename}"
 msgstr "{filename}-এর প্রিভিউ"
 
@@ -5092,9 +4984,6 @@ msgstr "আগের মিল"
 
 msgid "Previous slide"
 msgstr ""
-
-msgid "Private"
-msgstr "ব্যক্তিগত"
 
 msgid "Problem indicators in the file explorer"
 msgstr "ফাইল এক্সপ্লোরারে সমস্যার সূচক"
@@ -5162,17 +5051,11 @@ msgstr "এই কম্পিউটারের GitHub CLI (<0>gh</0>) এট�
 msgid "provisional"
 msgstr "সাময়িক"
 
-msgid "Public"
-msgstr "সর্বজনীন"
-
 msgid "Publish"
 msgstr "প্রকাশ করুন"
 
 msgid "Publish \"{0}\"?"
 msgstr ""
-
-msgid "Publish to GitHub"
-msgstr "GitHub-এ প্রকাশ করুন"
 
 msgid "Published"
 msgstr "প্রকাশিত"
@@ -5185,9 +5068,6 @@ msgstr "{host}-এ প্রকাশিত"
 
 msgid "Published or discarded"
 msgstr ""
-
-msgid "Publishing..."
-msgstr "প্রকাশ করা হচ্ছে…"
 
 msgid "Publishing…"
 msgstr ""
@@ -5216,9 +5096,6 @@ msgstr "টানলে আপনার স্থানীয় ফাইলে
 msgid "Push"
 msgstr "পাঠান"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "শেয়ার করার আগে {branch} ব্রাঞ্চটি GitHub-এ পুশ করুন।"
-
 msgid "Push failed — check the server logs for details."
 msgstr "পাঠানো ব্যর্থ — বিস্তারিত জানতে সার্ভার লগ দেখুন।"
 
@@ -5230,9 +5107,6 @@ msgstr "আমার সম্পাদনা পাঠানোর ব্যব
 
 msgid "Push skips"
 msgstr "পাঠানোতে বাদ"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "শেয়ার করার আগে এই ব্রাঞ্চটি GitHub-এ পুশ করুন।"
 
 msgid "Pushed {pushed}"
 msgstr "{pushed} পাঠানো হয়েছে"
@@ -5486,9 +5360,6 @@ msgstr "আপনি যেসব রিপোজিটরি আগে ক্�
 msgid "Repository"
 msgstr "রিপোজিটরি"
 
-msgid "Repository name"
-msgstr "রিপোজিটরির নাম"
-
 msgid "Repository not found"
 msgstr "রিপোজিটরি পাওয়া যায়নি"
 
@@ -5584,9 +5455,6 @@ msgstr "{0}-এর সংস্করণে ফিরিয়ে আনা হ�
 
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "ফলাফল সীমিত — এই ওয়ার্কস্পেসে অনুসন্ধান যত সূচিভুক্ত করতে পারে তার চেয়ে বেশি ফাইল আছে। অনুপস্থিত কোনো ফাইল এই সীমার ফল হতে পারে, বানান ভুল নয়।"
-
-msgid "Retry push"
-msgstr "আবার পাঠানোর চেষ্টা করুন"
 
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "সাইডবার ঘুরে ক্লিক করার সময় একটি ট্যাবই পুনরায় ব্যবহার করুন। বন্ধ থাকলে প্রতিটি ক্লিক নিজের ট্যাবে খোলে।"
@@ -5891,9 +5759,6 @@ msgstr ""
 msgid "Set it up on its own page under Plugins."
 msgstr "Plugins-এর নিচে এর নিজের পাতায় এটি সাজান।"
 
-msgid "Set up syncing"
-msgstr "সিঙ্ক সেট আপ করুন"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "পেস্ট করা ও ফেলে দেওয়া ফাইল কোথায় রাখা হবে তা নির্ধারণ করুন।"
 
@@ -5921,29 +5786,11 @@ msgstr "{fileName}-এর সেটিংস একটি সিঙ্কে ব
 msgid "Settings sections"
 msgstr "সেটিং-এর বিভাগ"
 
-msgid "Share"
-msgstr "ভাগ করুন"
-
-msgid "Share doc"
-msgstr "নথি ভাগ করুন"
-
-msgid "Share folder"
-msgstr "ফোল্ডার ভাগ করুন"
-
-msgid "Share URL"
-msgstr "শেয়ার URL"
-
 msgid "Shared default"
 msgstr "ভাগ করা ডিফল্ট"
 
 msgid "Shared repositories"
 msgstr "ভাগ করা রিপোজিটরি"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "নথি ভাগ করতে একটি GitHub রিপোজিটরি দরকার। এই প্রকল্পের জন্য একটি তৈরি করুন।"
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "শেয়ারিং শুধু GitHub রিমোট সমর্থন করে।"
 
 msgid "Shell session"
 msgstr "Shell সেশন"
@@ -6278,9 +6125,6 @@ msgstr "ফাইল সাইডবার ও নথি প্যানেল�
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "নিজের জায়গা ধরে রেখে দৃশ্য ও সোর্স সম্পাদকের মধ্যে বদলান।"
 
-msgid "Switch to a branch to share."
-msgstr "শেয়ার করতে কোনো ব্রাঞ্চে যান।"
-
 msgid "Switch to Auto (Pull only)"
 msgstr "স্বয়ংক্রিয় (শুধু টানুন)-এ যান"
 
@@ -6298,9 +6142,6 @@ msgstr "সিঙ্ক ও ভাগাভাগি"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "সিঙ্ক ব্যর্থ — বিস্তারিত জানতে সার্ভার লগ দেখুন।"
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "সিঙ্ক ব্যর্থ হচ্ছে। বিস্তারিত জানতে সিঙ্কের অবস্থা দেখুন।"
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "সিঙ্ক থেমে আছে কারণ আগত পরিবর্তনের ফলে একটি সিমলিংক রিপোজিটরির বাইরে বা ব্যক্তিগত ফাইলের দিকে নির্দেশ করে, অথবা এর লক্ষ্য যাচাই করা যায় না। যিনি পরিবর্তনগুলো পাঠিয়েছেন তাঁকে লিংকটি ঠিক করতে বলুন, অথবা আপনার Git 2.38-এর চেয়ে পুরোনো হলে Git আপডেট করুন। এরপর স্বয়ংক্রিয় সিঙ্ক আবার চালু হবে; ম্যানুয়াল মোডে আবার টানুন।"
@@ -6325,9 +6166,6 @@ msgstr ""
 
 msgid "Sync mode"
 msgstr "সিঙ্ক মোড"
-
-msgid "Sync now"
-msgstr "এখনই সিঙ্ক করুন"
 
 msgid "Sync paused"
 msgstr "সিঙ্ক থেমে আছে"
@@ -6361,12 +6199,6 @@ msgstr "ডিস্ক থেকে সিঙ্ক করা"
 
 msgid "Synced version"
 msgstr "সিঙ্ক হওয়া সংস্করণ"
-
-msgid "Synced. The link is up to date."
-msgstr "সিঙ্ক হয়েছে। লিংকটি হালনাগাদ।"
-
-msgid "Syncing"
-msgstr "সিঙ্ক হচ্ছে"
 
 msgid "System"
 msgstr "সিস্টেম"
@@ -6752,15 +6584,6 @@ msgstr "এই উপাদানটি সরানো হয়েছে।"
 msgid "This doc"
 msgstr "এই নথি"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "এই নথিতে না-পাঠানো পরিবর্তন আছে। প্রাপকরা সর্বশেষ পাঠানো সংস্করণটি দেখবেন।"
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "এই নথিটি এখনও GitHub-এ সিঙ্ক হয়নি। পরের সিঙ্কের পর লিংকটি কাজ করবে।"
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "এই নথিটি এখনও GitHub-এ নেই। এটি না পাঠানো পর্যন্ত লিংকটি কাজ করবে না।"
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "এই নথিটি সম্পাদকে আগে থেকেই সক্রিয়। গ্রাফ গুটিয়ে নিতে Open ব্যবহার করুন।"
 
@@ -6800,20 +6623,8 @@ msgstr "এই ফাইলটি বর্তমান ব্রাঞ্চে
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "এই ফাইলটি আগত ব্রাঞ্চে মুছে ফেলা হয়েছে (modify-delete দ্বন্দ্ব)।"
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "এই ফোল্ডারে না-পাঠানো পরিবর্তন আছে। প্রাপকরা সর্বশেষ পাঠানো সংস্করণটি দেখবেন।"
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "এই ফোল্ডারটি এখনও GitHub-এ সিঙ্ক হয়নি। পরের সিঙ্কের পর লিংকটি কাজ করবে।"
-
 msgid "This folder is empty."
 msgstr "এই ফোল্ডারটি খালি।"
-
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "এই ফোল্ডারটি এখনও GitHub-এ নেই। এটি না পাঠানো পর্যন্ত লিংকটি কাজ করবে না।"
-
-msgid "This GitHub URL can't be shared."
-msgstr "এই GitHub URL শেয়ার করা যাবে না।"
 
 msgid "This is not a web address. Paste the whole webhook address."
 msgstr ""
@@ -6868,9 +6679,6 @@ msgstr "এটি {path}-কে স্থায়ীভাবে সরিয�
 
 msgid "This project"
 msgstr "এই প্রকল্প"
-
-msgid "This project has no GitHub remote."
-msgstr "এই প্রকল্পের কোনো GitHub রিমোট নেই।"
 
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "এই প্রকল্পটি কেবল এই কম্পিউটারেই আছে। এর ব্যাকআপ রাখতে ও অন্যদের সঙ্গে ভাগ করতে এটি GitHub-এর সঙ্গে যুক্ত করুন।"
@@ -7268,9 +7076,6 @@ msgstr "সক্রিয় হালকা মোডের জন্য {0} �
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "প্রতিটি ফোল্ডারের নামে {filenameVariable} সর্বোচ্চ একবার ব্যবহার করুন।"
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr ""
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "ছোট হাতের .yaml বা .yml এক্সটেনশন ব্যবহার করুন"
 
@@ -7346,9 +7151,6 @@ msgstr ""
 msgid "Vimeo video player"
 msgstr ""
 
-msgid "Visibility"
-msgstr "দৃশ্যমানতা"
-
 msgid "Visual"
 msgstr "দৃশ্য"
 
@@ -7397,9 +7199,6 @@ msgstr "আমরা আপনার GitHub সংযোগ পরীক্ষ�
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr ""
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "আমরা একটি রিপোজিটরি তৈরি করে সিঙ্ক শুরু করব — কোনো টার্মিনাল লাগবে না।"
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "এই নাম থেকে আমরা একটি নিরাপদ থিম আইডি তৈরি করব।"
 
@@ -7409,9 +7208,6 @@ msgstr ""
 
 msgid "Webhook address"
 msgstr ""
-
-msgid "What is this knowledge base for?"
-msgstr "এই জ্ঞানভাণ্ডারটি কিসের জন্য?"
 
 msgid "What should reviewers look at?"
 msgstr ""
@@ -7472,9 +7268,6 @@ msgstr "উইকি লিংক"
 
 msgid "Wiki link suggestions"
 msgstr "উইকি লিংকের পরামর্শ"
-
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "<0>{sanitizedName}</0> হিসেবে তৈরি হবে"
 
 msgid "Will notify: {0}"
 msgstr ""
@@ -7539,9 +7332,6 @@ msgstr "এই রিপোজিটরিতে পুশ করার অন�
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "এই রিপোজিটরিতে পুশ করার অনুমতি আপনার নেই। স্বয়ংক্রিয় (শুধু টানুন) তবুও আপনার কপি হালনাগাদ রাখতে পারে।"
 
-msgid "You don't have write access to this repo."
-msgstr "এই রিপোজিটরিতে আপনার লেখার প্রবেশাধিকার নেই।"
-
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
@@ -7584,9 +7374,6 @@ msgstr "আপনার GitHub সেশনের মেয়াদ শেষ �
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "আপনার GitHub টোকেনে আবশ্যক স্কোপ নেই। আবার সাইন ইন করে দেখুন।"
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "আপনার জ্ঞানভাণ্ডার এখন GitHub-এ <0>{ownerLogin}/{repoName}</0>-এ আছে।"
-
 msgid "Your last open document couldn't be restored."
 msgstr "আপনার সর্বশেষ খোলা নথি পুনরুদ্ধার করা যায়নি।"
 
@@ -7598,9 +7385,6 @@ msgstr "আপনার রিমোট URL-এ {declaredLogin} উল্লে�
 
 msgid "Your settings could not be saved."
 msgstr ""
-
-msgid "Your share link is ready below."
-msgstr "আপনার শেয়ার লিংক নিচে প্রস্তুত।"
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr ""

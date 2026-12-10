@@ -32,7 +32,6 @@ async function expectFolder(page: Page, hash: string, folderName: string): Promi
       .locator('[data-active-tab="true"]')
       .getByRole('button', { name: `${folderName}/`, exact: true }),
   ).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByRole('button', { name: 'Share folder', exact: true })).toBeVisible();
 }
 
 async function expectAsset(page: Page, hash: string, assetName: string): Promise<void> {

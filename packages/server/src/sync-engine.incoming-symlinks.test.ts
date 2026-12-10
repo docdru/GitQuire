@@ -1356,7 +1356,7 @@ describe('SyncEngine incoming symlink edge shapes', () => {
   });
 });
 
-describe('share-link branch switch', () => {
+describe('branch switch', () => {
   test.each([
     ['refuses a branch that carries an unsafe link', '../.git/config', false],
     ['switches to a branch whose links are safe', 'real.md', true],

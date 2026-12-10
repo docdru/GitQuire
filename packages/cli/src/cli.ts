@@ -34,7 +34,6 @@ import { psCommand } from './commands/ps.ts';
 import { pullCommand } from './commands/pull.ts';
 import { pushCommand } from './commands/push.ts';
 import { rereadCommand, rereadIfRunning } from './commands/reread.ts';
-import { shareCommand } from './commands/share/index.ts';
 import { sharingCommand } from './commands/sharing/index.ts';
 import { runStartCommand, startCommand } from './commands/start.ts';
 import { statusCommand } from './commands/status.ts';
@@ -177,8 +176,6 @@ program.addCommand(syncCommand(() => resolvedConfig));
 program.addCommand(pushCommand(() => resolvedConfig));
 program.addCommand(pullCommand(() => resolvedConfig));
 program.addCommand(rereadCommand());
-
-program.addCommand(shareCommand());
 
 program.addCommand(sharingCommand());
 
