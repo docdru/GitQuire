@@ -12,7 +12,6 @@ import { type RefObject, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { AuthModal } from '@/components/AuthModal';
 import { EnableSyncConfirmDialog } from '@/components/EnableSyncConfirmDialog';
-import { PublishToGitHubDialog } from '@/components/PublishToGitHubDialog';
 import {
   formatDeniedIdentitySentences,
   formatSyncFailureCode,
@@ -55,8 +54,6 @@ const SYNC_SELECTED_TOGGLE_CLASS =
   'data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary/90';
 
 export function SyncSection() {
-  const [publishOpen, setPublishOpen] = useState(false);
-  const setUpSyncingRef = useRef<HTMLButtonElement>(null);
   const syncSectionRef = useRef<HTMLElement>(null);
 
   return (
@@ -66,26 +63,12 @@ export function SyncSection() {
       tabIndex={-1}
       data-testid="settings-sync-section"
     >
-      <SyncSectionContent
-        onPublish={() => setPublishOpen(true)}
-        setUpSyncingRef={setUpSyncingRef}
-      />
-      <PublishToGitHubDialog
-        open={publishOpen}
-        onOpenChange={setPublishOpen}
-        returnFocus={() => (setUpSyncingRef.current ?? syncSectionRef.current)?.focus()}
-      />
+      <SyncSectionContent sectionRef={syncSectionRef} />
     </section>
   );
 }
 
-function SyncSectionContent({
-  onPublish,
-  setUpSyncingRef,
-}: {
-  onPublish: () => void;
-  setUpSyncingRef: RefObject<HTMLButtonElement | null>;
-}) {
+function SyncSectionContent({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) {
   const { t } = useLingui();
   const { status, fetchError } = useGitSyncStatusDetailed();
   const { projectConfig, projectLocalConfig, projectLocalSynced, projectSynced } =
@@ -161,7 +144,7 @@ function SyncSectionContent({
   if (!status.hasRemote) {
     const autoSyncOn = mode !== 'off';
     const turnOffAutoSync = () => {
-      if (onTurnOff()) setUpSyncingRef.current?.focus();
+      if (onTurnOff()) sectionRef.current?.focus();
     };
     return (
       <div className="space-y-4" data-testid="settings-sync-empty">
@@ -183,21 +166,6 @@ function SyncSectionContent({
             </Trans>
           )}
         </SettingsSectionHeader>
-        {PERSONAL_GIT_CREDENTIALS_ENABLED && (
-          <div className="flex items-center justify-between gap-3 rounded-md border p-3">
-            <div className="space-y-0.5">
-              <div className="text-sm font-medium">
-                <Trans>Connect to GitHub</Trans>
-              </div>
-              <p className="text-muted-foreground text-1sm">
-                <Trans>We'll create a repository and start syncing — no terminal needed.</Trans>
-              </p>
-            </div>
-            <Button ref={setUpSyncingRef} onClick={onPublish} data-testid="settings-sync-setup">
-              <Trans>Set up syncing</Trans>
-            </Button>
-          </div>
-        )}
 
         <Collapsible>
           <CollapsibleTrigger asChild>

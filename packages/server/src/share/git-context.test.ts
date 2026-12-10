@@ -1,13 +1,11 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, relative, resolve } from 'node:path';
+import { join, relative } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import {
-  branchExistsOnOrigin,
   createSyncCredentialConfigResolver,
   parseGitHubOriginUrl,
   readDeclaredGitHubHosts,
-  readGitHeadBranch,
   readOriginCredentialHost,
   readOriginGitHubRepo,
   readSyncRemoteInfo,
@@ -26,10 +24,7 @@ import {
 function seedRepo(
   root: string,
   spec: {
-    head?: string;
     config?: string;
-    branchRefs?: Record<string, string>;
-    packedRefs?: string;
     gitDirAsFile?: { contents: string };
   } = {},
 ): void {
@@ -39,82 +34,16 @@ function seedRepo(
   }
   const gitDir = join(root, '.git');
   mkdirSync(gitDir, { recursive: true });
-  if (spec.head !== undefined) {
-    writeFileSync(join(gitDir, 'HEAD'), spec.head, 'utf-8');
-  }
   if (spec.config !== undefined) {
     writeFileSync(join(gitDir, 'config'), spec.config, 'utf-8');
-  }
-  if (spec.branchRefs) {
-    const refDir = join(gitDir, 'refs', 'remotes', 'origin');
-    mkdirSync(refDir, { recursive: true });
-    for (const [branch, sha] of Object.entries(spec.branchRefs)) {
-      const refPath = join(refDir, branch);
-      mkdirSync(resolve(refPath, '..'), { recursive: true });
-      writeFileSync(refPath, sha, 'utf-8');
-    }
-  }
-  if (spec.packedRefs !== undefined) {
-    writeFileSync(join(gitDir, 'packed-refs'), spec.packedRefs, 'utf-8');
   }
 }
 
 const home = useIsolatedHome();
 
-const CANONICAL_HEAD = 'ref: refs/heads/main\n';
 const OID_A = 'a'.repeat(40);
-const OID_B = 'b'.repeat(40);
 const CANONICAL_CONFIG_HTTPS =
   '[remote "origin"]\n\turl = https://github.com/inkeep/open-knowledge.git\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n';
-
-describe('readGitHeadBranch', () => {
-  let dir: string;
-
-  beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'share-git-head-'));
-  });
-
-  afterEach(() => {
-    rmSync(dir, { recursive: true, force: true });
-  });
-
-  test('returns branch name for a normal symbolic-ref HEAD', () => {
-    seedRepo(dir, { head: CANONICAL_HEAD });
-    expect(readGitHeadBranch(dir)).toBe('main');
-  });
-
-  test('returns branch name with a slash for nested branches', () => {
-    seedRepo(dir, { head: 'ref: refs/heads/feat/sharing-virality-flow\n' });
-    expect(readGitHeadBranch(dir)).toBe('feat/sharing-virality-flow');
-  });
-
-  test('returns null for a detached HEAD (raw SHA)', () => {
-    seedRepo(dir, { head: '0123456789abcdef0123456789abcdef01234567\n' });
-    expect(readGitHeadBranch(dir)).toBeNull();
-  });
-
-  test('returns null when the project has no .git directory', () => {
-    expect(readGitHeadBranch(dir)).toBeNull();
-  });
-
-  test('returns null when .git/HEAD is missing', () => {
-    mkdirSync(join(dir, '.git'), { recursive: true });
-    expect(readGitHeadBranch(dir)).toBeNull();
-  });
-
-  test('reads through a worktree pointer file', () => {
-    const realGitDir = mkdtempSync(join(tmpdir(), 'share-git-real-'));
-    writeFileSync(join(realGitDir, 'HEAD'), 'ref: refs/heads/feature-x\n', 'utf-8');
-    seedRepo(dir, { gitDirAsFile: { contents: `gitdir: ${realGitDir}\n` } });
-    expect(readGitHeadBranch(dir)).toBe('feature-x');
-    rmSync(realGitDir, { recursive: true, force: true });
-  });
-
-  test('returns null when .git is an unreadable file (malformed worktree pointer)', () => {
-    seedRepo(dir, { gitDirAsFile: { contents: 'not a worktree pointer\n' } });
-    expect(readGitHeadBranch(dir)).toBeNull();
-  });
-});
 
 describe('readOriginGitHubRepo', () => {
   let dir: string;
@@ -729,66 +658,6 @@ describe('resolveAmbientCredentialReset', () => {
   });
 });
 
-describe('branchExistsOnOrigin', () => {
-  let dir: string;
-
-  beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'share-git-branch-'));
-  });
-
-  afterEach(() => {
-    rmSync(dir, { recursive: true, force: true });
-  });
-
-  test('returns true when a loose ref exists', () => {
-    seedRepo(dir, { branchRefs: { main: `${OID_A}\n` } });
-    expect(branchExistsOnOrigin(dir, 'main')).toBe(true);
-  });
-
-  test('returns false when no ref file exists', () => {
-    seedRepo(dir, { branchRefs: { main: `${OID_A}\n` } });
-    expect(branchExistsOnOrigin(dir, 'feature-x')).toBe(false);
-  });
-
-  test('returns true for a packed-refs entry', () => {
-    seedRepo(dir, {
-      packedRefs: `# pack-refs with: peeled fully-peeled sorted\n${OID_A} refs/remotes/origin/main\n${OID_B} refs/remotes/origin/develop\n`,
-    });
-    expect(branchExistsOnOrigin(dir, 'develop')).toBe(true);
-  });
-
-  test('returns false for an absent packed-refs entry', () => {
-    seedRepo(dir, {
-      packedRefs: `# pack-refs with: peeled fully-peeled sorted\n${OID_A} refs/remotes/origin/main\n`,
-    });
-    expect(branchExistsOnOrigin(dir, 'feature-x')).toBe(false);
-  });
-
-  test('returns true when the branch is loose AND packed (loose wins)', () => {
-    seedRepo(dir, {
-      branchRefs: { main: `${OID_A}\n` },
-      packedRefs: `# pack-refs with: peeled fully-peeled sorted\n${OID_B} refs/remotes/origin/main\n`,
-    });
-    expect(branchExistsOnOrigin(dir, 'main')).toBe(true);
-  });
-
-  test('returns false when no .git at all', () => {
-    expect(branchExistsOnOrigin(dir, 'main')).toBe(false);
-  });
-
-  test('handles branches with slashes in loose-ref form', () => {
-    seedRepo(dir, { branchRefs: { 'feat/sharing': `${OID_A}\n` } });
-    expect(branchExistsOnOrigin(dir, 'feat/sharing')).toBe(true);
-  });
-
-  test('handles branches with slashes via packed-refs', () => {
-    seedRepo(dir, {
-      packedRefs: `${OID_A} refs/remotes/origin/feat/sharing-virality-flow\n`,
-    });
-    expect(branchExistsOnOrigin(dir, 'feat/sharing-virality-flow')).toBe(true);
-  });
-});
-
 describe('readSyncRemoteInfo', () => {
   let dir: string;
 
@@ -941,15 +810,6 @@ describe('linked-worktree common-dir resolution', () => {
       webUrl: 'https://github.com/inkeep/open-knowledge',
       transport: 'https',
     });
-  });
-
-  test('branchExistsOnOrigin reads remote-tracking refs from the common dir', () => {
-    expect(branchExistsOnOrigin(project, 'feat-bar')).toBe(true);
-    expect(branchExistsOnOrigin(project, 'nope')).toBe(false);
-  });
-
-  test('HEAD still resolves from the per-worktree git dir, not the common dir', () => {
-    expect(readGitHeadBranch(project)).toBe('feat-bar');
   });
 });
 

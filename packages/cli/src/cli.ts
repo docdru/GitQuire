@@ -24,7 +24,6 @@ import { authCommand } from './commands/auth/index.ts';
 import { cleanCommand } from './commands/clean.ts';
 import { commentsCommand } from './commands/comments.ts';
 import { configCommand, shouldAnnounceRemovedKeys } from './commands/config.ts';
-import { embeddingsCommand } from './commands/embeddings/index.ts';
 import { frontDoorCommand } from './commands/front-door.ts';
 import { gitquireBootstrapCommand } from './commands/gitquire-bootstrap.ts';
 import { initCommand } from './commands/init.ts';
@@ -36,7 +35,6 @@ import { pullCommand } from './commands/pull.ts';
 import { pushCommand } from './commands/push.ts';
 import { rereadCommand, rereadIfRunning } from './commands/reread.ts';
 import { seedCommand } from './commands/seed.ts';
-import { shareCommand } from './commands/share/index.ts';
 import { sharingCommand } from './commands/sharing/index.ts';
 import { runStartCommand, startCommand } from './commands/start.ts';
 import { statusCommand } from './commands/status.ts';
@@ -95,11 +93,7 @@ program
 
     const actionOpts = actionCommand.opts<{ json?: boolean }>();
     const actionName = actionCommand.name();
-    if (
-      actionOpts.json === true &&
-      (actionName === 'init' ||
-        (actionName === 'status' && actionCommand.parent?.name() === 'embeddings'))
-    ) {
+    if (actionOpts.json === true && actionName === 'init') {
       loggerFactory.configure({ pinoConfig: { consoleDestination: 2 } });
     }
 
@@ -181,14 +175,10 @@ program.addCommand(configCommand());
 
 program.addCommand(authCommand(getCliLogger));
 
-program.addCommand(embeddingsCommand());
-
 program.addCommand(syncCommand(() => resolvedConfig));
 program.addCommand(pushCommand(() => resolvedConfig));
 program.addCommand(pullCommand(() => resolvedConfig));
 program.addCommand(rereadCommand());
-
-program.addCommand(shareCommand());
 
 program.addCommand(sharingCommand());
 

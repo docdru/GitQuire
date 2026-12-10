@@ -31,11 +31,6 @@ function readRepository(projectDir: string): GitRepository | null {
   return result.kind === 'repository' ? result.repository : null;
 }
 
-export function readGitHeadBranch(projectDir: string): string | null {
-  const head = readRepository(projectDir)?.readHead();
-  return head?.kind === 'branch' ? head.branch : null;
-}
-
 export interface ParsedOriginRepo {
   host: string;
   owner: string;
@@ -313,8 +308,4 @@ function labelFromNonGitHubUrl(url: string): string {
   const scheme = /^[a-z][a-z0-9+.-]*:\/\/(?:[^@/]+@)*(.+)$/i.exec(trimmed);
   if (scheme) return scheme[1];
   return trimmed;
-}
-
-export function branchExistsOnOrigin(projectDir: string, branch: string): boolean {
-  return readRepository(projectDir)?.readRef(`refs/remotes/origin/${branch}`).kind === 'present';
 }

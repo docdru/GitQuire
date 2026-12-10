@@ -80,7 +80,6 @@ import {
 } from './conflict-errors.ts';
 import { toContentDivergenceWarning } from './content-divergence-gate.ts';
 import { recordContributor } from './contributor-tracker.ts';
-import type { ResolvedSemanticConfig, SemanticSearchService } from './embeddings/index.ts';
 import {
   FrontmatterMalformedError,
   frontmatterRefusalDetail,
@@ -250,7 +249,6 @@ import { createMetricsRoutes } from './http/metrics-routes.ts';
 import { getRequestId } from './http/request-id.ts';
 import { withValidation } from './http/request-validation.ts';
 import { createSeedRoutes } from './http/seed-routes.ts';
-import { createShareRoutes } from './http/share-routes.ts';
 import { successResponse } from './http/success-response.ts';
 import { createSyncRoutes } from './http/sync-routes.ts';
 import { createSystemActionsRoutes } from './http/system-actions-routes.ts';
@@ -1290,10 +1288,6 @@ interface ApiExtensionBaseOptions {
   recentlyRemovedDocs?: RecentlyRemovedDocs;
   serializeDoc?: (docName: string) => string | null;
   evictManagedArtifactLkg?: (docName: string) => void;
-  semanticSearch?: SemanticSearchService;
-  getSemanticSimilarityFloor?: () => number | undefined;
-  embeddingsSecretsFile?: string;
-  readSemanticProviderConfig?: () => ResolvedSemanticConfig;
   getLinterBaseConfig?: () => LinterConfig;
   getLinkAdvisoryPolicy: () => LinkAdvisoryPolicy;
   getProjectConfigEpoch: () => number;
@@ -1737,10 +1731,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     recentlyRemovedDocs,
     serializeDoc,
     evictManagedArtifactLkg,
-    semanticSearch,
-    getSemanticSimilarityFloor,
-    embeddingsSecretsFile,
-    readSemanticProviderConfig,
     getLinterBaseConfig,
     getLinkAdvisoryPolicy,
     getProjectConfigEpoch,
@@ -4838,8 +4828,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     getAllFilesIndex,
     getFileIndexGeneration,
     getSearchMaxEntries,
-    semanticSearch,
-    getSemanticSimilarityFloor,
     ready,
     parseFrontmatterDoc,
   });
@@ -5004,10 +4992,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     isRoutePeerAdmitted,
     isAllowedWorkspaceHostHeader,
     getPrincipal,
-    semanticSearch,
-    readSemanticProviderConfig,
-    embeddingsSecretsFile,
-    getFileIndex,
     shadowRef,
     getCurrentBranch,
     getReportedBranch,
@@ -5095,18 +5079,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     serializeDoc,
     setBatchInProgress,
   });
-  const shareRoutes = createShareRoutes({
-    declaredGitHubHosts,
-    projectDir,
-    contentDir,
-    log,
-    checkLocalOpSecurity,
-    localOpCliArgs,
-    localOpGuard,
-    getSyncEngine,
-    resolveCredentialConfig: resolveSyncCredentialConfig,
-    toGitRelativePath,
-  });
+
   const gitRoutes = createGitRoutes({
     projectDir,
     contentDir,
@@ -5128,9 +5101,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     localOpGuard,
     getSyncEngine,
     authStreamHeartbeatMs,
-    embeddingsSecretsFile,
-    readSemanticProviderConfig,
-    semanticSearch,
   });
   const fileOpsRoutes = createFileOpsRoutes({
     takeInPaths,
@@ -5287,7 +5257,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     workspaceToolsRoutes,
     syncRoutes,
     docNoticeRoutes,
-    shareRoutes,
     gitRoutes,
     localOpRoutes,
     fileOpsRoutes,

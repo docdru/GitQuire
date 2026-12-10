@@ -5,34 +5,21 @@ import {
   ApiConfigSuccessSchema,
   type ConfigDiagnosticsReport,
   ConfigDiagnosticsReportSchema,
-  DEFAULT_EMBEDDINGS_BASE_URL,
   EmbedDetectSuccessSchema,
   EmptyRequestSchema,
-  isHiddenDocName,
   type Principal,
   PrincipalSuccessSchema,
   type RescueEntryFlat,
   type RescueEntryTimeline,
   RescueListSuccessSchema,
-  SemanticIndexStatusSchema,
-  type SemanticProviderErrorReason,
   ServerInfoSuccessSchema,
   WorkspaceSuccessSchema,
 } from '@gitquire/core';
 import { getBootTimings } from '../boot-timings.ts';
-import { isConfigDoc, isSystemDoc } from '../cc1-broadcast.ts';
 import { collabUrlFromRequestHeaders } from '../collab-bootstrap-url.ts';
 import { getLocalDir } from '../config/paths.ts';
 import { isSupportedDocFile, stripDocExtension } from '../doc-extensions.ts';
 import { deriveDetection, embedProbeRing } from '../embed-probe.ts';
-import { EmbeddingsCredentialStoreError } from '../embeddings/embedder.ts';
-import {
-  createEmbeddingsSecretStore,
-  type ResolvedSemanticConfig,
-  resolveEmbeddingsCredential,
-  type SemanticSearchService,
-} from '../embeddings/index.ts';
-import type { FileIndexEntry } from '../file-watcher.ts';
 import { tracedRmdirSync, tracedUnlinkSync } from '../fs-traced.ts';
 import { requestPrefix } from '../gitquire/request-person.ts';
 import type { PinoLogger } from '../logger.ts';
@@ -58,10 +45,6 @@ export interface ConfigSystemRouteDeps {
   isRoutePeerAdmitted: (remoteAddress: string | undefined) => boolean;
   isAllowedWorkspaceHostHeader: (host: string | undefined) => boolean;
   getPrincipal: (() => Principal | null) | undefined;
-  semanticSearch: Pick<SemanticSearchService, 'getStatus'> | undefined;
-  readSemanticProviderConfig: (() => ResolvedSemanticConfig) | undefined;
-  embeddingsSecretsFile: string | undefined;
-  getFileIndex: () => ReadonlyMap<string, FileIndexEntry>;
   shadowRef: ShadowRef | undefined;
   getCurrentBranch: (() => string | null) | undefined;
   getReportedBranch: (() => string | null) | undefined;
@@ -85,10 +68,6 @@ export function createConfigSystemRoutes(deps: ConfigSystemRouteDeps): ConfigSys
     isRoutePeerAdmitted,
     isAllowedWorkspaceHostHeader,
     getPrincipal,
-    semanticSearch,
-    readSemanticProviderConfig,
-    embeddingsSecretsFile,
-    getFileIndex,
     shadowRef,
     getCurrentBranch,
     getReportedBranch,
@@ -323,83 +302,6 @@ export function createConfigSystemRoutes(deps: ConfigSystemRouteDeps): ConfigSys
     });
   }
 
-  const handleSemanticStatus = withValidation(
-    EmptyRequestSchema,
-    async (_req, res) => {
-      try {
-        let enabled = false;
-        let ready = false;
-        let capable = false;
-        let providerError = false;
-        let providerErrorReason: SemanticProviderErrorReason | null = null;
-        let embedded = 0;
-        if (semanticSearch) {
-          const status = semanticSearch.getStatus();
-          enabled = status.enabled;
-          ready = status.ready;
-          capable = status.capable;
-          providerError = status.providerError;
-          providerErrorReason = status.providerErrorReason;
-          embedded = status.embeddedCount;
-        }
-        const statusConfig = readSemanticProviderConfig?.();
-        const statusBaseUrl = statusConfig?.baseUrl ?? DEFAULT_EMBEDDINGS_BASE_URL;
-        let keyStoreUnavailable = false;
-        let keyStoreError: EmbeddingsCredentialStoreError['code'] | undefined;
-        const keyStore = createEmbeddingsSecretStore(embeddingsSecretsFile);
-        const cred = await resolveEmbeddingsCredential(
-          keyStore,
-          projectDir ?? contentDir,
-          statusBaseUrl,
-        ).catch((error) => {
-          if (!(error instanceof EmbeddingsCredentialStoreError)) throw error;
-          keyStoreUnavailable = true;
-          keyStoreError = error.code;
-          return { apiKey: null, keyless: false, source: 'none' as const };
-        });
-        const keyPresent = cred.apiKey !== null;
-        const keyNotRequired = !keyPresent && cred.keyless;
-        const keySource: 'project' | 'file' | 'env' | null = keyPresent
-          ? (cred.source as 'project' | 'file' | 'env')
-          : null;
-        const keyHint = cred.apiKey && cred.apiKey.length >= 8 ? cred.apiKey.slice(-4) : null;
-        let total = 0;
-        for (const [docName] of getFileIndex()) {
-          if (!isSystemDoc(docName) && !isConfigDoc(docName) && !isHiddenDocName(docName)) {
-            total += 1;
-          }
-        }
-        successResponse(
-          res,
-          200,
-          SemanticIndexStatusSchema,
-          {
-            enabled,
-            keyPresent,
-            keyNotRequired,
-            keySource,
-            keyHint,
-            keyStoreUnavailable,
-            keyStoreError,
-            ready,
-            capable,
-            providerError,
-            providerErrorReason,
-            embedded,
-            total,
-          },
-          { handler: 'semantic-status', extraHeaders: { 'Cache-Control': 'no-store' } },
-        );
-      } catch (e) {
-        errorResponse(res, 500, 'urn:ok:error:internal-server-error', 'Internal server error.', {
-          handler: 'semantic-status',
-          cause: e,
-        });
-      }
-    },
-    { handler: 'semantic-status', method: 'GET', skipBodyParse: true },
-  );
-
   const RESCUE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
   const pruneEmptyRescueAncestors = (filePath: string, rescueDir: string): void => {
@@ -513,7 +415,6 @@ export function createConfigSystemRoutes(deps: ConfigSystemRouteDeps): ConfigSys
     '/api/server-info': handleServerInfo,
     '/api/principal': handlePrincipal,
     '/api/workspace': handleWorkspace,
-    '/api/semantic-status': handleSemanticStatus,
     '/api/__embed-detect': handleEmbedDetect,
     '/api/rescue': handleRescueList,
   };

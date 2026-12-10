@@ -15,8 +15,6 @@ export interface AgentIdentity {
 
 export const MCP_CONNECTION_ID_HEADER = 'x-ok-connection-id';
 
-export const MCP_HOSTED_AGENT_HEADER = 'x-ok-hosted-agent';
-
 export function sanitizeClientName(name: string | undefined, fallback: string): string {
   const clean = Array.from(name ?? '')
     .map((char) => {

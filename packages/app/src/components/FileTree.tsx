@@ -179,7 +179,6 @@ import { requestPreviewTabPromotionForTab } from '@/editor/preview-tab-promotion
 import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import { useConflicts } from '@/hooks/use-conflicts';
 import { useFolderConfig } from '@/hooks/use-folder-config';
-import { useGitSyncStatusDetailed } from '@/hooks/use-git-sync-status';
 import { useConfigContext } from '@/lib/config-provider';
 import {
   hashFromAssetPath,
@@ -205,13 +204,6 @@ import {
 } from '@/lib/gitquire/pending-rename';
 import { isOverlayLayerOpen } from '@/lib/overlay-layers';
 import { parseServerResponse, parseSuccessOrWarn } from '@/lib/parse-server-response';
-import { scheduleClipboardWrite } from '@/lib/share/clipboard-adapter';
-import {
-  buildDocShareInput,
-  buildFolderShareInput,
-  runShareAction,
-  type ShareTargetInput,
-} from '@/lib/share/run-share-action';
 import {
   GQ_SIDEBAR_DRAG_MIME,
   hasSidebarDragType,
@@ -513,35 +505,6 @@ function FileTreeMenu({
   const closeForInlineSurface = () => context.close({ restoreFocus: false });
   const close = () => context.close();
 
-  const { status: gitSyncStatus } = useGitSyncStatusDetailed();
-  const hasRemote = gitSyncStatus?.hasRemote === true;
-  let shareInput: ShareTargetInput | null = null;
-  if (isFolder) {
-    shareInput = buildFolderShareInput(folderPath ?? '');
-  } else if (!isAsset && target.kind !== 'asset') {
-    shareInput = buildDocShareInput(treeFilePathToDocumentDocName(item.path, documents));
-  }
-  const canShare = hasRemote && shareInput !== null;
-
-  function handleShare() {
-    if (!shareInput) return;
-    void runShareAction(
-      {
-        ...shareInput,
-        hasRemote,
-        onClickWhenNoRemote: () => {
-          toast.error(t`Connect this project to GitHub to share.`);
-        },
-      },
-      {
-        clipboardWrite: scheduleClipboardWrite,
-        toastSuccess: (msg) => toast.success(msg),
-        toastError: (msg) => toast.error(msg),
-        logEvent: (msg) => console.log(msg),
-      },
-    );
-  }
-
   let subtreeFolderCount = 0;
   let subtreeExpandedCount = 0;
   if (isFolder) {
@@ -621,16 +584,6 @@ function FileTreeMenu({
                       ItemComponent={DropdownMenuItem}
                     />
                   ) : undefined,
-                }
-              : undefined
-          }
-          share={
-            canShare
-              ? {
-                  onSelect: () => {
-                    close();
-                    handleShare();
-                  },
                 }
               : undefined
           }

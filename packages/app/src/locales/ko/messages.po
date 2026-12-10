@@ -419,20 +419,11 @@ msgstr "{others, plural, other {다른 파일 #개}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name}이 이미 존재합니다"
-
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name}이 이미 존재합니다. 다른 이름을 선택하세요."
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "{packName} 초기화됨 ({projectEntries, plural, other {#개 항목}})"
 
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName}은 이미 설정되어 있습니다. 수행할 작업이 없습니다."
-
-msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
-msgstr "{pageCount, plural, other {{pageCount}개 페이지의 전체 텍스트를 <1>{host}</1>로 보내 다시 임베딩합니다.}}"
 
 msgid "{pages} changed · not live yet"
 msgstr ""
@@ -628,9 +619,6 @@ msgstr "문서에 충돌이 있습니다. 최신 상태로 유지하려면 충�
 msgid "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 msgstr ""
 
-msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-msgstr "키가 설정되어 있지만 임베딩 제공업체가 요청을 거부했거나 연결할 수 없어 검색이 키워드 매칭으로 대체되었습니다. 사용자 지정 엔드포인트에서 <0>연결 테스트</0>를 사용해 원인을 확인합니다."
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "각주<0><1>[1]</1></0>와 아래에 표시되는 정의가 있는 줄입니다."
 
@@ -733,9 +721,6 @@ msgstr "충돌 {0}에 수신 버전 적용"
 msgid "Accept their deletion"
 msgstr "삭제를 수락"
 
-msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-msgstr ""
-
 msgid "Action item"
 msgstr ""
 
@@ -765,9 +750,6 @@ msgstr ""
 
 msgid "Add a host"
 msgstr "호스트 추가"
-
-msgid "Add a key"
-msgstr "키 추가"
 
 msgid "Add a property"
 msgstr "속성 추가"
@@ -826,9 +808,6 @@ msgstr "{keyName}에 항목 추가"
 msgid "Add link"
 msgstr "링크 추가"
 
-msgid "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-msgstr "검색에 의미 기반 순위를 추가하여 공통 키워드가 없어도 개념적으로 관련된 페이지가 나타나게 합니다."
-
 msgid "Add pattern"
 msgstr "패턴 추가"
 
@@ -861,9 +840,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "추가됨"
-
-msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
-msgstr "느리거나 메모리가 제한된 임베딩 서버에 맞게 인덱싱 요청 크기와 시간 제한을 조정합니다. 대부분의 환경에서는 기본값을 유지하는 것이 좋습니다."
 
 msgid "Admiral"
 msgstr ""
@@ -994,14 +970,8 @@ msgstr ""
 msgid "Anyone"
 msgstr ""
 
-msgid "Anyone can see"
-msgstr "누구나 볼 수 있음"
-
 msgid "API key"
 msgstr ""
-
-msgid "API key set"
-msgstr "API 키 설정됨"
 
 msgid "Append-only log of what changed."
 msgstr "변경 사항의 추가 전용 로그입니다."
@@ -1026,9 +996,6 @@ msgstr "변경 사항 적용"
 
 msgid "Apply link"
 msgstr "링크 적용"
-
-msgid "Applying your change"
-msgstr "변경사항 적용 중"
 
 msgid "Approve"
 msgstr "승인"
@@ -1126,9 +1093,6 @@ msgstr "{login}(으)로 인증되었습니다."
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "기준 콘텐츠이며, 참조되는 모든 곳에 그대로 미러링됩니다."
 
-msgid "Authorize in browser"
-msgstr "브라우저에서 인증"
-
 msgid "Auto (Pull and Push)"
 msgstr "자동(풀 및 푸시)"
 
@@ -1174,9 +1138,6 @@ msgstr ""
 msgid "Automatic · {0}"
 msgstr ""
 
-msgid "Available"
-msgstr "사용 가능"
-
 msgid "Back"
 msgstr "뒤로"
 
@@ -1197,10 +1158,6 @@ msgstr "백링크 응답 형식이 예상과 일치하지 않습니다."
 
 msgid "Balanced"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "batch"
-msgstr "배치"
 
 msgid "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
 msgstr "누군가 이 템플릿으로 문서를 만들면 문서 내용이 됩니다. <0>{dateToken}</0> 또는 <1>{userToken}</1>을 입력하면 오늘 날짜나 작성자 이름이 자동으로 채워집니다."
@@ -1262,9 +1219,6 @@ msgstr "두 버전이 동일합니다. 현재 항목 적용을 선택하면 GitQ
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "{fileName}에 두 버전을 모두 유지했습니다. 동기화가 여기와 같은 위치를 변경해서 동기화된 버전이 이 버전 바로 아래에 있습니다."
 
-msgid "Branch"
-msgstr "브랜치"
-
 msgid "breadcrumb"
 msgstr "이동 경로"
 
@@ -1298,23 +1252,14 @@ msgstr "글머리 기호 목록"
 msgid "Bulleted list"
 msgstr ""
 
-msgid "By meaning"
-msgstr "의미순"
-
 msgid "By tag"
 msgstr "태그순"
-
-msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
-msgstr "캐시된 임베딩은 이를 생성한 엔드포인트와 모델에 속하므로, 인덱스를 처음부터 다시 빌드합니다."
 
 msgid "Callout"
 msgstr ""
 
 msgid "Callouts draw attention to key information."
 msgstr "콜아웃은 중요한 정보에 주의를 집중시킵니다."
-
-msgid "Can't share this path."
-msgstr "이 경로는 공유할 수 없습니다."
 
 msgid "Cancel"
 msgstr "취소"
@@ -1333,12 +1278,6 @@ msgstr "업로드할 수 없습니다. 열린 문서가 없습니다"
 
 msgid "Change"
 msgstr "변경"
-
-msgid "Change provider"
-msgstr "제공업체 변경"
-
-msgid "Change the embeddings provider?"
-msgstr "임베딩 제공업체를 변경하시겠습니까?"
 
 msgid "Changed"
 msgstr "변경됨"
@@ -1379,13 +1318,6 @@ msgstr ""
 msgid "Changes to {pageName}"
 msgstr ""
 
-msgid "Character budget per indexing request"
-msgstr "인덱싱 요청당 문자 예산"
-
-msgctxt "settings search keyword"
-msgid "characters"
-msgstr "문자"
-
 msgid "Chat"
 msgstr ""
 
@@ -1424,9 +1356,6 @@ msgstr "로그인 상태 확인 중"
 
 msgid "Checking your GitHub connection"
 msgstr "GitHub 연결 확인 중"
-
-msgid "Checking..."
-msgstr "확인 중…"
 
 msgid "Checking…"
 msgstr ""
@@ -1467,17 +1396,11 @@ msgstr "지우기"
 msgid "Clear {keyName}"
 msgstr "{keyName} 지우기"
 
-msgid "Clear a field to restore its default value."
-msgstr "필드를 비우면 기본값으로 복원됩니다."
-
 msgid "Clear color"
 msgstr "색상 지우기"
 
 msgid "Clear icon"
 msgstr ""
-
-msgid "Clear the field to reset back to the default OpenAI endpoint."
-msgstr "필드를 지우면 기본 OpenAI 엔드포인트로 돌아갑니다."
 
 msgid "cleared folder properties"
 msgstr "폴더 속성 지움"
@@ -1677,20 +1600,8 @@ msgstr "기존 저장소 연결"
 msgid "Connect GitHub"
 msgstr "GitHub 연결"
 
-msgid "Connect GitHub to continue."
-msgstr "계속하려면 GitHub에 연결하세요."
-
-msgid "Connect this project to GitHub to share."
-msgstr "공유하려면 이 프로젝트를 GitHub에 연결합니다."
-
-msgid "Connect to GitHub"
-msgstr "GitHub에 연결"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server에 연결"
-
-msgid "Connected — this endpoint returns {0}-dimension vectors."
-msgstr "연결됨. 이 엔드포인트가 {0}차원 벡터를 반환합니다."
 
 msgid "Connected as @{login}"
 msgstr "계정 @{login}으로 연결됨"
@@ -1812,9 +1723,6 @@ msgstr ""
 msgid "Copy selected file or folder"
 msgstr "선택한 파일 또는 폴더 복사"
 
-msgid "Copy share link"
-msgstr "공유 링크 복사"
-
 msgid "Copy source"
 msgstr "소스 복사"
 
@@ -1824,17 +1732,8 @@ msgstr "붙여넣기로 복제할 수 있도록 파일 트리에서 포커스된
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Copying..."
-msgstr "복사 중…"
-
-msgid "Could not access the saved API key. Check the local credential files, then try again."
-msgstr "저장된 API 키에 접근할 수 없습니다. 로컬 자격 증명 파일을 확인한 후 다시 시도하세요."
-
 msgid "Could not complete delete"
 msgstr "삭제를 완료하지 못했습니다"
-
-msgid "Could not construct share URL."
-msgstr "공유 URL을 만들 수 없습니다."
 
 msgid "Could not copy full path"
 msgstr "전체 경로를 복사하지 못했습니다"
@@ -1887,20 +1786,8 @@ msgstr ""
 msgid "Couldn't change the status."
 msgstr ""
 
-msgid "Couldn't clear the key — please try again."
-msgstr "키를 지우지 못했습니다. 다시 시도합니다."
-
-msgid "Couldn't complete semantic search — retry"
-msgstr "시맨틱 검색을 완료할 수 없습니다 — 다시 시도"
-
 msgid "Couldn't confirm the address."
 msgstr ""
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "공유 URL을 만들 수 없습니다. 완료를 누른 후 다시 공유하세요."
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "복사할 수 없습니다. 위 URL을 선택해 직접 복사하세요."
 
 msgid "Couldn't create template: {error}"
 msgstr "템플릿 생성 실패: {error}"
@@ -1968,9 +1855,6 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "문서를 열지 못했습니다"
 
-msgid "Couldn't prepare this project for publish."
-msgstr "이 프로젝트를 게시할 준비를 할 수 없습니다."
-
 msgid "Couldn't publish the draft."
 msgstr ""
 
@@ -1980,20 +1864,11 @@ msgstr "파일을 다시 읽지 못했습니다. 다시 시도하세요."
 msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
 msgstr "협업 서버 연결 실패: {errorDetail}. <0>{cliCommand} status</0>를 시도하세요."
 
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "GitHub에 연결할 수 없습니다. 다시 시도할까요?"
-
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "클립보드에 접근하지 못했습니다. 테마는 아래 상자에 있습니다."
 
 msgid "Couldn’t reach the clipboard."
 msgstr "클립보드에 접근하지 못했습니다."
-
-msgid "Couldn't reach the embeddings provider — retry"
-msgstr "임베딩 제공업체에 연결하지 못했습니다. 다시 시도하세요."
-
-msgid "Couldn't reach the endpoint. Check the URL and that the server is up."
-msgstr "엔드포인트에 연결하지 못했습니다. URL과 서버 실행 여부를 확인합니다."
 
 msgid "Couldn't reach the GitQuire server to upload {fileName}."
 msgstr "{fileName} 파일을 업로드하려고 GitQuire 서버에 연결할 수 없습니다."
@@ -2028,9 +1903,6 @@ msgstr "{0} 복원에 실패했습니다. 이미 사용 중인 이름입니다."
 msgid "Couldn’t restore {0}. Try again."
 msgstr "{0} 복원에 실패했습니다. 다시 시도합니다."
 
-msgid "Couldn't run the test. Check that GitQuire is still running."
-msgstr "테스트를 실행하지 못했습니다. GitQuire가 계속 실행 중인지 확인합니다."
-
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "변경사항을 저장하지 못했습니다. 색상을 다시 편집합니다."
 
@@ -2051,9 +1923,6 @@ msgstr ""
 
 msgid "Couldn't save the email address."
 msgstr ""
-
-msgid "Couldn't save the key — please try again."
-msgstr "키를 저장하지 못했습니다. 다시 시도합니다."
 
 msgid "Couldn't save the resolution for {filePath}."
 msgstr "{filePath}의 해결 결과를 저장하지 못했습니다."
@@ -2139,9 +2008,6 @@ msgstr "템플릿 만들기"
 msgid "Create your first file"
 msgstr "첫 파일 만들기"
 
-msgid "Created {owner}/{name}, push failed."
-msgstr "{owner}/{name} 생성 완료. 푸시에 실패했습니다."
-
 msgid "Created {target}"
 msgstr "{target} 생성됨"
 
@@ -2168,9 +2034,6 @@ msgstr "만드는 중…"
 
 msgid "Custom display text"
 msgstr "사용자 지정 표시 텍스트"
-
-msgid "Custom endpoint"
-msgstr "사용자 지정 엔드포인트"
 
 msgid "Custom HTML with a live preview pane (sandboxed iframe)."
 msgstr "실시간 미리보기 창이 있는 사용자 지정 HTML입니다. 샌드박스 처리된 iframe입니다."
@@ -2289,9 +2152,6 @@ msgstr "설명"
 msgid "Description"
 msgstr "설명"
 
-msgid "Description (optional)"
-msgstr "설명(선택 사항)"
-
 msgid "Description for {field}"
 msgstr "{field} 설명"
 
@@ -2324,9 +2184,6 @@ msgstr "{0} 비활성화"
 
 msgid "Disable {file}"
 msgstr "{file} 비활성화"
-
-msgid "Disable semantic search"
-msgstr "의미 기반 검색 사용 안 함"
 
 msgid "Disable Themes"
 msgstr "테마 사용 안 함"
@@ -2652,19 +2509,6 @@ msgstr ""
 msgid "Embedded line break — the row spans multiple lines."
 msgstr ""
 
-msgid "Embedding request settings"
-msgstr "임베딩 요청 설정"
-
-msgctxt "settings search keyword"
-msgid "embeddings"
-msgstr "임베딩"
-
-msgid "Embeddings API key"
-msgstr "임베딩 API 키"
-
-msgid "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-msgstr "검색을 실행할 때만 임베딩을 계산하며, <0>.gitquire/local</0>에 로컬로 캐시합니다."
-
 msgid "Emoji"
 msgstr "이모지"
 
@@ -2707,26 +2551,17 @@ msgstr "자동(풀만)을 활성화할까요?"
 msgid "Enable plugins"
 msgstr "플러그인 활성화"
 
-msgid "Enable semantic search"
-msgstr "의미 기반 검색 사용"
-
 msgid "Enable Themes"
 msgstr "테마 사용"
 
 msgid "End"
 msgstr ""
 
-msgid "Endpoint"
-msgstr "엔드포인트"
-
 msgid "Eng specs"
 msgstr "엔지니어링 사양"
 
 msgid "Engineer"
 msgstr ""
-
-msgid "Enter"
-msgstr "Enter"
 
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "6자리 16진수 입력, 예: #1A2B3C"
@@ -2746,9 +2581,6 @@ msgstr ""
 msgid "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 msgstr ""
 
-msgid "Enter a number of seconds between {minimum} and {maximum}."
-msgstr "{minimum}에서 {maximum} 사이의 초 단위 값을 입력하세요."
-
 msgid "Enter a title for this template."
 msgstr "이 템플릿의 제목을 입력하세요."
 
@@ -2757,15 +2589,6 @@ msgstr ""
 
 msgid "Enter a valid theme name."
 msgstr "유효한 테마 이름을 입력합니다."
-
-msgid "Enter a valid URL (for example https://api.openai.com/v1)."
-msgstr "유효한 URL 입력, 예: https://api.openai.com/v1"
-
-msgid "Enter a whole number between {minimum} and {maximum}."
-msgstr "{minimum}에서 {maximum} 사이의 정수를 입력하세요."
-
-msgid "Enter at least 3 characters to search by meaning."
-msgstr "의미로 검색하려면 3자 이상 입력하세요."
 
 msgid "Enter it again"
 msgstr ""
@@ -2906,9 +2729,6 @@ msgstr "속성 삭제 실패"
 msgid "Failed to disable link previews — {detail}"
 msgstr "링크 미리보기를 끄지 못했습니다: {detail}"
 
-msgid "Failed to disable semantic search — {detail}"
-msgstr "의미 기반 검색을 끄지 못했습니다: {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "동기화를 사용 중지하지 못했습니다. {detail}"
 
@@ -2917,9 +2737,6 @@ msgstr "경로를 복제하지 못했습니다"
 
 msgid "Failed to enable link previews — {detail}"
 msgstr "링크 미리보기를 켜지 못했습니다: {detail}"
-
-msgid "Failed to enable semantic search — {detail}"
-msgstr "의미 기반 검색을 켜지 못했습니다: {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "동기화를 사용 설정하지 못했습니다. {detail}"
@@ -3029,9 +2846,6 @@ msgstr "첨부 파일 위치를 업데이트하지 못했습니다: {detail}"
 msgid "Failed to update markdownlint rules"
 msgstr "markdownlint 규칙을 업데이트하지 못했습니다"
 
-msgid "Failed to update performance setting — {detail}"
-msgstr "성능 설정을 업데이트하지 못했습니다: {detail}"
-
 msgid "Failed to update property"
 msgstr "속성 업데이트 실패"
 
@@ -3040,9 +2854,6 @@ msgstr "동기화를 업데이트하지 못했습니다. {detail}"
 
 msgid "Failed to update sync mode — {detail}"
 msgstr "동기화 모드를 업데이트하지 못했습니다. {detail}"
-
-msgid "Failed to update the embeddings provider — {detail}"
-msgstr "임베딩 제공업체를 업데이트하지 못했습니다: {detail}"
 
 msgid "Failed to update the project sync default — {detail}"
 msgstr "프로젝트 동기화 기본값을 업데이트하지 못했습니다: {detail}"
@@ -3206,9 +3017,6 @@ msgstr "폴더 경로는 {documentPrefix} 또는 {rootPrefix}로 시작해야 �
 msgid "Folder properties"
 msgstr "폴더 속성"
 
-msgid "Folder share link copied."
-msgstr "폴더 공유 링크가 복사되었습니다."
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "폴더 대상: {linkTitle}. 클릭하여 개요를 엽니다."
 
@@ -3259,9 +3067,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "Git이 이 폴더를 추적할 수 없습니다. 비어 있거나 무시된 파일만 포함되어 있습니다. 추적할 문서를 추가해야 링크가 작동합니다."
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "git이 이 호스트에 인증하지 못했습니다. git이 이 호스트에 사용하는 SSH 키나 저장된 자격 증명을 확인하세요."
 
@@ -3287,12 +3092,6 @@ msgstr "GitHub 인증에 실패했습니다. 다시 로그인하세요."
 msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
-
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "GitHub 연결이 만료되었습니다. 계속하려면 다시 연결하세요."
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "GitHub에서 요청을 거부했습니다. 브라우저에서 {owner}에 GitQuire 권한을 부여해야 할 수 있습니다."
 
 msgid "GitHub Enterprise Server hosts"
 msgstr "GitHub Enterprise Server 호스트"
@@ -3525,20 +3324,11 @@ msgstr "섹션을 나누는 가로줄입니다."
 msgid "Hotkeys"
 msgstr "단축키"
 
-msgid "How does sharing work?"
-msgstr "공유는 어떻게 작동하나요?"
-
-msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-msgstr "색인 생성 중 GitQuire가 각 임베딩 요청을 기다리는 시간입니다. 검색 요청의 시간 제한은 시도당 8초로 고정되어 있으며 이 설정의 영향을 받지 않습니다."
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "프로젝트 로컬 문서, 파일, 이미지의 누락을 Problems, 편집기 진단, 감사, 에이전트 도구에서 보고하는 방식을 설정합니다."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
-
-msgid "How to push manually"
-msgstr "수동으로 푸시하는 방법"
 
 msgid "How validation findings surface across the project."
 msgstr "프로젝트 전체에서 검증 결과가 표시되는 방식입니다."
@@ -3561,8 +3351,8 @@ msgstr "ID: {0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "편집 중인 항목에 업데이트가 도착하면 병합 충돌처럼 유지할 버전을 선택합니다."
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "GitHub Enterprise Server를 사용한다면 여기에 호스트를 추가하세요. 그러면 GitQuire가 로그인하고, 푸시 권한을 확인하고, 그곳에 호스팅된 저장소의 공유 링크를 만들 수 있습니다."
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "GitHub Enterprise Server를 사용한다면 여기에 호스트를 추가하세요. 그러면 GitQuire가 로그인하고 그곳에 호스팅된 저장소의 푸시 권한을 확인할 수 있습니다."
 
 msgid "Ignore broken links in log.md"
 msgstr "log.md의 손상된 링크 무시"
@@ -3644,12 +3434,6 @@ msgstr "현재 목록 항목의 들여쓰기 또는 내어쓰기를 조정합니
 
 msgid "Indented blockquote for citations."
 msgstr "인용을 위한 들여쓰기 블록 인용입니다."
-
-msgid "Indexed {embedded} of {total} pages."
-msgstr "인덱싱됨: {embedded}/{total}페이지"
-
-msgid "Indexing request timeout (seconds)"
-msgstr "인덱싱 요청 시간 제한(초)"
 
 msgid "inherited"
 msgstr "상속됨"
@@ -3792,9 +3576,6 @@ msgstr "함께 일하는 사람과 회사, 그들과의 회의를 기록합니�
 msgid "Keep: {title}"
 msgstr ""
 
-msgid "Key ending in {keyHint}"
-msgstr "끝이 {keyHint}인 키"
-
 msgid "Key removed for {0}."
 msgstr ""
 
@@ -3858,26 +3639,17 @@ msgstr "밝은 테마"
 msgid "Light, dark, or follow the OS."
 msgstr "밝은 테마, 어두운 테마 또는 운영 체제 설정을 따릅니다."
 
-msgid "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-msgstr "각 요청에 담기는 전체 텍스트 양을 제한합니다. 예산보다 큰 청크는 단독으로 전송되며, 문서를 다시 분할하지는 않습니다."
-
 msgid "line {displayLine}"
 msgstr "줄 {displayLine}"
 
 msgid "Link"
 msgstr "링크"
 
-msgid "Link copied."
-msgstr "링크가 복사되었습니다."
-
 msgid "Link preview settings not yet loaded — try again in a moment"
 msgstr "링크 미리보기 설정을 아직 불러오지 못했습니다. 잠시 후 다시 시도합니다."
 
 msgid "Link previews"
 msgstr "링크 미리보기"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "링크가 준비됐지만 클립보드에 복사할 수 없습니다."
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -4014,9 +3786,6 @@ msgstr "템플릿 불러오는 중"
 msgid "Loading timeline history"
 msgstr "타임라인 기록 불러오는 중"
 
-msgid "Loading..."
-msgstr "불러오는 중…"
-
 msgid "Loading…"
 msgstr ""
 
@@ -4052,9 +3821,6 @@ msgstr ""
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "\"{docName}\" 연결이 끊겼습니다."
-
-msgid "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
-msgstr "이 값을 낮추면 요청당 메모리 사용량과 작업량이 줄어듭니다. 배치가 작을수록 요청 수가 늘어 전체 인덱싱이 느려질 수 있습니다."
 
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
@@ -4115,9 +3881,6 @@ msgstr ""
 
 msgid "Match case"
 msgstr "대소문자 구분"
-
-msgid "Maximum text chunks per indexing request"
-msgstr "인덱싱 요청당 최대 텍스트 청크 수"
 
 msgid "MCP"
 msgstr ""
@@ -4209,9 +3972,6 @@ msgstr "누락된 페이지, 클릭하여 만들기"
 msgid "Missing page: {linkTitle}. Click to create."
 msgstr "누락된 페이지: {linkTitle}. 클릭하여 만듭니다."
 
-msgid "Missing pages are indexed when you search. Search again for fuller results."
-msgstr "검색할 때 아직 인덱싱되지 않은 페이지를 인덱싱합니다. 더 많은 결과를 보려면 다시 검색하세요."
-
 msgid "Missing palette colors"
 msgstr "팔레트 색상 누락"
 
@@ -4226,9 +3986,6 @@ msgstr ""
 
 msgid "Model"
 msgstr "모델"
-
-msgid "Model: <0>{0}</0>"
-msgstr "모델: <0>{0}</0>"
 
 msgid "Modified"
 msgstr "수정됨"
@@ -4503,9 +4260,6 @@ msgstr "아직 <0>.markdownlint.*</0> 파일이 없습니다. 모든 규칙은 V
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
-msgid "No API key is set for this endpoint. Add one above."
-msgstr "이 엔드포인트에 API 키가 설정되지 않았습니다. 위에서 추가합니다."
-
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "선택된 보드가 없습니다. 이 블록의 속성에 .excalidraw 문서 경로를 입력하세요."
 
@@ -4665,9 +4419,6 @@ msgstr "아직 이곳으로 연결되는 페이지가 없습니다."
 msgid "No pages match this view."
 msgstr ""
 
-msgid "No pages matched \"{semanticQueryText}\" by meaning."
-msgstr "의미상 “{semanticQueryText}”와 일치하는 페이지가 없습니다."
-
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "아직 패턴이 없습니다. 아래에 폴더 또는 파일 이름을 입력하면 파일 숨기기를 시작합니다."
 
@@ -4782,9 +4533,6 @@ msgstr "병합되지 않음"
 msgid "Not now"
 msgstr "나중에"
 
-msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-msgstr "<0>{endpointHost}</0> 같은 루프백 엔드포인트에는 필요하지 않습니다. 대부분의 로컬 서버는 키를 무시합니다. 필요할 때만 추가합니다."
-
 msgid "Note"
 msgstr ""
 
@@ -4848,26 +4596,17 @@ msgstr ""
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr ""
 
-msgid "Off — search ranks by keyword only. No content leaves this computer."
-msgstr "꺼짐, 검색은 키워드로만 순위를 매깁니다. 이 컴퓨터 밖으로 콘텐츠가 전송되지 않습니다."
-
 msgid "Offline"
 msgstr "오프라인"
 
 msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
 msgstr "켜짐, 외부 링크 위에 마우스를 올리면 미리보기를 가져오기 위해 URL을 대상 사이트로 전송하고, 에이전트 채팅의 GitHub 참조 위에 마우스를 올리면 GitHub에 요청합니다."
 
-msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "켜짐, 검색어와 일치하는 페이지의 텍스트가 임베딩 제공업체(OpenAI가 기본값)로 전송되어 임베딩을 계산합니다."
-
 msgid "On {host}"
 msgstr "{host}에서"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
-
-msgid "Only collaborators"
-msgstr "공동 작업자만"
 
 msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr ""
@@ -4919,12 +4658,6 @@ msgstr ""
 
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "다음 주소를 열어 이 코드를 입력하세요: <0><1>{verificationUri}</1><2/></0>"
-
-msgid "Open a doc to share its URL."
-msgstr "URL을 공유할 문서를 여세요."
-
-msgid "Open a project first."
-msgstr "먼저 프로젝트를 여세요."
 
 msgid "Open a project to edit."
 msgstr "편집할 프로젝트를 엽니다."
@@ -5091,9 +4824,6 @@ msgstr ""
 msgid "Overlapping edits"
 msgstr "겹치는 편집 내용"
 
-msgid "Owner"
-msgstr "소유자"
-
 msgid "Page"
 msgstr "페이지"
 
@@ -5130,14 +4860,8 @@ msgstr ""
 msgid "Pages and people"
 msgstr ""
 
-msgid "Pages are embedded the first time a search needs them."
-msgstr "검색에 필요할 때 페이지를 처음 임베딩합니다."
-
 msgid "Pages as cards in columns, by status or another property."
 msgstr ""
-
-msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
-msgstr "인덱싱된 페이지: {semanticTotalCount}개 중 {semanticIndexedCount}개."
 
 msgid "Pages to link"
 msgstr ""
@@ -5196,9 +4920,6 @@ msgstr "붙여넣기가 완료되지 않았습니다. {chunksCompleted}/{totalCh
 msgid "Paste your {0} API key"
 msgstr ""
 
-msgid "Paste your API key"
-msgstr "API 키 붙여넣기"
-
 msgid "Pasted as plain text — some formatting could not be converted."
 msgstr ""
 
@@ -5247,10 +4968,6 @@ msgstr ""
 msgid "People and pages"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "performance"
-msgstr "성능"
-
 msgid "Person"
 msgstr ""
 
@@ -5259,9 +4976,6 @@ msgstr "이 기기에만 적용됩니다. 여기에서 여는 모든 프로젝�
 
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr ""
-
-msgid "Pick a name"
-msgstr "이름 선택"
 
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "라이트 모드와 다크 모드에 사용할 팔레트를 선택합니다. 환경설정의 테마 설정은 이 팔레트 중 하나를 선택합니다. “시스템”에서는 운영 체제 설정도 따릅니다."
@@ -5296,9 +5010,6 @@ msgstr "일반 텍스트"
 msgid "Plugins"
 msgstr "플러그인"
 
-msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-msgstr "의미 기반 검색을 OpenAI 호환 임베딩 엔드포인트에 연결합니다. 자체 호스팅 서버나 다른 제공업체를 사용할 수 있습니다. 위의 API 키는 여기서 설정한 엔드포인트에 사용됩니다."
-
 msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
 msgstr ""
 
@@ -5314,9 +5025,6 @@ msgstr "환경설정"
 msgid "Preparing search"
 msgstr "검색 준비 중"
 
-msgid "Preparing share URL..."
-msgstr "공유 URL 준비 중…"
-
 msgid "Present"
 msgstr ""
 
@@ -5331,9 +5039,6 @@ msgstr "스페이스를 눌러 탭을 집습니다. 화살표 키로 탭 스트�
 
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "위의 사용자 지정에서 태양 또는 달을 눌러 이 테마를 사용합니다."
-
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "미리보기 브라우저에서는 자동 복사가 지원되지 않습니다. 위 URL에서 Cmd/Ctrl+C를 사용하거나 데스크톱 앱에서 OK를 여세요."
 
 msgid "Preview of {filename}"
 msgstr "{filename} 미리 보기"
@@ -5352,9 +5057,6 @@ msgstr "이전 일치 항목"
 
 msgid "Previous slide"
 msgstr ""
-
-msgid "Private"
-msgstr "비공개"
 
 msgid "Problem indicators in the file explorer"
 msgstr "파일 탐색기의 문제 표시"
@@ -5422,17 +5124,11 @@ msgstr "이 컴퓨터의 GitHub CLI(<0>gh</0>)가 제공합니다. 계정을 전
 msgid "provisional"
 msgstr "임시"
 
-msgid "Public"
-msgstr "공개"
-
 msgid "Publish"
 msgstr "게시"
 
 msgid "Publish \"{0}\"?"
 msgstr ""
-
-msgid "Publish to GitHub"
-msgstr "GitHub에 게시"
 
 msgid "Published"
 msgstr "게시됨"
@@ -5445,9 +5141,6 @@ msgstr "{host}에 게시됨"
 
 msgid "Published or discarded"
 msgstr ""
-
-msgid "Publishing..."
-msgstr "게시 중…"
 
 msgid "Publishing…"
 msgstr ""
@@ -5476,9 +5169,6 @@ msgstr "풀하면 로컬 파일의 커밋되지 않은 편집 내용이 덮어�
 msgid "Push"
 msgstr "푸시"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "공유하기 전에 {branch}를 GitHub에 푸시하세요."
-
 msgid "Push failed — check the server logs for details."
 msgstr "푸시 실패. 자세한 내용은 서버 로그를 확인하세요."
 
@@ -5490,9 +5180,6 @@ msgstr "내 편집 내용 푸시 주기"
 
 msgid "Push skips"
 msgstr "푸시에서 제외됨"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "공유 전에 이 브랜치를 GitHub에 푸시하세요."
 
 msgid "Pushed {pushed}"
 msgstr "{pushed} 푸시"
@@ -5511,9 +5198,6 @@ msgstr "GitHub 재인증"
 
 msgid "Re-authenticate with GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server 재인증"
-
-msgid "Re-embedding happens as searches run, so coverage restarts at zero and refills."
-msgstr "검색을 실행하면 다시 임베딩되므로, 적용 범위가 0부터 다시 채워집니다."
 
 msgid "Re-read files"
 msgstr "파일 다시 읽기"
@@ -5731,9 +5415,6 @@ msgstr "필드에서 현재 일치 항목 바꾸기"
 msgid "Replace file"
 msgstr ""
 
-msgid "Replace key"
-msgstr "키 교체"
-
 msgid "Replace the active match from the replace field."
 msgstr "바꾸기 필드에서 활성 일치 항목을 바꿉니다."
 
@@ -5758,9 +5439,6 @@ msgstr "이미 클론한 저장소는 연결을 해제한 후에도 git에 저�
 msgid "Repository"
 msgstr "저장소"
 
-msgid "Repository name"
-msgstr "저장소 이름"
-
 msgid "Repository not found"
 msgstr "저장소를 찾을 수 없음"
 
@@ -5775,10 +5453,6 @@ msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "requests"
-msgstr "요청"
 
 msgid "required"
 msgstr "필수"
@@ -5860,9 +5534,6 @@ msgstr "{0} 버전으로 복원했습니다"
 
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "결과가 제한되었습니다. 이 워크스페이스에는 검색에서 색인할 수 있는 파일보다 더 많은 파일이 있습니다. 누락된 파일은 오타가 아니라 제한으로 인해 빠진 것일 수 있습니다."
-
-msgid "Retry push"
-msgstr "푸시 재시도"
 
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "사이드바를 클릭할 때 탭 하나를 재사용합니다. 끄면 클릭할 때마다 자체 탭에서 엽니다."
@@ -5948,9 +5619,6 @@ msgstr ""
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "저장되었습니다. 변경 사항을 적용하려면 GitQuire를 다시 시작하세요."
 
-msgid "Saving"
-msgstr "저장 중"
-
 msgid "Saving changes…"
 msgstr "변경사항 저장 중…"
 
@@ -5977,15 +5645,6 @@ msgstr "범위: "
 
 msgid "Search"
 msgstr "검색"
-
-msgid "Search \"{semanticSubmitQuery}\" by meaning"
-msgstr "“{semanticSubmitQuery}”를 의미로 검색"
-
-msgid "Search by meaning"
-msgstr "의미로 검색"
-
-msgid "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
-msgstr ""
 
 msgid "Search emoji"
 msgstr "이모지 검색"
@@ -6035,9 +5694,6 @@ msgstr "스키마 검색"
 msgid "Search settings"
 msgstr "설정 검색"
 
-msgid "Search settings not yet loaded — try again in a moment"
-msgstr "검색 설정을 아직 불러오지 못했습니다. 잠시 후 다시 시도합니다."
-
 msgid "Search templates"
 msgstr "템플릿 검색"
 
@@ -6049,9 +5705,6 @@ msgstr ""
 
 msgid "Searching"
 msgstr "검색 중"
-
-msgid "Searching by meaning"
-msgstr "의미로 검색 중"
 
 msgid "Searching docs"
 msgstr "문서 검색 중"
@@ -6131,18 +5784,6 @@ msgstr "선택됨: {innermostLabel}, {parentLabel}에서 {total}개 중 {positio
 msgid "Selection statistics"
 msgstr "선택 영역 통계"
 
-msgid "Semantic ranking activates the first time an agent runs a search."
-msgstr "에이전트가 처음 검색을 실행하면 의미 기반 순위가 활성화됩니다."
-
-msgid "Semantic search"
-msgstr "의미 기반 검색"
-
-msgid "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-msgstr "의미 기반 검색은 검색 도구에 의미 기반 순위를 추가하여 공통 키워드가 없어도 개념적으로 관련된 페이지가 나타나게 합니다."
-
-msgid "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-msgstr "의미 기반 검색이 켜져 있지만 API 키가 설정되지 않아 검색이 키워드 매칭으로 대체됩니다. 아래에 추가합니다."
-
 msgid "Send"
 msgstr "전송"
 
@@ -6157,9 +5798,6 @@ msgstr ""
 
 msgid "Send feedback"
 msgstr "피드백 보내기"
-
-msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
-msgstr "콘텐츠를 임베딩하기 위해 <0>{endpointHost}</0>로 전송합니다. 프로젝트 외부에 저장합니다."
 
 msgid "Server can't open documents"
 msgstr "서버에서 문서를 열 수 없습니다"
@@ -6206,9 +5844,6 @@ msgstr ""
 msgid "Set it up on its own page under Plugins."
 msgstr "플러그인 아래의 자체 페이지에서 설정합니다."
 
-msgid "Set up syncing"
-msgstr "동기화 설정"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "붙여넣거나 드롭한 파일의 저장 위치를 설정합니다."
 
@@ -6239,29 +5874,11 @@ msgstr "{fileName}의 설정이 동기화로 바뀌어 이제 적용됩니다. �
 msgid "Settings sections"
 msgstr "설정 섹션"
 
-msgid "Share"
-msgstr "공유"
-
-msgid "Share doc"
-msgstr "문서 공유"
-
-msgid "Share folder"
-msgstr "폴더 공유"
-
-msgid "Share URL"
-msgstr "공유 URL"
-
 msgid "Shared default"
 msgstr "공유 기본값"
 
 msgid "Shared repositories"
 msgstr "공유 저장소"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "문서 공유에는 GitHub 저장소가 필요합니다. 이 프로젝트용 저장소를 만드세요."
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "공유는 GitHub 원격만 지원합니다."
 
 msgid "Shell session"
 msgstr "셸 세션"
@@ -6361,9 +5978,6 @@ msgstr ""
 
 msgid "Show where I am mentioned"
 msgstr ""
-
-msgid "Showing results for \"{semanticResultsLabel}\""
-msgstr "“{semanticResultsLabel}”에 대한 결과 표시"
 
 msgid "Showing the first {MAX_ROWS} items."
 msgstr ""
@@ -6611,9 +6225,6 @@ msgstr "파일 사이드바와 문서 패널 위치 바꾸기"
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "현재 위치를 유지하면서 비주얼 편집기와 소스 편집기 사이를 전환합니다."
 
-msgid "Switch to a branch to share."
-msgstr "공유하려면 브랜치로 전환하세요."
-
 msgid "Switch to Auto (Pull only)"
 msgstr "자동(풀만)으로 전환"
 
@@ -6631,9 +6242,6 @@ msgstr "동기화 및 공유"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "동기화 실패. 자세한 내용은 서버 로그를 확인하세요."
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "동기화에 실패하고 있습니다. 자세한 내용은 동기화 상태를 확인하세요."
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "들어오는 변경 사항으로 인해 심볼릭 링크가 저장소 밖이나 비공개 파일을 가리키거나 대상을 확인할 수 없게 되어 동기화가 일시 중지되었습니다. 푸시한 사람에게 링크 수정을 요청하거나, Git 버전이 2.38보다 오래되었다면 Git을 업데이트하세요. 그러면 자동 동기화가 다시 시작되며, 수동 모드에서는 다시 풀하세요."
@@ -6658,9 +6266,6 @@ msgstr ""
 
 msgid "Sync mode"
 msgstr "동기화 모드"
-
-msgid "Sync now"
-msgstr "지금 동기화"
 
 msgid "Sync paused"
 msgstr "동기화 일시 중지됨"
@@ -6694,12 +6299,6 @@ msgstr "디스크에서 동기화됨"
 
 msgid "Synced version"
 msgstr "동기화된 버전"
-
-msgid "Synced. The link is up to date."
-msgstr "동기화됨. 링크가 최신 상태입니다."
-
-msgid "Syncing"
-msgstr "동기화 중"
 
 msgid "System"
 msgstr "시스템"
@@ -6773,14 +6372,8 @@ msgstr "템플릿"
 msgid "Templates available"
 msgstr "사용 가능한 템플릿"
 
-msgid "Test connection"
-msgstr "연결 테스트"
-
 msgid "Test message sent. Check the channel."
 msgstr ""
-
-msgid "Testing"
-msgstr "테스트"
 
 msgid "Text"
 msgstr "텍스트"
@@ -6808,9 +6401,6 @@ msgstr "YAML 또는 JSON으로 해석할 수 없습니다. {0}번째 줄을 확�
 
 msgid "That doesn’t parse as YAML or JSON."
 msgstr "YAML 또는 JSON으로 해석할 수 없습니다."
-
-msgid "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "이 엔드포인트는 사용할 수 없습니다. https:// URL을 입력합니다. http://는 루프백 엔드포인트에만 사용할 수 있습니다."
 
 msgid "That host is already in the list."
 msgstr "이미 목록에 있는 호스트입니다."
@@ -6902,15 +6492,6 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
-msgid "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-msgstr "임베딩 제공업체의 벡터 크기가 계속 변경되었습니다. GitQuire를 다시 시작할 때까지 시맨틱 검색이 꺼집니다."
-
-msgid "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-msgstr "엔드포인트가 응답했지만 OpenAI 호환 임베딩 응답이 아닙니다. 기본 URL을 확인합니다."
-
-msgid "The endpoint didn't respond in time."
-msgstr "엔드포인트가 제때 응답하지 않았습니다."
-
 msgid "The file on disk, and the id agents use."
 msgstr "디스크의 파일과 에이전트가 사용하는 ID입니다."
 
@@ -6953,9 +6534,6 @@ msgstr ""
 msgid "The menu label agents pick this template by (required)."
 msgstr "에이전트가 이 템플릿을 선택할 때 사용하는 메뉴 레이블입니다(필수)."
 
-msgid "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-msgstr "엔드포인트가 제공하는 모델 ID입니다. 벡터 크기는 자동으로 감지됩니다. 필드를 지우면 {DEFAULT_EMBEDDINGS_MODEL}로 돌아갑니다."
-
 msgid "The page could not be saved."
 msgstr ""
 
@@ -6982,18 +6560,6 @@ msgstr ""
 
 msgid "The provider is busy. Try again in a moment."
 msgstr ""
-
-msgid "The provider is rate-limiting this key. Try again in a moment."
-msgstr "제공업체가 이 키의 요청 속도를 제한하고 있습니다. 잠시 후 다시 시도합니다."
-
-msgid "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-msgstr "제공업체가 요청을 거부했습니다 (HTTP {0}). API 키와 모델 ID를 확인합니다."
-
-msgid "The provider rejected the request. Check the API key and the model id."
-msgstr "제공업체가 요청을 거부했습니다. API 키와 모델 ID를 확인합니다."
-
-msgid "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
-msgstr "제공업체의 벡터 크기가 계속 변경되었습니다. 의미로 다시 검색하기 전에 GitQuire를 다시 시작하세요."
 
 msgid "The quoted text is no longer in the page."
 msgstr ""
@@ -7127,15 +6693,6 @@ msgstr "이 컴포넌트가 삭제되었습니다."
 msgid "This doc"
 msgstr "이 문서"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "이 문서에는 푸시되지 않은 변경 사항이 있습니다. 수신자는 마지막으로 푸시된 버전을 보게 됩니다."
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "이 문서는 아직 GitHub와 동기화되지 않았습니다. 다음 동기화 후 링크가 작동합니다."
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "이 문서는 아직 GitHub에 없습니다. 푸시해야 링크가 작동합니다."
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "이 문서는 편집기에서 이미 활성 상태입니다. 열기를 사용해 그래프를 접습니다."
 
@@ -7150,9 +6707,6 @@ msgstr ""
 
 msgid "This draft was already published or discarded."
 msgstr ""
-
-msgid "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
-msgstr "이 엔드포인트는 설정한 벡터 크기를 무시했습니다. <0>search.semantic.dimensions</0>를 제거하면 모델의 자체 크기를 사용합니다."
 
 msgid "This field carries additional schema keywords the editor does not show — they are preserved on save."
 msgstr "이 필드에는 편집기에 표시되지 않는 추가 스키마 키워드가 있으며, 저장할 때 보존됩니다."
@@ -7178,20 +6732,8 @@ msgstr "이 파일은 현재 브랜치에서 삭제되었습니다 (delete-modif
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "이 파일은 수신 브랜치에서 삭제되었습니다 (modify-delete 충돌)."
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "이 폴더에는 푸시되지 않은 변경 사항이 있습니다. 수신자는 마지막으로 푸시된 버전을 보게 됩니다."
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "이 폴더는 아직 GitHub와 동기화되지 않았습니다. 다음 동기화 후 링크가 작동합니다."
-
 msgid "This folder is empty."
 msgstr "이 폴더는 비어 있습니다."
-
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "이 폴더는 아직 GitHub에 없습니다. 푸시해야 링크가 작동합니다."
-
-msgid "This GitHub URL can't be shared."
-msgstr "이 GitHub URL은 공유할 수 없습니다."
 
 msgid "This is not a web address. Paste the whole webhook address."
 msgstr ""
@@ -7250,9 +6792,6 @@ msgstr "{path}이 영구적으로 삭제됩니다. 이 템플릿을 이름으로
 msgid "This project"
 msgstr "이 프로젝트"
 
-msgid "This project has no GitHub remote."
-msgstr "이 프로젝트에는 GitHub 원격이 없습니다."
-
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "이 프로젝트는 이 컴퓨터에만 있습니다. 백업하고 다른 사람과 공유하려면 GitHub에 연결합니다."
 
@@ -7264,9 +6803,6 @@ msgstr "이 저장소에는 아직 커밋이 없습니다. 프로젝트를 다�
 
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "이 스키마에는 편집기에 표시되지 않는 루트 수준 고급 규칙({0})이 있으며, 편집할 때마다 검증되고 유지됩니다. 스키마 파일을 열어 확인합니다."
-
-msgid "This sends content off your machine"
-msgstr "이 컴퓨터 밖으로 콘텐츠를 전송합니다"
 
 msgid "This sends link addresses from the server to other sites"
 msgstr ""
@@ -7288,9 +6824,6 @@ msgstr ""
 
 msgid "This setting applies to everyone using this wiki."
 msgstr ""
-
-msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
-msgstr "이 설정은 컴퓨터별로 적용되며 공동 작업자와 공유되지 않습니다. 엔드포인트가 키를 요구하지 않는 로컬 서버가 아니면 API 키(아래에서 설정)가 필요합니다."
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "이 탭에서 편집 내용이 저장되었는지 확인하지 못해 새로 고치지 않았습니다. 편집 내용은 그대로 있습니다."
@@ -7327,10 +6860,6 @@ msgstr "타임라인"
 
 msgid "Timeline view"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "timeout"
-msgstr "시간 제한"
 
 msgid "Tint and badge files that have lint or link problems, without opening them."
 msgstr "파일을 열지 않고 lint 또는 링크 문제가 있는 파일에 색조와 배지를 적용합니다."
@@ -7464,9 +6993,6 @@ msgstr "켜기"
 msgid "Turn on external link previews?"
 msgstr "외부 링크 미리보기를 켜시겠습니까?"
 
-msgid "Turn on semantic search?"
-msgstr "의미 기반 검색을 켜시겠습니까?"
-
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "읽은 내용을 명확하고 신뢰할 수 있는 문서로 바꿉니다. 소스를 저장하고 의미를 파악한 뒤, 나중에 의지할 수 있도록 최종본을 보관합니다."
 
@@ -7475,9 +7001,6 @@ msgstr "유형"
 
 msgid "Type '/' for commands"
 msgstr "명령을 사용하려면 '/' 입력"
-
-msgid "Type a query, then press <0>↵</0> to search your pages by meaning."
-msgstr "쿼리를 입력한 다음 <0>↵</0> 키를 눌러 페이지를 의미로 검색합니다."
 
 msgid "Type changed"
 msgstr "유형 변경됨"
@@ -7668,17 +7191,11 @@ msgstr "현재 밝은 모드로 {0} 사용"
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "각 폴더 이름에는 {filenameVariable}을(를) 한 번만 사용하세요."
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr ""
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr ".yaml 또는 .yml 확장자를 소문자로 사용합니다."
 
 msgid "Use a starter pack"
 msgstr "스타터 팩 사용"
-
-msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "https:// URL을 사용합니다. http://는 루프백 엔드포인트에만 허용됩니다."
 
 msgid "Use another address"
 msgstr ""
@@ -7712,9 +7229,6 @@ msgstr "사용자"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "사용자 플러그인은 이 기기에만 적용됩니다. 여기에서 켜거나 끌 수 있습니다. 활성화된 각 플러그인은 설정 사이드바의 플러그인 아래에 전용 페이지가 생깁니다."
-
-msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
-msgstr "GitQuire 외부에서 관리되는 <0>GITQUIRE_EMBEDDINGS_API_KEY</0> 환경 변수를 사용합니다."
 
 msgid "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
 msgstr "glob으로 범위를 지정한 문서 세트에 대해 JSON Schema 파일로 문서 frontmatter를 검증합니다."
@@ -7754,9 +7268,6 @@ msgstr ""
 
 msgid "Vimeo video player"
 msgstr ""
-
-msgid "Visibility"
-msgstr "공개 범위"
 
 msgid "Visual"
 msgstr "시각적"
@@ -7806,9 +7317,6 @@ msgstr "GitHub 연결을 확인하지 못했습니다."
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr ""
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "저장소를 만들고 동기화를 시작합니다. 터미널은 필요하지 않습니다."
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "이 이름으로 안전한 테마 ID를 만듭니다."
 
@@ -7824,9 +7332,6 @@ msgstr "생성되는 항목"
 
 msgid "What is a starter pack?"
 msgstr "스타터 팩이란?"
-
-msgid "What is this knowledge base for?"
-msgstr "이 지식 베이스는 무엇에 쓰나요?"
 
 msgid "What should reviewers look at?"
 msgstr ""
@@ -7900,9 +7405,6 @@ msgstr "위키 링크"
 msgid "Wiki link suggestions"
 msgstr "위키 링크 제안"
 
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "<0>{sanitizedName}</0> 이름으로 생성됩니다."
-
 msgid "Will notify: {0}"
 msgstr ""
 
@@ -7966,9 +7468,6 @@ msgstr "이 저장소에 푸시 권한이 없습니다."
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "이 저장소에 푸시할 권한이 없습니다. 자동(풀만)으로도 사본을 최신 상태로 유지할 수 있습니다."
 
-msgid "You don't have write access to this repo."
-msgstr "이 저장소에 쓰기 권한이 없습니다."
-
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
@@ -7983,9 +7482,6 @@ msgstr "로그아웃된 상태입니다. 동기화를 계속하려면 로그인�
 
 msgid "Your {providerLabel} key"
 msgstr ""
-
-msgid "Your change is still being saved — run the test again in a moment."
-msgstr "변경사항을 아직 저장 중입니다. 잠시 후 테스트를 다시 실행합니다."
 
 msgid "Your chats (kept {0} days)"
 msgstr ""
@@ -8014,9 +7510,6 @@ msgstr "GitHub 세션이 만료되었습니다. 푸시 권한을 확인하려면
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "GitHub 토큰에 필요한 범위가 없습니다. 다시 로그인하세요."
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "지식 베이스가 이제 GitHub의 <0>{ownerLogin}/{repoName}</0>에 있습니다."
-
 msgid "Your last open document couldn't be restored."
 msgstr "마지막으로 열려 있던 문서를 복원할 수 없습니다."
 
@@ -8026,14 +7519,8 @@ msgstr ""
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "원격 URL에는 {declaredLogin}이(가) 지정되어 있지만, 해당 계정의 자격 증명을 사용할 수 없었습니다."
 
-msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "검색어와 일치하는 페이지의 전체 텍스트가 임베딩 제공업체(OpenAI가 기본값)로 전송되어 임베딩을 계산합니다."
-
 msgid "Your settings could not be saved."
 msgstr ""
-
-msgid "Your share link is ready below."
-msgstr "공유 링크가 아래에 준비되어 있습니다."
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr ""

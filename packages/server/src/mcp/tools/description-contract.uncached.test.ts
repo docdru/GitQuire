@@ -85,7 +85,7 @@ const retiredToolAdvice =
   /\bresolve_conflict\b|(?<![\w.])conflicts\s*\(|mcp__[\w-]+__(?:conflicts|resolve_conflict)\b|\b(?:call|use|invoke|run)\s+(?:the\s+)?`conflicts`|`conflicts`(?!\s+(?:outcomes?|arms?)\b)/i;
 
 test('the production registration after dialect conversion meets both budgets', () => {
-  expect(tools).toHaveLength(17);
+  expect(tools).toHaveLength(15);
   expect(new Set(tools.map((tool) => tool.name))).toEqual(new Set(OPEN_KNOWLEDGE_MCP_TOOLS));
   for (const tool of tools) expect(tool.inputSchema.$schema).toBe(JSON_SCHEMA_DIALECT_2020_12);
   assertBudget(tools);
@@ -160,18 +160,6 @@ test('formerly CI-skipped navigation, validation and summary pins execute agains
   expect(description('config')).not.toMatch(/action:\s*"(link|unlink|add-root)"/);
 });
 
-test('share_link retains its path, kind, cwd and publishing preconditions', () => {
-  for (const pin of [
-    '`path`',
-    '`kind`',
-    '`cwd`',
-    'auto-probe',
-    'REQUIRED when `path` is empty',
-    'Publishing is a user act',
-  ])
-    expect(description('share_link')).toContain(pin);
-});
-
 test('served descriptions name no single channel CLI command', () => {
   const channelCommand =
     /(^|[\s`'"(])(ok|ok-beta|open-knowledge|open-knowledge-beta) (open|ps|status|start|stop|init|lint|clean|seed|diagnose|auth|config|cowork|bug-report)\b/;
@@ -179,7 +167,6 @@ test('served descriptions name no single channel CLI command', () => {
     .filter((tool) => channelCommand.test(tool.description ?? ''))
     .map((tool) => tool.name);
   expect(offenders).toEqual([]);
-  expect(description('preview_url')).toContain("the GitQuire CLI's open <doc>");
   expect(description('lint')).toContain("the GitQuire CLI's lint --fix");
 });
 

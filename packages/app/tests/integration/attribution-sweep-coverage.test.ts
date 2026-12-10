@@ -101,9 +101,6 @@ const EXEMPT_HANDLERS = new Set([
   'handleLocalOpAuthSetIdentity',
   'handleLocalOpAuthGhLogin',
   'handleLocalOpAuthCancel',
-  'handleLocalOpEmbeddingsSetKey',
-  'handleLocalOpEmbeddingsClearKey',
-  'handleLocalOpEmbeddingsTest',
   'handleTestReset',
   'handleTestRescanBacklinks',
   'handleTestRescanFiles',
@@ -118,15 +115,10 @@ const EXEMPT_HANDLERS = new Set([
   'handleSeedPacks',
   'handleSpawnCursorRoute',
   'handleHandoffDispatchRoute',
-  'handleShareConstructUrl',
-  'handleSharePublishOwners',
-  'handleSharePublishNameCheck',
-  'handleSharePublish',
   'handleBranchInfo',
   'handleGitWorktreeStatus',
   'handleCheckout',
   'handleSyncResolveBlocking',
-  'handleShareTargetStatus',
 ]);
 
 function extractHandlerBody(handlerName: string): string | null {

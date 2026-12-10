@@ -1,6 +1,18 @@
 import type { LintPluginId } from './markdown/lint/types.ts';
 
-export type { RecentProjectEntry } from './sharing/index.ts';
+export interface RecentProjectEntry {
+  path: string;
+  name: string;
+  lastOpenedAt: string;
+  missing?: boolean;
+  gitRemoteUrl?: string;
+  gitCommonDir?: string;
+  mainRoot?: string;
+  checkoutRoot?: string;
+  projectSubPath?: string;
+  isLinkedWorktree?: boolean;
+  branch?: string | null;
+}
 
 export interface GqMenuActionOrigin {
   readonly launcherBorne: boolean;
@@ -38,10 +50,6 @@ export type GqMenuAction =
   | 'new-worktree'
   | 'switch-worktree'
   | 'send-feedback';
-
-export type ShareTarget =
-  | { readonly kind: 'doc'; readonly docPath: string }
-  | { readonly kind: 'folder'; readonly folderPath: string };
 
 export interface GqScaffoldFileEntry {
   path: string;

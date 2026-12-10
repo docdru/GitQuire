@@ -419,20 +419,11 @@ msgstr "{others, plural, one {# other} other {# others}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr "{overdue, plural, one {# overdue} other {# overdue}}"
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} already exists"
-
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name} already exists. Pick a different name."
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 
 msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} was already set up. Nothing to do."
-
-msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
-msgstr "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
 
 msgid "{pages} changed · not live yet"
 msgstr "{pages} changed · not live yet"
@@ -628,9 +619,6 @@ msgstr "A document has a conflict — resolve it to keep it up to date."
 msgid "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 msgstr "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 
-msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-msgstr "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 
@@ -733,9 +721,6 @@ msgstr "Accept incoming version for conflict {0}"
 msgid "Accept their deletion"
 msgstr "Accept their deletion"
 
-msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-msgstr "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-
 msgid "Action item"
 msgstr "Action item"
 
@@ -765,9 +750,6 @@ msgstr "Add a comment. Type @ to mention someone."
 
 msgid "Add a host"
 msgstr "Add a host"
-
-msgid "Add a key"
-msgstr "Add a key"
 
 msgid "Add a property"
 msgstr "Add a property"
@@ -826,9 +808,6 @@ msgstr "Add item to {keyName}"
 msgid "Add link"
 msgstr "Add link"
 
-msgid "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-msgstr "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-
 msgid "Add pattern"
 msgstr "Add pattern"
 
@@ -861,9 +840,6 @@ msgstr "Add your API key in Settings → AI chat first."
 
 msgid "Added"
 msgstr "Added"
-
-msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
-msgstr "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
 
 msgid "Admiral"
 msgstr "Admiral"
@@ -994,14 +970,8 @@ msgstr "Any value"
 msgid "Anyone"
 msgstr "Anyone"
 
-msgid "Anyone can see"
-msgstr "Anyone can see"
-
 msgid "API key"
 msgstr "API key"
-
-msgid "API key set"
-msgstr "API key set"
 
 msgid "Append-only log of what changed."
 msgstr "Append-only log of what changed."
@@ -1026,9 +996,6 @@ msgstr "Apply changes"
 
 msgid "Apply link"
 msgstr "Apply link"
-
-msgid "Applying your change"
-msgstr "Applying your change"
 
 msgid "Approve"
 msgstr "Approve"
@@ -1126,9 +1093,6 @@ msgstr "Authenticated as {login}."
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "Authoritative content; mirrored verbatim everywhere it's referenced."
 
-msgid "Authorize in browser"
-msgstr "Authorize in browser"
-
 msgid "Auto (Pull and Push)"
 msgstr "Auto (Pull and Push)"
 
@@ -1174,9 +1138,6 @@ msgstr "Automatic"
 msgid "Automatic · {0}"
 msgstr "Automatic · {0}"
 
-msgid "Available"
-msgstr "Available"
-
 msgid "Back"
 msgstr "Back"
 
@@ -1197,10 +1158,6 @@ msgstr "Backlinks response did not match expected shape."
 
 msgid "Balanced"
 msgstr "Balanced"
-
-msgctxt "settings search keyword"
-msgid "batch"
-msgstr "batch"
 
 msgid "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
 msgstr "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
@@ -1262,9 +1219,6 @@ msgstr "Both versions are identical. Choosing Accept current leaves GitQuire's p
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 
-msgid "Branch"
-msgstr "Branch"
-
 msgid "breadcrumb"
 msgstr "breadcrumb"
 
@@ -1298,23 +1252,14 @@ msgstr "Bullet list"
 msgid "Bulleted list"
 msgstr "Bulleted list"
 
-msgid "By meaning"
-msgstr "By meaning"
-
 msgid "By tag"
 msgstr "By tag"
-
-msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
-msgstr "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
 
 msgid "Callout"
 msgstr "Callout"
 
 msgid "Callouts draw attention to key information."
 msgstr "Callouts draw attention to key information."
-
-msgid "Can't share this path."
-msgstr "Can't share this path."
 
 msgid "Cancel"
 msgstr "Cancel"
@@ -1333,12 +1278,6 @@ msgstr "Cannot upload: no document is open"
 
 msgid "Change"
 msgstr "Change"
-
-msgid "Change provider"
-msgstr "Change provider"
-
-msgid "Change the embeddings provider?"
-msgstr "Change the embeddings provider?"
 
 msgid "Changed"
 msgstr "Changed"
@@ -1379,13 +1318,6 @@ msgstr "changes this page"
 msgid "Changes to {pageName}"
 msgstr "Changes to {pageName}"
 
-msgid "Character budget per indexing request"
-msgstr "Character budget per indexing request"
-
-msgctxt "settings search keyword"
-msgid "characters"
-msgstr "characters"
-
 msgid "Chat"
 msgstr "Chat"
 
@@ -1424,9 +1356,6 @@ msgstr "Checking sign-in status"
 
 msgid "Checking your GitHub connection"
 msgstr "Checking your GitHub connection"
-
-msgid "Checking..."
-msgstr "Checking..."
 
 msgid "Checking…"
 msgstr "Checking…"
@@ -1467,17 +1396,11 @@ msgstr "Clear"
 msgid "Clear {keyName}"
 msgstr "Clear {keyName}"
 
-msgid "Clear a field to restore its default value."
-msgstr "Clear a field to restore its default value."
-
 msgid "Clear color"
 msgstr "Clear color"
 
 msgid "Clear icon"
 msgstr "Clear icon"
-
-msgid "Clear the field to reset back to the default OpenAI endpoint."
-msgstr "Clear the field to reset back to the default OpenAI endpoint."
 
 msgid "cleared folder properties"
 msgstr "cleared folder properties"
@@ -1677,20 +1600,8 @@ msgstr "Connect an existing repository"
 msgid "Connect GitHub"
 msgstr "Connect GitHub"
 
-msgid "Connect GitHub to continue."
-msgstr "Connect GitHub to continue."
-
-msgid "Connect this project to GitHub to share."
-msgstr "Connect this project to GitHub to share."
-
-msgid "Connect to GitHub"
-msgstr "Connect to GitHub"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "Connect to GitHub Enterprise Server"
-
-msgid "Connected — this endpoint returns {0}-dimension vectors."
-msgstr "Connected — this endpoint returns {0}-dimension vectors."
 
 msgid "Connected as @{login}"
 msgstr "Connected as @{login}"
@@ -1812,9 +1723,6 @@ msgstr "Copy presentation link"
 msgid "Copy selected file or folder"
 msgstr "Copy selected file or folder"
 
-msgid "Copy share link"
-msgstr "Copy share link"
-
 msgid "Copy source"
 msgstr "Copy source"
 
@@ -1824,17 +1732,8 @@ msgstr "Copy the focused file-tree item so Paste can duplicate it."
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr "Copy this connector address, then follow the steps for your assistant:"
 
-msgid "Copying..."
-msgstr "Copying..."
-
-msgid "Could not access the saved API key. Check the local credential files, then try again."
-msgstr "Could not access the saved API key. Check the local credential files, then try again."
-
 msgid "Could not complete delete"
 msgstr "Could not complete delete"
-
-msgid "Could not construct share URL."
-msgstr "Could not construct share URL."
 
 msgid "Could not copy full path"
 msgstr "Could not copy full path"
@@ -1887,20 +1786,8 @@ msgstr "Couldn't cancel."
 msgid "Couldn't change the status."
 msgstr "Couldn't change the status."
 
-msgid "Couldn't clear the key — please try again."
-msgstr "Couldn't clear the key — please try again."
-
-msgid "Couldn't complete semantic search — retry"
-msgstr "Couldn't complete semantic search — retry"
-
 msgid "Couldn't confirm the address."
 msgstr "Couldn't confirm the address."
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "Couldn't construct the share URL. Try Done and re-share."
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "Couldn't copy. Select the URL above to copy it manually."
 
 msgid "Couldn't create template: {error}"
 msgstr "Couldn't create template: {error}"
@@ -1968,9 +1855,6 @@ msgstr "Couldn't move the page. The board was reloaded."
 msgid "Couldn't open document"
 msgstr "Couldn't open document"
 
-msgid "Couldn't prepare this project for publish."
-msgstr "Couldn't prepare this project for publish."
-
 msgid "Couldn't publish the draft."
 msgstr "Couldn't publish the draft."
 
@@ -1980,20 +1864,11 @@ msgstr "Couldn't re-read the files. Try again."
 msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
 msgstr "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
 
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "Couldn't reach GitHub. Try again?"
-
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "Couldn’t reach the clipboard — the theme is in the box below."
 
 msgid "Couldn’t reach the clipboard."
 msgstr "Couldn’t reach the clipboard."
-
-msgid "Couldn't reach the embeddings provider — retry"
-msgstr "Couldn't reach the embeddings provider — retry"
-
-msgid "Couldn't reach the endpoint. Check the URL and that the server is up."
-msgstr "Couldn't reach the endpoint. Check the URL and that the server is up."
 
 msgid "Couldn't reach the GitQuire server to upload {fileName}."
 msgstr "Couldn't reach the GitQuire server to upload {fileName}."
@@ -2028,9 +1903,6 @@ msgstr "Couldn’t restore {0}. That name is already in use."
 msgid "Couldn’t restore {0}. Try again."
 msgstr "Couldn’t restore {0}. Try again."
 
-msgid "Couldn't run the test. Check that GitQuire is still running."
-msgstr "Couldn't run the test. Check that GitQuire is still running."
-
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "Couldn’t save changes. Try editing a color again."
 
@@ -2051,9 +1923,6 @@ msgstr "Couldn't save the draft."
 
 msgid "Couldn't save the email address."
 msgstr "Couldn't save the email address."
-
-msgid "Couldn't save the key — please try again."
-msgstr "Couldn't save the key — please try again."
 
 msgid "Couldn't save the resolution for {filePath}."
 msgstr "Couldn't save the resolution for {filePath}."
@@ -2139,9 +2008,6 @@ msgstr "Create template"
 msgid "Create your first file"
 msgstr "Create your first file"
 
-msgid "Created {owner}/{name}, push failed."
-msgstr "Created {owner}/{name}, push failed."
-
 msgid "Created {target}"
 msgstr "Created {target}"
 
@@ -2168,9 +2034,6 @@ msgstr "Creating…"
 
 msgid "Custom display text"
 msgstr "Custom display text"
-
-msgid "Custom endpoint"
-msgstr "Custom endpoint"
 
 msgid "Custom HTML with a live preview pane (sandboxed iframe)."
 msgstr "Custom HTML with a live preview pane (sandboxed iframe)."
@@ -2289,9 +2152,6 @@ msgstr "description"
 msgid "Description"
 msgstr "Description"
 
-msgid "Description (optional)"
-msgstr "Description (optional)"
-
 msgid "Description for {field}"
 msgstr "Description for {field}"
 
@@ -2324,9 +2184,6 @@ msgstr "Disable {0}"
 
 msgid "Disable {file}"
 msgstr "Disable {file}"
-
-msgid "Disable semantic search"
-msgstr "Disable semantic search"
 
 msgid "Disable Themes"
 msgstr "Disable Themes"
@@ -2652,19 +2509,6 @@ msgstr "Embed only supports cross-origin URLs"
 msgid "Embedded line break — the row spans multiple lines."
 msgstr "Embedded line break — the row spans multiple lines."
 
-msgid "Embedding request settings"
-msgstr "Embedding request settings"
-
-msgctxt "settings search keyword"
-msgid "embeddings"
-msgstr "embeddings"
-
-msgid "Embeddings API key"
-msgstr "Embeddings API key"
-
-msgid "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-msgstr "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-
 msgid "Emoji"
 msgstr "Emoji"
 
@@ -2707,26 +2551,17 @@ msgstr "Enable Auto (Pull only)?"
 msgid "Enable plugins"
 msgstr "Enable plugins"
 
-msgid "Enable semantic search"
-msgstr "Enable semantic search"
-
 msgid "Enable Themes"
 msgstr "Enable Themes"
 
 msgid "End"
 msgstr "End"
 
-msgid "Endpoint"
-msgstr "Endpoint"
-
 msgid "Eng specs"
 msgstr "Eng specs"
 
 msgid "Engineer"
 msgstr "Engineer"
-
-msgid "Enter"
-msgstr "Enter"
 
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "Enter a 6-digit hex like #1A2B3C"
@@ -2746,9 +2581,6 @@ msgstr "Enter a name."
 msgid "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 msgstr "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 
-msgid "Enter a number of seconds between {minimum} and {maximum}."
-msgstr "Enter a number of seconds between {minimum} and {maximum}."
-
 msgid "Enter a title for this template."
 msgstr "Enter a title for this template."
 
@@ -2757,15 +2589,6 @@ msgstr "Enter a valid email address."
 
 msgid "Enter a valid theme name."
 msgstr "Enter a valid theme name."
-
-msgid "Enter a valid URL (for example https://api.openai.com/v1)."
-msgstr "Enter a valid URL (for example https://api.openai.com/v1)."
-
-msgid "Enter a whole number between {minimum} and {maximum}."
-msgstr "Enter a whole number between {minimum} and {maximum}."
-
-msgid "Enter at least 3 characters to search by meaning."
-msgstr "Enter at least 3 characters to search by meaning."
 
 msgid "Enter it again"
 msgstr "Enter it again"
@@ -2906,9 +2729,6 @@ msgstr "Failed to delete property"
 msgid "Failed to disable link previews — {detail}"
 msgstr "Failed to disable link previews — {detail}"
 
-msgid "Failed to disable semantic search — {detail}"
-msgstr "Failed to disable semantic search — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "Failed to disable sync — {detail}"
 
@@ -2917,9 +2737,6 @@ msgstr "Failed to duplicate path"
 
 msgid "Failed to enable link previews — {detail}"
 msgstr "Failed to enable link previews — {detail}"
-
-msgid "Failed to enable semantic search — {detail}"
-msgstr "Failed to enable semantic search — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "Failed to enable sync — {detail}"
@@ -3029,9 +2846,6 @@ msgstr "Failed to update attachment location — {detail}"
 msgid "Failed to update markdownlint rules"
 msgstr "Failed to update markdownlint rules"
 
-msgid "Failed to update performance setting — {detail}"
-msgstr "Failed to update performance setting — {detail}"
-
 msgid "Failed to update property"
 msgstr "Failed to update property"
 
@@ -3040,9 +2854,6 @@ msgstr "Failed to update sync — {detail}"
 
 msgid "Failed to update sync mode — {detail}"
 msgstr "Failed to update sync mode — {detail}"
-
-msgid "Failed to update the embeddings provider — {detail}"
-msgstr "Failed to update the embeddings provider — {detail}"
 
 msgid "Failed to update the project sync default — {detail}"
 msgstr "Failed to update the project sync default — {detail}"
@@ -3206,9 +3017,6 @@ msgstr "Folder path must start with {documentPrefix} or {rootPrefix} and cannot 
 msgid "Folder properties"
 msgstr "Folder properties"
 
-msgid "Folder share link copied."
-msgstr "Folder share link copied."
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "Folder target: {linkTitle}. Click to open the overview."
 
@@ -3259,9 +3067,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 
@@ -3287,12 +3092,6 @@ msgstr "GitHub authentication failed. Try signing in again."
 msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
-
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "GitHub connection expired. Connect again to continue."
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
 
 msgid "GitHub Enterprise Server hosts"
 msgstr "GitHub Enterprise Server hosts"
@@ -3525,20 +3324,11 @@ msgstr "Horizontal rule that divides sections."
 msgid "Hotkeys"
 msgstr "Hotkeys"
 
-msgid "How does sharing work?"
-msgstr "How does sharing work?"
-
-msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-msgstr "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr "How often the server pulls changes from GitHub."
-
-msgid "How to push manually"
-msgstr "How to push manually"
 
 msgid "How validation findings surface across the project."
 msgstr "How validation findings surface across the project."
@@ -3561,8 +3351,8 @@ msgstr "ID: {0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
 
 msgid "Ignore broken links in log.md"
 msgstr "Ignore broken links in log.md"
@@ -3644,12 +3434,6 @@ msgstr "Indent or outdent the current list item."
 
 msgid "Indented blockquote for citations."
 msgstr "Indented blockquote for citations."
-
-msgid "Indexed {embedded} of {total} pages."
-msgstr "Indexed {embedded} of {total} pages."
-
-msgid "Indexing request timeout (seconds)"
-msgstr "Indexing request timeout (seconds)"
 
 msgid "inherited"
 msgstr "inherited"
@@ -3792,9 +3576,6 @@ msgstr "Keep track of the people and companies you work with and the meetings yo
 msgid "Keep: {title}"
 msgstr "Keep: {title}"
 
-msgid "Key ending in {keyHint}"
-msgstr "Key ending in {keyHint}"
-
 msgid "Key removed for {0}."
 msgstr "Key removed for {0}."
 
@@ -3858,26 +3639,17 @@ msgstr "Light"
 msgid "Light, dark, or follow the OS."
 msgstr "Light, dark, or follow the OS."
 
-msgid "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-msgstr "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-
 msgid "line {displayLine}"
 msgstr "line {displayLine}"
 
 msgid "Link"
 msgstr "Link"
 
-msgid "Link copied."
-msgstr "Link copied."
-
 msgid "Link preview settings not yet loaded — try again in a moment"
 msgstr "Link preview settings not yet loaded — try again in a moment"
 
 msgid "Link previews"
 msgstr "Link previews"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "Link ready but could not copy to clipboard."
 
 msgid "Link relation, used {usedCount} times"
 msgstr "Link relation, used {usedCount} times"
@@ -4014,9 +3786,6 @@ msgstr "Loading templates"
 msgid "Loading timeline history"
 msgstr "Loading timeline history"
 
-msgid "Loading..."
-msgstr "Loading..."
-
 msgid "Loading…"
 msgstr "Loading…"
 
@@ -4052,9 +3821,6 @@ msgstr "Loom video player"
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "Lost connection to \"{docName}\"."
-
-msgid "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
-msgstr "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
 
 msgid "lucide:Lightbulb or 📘"
 msgstr "lucide:Lightbulb or 📘"
@@ -4115,9 +3881,6 @@ msgstr "Marked done: {text}"
 
 msgid "Match case"
 msgstr "Match case"
-
-msgid "Maximum text chunks per indexing request"
-msgstr "Maximum text chunks per indexing request"
 
 msgid "MCP"
 msgstr "MCP"
@@ -4209,9 +3972,6 @@ msgstr "Missing page — click to create"
 msgid "Missing page: {linkTitle}. Click to create."
 msgstr "Missing page: {linkTitle}. Click to create."
 
-msgid "Missing pages are indexed when you search. Search again for fuller results."
-msgstr "Missing pages are indexed when you search. Search again for fuller results."
-
 msgid "Missing palette colors"
 msgstr "Missing palette colors"
 
@@ -4226,9 +3986,6 @@ msgstr "Mistral Le Chat"
 
 msgid "Model"
 msgstr "Model"
-
-msgid "Model: <0>{0}</0>"
-msgstr "Model: <0>{0}</0>"
 
 msgid "Modified"
 msgstr "Modified"
@@ -4503,9 +4260,6 @@ msgstr "No <0>.markdownlint.*</0> file yet — every rule runs on the same defau
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 
-msgid "No API key is set for this endpoint. Add one above."
-msgstr "No API key is set for this endpoint. Add one above."
-
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 
@@ -4665,9 +4419,6 @@ msgstr "No pages link here yet."
 msgid "No pages match this view."
 msgstr "No pages match this view."
 
-msgid "No pages matched \"{semanticQueryText}\" by meaning."
-msgstr "No pages matched \"{semanticQueryText}\" by meaning."
-
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "No patterns yet. Type a folder or file name below to start hiding files."
 
@@ -4782,9 +4533,6 @@ msgstr "Not merged"
 msgid "Not now"
 msgstr "Not now"
 
-msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-msgstr "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-
 msgid "Note"
 msgstr "Note"
 
@@ -4848,26 +4596,17 @@ msgstr "Off"
 msgid "Off — external links show only their URL. The server sends no requests."
 msgstr "Off — external links show only their URL. The server sends no requests."
 
-msgid "Off — search ranks by keyword only. No content leaves this computer."
-msgstr "Off — search ranks by keyword only. No content leaves this computer."
-
 msgid "Offline"
 msgstr "Offline"
 
 msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
 msgstr "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
 
-msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-
 msgid "On {host}"
 msgstr "On {host}"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
-
-msgid "Only collaborators"
-msgstr "Only collaborators"
 
 msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
@@ -4919,12 +4658,6 @@ msgstr "Open {repoName} on {host}"
 
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
-
-msgid "Open a doc to share its URL."
-msgstr "Open a doc to share its URL."
-
-msgid "Open a project first."
-msgstr "Open a project first."
 
 msgid "Open a project to edit."
 msgstr "Open a project to edit."
@@ -5091,9 +4824,6 @@ msgstr "Overdue"
 msgid "Overlapping edits"
 msgstr "Overlapping edits"
 
-msgid "Owner"
-msgstr "Owner"
-
 msgid "Page"
 msgstr "Page"
 
@@ -5130,14 +4860,8 @@ msgstr "Pages along a date property."
 msgid "Pages and people"
 msgstr "Pages and people"
 
-msgid "Pages are embedded the first time a search needs them."
-msgstr "Pages are embedded the first time a search needs them."
-
 msgid "Pages as cards in columns, by status or another property."
 msgstr "Pages as cards in columns, by status or another property."
-
-msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
-msgstr "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
 
 msgid "Pages to link"
 msgstr "Pages to link"
@@ -5196,9 +4920,6 @@ msgstr "Paste was incomplete — {chunksCompleted} of {totalChunks} chunks lande
 msgid "Paste your {0} API key"
 msgstr "Paste your {0} API key"
 
-msgid "Paste your API key"
-msgstr "Paste your API key"
-
 msgid "Pasted as plain text — some formatting could not be converted."
 msgstr "Pasted as plain text — some formatting could not be converted."
 
@@ -5247,10 +4968,6 @@ msgstr "People"
 msgid "People and pages"
 msgstr "People and pages"
 
-msgctxt "settings search keyword"
-msgid "performance"
-msgstr "performance"
-
 msgid "Person"
 msgstr "Person"
 
@@ -5259,9 +4976,6 @@ msgstr "Personal to this device. Applies to every project you open here and is n
 
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr "Pick a date. In an action item it becomes the due date."
-
-msgid "Pick a name"
-msgstr "Pick a name"
 
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
@@ -5296,9 +5010,6 @@ msgstr "Plain text"
 msgid "Plugins"
 msgstr "Plugins"
 
-msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-msgstr "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-
 msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
 msgstr "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
 
@@ -5314,9 +5025,6 @@ msgstr "Preferences"
 msgid "Preparing search"
 msgstr "Preparing search"
 
-msgid "Preparing share URL..."
-msgstr "Preparing share URL..."
-
 msgid "Present"
 msgstr "Present"
 
@@ -5331,9 +5039,6 @@ msgstr "Press Space to pick up a tab. Use the arrow keys to move it within a tab
 
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "Press the sun or moon on “Custom” above to use this theme."
-
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
 
 msgid "Preview of {filename}"
 msgstr "Preview of {filename}"
@@ -5352,9 +5057,6 @@ msgstr "Previous match"
 
 msgid "Previous slide"
 msgstr "Previous slide"
-
-msgid "Private"
-msgstr "Private"
 
 msgid "Problem indicators in the file explorer"
 msgstr "Problem indicators in the file explorer"
@@ -5422,17 +5124,11 @@ msgstr "Provided by the GitHub CLI (<0>gh</0>) on this computer. To switch accou
 msgid "provisional"
 msgstr "provisional"
 
-msgid "Public"
-msgstr "Public"
-
 msgid "Publish"
 msgstr "Publish"
 
 msgid "Publish \"{0}\"?"
 msgstr "Publish \"{0}\"?"
-
-msgid "Publish to GitHub"
-msgstr "Publish to GitHub"
 
 msgid "Published"
 msgstr "Published"
@@ -5445,9 +5141,6 @@ msgstr "Published on {host}"
 
 msgid "Published or discarded"
 msgstr "Published or discarded"
-
-msgid "Publishing..."
-msgstr "Publishing..."
 
 msgid "Publishing…"
 msgstr "Publishing…"
@@ -5476,9 +5169,6 @@ msgstr "Pulls may overwrite uncommitted edits in your local files."
 msgid "Push"
 msgstr "Push"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "Push {branch} to GitHub before sharing."
-
 msgid "Push failed — check the server logs for details."
 msgstr "Push failed — check the server logs for details."
 
@@ -5490,9 +5180,6 @@ msgstr "Push my edits every"
 
 msgid "Push skips"
 msgstr "Push skips"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "Push this branch to GitHub before sharing."
 
 msgid "Pushed {pushed}"
 msgstr "Pushed {pushed}"
@@ -5511,9 +5198,6 @@ msgstr "Re-authenticate with GitHub"
 
 msgid "Re-authenticate with GitHub Enterprise Server"
 msgstr "Re-authenticate with GitHub Enterprise Server"
-
-msgid "Re-embedding happens as searches run, so coverage restarts at zero and refills."
-msgstr "Re-embedding happens as searches run, so coverage restarts at zero and refills."
 
 msgid "Re-read files"
 msgstr "Re-read files"
@@ -5731,9 +5415,6 @@ msgstr "Replace current match from field"
 msgid "Replace file"
 msgstr "Replace file"
 
-msgid "Replace key"
-msgstr "Replace key"
-
 msgid "Replace the active match from the replace field."
 msgstr "Replace the active match from the replace field."
 
@@ -5758,9 +5439,6 @@ msgstr "Repositories you've already cloned may keep syncing through git's own sa
 msgid "Repository"
 msgstr "Repository"
 
-msgid "Repository name"
-msgstr "Repository name"
-
 msgid "Repository not found"
 msgstr "Repository not found"
 
@@ -5775,10 +5453,6 @@ msgstr "Repository size"
 
 msgid "Request failed (HTTP {status})."
 msgstr "Request failed (HTTP {status})."
-
-msgctxt "settings search keyword"
-msgid "requests"
-msgstr "requests"
 
 msgid "required"
 msgstr "required"
@@ -5860,9 +5534,6 @@ msgstr "Restored to the version from {0}"
 
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
-
-msgid "Retry push"
-msgstr "Retry push"
 
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
@@ -5948,9 +5619,6 @@ msgstr "Saved view: {0}"
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "Saved. Restart GitQuire to apply the change."
 
-msgid "Saving"
-msgstr "Saving"
-
 msgid "Saving changes…"
 msgstr "Saving changes…"
 
@@ -5977,15 +5645,6 @@ msgstr "Scope: "
 
 msgid "Search"
 msgstr "Search"
-
-msgid "Search \"{semanticSubmitQuery}\" by meaning"
-msgstr "Search \"{semanticSubmitQuery}\" by meaning"
-
-msgid "Search by meaning"
-msgstr "Search by meaning"
-
-msgid "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
-msgstr "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
 
 msgid "Search emoji"
 msgstr "Search emoji"
@@ -6035,9 +5694,6 @@ msgstr "Search schemas"
 msgid "Search settings"
 msgstr "Search settings"
 
-msgid "Search settings not yet loaded — try again in a moment"
-msgstr "Search settings not yet loaded — try again in a moment"
-
 msgid "Search templates"
 msgstr "Search templates"
 
@@ -6049,9 +5705,6 @@ msgstr "Searched the wiki"
 
 msgid "Searching"
 msgstr "Searching"
-
-msgid "Searching by meaning"
-msgstr "Searching by meaning"
 
 msgid "Searching docs"
 msgstr "Searching docs"
@@ -6131,18 +5784,6 @@ msgstr "Selected: {innermostLabel}, {position} of {total} in {parentLabel}"
 msgid "Selection statistics"
 msgstr "Selection statistics"
 
-msgid "Semantic ranking activates the first time an agent runs a search."
-msgstr "Semantic ranking activates the first time an agent runs a search."
-
-msgid "Semantic search"
-msgstr "Semantic search"
-
-msgid "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-msgstr "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-
-msgid "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-msgstr "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-
 msgid "Send"
 msgstr "Send"
 
@@ -6157,9 +5798,6 @@ msgstr "Send code"
 
 msgid "Send feedback"
 msgstr "Send feedback"
-
-msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
-msgstr "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
 
 msgid "Server can't open documents"
 msgstr "Server can't open documents"
@@ -6206,9 +5844,6 @@ msgstr "Set it up in Settings"
 msgid "Set it up on its own page under Plugins."
 msgstr "Set it up on its own page under Plugins."
 
-msgid "Set up syncing"
-msgstr "Set up syncing"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "Set where pasted and dropped files are stored."
 
@@ -6239,29 +5874,11 @@ msgstr "Settings in {fileName} changed in a sync and now apply. A copy of the ch
 msgid "Settings sections"
 msgstr "Settings sections"
 
-msgid "Share"
-msgstr "Share"
-
-msgid "Share doc"
-msgstr "Share doc"
-
-msgid "Share folder"
-msgstr "Share folder"
-
-msgid "Share URL"
-msgstr "Share URL"
-
 msgid "Shared default"
 msgstr "Shared default"
 
 msgid "Shared repositories"
 msgstr "Shared repositories"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "Sharing a doc needs a GitHub repository. Create one for this project."
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "Sharing supports GitHub remotes only."
 
 msgid "Shell session"
 msgstr "Shell session"
@@ -6361,9 +5978,6 @@ msgstr "Show the open page as full-screen slides."
 
 msgid "Show where I am mentioned"
 msgstr "Show where I am mentioned"
-
-msgid "Showing results for \"{semanticResultsLabel}\""
-msgstr "Showing results for \"{semanticResultsLabel}\""
 
 msgid "Showing the first {MAX_ROWS} items."
 msgstr "Showing the first {MAX_ROWS} items."
@@ -6611,9 +6225,6 @@ msgstr "Swap file sidebar and document panel"
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "Switch between the visual and source editors, keeping your place."
 
-msgid "Switch to a branch to share."
-msgstr "Switch to a branch to share."
-
 msgid "Switch to Auto (Pull only)"
 msgstr "Switch to Auto (Pull only)"
 
@@ -6631,9 +6242,6 @@ msgstr "Sync & sharing"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "Sync failed — check the server logs for details."
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "Sync is failing. See the sync status for details."
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
@@ -6658,9 +6266,6 @@ msgstr "Sync keeps the wiki's copy on the server up to date with GitHub. It appl
 
 msgid "Sync mode"
 msgstr "Sync mode"
-
-msgid "Sync now"
-msgstr "Sync now"
 
 msgid "Sync paused"
 msgstr "Sync paused"
@@ -6694,12 +6299,6 @@ msgstr "Synced from disk"
 
 msgid "Synced version"
 msgstr "Synced version"
-
-msgid "Synced. The link is up to date."
-msgstr "Synced. The link is up to date."
-
-msgid "Syncing"
-msgstr "Syncing"
 
 msgid "System"
 msgstr "System"
@@ -6773,14 +6372,8 @@ msgstr "Templates"
 msgid "Templates available"
 msgstr "Templates available"
 
-msgid "Test connection"
-msgstr "Test connection"
-
 msgid "Test message sent. Check the channel."
 msgstr "Test message sent. Check the channel."
-
-msgid "Testing"
-msgstr "Testing"
 
 msgid "Text"
 msgstr "Text"
@@ -6808,9 +6401,6 @@ msgstr "That doesn’t parse as YAML or JSON — check line {0}."
 
 msgid "That doesn’t parse as YAML or JSON."
 msgstr "That doesn’t parse as YAML or JSON."
-
-msgid "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
 
 msgid "That host is already in the list."
 msgstr "That host is already in the list."
@@ -6902,15 +6492,6 @@ msgstr "The draft now includes the latest live wiki."
 msgid "The draft was already up to date."
 msgstr "The draft was already up to date."
 
-msgid "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-msgstr "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-
-msgid "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-msgstr "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-
-msgid "The endpoint didn't respond in time."
-msgstr "The endpoint didn't respond in time."
-
 msgid "The file on disk, and the id agents use."
 msgstr "The file on disk, and the id agents use."
 
@@ -6953,9 +6534,6 @@ msgstr "The meeting note was created, but its date and headings couldn't be adde
 msgid "The menu label agents pick this template by (required)."
 msgstr "The menu label agents pick this template by (required)."
 
-msgid "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-msgstr "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-
 msgid "The page could not be saved."
 msgstr "The page could not be saved."
 
@@ -6982,18 +6560,6 @@ msgstr "The provider asks to slow down. Wait a minute and try again."
 
 msgid "The provider is busy. Try again in a moment."
 msgstr "The provider is busy. Try again in a moment."
-
-msgid "The provider is rate-limiting this key. Try again in a moment."
-msgstr "The provider is rate-limiting this key. Try again in a moment."
-
-msgid "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-msgstr "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-
-msgid "The provider rejected the request. Check the API key and the model id."
-msgstr "The provider rejected the request. Check the API key and the model id."
-
-msgid "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
-msgstr "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
 
 msgid "The quoted text is no longer in the page."
 msgstr "The quoted text is no longer in the page."
@@ -7127,15 +6693,6 @@ msgstr "This component was removed."
 msgid "This doc"
 msgstr "This doc"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "This doc has unpushed changes. Recipients will see the last pushed version."
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "This doc isn't on GitHub yet. The link won't work until it's pushed."
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "This document is already active in the editor. Use Open to collapse the graph."
 
@@ -7150,9 +6707,6 @@ msgstr "This draft no longer exists."
 
 msgid "This draft was already published or discarded."
 msgstr "This draft was already published or discarded."
-
-msgid "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
-msgstr "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
 
 msgid "This field carries additional schema keywords the editor does not show — they are preserved on save."
 msgstr "This field carries additional schema keywords the editor does not show — they are preserved on save."
@@ -7178,20 +6732,8 @@ msgstr "This file was deleted on the current branch (delete-modify conflict)."
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "This file was deleted on the incoming branch (modify-delete conflict)."
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "This folder has unpushed changes. Recipients will see the last pushed version."
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-
 msgid "This folder is empty."
 msgstr "This folder is empty."
-
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "This folder isn't on GitHub yet. The link won't work until it's pushed."
-
-msgid "This GitHub URL can't be shared."
-msgstr "This GitHub URL can't be shared."
 
 msgid "This is not a web address. Paste the whole webhook address."
 msgstr "This is not a web address. Paste the whole webhook address."
@@ -7250,9 +6792,6 @@ msgstr "This permanently removes {path}. Agents that reference this template by 
 msgid "This project"
 msgstr "This project"
 
-msgid "This project has no GitHub remote."
-msgstr "This project has no GitHub remote."
-
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 
@@ -7264,9 +6803,6 @@ msgstr "This repository has no commits yet — reopen the project to create the 
 
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
-
-msgid "This sends content off your machine"
-msgstr "This sends content off your machine"
 
 msgid "This sends link addresses from the server to other sites"
 msgstr "This sends link addresses from the server to other sites"
@@ -7288,9 +6824,6 @@ msgstr "This server is not set up for AI assistants on the web and on phones yet
 
 msgid "This setting applies to everyone using this wiki."
 msgstr "This setting applies to everyone using this wiki."
-
-msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
-msgstr "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
@@ -7327,10 +6860,6 @@ msgstr "Timeline"
 
 msgid "Timeline view"
 msgstr "Timeline view"
-
-msgctxt "settings search keyword"
-msgid "timeout"
-msgstr "timeout"
 
 msgid "Tint and badge files that have lint or link problems, without opening them."
 msgstr "Tint and badge files that have lint or link problems, without opening them."
@@ -7464,9 +6993,6 @@ msgstr "Turn on"
 msgid "Turn on external link previews?"
 msgstr "Turn on external link previews?"
 
-msgid "Turn on semantic search?"
-msgstr "Turn on semantic search?"
-
 msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 msgstr "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
 
@@ -7475,9 +7001,6 @@ msgstr "Type"
 
 msgid "Type '/' for commands"
 msgstr "Type '/' for commands"
-
-msgid "Type a query, then press <0>↵</0> to search your pages by meaning."
-msgstr "Type a query, then press <0>↵</0> to search your pages by meaning."
 
 msgid "Type changed"
 msgstr "Type changed"
@@ -7668,17 +7191,11 @@ msgstr "Use {0} for the active light mode"
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "Use {filenameVariable} at most once in each folder name."
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr "Use <0>{copyShortcut}</0> to copy the link below."
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "Use a lowercase .yaml or .yml extension"
 
 msgid "Use a starter pack"
 msgstr "Use a starter pack"
-
-msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "Use an https:// URL — http:// is only allowed for loopback endpoints."
 
 msgid "Use another address"
 msgstr "Use another address"
@@ -7712,9 +7229,6 @@ msgstr "User"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
-
-msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
-msgstr "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
 
 msgid "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
 msgstr "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
@@ -7754,9 +7268,6 @@ msgstr "Views"
 
 msgid "Vimeo video player"
 msgstr "Vimeo video player"
-
-msgid "Visibility"
-msgstr "Visibility"
 
 msgid "Visual"
 msgstr "Visual"
@@ -7806,9 +7317,6 @@ msgstr "We couldn't check your GitHub connection."
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr "We sent a code to {pending}. Enter it to turn on email."
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "We'll create a repository and start syncing — no terminal needed."
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "We’ll create a safe theme ID from this name."
 
@@ -7824,9 +7332,6 @@ msgstr "What gets created"
 
 msgid "What is a starter pack?"
 msgstr "What is a starter pack?"
-
-msgid "What is this knowledge base for?"
-msgstr "What is this knowledge base for?"
 
 msgid "What should reviewers look at?"
 msgstr "What should reviewers look at?"
@@ -7900,9 +7405,6 @@ msgstr "Wiki link"
 msgid "Wiki link suggestions"
 msgstr "Wiki link suggestions"
 
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "Will be created as <0>{sanitizedName}</0>"
-
 msgid "Will notify: {0}"
 msgstr "Will notify: {0}"
 
@@ -7966,9 +7468,6 @@ msgstr "You don't have permission to push to this repo."
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 
-msgid "You don't have write access to this repo."
-msgstr "You don't have write access to this repo."
-
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr "You have no recent edits on this page, or someone else edited it after you."
 
@@ -7983,9 +7482,6 @@ msgstr "You're signed out — sign in to resume syncing."
 
 msgid "Your {providerLabel} key"
 msgstr "Your {providerLabel} key"
-
-msgid "Your change is still being saved — run the test again in a moment."
-msgstr "Your change is still being saved — run the test again in a moment."
 
 msgid "Your chats (kept {0} days)"
 msgstr "Your chats (kept {0} days)"
@@ -8014,9 +7510,6 @@ msgstr "Your GitHub session expired — sign in again to verify push access."
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "Your GitHub token is missing required scopes. Try signing in again."
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-
 msgid "Your last open document couldn't be restored."
 msgstr "Your last open document couldn't be restored."
 
@@ -8026,14 +7519,8 @@ msgstr "Your recent edits are now in the draft \"{trimmed}\"."
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 
-msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-
 msgid "Your settings could not be saved."
 msgstr "Your settings could not be saved."
-
-msgid "Your share link is ready below."
-msgstr "Your share link is ready below."
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr "Your spending limit at the provider was reached. Raise it there or wait until next month."
