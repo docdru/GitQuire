@@ -52,7 +52,6 @@ vi.doMock('@/editor/lint-config-client', () => ({
   runLintAudit: async () => null,
   useDocLintConfig: () => ({ data: null }),
   useProjectLintConfig: () => ({ data: mockProjectLintData }),
-  fetchEffectiveLintConfig: async () => null,
 }));
 
 interface ToastOptions {

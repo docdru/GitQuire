@@ -54,7 +54,6 @@ vi.doMock('@/editor/lint-config-client', () => ({
   runLintAudit: async () => null,
   useDocLintConfig: () => ({ data: null }),
   useProjectLintConfig: () => ({ data: mockLintData }),
-  fetchEffectiveLintConfig: async () => null,
   writeFrontmatterSchemaField: async () => ({ ok: false, errorDetail: null }),
   useFrontmatterSchemaFiles: () => ({ schemas: mockDiscovered, refresh: () => {} }),
   createEmptyFrontmatterSchema: async (file: string) => {
