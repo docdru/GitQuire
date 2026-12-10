@@ -1,4 +1,5 @@
-import type { ReviewSide } from './model.ts';
+import { type DraftRecord, proposalNumber } from '../drafts/model.ts';
+import { MAX_SUGGESTION, type ReviewSide, type VerdictKind } from './model.ts';
 
 export interface HostComment {
   id: number;
@@ -58,6 +59,7 @@ export interface HostReviewApi {
   readonly ranges: boolean;
   readonly fileComments: boolean;
   readonly hostTracksThreads: boolean;
+  readonly suggestionBlocks: boolean;
   diff: (pull: number) => Promise<string | undefined>;
   postThread: (
     pull: number,
@@ -129,12 +131,88 @@ export function hostBody(
 
 const MAX_QUOTED = 600;
 
-export function quoteBlock(quote: string): string {
-  const clipped = quote.length > MAX_QUOTED ? `${quote.slice(0, MAX_QUOTED)}…` : quote;
+export function quoteBlock(quote: string, max = MAX_QUOTED): string {
+  const clipped = quote.length > max ? `${quote.slice(0, max)}…` : quote;
   return clipped
     .split('\n')
     .map((line) => (line.trim() === '' ? '>' : `> ${line}`))
     .join('\n');
+}
+
+export type ReviewSubject = 'draft' | 'pull request';
+
+export function reviewSubject(draft: Pick<DraftRecord, 'slug' | 'adopted'>): ReviewSubject {
+  return draft.adopted === true || proposalNumber(draft.slug) !== undefined
+    ? 'pull request'
+    : 'draft';
+}
+
+export function verdictText(verdict: VerdictKind, note: string, subject: ReviewSubject): string {
+  const line =
+    verdict === 'approved'
+      ? `Approved this ${subject}.`
+      : verdict === 'changes'
+        ? 'Asked for changes.'
+        : `Commented on this ${subject}.`;
+  return note.trim() === '' ? line : `${line}\n\n${note.trim()}`;
+}
+
+export function linesWithReplacement(
+  text: string,
+  lines: [number, number],
+  span: { start: number; end: number } | undefined,
+  replace: string,
+): string | undefined {
+  if (span === undefined) return undefined;
+  const all = text.split('\n');
+  const [from, to] = lines;
+  if (from < 1 || to < from || to > all.length) return undefined;
+  let start = 0;
+  for (let index = 0; index < from - 1; index++) start += (all[index] as string).length + 1;
+  let end = start;
+  for (let index = from - 1; index < to; index++) end += (all[index] as string).length + 1;
+  end -= 1;
+  if (span.start < start || span.end > end) return undefined;
+  return `${text.slice(start, span.start)}${replace}${text.slice(span.end, end)}`;
+}
+
+function fenceFor(content: string): string {
+  const longest = Math.max(0, ...[...content.matchAll(/`+/g)].map((match) => match[0].length));
+  return '`'.repeat(Math.max(3, longest + 1));
+}
+
+export function suggestionBlock(replacement: string): string {
+  const fence = fenceFor(replacement);
+  return replacement === ''
+    ? `${fence}suggestion\n${fence}`
+    : `${fence}suggestion\n${replacement}\n${fence}`;
+}
+
+export function plainSuggestion(quote: string | undefined, replace: string): string {
+  const instead = quoteBlock(replace, MAX_SUGGESTION);
+  if (quote === undefined) {
+    return replace === ''
+      ? 'Suggests removing the quoted passage.'
+      : `Suggests replacing the quoted passage with:\n\n${instead}`;
+  }
+  const passage = quoteBlock(quote);
+  return replace === ''
+    ? `Suggests removing:\n\n${passage}`
+    : `Suggests replacing:\n\n${passage}\n\nwith:\n\n${instead}`;
+}
+
+const SUGGESTION_OPEN_RE = /^ {0,3}(`{3,}|~{3,})[ \t]*suggestion[ \t]*$/;
+
+export function suggestionIn(body: string): string | undefined {
+  const lines = body.replace(/\r\n/g, '\n').split('\n');
+  const open = lines.findIndex((line) => SUGGESTION_OPEN_RE.test(line));
+  if (open === -1) return undefined;
+  const fence = SUGGESTION_OPEN_RE.exec(lines[open] as string)?.[1] as string;
+  const close = new RegExp(`^ {0,3}\\${fence[0]}{${fence.length},}[ \t]*$`);
+  for (let index = open + 1; index < lines.length; index++) {
+    if (close.test(lines[index] as string)) return lines.slice(open + 1, index).join('\n');
+  }
+  return undefined;
 }
 
 export interface DiffLines {

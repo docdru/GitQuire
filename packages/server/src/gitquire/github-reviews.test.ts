@@ -135,6 +135,18 @@ describe('GitHub review mirror', () => {
     });
   });
 
+  it('sends a suggestion block byte for byte on the lines it replaces (RG11)', async () => {
+    const { api, seen } = github([{ status: 201, body: POSTED }]);
+    expect(api.suggestionBlocks).toBe(true);
+    const body = 'Better:\n\n```suggestion\nLine one\nline two.\n```\n\n<!-- gq:r-aaaaaa -->';
+    await api.postThread(
+      6,
+      { path: 'rabbit-story.md', side: 'new', lines: [33, 34], commitId: 'head1' },
+      body,
+    );
+    expect(seen[0]?.body).toMatchObject({ body, start_line: 33, line: 34, side: 'RIGHT' });
+  });
+
   it('posts a single old-side line as LEFT and a whole page as a file comment (RG2, RG4)', async () => {
     const { api, seen } = github([
       { status: 201, body: POSTED },

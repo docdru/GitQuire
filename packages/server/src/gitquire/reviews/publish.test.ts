@@ -206,6 +206,21 @@ describe('the publish summary on the pull request', () => {
     expect(posted[0]?.body.trimEnd().endsWith('<!-- gq:published -->')).toBe(true);
   });
 
+  it('names a pull request, not a draft, when the pull request was not made in GitQuire', async () => {
+    const { api, posted } = fakeApi();
+    const adopted = { slug: 'pr-12', adopted: true } as DraftRecord;
+    const decision: PublishDecision = {
+      ...DECISION,
+      checks: { ...DECISION.checks, changes: [{ login: 'chris', stale: true }] },
+    };
+    await publishing(api).published(adopted, ALICE, decision);
+    expect(posted[0]?.body).toContain('Published this pull request to the live wiki.');
+    expect(posted[0]?.body).toContain(
+      '- Asked for changes before the pull request last changed: @chris.',
+    );
+    expect(posted[0]?.body).not.toContain('draft');
+  });
+
   it('is not posted again when the pull request already has it', async () => {
     const { api, posted } = fakeApi([
       { login: 'gitquire[bot]', bot: true, body: 'x\n\n<!-- gq:published -->' },

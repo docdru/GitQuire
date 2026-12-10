@@ -69,6 +69,11 @@ describe('Forgejo review mirror', () => {
     });
   });
 
+  it('has no suggestion blocks, so suggestions go out as plain text (RV9)', () => {
+    const api = forgejo(() => ({ status: 200, body: [] }), []);
+    expect(api.suggestionBlocks).toBe(false);
+  });
+
   it('posts each thread as its own COMMENT review with one new_position comment (RV1)', async () => {
     const calls: Call[] = [];
     const api = forgejo((call) => {

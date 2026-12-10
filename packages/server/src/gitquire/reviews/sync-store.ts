@@ -27,6 +27,8 @@ export interface ThreadSync {
   placement?: 'line' | 'file' | 'near';
   quoted?: boolean;
   hostLines?: [number, number];
+  suggestionText?: string;
+  decisionSent?: 'accepted' | 'rejected';
   failure?: ThreadFailure;
 }
 

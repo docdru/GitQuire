@@ -11,19 +11,26 @@ import {
   type HostThreadRef,
   hasMarker,
   hostBody,
+  linesWithReplacement,
   markersIn,
+  plainSuggestion,
   quoteBlock,
+  reviewSubject,
+  suggestionBlock,
+  suggestionIn,
   verdictKeyOf,
   verdictMarker,
+  verdictText,
 } from './host.ts';
 import {
   COMMENT_ID_RE,
+  MAX_SUGGESTION,
   newId,
   type StoredReviewComment,
   type StoredReviewThread,
   THREAD_ID_RE,
-  type VerdictKind,
 } from './model.ts';
+import { locatePassage } from './service.ts';
 import type { ReviewStore } from './store.ts';
 import type {
   CommentLink,
@@ -83,22 +90,28 @@ function signature(thread: StoredReviewThread): string {
   return JSON.stringify([
     thread.comments.map((comment) => [comment.id, comment.body]),
     thread.resolved !== undefined,
+    thread.suggestion?.status ?? null,
   ]);
+}
+
+function decisionMarker(id: string): string {
+  return `s:${id}`;
+}
+
+function decisionPending(thread: StoredReviewThread, sync: DraftSync): boolean {
+  const status = thread.suggestion?.status;
+  return (
+    status !== undefined && status !== 'open' && sync.threads[thread.id]?.decisionSent !== status
+  );
+}
+
+function joinText(...parts: (string | undefined)[]): string {
+  return parts.filter((part) => part !== undefined && part !== '').join('\n\n');
 }
 
 function sameLogin(a: string, b: string): boolean {
   const plain = (login: string) => login.toLowerCase().replace(/\[bot\]$/, '');
   return plain(a) === plain(b);
-}
-
-function verdictText(verdict: VerdictKind, note: string): string {
-  const line =
-    verdict === 'approved'
-      ? 'Approved this draft.'
-      : verdict === 'changes'
-        ? 'Asked for changes.'
-        : 'Commented on this draft.';
-  return note.trim() === '' ? line : `${line}\n\n${note.trim()}`;
 }
 
 function hostIndex(sync: DraftSync): Map<number, [string, CommentLink]> {
@@ -189,6 +202,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     if (thread.host === undefined || thread.host.threadId === '') return false;
     const entry = sync.threads[thread.id];
     if ((entry?.resolvedSent ?? false) !== (thread.resolved !== undefined)) return false;
+    if (decisionPending(thread, sync)) return false;
     return thread.comments.every((comment) => {
       const link = sync.links[comment.id];
       return link !== undefined && (link.origin === 'host' || link.sent === comment.body);
@@ -302,6 +316,36 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     delete ctx.diff;
   }
 
+  function suggestionFor(
+    ctx: RunContext,
+    thread: StoredReviewThread,
+    placement: Placement,
+    head: string,
+  ): string | undefined {
+    const suggestion = thread.suggestion;
+    if (suggestion === undefined) return undefined;
+    if (
+      ctx.api.suggestionBlocks &&
+      suggestion.status === 'open' &&
+      thread.anchor.side === 'new' &&
+      placement.lines !== undefined &&
+      !placement.quoted
+    ) {
+      const text = deps.fileAt(ctx.draft.slug, head, thread.path);
+      const replaced =
+        text === null
+          ? undefined
+          : linesWithReplacement(
+              text,
+              placement.lines,
+              locatePassage(text, thread.anchor),
+              suggestion.replace,
+            );
+      if (replaced !== undefined) return suggestionBlock(replaced);
+    }
+    return plainSuggestion(placement.quoted ? undefined : thread.anchor.quote, suggestion.replace);
+  }
+
   async function postRoot(ctx: RunContext, thread: StoredReviewThread): Promise<void> {
     const root = thread.comments[0];
     if (root === undefined) return;
@@ -317,11 +361,15 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     const tries = placementsToTry(first, ctx.api.fileComments, hasQuote);
     let placement = first;
     let posted: Awaited<ReturnType<HostReviewApi['postThread']>> | undefined;
+    let suggestionText: string | undefined;
     for (const [index, candidate] of tries.entries()) {
       placement = candidate;
-      const text = candidate.quoted
-        ? `${quoteBlock(thread.anchor.quote)}\n\n${root.body}`
-        : root.body;
+      suggestionText = suggestionFor(ctx, thread, candidate, head);
+      const text = joinText(
+        candidate.quoted ? quoteBlock(thread.anchor.quote) : undefined,
+        root.body,
+        suggestionText,
+      );
       try {
         posted = await ctx.api.postThread(
           ctx.pull,
@@ -356,6 +404,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
         quoted: placement.quoted,
         resolvedSent: false,
         hostResolved: false,
+        ...(suggestionText === undefined ? {} : { suggestionText }),
       };
     });
     mutate(ctx.draft.slug, thread.id, (fresh) => {
@@ -373,8 +422,12 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     const root = thread.comments[0]?.id === comment.id && sync.links[comment.id] !== undefined;
     const agent = comment.agent === true;
     if (!root) return hostBody(comment.login, comment.body, [comment.id], agent);
-    const quoted = sync.threads[thread.id]?.quoted === true;
-    const text = quoted ? `${quoteBlock(thread.anchor.quote)}\n\n${comment.body}` : comment.body;
+    const entry = sync.threads[thread.id];
+    const text = joinText(
+      entry?.quoted === true ? quoteBlock(thread.anchor.quote) : undefined,
+      comment.body,
+      entry?.suggestionText,
+    );
     return hostBody(comment.login, text, [thread.id, comment.id], agent);
   }
 
@@ -429,6 +482,19 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
       });
       return;
     }
+    const decided = thread.suggestion;
+    if (
+      thread.resolved !== undefined &&
+      decided?.status !== undefined &&
+      decided.status !== 'open' &&
+      decided.decidedAt === thread.resolved.at &&
+      sync.threads[id]?.decisionSent === decided.status
+    ) {
+      updateThreadSync(slug, id, (entry) => {
+        entry.resolvedSent = true;
+      });
+      return;
+    }
     const note =
       thread.resolved === undefined
         ? 'Reopened in GitQuire.'
@@ -436,6 +502,33 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     await ctx.api.reply(ctx.pull, ref, `${note}\n\n<!-- gq:note -->`);
     updateThreadSync(slug, id, (entry) => {
       entry.resolvedSent = resolved;
+    });
+  }
+
+  async function pushDecision(ctx: RunContext, id: string): Promise<void> {
+    const slug = ctx.draft.slug;
+    const thread = store.thread(slug, id);
+    if (thread?.host === undefined || thread.host.threadId === '') return;
+    const sync = syncStore.draft(slug);
+    const suggestion = thread.suggestion;
+    if (suggestion === undefined || suggestion.status === 'open') return;
+    if (!decisionPending(thread, sync)) return;
+    const status = suggestion.status;
+    const by = suggestion.decidedBy ?? thread.resolved?.by;
+    if (by !== undefined) {
+      const text =
+        status === 'accepted'
+          ? `Accepted the suggestion. It is now in the ${reviewSubject(ctx.draft)}.`
+          : 'Rejected the suggestion.';
+      const posted = await ctx.api.reply(
+        ctx.pull,
+        threadRef(thread, sync),
+        hostBody(by, text, [decisionMarker(id)]),
+      );
+      noteBot(posted.login);
+    }
+    updateThreadSync(slug, id, (entry) => {
+      entry.decisionSent = status;
     });
   }
 
@@ -458,6 +551,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
         await postRoot(ctx, thread);
       }
       await pushComments(ctx, id);
+      await pushDecision(ctx, id);
       await pushResolved(ctx, id);
       updateThreadSync(slug, id, (entry) => {
         delete entry.failure;
@@ -551,7 +645,11 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
       try {
         await ctx.api.postVerdict(
           ctx.pull,
-          hostBody(review.login, verdictText(review.verdict, review.note), [verdictMarker(key)]),
+          hostBody(
+            review.login,
+            verdictText(review.verdict, review.note, reviewSubject(ctx.draft)),
+            [verdictMarker(key)],
+          ),
           undefined,
         );
         rememberVerdicts(slug, [key]);
@@ -615,6 +713,16 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     const taken = new Set<string>();
     const local = comments.map((comment) => importedComment(comment, taken));
     const resolved = host.resolvedBy === undefined ? false : host.resolvedBy !== null;
+    const replace =
+      host.file || host.side !== 'new' || host.lines === undefined || host.outdated === true
+        ? undefined
+        : suggestionIn(comments[0] === host.comments[0] ? (comments[0]?.body ?? '') : '');
+    const suggested =
+      replace !== undefined &&
+      text !== null &&
+      passage.quote !== '' &&
+      replace !== passage.quote &&
+      replace.length <= MAX_SUGGESTION;
     const thread: StoredReviewThread = {
       id: newId('r', store.hasThreadId),
       draft: slug,
@@ -625,6 +733,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
         ...(lines === undefined ? {} : { lines }),
         atSha: sha,
       },
+      ...(suggested ? { suggestion: { replace, status: 'open' as const } } : {}),
       comments: local,
       ...(resolved ? { resolved: { by: host.resolvedBy as string, at: stamp() } } : {}),
       host: { threadId: host.threadId, pull: ctx.pull, synced: 'yes' },
@@ -707,7 +816,17 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
         continue;
       }
       if (isOurs(comment)) {
-        const marker = markersIn(comment.body).find((value) => COMMENT_ID_RE.test(value));
+        const markers = markersIn(comment.body);
+        const status = thread.suggestion?.status;
+        if (
+          markers.includes(decisionMarker(localId)) &&
+          status !== undefined &&
+          status !== 'open'
+        ) {
+          entry.decisionSent = status;
+          continue;
+        }
+        const marker = markers.find((value) => COMMENT_ID_RE.test(value));
         const target = thread.comments.find(
           (candidate) => candidate.id === marker && sync.links[candidate.id] === undefined,
         );
@@ -864,6 +983,7 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
         (thread) =>
           thread.host !== undefined &&
           (thread.host.threadId === '' ||
+            decisionPending(thread, sync) ||
             thread.comments.some(
               (comment) => comment.origin === 'gitquire' && sync.links[comment.id] === undefined,
             )),
