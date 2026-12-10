@@ -86,7 +86,6 @@ const entry = {
   'schemas-api': 'src/schemas/api/index.ts',
   'schemas-cc1': 'src/schemas/cc1.ts',
   'search-workspace-search': 'src/search/workspace-search.ts',
-  'seed-plan-work': 'src/seed-plan-work.ts',
   'sync-paused-reason': 'src/sync-paused-reason.ts',
   'theme-base16': 'src/theme/base16.ts',
   'theme-theme-plugins': 'src/theme/theme-plugins.ts',

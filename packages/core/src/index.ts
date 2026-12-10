@@ -625,10 +625,6 @@ export {
   SearchRequestSchema,
   type SearchSuccess,
   SearchSuccessSchema,
-  SeedApplyRequestSchema,
-  SeedApplySuccessSchema,
-  SeedListPacksSuccessSchema,
-  SeedPlanSuccessSchema,
   ServerInfoBootSchema,
   ServerInfoSuccessSchema,
   type StreamingProblemEvent,
@@ -709,7 +705,6 @@ export {
   type WorkspaceSearchResult,
   type WorkspaceSearchScope,
 } from './search/workspace-search.ts';
-export { planHasOutstandingWork } from './seed-plan-work.ts';
 export {
   SYNC_PAUSED_REASONS,
   type SyncPausedReason,

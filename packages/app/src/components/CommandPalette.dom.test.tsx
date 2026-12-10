@@ -1,14 +1,11 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import {
   __resetLocalMenuActionBusForTests,
   subscribeLocalMenuAction,
 } from '@/lib/local-menu-action-bus';
-import {
-  __resetPaneVisibilityStoreForTests,
-  paneVisibilityStore,
-} from '@/lib/pane-visibility-store';
+import { __resetPaneVisibilityStoreForTests } from '@/lib/pane-visibility-store';
 import { __resetViewMenuStateForTests, setViewMenuState } from '@/lib/view-menu-state-store';
 import { renderLinguiTemplate } from '@/test-utils/lingui-mock';
 
@@ -43,7 +40,6 @@ let activeTarget: { kind: string; [key: string]: unknown } | null = {
   docName: 'docs/active',
 };
 let requestDocPanelTabCalls: string[] = [];
-let seedDialogProps: Array<{ open: boolean; onSeedApplied?: () => void }> = [];
 let newItemDialogProps: Array<{ open: boolean; kind: string; initialDir: string }> = [];
 let commandDialogProps: CommandDialogProps[] = [];
 const workspaceValue = { rootPath: '/workspace' };
@@ -130,13 +126,6 @@ vi.doMock('@/components/NewItemDialog', () => ({
   },
 }));
 
-vi.doMock('@/components/SeedDialog', () => ({
-  SeedDialog: (props: { open: boolean; onSeedApplied?: () => void }) => {
-    seedDialogProps.push(props);
-    return <div data-open={String(props.open)} data-testid="seed-dialog" />;
-  },
-}));
-
 vi.doMock('@/components/PageListContext', () => ({
   usePageList: () => ({
     pages: new Set<string>(),
@@ -192,7 +181,6 @@ describe('CommandPalette DOM behavior', () => {
     activeTarget = { kind: 'doc', docName: 'docs/active' };
     pageListLoading = false;
     requestDocPanelTabCalls = [];
-    seedDialogProps = [];
     newItemDialogProps = [];
     commandDialogProps = [];
     toastError.mockClear();
@@ -266,42 +254,6 @@ describe('CommandPalette DOM behavior', () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
     const { SETTINGS_OPEN_HASH } = await import('@/lib/use-settings-route');
     expect(window.location.hash).toBe(SETTINGS_OPEN_HASH);
-  });
-
-  test('starter-pack command is searchable, participates in empty-state aggregation, and opens SeedDialog after closing', async () => {
-    const { onOpenChange } = await renderPalette();
-
-    await setQuery('scaffold');
-    expect(screen.queryByText('No matching commands.')).toBeNull();
-    const seedItem = screen.getByTestId('command-palette-initialize-starter-pack');
-    expect(seedItem.textContent).toContain('Initialize starter pack');
-    expect(seedItem.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
-
-    fireEvent.click(seedItem);
-
-    expect(onOpenChange).toHaveBeenCalledWith(false);
-    await waitFor(() => {
-      expect(screen.getByTestId('seed-dialog').getAttribute('data-open')).toBe('true');
-    });
-    expect(seedDialogProps.at(-1)?.open).toBe(true);
-  });
-
-  test('an applied starter pack asks a hidden editor to show', async () => {
-    await renderPalette();
-    await setQuery('scaffold');
-    fireEvent.click(screen.getByTestId('command-palette-initialize-starter-pack'));
-    await waitFor(() => expect(seedDialogProps.at(-1)?.open).toBe(true));
-
-    const requests: Array<{ pane: string; open: boolean }> = [];
-    paneVisibilityStore.subscribeRequests((request) => requests.push(request));
-    paneVisibilityStore.publish({
-      editor: { open: false, onScreen: false },
-      agents: null,
-    });
-
-    act(() => seedDialogProps.at(-1)?.onSeedApplied?.());
-
-    expect(requests).toEqual([{ pane: 'editor', open: true }]);
   });
 
   test('CommandDialog receives no transition or placement prop from CommandPalette', async () => {

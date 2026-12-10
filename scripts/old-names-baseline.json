@@ -9,19 +9,13 @@
     "open-knowledge": 3
   },
   "docs/content/plugins/okf.mdx": {
-    "open-knowledge": 3
+    "open-knowledge": 1
   },
   "docs/content/reference/cli.mdx": {
     "open-knowledge": 1
   },
-  "docs/content/workflows/karpathy-llm-wiki.mdx": {
+  "docs/content/workflows/meeting-ingestion.mdx": {
     "open-knowledge": 1
-  },
-  "docs/content/workflows/meta.json": {
-    "open-knowledge": 1
-  },
-  "docs/content/workflows/supporting-open-knowledge-format.mdx": {
-    "open-knowledge": 2
   },
   "docs/scripts/generate-brand-assets.ts": {
     "open-knowledge": 6
@@ -245,9 +239,6 @@
   },
   "packages/app/src/components/OutlinePanel.tsx": {
     "open-knowledge": 3
-  },
-  "packages/app/src/components/PackCardGrid.tsx": {
-    "open-knowledge": 1
   },
   "packages/app/src/components/ProblemsPanel.tsx": {
     "open-knowledge": 4
@@ -543,9 +534,6 @@
   },
   "packages/app/tests/integration/api-error-envelope/search.test.ts": {
     "ok-folder": 2
-  },
-  "packages/app/tests/integration/api-error-envelope/seed-plan.test.ts": {
-    "ok-folder": 1
   },
   "packages/app/tests/integration/api-error-envelope/server-info.test.ts": {
     "ok-folder": 1

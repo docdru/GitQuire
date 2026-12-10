@@ -436,7 +436,6 @@ export type {
   WorkspaceSearchKind,
   workspaceSearchBasename,
 } from '@gitquire/core/search/workspace-search';
-export type { planHasOutstandingWork } from '@gitquire/core/seed-plan-work';
 export type { SyncPausedReason } from '@gitquire/core/sync-paused-reason';
 export type {
   AnsiSlotName,

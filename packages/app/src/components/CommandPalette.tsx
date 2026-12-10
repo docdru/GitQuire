@@ -50,7 +50,6 @@ import { FileEntryIcon } from '@/components/file-entry-icon';
 import { defaultInitialDir } from '@/components/file-tree-utils';
 import { NewItemDialog } from '@/components/NewItemDialog';
 import { usePageList } from '@/components/PageListContext';
-import { SeedDialog } from '@/components/SeedDialog';
 import { UserText } from '@/components/UserText';
 import {
   CommandDialog,
@@ -249,7 +248,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const [searchIndexWarming, setSearchIndexWarming] = useState(false);
   const [recentNavigation, setRecentNavigation] = useState<OmnibarRecentEntry[]>([]);
   const [createDialogKind, setCreateDialogKind] = useState<'file' | 'folder' | null>(null);
-  const [seedDialogOpen, setSeedDialogOpen] = useState(false);
 
   const [tagsList, setTagsList] = useState<TagSummaryEntry[]>([]);
   const [tagsListStatus, setTagsListStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
@@ -524,7 +522,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     openExternalUrl,
     closePalette: () => onOpenChange(false),
     openNewItemDialog: (kind) => setCreateDialogKind(kind),
-    openSeedDialog: () => setSeedDialogOpen(true),
   };
   const visibleFixedCommands = inExclusiveMode
     ? []
@@ -827,11 +824,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         }}
         kind="folder"
         initialDir={initialCreateDir}
-      />
-      <SeedDialog
-        open={seedDialogOpen}
-        onOpenChange={setSeedDialogOpen}
-        onSeedApplied={revealEditor}
       />
     </>
   );

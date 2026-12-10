@@ -415,34 +415,6 @@ export {
   splitMarkdownBlocks,
 } from './reconciliation.ts';
 export { resolvePackageVersion } from './resolve-package-version.ts';
-export {
-  type ApplyError,
-  type ApplyResult,
-  applySeed,
-  buildStarterFolderFrontmatterYaml,
-  coercePackId,
-  DEFAULT_PACK_ID,
-  type FileEntry,
-  formatPackRationale,
-  isKnownPackId,
-  listStarterPacks,
-  type PackId,
-  planSeed,
-  resolvePack,
-  type ScaffoldPlan,
-  type SeedOptions,
-  SeedPrerequisiteError,
-  SeedRootDirError,
-  type SkipEntry,
-  STARTER_FOLDER_FRONTMATTER_FILENAME,
-  STARTER_PACK_IDS,
-  STARTER_PACKS,
-  type StarterFolder,
-  type StarterPack,
-  type StarterPackEntryCounts,
-  type StarterPackFolderInfo,
-  type StarterPackInfo,
-} from './seed/index.ts';
 export { serializeError } from './serialize-error.ts';
 export { ServerAuthorityCollisionError, ServerAuthorityRegistryError } from './server-authority.ts';
 export { createServer, type ServerInstance, type ServerOptions } from './server-factory.ts';

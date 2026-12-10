@@ -29,7 +29,6 @@ docker compose exec gitquire gq reread --cwd /data/wikis/github-123456789
 | --- | --- |
 | `gq reread` | Make the running wiki read its files and config again, after changing files in its folder directly. The same as **Re-read files** under **Wiki administration → Sync & sharing**. `--json` for machine output. |
 | `gq comments convert` | Rewrite every page that still keeps comments in the old hidden block as [footnote threads](/docs/gitquire/comment-format), in one commit. `--dry-run` lists the pages, `--no-commit` leaves committing to the server. Run `gq reread` afterwards; GitQuire also converts a page by itself the next time it is saved. |
-| `gq seed --pack <id>` | Add a starter pack's folders, templates and pages to the wiki, as the starter-pack picker does (`--list-packs` to browse, `--root <dir>` to nest it in a folder, `--dry-run` to preview). Run `gq reread` afterwards; the picker in the app needs neither step. |
 | `gq preview` | Show which files GitQuire treats as content, the quick check after an `.okignore` or `content.dir` change. Read-only. |
 | `gq config validate` | Validate the merged configuration. |
 | `gq config migrate` | Remove keys the configuration schema no longer reads (`--dry-run` to preview). |

@@ -4,9 +4,6 @@ import {
   ProblemTypeSchema,
   PullOutcomeSchema,
   PushPermissionSchema,
-  SeedApplyRequestSchema,
-  SeedApplySuccessSchema,
-  SeedPlanSuccessSchema,
   SyncConflictContentSuccessSchema,
   SyncConflictsSuccessSchema,
   SyncModeSchema,
@@ -27,14 +24,6 @@ describe('Cluster H URN tokens (US-013)', () => {
     expect(ProblemTypeSchema.safeParse('urn:ok:error:project-repo-not-configured').success).toBe(
       true,
     );
-  });
-  test('parses urn:ok:error:seed-prerequisite-missing', () => {
-    expect(ProblemTypeSchema.safeParse('urn:ok:error:seed-prerequisite-missing').success).toBe(
-      true,
-    );
-  });
-  test('parses urn:ok:error:seed-invalid-root', () => {
-    expect(ProblemTypeSchema.safeParse('urn:ok:error:seed-invalid-root').success).toBe(true);
   });
 });
 
@@ -573,48 +562,5 @@ describe('SyncConflictContentSuccessSchema', () => {
 describe('SyncResolveConflictSuccessSchema', () => {
   test('parses empty body', () => {
     expect(SyncResolveConflictSuccessSchema.safeParse({}).success).toBe(true);
-  });
-});
-
-describe('SeedPlanSuccessSchema', () => {
-  test('parses {plan: ...} (plan is z.unknown — opaque)', () => {
-    expect(
-      SeedPlanSuccessSchema.safeParse({
-        plan: { created: [], skipped: [], configEdits: [], warnings: [] },
-      }).success,
-    ).toBe(true);
-  });
-  test('parses {plan: anything}', () => {
-    expect(SeedPlanSuccessSchema.safeParse({ plan: null }).success).toBe(true);
-    expect(SeedPlanSuccessSchema.safeParse({ plan: 'string' }).success).toBe(true);
-  });
-  test('rejects missing plan field', () => {
-    expect(SeedPlanSuccessSchema.safeParse({}).success).toBe(false);
-  });
-});
-
-describe('SeedApplyRequestSchema', () => {
-  test('parses {plan: ...}', () => {
-    expect(
-      SeedApplyRequestSchema.safeParse({
-        plan: { created: [], skipped: [], configEdits: [], warnings: [] },
-      }).success,
-    ).toBe(true);
-  });
-  test('rejects missing plan field', () => {
-    expect(SeedApplyRequestSchema.safeParse({}).success).toBe(false);
-  });
-});
-
-describe('SeedApplySuccessSchema', () => {
-  test('parses {result: ...}', () => {
-    expect(
-      SeedApplySuccessSchema.safeParse({
-        result: { applied: 3, errors: [], durationMs: 42 },
-      }).success,
-    ).toBe(true);
-  });
-  test('rejects missing result field', () => {
-    expect(SeedApplySuccessSchema.safeParse({}).success).toBe(false);
   });
 });

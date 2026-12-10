@@ -79,7 +79,6 @@ import * as registryTypesSubpath from '@gitquire/core/registry/types';
 import * as schemasApiSubpath from '@gitquire/core/schemas/api';
 import * as schemasCc1Subpath from '@gitquire/core/schemas/cc1';
 import * as searchWorkspaceSearchSubpath from '@gitquire/core/search/workspace-search';
-import * as seedPlanWorkSubpath from '@gitquire/core/seed-plan-work';
 import * as serverBarrel from '@gitquire/core/server';
 import * as syncPausedReasonSubpath from '@gitquire/core/sync-paused-reason';
 import * as themeBase16Subpath from '@gitquire/core/theme/base16';
@@ -199,7 +198,6 @@ const MODULE_SUBPATHS: Record<string, object> = {
   './schemas/api': schemasApiSubpath,
   './schemas/cc1': schemasCc1Subpath,
   './search/workspace-search': searchWorkspaceSearchSubpath,
-  './seed-plan-work': seedPlanWorkSubpath,
   './sync-paused-reason': syncPausedReasonSubpath,
   './theme/base16': themeBase16Subpath,
   './theme/theme-plugins': themeThemePluginsSubpath,

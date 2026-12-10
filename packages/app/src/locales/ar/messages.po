@@ -133,9 +133,6 @@ msgstr "{0, plural, zero {# نتيجة} one {نتيجة واحدة} two {نتي�
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, zero {لا توجد قوالب متاحة} one {قالب واحد متاح} two {قالبان متاحان} few {# قوالب متاحة} many {# قالبًا متاحًا} other {# قالب متاح}}"
 
-msgid "{0, plural, one {# template} other {# templates}}"
-msgstr "{0, plural, zero {# قالب} one {قالب واحد} two {قالبان} few {# قوالب} many {# قالبًا} other {# قالب}}"
-
 msgid "{0, plural, one {# use} other {# uses}}"
 msgstr "{0, plural, zero {# استخدام} one {استخدام واحد} two {استخدامان} few {# استخدامات} many {# استخدامًا} other {# استخدام}}"
 
@@ -148,20 +145,11 @@ msgstr "{0, plural, zero {تم العثور على # قالب على الأقل}
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, zero {حذف} one {حذف} two {حذف عنصرين} few {حذف # عناصر} many {حذف # عنصرًا} other {حذف # عنصر}}"
 
-msgid "{0, plural, one {File} other {Files}}"
-msgstr "{0, plural, zero {ملفات} one {ملف} two {ملفان} few {ملفات} many {ملفًا} other {ملف}}"
-
-msgid "{0, plural, one {Folder} other {Folders}}"
-msgstr "{0, plural, zero {مجلدات} one {مجلد} two {مجلدان} few {مجلدات} many {مجلدًا} other {مجلد}}"
-
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, zero {لا يطابق أي مستند حاليًا.} one {يطابق حاليًا {1} من مستند واحد.} two {يطابق حاليًا {3} من مستندين.} few {يطابق حاليًا {3} من {4} مستندات.} many {يطابق حاليًا {3} من {4} مستندًا.} other {يطابق حاليًا {3} من {4} مستند.}}"
 
 msgid "{0, plural, one {No problems across # document.} other {No problems across # documents.}}"
 msgstr "{0, plural, zero {لا مشكلات في # مستند.} one {لا مشكلات في مستند واحد.} two {لا مشكلات في مستندين.} few {لا مشكلات في # مستندات.} many {لا مشكلات في # مستندًا.} other {لا مشكلات في # مستند.}}"
-
-msgid "{0, plural, one {Plugin} other {Plugins}}"
-msgstr "{0, plural, zero {إضافات} one {إضافة} two {إضافتان} few {إضافات} many {إضافة} other {إضافة}}"
 
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, zero {لا تخفي سياسة المشروع أي نتائج لروابط معطلة من هذا التدقيق.} one {تخفي سياسة المشروع نتيجة واحدة لرابط معطل من هذا التدقيق.} two {تخفي سياسة المشروع نتيجتين لرابطين معطلين من هذا التدقيق.} few {تخفي سياسة المشروع # نتائج لروابط معطلة من هذا التدقيق.} many {تخفي سياسة المشروع # نتيجة لرابط معطل من هذا التدقيق.} other {تخفي سياسة المشروع # نتيجة لرابط معطل من هذا التدقيق.}}"
@@ -323,12 +311,6 @@ msgstr "لم يُحفظ {file}. لقد تغيّر على القرص، وتعذّ
 msgid "{fileCount, plural, one {# file} other {# files}}"
 msgstr "{fileCount, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}"
 
-msgid "{fileCount, plural, one {file} other {files}}"
-msgstr "{fileCount, plural, zero {ملفات} one {ملف} two {ملفان} few {ملفات} many {ملفًا} other {ملف}}"
-
-msgid "{folderCount, plural, one {folder} other {folders}}"
-msgstr "{folderCount, plural, zero {مجلدات} one {مجلد} two {مجلدان} few {مجلدات} many {مجلدًا} other {مجلد}}"
-
 msgid "{formatted} GitHub stars"
 msgstr "{formatted} نجمة على GitHub"
 
@@ -410,12 +392,6 @@ msgstr "{others, plural, zero {# ملف آخر} one {ملف آخر} two {ملف�
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
-msgstr "تمت تهيئة {packName} ({projectEntries, plural, zero {# مدخل} one {مدخل واحد} two {مدخلان} few {# مداخل} many {# مدخلًا} other {# مدخل}})"
-
-msgid "{packName} was already set up. Nothing to do."
-msgstr "{packName} مُعدّ بالفعل. لا شيء لفعله."
-
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -424,9 +400,6 @@ msgstr ""
 
 msgid "{percent}% from top"
 msgstr "{percent}% من الأعلى"
-
-msgid "{pluginCount, plural, one {plugin} other {plugins}}"
-msgstr "{pluginCount, plural, zero {إضافات} one {إضافة} two {إضافتان} few {إضافات} many {إضافة} other {إضافة}}"
 
 msgid "{problemCount, plural, one {# property does not match the schema} other {# properties do not match the schema}}"
 msgstr "{problemCount, plural, zero {# خاصية لا تطابق المخطط} one {خاصية واحدة لا تطابق المخطط} two {خاصيتان لا تطابقان المخطط} few {# خصائص لا تطابق المخطط} many {# خاصيةً لا تطابق المخطط} other {# خاصية لا تطابق المخطط}}"
@@ -460,9 +433,6 @@ msgstr "{strandedCommitCount, plural, zero {لديك # تغيير لم تشار�
 
 msgid "{summary} in this file. Open the Problems panel for details."
 msgstr "{summary} في هذا الملف. افتح لوحة المشكلات لمزيد من التفاصيل."
-
-msgid "{templateCount, plural, one {template} other {templates}}"
-msgstr "{templateCount, plural, zero {قوالب} one {قالب} two {قالبان} few {قوالب} many {قالبًا} other {قالب}}"
 
 msgid "{tokens, plural, one {token} other {tokens}}"
 msgstr "{tokens, plural, zero {رموز} one {رمز} two {رمزان} few {رموز} many {رمزًا} other {رمز}}"
@@ -649,9 +619,6 @@ msgstr "توجد سمة محفوظة بهذا الاسم بالفعل."
 msgid "A short line shown under the title in the template list."
 msgstr "سطر قصير يظهر تحت العنوان في قائمة القوالب."
 
-msgid "A simple place to write, with one file per topic and a daily journal. Pick this if you just want to start writing and let the links between notes build up over time."
-msgstr "مكان بسيط للكتابة، بملف واحد لكل موضوع ويومية يومية. اختر هذا إن أردت البدء بالكتابة فحسب وترك الروابط بين الملاحظات تتكوّن مع الوقت."
-
 msgid "A synced change to {fileName} could not be merged, so this version stayed. The synced version is in the timeline."
 msgstr "تعذّر دمج تغيير متزامن في {fileName}، لذلك بقيت هذه النسخة. النسخة المتزامنة موجودة في المخطط الزمني."
 
@@ -748,9 +715,6 @@ msgstr ""
 msgid "Add a sort level"
 msgstr ""
 
-msgid "Add a starter pack"
-msgstr "إضافة حزمة بداية"
-
 msgid "Add a wiki"
 msgstr "إضافة ويكي"
 
@@ -783,9 +747,6 @@ msgstr ""
 
 msgid "Add host"
 msgstr "إضافة المضيف"
-
-msgid "Add it directly to this project."
-msgstr "أضفه مباشرةً إلى هذا المشروع."
 
 msgid "Add item"
 msgstr "إضافة عنصر"
@@ -961,9 +922,6 @@ msgstr ""
 msgid "API key"
 msgstr ""
 
-msgid "Append-only log of what changed."
-msgstr "سجل للإلحاق فقط بما تغيّر."
-
 msgid "Application"
 msgstr "التطبيق"
 
@@ -1114,9 +1072,6 @@ msgstr ""
 msgid "Automatic · {0}"
 msgstr ""
 
-msgid "Back"
-msgstr "رجوع"
-
 msgid "Back to draft"
 msgstr ""
 
@@ -1218,9 +1173,6 @@ msgstr "ابنِ قاعدة معرفة لبحث المنافسين. ابدأ ب�
 
 msgid "Build a knowledge wiki about the different types of flightless birds. Start with an overview page, then add cross-linked pages for each major group (ratites like ostriches, emus, and kiwis; penguins; and flightless rails), the regions they live in, and a timeline of how flightlessness evolved."
 msgstr "ابنِ ويكي معرفيًا عن أنواع الطيور غير القادرة على الطيران. ابدأ بصفحة نظرة عامة، ثم أضف صفحات مترابطة لكل مجموعة رئيسية (الطيور الجواثم كالنعام والإيمو والكيوي؛ والبطاريق؛ والمرعات غير الطائرة)، والمناطق التي تعيش فيها، وخطًا زمنيًا لكيفية تطور فقدان الطيران."
-
-msgid "Build and keep track of the world behind your story. A home for your characters, places, factions, and the lore that ties them together, so details stay consistent as you write."
-msgstr "ابنِ العالم الذي تدور فيه قصتك وتتبّعه. موطن لشخصياتك وأماكنك وفصائلك والسِّيَر التي تربطها، لتبقى التفاصيل متسقة أثناء كتابتك."
 
 msgid "Bullet list"
 msgstr "قائمة نقطية"
@@ -1791,9 +1743,6 @@ msgstr "تعذّر تحميل المستندات — اكتب @ مرة أخرى 
 
 msgid "Couldn't load document"
 msgstr "تعذّر تحميل المستند"
-
-msgid "Couldn't load starter packs: {error}"
-msgstr "تعذّر تحميل حزم البداية: {error}"
 
 msgid "Couldn't load templates"
 msgstr "تعذّر تحميل القوالب"
@@ -2521,9 +2470,6 @@ msgstr ""
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "أدخل قيمة ست عشرية من 6 خانات مثل #1A2B3C"
 
-msgid "Enter a folder name (e.g. brain)."
-msgstr "أدخل اسم مجلد (مثل brain)."
-
 msgid "Enter a hostname, such as github.example.com."
 msgstr "أدخل اسم مضيف، مثل github.example.com."
 
@@ -2626,9 +2572,6 @@ msgstr "وضع الرسم البياني الموسّع"
 
 msgid "Expires in {timeLabel}"
 msgstr "تنتهي الصلاحية خلال {timeLabel}"
-
-msgid "Explain how your codebase works so teammates and AI agents can find their way around. Good for documenting the architecture, the main parts, and the questions new contributors always ask."
-msgstr "اشرح كيف يعمل مستودع الكود لديك ليجد زملاؤك ووكلاء الذكاء الاصطناعي طريقهم فيه. مناسب لتوثيق البنية والأجزاء الرئيسية والأسئلة التي يطرحها المساهمون الجدد دائمًا."
 
 msgid "Explore"
 msgstr "استكشاف"
@@ -3219,12 +3162,6 @@ msgstr "أبرِز النصائح والتحذيرات والملاحظات."
 msgid "History unavailable"
 msgstr "السجل غير متاح"
 
-msgid "Home page and entry point."
-msgstr "الصفحة الرئيسية ونقطة الدخول."
-
-msgid "Home page and navigation hub."
-msgstr "الصفحة الرئيسية ومحور التنقل."
-
 msgid "Horizontal pill strip + active panel below; click a pill to switch panels."
 msgstr "شريط أقراص أفقي مع اللوحة النشطة أدناه؛ انقر قرصًا لتبديل اللوحات."
 
@@ -3306,9 +3243,6 @@ msgstr "استيراد كقالب"
 msgid "In"
 msgstr ""
 
-msgid "In a subfolder"
-msgstr "في مجلد فرعي"
-
 msgid "In a week"
 msgstr ""
 
@@ -3353,21 +3287,6 @@ msgstr "موروث من {path}"
 
 msgid "Inherited templates can't be renamed here — rename it in the folder that owns it."
 msgstr "لا يمكن إعادة تسمية القوالب الموروثة هنا — أعد تسميتها في المجلد الذي يملكها."
-
-msgid "Initialize"
-msgstr "تهيئة"
-
-msgid "Initialize {selectedPackName}"
-msgstr "تهيئة {selectedPackName}"
-
-msgid "Initialize a starter pack"
-msgstr "تهيئة حزمة بداية"
-
-msgid "Initialize failed: {errorDetail}"
-msgstr "فشلت التهيئة: {errorDetail}"
-
-msgid "Initialize starter pack"
-msgstr "تهيئة حزمة البداية"
 
 msgid "Inline code"
 msgstr "كود مضمَّن"
@@ -3450,9 +3369,6 @@ msgstr ""
 msgid "just now"
 msgstr "الآن"
 
-msgid "Keep a written record of how your product gets built. A home for proposing ideas, recording decisions, writing specs, and capturing what you learned after something broke."
-msgstr "احتفظ بسجل مكتوب لكيفية بناء منتجك. موطن لاقتراح الأفكار وتدوين القرارات وكتابة المواصفات وتسجيل ما تعلمته بعد أي عطل."
-
 msgid "Keep both"
 msgstr "الاحتفاظ بكليهما"
 
@@ -3476,9 +3392,6 @@ msgstr ""
 
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "أبقِ هذا المشروع متزامنًا مع مستودعك البعيد. تلقائي (سحب فقط) يجلب التحديثات دون دفع؛ وتلقائي (سحب ودفع) يرسل تعديلاتك أيضًا. تشغيل المزامنة التلقائية يتطلب تأكيدًا."
-
-msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
-msgstr "تتبّع الأشخاص والشركات التي تعمل معها والاجتماعات التي تعقدها معهم. مناسب لتذكّر من يكون أحدهم، وكيف تعرفه، وآخر ما تحدثتما عنه."
 
 msgid "Keep: {title}"
 msgstr ""
@@ -3660,17 +3573,11 @@ msgstr "يجري تحميل الصفحات"
 msgid "Loading paths…"
 msgstr "يجري تحميل المسارات…"
 
-msgid "Loading preview"
-msgstr "يجري تحميل المعاينة"
-
 msgid "Loading relation names"
 msgstr ""
 
 msgid "Loading settings"
 msgstr "يجري تحميل الإعدادات"
-
-msgid "Loading starter packs"
-msgstr "يجري تحميل حزم البداية"
 
 msgid "Loading sync status"
 msgstr "جارٍ تحميل حالة المزامنة"
@@ -3728,15 +3635,6 @@ msgstr ""
 
 msgid "Make it an action item"
 msgstr ""
-
-msgid "Malformed apply response"
-msgstr "استجابة التطبيق مشوّهة"
-
-msgid "Malformed listPacks response"
-msgstr "استجابة listPacks مشوّهة"
-
-msgid "Malformed plan response"
-msgstr "استجابة الخطة مشوّهة"
 
 msgid "Manage hidden files in Settings → Ignore patterns."
 msgstr "أدِر الملفات المخفية من الإعدادات ← أنماط التجاهل."
@@ -4350,9 +4248,6 @@ msgstr "لا توجد مخططات تطابق بحثك."
 msgid "No settings found"
 msgstr "لم يُعثر على إعدادات"
 
-msgid "No starter packs available."
-msgstr "لا توجد حزم بداية متاحة."
-
 msgid "No tags match \"{tagListQuery}\"."
 msgstr "لا توجد وسوم تطابق «{tagListQuery}»."
 
@@ -4854,9 +4749,6 @@ msgstr ""
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "اختر لوحة للوضع الفاتح وأخرى للوضع الداكن. يختار إعداد السمة في «التفضيلات» بينهما — وعلى “النظام”، يختار نظام تشغيلك."
 
-msgid "Pick a starter pack, or start with a blank page."
-msgstr ""
-
 msgid "Pick a theme or create your own."
 msgstr "اختر سمة أو أنشئ سمتك الخاصة."
 
@@ -5108,12 +5000,6 @@ msgstr "جارٍ قراءة شجرة العمل"
 
 msgid "Ready for review"
 msgstr ""
-
-msgid "Ready-made folders and templates to get you started quickly."
-msgstr "مجلدات وقوالب جاهزة لتبدأ بسرعة."
-
-msgid "Ready-made folders and templates to get you started quickly. Select a pack to preview what gets created, then add it to your project."
-msgstr "مجلدات وقوالب جاهزة لتبدأ بسرعة. اختر حزمة لمعاينة ما سيُنشأ، ثم أضفها إلى مشروعك."
 
 msgid "Ready?"
 msgstr ""
@@ -5406,9 +5292,6 @@ msgstr "النتائج محدودة — تحتوي مساحة العمل هذه 
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "أعد استخدام تبويب واحد عند التنقل بالنقر في الأشرطة الجانبية. عند التعطيل، تُفتح كل نقرة في تبويبها الخاص."
 
-msgid "Reused if it already exists, created if not."
-msgstr "يُعاد استخدامه إن كان موجودًا، ويُنشأ إن لم يكن."
-
 msgid "Review"
 msgstr "مراجعة"
 
@@ -5580,9 +5463,6 @@ msgstr "راجع <0>#design-docs</0> لأحدث المواصفات."
 msgid "See <0>Architecture</0> for the system overview."
 msgstr "راجع <0>Architecture</0> للاطلاع على نظرة عامة على النظام."
 
-msgid "See what's added"
-msgstr "اطلع على ما سيُضاف"
-
 msgid "Select {name}"
 msgstr "تحديد {name}"
 
@@ -5703,9 +5583,6 @@ msgstr "أعدّه في صفحته الخاصة تحت «الإضافات»."
 msgid "Set where pasted and dropped files are stored."
 msgstr "اضبط مكان تخزين الملفات الملصوقة والمفلَتة."
 
-msgid "Setting up"
-msgstr "يجري الإعداد"
-
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -5748,9 +5625,6 @@ msgstr "إظهار"
 msgid "Show .gitquire folders"
 msgstr "إظهار مجلدات .gitquire"
 
-msgid "Show {0} more"
-msgstr "إظهار {0} إضافية"
-
 msgid "Show {hidden} more"
 msgstr "إظهار {hidden} إضافية"
 
@@ -5789,9 +5663,6 @@ msgstr "إظهار الملفات المخفية"
 
 msgid "Show HTML preview"
 msgstr "إظهار معاينة HTML"
-
-msgid "Show less"
-msgstr "إظهار أقل"
 
 msgid "Show only markdown files"
 msgstr "إظهار ملفات Markdown فقط"
@@ -6003,9 +5874,6 @@ msgstr ""
 msgid "Start from"
 msgstr "البدء من"
 
-msgid "Start here: what this is and how it's organized."
-msgstr "ابدأ من هنا: ما هذا وكيف نُظِّم."
-
 msgid "Start source completion"
 msgstr "بدء إكمال المصدر"
 
@@ -6014,9 +5882,6 @@ msgstr "ابدأ الكتابة لإنشاء هذه الصفحة"
 
 msgid "Starter content"
 msgstr "محتوى البداية"
-
-msgid "starter pack"
-msgstr "حزمة بداية"
 
 msgid "Starting sign-in flow"
 msgstr "يجري بدء تدفق تسجيل الدخول"
@@ -6050,9 +5915,6 @@ msgstr "يتوسطه خط"
 
 msgid "Structure"
 msgstr ""
-
-msgid "Subfolder name"
-msgstr "اسم المجلد الفرعي"
 
 msgid "Suggestion menu navigation"
 msgstr "التنقل في قائمة الاقتراحات"
@@ -6177,9 +6039,6 @@ msgstr "tag-name"
 msgid "Tags matching \"{tagListQuery}\""
 msgstr "وسوم تطابق «{tagListQuery}»"
 
-msgid "Take a piece of writing from a rough idea to a finished draft to something you're ready to share. Good for blog posts, essays, or anything you want to move through clear stages."
-msgstr "خذ نصًا من فكرة أولية إلى مسودة مكتملة إلى شيء جاهز للمشاركة. مناسب للتدوينات أو المقالات أو أي شيء تريد أن يمر بمراحل واضحة."
-
 msgid "Task list"
 msgstr "قائمة مهام"
 
@@ -6257,9 +6116,6 @@ msgstr "الـ <0>type</0> الذي يحصل عليه كل مستند يُنشأ
 
 msgid "The address must start with https://."
 msgstr ""
-
-msgid "The agent's persona, values, and voice."
-msgstr "شخصية الوكيل وقيمه ونبرته."
 
 msgid "The AI chat could not be loaded."
 msgstr ""
@@ -6341,9 +6197,6 @@ msgstr "تمت استعادة الملف إلى إصدار أقدم. الحال�
 
 msgid "The file was restored to an older version. Open it to choose which version to keep."
 msgstr "تمت استعادة الملف إلى إصدار أقدم. افتحه لاختيار الإصدار الذي تريد الاحتفاظ به."
-
-msgid "The folders and templates are already here, so there's nothing to add."
-msgstr "المجلدات والقوالب موجودة هنا بالفعل، فلا شيء لإضافته."
 
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "تُعرض الصيغة <0>c = √(a² + b²)</0> مضمَّنة."
@@ -6594,9 +6447,6 @@ msgstr ""
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
 
-msgid "This pack is already set up here."
-msgstr "هذه الحزمة مُعدّة هنا بالفعل."
-
 msgid "This page"
 msgstr "هذه الصفحة"
 
@@ -6807,9 +6657,6 @@ msgstr "خيارات عرض الشجرة"
 msgid "Try again"
 msgstr "أعد المحاولة"
 
-msgid "Turn it off any time in Settings."
-msgstr "قم بإيقاف تشغيله في أي وقت في الإعدادات."
-
 msgid "Turn off"
 msgstr ""
 
@@ -6818,9 +6665,6 @@ msgstr "إيقاف المزامنة التلقائية"
 
 msgid "Turn off Only markdown files"
 msgstr "إيقاف «ملفات Markdown فقط»"
-
-msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
-msgstr "حوّل ما تقرأه إلى مقالات واضحة موثوقة. احفظ مصدرًا، واستخلص معناه، ثم أبقِ النسخة النهائية لتعتمد عليها لاحقًا."
 
 msgid "Type"
 msgstr "النوع"
@@ -7020,9 +6864,6 @@ msgstr "استخدم {filenameVariable} مرة واحدة على الأكثر ف
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "استخدم الامتداد .yaml أو .yml بأحرف صغيرة"
 
-msgid "Use a starter pack"
-msgstr "استخدم حزمة بداية"
-
 msgid "Use another address"
 msgstr ""
 
@@ -7153,17 +6994,8 @@ msgstr ""
 msgid "Webhook address"
 msgstr ""
 
-msgid "What gets created"
-msgstr "ما الذي يُنشأ"
-
-msgid "What is a starter pack?"
-msgstr "ما حزمة البداية؟"
-
 msgid "What should reviewers look at?"
 msgstr ""
-
-msgid "What the agent may read, write, and surface."
-msgstr "ما يجوز للوكيل قراءته وكتابته وإظهاره."
 
 msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
 msgstr ""
@@ -7183,17 +7015,11 @@ msgstr ""
 msgid "When someone mentions you in a comment or an action item, it shows up under the @ button. You can also get it by email. This setting is the same in all wikis you open with this account."
 msgstr ""
 
-msgid "When the agent runs its scheduled work."
-msgstr "متى ينفّذ الوكيل عمله المجدول."
-
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
-
-msgid "Where should it live?"
-msgstr "أين ينبغي أن يعيش؟"
 
 msgid "Where this wiki posts"
 msgstr ""
@@ -7206,9 +7032,6 @@ msgstr ""
 
 msgid "Who should review?"
 msgstr ""
-
-msgid "Who you are, so the agent has your context."
-msgstr "من أنت، ليكون لدى الوكيل سياقك."
 
 msgid "Whole wiki"
 msgstr ""
