@@ -11,7 +11,6 @@ import {
   FoldVertical,
   ListCollapse,
   PanelLeftClose,
-  Share2,
   SquarePen,
   UnfoldVertical,
 } from 'lucide-react';
@@ -69,7 +68,6 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useDocumentContext } from '@/editor/DocumentContext';
 import { useFolderConfig } from '@/hooks/use-folder-config';
-import { useGitSyncStatusDetailed } from '@/hooks/use-git-sync-status';
 import { useIsEmbedded } from '@/hooks/use-is-embedded';
 import { useSettingsLoadingReason } from '@/lib/config-context';
 import { useConfigContext } from '@/lib/config-provider';
@@ -88,8 +86,6 @@ import { subscribeLocalMenuAction } from '@/lib/local-menu-action-bus';
 import { isOverlayLayerOpen } from '@/lib/overlay-layers';
 import { ProfilerBoundary } from '@/lib/perf';
 import { revealEditorBeforeActing } from '@/lib/reveal-editor';
-import { scheduleClipboardWrite } from '@/lib/share/clipboard-adapter';
-import { buildFolderShareInput, runShareAction } from '@/lib/share/run-share-action';
 import { physicalSide, useFileSidebarSide } from '@/lib/sidebar-side-store';
 import { useDocumentDirection } from '@/lib/use-document-direction';
 import { useWorkspace } from '@/lib/use-workspace';
@@ -210,8 +206,6 @@ function FileSidebarInner() {
   const repository = useGitQuireRepository();
   const projectName =
     repository?.name || workspace?.contentDir.split('/').filter(Boolean).pop() || t`Files`;
-  const { status: gitSyncStatus } = useGitSyncStatusDetailed();
-  const hasRemote = gitSyncStatus?.hasRemote === true;
   const { projectLocalBinding, projectLocalSynced, merged } = useConfigContext();
   const projectLocalBindingReady = projectLocalSynced && projectLocalBinding !== null;
   const settingsLoadingReason = useSettingsLoadingReason();
@@ -268,23 +262,6 @@ function FileSidebarInner() {
       console.warn('[FileSidebar] clipboard write failed:', err);
       toast.error(t`Could not copy full path`);
     }
-  };
-  const handleEmptySpaceShare = () => {
-    void runShareAction(
-      {
-        ...buildFolderShareInput(''),
-        hasRemote,
-        onClickWhenNoRemote: () => {
-          toast.error(t`Connect this project to GitHub to share.`);
-        },
-      },
-      {
-        clipboardWrite: scheduleClipboardWrite,
-        toastSuccess: (msg) => toast.success(msg),
-        toastError: (msg) => toast.error(msg),
-        logEvent: (msg) => console.log(msg),
-      },
-    );
   };
   const patchSidebarVisibility = (sidebar: {
     showHiddenFiles?: boolean;
@@ -695,12 +672,6 @@ function FileSidebarInner() {
             <Trans>New folder</Trans>
           </ContextMenuItem>
           <ContextMenuSeparator />
-          {hasRemote ? (
-            <ContextMenuItem onSelect={handleEmptySpaceShare} data-testid="empty-space-menu-share">
-              <Share2 aria-hidden="true" />
-              <Trans>Share</Trans>
-            </ContextMenuItem>
-          ) : null}
           <ContextMenuItem
             disabled={!workspace}
             onSelect={handleEmptySpaceCopyFullPath}

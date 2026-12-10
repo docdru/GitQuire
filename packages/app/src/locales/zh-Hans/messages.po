@@ -431,12 +431,6 @@ msgstr "{others, plural, other {其他 # 个文件}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} 已存在"
-
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name} 已存在。请换一个名称。"
-
 msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
 msgstr "{packName} 已初始化（{projectEntries, plural, other {# 个条目}}）"
 
@@ -991,9 +985,6 @@ msgstr ""
 msgid "Anyone"
 msgstr ""
 
-msgid "Anyone can see"
-msgstr "任何人都可以查看"
-
 msgid "API key"
 msgstr ""
 
@@ -1117,9 +1108,6 @@ msgstr "已以 {login} 身份验证。"
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "权威内容；在所有被引用的地方逐字镜像。"
 
-msgid "Authorize in browser"
-msgstr "在浏览器中授权"
-
 msgid "Auto (Pull and Push)"
 msgstr "自动（拉取和推送）"
 
@@ -1164,9 +1152,6 @@ msgstr ""
 
 msgid "Automatic · {0}"
 msgstr ""
-
-msgid "Available"
-msgstr "可用"
 
 msgid "Back"
 msgstr "返回"
@@ -1252,9 +1237,6 @@ msgstr "两个版本完全相同。选择“采用当前”会让 GitQuire 的�
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "{fileName} 中保留了两个版本。一次同步在与这里相同的位置更改了它，因此同步的版本就在此版本的正下方。"
 
-msgid "Branch"
-msgstr "分支"
-
 msgid "breadcrumb"
 msgstr "面包屑导航"
 
@@ -1296,9 +1278,6 @@ msgstr ""
 
 msgid "Callouts draw attention to key information."
 msgstr "标注框用于突出关键信息。"
-
-msgid "Can't share this path."
-msgstr "无法共享此路径。"
 
 msgid "Cancel"
 msgstr "取消"
@@ -1395,9 +1374,6 @@ msgstr "正在检查登录状态"
 
 msgid "Checking your GitHub connection"
 msgstr "正在检查你的 GitHub 连接"
-
-msgid "Checking..."
-msgstr "正在检查…"
 
 msgid "Checking…"
 msgstr ""
@@ -1642,15 +1618,6 @@ msgstr "连接已有仓库"
 msgid "Connect GitHub"
 msgstr "连接 GitHub"
 
-msgid "Connect GitHub to continue."
-msgstr "请先连接 GitHub 再继续。"
-
-msgid "Connect this project to GitHub to share."
-msgstr "把这个项目连接到 GitHub 才能共享。"
-
-msgid "Connect to GitHub"
-msgstr "连接到 GitHub"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "连接到 GitHub Enterprise Server"
 
@@ -1774,9 +1741,6 @@ msgstr ""
 msgid "Copy selected file or folder"
 msgstr "复制选中的文件或文件夹"
 
-msgid "Copy share link"
-msgstr "复制共享链接"
-
 msgid "Copy source"
 msgstr "复制源码"
 
@@ -1786,14 +1750,8 @@ msgstr "复制文件树中当前聚焦的项目，以便用「粘贴」创建副
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Copying..."
-msgstr "正在复制…"
-
 msgid "Could not complete delete"
 msgstr "无法完成删除"
-
-msgid "Could not construct share URL."
-msgstr "无法构建共享 URL。"
 
 msgid "Could not copy full path"
 msgstr "无法复制完整路径"
@@ -1848,12 +1806,6 @@ msgstr ""
 
 msgid "Couldn't confirm the address."
 msgstr ""
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "无法构建共享 URL。请点击「完成」后重新共享。"
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "无法复制。请选中上方的 URL 手动复制。"
 
 msgid "Couldn't create template: {error}"
 msgstr "无法创建模板：{error}"
@@ -1921,9 +1873,6 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "无法打开文档"
 
-msgid "Couldn't prepare this project for publish."
-msgstr "无法为发布准备此项目。"
-
 msgid "Couldn't publish the draft."
 msgstr ""
 
@@ -1932,9 +1881,6 @@ msgstr "无法重新读取文件。请重试。"
 
 msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
 msgstr "无法连接到协作服务器——{errorDetail}。可尝试 <0>{cliCommand} status</0>。"
-
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "无法连接到 GitHub。要重试吗？"
 
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "无法访问剪贴板 — 主题内容已显示在下方框中。"
@@ -2080,9 +2026,6 @@ msgstr "创建模板"
 msgid "Create your first file"
 msgstr "创建你的第一个文件"
 
-msgid "Created {owner}/{name}, push failed."
-msgstr "已创建 {owner}/{name}，但推送失败。"
-
 msgid "Created {target}"
 msgstr "已创建 {target}"
 
@@ -2226,9 +2169,6 @@ msgstr "描述"
 
 msgid "Description"
 msgstr "描述"
-
-msgid "Description (optional)"
-msgstr "描述（可选）"
 
 msgid "Description for {field}"
 msgstr "{field} 的描述"
@@ -3083,9 +3023,6 @@ msgstr "文件夹路径必须以 {documentPrefix} 或 {rootPrefix} 开头，且�
 msgid "Folder properties"
 msgstr "文件夹属性"
 
-msgid "Folder share link copied."
-msgstr "已复制文件夹共享链接。"
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "目标文件夹：{linkTitle}。点击可打开总览。"
 
@@ -3139,9 +3076,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "Git 无法跟踪这个文件夹——它是空的，或者只包含被忽略的文件。在你添加一个受跟踪的文档之前，链接不会生效。"
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "git 无法向此主机进行身份验证。请检查 git 为该主机使用的 SSH 密钥或已保存的凭据。"
 
@@ -3167,12 +3101,6 @@ msgstr "GitHub 身份验证失败。请尝试重新登录。"
 msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
-
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "GitHub 连接已过期。请重新连接以继续。"
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "GitHub 拒绝了该请求。你可能需要在浏览器中为 {owner} 授权 GitQuire。"
 
 msgid "GitHub Enterprise Server hosts"
 msgstr "GitHub Enterprise Server 主机"
@@ -3408,17 +3336,11 @@ msgstr "用于分隔章节的水平分割线。"
 msgid "Hotkeys"
 msgstr "快捷键"
 
-msgid "How does sharing work?"
-msgstr "共享是怎么运作的？"
-
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "如何在“问题”、编辑器诊断、审计和代理工具中报告缺失的项目本地文档、文件和图像。"
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
-
-msgid "How to push manually"
-msgstr "如何手动推送"
 
 msgid "How validation findings surface across the project."
 msgstr "校验结果在项目中如何呈现。"
@@ -3441,8 +3363,8 @@ msgstr "ID：{0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "如果你正在编辑的内容收到更新，你可以像处理合并冲突那样选择保留哪个版本。"
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "如果你使用 GitHub Enterprise Server，请在此添加其主机，以便 GitQuire 能够登录、检查推送权限，并为托管在其上的仓库创建共享链接。"
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "如果你使用 GitHub Enterprise Server，请在此添加其主机，以便 GitQuire 能够登录并检查托管在其上的仓库的推送权限。"
 
 msgid "Ignore broken links in log.md"
 msgstr "忽略 log.md 中失效的链接"
@@ -3732,12 +3654,6 @@ msgstr "第 {displayLine} 行"
 msgid "Link"
 msgstr "链接"
 
-msgid "Link copied."
-msgstr "链接已复制。"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "链接已生成，但无法复制到剪贴板。"
-
 msgid "Link relation, used {usedCount} times"
 msgstr ""
 
@@ -3872,9 +3788,6 @@ msgstr "正在加载模板"
 
 msgid "Loading timeline history"
 msgstr "正在加载时间线历史"
-
-msgid "Loading..."
-msgstr "正在加载…"
 
 msgid "Loading…"
 msgstr ""
@@ -4695,9 +4608,6 @@ msgstr "在 {host} 上"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "Only collaborators"
-msgstr "仅协作者"
-
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
 
@@ -4748,12 +4658,6 @@ msgstr ""
 
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "打开 <0><1>{verificationUri}</1><2/></0>，并输入这个验证码："
-
-msgid "Open a doc to share its URL."
-msgstr "打开一个文档来共享它的 URL。"
-
-msgid "Open a project first."
-msgstr "请先打开一个项目。"
 
 msgid "Open a project to edit."
 msgstr "请打开一个项目以进行编辑。"
@@ -4920,9 +4824,6 @@ msgstr ""
 msgid "Overlapping edits"
 msgstr "重叠的编辑"
 
-msgid "Owner"
-msgstr "所有者"
-
 msgid "Page"
 msgstr "页"
 
@@ -5076,9 +4977,6 @@ msgstr "仅限这台设备。对你在这里打开的每个项目都生效，而
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr ""
 
-msgid "Pick a name"
-msgstr "取个名字"
-
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "为浅色模式和深色模式各选一个配色方案。「偏好设置」中的主题设置决定用哪一个；选择「系统」时，则由你的操作系统决定。"
 
@@ -5130,9 +5028,6 @@ msgstr "偏好设置"
 msgid "Preparing search"
 msgstr "正在准备搜索"
 
-msgid "Preparing share URL..."
-msgstr "正在准备共享 URL…"
-
 msgid "Present"
 msgstr ""
 
@@ -5151,9 +5046,6 @@ msgstr "按空格键拾取标签页。使用方向键在标签栏内移动，然
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "按上方“自定义”中的太阳或月亮图标以使用此主题。"
 
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "预览浏览器无法自动复制。请对上方的 URL 使用 Cmd/Ctrl+C，或在桌面应用中打开 OK。"
-
 msgid "Preview of {filename}"
 msgstr "{filename} 预览"
 
@@ -5168,9 +5060,6 @@ msgstr "上一处匹配"
 
 msgid "Previous slide"
 msgstr ""
-
-msgid "Private"
-msgstr "私有"
 
 msgid "Problem indicators in the file explorer"
 msgstr "文件浏览器中的问题标记"
@@ -5238,17 +5127,11 @@ msgstr "由这台电脑上的 GitHub CLI（<0>gh</0>）提供。要切换账户�
 msgid "provisional"
 msgstr "临时"
 
-msgid "Public"
-msgstr "公开"
-
 msgid "Publish"
 msgstr "发布"
 
 msgid "Publish \"{0}\"?"
 msgstr ""
-
-msgid "Publish to GitHub"
-msgstr "发布到 GitHub"
 
 msgid "Published"
 msgstr "已发布"
@@ -5261,9 +5144,6 @@ msgstr "已在 {host} 上发布"
 
 msgid "Published or discarded"
 msgstr ""
-
-msgid "Publishing..."
-msgstr "正在发布…"
 
 msgid "Publishing…"
 msgstr ""
@@ -5292,9 +5172,6 @@ msgstr "拉取可能会覆盖你本地文件中未提交的编辑。"
 msgid "Push"
 msgstr "推送"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "共享前请先将分支 {branch} 推送到 GitHub。"
-
 msgid "Push failed — check the server logs for details."
 msgstr "推送失败——详情请查看服务器日志。"
 
@@ -5306,9 +5183,6 @@ msgstr "推送我的编辑的频率"
 
 msgid "Push skips"
 msgstr "推送跳过"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "共享前请先将此分支推送到 GitHub。"
 
 msgid "Pushed {pushed}"
 msgstr "{pushed}推送"
@@ -5568,9 +5442,6 @@ msgstr "即使你断开连接，你已经克隆的仓库也可能继续通过 gi
 msgid "Repository"
 msgstr "仓库"
 
-msgid "Repository name"
-msgstr "仓库名"
-
 msgid "Repository not found"
 msgstr "找不到仓库"
 
@@ -5666,9 +5537,6 @@ msgstr "已恢复到 {0} 的版本"
 
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "结果已被截断——这个工作区的文件数超出了搜索可索引的上限。找不到某个文件可能是上限造成的，而不是拼写错误。"
-
-msgid "Retry push"
-msgstr "重试推送"
 
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "在侧边栏中连续点击时复用同一个标签页。关闭后，每次点击都会打开新标签页。"
@@ -5979,9 +5847,6 @@ msgstr ""
 msgid "Set it up on its own page under Plugins."
 msgstr "在「插件」下它自己的页面中进行设置。"
 
-msgid "Set up syncing"
-msgstr "设置同步"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "设置粘贴和拖入的文件保存在哪里。"
 
@@ -6012,29 +5877,11 @@ msgstr "{fileName} 中的设置在同步中发生了变化，现已生效。你�
 msgid "Settings sections"
 msgstr "设置分区"
 
-msgid "Share"
-msgstr "共享"
-
-msgid "Share doc"
-msgstr "共享文档"
-
-msgid "Share folder"
-msgstr "共享文件夹"
-
-msgid "Share URL"
-msgstr "共享 URL"
-
 msgid "Shared default"
 msgstr "共享的默认值"
 
 msgid "Shared repositories"
 msgstr "共享的仓库"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "共享文档需要一个 GitHub 仓库。请为这个项目创建一个。"
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "共享仅支持 GitHub 远程仓库。"
 
 msgid "Shell session"
 msgstr "Shell 会话"
@@ -6381,9 +6228,6 @@ msgstr "交换文件侧边栏与文档面板的位置"
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "在可视化编辑器和源码编辑器之间切换，并保持当前位置。"
 
-msgid "Switch to a branch to share."
-msgstr "请切换到某个分支后再共享。"
-
 msgid "Switch to Auto (Pull only)"
 msgstr "切换到自动（仅拉取）"
 
@@ -6401,9 +6245,6 @@ msgstr "同步与共享"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "同步失败——详情请查看服务器日志。"
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "同步正在失败。详情请查看同步状态。"
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "同步已暂停，因为传入的更改会使某个符号链接指向仓库之外或私有文件，或其目标无法检查。请让推送这些更改的人修复该链接；如果你的 Git 早于 2.38，请更新 Git。之后自动同步会恢复；在手动模式下，请重新拉取。"
@@ -6428,9 +6269,6 @@ msgstr ""
 
 msgid "Sync mode"
 msgstr "同步模式"
-
-msgid "Sync now"
-msgstr "立即同步"
 
 msgid "Sync paused"
 msgstr "同步已暂停"
@@ -6464,12 +6302,6 @@ msgstr "已从磁盘同步"
 
 msgid "Synced version"
 msgstr "同步的版本"
-
-msgid "Synced. The link is up to date."
-msgstr "已同步。链接是最新的。"
-
-msgid "Syncing"
-msgstr "正在同步"
 
 msgid "System"
 msgstr "跟随系统"
@@ -6864,15 +6696,6 @@ msgstr "此组件已被移除。"
 msgid "This doc"
 msgstr "这个文档"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "这个文档有未推送的改动。接收方看到的会是最后一次推送的版本。"
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "这个文档还没有同步到 GitHub。下次同步后链接就会生效。"
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "这个文档还不在 GitHub 上。在推送之前链接不会生效。"
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "这个文档已经在编辑器中打开了。请用「打开」来折叠关系图。"
 
@@ -6912,20 +6735,8 @@ msgstr "此文件已在当前分支中删除（delete-modify 冲突）。"
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "此文件已在传入分支中删除（modify-delete 冲突）。"
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "这个文件夹有未推送的改动。接收方看到的会是最后一次推送的版本。"
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "这个文件夹还没有同步到 GitHub。下次同步后链接就会生效。"
-
 msgid "This folder is empty."
 msgstr "这个文件夹是空的。"
-
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "这个文件夹还不在 GitHub 上。在推送之前链接不会生效。"
-
-msgid "This GitHub URL can't be shared."
-msgstr "无法分享此 GitHub URL。"
 
 msgid "This is not a web address. Paste the whole webhook address."
 msgstr ""
@@ -6983,9 +6794,6 @@ msgstr "这会永久移除 {path}。在重新创建它，或者由上级文件�
 
 msgid "This project"
 msgstr "本项目"
-
-msgid "This project has no GitHub remote."
-msgstr "此项目没有 GitHub 远程仓库。"
 
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "这个项目只存在于这台电脑上。把它连接到 GitHub 即可备份并与他人共享。"
@@ -7377,9 +7185,6 @@ msgstr "将 {0} 用于当前的浅色模式"
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "每个文件夹名称中最多使用一次 {filenameVariable}。"
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr ""
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "使用小写的 .yaml 或 .yml 扩展名"
 
@@ -7458,9 +7263,6 @@ msgstr ""
 msgid "Vimeo video player"
 msgstr ""
 
-msgid "Visibility"
-msgstr "可见性"
-
 msgid "Visual"
 msgstr "可视化"
 
@@ -7509,9 +7311,6 @@ msgstr "我们无法检查你的 GitHub 连接。"
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr ""
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "我们会创建一个仓库并开始同步——不需要用终端。"
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "我们将根据此名称创建安全的主题 ID。"
 
@@ -7527,9 +7326,6 @@ msgstr "会创建什么"
 
 msgid "What is a starter pack?"
 msgstr "什么是入门包？"
-
-msgid "What is this knowledge base for?"
-msgstr "这个知识库是做什么用的？"
 
 msgid "What should reviewers look at?"
 msgstr ""
@@ -7600,9 +7396,6 @@ msgstr "维基链接"
 msgid "Wiki link suggestions"
 msgstr "维基链接建议"
 
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "将创建为 <0>{sanitizedName}</0>"
-
 msgid "Will notify: {0}"
 msgstr ""
 
@@ -7666,9 +7459,6 @@ msgstr "你没有推送到这个仓库的权限。"
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "你没有向此仓库推送的权限。自动（仅拉取）仍可让你的副本保持最新。"
 
-msgid "You don't have write access to this repo."
-msgstr "你没有这个仓库的写入权限。"
-
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
@@ -7711,9 +7501,6 @@ msgstr "你的 GitHub 会话已过期——请重新登录以验证推送权限�
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "你的 GitHub 令牌缺少必需的权限范围。请尝试重新登录。"
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "你的知识库现在已经在 GitHub 上，地址是 <0>{ownerLogin}/{repoName}</0>。"
-
 msgid "Your last open document couldn't be restored."
 msgstr "无法恢复你上次打开的文档。"
 
@@ -7725,9 +7512,6 @@ msgstr "你的远程 URL 中指定了 {declaredLogin}，但无法使用该账户
 
 msgid "Your settings could not be saved."
 msgstr ""
-
-msgid "Your share link is ready below."
-msgstr "你的共享链接已在下方生成。"
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr ""

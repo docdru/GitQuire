@@ -25,11 +25,6 @@ export function encodeDocName(docName: string): string {
   return docName.split('/').map(encodeURIComponent).join('/');
 }
 
-export function encodeFolderRoute(folder: string): string {
-  const normalized = folder.replace(/^\/+|\/+$/g, '');
-  return normalized ? `${encodeDocName(normalized)}/` : '';
-}
-
 type PreviewAttachWarning =
   | {
       action: 'attach-preview-once';
@@ -48,7 +43,7 @@ export function startUiTextHint(): string {
   return `No UI is running for this project. Start one to see the preview: \`${currentCliCommandName()} start\` (terminal), or open the project in OK Electron.`;
 }
 function attachPreviewOnceMessage(): string {
-  return `No browser is attached to the preview. Open it in your host's surface: \`preview_url\`, then drive your in-app browser (Claude Code Desktop: \`preview_start({url})\` to open the pane, then \`navigate({url})\` to move; Cursor: \`Navigate\`; Codex desktop: \`@Browser\`); on a stdio CLI with no browser, \`${currentCliCommandName()} open <doc>\`.`;
+  return `No browser is attached to the preview. Append the result's \`previewUrl\` (a route such as \`/#/<doc>\`, with no host) to the wiki's address and open that in your host's surface, then drive your in-app browser (Claude Code Desktop: \`preview_start({url})\` to open the pane, then \`navigate({url})\` to move; Cursor: \`Navigate\`; Codex desktop: \`@Browser\`); on a stdio CLI with no browser, \`${currentCliCommandName()} open <doc>\`.`;
 }
 
 export function buildPreviewAttachWarning(
@@ -98,19 +93,6 @@ export function resolveUiInfo(ctx: PreviewUrlContext): UiInfo {
     );
   }
   return { baseUrl: null };
-}
-
-export async function awaitUiBaseUrl(
-  ctx: PreviewUrlContext,
-  opts: { timeoutMs: number; pollIntervalMs: number },
-): Promise<string | null> {
-  const deadline = Date.now() + opts.timeoutMs;
-  while (true) {
-    const { baseUrl } = resolveUiInfo(ctx);
-    if (baseUrl !== null) return baseUrl;
-    if (Date.now() >= deadline) return null;
-    await new Promise<void>((resolveSleep) => setTimeout(resolveSleep, opts.pollIntervalMs));
-  }
 }
 
 export async function buildListResolver(

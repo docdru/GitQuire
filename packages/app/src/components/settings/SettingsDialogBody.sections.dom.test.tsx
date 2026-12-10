@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { createContext, type ReactNode, use, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
@@ -44,7 +44,6 @@ let syncModeWriterCalls: string[] = [];
 let syncModeSelectCalls: string[] = [];
 let syncDefaultWriterCalls: Array<boolean | string | null> = [];
 let okignoreProps: Array<{ binding: unknown; synced: boolean }> = [];
-let publishDialogProps: Array<{ open: boolean }> = [];
 
 import * as actualLinguiMacro from '@lingui/react/macro';
 
@@ -209,13 +208,6 @@ vi.doMock('@/components/ui/toggle-group', () => ({
   },
 }));
 
-vi.doMock('@/components/PublishToGitHubDialog', () => ({
-  PublishToGitHubDialog: (props: { open: boolean }) => {
-    publishDialogProps.push(props);
-    return <div data-open={String(props.open)} data-testid="publish-dialog" />;
-  },
-}));
-
 vi.doMock('./OkignoreSection', () => ({
   OkignoreSection: (props: { binding: unknown; synced: boolean }) => {
     okignoreProps.push(props);
@@ -332,7 +324,6 @@ describe('SettingsDialogBody section runtime dispatch', () => {
     syncModeSelectCalls = [];
     syncDefaultWriterCalls = [];
     okignoreProps = [];
-    publishDialogProps = [];
   });
 
   test('body dispatches heavy project sections without owning a Dialog frame', async () => {
@@ -773,7 +764,7 @@ describe('SettingsDialogBody section runtime dispatch', () => {
     expect(screen.queryByTestId('settings-sync-denied-hint')).toBeNull();
   });
 
-  test('sync empty state offers Publish wizard and keeps the advanced git remote path', async () => {
+  test('sync empty state keeps the advanced git remote path', async () => {
     syncStatus = { state: 'dormant', hasRemote: false, syncEnabled: false };
 
     await renderBody({ activeId: 'sync' });
@@ -784,14 +775,6 @@ describe('SettingsDialogBody section runtime dispatch', () => {
     expect(screen.getByText(/git remote add origin/).textContent).toContain(
       'git remote add origin',
     );
-    expect(screen.getByTestId('publish-dialog').getAttribute('data-open')).toBe('false');
-
-    fireEvent.click(screen.getByTestId('settings-sync-setup'));
-
-    await waitFor(() => {
-      expect(screen.getByTestId('publish-dialog').getAttribute('data-open')).toBe('true');
-    });
-    expect(publishDialogProps.at(-1)?.open).toBe(true);
   });
 
   test('dispatches every lint plugin id built by pluginSettingsSectionId', async () => {

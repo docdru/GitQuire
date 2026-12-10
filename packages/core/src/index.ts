@@ -172,7 +172,6 @@ export { LINEAGE_EPOCH_KEY } from './constants/doc-lifecycle.ts';
 export { DOCUMENT_OPEN_BYTE_LIMIT } from './constants/document-open.ts';
 export { UA_PATTERNS } from './constants/embedded-host.ts';
 export {
-  classifyGitHubShareHost,
   credentialHostFromRemoteUrl,
   DEFAULT_GITHUB_OAUTH_CLIENT_ID,
   declaredGitHubHostsFrom,
@@ -654,26 +653,6 @@ export {
   SeedPlanSuccessSchema,
   ServerInfoBootSchema,
   ServerInfoSuccessSchema,
-  type ShareConstructUrlErrorCode,
-  ShareConstructUrlErrorCodeSchema,
-  ShareConstructUrlRequestSchema,
-  type ShareConstructUrlResponse,
-  ShareConstructUrlResponseSchema,
-  type ShareFreshness,
-  ShareFreshnessSchema,
-  type SharePublishErrorCode,
-  type SharePublishNameCheckResponse,
-  SharePublishNameCheckResponseSchema,
-  type SharePublishOwner,
-  type SharePublishOwnersErrorCode,
-  type SharePublishOwnersResponse,
-  SharePublishOwnersResponseSchema,
-  SharePublishRequestSchema,
-  type SharePublishResponse,
-  SharePublishResponseSchema,
-  ShareTargetStatusRequestSchema,
-  type ShareTargetStatusResponse,
-  ShareTargetStatusResponseSchema,
   type StreamingProblemEvent,
   StreamingProblemEventSchema,
   SuggestLinksMentionSchema,
@@ -753,12 +732,6 @@ export {
   type WorkspaceSearchScope,
 } from './search/workspace-search.ts';
 export { planHasOutstandingWork } from './seed-plan-work.ts';
-export {
-  decodeShareUrl,
-  encodeShareUrl,
-  InvalidShareUrlError,
-  parseCanonicalGitHubShareUrl,
-} from './sharing/index.ts';
 export {
   SYNC_PAUSED_REASONS,
   type SyncPausedReason,
