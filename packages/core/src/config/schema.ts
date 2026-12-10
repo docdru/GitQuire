@@ -60,6 +60,8 @@ export const DEFAULT_TELEMETRY_ATTRIBUTE_DENYLIST: readonly string[] = Object.fr
 export const DEFAULT_SPANS_MAX_BYTES = 52_428_800;
 export const DEFAULT_LOGS_MAX_BYTES = 26_214_400;
 
+export const MAX_REQUIRED_APPROVALS = 20;
+
 const DEFAULT_LOSS_CAPTURE_MAX_BYTES = 12_582_912;
 
 export const DEFAULT_EMBEDDINGS_BASE_URL = 'https://api.openai.com/v1';
@@ -1111,6 +1113,23 @@ export const ConfigSchema = z.looseObject({
       fileTreeIndicators: true,
       suppressLogLinkAdvisories: DEFAULT_SUPPRESS_LOG_LINK_ADVISORIES,
     }),
+  drafts: z
+    .looseObject({
+      requiredApprovals: z
+        .number()
+        .int()
+        .min(0)
+        .max(MAX_REQUIRED_APPROVALS)
+        .register(fieldRegistry, {
+          scope: 'project',
+          agentSettable: false,
+          reload: 'live',
+          defaultScope: 'project',
+          description: `How many approvals of a draft's current version are needed before it can be published (0 to ${MAX_REQUIRED_APPROVALS}). With 0, the default, anyone can publish and the publish dialog only warns. Above 0, publishing with fewer approvals is refused unless the person publishing chooses "Publish anyway"; assistants can never do that. An approval given before the draft changed does not count. Shared with collaborators (project scope, \`.gitquire/config.yml\`); only wiki admins can change it.`,
+        })
+        .default(0),
+    })
+    .default({ requiredApprovals: 0 }),
   autolinks: z
     .array(EffectiveAutolinkEntrySchema)
     .register(fieldRegistry, {

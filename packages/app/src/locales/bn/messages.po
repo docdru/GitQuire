@@ -133,10 +133,16 @@ msgstr "{0, plural, one {# কী} other {# কী}}"
 msgid "{0, plural, one {# link} other {# links}}"
 msgstr ""
 
+msgid "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
+msgstr ""
+
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr ""
 
 msgid "{0, plural, one {# open item} other {# open items}}"
+msgstr ""
+
+msgid "{0, plural, one {# open review thread} other {# open review threads}}"
 msgstr ""
 
 msgid "{0, plural, one {# open} other {# open}}"
@@ -194,6 +200,9 @@ msgid "{0, plural, one {Project policy hides # broken-link finding from this aud
 msgstr "{0, plural, one {প্রকল্পের নীতি এই অডিট থেকে #টি ভাঙা লিংকের ফলাফল লুকিয়ে রাখে।} other {প্রকল্পের নীতি এই অডিট থেকে #টি ভাঙা লিংকের ফলাফল লুকিয়ে রাখে।}}"
 
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
+msgstr ""
+
+msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
 msgstr ""
 
 msgid "{0} added, {1} removed"
@@ -431,6 +440,9 @@ msgstr "{loadErrorTitle}: {message}"
 msgid "{localizedMessage} at line {displayLine}"
 msgstr "{displayLine} নম্বর লাইনে {localizedMessage}"
 
+msgid "{login} asked for changes {ago}"
+msgstr ""
+
 msgid "{mins, plural, one {# min ago} other {# min ago}}"
 msgstr "{mins, plural, one {# মিনিট আগে} other {# মিনিট আগে}}"
 
@@ -526,6 +538,9 @@ msgstr "{slot} রং — {0}"
 
 msgid "{slot} hex value"
 msgstr "{slot} হেক্স মান"
+
+msgid "{stale} approved an earlier version."
+msgstr ""
 
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, one {আপনার ১টি পরিবর্তন আছে যা আপনি ভাগ করেননি। এটি এই কম্পিউটারেই থাকবে।} other {আপনার # পরিবর্তন আছে যা আপনি ভাগ করেননি। সেগুলো এই কম্পিউটারেই থাকবে।}}"
@@ -1137,6 +1152,9 @@ msgstr "লিংক প্রয়োগ করুন"
 msgid "Applying your change"
 msgstr "আপনার পরিবর্তন প্রয়োগ করা হচ্ছে"
 
+msgid "Approvals needed before publishing"
+msgstr ""
+
 msgid "Approve"
 msgstr "অনুমোদন করুন"
 
@@ -1144,6 +1162,9 @@ msgid "approved"
 msgstr ""
 
 msgid "approved an earlier version"
+msgstr ""
+
+msgid "Approved by {current}"
 msgstr ""
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
@@ -1163,6 +1184,9 @@ msgstr ""
 
 msgid "Ask"
 msgstr "জিজ্ঞেস করুন"
+
+msgid "Ask {login} to look again"
+msgstr ""
 
 msgid "Ask about the wiki"
 msgstr ""
@@ -1209,6 +1233,9 @@ msgstr ""
 msgid "asked to look again"
 msgstr ""
 
+msgid "Asked to look again."
+msgstr ""
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
@@ -1234,6 +1261,9 @@ msgid "assistant"
 msgstr ""
 
 msgid "assistant for {person}"
+msgstr ""
+
+msgid "Assistants cannot do this. Ask a person to do it."
 msgstr ""
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
@@ -1574,6 +1604,9 @@ msgstr "ফাইল চেক আউট করা হচ্ছে"
 
 msgid "Checking sign-in status"
 msgstr "সাইন-ইন অবস্থা পরীক্ষা করা হচ্ছে"
+
+msgid "Checking the review…"
+msgstr ""
 
 msgid "Checking your GitHub connection"
 msgstr "আপনার GitHub সংযোগ পরীক্ষা করা হচ্ছে"
@@ -3296,6 +3329,9 @@ msgstr "ক্রম বদলাতে ব্যর্থ"
 msgid "Failed to save content rules — {0}"
 msgstr "বিষয়বস্তুর নিয়ম সংরক্ষণ করতে ব্যর্থ — {0}"
 
+msgid "Failed to save the publishing settings: {0}"
+msgstr ""
+
 msgid "Failed to save the schema field"
 msgstr "স্কিমা ফিল্ড সংরক্ষণ করতে ব্যর্থ"
 
@@ -3696,6 +3732,9 @@ msgstr "লাইন {0}-এ যান"
 
 msgid "Go to line {0} in {1}"
 msgstr "{1}-এ লাইন {0}-এ যান"
+
+msgid "Go to the open thread"
+msgstr ""
 
 msgid "Good"
 msgstr "ভালো"
@@ -5074,6 +5113,9 @@ msgstr ""
 msgid "No mirror source blocks in {docName}"
 msgstr ""
 
+msgid "No open review threads"
+msgstr ""
+
 msgid "No open threads on this page."
 msgstr ""
 
@@ -5199,6 +5241,9 @@ msgstr ""
 
 msgid "No workspace"
 msgstr "কোনো ওয়ার্কস্পেস নেই"
+
+msgid "Nobody has approved it yet"
+msgstr ""
 
 msgid "Nobody has mentioned you yet. Mentions in comments and action items show up here."
 msgstr ""
@@ -5331,6 +5376,9 @@ msgstr ""
 
 msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
 msgstr "রুট ইনডেক্সে, okf_version একটি উদ্ধৃত স্ট্রিং হিসাবে লেখা হয় যেমন \"0.2\"। উদ্ধৃতিহীন, YAML এটিকে একটি সংখ্যা হিসাবে পড়ে এবং 0.10 নিঃশব্দে 0.1 হয়ে যায়।"
+
+msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
+msgstr ""
 
 msgid "Only collaborators"
 msgstr "কেবল সহযোগীরা"
@@ -5466,6 +5514,12 @@ msgstr "দৃশ্য-সম্পাদকের খোঁজা খুলু
 
 msgid "Open preview when agent edits"
 msgstr "এজেন্ট সম্পাদনা করলে প্রাকদর্শন খুলুন"
+
+msgid "Open review threads are not copied into the page."
+msgstr ""
+
+msgid "Open review threads stay on the closed pull request. They are not copied into the page."
+msgstr ""
 
 msgid "Open settings"
 msgstr "সেটিং খুলুন"
@@ -5963,6 +6017,9 @@ msgstr "প্রকাশ করুন"
 msgid "Publish \"{0}\"?"
 msgstr ""
 
+msgid "Publish anyway"
+msgstr ""
+
 msgid "Publish to GitHub"
 msgstr "GitHub-এ প্রকাশ করুন"
 
@@ -5976,6 +6033,12 @@ msgid "Published on {host}"
 msgstr "{host}-এ প্রকাশিত"
 
 msgid "Published or discarded"
+msgstr ""
+
+msgid "Publishing"
+msgstr ""
+
+msgid "Publishing settings not yet loaded. Try again in a moment."
 msgstr ""
 
 msgid "Publishing..."
@@ -6448,6 +6511,9 @@ msgid "Review"
 msgstr "পর্যালোচনা"
 
 msgid "Review “{title}”"
+msgstr ""
+
+msgid "Review checks"
 msgstr ""
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
@@ -7551,7 +7617,13 @@ msgstr "ডিফল্ট ব্রাঞ্চটি সুরক্ষিত 
 msgid "the doc {0}"
 msgstr "নথি {0}"
 
+msgid "The draft changed since then."
+msgstr ""
+
 msgid "The draft could not be opened right now. Try again in a moment."
+msgstr ""
+
+msgid "The draft has not changed since then."
 msgstr ""
 
 msgid "The draft now includes the latest live wiki."
@@ -7672,6 +7744,9 @@ msgid "The repository takes {0} on the server, with its history. Every version o
 msgstr ""
 
 msgid "The repository's size could not be read."
+msgstr ""
+
+msgid "The review could not be read. Publishing still checks the approvals this wiki needs."
 msgstr ""
 
 msgid "The same text changed in both places"
@@ -7975,6 +8050,9 @@ msgid "This wiki has more mentions than the list can show; it is cut off."
 msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
+msgstr ""
+
+msgid "This wiki needs more approvals of the current version before publishing."
 msgstr ""
 
 msgid "This window can't store a token — open Settings from the main app window."
@@ -8515,6 +8593,9 @@ msgstr "আমরা একটি রিপোজিটরি তৈরি ক�
 
 msgid "We’ll create a safe theme ID from this name."
 msgstr "এই নাম থেকে আমরা একটি নিরাপদ থিম আইডি তৈরি করব।"
+
+msgid "What a draft needs before it goes live."
+msgstr ""
 
 msgid "What gets created"
 msgstr "যা যা তৈরি হয়"

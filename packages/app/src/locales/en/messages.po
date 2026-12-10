@@ -133,11 +133,17 @@ msgstr "{0, plural, one {# key} other {# keys}}"
 msgid "{0, plural, one {# link} other {# links}}"
 msgstr "{0, plural, one {# link} other {# links}}"
 
+msgid "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
+msgstr "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
+
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr "{0, plural, one {# more} other {# more}}"
 
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr "{0, plural, one {# open item} other {# open items}}"
+
+msgid "{0, plural, one {# open review thread} other {# open review threads}}"
+msgstr "{0, plural, one {# open review thread} other {# open review threads}}"
 
 msgid "{0, plural, one {# open} other {# open}}"
 msgstr "{0, plural, one {# open} other {# open}}"
@@ -195,6 +201,9 @@ msgstr "{0, plural, one {Project policy hides # broken-link finding from this au
 
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
+
+msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
+msgstr "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
 
 msgid "{0} added, {1} removed"
 msgstr "{0} added, {1} removed"
@@ -431,6 +440,9 @@ msgstr "{loadErrorTitle}: {message}"
 msgid "{localizedMessage} at line {displayLine}"
 msgstr "{localizedMessage} at line {displayLine}"
 
+msgid "{login} asked for changes {ago}"
+msgstr "{login} asked for changes {ago}"
+
 msgid "{mins, plural, one {# min ago} other {# min ago}}"
 msgstr "{mins, plural, one {# min ago} other {# min ago}}"
 
@@ -526,6 +538,9 @@ msgstr "{slot} color — {0}"
 
 msgid "{slot} hex value"
 msgstr "{slot} hex value"
+
+msgid "{stale} approved an earlier version."
+msgstr "{stale} approved an earlier version."
 
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
@@ -1141,6 +1156,9 @@ msgstr "Apply link"
 msgid "Applying your change"
 msgstr "Applying your change"
 
+msgid "Approvals needed before publishing"
+msgstr "Approvals needed before publishing"
+
 msgid "Approve"
 msgstr "Approve"
 
@@ -1149,6 +1167,9 @@ msgstr "approved"
 
 msgid "approved an earlier version"
 msgstr "approved an earlier version"
+
+msgid "Approved by {current}"
+msgstr "Approved by {current}"
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
 msgstr "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
@@ -1167,6 +1188,9 @@ msgstr "Ascending"
 
 msgid "Ask"
 msgstr "Ask"
+
+msgid "Ask {login} to look again"
+msgstr "Ask {login} to look again"
 
 msgid "Ask about the wiki"
 msgstr "Ask about the wiki"
@@ -1213,6 +1237,9 @@ msgstr "asked for changes on an earlier version"
 msgid "asked to look again"
 msgstr "asked to look again"
 
+msgid "Asked to look again."
+msgstr "Asked to look again."
+
 msgid "Asked: {waitingFor}"
 msgstr "Asked: {waitingFor}"
 
@@ -1239,6 +1266,9 @@ msgstr "assistant"
 
 msgid "assistant for {person}"
 msgstr "assistant for {person}"
+
+msgid "Assistants cannot do this. Ask a person to do it."
+msgstr "Assistants cannot do this. Ask a person to do it."
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
@@ -1578,6 +1608,9 @@ msgstr "Checking out files"
 
 msgid "Checking sign-in status"
 msgstr "Checking sign-in status"
+
+msgid "Checking the review…"
+msgstr "Checking the review…"
 
 msgid "Checking your GitHub connection"
 msgstr "Checking your GitHub connection"
@@ -3300,6 +3333,9 @@ msgstr "Failed to reorder"
 msgid "Failed to save content rules — {0}"
 msgstr "Failed to save content rules — {0}"
 
+msgid "Failed to save the publishing settings: {0}"
+msgstr "Failed to save the publishing settings: {0}"
+
 msgid "Failed to save the schema field"
 msgstr "Failed to save the schema field"
 
@@ -3700,6 +3736,9 @@ msgstr "Go to line {0}"
 
 msgid "Go to line {0} in {1}"
 msgstr "Go to line {0} in {1}"
+
+msgid "Go to the open thread"
+msgstr "Go to the open thread"
 
 msgid "Good"
 msgstr "Good"
@@ -5078,6 +5117,9 @@ msgstr "No mirror source block in {docName} matches the text in this field. Clea
 msgid "No mirror source blocks in {docName}"
 msgstr "No mirror source blocks in {docName}"
 
+msgid "No open review threads"
+msgstr "No open review threads"
+
 msgid "No open threads on this page."
 msgstr "No open threads on this page."
 
@@ -5203,6 +5245,9 @@ msgstr "No verdict. {author} sees your comments."
 
 msgid "No workspace"
 msgstr "No workspace"
+
+msgid "Nobody has approved it yet"
+msgstr "Nobody has approved it yet"
 
 msgid "Nobody has mentioned you yet. Mentions in comments and action items show up here."
 msgstr "Nobody has mentioned you yet. Mentions in comments and action items show up here."
@@ -5335,6 +5380,9 @@ msgstr "On a Team or Enterprise plan, an owner adds the connector once under Org
 
 msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
 msgstr "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
+
+msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
+msgstr "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
 
 msgid "Only collaborators"
 msgstr "Only collaborators"
@@ -5470,6 +5518,12 @@ msgstr "Open or close visual-editor find."
 
 msgid "Open preview when agent edits"
 msgstr "Open preview when agent edits"
+
+msgid "Open review threads are not copied into the page."
+msgstr "Open review threads are not copied into the page."
+
+msgid "Open review threads stay on the closed pull request. They are not copied into the page."
+msgstr "Open review threads stay on the closed pull request. They are not copied into the page."
 
 msgid "Open settings"
 msgstr "Open settings"
@@ -5967,6 +6021,9 @@ msgstr "Publish"
 msgid "Publish \"{0}\"?"
 msgstr "Publish \"{0}\"?"
 
+msgid "Publish anyway"
+msgstr "Publish anyway"
+
 msgid "Publish to GitHub"
 msgstr "Publish to GitHub"
 
@@ -5981,6 +6038,12 @@ msgstr "Published on {host}"
 
 msgid "Published or discarded"
 msgstr "Published or discarded"
+
+msgid "Publishing"
+msgstr "Publishing"
+
+msgid "Publishing settings not yet loaded. Try again in a moment."
+msgstr "Publishing settings not yet loaded. Try again in a moment."
 
 msgid "Publishing..."
 msgstr "Publishing..."
@@ -6453,6 +6516,9 @@ msgstr "Review"
 
 msgid "Review “{title}”"
 msgstr "Review “{title}”"
+
+msgid "Review checks"
+msgstr "Review checks"
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
 msgstr "Review comments can't be loaded right now. You can still read the changes."
@@ -7555,8 +7621,14 @@ msgstr "The default branch is protected — pushes need a pull request."
 msgid "the doc {0}"
 msgstr "the doc {0}"
 
+msgid "The draft changed since then."
+msgstr "The draft changed since then."
+
 msgid "The draft could not be opened right now. Try again in a moment."
 msgstr "The draft could not be opened right now. Try again in a moment."
+
+msgid "The draft has not changed since then."
+msgstr "The draft has not changed since then."
 
 msgid "The draft now includes the latest live wiki."
 msgstr "The draft now includes the latest live wiki."
@@ -7677,6 +7749,9 @@ msgstr "The repository takes {0} on the server, with its history. Every version 
 
 msgid "The repository's size could not be read."
 msgstr "The repository's size could not be read."
+
+msgid "The review could not be read. Publishing still checks the approvals this wiki needs."
+msgstr "The review could not be read. Publishing still checks the approvals this wiki needs."
 
 msgid "The same text changed in both places"
 msgstr "The same text changed in both places"
@@ -7980,6 +8055,9 @@ msgstr "This wiki has more mentions than the list can show; it is cut off."
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr "This wiki has more pages than a view can show; the list is cut off."
+
+msgid "This wiki needs more approvals of the current version before publishing."
+msgstr "This wiki needs more approvals of the current version before publishing."
 
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "This window can't store a token — open Settings from the main app window."
@@ -8519,6 +8597,9 @@ msgstr "We'll create a repository and start syncing — no terminal needed."
 
 msgid "We’ll create a safe theme ID from this name."
 msgstr "We’ll create a safe theme ID from this name."
+
+msgid "What a draft needs before it goes live."
+msgstr "What a draft needs before it goes live."
 
 msgid "What gets created"
 msgstr "What gets created"
