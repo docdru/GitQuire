@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { oldSettingsIn, refuseTrailingComments } from './old-settings.ts';
+import { ignoredSettingsIn, oldSettingsIn, refuseTrailingComments } from './old-settings.ts';
 import {
   FrontDoorConfigError,
   FrontDoorSetupNeeded,
@@ -251,6 +251,15 @@ describe('old settings (O3)', () => {
     ]);
   });
 
+  it('only warns about the settings of search by meaning', () => {
+    const env = { GITQUIRE_SEMANTIC_SEARCH: 'on', GITQUIRE_EMBEDDINGS_API_KEY_FILE: '/run/k' };
+    expect(oldSettingsIn(env)).toEqual([]);
+    expect(ignoredSettingsIn(env)).toEqual([
+      'GITQUIRE_SEMANTIC_SEARCH',
+      'GITQUIRE_EMBEDDINGS_API_KEY_FILE',
+    ]);
+  });
+
   it('refuses the old OpenKnowledge names and the settings of a server started on its own', () => {
     expect(
       oldSettingsIn({
@@ -341,8 +350,8 @@ describe('the session secret and the mail server URL as files', () => {
     expect(() => withSecretFiles({ GITQUIRE_SMTP_URL_FILE: '/run/none' }, read)).toThrow(
       /Could not read GITQUIRE_SMTP_URL_FILE \(\/run\/none\)/,
     );
-    expect(() => withSecretFiles({ GITQUIRE_EMBEDDINGS_API_KEY_FILE: '/run/empty' }, read)).toThrow(
-      'GITQUIRE_EMBEDDINGS_API_KEY_FILE (/run/empty) is empty.',
+    expect(() => withSecretFiles({ GITQUIRE_SMTP_URL_FILE: '/run/empty' }, read)).toThrow(
+      'GITQUIRE_SMTP_URL_FILE (/run/empty) is empty.',
     );
   });
 

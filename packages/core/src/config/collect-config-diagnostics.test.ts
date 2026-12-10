@@ -292,44 +292,6 @@ describe('collectConfigDiagnostics', () => {
     expect(existsSync(file)).toBe(true);
   });
 
-  test('recovered transport values surface one value-free finding without renaming the file', () => {
-    const file = writeScopeRaw(
-      'project-local',
-      'search:\n  semantic:\n    maxBatchSize: PRIVATE_INVALID_VALUE\n    docTimeoutMs: 900000\n',
-    );
-
-    const { diagnostics } = collect();
-
-    expect(diagnostics).toEqual([
-      {
-        code: 'VALUE_FALLBACK',
-        scope: 'project-local',
-        file,
-        issues: [
-          {
-            path: ['search', 'semantic', 'maxBatchSize'],
-            message: 'Expected an integer between 1 and 2048; using default 96.',
-            line: 3,
-            column: 19,
-          },
-          {
-            path: ['search', 'semantic', 'docTimeoutMs'],
-            message: 'Expected an integer between 1 and 600000; using default 30000.',
-            line: 4,
-            column: 19,
-          },
-        ],
-      },
-    ]);
-    const valueBearingFields = serializeEveryFieldExceptCallerSuppliedPathsUnderTheFileKey(
-      diagnostics,
-      suppliedConfigPaths(),
-    );
-    expect(valueBearingFields).not.toContain('PRIVATE_INVALID_VALUE');
-    expect(valueBearingFields).not.toContain('900000');
-    expect(existsSync(file)).toBe(true);
-  });
-
   test('an unparseable layer surfaces a value-free YAML_PARSE finding without renaming the file', () => {
     const file = writeScopeRaw('project', 'content:\n  dir: [invalid yaml');
 
@@ -360,7 +322,7 @@ describe('collectConfigDiagnostics', () => {
 
     const localFile = writeScopeRaw(
       'project-local',
-      'search:\n  semantic:\n    maxBatchSize: LEAK_PROBE_FALLBACK_INPUT\n',
+      'git:\n  hosts:\n    h.example:\n      provider: LEAK_PROBE_FALLBACK_INPUT\n',
     );
 
     const { diagnostics } = collect();

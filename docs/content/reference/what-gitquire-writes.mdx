@@ -61,7 +61,7 @@ can read it through `exec` or the document tools.
 | `.gitquire/local/gitquire/drafts.json` | The drafts the wiki knows about |
 | `.gitquire/local/config.yml` | Settings that belong to this server, such as sync and link previews |
 | `.gitquire/local/pdf/` | PDF thumbnails and text; safe to delete, they are made again |
-| `.gitquire/local/embeddings/`, `.gitquire/local/cache/` | Search-by-meaning index and link, tag and backlink caches; safe to delete, they are rebuilt |
+| `.gitquire/local/cache/` | Link, tag and backlink caches; safe to delete, they are rebuilt |
 | `.gitquire/local/sync-state.json` | State of the Git sync |
 | `.gitquire/local/conflicts.json` | Documents held because of an unresolved conflict. A row can contain full copies of a page, so keep the file while a conflict is open |
 | `.gitquire/local/stale-external-writes.json` | Recovery copy of an outside save that was refused because it was out of date |
@@ -88,7 +88,6 @@ can read it through `exec` or the document tools.
 | Git pushes and pulls, pull requests | Sync and drafts, with the wiki's limited token | The wiki's Git host (GitHub or Forgejo) |
 | Sign-in and access checks | When someone signs in, and every few minutes while they use a wiki | The Git host |
 | AI chat messages, with the page text the assistant reads | Only when a person who added their own key chats | `api.anthropic.com` or `api.mistral.ai`, or the gateway set in `GITQUIRE_ANTHROPIC_BASE_URL` / `GITQUIRE_MISTRAL_BASE_URL` |
-| Page text for search by meaning | Only when the operator turns it on with `GITQUIRE_SEMANTIC_SEARCH` | The configured embeddings provider |
 | Mention emails and team chat messages | Only when mail or a chat webhook is configured | Your mail server, your team chat |
 | Link previews | When a page shows a preview of an outside link | The linked site |
 

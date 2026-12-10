@@ -70,11 +70,7 @@ afterAll(async () => {
 
 describe('local-op group over the composed listener — served natively', () => {
   test('the family is registered natively (GET → 405 + Allow: POST, x-request-id echoed)', async () => {
-    for (const path of [
-      '/api/local-op/auth/login',
-      '/api/local-op/auth/status',
-      '/api/local-op/embeddings/test',
-    ]) {
+    for (const path of ['/api/local-op/auth/login', '/api/local-op/auth/status']) {
       const res = await fetch(`http://127.0.0.1:${server.port}${path}`);
       expect(res.status, path).toBe(405);
       expect(res.headers.get('allow'), path).toBe('POST');
@@ -83,11 +79,7 @@ describe('local-op group over the composed listener — served natively', () => 
   });
 
   test('the family refuses a rebound Host with 403 over the composed listener', async () => {
-    for (const path of [
-      '/api/local-op/auth/set-identity',
-      '/api/local-op/auth/status',
-      '/api/local-op/embeddings/set-key',
-    ]) {
+    for (const path of ['/api/local-op/auth/set-identity', '/api/local-op/auth/status']) {
       const res = await rawRequest(server.port, path, {
         method: 'POST',
         headers: { Host: 'evil.example' },

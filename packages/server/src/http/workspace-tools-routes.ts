@@ -13,7 +13,6 @@ import {
   SavedThemeUpdateRequestSchema,
   SavedThemeUpdateSuccessSchema,
   SearchRequestSchema,
-  type SearchSource,
   SearchSuccessSchema,
   type WorkspaceSearchIntent,
   type WorkspaceSearchRanking,
@@ -331,17 +330,6 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
     return scopes.length > 0 ? scopes : undefined;
   }
 
-  function parseSemanticParam(value: unknown): boolean | undefined {
-    if (typeof value === 'boolean') return value;
-    if (value === 'true') return true;
-    if (value === 'false') return false;
-    return undefined;
-  }
-
-  function parseSearchSource(value: unknown): SearchSource {
-    return value === 'omnibar' || value === 'mcp' || value === 'http' ? value : 'http';
-  }
-
   const handleSearchGet = withValidation(
     EmptyRequestSchema,
     catchErrors(
@@ -352,8 +340,6 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
         const intent = parseSearchIntent(params.get('intent'));
         const ranking = parseSearchRanking(params.get('ranking'));
         const scopes = parseSearchScopes(params.get('scope') ?? params.get('scopes'));
-        const semanticParam = parseSemanticParam(params.get('semantic'));
-        const source = parseSearchSource(params.get('source'));
         const limitNum = limit === null ? undefined : Number(limit);
 
         if (query.length > 200) {
@@ -372,8 +358,6 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
           ranking,
           scopes,
           limit: limitNum,
-          semanticParam,
-          source,
         });
         successResponse(res, 200, SearchSuccessSchema, body, { handler: 'search-get' });
       },
@@ -391,8 +375,6 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
         const ranking = parseSearchRanking(body.ranking);
         const scopes = parseSearchScopes(body.scopes ?? body.scope);
         const limit = typeof body.limit === 'number' ? body.limit : undefined;
-        const semanticParam = parseSemanticParam(body.semantic);
-        const source = parseSearchSource(body.source);
 
         if (query.length > 200) {
           errorResponse(
@@ -410,8 +392,6 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
           ranking,
           scopes,
           limit,
-          semanticParam,
-          source,
         });
         successResponse(res, 200, SearchSuccessSchema, responseBody, { handler: 'search-post' });
       },

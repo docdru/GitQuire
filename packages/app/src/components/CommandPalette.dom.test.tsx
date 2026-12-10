@@ -217,15 +217,6 @@ describe('CommandPalette DOM behavior', () => {
     expect(requestDocPanelTabCalls).toEqual(['graph']);
   });
 
-  test('mounts the semantic notice live region before semantic mode supplies its text', async () => {
-    await renderPalette();
-
-    const region = screen.getByTestId('command-palette-semantic-notice-region');
-    expect(region.getAttribute('role')).toBe('status');
-    expect(region.getAttribute('aria-live')).toBe('polite');
-    expect(region.textContent).toBe('');
-  });
-
   test('new-file shows its shortcut and new-folder has none', async () => {
     await renderPalette();
 
