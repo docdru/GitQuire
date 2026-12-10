@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
@@ -17,14 +17,6 @@ vi.mock('../../auth/token-store.ts', async (importOriginal) => ({
 
 let projectDir: string;
 let home: string;
-
-function declareInUserConfig(host: string): void {
-  mkdirSync(join(home, '.gitquire'));
-  writeFileSync(
-    join(home, '.gitquire', 'global.yml'),
-    `git:\n  hosts:\n    ${host}:\n      provider: github\n`,
-  );
-}
 
 beforeEach(() => {
   projectDir = mkdtempSync(join(tmpdir(), 'ok-auth-command-host-'));
