@@ -19,15 +19,32 @@ import {
 
 let server: TestServer;
 
+const STATUS_SCHEMA = { type: 'object', properties: { status: { enum: ['ok'] } } };
+
+const SEED_CONFIG = [
+  'contentRules:',
+  '  frontmatter:',
+  '    enabled: true',
+  '    schemas:',
+  '      - file: ".gitquire/schemas/status.schema.json"',
+  '',
+].join('\n');
+
 beforeAll(async () => {
-  server = await createTestServer({ markdownlintEnabled: true });
+  server = await createTestServer({ seedProjectConfigYml: SEED_CONFIG });
+  mkdirSync(join(server.contentDir, '.gitquire', 'schemas'), { recursive: true });
+  writeFileSync(
+    join(server.contentDir, '.gitquire', 'schemas', 'status.schema.json'),
+    JSON.stringify(STATUS_SCHEMA),
+    'utf-8',
+  );
 }, HARNESS_BOOT_TIMEOUT_MS);
 
 afterAll(async () => {
   await server.cleanup();
 });
 
-const TABBED_BODY = '# Doc\n\n\tindented with a hard tab\n';
+const BAD_STATUS_BODY = '---\nstatus: bad\n---\n\n# Doc\n';
 
 const BACKLINK_SEED_TIMEOUT_MS = 45_000;
 
@@ -51,11 +68,11 @@ describe('GET /api/audit', () => {
   });
 
   test(
-    'returns lint + dead-link findings in one source-tagged plane',
+    'returns frontmatter + dead-link findings in one source-tagged plane',
     async () => {
       const folder = join(server.contentDir, 'audit-http');
       mkdirSync(folder, { recursive: true });
-      writeFileSync(join(folder, 'tabbed.md'), TABBED_BODY, 'utf-8');
+      writeFileSync(join(folder, 'bad-status.md'), BAD_STATUS_BODY, 'utf-8');
       writeFileSync(
         join(folder, 'linker.md'),
         '# Linker\n\nSee [[audit-http-ghost-target]].\n',
@@ -67,12 +84,12 @@ describe('GET /api/audit', () => {
         const res = await fetch(api('/api/audit'));
         expect(res.status).toBe(200);
         const body: ValidationAuditResponse = ValidationAuditResponseSchema.parse(await res.json());
-        expect(body.ran).toEqual(['markdownlint', 'links']);
+        expect(body.ran).toEqual(['frontmatter', 'links']);
 
-        const tabbed = body.files.find((f) => f.file === 'audit-http/tabbed.md');
-        const md010 = tabbed?.diagnostics.find((d) => d.code === 'MD010');
-        expect(md010).toBeDefined();
-        expect(md010?.source).toBe('markdownlint');
+        const badStatus = body.files.find((f) => f.file === 'audit-http/bad-status.md');
+        const enumFinding = badStatus?.diagnostics.find((d) => d.code === 'enum');
+        expect(enumFinding).toBeDefined();
+        expect(enumFinding?.source).toBe('frontmatter');
 
         const linker = body.files.find((f) => f.file === 'audit-http/linker.md');
         const dead = linker?.diagnostics.find((d) => d.code === 'dead-link');
@@ -183,7 +200,7 @@ describe('GET /api/audit', () => {
     async () => {
       const folder = join(server.contentDir, 'audit-counts');
       mkdirSync(folder, { recursive: true });
-      writeFileSync(join(folder, 'tabbed.md'), TABBED_BODY, 'utf-8');
+      writeFileSync(join(folder, 'bad-status.md'), BAD_STATUS_BODY, 'utf-8');
       try {
         const enumeratedRes = await fetch(api('/api/audit?path=audit-counts'));
         const countsRes = await fetch(api('/api/audit?path=audit-counts&counts=1'));
@@ -204,10 +221,10 @@ describe('GET /api/audit', () => {
         expect(counts.warningCount).toBe(enumerated.warningCount);
         expect(counts.fileCount).toBe(enumerated.fileCount);
 
-        const tabbed = counts.files.find((f) => f.file.endsWith('tabbed.md'));
-        expect(tabbed).toBeDefined();
-        expect(tabbed?.lint.warningCount).toBeGreaterThan(0);
-        expect(Object.keys(tabbed ?? {}).sort()).toEqual(['file', 'links', 'lint']);
+        const badStatus = counts.files.find((f) => f.file.endsWith('bad-status.md'));
+        expect(badStatus).toBeDefined();
+        expect(badStatus?.lint.warningCount).toBeGreaterThan(0);
+        expect(Object.keys(badStatus ?? {}).sort()).toEqual(['file', 'links', 'lint']);
       } finally {
         rmSync(folder, { recursive: true, force: true });
       }
@@ -220,7 +237,7 @@ describe('GET /api/audit', () => {
     async () => {
       const folder = join(server.contentDir, 'audit-coalesce');
       mkdirSync(folder, { recursive: true });
-      writeFileSync(join(folder, 'tabbed.md'), TABBED_BODY, 'utf-8');
+      writeFileSync(join(folder, 'bad-status.md'), BAD_STATUS_BODY, 'utf-8');
       try {
         const responses = await Promise.all([
           fetch(api('/api/audit?path=audit-coalesce&counts=1')),

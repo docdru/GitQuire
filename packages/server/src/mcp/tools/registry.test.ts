@@ -51,6 +51,8 @@ const RETIRED_TOOL_NAMES = [
   'get_preview_url',
   'preview_url',
   'share_link',
+  'lint',
+  'audit',
 ] as const;
 
 function captureRegistered(): string[] {
@@ -72,7 +74,7 @@ function captureRegistered(): string[] {
   return names;
 }
 
-describe('registerAllTools — full tool surface (SPEC.md §9.1 / AC8 + install + skills + lint + audit)', () => {
+describe('registerAllTools — full tool surface (SPEC.md §9.1 / AC8 + install + skills)', () => {
   test('registers exactly the expected number of tools', () => {
     const names = captureRegistered();
     expect(names.length).toBe(EXPECTED_TOOLS.length);

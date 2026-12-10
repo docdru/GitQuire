@@ -3,7 +3,6 @@ import { FORM_WRITE_ORIGIN } from '@gitquire/core';
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { Awareness } from 'y-protocols/awareness';
 import * as Y from 'yjs';
-import { applyLintFixes } from '../../src/editor/apply-lint-fix';
 import { installDomGlobals } from '../../src/editor/walk-currency-test-harness';
 import {
   installCmMeasurementStubs,
@@ -65,19 +64,6 @@ const CASES: WriteSurfaceCase[] = [
     name: 'frontmatter form-write',
     write: (doc, ytext) => {
       doc.transact(() => ytext.insert(0, 'SURVIVES\n'), FORM_WRITE_ORIGIN);
-    },
-  },
-  {
-    name: 'markdownlint auto-fix',
-    write: (doc, ytext) => {
-      doc.transact(() => ytext.insert(0, 'SURVIVES  \n'), 'seed-with-trailing-spaces');
-      const applied = applyLintFixes({ document: doc }, [
-        {
-          range: { start: { line: 0, character: 8 }, end: { line: 0, character: 10 } },
-          newText: '',
-        },
-      ]);
-      expect(applied).toBe(true);
     },
   },
   {

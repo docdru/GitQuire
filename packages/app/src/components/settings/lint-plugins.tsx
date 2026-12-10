@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
-import { FrontmatterPluginSection, MarkdownlintPluginSection } from './LintingSection';
+import { FrontmatterPluginSection } from './LintingSection';
 import { LINT_PLUGIN_META, type LintPluginMeta } from './lint-plugin-meta';
 
 type PluginSection = () => ReactNode;
 
 const SECTIONS: Record<LintPluginMeta['id'], PluginSection> = {
-  markdownlint: MarkdownlintPluginSection,
   frontmatter: FrontmatterPluginSection,
 };
 

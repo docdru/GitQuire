@@ -121,9 +121,6 @@ msgstr ""
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
-msgid "{0, plural, one {# option set} other {# options set}}"
-msgstr "{0, plural, zero {# خيار مضبوط} one {خيار واحد مضبوط} two {خياران مضبوطان} few {# خيارات مضبوطة} many {# خيارًا مضبوطًا} other {# خيار مضبوط}}"
-
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, zero {# إضافة} one {إضافة واحدة} two {إضافتان} few {# إضافات} many {# إضافةً} other {# إضافة}}"
 
@@ -256,9 +253,6 @@ msgstr "{count, plural, zero {# مشارك إضافي عبر المستندات}
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, zero {# مشارك إضافي} one {مشارك إضافي واحد} two {مشاركان إضافيان} few {# مشاركين إضافيين} many {# مشاركًا إضافيًا} other {# مشارك إضافي}}"
 
-msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
-msgstr "{count, plural, zero {يصلح فورًا المشكلات # التي لها إصلاح تلقائي معروف.} one {يصلح فورًا المشكلة الواحدة التي لها إصلاح تلقائي معروف.} two {يصلح فورًا المشكلتين اللتين لهما إصلاح تلقائي معروف.} few {يصلح فورًا المشكلات # التي لها إصلاح تلقائي معروف.} many {يصلح فورًا المشكلات # التي لها إصلاح تلقائي معروف.} other {يصلح فورًا المشكلات # التي لها إصلاح تلقائي معروف.}}"
-
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
 
@@ -291,9 +285,6 @@ msgstr "قبل {diffMin} دقيقة"
 
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "حجم {docName} هو {0}. يفتح GitQuire حاليًا ملفات حتى {1}."
-
-msgid "{enabledCount}/{0} on"
-msgstr "{enabledCount}/{0} مفعَّل"
 
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, zero {# خطأ} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}"
@@ -567,9 +558,6 @@ msgstr "30 ثانية"
 
 msgid "5 minutes"
 msgstr "5 دقائق"
-
-msgid "A <0>Modified</0> badge marks rules your config sets explicitly — directly, or inherited through <1>extends</1>. Unmarked rules keep their default state."
-msgstr "تشير شارة <0>معدَّل</0> إلى القواعد التي يضبطها إعدادك صراحةً — مباشرةً أو موروثةً عبر <1>extends</1>. تحتفظ القواعد غير المؤشَّرة بحالتها الافتراضية."
 
 msgid "A board needs a property that several pages share, with a few different values, such as \"status: To do\" and \"status: Done\"."
 msgstr ""
@@ -1063,18 +1051,6 @@ msgstr "تلقائي (سحب فقط) يجلب التحديثات من مستود
 msgid "Auto (Pull only) never pushes or commits your local changes. They stay only on this machine."
 msgstr "تلقائي (سحب فقط) لا يدفع تغييراتك المحلية ولا يودعها أبدًا. تبقى على هذا الجهاز فقط."
 
-msgid "Auto-fix — no problems here have an automatic fix"
-msgstr "الإصلاح التلقائي — لا توجد هنا مشكلات لها إصلاح تلقائي"
-
-msgid "Auto-fix — nothing to fix"
-msgstr "الإصلاح التلقائي — لا شيء لإصلاحه"
-
-msgid "Auto-fix ({count})"
-msgstr "الإصلاح التلقائي ({count})"
-
-msgid "Auto-fix applies only to problems with a known mechanical fix."
-msgstr "ينطبق الإصلاح التلقائي فقط على المشكلات التي لها إصلاح آلي معروف."
-
 msgid "Auto-save"
 msgstr "الحفظ التلقائي"
 
@@ -1294,9 +1270,6 @@ msgstr "مربع اختيار"
 msgid "Checked by: {0}"
 msgstr "تحقق منه: {0}"
 
-msgid "Checked pages"
-msgstr ""
-
 msgid "Checking for updates"
 msgstr "يجري التحقق من التحديثات"
 
@@ -1399,9 +1372,6 @@ msgstr "إغلاق الأخرى"
 msgid "Clusters"
 msgstr "التجمعات"
 
-msgid "Code"
-msgstr "كود"
-
 msgid "Code block"
 msgstr "كتلة كود"
 
@@ -1494,9 +1464,6 @@ msgstr "إيداع ومزامنة"
 
 msgid "Commits happen automatically"
 msgstr "تتم الإيداعات تلقائيًا"
-
-msgid "Common markdown issues — hard tabs, heading increments, list markers, and more."
-msgstr "مشكلات Markdown الشائعة — علامات الجدولة الصريحة، وتدرّج العناوين، وعلامات القوائم، وغيرها."
 
 msgid "Community"
 msgstr "المجتمع"
@@ -1704,9 +1671,6 @@ msgstr "تعذّر تكرار العنصر"
 
 msgid "Could not enable sync: {detail}"
 msgstr "تعذّر تفعيل المزامنة: {detail}"
-
-msgid "Could not fix {0} of {total} files."
-msgstr "تعذّر إصلاح {0} من أصل {total} ملفًا."
 
 msgid "Could not load templates: {templatesError}. You can still create a blank note."
 msgstr "تعذّر تحميل القوالب: {templatesError}. لا يزال بإمكانك إنشاء ملاحظة فارغة."
@@ -2011,9 +1975,6 @@ msgstr ""
 msgid "Default properties"
 msgstr "الخصائص الافتراضية"
 
-msgid "Default: <0>{0}</0>"
-msgstr "الافتراضي: <0>{0}</0>"
-
 msgid "Delete"
 msgstr "حذف"
 
@@ -2212,9 +2173,6 @@ msgstr "وثّق بنية هذا المستودع: أنشئ صفحة نظرة ع
 msgid "Documentation"
 msgstr "التوثيق"
 
-msgid "Documentation for {0} (opens in browser)"
-msgstr "توثيق {0} (يفتح في المتصفح)"
-
 msgid "Documents response did not match expected shape."
 msgstr "لم تطابق استجابة المستندات الشكل المتوقع."
 
@@ -2322,9 +2280,6 @@ msgstr "تحرير {keyName}"
 
 msgid "Edit {tag}"
 msgstr "تحرير {tag}"
-
-msgid "Edit in config file"
-msgstr "التحرير في ملف الإعداد"
 
 msgid "Edit markdown link"
 msgstr "تحرير رابط Markdown"
@@ -2771,9 +2726,6 @@ msgstr "فشل بدء تسجيل الدخول — أعد المحاولة"
 msgid "Failed to update attachment location — {detail}"
 msgstr "فشل تحديث موقع المرفقات — {detail}"
 
-msgid "Failed to update markdownlint rules"
-msgstr "فشل تحديث قواعد markdownlint"
-
 msgid "Failed to update property"
 msgstr "فشل تحديث الخاصية"
 
@@ -2893,27 +2845,6 @@ msgstr ""
 
 msgid "First page of {title}"
 msgstr ""
-
-msgid "Fix"
-msgstr "إصلاح"
-
-msgid "Fix {flatId}"
-msgstr "إصلاح {flatId}"
-
-msgid "Fixed {total, plural, one {# file} other {# files}}."
-msgstr "{total, plural, zero {لم يتم إصلاح أي ملف} one {تم إصلاح ملف واحد} two {تم إصلاح ملفين} few {تم إصلاح # ملفات} many {تم إصلاح # ملفًا} other {تم إصلاح # ملف}}."
-
-msgid "Fixing {0} of {1} files"
-msgstr "يجري إصلاح {0} من {1} ملف"
-
-msgid "Fixing {0}/{1}"
-msgstr "يجري إصلاح {0}/{1}"
-
-msgid "Fixing files stopped unexpectedly."
-msgstr "توقّف إصلاح الملفات بشكل غير متوقع."
-
-msgid "Flag common markdown issues in the editor. Powered by <0>markdownlint<1/></0>."
-msgstr "أشِر إلى مشكلات Markdown الشائعة في المحرر. مدعوم بـ <0>markdownlint<1/></0>."
 
 msgid "Fold or unfold source"
 msgstr "طيّ المصدر أو بسطه"
@@ -3153,14 +3084,8 @@ msgstr "اقتراحات العناوين"
 msgid "heading-slug"
 msgstr "heading-slug"
 
-msgid "Headings"
-msgstr "العناوين"
-
 msgid "Heads up"
 msgstr "تنبيه"
-
-msgid "Heads up: editing any rule or option here creates a <0>.markdownlint.json</0> file in your project to save your changes."
-msgstr "تنبيه: تحرير أي قاعدة أو خيار هنا ينشئ ملف <0>.markdownlint.json</0> في مشروعك لحفظ تغييراتك."
 
 msgid "Hello, world!"
 msgstr "مرحبًا بالعالم!"
@@ -3588,9 +3513,6 @@ msgstr "ملفات السمات المرتبطة غير مدعومة"
 msgid "Links"
 msgstr "الروابط"
 
-msgid "Links & images"
-msgstr "الروابط والصور"
-
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
 
@@ -3746,9 +3668,6 @@ msgstr "لا تنطبق فحوصات Markdown على هذا الملف."
 
 msgid "Markdown source"
 msgstr "مصدر Markdown"
-
-msgid "markdownlint rules"
-msgstr "قواعد markdownlint"
 
 msgid "Marked done: {text}"
 msgstr ""
@@ -4128,9 +4047,6 @@ msgstr ""
 msgid "Next source diagnostic"
 msgstr "تشخيص المصدر التالي"
 
-msgid "No <0>.markdownlint.*</0> file yet — every rule runs on the same defaults as the VS Code markdownlint extension: all on, except line length."
-msgstr "لا يوجد ملف <0>.markdownlint.*</0> بعد — تعمل كل قاعدة على الافتراضيات نفسها التي يستخدمها امتداد markdownlint في VS Code: الكل مفعّل، ما عدا طول السطر."
-
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
@@ -4323,9 +4239,6 @@ msgstr "لا استجابة"
 msgid "No results"
 msgstr "لا نتائج"
 
-msgid "No rules match your filters."
-msgstr "لا توجد قواعد تطابق مرشحاتك."
-
 msgid "No schema files in this project yet — create one to start validating."
 msgstr "لا توجد ملفات مخططات في هذا المشروع بعد — أنشئ واحدًا لبدء التحقق."
 
@@ -4379,9 +4292,6 @@ msgstr ""
 
 msgid "None"
 msgstr "لا شيء"
-
-msgid "None of these problems have an automatic fix."
-msgstr "لا يوجد لأي من هذه المشكلات إصلاح تلقائي."
 
 msgid "Not a base16 theme"
 msgstr "ليست سمة base16"
@@ -4481,9 +4391,6 @@ msgstr ""
 
 msgid "Only markdown files"
 msgstr "ملفات Markdown فقط"
-
-msgid "Only modified"
-msgstr "المعدَّل فقط"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -5316,9 +5223,6 @@ msgstr "research-note"
 msgid "Reset"
 msgstr "إعادة تعيين"
 
-msgid "Reset {0} to default"
-msgstr "إعادة تعيين {0} إلى الافتراضي"
-
 msgid "Reset {labelText} to default"
 msgstr "إعادة تعيين {labelText} إلى الافتراضي"
 
@@ -5399,12 +5303,6 @@ msgstr "الجذر"
 
 msgid "Row options"
 msgstr "خيارات الصف"
-
-msgid "Rule editing is available for the project's root markdownlint config"
-msgstr "تحرير القواعد متاح لإعداد markdownlint في جذر المشروع"
-
-msgid "Rules"
-msgstr "القواعد"
 
 msgid "Run a project audit from the Problems panel."
 msgstr "شغّل مراجعة مشروع من لوحة المشكلات."
@@ -5525,12 +5423,6 @@ msgstr "يطابق البحث أسماء الملفات والمسارات وا�
 
 msgid "Search pages"
 msgstr ""
-
-msgid "Search rules"
-msgstr "البحث في القواعد"
-
-msgid "Search rules by id, alias, or name"
-msgstr "ابحث في القواعد بالمعرّف أو الاسم المستعار أو الاسم"
 
 msgid "Search schema files by path"
 msgstr "ابحث في ملفات المخططات بالمسار"
@@ -6009,17 +5901,8 @@ msgstr "إيقاف"
 msgid "Stop emailing me"
 msgstr ""
 
-msgid "Stop fixing files"
-msgstr "إيقاف إصلاح الملفات"
-
-msgid "Stop fixing. Files already fixed stay fixed."
-msgstr "أوقف الإصلاح. تبقى الملفات المُصلَحة بالفعل كما هي."
-
 msgid "Stop presenting"
 msgstr ""
-
-msgid "Stopped fixing. Files already fixed stay fixed."
-msgstr "توقف الإصلاح. تبقى الملفات المُصلَحة بالفعل كما هي."
 
 msgid "Stopped."
 msgstr ""
@@ -6032,9 +5915,6 @@ msgstr "يتوسطه خط"
 
 msgid "Structure"
 msgstr ""
-
-msgid "Style"
-msgstr "النمط"
 
 msgid "Suggestion menu navigation"
 msgstr "التنقل في قائمة الاقتراحات"
@@ -6470,9 +6350,6 @@ msgstr ""
 
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "تظل هذه الروابط ظاهرة في «الروابط» وليست جزءًا من قائمة انتظار الإصلاح."
-
-msgid "These rules come from your project's <0>{configFile}</0> file, which fully governs linting for this project. Turn rules on or off and edit their options here; changes write back to the file."
-msgstr "تأتي هذه القواعد من ملف <0>{configFile}</0> في مشروعك، وهو الذي يحكم الفحص لهذا المشروع بالكامل. شغّل القواعد أو أوقفها وحرّر خياراتها هنا؛ وتُكتب التغييرات في الملف."
 
 msgid "Thinking…"
 msgstr "يجري التفكير…"
@@ -7152,9 +7029,6 @@ msgstr ""
 
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
-
-msgid "Whitespace"
-msgstr "المسافات البيضاء"
 
 msgid "Who should review?"
 msgstr ""

@@ -239,16 +239,6 @@ beforeAll(async () => {
           });
         case '/api/rollback':
           return Response.json({ restoredFrom: 'v1', timestamp: 't', ...appRouteFields });
-        case '/api/lint/fix':
-          return Response.json({
-            file: 'notes/a.md',
-            fixedCount: 1,
-            diagnostics: [],
-            errorCount: 0,
-            warningCount: 0,
-            ran: ['markdownlint'],
-            ...appRouteFields,
-          });
         default:
           return Response.json({ error: `unexpected route ${pathname}` }, { status: 500 });
       }
@@ -351,7 +341,6 @@ describe('a both-kept result from every write tool opens by saying the write lan
       args: { template: { path: 'guides/tpl', find: 'Body line.', replace: 'Edited line.' } },
     },
     { tool: 'restore_version', args: { document: 'notes/a', version: 'a'.repeat(40) } },
-    { tool: 'lint', args: { document: 'notes/a', fix: true } },
   ])('$tool $args', async ({ tool, args }) => {
     const result = await client.callTool({ name: tool, arguments: args });
     expect(result.isError).toBe(true);
@@ -411,7 +400,6 @@ describe('a write the server answered without an error status but reported as re
       args: { document: 'notes/a', version: 'a'.repeat(40) },
       success: /Restored/,
     },
-    { tool: 'lint', args: { document: 'notes/a', fix: true }, success: /Fixed|Applied auto-fixes/ },
   ])(
     '$tool $args opens with the refusal, not the success line',
     async ({ tool, args, success }) => {

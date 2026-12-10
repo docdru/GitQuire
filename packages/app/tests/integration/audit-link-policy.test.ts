@@ -7,7 +7,7 @@ import { awaitBacklinkIndexed, createTestServer, type TestServer } from './test-
 
 let server: TestServer;
 
-const BASE_CONFIG_YML = 'contentRules:\n  markdownlint:\n    enabled: true\n';
+const BASE_CONFIG_YML = '';
 const POLICY_OFF_CONFIG_YML = `${BASE_CONFIG_YML}validation:\n  suppressLogLinkAdvisories: false\n`;
 const POLICY_ON_CONFIG_YML = `${BASE_CONFIG_YML}validation:\n  suppressLogLinkAdvisories: true\n`;
 

@@ -154,7 +154,6 @@ describe('mapLocalTargetDiagnostics', () => {
     const state = stateOf(doc);
     expect(
       mapLocalTargetDiagnostics(state, [
-        finding({ line: 0, column: 0, source: 'markdownlint', code: 'MD010' }),
         finding({ line: 0, column: 0, source: 'frontmatter', code: 'required' }),
       ]),
     ).toHaveLength(0);

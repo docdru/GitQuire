@@ -58,12 +58,6 @@ const ORIGIN_UNDO_CONTRACT: Record<string, UndoRow> = {
     why: 'Frontmatter property-panel write to the YAML region of Y.Text; single-root, captured by no editor UndoManager, and one landing while source mode is inactive clears the source undo history on return.',
     contract: 'write-surface-undo-exclusion.test.ts, source-undo-mode-flip.test.ts',
   },
-  LINT_FIX_ORIGIN: {
-    undo: 'no-undo-manager',
-    clearsSourceUndoOnModeReturn: true,
-    why: 'Client markdownlint auto-fix writing Y.Text(source) directly; captured by no editor UndoManager. Driven from the Problems panel and the visual editor, so one can land while source mode is inactive and clear the source undo history on return.',
-    contract: 'write-surface-undo-exclusion.test.ts, source-undo-mode-flip.test.ts',
-  },
   SOURCE_PASTE_ORIGIN: {
     undo: 'no-undo-manager',
     clearsSourceUndoOnModeReturn: true,

@@ -15,7 +15,6 @@ function configWith(
   return {
     enabled: true,
     plugins: {
-      markdownlint: { enabled: false, rules: {} },
       frontmatter: { enabled, schemas },
     },
   };

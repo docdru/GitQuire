@@ -121,9 +121,6 @@ msgstr ""
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
-msgid "{0, plural, one {# option set} other {# options set}}"
-msgstr "{0, plural, other {#개 옵션을 설정했습니다}}"
-
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, other {플러그인 #개}}"
 
@@ -256,9 +253,6 @@ msgstr "{count, plural, other {다른 문서 참여자 #명 더}}"
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, other {참여자 #명 더}}"
 
-msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
-msgstr "{count, plural, other {자동 수정이 알려진 문제 #개를 즉시 수정합니다.}}"
-
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
 
@@ -291,9 +285,6 @@ msgstr "{diffMin}분 전"
 
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName}은 {0}입니다. GitQuire는 현재 최대 {1} 크기의 파일을 엽니다."
-
-msgid "{enabledCount}/{0} on"
-msgstr "{enabledCount}/{0}개 켜짐"
 
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, other {오류 #개}}"
@@ -567,9 +558,6 @@ msgstr "30초"
 
 msgid "5 minutes"
 msgstr "5분"
-
-msgid "A <0>Modified</0> badge marks rules your config sets explicitly — directly, or inherited through <1>extends</1>. Unmarked rules keep their default state."
-msgstr "<0>수정됨</0> 배지는 config가 직접 설정했거나 <1>extends</1>를 통해 상속한 규칙을 나타냅니다. 표시가 없는 규칙은 기본 상태를 유지합니다."
 
 msgid "A board needs a property that several pages share, with a few different values, such as \"status: To do\" and \"status: Done\"."
 msgstr ""
@@ -1063,18 +1051,6 @@ msgstr "자동(풀만)은 원격 git 저장소에서 업데이트를 가져와 �
 msgid "Auto (Pull only) never pushes or commits your local changes. They stay only on this machine."
 msgstr "자동(풀만)은 로컬 변경 사항을 절대 푸시하거나 커밋하지 않습니다. 이 기기에만 남습니다."
 
-msgid "Auto-fix — no problems here have an automatic fix"
-msgstr "자동 수정, 여기에는 자동 수정 가능한 문제가 없습니다"
-
-msgid "Auto-fix — nothing to fix"
-msgstr "자동 수정, 수정할 항목이 없습니다"
-
-msgid "Auto-fix ({count})"
-msgstr "자동 수정 ({count})"
-
-msgid "Auto-fix applies only to problems with a known mechanical fix."
-msgstr "자동 수정은 기계적으로 수정할 수 있는 문제가 알려진 경우에만 적용됩니다."
-
 msgid "Auto-save"
 msgstr "자동 저장"
 
@@ -1294,9 +1270,6 @@ msgstr "체크박스"
 msgid "Checked by: {0}"
 msgstr "확인한 사람: {0}"
 
-msgid "Checked pages"
-msgstr ""
-
 msgid "Checking for updates"
 msgstr "업데이트 확인 중"
 
@@ -1399,9 +1372,6 @@ msgstr "다른 항목 닫기"
 msgid "Clusters"
 msgstr "클러스터"
 
-msgid "Code"
-msgstr "코드"
-
 msgid "Code block"
 msgstr "코드 블록"
 
@@ -1494,9 +1464,6 @@ msgstr "커밋하고 동기화"
 
 msgid "Commits happen automatically"
 msgstr "커밋은 자동으로 생성됩니다."
-
-msgid "Common markdown issues — hard tabs, heading increments, list markers, and more."
-msgstr "일반적인 Markdown 문제, 하드 탭, 제목 단계, 목록 마커 등을 표시합니다."
 
 msgid "Community"
 msgstr "커뮤니티"
@@ -1704,9 +1671,6 @@ msgstr "항목을 복제하지 못했습니다"
 
 msgid "Could not enable sync: {detail}"
 msgstr "동기화를 활성화할 수 없습니다: {detail}"
-
-msgid "Could not fix {0} of {total} files."
-msgstr "{0}/{total}개 파일을 수정하지 못했습니다."
 
 msgid "Could not load templates: {templatesError}. You can still create a blank note."
 msgstr "템플릿을 불러오지 못했습니다: {templatesError}. 빈 노트는 계속 만들 수 있습니다."
@@ -2011,9 +1975,6 @@ msgstr ""
 msgid "Default properties"
 msgstr "기본 속성"
 
-msgid "Default: <0>{0}</0>"
-msgstr "기본값: <0>{0}</0>"
-
 msgid "Delete"
 msgstr "삭제"
 
@@ -2212,9 +2173,6 @@ msgstr "이 리포지토리의 아키텍처를 문서화합니다. 개요 페이
 msgid "Documentation"
 msgstr "문서"
 
-msgid "Documentation for {0} (opens in browser)"
-msgstr "{0} 문서(브라우저에서 열림)"
-
 msgid "Documents response did not match expected shape."
 msgstr "문서 응답이 예상한 형식과 일치하지 않습니다."
 
@@ -2322,9 +2280,6 @@ msgstr "{keyName} 편집"
 
 msgid "Edit {tag}"
 msgstr "{tag} 편집"
-
-msgid "Edit in config file"
-msgstr "config 파일에서 편집"
 
 msgid "Edit markdown link"
 msgstr "Markdown 링크 편집"
@@ -2771,9 +2726,6 @@ msgstr "로그인을 시작하지 못했습니다. 다시 시도하세요"
 msgid "Failed to update attachment location — {detail}"
 msgstr "첨부 파일 위치를 업데이트하지 못했습니다: {detail}"
 
-msgid "Failed to update markdownlint rules"
-msgstr "markdownlint 규칙을 업데이트하지 못했습니다"
-
 msgid "Failed to update property"
 msgstr "속성 업데이트 실패"
 
@@ -2893,27 +2845,6 @@ msgstr ""
 
 msgid "First page of {title}"
 msgstr ""
-
-msgid "Fix"
-msgstr "수정"
-
-msgid "Fix {flatId}"
-msgstr "{flatId} 수정"
-
-msgid "Fixed {total, plural, one {# file} other {# files}}."
-msgstr "{total, plural, other {파일 #개}}를 수정했습니다."
-
-msgid "Fixing {0} of {1} files"
-msgstr "{1}개 파일 중 {0}개 수정 중"
-
-msgid "Fixing {0}/{1}"
-msgstr "{0}/{1} 수정 중"
-
-msgid "Fixing files stopped unexpectedly."
-msgstr "파일 수정이 예기치 않게 중지되었습니다."
-
-msgid "Flag common markdown issues in the editor. Powered by <0>markdownlint<1/></0>."
-msgstr "편집기에서 일반적인 Markdown 문제를 감지합니다. <0>markdownlint<1/></0>가 제공합니다."
 
 msgid "Fold or unfold source"
 msgstr "소스 접기 또는 펼치기"
@@ -3153,14 +3084,8 @@ msgstr "제목 제안"
 msgid "heading-slug"
 msgstr "heading-slug"
 
-msgid "Headings"
-msgstr "제목"
-
 msgid "Heads up"
 msgstr "알림"
-
-msgid "Heads up: editing any rule or option here creates a <0>.markdownlint.json</0> file in your project to save your changes."
-msgstr "주의: 여기서 규칙이나 옵션을 편집하면 변경사항을 저장할 <0>.markdownlint.json</0> 파일이 프로젝트에 생성됩니다."
 
 msgid "Hello, world!"
 msgstr "안녕하세요, 여러분!"
@@ -3588,9 +3513,6 @@ msgstr "연결된 테마 파일은 지원되지 않습니다"
 msgid "Links"
 msgstr "링크"
 
-msgid "Links & images"
-msgstr "링크 및 이미지"
-
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
 
@@ -3746,9 +3668,6 @@ msgstr "Markdown 검사는 이 파일에 적용되지 않습니다."
 
 msgid "Markdown source"
 msgstr "Markdown 소스"
-
-msgid "markdownlint rules"
-msgstr "markdownlint 규칙"
 
 msgid "Marked done: {text}"
 msgstr ""
@@ -4128,9 +4047,6 @@ msgstr ""
 msgid "Next source diagnostic"
 msgstr "다음 소스 진단으로 이동"
 
-msgid "No <0>.markdownlint.*</0> file yet — every rule runs on the same defaults as the VS Code markdownlint extension: all on, except line length."
-msgstr "아직 <0>.markdownlint.*</0> 파일이 없습니다. 모든 규칙은 VS Code markdownlint 확장과 같은 기본값으로 실행됩니다. 줄 길이를 제외한 모든 규칙이 켜져 있습니다."
-
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
@@ -4323,9 +4239,6 @@ msgstr "응답 없음"
 msgid "No results"
 msgstr "결과 없음"
 
-msgid "No rules match your filters."
-msgstr "필터와 일치하는 규칙 없음."
-
 msgid "No schema files in this project yet — create one to start validating."
 msgstr "이 프로젝트에 스키마 파일이 아직 없습니다. 하나를 만들면 검증을 시작합니다."
 
@@ -4379,9 +4292,6 @@ msgstr ""
 
 msgid "None"
 msgstr "없음"
-
-msgid "None of these problems have an automatic fix."
-msgstr "이 문제들에는 자동 수정이 없습니다."
 
 msgid "Not a base16 theme"
 msgstr "base16 테마가 아님"
@@ -4481,9 +4391,6 @@ msgstr ""
 
 msgid "Only markdown files"
 msgstr "Markdown 파일만"
-
-msgid "Only modified"
-msgstr "수정된 항목만"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -5316,9 +5223,6 @@ msgstr "research-note"
 msgid "Reset"
 msgstr "초기화"
 
-msgid "Reset {0} to default"
-msgstr "{0} 기본값으로 초기화"
-
 msgid "Reset {labelText} to default"
 msgstr "기본값으로 {labelText} 재설정"
 
@@ -5399,12 +5303,6 @@ msgstr "루트"
 
 msgid "Row options"
 msgstr "행 옵션"
-
-msgid "Rule editing is available for the project's root markdownlint config"
-msgstr "프로젝트 루트 markdownlint 구성에서 규칙을 편집할 수 있습니다"
-
-msgid "Rules"
-msgstr "규칙"
 
 msgid "Run a project audit from the Problems panel."
 msgstr "Problems 패널에서 프로젝트 감사를 실행합니다."
@@ -5525,12 +5423,6 @@ msgstr "파일 이름, 경로 및 폴더를 검색합니다. 파일을 열면 �
 
 msgid "Search pages"
 msgstr ""
-
-msgid "Search rules"
-msgstr "규칙 검색"
-
-msgid "Search rules by id, alias, or name"
-msgstr "ID, 별칭 또는 이름으로 규칙 검색"
 
 msgid "Search schema files by path"
 msgstr "경로로 스키마 파일 검색"
@@ -6009,17 +5901,8 @@ msgstr "중지"
 msgid "Stop emailing me"
 msgstr ""
 
-msgid "Stop fixing files"
-msgstr "파일 수정 중지"
-
-msgid "Stop fixing. Files already fixed stay fixed."
-msgstr "수정을 중지합니다. 이미 수정한 파일은 그대로 유지됩니다."
-
 msgid "Stop presenting"
 msgstr ""
-
-msgid "Stopped fixing. Files already fixed stay fixed."
-msgstr "수정을 중지했습니다. 이미 수정된 파일은 그대로 유지됩니다."
 
 msgid "Stopped."
 msgstr ""
@@ -6032,9 +5915,6 @@ msgstr "취소선"
 
 msgid "Structure"
 msgstr ""
-
-msgid "Style"
-msgstr "스타일"
 
 msgid "Suggestion menu navigation"
 msgstr "제안 메뉴 탐색"
@@ -6470,9 +6350,6 @@ msgstr ""
 
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "이 링크는 링크 패널에 계속 표시되며 수정 대기열에는 포함되지 않습니다."
-
-msgid "These rules come from your project's <0>{configFile}</0> file, which fully governs linting for this project. Turn rules on or off and edit their options here; changes write back to the file."
-msgstr "이 규칙은 프로젝트의 <0>{configFile}</0> 파일에서 가져오며, 이 파일이 프로젝트의 linting을 완전히 관리합니다. 여기서 규칙을 켜거나 끄고 옵션을 편집하면 파일에 다시 기록됩니다."
 
 msgid "Thinking…"
 msgstr "생각 중…"
@@ -7152,9 +7029,6 @@ msgstr ""
 
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
-
-msgid "Whitespace"
-msgstr "공백"
 
 msgid "Who should review?"
 msgstr ""

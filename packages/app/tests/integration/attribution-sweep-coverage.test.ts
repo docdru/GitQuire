@@ -31,7 +31,6 @@ const REQUIRED_HANDLERS = [
   'handleDuplicatePath',
   'handleTrashCleanup',
   'handleUploadAsset',
-  'handleLintFix',
 ];
 
 const EXEMPT_HANDLERS = new Set([
@@ -62,11 +61,8 @@ const EXEMPT_HANDLERS = new Set([
   'handleSavedTheme',
   'handleTemplate',
   'handleGetLintConfig',
-  'handleWriteMarkdownlintRule',
   'handleWriteFrontmatterSchema',
   'handleFrontmatterSchemasList',
-  'handleLintDoc',
-  'handleLintAudit',
   'handleAudit',
   'handleTemplateImport',
   'handleTemplatesList',

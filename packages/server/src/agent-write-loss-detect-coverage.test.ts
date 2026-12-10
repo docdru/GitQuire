@@ -42,7 +42,7 @@ describe('agent-write loss-detect coverage', () => {
         .getDescendantsOfKind(SyntaxKind.CallExpression)
         .filter((c) => calleeName(c) === 'applyAgentMarkdownWrite'),
     );
-    expect(spineCalls.length).toBeGreaterThanOrEqual(5);
+    expect(spineCalls.length).toBeGreaterThanOrEqual(4);
     const missing = spineCalls
       .filter((c) => !threadsLossDetect(c))
       .map((c) => `${basename(c.getSourceFile().getFilePath())}:${c.getStartLineNumber()}`);

@@ -98,32 +98,15 @@ describe('CC1 broadcast — L1 integration', () => {
       server.port,
       new Set(['files', 'lint-config']),
     );
-    const markdownlintFile = join(server.contentDir, '.markdownlint.json');
     const schemaFile = `.gitquire/schemas/cc1-${crypto.randomUUID()}.schema.json`;
     const schemaPath = join(server.contentDir, schemaFile);
     try {
       await waitForSync(provider);
-      const lintBefore = Math.max(
-        0,
-        ...signals.filter((signal) => signal.ch === 'lint-config').map((signal) => signal.seq),
-      );
-      const markdown = await fetch(`http://127.0.0.1:${server.port}/api/lint/markdownlint-config`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ruleId: 'MD012', value: false }),
-      });
-      expect(markdown.status).toBe(200);
-      await pollUntil(
-        () => signals.some((signal) => signal.ch === 'lint-config' && signal.seq > lintBefore),
-        5_000,
-        20,
-      );
-
       const filesBefore = Math.max(
         0,
         ...signals.filter((signal) => signal.ch === 'files').map((signal) => signal.seq),
       );
-      const nextLintBefore = Math.max(
+      const lintBefore = Math.max(
         0,
         ...signals.filter((signal) => signal.ch === 'lint-config').map((signal) => signal.seq),
       );
@@ -139,7 +122,7 @@ describe('CC1 broadcast — L1 integration', () => {
       await pollUntil(
         () =>
           signals.some((signal) => signal.ch === 'files' && signal.seq > filesBefore) &&
-          signals.some((signal) => signal.ch === 'lint-config' && signal.seq > nextLintBefore),
+          signals.some((signal) => signal.ch === 'lint-config' && signal.seq > lintBefore),
         5_000,
         20,
       );
@@ -150,7 +133,7 @@ describe('CC1 broadcast — L1 integration', () => {
         Math.max(
           ...signals.filter((signal) => signal.ch === 'lint-config').map((signal) => signal.seq),
         ),
-      ).toBeGreaterThan(nextLintBefore);
+      ).toBeGreaterThan(lintBefore);
 
       const filesBeforeCleanup = Math.max(
         0,
@@ -169,8 +152,6 @@ describe('CC1 broadcast — L1 integration', () => {
         'the schema-removal files signal before provider teardown',
       );
     } finally {
-      rmSync(markdownlintFile, { force: true });
-      await rereadFromDisk(server);
       rmSync(schemaPath, { force: true });
       await rereadFromDisk(server);
       destroy();

@@ -121,9 +121,6 @@ msgstr "{0, plural, one {# more} other {# more}}"
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr "{0, plural, one {# open item} other {# open items}}"
 
-msgid "{0, plural, one {# option set} other {# options set}}"
-msgstr "{0, plural, one {# option set} other {# options set}}"
-
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, one {# plugin} other {# plugins}}"
 
@@ -256,9 +253,6 @@ msgstr "{count, plural, one {# more cross-doc participant} other {# more cross-d
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, one {# more participant} other {# more participants}}"
 
-msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
-msgstr "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
-
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr "{count, plural, one {linked from # page} other {linked from # pages}}"
 
@@ -291,9 +285,6 @@ msgstr "{diffMin}m ago"
 
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName} is {0}. GitQuire currently opens files up to {1}."
-
-msgid "{enabledCount}/{0} on"
-msgstr "{enabledCount}/{0} on"
 
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, one {# error} other {# errors}}"
@@ -567,9 +558,6 @@ msgstr "30 seconds"
 
 msgid "5 minutes"
 msgstr "5 minutes"
-
-msgid "A <0>Modified</0> badge marks rules your config sets explicitly — directly, or inherited through <1>extends</1>. Unmarked rules keep their default state."
-msgstr "A <0>Modified</0> badge marks rules your config sets explicitly — directly, or inherited through <1>extends</1>. Unmarked rules keep their default state."
 
 msgid "A board needs a property that several pages share, with a few different values, such as \"status: To do\" and \"status: Done\"."
 msgstr "A board needs a property that several pages share, with a few different values, such as \"status: To do\" and \"status: Done\"."
@@ -1063,18 +1051,6 @@ msgstr "Auto (Pull only) fetches updates from your remote git repository and fas
 msgid "Auto (Pull only) never pushes or commits your local changes. They stay only on this machine."
 msgstr "Auto (Pull only) never pushes or commits your local changes. They stay only on this machine."
 
-msgid "Auto-fix — no problems here have an automatic fix"
-msgstr "Auto-fix — no problems here have an automatic fix"
-
-msgid "Auto-fix — nothing to fix"
-msgstr "Auto-fix — nothing to fix"
-
-msgid "Auto-fix ({count})"
-msgstr "Auto-fix ({count})"
-
-msgid "Auto-fix applies only to problems with a known mechanical fix."
-msgstr "Auto-fix applies only to problems with a known mechanical fix."
-
 msgid "Auto-save"
 msgstr "Auto-save"
 
@@ -1294,9 +1270,6 @@ msgstr "Checkbox"
 msgid "Checked by: {0}"
 msgstr "Checked by: {0}"
 
-msgid "Checked pages"
-msgstr "Checked pages"
-
 msgid "Checking for updates"
 msgstr "Checking for updates"
 
@@ -1399,9 +1372,6 @@ msgstr "Close others"
 msgid "Clusters"
 msgstr "Clusters"
 
-msgid "Code"
-msgstr "Code"
-
 msgid "Code block"
 msgstr "Code block"
 
@@ -1494,9 +1464,6 @@ msgstr "Commit and sync"
 
 msgid "Commits happen automatically"
 msgstr "Commits happen automatically"
-
-msgid "Common markdown issues — hard tabs, heading increments, list markers, and more."
-msgstr "Common markdown issues — hard tabs, heading increments, list markers, and more."
 
 msgid "Community"
 msgstr "Community"
@@ -1704,9 +1671,6 @@ msgstr "Could not duplicate item"
 
 msgid "Could not enable sync: {detail}"
 msgstr "Could not enable sync: {detail}"
-
-msgid "Could not fix {0} of {total} files."
-msgstr "Could not fix {0} of {total} files."
 
 msgid "Could not load templates: {templatesError}. You can still create a blank note."
 msgstr "Could not load templates: {templatesError}. You can still create a blank note."
@@ -2011,9 +1975,6 @@ msgstr "Day"
 msgid "Default properties"
 msgstr "Default properties"
 
-msgid "Default: <0>{0}</0>"
-msgstr "Default: <0>{0}</0>"
-
 msgid "Delete"
 msgstr "Delete"
 
@@ -2212,9 +2173,6 @@ msgstr "Document the architecture of this repo: create an overview page that lin
 msgid "Documentation"
 msgstr "Documentation"
 
-msgid "Documentation for {0} (opens in browser)"
-msgstr "Documentation for {0} (opens in browser)"
-
 msgid "Documents response did not match expected shape."
 msgstr "Documents response did not match expected shape."
 
@@ -2322,9 +2280,6 @@ msgstr "Edit {keyName}"
 
 msgid "Edit {tag}"
 msgstr "Edit {tag}"
-
-msgid "Edit in config file"
-msgstr "Edit in config file"
 
 msgid "Edit markdown link"
 msgstr "Edit markdown link"
@@ -2771,9 +2726,6 @@ msgstr "Failed to start sign-in — try again"
 msgid "Failed to update attachment location — {detail}"
 msgstr "Failed to update attachment location — {detail}"
 
-msgid "Failed to update markdownlint rules"
-msgstr "Failed to update markdownlint rules"
-
 msgid "Failed to update property"
 msgstr "Failed to update property"
 
@@ -2893,27 +2845,6 @@ msgstr "First page of {name}"
 
 msgid "First page of {title}"
 msgstr "First page of {title}"
-
-msgid "Fix"
-msgstr "Fix"
-
-msgid "Fix {flatId}"
-msgstr "Fix {flatId}"
-
-msgid "Fixed {total, plural, one {# file} other {# files}}."
-msgstr "Fixed {total, plural, one {# file} other {# files}}."
-
-msgid "Fixing {0} of {1} files"
-msgstr "Fixing {0} of {1} files"
-
-msgid "Fixing {0}/{1}"
-msgstr "Fixing {0}/{1}"
-
-msgid "Fixing files stopped unexpectedly."
-msgstr "Fixing files stopped unexpectedly."
-
-msgid "Flag common markdown issues in the editor. Powered by <0>markdownlint<1/></0>."
-msgstr "Flag common markdown issues in the editor. Powered by <0>markdownlint<1/></0>."
 
 msgid "Fold or unfold source"
 msgstr "Fold or unfold source"
@@ -3153,14 +3084,8 @@ msgstr "Heading suggestions"
 msgid "heading-slug"
 msgstr "heading-slug"
 
-msgid "Headings"
-msgstr "Headings"
-
 msgid "Heads up"
 msgstr "Heads up"
-
-msgid "Heads up: editing any rule or option here creates a <0>.markdownlint.json</0> file in your project to save your changes."
-msgstr "Heads up: editing any rule or option here creates a <0>.markdownlint.json</0> file in your project to save your changes."
 
 msgid "Hello, world!"
 msgstr "Hello, world!"
@@ -3588,9 +3513,6 @@ msgstr "Linked theme files aren’t supported"
 msgid "Links"
 msgstr "Links"
 
-msgid "Links & images"
-msgstr "Links & images"
-
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr "Links to pages that do not exist. Choose a page to open it and fix the link there."
 
@@ -3746,9 +3668,6 @@ msgstr "Markdown checks do not apply to this file."
 
 msgid "Markdown source"
 msgstr "Markdown source"
-
-msgid "markdownlint rules"
-msgstr "markdownlint rules"
 
 msgid "Marked done: {text}"
 msgstr "Marked done: {text}"
@@ -4128,9 +4047,6 @@ msgstr "Next slide"
 msgid "Next source diagnostic"
 msgstr "Next source diagnostic"
 
-msgid "No <0>.markdownlint.*</0> file yet — every rule runs on the same defaults as the VS Code markdownlint extension: all on, except line length."
-msgstr "No <0>.markdownlint.*</0> file yet — every rule runs on the same defaults as the VS Code markdownlint extension: all on, except line length."
-
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 
@@ -4323,9 +4239,6 @@ msgstr "no response"
 msgid "No results"
 msgstr "No results"
 
-msgid "No rules match your filters."
-msgstr "No rules match your filters."
-
 msgid "No schema files in this project yet — create one to start validating."
 msgstr "No schema files in this project yet — create one to start validating."
 
@@ -4379,9 +4292,6 @@ msgstr "Nobody with this GitHub username uses this wiki."
 
 msgid "None"
 msgstr "None"
-
-msgid "None of these problems have an automatic fix."
-msgstr "None of these problems have an automatic fix."
 
 msgid "Not a base16 theme"
 msgstr "Not a base16 theme"
@@ -4481,9 +4391,6 @@ msgstr "Only maintainers of {repo} can change these settings."
 
 msgid "Only markdown files"
 msgstr "Only markdown files"
-
-msgid "Only modified"
-msgstr "Only modified"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
@@ -5316,9 +5223,6 @@ msgstr "research-note"
 msgid "Reset"
 msgstr "Reset"
 
-msgid "Reset {0} to default"
-msgstr "Reset {0} to default"
-
 msgid "Reset {labelText} to default"
 msgstr "Reset {labelText} to default"
 
@@ -5399,12 +5303,6 @@ msgstr "root"
 
 msgid "Row options"
 msgstr "Row options"
-
-msgid "Rule editing is available for the project's root markdownlint config"
-msgstr "Rule editing is available for the project's root markdownlint config"
-
-msgid "Rules"
-msgstr "Rules"
 
 msgid "Run a project audit from the Problems panel."
 msgstr "Run a project audit from the Problems panel."
@@ -5525,12 +5423,6 @@ msgstr "Search matches file names, paths, and folders. Open a file to search its
 
 msgid "Search pages"
 msgstr "Search pages"
-
-msgid "Search rules"
-msgstr "Search rules"
-
-msgid "Search rules by id, alias, or name"
-msgstr "Search rules by id, alias, or name"
 
 msgid "Search schema files by path"
 msgstr "Search schema files by path"
@@ -6009,17 +5901,8 @@ msgstr "Stop"
 msgid "Stop emailing me"
 msgstr "Stop emailing me"
 
-msgid "Stop fixing files"
-msgstr "Stop fixing files"
-
-msgid "Stop fixing. Files already fixed stay fixed."
-msgstr "Stop fixing. Files already fixed stay fixed."
-
 msgid "Stop presenting"
 msgstr "Stop presenting"
-
-msgid "Stopped fixing. Files already fixed stay fixed."
-msgstr "Stopped fixing. Files already fixed stay fixed."
 
 msgid "Stopped."
 msgstr "Stopped."
@@ -6032,9 +5915,6 @@ msgstr "Strikethrough"
 
 msgid "Structure"
 msgstr "Structure"
-
-msgid "Style"
-msgstr "Style"
 
 msgid "Suggestion menu navigation"
 msgstr "Suggestion menu navigation"
@@ -6470,9 +6350,6 @@ msgstr "There is no address waiting for a code."
 
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "These links remain visible in Links and are not part of the repair queue."
-
-msgid "These rules come from your project's <0>{configFile}</0> file, which fully governs linting for this project. Turn rules on or off and edit their options here; changes write back to the file."
-msgstr "These rules come from your project's <0>{configFile}</0> file, which fully governs linting for this project. Turn rules on or off and edit their options here; changes write back to the file."
 
 msgid "Thinking…"
 msgstr "Thinking…"
@@ -7152,9 +7029,6 @@ msgstr "Where to ask"
 
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr "Where you are mentioned in the text of a page. These do not notify you."
-
-msgid "Whitespace"
-msgstr "Whitespace"
 
 msgid "Who should review?"
 msgstr "Who should review?"

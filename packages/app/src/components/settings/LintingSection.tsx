@@ -10,7 +10,7 @@ import {
   summarizeAppliesTo,
 } from '@gitquire/core/markdown/lint';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { ArrowUpRight, Plus, SquarePen, Trash2 } from 'lucide-react';
+import { Plus, SquarePen, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { DeleteConfirmationDialog } from '@/components/DeleteConfirmationDialog';
@@ -36,7 +36,6 @@ import { countMatchingDocs } from './applies-to-folder-globs';
 import { AppliesToFolderPicker } from './applies-to-folder-picker';
 import { indexGlobProblemsByFile, parseAppliesToGlobProblem } from './applies-to-glob-problems';
 import { LINT_PLUGIN_META } from './lint-plugin-meta';
-import { MarkdownlintRuleBrowser } from './markdownlint-rule-browser';
 import { PluginBetaBadge } from './PluginBetaBadge';
 import { notifyPluginEnabled } from './plugin-enabled-notice';
 import { SettingsSectionHeader } from './SettingsSectionHeader';
@@ -69,12 +68,6 @@ function pluginEnabledPatch(id: LintPluginId, enabled: boolean): ConfigPatch['co
 
 function PluginManageDescription({ id }: { id: LintPluginId }) {
   switch (id) {
-    case 'markdownlint':
-      return (
-        <Trans>
-          Common markdown issues — hard tabs, heading increments, list markers, and more.
-        </Trans>
-      );
     case 'frontmatter':
       return (
         <Trans>
@@ -214,42 +207,6 @@ function pluginDocUrl(id: LintPluginId): string | undefined {
 
 function pluginIsBeta(id: LintPluginId): boolean {
   return LINT_PLUGIN_META.find((plugin) => plugin.id === id)?.beta === true;
-}
-
-export function MarkdownlintPluginSection({
-  initialRuleQuery,
-}: {
-  initialRuleQuery?: { query: string; nonce: number } | null;
-} = {}) {
-  return (
-    <section
-      aria-labelledby="settings-plugin-markdownlint-title"
-      className="space-y-4"
-      data-testid="settings-plugin-markdownlint"
-    >
-      <SettingsSectionHeader
-        titleId="settings-plugin-markdownlint-title"
-        title="markdownlint"
-        scope="project"
-        docUrl={pluginDocUrl('markdownlint')}
-      >
-        <Trans>
-          Flag common markdown issues in the editor. Powered by{' '}
-          <a
-            href="https://github.com/DavidAnson/markdownlint"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 text-primary underline-offset-2 hover:underline"
-          >
-            markdownlint
-            <ArrowUpRight aria-hidden className="size-3" />
-          </a>
-          .
-        </Trans>
-      </SettingsSectionHeader>
-      <MarkdownlintRuleBrowser initialRuleQuery={initialRuleQuery} />
-    </section>
-  );
 }
 
 function appliesToList(appliesTo: FrontmatterSchemaMapping['appliesTo']): string[] {

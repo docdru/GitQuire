@@ -1,4 +1,3 @@
-import { MARKDOWNLINT_RULE_CATALOG } from '@gitquire/core';
 import type { MessageDescriptor } from '@lingui/core';
 import { describe, expect, test, vi } from 'vitest';
 import { matchesCommandQuery } from '@/components/command-palette-search';
@@ -8,16 +7,9 @@ import type { SidebarGroup } from './settings-sidebar-types';
 
 const translate = (message: { id?: string }) => message.id ?? '';
 
-function groupsFixture(opts: {
-  projectEnabled?: boolean;
-  markdownlintVisible?: boolean;
-  themeVisible?: boolean;
-}): SidebarGroup[] {
-  const { projectEnabled = true, markdownlintVisible = true, themeVisible = true } = opts;
-  const pluginItems = [
-    ...(markdownlintVisible ? [{ id: 'plugin:markdownlint', label: 'markdownlint' }] : []),
-    ...(themeVisible ? [{ id: 'plugin:theme', label: 'Themes' }] : []),
-  ];
+function groupsFixture(opts: { projectEnabled?: boolean; themeVisible?: boolean }): SidebarGroup[] {
+  const { projectEnabled = true, themeVisible = true } = opts;
+  const pluginItems = themeVisible ? [{ id: 'plugin:theme', label: 'Themes' }] : [];
   return [
     {
       id: 'user',
@@ -220,49 +212,12 @@ describe('buildSettingsSearchIndex', () => {
     });
     expect(withoutTheme.some((e) => e.targetField === 'appearance.colorThemeLight')).toBe(false);
   });
-
-  test('markdownlint rules indexed only when the panel is visible (disabled plugin excluded)', () => {
-    const enabled = buildSettingsSearchIndex({
-      groups: groupsFixture({ markdownlintVisible: true }),
-      translate,
-    });
-    const ruleEntries = enabled.filter((e) => e.kind === 'rule');
-    expect(ruleEntries.length).toBe(MARKDOWNLINT_RULE_CATALOG.length);
-    expect(ruleEntries.every((e) => e.sectionId === 'plugin:markdownlint')).toBe(true);
-
-    const disabled = buildSettingsSearchIndex({
-      groups: groupsFixture({ markdownlintVisible: false }),
-      translate,
-    });
-    expect(disabled.some((e) => e.kind === 'rule')).toBe(false);
-  });
-
-  test('a rule entry carries id + alias + aliases as keywords', () => {
-    const entries = buildSettingsSearchIndex({ groups: groupsFixture({}), translate });
-    const sample = MARKDOWNLINT_RULE_CATALOG[0];
-    const entry = entries.find((e) => e.kind === 'rule' && e.ruleId === sample.id);
-    expect(entry).toBeDefined();
-    expect(entry?.keywords).toContain(sample.id);
-    expect(entry?.keywords).toContain(sample.alias);
-    for (const alias of sample.aliases) {
-      expect(entry?.keywords).toContain(alias);
-    }
-  });
 });
 
 describe('buildSettingsSearchIndex + matchesCommandQuery', () => {
   const entries = buildSettingsSearchIndex({ groups: groupsFixture({}), translate });
   const find = (query: string) =>
     entries.filter((entry) => matchesCommandQuery(entry.label, query, entry.keywords));
-
-  test('a markdownlint rule is found by upstream name, id (case-insensitive), and alias', () => {
-    const md013 = MARKDOWNLINT_RULE_CATALOG.find((rule) => rule.id === 'MD013');
-    expect(md013).toBeDefined();
-    if (!md013) return;
-    expect(find(md013.name).some((e) => e.ruleId === 'MD013')).toBe(true);
-    expect(find('md013').some((e) => e.ruleId === 'MD013')).toBe(true);
-    expect(find(md013.alias).some((e) => e.ruleId === 'MD013')).toBe(true);
-  });
 
   test('a section is found by its label', () => {
     expect(find('Sync').some((e) => e.kind === 'section' && e.sectionId === 'sync')).toBe(true);

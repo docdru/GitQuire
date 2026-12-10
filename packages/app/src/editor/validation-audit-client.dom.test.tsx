@@ -42,9 +42,9 @@ const deadLink = {
 const lintFinding = {
   range: { start: { line: 1, character: 0 }, end: { line: 1, character: 1 } },
   severity: 'warning' as const,
-  source: 'markdownlint',
-  code: 'MD010',
-  message: 'Hard tabs',
+  source: 'frontmatter',
+  code: 'required',
+  message: 'Missing title',
 };
 
 describe('runValidationAudit', () => {

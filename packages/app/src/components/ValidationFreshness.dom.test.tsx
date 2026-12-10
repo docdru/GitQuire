@@ -156,9 +156,9 @@ describe('ValidationFreshness', () => {
             {
               range: { start: { line: 0, character: 0 }, end: { line: 0, character: 0 } },
               severity: 'warning',
-              source: 'markdownlint',
-              code: 'MD010',
-              message: 'Hard tabs',
+              source: 'frontmatter',
+              code: 'required',
+              message: 'Missing title',
             },
           ],
         },

@@ -121,9 +121,6 @@ msgstr ""
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
-msgid "{0, plural, one {# option set} other {# options set}}"
-msgstr "{0, plural, other {# opsi disetel}}"
-
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, other {# plugin}}"
 
@@ -256,9 +253,6 @@ msgstr "{count, plural, other {# peserta lagi dari dokumen lain}}"
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, other {# peserta lagi}}"
 
-msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
-msgstr "{count, plural, other {Langsung memperbaiki # masalah yang punya perbaikan otomatis yang diketahui.}}"
-
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
 
@@ -291,9 +285,6 @@ msgstr "{diffMin} mnt lalu"
 
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName} berukuran {0}. Saat ini GitQuire membuka berkas hingga {1}."
-
-msgid "{enabledCount}/{0} on"
-msgstr "{enabledCount}/{0} aktif"
 
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, other {# galat}}"
@@ -563,9 +554,6 @@ msgstr "30 detik"
 
 msgid "5 minutes"
 msgstr "5 menit"
-
-msgid "A <0>Modified</0> badge marks rules your config sets explicitly — directly, or inherited through <1>extends</1>. Unmarked rules keep their default state."
-msgstr "Lencana <0>Diubah</0> menandai aturan yang disetel konfigurasi Anda secara eksplisit — langsung, atau diwarisi lewat <1>extends</1>. Aturan tanpa lencana tetap pada keadaan bawaannya."
 
 msgid "A board needs a property that several pages share, with a few different values, such as \"status: To do\" and \"status: Done\"."
 msgstr ""
@@ -1059,18 +1047,6 @@ msgstr "Otomatis (hanya Pull) mengambil pembaruan dari repositori git remote And
 msgid "Auto (Pull only) never pushes or commits your local changes. They stay only on this machine."
 msgstr "Otomatis (hanya Pull) tidak pernah melakukan push atau commit perubahan lokal Anda. Semuanya tetap hanya di mesin ini."
 
-msgid "Auto-fix — no problems here have an automatic fix"
-msgstr "Perbaikan otomatis — tidak ada masalah di sini yang punya perbaikan otomatis"
-
-msgid "Auto-fix — nothing to fix"
-msgstr "Perbaikan otomatis — tidak ada yang perlu diperbaiki"
-
-msgid "Auto-fix ({count})"
-msgstr "Perbaikan otomatis ({count})"
-
-msgid "Auto-fix applies only to problems with a known mechanical fix."
-msgstr "Perbaikan otomatis hanya berlaku untuk masalah yang punya perbaikan mekanis yang diketahui."
-
 msgid "Auto-save"
 msgstr "Simpan otomatis"
 
@@ -1290,9 +1266,6 @@ msgstr "Kotak centang"
 msgid "Checked by: {0}"
 msgstr "Diperiksa oleh: {0}"
 
-msgid "Checked pages"
-msgstr ""
-
 msgid "Checking for updates"
 msgstr "Memeriksa pembaruan"
 
@@ -1395,9 +1368,6 @@ msgstr "Tutup yang lain"
 msgid "Clusters"
 msgstr "Klaster"
 
-msgid "Code"
-msgstr "Kode"
-
 msgid "Code block"
 msgstr "Blok kode"
 
@@ -1490,9 +1460,6 @@ msgstr "Commit dan sinkronkan"
 
 msgid "Commits happen automatically"
 msgstr "Commit terjadi otomatis"
-
-msgid "Common markdown issues — hard tabs, heading increments, list markers, and more."
-msgstr "Masalah markdown yang umum — tab keras, lompatan tingkat judul, penanda daftar, dan lainnya."
 
 msgid "Community"
 msgstr "Komunitas"
@@ -1700,9 +1667,6 @@ msgstr "Item tidak dapat digandakan"
 
 msgid "Could not enable sync: {detail}"
 msgstr "Sinkronisasi tidak dapat diaktifkan: {detail}"
-
-msgid "Could not fix {0} of {total} files."
-msgstr "Tidak dapat memperbaiki {0} dari {total} berkas."
 
 msgid "Could not load templates: {templatesError}. You can still create a blank note."
 msgstr "Templat tidak dapat dimuat: {templatesError}. Anda tetap bisa membuat catatan kosong."
@@ -2007,9 +1971,6 @@ msgstr ""
 msgid "Default properties"
 msgstr "Properti bawaan"
 
-msgid "Default: <0>{0}</0>"
-msgstr "Bawaan: <0>{0}</0>"
-
 msgid "Delete"
 msgstr "Hapus"
 
@@ -2208,9 +2169,6 @@ msgstr "Dokumentasikan arsitektur repo ini: buat halaman ikhtisar yang menaut ke
 msgid "Documentation"
 msgstr "Dokumentasi"
 
-msgid "Documentation for {0} (opens in browser)"
-msgstr "Dokumentasi untuk {0} (terbuka di peramban)"
-
 msgid "Documents response did not match expected shape."
 msgstr "Respons dokumen tidak sesuai bentuk yang diharapkan."
 
@@ -2318,9 +2276,6 @@ msgstr "Sunting {keyName}"
 
 msgid "Edit {tag}"
 msgstr "Sunting {tag}"
-
-msgid "Edit in config file"
-msgstr "Sunting di berkas konfigurasi"
 
 msgid "Edit markdown link"
 msgstr "Sunting tautan markdown"
@@ -2767,9 +2722,6 @@ msgstr "Gagal memulai proses masuk — coba lagi"
 msgid "Failed to update attachment location — {detail}"
 msgstr "Gagal memperbarui lokasi lampiran — {detail}"
 
-msgid "Failed to update markdownlint rules"
-msgstr "Gagal memperbarui aturan markdownlint"
-
 msgid "Failed to update property"
 msgstr "Gagal memperbarui properti"
 
@@ -2889,27 +2841,6 @@ msgstr ""
 
 msgid "First page of {title}"
 msgstr ""
-
-msgid "Fix"
-msgstr "Perbaiki"
-
-msgid "Fix {flatId}"
-msgstr "Perbaiki {flatId}"
-
-msgid "Fixed {total, plural, one {# file} other {# files}}."
-msgstr "{total, plural, other {# berkas diperbaiki}}."
-
-msgid "Fixing {0} of {1} files"
-msgstr "Memperbaiki {0} dari {1} berkas"
-
-msgid "Fixing {0}/{1}"
-msgstr "Memperbaiki {0}/{1}"
-
-msgid "Fixing files stopped unexpectedly."
-msgstr "Perbaikan berkas berhenti secara tidak terduga."
-
-msgid "Flag common markdown issues in the editor. Powered by <0>markdownlint<1/></0>."
-msgstr "Menandai masalah markdown yang umum di penyunting. Ditenagai <0>markdownlint<1/></0>."
 
 msgid "Fold or unfold source"
 msgstr "Lipat atau buka lipatan sumber"
@@ -3149,14 +3080,8 @@ msgstr "Saran judul"
 msgid "heading-slug"
 msgstr "slug-judul"
 
-msgid "Headings"
-msgstr "Judul"
-
 msgid "Heads up"
 msgstr "Perhatian"
-
-msgid "Heads up: editing any rule or option here creates a <0>.markdownlint.json</0> file in your project to save your changes."
-msgstr "Perhatian: menyunting aturan atau opsi apa pun di sini membuat berkas <0>.markdownlint.json</0> di proyek Anda untuk menyimpan perubahannya."
 
 msgid "Hello, world!"
 msgstr "Halo, dunia!"
@@ -3584,9 +3509,6 @@ msgstr "Berkas tema tertaut tidak didukung"
 msgid "Links"
 msgstr "Tautan"
 
-msgid "Links & images"
-msgstr "Tautan & gambar"
-
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
 
@@ -3742,9 +3664,6 @@ msgstr "Pemeriksaan Markdown tidak berlaku untuk file ini."
 
 msgid "Markdown source"
 msgstr "Sumber markdown"
-
-msgid "markdownlint rules"
-msgstr "Aturan markdownlint"
 
 msgid "Marked done: {text}"
 msgstr ""
@@ -4124,9 +4043,6 @@ msgstr ""
 msgid "Next source diagnostic"
 msgstr "Diagnostik sumber berikutnya"
 
-msgid "No <0>.markdownlint.*</0> file yet — every rule runs on the same defaults as the VS Code markdownlint extension: all on, except line length."
-msgstr "Belum ada berkas <0>.markdownlint.*</0> — setiap aturan berjalan dengan bawaan yang sama seperti ekstensi markdownlint VS Code: semuanya aktif, kecuali panjang baris."
-
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
@@ -4319,9 +4235,6 @@ msgstr "tanpa respons"
 msgid "No results"
 msgstr "Tidak ada hasil"
 
-msgid "No rules match your filters."
-msgstr "Tidak ada aturan yang cocok dengan filter Anda."
-
 msgid "No schema files in this project yet — create one to start validating."
 msgstr "Belum ada berkas skema di proyek ini — buat satu untuk mulai memvalidasi."
 
@@ -4375,9 +4288,6 @@ msgstr ""
 
 msgid "None"
 msgstr "Tidak ada"
-
-msgid "None of these problems have an automatic fix."
-msgstr "Tidak satu pun masalah ini punya perbaikan otomatis."
 
 msgid "Not a base16 theme"
 msgstr "Bukan tema base16"
@@ -4477,9 +4387,6 @@ msgstr ""
 
 msgid "Only markdown files"
 msgstr "Hanya berkas markdown"
-
-msgid "Only modified"
-msgstr "Hanya yang diubah"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -5312,9 +5219,6 @@ msgstr "catatan-riset"
 msgid "Reset"
 msgstr "Setel ulang"
 
-msgid "Reset {0} to default"
-msgstr "Setel ulang {0} ke bawaan"
-
 msgid "Reset {labelText} to default"
 msgstr "Setel ulang {labelText} ke bawaan"
 
@@ -5395,12 +5299,6 @@ msgstr "akar"
 
 msgid "Row options"
 msgstr "Opsi baris"
-
-msgid "Rule editing is available for the project's root markdownlint config"
-msgstr "Penyuntingan aturan tersedia untuk konfigurasi markdownlint di akar proyek"
-
-msgid "Rules"
-msgstr "Aturan"
 
 msgid "Run a project audit from the Problems panel."
 msgstr "Jalankan audit proyek dari panel Masalah."
@@ -5521,12 +5419,6 @@ msgstr "Pencarian mencocokkan nama berkas, jalur, dan folder. Buka sebuah berkas
 
 msgid "Search pages"
 msgstr ""
-
-msgid "Search rules"
-msgstr "Cari aturan"
-
-msgid "Search rules by id, alias, or name"
-msgstr "Cari aturan berdasarkan id, alias, atau nama"
 
 msgid "Search schema files by path"
 msgstr "Cari berkas skema berdasarkan jalur"
@@ -6005,17 +5897,8 @@ msgstr "Hentikan"
 msgid "Stop emailing me"
 msgstr ""
 
-msgid "Stop fixing files"
-msgstr "Berhenti memperbaiki berkas"
-
-msgid "Stop fixing. Files already fixed stay fixed."
-msgstr "Berhenti memperbaiki. Berkas yang sudah diperbaiki tetap terperbaiki."
-
 msgid "Stop presenting"
 msgstr ""
-
-msgid "Stopped fixing. Files already fixed stay fixed."
-msgstr "Perbaikan dihentikan. Berkas yang sudah diperbaiki tetap terperbaiki."
 
 msgid "Stopped."
 msgstr ""
@@ -6028,9 +5911,6 @@ msgstr "Coret"
 
 msgid "Structure"
 msgstr ""
-
-msgid "Style"
-msgstr "Gaya"
 
 msgid "Suggestion menu navigation"
 msgstr "Navigasi menu saran"
@@ -6466,9 +6346,6 @@ msgstr ""
 
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "Tautan ini tetap terlihat di Tautan dan bukan bagian dari antrean perbaikan."
-
-msgid "These rules come from your project's <0>{configFile}</0> file, which fully governs linting for this project. Turn rules on or off and edit their options here; changes write back to the file."
-msgstr "Aturan-aturan ini berasal dari berkas <0>{configFile}</0> proyek Anda, yang sepenuhnya mengatur lint untuk proyek ini. Nyalakan atau matikan aturan dan sunting opsinya di sini; perubahannya ditulis kembali ke berkas itu."
 
 msgid "Thinking…"
 msgstr "Berpikir…"
@@ -7148,9 +7025,6 @@ msgstr ""
 
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
-
-msgid "Whitespace"
-msgstr "Spasi"
 
 msgid "Who should review?"
 msgstr ""

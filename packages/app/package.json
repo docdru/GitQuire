@@ -41,7 +41,6 @@
     "test:stress:api": "node --import tsx tests/stress/stress-api.ts",
     "measure:fuzz": "bash scripts/measure-fuzz.sh",
     "measure:stress": "bash scripts/measure-stress.sh",
-    "measure:sweep": "bash scripts/measure-sweep.sh",
     "perf:compare": "bash scripts/perf-compare.sh",
     "test:e2e": "playwright test",
     "test:e2e:install-browsers": "playwright install chromium webkit firefox",

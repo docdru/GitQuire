@@ -3,7 +3,6 @@ import type { LocalApiDispatch } from '../../http/local-api-dispatch.ts';
 import type { AgentIdentity } from '../agent-identity.ts';
 import { getCurrentMcpLogger, type McpLogger } from '../logger.ts';
 import { createLoggedServer } from '../tool-logging.ts';
-import { register as registerAudit } from './audit.ts';
 import { register as registerCheckpoint } from './checkpoint.ts';
 import { register as registerConfig } from './config.ts';
 import { register as registerDelete } from './delete.ts';
@@ -11,7 +10,6 @@ import { register as registerEdit } from './edit.ts';
 import { register as registerExec } from './exec.ts';
 import { register as registerHistory } from './history.ts';
 import { register as registerLinks } from './links.ts';
-import { register as registerLint } from './lint.ts';
 import { register as registerMove } from './move.ts';
 import { register as registerPalette } from './palette.ts';
 import { register as registerRestoreVersion } from './restore-version.ts';
@@ -73,17 +71,6 @@ export function registerAllTools(server: ServerInstance, opts: RegisterAllToolsO
     config: opts.config,
     resolveCwd: named('links'),
     localApi: opts.localApi,
-  });
-  registerLint(registrationServer, {
-    serverUrl: opts.serverUrl,
-    config: opts.config,
-    resolveCwd: named('lint'),
-    identityRef: opts.identityRef,
-  });
-  registerAudit(registrationServer, {
-    serverUrl: opts.serverUrl,
-    config: opts.config,
-    resolveCwd: named('audit'),
   });
 
   registerWrite(registrationServer, {

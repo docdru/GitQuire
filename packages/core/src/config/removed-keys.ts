@@ -287,6 +287,15 @@ export const REMOVED_KEYS: readonly RemovedKey[] = [
     },
   },
   {
+    path: ['contentRules', 'markdownlint'],
+    get redirect() {
+      return [
+        'contentRules.markdownlint has been removed with the markdownlint body checks.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
     path: ['linkPreviews'],
     get redirect() {
       return [

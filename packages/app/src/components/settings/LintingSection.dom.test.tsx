@@ -2,7 +2,6 @@ import type { Config, ConfigBinding } from '@gitquire/core';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { TooltipProvider } from '@/components/ui/tooltip';
 import { LINT_PLUGIN_META } from './lint-plugin-meta';
 import { describedTextOf } from './settings-a11y.test-helper';
 
@@ -47,21 +46,6 @@ vi.doMock('@/lib/config-provider', () => ({
 }));
 
 let mockProjectLintData: unknown = null;
-const writeMarkdownlintRuleCalls: Array<[string, unknown]> = [];
-function projectDataWithMarkdownlintRules(
-  rules: Record<string, unknown>,
-  configFile?: string,
-): unknown {
-  return {
-    ...(configFile ? { configFile } : {}),
-    effective: {
-      enabled: true,
-      plugins: {
-        markdownlint: { enabled: true, rules },
-      },
-    },
-  };
-}
 vi.doMock('@/editor/lint-config-client', () => ({
   emitLintConfigChanged: () => {},
   subscribeToLintConfigChanged: () => () => {},
@@ -69,10 +53,6 @@ vi.doMock('@/editor/lint-config-client', () => ({
   useDocLintConfig: () => ({ data: null }),
   useProjectLintConfig: () => ({ data: mockProjectLintData }),
   fetchEffectiveLintConfig: async () => null,
-  writeMarkdownlintRule: async (ruleId: string, value: unknown) => {
-    writeMarkdownlintRuleCalls.push([ruleId, value]);
-    return { ok: true, response: mockProjectLintData };
-  },
 }));
 
 interface ToastOptions {
@@ -97,17 +77,16 @@ vi.doMock('sonner', () => ({
   },
 }));
 
-const { ProjectPluginsManageSection, UserPluginsManageSection, MarkdownlintPluginSection } =
-  await import('./LintingSection');
+const { ProjectPluginsManageSection, UserPluginsManageSection } = await import('./LintingSection');
 
 interface SliceOverrides {
-  markdownlint?: Record<string, unknown>;
+  frontmatter?: Record<string, unknown>;
 }
 
 function configWith(linter: SliceOverrides): Config {
   return {
     contentRules: {
-      markdownlint: { enabled: true, ...linter.markdownlint },
+      frontmatter: { enabled: true, ...linter.frontmatter },
     },
   } as unknown as Config;
 }
@@ -141,7 +120,6 @@ beforeEach(() => {
   mockProjectSynced = true;
   mockProjectBinding = null;
   mockProjectLintData = null;
-  writeMarkdownlintRuleCalls.length = 0;
   successToasts.length = 0;
   errorToasts.length = 0;
   window.location.hash = '';
@@ -157,7 +135,7 @@ describe('ProjectPluginsManageSection', () => {
     const { binding } = makeBinding();
     mockProjectBinding = binding;
     render(<ProjectPluginsManageSection />);
-    expect(screen.getByTestId('settings-plugin-toggle-markdownlint')).toBeDefined();
+    expect(screen.getByTestId('settings-plugin-toggle-frontmatter')).toBeDefined();
     expect(screen.queryByTestId('settings-plugin-toggle-theme')).toBeNull();
     expect(screen.queryByTestId('settings-linting-audit')).toBeNull();
     expect(screen.getByTestId('settings-plugins-audit-pointer').textContent).toContain(
@@ -171,7 +149,6 @@ describe('ProjectPluginsManageSection', () => {
     for (const label of expected) {
       expect(tagged.some((text) => text.includes(label))).toBe(true);
     }
-    expect(tagged.some((text) => text.includes('markdownlint'))).toBe(false);
   });
 
   test('every plugin toggle is described by its own row description', () => {
@@ -179,9 +156,6 @@ describe('ProjectPluginsManageSection', () => {
     mockProjectBinding = binding;
     render(<ProjectPluginsManageSection />);
 
-    expect(describedTextOf('settings-plugin-toggle-markdownlint')).toContain(
-      'Common markdown issues',
-    );
     expect(describedTextOf('settings-plugin-toggle-frontmatter')).toContain(
       'Validate document frontmatter',
     );
@@ -191,9 +165,9 @@ describe('ProjectPluginsManageSection', () => {
     const { binding, calls } = makeBinding();
     mockProjectBinding = binding;
     render(<ProjectPluginsManageSection />);
-    await userEvent.click(screen.getByTestId('settings-plugin-toggle-markdownlint'));
+    await userEvent.click(screen.getByTestId('settings-plugin-toggle-frontmatter'));
     expect(calls).toContainEqual({
-      contentRules: { markdownlint: { enabled: false } },
+      contentRules: { frontmatter: { enabled: false } },
     });
   });
 
@@ -218,11 +192,11 @@ describe('ProjectPluginsManageSection', () => {
     render(<ProjectPluginsManageSection />);
 
     await userEvent.click(screen.getByTestId('settings-plugin-toggle-frontmatter'));
-    await userEvent.click(screen.getByTestId('settings-plugin-toggle-markdownlint'));
+    await userEvent.click(screen.getByTestId('settings-plugin-toggle-frontmatter'));
 
     expect(successToasts.map((toast) => toast.id)).toEqual([
       'plugin-enabled-frontmatter',
-      'plugin-enabled-markdownlint',
+      'plugin-enabled-frontmatter',
     ]);
     expect(successToasts[0]?.description).toBe('Set it up on its own page under Plugins.');
     expect(successToasts[0]?.duration).toBe(8000);
@@ -232,7 +206,7 @@ describe('ProjectPluginsManageSection', () => {
     const { binding } = makeBinding();
     mockProjectBinding = binding;
     render(<ProjectPluginsManageSection />);
-    await userEvent.click(screen.getByTestId('settings-plugin-toggle-markdownlint'));
+    await userEvent.click(screen.getByTestId('settings-plugin-toggle-frontmatter'));
     expect(successToasts).toHaveLength(0);
   });
 
@@ -250,7 +224,7 @@ describe('ProjectPluginsManageSection', () => {
     mockProjectSynced = false;
     render(<ProjectPluginsManageSection />);
     expect(
-      (screen.getByTestId('settings-plugin-toggle-markdownlint') as HTMLButtonElement).disabled,
+      (screen.getByTestId('settings-plugin-toggle-frontmatter') as HTMLButtonElement).disabled,
     ).toBe(true);
   });
 });
@@ -261,7 +235,7 @@ describe('UserPluginsManageSection', () => {
     mockProjectBinding = binding;
     render(<UserPluginsManageSection userBinding={null} />);
     expect(screen.getByTestId('settings-plugin-toggle-theme')).toBeDefined();
-    expect(screen.queryByTestId('settings-plugin-toggle-markdownlint')).toBeNull();
+    expect(screen.queryByTestId('settings-plugin-toggle-frontmatter')).toBeNull();
   });
 
   test('every user-scope toggle is described by its row description, like the project rows', () => {
@@ -295,50 +269,5 @@ describe('UserPluginsManageSection', () => {
     expect(successToasts[0]?.message).toBe('Themes enabled');
     successToasts[0]?.action?.onClick();
     expect(window.location.hash).toBe('#settings/plugin:theme');
-  });
-});
-
-describe('MarkdownlintPluginSection', () => {
-  test('renders the full-catalog rule browser', () => {
-    mockProjectLintData = projectDataWithMarkdownlintRules({ default: true });
-    render(
-      <TooltipProvider>
-        <MarkdownlintPluginSection />
-      </TooltipProvider>,
-    );
-    expect(screen.getByTestId('settings-plugin-markdownlint')).toBeDefined();
-    expect(screen.getByTestId('settings-linting-markdownlint-rules')).toBeDefined();
-    expect(screen.getByTestId('markdownlint-rule-search')).toBeDefined();
-    expect(screen.getByTestId('markdownlint-rule-row-MD001')).toBeDefined();
-    expect(screen.getByTestId('settings-scope-badge-project')).toBeDefined();
-    expect(screen.queryByTestId('settings-scope-badge-user')).toBeNull();
-  });
-
-  test('links its docs page from the panel header', () => {
-    mockProjectLintData = projectDataWithMarkdownlintRules({ default: true });
-    render(
-      <TooltipProvider>
-        <MarkdownlintPluginSection />
-      </TooltipProvider>,
-    );
-    const docs = screen.getByTestId(
-      'settings-plugin-markdownlint-title-docs-link',
-    ) as HTMLAnchorElement;
-    expect(docs.getAttribute('href')).toBe(
-      'https://docdru.github.io/GitQuire/docs/advanced/content-rules/markdownlint',
-    );
-    expect(docs.getAttribute('aria-label')).toBe('Learn more about markdownlint');
-  });
-
-  test('names the project config file in the description when one is present', () => {
-    mockProjectLintData = projectDataWithMarkdownlintRules({ MD010: false }, '.markdownlint.json');
-    render(
-      <TooltipProvider>
-        <MarkdownlintPluginSection />
-      </TooltipProvider>,
-    );
-    const rules = screen.getByTestId('settings-linting-markdownlint-rules');
-    expect(rules.textContent).toContain('.markdownlint.json');
-    expect(rules.textContent).toContain('governs linting');
   });
 });

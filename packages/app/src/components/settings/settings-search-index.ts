@@ -1,9 +1,8 @@
-import { MARKDOWNLINT_RULE_CATALOG } from '@gitquire/core/markdown/lint';
 import type { MessageDescriptor } from '@lingui/core';
 import { INDEXED_FIELD_GROUPS } from './settings-fields';
 import type { SidebarGroup } from './settings-sidebar-types';
 
-type SettingsSearchKind = 'section' | 'field' | 'rule';
+type SettingsSearchKind = 'section' | 'field';
 
 export interface SettingsSearchEntry {
   id: string;
@@ -13,7 +12,6 @@ export interface SettingsSearchEntry {
   context?: string;
   keywords: string[];
   targetField?: string;
-  ruleId?: string;
 }
 
 export function buildSettingsSearchIndex(input: {
@@ -62,19 +60,6 @@ export function buildSettingsSearchIndex(input: {
         label: translate(field.label),
         keywords: field.description ? [translate(field.description)] : [],
         targetField: path,
-      });
-    }
-  }
-
-  if (visibleSectionIds.has('plugin:markdownlint')) {
-    for (const rule of MARKDOWNLINT_RULE_CATALOG) {
-      entries.push({
-        id: `rule:${rule.id}`,
-        kind: 'rule',
-        sectionId: 'plugin:markdownlint',
-        label: rule.name,
-        keywords: [rule.id, rule.alias, ...rule.aliases],
-        ruleId: rule.id,
       });
     }
   }

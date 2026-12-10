@@ -19,7 +19,6 @@ import {
 import { type Config, loggerFactory, trustSystemCertificates } from '@gitquire/server';
 import { Command } from 'commander';
 import { getCliLogger, initCliLogger } from './cli-logger.ts';
-import { auditCommand } from './commands/audit.ts';
 import { authCommand } from './commands/auth/index.ts';
 import { cleanCommand } from './commands/clean.ts';
 import { commentsCommand } from './commands/comments.ts';
@@ -27,7 +26,6 @@ import { configCommand, shouldAnnounceRemovedKeys } from './commands/config.ts';
 import { frontDoorCommand } from './commands/front-door.ts';
 import { gitquireBootstrapCommand } from './commands/gitquire-bootstrap.ts';
 import { initCommand } from './commands/init.ts';
-import { lintCommand } from './commands/lint.ts';
 import { migrateCommand } from './commands/migrate.ts';
 import { previewCommand } from './commands/preview.ts';
 import { psCommand } from './commands/ps.ts';
@@ -139,11 +137,7 @@ program.addCommand(migrateCommand());
 const preview = previewCommand(() => resolvedConfig);
 program.addCommand(preview);
 
-program.addCommand(lintCommand(() => resolvedConfig));
-
 program.addCommand(commentsCommand(() => resolvedConfig));
-
-program.addCommand(auditCommand(() => resolvedConfig));
 
 const uiTombstone = new Command('ui')
   .description(`Removed: the editor UI is served by \`${currentCliCommandName()} start\``)

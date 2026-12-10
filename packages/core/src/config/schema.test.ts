@@ -273,7 +273,7 @@ describe('contentRules forward compatibility', () => {
       enabled: true,
       level: 'strict',
     });
-    expect(parsed.contentRules.markdownlint).toEqual({ enabled: false });
+    expect(parsed.contentRules.frontmatter).toEqual({ enabled: false, schemas: [] });
   });
 });
 

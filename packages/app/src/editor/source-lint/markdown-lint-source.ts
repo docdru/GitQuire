@@ -1,4 +1,4 @@
-import { type Action, type Diagnostic, linter, lintGutter } from '@codemirror/lint';
+import { type Diagnostic, linter, lintGutter } from '@codemirror/lint';
 import type { Extension, Text } from '@codemirror/state';
 import type { LintDiagnostic, LinterConfig, LintPosition } from '@gitquire/core/markdown/lint';
 import { lintDocument } from '@gitquire/core/markdown/lint';
@@ -32,35 +32,13 @@ export function mapLintDiagnostics(doc: Text, results: LintDiagnostic[]): Diagno
     const from = offsetOf(doc, result.range.start);
     const to = offsetOf(doc, result.range.end);
 
-    const diagnostic: Diagnostic = {
+    diagnostics.push({
       from,
       to: Math.max(to, from),
       severity: result.severity,
       message: result.message,
       source: `${result.source}/${result.code}`,
-    };
-    const action = fixAction(result);
-    if (action) diagnostic.actions = [action];
-    diagnostics.push(diagnostic);
+    });
   }
   return diagnostics;
-}
-
-function fixAction(result: LintDiagnostic): Action | null {
-  const fixes = result.fixes;
-  if (!fixes || fixes.length === 0) return null;
-  return {
-    name: 'Fix',
-    apply(view) {
-      const doc = view.state.doc;
-      view.dispatch({
-        changes: fixes.map((fix) => ({
-          from: offsetOf(doc, fix.range.start),
-          to: offsetOf(doc, fix.range.end),
-          insert: fix.newText,
-        })),
-        userEvent: 'input.complete',
-      });
-    },
-  };
 }

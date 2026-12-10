@@ -49,7 +49,7 @@ describe('isWikiAdminSetting', () => {
       'sync',
       'chat-notifications',
       'okignore',
-      'plugin:markdownlint',
+      'plugin:frontmatter',
     ]) {
       expect(isWikiAdminSetting(id)).toBe(true);
     }

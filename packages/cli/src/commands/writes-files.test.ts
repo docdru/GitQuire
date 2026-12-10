@@ -11,7 +11,6 @@ function parsed(argv: string[]): Command {
   const config = program.command('config');
   config.command('migrate').option('--dry-run').action(record);
   config.command('validate').action(record);
-  program.command('lint').option('--fix').action(record);
   program.command('comments').command('convert').action(record);
   program.parse(['node', 'gitquire', ...argv]);
   if (!ran) throw new Error('no command ran');
@@ -22,12 +21,10 @@ describe('writesFilesForARunningServer', () => {
   test('names the commands that change files a running server reads', () => {
     expect(writesFilesForARunningServer(parsed(['config', 'migrate']))).toBe(true);
     expect(writesFilesForARunningServer(parsed(['comments', 'convert']))).toBe(true);
-    expect(writesFilesForARunningServer(parsed(['lint', '--fix']))).toBe(true);
   });
 
   test('leaves out read-only runs and dry runs', () => {
     expect(writesFilesForARunningServer(parsed(['config', 'validate']))).toBe(false);
     expect(writesFilesForARunningServer(parsed(['config', 'migrate', '--dry-run']))).toBe(false);
-    expect(writesFilesForARunningServer(parsed(['lint']))).toBe(false);
   });
 });

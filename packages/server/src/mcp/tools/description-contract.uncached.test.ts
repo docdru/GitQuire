@@ -1,12 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  type AgentWriteOutcomeFields,
-  LINT_PLUGIN_IDS,
-  OPEN_KNOWLEDGE_MCP_TOOLS,
-  VALIDATION_SOURCES,
-} from '@gitquire/core';
+import { type AgentWriteOutcomeFields, OPEN_KNOWLEDGE_MCP_TOOLS } from '@gitquire/core';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -85,7 +80,7 @@ const retiredToolAdvice =
   /\bresolve_conflict\b|(?<![\w.])conflicts\s*\(|mcp__[\w-]+__(?:conflicts|resolve_conflict)\b|\b(?:call|use|invoke|run)\s+(?:the\s+)?`conflicts`|`conflicts`(?!\s+(?:outcomes?|arms?)\b)/i;
 
 test('the production registration after dialect conversion meets both budgets', () => {
-  expect(tools).toHaveLength(15);
+  expect(tools).toHaveLength(13);
   expect(new Set(tools.map((tool) => tool.name))).toEqual(new Set(OPEN_KNOWLEDGE_MCP_TOOLS));
   for (const tool of tools) expect(tool.inputSchema.$schema).toBe(JSON_SCHEMA_DIALECT_2020_12);
   assertBudget(tools);
@@ -122,21 +117,6 @@ test('routed cwd remains transport-qualified while exec keeps its command-direct
   expect(description('exec').slice(0, 500)).toContain('STOP');
 });
 
-test('validation family and coverage pins survive on the served descriptions', () => {
-  const lint = description('lint');
-  const audit = description('audit');
-  for (const family of LINT_PLUGIN_IDS) expect(lint).toContain(`\`${family}\``);
-  for (const family of VALIDATION_SOURCES) expect(audit).toContain(`\`${family}\``);
-  for (const text of [lint, audit]) {
-    expect(text).toContain('absent from `ran` was not checked');
-    expect(text).toContain('project-wide at 10 warnings');
-    expect(text).toContain('omittedWarningCount');
-    expect(text).not.toContain('scoped to a folder or file to see what was omitted');
-  }
-  expect(audit).toContain('may still have contributed findings');
-  expect(lint).toContain('Link validation runs only through audit');
-});
-
 test('formerly CI-skipped navigation, validation and summary pins execute against the listing', () => {
   for (const pin of [
     '`backlinks`',
@@ -150,10 +130,6 @@ test('formerly CI-skipped navigation, validation and summary pins execute agains
     'limit',
   ])
     expect(description('links')).toContain(pin);
-  for (const pin of ['`document`', 'audit', 'severity', '`fix: true`'])
-    expect(description('lint')).toContain(pin);
-  for (const pin of ['markdownlint', 'broken', '`links`', 'navigation', '`path`'])
-    expect(description('audit')).toContain(pin);
   expect(description('checkpoint')).toContain('project-wide');
   expect(description('restore_version')).toContain('version');
   expect(description('restore_version')).toContain('secrets or PII');
@@ -167,7 +143,6 @@ test('served descriptions name no single channel CLI command', () => {
     .filter((tool) => channelCommand.test(tool.description ?? ''))
     .map((tool) => tool.name);
   expect(offenders).toEqual([]);
-  expect(description('lint')).toContain("the GitQuire CLI's lint --fix");
 });
 
 test('retired conflict tools are neither registered nor suggested as callable tools', () => {
@@ -239,34 +214,6 @@ test('retired guidance guard distinguishes tool calls from ordinary conflict and
     "new Option('--shared').conflicts('localOnly')",
   ])
     expect(text).not.toMatch(retiredToolAdvice);
-});
-
-test('published scope guidance preserves selection, error, empty-scope and truncation contracts', () => {
-  const root = new URL('../../../../../', import.meta.url);
-  const reference = readFileSync(new URL('docs/content/reference/mcp.mdx', root), 'utf8');
-  const overview = readFileSync(
-    new URL('docs/content/advanced/content-rules/overview.mdx', root),
-    'utf8',
-  );
-  for (const pin of [
-    'existing file or directory first',
-    '`.mdx` before `.md`',
-    'explicitly supplied document extension must exist as written',
-    'unknown scopes exit 1 (before any `--fix` write)',
-    'valid zero-document scopes exit 0',
-    'zero documents checked and an informational warning',
-    'does not lift per-file caps',
-  ])
-    expect(reference).toContain(pin);
-  for (const pin of [
-    'existing file or directory as their scope',
-    '`.mdx`, then `.md`',
-    'must exist as written',
-    'exits with code 1, before `--fix` can change files',
-    'zero findings, an informational warning, and exit code 0',
-    'RFC 9457 problem response object',
-  ])
-    expect(overview).toContain(pin);
 });
 
 test('published reference names and counts equal the actual serving surface', () => {

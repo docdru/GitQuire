@@ -68,10 +68,6 @@ export {
   type ServerExitReason,
 } from './boot.ts';
 export {
-  type AuditSuppressionTarget,
-  formatAuditBrokenLinkSuppressionLine,
-} from './broken-link-suppression.ts';
-export {
   CC1_CONTRACT_VERSION,
   CC1Broadcaster,
   isConfigDoc,
@@ -263,29 +259,9 @@ export {
   writeRootGitignoreForNewRepo,
 } from './init-project.ts';
 export {
-  AUDIT_EMPTY_SCOPE_WARNING,
-  type AuditScope,
-  type AuditScopeResolution,
-  auditScopeNotFoundTitle,
-  resolveAuditScope,
-} from './lint/audit-scope.ts';
-export {
-  type DiscoveredMarkdownlintConfig,
-  discoverMarkdownlintConfig,
-  findNativeMarkdownlintFile,
-  readOwnNativeRules,
-  resolveNativeMarkdownlintConfig,
-} from './lint/markdownlint-discovery.ts';
-export {
-  type WriteMarkdownlintResult,
-  writeMarkdownlintRule,
-} from './lint/markdownlint-write.ts';
-export {
-  composeEffectiveLinterConfig,
   composeFrontmatterSchemasConfig,
   type ResolveLinterConfigOptions,
   resolveEffectiveLinterConfig,
-  resolveNativeConfigForDoc,
 } from './lint/resolve-config.ts';
 export {
   createLiveDerivedIndexExtension,

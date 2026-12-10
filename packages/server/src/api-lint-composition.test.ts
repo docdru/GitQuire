@@ -6,27 +6,11 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import type { BootedServer } from './boot.ts';
 import { bootCompositionRig, parseProblem, rawRequest } from './composition-rig.test-helper.ts';
 
-const READ_GETS = [
-  '/api/lint/config',
-  '/api/lint/frontmatter-schemas',
-  '/api/lint?doc=alpha',
-  '/api/lint/audit',
-  '/api/audit',
-];
+const ALL_ROUTES = ['/api/lint/config', '/api/lint/frontmatter-schemas', '/api/audit'];
 
-const ALL_ROUTES = [
-  '/api/lint/config',
-  '/api/lint/frontmatter-schemas',
-  '/api/lint',
-  '/api/lint/audit',
-  '/api/audit',
-];
+const READ_GETS = ALL_ROUTES;
 
-const WRITE_POSTS = [
-  '/api/lint/markdownlint-config',
-  '/api/lint/frontmatter-schema',
-  '/api/lint/fix',
-];
+const WRITE_POSTS = ['/api/lint/frontmatter-schema'];
 
 let tmpRoot: string;
 let server: BootedServer;
@@ -81,7 +65,7 @@ describe('lint group over the composed listener — served natively', () => {
     expect(lintConfig.status).toBe(200);
   });
 
-  test('the three writes retain conditional admission under external consent', async () => {
+  test('the schema write retains conditional admission under external consent', async () => {
     for (const path of WRITE_POSTS) {
       const refused = await rawRequest(external.port, path, {
         method: 'OPTIONS',

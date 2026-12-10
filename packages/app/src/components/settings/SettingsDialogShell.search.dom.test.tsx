@@ -2,7 +2,6 @@ import type { ConfigBinding, OkignoreBinding } from '@gitquire/core';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { createServedBindingLog } from '@/test-utils/served-binding.test-helper';
 
 type WindowGlobals = { MutationObserver?: typeof MutationObserver; NodeFilter?: typeof NodeFilter };
 type GlobalWithDomShims = typeof globalThis &
@@ -37,44 +36,11 @@ interface BodyProps {
   userBinding: ConfigBinding | null;
   okignoreBinding: OkignoreBinding | null;
   okignoreSynced: boolean;
-  markdownlintRuleQuery?: { query: string; nonce: number } | null;
 }
 const probeProps: BodyProps[] = [];
 
 let mockCollabUrl: string | null = 'ws://test.invalid';
-let mockProjectConfig: unknown = { contentRules: { markdownlint: { enabled: true } } };
-
-const FAKE_RULE_CATALOG = [
-  {
-    id: 'MD013',
-    alias: 'line-length',
-    aliases: ['line-length'],
-    name: 'Line length',
-    docUrl: '',
-    tags: [],
-    options: [],
-  },
-  {
-    id: 'MD001',
-    alias: 'heading-increment',
-    aliases: ['heading-increment'],
-    name: 'Heading levels increment',
-    docUrl: '',
-    tags: [],
-    options: [],
-  },
-];
-
-const servedCore = createServedBindingLog();
-
-vi.doMock('@gitquire/core/markdown/lint', async () =>
-  servedCore.serve('@gitquire/core/markdown/lint', {
-    ...(await vi.importActual<typeof import('@gitquire/core/markdown/lint')>(
-      '@gitquire/core/markdown/lint',
-    )),
-    MARKDOWNLINT_RULE_CATALOG: FAKE_RULE_CATALOG,
-  }),
-);
+let mockProjectConfig: unknown = { contentRules: { frontmatter: { enabled: true } } };
 
 vi.doMock('@/components/settings/SettingsDialogBodyLazy', () => ({
   SettingsDialogBodyLazy: (props: BodyProps) => {
@@ -120,7 +86,7 @@ describe('settings dialog search', () => {
   beforeEach(() => {
     probeProps.length = 0;
     mockCollabUrl = 'ws://test.invalid';
-    mockProjectConfig = { contentRules: { markdownlint: { enabled: true } } };
+    mockProjectConfig = { contentRules: { frontmatter: { enabled: true } } };
     consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
   });
 
@@ -158,50 +124,6 @@ describe('settings dialog search', () => {
       expect(screen.getByTestId('settings-search-empty')).toBeDefined();
     });
     expect(screen.queryByTestId('settings-search-result-section:about')).toBeNull();
-  });
-
-  test('a markdownlint rule is searchable when the plugin is enabled', async () => {
-    const user = userEvent.setup();
-    render(<SettingsDialogShell open={true} onOpenChange={() => {}} />);
-
-    await user.type(screen.getByTestId('settings-search-input'), 'MD013');
-    const result = await screen.findByTestId('settings-search-result-rule:MD013');
-
-    await user.click(result);
-    expect(latestProbe()?.activeId).toBe('plugin:markdownlint');
-    expect(latestProbe()?.markdownlintRuleQuery?.query).toBe('MD013');
-  });
-
-  test('markdownlint rules are NOT indexed when the plugin is disabled', async () => {
-    mockProjectConfig = { contentRules: { markdownlint: { enabled: false } } };
-    const user = userEvent.setup();
-    render(<SettingsDialogShell open={true} onOpenChange={() => {}} />);
-
-    await user.type(screen.getByTestId('settings-search-input'), 'MD013');
-    await waitFor(() => {
-      expect(screen.getByTestId('settings-search-empty')).toBeDefined();
-    });
-    expect(screen.queryByTestId('settings-search-result-rule:MD013')).toBeNull();
-  });
-
-  test('rule search results come from the catalog the lint replacement serves', async () => {
-    const user = userEvent.setup();
-    const since = servedCore.mark();
-    render(<SettingsDialogShell open={true} onOpenChange={() => {}} />);
-    const input = screen.getByTestId('settings-search-input');
-
-    await user.type(input, 'MD001');
-    expect(await screen.findByTestId('settings-search-result-rule:MD001')).toBeTruthy();
-
-    await user.clear(input);
-    await user.type(input, 'MD009');
-    await waitFor(() => {
-      expect(screen.getByTestId('settings-search-empty')).toBeDefined();
-    });
-    expect(screen.queryByTestId('settings-search-result-rule:MD009')).toBeNull();
-    expect(
-      servedCore.readersOf('@gitquire/core/markdown/lint', 'MARKDOWNLINT_RULE_CATALOG', since),
-    ).toEqual(['components/settings/settings-search-index.ts']);
   });
 
   test('a no-match query renders the empty state', async () => {

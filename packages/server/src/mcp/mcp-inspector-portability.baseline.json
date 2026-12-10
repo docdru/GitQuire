@@ -1,17 +1,5 @@
 [
   {
-    "tool": "audit",
-    "schema": "outputSchema",
-    "path": "properties.brokenLinkSuppression.additionalProperties",
-    "rule": "untyped-schema"
-  },
-  {
-    "tool": "audit",
-    "schema": "outputSchema",
-    "path": "properties.files.items.additionalProperties",
-    "rule": "untyped-schema"
-  },
-  {
     "tool": "config",
     "schema": "outputSchema",
     "path": "properties.value",
@@ -183,12 +171,6 @@
     "tool": "links",
     "schema": "outputSchema",
     "path": "properties.suggest.additionalProperties",
-    "rule": "untyped-schema"
-  },
-  {
-    "tool": "lint",
-    "schema": "outputSchema",
-    "path": "properties.files.items.additionalProperties",
     "rule": "untyped-schema"
   },
   {

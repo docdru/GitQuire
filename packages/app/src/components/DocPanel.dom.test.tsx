@@ -137,24 +137,6 @@ describe('DocPanel — tab gating', () => {
   });
 });
 
-describe('DocPanel — Problems fix wiring', () => {
-  const fakeProvider = { document: { getText: () => ({ toString: () => '' }) } };
-
-  test('passes the fix handlers and no AI handlers', () => {
-    activeProviderValue = fakeProvider;
-    renderPanel('problems');
-    expect(typeof lastProblemsProps?.onFix).toBe('function');
-    expect(typeof lastProblemsProps?.onAutoFix).toBe('function');
-  });
-
-  test('without a matching provider the fix handlers are withheld', () => {
-    activeProviderValue = null;
-    renderPanel('problems');
-    expect(lastProblemsProps?.onFix).toBeUndefined();
-    expect(lastProblemsProps?.onAutoFix).toBeUndefined();
-  });
-});
-
 describe('DocPanel — Problems badge', () => {
   test('no badge when there are no diagnostics', () => {
     diagnosticsValue = [];

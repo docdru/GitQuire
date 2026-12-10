@@ -14,8 +14,6 @@ export const OPEN_KNOWLEDGE_MCP_TOOLS = [
   'config',
   'palette',
   'workspace',
-  'lint',
-  'audit',
   'write',
   'edit',
   'delete',

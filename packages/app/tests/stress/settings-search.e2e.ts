@@ -1,10 +1,4 @@
-import {
-  expect,
-  SETTINGS_PANEL_TIMEOUT_MS,
-  setPluginEnabled,
-  test,
-  waitForSettingsPanel,
-} from './_helpers';
+import { expect, SETTINGS_PANEL_TIMEOUT_MS, test } from './_helpers';
 
 async function openSettings(page: import('@playwright/test').Page) {
   await page.goto('/#settings');
@@ -111,7 +105,7 @@ test.describe('Settings search — navigation + pinned layout', () => {
   });
 });
 
-test.describe('Settings search — scope badges + markdownlint rules', () => {
+test.describe('Settings search — scope badges', () => {
   test('the Themes plugin panel shows a User scope badge', async ({ page }) => {
     await openSettings(page);
     await page.getByTestId('settings-sidebar-item-plugin:theme').click();
@@ -119,33 +113,5 @@ test.describe('Settings search — scope badges + markdownlint rules', () => {
       timeout: SETTINGS_PANEL_TIMEOUT_MS,
     });
     await expect(page.getByTestId('settings-scope-badge-project')).toHaveCount(0);
-  });
-
-  test('markdownlint rules are searchable only while the plugin is enabled, and a rule result pre-filters the panel', async ({
-    page,
-  }) => {
-    await openSettings(page);
-
-    await page.getByTestId('settings-sidebar-item-plugins-manage').click();
-    await waitForSettingsPanel(page, 'settings-plugins-manage');
-    await setPluginEnabled(page, 'markdownlint', true);
-
-    await page.getByTestId('settings-search-input').fill('MD013');
-    const ruleResult = page.getByTestId('settings-search-result-rule:MD013');
-    await expect(ruleResult).toBeVisible({ timeout: 5_000 });
-    await ruleResult.click();
-
-    await expect(page.getByTestId('settings-plugin-markdownlint')).toBeVisible();
-    await expect(page.getByTestId('settings-scope-badge-project')).toBeVisible();
-    await expect(page.getByTestId('markdownlint-rule-search')).toHaveValue('MD013');
-    await expect(page.getByTestId('markdownlint-rule-row-MD013')).toBeVisible();
-    await expect(page.getByTestId('markdownlint-rule-row-MD001')).toHaveCount(0);
-
-    await page.getByTestId('settings-sidebar-item-plugins-manage').click();
-    await setPluginEnabled(page, 'markdownlint', false);
-
-    await page.getByTestId('settings-search-input').fill('MD013');
-    await expect(page.getByTestId('settings-search-result-rule:MD013')).toHaveCount(0);
-    await expect(page.getByTestId('settings-search-empty')).toBeVisible({ timeout: 5_000 });
   });
 });

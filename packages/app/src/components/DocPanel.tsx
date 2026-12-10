@@ -6,13 +6,12 @@ import { AlertTriangle, Clock, Link2, ListTree, MessagesSquare, Network } from '
 import { lazy, Suspense, useEffect } from 'react';
 import { LinksPanel } from '@/components/LinksPanel';
 import { OutlinePanel } from '@/components/OutlinePanel';
-import { type DiagnosticLike, ProblemsPanel } from '@/components/ProblemsPanel';
+import { ProblemsPanel } from '@/components/ProblemsPanel';
 import { TimelineContent } from '@/components/TimelinePanel';
 import { Badge } from '@/components/ui/badge';
 import { PANE_CARD_TOP_BAR_CLASS } from '@/components/ui/pane-card';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { applyLintFixes, collectFixes } from '@/editor/apply-lint-fix';
 import { useDocumentContext } from '@/editor/DocumentContext';
 import { useDocLintConfig } from '@/editor/lint-config-client';
 import { useDocDiagnostics } from '@/editor/useDocDiagnostics';
@@ -98,16 +97,6 @@ export function DocPanel({
     if (lintProvider === null || linkFindingsState.status !== 'loaded') return;
     patchDocValidationSource(docName, 'links', countsOf(linkFindings));
   }, [docName, lintProvider, linkFindings, linkFindingsState.status]);
-  const handleFix = (diagnostic: DiagnosticLike) => {
-    if (lintProvider !== null && diagnostic.fixes && diagnostic.fixes.length > 0) {
-      applyLintFixes(lintProvider, diagnostic.fixes, docName);
-    }
-  };
-  const handleAutoFix = () => {
-    if (lintProvider !== null) {
-      applyLintFixes(lintProvider, collectFixes(lintDiagnostics), docName);
-    }
-  };
   const openThreadCount = useOpenThreadCount(docName);
   const effectiveTab: PanelTab = activeTab;
   return (
@@ -207,8 +196,6 @@ export function DocPanel({
             diagnostics={diagnostics}
             linkFindingsStatus={linkFindingsState.status}
             brokenLinkSuppression={linkFindingsState.brokenLinkSuppression}
-            onFix={lintProvider !== null ? handleFix : undefined}
-            onAutoFix={lintProvider !== null ? handleAutoFix : undefined}
             onDestinationComplete={onDestinationComplete}
             onDestinationRequested={onDestinationRequested}
           />

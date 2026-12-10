@@ -5628,10 +5628,10 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
 }
 /* Hover tooltip for a decorated lint block (markdown-lint-decorations.ts). A
    styled, instant alternative to the native `title` — OK popover tokens,
-   one diagnostic per line. It DOES take pointer events: the Fix button has to
-   be clickable and the enter/leave handlers keep the box alive while the
-   pointer travels to it, so it also swallows clicks on the region it covers
-   (the line above the hovered one). Any keypress retires it. */
+   one diagnostic per line. It DOES take pointer events: the enter/leave
+   handlers keep the box alive while the pointer travels to it, so it also
+   swallows clicks on the region it covers (the line above the hovered one).
+   Any keypress retires it. */
 .ok-lint-tooltip {
   position: absolute;
   z-index: 50;
@@ -5651,12 +5651,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
 }
 .ok-lint-tooltip-message {
   white-space: pre-line;
-}
-/* Fix button styling comes from the shadcn buttonVariants recipe applied in
-   markdown-lint-decorations.ts; this guard keeps the recipe's inline-flex from
-   overriding the `hidden` attribute on the imperative DOM element. */
-.ok-lint-tooltip-fix[hidden] {
-  display: none;
 }
 .ok-lint-tooltip[hidden] {
   display: none;

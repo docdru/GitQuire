@@ -4,9 +4,6 @@ import {
   type LintConfigResponse,
   LintConfigResponseSchema,
   type LinterConfig,
-  type LintFixResult,
-  LintFixResultSchema,
-  type MarkdownlintRuleWriteValue,
   type SchemaParentPathSegment,
 } from '@gitquire/core/markdown/lint';
 import { useEffect, useState } from 'react';
@@ -43,75 +40,6 @@ async function fetchLintConfig(docName?: string): Promise<LintConfigResponse | n
 export async function fetchEffectiveLintConfig(docName: string): Promise<LinterConfig | null> {
   const response = await fetchLintConfig(docName);
   return response?.effective ?? null;
-}
-
-export const LINT_FIX_TIMEOUT_MS = 30_000;
-
-export async function fixLintDoc(
-  docName: string,
-): Promise<
-  | { ok: true; result: LintFixResult }
-  | { ok: false; errorDetail: string | null; status: number | null; problemType: string | null }
-> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), LINT_FIX_TIMEOUT_MS);
-  try {
-    const res = await fetch('/api/lint/fix', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ docName }),
-      signal: controller.signal,
-    });
-    if (!res.ok) {
-      const errBody = (await res.json().catch(() => null)) as {
-        title?: unknown;
-        type?: unknown;
-      } | null;
-      return {
-        ok: false,
-        errorDetail: typeof errBody?.title === 'string' ? errBody.title : null,
-        status: res.status,
-        problemType: typeof errBody?.type === 'string' ? errBody.type : null,
-      };
-    }
-    const body = await res.json().catch(() => null);
-    const parsed = LintFixResultSchema.safeParse(body);
-    if (!parsed.success) {
-      console.warn('[lint] fix response failed schema validation', parsed.error.issues);
-      return { ok: false, errorDetail: null, status: res.status, problemType: null };
-    }
-    return { ok: true, result: parsed.data };
-  } catch (err) {
-    console.warn('[lint] fix request failed', docName, err instanceof Error ? err.message : err);
-    return { ok: false, errorDetail: null, status: null, problemType: null };
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-export async function writeMarkdownlintRule(
-  ruleId: string,
-  value: MarkdownlintRuleWriteValue | null,
-): Promise<{ ok: true; response: LintConfigResponse } | { ok: false; errorDetail: string | null }> {
-  try {
-    const res = await fetch('/api/lint/markdownlint-config', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ruleId, value }),
-    });
-    if (!res.ok) {
-      const errBody = (await res.json().catch(() => null)) as { title?: unknown } | null;
-      return {
-        ok: false,
-        errorDetail: typeof errBody?.title === 'string' ? errBody.title : null,
-      };
-    }
-    const body = await res.json().catch(() => null);
-    const parsed = LintConfigResponseSchema.safeParse(body);
-    return parsed.success ? { ok: true, response: parsed.data } : { ok: false, errorDetail: null };
-  } catch {
-    return { ok: false, errorDetail: null };
-  }
 }
 
 async function postFrontmatterSchema(body: {

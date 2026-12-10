@@ -1,26 +1,18 @@
 import { z } from 'zod';
-import { agentIdentityFields, safeDocNameField, summaryField } from '../../schemas/api/_shared.ts';
 import {
   BrokenLinkSuppressionSchema,
   LocalTargetDiagnosticEvidenceSchema,
 } from '../../schemas/api/agent-write.ts';
-import { agentWriteOutcomeWireFields } from '../../schemas/api/agent-write-outcome.ts';
-import { DEFAULT_MARKDOWNLINT_CONFIG } from './default-config.ts';
 import { LINT_PLUGINS, type LinterConfig } from './plugins.ts';
-import type { FrontmatterSchemaMapping, MarkdownlintRuleSetting } from './types.ts';
+import type { FrontmatterSchemaMapping } from './types.ts';
 import { FRONTMATTER_SCOPES } from './types.ts';
 
-interface PersistedMarkdownlintSlice {
-  enabled: boolean;
-  rules?: Record<string, MarkdownlintRuleSetting>;
-}
 interface PersistedFrontmatterSlice {
   enabled: boolean;
   schemas?: FrontmatterSchemaMapping[];
 }
 export interface PersistedLinterConfig {
   enabled?: boolean;
-  markdownlint: PersistedMarkdownlintSlice;
   frontmatter?: PersistedFrontmatterSlice;
 }
 
@@ -28,10 +20,6 @@ export function toEffectiveBase(persisted: PersistedLinterConfig): LinterConfig 
   return {
     enabled: persisted.enabled ?? true,
     plugins: {
-      markdownlint: {
-        ...persisted.markdownlint,
-        rules: persisted.markdownlint.rules ?? DEFAULT_MARKDOWNLINT_CONFIG,
-      },
       frontmatter: {
         enabled: persisted.frontmatter?.enabled ?? false,
         schemas: persisted.frontmatter?.schemas ?? [],
@@ -51,11 +39,8 @@ export const LinterConfigSchema = z.object({
 
 export const LintConfigResponseSchema = z.object({
   effective: LinterConfigSchema,
-  configFile: z.string().nullable().optional(),
   configProblems: z.array(z.string()).optional(),
 });
-
-const MarkdownlintRuleWriteValueSchema = z.union([z.boolean(), z.record(z.string(), z.unknown())]);
 
 const RESERVED_SCHEMA_PROPERTY_KEYS = new Set(['__proto__']);
 const SchemaPropertyKeyStringSchema = z
@@ -65,15 +50,6 @@ const SchemaPropertyKeyStringSchema = z
   .refine((key) => !RESERVED_SCHEMA_PROPERTY_KEYS.has(key), {
     message: 'schema property name cannot be __proto__',
   });
-
-export const MarkdownlintRuleWriteRequestSchema = z.object({
-  ruleId: z
-    .string()
-    .min(1)
-    .max(64)
-    .regex(/^[A-Za-z][A-Za-z0-9_-]*$/),
-  value: z.union([MarkdownlintRuleWriteValueSchema, z.null()]),
-});
 
 export const FrontmatterSchemaWriteRequestSchema = z
   .object({
@@ -161,31 +137,11 @@ const LintDiagnosticSchema = z.object({
   source: z.string(),
   code: z.string(),
   message: z.string(),
-  fixes: z.array(z.object({ range: LintRangeSchema, newText: z.string() })).optional(),
   frontmatterScope: z.enum(FRONTMATTER_SCOPES).optional(),
   frontmatterProperty: z.string().optional(),
 });
 
 const RunSourcesSchema = z.array(z.string()).optional();
-
-export const LintDocResultSchema = z.object({
-  file: z.string(),
-  diagnostics: z.array(LintDiagnosticSchema),
-  ran: RunSourcesSchema,
-  warnings: z.array(z.string()).optional(),
-});
-
-export const LintAuditResponseSchema = z.object({
-  files: z.array(LintDocResultSchema),
-  fileCount: z.number(),
-  errorCount: z.number(),
-  warningCount: z.number(),
-  warnings: z.array(z.string()),
-  ran: RunSourcesSchema,
-});
-
-export type LintDocResult = z.infer<typeof LintDocResultSchema>;
-export type LintAuditResponse = z.infer<typeof LintAuditResponseSchema>;
 
 const ValidationDiagnosticSchema = LintDiagnosticSchema.extend({
   linkTarget: z.string().optional(),
@@ -232,46 +188,3 @@ export const ValidationAuditCountsResponseSchema = z.object({
 
 export type ValidationDocCounts = z.infer<typeof ValidationDocCountsSchema>;
 export type ValidationAuditCountsResponse = z.infer<typeof ValidationAuditCountsResponseSchema>;
-
-export const LintFixRequestSchema = z
-  .object({
-    docName: safeDocNameField,
-    summary: summaryField,
-    ...agentIdentityFields,
-  })
-  .loose();
-export type LintFixRequest = z.infer<typeof LintFixRequestSchema>;
-
-export const RE_LINT_FAILED_WARNING_PREFIX = 'Re-lint after fix failed: ';
-
-export function isReLintFailedWarning(warning: string): boolean {
-  return warning.startsWith(RE_LINT_FAILED_WARNING_PREFIX);
-}
-
-export const RE_LINT_FAILURE_REASONS = ['re-lint-threw', 'source-went-blind'] as const;
-export type ReLintFailureReason = (typeof RE_LINT_FAILURE_REASONS)[number];
-export function isReLintFailureReason(reason: unknown): reason is ReLintFailureReason {
-  return (
-    typeof reason === 'string' && (RE_LINT_FAILURE_REASONS as readonly string[]).includes(reason)
-  );
-}
-
-export const ReLintFailureSchema = z.object({
-  reason: z.enum(RE_LINT_FAILURE_REASONS),
-  message: z.string().min(1),
-});
-export type ReLintFailure = z.infer<typeof ReLintFailureSchema>;
-
-export const LintFixResultSchema = z.object({
-  ...agentWriteOutcomeWireFields,
-  file: z.string(),
-  fixedCount: z.number(),
-  diagnostics: z.array(LintDiagnosticSchema),
-  errorCount: z.number(),
-  warningCount: z.number(),
-  ran: RunSourcesSchema,
-  warnings: z.array(z.string()).optional(),
-  diagnosticsArePreFix: z.boolean().optional(),
-  reLintFailure: ReLintFailureSchema.optional(),
-});
-export type LintFixResult = z.infer<typeof LintFixResultSchema>;

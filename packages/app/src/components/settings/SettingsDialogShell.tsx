@@ -114,8 +114,6 @@ function SettingsDialogFrame({
   const [activeId, setActiveId] = useState(resolveSectionId(initialSection ?? 'preferences'));
   const [searchQuery, setSearchQuery] = useState('');
   const [fieldFlash, setFieldFlash] = useState<{ path: string } | null>(null);
-  const [ruleQuery, setRuleQuery] = useState<{ query: string; nonce: number } | null>(null);
-  const navNonceRef = useRef(0);
   const contentRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -334,13 +332,9 @@ function SettingsDialogFrame({
   const searchEntries = buildSettingsSearchIndex({ groups, translate: t });
 
   function handleNavigate(entry: SettingsSearchEntry) {
-    navNonceRef.current += 1;
-    const nonce = navNonceRef.current;
     setActiveId(entry.sectionId);
     if (entry.kind === 'field' && entry.targetField) {
       setFieldFlash({ path: entry.targetField });
-    } else if (entry.kind === 'rule' && entry.ruleId) {
-      setRuleQuery({ query: entry.ruleId, nonce });
     }
     setSearchQuery('');
   }
@@ -394,7 +388,6 @@ function SettingsDialogFrame({
                 userLoadFailed={userLoadFailed === true}
                 okignoreBinding={okignoreBinding}
                 okignoreSynced={okignoreSynced}
-                markdownlintRuleQuery={ruleQuery}
               />
             </Suspense>
           </SettingsDialogErrorBoundary>
@@ -431,7 +424,6 @@ function SettingsSidebar({
       : entries.filter((entry) => matchesCommandQuery(entry.label, query, entry.keywords));
   const sectionResults = results.filter((entry) => entry.kind === 'section');
   const fieldResults = results.filter((entry) => entry.kind === 'field');
-  const ruleResults = results.filter((entry) => entry.kind === 'rule');
 
   return (
     <nav
@@ -473,18 +465,6 @@ function SettingsSidebar({
             {fieldResults.length > 0 ? (
               <CommandGroup heading={t`Settings`}>
                 {fieldResults.map((entry) => (
-                  <SettingsSearchResultItem
-                    key={entry.id}
-                    entry={entry}
-                    query={query}
-                    onNavigate={onNavigate}
-                  />
-                ))}
-              </CommandGroup>
-            ) : null}
-            {ruleResults.length > 0 ? (
-              <CommandGroup heading={t`markdownlint rules`}>
-                {ruleResults.map((entry) => (
                   <SettingsSearchResultItem
                     key={entry.id}
                     entry={entry}

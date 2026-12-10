@@ -25,7 +25,10 @@ const enabled: LinterConfig = {
   enabled: true,
   plugins: {
     ...DEFAULT_LINTER_CONFIG.plugins,
-    markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: true },
+    frontmatter: {
+      enabled: true,
+      schemas: [{ file: 'title.schema.json', schema: { type: 'object', required: ['title'] } }],
+    },
   },
 };
 
@@ -43,7 +46,7 @@ describe('useDocDiagnostics', () => {
   });
 
   test('returns [] when linting is disabled', () => {
-    const { provider } = fakeProvider('# Title\n\n\ttabbed\n');
+    const { provider } = fakeProvider('# Title\n\nbody\n');
     const { result } = renderHook(() =>
       useDocDiagnostics(provider, { ...enabled, enabled: false }),
     );
@@ -51,22 +54,24 @@ describe('useDocDiagnostics', () => {
   });
 
   test('lints the live source text on mount', async () => {
-    const { provider } = fakeProvider('# Title\n\n\ttabbed line\n');
+    const { provider } = fakeProvider('# Title\n\nbody\n');
     const { result } = renderHook(() => useDocDiagnostics(provider, enabled));
-    await waitFor(() => expect(result.current.some((d) => d.code === 'MD010')).toBe(true));
+    await waitFor(() => expect(result.current.some((d) => d.code === 'required')).toBe(true));
   });
 
   test('re-lints (debounced) when the source text changes', async () => {
-    const { provider, doc } = fakeProvider('# Title\n\nclean\n');
+    const { provider, doc } = fakeProvider('---\ntitle: ok\n---\n\nclean\n');
     const { result } = renderHook(() => useDocDiagnostics(provider, enabled));
-    expect(result.current.some((d) => d.code === 'MD010')).toBe(false);
+    expect(result.current.some((d) => d.code === 'required')).toBe(false);
 
-    doc.getText('source').insert(doc.getText('source').length, '\ttabbed\n');
-    await waitFor(() => expect(result.current.some((d) => d.code === 'MD010')).toBe(true));
+    const ytext = doc.getText('source');
+    ytext.delete(0, ytext.length);
+    ytext.insert(0, '# Title\n\nclean\n');
+    await waitFor(() => expect(result.current.some((d) => d.code === 'required')).toBe(true));
   });
 
   test.each(editableTextCases)(
-    '$docName stays outside Markdown diagnostics',
+    '$docName stays outside frontmatter diagnostics',
     async ({ docName, source }) => {
       expect(isEditableTextDocFile(docName)).toBe(true);
 
@@ -79,7 +84,7 @@ describe('useDocDiagnostics', () => {
 
       await waitFor(() => {
         const sources = new Set(result.current.map((diagnostic) => diagnostic.source));
-        expect(sources.has('markdownlint')).toBe(true);
+        expect(sources.has('frontmatter')).toBe(true);
       });
 
       rerender({ provider: editableTextProvider });
@@ -88,7 +93,7 @@ describe('useDocDiagnostics', () => {
       rerender({ provider: markdownProvider });
       await waitFor(() => {
         const sources = new Set(result.current.map((diagnostic) => diagnostic.source));
-        expect(sources.has('markdownlint')).toBe(true);
+        expect(sources.has('frontmatter')).toBe(true);
       });
     },
   );

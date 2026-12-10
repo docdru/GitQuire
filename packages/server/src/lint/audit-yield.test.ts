@@ -11,7 +11,16 @@ const base: LinterConfig = {
   ...DEFAULT_LINTER_CONFIG,
   plugins: {
     ...DEFAULT_LINTER_CONFIG.plugins,
-    markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: true },
+    frontmatter: {
+      enabled: true,
+      schemas: [
+        {
+          file: 'title.schema.json',
+          key: 'title',
+          schema: { type: 'object', required: ['title'] },
+        },
+      ],
+    },
   },
 };
 
@@ -21,10 +30,9 @@ const LINE_COUNT = 150;
 const MID_WALK_MS = 20;
 
 function seedCorpus(): void {
-  const lines = ['# Title', ''];
-  for (let i = 0; i < LINE_COUNT; i += 1) {
-    lines.push(`Paragraph ${i} with\ta hard tab and some filler text.`, '');
-  }
+  const lines = ['---'];
+  for (let i = 0; i < LINE_COUNT; i += 1) lines.push(`key${i}: value ${i} with some filler text`);
+  lines.push('---', '', '# Title', '');
   const text = lines.join('\n');
   for (let i = 0; i < DOC_COUNT; i += 1) {
     const dir = join(root, `folder-${i % 10}`);

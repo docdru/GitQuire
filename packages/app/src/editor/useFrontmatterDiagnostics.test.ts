@@ -60,7 +60,7 @@ describe('partitionFrontmatterProblems', () => {
 
   test('a non-frontmatter diagnostic is excluded from both buckets', () => {
     const { missing, invalid } = partitionFrontmatterProblems([
-      diag({ source: 'markdownlint', code: 'MD010', message: 'Hard tabs' }),
+      diag({ source: 'okf', code: 'no-wiki-links', message: 'No wiki links' }),
     ]);
     expect(missing).toHaveLength(0);
     expect(invalid).toHaveLength(0);

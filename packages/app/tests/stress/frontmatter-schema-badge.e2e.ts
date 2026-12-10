@@ -11,11 +11,10 @@ import {
   waitForActiveProviderSynced as waitForProvider,
 } from './_helpers';
 
-const TAB_LINE = '\tindented with a hard tab';
-const NO_FRONTMATTER_BODY = `# Heading\n\nfirst paragraph\n\n${TAB_LINE}\n`;
-const INVALID_ENUM_BODY = `---\nstatus: shipped\nowner: sam\n---\n\n# Heading\n\nfirst paragraph\n\n${TAB_LINE}\n`;
-const MIXED_BODY = `---\nstatus: shipped\n---\n\n# Heading\n\nfirst paragraph\n\n${TAB_LINE}\n`;
-const CONFORMANT_BODY = `---\nstatus: draft\nowner: sam\n---\n\n# Heading\n\nfirst paragraph\n\n${TAB_LINE}\n`;
+const NO_FRONTMATTER_BODY = '# Heading\n\nfirst paragraph\n';
+const INVALID_ENUM_BODY = '---\nstatus: shipped\nowner: sam\n---\n\n# Heading\n\nfirst paragraph\n';
+const MIXED_BODY = '---\nstatus: shipped\n---\n\n# Heading\n\nfirst paragraph\n';
+const CONFORMANT_BODY = '---\nstatus: draft\nowner: sam\n---\n\n# Heading\n\nfirst paragraph\n';
 
 const errors: LogEntry[] = [];
 let testDocName = '';
@@ -26,20 +25,14 @@ const invalidBadge = (page: Page) => page.getByTestId('property-problem-badge');
 const decoratedBlocks = (page: Page) =>
   page.locator('.ProseMirror:not(.composer-prosemirror) > .ok-lint-block');
 
-const markedBlockIndex = (page: Page) =>
-  page.evaluate(() => {
-    const editor = document.querySelector('.ProseMirror:not(.composer-prosemirror)');
-    if (!editor) return -1;
-    return Array.from(editor.children).findIndex((child) =>
-      child.classList.contains('ok-lint-block'),
-    );
-  });
-
 async function seed(page: Page, api: ApiHelpers, markdown: string) {
   await api.replaceDoc(testDocName, markdown);
-  await expect(page.locator('.ProseMirror:not(.composer-prosemirror)')).toContainText('hard tab', {
-    timeout: 15_000,
-  });
+  await expect(page.locator('.ProseMirror:not(.composer-prosemirror)')).toContainText(
+    'first paragraph',
+    {
+      timeout: 15_000,
+    },
+  );
 }
 
 test.beforeEach(async ({ page, api, workerServer }) => {
@@ -57,8 +50,6 @@ test.beforeEach(async ({ page, api, workerServer }) => {
     join(workerServer.contentDir, '.gitquire', 'config.yml'),
     [
       'contentRules:',
-      '  markdownlint:',
-      '    enabled: true',
       '  frontmatter:',
       '    enabled: true',
       '    schemas:',
@@ -92,14 +83,10 @@ test.afterAll(({ workerServer }) => {
 });
 
 test.describe('frontmatter schema violations in WYSIWYG', () => {
-  test('a doc missing required frontmatter marks the tab block only, never the heading', async ({
-    page,
-    api,
-  }) => {
+  test('a doc missing required frontmatter marks no body block', async ({ page, api }) => {
     await seed(page, api, NO_FRONTMATTER_BODY);
     await expect(missingBadge(page)).toBeVisible();
-    await expect(decoratedBlocks(page)).toHaveCount(1);
-    await expect(decoratedBlocks(page).first()).toContainText('hard tab');
+    await expect(decoratedBlocks(page)).toHaveCount(0);
   });
 
   test('missing properties report on the Add-properties button', async ({ page, api }) => {
@@ -123,8 +110,7 @@ test.describe('frontmatter schema violations in WYSIWYG', () => {
       /1 property does not match the schema/,
     );
     await expect(missingBadge(page)).toHaveCount(0);
-    await expect(decoratedBlocks(page)).toHaveCount(1);
-    await expect(decoratedBlocks(page).first()).toContainText('hard tab');
+    await expect(decoratedBlocks(page)).toHaveCount(0);
   });
 
   test('one of each lands on its own affordance', async ({ page, api }) => {
@@ -142,44 +128,6 @@ test.describe('frontmatter schema violations in WYSIWYG', () => {
     await expect(invalidBadge(page)).toHaveCount(0);
     await expect(missingBadge(page)).toHaveCount(0);
     await expect(addPropertiesButton(page)).toHaveAttribute('aria-label', 'Add properties');
-    await expect(decoratedBlocks(page)).toHaveCount(1);
-  });
-});
-
-test.describe('body-anchored decorations survive block reordering', () => {
-  test('the mark follows its block up and back down again', async ({ page, api }) => {
-    await seed(page, api, NO_FRONTMATTER_BODY);
-    await expect.poll(() => markedBlockIndex(page), { timeout: 15_000 }).toBe(2);
-
-    const moveMarkedBlock = (direction: 'up' | 'down') =>
-      page.evaluate((dir) => {
-        const editor = window.__activeEditor;
-        if (!editor) throw new Error('no active editor');
-        let target = -1;
-        editor.state.doc.forEach((node, offset) => {
-          if (node.textContent.includes('hard tab')) target = offset;
-        });
-        if (target < 0) throw new Error('marked block not found');
-        editor.commands.focus();
-        editor.commands.setTextSelection(target + 1);
-        const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-        editor.view.dom.dispatchEvent(
-          new KeyboardEvent('keydown', {
-            key: dir === 'up' ? 'ArrowUp' : 'ArrowDown',
-            metaKey: isMac,
-            ctrlKey: !isMac,
-            shiftKey: true,
-            bubbles: true,
-          }),
-        );
-      }, direction);
-
-    await moveMarkedBlock('up');
-    await expect.poll(() => markedBlockIndex(page), { timeout: 15_000 }).toBe(1);
-
-    await moveMarkedBlock('down');
-    await expect.poll(() => markedBlockIndex(page), { timeout: 15_000 }).toBe(2);
-    await expect(decoratedBlocks(page)).toHaveCount(1);
-    await expect(decoratedBlocks(page).first()).toContainText('hard tab');
+    await expect(decoratedBlocks(page)).toHaveCount(0);
   });
 });

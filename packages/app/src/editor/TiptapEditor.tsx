@@ -54,7 +54,6 @@ import { registerEditor, unregisterEditor } from './active-editor';
 import { changedRangeIsOnScreen } from './agent-follow-scroll';
 import { REPEAT_ANCHOR_NAV_EVENT } from './anchor-navigation-event';
 import { findAnchorTarget } from './anchor-target';
-import { applyLintFixes } from './apply-lint-fix.ts';
 import { getAwarenessHeartbeat } from './awareness-heartbeat-runtime';
 import { buildAwarenessUser } from './awareness-user';
 import { bindingStalenessGuardPlugin, type WedgeDetail } from './binding-staleness-guard';
@@ -303,7 +302,6 @@ export function buildExtensionList(args: BuildEditorOptionsArgs): AnyExtension[]
     MarkdownLintDecorations.configure({
       docName: provider.configuration.name ?? '',
       getSource: () => provider.document.getText('source').toString(),
-      applyFix: (fixes) => applyLintFixes(provider, fixes, provider.configuration.name ?? ''),
     }),
   ];
 }

@@ -812,20 +812,6 @@ export const ConfigSchema = z.looseObject({
     }),
   contentRules: z
     .looseObject({
-      markdownlint: z
-        .object({
-          enabled: z
-            .boolean()
-            .register(fieldRegistry, {
-              scope: 'project',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project',
-              description: 'Whether the markdownlint plugin (body rules) contributes diagnostics.',
-            })
-            .default(false),
-        })
-        .default({ enabled: false }),
       frontmatter: z
         .object({
           enabled: z
@@ -860,7 +846,6 @@ export const ConfigSchema = z.looseObject({
         .default({ enabled: false, schemas: [] }),
     })
     .default({
-      markdownlint: { enabled: false },
       frontmatter: { enabled: false, schemas: [] },
     }),
   validation: z

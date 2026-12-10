@@ -16,12 +16,21 @@ const baseConfig: LinterConfig = {
   ...DEFAULT_LINTER_CONFIG,
   plugins: {
     ...DEFAULT_LINTER_CONFIG.plugins,
-    markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: true },
+    frontmatter: {
+      enabled: true,
+      schemas: [
+        {
+          file: 'title.schema.json',
+          key: 'title',
+          schema: { type: 'object', required: ['title'] },
+        },
+      ],
+    },
   },
 };
-const TABBED = '# Title\n\n\tA hard tab.\n';
+const UNTITLED = '# Title\n\nNo frontmatter.\n';
 
-function write(path: string, body = TABBED): void {
+function write(path: string, body = UNTITLED): void {
   mkdirSync(dirname(join(root, path)), { recursive: true });
   writeFileSync(join(root, path), body);
 }
@@ -64,7 +73,7 @@ describe('resolveAuditScope', () => {
     expect(direct).toEqual(results[0]);
     expect(results[0]?.files[0]?.file).toBe('guide.mdx');
     expect(
-      results[0]?.files[0]?.diagnostics.some((diagnostic) => diagnostic.code === 'MD010'),
+      results[0]?.files[0]?.diagnostics.some((diagnostic) => diagnostic.code === 'required'),
     ).toBe(true);
     expect(cache.stats().entries).toBe(1);
     expect(cache.stats().hits).toBe(2);
@@ -226,7 +235,7 @@ describe('server scope admission and coverage', () => {
         errorCount: 0,
         warningCount: 0,
         warnings: [AUDIT_EMPTY_SCOPE_WARNING],
-        ran: ['markdownlint'],
+        ran: ['frontmatter'],
       });
     },
   );
@@ -267,9 +276,9 @@ describe('server scope admission and coverage', () => {
         });
         expect(audit.fileCount).toBe(1);
         expect(audit.files.map((file) => file.file)).toEqual([targetPath]);
-        expect(audit.files[0]?.diagnostics.some((diagnostic) => diagnostic.code === 'MD010')).toBe(
-          true,
-        );
+        expect(
+          audit.files[0]?.diagnostics.some((diagnostic) => diagnostic.code === 'required'),
+        ).toBe(true);
         expect(audit.warnings).toEqual([]);
       }
     },

@@ -19,16 +19,22 @@ function write(rel: string, content: string): void {
   writeFileSync(abs, content, 'utf-8');
 }
 
-const DOC_WITH_TAB = '# Title\n\n\tindented with a tab\n';
-const CLEAN_DOC = '# Title\n\nClean paragraph.\n';
+const UNTITLED_DOC = '# Title\n\nNo frontmatter.\n';
+const CLEAN_DOC = '---\ntitle: Clean\n---\n\n# Title\n\nClean paragraph.\n';
 
-const base: LinterConfig = {
-  ...DEFAULT_LINTER_CONFIG,
-  plugins: {
-    ...DEFAULT_LINTER_CONFIG.plugins,
-    markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: true },
-  },
-};
+function withSchemas(schemas: LinterConfig['plugins']['frontmatter']['schemas']): LinterConfig {
+  return {
+    ...DEFAULT_LINTER_CONFIG,
+    plugins: { ...DEFAULT_LINTER_CONFIG.plugins, frontmatter: { enabled: true, schemas } },
+  };
+}
+
+const base = withSchemas([
+  { file: 'title.schema.json', key: 'title', schema: { type: 'object', required: ['title'] } },
+]);
+
+const SCHEMA_FILE = '.gitquire/schemas/doc.schema.json';
+const fileBacked = withSchemas([{ appliesTo: '**', file: SCHEMA_FILE }]);
 
 beforeEach(() => {
   root = realpathSync(mkdtempSync(join(tmpdir(), 'ok-audit-')));
@@ -40,7 +46,7 @@ afterEach(() => {
 
 describe('lintDoc', () => {
   test('lints a single doc with the base config', async () => {
-    write('a.md', DOC_WITH_TAB);
+    write('a.md', UNTITLED_DOC);
     const result = await lintDoc({
       projectDir: root,
       contentDir: root,
@@ -48,29 +54,17 @@ describe('lintDoc', () => {
       docRelPath: 'a.md',
     });
     expect(result.file).toBe('a.md');
-    expect(result.diagnostics.some((d) => d.code === 'MD010')).toBe(true);
-    expect(result.ran).toEqual(['markdownlint']);
+    expect(result.diagnostics.some((d) => d.code === 'required')).toBe(true);
+    expect(result.ran).toEqual(['frontmatter']);
     expect(result.failures).toEqual([]);
   });
 
-  test('honors the native .markdownlint.json (disables a rule)', async () => {
-    write('sub/b.md', DOC_WITH_TAB);
-    write('.markdownlint.json', JSON.stringify({ MD010: false }));
-    const result = await lintDoc({
-      projectDir: root,
-      contentDir: root,
-      baseConfig: base,
-      docRelPath: 'sub/b.md',
-    });
-    expect(result.diagnostics.some((d) => d.code === 'MD010')).toBe(false);
-  });
-
   test('keeps a selected plugin in ran when it degrades and reports the failure', async () => {
-    write('a.md', DOC_WITH_TAB);
-    const markdownlint = LINT_PLUGINS.find((plugin) => plugin.id === 'markdownlint');
-    if (!markdownlint) throw new Error('markdownlint plugin missing');
+    write('a.md', UNTITLED_DOC);
+    const frontmatter = LINT_PLUGINS.find((plugin) => plugin.id === 'frontmatter');
+    if (!frontmatter) throw new Error('frontmatter plugin missing');
     vi.spyOn(console, 'warn').mockImplementation(() => {});
-    vi.spyOn(markdownlint, 'lint').mockRejectedValue(new Error('boom'));
+    vi.spyOn(frontmatter, 'lint').mockRejectedValue(new Error('boom'));
 
     const result = await lintDoc({
       projectDir: root,
@@ -79,18 +73,18 @@ describe('lintDoc', () => {
       docRelPath: 'a.md',
     });
 
-    expect(result.ran).toEqual(['markdownlint']);
+    expect(result.ran).toEqual(['frontmatter']);
     expect(result.failures).toEqual([
-      { source: 'markdownlint', phase: 'lint', docName: 'a.md', message: 'boom' },
+      { source: 'frontmatter', phase: 'lint', docName: 'a.md', message: 'boom' },
     ]);
   });
 
   test('a degraded lint is not cached — a hit would replay it as clean', async () => {
-    write('a.md', DOC_WITH_TAB);
-    const markdownlint = LINT_PLUGINS.find((plugin) => plugin.id === 'markdownlint');
-    if (!markdownlint) throw new Error('markdownlint plugin missing');
+    write('a.md', UNTITLED_DOC);
+    const frontmatter = LINT_PLUGINS.find((plugin) => plugin.id === 'frontmatter');
+    if (!frontmatter) throw new Error('frontmatter plugin missing');
     vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const lint = vi.spyOn(markdownlint, 'lint').mockRejectedValue(new Error('boom'));
+    const lint = vi.spyOn(frontmatter, 'lint').mockRejectedValue(new Error('boom'));
     const cache = new AuditCache();
 
     const opts = {
@@ -161,48 +155,52 @@ describe('auditProject', () => {
   });
 
   test('a plugin failing across the corpus collapses to one counted warning', async () => {
-    for (const name of ['a.md', 'b.md', 'c.md']) write(name, DOC_WITH_TAB);
-    const markdownlint = LINT_PLUGINS.find((plugin) => plugin.id === 'markdownlint');
-    if (!markdownlint) throw new Error('markdownlint plugin missing');
+    for (const name of ['a.md', 'b.md', 'c.md']) write(name, UNTITLED_DOC);
+    const frontmatter = LINT_PLUGINS.find((plugin) => plugin.id === 'frontmatter');
+    if (!frontmatter) throw new Error('frontmatter plugin missing');
     vi.spyOn(console, 'warn').mockImplementation(() => {});
-    vi.spyOn(markdownlint, 'lint').mockRejectedValue(new Error('boom'));
+    vi.spyOn(frontmatter, 'lint').mockRejectedValue(new Error('boom'));
 
     const audit = await auditProject({ projectDir: root, contentDir: root, baseConfig: base });
 
     expect(audit.warnings).toEqual([
-      'source "markdownlint" lint failed on 3 documents (first: "a.md"): boom',
+      'source "frontmatter" lint failed on 3 documents (first: "a.md"): boom',
     ]);
-    expect(audit.ran).toEqual(['markdownlint']);
+    expect(audit.ran).toEqual(['frontmatter']);
   });
 
   test('plugin failures stay distinct from generic configuration warnings', async () => {
-    write('a.md', DOC_WITH_TAB);
-    write('.markdownlint.json', '{ invalid json');
-    const markdownlint = LINT_PLUGINS.find((plugin) => plugin.id === 'markdownlint');
-    if (!markdownlint) throw new Error('markdownlint plugin missing');
+    write('a.md', UNTITLED_DOC);
+    write(SCHEMA_FILE, '{ invalid json');
+    const frontmatter = LINT_PLUGINS.find((plugin) => plugin.id === 'frontmatter');
+    if (!frontmatter) throw new Error('frontmatter plugin missing');
     vi.spyOn(console, 'warn').mockImplementation(() => {});
-    vi.spyOn(markdownlint, 'lint').mockRejectedValue(new Error('boom'));
+    vi.spyOn(frontmatter, 'lint').mockRejectedValue(new Error('boom'));
 
-    const audit = await auditProject({ projectDir: root, contentDir: root, baseConfig: base });
+    const audit = await auditProject({
+      projectDir: root,
+      contentDir: root,
+      baseConfig: fileBacked,
+    });
 
-    expect(audit.warnings).toContain('source "markdownlint" lint failed on "a.md": boom');
-    expect(audit.warnings.some((warning) => warning.includes('.markdownlint.json'))).toBe(true);
+    expect(audit.warnings).toContain('source "frontmatter" lint failed on "a.md": boom');
+    expect(audit.warnings.some((warning) => warning.includes('doc.schema.json'))).toBe(true);
   });
 
   test('includes only docs that have diagnostics, counts all files', async () => {
-    write('dirty.md', DOC_WITH_TAB);
+    write('dirty.md', UNTITLED_DOC);
     write('clean.md', CLEAN_DOC);
     const audit = await auditProject({ projectDir: root, contentDir: root, baseConfig: base });
     expect(audit.fileCount).toBe(2);
     expect(audit.files.map((f) => f.file)).toEqual(['dirty.md']);
     expect(audit.warningCount).toBeGreaterThan(0);
     expect(audit.errorCount).toBe(0);
-    expect(audit.ran).toEqual(['markdownlint']);
+    expect(audit.ran).toEqual(['frontmatter']);
   });
 
   test('respects .okignore exclusions', async () => {
-    write('keep.md', DOC_WITH_TAB);
-    write('drafts/skip.md', DOC_WITH_TAB);
+    write('keep.md', UNTITLED_DOC);
+    write('drafts/skip.md', UNTITLED_DOC);
     write('.okignore', 'drafts/\n');
     const audit = await auditProject({ projectDir: root, contentDir: root, baseConfig: base });
     expect(audit.files.map((f) => f.file)).toEqual(['keep.md']);
@@ -210,8 +208,8 @@ describe('auditProject', () => {
   });
 
   test('scopes to a sub-path when targetPath is a directory', async () => {
-    write('top.md', DOC_WITH_TAB);
-    write('sub/inner.md', DOC_WITH_TAB);
+    write('top.md', UNTITLED_DOC);
+    write('sub/inner.md', UNTITLED_DOC);
     const audit = await auditProject({
       projectDir: root,
       contentDir: root,
@@ -222,8 +220,8 @@ describe('auditProject', () => {
   });
 
   test('scopes to a single file when targetPath is a file', async () => {
-    write('top.md', DOC_WITH_TAB);
-    write('sub/inner.md', DOC_WITH_TAB);
+    write('top.md', UNTITLED_DOC);
+    write('sub/inner.md', UNTITLED_DOC);
     const audit = await auditProject({
       projectDir: root,
       contentDir: root,
@@ -264,9 +262,9 @@ describe('auditProject', () => {
   });
 
   test('skips hidden path segments — docs there are not addressable to fix or navigate', async () => {
-    write('.gitquire/skills/pack/SKILL.md', DOC_WITH_TAB);
-    write('.hidden-notes.md', DOC_WITH_TAB);
-    write('visible.md', DOC_WITH_TAB);
+    write('.gitquire/skills/pack/SKILL.md', UNTITLED_DOC);
+    write('.hidden-notes.md', UNTITLED_DOC);
+    write('visible.md', UNTITLED_DOC);
     const audit = await auditProject({
       projectDir: root,
       contentDir: root,
@@ -276,7 +274,7 @@ describe('auditProject', () => {
   });
 
   test('refuses a targetPath under a hidden segment', async () => {
-    write('.gitquire/skills/pack/SKILL.md', DOC_WITH_TAB);
+    write('.gitquire/skills/pack/SKILL.md', UNTITLED_DOC);
     const audit = await auditProject({
       projectDir: root,
       contentDir: root,
@@ -291,16 +289,16 @@ describe('auditProject', () => {
   });
 
   test('liveSourceFor overrides disk for loaded docs; null falls back to disk', async () => {
-    write('loaded-clean.md', DOC_WITH_TAB);
+    write('loaded-clean.md', UNTITLED_DOC);
     write('loaded-dirty.md', CLEAN_DOC);
-    write('unloaded.md', DOC_WITH_TAB);
+    write('unloaded.md', UNTITLED_DOC);
     const audit = await auditProject({
       projectDir: root,
       contentDir: root,
       baseConfig: base,
       liveSourceFor: (rel) => {
         if (rel === 'loaded-clean.md') return CLEAN_DOC;
-        if (rel === 'loaded-dirty.md') return DOC_WITH_TAB;
+        if (rel === 'loaded-dirty.md') return UNTITLED_DOC;
         return null;
       },
     });
@@ -308,7 +306,7 @@ describe('auditProject', () => {
   });
 
   test('returns nothing when linting is disabled', async () => {
-    write('dirty.md', DOC_WITH_TAB);
+    write('dirty.md', UNTITLED_DOC);
     const audit = await auditProject({
       projectDir: root,
       contentDir: root,
@@ -320,8 +318,8 @@ describe('auditProject', () => {
 
   describe('with a result cache', () => {
     test('a second audit at unchanged config re-lints nothing and agrees', async () => {
-      write('a.md', DOC_WITH_TAB);
-      write('b.md', DOC_WITH_TAB);
+      write('a.md', UNTITLED_DOC);
+      write('b.md', UNTITLED_DOC);
       write('clean.md', CLEAN_DOC);
       const cache = new AuditCache();
       const opts = { projectDir: root, contentDir: root, baseConfig: base, cache };
@@ -337,13 +335,13 @@ describe('auditProject', () => {
     });
 
     test('editing a doc invalidates only that doc', async () => {
-      write('a.md', DOC_WITH_TAB);
-      write('b.md', DOC_WITH_TAB);
+      write('a.md', UNTITLED_DOC);
+      write('b.md', UNTITLED_DOC);
       const cache = new AuditCache();
       const opts = { projectDir: root, contentDir: root, baseConfig: base, cache };
       await auditProject(opts);
 
-      write('a.md', `${DOC_WITH_TAB}\nAnother\tline with a tab.\n`);
+      write('a.md', `${UNTITLED_DOC}\nAnother line.\n`);
       const after = await auditProject(opts);
 
       expect(cache.stats().hits).toBe(1);
@@ -351,44 +349,40 @@ describe('auditProject', () => {
     });
 
     test('a rule change invalidates every doc', async () => {
-      write('a.md', DOC_WITH_TAB);
-      write('b.md', DOC_WITH_TAB);
+      write('a.md', UNTITLED_DOC);
+      write('b.md', UNTITLED_DOC);
       const cache = new AuditCache();
       await auditProject({ projectDir: root, contentDir: root, baseConfig: base, cache });
       expect(cache.stats().misses).toBe(2);
 
-      const md010Off: LinterConfig = {
-        ...base,
-        plugins: {
-          ...base.plugins,
-          markdownlint: { ...base.plugins.markdownlint, rules: { MD010: false } },
-        },
-      };
+      const titleOptional = withSchemas([
+        { file: 'title.schema.json', key: 'title', schema: { type: 'object' } },
+      ]);
       const after = await auditProject({
         projectDir: root,
         contentDir: root,
-        baseConfig: md010Off,
+        baseConfig: titleOptional,
         cache,
       });
 
       expect(cache.stats().hits).toBe(0);
-      expect(after.files.some((f) => f.diagnostics.some((d) => d.code === 'MD010'))).toBe(false);
+      expect(after.files.some((f) => f.diagnostics.some((d) => d.code === 'required'))).toBe(false);
     });
 
-    test('editing the native .markdownlint.json invalidates the cache', async () => {
-      write('a.md', DOC_WITH_TAB);
-      write('.markdownlint.json', JSON.stringify({ MD010: true }));
+    test('editing a schema file invalidates the cache', async () => {
+      write('a.md', UNTITLED_DOC);
+      write(SCHEMA_FILE, JSON.stringify({ type: 'object', required: ['title'] }));
       const cache = new AuditCache();
-      const opts = { projectDir: root, contentDir: root, baseConfig: base, cache };
+      const opts = { projectDir: root, contentDir: root, baseConfig: fileBacked, cache };
 
       const before = await auditProject(opts);
-      expect(before.files.some((f) => f.diagnostics.some((d) => d.code === 'MD010'))).toBe(true);
+      expect(before.files.some((f) => f.diagnostics.some((d) => d.code === 'required'))).toBe(true);
 
-      write('.markdownlint.json', JSON.stringify({ MD010: false }));
+      write(SCHEMA_FILE, JSON.stringify({ type: 'object' }));
       const after = await auditProject(opts);
 
       expect(cache.stats().hits).toBe(0);
-      expect(after.files.some((f) => f.diagnostics.some((d) => d.code === 'MD010'))).toBe(false);
+      expect(after.files.some((f) => f.diagnostics.some((d) => d.code === 'required'))).toBe(false);
     });
 
     test('a doc served from the live CRDT overlay is never cached', async () => {
@@ -399,7 +393,7 @@ describe('auditProject', () => {
         contentDir: root,
         baseConfig: base,
         cache,
-        liveSourceFor: (rel: string) => (rel === 'loaded.md' ? DOC_WITH_TAB : null),
+        liveSourceFor: (rel: string) => (rel === 'loaded.md' ? UNTITLED_DOC : null),
       };
       const first = await auditProject(opts);
       const second = await auditProject(opts);
@@ -410,10 +404,10 @@ describe('auditProject', () => {
     });
 
     test('config-resolution problems still surface on a cache hit', async () => {
-      write('a.md', DOC_WITH_TAB);
-      write('.markdownlint.json', '{ not valid json');
+      write('a.md', UNTITLED_DOC);
+      write(SCHEMA_FILE, '{ not valid json');
       const cache = new AuditCache();
-      const opts = { projectDir: root, contentDir: root, baseConfig: base, cache };
+      const opts = { projectDir: root, contentDir: root, baseConfig: fileBacked, cache };
 
       const first = await auditProject(opts);
       expect(first.warnings.length).toBeGreaterThan(0);

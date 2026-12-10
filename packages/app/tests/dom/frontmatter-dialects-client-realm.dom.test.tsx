@@ -14,7 +14,6 @@ function configFor(schema: Record<string, unknown>): LinterConfig {
     enabled: true,
     plugins: {
       ...DEFAULT_LINTER_CONFIG.plugins,
-      markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: false },
       frontmatter: {
         enabled: true,
         schemas: [{ appliesTo: 'docs/**', file: '.gitquire/schemas/probe.schema.json', schema }],
