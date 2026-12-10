@@ -244,18 +244,6 @@ msgstr "{conflictCount, plural, one {# تصادم} other {# تصادمات}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, one {# فائل متصادم} other {# فائلیں متصادم}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} {capKb} KB سے بڑی ہے، اس لیے اسے پیغام کے ساتھ نہیں بھیجا جا سکتا۔ اسے اپنے پروجیکٹ میں شامل کریں، پھر @ کے ساتھ اس کا ذکر کریں۔} other {{files} میں سے ہر ایک {capKb} KB سے بڑی ہے، اس لیے انہیں پیغام کے ساتھ نہیں بھیجا جا سکتا۔ انہیں اپنے پروجیکٹ میں شامل کریں، پھر @ کے ساتھ ان کا ذکر کریں۔}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} {capKb} KB سے بڑی ہے، اس لیے اسے پیغام کے ساتھ نہیں بھیجا جا سکتا۔ پروجیکٹ میں ہونے پر @ کے ساتھ اس کا ذکر کریں۔} other {{files} میں سے ہر ایک {capKb} KB سے بڑی ہے، اس لیے انہیں پیغام کے ساتھ نہیں بھیجا جا سکتا۔ پروجیکٹ میں ہونے پر @ کے ساتھ ان کا ذکر کریں۔}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} ٹیکسٹ فائل نہیں ہے، اس لیے اسے پیغام کے ساتھ نہیں بھیجا جا سکتا۔ اسے اپنے پروجیکٹ میں شامل کریں، پھر @ کے ساتھ اس کا ذکر کریں۔} other {{files} ٹیکسٹ فائلیں نہیں ہیں، اس لیے انہیں پیغام کے ساتھ نہیں بھیجا جا سکتا۔ انہیں اپنے پروجیکٹ میں شامل کریں، پھر @ کے ساتھ ان کا ذکر کریں۔}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} ٹیکسٹ فائل نہیں ہے، اس لیے اسے پیغام کے ساتھ نہیں بھیجا جا سکتا۔ پروجیکٹ میں ہونے پر @ کے ساتھ اس کا ذکر کریں۔} other {{files} ٹیکسٹ فائلیں نہیں ہیں، اس لیے انہیں پیغام کے ساتھ نہیں بھیجا جا سکتا۔ پروجیکٹ میں ہونے پر @ کے ساتھ ان کا ذکر کریں۔}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -546,9 +534,6 @@ msgstr "<0>مرر کا نام نہیں ملا۔</0> <2>{src}</2> میں کوئی
 
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>مرر کا ماخذ ہٹا دیا گیا۔</0> دستاویز <1>{src}</1> اب دستیاب نہیں۔"
-
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "چھلانگ کے لیے <0>اسپیس</0> · جھکنے کے لیے <1>↓</1>"
 
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>اس صفحے پر بہت زیادہ لائیو حوالے ہیں۔</0> <1>{src}</1> کا یہ مرر لوڈ نہیں کیا گیا۔"
@@ -1158,9 +1143,6 @@ msgstr "پرندوں کی وکی"
 
 msgid "Blank note"
 msgstr "خالی نوٹ"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "LaTeX سورس سٹرنگ سے KaTeX کے ذریعے رینڈر کی گئی بلاک ریاضی مساوات۔"
@@ -2642,15 +2624,6 @@ msgstr "دریافت کریں"
 msgid "External link"
 msgstr "بیرونی لنک"
 
-msgid "External link previews"
-msgstr "بیرونی لنکس کے پیش منظر"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "بیرونی لنکس کے پیش منظر اور GitHub حوالوں کے کارڈ"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "بیرونی لنکس کے پیش منظر لنک پر ماؤس لے جانے پر سائٹ کا نام، صفحے کا عنوان اور تفصیل والا کارڈ دکھاتے ہیں۔"
-
 msgid "External wiki link"
 msgstr "بیرونی وکی لنک"
 
@@ -2687,17 +2660,11 @@ msgstr "راستہ حذف نہیں ہو سکا"
 msgid "Failed to delete property"
 msgstr "خصوصیت حذف نہیں ہو سکی"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "لنکس کے پیش منظر بند نہیں ہو سکے — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "مطابقت پذیری بند نہیں ہو سکی — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "راستے کی نقل نہیں بن سکی"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "لنکس کے پیش منظر فعال نہیں ہو سکے — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "مطابقت پذیری فعال نہیں ہو سکی — {detail}"
@@ -2864,9 +2831,6 @@ msgstr "فائل ڈراپ زون"
 msgid "File duplicated"
 msgstr "فائل کی نقل بن گئی"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "فائل بہت بڑی ہے ({sizeKb} KB) — ہر منسلکہ کی حد {limitKb} KB ہے۔ اسے کراپ کریں یا سائز چھوٹا کر کے دوبارہ کوشش کریں۔"
-
 msgid "File name"
 msgstr "فائل کا نام"
 
@@ -3013,9 +2977,6 @@ msgstr "مکمل راستہ"
 
 msgid "Full screen"
 msgstr ""
-
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "کھیل ختم · دوبارہ کھیلنے کے لیے <0>اسپیس</0> دبائیں"
 
 msgid "General"
 msgstr "عمومی"
@@ -3204,9 +3165,6 @@ msgstr "خیال رہے: یہاں کسی بھی قاعدے یا آپشن میں 
 msgid "Hello, world!"
 msgstr "سلام، دنیا!"
 
-msgid "HI"
-msgstr "بلند ترین"
-
 msgid "Hidden “{basename}”"
 msgstr "چھپا ہوا “{basename}”"
 
@@ -3362,9 +3320,6 @@ msgstr ""
 
 msgid "In a week"
 msgstr ""
-
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "ایجنٹ چیٹ میں کسی GitHub پُل ریکویسٹ یا ایشو کے لنک پر ماؤس لے جانے سے GitHub سے اس کی حالت پوچھی جاتی ہے، اور جب GitQuire آپ کا GitHub سائن اِن استعمال کر سکے تو آپ کے طور پر۔"
 
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
@@ -3584,12 +3539,6 @@ msgstr "سطر {displayLine}"
 
 msgid "Link"
 msgstr "لنک"
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "لنک کے پیش منظر کی ترتیبات ابھی لوڈ نہیں ہوئیں — تھوڑی دیر بعد دوبارہ کوشش کریں"
-
-msgid "Link previews"
-msgstr "لنک کے پیش منظر"
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -4101,9 +4050,6 @@ msgstr "نیٹ ورک کی خرابی (کیا `{cliCommand} start` چل رہا �
 msgid "New"
 msgstr "نیا"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "نیا ریکارڈ · دوبارہ کھیلنے کے لیے <0>اسپیس</0> دبائیں"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "آپ کے ریموٹ کی نئی تبدیلیاں خودکار طور پر آپ کی نقل میں آ جاتی ہیں۔"
 
@@ -4518,22 +4464,13 @@ msgstr "{localizedFirstMessage} کے واقعات"
 msgid "Off"
 msgstr ""
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Offline"
 msgstr "آف لائن"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "فعال — بیرونی لنک پر ماؤس لے جانے سے اس کا URL پیش منظر لانے کے لیے منزل کی سائٹ کو بھیجا جاتا ہے، اور ایجنٹ چیٹ میں کسی GitHub حوالے پر ماؤس لے جانے سے GitHub سے پوچھا جاتا ہے۔"
 
 msgid "On {host}"
 msgstr "{host} پر"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
-msgstr ""
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
@@ -4547,9 +4484,6 @@ msgstr "صرف Markdown فائلیں"
 
 msgid "Only modified"
 msgstr "صرف ترمیم شدہ"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "صرف PNG، JPEG، GIF اور WebP تصاویر معاون ہیں ({mimeType} موصول ہوا)۔"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -4932,9 +4866,6 @@ msgstr "سادہ"
 msgid "Plain text"
 msgstr "سادہ متن"
 
-msgid "Play Blob Run"
-msgstr "Blob Run کھیلیں"
-
 msgid "Plugins"
 msgstr "پلگ اِنز"
 
@@ -4962,9 +4893,6 @@ msgstr ""
 msgid "Presenting {title}"
 msgstr ""
 
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "شروع کرنے کے لیے <0>اسپیس</0> دبائیں یا blob پر ٹیپ کریں"
-
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "ٹیب اٹھانے کے لیے Space دبائیں۔ اسے ٹیب پٹی کے اندر منتقل کرنے کے لیے تیر والی کلیدیں استعمال کریں، پھر چھوڑنے کے لیے Space یا Enter دبائیں۔ تقسیم، بند، پن اور دیگر ٹیب اعمال والا سیاقی مینو کھولنے کے لیے Shift+F10 یا Menu کلید دبائیں۔"
 
@@ -4976,9 +4904,6 @@ msgstr "{filename} کا پیش منظر"
 
 msgid "Preview tabs"
 msgstr "پیش منظر کے ٹیبز"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "اس پروجیکٹ کی دیگر دستاویزات کے لنکس کے پیش منظر ہمیشہ فعال رہتے ہیں اور مقامی اشاریے سے پڑھے جاتے ہیں — ان کے لیے آپ کے کمپیوٹر سے کچھ باہر نہیں جاتا۔"
 
 msgid "Previous change"
 msgstr "پچھلی تبدیلی"
@@ -5811,9 +5736,6 @@ msgstr ".gitquire فولڈرز دکھائیں"
 msgid "Show {hidden} more"
 msgstr "{hidden} مزید دکھائیں"
 
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "ایڈیٹر میں بیرونی لنک پر یا ایجنٹ چیٹ میں کسی GitHub پُل ریکویسٹ یا ایشو پر ماؤس لے جانے پر پیش منظر کا کارڈ دکھائیں۔"
-
 msgid "Show advanced"
 msgstr "اعلیٰ آپشنز دکھائیں"
 
@@ -6041,9 +5963,6 @@ msgstr "سورس کی تلاش"
 
 msgid "Source undo or redo"
 msgstr "سورس میں واپسی یا دوبارہ"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "چھلانگ کے لیے اسپیس، جھکنے کے لیے نیچے کا تیر۔ بس یہی پورا کھیل ہے۔"
 
 msgid "Spending limit"
 msgstr ""
@@ -6696,9 +6615,6 @@ msgstr "اس ریپازٹری میں ابھی کوئی کمٹ نہیں ہے — 
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "اس اسکیما میں جڑ کی سطح کے اعلیٰ قواعد ہیں جو ایڈیٹر نہیں دکھاتا ({0}) — وہ اب بھی توثیق کرتے ہیں اور ہر ترمیم کے بعد باقی رہتے ہیں۔ انہیں دیکھنے کے لیے اسکیما فائل کھولیں۔"
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -6712,9 +6628,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
@@ -6876,12 +6789,6 @@ msgstr "خودکار مطابقت پذیری بند کریں"
 msgid "Turn off Only markdown files"
 msgstr "«صرف Markdown فائلیں» بند کریں"
 
-msgid "Turn on"
-msgstr "فعال کریں"
-
-msgid "Turn on external link previews?"
-msgstr "بیرونی لنکس کے پیش منظر فعال کریں؟"
-
 msgid "Type"
 msgstr "قسم"
 
@@ -6980,9 +6887,6 @@ msgstr "ناقابلِ حل تصویر {identity}۔ حوالہ پر جائیں۔
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "غیر معاون فائل کی قسم: {fileType}۔"
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""
@@ -7236,9 +7140,6 @@ msgstr ""
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "جب آپ کسی بیرونی لنک پر ماؤس لے جاتے ہیں تو صفحے کا پیش منظر ڈیٹا لانے کے لیے اس کا URL منزل کی سائٹ کو بھیجا جاتا ہے — ہر پیش منظر والے لنک کے لیے ایک درخواست۔"
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""

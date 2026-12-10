@@ -12,13 +12,7 @@ import { subscribeToDocumentsChanged } from '@/lib/documents-events';
 import { fetchDocumentListShared } from '@/lib/documents-fetch';
 import { cn } from '@/lib/utils';
 
-export function EmptyEditorState({
-  agentsOpen = false,
-  onRageStreak,
-}: {
-  agentsOpen?: boolean;
-  onRageStreak?: () => void;
-}) {
+export function EmptyEditorState({ agentsOpen = false }: { agentsOpen?: boolean }) {
   const templatesState = useAllTemplates();
   const [documentCount, setDocumentCount] = useState<number | null>(null);
   const documentCountResolvedRef = useRef(false);
@@ -73,11 +67,7 @@ export function EmptyEditorState({
           )}
         >
           {messageReady ? (
-            <PanelEmptyState
-              templatesState={templatesState}
-              isOnboarding={isOnboarding}
-              onRageStreak={onRageStreak}
-            />
+            <PanelEmptyState templatesState={templatesState} isOnboarding={isOnboarding} />
           ) : null}
         </div>
       </div>
@@ -92,9 +82,9 @@ export function EmptyEditorState({
       <div className="flex w-full flex-1 flex-col items-center px-4 @md/emptystate:px-10 @2xl/emptystate:px-16">
         {messageReady ? (
           isOnboarding ? (
-            <OnboardingView templatesState={templatesState} onRageStreak={onRageStreak} />
+            <OnboardingView templatesState={templatesState} />
           ) : (
-            <CreateView templatesState={templatesState} onRageStreak={onRageStreak} />
+            <CreateView templatesState={templatesState} />
           )
         ) : null}
       </div>
@@ -113,46 +103,28 @@ export function countEntries(
 function PanelEmptyState({
   templatesState,
   isOnboarding,
-  onRageStreak,
 }: {
   templatesState: AsyncState<TemplatesListSuccess>;
   isOnboarding: boolean;
-  onRageStreak?: () => void;
 }) {
   const { t } = useLingui();
   const isEmbedded = useIsEmbedded();
   const { title, subtitle } = getEmptyStateCopy({ isOnboarding, isEmbedded });
   return (
     <div className="flex w-full max-w-5xl flex-col gap-8">
-      <EmptyStateHeader
-        title={t(title)}
-        subtitle={t(subtitle)}
-        celebrateSignal={0}
-        onRageStreak={onRageStreak}
-      />
+      <EmptyStateHeader title={t(title)} subtitle={t(subtitle)} />
       <FileCreationActions templatesState={templatesState} compact />
     </div>
   );
 }
 
-function OnboardingView({
-  templatesState,
-  onRageStreak,
-}: {
-  templatesState: AsyncState<TemplatesListSuccess>;
-  onRageStreak?: () => void;
-}) {
+function OnboardingView({ templatesState }: { templatesState: AsyncState<TemplatesListSuccess> }) {
   const { t } = useLingui();
   const isEmbedded = useIsEmbedded();
   const { title, subtitle } = getEmptyStateCopy({ isOnboarding: true, isEmbedded });
   return (
     <div className="flex w-full flex-col gap-10 py-12 max-w-5xl my-auto">
-      <EmptyStateHeader
-        title={t(title)}
-        subtitle={t(subtitle)}
-        celebrateSignal={0}
-        onRageStreak={onRageStreak}
-      />
+      <EmptyStateHeader title={t(title)} subtitle={t(subtitle)} />
       {isEmbedded ? <CopyablePromptList scenario="new-project" /> : null}
       <FileCreationActions templatesState={templatesState} />
     </div>

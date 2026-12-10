@@ -136,9 +136,7 @@ describe('iconFromClientName', () => {
     expect(iconFromClientName('cursor')).toBe('cursor');
     expect(iconFromClientName('codex-mcp-client')).toBe('openai');
   });
-  test('maps ACP registry agent ids to brand icons', () => {
-    expect(iconFromClientName('claude-acp')).toBe('claude');
-    expect(iconFromClientName('codex-acp')).toBe('openai');
+  test('maps other agent client names to brand icons', () => {
     expect(iconFromClientName('github-copilot-cli')).toBe('github');
     expect(iconFromClientName('cursor')).toBe('cursor');
   });

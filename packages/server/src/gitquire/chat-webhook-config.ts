@@ -1,5 +1,5 @@
 import { request } from 'node:http';
-import type { HostResolver } from '../link-preview/guarded-fetch.ts';
+import type { HostResolver } from '../net/resolve-host.ts';
 import {
   type ChatConfigResult,
   type ChatFormat,

@@ -61,7 +61,6 @@ export default {
     '**/*.reads.{ts,mjs}': ['files', 'exports'],
     'scripts/assert-smoke-not-vacuous.mjs': ['files'],
     'scripts/assert-app-built.mjs': ['files'],
-    'scripts/acp-mcp-rig/*.mjs': ['files'],
     'packages/cli/src/commands/init.ts': ['types'],
     'packages/app/src/lib/desktop-bridge-types.ts': ['types'],
     'packages/server/src/share/git-context.ts': ['types'],

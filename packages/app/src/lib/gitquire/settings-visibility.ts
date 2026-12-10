@@ -36,7 +36,6 @@ const WIKI_ADMIN_ITEMS = new Set([
   'project-preferences',
   'sync',
   'chat-notifications',
-  'link-previews',
   'plugins-manage',
   'project-templates',
   'okignore',

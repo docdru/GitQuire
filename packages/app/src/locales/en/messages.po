@@ -244,18 +244,6 @@ msgstr "{conflictCount, plural, one {# conflict} other {# conflicts}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr "{count, plural, one {# dated page} other {# dated pages}}"
 
@@ -546,9 +534,6 @@ msgstr "<0>Mirror name not found.</0> No <1>{mirrorSourceTag}</1> exists in <2>{
 
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
-
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>Space</0> to jump · <1>↓</1> to duck"
 
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
@@ -1158,9 +1143,6 @@ msgstr "Bird wiki"
 
 msgid "Blank note"
 msgstr "Blank note"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "Block math equation rendered with KaTeX from a LaTeX source string."
@@ -2642,15 +2624,6 @@ msgstr "Explore"
 msgid "External link"
 msgstr "External link"
 
-msgid "External link previews"
-msgstr "External link previews"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "External link previews and GitHub reference cards"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "External link previews show a card with the site name, page title, and description when you hover a link."
-
 msgid "External wiki link"
 msgstr "External wiki link"
 
@@ -2687,17 +2660,11 @@ msgstr "Failed to delete path"
 msgid "Failed to delete property"
 msgstr "Failed to delete property"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "Failed to disable link previews — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "Failed to disable sync — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "Failed to duplicate path"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "Failed to enable link previews — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "Failed to enable sync — {detail}"
@@ -2864,9 +2831,6 @@ msgstr "File drop zone"
 msgid "File duplicated"
 msgstr "File duplicated"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-
 msgid "File name"
 msgstr "File name"
 
@@ -3013,9 +2977,6 @@ msgstr "Full path"
 
 msgid "Full screen"
 msgstr "Full screen"
-
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "Game over · press <0>Space</0> to play again"
 
 msgid "General"
 msgstr "General"
@@ -3204,9 +3165,6 @@ msgstr "Heads up: editing any rule or option here creates a <0>.markdownlint.jso
 msgid "Hello, world!"
 msgstr "Hello, world!"
 
-msgid "HI"
-msgstr "HI"
-
 msgid "Hidden “{basename}”"
 msgstr "Hidden “{basename}”"
 
@@ -3362,9 +3320,6 @@ msgstr "In"
 
 msgid "In a week"
 msgstr "In a week"
-
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
 
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
@@ -3584,12 +3539,6 @@ msgstr "line {displayLine}"
 
 msgid "Link"
 msgstr "Link"
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "Link preview settings not yet loaded — try again in a moment"
-
-msgid "Link previews"
-msgstr "Link previews"
 
 msgid "Link relation, used {usedCount} times"
 msgstr "Link relation, used {usedCount} times"
@@ -4101,9 +4050,6 @@ msgstr "network error (is `{cliCommand} start` running?)"
 msgid "New"
 msgstr "New"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "New best · press <0>Space</0> to play again"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "New changes from your remote appear in your copy automatically."
 
@@ -4518,23 +4464,14 @@ msgstr "Occurrences of {localizedFirstMessage}"
 msgid "Off"
 msgstr "Off"
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr "Off — external links show only their URL. The server sends no requests."
-
 msgid "Offline"
 msgstr "Offline"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
 
 msgid "On {host}"
 msgstr "On {host}"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
@@ -4547,9 +4484,6 @@ msgstr "Only markdown files"
 
 msgid "Only modified"
 msgstr "Only modified"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
@@ -4932,9 +4866,6 @@ msgstr "Plain"
 msgid "Plain text"
 msgstr "Plain text"
 
-msgid "Play Blob Run"
-msgstr "Play Blob Run"
-
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -4962,9 +4893,6 @@ msgstr "Present page"
 msgid "Presenting {title}"
 msgstr "Presenting {title}"
 
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "Press <0>Space</0> or tap the blob to start"
-
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 
@@ -4976,9 +4904,6 @@ msgstr "Preview of {filename}"
 
 msgid "Preview tabs"
 msgstr "Preview tabs"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
 
 msgid "Previous change"
 msgstr "Previous change"
@@ -5811,9 +5736,6 @@ msgstr "Show .gitquire folders"
 msgid "Show {hidden} more"
 msgstr "Show {hidden} more"
 
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-
 msgid "Show advanced"
 msgstr "Show advanced"
 
@@ -6041,9 +5963,6 @@ msgstr "Source search"
 
 msgid "Source undo or redo"
 msgstr "Source undo or redo"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "Space to jump, down arrow to duck. That is the whole game."
 
 msgid "Spending limit"
 msgstr "Spending limit"
@@ -6696,9 +6615,6 @@ msgstr "This repository has no commits yet — reopen the project to create the 
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 
-msgid "This sends link addresses from the server to other sites"
-msgstr "This sends link addresses from the server to other sites"
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 
@@ -6713,9 +6629,6 @@ msgstr "This server is not connected to a GitHub repository. Set up the GitHub A
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
 msgstr "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-
-msgid "This setting applies to everyone using this wiki."
-msgstr "This setting applies to everyone using this wiki."
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
@@ -6876,12 +6789,6 @@ msgstr "Turn off auto-sync"
 msgid "Turn off Only markdown files"
 msgstr "Turn off Only markdown files"
 
-msgid "Turn on"
-msgstr "Turn on"
-
-msgid "Turn on external link previews?"
-msgstr "Turn on external link previews?"
-
 msgid "Type"
 msgstr "Type"
 
@@ -6980,9 +6887,6 @@ msgstr "Unresolvable image {identity}. Go to reference."
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr "Unsupported extension .{extension}. Accepts: {accepted}."
-
-msgid "Unsupported file type: {fileType}."
-msgstr "Unsupported file type: {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr "Until then, mentions still go to {0}."
@@ -7236,9 +7140,6 @@ msgstr "When someone mentions you in a comment or an action item, it shows up un
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr "Where @{person} is mentioned in the text of a page. These do not notify anyone."

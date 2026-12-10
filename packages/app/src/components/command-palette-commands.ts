@@ -23,7 +23,6 @@ import {
   Folder,
   FolderPlus,
   FoldVertical,
-  Gamepad2,
   MessageSquare,
   Network,
   PanelBottom,
@@ -79,7 +78,6 @@ export interface PaletteCommandContext {
   openExternalUrl(url: string): void;
   closePalette(): void;
   openNewItemDialog(kind: 'file' | 'folder'): void;
-  openBlobRun(): void;
 }
 
 export type PaletteCommandGroup = 'commands' | 'project' | 'file' | 'view' | 'app';
@@ -99,7 +97,6 @@ export interface PaletteCommand {
 }
 
 const PALETTE_COMMAND_LABELS = {
-  blobRun: msg`Blob Run`,
   newFile: msg`New file`,
   newFolder: msg`New folder`,
   openGraph: msg`Open graph`,
@@ -152,7 +149,6 @@ const COMMAND_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   ...Object.fromEntries(
     DOCK_MOVE_COMMANDS.map((command) => [command.id, DOCK_SIDE_ICON[command.side]]),
   ),
-  'open-blob-run': Gamepad2,
   'new-file': FilePlus2,
   'new-folder': FolderPlus,
   'open-graph': Network,
@@ -198,7 +194,6 @@ const COMMAND_DISPATCH: Record<string, (ctx: PaletteCommandContext) => void> = {
     ctx.closePalette();
     moveChatHistory('right');
   },
-  'open-blob-run': (ctx) => ctx.openBlobRun(),
   'new-file': (ctx) => {
     ctx.closePalette();
     ctx.openNewItemDialog('file');

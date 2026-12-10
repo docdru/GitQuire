@@ -1,8 +1,6 @@
-import { spawnSync } from 'node:child_process';
 import { readdirSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { test as base, expect } from '@playwright/test';
-import { DEV_HARNESS_SENTINEL } from '../../scripts/check-dev-harness-absent.mjs';
 import {
   REQUIRED_FIXTURE_ENTRY_NAMES,
   WORKER_SERVER_BUDGET_TOTAL_MS,
@@ -55,25 +53,10 @@ function firstFile(dir: string, extension: string): string {
   return found.split(sep).join('/');
 }
 
-test('the prebuilt DEV app is built outside the shipped output and keeps the DEV hooks the production gate rejects', ({
-  prebuilt,
-}) => {
+test('the prebuilt DEV app is built outside the shipped output', ({ prebuilt }) => {
   expect(
     relative(join(APP_PACKAGE_ROOT, 'node_modules', '.cache'), prebuilt.app.distDir),
   ).not.toMatch(/^\.\./);
-
-  const gate = spawnSync(
-    process.execPath,
-    [
-      join(APP_PACKAGE_ROOT, 'scripts', 'check-dev-harness-absent.mjs'),
-      '--dist',
-      prebuilt.app.distDir,
-    ],
-    { encoding: 'utf8' },
-  );
-
-  expect(gate.status).toBe(1);
-  expect(gate.stderr).toContain(`'${DEV_HARNESS_SENTINEL}' reached the production build`);
 });
 
 test('the prebuilt DEV app serves its own fonts and Excalidraw assets and renders the editor', async ({

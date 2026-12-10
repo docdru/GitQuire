@@ -244,18 +244,6 @@ msgstr "{conflictCount, plural, zero {# تعارض} one {تعارض واحد} tw
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, zero {# ملف متعارض} one {ملف واحد متعارض} two {ملفان متعارضان} few {# ملفات متعارضة} many {# ملفًا متعارضًا} other {# ملف متعارض}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, zero {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} one {{files} أكبر من {capKb} KB، لذا لا يمكن إرساله مع الرسالة. أضفه إلى مشروعك، ثم اذكره باستخدام @.} two {{files} أكبر من {capKb} KB لكل منهما، لذا لا يمكن إرسالهما مع الرسالة. أضفهما إلى مشروعك، ثم اذكرهما باستخدام @.} few {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} many {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} other {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, zero {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} one {{files} أكبر من {capKb} KB، لذا لا يمكن إرساله مع الرسالة. اذكره باستخدام @ عندما يكون في مشروعك.} two {{files} أكبر من {capKb} KB لكل منهما، لذا لا يمكن إرسالهما مع الرسالة. اذكرهما باستخدام @ عندما يكونان في مشروعك.} few {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} many {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} other {{files} أكبر من {capKb} KB لكل منها، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, zero {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} one {{files} ليس ملفًا نصيًا، لذا لا يمكن إرساله مع الرسالة. أضفه إلى مشروعك، ثم اذكره باستخدام @.} two {{files} ليسا ملفين نصيين، لذا لا يمكن إرسالهما مع الرسالة. أضفهما إلى مشروعك، ثم اذكرهما باستخدام @.} few {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} many {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.} other {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. أضفها إلى مشروعك، ثم اذكرها باستخدام @.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, zero {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} one {{files} ليس ملفًا نصيًا، لذا لا يمكن إرساله مع الرسالة. اذكره باستخدام @ عندما يكون في مشروعك.} two {{files} ليسا ملفين نصيين، لذا لا يمكن إرسالهما مع الرسالة. اذكرهما باستخدام @ عندما يكونان في مشروعك.} few {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} many {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.} other {{files} ليست ملفات نصية، لذا لا يمكن إرسالها مع الرسالة. اذكرها باستخدام @ عندما تكون في مشروعك.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -546,9 +534,6 @@ msgstr "<0>لم يُعثر على اسم المرآة.</0> لا يوجد <1>{mir
 
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>تمت إزالة مصدر المرآة.</0> لم يعد المستند <1>{src}</1> متاحًا."
-
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>مسافة</0> للقفز · <1>↓</1> للانحناء"
 
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>مراجع مباشرة كثيرة جدًا في هذه الصفحة.</0> لم يتم تحميل مرآة <1>{src}</1> هذه."
@@ -1158,9 +1143,6 @@ msgstr "ويكي الطيور"
 
 msgid "Blank note"
 msgstr "ملاحظة فارغة"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "معادلة رياضية بكتلة مستقلة تُعرض بواسطة KaTeX من نص مصدري بصيغة LaTeX."
@@ -2642,15 +2624,6 @@ msgstr "استكشاف"
 msgid "External link"
 msgstr "رابط خارجي"
 
-msgid "External link previews"
-msgstr "معاينات الروابط الخارجية"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "معاينات الروابط الخارجية وبطاقات مراجع GitHub"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "تعرض معاينات الروابط الخارجية بطاقة باسم الموقع وعنوان الصفحة ووصفها عند تمرير المؤشر فوق رابط."
-
 msgid "External wiki link"
 msgstr "رابط ويكي خارجي"
 
@@ -2687,17 +2660,11 @@ msgstr "فشل حذف المسار"
 msgid "Failed to delete property"
 msgstr "فشل حذف الخاصية"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "فشل تعطيل معاينات الروابط — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "فشل تعطيل المزامنة — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "فشل تكرار المسار"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "فشل تفعيل معاينات الروابط — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "فشل تفعيل المزامنة — {detail}"
@@ -2864,9 +2831,6 @@ msgstr "منطقة إفلات الملفات"
 msgid "File duplicated"
 msgstr "تم تكرار الملف"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "الملف كبير جدًا ({sizeKb} KB) — الحد الأقصى لكل مرفق {limitKb} KB. قص الملف أو صغّر حجمه ثم أعد المحاولة."
-
 msgid "File name"
 msgstr "اسم الملف"
 
@@ -3013,9 +2977,6 @@ msgstr "المسار الكامل"
 
 msgid "Full screen"
 msgstr ""
-
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "انتهت اللعبة · اضغط <0>مسافة</0> للعب مرة أخرى"
 
 msgid "General"
 msgstr "عام"
@@ -3204,9 +3165,6 @@ msgstr "تنبيه: تحرير أي قاعدة أو خيار هنا ينشئ م�
 msgid "Hello, world!"
 msgstr "مرحبًا بالعالم!"
 
-msgid "HI"
-msgstr "الأعلى"
-
 msgid "Hidden “{basename}”"
 msgstr "أُخفي “{basename}”"
 
@@ -3362,9 +3320,6 @@ msgstr ""
 
 msgid "In a week"
 msgstr ""
-
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "في محادثة مع وكيل، يؤدي تمرير المؤشر فوق رابط لطلب سحب أو مشكلة على GitHub إلى سؤال GitHub عن حالته، باستخدام تسجيل دخولك إلى GitHub عندما يستطيع GitQuire استخدامه."
 
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
@@ -3584,12 +3539,6 @@ msgstr "السطر {displayLine}"
 
 msgid "Link"
 msgstr "رابط"
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "لم تُحمَّل إعدادات معاينة الروابط بعد — أعد المحاولة بعد قليل"
-
-msgid "Link previews"
-msgstr "معاينات الروابط"
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -4101,9 +4050,6 @@ msgstr "خطأ في الشبكة (هل `{cliCommand} start` يعمل؟)"
 msgid "New"
 msgstr "جديد"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "رقم قياسي جديد · اضغط <0>مسافة</0> للعب مرة أخرى"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "تظهر التغييرات الجديدة من مستودعك البعيد في نسختك تلقائيًا."
 
@@ -4518,22 +4464,13 @@ msgstr "مواضع ظهور {localizedFirstMessage}"
 msgid "Off"
 msgstr ""
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Offline"
 msgstr "غير متصل"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "مفعّل — تمرير المؤشر فوق رابط خارجي يرسل رابطه إلى الموقع الوجهة لجلب معاينة، وتمرير المؤشر فوق مرجع GitHub في محادثة مع وكيل يطلبه من GitHub."
 
 msgid "On {host}"
 msgstr "على {host}"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
-msgstr ""
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
@@ -4547,9 +4484,6 @@ msgstr "ملفات Markdown فقط"
 
 msgid "Only modified"
 msgstr "المعدَّل فقط"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "لا تُدعم سوى صور PNG وJPEG وGIF وWebP (تم استلام {mimeType})."
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -4932,9 +4866,6 @@ msgstr "عادي"
 msgid "Plain text"
 msgstr "نص عادي"
 
-msgid "Play Blob Run"
-msgstr "العب Blob Run"
-
 msgid "Plugins"
 msgstr "الإضافات"
 
@@ -4962,9 +4893,6 @@ msgstr ""
 msgid "Presenting {title}"
 msgstr ""
 
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "اضغط <0>مسافة</0> أو انقر على الـ blob للبدء"
-
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "اضغط مفتاح المسافة لالتقاط علامة تبويب. استخدم مفاتيح الأسهم لتحريكها داخل شريط علامات التبويب، ثم اضغط المسافة أو Enter لإفلاتها. اضغط Shift+F10 أو مفتاح القائمة لفتح قائمة سياق علامة التبويب، وفيها إجراءات التقسيم والإغلاق والتثبيت وغيرها."
 
@@ -4976,9 +4904,6 @@ msgstr "معاينة {filename}"
 
 msgid "Preview tabs"
 msgstr "تبويبات المعاينة"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "معاينات الروابط إلى مستندات أخرى في هذا المشروع مفعّلة دائمًا وتُقرأ من الفهرس المحلي — ولا يغادر جهازك شيء من أجلها."
 
 msgid "Previous change"
 msgstr "التغيير السابق"
@@ -5811,9 +5736,6 @@ msgstr "إظهار مجلدات .gitquire"
 msgid "Show {hidden} more"
 msgstr "إظهار {hidden} إضافية"
 
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "أظهر بطاقة معاينة عند تمرير المؤشر فوق رابط خارجي في المحرر أو فوق طلب سحب أو مشكلة على GitHub في محادثة مع وكيل."
-
 msgid "Show advanced"
 msgstr "إظهار المتقدم"
 
@@ -6041,9 +5963,6 @@ msgstr "بحث المصدر"
 
 msgid "Source undo or redo"
 msgstr "تراجع أو إعادة في المصدر"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "مسافة للقفز، سهم لأسفل للانحناء. هذه هي اللعبة كلها."
 
 msgid "Spending limit"
 msgstr ""
@@ -6696,9 +6615,6 @@ msgstr "لا يحتوي هذا المستودع على أي إيداعات بع�
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "يحمل هذا المخطط قواعد متقدمة على المستوى الجذري لا يعرضها المحرر ({0}) — وهي لا تزال تتحقق وتبقى بعد كل تعديل. افتح ملف المخطط لرؤيتها."
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -6712,9 +6628,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
@@ -6876,12 +6789,6 @@ msgstr "إيقاف المزامنة التلقائية"
 msgid "Turn off Only markdown files"
 msgstr "إيقاف «ملفات Markdown فقط»"
 
-msgid "Turn on"
-msgstr "تشغيل"
-
-msgid "Turn on external link previews?"
-msgstr "هل تشغّل معاينات الروابط الخارجية؟"
-
 msgid "Type"
 msgstr "النوع"
 
@@ -6980,9 +6887,6 @@ msgstr "تعذّر حل الصورة {identity}. انتقل إلى المرجع.
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "نوع ملف غير مدعوم: {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""
@@ -7236,9 +7140,6 @@ msgstr ""
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "عند تمرير المؤشر فوق رابط خارجي، يُرسل رابطه إلى الموقع الوجهة لجلب بيانات معاينة الصفحة — طلب واحد لكل رابط معاين."
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""

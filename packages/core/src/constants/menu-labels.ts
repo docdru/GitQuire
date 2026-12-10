@@ -20,7 +20,6 @@ export const MENU_LABELS = {
   settings: 'Settings',
   openGraph: 'Open graph',
   presentPage: 'Present page',
-  blobRun: 'Blob Run',
   sidebarShow: 'Show sidebar',
   sidebarHide: 'Hide sidebar',
   docPanelShow: 'Show document panel',

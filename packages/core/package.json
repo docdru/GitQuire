@@ -47,12 +47,6 @@
       "types": "./dist/gitquire-view-block.d.mts",
       "default": "./dist/gitquire-view-block.mjs"
     },
-    "./gitquire/mascot": {
-      "@gitquire/source": "./src/gitquire/mascot.ts",
-      "development": "./src/gitquire/mascot.ts",
-      "types": "./dist/gitquire-mascot.d.mts",
-      "default": "./dist/gitquire-mascot.mjs"
-    },
     "./gitquire/naming": {
       "@gitquire/source": "./src/gitquire/naming.ts",
       "development": "./src/gitquire/naming.ts",
@@ -76,12 +70,6 @@
       "development": "./src/keepalive/keepalive.ts",
       "types": "./dist/keepalive.d.mts",
       "default": "./dist/keepalive.mjs"
-    },
-    "./acp/thread-protocol": {
-      "@gitquire/source": "./src/acp/thread-protocol.ts",
-      "development": "./src/acp/thread-protocol.ts",
-      "types": "./dist/acp-thread-protocol.d.mts",
-      "default": "./dist/acp-thread-protocol.mjs"
     },
     "./desktop-bridge": {
       "@gitquire/source": "./src/desktop-bridge.ts",
@@ -701,7 +689,6 @@
     "src"
   ],
   "dependencies": {
-    "@agentclientprotocol/sdk": "^1.1.0",
     "@handlewithcare/remark-prosemirror": "0.1.5",
     "@opentelemetry/api": "^1.9.0",
     "@orama/orama": "^3.1.18",

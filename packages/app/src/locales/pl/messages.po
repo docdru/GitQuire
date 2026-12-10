@@ -244,18 +244,6 @@ msgstr "{conflictCount, plural, one {# konflikt} few {# konflikty} many {# konfl
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, one {# plik w konflikcie} few {# pliki w konflikcie} many {# plików w konflikcie} other {# pliku w konflikcie}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} przekracza {capKb} KB, więc nie można go wysłać z wiadomością. Dodaj go do projektu, a następnie wspomnij o nim za pomocą @.} few {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.} many {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.} other {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} przekracza {capKb} KB, więc nie można go wysłać z wiadomością. Wspomnij o nim za pomocą @, gdy znajdzie się w twoim projekcie.} few {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.} many {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.} other {{files} przekraczają {capKb} KB, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} nie jest plikiem tekstowym, więc nie można go wysłać z wiadomością. Dodaj go do projektu, a następnie wspomnij o nim za pomocą @.} few {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.} many {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.} other {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Dodaj je do projektu, a następnie wspomnij o nich za pomocą @.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} nie jest plikiem tekstowym, więc nie można go wysłać z wiadomością. Wspomnij o nim za pomocą @, gdy znajdzie się w twoim projekcie.} few {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.} many {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.} other {{files} nie są plikami tekstowymi, więc nie można ich wysłać z wiadomością. Wspomnij o nich za pomocą @, gdy znajdą się w twoim projekcie.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
@@ -546,9 +534,6 @@ msgstr "<0>Nie znaleziono nazwy odbicia.</0> Brak <1>{mirrorSourceTag}</1> w <2>
 
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>Usunięto źródło odbicia.</0> Dokument <1>{src}</1> nie jest już dostępny."
-
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>Spacja</0>, aby przeskoczyć · <1>↓</1>, aby się schować"
 
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>Za dużo aktywnych odwołań na tej stronie.</0> To odbicie <1>{src}</1> nie zostało wczytane."
@@ -1158,9 +1143,6 @@ msgstr "Wiki o ptakach"
 
 msgid "Blank note"
 msgstr "Pusta notatka"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "Równanie matematyczne blokowe renderowane przez KaTeX ze źródła LaTeX."
@@ -2642,15 +2624,6 @@ msgstr "Przeglądaj"
 msgid "External link"
 msgstr "Link zewnętrzny"
 
-msgid "External link previews"
-msgstr "Podglądy linków zewnętrznych"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "Podglądy linków zewnętrznych i karty odwołań GitHub"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "Podglądy linków zewnętrznych pokazują kartę z nazwą strony, tytułem i opisem po najechaniu na link."
-
 msgid "External wiki link"
 msgstr "Zewnętrzny link wiki"
 
@@ -2687,17 +2660,11 @@ msgstr "Nie udało się usunąć ścieżki"
 msgid "Failed to delete property"
 msgstr "Nie udało się usunąć właściwości"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "Nie udało się wyłączyć podglądów linków — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "Nie udało się wyłączyć synchronizacji — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "Nie udało się zduplikować ścieżki"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "Nie udało się włączyć podglądów linków — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "Nie udało się włączyć synchronizacji — {detail}"
@@ -2864,9 +2831,6 @@ msgstr "Strefa upuszczania plików"
 msgid "File duplicated"
 msgstr "Plik zduplikowany"
 
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "Plik jest za duży ({sizeKb} KB) — limit każdego załącznika to {limitKb} KB. Przytnij go lub zmniejsz i spróbuj ponownie."
-
 msgid "File name"
 msgstr "Nazwa pliku"
 
@@ -3013,9 +2977,6 @@ msgstr "Pełna ścieżka"
 
 msgid "Full screen"
 msgstr ""
-
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "Koniec gry · naciśnij <0>spację</0>, aby zagrać ponownie"
 
 msgid "General"
 msgstr "Ogólne"
@@ -3204,9 +3165,6 @@ msgstr "Uwaga: edytowanie dowolnej reguły lub opcji tutaj tworzy plik <0>.markd
 msgid "Hello, world!"
 msgstr "Witaj, świecie!"
 
-msgid "HI"
-msgstr "REK"
-
 msgid "Hidden “{basename}”"
 msgstr "Ukryty „{basename}”"
 
@@ -3362,9 +3320,6 @@ msgstr ""
 
 msgid "In a week"
 msgstr ""
-
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "W czacie z agentem najechanie na link do pull requesta lub zgłoszenia GitHub powoduje zapytanie GitHub o jego status, uwierzytelniając jako Ty, gdy GitQuire może korzystać z Twojego logowania do GitHub."
 
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
@@ -3584,12 +3539,6 @@ msgstr "wiersz {displayLine}"
 
 msgid "Link"
 msgstr "Link"
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "Ustawienia podglądu linków jeszcze się nie wczytały — spróbuj za chwilę"
-
-msgid "Link previews"
-msgstr "Podglądy linków"
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -4101,9 +4050,6 @@ msgstr "błąd sieci (czy `{cliCommand} start` działa?)"
 msgid "New"
 msgstr "Nowe"
 
-msgid "New best · press <0>Space</0> to play again"
-msgstr "Nowy rekord · naciśnij <0>Spację</0>, aby zagrać ponownie"
-
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "Nowe zmiany z twojego zdalnego repozytorium pojawiają się w twojej kopii automatycznie."
 
@@ -4518,22 +4464,13 @@ msgstr "Wystąpienia: {localizedFirstMessage}"
 msgid "Off"
 msgstr ""
 
-msgid "Off — external links show only their URL. The server sends no requests."
-msgstr ""
-
 msgid "Offline"
 msgstr "Offline"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "Włączone — najechanie na link zewnętrzny wysyła jego adres URL do strony docelowej, aby pobrać podgląd, a najechanie na odniesienie GitHub w czacie agenta prosi GitHub o jego pobranie."
 
 msgid "On {host}"
 msgstr "W serwisie {host}"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
-msgstr ""
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
 msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
@@ -4547,9 +4484,6 @@ msgstr "Tylko pliki markdown"
 
 msgid "Only modified"
 msgstr "Tylko zmodyfikowane"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "Obsługiwane są tylko obrazy PNG, JPEG, GIF i WebP (otrzymano {mimeType})."
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -4932,9 +4866,6 @@ msgstr "Zwykły"
 msgid "Plain text"
 msgstr "Tekst zwykły"
 
-msgid "Play Blob Run"
-msgstr "Odtwórz Blob Run"
-
 msgid "Plugins"
 msgstr "Wtyczki"
 
@@ -4962,9 +4893,6 @@ msgstr ""
 msgid "Presenting {title}"
 msgstr ""
 
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "Naciśnij <0>Spację</0> lub dotknij bloba, aby rozpocząć"
-
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "Naciśnij Spację, aby podnieść kartę. Użyj klawiszy strzałek, aby przenieść ją w pasku kart, a następnie naciśnij Spację lub Enter, aby ją upuścić. Naciśnij Shift+F10 lub klawisz Menu, aby otworzyć menu kontekstowe karty z opcjami podziału, zamykania, przypinania i innych działań."
 
@@ -4976,9 +4904,6 @@ msgstr "Podgląd pliku {filename}"
 
 msgid "Preview tabs"
 msgstr "Karty podglądu"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "Podglądy linków do innych dokumentów w tym projekcie są zawsze włączone i odczytywane z lokalnego indeksu — nic nie opuszcza Twojego komputera."
 
 msgid "Previous change"
 msgstr "Poprzednia zmiana"
@@ -5811,9 +5736,6 @@ msgstr "Pokazuj foldery .gitquire"
 msgid "Show {hidden} more"
 msgstr "Pokaż jeszcze {hidden}"
 
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "Pokazuj kartę podglądu po najechaniu na zewnętrzny link w edytorze albo na pull request lub zgłoszenie GitHub na czacie agenta."
-
 msgid "Show advanced"
 msgstr "Pokaż zaawansowane"
 
@@ -6041,9 +5963,6 @@ msgstr "Wyszukiwanie w źródle"
 
 msgid "Source undo or redo"
 msgstr "Cofanie i ponawianie w źródle"
-
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "Spacja do skoku, strzałka w dół, żeby się schować. To cała gra."
 
 msgid "Spending limit"
 msgstr ""
@@ -6696,9 +6615,6 @@ msgstr "To repozytorium nie ma jeszcze commitów — otwórz projekt ponownie, a
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "Ten schemat zawiera zaawansowane reguły najwyższego poziomu, których edytor nie wyświetla ({0}) — nadal są one walidowane i przetrzymują każdą edycję. Otwórz plik schematu, aby je zobaczyć."
 
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
@@ -6712,9 +6628,6 @@ msgid "This server is not connected to a GitHub repository. Set up the GitHub Ap
 msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
-msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
 msgstr ""
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
@@ -6876,12 +6789,6 @@ msgstr "Wyłącz synchronizację automatyczną"
 msgid "Turn off Only markdown files"
 msgstr "Wyłącz „Tylko pliki markdown”"
 
-msgid "Turn on"
-msgstr "Włącz"
-
-msgid "Turn on external link previews?"
-msgstr "Włączyć podglądy zewnętrznych linków?"
-
 msgid "Type"
 msgstr "Typ"
 
@@ -6980,9 +6887,6 @@ msgstr "Nie można rozwiązać obrazu {identity}. Przejdź do odwołania."
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "Nieobsługiwany typ pliku: {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""
@@ -7236,9 +7140,6 @@ msgstr ""
 
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "Po najechaniu na link zewnętrzny jego adres URL jest wysyłany do strony docelowej, aby pobrać metadane podglądu strony — jedno żądanie na podglądany link."
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
