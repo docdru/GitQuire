@@ -586,10 +586,10 @@ Nothing runs until someone adds a key:
 
 Settings under **User** in the app are personal and kept with the person's other data. Settings
 under **Wiki administration** apply to everyone in that wiki: attachments, content rules, sync,
-[chat notifications](#chat-notifications), link previews, plugins, templates, skills and ignore
-patterns. Most are saved in the repository (`.gitquire/config.yml`, `.okignore`,
-`.gitquire/templates/`); sync and link previews are saved in the wiki's folder on the volume, in
-`.gitquire/local/config.yml`, and chat notifications beside them, sealed.
+[chat notifications](#chat-notifications), plugins, templates, skills and ignore patterns. Most
+are saved in the repository (`.gitquire/config.yml`, `.okignore`, `.gitquire/templates/`); sync
+settings are saved in the wiki's folder on the volume, in `.gitquire/local/config.yml`, and chat
+notifications beside them, sealed.
 
 A wiki's administrators are the people with the **Admin** or **Maintain** role on its repository
 (on Forgejo, repository administrators). Everyone else sees these pages greyed out and read-only,

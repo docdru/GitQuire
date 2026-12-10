@@ -2241,29 +2241,6 @@ describe('createServer() — a removed key in project-local config does not disa
       expect(srv.syncEngine?.getStatus().syncMode).toBe('full');
     },
   );
-
-  test('a removed key beside linkPreviews.enabled: true resolves link previews enabled', async () => {
-    const srv = await boot();
-    writeProjectLocal(
-      stringifyYaml({
-        linkPreviews: { enabled: true },
-        appearance: { sidebar: { showAllFiles: false } },
-      }),
-    );
-    expect(srv.getLinkPreviewsEnabled()).toBe(true);
-  });
-
-  test('unparseable project-local YAML still fails link previews closed', async () => {
-    const srv = await boot();
-    writeProjectLocal('linkPreviews:\n  enabled: true\ntrailing: [1, 2\n');
-    expect(srv.getLinkPreviewsEnabled()).toBe(false);
-  });
-
-  test('a schema-invalid project-local config still fails link previews closed', async () => {
-    const srv = await boot();
-    writeProjectLocal(stringifyYaml({ linkPreviews: { enabled: 'not-a-boolean' } }));
-    expect(srv.getLinkPreviewsEnabled()).toBe(false);
-  });
 });
 
 describe('createServer() — okignore + gitignore multi-path watcher (US-005)', () => {

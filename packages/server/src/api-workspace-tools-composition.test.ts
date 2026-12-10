@@ -8,7 +8,6 @@ import { bootCompositionRig, parseProblem, rawRequest } from './composition-rig.
 
 const METHOD_SURFACE: ReadonlyArray<{ path: string; unsupported: string; allow: string }> = [
   { path: '/api/search', unsupported: 'DELETE', allow: 'GET, POST' },
-  { path: '/api/link-preview', unsupported: 'GET', allow: 'POST' },
   { path: '/api/saved-themes', unsupported: 'POST', allow: 'GET' },
   { path: '/api/saved-theme', unsupported: 'GET', allow: 'POST, PUT, DELETE' },
 ];
@@ -64,26 +63,6 @@ describe('workspace-tools group over the composed listener — served natively',
       expect(res.headers.get('content-type'), path).toBe('application/json');
       expect(res.headers.get('x-request-id'), path).not.toBeNull();
     }
-  });
-
-  test('link-preview anti-proxy gate survives the lift (no Origin → 403 before any fetch)', async () => {
-    const res = await fetch(`http://127.0.0.1:${server.port}/api/link-preview`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: 'https://example.com/' }),
-    });
-    expect(res.status).toBe(403);
-    expect(((await res.json()) as { type?: string }).type).toBe('urn:ok:error:invalid-origin');
-  });
-
-  test('link-preview serves the coarse blocked envelope through the lift (no egress attempted)', async () => {
-    const res = await fetch(`http://127.0.0.1:${server.port}/api/link-preview`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:5173' },
-      body: JSON.stringify({ url: 'http://127.0.0.1/' }),
-    });
-    expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ ok: false, reason: 'blocked' });
   });
 
   test('legacy-mutating paths refuse a rebound Host on their GET arms too (admission unchanged)', async () => {

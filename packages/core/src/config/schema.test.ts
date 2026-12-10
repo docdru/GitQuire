@@ -198,26 +198,6 @@ describe('editor preferences', () => {
   });
 });
 
-describe('linkPreviews.enabled (external link-hover preview egress default)', () => {
-  test('defaults to enabled when the block is absent', () => {
-    expect(ConfigSchema.parse({}).linkPreviews).toEqual({ enabled: true });
-  });
-
-  test('defaults enabled to true when linkPreviews is present but enabled is absent', () => {
-    expect(ConfigSchema.parse({ linkPreviews: {} }).linkPreviews.enabled).toBe(true);
-  });
-
-  test('accepts an explicit opt-out', () => {
-    expect(ConfigSchema.parse({ linkPreviews: { enabled: false } }).linkPreviews.enabled).toBe(
-      false,
-    );
-  });
-
-  test('accepts an explicit opt-in', () => {
-    expect(ConfigSchema.parse({ linkPreviews: { enabled: true } }).linkPreviews.enabled).toBe(true);
-  });
-});
-
 describe('validation.suppressLogLinkAdvisories (reserved-log advisory policy)', () => {
   test('defaults to enabled when the validation block is absent', () => {
     expect(ConfigSchema.parse({}).validation.suppressLogLinkAdvisories).toBe(true);

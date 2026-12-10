@@ -1,11 +1,5 @@
-import type { IncomingMessage, ServerResponse } from 'node:http';
-import { resolve } from 'node:path';
 import {
   EmptyRequestSchema,
-  GitHubReferenceRequestSchema,
-  GitHubReferenceResponseSchema,
-  LinkPreviewRequestSchema,
-  LinkPreviewResponseSchema,
   SavedThemeDeleteSuccessSchema,
   SavedThemeSaveRequestSchema,
   SavedThemeSaveSuccessSchema,
@@ -18,18 +12,6 @@ import {
   type WorkspaceSearchRanking,
   type WorkspaceSearchScope,
 } from '@gitquire/core';
-import { fetchGitHubReference, GitHubRateLimitHolds } from '../github-reference/fetch-reference.ts';
-import { GitHubReferenceCache } from '../github-reference/reference-cache.ts';
-import {
-  gitHubReferenceKey,
-  parseGitHubReferenceUrl,
-} from '../github-reference/reference-target.ts';
-import { mayUseGitHubToken } from '../github-reference/token-resolver.ts';
-import { guardedFetch } from '../link-preview/guarded-fetch.ts';
-import { buildLinkPreviewMetadata, type GuardedFetch } from '../link-preview/metadata.ts';
-import { LinkPreviewCache, type LinkPreviewOutcome } from '../link-preview/preview-cache.ts';
-import { classifyLinkPreviewRequest } from '../link-preview/request-gate.ts';
-import type { PinoLogger } from '../logger.ts';
 import { scanSavedThemes } from '../saved-themes-store.ts';
 import { deleteSavedTheme, saveSavedTheme, updateSavedTheme } from '../saved-themes-write.ts';
 import type { SearchService } from '../services/search.ts';
@@ -38,53 +20,17 @@ import { catchErrors } from './catch-errors.ts';
 import { errorResponse } from './error-response.ts';
 import { parseQuery } from './handler-utils.ts';
 import { methodRouter } from './method-router.ts';
-import { respondUnsupportedMediaType, withValidation } from './request-validation.ts';
+import { withValidation } from './request-validation.ts';
 import { successResponse } from './success-response.ts';
 
 export interface WorkspaceToolsRouteDeps {
-  contentDir: string;
-  projectDir: string | undefined;
   homeDirOverride: string | undefined;
   savedThemeLockTimeoutMs: number | undefined;
-  log: PinoLogger;
   searchService: SearchService;
-  linkPreviewFetch: GuardedFetch | undefined;
-  getLinkPreviewsEnabled: (() => boolean) | undefined;
-  declaredGitHubHosts: ReadonlySet<string>;
-  resolveGitHubToken: ((host: string) => Promise<string | null>) | undefined;
-  githubReferenceFetch: typeof fetch | undefined;
-}
-
-function loopbackJsonGate(handler: string): (req: IncomingMessage, res: ServerResponse) => boolean {
-  return (req, res) => {
-    const verdict = classifyLinkPreviewRequest({
-      origin: req.headers.origin,
-      contentType: req.headers['content-type'],
-    });
-    if (verdict.ok) return true;
-    if (verdict.reason === 'origin') {
-      errorResponse(res, 403, 'urn:ok:error:invalid-origin', 'Origin not allowed.', { handler });
-    } else {
-      respondUnsupportedMediaType(res, handler);
-    }
-    return false;
-  };
 }
 
 export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRouteGroup {
-  const {
-    contentDir,
-    projectDir,
-    homeDirOverride,
-    savedThemeLockTimeoutMs,
-    log,
-    searchService,
-    linkPreviewFetch,
-    getLinkPreviewsEnabled,
-    declaredGitHubHosts,
-    resolveGitHubToken,
-    githubReferenceFetch,
-  } = deps;
+  const { homeDirOverride, savedThemeLockTimeoutMs, searchService } = deps;
 
   const handleSavedThemesList = withValidation(
     EmptyRequestSchema,
@@ -405,146 +351,9 @@ export function createWorkspaceToolsRoutes(deps: WorkspaceToolsRouteDeps): ApiRo
     { handler: 'search' },
   );
 
-  const LINK_PREVIEW_HANDLER = 'link-preview';
-  const linkPreviewCacheDir = resolve(
-    projectDir ?? contentDir,
-    '.gitquire',
-    'local',
-    'link-previews',
-  );
-  const linkPreviewCache = new LinkPreviewCache({ cacheDir: linkPreviewCacheDir });
-  let linkPreviewCacheInit: Promise<void> | null = null;
-  const ensureLinkPreviewCacheReady = (): Promise<void> => {
-    linkPreviewCacheInit ??= linkPreviewCache.init();
-    return linkPreviewCacheInit;
-  };
-  const linkPreviewFetchImpl: GuardedFetch = linkPreviewFetch ?? guardedFetch;
-
-  async function computeLinkPreview(rawUrl: string): Promise<LinkPreviewOutcome> {
-    const fetched = await linkPreviewFetchImpl(rawUrl);
-    if (!fetched.ok) return { ok: false, reason: fetched.reason };
-    const metadata = await buildLinkPreviewMetadata({
-      html: new TextDecoder().decode(fetched.body),
-      requestUrl: rawUrl,
-      finalUrl: fetched.finalUrl,
-      fetch: linkPreviewFetchImpl,
-    });
-    return { ok: true, metadata };
-  }
-
-  const linkPreviewsEnabled = (): boolean => {
-    try {
-      return getLinkPreviewsEnabled?.() === true;
-    } catch {
-      return false;
-    }
-  };
-
-  const handleLinkPreview = withValidation(
-    LinkPreviewRequestSchema,
-    async (_req, res, body) => {
-      try {
-        if (!linkPreviewsEnabled()) {
-          log.debug({ outcome: 'disabled' }, '[link-preview] request outcome');
-          successResponse(
-            res,
-            200,
-            LinkPreviewResponseSchema,
-            { ok: false, reason: 'disabled' },
-            { handler: LINK_PREVIEW_HANDLER },
-          );
-          return;
-        }
-        await ensureLinkPreviewCacheReady();
-        let computed = false;
-        const outcome = await linkPreviewCache.load(body.url, () => {
-          computed = true;
-          return computeLinkPreview(body.url);
-        });
-        void linkPreviewCache.persist();
-        const wireOutcome: LinkPreviewOutcome = outcome.ok
-          ? outcome
-          : { ok: false, reason: 'blocked' };
-        log.debug(
-          { outcome: computed ? (outcome.ok ? 'fetched-ok' : 'fallback') : 'cache-hit' },
-          '[link-preview] request outcome',
-        );
-        successResponse(res, 200, LinkPreviewResponseSchema, wireOutcome, {
-          handler: LINK_PREVIEW_HANDLER,
-        });
-      } catch (e) {
-        errorResponse(res, 500, 'urn:ok:error:internal-server-error', 'Internal server error.', {
-          handler: LINK_PREVIEW_HANDLER,
-          cause: e,
-        });
-      }
-    },
-    {
-      handler: LINK_PREVIEW_HANDLER,
-      method: 'POST',
-      preBodyGate: loopbackJsonGate(LINK_PREVIEW_HANDLER),
-    },
-  );
-
-  const GITHUB_REFERENCE_HANDLER = 'github-reference';
-  const githubReferenceCache = new GitHubReferenceCache();
-  const githubRateLimits = new GitHubRateLimitHolds();
-
-  const handleGitHubReference = withValidation(
-    GitHubReferenceRequestSchema,
-    async (req, res, body) => {
-      try {
-        const target = linkPreviewsEnabled()
-          ? parseGitHubReferenceUrl(body.url, declaredGitHubHosts)
-          : null;
-        if (target === null) {
-          const reason = linkPreviewsEnabled() ? 'unsupported' : 'disabled';
-          log.debug({ outcome: reason }, '[github-reference] request outcome');
-          successResponse(
-            res,
-            200,
-            GitHubReferenceResponseSchema,
-            { ok: false, reason },
-            { handler: GITHUB_REFERENCE_HANDLER },
-          );
-          return;
-        }
-        const signedIn = mayUseGitHubToken(req);
-        const cacheKey = `${signedIn ? 'signed-in' : 'anonymous'} ${gitHubReferenceKey(target)}`;
-        const outcome = await githubReferenceCache.load(cacheKey, async () =>
-          fetchGitHubReference({
-            target,
-            token: signedIn ? ((await resolveGitHubToken?.(target.host)) ?? null) : null,
-            fetchFn: githubReferenceFetch,
-            rateLimits: githubRateLimits,
-          }),
-        );
-        log.debug(
-          { outcome: outcome.ok ? 'ok' : outcome.reason },
-          '[github-reference] request outcome',
-        );
-        successResponse(res, 200, GitHubReferenceResponseSchema, outcome, {
-          handler: GITHUB_REFERENCE_HANDLER,
-        });
-      } catch (e) {
-        errorResponse(res, 500, 'urn:ok:error:internal-server-error', 'Internal server error.', {
-          handler: GITHUB_REFERENCE_HANDLER,
-          cause: e,
-        });
-      }
-    },
-    {
-      handler: GITHUB_REFERENCE_HANDLER,
-      method: 'POST',
-      preBodyGate: loopbackJsonGate(GITHUB_REFERENCE_HANDLER),
-    },
-  );
-
   return createApiRouteGroup(
     {
       '/api/search': handleSearch,
-      '/api/link-preview': handleLinkPreview,
-      '/api/github-reference': handleGitHubReference,
       '/api/saved-themes': handleSavedThemesList,
       '/api/saved-theme': handleSavedTheme,
     },

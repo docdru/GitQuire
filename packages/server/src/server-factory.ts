@@ -179,7 +179,6 @@ import type {
   ProbeTokenStore,
   PushPermission,
 } from './github-permissions.ts';
-import { createGitHubTokenResolver } from './github-reference/token-resolver.ts';
 import {
   applyGitMoveLinkWork,
   collectGitMoveLinkWork,
@@ -432,7 +431,6 @@ export interface ServerInstance {
   readonly lockDir: string;
   readonly syncEngine: SyncEngine | null;
   readonly conflicts: ConflictAuthority;
-  readonly getLinkPreviewsEnabled: () => boolean;
   readonly resolveEmbed: (basename: string, sourcePath: string) => string | null;
   readonly resolveTrackedFile: (relativePath: string) => string | undefined;
   readonly recheckDisk: () => Promise<RecheckResult>;
@@ -1258,16 +1256,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       suppressLogLinkAdvisories:
         project.value.validation?.suppressLogLinkAdvisories ?? DEFAULT_SUPPRESS_LOG_LINK_ADVISORIES,
     };
-  }
-
-  function readLinkPreviewsEnabled(): boolean {
-    const local = readConfigSafely({
-      absPath: resolveConfigPath('project-local', projectDir, configHomedirOverride),
-      sideline: false,
-      warn: (message) => log.warn({ message }, '[config] could not read project-local config'),
-    });
-    if (!local.valid) return false;
-    return local.value.linkPreviews?.enabled === true;
   }
 
   function readConfigDiagnostics(): ConfigDiagnosticsReport {
@@ -2534,8 +2522,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       getLinterBaseConfig: () => readLinterBaseConfig(),
       getLinkAdvisoryPolicy: readLinkAdvisoryPolicy,
       getProjectConfigEpoch: () => projectConfigEpoch,
-      getLinkPreviewsEnabled: readLinkPreviewsEnabled,
-      resolveGitHubToken: createGitHubTokenResolver(options.detectGh, options.tokenStore),
       getConfigDiagnostics: readConfigDiagnostics,
       onReferencedAssetsCacheInvalidator: (invalidate) => {
         invalidateReferencedAssetsCache = invalidate;
@@ -5801,7 +5787,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       return syncEngine;
     },
     conflicts,
-    getLinkPreviewsEnabled: readLinkPreviewsEnabled,
     resolveEmbed,
     resolveTrackedFile,
     recheckDisk: async () => {

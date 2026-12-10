@@ -33,7 +33,6 @@ describe('ProjectRuntime view over ServerInstance', () => {
     expect(runtime.agents.agentFocusBroadcaster).toBe(serverInstance.agentFocusBroadcaster);
     expect(runtime.agents.agentPresenceBroadcaster).toBe(serverInstance.agentPresenceBroadcaster);
     expect(runtime.background.maintenanceCoordinator).toBe(serverInstance.maintenanceCoordinator);
-    expect(runtime.config.getLinkPreviewsEnabled).toBe(serverInstance.getLinkPreviewsEnabled);
     expect(runtime.ready).toBe(serverInstance.ready);
     expect(runtime.destroy).toBe(serverInstance.destroy);
   });
