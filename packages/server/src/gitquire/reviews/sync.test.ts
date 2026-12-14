@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { SessionUser } from '../access-gate.ts';
@@ -88,6 +88,7 @@ function fakeHost(kind: 'github' | 'forgejo', diff: () => string | undefined): F
     ranges: kind === 'github',
     fileComments: kind === 'github',
     hostTracksThreads: kind === 'github',
+    suggestionBlocks: kind === 'github',
     hostThreads,
     posted: [],
     verdictBodies: [],
@@ -835,5 +836,237 @@ describe('plain Git remote', () => {
     await mirror().run(slug);
     expect(store.thread(slug, thread.id)?.outdated).toBe(true);
     expect(store.thread(slug, thread.id)?.host).toBeUndefined();
+  });
+});
+
+function suggest(slug: string, quote: string, replace: string, body = 'Suggested change.') {
+  return reviews.createThread(slug, anna, {
+    path: 'hello.md',
+    anchor: { quote, prefix: '', suffix: '', side: 'new' },
+    body,
+    suggestion: { replace },
+  });
+}
+
+function personThread(lines: [number, number], body: string): HostThread {
+  return {
+    threadId: 'PRRT_suggested',
+    path: 'hello.md',
+    side: 'new',
+    file: false,
+    lines,
+    outdated: false,
+    resolvedBy: null,
+    complete: true,
+    comments: [
+      {
+        id: 5,
+        url: 'https://host/5',
+        login: 'carol',
+        bot: false,
+        body,
+        createdAt: '2026-12-08T09:00:00Z',
+        updatedAt: '2026-12-08T09:00:00Z',
+      },
+    ],
+  };
+}
+
+describe('suggestions on GitHub', () => {
+  beforeEach(() => {
+    setup('github');
+  });
+
+  it('posts a suggestion block with the whole new wording of the commented lines', async () => {
+    const slug = await draftWithPage();
+    const thread = suggest(slug, 'has two', 'holds two', 'Better verb');
+    await mirror().run(slug);
+    const root = thread.comments[0]?.id as string;
+    expect(host?.posted[0]?.placement.lines).toEqual([5, 6]);
+    expect(host?.posted[0]?.body).toBe(
+      `**@anna** (via GitQuire):\n\nBetter verb\n\n\`\`\`suggestion\nSecond paragraph\nholds two lines.\n\`\`\`\n\n<!-- gq:${thread.id} --><!-- gq:${root} -->`,
+    );
+
+    reviews.editComment(slug, thread.id, root, anna, 'Better verb, I think');
+    await mirror().run(slug);
+    expect(host?.hostThreads[0]?.comments[0]?.body).toContain(
+      'Better verb, I think\n\n```suggestion\nSecond paragraph\nholds two lines.\n```',
+    );
+    expect(store.thread(slug, thread.id)?.host?.synced).toBe('yes');
+  });
+
+  it('writes the suggestion as plain text when the passage is not on the commented lines', async () => {
+    const slug = await draftWithPage();
+    diffOverride = [
+      '--- a/hello.md',
+      '+++ b/hello.md',
+      '@@ -1,1 +1,1 @@',
+      '-# Hi',
+      '+# Hello',
+      '',
+    ].join('\n');
+    suggest(slug, 'Third', 'Last');
+    await mirror().run(slug);
+    expect(host?.posted[0]?.placement.lines).toBeUndefined();
+    const body = host?.posted[0]?.body ?? '';
+    expect(body).toContain(
+      '> Third\n\nSuggested change.\n\nSuggests replacing the quoted passage with:\n\n> Last',
+    );
+    expect(body).not.toContain('```suggestion');
+  });
+
+  it('mirrors an accept as one reply and resolves the thread on the host', async () => {
+    const slug = await draftWithPage();
+    const thread = suggest(slug, 'Third', 'Fourth');
+    await mirror().run(slug);
+    await reviews.decideSuggestion(slug, thread.id, bob, 'accept');
+    await mirror().run(slug);
+    await mirror().run(slug);
+    const comments = host?.hostThreads[0]?.comments ?? [];
+    expect(comments).toHaveLength(2);
+    expect(comments[1]?.body).toBe(
+      `**@bob** (via GitQuire):\n\nAccepted the suggestion. It is now in the draft.\n\n<!-- gq:s:${thread.id} -->`,
+    );
+    expect(host?.hostThreads[0]?.resolvedBy).toBe('gitquire');
+    const stored = store.thread(slug, thread.id);
+    expect(stored?.comments).toHaveLength(1);
+    expect(stored?.host?.synced).toBe('yes');
+  });
+
+  it('does not post a decision twice after a crash right after posting it', async () => {
+    const slug = await draftWithPage();
+    const thread = suggest(slug, 'Third', 'Fourth');
+    await mirror().run(slug);
+    await reviews.decideSuggestion(slug, thread.id, bob, 'reject');
+    restartAfterCrash(await runThenForget(slug));
+    await mirror().run(slug);
+    await mirror().run(slug);
+    const replies = host?.hostThreads[0]?.comments.slice(1) ?? [];
+    expect(replies.map((entry) => entry.body)).toEqual([
+      `**@bob** (via GitQuire):\n\nRejected the suggestion.\n\n<!-- gq:s:${thread.id} -->`,
+    ]);
+    expect(store.thread(slug, thread.id)?.host?.synced).toBe('yes');
+  });
+
+  it('imports a suggestion block from the host as an open suggestion on its lines', async () => {
+    const slug = await draftWithPage();
+    await drafts.ensurePull(slug);
+    host?.hostThreads.push(
+      personThread([5, 6], 'Shorter:\n\n```suggestion\nThe second paragraph.\n```'),
+    );
+    await mirror().run(slug);
+    const [thread] = store.threadsOf(slug);
+    expect(thread).toMatchObject({
+      anchor: { quote: 'Second paragraph\nhas two lines.', lines: [5, 6] },
+      suggestion: { replace: 'The second paragraph.', status: 'open' },
+      comments: [{ login: 'carol', origin: 'host' }],
+    });
+
+    await reviews.decideSuggestion(slug, thread?.id as string, anna, 'accept');
+    expect(readFileSync(join(draftDir(slug), 'hello.md'), 'utf8')).toBe(
+      '# Hello\n\nFirst paragraph.\n\nThe second paragraph.\n\nThird.\n',
+    );
+    await mirror().run(slug);
+    expect(host?.hostThreads[0]?.comments.at(-1)?.body).toContain(
+      `Accepted the suggestion. It is now in the draft.\n\n<!-- gq:s:${thread?.id} -->`,
+    );
+  });
+
+  it('imports no suggestion for a file comment or a text that stays the same', async () => {
+    const slug = await draftWithPage();
+    await drafts.ensurePull(slug);
+    const block = '```suggestion\nThird.\n```';
+    host?.hostThreads.push({ ...personThread([8, 8], block), threadId: 'PRRT_same' });
+    host?.hostThreads.push({
+      ...personThread([8, 8], '```suggestion\nOther.\n```'),
+      threadId: 'PRRT_file',
+      file: true,
+      comments: [
+        {
+          ...(personThread([8, 8], 'x').comments[0] as HostComment),
+          id: 6,
+          body: '```suggestion\nOther.\n```',
+        },
+      ],
+    });
+    await mirror().run(slug);
+    expect(store.threadsOf(slug)).toHaveLength(2);
+    expect(store.threadsOf(slug).every((thread) => thread.suggestion === undefined)).toBe(true);
+  });
+});
+
+describe('suggestions on Forgejo', () => {
+  beforeEach(() => {
+    setup('forgejo');
+  });
+
+  it('writes the suggestion as plain text and mirrors a reject as the only reply', async () => {
+    const slug = await draftWithPage();
+    const thread = suggest(slug, 'has two', 'holds two');
+    await mirror().run(slug);
+    const body = host?.posted[0]?.body ?? '';
+    expect(body).toContain(
+      'Suggested change.\n\nSuggests replacing:\n\n> has two\n\nwith:\n\n> holds two',
+    );
+    expect(body).not.toContain('```suggestion');
+
+    await reviews.decideSuggestion(slug, thread.id, bob, 'reject');
+    await mirror().run(slug);
+    await mirror().run(slug);
+    expect(host?.hostThreads[0]?.comments.slice(1).map((entry) => entry.body)).toEqual([
+      `**@bob** (via GitQuire):\n\nRejected the suggestion.\n\n<!-- gq:s:${thread.id} -->`,
+    ]);
+    expect(store.thread(slug, thread.id)?.resolved?.by).toBe('bob');
+    expect(store.thread(slug, thread.id)?.host?.synced).toBe('yes');
+  });
+
+  it('imports a suggestion block written on Forgejo', async () => {
+    const slug = await draftWithPage();
+    await drafts.ensurePull(slug);
+    host?.hostThreads.push({
+      ...personThread([8, 8], '```suggestion\nThe end.\n```'),
+      threadId: '30:8:0:hello.md',
+    });
+    await mirror().run(slug);
+    expect(store.threadsOf(slug)[0]?.suggestion).toEqual({ replace: 'The end.', status: 'open' });
+  });
+});
+
+describe('verdicts on a pull request not made in GitQuire', () => {
+  beforeEach(() => {
+    setup('github');
+  });
+
+  it('names a pull request instead of a draft and keeps the note', async () => {
+    const slug = await draftWithPage();
+    await drafts.ensurePull(slug);
+    const verdict = reviews.verdict(slug, bob, 'comment', 'Read it all');
+    const at = verdict.draft.reviews.find((entry) => entry.login === 'bob')?.at as string;
+    const real = mirror();
+    real.stop();
+    sync = createReviewSync({
+      drafts: {
+        get: (wanted) => {
+          const record = drafts.get(wanted);
+          return record === undefined ? undefined : { ...record, adopted: true };
+        },
+      },
+      openSlugs: () => [slug],
+      store,
+      syncStore: createReviewSyncStore(join(repos.root, 'review-sync.json')),
+      api: host,
+      remoteHead: async () => headSha(runGitSync, draftDir(slug)),
+      openPull: async () => 7,
+      localHead: () => headSha(runGitSync, draftDir(slug)),
+      fileAt: (_slug, sha, path) => fileAt(runGitSync, draftDir(slug), sha, path),
+      log: silentLog,
+      now: () => clock,
+      debounceMs: 60_000,
+    });
+    await mirror().run(slug);
+    await mirror().run(slug);
+    expect(host?.verdictBodies).toEqual([
+      `**@bob** (via GitQuire):\n\nCommented on this pull request.\n\nRead it all\n\n<!-- gq:${verdictMarker(`bob|${at}`)} -->`,
+    ]);
   });
 });

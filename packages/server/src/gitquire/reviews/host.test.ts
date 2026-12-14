@@ -3,10 +3,16 @@ import {
   diffLinesByPath,
   hasMarker,
   hostBody,
+  linesWithReplacement,
   markersIn,
+  plainSuggestion,
   quoteBlock,
+  reviewSubject,
+  suggestionBlock,
+  suggestionIn,
   verdictKeyOf,
   verdictMarker,
+  verdictText,
 } from './host.ts';
 
 describe('echo markers', () => {
@@ -82,5 +88,58 @@ describe('diff lines', () => {
     expect([...(files.get('notes.md')?.old ?? [])]).toEqual([10, 11, 12]);
     expect([...(files.get('gone.md')?.old ?? [])]).toEqual([1]);
     expect([...(files.get('new.md')?.new ?? [])]).toEqual([1, 2]);
+  });
+});
+
+describe('suggestions on the host', () => {
+  const text = '# Title\n\nOne two\nthree four.\n\nEnd.\n';
+
+  it('rewrites the whole commented lines around the replaced words', () => {
+    const start = text.indexOf('three');
+    const span = { start, end: start + 'three'.length };
+    expect(linesWithReplacement(text, [3, 4], span, 'THREE')).toBe('One two\nTHREE four.');
+    expect(linesWithReplacement(text, [4, 4], span, 'THREE')).toBe('THREE four.');
+    expect(linesWithReplacement(text, [3, 3], span, 'THREE')).toBeUndefined();
+    expect(linesWithReplacement(text, [3, 9], span, 'THREE')).toBeUndefined();
+    expect(linesWithReplacement(text, [3, 4], undefined, 'THREE')).toBeUndefined();
+  });
+
+  it('writes a suggestion block whose fence is longer than any backticks inside', () => {
+    expect(suggestionBlock('New line.')).toBe('```suggestion\nNew line.\n```');
+    expect(suggestionBlock('Use ```code``` here.')).toBe(
+      '````suggestion\nUse ```code``` here.\n````',
+    );
+    expect(suggestionBlock('')).toBe('```suggestion\n```');
+  });
+
+  it('reads the replacement back from a suggestion block', () => {
+    expect(suggestionIn('Try:\n\n```suggestion\nA\nB\n```\nthanks')).toBe('A\nB');
+    expect(suggestionIn(suggestionBlock('Use ```code``` here.'))).toBe('Use ```code``` here.');
+    expect(suggestionIn('~~~ suggestion\r\nTilde.\r\n~~~')).toBe('Tilde.');
+    expect(suggestionIn('```suggestion\n```')).toBe('');
+    expect(suggestionIn('```suggestion\nnever closed')).toBeUndefined();
+    expect(suggestionIn('```js\ncode\n```')).toBeUndefined();
+  });
+
+  it('describes a suggestion in plain words where the host has no suggestion blocks', () => {
+    expect(plainSuggestion('old words', 'new words')).toBe(
+      'Suggests replacing:\n\n> old words\n\nwith:\n\n> new words',
+    );
+    expect(plainSuggestion('old words', '')).toBe('Suggests removing:\n\n> old words');
+    expect(plainSuggestion(undefined, 'new')).toBe(
+      'Suggests replacing the quoted passage with:\n\n> new',
+    );
+    expect(plainSuggestion(undefined, '')).toBe('Suggests removing the quoted passage.');
+  });
+});
+
+describe('verdict wording', () => {
+  it('keeps the note and names a draft or a pull request made elsewhere', () => {
+    expect(reviewSubject({ slug: 'plan' })).toBe('draft');
+    expect(reviewSubject({ slug: 'pr-12' })).toBe('pull request');
+    expect(reviewSubject({ slug: 'pr-12', adopted: true })).toBe('pull request');
+    expect(verdictText('approved', '  Fine.  ', 'draft')).toBe('Approved this draft.\n\nFine.');
+    expect(verdictText('comment', '', 'pull request')).toBe('Commented on this pull request.');
+    expect(verdictText('changes', 'Fix it', 'pull request')).toBe('Asked for changes.\n\nFix it');
   });
 });

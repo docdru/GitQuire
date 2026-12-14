@@ -317,6 +317,7 @@ export function createGitHubReviews(
     ranges: true,
     fileComments: true,
     hostTracksThreads: true,
+    suggestionBlocks: true,
     diff,
     postThread,
     reply,
