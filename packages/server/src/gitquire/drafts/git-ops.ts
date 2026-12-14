@@ -261,3 +261,24 @@ export function commitsTouching(runGit: RunGit, dir: string, path: string, max =
       return { sha, email: email.toLowerCase(), at: Number(at) * 1000 };
     });
 }
+
+const GITHUB_NOREPLY_RE =
+  /^(?:\d+\+)?([a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\[bot\])?)@users\.noreply\.github\.com$/i;
+const FORGEJO_NOREPLY_RE = /^([a-z0-9][a-z0-9_.-]*)@noreply\.[^@\s]+$/i;
+
+export function loginFromEmail(email: string): string | undefined {
+  const match = GITHUB_NOREPLY_RE.exec(email.trim()) ?? FORGEJO_NOREPLY_RE.exec(email.trim());
+  return match?.[1];
+}
+
+export function lastAuthorLogin(
+  runGit: RunGit,
+  dir: string,
+  from: string | undefined,
+  to: string,
+  path: string,
+): string | undefined {
+  const range = from === undefined || from === to ? to : `${from}..${to}`;
+  const out = tryGit(runGit, ['log', '-n1', '--format=%ae', range, ...pathspecArgs([path])], dir);
+  return out === undefined ? undefined : loginFromEmail(out);
+}
