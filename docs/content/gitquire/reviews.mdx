@@ -55,7 +55,8 @@ if you like, a comment. The thread shows the suggested wording.
 Anyone in the draft can **Accept** or **Reject** it. Accepting changes the draft right away, as an
 edit by the person who accepts, with the person who suggested it as co-author of that commit. Open
 editors of the page update at once. When the passage has changed since, the suggestion can no longer
-be applied; write it again on the new text.
+be applied; write it again on the new text. When the suggested wording is already there, Accept
+only marks the suggestion accepted.
 
 Suggestions work on Markdown pages only, and on the draft's new text, not on removed text.
 
@@ -104,7 +105,9 @@ request. The first review comment opens the pull request if the draft has none y
   comment is placed on the lines of its paragraph where the host allows it; otherwise it is posted
   on the page with the passage quoted. A suggested change appears on GitHub as a suggested change
   and on Forgejo, which has none, as the suggested wording in a code block; it is accepted or
-  rejected in GitQuire.
+  rejected in GitQuire. When someone chooses **Commit suggestion** on GitHub instead, GitQuire sees
+  the new wording in the draft and marks the suggestion accepted by that person (or "GitHub" when it
+  cannot tell who) and resolves the thread, without posting a reply.
 - **From the host to GitQuire.** Comments and replies written on the pull request come into the same
   threads, with an "on GitHub" or "on Forgejo" tag, and a reply written in GitQuire goes back there.
   Approvals and requests for changes that people give on the host show as their verdicts.
@@ -155,7 +158,9 @@ Publishing**: **Approvals needed before publishing**, from 0 to 20. It is stored
   not only the dialog.
 
 After publishing, GitQuire posts a summary on the pull request: who approved, who asked for changes,
-how many threads were still open, and whether someone chose Publish anyway.
+how many threads were still open, and whether someone chose Publish anyway. When the host is down,
+GitQuire keeps the summary and tries again for up to a day, also after a restart, and never posts it
+twice.
 
 ## AI assistants
 

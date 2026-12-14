@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { locate, paragraphRanges, passageAt, placeOnHost } from './anchors.ts';
+import { locate, paragraphRanges, passageAt, placeOnHost, suggestionInPlace } from './anchors.ts';
 
 const PAGE = [
   '---',
@@ -61,8 +61,9 @@ describe('locating a quote', () => {
   it('takes the passage and its context from lines', () => {
     const passage = passageAt(PAGE, [6, 7]);
     expect(passage.quote).toBe('First paragraph has\ntwo lines.');
-    expect(passage.prefix.endsWith('# Plan\n')).toBe(true);
-    expect(passage.suffix.startsWith('\n```js')).toBe(true);
+    expect(passage.prefix.endsWith('# Plan\n\n')).toBe(true);
+    expect(passage.suffix.startsWith('\n\n```js')).toBe(true);
+    expect(`${passage.prefix}${passage.quote}${passage.suffix}`).toBe(PAGE);
   });
 });
 
@@ -115,5 +116,44 @@ describe('placing a comment on the host', () => {
       quoted: true,
     });
     expect(placeOnHost(FORGEJO, [6, 7], 'new', undefined, true)).toBeUndefined();
+  });
+});
+
+describe('a suggestion already in the text', () => {
+  const anchor = { quote: 'has two', prefix: 'Second paragraph\n', suffix: ' lines.' };
+  const before = '# A\n\nSecond paragraph\nhas two lines.\n\nhas two more.\n';
+
+  it('is found where the quote was, on its paragraph lines', () => {
+    const after = before.replace('paragraph\nhas two', 'paragraph\nholds two');
+    expect(suggestionInPlace(after, anchor, 'holds two')).toEqual([3, 4]);
+  });
+
+  it('is not found while the quote still stands there', () => {
+    expect(suggestionInPlace(before, anchor, 'holds two')).toBeUndefined();
+  });
+
+  it('is not taken from somewhere else in the page', () => {
+    const elsewhere = '# A\n\nSecond paragraph\nhad two lines.\n\nholds two more.\n';
+    expect(suggestionInPlace(elsewhere, anchor, 'holds two')).toBeUndefined();
+  });
+
+  it('tells a longer wording that keeps the quote from the quote itself', () => {
+    const longer = { quote: 'two', prefix: 'paragraph\nhas ', suffix: ' lines.' };
+    expect(suggestionInPlace(before, longer, 'two short')).toBeUndefined();
+    const after = before.replace('has two lines', 'has two short lines');
+    expect(suggestionInPlace(after, longer, 'two short')).toEqual([3, 4]);
+  });
+
+  it('tells a shorter wording inside the quote from the quote itself', () => {
+    const shorter = { quote: 'has two lines.', prefix: 'paragraph\n', suffix: '\n\nhas' };
+    expect(suggestionInPlace(before, shorter, 'has two')).toBeUndefined();
+    const exact = before.replace('has two lines.', 'has two');
+    expect(suggestionInPlace(exact, shorter, 'has two')).toEqual([3, 4]);
+  });
+
+  it('needs a single place when the anchor has no context', () => {
+    const bare = { quote: 'Gone', prefix: '', suffix: '' };
+    expect(suggestionInPlace('# A\n\nNew words.\n', bare, 'New')).toEqual([3, 3]);
+    expect(suggestionInPlace('# New\n\nNew words.\n', bare, 'New')).toBeUndefined();
   });
 });

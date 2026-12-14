@@ -17,9 +17,10 @@ import { type RepoPin, withGitConfig } from '../repo-pin.ts';
 import { createPublishing, projectRequiredApprovals } from '../reviews/publish.ts';
 import { createReviewService, type ReviewService } from '../reviews/service.ts';
 import { createReviewStore, reviewsStatePath } from '../reviews/store.ts';
+import { createSummaryStore, publishSummariesPath } from '../reviews/summary-store.ts';
 import { createReviewSync, type ReviewSync } from '../reviews/sync.ts';
 import { createReviewSyncStore, reviewSyncStatePath } from '../reviews/sync-store.ts';
-import { fileAt, headSha } from './git-ops.ts';
+import { fileAt, headSha, lastAuthorLogin } from './git-ops.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { createDraftInstances, DRAFT_INSTANCE_ENV, type DraftInstances } from './instances.ts';
 import { type DraftRecord, isOpen } from './model.ts';
@@ -321,6 +322,10 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       const dir = draftGit(slug);
       return dir === undefined ? null : fileAt(runGit, dir, sha, path);
     },
+    committedBy: (slug, from, to, path) => {
+      const dir = draftGit(slug);
+      return dir === undefined ? undefined : lastAuthorLogin(runGit, dir, from, to, path);
+    },
     log: deps.log,
   });
   const reviews = createReviewService({
@@ -332,6 +337,13 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     mirror: sync,
     allDrafts: () => store.all(),
   });
+  const publishing = createPublishing({
+    reviews,
+    requiredApprovals: projectRequiredApprovals(deps.projectDir, deps.log),
+    api: remote.reviews,
+    log: deps.log,
+    pending: createSummaryStore(publishSummariesPath(deps.projectDir)),
+  });
   const http = createDraftsHttp({
     service,
     instances,
@@ -340,12 +352,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     log: deps.log,
     reviews,
     ...(proposals === undefined ? {} : { proposals }),
-    publishing: createPublishing({
-      reviews,
-      requiredApprovals: projectRequiredApprovals(deps.projectDir, deps.log),
-      api: remote.reviews,
-      log: deps.log,
-    }),
+    publishing,
   });
   const follow = setInterval(() => {
     service
@@ -354,6 +361,8 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       .then(() => proposals?.follow())
       .catch(() => undefined)
       .then(() => sync.follow())
+      .catch(() => undefined)
+      .then(() => publishing.follow())
       .catch(() => undefined);
   }, FOLLOW_REMOTE_MS);
   follow.unref();

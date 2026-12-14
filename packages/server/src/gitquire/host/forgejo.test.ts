@@ -188,6 +188,15 @@ describe('Forgejo door host', () => {
     ).selfCheck();
     expect(writer.ok === false && writer.problems.join(' ')).toContain('must be an administrator');
 
+    const readOnly = await door((path, token) =>
+      path === '/repos/team/wiki' && token === 'limited'
+        ? { status: 200, body: { permissions: { push: false } } }
+        : healthy(path, token),
+    ).selfCheck();
+    expect(readOnly.ok === false && readOnly.problems.join(' ')).toContain(
+      'limited to this repository with write:repository and write:issue.',
+    );
+
     const down = await createForgejoDoorHost(
       { webUrl: 'https://git.example.org', apiUrl: API, repo },
       { fetch: (() => Promise.reject(new Error('down'))) as typeof fetch, botToken: () => 'bot' },

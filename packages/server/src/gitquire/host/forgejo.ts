@@ -333,7 +333,7 @@ export function createForgejoDoorHost(
           ?.permissions;
         if (answer.status !== 200 || permissions?.push !== true) {
           problems.push(
-            `GITQUIRE_HOST_REPO_TOKEN cannot write to ${label} (HTTP ${answer.status}). Create a token for the bot limited to this repository with write:repository.`,
+            `GITQUIRE_HOST_REPO_TOKEN cannot write to ${label} (HTTP ${answer.status}). Create a token for the bot limited to this repository with write:repository and write:issue.`,
           );
         }
       }

@@ -1,7 +1,15 @@
 import type { GateLogger } from '../access-gate.ts';
 import { type DraftRecord, isOpen, isPagePath } from '../drafts/model.ts';
 import { GitHubRequestError, HostRateLimitError } from '../github-pulls.ts';
-import { type LineRange, locate, type Placement, passageAt, placeOnHost } from './anchors.ts';
+import { hostNames } from '../host/names.ts';
+import {
+  type LineRange,
+  locate,
+  type Placement,
+  passageAt,
+  placeOnHost,
+  suggestionInPlace,
+} from './anchors.ts';
 import {
   type DiffLines,
   diffLinesByPath,
@@ -59,6 +67,12 @@ export interface ReviewSyncDeps {
   pushDraft?: (slug: string) => Promise<void>;
   localHead: (slug: string) => string | undefined;
   fileAt: (slug: string, sha: string, path: string) => string | null;
+  committedBy?: (
+    slug: string,
+    from: string | undefined,
+    to: string,
+    path: string,
+  ) => string | undefined;
   log: GateLogger;
   now?: () => number;
   debounceMs?: number;
@@ -227,16 +241,61 @@ export function createReviewSync(deps: ReviewSyncDeps): ReviewSync {
     }
   }
 
+  function markCommitted(
+    draft: DraftRecord,
+    id: string,
+    lines: LineRange,
+    from: string | undefined,
+    head: string,
+  ): void {
+    const thread = store.thread(draft.slug, id);
+    if (thread === undefined || thread.suggestion?.status !== 'open') return;
+    const by =
+      deps.committedBy?.(draft.slug, from, head, thread.path) ??
+      (api === undefined ? undefined : hostNames().label);
+    const at = stamp();
+    thread.suggestion = {
+      ...thread.suggestion,
+      status: 'accepted',
+      ...(by === undefined ? {} : { decidedBy: by }),
+      decidedAt: at,
+    };
+    thread.resolved ??= { by: by ?? hostNames().label, at };
+    thread.anchor.lines = lines;
+    delete thread.outdated;
+    if (thread.host !== undefined && thread.host.synced === 'yes') thread.host.synced = 'pending';
+    store.putThread(thread);
+    updateThreadSync(draft.slug, id, (entry) => {
+      entry.decisionSent = 'accepted';
+    });
+    log.info(
+      { draft: draft.slug, thread: id },
+      '[gitquire-reviews] a suggestion was committed on the host',
+    );
+  }
+
   function remap(draft: DraftRecord): void {
     const head = deps.localHead(draft.slug);
     if (head === undefined) return;
     const sync = syncStore.draft(draft.slug);
     if (sync.remappedHead === head) return;
+    const from = sync.remappedHead;
     for (const thread of store.threadsOf(draft.slug)) {
       if (thread.anchor.side !== 'new' || thread.anchor.quote.trim() === '') continue;
+      const open = thread.suggestion?.status === 'open' ? thread.suggestion : undefined;
       const placement = sync.threads[thread.id]?.placement ?? 'line';
-      if (api?.hostTracksThreads && thread.host?.threadId && placement === 'line') continue;
+      const hostMoves = api?.hostTracksThreads && thread.host?.threadId && placement === 'line';
+      if (hostMoves && open === undefined) continue;
       const text = deps.fileAt(draft.slug, head, thread.path);
+      const committed =
+        open === undefined || text === null
+          ? undefined
+          : suggestionInPlace(text, thread.anchor, open.replace);
+      if (committed !== undefined) {
+        markCommitted(draft, thread.id, committed, from, head);
+        continue;
+      }
+      if (hostMoves) continue;
       const lines = text === null ? undefined : locate(text, thread.anchor);
       mutate(draft.slug, thread.id, (fresh) => {
         if (lines === undefined) {

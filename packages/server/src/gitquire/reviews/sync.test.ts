@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 'n
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { SessionUser } from '../access-gate.ts';
-import { fileAt, headSha } from '../drafts/git-ops.ts';
+import { fileAt, headSha, lastAuthorLogin } from '../drafts/git-ops.ts';
 import type { DraftRecord } from '../drafts/model.ts';
 import { type DraftRemote, plainGitRemote } from '../drafts/remote.ts';
 import { createDraftService, type DraftService } from '../drafts/service.ts';
@@ -242,6 +242,8 @@ function rebuildSync(): void {
     pushDraft: (slug) => drafts.pushDraft(slug),
     localHead: (slug) => headSha(runGitSync, draftDir(slug)),
     fileAt: (slug, sha, path) => fileAt(runGitSync, draftDir(slug), sha, path),
+    committedBy: (slug, from, to, path) =>
+      lastAuthorLogin(runGitSync, draftDir(slug), from, to, path),
     log: silentLog,
     now: () => clock,
     debounceMs: 60_000,
@@ -287,6 +289,12 @@ function commitInDraft(slug: string, content: string): string {
   git(['add', '-A'], dir);
   git(['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-q', '-m', 'edit'], dir);
   return git(['rev-parse', 'HEAD'], dir).trim();
+}
+
+function commitOnHost(slug: string, content: string, email: string): void {
+  const dir = draftDir(slug);
+  writeFileSync(join(dir, 'hello.md'), content);
+  git(['-c', 'user.name=C', '-c', `user.email=${email}`, 'commit', '-qam', 'Update hello.md'], dir);
 }
 
 async function draftWithPage(): Promise<string> {
@@ -970,6 +978,68 @@ describe('suggestions on GitHub', () => {
     expect(host?.hostThreads[0]?.comments.at(-1)?.body).toContain(
       `Accepted the suggestion. It is now in the draft.\n\n<!-- gq:s:${thread?.id} -->`,
     );
+  });
+
+  it('takes a suggestion committed on GitHub as accepted by the committer, without a reply', async () => {
+    const slug = await draftWithPage();
+    const thread = suggest(slug, 'has two', 'holds two');
+    await mirror().run(slug);
+    commitOnHost(slug, PAGE.replace('has two', 'holds two'), '9+carol@users.noreply.github.com');
+    await mirror().run(slug);
+    const stored = store.thread(slug, thread.id);
+    expect(stored?.suggestion).toMatchObject({ status: 'accepted', decidedBy: 'carol' });
+    expect(stored?.suggestion?.decidedAt).toBe(stored?.resolved?.at);
+    expect(stored?.resolved?.by).toBe('carol');
+    expect(stored?.host?.synced).toBe('yes');
+    expect(host?.hostThreads[0]?.comments).toHaveLength(1);
+    expect(host?.hostThreads[0]?.resolvedBy).toBe('gitquire');
+    await mirror().run(slug);
+    expect(host?.hostThreads[0]?.comments).toHaveLength(1);
+    await expect(reviews.decideSuggestion(slug, thread.id, bob, 'accept')).rejects.toMatchObject({
+      code: 'suggestion-decided',
+    });
+  });
+
+  it('names the host when the committer cannot be told', async () => {
+    const slug = await draftWithPage();
+    const thread = suggest(slug, 'has two', 'holds two');
+    await mirror().run(slug);
+    commitOnHost(slug, PAGE.replace('has two', 'holds two'), 'carol@example.com');
+    await mirror().run(slug);
+    expect(store.thread(slug, thread.id)?.suggestion).toMatchObject({
+      status: 'accepted',
+      decidedBy: 'GitHub',
+    });
+  });
+
+  it('leaves a suggestion open when the passage changed some other way', async () => {
+    const slug = await draftWithPage();
+    const thread = suggest(slug, 'has two', 'holds two');
+    await mirror().run(slug);
+    commitOnHost(slug, PAGE.replace('has two', 'had two'), '9+carol@users.noreply.github.com');
+    await mirror().run(slug);
+    expect(store.thread(slug, thread.id)?.suggestion?.status).toBe('open');
+    expect(store.thread(slug, thread.id)?.resolved).toBeUndefined();
+  });
+
+  it('takes a committed suggestion imported from GitHub as accepted after a restart', async () => {
+    const slug = await draftWithPage();
+    await drafts.ensurePull(slug);
+    host?.hostThreads.push(
+      personThread([5, 6], 'Shorter:\n\n```suggestion\nThe second paragraph.\n```'),
+    );
+    await mirror().run(slug);
+    commitOnHost(
+      slug,
+      PAGE.replace('Second paragraph\nhas two lines.', 'The second paragraph.'),
+      '7+dave@users.noreply.github.com',
+    );
+    rebuildSync();
+    await mirror().run(slug);
+    const [thread] = store.threadsOf(slug);
+    expect(thread?.suggestion).toMatchObject({ status: 'accepted', decidedBy: 'dave' });
+    expect(host?.hostThreads[0]?.comments).toHaveLength(1);
+    expect(host?.hostThreads[0]?.resolvedBy).toBe('gitquire');
   });
 
   it('imports no suggestion for a file comment or a text that stays the same', async () => {
