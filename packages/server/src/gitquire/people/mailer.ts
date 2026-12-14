@@ -193,7 +193,7 @@ export function createPeopleMailer(deps: PeopleMailerDeps): PeopleMailer {
       ...(wiki.name === undefined ? {} : { wiki: wiki.name }),
     };
     try {
-      await deps.send(config, mentionMail(wikiConfig, address, mention));
+      await deps.send(config, mentionMail(wikiConfig, address, mention, login));
     } catch (err) {
       const reason = withoutAddress(err instanceof Error ? err.message : String(err), address);
       if (isPermanentMailFailure(err)) {

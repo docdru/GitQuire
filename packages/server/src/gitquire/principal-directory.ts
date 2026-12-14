@@ -19,6 +19,7 @@ type SessionResolver = (req: IncomingMessage) => GitQuirePrincipal | undefined;
 let resolver: SessionResolver | undefined;
 const known = new Map<string, GitQuirePrincipal>();
 const pendingEdits = new Map<string, number>();
+const pendingCoAuthors = new Map<string, GitQuirePrincipal>();
 const documentWriters = new Map<string, { principalId: string; at: number }>();
 const MAX_DOCUMENT_WRITERS = 5000;
 
@@ -45,6 +46,7 @@ export function resetPrincipalDirectory(): void {
   resolver = undefined;
   known.clear();
   pendingEdits.clear();
+  pendingCoAuthors.clear();
   agentOwners.clear();
   documentWriters.clear();
 }
@@ -159,7 +161,11 @@ export function takeCommitAuthors(): GitQuirePrincipal[] {
     .sort((a, b) => b.edits - a.edits || a.order - b.order)
     .map((entry) => entry.principal);
   pendingEdits.clear();
-  return ranked;
+  if (ranked.length === 0) return ranked;
+  const named = new Set(ranked.map((principal) => principal.id));
+  const coAuthors = [...pendingCoAuthors.values()].filter((principal) => !named.has(principal.id));
+  pendingCoAuthors.clear();
+  return [...ranked, ...coAuthors];
 }
 
 export function restoreCommitAuthors(authors: readonly GitQuirePrincipal[]): void {
@@ -167,6 +173,12 @@ export function restoreCommitAuthors(authors: readonly GitQuirePrincipal[]): voi
     rememberPrincipal(author);
     pendingEdits.set(author.id, (pendingEdits.get(author.id) ?? 0) + 1);
   }
+}
+
+export function noteCoAuthor(principal: GitQuirePrincipal): void {
+  rememberPrincipal(principal);
+  pendingCoAuthors.delete(principal.id);
+  pendingCoAuthors.set(principal.id, principal);
 }
 
 export function withCoAuthorTrailers(

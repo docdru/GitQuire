@@ -2,6 +2,7 @@ import { formatRelativeAge } from '@gitquire/core/utils/relative-time';
 import { useLingui } from '@lingui/react/macro';
 import { AtSign } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { openReview } from '@/components/gitquire-review/review-view-store';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -23,6 +24,7 @@ import {
   markMentionsRead,
   pageTitle,
   type ReadTarget,
+  type ReviewNotice,
   unreadBadge,
   withMentionsRead,
 } from '@/lib/gitquire/mentions-api';
@@ -37,14 +39,44 @@ const FOCUS_RELOAD_MIN_MS = 10_000;
 
 const ignore = (): undefined => undefined;
 
-function MentionRow({ mention, onOpen }: { mention: InboxMention; onOpen: () => void }) {
+function reviewWhat(
+  notice: ReviewNotice,
+  me: string | null,
+  t: ReturnType<typeof useLingui>['t'],
+): string {
+  const title = notice.title;
+  if (me !== null && notice.mentioned.includes(me.toLowerCase())) {
+    return t`mentioned you in the review of "${title}"`;
+  }
+  if (notice.event === 'thread') return t`commented on "${title}"`;
+  if (notice.event === 'reply') return t`replied in the review of "${title}"`;
+  if (notice.verdict === 'approved') return t`approved "${title}"`;
+  if (notice.verdict === 'changes') return t`asked for changes on "${title}"`;
+  return t`finished reviewing "${title}"`;
+}
+
+function MentionRow({
+  mention,
+  me,
+  onOpen,
+}: {
+  mention: InboxMention;
+  me: string | null;
+  onOpen: () => void;
+}) {
   const { t } = useLingui();
   const isTask = mention.kind === 'task';
-  const who = mention.author.name ?? mention.author.login ?? mention.author.id;
+  const person = mention.author.name ?? mention.author.login ?? mention.author.id;
+  const who = mention.review?.agent === true ? t`assistant for ${person}` : person;
+  const draftTitle = mention.draft?.title ?? '';
   const page =
-    mention.draft === undefined
-      ? pageTitle(mention.docName)
-      : t`asks you to review "${mention.draft.title}"`;
+    mention.review !== undefined
+      ? reviewWhat(mention.review, me, t)
+      : mention.draft === undefined
+        ? pageTitle(mention.docName)
+        : mention.draft.again === true
+          ? t`asks you to look again at "${draftTitle}"`
+          : t`asks you to review "${draftTitle}"`;
   const age = mention.at < '2000' ? '' : formatRelativeAge(mention.at);
   return (
     <li>
@@ -67,11 +99,13 @@ function MentionRow({ mention, onOpen }: { mention: InboxMention; onOpen: () => 
           <span className="ms-auto shrink-0">{age}</span>
         </span>
         <span className={cn('line-clamp-3 text-sm', mention.read && 'text-muted-foreground')}>
-          {mention.body === '' && mention.draft !== undefined
-            ? t`Open the draft to review it.`
-            : isTask
-              ? `☐ ${mention.body}`
-              : mention.body}
+          {mention.body === '' && mention.review !== undefined
+            ? t`Open the review.`
+            : mention.body === '' && mention.draft !== undefined
+              ? t`Open the draft to review it.`
+              : isTask
+                ? `☐ ${mention.body}`
+                : mention.body}
         </span>
       </Button>
     </li>
@@ -260,6 +294,10 @@ export function MentionInbox() {
   function openMention(mention: InboxMention) {
     setOpen(false);
     if (!mention.read) markRead({ ids: [mention.id] });
+    if (mention.review !== undefined) {
+      openReview(mention.review.slug, mention.review.thread ?? null);
+      return;
+    }
     if (mention.draft !== undefined) {
       const target = `/?draft=${encodeURIComponent(mention.draft.slug)}${window.location.hash}`;
       setTimeout(() => window.location.assign(target), 200);
@@ -334,6 +372,7 @@ export function MentionInbox() {
                   <MentionRow
                     key={mention.id}
                     mention={mention}
+                    me={current.login}
                     onOpen={() => openMention(mention)}
                   />
                 ))}

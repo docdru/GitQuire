@@ -23,7 +23,11 @@ export function reviewMentionsOf(drafts: readonly DraftRecord[], idPrefix: strin
         quote: draft.title,
         resolved: false,
         logins: request.logins,
-        draft: { slug: draft.slug, title: draft.title },
+        draft: {
+          slug: draft.slug,
+          title: draft.title,
+          ...(request.again === true ? { again: true } : {}),
+        },
       });
     }
   }

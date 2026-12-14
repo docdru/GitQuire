@@ -100,4 +100,54 @@ describe('mention counts at the front door', () => {
     time += 10_000;
     expect(counts.unread(alice, wiki(1))).toBe(2);
   });
+
+  it('counts review comments and verdicts on a draft for its author', () => {
+    const data = mkdtempSync(join(tmpdir(), 'gq-counts-'));
+    dirs.push(data);
+    const dir = wikiDir(data, wiki(3));
+    const record = {
+      slug: 'plan',
+      branch: 'draft/plan',
+      title: 'Plan',
+      base: 'main',
+      baseSha: 'a'.repeat(40),
+      author: { id: 11, login: 'alice' },
+      createdAt: '2026-11-20T09:00:00.000Z',
+      updatedAt: '2026-11-20T09:00:00.000Z',
+      status: 'review',
+      reviews: [{ login: 'dave', verdict: 'approved', note: '', at: '2026-11-20T11:00:00.000Z' }],
+      requests: [],
+    };
+    const thread = {
+      id: 'r-abcdef',
+      draft: 'plan',
+      path: 'notes/a.md',
+      anchor: { quote: 'x', prefix: '', suffix: '', side: 'new', atSha: 'a'.repeat(40) },
+      comments: [
+        {
+          id: 'rc-abcdef',
+          login: 'dave',
+          at: '2026-11-20T10:00:00.000Z',
+          body: 'Hm',
+          origin: 'gitquire',
+        },
+      ],
+    };
+    mkdirSync(join(dir, '.gitquire', 'local', 'gitquire'), { recursive: true });
+    writeFileSync(
+      join(dir, '.gitquire', 'local', 'gitquire', 'drafts.json'),
+      JSON.stringify({ version: 1, drafts: [record] }),
+    );
+    writeFileSync(
+      join(dir, '.gitquire', 'local', 'gitquire', 'reviews.json'),
+      JSON.stringify({ version: 1, threads: [thread], authors: { 'rc-abcdef': 14 } }),
+    );
+    const counts = createMentionCounts(data);
+    expect(counts.unread(alice, wiki(3), 'github-11')).toBe(2);
+    expect(counts.unread(dave, wiki(3), 'github-14')).toBe(0);
+    expect(counts.mentionsOf(wiki(3), 'github-').map((mention) => mention.author.id)).toEqual([
+      'github-14',
+      'login:dave',
+    ]);
+  });
 });

@@ -289,8 +289,10 @@ itself create the bot's tokens:
    **Administrator**. With write access only, Forgejo refuses to tell GitQuire whether someone lost access, and
    GitQuire would never cut anyone off.
 2. Sign in to Forgejo as the bot, open **Settings → Applications**, and create a token with
-   **Specific repositories** (add only this repository) and the permission repository **Read and
-   write** (`write:repository`).
+   **Specific repositories** (add only this repository) and the permissions repository **Read and
+   write** (`write:repository`) and issue **Read and write** (`write:issue`). `write:issue` lets
+   GitQuire edit review comments on pull requests in place; without it, an edit deletes the comment
+   on Forgejo and posts it again.
 3. Enter it on the Add a wiki page next to the repository and choose **Make this a wiki**.
 
 GitQuire checks that the bot is an administrator of the repository, that the token can push to it,

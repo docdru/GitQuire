@@ -31,6 +31,9 @@ msgstr "— exceto"
 msgid ".gitquire folders"
 msgstr "Pastas .gitquire"
 
+msgid "· page {number} of {total}"
+msgstr "· página {number} de {total}"
+
 msgid "\"{0}\" is live."
 msgstr ""
 
@@ -60,6 +63,9 @@ msgstr "\"{docName}\" demorou demais. Verifique sua conexão."
 
 msgid "\"{name}\""
 msgstr "\"{name}\""
+
+msgid "“{quote}”"
+msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" já existe aqui"
@@ -94,8 +100,20 @@ msgstr "(raiz)"
 msgid "(some may already be hidden by other rules)"
 msgstr "(outras regras podem já ocultar alguns)"
 
+msgid "{0, plural, one {# approval} other {# approvals}}"
+msgstr "{0, plural, one {# aprovação} many {# aprovações} other {# aprovações}}"
+
+msgid "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
+msgstr "{0, plural, one {# aprovou uma versão anterior} many {# aprovaram versões anteriores} other {# aprovaram versões anteriores}}"
+
+msgid "{0, plural, one {# asked for changes} other {# asked for changes}}"
+msgstr "{0, plural, one {# pediu alterações} many {# pediram alterações} other {# pediram alterações}}"
+
 msgid "{0, plural, one {# backlink} other {# backlinks}}"
 msgstr "{0, plural, one {# retrolink} many {# retrolinks} other {# retrolinks}}"
+
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# comentário} many {# comentários} other {# comentários}}"
 
 msgid "{0, plural, one {# doc} other {# docs}}"
 msgstr "{0, plural, one {# documento} many {# documentos} other {# documentos}}"
@@ -115,11 +133,20 @@ msgstr "{0, plural, one {# chave} many {# chaves} other {# chaves}}"
 msgid "{0, plural, one {# link} other {# links}}"
 msgstr ""
 
+msgid "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
+msgstr "{0, plural, one {Mais # conversa está em um trecho que mudou desde então.} many {Mais # conversas estão em trechos que mudaram desde então.} other {Mais # conversas estão em trechos que mudaram desde então.}}"
+
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr ""
 
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
+
+msgid "{0, plural, one {# open review thread} other {# open review threads}}"
+msgstr "{0, plural, one {# conversa de revisão aberta} many {# conversas de revisão abertas} other {# conversas de revisão abertas}}"
+
+msgid "{0, plural, one {# open} other {# open}}"
+msgstr "{0, plural, one {# aberta} many {# abertas} other {# abertas}}"
 
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, one {# plugin} many {# plugins} other {# plugins}}"
@@ -129,6 +156,9 @@ msgstr "{0, plural, one {# requisição bloqueada pela política de segurança d
 
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# resultado} many {# resultados} other {# resultados}}"
+
+msgid "{0, plural, one {# suggested change} other {# suggested changes}}"
+msgstr "{0, plural, one {# alteração sugerida} many {# alterações sugeridas} other {# alterações sugeridas}}"
 
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, one {# modelo disponível} many {# modelos disponíveis} other {# modelos disponíveis}}"
@@ -156,6 +186,9 @@ msgstr "{0, plural, one {A política do projeto oculta # ocorrência de link que
 
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
+
+msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
+msgstr "{0, plural, one {Esta wiki precisa de # aprovação da versão atual antes de publicar.} many {Esta wiki precisa de # aprovações da versão atual antes de publicar.} other {Esta wiki precisa de # aprovações da versão atual antes de publicar.}}"
 
 msgid "{0} · set by @{1} on {2}"
 msgstr ""
@@ -217,6 +250,9 @@ msgstr "{ahead} à frente"
 msgid "{ahead} ahead, {behind} behind"
 msgstr "{ahead} à frente, {behind} atrás"
 
+msgid "{author} is asked to change the draft before it is published."
+msgstr "{author} deve alterar o rascunho antes de ele ser publicado."
+
 msgid "{basename} — text editor"
 msgstr "{basename} — editor de texto"
 
@@ -252,6 +288,9 @@ msgstr "{count, plural, one {mais # participante de outro documento} many {mais 
 
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, one {mais # participante} many {mais # participantes} other {mais # participantes}}"
+
+msgid "{count, plural, one {# open thread} other {# open threads}}"
+msgstr "{count, plural, one {# conversa aberta} many {# conversas abertas} other {# conversas abertas}}"
 
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
@@ -359,6 +398,9 @@ msgstr "{loadErrorTitle}: {message}"
 msgid "{localizedMessage} at line {displayLine}"
 msgstr "{localizedMessage} na linha {displayLine}"
 
+msgid "{login} asked for changes {ago}"
+msgstr "{login} pediu alterações {ago}"
+
 msgid "{mins, plural, one {# min ago} other {# min ago}}"
 msgstr "{mins, plural, one {há # min} many {há # min} other {há # min}}"
 
@@ -392,6 +434,9 @@ msgstr "{others, plural, one {mais #} many {mais #} other {mais #}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr "{pageCount, plural, one {# página} many {# páginas} other {# páginas}}"
+
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -410,6 +455,9 @@ msgstr "{propertyCount, plural, one {# propriedade} many {# propriedades} other 
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "Propriedades de {propPanelDescriptorLabel}"
 
+msgid "{resolvedCount} resolved"
+msgstr "{resolvedCount} resolvidas"
+
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
 
@@ -427,6 +475,9 @@ msgstr "Cor de {slot} — {0}"
 
 msgid "{slot} hex value"
 msgstr "Valor hexadecimal de {slot}"
+
+msgid "{stale} approved an earlier version."
+msgstr "{stale} aprovou uma versão anterior."
 
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, one {Você tem 1 alteração que não compartilhou. Ela vai ficar neste computador.} many {Você tem # alterações que não compartilhou. Elas vão ficar neste computador.} other {Você tem # alterações que não compartilhou. Elas vão ficar neste computador.}}"
@@ -452,6 +503,9 @@ msgstr "{userName} · {tabCount, plural, one {# aba} many {# abas} other {# abas
 msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent tabs}}"
 msgstr "{userName}, {tabCount, plural, one {# aba simultânea} many {# abas simultâneas} other {# abas simultâneas}}"
 
+msgid "{viewed} of {total} pages viewed"
+msgstr "{viewed} de {total} páginas vistas"
+
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}. {0}"
 
@@ -472,6 +526,9 @@ msgstr ""
 
 msgid "@{login} ({open} open)"
 msgstr ""
+
+msgid "@{login} is asked to look again."
+msgstr "@{login} foi convidado a olhar de novo."
 
 msgid "@anna @ben"
 msgstr ""
@@ -651,6 +708,9 @@ msgstr ""
 msgid "Above"
 msgstr "Acima"
 
+msgid "Accept"
+msgstr "Aceitar"
+
 msgid "Accept both"
 msgstr "Aceitar ambos"
 
@@ -671,6 +731,9 @@ msgstr "Aceitar a versão recebida para o conflito {0}"
 
 msgid "Accept their deletion"
 msgstr "Aceitar a exclusão deles"
+
+msgid "Accepted by {decider}"
+msgstr "Aceita por {decider}"
 
 msgid "Action item"
 msgstr ""
@@ -701,6 +764,12 @@ msgstr ""
 
 msgid "Add a host"
 msgstr "Adicionar um host"
+
+msgid "Add a note (optional)"
+msgstr "Adicione uma nota (opcional)"
+
+msgid "Add a note (optional)."
+msgstr "Adicione uma nota (opcional)."
 
 msgid "Add a property"
 msgstr "Adicionar uma propriedade"
@@ -852,6 +921,9 @@ msgstr "Os filtros de visualização ocultam todos os arquivos."
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr "Todos abertos"
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -884,6 +956,15 @@ msgstr "Já tem um repositório git? Adicione-o com <0>git remote add origin <ur
 
 msgid "Already open"
 msgstr "Já está aberto"
+
+msgid "Also added to the pull request on {host}, as a comment from GitQuire that names you."
+msgstr "Também adicionado ao pull request no {host}, como um comentário do GitQuire que cita você."
+
+msgid "also on {host}"
+msgstr "também no {host}"
+
+msgid "Also on the pull request"
+msgstr "Também no pull request"
 
 msgid "An own channel is chosen, but no address is saved."
 msgstr ""
@@ -939,17 +1020,20 @@ msgstr "Aplicar alterações"
 msgid "Apply link"
 msgstr "Aplicar link"
 
+msgid "Approvals needed before publishing"
+msgstr "Aprovações necessárias antes de publicar"
+
 msgid "Approve"
 msgstr "Aprovar"
 
-msgid "Approve \"{0}\""
-msgstr ""
+msgid "approved"
+msgstr "aprovou"
 
-msgid "Approved"
-msgstr "Aprovado"
+msgid "approved an earlier version"
+msgstr "aprovou uma versão anterior"
 
-msgid "Approved by {approvers}"
-msgstr ""
+msgid "Approved by {current}"
+msgstr "Aprovado por {current}"
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
 msgstr "Tem certeza de que quer converter este arquivo em um modelo? O arquivo original será excluído. Esta ação não pode ser desfeita."
@@ -968,6 +1052,9 @@ msgstr ""
 
 msgid "Ask"
 msgstr "Perguntar"
+
+msgid "Ask {login} to look again"
+msgstr "Pedir a {login} que olhe de novo"
 
 msgid "Ask about the wiki"
 msgstr ""
@@ -1002,11 +1089,29 @@ msgstr ""
 msgid "Ask the AI chat about this page…"
 msgstr ""
 
+msgid "Ask to look again"
+msgstr "Pedir para olhar de novo"
+
+msgid "asked for changes"
+msgstr "pediu alterações"
+
+msgid "asked for changes on an earlier version"
+msgstr "pediu alterações em uma versão anterior"
+
+msgid "asked to look again"
+msgstr "pediu para olhar de novo"
+
+msgid "Asked to look again."
+msgstr "Pedido para olhar de novo enviado."
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
-msgid "asks you to review \"{0}\""
-msgstr ""
+msgid "asks you to look again at \"{draftTitle}\""
+msgstr "pede que você olhe de novo “{draftTitle}”"
+
+msgid "asks you to review \"{draftTitle}\""
+msgstr "pede sua revisão de “{draftTitle}”"
 
 msgid "Asset"
 msgstr "Recurso"
@@ -1019,6 +1124,15 @@ msgstr "Sugestões de recursos"
 
 msgid "Asset: {title}"
 msgstr "Recurso: {title}"
+
+msgid "assistant"
+msgstr "assistente"
+
+msgid "assistant for {person}"
+msgstr "assistente de {person}"
+
+msgid "Assistants cannot do this. Ask a person to do it."
+msgstr "Assistentes não podem fazer isso. Peça a uma pessoa."
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -1073,6 +1187,9 @@ msgstr ""
 
 msgid "Back to editor"
 msgstr "Voltar ao editor"
+
+msgid "Back to the draft"
+msgstr "Voltar ao rascunho"
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1146,6 +1263,9 @@ msgstr "As duas versões são idênticas. Escolher Aceitar atual mantém a prote
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "As duas versões foram mantidas em {fileName}. Uma sincronização o mudou no mesmo lugar que aqui, então a versão sincronizada está logo abaixo desta."
 
+msgid "branch {0}"
+msgstr "ramo {0}"
+
 msgid "breadcrumb"
 msgstr "trilha de navegação"
 
@@ -1175,6 +1295,9 @@ msgstr "Lista com marcadores"
 
 msgid "Bulleted list"
 msgstr ""
+
+msgid "by {author}"
+msgstr "de {author}"
 
 msgid "By tag"
 msgstr "Por tag"
@@ -1215,14 +1338,14 @@ msgstr "Alterados aqui e no remoto"
 msgid "Changed in this draft"
 msgstr ""
 
-msgid "Changes"
-msgstr ""
+msgid "Changed pages"
+msgstr "Páginas alteradas"
 
-msgid "Changes in \"{0}\""
-msgstr ""
+msgid "Changed since your last look"
+msgstr "Alterado desde a sua última olhada"
 
-msgid "Changes requested"
-msgstr "Alterações solicitadas"
+msgid "Changed since your last look:"
+msgstr "Alterado desde a sua última olhada:"
 
 msgid "Changes save automatically to this theme."
 msgstr "As alterações são salvas automaticamente neste tema."
@@ -1232,6 +1355,9 @@ msgstr "As alterações são salvas automaticamente."
 
 msgid "Changes saved automatically."
 msgstr "Alterações salvas automaticamente."
+
+msgid "Changes the draft right away"
+msgstr "Altera o rascunho na hora"
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1274,6 +1400,9 @@ msgstr "Verificando links"
 
 msgid "Checking sign-in status"
 msgstr "Verificando o estado da sessão"
+
+msgid "Checking the review…"
+msgstr "Verificando a revisão…"
 
 msgid "Checking your GitHub connection"
 msgstr "Verificando sua conexão com o GitHub"
@@ -1437,8 +1566,14 @@ msgstr "Comentar"
 msgid "Comment on selection"
 msgstr "Comentar na seleção"
 
+msgid "Comment on this paragraph"
+msgstr "Comentar este parágrafo"
+
 msgid "Comment on this selection"
 msgstr "Comentar esta seleção"
+
+msgid "Comment only"
+msgstr "Só comentar"
 
 msgid "Comment thread"
 msgstr ""
@@ -1448,6 +1583,9 @@ msgstr ""
 
 msgid "Comment to @{login}"
 msgstr ""
+
+msgid "commented"
+msgstr "comentou"
 
 msgid "Comments"
 msgstr "Comentários"
@@ -1692,11 +1830,20 @@ msgstr "Não foi possível atualizar os links para o título renomeado em outras
 msgid "Could not update sidebar settings"
 msgstr "Não foi possível atualizar as configurações da barra lateral"
 
+msgid "Couldn't accept the suggestion."
+msgstr "Não foi possível aceitar a sugestão."
+
+msgid "Couldn't ask for another look."
+msgstr "Não foi possível pedir outra olhada."
+
 msgid "Couldn't cancel."
 msgstr ""
 
 msgid "Couldn't change the status."
 msgstr ""
+
+msgid "Couldn't change the thread."
+msgstr "Não foi possível alterar a conversa."
 
 msgid "Couldn't confirm the address."
 msgstr ""
@@ -1715,6 +1862,9 @@ msgstr "Não foi possível excluir {0}. Tente novamente."
 
 msgid "Couldn't delete template: {error}"
 msgstr "Não deu para excluir o modelo: {error}"
+
+msgid "Couldn't delete the comment."
+msgstr "Não foi possível excluir o comentário."
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "Não foi possível excluir este tema. Atualize a página e tente novamente."
@@ -1764,6 +1914,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "Não deu para abrir o documento"
 
+msgid "Couldn't open it as a draft."
+msgstr "Não foi possível abrir como rascunho."
+
 msgid "Couldn't publish the draft."
 msgstr ""
 
@@ -1796,6 +1949,12 @@ msgstr "Não foi possível ler este tema ({0})"
 
 msgid "Couldn't reconnect after server restart"
 msgstr "Não deu para reconectar após o reinício do servidor"
+
+msgid "Couldn't reject the suggestion."
+msgstr "Não foi possível rejeitar a sugestão."
+
+msgid "Couldn't reload the changes."
+msgstr "Não foi possível recarregar as alterações."
 
 msgid "Couldn't rename template: {0}"
 msgstr "Não deu para renomear o modelo: {0}"
@@ -1842,8 +2001,20 @@ msgstr ""
 msgid "Couldn't save the view."
 msgstr ""
 
+msgid "Couldn't save the viewed mark."
+msgstr "Não foi possível salvar a marca de visto."
+
+msgid "Couldn't save your comment."
+msgstr "Não foi possível salvar seu comentário."
+
 msgid "Couldn't save your review."
 msgstr ""
+
+msgid "Couldn't save your suggestion."
+msgstr "Não foi possível salvar sua sugestão."
+
+msgid "Couldn't send your reply."
+msgstr "Não foi possível enviar sua resposta."
 
 msgid "Couldn't start a comment here."
 msgstr ""
@@ -2106,6 +2277,9 @@ msgstr ""
 msgid "Discard draft…"
 msgstr ""
 
+msgid "Discard your comment?"
+msgstr "Descartar seu comentário?"
+
 msgid "Discarded"
 msgstr ""
 
@@ -2208,6 +2382,9 @@ msgstr ""
 msgid "Drafts"
 msgstr ""
 
+msgid "Drafts and reviews"
+msgstr "Rascunhos e revisões"
+
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
 msgstr ""
 
@@ -2276,6 +2453,9 @@ msgstr "Editar {keyName}"
 
 msgid "Edit {tag}"
 msgstr "Editar {tag}"
+
+msgid "Edit comment"
+msgstr "Editar comentário"
 
 msgid "Edit markdown link"
 msgstr "Editar o link markdown"
@@ -2710,6 +2890,9 @@ msgstr "Falha ao reordenar"
 msgid "Failed to save content rules — {0}"
 msgstr "Falha ao salvar as regras de conteúdo — {0}"
 
+msgid "Failed to save the publishing settings: {0}"
+msgstr "Falha ao salvar as configurações de publicação: {0}"
+
 msgid "Failed to save the schema field"
 msgstr "Falha ao salvar o campo do esquema"
 
@@ -2830,6 +3013,12 @@ msgstr "Buscar a próxima ocorrência"
 msgid "Find previous match"
 msgstr "Buscar a ocorrência anterior"
 
+msgid "Finish review"
+msgstr "Concluir revisão"
+
+msgid "Finish your review"
+msgstr "Conclua sua revisão"
+
 msgid "First file name"
 msgstr "Nome do primeiro arquivo"
 
@@ -2889,6 +3078,9 @@ msgstr ""
 
 msgid "Forward-links response did not match expected shape."
 msgstr "A resposta de links de saída não tinha o formato esperado."
+
+msgid "from a fork"
+msgstr "de um fork"
 
 msgid "From template"
 msgstr "A partir de um modelo"
@@ -3016,6 +3208,9 @@ msgstr "Ir para a linha {0}"
 
 msgid "Go to line {0} in {1}"
 msgstr "Ir para a linha {0} em {1}"
+
+msgid "Go to the open thread"
+msgstr "Ir para a conversa aberta"
 
 msgid "Graph"
 msgstr "Grafo"
@@ -3389,6 +3584,9 @@ msgstr ""
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "Mantenha este projeto sincronizado com o seu remoto git. Automático (somente Pull) traz atualizações sem fazer push; Automático (Pull e Push) também envia suas edições. Ativar a sincronização automática exige confirmação."
 
+msgid "Keep writing"
+msgstr "Continuar escrevendo"
+
 msgid "Keep: {title}"
 msgstr ""
 
@@ -3439,9 +3637,6 @@ msgstr "Saiba mais sobre {title}"
 
 msgid "Leave the broken links written inside a log.md or log.mdx at any folder depth out of Problems, file explorer indicators, editor diagnostics, audits, and agent write advisories. What counts is the file a link is written in, not the file it points at, and LOG.md is an ordinary document. The Links panel and the editor still show them."
 msgstr "Deixe os links quebrados escritos em um log.md ou log.mdx, em qualquer profundidade de pasta, fora de Problemas, dos indicadores do explorador de arquivos, dos diagnósticos do editor, das auditorias e dos avisos de escrita do agente. O que conta é o arquivo em que o link foi escrito, não o arquivo para o qual ele aponta, e LOG.md é um documento comum. O painel Links e o editor continuam exibindo esses links."
-
-msgid "Let {0} know the draft looks good."
-msgstr ""
 
 msgid "Let an AI assistant work in this wiki with you. Its edits appear live for everyone and are committed with you as the author, and it sees the open comment threads on each page."
 msgstr ""
@@ -4010,14 +4205,17 @@ msgstr ""
 msgid "New mentions are emailed to {otherInUse}"
 msgstr ""
 
-msgid "New page"
-msgstr ""
-
 msgid "New property name"
 msgstr "Nome da nova propriedade"
 
+msgid "New review comment"
+msgstr "Novo comentário de revisão"
+
 msgid "New schema"
 msgstr "Novo esquema"
+
+msgid "New suggested change"
+msgstr "Nova alteração sugerida"
 
 msgid "New tab"
 msgstr "Nova aba"
@@ -4036,6 +4234,9 @@ msgstr "Próxima ocorrência"
 
 msgid "Next Monday"
 msgstr ""
+
+msgid "Next page"
+msgstr "Próxima página"
 
 msgid "Next slide"
 msgstr ""
@@ -4169,6 +4370,15 @@ msgstr ""
 msgid "No mirror source blocks in {docName}"
 msgstr ""
 
+msgid "No open review threads"
+msgstr "Nenhuma conversa de revisão aberta"
+
+msgid "No open threads on this page."
+msgstr "Nenhuma conversa aberta nesta página."
+
+msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
+msgstr "Nenhuma conversa aberta nesta página. Passe o cursor sobre um parágrafo alterado ou selecione palavras para comentar."
+
 msgid "No Outgoing"
 msgstr "Sem saída"
 
@@ -4271,8 +4481,14 @@ msgstr ""
 msgid "No value"
 msgstr ""
 
+msgid "No verdict. {author} sees your comments."
+msgstr "Sem parecer. {author} vê seus comentários."
+
 msgid "No workspace"
 msgstr "Sem espaço de trabalho"
+
+msgid "Nobody has approved it yet"
+msgstr "Ninguém aprovou ainda"
 
 msgid "Nobody has mentioned you yet. Mentions in comments and action items show up here."
 msgstr ""
@@ -4309,6 +4525,9 @@ msgstr "Não mesclado"
 
 msgid "Not now"
 msgstr "Agora não"
+
+msgid "Not yet on {host}"
+msgstr "Ainda não está no {host}"
 
 msgid "Note"
 msgstr ""
@@ -4373,11 +4592,17 @@ msgstr ""
 msgid "Offline"
 msgstr "Offline"
 
+msgid "on {host}"
+msgstr "no {host}"
+
 msgid "On {host}"
 msgstr "No {host}"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
+
+msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
+msgstr "Só contam as aprovações da versão atual do rascunho. Com menos, a publicação é recusada, a não ser que quem publica escolha Publicar mesmo assim; assistentes nunca podem. Sem nenhuma exigida, a janela de publicação só avisa."
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -4429,6 +4654,9 @@ msgstr "Abra um projeto para editar."
 
 msgid "Open agents"
 msgstr "Abrir agentes"
+
+msgid "Open as draft"
+msgstr "Abrir como rascunho"
 
 msgid "Open board"
 msgstr "Abrir o quadro"
@@ -4490,6 +4718,12 @@ msgstr "Abre ou fecha a busca do editor visual."
 msgid "Open preview when agent edits"
 msgstr "Abrir a pré-visualização quando o agente editar"
 
+msgid "Open review threads are not copied into the page."
+msgstr "Conversas de revisão abertas não são copiadas para a página."
+
+msgid "Open review threads stay on the closed pull request. They are not copied into the page."
+msgstr "Conversas de revisão abertas ficam no pull request fechado. Elas não são copiadas para a página."
+
 msgid "Open settings"
 msgstr "Abrir as configurações"
 
@@ -4510,6 +4744,9 @@ msgstr "Abre o menu de inserção em uma posição de texto vazia ou ativa."
 
 msgid "Open the page at this mention"
 msgstr ""
+
+msgid "Open the review."
+msgstr "Abra a revisão."
 
 msgid "Open this document in the editor and collapse the graph."
 msgstr "Abre este documento no editor e recolhe o grafo."
@@ -4567,6 +4804,12 @@ msgstr "Outras wikis, {0} não lidas"
 
 msgid "Out"
 msgstr ""
+
+msgid "Outdated: the passage changed"
+msgstr "Desatualizado: o trecho mudou"
+
+msgid "Outdated: this passage is no longer in the draft"
+msgstr "Desatualizado: este trecho não está mais no rascunho"
 
 msgid "Outdent"
 msgstr ""
@@ -4814,6 +5057,9 @@ msgstr "Alteração anterior"
 msgid "Previous match"
 msgstr "Ocorrência anterior"
 
+msgid "Previous page"
+msgstr "Página anterior"
+
 msgid "Previous slide"
 msgstr ""
 
@@ -4874,6 +5120,15 @@ msgstr "Valor da propriedade"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr "Proposto no {host}"
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr "Proposto no {host} a partir de outro repositório. Você pode comentar e dar um parecer aqui; as alterações ficam só para revisão."
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr "Proposto no {host}. Você pode comentar e dar um parecer aqui; abra como rascunho para alterar ou publicar."
+
 msgid "Protected branch — cannot push"
 msgstr "Ramo protegido — não é possível enviar"
 
@@ -4889,6 +5144,9 @@ msgstr "Publicar"
 msgid "Publish \"{0}\"?"
 msgstr ""
 
+msgid "Publish anyway"
+msgstr "Publicar mesmo assim"
+
 msgid "Published"
 msgstr "Publicado"
 
@@ -4901,6 +5159,12 @@ msgstr "Publicado no {host}"
 msgid "Published or discarded"
 msgstr ""
 
+msgid "Publishing"
+msgstr "Publicação"
+
+msgid "Publishing settings not yet loaded. Try again in a moment."
+msgstr "As configurações de publicação ainda não foram carregadas. Tente de novo em instantes."
+
 msgid "Publishing…"
 msgstr ""
 
@@ -4912,6 +5176,9 @@ msgstr "Pull e Push"
 
 msgid "Pull brings in"
 msgstr "O Pull traz"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr "Pull requests abertos no {host} que alteram páginas"
 
 msgid "Pulled {pulled}"
 msgstr "Baixado {pulled}"
@@ -5027,6 +5294,12 @@ msgstr "Conteúdo recuperado"
 msgid "Redo"
 msgstr "Refazer"
 
+msgid "Reject"
+msgstr "Rejeitar"
+
+msgid "Rejected by {decider}"
+msgstr "Rejeitada por {decider}"
+
 msgid "Relation {name}, {uses}"
 msgstr ""
 
@@ -5138,6 +5411,9 @@ msgstr "erro de renderização"
 msgid "Rendered"
 msgstr "Renderizado"
 
+msgid "Reopen"
+msgstr "Reabrir"
+
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -5180,6 +5456,9 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
+msgid "Reply, also posted on {host}"
+msgstr "Responda; também é publicado no {host}"
+
 msgid "Report an issue"
 msgstr ""
 
@@ -5206,6 +5485,9 @@ msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
+
+msgid "requested"
+msgstr "solicitado"
 
 msgid "required"
 msgstr "obrigatório"
@@ -5252,6 +5534,9 @@ msgstr "Resolva o conflito em {files} antes de excluir."
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "Resolva o conflito em {files} e em mais {overflow} antes de excluir."
 
+msgid "Resolved by {resolver}"
+msgstr "Resolvida por {resolver}"
+
 msgid "Resources"
 msgstr "Recursos"
 
@@ -5290,6 +5575,30 @@ msgstr "Reaproveita uma aba quando você vai clicando pelas barras laterais. Des
 
 msgid "Review"
 msgstr "Revisar"
+
+msgid "Review “{title}”"
+msgstr "Revisar “{title}”"
+
+msgid "Review checks"
+msgstr "Verificações da revisão"
+
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr "Os comentários de revisão não podem ser carregados agora. Você ainda pode ler as alterações."
+
+msgid "review only: changes come from another repository"
+msgstr "só revisão: as alterações vêm de outro repositório"
+
+msgid "Review thread"
+msgstr "Conversa de revisão"
+
+msgid "Review threads"
+msgstr "Conversas de revisão"
+
+msgid "Review threads · {openCount} open"
+msgstr "Conversas de revisão · {openCount} abertas"
+
+msgid "Reviewers"
+msgstr "Revisores"
 
 msgid "Role"
 msgstr "Função"
@@ -5369,8 +5678,8 @@ msgstr "Salvando suas edições antes de recarregar…"
 msgid "Saving…"
 msgstr ""
 
-msgid "Say what should change. For a specific sentence, you can also leave a comment on the page."
-msgstr ""
+msgid "Say what should change"
+msgstr "Diga o que deve mudar"
 
 msgid "schema {deleteTarget}"
 msgstr "esquema {deleteTarget}"
@@ -5503,6 +5812,9 @@ msgstr "Item selecionado do grafo"
 
 msgid "Selected in graph"
 msgstr "Selecionado no grafo"
+
+msgid "Selected text"
+msgstr "Texto selecionado"
 
 msgid "Selected: {innermostLabel}"
 msgstr "Selecionado: {innermostLabel}"
@@ -5912,11 +6224,35 @@ msgstr "Tachado"
 msgid "Structure"
 msgstr ""
 
+msgid "Suggest"
+msgstr "Sugerir"
+
+msgid "Suggest a change"
+msgstr "Sugerir uma alteração"
+
+msgid "Suggest changes on the new text only"
+msgstr "Sugira alterações apenas no texto novo"
+
+msgid "suggested a change"
+msgstr "sugeriu uma alteração"
+
+msgid "Suggested change."
+msgstr "Alteração sugerida."
+
+msgid "Suggested wording"
+msgstr "Redação sugerida"
+
+msgid "Suggestion accepted"
+msgstr "Sugestão aceita"
+
 msgid "Suggestion menu navigation"
 msgstr "Navegação pelo menu de sugestões"
 
 msgid "Suggestion menu open"
 msgstr "Menu de sugestões aberto"
+
+msgid "Suggestion rejected"
+msgstr "Sugestão rejeitada"
 
 msgid "Swap file sidebar and document panel"
 msgstr "Trocar de lado a barra lateral de arquivos e o painel do documento"
@@ -6158,6 +6494,9 @@ msgstr ""
 msgid "The code has expired. Ask for a new one."
 msgstr ""
 
+msgid "The comment you are writing has not been saved."
+msgstr "O comentário que você está escrevendo não foi salvo."
+
 msgid "The confirmation mail could not be sent. Check the address and try again."
 msgstr ""
 
@@ -6176,8 +6515,14 @@ msgstr "O ramo padrão é protegido — os envios exigem um pull request."
 msgid "the doc {0}"
 msgstr "o documento {0}"
 
+msgid "The draft changed since then."
+msgstr "O rascunho mudou desde então."
+
 msgid "The draft could not be opened right now. Try again in a moment."
 msgstr ""
+
+msgid "The draft has not changed since then."
+msgstr "O rascunho não mudou desde então."
 
 msgid "The draft now includes the latest live wiki."
 msgstr ""
@@ -6233,6 +6578,9 @@ msgstr ""
 msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
 
+msgid "The passage changed, so this suggestion can no longer be applied."
+msgstr "O trecho mudou, então esta sugestão não pode mais ser aplicada."
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "A pré-visualização bloqueia recursos que não atendem às regras de segurança dela (por exemplo, URLs http:// sem criptografia ou código que usa eval). O conteúdo acima pode ser renderizado de forma incompleta."
 
@@ -6262,6 +6610,9 @@ msgstr ""
 
 msgid "The repository's size could not be read."
 msgstr ""
+
+msgid "The review could not be read. Publishing still checks the approvals this wiki needs."
+msgstr "Não foi possível ler a revisão. A publicação ainda verifica as aprovações de que esta wiki precisa."
 
 msgid "The same text changed in both places"
 msgstr ""
@@ -6526,6 +6877,9 @@ msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
+
+msgid "This wiki needs more approvals of the current version before publishing."
+msgstr "Esta wiki precisa de mais aprovações da versão atual antes de publicar."
 
 msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
 msgstr ""
@@ -6926,6 +7280,9 @@ msgstr "Ver no markdown de origem"
 msgid "View only"
 msgstr "Somente visualização"
 
+msgid "Viewed: {label}"
+msgstr "Visto: {label}"
+
 msgid "Views"
 msgstr ""
 
@@ -6965,6 +7322,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "Aguardando a autorização"
 
+msgid "Waiting for me"
+msgstr "Aguardando por mim"
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -6990,10 +7350,10 @@ msgstr ""
 msgid "Webhook address"
 msgstr ""
 
-msgid "What should reviewers look at?"
-msgstr ""
+msgid "What a draft needs before it goes live."
+msgstr "O que um rascunho precisa antes de entrar no ar."
 
-msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
+msgid "What should reviewers look at?"
 msgstr ""
 
 msgid "What would you like to create?"
@@ -7062,6 +7422,9 @@ msgstr "Paleta de comandos do espaço de trabalho"
 msgid "Wrap long lines in the markdown source editor."
 msgstr "Quebra as linhas longas no editor de código markdown."
 
+msgid "Write a comment. Type @ to mention someone."
+msgstr "Escreva um comentário. Digite @ para mencionar alguém."
+
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
 
@@ -7082,6 +7445,12 @@ msgstr ""
 
 msgid "yesterday"
 msgstr "ontem"
+
+msgid "you"
+msgstr "você"
+
+msgid "You are fine with publishing this draft."
+msgstr "Você concorda em publicar este rascunho."
 
 msgid "You are here"
 msgstr ""
@@ -7110,8 +7479,23 @@ msgstr "Você não tem permissão para fazer push neste repositório. Automátic
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
+msgid "You left {comments} and {suggestions}. They are already visible to {author}."
+msgstr "Você deixou {comments} e {suggestions}. {author} já pode vê-los."
+
+msgid "You left {comments}. They are already visible to {author}."
+msgstr "Você deixou {comments}. {author} já pode vê-los."
+
+msgid "You left {suggestions}. They are already visible to {author}."
+msgstr "Você deixou {suggestions}. {author} já pode vê-las."
+
+msgid "You left no comments. {author} sees your verdict and note."
+msgstr "Você não deixou comentários. {author} vê seu parecer e sua nota."
+
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "Você modificou <0>{filePath}</0> localmente, mas ele foi excluído no remoto."
+
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr "Você escreveu este rascunho, então não pode revisá-lo. Peça a outra pessoa para revisar."
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "Você está enviando com mais frequência do que verifica atualizações. Se outras pessoas também escrevem neste repositório, os pushes muitas vezes terão que buscar as alterações e tentar de novo."
@@ -7124,6 +7508,9 @@ msgstr ""
 
 msgid "Your chats (kept {0} days)"
 msgstr ""
+
+msgid "Your comments are already sent."
+msgstr "Seus comentários já foram enviados."
 
 msgid "Your current version is saved first, so this is reversible."
 msgstr "Sua versão atual é salva antes, então isto é reversível."
@@ -7158,6 +7545,9 @@ msgstr ""
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "Sua URL remota indica {declaredLogin}, mas as credenciais dessa conta não puderam ser usadas."
 
+msgid "your review is requested"
+msgstr "sua revisão foi pedida"
+
 msgid "Your settings could not be saved."
 msgstr ""
 
@@ -7172,6 +7562,9 @@ msgstr ""
 
 msgid "Your user settings could not be read"
 msgstr "Não foi possível ler suas configurações de usuário"
+
+msgid "Your verdict"
+msgstr "Seu parecer"
 
 msgid "Your version"
 msgstr ""

@@ -5,6 +5,7 @@ import { isInternalRequest } from './internal-request.ts';
 type Headers = Pick<IncomingMessage, 'headers'>;
 
 export const PROXIED_PRINCIPAL_HEADER = 'x-gitquire-principal';
+export const PROXIED_CO_AUTHOR_HEADER = 'x-gitquire-co-author';
 export const FORWARDED_PREFIX_HEADER = 'x-gitquire-prefix';
 export const FORWARDED_VIEW_HEADER = 'x-gitquire-view';
 export const FORWARDED_AGENTS_HEADER = 'x-gitquire-agents';
@@ -19,7 +20,15 @@ export function encodeProxiedUser(user: SessionUser): string {
 }
 
 export function proxiedUser(req: Headers): SessionUser | undefined {
-  const raw = req.headers[PROXIED_PRINCIPAL_HEADER];
+  return decodedUser(req, PROXIED_PRINCIPAL_HEADER);
+}
+
+export function proxiedCoAuthor(req: Headers): SessionUser | undefined {
+  return decodedUser(req, PROXIED_CO_AUTHOR_HEADER);
+}
+
+function decodedUser(req: Headers, header: string): SessionUser | undefined {
+  const raw = req.headers[header];
   if (typeof raw !== 'string' || !isInternalRequest(req)) return undefined;
   try {
     const value = JSON.parse(Buffer.from(raw, 'base64url').toString('utf8')) as Record<

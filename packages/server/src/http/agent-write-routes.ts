@@ -88,7 +88,8 @@ import type {
   AgentHeadingLinkWriter,
   FollowAgentHeadingRenames,
 } from '../gitquire/agent-heading-links.ts';
-import { boardWriterIdentity } from '../gitquire/board-identity.ts';
+import { boardCoAuthor, boardWriterIdentity } from '../gitquire/board-identity.ts';
+import { noteCoAuthor } from '../gitquire/principal-directory.ts';
 import { viewBlockWarnings } from '../gitquire/view-block-warnings.ts';
 import type { LinkAdvisoryPolicy, PrepareWriteLinkAdvisory } from '../link-advisory-policy.ts';
 import { getLogger } from '../logger.ts';
@@ -1054,6 +1055,8 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
               );
             }
             if (!notFound && !staleTarget && !fmIntersect && !fmPromoted) {
+              const coAuthor = boardCoAuthor(req, body.clientName);
+              if (coAuthor !== undefined) noteCoAuthor(coAuthor);
               const { stored: storedSummary } = summaryResponseFields(normalizedSummary);
               recordContributor(
                 docName,

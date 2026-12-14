@@ -31,6 +31,9 @@ msgstr "— ছাড়া"
 msgid ".gitquire folders"
 msgstr ".gitquire ফোল্ডার"
 
+msgid "· page {number} of {total}"
+msgstr "· পৃষ্ঠা {number} / {total}"
+
 msgid "\"{0}\" is live."
 msgstr ""
 
@@ -60,6 +63,9 @@ msgstr "\"{docName}\" খুব বেশি সময় নিয়েছে�
 
 msgid "\"{name}\""
 msgstr "\"{name}\""
+
+msgid "“{quote}”"
+msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" এখানে আগে থেকেই আছে"
@@ -94,8 +100,20 @@ msgstr "(রুট)"
 msgid "(some may already be hidden by other rules)"
 msgstr "(কিছু হয়তো অন্য নিয়মে আগেই লুকানো আছে)"
 
+msgid "{0, plural, one {# approval} other {# approvals}}"
+msgstr "{0, plural, one {# অনুমোদন} other {# অনুমোদন}}"
+
+msgid "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
+msgstr "{0, plural, one {# জন আগের সংস্করণ অনুমোদন করেছেন} other {# জন আগের সংস্করণ অনুমোদন করেছেন}}"
+
+msgid "{0, plural, one {# asked for changes} other {# asked for changes}}"
+msgstr "{0, plural, one {# জন পরিবর্তন চেয়েছেন} other {# জন পরিবর্তন চেয়েছেন}}"
+
 msgid "{0, plural, one {# backlink} other {# backlinks}}"
 msgstr "{0, plural, one {# ব্যাকলিংক} other {# ব্যাকলিংক}}"
+
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# মন্তব্য} other {# মন্তব্য}}"
 
 msgid "{0, plural, one {# doc} other {# docs}}"
 msgstr "{0, plural, one {# নথি} other {# নথি}}"
@@ -115,11 +133,20 @@ msgstr "{0, plural, one {# কী} other {# কী}}"
 msgid "{0, plural, one {# link} other {# links}}"
 msgstr ""
 
+msgid "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
+msgstr "{0, plural, one {আরও # থ্রেড এমন অংশে আছে যা তারপর বদলেছে।} other {আরও # থ্রেড এমন অংশে আছে যা তারপর বদলেছে।}}"
+
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr ""
 
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
+
+msgid "{0, plural, one {# open review thread} other {# open review threads}}"
+msgstr "{0, plural, one {# খোলা পর্যালোচনা থ্রেড} other {# খোলা পর্যালোচনা থ্রেড}}"
+
+msgid "{0, plural, one {# open} other {# open}}"
+msgstr "{0, plural, one {# খোলা} other {# খোলা}}"
 
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, one {# প্লাগইন} other {# প্লাগইন}}"
@@ -129,6 +156,9 @@ msgstr "{0, plural, one {প্রাকদর্শনের নিরাপত
 
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# ফলাফল} other {# ফলাফল}}"
+
+msgid "{0, plural, one {# suggested change} other {# suggested changes}}"
+msgstr "{0, plural, one {# প্রস্তাবিত পরিবর্তন} other {# প্রস্তাবিত পরিবর্তন}}"
 
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, one {#টি টেমপ্লেট আছে} other {#টি টেমপ্লেট আছে}}"
@@ -156,6 +186,9 @@ msgstr "{0, plural, one {প্রকল্পের নীতি এই অড�
 
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
+
+msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
+msgstr "{0, plural, one {প্রকাশের আগে এই উইকিতে বর্তমান সংস্করণের # অনুমোদন দরকার।} other {প্রকাশের আগে এই উইকিতে বর্তমান সংস্করণের # অনুমোদন দরকার।}}"
 
 msgid "{0} · set by @{1} on {2}"
 msgstr ""
@@ -217,6 +250,9 @@ msgstr "{ahead} এগিয়ে"
 msgid "{ahead} ahead, {behind} behind"
 msgstr "{ahead} এগিয়ে, {behind} পিছিয়ে"
 
+msgid "{author} is asked to change the draft before it is published."
+msgstr "প্রকাশের আগে {author}-কে খসড়াটি বদলাতে বলা হয়েছে।"
+
 msgid "{basename} — text editor"
 msgstr "{basename} — টেক্সট সম্পাদক"
 
@@ -252,6 +288,9 @@ msgstr "{count, plural, one {আরও # ক্রস-নথি অংশগ্�
 
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, one {আরও # অংশগ্রহণকারী} other {আরও # অংশগ্রহণকারী}}"
+
+msgid "{count, plural, one {# open thread} other {# open threads}}"
+msgstr "{count, plural, one {# খোলা থ্রেড} other {# খোলা থ্রেড}}"
 
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
@@ -359,6 +398,9 @@ msgstr "{loadErrorTitle}: {message}"
 msgid "{localizedMessage} at line {displayLine}"
 msgstr "{displayLine} নম্বর লাইনে {localizedMessage}"
 
+msgid "{login} asked for changes {ago}"
+msgstr "{login} {ago} পরিবর্তন চেয়েছেন"
+
 msgid "{mins, plural, one {# min ago} other {# min ago}}"
 msgstr "{mins, plural, one {# মিনিট আগে} other {# মিনিট আগে}}"
 
@@ -392,6 +434,9 @@ msgstr "{others, plural, one {আরও #টি} other {আরও #টি}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr "{pageCount, plural, one {# পৃষ্ঠা} other {# পৃষ্ঠা}}"
+
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -410,6 +455,9 @@ msgstr "{propertyCount, plural, one {# প্রপার্টি} other {# প
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "{propPanelDescriptorLabel} প্রপার্টি"
 
+msgid "{resolvedCount} resolved"
+msgstr "{resolvedCount}টি সমাধান হয়েছে"
+
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
 
@@ -427,6 +475,9 @@ msgstr "{slot} রং — {0}"
 
 msgid "{slot} hex value"
 msgstr "{slot} হেক্স মান"
+
+msgid "{stale} approved an earlier version."
+msgstr "{stale} আগের একটি সংস্করণ অনুমোদন করেছেন।"
 
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, one {আপনার ১টি পরিবর্তন আছে যা আপনি ভাগ করেননি। এটি এই কম্পিউটারেই থাকবে।} other {আপনার # পরিবর্তন আছে যা আপনি ভাগ করেননি। সেগুলো এই কম্পিউটারেই থাকবে।}}"
@@ -452,6 +503,9 @@ msgstr "{userName} · {tabCount, plural, one {# ট্যাব} other {# ট্
 msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent tabs}}"
 msgstr "{userName}, {tabCount, plural, one {# একযোগে ট্যাব} other {# একযোগে ট্যাব}}"
 
+msgid "{viewed} of {total} pages viewed"
+msgstr "{total}টির মধ্যে {viewed}টি পৃষ্ঠা দেখা হয়েছে"
+
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}। {0}"
 
@@ -472,6 +526,9 @@ msgstr ""
 
 msgid "@{login} ({open} open)"
 msgstr ""
+
+msgid "@{login} is asked to look again."
+msgstr "@{login}-কে আবার দেখতে বলা হয়েছে।"
 
 msgid "@anna @ben"
 msgstr ""
@@ -651,6 +708,9 @@ msgstr ""
 msgid "Above"
 msgstr "উপরে"
 
+msgid "Accept"
+msgstr "গ্রহণ করুন"
+
 msgid "Accept both"
 msgstr "দুটোই গ্রহণ করুন"
 
@@ -671,6 +731,9 @@ msgstr "কনফ্লিক্ট {0}-এর জন্য আগত সংস�
 
 msgid "Accept their deletion"
 msgstr "তাদের মুছে ফেলা গ্রহণ করুন"
+
+msgid "Accepted by {decider}"
+msgstr "{decider} গ্রহণ করেছেন"
 
 msgid "Action item"
 msgstr ""
@@ -701,6 +764,12 @@ msgstr ""
 
 msgid "Add a host"
 msgstr "একটি হোস্ট যোগ করুন"
+
+msgid "Add a note (optional)"
+msgstr "একটি নোট যোগ করুন (ঐচ্ছিক)"
+
+msgid "Add a note (optional)."
+msgstr "একটি নোট যোগ করুন (ঐচ্ছিক)।"
 
 msgid "Add a property"
 msgstr "একটি প্রপার্টি যোগ করুন"
@@ -852,6 +921,9 @@ msgstr "ভিউ ফিল্টার সব ফাইল লুকিয়�
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr "সব খোলা"
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -884,6 +956,15 @@ msgstr "আগে থেকেই একটি git রিপোজিটরি �
 
 msgid "Already open"
 msgstr "আগে থেকেই খোলা"
+
+msgid "Also added to the pull request on {host}, as a comment from GitQuire that names you."
+msgstr "{host}-এর পুল রিকোয়েস্টেও যোগ হয়, GitQuire-এর একটি মন্তব্য হিসেবে যাতে আপনার নাম থাকে।"
+
+msgid "also on {host}"
+msgstr "{host}-এও"
+
+msgid "Also on the pull request"
+msgstr "পুল রিকোয়েস্টেও"
 
 msgid "An own channel is chosen, but no address is saved."
 msgstr ""
@@ -939,17 +1020,20 @@ msgstr "পরিবর্তন প্রয়োগ করুন"
 msgid "Apply link"
 msgstr "লিংক প্রয়োগ করুন"
 
+msgid "Approvals needed before publishing"
+msgstr "প্রকাশের আগে প্রয়োজনীয় অনুমোদন"
+
 msgid "Approve"
 msgstr "অনুমোদন করুন"
 
-msgid "Approve \"{0}\""
-msgstr ""
+msgid "approved"
+msgstr "অনুমোদন করেছেন"
 
-msgid "Approved"
-msgstr "অনুমোদিত"
+msgid "approved an earlier version"
+msgstr "আগের সংস্করণ অনুমোদন করেছেন"
 
-msgid "Approved by {approvers}"
-msgstr ""
+msgid "Approved by {current}"
+msgstr "{current} অনুমোদন করেছেন"
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
 msgstr "আপনি কি নিশ্চিত যে এই ফাইলটিকে টেমপ্লেটে রূপান্তর করতে চান? মূল ফাইলটি মুছে ফেলা হবে। এই কাজ ফেরানো যাবে না।"
@@ -968,6 +1052,9 @@ msgstr ""
 
 msgid "Ask"
 msgstr "জিজ্ঞেস করুন"
+
+msgid "Ask {login} to look again"
+msgstr "{login}-কে আবার দেখতে বলুন"
 
 msgid "Ask about the wiki"
 msgstr ""
@@ -1002,11 +1089,29 @@ msgstr ""
 msgid "Ask the AI chat about this page…"
 msgstr ""
 
+msgid "Ask to look again"
+msgstr "আবার দেখতে বলুন"
+
+msgid "asked for changes"
+msgstr "পরিবর্তন চেয়েছেন"
+
+msgid "asked for changes on an earlier version"
+msgstr "আগের সংস্করণে পরিবর্তন চেয়েছেন"
+
+msgid "asked to look again"
+msgstr "আবার দেখতে বলেছেন"
+
+msgid "Asked to look again."
+msgstr "আবার দেখতে বলা হয়েছে।"
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
-msgid "asks you to review \"{0}\""
-msgstr ""
+msgid "asks you to look again at \"{draftTitle}\""
+msgstr "আপনাকে “{draftTitle}” আবার দেখতে বলছেন"
+
+msgid "asks you to review \"{draftTitle}\""
+msgstr "আপনাকে “{draftTitle}” পর্যালোচনা করতে বলছেন"
 
 msgid "Asset"
 msgstr "সম্পদ"
@@ -1019,6 +1124,15 @@ msgstr "অ্যাসেট পরামর্শ"
 
 msgid "Asset: {title}"
 msgstr "সম্পদ: {title}"
+
+msgid "assistant"
+msgstr "সহকারী"
+
+msgid "assistant for {person}"
+msgstr "{person}-এর সহকারী"
+
+msgid "Assistants cannot do this. Ask a person to do it."
+msgstr "সহকারীরা এটি করতে পারে না। একজন মানুষকে করতে বলুন।"
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -1073,6 +1187,9 @@ msgstr ""
 
 msgid "Back to editor"
 msgstr "সম্পাদকে ফিরুন"
+
+msgid "Back to the draft"
+msgstr "খসড়ায় ফিরে যান"
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1146,6 +1263,9 @@ msgstr "দুটি সংস্করণ অভিন্ন। বর্তম
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "{fileName}-এ দুটি সংস্করণই রাখা হয়েছে। একটি সিঙ্ক এখানকার একই জায়গায় এটি বদলেছে, তাই সিঙ্ক হওয়া সংস্করণটি ঠিক এর নিচে আছে।"
 
+msgid "branch {0}"
+msgstr "ব্রাঞ্চ {0}"
+
 msgid "breadcrumb"
 msgstr "ব্রেডক্রাম্ব"
 
@@ -1175,6 +1295,9 @@ msgstr "বুলেট তালিকা"
 
 msgid "Bulleted list"
 msgstr ""
+
+msgid "by {author}"
+msgstr "{author}-এর"
 
 msgid "By tag"
 msgstr "ট্যাগ অনুসারে"
@@ -1215,14 +1338,14 @@ msgstr "এখানে এবং রিমোটে দুই জায়গ�
 msgid "Changed in this draft"
 msgstr ""
 
-msgid "Changes"
-msgstr ""
+msgid "Changed pages"
+msgstr "পরিবর্তিত পৃষ্ঠা"
 
-msgid "Changes in \"{0}\""
-msgstr ""
+msgid "Changed since your last look"
+msgstr "আপনার শেষবার দেখার পর বদলেছে"
 
-msgid "Changes requested"
-msgstr "পরিবর্তন চাওয়া হয়েছে"
+msgid "Changed since your last look:"
+msgstr "আপনার শেষবার দেখার পর বদলেছে:"
 
 msgid "Changes save automatically to this theme."
 msgstr "পরিবর্তনগুলি এই থিমে স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।"
@@ -1232,6 +1355,9 @@ msgstr "পরিবর্তনগুলি স্বয়ংক্রিয�
 
 msgid "Changes saved automatically."
 msgstr "পরিবর্তনগুলি স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়েছে।"
+
+msgid "Changes the draft right away"
+msgstr "খসড়াটি সঙ্গে সঙ্গে বদলে দেয়"
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1274,6 +1400,9 @@ msgstr "লিংক যাচাই করা হচ্ছে"
 
 msgid "Checking sign-in status"
 msgstr "সাইন-ইন অবস্থা পরীক্ষা করা হচ্ছে"
+
+msgid "Checking the review…"
+msgstr "পর্যালোচনা যাচাই হচ্ছে…"
 
 msgid "Checking your GitHub connection"
 msgstr "আপনার GitHub সংযোগ পরীক্ষা করা হচ্ছে"
@@ -1437,8 +1566,14 @@ msgstr "মন্তব্য করুন"
 msgid "Comment on selection"
 msgstr "নির্বাচনের উপর মন্তব্য"
 
+msgid "Comment on this paragraph"
+msgstr "এই অনুচ্ছেদে মন্তব্য করুন"
+
 msgid "Comment on this selection"
 msgstr "এই নির্বাচিত অংশে মন্তব্য করুন"
+
+msgid "Comment only"
+msgstr "শুধু মন্তব্য"
 
 msgid "Comment thread"
 msgstr ""
@@ -1448,6 +1583,9 @@ msgstr ""
 
 msgid "Comment to @{login}"
 msgstr ""
+
+msgid "commented"
+msgstr "মন্তব্য করেছেন"
 
 msgid "Comments"
 msgstr "মন্তব্য"
@@ -1692,11 +1830,20 @@ msgstr "অন্য পাতাগুলোতে নতুন নাম দ�
 msgid "Could not update sidebar settings"
 msgstr "সাইডবারের সেটিং হালনাগাদ করা যায়নি"
 
+msgid "Couldn't accept the suggestion."
+msgstr "প্রস্তাবটি গ্রহণ করা যায়নি।"
+
+msgid "Couldn't ask for another look."
+msgstr "আবার দেখতে বলা যায়নি।"
+
 msgid "Couldn't cancel."
 msgstr ""
 
 msgid "Couldn't change the status."
 msgstr ""
+
+msgid "Couldn't change the thread."
+msgstr "থ্রেডটি বদলানো যায়নি।"
 
 msgid "Couldn't confirm the address."
 msgstr ""
@@ -1715,6 +1862,9 @@ msgstr "{0} মুছে ফেলা যায়নি। আবার চে�
 
 msgid "Couldn't delete template: {error}"
 msgstr "টেমপ্লেট মুছে ফেলা যায়নি: {error}"
+
+msgid "Couldn't delete the comment."
+msgstr "মন্তব্যটি মোছা যায়নি।"
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "এই থিম মুছে ফেলা যায়নি। রিফ্রেশ করে আবার চেষ্টা করুন।"
@@ -1764,6 +1914,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "নথি খোলা যায়নি"
 
+msgid "Couldn't open it as a draft."
+msgstr "এটি খসড়া হিসেবে খোলা যায়নি।"
+
 msgid "Couldn't publish the draft."
 msgstr ""
 
@@ -1796,6 +1949,12 @@ msgstr "এই থিমটি পড়া যায়নি ({0})"
 
 msgid "Couldn't reconnect after server restart"
 msgstr "সার্ভার পুনরায় চালুর পর আবার যুক্ত হওয়া যায়নি"
+
+msgid "Couldn't reject the suggestion."
+msgstr "প্রস্তাবটি প্রত্যাখ্যান করা যায়নি।"
+
+msgid "Couldn't reload the changes."
+msgstr "পরিবর্তনগুলো আবার লোড করা যায়নি।"
 
 msgid "Couldn't rename template: {0}"
 msgstr "টেমপ্লেটের নাম বদলানো যায়নি: {0}"
@@ -1842,8 +2001,20 @@ msgstr ""
 msgid "Couldn't save the view."
 msgstr ""
 
+msgid "Couldn't save the viewed mark."
+msgstr "দেখা হয়েছে চিহ্নটি সংরক্ষণ করা যায়নি।"
+
+msgid "Couldn't save your comment."
+msgstr "আপনার মন্তব্য সংরক্ষণ করা যায়নি।"
+
 msgid "Couldn't save your review."
 msgstr ""
+
+msgid "Couldn't save your suggestion."
+msgstr "আপনার প্রস্তাব সংরক্ষণ করা যায়নি।"
+
+msgid "Couldn't send your reply."
+msgstr "আপনার উত্তর পাঠানো যায়নি।"
 
 msgid "Couldn't start a comment here."
 msgstr ""
@@ -2106,6 +2277,9 @@ msgstr ""
 msgid "Discard draft…"
 msgstr ""
 
+msgid "Discard your comment?"
+msgstr "আপনার মন্তব্য বাতিল করবেন?"
+
 msgid "Discarded"
 msgstr ""
 
@@ -2208,6 +2382,9 @@ msgstr ""
 msgid "Drafts"
 msgstr ""
 
+msgid "Drafts and reviews"
+msgstr "খসড়া ও পর্যালোচনা"
+
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
 msgstr ""
 
@@ -2276,6 +2453,9 @@ msgstr "{keyName} সম্পাদনা করুন"
 
 msgid "Edit {tag}"
 msgstr "{tag} সম্পাদনা করুন"
+
+msgid "Edit comment"
+msgstr "মন্তব্য সম্পাদনা করুন"
 
 msgid "Edit markdown link"
 msgstr "markdown লিংক সম্পাদনা করুন"
@@ -2710,6 +2890,9 @@ msgstr "ক্রম বদলাতে ব্যর্থ"
 msgid "Failed to save content rules — {0}"
 msgstr "বিষয়বস্তুর নিয়ম সংরক্ষণ করতে ব্যর্থ — {0}"
 
+msgid "Failed to save the publishing settings: {0}"
+msgstr "প্রকাশের সেটিংস সংরক্ষণ করা যায়নি: {0}"
+
 msgid "Failed to save the schema field"
 msgstr "স্কিমা ফিল্ড সংরক্ষণ করতে ব্যর্থ"
 
@@ -2830,6 +3013,12 @@ msgstr "পরের মিল খুঁজুন"
 msgid "Find previous match"
 msgstr "আগের মিল খুঁজুন"
 
+msgid "Finish review"
+msgstr "পর্যালোচনা শেষ করুন"
+
+msgid "Finish your review"
+msgstr "আপনার পর্যালোচনা শেষ করুন"
+
 msgid "First file name"
 msgstr "প্রথম ফাইলের নাম"
 
@@ -2889,6 +3078,9 @@ msgstr ""
 
 msgid "Forward-links response did not match expected shape."
 msgstr "বহির্গামী লিংকের সাড়া প্রত্যাশিত আকারের সঙ্গে মেলেনি।"
+
+msgid "from a fork"
+msgstr "ফর্ক থেকে"
 
 msgid "From template"
 msgstr "টেমপ্লেট থেকে"
@@ -3016,6 +3208,9 @@ msgstr "লাইন {0}-এ যান"
 
 msgid "Go to line {0} in {1}"
 msgstr "{1}-এ লাইন {0}-এ যান"
+
+msgid "Go to the open thread"
+msgstr "খোলা থ্রেডে যান"
 
 msgid "Graph"
 msgstr "গ্রাফ"
@@ -3389,6 +3584,9 @@ msgstr ""
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "এই প্রজেক্টটি আপনার git রিমোটের সাথে সিঙ্কে রাখুন। স্বয়ংক্রিয় (শুধু টানুন) পুশ ছাড়াই আপডেট আনে; স্বয়ংক্রিয় (টানুন ও পাঠান) আপনার সম্পাদনাও পাঠায়। স্বয়ংক্রিয় সিঙ্ক চালু করতে নিশ্চিতকরণ লাগে।"
 
+msgid "Keep writing"
+msgstr "লেখা চালিয়ে যান"
+
 msgid "Keep: {title}"
 msgstr ""
 
@@ -3439,9 +3637,6 @@ msgstr "{title} সম্পর্কে আরও জানুন"
 
 msgid "Leave the broken links written inside a log.md or log.mdx at any folder depth out of Problems, file explorer indicators, editor diagnostics, audits, and agent write advisories. What counts is the file a link is written in, not the file it points at, and LOG.md is an ordinary document. The Links panel and the editor still show them."
 msgstr "ফোল্ডারের যেকোনো গভীরতায় থাকা log.md বা log.mdx-এর ভেতরে লেখা ভাঙা লিংকগুলোকে সমস্যা, ফাইল এক্সপ্লোরারের সূচক, এডিটরের ডায়াগনস্টিক, অডিট এবং এজেন্ট লেখার পরামর্শ থেকে বাদ দিন। লিংকটি কোন ফাইলে লেখা হয়েছে সেটিই বিবেচ্য, এটি যে ফাইলকে নির্দেশ করে সেটি নয়; আর LOG.md একটি সাধারণ ডকুমেন্ট। লিংক প্যানেল ও এডিটরে এগুলো তবু দেখা যায়।"
-
-msgid "Let {0} know the draft looks good."
-msgstr ""
 
 msgid "Let an AI assistant work in this wiki with you. Its edits appear live for everyone and are committed with you as the author, and it sees the open comment threads on each page."
 msgstr ""
@@ -4010,14 +4205,17 @@ msgstr ""
 msgid "New mentions are emailed to {otherInUse}"
 msgstr ""
 
-msgid "New page"
-msgstr ""
-
 msgid "New property name"
 msgstr "নতুন প্রপার্টির নাম"
 
+msgid "New review comment"
+msgstr "নতুন পর্যালোচনা মন্তব্য"
+
 msgid "New schema"
 msgstr "নতুন স্কিমা"
+
+msgid "New suggested change"
+msgstr "নতুন প্রস্তাবিত পরিবর্তন"
 
 msgid "New tab"
 msgstr "নতুন ট্যাব"
@@ -4036,6 +4234,9 @@ msgstr "পরবর্তী মিল"
 
 msgid "Next Monday"
 msgstr ""
+
+msgid "Next page"
+msgstr "পরের পৃষ্ঠা"
 
 msgid "Next slide"
 msgstr ""
@@ -4169,6 +4370,15 @@ msgstr ""
 msgid "No mirror source blocks in {docName}"
 msgstr ""
 
+msgid "No open review threads"
+msgstr "কোনো খোলা পর্যালোচনা থ্রেড নেই"
+
+msgid "No open threads on this page."
+msgstr "এই পৃষ্ঠায় কোনো খোলা থ্রেড নেই।"
+
+msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
+msgstr "এই পৃষ্ঠায় কোনো খোলা থ্রেড নেই। মন্তব্য করতে পরিবর্তিত অনুচ্ছেদের ওপর পয়েন্টার রাখুন বা শব্দ নির্বাচন করুন।"
+
 msgid "No Outgoing"
 msgstr "কোনো বহির্গামী নেই"
 
@@ -4271,8 +4481,14 @@ msgstr ""
 msgid "No value"
 msgstr ""
 
+msgid "No verdict. {author} sees your comments."
+msgstr "কোনো রায় নয়। {author} আপনার মন্তব্যগুলো দেখবেন।"
+
 msgid "No workspace"
 msgstr "কোনো ওয়ার্কস্পেস নেই"
+
+msgid "Nobody has approved it yet"
+msgstr "এখনও কেউ অনুমোদন করেননি"
 
 msgid "Nobody has mentioned you yet. Mentions in comments and action items show up here."
 msgstr ""
@@ -4309,6 +4525,9 @@ msgstr "মার্জ হয়নি"
 
 msgid "Not now"
 msgstr "এখন নয়"
+
+msgid "Not yet on {host}"
+msgstr "এখনও {host}-এ নেই"
 
 msgid "Note"
 msgstr ""
@@ -4373,11 +4592,17 @@ msgstr ""
 msgid "Offline"
 msgstr "অফলাইন"
 
+msgid "on {host}"
+msgstr "{host}-এ"
+
 msgid "On {host}"
 msgstr "{host}-এ"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
+
+msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
+msgstr "শুধু খসড়ার বর্তমান সংস্করণের অনুমোদন গোনা হয়। কম হলে প্রকাশ প্রত্যাখ্যান হয়, যদি না প্রকাশকারী তবুও প্রকাশ করুন বেছে নেন; সহকারীরা কখনোই পারে না। কোনোটির দরকার না থাকলে প্রকাশের ডায়ালগ শুধু সতর্ক করে।"
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -4429,6 +4654,9 @@ msgstr "সম্পাদনা করতে একটি প্রকল্প
 
 msgid "Open agents"
 msgstr "এজেন্ট খুলুন"
+
+msgid "Open as draft"
+msgstr "খসড়া হিসেবে খুলুন"
 
 msgid "Open board"
 msgstr "বোর্ড খুলুন"
@@ -4490,6 +4718,12 @@ msgstr "দৃশ্য-সম্পাদকের খোঁজা খুলু
 msgid "Open preview when agent edits"
 msgstr "এজেন্ট সম্পাদনা করলে প্রাকদর্শন খুলুন"
 
+msgid "Open review threads are not copied into the page."
+msgstr "খোলা পর্যালোচনা থ্রেড পৃষ্ঠায় কপি হয় না।"
+
+msgid "Open review threads stay on the closed pull request. They are not copied into the page."
+msgstr "খোলা পর্যালোচনা থ্রেড বন্ধ পুল রিকোয়েস্টে থেকে যায়। সেগুলো পৃষ্ঠায় কপি হয় না।"
+
 msgid "Open settings"
 msgstr "সেটিং খুলুন"
 
@@ -4510,6 +4744,9 @@ msgstr "কোনো খালি বা সক্রিয় লেখার �
 
 msgid "Open the page at this mention"
 msgstr ""
+
+msgid "Open the review."
+msgstr "পর্যালোচনা খুলুন।"
 
 msgid "Open this document in the editor and collapse the graph."
 msgstr "এই নথিটি সম্পাদকে খুলুন এবং গ্রাফ গুটিয়ে নিন।"
@@ -4567,6 +4804,12 @@ msgstr "অন্যান্য উইকি, {0}টি অপঠিত"
 
 msgid "Out"
 msgstr ""
+
+msgid "Outdated: the passage changed"
+msgstr "পুরোনো: অংশটি বদলেছে"
+
+msgid "Outdated: this passage is no longer in the draft"
+msgstr "পুরোনো: এই অংশটি আর খসড়ায় নেই"
 
 msgid "Outdent"
 msgstr ""
@@ -4814,6 +5057,9 @@ msgstr "আগের পরিবর্তন"
 msgid "Previous match"
 msgstr "আগের মিল"
 
+msgid "Previous page"
+msgstr "আগের পৃষ্ঠা"
+
 msgid "Previous slide"
 msgstr ""
 
@@ -4874,6 +5120,15 @@ msgstr "প্রপার্টির মান"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr "{host}-এ প্রস্তাবিত"
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr "অন্য একটি রিপোজিটরি থেকে {host}-এ প্রস্তাবিত। আপনি এখানে মন্তব্য করতে ও রায় দিতে পারেন; পরিবর্তনগুলো শুধু পর্যালোচনার জন্য থাকে।"
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr "{host}-এ প্রস্তাবিত। আপনি এখানে মন্তব্য করতে ও রায় দিতে পারেন; বদলাতে বা প্রকাশ করতে এটি খসড়া হিসেবে খুলুন।"
+
 msgid "Protected branch — cannot push"
 msgstr "সুরক্ষিত ব্রাঞ্চ — পাঠানো যায় না"
 
@@ -4889,6 +5144,9 @@ msgstr "প্রকাশ করুন"
 msgid "Publish \"{0}\"?"
 msgstr ""
 
+msgid "Publish anyway"
+msgstr "তবুও প্রকাশ করুন"
+
 msgid "Published"
 msgstr "প্রকাশিত"
 
@@ -4901,6 +5159,12 @@ msgstr "{host}-এ প্রকাশিত"
 msgid "Published or discarded"
 msgstr ""
 
+msgid "Publishing"
+msgstr "প্রকাশ"
+
+msgid "Publishing settings not yet loaded. Try again in a moment."
+msgstr "প্রকাশের সেটিংস এখনও লোড হয়নি। একটু পরে আবার চেষ্টা করুন।"
+
 msgid "Publishing…"
 msgstr ""
 
@@ -4912,6 +5176,9 @@ msgstr "টানুন ও পাঠান"
 
 msgid "Pull brings in"
 msgstr "টানলে আসবে"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr "{host}-এ খোলা পুল রিকোয়েস্ট যা পৃষ্ঠা বদলায়"
 
 msgid "Pulled {pulled}"
 msgstr "{pulled} টানা হয়েছে"
@@ -5027,6 +5294,12 @@ msgstr "পুনরুদ্ধার করা বিষয়বস্তু"
 msgid "Redo"
 msgstr "পুনরায় করুন"
 
+msgid "Reject"
+msgstr "প্রত্যাখ্যান করুন"
+
+msgid "Rejected by {decider}"
+msgstr "{decider} প্রত্যাখ্যান করেছেন"
+
 msgid "Relation {name}, {uses}"
 msgstr ""
 
@@ -5138,6 +5411,9 @@ msgstr "রেন্ডার ত্রুটি"
 msgid "Rendered"
 msgstr "রেন্ডার করা"
 
+msgid "Reopen"
+msgstr "আবার খুলুন"
+
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -5180,6 +5456,9 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
+msgid "Reply, also posted on {host}"
+msgstr "উত্তর দিন, {host}-এও পোস্ট হবে"
+
 msgid "Report an issue"
 msgstr ""
 
@@ -5206,6 +5485,9 @@ msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
+
+msgid "requested"
+msgstr "অনুরোধ করা হয়েছে"
 
 msgid "required"
 msgstr "আবশ্যক"
@@ -5252,6 +5534,9 @@ msgstr "মোছার আগে {files}-এর দ্বন্দ্ব মি
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "মোছার আগে {files} এবং আরও {overflow}টি ফাইলের দ্বন্দ্ব মিটিয়ে নিন।"
 
+msgid "Resolved by {resolver}"
+msgstr "{resolver} সমাধান করেছেন"
+
 msgid "Resources"
 msgstr "সম্পদ"
 
@@ -5290,6 +5575,30 @@ msgstr "সাইডবার ঘুরে ক্লিক করার সম�
 
 msgid "Review"
 msgstr "পর্যালোচনা"
+
+msgid "Review “{title}”"
+msgstr "“{title}” পর্যালোচনা"
+
+msgid "Review checks"
+msgstr "পর্যালোচনার যাচাই"
+
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr "পর্যালোচনার মন্তব্য এখন লোড করা যাচ্ছে না। আপনি তবুও পরিবর্তনগুলো পড়তে পারেন।"
+
+msgid "review only: changes come from another repository"
+msgstr "শুধু পর্যালোচনা: পরিবর্তন অন্য রিপোজিটরি থেকে আসে"
+
+msgid "Review thread"
+msgstr "পর্যালোচনা থ্রেড"
+
+msgid "Review threads"
+msgstr "পর্যালোচনা থ্রেড"
+
+msgid "Review threads · {openCount} open"
+msgstr "পর্যালোচনা থ্রেড · {openCount}টি খোলা"
+
+msgid "Reviewers"
+msgstr "পর্যালোচক"
 
 msgid "Role"
 msgstr "ভূমিকা"
@@ -5369,8 +5678,8 @@ msgstr "আবার লোড করার আগে আপনার সম্�
 msgid "Saving…"
 msgstr ""
 
-msgid "Say what should change. For a specific sentence, you can also leave a comment on the page."
-msgstr ""
+msgid "Say what should change"
+msgstr "কী বদলানো উচিত তা বলুন"
 
 msgid "schema {deleteTarget}"
 msgstr "স্কিমা {deleteTarget}"
@@ -5503,6 +5812,9 @@ msgstr "নির্বাচিত গ্রাফ আইটেম"
 
 msgid "Selected in graph"
 msgstr "গ্রাফে নির্বাচিত"
+
+msgid "Selected text"
+msgstr "নির্বাচিত লেখা"
 
 msgid "Selected: {innermostLabel}"
 msgstr "নির্বাচিত: {innermostLabel}"
@@ -5912,11 +6224,35 @@ msgstr "কাটা দাগ"
 msgid "Structure"
 msgstr ""
 
+msgid "Suggest"
+msgstr "প্রস্তাব দিন"
+
+msgid "Suggest a change"
+msgstr "পরিবর্তনের প্রস্তাব দিন"
+
+msgid "Suggest changes on the new text only"
+msgstr "শুধু নতুন লেখায় পরিবর্তনের প্রস্তাব দিন"
+
+msgid "suggested a change"
+msgstr "পরিবর্তনের প্রস্তাব দিয়েছেন"
+
+msgid "Suggested change."
+msgstr "প্রস্তাবিত পরিবর্তন।"
+
+msgid "Suggested wording"
+msgstr "প্রস্তাবিত শব্দচয়ন"
+
+msgid "Suggestion accepted"
+msgstr "প্রস্তাব গৃহীত"
+
 msgid "Suggestion menu navigation"
 msgstr "পরামর্শ মেনুতে নেভিগেশন"
 
 msgid "Suggestion menu open"
 msgstr "পরামর্শ মেনু খোলা"
+
+msgid "Suggestion rejected"
+msgstr "প্রস্তাব প্রত্যাখ্যাত"
 
 msgid "Swap file sidebar and document panel"
 msgstr "ফাইল সাইডবার ও নথি প্যানেলের জায়গা বদলান"
@@ -6158,6 +6494,9 @@ msgstr ""
 msgid "The code has expired. Ask for a new one."
 msgstr ""
 
+msgid "The comment you are writing has not been saved."
+msgstr "আপনি যে মন্তব্য লিখছেন তা সংরক্ষিত হয়নি।"
+
 msgid "The confirmation mail could not be sent. Check the address and try again."
 msgstr ""
 
@@ -6176,8 +6515,14 @@ msgstr "ডিফল্ট ব্রাঞ্চটি সুরক্ষিত 
 msgid "the doc {0}"
 msgstr "নথি {0}"
 
+msgid "The draft changed since then."
+msgstr "তারপর খসড়াটি বদলেছে।"
+
 msgid "The draft could not be opened right now. Try again in a moment."
 msgstr ""
+
+msgid "The draft has not changed since then."
+msgstr "তারপর খসড়াটি বদলায়নি।"
 
 msgid "The draft now includes the latest live wiki."
 msgstr ""
@@ -6233,6 +6578,9 @@ msgstr ""
 msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
 
+msgid "The passage changed, so this suggestion can no longer be applied."
+msgstr "অংশটি বদলেছে, তাই এই প্রস্তাব আর প্রয়োগ করা যাবে না।"
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "প্রাকদর্শন সেসব সম্পদ আটকে দেয় যেগুলো তার নিরাপত্তা নিয়ম মানে না (উদাহরণস্বরূপ সাধারণ http:// URL, বা eval ব্যবহার করা কোড)। উপরের বিষয়বস্তু অসম্পূর্ণভাবে রেন্ডার হতে পারে।"
 
@@ -6262,6 +6610,9 @@ msgstr ""
 
 msgid "The repository's size could not be read."
 msgstr ""
+
+msgid "The review could not be read. Publishing still checks the approvals this wiki needs."
+msgstr "পর্যালোচনা পড়া যায়নি। প্রকাশের সময় এই উইকির প্রয়োজনীয় অনুমোদন তবুও যাচাই করা হয়।"
 
 msgid "The same text changed in both places"
 msgstr ""
@@ -6526,6 +6877,9 @@ msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
+
+msgid "This wiki needs more approvals of the current version before publishing."
+msgstr "প্রকাশের আগে এই উইকিতে বর্তমান সংস্করণের আরও অনুমোদন দরকার।"
 
 msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
 msgstr ""
@@ -6926,6 +7280,9 @@ msgstr "সোর্স markdown-এ দেখুন"
 msgid "View only"
 msgstr "শুধু দেখার জন্য"
 
+msgid "Viewed: {label}"
+msgstr "দেখা হয়েছে: {label}"
+
 msgid "Views"
 msgstr ""
 
@@ -6965,6 +7322,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "অনুমোদনের অপেক্ষা"
 
+msgid "Waiting for me"
+msgstr "আমার অপেক্ষায়"
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -6990,10 +7350,10 @@ msgstr ""
 msgid "Webhook address"
 msgstr ""
 
-msgid "What should reviewers look at?"
-msgstr ""
+msgid "What a draft needs before it goes live."
+msgstr "লাইভ হওয়ার আগে খসড়ার যা দরকার।"
 
-msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
+msgid "What should reviewers look at?"
 msgstr ""
 
 msgid "What would you like to create?"
@@ -7062,6 +7422,9 @@ msgstr "ওয়ার্কস্পেস কমান্ড প্যাল�
 msgid "Wrap long lines in the markdown source editor."
 msgstr "markdown সোর্স সম্পাদকে লম্বা লাইন মুড়ে দিন।"
 
+msgid "Write a comment. Type @ to mention someone."
+msgstr "মন্তব্য লিখুন। কাউকে উল্লেখ করতে @ টাইপ করুন।"
+
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
 
@@ -7082,6 +7445,12 @@ msgstr ""
 
 msgid "yesterday"
 msgstr "গতকাল"
+
+msgid "you"
+msgstr "আপনি"
+
+msgid "You are fine with publishing this draft."
+msgstr "আপনি এই খসড়াটি প্রকাশে রাজি।"
 
 msgid "You are here"
 msgstr ""
@@ -7110,8 +7479,23 @@ msgstr "এই রিপোজিটরিতে পুশ করার অন�
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
+msgid "You left {comments} and {suggestions}. They are already visible to {author}."
+msgstr "আপনি {comments} ও {suggestions} রেখেছেন। {author} এগুলো আগেই দেখতে পাচ্ছেন।"
+
+msgid "You left {comments}. They are already visible to {author}."
+msgstr "আপনি {comments} রেখেছেন। {author} এগুলো আগেই দেখতে পাচ্ছেন।"
+
+msgid "You left {suggestions}. They are already visible to {author}."
+msgstr "আপনি {suggestions} রেখেছেন। {author} এগুলো আগেই দেখতে পাচ্ছেন।"
+
+msgid "You left no comments. {author} sees your verdict and note."
+msgstr "আপনি কোনো মন্তব্য রাখেননি। {author} আপনার রায় ও নোট দেখবেন।"
+
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "আপনি <0>{filePath}</0> স্থানীয়ভাবে বদলেছেন, কিন্তু সেটি আপস্ট্রিমে মুছে ফেলা হয়েছিল।"
+
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr "এই খসড়াটি আপনি লিখেছেন, তাই আপনি এটি পর্যালোচনা করতে পারবেন না। অন্য কাউকে পর্যালোচনা করতে বলুন।"
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "আপনি আপডেট দেখার চেয়ে বেশি ঘন ঘন পুশ করছেন। এই রিপোজিটরিতে অন্যরাও লিখলে, পুশকে প্রায়ই আগে পরিবর্তন টেনে এনে আবার চেষ্টা করতে হবে।"
@@ -7124,6 +7508,9 @@ msgstr ""
 
 msgid "Your chats (kept {0} days)"
 msgstr ""
+
+msgid "Your comments are already sent."
+msgstr "আপনার মন্তব্যগুলো আগেই পাঠানো হয়েছে।"
 
 msgid "Your current version is saved first, so this is reversible."
 msgstr "আপনার বর্তমান সংস্করণটি আগে সংরক্ষণ করা হয়, তাই এটি ফেরানো যায়।"
@@ -7158,6 +7545,9 @@ msgstr ""
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "আপনার রিমোট URL-এ {declaredLogin} উল্লেখ করা আছে, কিন্তু সেই অ্যাকাউন্টের ক্রেডেনশিয়াল ব্যবহার করা যায়নি।"
 
+msgid "your review is requested"
+msgstr "আপনার পর্যালোচনা চাওয়া হয়েছে"
+
 msgid "Your settings could not be saved."
 msgstr ""
 
@@ -7172,6 +7562,9 @@ msgstr ""
 
 msgid "Your user settings could not be read"
 msgstr "আপনার ব্যবহারকারী সেটিং পড়া যায়নি"
+
+msgid "Your verdict"
+msgstr "আপনার রায়"
 
 msgid "Your version"
 msgstr ""

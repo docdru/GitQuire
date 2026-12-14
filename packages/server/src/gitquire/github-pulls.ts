@@ -1,5 +1,8 @@
+import type { ChangedPage } from './drafts/model.ts';
 import { GitHubUnavailableError, type RetryOptions, retryWhileUnavailable } from './github-app.ts';
+import { createGitHubReviews } from './github-reviews.ts';
 import type { GitHubRepoRef } from './repo-ref.ts';
+import type { HostReviewApi } from './reviews/host.ts';
 
 const GITHUB_API_VERSION = '2022-11-28';
 
@@ -10,6 +13,49 @@ export class GitHubRequestError extends Error {
     this.name = 'GitHubRequestError';
     this.status = status;
   }
+}
+
+export class HostRateLimitError extends GitHubUnavailableError {
+  readonly untilMs: number;
+  constructor(message: string, untilMs: number) {
+    super(message);
+    this.name = 'HostRateLimitError';
+    this.untilMs = untilMs;
+  }
+}
+
+export interface HostCallInit {
+  method?: string;
+  body?: unknown;
+  accept?: string;
+  url?: string;
+}
+
+export interface HostAnswer {
+  status: number;
+  body: unknown;
+  text: string;
+}
+
+export type HostCall = (path: string, init?: HostCallInit) => Promise<HostAnswer>;
+
+const SECONDARY_LIMIT_MS = 60_000;
+
+export function rateLimitUntil(
+  status: number,
+  headers: Headers,
+  text: string,
+  nowMs: number,
+): number | undefined {
+  if (status !== 403 && status !== 429) return undefined;
+  const retryAfter = Number(headers.get('retry-after') ?? '');
+  if (Number.isFinite(retryAfter) && retryAfter > 0) return nowMs + retryAfter * 1000;
+  if (headers.get('x-ratelimit-remaining') === '0') {
+    const reset = Number(headers.get('x-ratelimit-reset') ?? '');
+    return Number.isFinite(reset) && reset > 0 ? reset * 1000 : nowMs + SECONDARY_LIMIT_MS;
+  }
+  if (/rate limit/i.test(text) || status === 429) return nowMs + SECONDARY_LIMIT_MS;
+  return undefined;
 }
 
 export interface PullRequestSummary {
@@ -53,12 +99,40 @@ export interface RepoCollaborator {
   avatarUrl: string;
 }
 
+export interface HostPull {
+  number: number;
+  title: string;
+  url: string;
+  head: string;
+  headSha: string;
+  headRepo: string;
+  base: string;
+  fork: boolean;
+  draft: boolean;
+  author: { id: number; login: string };
+  requested: string[];
+  updatedAt: string;
+}
+
+export type MergeResult =
+  | { ok: true; sha?: string }
+  | { ok: false; reason: 'conflict'; message: string };
+
+export interface MergeInput {
+  title: string;
+  sha?: string;
+}
+
 export interface GitHubDraftsClient extends GitHubPullsClient {
   branchSha: (branch: string) => Promise<string | undefined>;
   createBranchAt: (branch: string, sha: string) => Promise<void>;
   deleteBranch: (branch: string) => Promise<void>;
   pullState: (number: number) => Promise<PullRequestState>;
   closePull: (number: number) => Promise<void>;
+  openPulls?: () => Promise<HostPull[]>;
+  pullFiles?: (number: number) => Promise<ChangedPage[]>;
+  mergePull?: (number: number, input: MergeInput) => Promise<MergeResult>;
+  reviews?: HostReviewApi;
 }
 
 export interface GitHubPullsDeps {
@@ -93,6 +167,68 @@ export function toSummary(raw: Record<string, unknown>): PullRequestSummary | un
   };
 }
 
+export function toHostPull(raw: Record<string, unknown>): HostPull | undefined {
+  const head = raw.head as
+    | { ref?: unknown; sha?: unknown; repo?: { id?: unknown; full_name?: unknown } | null }
+    | undefined;
+  const base = raw.base as { ref?: unknown; repo?: { id?: unknown } | null } | undefined;
+  const user = raw.user as { id?: unknown; login?: unknown } | undefined;
+  if (
+    typeof raw.number !== 'number' ||
+    typeof raw.title !== 'string' ||
+    typeof raw.html_url !== 'string' ||
+    typeof head?.ref !== 'string' ||
+    typeof head.sha !== 'string' ||
+    typeof base?.ref !== 'string' ||
+    typeof user?.id !== 'number' ||
+    typeof user.login !== 'string'
+  ) {
+    return undefined;
+  }
+  const headRepoId = head.repo?.id;
+  const sameRepo = typeof headRepoId === 'number' && headRepoId === base.repo?.id;
+  const reviewers = Array.isArray(raw.requested_reviewers) ? raw.requested_reviewers : [];
+  return {
+    number: raw.number,
+    title: raw.title,
+    url: raw.html_url,
+    head: head.ref,
+    headSha: head.sha,
+    headRepo: typeof head.repo?.full_name === 'string' ? head.repo.full_name : '',
+    base: base.ref,
+    fork: !sameRepo,
+    draft: raw.draft === true,
+    author: { id: user.id, login: user.login },
+    requested: reviewers.flatMap((entry) => {
+      const login = (entry as { login?: unknown } | null)?.login;
+      return typeof login === 'string' ? [login] : [];
+    }),
+    updatedAt: typeof raw.updated_at === 'string' ? raw.updated_at : '',
+  };
+}
+
+export function pullFilePages(body: readonly unknown[]): ChangedPage[] {
+  const pages: ChangedPage[] = [];
+  for (const raw of body) {
+    const file = raw as { filename?: unknown; status?: unknown; previous_filename?: unknown };
+    if (typeof file.filename !== 'string') continue;
+    const status = file.status;
+    if (status === 'renamed' && typeof file.previous_filename === 'string') {
+      pages.push({ path: file.previous_filename, change: 'deleted' });
+      pages.push({ path: file.filename, change: 'added' });
+      continue;
+    }
+    const change =
+      status === 'added'
+        ? 'added'
+        : status === 'removed' || status === 'deleted'
+          ? 'deleted'
+          : 'modified';
+    pages.push({ path: file.filename, change });
+  }
+  return pages;
+}
+
 export function createGitHubPullsClient(
   repo: GitHubRepoRef,
   deps: GitHubPullsDeps,
@@ -101,20 +237,17 @@ export function createGitHubPullsClient(
   const apiUrl = (deps.apiUrl ?? 'https://api.github.com').replace(/\/+$/, '');
   const repoPath = `/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}`;
 
-  async function call(
-    path: string,
-    init: { method?: string; body?: unknown } = {},
-  ): Promise<{ status: number; body: unknown }> {
+  async function call(path: string, init: HostCallInit = {}): Promise<HostAnswer> {
     const token = deps.token();
     if (token === undefined) {
       throw new GitHubUnavailableError('No GitHub App installation token is available yet.');
     }
     let response: Response;
     try {
-      response = await doFetch(`${apiUrl}${path}`, {
+      response = await doFetch(init.url ?? `${apiUrl}${path}`, {
         method: init.method ?? 'GET',
         headers: {
-          Accept: 'application/vnd.github+json',
+          Accept: init.accept ?? 'application/vnd.github+json',
           Authorization: `Bearer ${token}`,
           'User-Agent': 'GitQuire',
           'X-GitHub-Api-Version': GITHUB_API_VERSION,
@@ -127,17 +260,21 @@ export function createGitHubPullsClient(
         `Could not reach GitHub: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
-    if (response.status >= 500 || response.status === 429) {
+    if (response.status >= 500) {
       throw new GitHubUnavailableError(`GitHub answered HTTP ${response.status}.`);
     }
     const text = await response.text();
+    const until = rateLimitUntil(response.status, response.headers, text, Date.now());
+    if (until !== undefined) {
+      throw new HostRateLimitError(`GitHub rate limit (HTTP ${response.status}).`, until);
+    }
     let body: unknown;
     try {
       body = text === '' ? undefined : JSON.parse(text);
     } catch {
       body = undefined;
     }
-    return { status: response.status, body };
+    return { status: response.status, body, text };
   }
 
   function fail(status: number, body: unknown, what: string): never {
@@ -162,6 +299,45 @@ export function createGitHubPullsClient(
     return body
       .map((raw) => toSummary(raw as Record<string, unknown>))
       .filter((pr): pr is PullRequestSummary => pr !== undefined);
+  }
+
+  async function openPulls(): Promise<HostPull[]> {
+    const { status, body } = await call(`${repoPath}/pulls?state=open&per_page=100`);
+    if (status !== 200 || !Array.isArray(body)) fail(status, body, 'Listing pull requests');
+    return body
+      .map((raw) => toHostPull(raw as Record<string, unknown>))
+      .filter((pr): pr is HostPull => pr !== undefined);
+  }
+
+  async function pullFiles(number: number): Promise<ChangedPage[]> {
+    const { status, body } = await call(`${repoPath}/pulls/${number}/files?per_page=100`);
+    if (status !== 200 || !Array.isArray(body)) fail(status, body, 'Listing changed files');
+    return pullFilePages(body);
+  }
+
+  async function mergePull(number: number, input: MergeInput): Promise<MergeResult> {
+    const { status, body } = await call(`${repoPath}/pulls/${number}/merge`, {
+      method: 'PUT',
+      body: {
+        merge_method: 'squash',
+        commit_title: input.title,
+        ...(input.sha === undefined ? {} : { sha: input.sha }),
+      },
+    });
+    if (status === 200) {
+      const sha = (body as { sha?: unknown } | undefined)?.sha;
+      return typeof sha === 'string' ? { ok: true, sha } : { ok: true };
+    }
+    if (status === 405 || status === 409) {
+      const raw = (body as { message?: unknown } | undefined)?.message;
+      return {
+        ok: false,
+        reason: 'conflict',
+        message:
+          typeof raw === 'string' && raw !== '' ? raw : 'GitHub cannot merge this pull request.',
+      };
+    }
+    return fail(status, body, 'Merging the pull request');
   }
 
   async function createPullRequest(input: CreatePullRequestInput): Promise<PullRequestSummary> {
@@ -295,5 +471,13 @@ export function createGitHubPullsClient(
     deleteBranch: (branch) => retryWhileUnavailable(() => deleteBranch(branch), deps.retry),
     pullState: (number) => retryWhileUnavailable(() => pullState(number), deps.retry),
     closePull: (number) => retryWhileUnavailable(() => closePull(number), deps.retry),
+    openPulls: () => retryWhileUnavailable(openPulls, deps.retry),
+    pullFiles: (number) => retryWhileUnavailable(() => pullFiles(number), deps.retry),
+    mergePull: (number, input) => mergePull(number, input),
+    reviews: createGitHubReviews(call, repo, graphqlUrl(apiUrl)),
   };
+}
+
+function graphqlUrl(apiUrl: string): string {
+  return apiUrl.endsWith('/api/v3') ? `${apiUrl.slice(0, -2)}graphql` : `${apiUrl}/graphql`;
 }

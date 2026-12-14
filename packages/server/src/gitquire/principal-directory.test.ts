@@ -7,6 +7,7 @@ import {
   bindAgentConnection,
   commitAuthorEnv,
   type GitQuirePrincipal,
+  noteCoAuthor,
   principalIdForUser,
   rememberPrincipal,
   resetPrincipalDirectory,
@@ -109,6 +110,19 @@ describe('commit authors', () => {
     recordContributor('plan', 'agent-conn-1', 'Claude');
     recordContributor('notes', 'agent-unknown', 'Someone else');
     __resetContributorsForTests();
+    expect(takeCommitAuthors()).toEqual([alice]);
+  });
+
+  it('credits a co-author after the editors, and keeps them until someone edits', () => {
+    noteCoAuthor(bob);
+    expect(takeCommitAuthors()).toEqual([]);
+    rememberPrincipal(alice);
+    attributeEdit(alice.id);
+    expect(takeCommitAuthors()).toEqual([alice, bob]);
+    expect(takeCommitAuthors()).toEqual([]);
+
+    noteCoAuthor(alice);
+    attributeEdit(alice.id);
     expect(takeCommitAuthors()).toEqual([alice]);
   });
 

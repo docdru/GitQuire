@@ -32,19 +32,14 @@ import {
   markReady,
   moveRecentEdits,
   renameDraft,
-  reviewDraft,
 } from '@/lib/gitquire/drafts-api';
 import { refreshDrafts } from '@/lib/gitquire/drafts-store';
-import { DraftChangesDialog } from './DraftChangesDialog';
+import { FinishReviewDialog } from '../gitquire-review/FinishReviewDialog';
 import { DraftConflictsDialog } from './DraftConflictsDialog';
 import { DraftsOverviewDialog } from './DraftsOverviewDialog';
-import { discardAndLeave, failureCopy, pageLabel, publishAndLeave } from './draft-actions';
-import {
-  closeDraftDialog,
-  type DraftDialog,
-  openDraftDialog,
-  useDraftDialog,
-} from './draft-dialogs-store';
+import { discardAndLeave, failureCopy, pageLabel } from './draft-actions';
+import { closeDraftDialog, type DraftDialog, useDraftDialog } from './draft-dialogs-store';
+import { PublishDialog } from './PublishDialog';
 
 export function DraftDialogs() {
   const dialog = useDraftDialog();
@@ -67,13 +62,17 @@ function DialogFor({ dialog }: { dialog: DraftDialog }) {
     case 'ready':
       return <ReadyDialog draft={dialog.draft} />;
     case 'review':
-      return <ReviewDialog draft={dialog.draft} verdict={dialog.verdict} />;
+      return (
+        <FinishReviewDialog
+          draft={dialog.draft}
+          initial={dialog.verdict}
+          onClose={closeDraftDialog}
+        />
+      );
     case 'publish':
       return <PublishDialog draft={dialog.draft} />;
     case 'discard':
       return <DiscardDialog draft={dialog.draft} />;
-    case 'changes':
-      return <DraftChangesDialog draft={dialog.draft} />;
     case 'conflicts':
       return <DraftConflictsDialog draft={dialog.draft} files={dialog.files} />;
     case 'overview':
@@ -255,120 +254,6 @@ function ReadyDialog({ draft }: { draft: DraftSummary }) {
         </form>
       </DialogContent>
     </Dialog>
-  );
-}
-
-function ReviewDialog({
-  draft,
-  verdict,
-}: {
-  draft: DraftSummary;
-  verdict: 'approved' | 'changes';
-}) {
-  const { t } = useLingui();
-  const noteId = useId();
-  const [note, setNote] = useState('');
-  const [busy, setBusy] = useState(false);
-
-  async function submit(event: { preventDefault: () => void }) {
-    event.preventDefault();
-    setBusy(true);
-    try {
-      await reviewDraft(draft.slug, verdict, note);
-      await refreshDrafts();
-      closeDraftDialog();
-    } catch (failure) {
-      toast.error(t`Couldn't save your review.`, { description: failureCopy(failure) });
-      setBusy(false);
-    }
-  }
-
-  return (
-    <Dialog open onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <form onSubmit={(event) => void submit(event)}>
-          <DialogHeader>
-            <DialogTitle>
-              {verdict === 'approved' ? t`Approve "${draft.title}"` : t`Ask for changes`}
-            </DialogTitle>
-            <DialogDescription>
-              {verdict === 'approved'
-                ? t`Let ${draft.author.name ?? draft.author.login} know the draft looks good.`
-                : t`Say what should change. For a specific sentence, you can also leave a comment on the page.`}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogBody className="space-y-1.5">
-            <Label htmlFor={noteId}>{t`Note`}</Label>
-            <Textarea
-              id={noteId}
-              rows={3}
-              maxLength={2000}
-              value={note}
-              autoFocus
-              onChange={(event) => setNote(event.target.value)}
-            />
-          </DialogBody>
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={closeDraftDialog}>
-              {t`Cancel`}
-            </Button>
-            <Button type="submit" disabled={busy || (verdict === 'changes' && note.trim() === '')}>
-              {verdict === 'approved' ? t`Approve` : t`Send`}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function PublishDialog({ draft }: { draft: DraftSummary }) {
-  const { t } = useLingui();
-  const [busy, setBusy] = useState(false);
-  const pages = draft.pages.length;
-  const unreviewed = draft.status === 'draft' || draft.reviews.length === 0;
-
-  async function publish() {
-    setBusy(true);
-    const outcome = await publishAndLeave(draft);
-    if (outcome.kind === 'closed') {
-      closeDraftDialog();
-      return;
-    }
-    setBusy(false);
-    if (outcome.kind === 'conflicts') {
-      openDraftDialog({ kind: 'conflicts', draft, files: outcome.files });
-      return;
-    }
-    toast.error(t`Couldn't publish the draft.`, { description: failureCopy(outcome.failure) });
-  }
-
-  return (
-    <AlertDialog open onOpenChange={onOpenChange}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{t`Publish "${draft.title}"?`}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {pages === 1
-              ? t`1 page goes live for everyone. The draft is closed afterwards.`
-              : t`${pages} pages go live for everyone. The draft is closed afterwards.`}
-            {unreviewed ? ` ${t`Nobody has reviewed it yet.`}` : ''}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={busy}>{t`Cancel`}</AlertDialogCancel>
-          <AlertDialogAction
-            disabled={busy}
-            onClick={(event) => {
-              event.preventDefault();
-              void publish();
-            }}
-          >
-            {busy ? t`Publishing…` : t`Publish`}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
   );
 }
 

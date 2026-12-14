@@ -8,6 +8,7 @@ import { AiChatSettings } from '@/gitquire-chat/AiChatSettings';
 import { AgentsSettings } from '@/gitquire-settings/AgentsSettings';
 import { ChatWebhookSetting } from '@/gitquire-settings/ChatWebhookSetting';
 import { MentionEmailSettings } from '@/gitquire-settings/MentionEmailSettings';
+import { PublishRuleSection } from '@/gitquire-settings/PublishRuleSection';
 import { WikiAdminGate } from '@/gitquire-settings/WikiAdminGate';
 import { lazyWithPreload } from '@/lib/lazy-with-preload';
 import { SettingsSectionHeader } from './SettingsSectionHeader';
@@ -149,6 +150,7 @@ function SettingsDialogSection({
         </SettingsSectionHeader>
         <AttachmentsSection />
         <ContentRulesSection />
+        <PublishRuleSection />
       </section>
     );
   }

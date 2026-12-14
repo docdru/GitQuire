@@ -315,7 +315,10 @@ export function createGitQuireHttp(
     pulls,
     baseBranch: appConfig?.branch,
     sessionUser: gate?.sessionUser,
-    extraMentions: drafts === undefined ? undefined : () => drafts.service.reviewMentions(),
+    extraMentions:
+      drafts === undefined
+        ? undefined
+        : () => [...drafts.service.reviewMentions(), ...drafts.reviews.mentions()],
     notify: !isDraftInstance(env),
     chatSettings: !isDraftInstance(env),
   });

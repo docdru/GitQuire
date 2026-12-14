@@ -12,6 +12,8 @@ import {
 } from '../mentions.ts';
 import { type PageFacts, pageFacts } from '../page-objects.ts';
 import { createPageScan, type PageScan } from '../page-scan.ts';
+import { reviewActivityMentions } from '../reviews/notifications.ts';
+import { createReviewStore, reviewsStatePath } from '../reviews/store.ts';
 import { type WikiRecord, wikiDir } from './wiki-table.ts';
 
 interface ScannedValue {
@@ -49,6 +51,20 @@ function draftsOf(dir: string): DraftRecord[] {
   }
 }
 
+function reviewActivityOf(dir: string, drafts: DraftRecord[], idPrefix: string): Mention[] {
+  try {
+    const store = createReviewStore(reviewsStatePath(dir));
+    return reviewActivityMentions({
+      drafts,
+      threads: store.allThreads(),
+      authorOf: store.authorOf,
+      idPrefix,
+    });
+  } catch {
+    return [];
+  }
+}
+
 export function createMentionCounts(dataDir: string, now: () => number = Date.now): MentionCounts {
   const scans = new Map<string, PageScan<ScannedValue>>();
 
@@ -78,7 +94,13 @@ export function createMentionCounts(dataDir: string, now: () => number = Date.no
         page.value.facts === undefined ? [] : [{ path: page.path, facts: page.value.facts }],
       ),
     );
-    return [...comments, ...tasks, ...reviewMentionsOf(draftsOf(dir), idPrefix)];
+    const drafts = draftsOf(dir);
+    return [
+      ...comments,
+      ...tasks,
+      ...reviewMentionsOf(drafts, idPrefix),
+      ...reviewActivityOf(dir, drafts, idPrefix),
+    ];
   }
 
   function readIdsOf(wiki: WikiRecord, accountId: number): Set<string> {

@@ -33,6 +33,19 @@ describe('diffBlocks', () => {
     expect(view[0]).toMatchObject({ gap: 3 });
     expect(view).toHaveLength(3);
   });
+
+  test('keeps pinned paragraphs visible among unchanged ones', () => {
+    const before = ['A.', 'B.', 'C.', 'D.', 'E.'].join('\n\n');
+    const after = ['A.', 'B.', 'C.', 'D.', 'E!'].join('\n\n');
+    const blocks = diffBlocks(before, after);
+    const view = collapseUnchanged(blocks, 1, new Set([blocks[0]?.key ?? '']));
+    expect(view.map((entry) => ('gap' in entry ? entry.gap : entry.key))).toEqual([
+      'b0',
+      2,
+      'b3',
+      'b4',
+    ]);
+  });
 });
 
 describe('page names', () => {

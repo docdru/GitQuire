@@ -201,7 +201,10 @@ Drafts are set up by the live wiki process (`packages/server/src/gitquire/drafts
   live process forwards requests and WebSockets for that draft to the draft process over its socket.
   A few routes are always answered by the live wiki (`servedByLive` in `drafts/model.ts`).
 - **Review.** Asking for a review opens a pull request on the host (`github-pulls.ts`,
-  `forgejo-pulls.ts`).
+  `forgejo-pulls.ts`). Review threads, suggested changes and verdicts are kept by the live process
+  in `reviews/store.ts` (`reviews/service.ts`), and `reviews/sync.ts` mirrors them with the pull
+  request's review comments on GitHub or Forgejo. An approval rule (`drafts.requiredApprovals`) is
+  checked before publishing (`reviews/publish.ts`).
 - **Publish** (`squashPublish` in `drafts/remote.ts`). In a scratch clone of the live branch,
   `git merge --squash` takes the draft branch, and one commit is made with the publisher as author
   and everyone else who committed to the draft as `Co-authored-by`. The commit is pushed to the live

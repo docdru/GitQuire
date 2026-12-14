@@ -3,12 +3,14 @@ import { existsSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from 'node:f
 import { dirname, join } from 'node:path';
 import { pathspecArgs } from '@gitquire/core';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
-import { noreplyEmail } from '../access-gate.ts';
+import { noreplyEmail, principalFromUser } from '../access-gate.ts';
 import { hostNames } from '../host/names.ts';
 import type { Mention } from '../mentions.ts';
+import { withCoAuthorTrailers } from '../principal-directory.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
 import {
   changedPages,
+  commitPage,
   commitPending,
   commitsTouching,
   type FileConflict,
@@ -28,8 +30,16 @@ import {
   type DraftRecord,
   isOpen,
   isPagePath,
+  proposalNumber,
   uniqueSlug,
 } from './model.ts';
+import {
+  applySpan,
+  type InstanceRequest,
+  type PageEditOutcome,
+  type PageReplacement,
+  replaceThroughInstance,
+} from './page-edit.ts';
 import type { DraftRemote } from './remote.ts';
 import { reviewMentionsOf } from './review-mentions.ts';
 import type { AgentMode, DraftStore } from './store.ts';
@@ -59,9 +69,10 @@ export interface DraftServiceDeps {
   now?: () => Date;
   onPublished?: () => void;
   onLiveFilesChanged?: () => void;
+  instanceRequest?: InstanceRequest;
 }
 
-interface DraftSummary {
+export interface DraftSummary {
   slug: string;
   branch: string;
   title: string;
@@ -79,9 +90,22 @@ interface DraftSummary {
   closedBy: DraftPerson | null;
 }
 
-interface PageChange extends ChangedPage {
+export interface PageChange extends ChangedPage {
   before: string | null;
   after: string | null;
+}
+
+export interface AdoptInput {
+  slug: string;
+  pull: number;
+  branch: string;
+  fork: boolean;
+  title: string;
+  base: string;
+  baseSha: string;
+  author: DraftPerson;
+  reviews: DraftRecord['reviews'];
+  requests: DraftRecord['requests'];
 }
 
 interface LiveDrift {
@@ -132,13 +156,19 @@ export interface DraftService {
     note: string,
   ) => Promise<DraftRecord>;
   markDraft: (slug: string) => DraftRecord;
+  askAgain: (slug: string, user: SessionUser, logins: string[], note: string) => DraftRecord;
   review: (
     slug: string,
     user: SessionUser,
-    verdict: 'approved' | 'changes',
+    verdict: 'approved' | 'changes' | 'comment',
     note: string,
+    atSha?: string,
   ) => DraftRecord;
-  publish: (slug: string, user: SessionUser) => Promise<DraftRecord>;
+  publish: (
+    slug: string,
+    user: SessionUser,
+    beforePublish?: (draft: DraftRecord) => void,
+  ) => Promise<DraftRecord>;
   discard: (slug: string, user: SessionUser) => Promise<DraftRecord>;
   update: (
     slug: string,
@@ -146,11 +176,15 @@ export interface DraftService {
     resolved?: Record<string, string>,
   ) => Promise<UpdateResult>;
   moveRecentEdits: (user: SessionUser, path: string, title: string) => Promise<DraftRecord>;
+  replaceInPage: (slug: string, edit: PageReplacement) => Promise<PageEditOutcome>;
   agentDraft: (user: SessionUser) => Promise<DraftRecord>;
   agentMode: (userId: number) => AgentMode;
   setAgentMode: (userId: number, mode: AgentMode) => void;
   reviewMentions: () => Mention[];
   followRemote: () => Promise<void>;
+  ensurePull: (slug: string) => Promise<number | undefined>;
+  pushDraft: (slug: string) => Promise<void>;
+  adopt: (input: AdoptInput) => Promise<DraftRecord>;
 }
 
 export function createDraftService(deps: DraftServiceDeps): DraftService {
@@ -251,7 +285,10 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
       );
     }
     const taken = new Set(store.all().map((draft) => draft.slug));
-    const slug = uniqueSlug(title, (candidate) => taken.has(candidate));
+    const slug = uniqueSlug(
+      title,
+      (candidate) => taken.has(candidate) || proposalNumber(candidate) !== undefined,
+    );
     const branch = `${DRAFT_BRANCH_PREFIX}${slug}`;
     if ((await remote.headSha(branch)) !== undefined) {
       throw new DraftError(409, 'branch-exists', `A branch named ${branch} already exists.`);
@@ -370,13 +407,49 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     return save(draft);
   }
 
+  function askAgain(slug: string, user: SessionUser, logins: string[], note: string): DraftRecord {
+    const draft = requireOpen(slug);
+    if (draft.author.id !== user.id) {
+      throw new DraftError(
+        403,
+        'not-your-draft',
+        'Only the author can ask reviewers to look again.',
+      );
+    }
+    if (draft.status !== 'review') {
+      throw new DraftError(409, 'not-in-review', 'Mark the draft ready for review first.');
+    }
+    const unique = [...new Set(logins.map((login) => login.toLowerCase()))].filter(
+      (login) => login !== user.login.toLowerCase(),
+    );
+    if (unique.length === 0) {
+      throw new DraftError(400, 'invalid-logins', 'Choose who should look again.');
+    }
+    draft.requests = [
+      ...draft.requests,
+      {
+        id: randomUUID(),
+        by: personOf(user),
+        logins: unique,
+        note: note.trim(),
+        at: stamp(),
+        again: true,
+      },
+    ];
+    return save(draft);
+  }
+
   function review(
     slug: string,
     user: SessionUser,
-    verdict: 'approved' | 'changes',
+    verdict: 'approved' | 'changes' | 'comment',
     note: string,
+    atSha?: string,
   ): DraftRecord {
     const draft = requireOpen(slug);
+    if (draft.author.id === user.id) {
+      throw new DraftError(403, 'own-draft', 'You cannot give a verdict on your own draft.');
+    }
     const login = user.login.toLowerCase();
     draft.reviews = [
       ...draft.reviews.filter((entry) => entry.login.toLowerCase() !== login),
@@ -386,6 +459,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
         verdict,
         note: note.trim(),
         at: stamp(),
+        ...(atSha === undefined ? {} : { atSha }),
       },
     ];
     return save(draft);
@@ -403,17 +477,27 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     return save(draft);
   }
 
-  async function publish(slug: string, user: SessionUser): Promise<DraftRecord> {
+  async function publish(
+    slug: string,
+    user: SessionUser,
+    beforePublish?: (draft: DraftRecord) => void,
+  ): Promise<DraftRecord> {
     return instances.exclusive(slug, async () => {
       const draft = requireOpen(slug);
-      return whileClosing(slug, () => publishOpen(draft, user));
+      return whileClosing(slug, () => publishOpen(draft, user, beforePublish));
     });
   }
 
-  async function publishOpen(draft: DraftRecord, user: SessionUser): Promise<DraftRecord> {
+  async function publishOpen(
+    draft: DraftRecord,
+    user: SessionUser,
+    beforePublish: ((draft: DraftRecord) => void) | undefined,
+  ): Promise<DraftRecord> {
     const slug = draft.slug;
     const who = identityOf(user);
     await saveAndPush(draft, who);
+    pageCache.delete(slug);
+    beforePublish?.(draft);
     const pullBefore = draft.pull;
     const result = await remote.publish(draft, draft.title, who).catch((err: unknown) => {
       if (draft.pull !== pullBefore) save(draft);
@@ -535,6 +619,55 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     return draft;
   }
 
+  function replaceInFile(draft: DraftRecord, edit: PageReplacement): PageEditOutcome {
+    const dir = instances.dir(draft.slug);
+    const text = workingFile(dir, edit.path);
+    const span = text === null ? undefined : edit.locate(text);
+    if (text === null || span === undefined) return { kind: 'outdated' };
+    writeFileSync(join(dir, edit.path), applySpan(text, span, edit.replace));
+    const message =
+      edit.coAuthor === undefined
+        ? edit.summary
+        : withCoAuthorTrailers(edit.summary, [
+            principalFromUser(edit.by),
+            principalFromUser(edit.coAuthor),
+          ]);
+    commitPage(runGit, dir, edit.path, message, identityOf(edit.by));
+    pageCache.delete(draft.slug);
+    try {
+      pushBranch(runGit, dir, draft.branch, deps.authEnv());
+    } catch (err) {
+      deps.log.warn({ err, draft: draft.slug }, '[gitquire-drafts] could not push the draft yet');
+    }
+    return { kind: 'applied' };
+  }
+
+  async function replaceInPage(slug: string, edit: PageReplacement): Promise<PageEditOutcome> {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const draft = requireOpen(slug);
+      if (instances.isRunning(slug)) {
+        const socket = await instances.ensure(draft);
+        const release = instances.hold(slug);
+        try {
+          const outcome = await replaceThroughInstance(socket, edit, deps.instanceRequest);
+          if (outcome.kind === 'applied') pageCache.delete(slug);
+          return outcome;
+        } finally {
+          release();
+        }
+      }
+      const outcome = await instances.exclusive(slug, async () => {
+        const current = requireOpen(slug);
+        if (instances.isRunning(slug)) return undefined;
+        await deps.beforeRemote?.();
+        await instances.prepareDir(current);
+        return replaceInFile(current, edit);
+      });
+      if (outcome !== undefined) return outcome;
+    }
+    throw new DraftError(503, 'draft-busy', 'The draft is starting. Try again in a moment.');
+  }
+
   async function agentDraft(user: SessionUser): Promise<DraftRecord> {
     const existing = store.all().find((draft) => draft.agentFor === user.id && isOpen(draft));
     if (existing !== undefined) return existing;
@@ -543,6 +676,94 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
 
   function reviewMentions(): Mention[] {
     return reviewMentionsOf(store.all(), hostNames().idPrefix);
+  }
+
+  function authorIdentity(draft: DraftRecord): GitIdentity {
+    return {
+      name: draft.author.name || draft.author.login,
+      email: noreplyEmail({ id: draft.author.id, login: draft.author.login }),
+    };
+  }
+
+  async function ensurePull(slug: string): Promise<number | undefined> {
+    const known = requireOpen(slug);
+    if (known.pull !== undefined) return known.pull;
+    const pull = await instances.exclusive(slug, async () => {
+      const draft = requireOpen(slug);
+      if (draft.pull !== undefined) return draft.pull;
+      if (!changesExist(draft)) return undefined;
+      await saveAndPush(draft, authorIdentity(draft));
+      const body = `Draft "${draft.title}" from GitQuire, started by @${draft.author.login}.`;
+      return remote.openReview(draft, body);
+    });
+    if (pull === undefined) return undefined;
+    const fresh = store.get(slug);
+    if (fresh === undefined || !isOpen(fresh)) return undefined;
+    if (fresh.pull === undefined) {
+      fresh.pull = pull;
+      save(fresh);
+    }
+    return fresh.pull;
+  }
+
+  async function pushDraft(slug: string): Promise<void> {
+    await deps.beforeRemote?.();
+    await instances.exclusive(slug, async () => {
+      const draft = requireOpen(slug);
+      const dir = instances.dir(slug);
+      if (!existsSync(join(dir, '.git'))) return;
+      if (!instances.isRunning(slug)) {
+        commitPending(runGit, dir, 'Save draft edits', authorIdentity(draft));
+      }
+      pushBranch(runGit, dir, draft.branch, deps.authEnv());
+    });
+  }
+
+  async function adopt(input: AdoptInput): Promise<DraftRecord> {
+    if (input.fork) {
+      throw new DraftError(
+        403,
+        'review-only',
+        'This change comes from another repository. It can be reviewed, not opened as a draft.',
+      );
+    }
+    if (proposalNumber(input.slug) !== input.pull || input.branch.startsWith(DRAFT_BRANCH_PREFIX)) {
+      throw new DraftError(
+        400,
+        'invalid-proposal',
+        'This pull request cannot be opened as a draft.',
+      );
+    }
+    const open = store.all().filter(isOpen);
+    if (open.some((draft) => draft.slug === input.slug || draft.pull === input.pull)) {
+      throw new DraftError(409, 'already-a-draft', 'This pull request is already a draft.');
+    }
+    if ((await remote.headSha(input.branch)) === undefined) {
+      throw new DraftError(409, 'branch-gone', `The branch ${input.branch} no longer exists.`);
+    }
+    const at = stamp();
+    const draft: DraftRecord = {
+      slug: input.slug,
+      branch: input.branch,
+      title: input.title,
+      base: input.base,
+      baseSha: input.baseSha,
+      author: input.author,
+      createdAt: at,
+      updatedAt: at,
+      status: 'review',
+      pull: input.pull,
+      reviews: input.reviews,
+      requests: input.requests,
+      adopted: true,
+    };
+    pageCache.delete(draft.slug);
+    store.put(draft);
+    deps.log.info(
+      { draft: draft.slug, pull: input.pull },
+      '[gitquire-drafts] opened a pull request as a draft',
+    );
+    return draft;
   }
 
   async function followRemote(): Promise<void> {
@@ -575,15 +796,20 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     drift,
     markReady,
     markDraft,
+    askAgain,
     review,
     publish,
     discard,
     update,
     moveRecentEdits,
+    replaceInPage,
     agentDraft,
     agentMode: (userId) => store.agentMode(userId),
     setAgentMode: (userId, mode) => store.setAgentMode(userId, mode),
     reviewMentions,
     followRemote,
+    ensurePull,
+    pushDraft,
+    adopt,
   };
 }

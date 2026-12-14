@@ -17,6 +17,7 @@ import {
   PROXIED_PRINCIPAL_HEADER,
   proxiedUser,
 } from '../request-person.ts';
+import { REVIEW_AGENT_HEADER } from '../reviews/http.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { plainGitRemote } from './remote.ts';
 import { createDraftService, type DraftService } from './service.ts';
@@ -24,6 +25,7 @@ import { createDraftStore } from './store.ts';
 import { createTestRepos, fakeInstances, type TestRepos } from './test-repo.test-helper.ts';
 
 const ALICE: SessionUser = { id: 42, login: 'alice', name: 'Alice A', avatarUrl: '' };
+const BOB: SessionUser = { id: 43, login: 'bob', avatarUrl: '' };
 const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
 
 interface FakeResponse {
@@ -191,6 +193,35 @@ describe('drafts HTTP', () => {
     expect(live.headers[FORWARDED_VIEW_HEADER]).toBe('');
   });
 
+  it('refuses verdicts from assistants but takes them from people', async () => {
+    await service.create(ALICE, 'Plan');
+    const refused = await call('/api/gitquire/drafts/plan/review', {
+      method: 'POST',
+      body: { verdict: 'approved', note: '' },
+      headers: { [REVIEW_AGENT_HEADER]: '1' },
+    });
+    expect(refused.status).toBe(403);
+    expect(service.get('plan')?.reviews).toEqual([]);
+    signedIn = BOB;
+    const given = await call('/api/gitquire/drafts/plan/review', {
+      method: 'POST',
+      body: { verdict: 'comment', note: 'Looks fine' },
+    });
+    expect(given.status).toBe(200);
+    expect(service.get('plan')?.reviews).toMatchObject([{ login: 'bob', verdict: 'comment' }]);
+  });
+
+  it('refuses a verdict from the author on their own draft', async () => {
+    await service.create(ALICE, 'Plan');
+    const refused = await call('/api/gitquire/drafts/plan/review', {
+      method: 'POST',
+      body: { verdict: 'approved', note: '' },
+    });
+    expect(refused.status).toBe(403);
+    expect(refused.json()).toMatchObject({ error: 'own-draft' });
+    expect(service.get('plan')?.reviews).toEqual([]);
+  });
+
   it('leaves the live wiki alone when no draft is open', async () => {
     expect((await call('/api/documents')).handled).toBe(false);
     expect((await call('/auth/me', { headers: { ...VIEW_PLAN } })).handled).toBe(false);
@@ -307,6 +338,15 @@ describe('drafts HTTP', () => {
     await call('/api/gitquire/drafts', { headers: { ...VIEW_PLAN } });
     const out = await call('/mcp', { method: 'POST' });
     expect(out.handled).toBe(true);
+    expect(out.body).toBe('draft instance saw /mcp');
+  });
+
+  it('keeps the draft its person has open when an assistant reads a review', async () => {
+    agent = ALICE;
+    await service.create(ALICE, 'Plan');
+    await call('/api/gitquire/drafts', { headers: { ...VIEW_PLAN } });
+    await call('/api/gitquire/drafts/plan/changes', { headers: { [REVIEW_AGENT_HEADER]: '1' } });
+    const out = await call('/mcp', { method: 'POST' });
     expect(out.body).toBe('draft instance saw /mcp');
   });
 

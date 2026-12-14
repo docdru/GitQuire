@@ -203,6 +203,7 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
       'content.dir',
       'contentRules.frontmatter.enabled',
       'contentRules.frontmatter.schemas',
+      'drafts.requiredApprovals',
       'lossCapture.enabled',
       'lossCapture.maxBytes',
       'server.externalUrl',

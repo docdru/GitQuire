@@ -31,6 +31,9 @@ msgstr "— 除了"
 msgid ".gitquire folders"
 msgstr ".gitquire 文件夹"
 
+msgid "· page {number} of {total}"
+msgstr "· 第 {number} 页，共 {total} 页"
+
 msgid "\"{0}\" is live."
 msgstr ""
 
@@ -60,6 +63,9 @@ msgstr "“{docName}”耗时过长。请检查你的网络连接。"
 
 msgid "\"{name}\""
 msgstr "“{name}”"
+
+msgid "“{quote}”"
+msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "“{trimmed}”在这里已存在"
@@ -94,8 +100,20 @@ msgstr "（根目录）"
 msgid "(some may already be hidden by other rules)"
 msgstr "（其中一些可能已被其他规则隐藏）"
 
+msgid "{0, plural, one {# approval} other {# approvals}}"
+msgstr "{0, plural, other {# 个批准}}"
+
+msgid "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
+msgstr "{0, plural, other {# 人批准了较早的版本}}"
+
+msgid "{0, plural, one {# asked for changes} other {# asked for changes}}"
+msgstr "{0, plural, other {# 人要求修改}}"
+
 msgid "{0, plural, one {# backlink} other {# backlinks}}"
 msgstr "{0, plural, other {# 个反向链接}}"
+
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, other {# 条评论}}"
 
 msgid "{0, plural, one {# doc} other {# docs}}"
 msgstr "{0, plural, other {# 个文档}}"
@@ -115,11 +133,20 @@ msgstr "{0, plural, other {# 个键}}"
 msgid "{0, plural, one {# link} other {# links}}"
 msgstr ""
 
+msgid "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
+msgstr "{0, plural, other {另有 # 个讨论串所在的段落之后已更改。}}"
+
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr ""
 
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
+
+msgid "{0, plural, one {# open review thread} other {# open review threads}}"
+msgstr "{0, plural, other {# 个未解决的评审讨论串}}"
+
+msgid "{0, plural, one {# open} other {# open}}"
+msgstr "{0, plural, other {# 个未解决}}"
 
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, other {# 个插件}}"
@@ -129,6 +156,9 @@ msgstr "{0, plural, other {预览的安全策略拦截了 # 个请求}}"
 
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {# 条结果}}"
+
+msgid "{0, plural, one {# suggested change} other {# suggested changes}}"
+msgstr "{0, plural, other {# 处建议修改}}"
 
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, other {有 # 个模板可用}}"
@@ -156,6 +186,9 @@ msgstr "{0, plural, other {项目策略从此次审计中隐藏了 # 个失效�
 
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
+
+msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
+msgstr "{0, plural, other {此 wiki 发布前需要当前版本获得 # 个批准。}}"
 
 msgid "{0} · set by @{1} on {2}"
 msgstr ""
@@ -217,6 +250,9 @@ msgstr "领先 {ahead} 个"
 msgid "{ahead} ahead, {behind} behind"
 msgstr "领先 {ahead} 个，落后 {behind} 个"
 
+msgid "{author} is asked to change the draft before it is published."
+msgstr "已请 {author} 在发布前修改草稿。"
+
 msgid "{basename} — text editor"
 msgstr "{basename} — 文本编辑器"
 
@@ -252,6 +288,9 @@ msgstr "{count, plural, other {另有 # 位跨文档参与者}}"
 
 msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, other {另有 # 位参与者}}"
+
+msgid "{count, plural, one {# open thread} other {# open threads}}"
+msgstr "{count, plural, other {# 个未解决的讨论串}}"
 
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
@@ -359,6 +398,9 @@ msgstr "{loadErrorTitle}：{message}"
 msgid "{localizedMessage} at line {displayLine}"
 msgstr "第 {displayLine} 行：{localizedMessage}"
 
+msgid "{login} asked for changes {ago}"
+msgstr "{login} {ago}要求修改"
+
 msgid "{mins, plural, one {# min ago} other {# min ago}}"
 msgstr "{mins, plural, other {# 分钟前}}"
 
@@ -392,6 +434,9 @@ msgstr "{others, plural, other {其他 # 个文件}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr "{pageCount, plural, other {# 个页面}}"
+
 msgid "{pages} changed · not live yet"
 msgstr ""
 
@@ -410,6 +455,9 @@ msgstr "{propertyCount, plural, other {# 项属性}}"
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "{propPanelDescriptorLabel} 属性"
 
+msgid "{resolvedCount} resolved"
+msgstr "{resolvedCount} 个已解决"
+
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
 
@@ -427,6 +475,9 @@ msgstr "{slot} 颜色 — {0}"
 
 msgid "{slot} hex value"
 msgstr "{slot} 十六进制值"
+
+msgid "{stale} approved an earlier version."
+msgstr "{stale} 批准的是较早的版本。"
 
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, other {你有 # 处改动尚未共享，它们只会留在这台电脑上。}}"
@@ -452,6 +503,9 @@ msgstr "{userName} · {tabCount, plural, other {# 个标签页}}"
 msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent tabs}}"
 msgstr "{userName}，{tabCount, plural, other {# 个并发标签页}}"
 
+msgid "{viewed} of {total} pages viewed"
+msgstr "已查看 {viewed}/{total} 个页面"
+
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}。{0}"
 
@@ -472,6 +526,9 @@ msgstr ""
 
 msgid "@{login} ({open} open)"
 msgstr ""
+
+msgid "@{login} is asked to look again."
+msgstr "已请 @{login} 再看一遍。"
 
 msgid "@anna @ben"
 msgstr ""
@@ -655,6 +712,9 @@ msgstr ""
 msgid "Above"
 msgstr "上方"
 
+msgid "Accept"
+msgstr "接受"
+
 msgid "Accept both"
 msgstr "两者都采用"
 
@@ -675,6 +735,9 @@ msgstr "对冲突 {0} 采用传入版本"
 
 msgid "Accept their deletion"
 msgstr "接受对方的删除"
+
+msgid "Accepted by {decider}"
+msgstr "已由 {decider} 接受"
 
 msgid "Action item"
 msgstr ""
@@ -705,6 +768,12 @@ msgstr ""
 
 msgid "Add a host"
 msgstr "添加主机"
+
+msgid "Add a note (optional)"
+msgstr "添加备注（可选）"
+
+msgid "Add a note (optional)."
+msgstr "添加备注（可选）。"
 
 msgid "Add a property"
 msgstr "添加属性"
@@ -856,6 +925,9 @@ msgstr "所有文件都被视图筛选条件隐藏了。"
 msgid "All mentions of @{login}"
 msgstr ""
 
+msgid "All open"
+msgstr "全部未关闭"
+
 msgid "All pages with properties"
 msgstr ""
 
@@ -888,6 +960,15 @@ msgstr "已经有 git 仓库了？在这个项目的文件夹中用 <0>git remot
 
 msgid "Already open"
 msgstr "已经打开"
+
+msgid "Also added to the pull request on {host}, as a comment from GitQuire that names you."
+msgstr "也会作为 GitQuire 署上你名字的评论添加到 {host} 上的拉取请求。"
+
+msgid "also on {host}"
+msgstr "也在 {host} 上"
+
+msgid "Also on the pull request"
+msgstr "也在拉取请求上"
 
 msgid "An own channel is chosen, but no address is saved."
 msgstr ""
@@ -943,17 +1024,20 @@ msgstr "应用更改"
 msgid "Apply link"
 msgstr "应用链接"
 
+msgid "Approvals needed before publishing"
+msgstr "发布前所需的批准数"
+
 msgid "Approve"
 msgstr "批准"
 
-msgid "Approve \"{0}\""
-msgstr ""
-
-msgid "Approved"
+msgid "approved"
 msgstr "已批准"
 
-msgid "Approved by {approvers}"
-msgstr ""
+msgid "approved an earlier version"
+msgstr "批准了较早的版本"
+
+msgid "Approved by {current}"
+msgstr "已由 {current} 批准"
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
 msgstr "确定要把这个文件转换成模板吗？原文件会被删除。此操作无法撤销。"
@@ -972,6 +1056,9 @@ msgstr ""
 
 msgid "Ask"
 msgstr "询问"
+
+msgid "Ask {login} to look again"
+msgstr "请 {login} 再看一遍"
 
 msgid "Ask about the wiki"
 msgstr ""
@@ -1006,11 +1093,29 @@ msgstr ""
 msgid "Ask the AI chat about this page…"
 msgstr ""
 
+msgid "Ask to look again"
+msgstr "请对方再看一遍"
+
+msgid "asked for changes"
+msgstr "要求修改"
+
+msgid "asked for changes on an earlier version"
+msgstr "对较早的版本要求修改"
+
+msgid "asked to look again"
+msgstr "请对方再看一遍"
+
+msgid "Asked to look again."
+msgstr "已请对方再看一遍。"
+
 msgid "Asked: {waitingFor}"
 msgstr ""
 
-msgid "asks you to review \"{0}\""
-msgstr ""
+msgid "asks you to look again at \"{draftTitle}\""
+msgstr "请你再看一遍“{draftTitle}”"
+
+msgid "asks you to review \"{draftTitle}\""
+msgstr "请你评审“{draftTitle}”"
 
 msgid "Asset"
 msgstr "资源"
@@ -1023,6 +1128,15 @@ msgstr "资源建议"
 
 msgid "Asset: {title}"
 msgstr "资源：{title}"
+
+msgid "assistant"
+msgstr "助手"
+
+msgid "assistant for {person}"
+msgstr "{person} 的助手"
+
+msgid "Assistants cannot do this. Ask a person to do it."
+msgstr "助手无法执行此操作。请让真人来做。"
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -1077,6 +1191,9 @@ msgstr ""
 
 msgid "Back to editor"
 msgstr "返回编辑器"
+
+msgid "Back to the draft"
+msgstr "返回草稿"
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1150,6 +1267,9 @@ msgstr "两个版本完全相同。选择“采用当前”会让 GitQuire 的�
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "{fileName} 中保留了两个版本。一次同步在与这里相同的位置更改了它，因此同步的版本就在此版本的正下方。"
 
+msgid "branch {0}"
+msgstr "分支 {0}"
+
 msgid "breadcrumb"
 msgstr "面包屑导航"
 
@@ -1179,6 +1299,9 @@ msgstr "无序列表"
 
 msgid "Bulleted list"
 msgstr ""
+
+msgid "by {author}"
+msgstr "作者 {author}"
 
 msgid "By tag"
 msgstr "按标签"
@@ -1219,14 +1342,14 @@ msgstr "本地和远程都有改动"
 msgid "Changed in this draft"
 msgstr ""
 
-msgid "Changes"
-msgstr ""
+msgid "Changed pages"
+msgstr "已更改的页面"
 
-msgid "Changes in \"{0}\""
-msgstr ""
+msgid "Changed since your last look"
+msgstr "自你上次查看后已更改"
 
-msgid "Changes requested"
-msgstr "已请求更改"
+msgid "Changed since your last look:"
+msgstr "自你上次查看后已更改："
 
 msgid "Changes save automatically to this theme."
 msgstr "更改会自动保存到此主题。"
@@ -1236,6 +1359,9 @@ msgstr "更改会自动保存。"
 
 msgid "Changes saved automatically."
 msgstr "更改已自动保存。"
+
+msgid "Changes the draft right away"
+msgstr "会立即修改草稿"
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1278,6 +1404,9 @@ msgstr "正在检查链接"
 
 msgid "Checking sign-in status"
 msgstr "正在检查登录状态"
+
+msgid "Checking the review…"
+msgstr "正在检查评审…"
 
 msgid "Checking your GitHub connection"
 msgstr "正在检查你的 GitHub 连接"
@@ -1441,8 +1570,14 @@ msgstr "评论"
 msgid "Comment on selection"
 msgstr "对所选内容发表评论"
 
+msgid "Comment on this paragraph"
+msgstr "评论此段落"
+
 msgid "Comment on this selection"
 msgstr "对选中内容添加评论"
+
+msgid "Comment only"
+msgstr "仅评论"
 
 msgid "Comment thread"
 msgstr ""
@@ -1452,6 +1587,9 @@ msgstr ""
 
 msgid "Comment to @{login}"
 msgstr ""
+
+msgid "commented"
+msgstr "已评论"
 
 msgid "Comments"
 msgstr "评论"
@@ -1696,11 +1834,20 @@ msgstr "无法更新其他页面中指向重命名标题的链接"
 msgid "Could not update sidebar settings"
 msgstr "无法更新侧边栏设置"
 
+msgid "Couldn't accept the suggestion."
+msgstr "无法接受该建议。"
+
+msgid "Couldn't ask for another look."
+msgstr "无法请对方再看一遍。"
+
 msgid "Couldn't cancel."
 msgstr ""
 
 msgid "Couldn't change the status."
 msgstr ""
+
+msgid "Couldn't change the thread."
+msgstr "无法更改讨论串。"
 
 msgid "Couldn't confirm the address."
 msgstr ""
@@ -1719,6 +1866,9 @@ msgstr "无法删除 {0}。请重试。"
 
 msgid "Couldn't delete template: {error}"
 msgstr "无法删除模板：{error}"
+
+msgid "Couldn't delete the comment."
+msgstr "无法删除评论。"
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "无法删除此主题。请刷新后重试。"
@@ -1768,6 +1918,9 @@ msgstr ""
 msgid "Couldn't open document"
 msgstr "无法打开文档"
 
+msgid "Couldn't open it as a draft."
+msgstr "无法将其作为草稿打开。"
+
 msgid "Couldn't publish the draft."
 msgstr ""
 
@@ -1800,6 +1953,12 @@ msgstr "无法读取此主题（{0}）"
 
 msgid "Couldn't reconnect after server restart"
 msgstr "服务器重启后无法重新连接"
+
+msgid "Couldn't reject the suggestion."
+msgstr "无法拒绝该建议。"
+
+msgid "Couldn't reload the changes."
+msgstr "无法重新加载更改。"
 
 msgid "Couldn't rename template: {0}"
 msgstr "无法重命名模板：{0}"
@@ -1846,8 +2005,20 @@ msgstr ""
 msgid "Couldn't save the view."
 msgstr ""
 
+msgid "Couldn't save the viewed mark."
+msgstr "无法保存已查看标记。"
+
+msgid "Couldn't save your comment."
+msgstr "无法保存你的评论。"
+
 msgid "Couldn't save your review."
 msgstr ""
+
+msgid "Couldn't save your suggestion."
+msgstr "无法保存你的建议。"
+
+msgid "Couldn't send your reply."
+msgstr "无法发送你的回复。"
 
 msgid "Couldn't start a comment here."
 msgstr ""
@@ -2110,6 +2281,9 @@ msgstr ""
 msgid "Discard draft…"
 msgstr ""
 
+msgid "Discard your comment?"
+msgstr "放弃你的评论？"
+
 msgid "Discarded"
 msgstr ""
 
@@ -2212,6 +2386,9 @@ msgstr ""
 msgid "Drafts"
 msgstr ""
 
+msgid "Drafts and reviews"
+msgstr "草稿与评审"
+
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
 msgstr ""
 
@@ -2280,6 +2457,9 @@ msgstr "编辑 {keyName}"
 
 msgid "Edit {tag}"
 msgstr "编辑 {tag}"
+
+msgid "Edit comment"
+msgstr "编辑评论"
 
 msgid "Edit markdown link"
 msgstr "编辑 markdown 链接"
@@ -2714,6 +2894,9 @@ msgstr "重新排序失败"
 msgid "Failed to save content rules — {0}"
 msgstr "保存内容规则失败——{0}"
 
+msgid "Failed to save the publishing settings: {0}"
+msgstr "无法保存发布设置：{0}"
+
 msgid "Failed to save the schema field"
 msgstr "保存架构字段失败"
 
@@ -2834,6 +3017,12 @@ msgstr "查找下一处匹配"
 msgid "Find previous match"
 msgstr "查找上一处匹配"
 
+msgid "Finish review"
+msgstr "完成评审"
+
+msgid "Finish your review"
+msgstr "完成你的评审"
+
 msgid "First file name"
 msgstr "第一个文件名"
 
@@ -2893,6 +3082,9 @@ msgstr ""
 
 msgid "Forward-links response did not match expected shape."
 msgstr "出链响应的结构与预期不符。"
+
+msgid "from a fork"
+msgstr "来自复刻"
 
 msgid "From template"
 msgstr "来自模板"
@@ -3020,6 +3212,9 @@ msgstr "跳转到第 {0} 行"
 
 msgid "Go to line {0} in {1}"
 msgstr "跳转到 {1} 的第 {0} 行"
+
+msgid "Go to the open thread"
+msgstr "前往未解决的讨论串"
 
 msgid "Graph"
 msgstr "关系图"
@@ -3393,6 +3588,9 @@ msgstr ""
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "让此项目与你的 git 远程仓库保持同步。自动（仅拉取）只带来更新而不推送；自动（拉取和推送）还会发送你的编辑。开启自动同步需要确认。"
 
+msgid "Keep writing"
+msgstr "继续撰写"
+
 msgid "Keep: {title}"
 msgstr ""
 
@@ -3443,9 +3641,6 @@ msgstr "了解更多关于 {title} 的信息"
 
 msgid "Leave the broken links written inside a log.md or log.mdx at any folder depth out of Problems, file explorer indicators, editor diagnostics, audits, and agent write advisories. What counts is the file a link is written in, not the file it points at, and LOG.md is an ordinary document. The Links panel and the editor still show them."
 msgstr "无论文件夹层级多深，都不在“问题”、文件资源管理器指示器、编辑器诊断、审计和代理写入建议中显示写在 log.md 或 log.mdx 内的失效链接。判断依据是链接写在哪个文件中，而不是它指向哪个文件；LOG.md 是普通文档。“链接”面板和编辑器仍会显示这些链接。"
-
-msgid "Let {0} know the draft looks good."
-msgstr ""
 
 msgid "Let an AI assistant work in this wiki with you. Its edits appear live for everyone and are committed with you as the author, and it sees the open comment threads on each page."
 msgstr ""
@@ -4014,14 +4209,17 @@ msgstr ""
 msgid "New mentions are emailed to {otherInUse}"
 msgstr ""
 
-msgid "New page"
-msgstr ""
-
 msgid "New property name"
 msgstr "新属性名"
 
+msgid "New review comment"
+msgstr "新的评审评论"
+
 msgid "New schema"
 msgstr "新建架构"
+
+msgid "New suggested change"
+msgstr "新的建议修改"
 
 msgid "New tab"
 msgstr "新建标签页"
@@ -4040,6 +4238,9 @@ msgstr "下一处匹配"
 
 msgid "Next Monday"
 msgstr ""
+
+msgid "Next page"
+msgstr "下一页"
 
 msgid "Next slide"
 msgstr ""
@@ -4173,6 +4374,15 @@ msgstr ""
 msgid "No mirror source blocks in {docName}"
 msgstr ""
 
+msgid "No open review threads"
+msgstr "没有未解决的评审讨论串"
+
+msgid "No open threads on this page."
+msgstr "此页面没有未解决的讨论串。"
+
+msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
+msgstr "此页面没有未解决的讨论串。将鼠标悬停在已更改的段落上或选中文字即可评论。"
+
 msgid "No Outgoing"
 msgstr "无出链"
 
@@ -4275,8 +4485,14 @@ msgstr ""
 msgid "No value"
 msgstr ""
 
+msgid "No verdict. {author} sees your comments."
+msgstr "不给结论。{author} 会看到你的评论。"
+
 msgid "No workspace"
 msgstr "无工作区"
+
+msgid "Nobody has approved it yet"
+msgstr "还没有人批准"
 
 msgid "Nobody has mentioned you yet. Mentions in comments and action items show up here."
 msgstr ""
@@ -4313,6 +4529,9 @@ msgstr "未合并"
 
 msgid "Not now"
 msgstr "暂时不用"
+
+msgid "Not yet on {host}"
+msgstr "尚未同步到 {host}"
 
 msgid "Note"
 msgstr ""
@@ -4377,11 +4596,17 @@ msgstr ""
 msgid "Offline"
 msgstr "离线"
 
+msgid "on {host}"
+msgstr "在 {host} 上"
+
 msgid "On {host}"
 msgstr "在 {host} 上"
 
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
+
+msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
+msgstr "只有对草稿当前版本的批准才计数。不够时会拒绝发布，除非发布者选择“仍然发布”；助手永远不能这样做。不需要批准时，发布对话框只会提醒。"
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -4433,6 +4658,9 @@ msgstr "请打开一个项目以进行编辑。"
 
 msgid "Open agents"
 msgstr "打开智能体"
+
+msgid "Open as draft"
+msgstr "作为草稿打开"
 
 msgid "Open board"
 msgstr "打开画板"
@@ -4494,6 +4722,12 @@ msgstr "打开或关闭可视化编辑器的查找。"
 msgid "Open preview when agent edits"
 msgstr "智能体编辑时打开预览"
 
+msgid "Open review threads are not copied into the page."
+msgstr "未解决的评审讨论串不会复制到页面中。"
+
+msgid "Open review threads stay on the closed pull request. They are not copied into the page."
+msgstr "未解决的评审讨论串会留在已关闭的拉取请求上，不会复制到页面中。"
+
 msgid "Open settings"
 msgstr "打开设置"
 
@@ -4514,6 +4748,9 @@ msgstr "在空白或活动的文本位置打开插入菜单。"
 
 msgid "Open the page at this mention"
 msgstr ""
+
+msgid "Open the review."
+msgstr "打开评审。"
 
 msgid "Open this document in the editor and collapse the graph."
 msgstr "在编辑器中打开这个文档并折叠关系图。"
@@ -4571,6 +4808,12 @@ msgstr "其他 wiki，{0} 条未读"
 
 msgid "Out"
 msgstr ""
+
+msgid "Outdated: the passage changed"
+msgstr "已过时：该段落已更改"
+
+msgid "Outdated: this passage is no longer in the draft"
+msgstr "已过时：该段落已不在草稿中"
 
 msgid "Outdent"
 msgstr ""
@@ -4818,6 +5061,9 @@ msgstr "上一处改动"
 msgid "Previous match"
 msgstr "上一处匹配"
 
+msgid "Previous page"
+msgstr "上一页"
+
 msgid "Previous slide"
 msgstr ""
 
@@ -4878,6 +5124,15 @@ msgstr "属性值"
 msgid "Propose changes to this page…"
 msgstr ""
 
+msgid "Proposed on {host}"
+msgstr "在 {host} 上提议"
+
+msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
+msgstr "从另一个仓库在 {host} 上提议。你可以在这里评论并给出结论；这些更改只能评审。"
+
+msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
+msgstr "在 {host} 上提议。你可以在这里评论并给出结论；作为草稿打开即可修改或发布。"
+
 msgid "Protected branch — cannot push"
 msgstr "受保护分支——无法推送"
 
@@ -4893,6 +5148,9 @@ msgstr "发布"
 msgid "Publish \"{0}\"?"
 msgstr ""
 
+msgid "Publish anyway"
+msgstr "仍然发布"
+
 msgid "Published"
 msgstr "已发布"
 
@@ -4905,6 +5163,12 @@ msgstr "已在 {host} 上发布"
 msgid "Published or discarded"
 msgstr ""
 
+msgid "Publishing"
+msgstr "发布"
+
+msgid "Publishing settings not yet loaded. Try again in a moment."
+msgstr "发布设置尚未加载。请稍后再试。"
+
 msgid "Publishing…"
 msgstr ""
 
@@ -4916,6 +5180,9 @@ msgstr "拉取并推送"
 
 msgid "Pull brings in"
 msgstr "拉取带来"
+
+msgid "Pull requests opened on {host} that change pages"
+msgstr "在 {host} 上打开的、更改页面的拉取请求"
 
 msgid "Pulled {pulled}"
 msgstr "{pulled}拉取"
@@ -5031,6 +5298,12 @@ msgstr "已恢复的内容"
 msgid "Redo"
 msgstr "重做"
 
+msgid "Reject"
+msgstr "拒绝"
+
+msgid "Rejected by {decider}"
+msgstr "已由 {decider} 拒绝"
+
 msgid "Relation {name}, {uses}"
 msgstr ""
 
@@ -5142,6 +5415,9 @@ msgstr "渲染错误"
 msgid "Rendered"
 msgstr "已渲染"
 
+msgid "Reopen"
+msgstr "重新打开"
+
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -5184,6 +5460,9 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
+msgid "Reply, also posted on {host}"
+msgstr "回复，也会发布到 {host}"
+
 msgid "Report an issue"
 msgstr ""
 
@@ -5210,6 +5489,9 @@ msgstr ""
 
 msgid "Request failed (HTTP {status})."
 msgstr ""
+
+msgid "requested"
+msgstr "已请求"
 
 msgid "required"
 msgstr "必填"
@@ -5256,6 +5538,9 @@ msgstr "删除前请先解决 {files} 上的冲突。"
 msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "删除前请先解决 {files} 以及另外 {overflow} 个文件上的冲突。"
 
+msgid "Resolved by {resolver}"
+msgstr "已由 {resolver} 解决"
+
 msgid "Resources"
 msgstr "资源"
 
@@ -5294,6 +5579,30 @@ msgstr "在侧边栏中连续点击时复用同一个标签页。关闭后，每
 
 msgid "Review"
 msgstr "查看"
+
+msgid "Review “{title}”"
+msgstr "评审“{title}”"
+
+msgid "Review checks"
+msgstr "评审检查"
+
+msgid "Review comments can't be loaded right now. You can still read the changes."
+msgstr "暂时无法加载评审评论。你仍然可以阅读更改。"
+
+msgid "review only: changes come from another repository"
+msgstr "仅可评审：更改来自另一个仓库"
+
+msgid "Review thread"
+msgstr "评审讨论串"
+
+msgid "Review threads"
+msgstr "评审讨论串"
+
+msgid "Review threads · {openCount} open"
+msgstr "评审讨论串 · {openCount} 个未解决"
+
+msgid "Reviewers"
+msgstr "评审人"
 
 msgid "Role"
 msgstr "角色"
@@ -5373,8 +5682,8 @@ msgstr "正在保存你的编辑，然后重新加载…"
 msgid "Saving…"
 msgstr ""
 
-msgid "Say what should change. For a specific sentence, you can also leave a comment on the page."
-msgstr ""
+msgid "Say what should change"
+msgstr "说明应修改什么"
 
 msgid "schema {deleteTarget}"
 msgstr "架构 {deleteTarget}"
@@ -5507,6 +5816,9 @@ msgstr "选中的关系图项目"
 
 msgid "Selected in graph"
 msgstr "在关系图中已选中"
+
+msgid "Selected text"
+msgstr "所选文字"
 
 msgid "Selected: {innermostLabel}"
 msgstr "已选择：{innermostLabel}"
@@ -5916,11 +6228,35 @@ msgstr "删除线"
 msgid "Structure"
 msgstr ""
 
+msgid "Suggest"
+msgstr "建议"
+
+msgid "Suggest a change"
+msgstr "建议修改"
+
+msgid "Suggest changes on the new text only"
+msgstr "只能对新文本建议修改"
+
+msgid "suggested a change"
+msgstr "建议了修改"
+
+msgid "Suggested change."
+msgstr "建议的修改。"
+
+msgid "Suggested wording"
+msgstr "建议的措辞"
+
+msgid "Suggestion accepted"
+msgstr "建议已接受"
+
 msgid "Suggestion menu navigation"
 msgstr "建议菜单导航"
 
 msgid "Suggestion menu open"
 msgstr "建议菜单已打开"
+
+msgid "Suggestion rejected"
+msgstr "建议已拒绝"
 
 msgid "Swap file sidebar and document panel"
 msgstr "交换文件侧边栏与文档面板的位置"
@@ -6162,6 +6498,9 @@ msgstr ""
 msgid "The code has expired. Ask for a new one."
 msgstr ""
 
+msgid "The comment you are writing has not been saved."
+msgstr "你正在撰写的评论尚未保存。"
+
 msgid "The confirmation mail could not be sent. Check the address and try again."
 msgstr ""
 
@@ -6180,8 +6519,14 @@ msgstr "默认分支受保护——推送需要通过 pull request。"
 msgid "the doc {0}"
 msgstr "文档 {0}"
 
+msgid "The draft changed since then."
+msgstr "草稿自那以后已更改。"
+
 msgid "The draft could not be opened right now. Try again in a moment."
 msgstr ""
+
+msgid "The draft has not changed since then."
+msgstr "草稿自那以后没有更改。"
 
 msgid "The draft now includes the latest live wiki."
 msgstr ""
@@ -6237,6 +6582,9 @@ msgstr ""
 msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
 
+msgid "The passage changed, so this suggestion can no longer be applied."
+msgstr "该段落已更改，因此无法再应用此建议。"
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "预览会拦截不符合其安全规则的资源（例如纯 http:// 的 URL，或使用了 eval 的代码）。上面的内容可能渲染不完整。"
 
@@ -6266,6 +6614,9 @@ msgstr ""
 
 msgid "The repository's size could not be read."
 msgstr ""
+
+msgid "The review could not be read. Publishing still checks the approvals this wiki needs."
+msgstr "无法读取评审。发布时仍会检查此 wiki 所需的批准。"
 
 msgid "The same text changed in both places"
 msgstr ""
@@ -6530,6 +6881,9 @@ msgstr ""
 
 msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
+
+msgid "This wiki needs more approvals of the current version before publishing."
+msgstr "此 wiki 发布前需要当前版本获得更多批准。"
 
 msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
 msgstr ""
@@ -6930,6 +7284,9 @@ msgstr "在 markdown 源码中查看"
 msgid "View only"
 msgstr "仅供查看"
 
+msgid "Viewed: {label}"
+msgstr "已查看：{label}"
+
 msgid "Views"
 msgstr ""
 
@@ -6969,6 +7326,9 @@ msgstr ""
 msgid "Waiting for authorization"
 msgstr "正在等待授权"
 
+msgid "Waiting for me"
+msgstr "等我处理"
+
 msgid "Waiting for someone to check"
 msgstr ""
 
@@ -6994,10 +7354,10 @@ msgstr ""
 msgid "Webhook address"
 msgstr ""
 
-msgid "What should reviewers look at?"
-msgstr ""
+msgid "What a draft needs before it goes live."
+msgstr "草稿上线前需要满足的条件。"
 
-msgid "What this draft changes compared with the live wiki. Added words are green, removed words are red."
+msgid "What should reviewers look at?"
 msgstr ""
 
 msgid "What would you like to create?"
@@ -7066,6 +7426,9 @@ msgstr "工作区命令面板"
 msgid "Wrap long lines in the markdown source editor."
 msgstr "在 markdown 源码编辑器中对长行自动换行。"
 
+msgid "Write a comment. Type @ to mention someone."
+msgstr "写评论。输入 @ 可提及他人。"
+
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
 
@@ -7086,6 +7449,12 @@ msgstr ""
 
 msgid "yesterday"
 msgstr "昨天"
+
+msgid "you"
+msgstr "你"
+
+msgid "You are fine with publishing this draft."
+msgstr "你同意发布此草稿。"
 
 msgid "You are here"
 msgstr ""
@@ -7114,8 +7483,23 @@ msgstr "你没有向此仓库推送的权限。自动（仅拉取）仍可让你
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
 
+msgid "You left {comments} and {suggestions}. They are already visible to {author}."
+msgstr "你留下了{comments}和{suggestions}。{author} 已经可以看到。"
+
+msgid "You left {comments}. They are already visible to {author}."
+msgstr "你留下了{comments}。{author} 已经可以看到。"
+
+msgid "You left {suggestions}. They are already visible to {author}."
+msgstr "你留下了{suggestions}。{author} 已经可以看到。"
+
+msgid "You left no comments. {author} sees your verdict and note."
+msgstr "你没有留下评论。{author} 会看到你的结论和备注。"
+
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "你在本地修改了 <0>{filePath}</0>，但它在上游被删除了。"
+
+msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
+msgstr "这份草稿是你写的，所以你不能评审它。请让其他人来评审。"
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "你推送的频率高于检查更新的频率。如果其他人也在这个仓库里写入，推送往往需要先拉取更改再重试。"
@@ -7128,6 +7512,9 @@ msgstr ""
 
 msgid "Your chats (kept {0} days)"
 msgstr ""
+
+msgid "Your comments are already sent."
+msgstr "你的评论已经发送。"
 
 msgid "Your current version is saved first, so this is reversible."
 msgstr "你当前的版本会先被保存，因此这一步可以撤销。"
@@ -7162,6 +7549,9 @@ msgstr ""
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "你的远程 URL 中指定了 {declaredLogin}，但无法使用该账户的凭据。"
 
+msgid "your review is requested"
+msgstr "请求你评审"
+
 msgid "Your settings could not be saved."
 msgstr ""
 
@@ -7176,6 +7566,9 @@ msgstr ""
 
 msgid "Your user settings could not be read"
 msgstr "无法读取你的用户设置"
+
+msgid "Your verdict"
+msgstr "你的结论"
 
 msgid "Your version"
 msgstr ""

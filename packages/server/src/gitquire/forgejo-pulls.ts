@@ -1,11 +1,22 @@
+import type { ChangedPage } from './drafts/model.ts';
+import { createForgejoReviews } from './forgejo-reviews.ts';
 import { GitHubUnavailableError, type RetryOptions, retryWhileUnavailable } from './github-app.ts';
 import {
   type CreatePullRequestInput,
   type GitHubDraftsClient,
   GitHubRequestError,
+  type HostAnswer,
+  type HostCallInit,
+  type HostPull,
+  HostRateLimitError,
+  type MergeInput,
+  type MergeResult,
   type PullRequestState,
   type PullRequestSummary,
+  pullFilePages,
   type RepoCollaborator,
+  rateLimitUntil,
+  toHostPull,
   toSummary,
 } from './github-pulls.ts';
 import type { HostRepo } from './host/types.ts';
@@ -15,7 +26,11 @@ export interface ForgejoPullsDeps {
   apiUrl: string;
   fetch?: typeof fetch;
   retry?: RetryOptions;
+  mergeWaitMs?: number;
 }
+
+const MERGE_TRIES = 5;
+const MERGE_WAIT_MS = 1000;
 
 function segments(branch: string): string {
   return branch.split('/').map(encodeURIComponent).join('/');
@@ -29,20 +44,17 @@ export function createForgejoPullsClient(
   const apiUrl = deps.apiUrl.replace(/\/+$/, '');
   const repoPath = `/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}`;
 
-  async function call(
-    path: string,
-    init: { method?: string; body?: unknown } = {},
-  ): Promise<{ status: number; body: unknown }> {
+  async function call(path: string, init: HostCallInit = {}): Promise<HostAnswer> {
     const token = deps.token();
     if (token === undefined) {
       throw new GitHubUnavailableError('No Forgejo token is available yet.');
     }
     let response: Response;
     try {
-      response = await doFetch(`${apiUrl}${path}`, {
+      response = await doFetch(init.url ?? `${apiUrl}${path}`, {
         method: init.method ?? 'GET',
         headers: {
-          Accept: 'application/json',
+          Accept: init.accept ?? 'application/json',
           Authorization: `token ${token}`,
           'User-Agent': 'GitQuire',
           ...(init.body === undefined ? {} : { 'Content-Type': 'application/json' }),
@@ -54,17 +66,21 @@ export function createForgejoPullsClient(
         `Could not reach Forgejo: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
-    if (response.status >= 500 || response.status === 429) {
+    if (response.status >= 500) {
       throw new GitHubUnavailableError(`Forgejo answered HTTP ${response.status}.`);
     }
     const text = await response.text();
+    const until = rateLimitUntil(response.status, response.headers, text, Date.now());
+    if (until !== undefined) {
+      throw new HostRateLimitError(`Forgejo rate limit (HTTP ${response.status}).`, until);
+    }
     let body: unknown;
     try {
       body = text === '' ? undefined : JSON.parse(text);
     } catch {
       body = undefined;
     }
-    return { status: response.status, body };
+    return { status: response.status, body, text };
   }
 
   function fail(status: number, body: unknown, what: string): never {
@@ -79,6 +95,43 @@ export function createForgejoPullsClient(
     return body
       .map((raw) => toSummary(raw as Record<string, unknown>))
       .filter((pr): pr is PullRequestSummary => pr !== undefined);
+  }
+
+  async function openPulls(): Promise<HostPull[]> {
+    const { status, body } = await call(`${repoPath}/pulls?state=open&limit=50`);
+    if (status !== 200 || !Array.isArray(body)) fail(status, body, 'Listing pull requests');
+    return body
+      .map((raw) => toHostPull(raw as Record<string, unknown>))
+      .filter((pr): pr is HostPull => pr !== undefined);
+  }
+
+  async function pullFiles(number: number): Promise<ChangedPage[]> {
+    const { status, body } = await call(`${repoPath}/pulls/${number}/files?limit=100`);
+    if (status !== 200 || !Array.isArray(body)) fail(status, body, 'Listing changed files');
+    return pullFilePages(body);
+  }
+
+  async function mergePull(number: number, input: MergeInput): Promise<MergeResult> {
+    const wait = deps.mergeWaitMs ?? MERGE_WAIT_MS;
+    for (let attempt = 0; attempt < MERGE_TRIES; attempt++) {
+      if (attempt > 0) await new Promise((done) => setTimeout(done, wait));
+      const { status, body } = await call(`${repoPath}/pulls/${number}/merge`, {
+        method: 'POST',
+        body: {
+          Do: 'squash',
+          MergeTitleField: input.title,
+          ...(input.sha === undefined ? {} : { head_commit_id: input.sha }),
+        },
+      });
+      if (status === 200 || status === 204) return { ok: true };
+      if (status === 409) {
+        return { ok: false, reason: 'conflict', message: 'The pull request changed meanwhile.' };
+      }
+      if (status !== 405) fail(status, body, 'Merging the pull request');
+    }
+    const state = await readPull(number);
+    if (state.merged) return { ok: true };
+    return { ok: false, reason: 'conflict', message: 'Forgejo cannot merge this pull request.' };
   }
 
   async function createPullRequest(input: CreatePullRequestInput): Promise<PullRequestSummary> {
@@ -195,5 +248,9 @@ export function createForgejoPullsClient(
     deleteBranch: (branch) => retryWhileUnavailable(() => deleteBranch(branch), deps.retry),
     pullState: (number) => retryWhileUnavailable(() => readPull(number), deps.retry),
     closePull: (number) => retryWhileUnavailable(() => closePull(number), deps.retry),
+    openPulls: () => retryWhileUnavailable(openPulls, deps.retry),
+    pullFiles: (number) => retryWhileUnavailable(() => pullFiles(number), deps.retry),
+    mergePull: (number, input) => mergePull(number, input),
+    reviews: createForgejoReviews(call, repo),
   };
 }

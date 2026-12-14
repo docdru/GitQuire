@@ -130,6 +130,7 @@ export {
   describeAttachmentFolderPathVariableIssue,
   IDLE_SHUTDOWN_DURATION_RE,
   isValidAttachmentFolderPath,
+  MAX_REQUIRED_APPROVALS,
   normalizeAttachmentFolderPath,
 } from './config/schema.ts';
 export {
