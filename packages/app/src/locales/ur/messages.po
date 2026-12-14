@@ -32,7 +32,7 @@ msgid ".gitquire folders"
 msgstr ".gitquire فولڈرز"
 
 msgid "· page {number} of {total}"
-msgstr ""
+msgstr "· صفحہ {number} از {total}"
 
 msgid "\"{0}\" is live."
 msgstr ""
@@ -65,7 +65,7 @@ msgid "\"{name}\""
 msgstr "«{name}»"
 
 msgid "“{quote}”"
-msgstr ""
+msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "«{trimmed}» یہاں پہلے سے موجود ہے"
@@ -101,19 +101,19 @@ msgid "(some may already be hidden by other rules)"
 msgstr "(کچھ پہلے ہی دوسرے قواعد سے چھپے ہو سکتے ہیں)"
 
 msgid "{0, plural, one {# approval} other {# approvals}}"
-msgstr ""
+msgstr "{0, plural, one {# منظوری} other {# منظوریاں}}"
 
 msgid "{0, plural, one {# approved an earlier version} other {# approved earlier versions}}"
-msgstr ""
+msgstr "{0, plural, one {# نے پچھلا ورژن منظور کیا} other {# نے پچھلے ورژن منظور کیے}}"
 
 msgid "{0, plural, one {# asked for changes} other {# asked for changes}}"
-msgstr ""
+msgstr "{0, plural, one {# نے تبدیلیاں مانگیں} other {# نے تبدیلیاں مانگیں}}"
 
 msgid "{0, plural, one {# backlink} other {# backlinks}}"
 msgstr "{0, plural, one {# بیک لنک} other {# بیک لنکس}}"
 
 msgid "{0, plural, one {# comment} other {# comments}}"
-msgstr ""
+msgstr "{0, plural, one {# تبصرہ} other {# تبصرے}}"
 
 msgid "{0, plural, one {# doc} other {# docs}}"
 msgstr "{0, plural, one {# دستاویز} other {# دستاویزات}}"
@@ -134,7 +134,7 @@ msgid "{0, plural, one {# link} other {# links}}"
 msgstr ""
 
 msgid "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
-msgstr ""
+msgstr "{0, plural, one {# اور تھریڈ ایسے حصے پر ہے جو تب سے بدل گیا ہے۔} other {# اور تھریڈ ایسے حصوں پر ہیں جو تب سے بدل گئے ہیں۔}}"
 
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr ""
@@ -143,10 +143,10 @@ msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
 msgid "{0, plural, one {# open review thread} other {# open review threads}}"
-msgstr ""
+msgstr "{0, plural, one {# کھلا جائزہ تھریڈ} other {# کھلے جائزہ تھریڈ}}"
 
 msgid "{0, plural, one {# open} other {# open}}"
-msgstr ""
+msgstr "{0, plural, one {# کھلا} other {# کھلے}}"
 
 msgid "{0, plural, one {# option set} other {# options set}}"
 msgstr "{0, plural, one {# آپشن مقرر} other {# آپشنز مقرر}}"
@@ -161,7 +161,7 @@ msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# نتیجہ} other {# نتائج}}"
 
 msgid "{0, plural, one {# suggested change} other {# suggested changes}}"
-msgstr ""
+msgstr "{0, plural, one {# تجویز کردہ تبدیلی} other {# تجویز کردہ تبدیلیاں}}"
 
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, one {# ٹیمپلیٹ دستیاب} other {# ٹیمپلیٹس دستیاب}}"
@@ -203,7 +203,7 @@ msgid "{0, plural, one {The live wiki changed since this draft started (# page u
 msgstr ""
 
 msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
-msgstr ""
+msgstr "{0, plural, one {شائع کرنے سے پہلے اس وکی کو موجودہ ورژن کی # منظوری درکار ہے۔} other {شائع کرنے سے پہلے اس وکی کو موجودہ ورژن کی # منظوریاں درکار ہیں۔}}"
 
 msgid "{0} added, {1} removed"
 msgstr "{0} شامل، {1} ہٹائے گئے"
@@ -263,7 +263,7 @@ msgid "{ahead} ahead, {behind} behind"
 msgstr "{ahead} آگے، {behind} پیچھے"
 
 msgid "{author} is asked to change the draft before it is published."
-msgstr ""
+msgstr "{author} سے کہا گیا ہے کہ شائع ہونے سے پہلے ڈرافٹ بدلیں۔"
 
 msgid "{basename} — text editor"
 msgstr "{basename} — ٹیکسٹ ایڈیٹر"
@@ -317,7 +317,7 @@ msgid "{count, plural, one {# more participant} other {# more participants}}"
 msgstr "{count, plural, one {# مزید شریک} other {# مزید شرکاء}}"
 
 msgid "{count, plural, one {# open thread} other {# open threads}}"
-msgstr ""
+msgstr "{count, plural, one {# کھلا تھریڈ} other {# کھلے تھریڈ}}"
 
 msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
 msgstr "{count, plural, one {فوری طور پر وہ # مسئلہ حل کرتا ہے جس کا معلوم خودکار حل موجود ہے۔} other {فوری طور پر وہ # مسائل حل کرتا ہے جن کا معلوم خودکار حل موجود ہے۔}}"
@@ -441,7 +441,7 @@ msgid "{localizedMessage} at line {displayLine}"
 msgstr "سطر {displayLine} پر {localizedMessage}"
 
 msgid "{login} asked for changes {ago}"
-msgstr ""
+msgstr "{login} نے {ago} تبدیلیاں مانگیں"
 
 msgid "{mins, plural, one {# min ago} other {# min ago}}"
 msgstr "{mins, plural, one {# منٹ پہلے} other {# منٹ پہلے}}"
@@ -489,7 +489,7 @@ msgid "{packName} was already set up. Nothing to do."
 msgstr "{packName} پہلے ہی ترتیب دی جا چکی تھی۔ کچھ کرنے کو نہیں۔"
 
 msgid "{pageCount, plural, one {# page} other {# pages}}"
-msgstr ""
+msgstr "{pageCount, plural, one {# صفحہ} other {# صفحات}}"
 
 msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
 msgstr "{pageCount, plural, one {آپ کے 1 صفحے کا مکمل متن <0>{host}</0> کو بھیجا جائے گا جب اسے دوبارہ ایمبیڈ کیا جائے گا۔} other {تمام {pageCount} صفحات کا مکمل متن <1>{host}</1> کو بھیجا جائے گا جب انہیں دوبارہ ایمبیڈ کیا جائے گا۔}}"
@@ -516,7 +516,7 @@ msgid "{propPanelDescriptorLabel} Properties"
 msgstr "{propPanelDescriptorLabel} کی خصوصیات"
 
 msgid "{resolvedCount} resolved"
-msgstr ""
+msgstr "{resolvedCount} حل شدہ"
 
 msgid "{rowCount, plural, one {# page} other {# pages}}"
 msgstr ""
@@ -540,7 +540,7 @@ msgid "{slot} hex value"
 msgstr "{slot} کی ہیکس قدر"
 
 msgid "{stale} approved an earlier version."
-msgstr ""
+msgstr "{stale} نے پچھلا ورژن منظور کیا۔"
 
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, one {آپ کے پاس 1 تبدیلی ہے جو آپ نے شیئر نہیں کی۔ یہ اسی کمپیوٹر پر رہے گی۔} other {آپ کے پاس # تبدیلیاں ہیں جو آپ نے شیئر نہیں کیں۔ یہ اسی کمپیوٹر پر رہیں گی۔}}"
@@ -570,7 +570,7 @@ msgid "{userName}, {tabCount, plural, one {# concurrent tab} other {# concurrent
 msgstr "{userName}، {tabCount, plural, one {# بیک وقت ٹیب} other {# بیک وقت ٹیبز}}"
 
 msgid "{viewed} of {total} pages viewed"
-msgstr ""
+msgstr "{total} میں سے {viewed} صفحات دیکھے گئے"
 
 msgid "{visibleSummary}. {0}"
 msgstr "{visibleSummary}۔ {0}"
@@ -594,7 +594,7 @@ msgid "@{login} ({open} open)"
 msgstr ""
 
 msgid "@{login} is asked to look again."
-msgstr ""
+msgstr "@{login} سے دوبارہ دیکھنے کو کہا گیا ہے۔"
 
 msgid "@anna @ben"
 msgstr ""
@@ -797,7 +797,7 @@ msgid "Above"
 msgstr "اوپر"
 
 msgid "Accept"
-msgstr ""
+msgstr "قبول کریں"
 
 msgid "Accept both"
 msgstr "دونوں قبول کریں"
@@ -821,7 +821,7 @@ msgid "Accept their deletion"
 msgstr "ان کا حذف قبول کریں"
 
 msgid "Accepted by {decider}"
-msgstr ""
+msgstr "{decider} نے قبول کیا"
 
 msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
 msgstr ""
@@ -866,10 +866,10 @@ msgid "Add a key"
 msgstr "کلید شامل کریں"
 
 msgid "Add a note (optional)"
-msgstr ""
+msgstr "نوٹ شامل کریں (اختیاری)"
 
 msgid "Add a note (optional)."
-msgstr ""
+msgstr "نوٹ شامل کریں (اختیاری)۔"
 
 msgid "Add a property"
 msgstr "خصوصیت شامل کریں"
@@ -1046,7 +1046,7 @@ msgid "All mentions of @{login}"
 msgstr ""
 
 msgid "All open"
-msgstr ""
+msgstr "سب کھلے"
 
 msgid "All pages with properties"
 msgstr ""
@@ -1082,13 +1082,13 @@ msgid "Already open"
 msgstr "پہلے سے کھلا ہے"
 
 msgid "Also added to the pull request on {host}, as a comment from GitQuire that names you."
-msgstr ""
+msgstr "{host} پر پل ریکویسٹ میں بھی شامل ہوتا ہے، GitQuire کے ایسے تبصرے کے طور پر جس میں آپ کا نام ہو۔"
 
 msgid "also on {host}"
-msgstr ""
+msgstr "{host} پر بھی"
 
 msgid "Also on the pull request"
-msgstr ""
+msgstr "پل ریکویسٹ پر بھی"
 
 msgid "An unexpected error occurred."
 msgstr "ایک غیر متوقع خرابی پیش آئی۔"
@@ -1157,19 +1157,19 @@ msgid "Applying your change"
 msgstr "آپ کی تبدیلی لاگو کی جا رہی ہے"
 
 msgid "Approvals needed before publishing"
-msgstr ""
+msgstr "شائع کرنے سے پہلے درکار منظوریاں"
 
 msgid "Approve"
 msgstr "منظوری دیں"
 
 msgid "approved"
-msgstr ""
+msgstr "نے منظور کیا"
 
 msgid "approved an earlier version"
-msgstr ""
+msgstr "نے پچھلا ورژن منظور کیا"
 
 msgid "Approved by {current}"
-msgstr ""
+msgstr "{current} نے منظور کیا"
 
 msgid "Are you sure you want to convert this file into a template? The original file will be deleted. This action cannot be undone."
 msgstr "کیا آپ واقعی اس فائل کو ٹیمپلیٹ میں تبدیل کرنا چاہتے ہیں؟ اصل فائل حذف ہو جائے گی۔ یہ عمل واپس نہیں لیا جا سکتا۔"
@@ -1190,7 +1190,7 @@ msgid "Ask"
 msgstr "پوچھیں"
 
 msgid "Ask {login} to look again"
-msgstr ""
+msgstr "{login} سے دوبارہ دیکھنے کو کہیں"
 
 msgid "Ask about the wiki"
 msgstr ""
@@ -1226,28 +1226,28 @@ msgid "Ask the AI chat about this page…"
 msgstr ""
 
 msgid "Ask to look again"
-msgstr ""
+msgstr "دوبارہ دیکھنے کو کہیں"
 
 msgid "asked for changes"
-msgstr ""
+msgstr "نے تبدیلیاں مانگیں"
 
 msgid "asked for changes on an earlier version"
-msgstr ""
+msgstr "نے پچھلے ورژن پر تبدیلیاں مانگیں"
 
 msgid "asked to look again"
-msgstr ""
+msgstr "نے دوبارہ دیکھنے کو کہا"
 
 msgid "Asked to look again."
-msgstr ""
+msgstr "دوبارہ دیکھنے کو کہا گیا۔"
 
 msgid "Asked: {waitingFor}"
 msgstr ""
 
 msgid "asks you to look again at \"{draftTitle}\""
-msgstr ""
+msgstr "آپ سے “{draftTitle}” دوبارہ دیکھنے کو کہہ رہے ہیں"
 
 msgid "asks you to review \"{draftTitle}\""
-msgstr ""
+msgstr "آپ سے “{draftTitle}” کا جائزہ لینے کو کہہ رہے ہیں"
 
 msgid "Asset"
 msgstr "اثاثہ"
@@ -1262,13 +1262,13 @@ msgid "Asset: {title}"
 msgstr "اثاثہ: {title}"
 
 msgid "assistant"
-msgstr ""
+msgstr "اسسٹنٹ"
 
 msgid "assistant for {person}"
-msgstr ""
+msgstr "{person} کا اسسٹنٹ"
 
 msgid "Assistants cannot do this. Ask a person to do it."
-msgstr ""
+msgstr "اسسٹنٹ یہ نہیں کر سکتے۔ کسی شخص سے کروائیں۔"
 
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
@@ -1352,7 +1352,7 @@ msgid "Back to editor"
 msgstr "ایڈیٹر پر واپس"
 
 msgid "Back to the draft"
-msgstr ""
+msgstr "ڈرافٹ پر واپس جائیں"
 
 msgid "Back to the live wiki"
 msgstr ""
@@ -1441,7 +1441,7 @@ msgid "Branch"
 msgstr "برانچ"
 
 msgid "branch {0}"
-msgstr ""
+msgstr "برانچ {0}"
 
 msgid "breadcrumb"
 msgstr "بریڈ کرمب"
@@ -1480,7 +1480,7 @@ msgid "Bulleted list"
 msgstr ""
 
 msgid "by {author}"
-msgstr ""
+msgstr "از {author}"
 
 msgid "By meaning"
 msgstr "معنی کے لحاظ سے"
@@ -1537,13 +1537,13 @@ msgid "Changed in this draft"
 msgstr ""
 
 msgid "Changed pages"
-msgstr ""
+msgstr "بدلے گئے صفحات"
 
 msgid "Changed since your last look"
-msgstr ""
+msgstr "آپ کے پچھلی بار دیکھنے کے بعد بدلا"
 
 msgid "Changed since your last look:"
-msgstr ""
+msgstr "آپ کے پچھلی بار دیکھنے کے بعد بدلا:"
 
 msgid "Changes save automatically to this theme."
 msgstr "تبدیلیاں خودکار طور پر اس تھیم میں محفوظ ہو جاتی ہیں۔"
@@ -1555,7 +1555,7 @@ msgid "Changes saved automatically."
 msgstr "تبدیلیاں خودکار طور پر محفوظ ہو گئیں۔"
 
 msgid "Changes the draft right away"
-msgstr ""
+msgstr "ڈرافٹ فوراً بدل دیتا ہے"
 
 msgid "Changes the page: this line becomes an action item for @{login}."
 msgstr ""
@@ -1610,7 +1610,7 @@ msgid "Checking sign-in status"
 msgstr "سائن اِن کی حالت جانچی جا رہی ہے"
 
 msgid "Checking the review…"
-msgstr ""
+msgstr "جائزہ جانچا جا رہا ہے…"
 
 msgid "Checking your GitHub connection"
 msgstr "آپ کا GitHub کنکشن جانچا جا رہا ہے"
@@ -1820,13 +1820,13 @@ msgid "Comment on selection"
 msgstr "انتخاب پر تبصرہ"
 
 msgid "Comment on this paragraph"
-msgstr ""
+msgstr "اس پیراگراف پر تبصرہ کریں"
 
 msgid "Comment on this selection"
 msgstr "اس انتخاب پر تبصرہ کریں"
 
 msgid "Comment only"
-msgstr ""
+msgstr "صرف تبصرہ"
 
 msgid "Comment thread"
 msgstr ""
@@ -1838,7 +1838,7 @@ msgid "Comment to @{login}"
 msgstr ""
 
 msgid "commented"
-msgstr ""
+msgstr "نے تبصرہ کیا"
 
 msgid "Comments"
 msgstr "تبصرے"
@@ -2120,10 +2120,10 @@ msgid "Could not update sidebar settings"
 msgstr "سائیڈ بار کی ترتیبات تازہ نہیں ہو سکیں"
 
 msgid "Couldn't accept the suggestion."
-msgstr ""
+msgstr "تجویز قبول نہیں ہو سکی۔"
 
 msgid "Couldn't ask for another look."
-msgstr ""
+msgstr "دوبارہ دیکھنے کو نہیں کہا جا سکا۔"
 
 msgid "Couldn't cancel."
 msgstr ""
@@ -2132,7 +2132,7 @@ msgid "Couldn't change the status."
 msgstr ""
 
 msgid "Couldn't change the thread."
-msgstr ""
+msgstr "تھریڈ بدلا نہیں جا سکا۔"
 
 msgid "Couldn't clear the key — please try again."
 msgstr "کلید صاف نہیں ہو سکی — براہِ کرم دوبارہ کوشش کریں۔"
@@ -2165,7 +2165,7 @@ msgid "Couldn't delete template: {error}"
 msgstr "ٹیمپلیٹ حذف نہیں ہو سکا: {error}"
 
 msgid "Couldn't delete the comment."
-msgstr ""
+msgstr "تبصرہ حذف نہیں ہو سکا۔"
 
 msgid "Couldn’t delete this theme. Refresh and try again."
 msgstr "یہ تھیم حذف نہیں کی جا سکی۔ تازہ کر کے دوبارہ کوشش کریں۔"
@@ -2219,7 +2219,7 @@ msgid "Couldn't open document"
 msgstr "دستاویز نہیں کھل سکی"
 
 msgid "Couldn't open it as a draft."
-msgstr ""
+msgstr "اسے ڈرافٹ کے طور پر نہیں کھولا جا سکا۔"
 
 msgid "Couldn't prepare this project for publish."
 msgstr "اس پروجیکٹ کو اشاعت کے لیے تیار نہیں کیا جا سکا۔"
@@ -2267,10 +2267,10 @@ msgid "Couldn't reconnect after server restart"
 msgstr "سرور دوبارہ چلنے کے بعد دوبارہ منسلک نہیں ہو سکا"
 
 msgid "Couldn't reject the suggestion."
-msgstr ""
+msgstr "تجویز مسترد نہیں ہو سکی۔"
 
 msgid "Couldn't reload the changes."
-msgstr ""
+msgstr "تبدیلیاں دوبارہ لوڈ نہیں ہو سکیں۔"
 
 msgid "Couldn't rename template: {0}"
 msgstr "ٹیمپلیٹ کا نام نہیں بدلا جا سکا: {0}"
@@ -2324,19 +2324,19 @@ msgid "Couldn't save the view."
 msgstr ""
 
 msgid "Couldn't save the viewed mark."
-msgstr ""
+msgstr "دیکھا گیا نشان محفوظ نہیں ہو سکا۔"
 
 msgid "Couldn't save your comment."
-msgstr ""
+msgstr "آپ کا تبصرہ محفوظ نہیں ہو سکا۔"
 
 msgid "Couldn't save your review."
 msgstr ""
 
 msgid "Couldn't save your suggestion."
-msgstr ""
+msgstr "آپ کی تجویز محفوظ نہیں ہو سکی۔"
 
 msgid "Couldn't send your reply."
-msgstr ""
+msgstr "آپ کا جواب نہیں بھیجا جا سکا۔"
 
 msgid "Couldn't start a comment here."
 msgstr ""
@@ -2621,7 +2621,7 @@ msgid "Discard draft…"
 msgstr ""
 
 msgid "Discard your comment?"
-msgstr ""
+msgstr "اپنا تبصرہ رد کریں؟"
 
 msgid "Discarded"
 msgstr ""
@@ -2732,7 +2732,7 @@ msgid "Drafts"
 msgstr ""
 
 msgid "Drafts and reviews"
-msgstr ""
+msgstr "ڈرافٹ اور جائزے"
 
 msgid "Drafts are proposed changes that are not live yet. Open one to read or edit it; publish it to make it live for everyone."
 msgstr ""
@@ -2807,7 +2807,7 @@ msgid "Edit {tag}"
 msgstr "{tag} میں ترمیم کریں"
 
 msgid "Edit comment"
-msgstr ""
+msgstr "تبصرہ ترمیم کریں"
 
 msgid "Edit in config file"
 msgstr "کنفیگ فائل میں ترمیم کریں"
@@ -3334,7 +3334,7 @@ msgid "Failed to save content rules — {0}"
 msgstr "مواد کے قواعد محفوظ نہیں ہو سکے — {0}"
 
 msgid "Failed to save the publishing settings: {0}"
-msgstr ""
+msgstr "اشاعت کی ترتیبات محفوظ نہیں ہو سکیں: {0}"
 
 msgid "Failed to save the schema field"
 msgstr "اسکیما کا فیلڈ محفوظ نہیں ہو سکا"
@@ -3475,10 +3475,10 @@ msgid "Find previous match"
 msgstr "پچھلی مماثلت تلاش کریں"
 
 msgid "Finish review"
-msgstr ""
+msgstr "جائزہ مکمل کریں"
 
 msgid "Finish your review"
-msgstr ""
+msgstr "اپنا جائزہ مکمل کریں"
 
 msgid "First file name"
 msgstr "پہلی فائل کا نام"
@@ -3565,7 +3565,7 @@ msgid "Forward-links response did not match expected shape."
 msgstr "باہر جانے والے لنکس کا جواب متوقع ساخت سے میل نہیں کھایا۔"
 
 msgid "from a fork"
-msgstr ""
+msgstr "فورک سے"
 
 msgid "From template"
 msgstr "ٹیمپلیٹ سے"
@@ -3738,7 +3738,7 @@ msgid "Go to line {0} in {1}"
 msgstr "{1} میں سطر {0} پر جائیں"
 
 msgid "Go to the open thread"
-msgstr ""
+msgstr "کھلے تھریڈ پر جائیں"
 
 msgid "Good"
 msgstr "اچھا"
@@ -4218,7 +4218,7 @@ msgid "Keep track of the people and companies you work with and the meetings you
 msgstr "ان لوگوں اور کمپنیوں کا حساب رکھیں جن کے ساتھ آپ کام کرتے ہیں اور ان کے ساتھ ہونے والی ملاقاتوں کا۔ یہ یاد رکھنے کے لیے مفید کہ کوئی کون ہے، آپ اسے کیسے جانتے ہیں، اور آخری بار کس بارے میں بات ہوئی تھی۔"
 
 msgid "Keep writing"
-msgstr ""
+msgstr "لکھنا جاری رکھیں"
 
 msgid "Keep: {title}"
 msgstr ""
@@ -4929,13 +4929,13 @@ msgid "New property name"
 msgstr "نئی خصوصیت کا نام"
 
 msgid "New review comment"
-msgstr ""
+msgstr "نیا جائزہ تبصرہ"
 
 msgid "New schema"
 msgstr "نیا اسکیما"
 
 msgid "New suggested change"
-msgstr ""
+msgstr "نئی تجویز کردہ تبدیلی"
 
 msgid "New tab"
 msgstr "نیا ٹیب"
@@ -4956,7 +4956,7 @@ msgid "Next Monday"
 msgstr ""
 
 msgid "Next page"
-msgstr ""
+msgstr "اگلا صفحہ"
 
 msgid "Next slide"
 msgstr ""
@@ -5118,13 +5118,13 @@ msgid "No mirror source blocks in {docName}"
 msgstr ""
 
 msgid "No open review threads"
-msgstr ""
+msgstr "کوئی کھلا جائزہ تھریڈ نہیں"
 
 msgid "No open threads on this page."
-msgstr ""
+msgstr "اس صفحے پر کوئی کھلا تھریڈ نہیں۔"
 
 msgid "No open threads on this page. Hover a changed paragraph or select words to comment."
-msgstr ""
+msgstr "اس صفحے پر کوئی کھلا تھریڈ نہیں۔ تبصرے کے لیے بدلے گئے پیراگراف پر ہوور کریں یا الفاظ منتخب کریں۔"
 
 msgid "No Outgoing"
 msgstr "کوئی جانے والا نہیں"
@@ -5241,13 +5241,13 @@ msgid "No value"
 msgstr ""
 
 msgid "No verdict. {author} sees your comments."
-msgstr ""
+msgstr "کوئی فیصلہ نہیں۔ {author} آپ کے تبصرے دیکھتے ہیں۔"
 
 msgid "No workspace"
 msgstr "کوئی ورک اسپیس نہیں"
 
 msgid "Nobody has approved it yet"
-msgstr ""
+msgstr "ابھی تک کسی نے منظور نہیں کیا"
 
 msgid "Nobody has mentioned you yet. Mentions in comments and action items show up here."
 msgstr ""
@@ -5295,7 +5295,7 @@ msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most 
 msgstr "<0>{endpointHost}</0> جیسے loopback اینڈ پوائنٹ کے لیے ضروری نہیں — زیادہ تر مقامی سرورز اسے نظر انداز کرتے ہیں۔ صرف اسی صورت شامل کریں جب آپ کے سرور کو درکار ہو۔"
 
 msgid "Not yet on {host}"
-msgstr ""
+msgstr "ابھی {host} پر نہیں"
 
 msgid "Note"
 msgstr ""
@@ -5370,7 +5370,7 @@ msgid "On — your search queries and the text of matching pages are sent to you
 msgstr "فعال — آپ کے تلاش استفسارات اور مماثل صفحات کا متن ایمبیڈنگز شمار کرنے کے لیے آپ کے ایمبیڈنگز فراہم کنندہ (طے شدہ طور پر OpenAI) کو بھیجے جاتے ہیں۔"
 
 msgid "on {host}"
-msgstr ""
+msgstr "{host} پر"
 
 msgid "On {host}"
 msgstr "{host} پر"
@@ -5382,7 +5382,7 @@ msgid "On the root index, okf_version is written as a quoted string like \"0.2\"
 msgstr "روٹ انڈیکس پر، okf_version کو \"0.2\" کی طرح کوٹڈ سٹرنگ کے طور پر لکھا جاتا ہے۔ بغیر حوالہ، YAML اسے ایک نمبر کے طور پر پڑھتا ہے اور 0.10 خاموشی سے 0.1 بن جاتا ہے۔"
 
 msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
-msgstr ""
+msgstr "صرف ڈرافٹ کے موجودہ ورژن کی منظوریاں گنی جاتی ہیں۔ کم ہوں تو اشاعت مسترد کر دی جاتی ہے، جب تک شائع کرنے والا شخص پھر بھی شائع کریں نہ چنے؛ اسسٹنٹ کبھی نہیں کر سکتے۔ جب کوئی درکار نہ ہو تو اشاعت کا ڈائیلاگ صرف خبردار کرتا ہے۔"
 
 msgid "Only collaborators"
 msgstr "صرف ساتھی"
@@ -5457,7 +5457,7 @@ msgid "Open agents"
 msgstr "ایجنٹس کھولیں"
 
 msgid "Open as draft"
-msgstr ""
+msgstr "ڈرافٹ کے طور پر کھولیں"
 
 msgid "Open board"
 msgstr "بورڈ کھولیں"
@@ -5520,10 +5520,10 @@ msgid "Open preview when agent edits"
 msgstr "ایجنٹ کی ترمیم پر پیش منظر کھولیں"
 
 msgid "Open review threads are not copied into the page."
-msgstr ""
+msgstr "کھلے جائزہ تھریڈ صفحے میں کاپی نہیں ہوتے۔"
 
 msgid "Open review threads stay on the closed pull request. They are not copied into the page."
-msgstr ""
+msgstr "کھلے جائزہ تھریڈ بند پل ریکویسٹ پر رہتے ہیں۔ وہ صفحے میں کاپی نہیں ہوتے۔"
 
 msgid "Open settings"
 msgstr "ترتیبات کھولیں"
@@ -5547,7 +5547,7 @@ msgid "Open the page at this mention"
 msgstr ""
 
 msgid "Open the review."
-msgstr ""
+msgstr "جائزہ کھولیں۔"
 
 msgid "Open this document in the editor and collapse the graph."
 msgstr "یہ دستاویز ایڈیٹر میں کھولیں اور گراف سکیڑ دیں۔"
@@ -5622,10 +5622,10 @@ msgid "Out"
 msgstr ""
 
 msgid "Outdated: the passage changed"
-msgstr ""
+msgstr "پرانا: حصہ بدل گیا"
 
 msgid "Outdated: this passage is no longer in the draft"
-msgstr ""
+msgstr "پرانا: یہ حصہ اب ڈرافٹ میں نہیں ہے"
 
 msgid "Outdent"
 msgstr ""
@@ -5923,7 +5923,7 @@ msgid "Previous match"
 msgstr "پچھلی مماثلت"
 
 msgid "Previous page"
-msgstr ""
+msgstr "پچھلا صفحہ"
 
 msgid "Previous slide"
 msgstr ""
@@ -5992,13 +5992,13 @@ msgid "Propose changes to this page…"
 msgstr ""
 
 msgid "Proposed on {host}"
-msgstr ""
+msgstr "{host} پر تجویز کردہ"
 
 msgid "Proposed on {host} from another repository. You can comment and give a verdict here; the changes stay review only."
-msgstr ""
+msgstr "کسی دوسری ریپوزٹری سے {host} پر تجویز کردہ۔ آپ یہاں تبصرہ کر سکتے اور فیصلہ دے سکتے ہیں؛ تبدیلیاں صرف جائزے کے لیے رہتی ہیں۔"
 
 msgid "Proposed on {host}. You can comment and give a verdict here; open it as a draft to change or publish it."
-msgstr ""
+msgstr "{host} پر تجویز کردہ۔ آپ یہاں تبصرہ کر سکتے اور فیصلہ دے سکتے ہیں؛ بدلنے یا شائع کرنے کے لیے اسے ڈرافٹ کے طور پر کھولیں۔"
 
 msgid "Protected branch — cannot push"
 msgstr "محفوظ برانچ — پُش نہیں ہو سکتا"
@@ -6022,7 +6022,7 @@ msgid "Publish \"{0}\"?"
 msgstr ""
 
 msgid "Publish anyway"
-msgstr ""
+msgstr "پھر بھی شائع کریں"
 
 msgid "Publish to GitHub"
 msgstr "GitHub پر شائع کریں"
@@ -6040,10 +6040,10 @@ msgid "Published or discarded"
 msgstr ""
 
 msgid "Publishing"
-msgstr ""
+msgstr "اشاعت"
 
 msgid "Publishing settings not yet loaded. Try again in a moment."
-msgstr ""
+msgstr "اشاعت کی ترتیبات ابھی لوڈ نہیں ہوئیں۔ تھوڑی دیر میں دوبارہ کوشش کریں۔"
 
 msgid "Publishing..."
 msgstr "شائع کیا جا رہا ہے..."
@@ -6061,7 +6061,7 @@ msgid "Pull brings in"
 msgstr "کھینچنے سے آئے گا"
 
 msgid "Pull requests opened on {host} that change pages"
-msgstr ""
+msgstr "{host} پر کھولی گئی پل ریکویسٹ جو صفحات بدلتی ہیں"
 
 msgid "Pulled {pulled}"
 msgstr "{pulled} کھینچا گیا"
@@ -6202,10 +6202,10 @@ msgid "Redo"
 msgstr "دوبارہ کریں"
 
 msgid "Reject"
-msgstr ""
+msgstr "مسترد کریں"
 
 msgid "Rejected by {decider}"
-msgstr ""
+msgstr "{decider} نے مسترد کیا"
 
 msgid "Relation {name}, {uses}"
 msgstr ""
@@ -6319,7 +6319,7 @@ msgid "Rendered"
 msgstr "رینڈر شدہ"
 
 msgid "Reopen"
-msgstr ""
+msgstr "دوبارہ کھولیں"
 
 msgid "Reopen this window to sign in with your browser"
 msgstr "اپنے براؤزر سے سائن اِن کرنے کے لیے یہ ونڈو دوبارہ کھولیں"
@@ -6367,7 +6367,7 @@ msgid "Reply"
 msgstr ""
 
 msgid "Reply, also posted on {host}"
-msgstr ""
+msgstr "جواب دیں، {host} پر بھی پوسٹ ہوگا"
 
 msgid "Report an issue"
 msgstr ""
@@ -6400,7 +6400,7 @@ msgid "Request failed (HTTP {status})."
 msgstr ""
 
 msgid "requested"
-msgstr ""
+msgstr "درخواست کی گئی"
 
 msgctxt "settings search keyword"
 msgid "requests"
@@ -6458,7 +6458,7 @@ msgid "Resolve the conflict on {files}, +{overflow} more before deleting."
 msgstr "حذف کرنے سے پہلے {files} اور مزید {overflow} فائلوں کا تنازع حل کریں۔"
 
 msgid "Resolved by {resolver}"
-msgstr ""
+msgstr "{resolver} نے حل کیا"
 
 msgid "Resolving deltas"
 msgstr "ڈیلٹا حل کیے جا رہے ہیں"
@@ -6515,28 +6515,28 @@ msgid "Review"
 msgstr "جائزہ لیں"
 
 msgid "Review “{title}”"
-msgstr ""
+msgstr "“{title}” کا جائزہ"
 
 msgid "Review checks"
-msgstr ""
+msgstr "جائزے کی جانچ"
 
 msgid "Review comments can't be loaded right now. You can still read the changes."
-msgstr ""
+msgstr "جائزہ تبصرے ابھی لوڈ نہیں ہو سکتے۔ آپ پھر بھی تبدیلیاں پڑھ سکتے ہیں۔"
 
 msgid "review only: changes come from another repository"
-msgstr ""
+msgstr "صرف جائزہ: تبدیلیاں کسی دوسری ریپوزٹری سے آتی ہیں"
 
 msgid "Review thread"
-msgstr ""
+msgstr "جائزہ تھریڈ"
 
 msgid "Review threads"
-msgstr ""
+msgstr "جائزہ تھریڈ"
 
 msgid "Review threads · {openCount} open"
-msgstr ""
+msgstr "جائزہ تھریڈ · {openCount} کھلے"
 
 msgid "Reviewers"
-msgstr ""
+msgstr "جائزہ لینے والے"
 
 msgid "Role"
 msgstr "کردار"
@@ -6626,7 +6626,7 @@ msgid "Saving…"
 msgstr ""
 
 msgid "Say what should change"
-msgstr ""
+msgstr "بتائیں کیا بدلنا چاہیے"
 
 msgid "schema {deleteTarget}"
 msgstr "اسکیما {deleteTarget}"
@@ -6785,7 +6785,7 @@ msgid "Selected in graph"
 msgstr "گراف میں منتخب"
 
 msgid "Selected text"
-msgstr ""
+msgstr "منتخب متن"
 
 msgid "Selected: {innermostLabel}"
 msgstr "منتخب: {innermostLabel}"
@@ -7304,25 +7304,25 @@ msgid "Subscriptions aren't available right now."
 msgstr "رکنیتیں ابھی دستیاب نہیں۔"
 
 msgid "Suggest"
-msgstr ""
+msgstr "تجویز دیں"
 
 msgid "Suggest a change"
-msgstr ""
+msgstr "تبدیلی تجویز کریں"
 
 msgid "Suggest changes on the new text only"
-msgstr ""
+msgstr "تبدیلیاں صرف نئے متن پر تجویز کریں"
 
 msgid "suggested a change"
-msgstr ""
+msgstr "نے تبدیلی تجویز کی"
 
 msgid "Suggested change."
-msgstr ""
+msgstr "تجویز کردہ تبدیلی۔"
 
 msgid "Suggested wording"
-msgstr ""
+msgstr "تجویز کردہ الفاظ"
 
 msgid "Suggestion accepted"
-msgstr ""
+msgstr "تجویز قبول کر لی گئی"
 
 msgid "Suggestion menu navigation"
 msgstr "تجاویز کے مینو میں نیویگیشن"
@@ -7331,7 +7331,7 @@ msgid "Suggestion menu open"
 msgstr "تجاویز کا مینو کھلا ہے"
 
 msgid "Suggestion rejected"
-msgstr ""
+msgstr "تجویز مسترد کر دی گئی"
 
 msgid "Swap file sidebar and document panel"
 msgstr "فائل سائیڈ بار اور دستاویز کے پینل کی جگہ بدلیں"
@@ -7604,7 +7604,7 @@ msgid "The code has expired. Ask for a new one."
 msgstr ""
 
 msgid "The comment you are writing has not been saved."
-msgstr ""
+msgstr "جو تبصرہ آپ لکھ رہے ہیں وہ محفوظ نہیں ہوا۔"
 
 msgid "The confirmation mail could not be sent. Check the address and try again."
 msgstr ""
@@ -7622,13 +7622,13 @@ msgid "the doc {0}"
 msgstr "دستاویز {0}"
 
 msgid "The draft changed since then."
-msgstr ""
+msgstr "تب سے ڈرافٹ بدل گیا ہے۔"
 
 msgid "The draft could not be opened right now. Try again in a moment."
 msgstr ""
 
 msgid "The draft has not changed since then."
-msgstr ""
+msgstr "تب سے ڈرافٹ نہیں بدلا۔"
 
 msgid "The draft now includes the latest live wiki."
 msgstr ""
@@ -7703,7 +7703,7 @@ msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
 
 msgid "The passage changed, so this suggestion can no longer be applied."
-msgstr ""
+msgstr "حصہ بدل گیا ہے، اس لیے یہ تجویز اب لاگو نہیں ہو سکتی۔"
 
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "پیش منظر ان وسائل کو روکتا ہے جو اس کے سیکیورٹی قواعد پر پورے نہ اتریں (مثلاً سادہ http:// والے URLs، یا وہ کوڈ جو eval استعمال کرے)۔ اوپر کا مواد نامکمل رینڈر ہو سکتا ہے۔"
@@ -7751,7 +7751,7 @@ msgid "The repository's size could not be read."
 msgstr ""
 
 msgid "The review could not be read. Publishing still checks the approvals this wiki needs."
-msgstr ""
+msgstr "جائزہ پڑھا نہیں جا سکا۔ اشاعت پھر بھی وہ منظوریاں جانچتی ہے جو اس وکی کو درکار ہیں۔"
 
 msgid "The same text changed in both places"
 msgstr ""
@@ -8057,7 +8057,7 @@ msgid "This wiki has more pages than a view can show; the list is cut off."
 msgstr ""
 
 msgid "This wiki needs more approvals of the current version before publishing."
-msgstr ""
+msgstr "شائع کرنے سے پہلے اس وکی کو موجودہ ورژن کی مزید منظوریاں درکار ہیں۔"
 
 msgid "This window can't store a token — open Settings from the main app window."
 msgstr "یہ ونڈو ٹوکن محفوظ نہیں کر سکتی — ایپ کی مرکزی ونڈو سے ترتیبات کھولیں۔"
@@ -8530,7 +8530,7 @@ msgid "View only"
 msgstr "صرف دیکھنے کے لیے"
 
 msgid "Viewed: {label}"
-msgstr ""
+msgstr "دیکھا گیا: {label}"
 
 msgid "Views"
 msgstr ""
@@ -8575,7 +8575,7 @@ msgid "Waiting for authorization"
 msgstr "اجازت کا انتظار ہے"
 
 msgid "Waiting for me"
-msgstr ""
+msgstr "میرا انتظار"
 
 msgid "Waiting for someone to check"
 msgstr ""
@@ -8599,7 +8599,7 @@ msgid "We’ll create a safe theme ID from this name."
 msgstr "ہم اس نام سے ایک محفوظ تھیم ID بنائیں گے۔"
 
 msgid "What a draft needs before it goes live."
-msgstr ""
+msgstr "لائیو ہونے سے پہلے ڈرافٹ کو کیا درکار ہے۔"
 
 msgid "What gets created"
 msgstr "کیا بنتا ہے"
@@ -8704,7 +8704,7 @@ msgid "Wrap long lines in the markdown source editor."
 msgstr "Markdown سورس ایڈیٹر میں لمبی سطریں لپیٹیں۔"
 
 msgid "Write a comment. Type @ to mention someone."
-msgstr ""
+msgstr "تبصرہ لکھیں۔ کسی کا ذکر کرنے کے لیے @ ٹائپ کریں۔"
 
 msgid "Write a reply. Type @ to mention someone."
 msgstr ""
@@ -8731,10 +8731,10 @@ msgid "yesterday"
 msgstr "کل"
 
 msgid "you"
-msgstr ""
+msgstr "آپ"
 
 msgid "You are fine with publishing this draft."
-msgstr ""
+msgstr "آپ اس ڈرافٹ کو شائع کرنے پر راضی ہیں۔"
 
 msgid "You are here"
 msgstr ""
@@ -8770,22 +8770,22 @@ msgid "You have no recent edits on this page, or someone else edited it after yo
 msgstr ""
 
 msgid "You left {comments} and {suggestions}. They are already visible to {author}."
-msgstr ""
+msgstr "آپ نے {comments} اور {suggestions} چھوڑے۔ {author} انہیں پہلے ہی دیکھ سکتے ہیں۔"
 
 msgid "You left {comments}. They are already visible to {author}."
-msgstr ""
+msgstr "آپ نے {comments} چھوڑے۔ {author} انہیں پہلے ہی دیکھ سکتے ہیں۔"
 
 msgid "You left {suggestions}. They are already visible to {author}."
-msgstr ""
+msgstr "آپ نے {suggestions} چھوڑیں۔ {author} انہیں پہلے ہی دیکھ سکتے ہیں۔"
 
 msgid "You left no comments. {author} sees your verdict and note."
-msgstr ""
+msgstr "آپ نے کوئی تبصرہ نہیں چھوڑا۔ {author} آپ کا فیصلہ اور نوٹ دیکھتے ہیں۔"
 
 msgid "You modified <0>{filePath}</0> locally, but it was deleted upstream."
 msgstr "آپ نے <0>{filePath}</0> میں مقامی طور پر ترمیم کی، مگر اپ سٹریم یہ حذف ہو گئی۔"
 
 msgid "You wrote this draft, so you can't give it a review. Ask someone else to review it."
-msgstr ""
+msgstr "یہ ڈرافٹ آپ نے لکھا ہے، اس لیے آپ اس کا جائزہ نہیں لے سکتے۔ کسی اور سے جائزہ لینے کو کہیں۔"
 
 msgid "You're pushing more often than you check for updates. If others write to this repo too, pushes will often have to pull and try again."
 msgstr "آپ اپ ڈیٹس دیکھنے سے زیادہ بار پُش کر رہے ہیں۔ اگر اس ریپو میں دوسرے لوگ بھی لکھتے ہیں، تو پُش کو اکثر پہلے تبدیلیاں کھینچ کر دوبارہ کوشش کرنی پڑے گی۔"
@@ -8809,7 +8809,7 @@ msgid "Your chats (kept {0} days)"
 msgstr ""
 
 msgid "Your comments are already sent."
-msgstr ""
+msgstr "آپ کے تبصرے پہلے ہی بھیجے جا چکے ہیں۔"
 
 msgid "Your current version is saved first, so this is reversible."
 msgstr "آپ کا موجودہ ورژن پہلے محفوظ ہو جاتا ہے، اس لیے یہ واپس لیا جا سکتا ہے۔"
@@ -8851,7 +8851,7 @@ msgid "Your repositories"
 msgstr "آپ کی ریپازٹریز"
 
 msgid "your review is requested"
-msgstr ""
+msgstr "آپ کے جائزے کی درخواست ہے"
 
 msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
 msgstr "آپ کے تلاش استفسارات اور مماثل صفحات کا مکمل متن ایمبیڈنگز شمار کرنے کے لیے آپ کے ایمبیڈنگز فراہم کنندہ (طے شدہ طور پر OpenAI) کو بھیجے جاتے ہیں۔"
@@ -8875,7 +8875,7 @@ msgid "Your user settings could not be read"
 msgstr "آپ کی صارف ترتیبات پڑھی نہیں جا سکیں"
 
 msgid "Your verdict"
-msgstr ""
+msgstr "آپ کا فیصلہ"
 
 msgid "Your version"
 msgstr ""
