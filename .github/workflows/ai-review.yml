@@ -2,38 +2,70 @@ name: AI PR Review
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+        type: number
+      provider:
+        description: Which reviewer
+        required: true
+        type: choice
+        options: [anthropic, mistral, both]
+        default: anthropic
 
 permissions: {}
 
-concurrency:
-  group: ai-review-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
-  review:
-    name: AI review (${{ matrix.name }})
+  mistral:
+    name: AI review (Mistral)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
       pull-requests: write
+    concurrency:
+      group: ai-review-mistral-${{ github.event.pull_request.number || inputs.pr }}
+      cancel-in-progress: true
     if: >-
-      !github.event.pull_request.draft &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) &&
-      github.event.pull_request.user.type != 'Bot'
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - provider: mistral
-            name: Mistral
-          - provider: anthropic
-            name: Claude
+      (github.event_name == 'workflow_dispatch' && inputs.provider != 'anthropic') ||
+      (github.event_name == 'pull_request' &&
+       github.event.action != 'labeled' &&
+       !github.event.pull_request.draft &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) &&
+       github.event.pull_request.user.type != 'Bot')
     steps:
-      - uses: docdru/ai-review@526f9340fcb86535662b925aceaa8a3f5e8e8bba
+      - uses: docdru/ai-review@82edfd4363168a419154bd5d1c89c211d2e670b8
         with:
-          provider: ${{ matrix.provider }}
-          mistral-api-key: ${{ matrix.provider == 'mistral' && secrets.MISTRAL_API_KEY || '' }}
-          anthropic-api-key: ${{ matrix.provider == 'anthropic' && secrets.ANTHROPIC_API_KEY || '' }}
+          provider: mistral
+          pr-number: ${{ github.event.pull_request.number || inputs.pr }}
+          mistral-api-key: ${{ secrets.MISTRAL_API_KEY }}
+
+  claude:
+    name: AI review (Claude)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    concurrency:
+      group: ai-review-claude-${{ github.event.pull_request.number || inputs.pr }}
+      cancel-in-progress: true
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.provider != 'mistral') ||
+      (github.event_name == 'pull_request' &&
+       (github.event.action == 'opened' || github.event.action == 'ready_for_review' ||
+        (github.event.action == 'labeled' && github.event.label.name == 'ai-review')) &&
+       !github.event.pull_request.draft &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) &&
+       github.event.pull_request.user.type != 'Bot')
+    steps:
+      - uses: docdru/ai-review@82edfd4363168a419154bd5d1c89c211d2e670b8
+        with:
+          provider: anthropic
+          pr-number: ${{ github.event.pull_request.number || inputs.pr }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -27,9 +27,6 @@ reference_docs = [
   { path = "AGENTS.md", role = "binding project rules for contributors and agents", max_chars = 40_000 },
   { path = "CONTRIBUTING.md", role = "pull request rules, naming rules and what CI runs", max_chars = 60_000 },
   { path = "DEPLOY.md", role = "operator documentation: settings and environment variables", max_chars = 80_000 },
-  { path = "plans/wikis-and-hosts.md", role = "plan of the wikis-hosts branch: decisions, requirements R1-R18, host interface, order", max_chars = 60_000 },
-  { path = "plans/one-front-door.md", role = "plan of the hosts-one-door branch: one front door for several Git hosts, owner's decisions, requirements S1-S9, blocks B0-B9, findings", max_chars = 40_000 },
-  { path = "plans/one-mode.md", role = "plan of the one-mode branch: one mode (always the front door), every host in GITQUIRE_HOSTS, old settings refused, requirements O1-O9, blocks, findings and assumptions", max_chars = 40_000 },
   { path = "plans/review-map.md", role = "review map: which module owns what, contract files, seams where one wiki leaks into another or work is lost", max_chars = 60_000 },
 ]
 
@@ -42,6 +39,11 @@ generated_files = [
   "packages/core/src/schema-snapshot.json",
 ]
 generated_suffixes = [".po"]
+
+[reviewers.anthropic]
+model = "claude-sonnet-5-5"
+context_tokens = 200_000
+related.max_chars = 60_000
 
 [related]
 tests = true
@@ -126,11 +128,10 @@ key = "plan"
 title = "🗺️ Plan consistency"
 reference = true
 checklist = """
-does the change match plans/one-mode.md (requirements O1-O9 and its
-assumptions) and the earlier plans plans/wikis-and-hosts.md (R1-R18) and
-plans/one-front-door.md (S1-S9)? Does it implement what the pull request's
-"Context for the reviewer" says it implements, and does plans/review-map.md
-still describe the modules and seams the change touches?"""
+does the change implement what the pull request's "Context for the reviewer"
+says it implements, and what a plan in plans/ that the pull request names or
+changes requires? Does plans/review-map.md still describe the modules and
+seams the change touches?"""
 
 [[sections]]
 key = "switched_off"
