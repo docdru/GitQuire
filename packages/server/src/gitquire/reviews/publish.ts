@@ -5,7 +5,13 @@ import { parseDocument } from 'yaml';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
 import type { DraftRecord } from '../drafts/model.ts';
 import { DraftError } from '../drafts/service.ts';
-import { type HostReviewApi, hostBody, markersIn } from './host.ts';
+import {
+  type HostReviewApi,
+  hostBody,
+  markersIn,
+  type ReviewSubject,
+  reviewSubject,
+} from './host.ts';
 import type { StoredReviewThread, Verdict } from './model.ts';
 
 export const PUBLISHED_MARKER = 'published';
@@ -114,7 +120,11 @@ function count(n: number, one: string, other: string): string {
   return `${n} ${n === 1 ? one : other}`;
 }
 
-export function publishSummary(checks: PublishChecks, overridden: boolean): string {
+export function publishSummary(
+  checks: PublishChecks,
+  overridden: boolean,
+  subject: ReviewSubject = 'draft',
+): string {
   const lines: string[] = [];
   if (checks.approvals.length > 0) lines.push(`- Approved by ${people(checks.approvals)}.`);
   if (checks.staleApprovals.length > 0) {
@@ -127,7 +137,7 @@ export function publishSummary(checks: PublishChecks, overridden: boolean): stri
   const earlier = checks.changes.filter((entry) => entry.stale).map((entry) => entry.login);
   if (current.length > 0) lines.push(`- Asked for changes: ${people(current)}.`);
   if (earlier.length > 0) {
-    lines.push(`- Asked for changes before the draft last changed: ${people(earlier)}.`);
+    lines.push(`- Asked for changes before the ${subject} last changed: ${people(earlier)}.`);
   }
   const unresolved = checks.openThreads + checks.outdatedThreads;
   if (unresolved > 0) {
@@ -142,7 +152,7 @@ export function publishSummary(checks: PublishChecks, overridden: boolean): stri
       `- Published without the ${count(checks.required, 'approval', 'approvals')} this wiki asks for (${checks.approvals.length} given).`,
     );
   }
-  return `Published this draft to the live wiki.\n\n${lines.join('\n')}`;
+  return `Published this ${subject} to the live wiki.\n\n${lines.join('\n')}`;
 }
 
 export function createPublishing(deps: PublishingDeps): Publishing {
@@ -205,9 +215,8 @@ export function createPublishing(deps: PublishingDeps): Publishing {
     }
     const api = deps.api;
     if (api === undefined || decision.pull === undefined) return;
-    const body = hostBody(user.login, publishSummary(decision.checks, decision.overridden), [
-      PUBLISHED_MARKER,
-    ]);
+    const summary = publishSummary(decision.checks, decision.overridden, reviewSubject(draft));
+    const body = hostBody(user.login, summary, [PUBLISHED_MARKER]);
     await post(api, decision.pull, body, draft.slug);
   }
 

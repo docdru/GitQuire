@@ -350,6 +350,7 @@ export function createForgejoReviews(
     ranges: false,
     fileComments: false,
     hostTracksThreads: false,
+    suggestionBlocks: false,
     diff,
     postThread,
     reply,
