@@ -8,6 +8,7 @@ import { DraftError, type DraftService } from '../drafts/service.ts';
 import { hostNames } from '../host/names.ts';
 import type { Mention } from '../mentions.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
+import { suggestionInPlace } from './anchors.ts';
 import {
   type AnchorInput,
   newId,
@@ -452,15 +453,22 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     if (thread.anchor.side !== 'new') throw outdated();
     const coAuthor = suggesterOf(thread, actor);
     const by = thread.comments[0]?.login;
+    let seen: string | undefined;
     const outcome = await drafts.replaceInPage(thread.draft, {
       path: thread.path,
       by: actor.user,
       ...(coAuthor === undefined ? {} : { coAuthor }),
-      locate: (text) => locatePassage(text, thread.anchor),
+      locate: (text) => {
+        seen = text;
+        return locatePassage(text, thread.anchor);
+      },
       replace: suggestion.replace,
       summary: `Accept ${by === undefined ? 'a' : `@${by}'s`} suggestion on ${thread.path}`,
     });
-    if (outcome.kind === 'outdated') throw outdated();
+    if (outcome.kind === 'outdated') {
+      if (seen !== undefined && suggestionInPlace(seen, thread.anchor, suggestion.replace)) return;
+      throw outdated();
+    }
     if (outcome.kind === 'failed') {
       throw new DraftError(409, 'suggestion-failed', outcome.message);
     }

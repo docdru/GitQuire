@@ -203,7 +203,7 @@ function hostHelp(input: AddWikiInput): string {
   const who = input.canAdd
     ? ''
     : ' On this server only server administrators add wikis; ask one of them.';
-  return `<p class="muted">Listed are the repositories you administer that ${bot} can reach. To add one, make that account an administrator of the repository. Then a server administrator signs in to ${escapeHtml(input.label)} as that account, creates a token limited to the repository with the <code>write:repository</code> permission, and enters it here.${who} Then ${reload}.${kept}</p>`;
+  return `<p class="muted">Listed are the repositories you administer that ${bot} can reach. To add one, make that account an administrator of the repository. Then a server administrator signs in to ${escapeHtml(input.label)} as that account, creates a token limited to the repository with the <code>write:repository</code> and <code>write:issue</code> permissions, and enters it here.${who} Then ${reload}.${kept}</p>`;
 }
 
 export function addWikiBody(input: AddWikiInput): string {

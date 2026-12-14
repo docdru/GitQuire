@@ -217,6 +217,28 @@ describe('accepting a suggestion without an open editor', () => {
   });
 });
 
+describe('accepting a suggestion that is already in the page', () => {
+  it('marks it accepted without changing the page again', async () => {
+    const { slug, dir, thread } = await suggested();
+    writeFileSync(join(dir, 'hello.md'), CHANGED.replace('changed', 'improved'));
+    git(['-c', 'user.name=C', '-c', 'user.email=c@example.com', 'commit', '-qam', 'commit'], dir);
+    const head = git(['rev-parse', 'HEAD'], dir);
+    const decided = await reviews.decideSuggestion(slug, thread.id, alice, 'accept');
+    expect(decided.suggestion).toMatchObject({ status: 'accepted', decidedBy: 'alice' });
+    expect(decided.resolved?.by).toBe('alice');
+    expect(git(['rev-parse', 'HEAD'], dir)).toBe(head);
+    expect(page(dir)).toBe(CHANGED.replace('changed', 'improved'));
+  });
+
+  it('still answers suggestion-outdated when the passage was rewritten some other way', async () => {
+    const { slug, dir, thread } = await suggested();
+    writeFileSync(join(dir, 'hello.md'), CHANGED.replace('changed', 'reworded'));
+    await expect(reviews.decideSuggestion(slug, thread.id, alice, 'accept')).rejects.toMatchObject({
+      code: 'suggestion-outdated',
+    });
+  });
+});
+
 describe('accepting a suggestion while the draft is open in an editor', () => {
   it('sends the edit through the draft process as the accepting person', async () => {
     const { slug, dir, thread } = await suggested();

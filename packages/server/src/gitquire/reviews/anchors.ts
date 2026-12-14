@@ -104,44 +104,87 @@ function occurrences(haystack: string, needle: string): number[] {
   return found;
 }
 
-function bestMatch(
-  text: string,
-  quote: string,
-  prefix: string,
-  suffix: string,
-): { start: number; end: number } | undefined {
-  let best: { start: number; end: number; score: number } | undefined;
-  for (const at of occurrences(text, quote)) {
-    const score =
-      commonSuffix(text.slice(Math.max(0, at - prefix.length), at), prefix) +
-      commonPrefix(text.slice(at + quote.length, at + quote.length + suffix.length), suffix);
+interface Match {
+  start: number;
+  end: number;
+  before: number;
+  after: number;
+  score: number;
+  count: number;
+}
+
+function bestMatch(text: string, quote: string, prefix: string, suffix: string): Match | undefined {
+  let best: Match | undefined;
+  const found = occurrences(text, quote);
+  for (const at of found) {
+    const before = commonSuffix(text.slice(Math.max(0, at - prefix.length), at), prefix);
+    const after = commonPrefix(
+      text.slice(at + quote.length, at + quote.length + suffix.length),
+      suffix,
+    );
+    const score = before + after;
     if (best === undefined || score > best.score) {
-      best = { start: at, end: at + quote.length, score };
+      best = { start: at, end: at + quote.length, before, after, score, count: found.length };
     }
   }
   return best;
 }
 
+interface Found {
+  start: number;
+  end: number;
+  context: boolean;
+  score: number;
+}
+
+const CONTEXT_NEEDED = 16;
+
+function contextFits(match: Match, prefix: string, suffix: string): boolean {
+  if (prefix === '' && suffix === '') return match.count === 1;
+  return (
+    (prefix !== '' && match.before >= Math.min(prefix.length, CONTEXT_NEEDED)) ||
+    (suffix !== '' && match.after >= Math.min(suffix.length, CONTEXT_NEEDED))
+  );
+}
+
 function quoteOffsets(
   text: string,
   anchor: { quote: string; prefix: string; suffix: string },
-): { start: number; end: number } | undefined {
+): Found | undefined {
   const exact = bestMatch(text, anchor.quote, anchor.prefix, anchor.suffix);
-  if (exact !== undefined) return exact;
+  if (exact !== undefined) {
+    return {
+      start: exact.start,
+      end: exact.end,
+      context: contextFits(exact, anchor.prefix, anchor.suffix),
+      score: exact.score,
+    };
+  }
   const source = normalized(text);
   const quote = normalized(anchor.quote).text.trim();
   if (quote === '') return undefined;
-  const loose = bestMatch(
-    source.text,
-    quote,
-    normalized(anchor.prefix).text,
-    normalized(anchor.suffix).text,
-  );
+  const prefix = normalized(anchor.prefix).text;
+  const suffix = normalized(anchor.suffix).text;
+  const loose = bestMatch(source.text, quote, prefix, suffix);
   if (loose === undefined) return undefined;
   const start = source.offsets[loose.start];
   const last = source.offsets[loose.end - 1];
   if (start === undefined || last === undefined) return undefined;
-  return { start, end: last + 1 };
+  return {
+    start,
+    end: last + 1,
+    context: contextFits(loose, prefix, suffix),
+    score: loose.score,
+  };
+}
+
+function linesOf(text: string, found: { start: number; end: number }): LineRange {
+  const first = lineAt(text, found.start);
+  const last = lineAt(text, Math.max(found.start, found.end - 1));
+  const paragraphs = paragraphRanges(text);
+  const from = paragraphs.find(([a, b]) => a <= first && first <= b)?.[0] ?? first;
+  const to = paragraphs.find(([a, b]) => a <= last && last <= b)?.[1] ?? last;
+  return [from, to];
 }
 
 export function locate(
@@ -150,13 +193,20 @@ export function locate(
 ): LineRange | undefined {
   if (anchor.quote.trim() === '') return undefined;
   const found = quoteOffsets(text, anchor);
-  if (found === undefined) return undefined;
-  const first = lineAt(text, found.start);
-  const last = lineAt(text, Math.max(found.start, found.end - 1));
-  const paragraphs = paragraphRanges(text);
-  const from = paragraphs.find(([a, b]) => a <= first && first <= b)?.[0] ?? first;
-  const to = paragraphs.find(([a, b]) => a <= last && last <= b)?.[1] ?? last;
-  return [from, to];
+  return found === undefined ? undefined : linesOf(text, found);
+}
+
+export function suggestionInPlace(
+  text: string,
+  anchor: { quote: string; prefix: string; suffix: string },
+  replace: string,
+): LineRange | undefined {
+  if (replace.trim() === '' || replace === anchor.quote) return undefined;
+  const suggested = quoteOffsets(text, { ...anchor, quote: replace });
+  if (suggested === undefined || !suggested.context) return undefined;
+  const quoted = anchor.quote.trim() === '' ? undefined : quoteOffsets(text, anchor);
+  if (quoted !== undefined && quoted.score >= suggested.score) return undefined;
+  return linesOf(text, suggested);
 }
 
 export function passageAt(
@@ -166,8 +216,8 @@ export function passageAt(
   const all = text.split('\n');
   const [from, to] = lines;
   const quote = all.slice(from - 1, to).join('\n');
-  const before = all.slice(0, from - 1).join('\n');
-  const after = all.slice(to).join('\n');
+  const before = from > 1 ? `${all.slice(0, from - 1).join('\n')}\n` : '';
+  const after = to < all.length ? `\n${all.slice(to).join('\n')}` : '';
   return {
     quote,
     prefix: before.slice(-CONTEXT_CHARS),

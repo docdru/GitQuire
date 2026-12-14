@@ -1063,6 +1063,9 @@ describe('front door on Forgejo', () => {
     expect(page).toContain('<strong>@gq-bot</strong>');
     expect(page).toContain('make that account an administrator of the repository');
     expect(page).toContain('a server administrator signs in to');
+    expect(page).toContain(
+      'with the <code>write:repository</code> and <code>write:issue</code> permissions',
+    );
     expect(page).toContain('<input type="password" name="token"');
     const bob = await signIn(r, 'bob', '/auth/forgejo/add-wiki?next=%2Fadd-wiki');
     const his = await (await get(r, '/add-wiki', bob, { accept: 'text/html' })).text();
@@ -1159,7 +1162,13 @@ describe('front door on Forgejo', () => {
         headers: { cookie: session, origin: r.base, 'content-type': 'application/json' },
         body: JSON.stringify(body),
       });
-    expect((await post({ id: 3 })).status).toBe(400);
+    const missing = await post({ id: 3 });
+    expect(missing.status).toBe(400);
+    expect(await missing.json()).toMatchObject({
+      error: 'token-required',
+      message:
+        "Enter a token of GitQuire's account limited to this repository, with write:repository and write:issue.",
+    });
     expect((await post({ id: 3, token: 'bot' })).status).toBe(400);
     expect(await (await post({ id: 3, token: 'wrong' })).json()).toMatchObject({
       error: 'token-refused',

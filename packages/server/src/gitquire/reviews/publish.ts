@@ -5,6 +5,7 @@ import { parseDocument } from 'yaml';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
 import type { DraftRecord } from '../drafts/model.ts';
 import { DraftError } from '../drafts/service.ts';
+import { HostRateLimitError } from '../github-pulls.ts';
 import {
   type HostReviewApi,
   hostBody,
@@ -13,10 +14,18 @@ import {
   reviewSubject,
 } from './host.ts';
 import type { StoredReviewThread, Verdict } from './model.ts';
+import {
+  memorySummaryStore,
+  type PendingSummary,
+  type PendingSummaryStore,
+} from './summary-store.ts';
 
 export const PUBLISHED_MARKER = 'published';
 
-const SUMMARY_RETRY_MS = [30_000, 120_000];
+const SUMMARY_RETRY_MS: readonly number[] = [
+  30_000, 120_000, 300_000, 900_000, 1_800_000, 3_600_000,
+];
+export const SUMMARY_GIVE_UP_MS = 24 * 60 * 60 * 1000;
 
 export interface PublishChecks {
   required: number;
@@ -48,13 +57,15 @@ export interface PublishingDeps {
   requiredApprovals: () => number;
   api: HostReviewApi | undefined;
   log: GateLogger;
-  wait?: (ms: number, run: () => void) => void;
+  pending?: PendingSummaryStore;
+  now?: () => number;
 }
 
 export interface Publishing {
   requiredApprovals: () => number;
   check: (draft: DraftRecord, user: SessionUser, force: boolean) => PublishDecision;
   published: (draft: DraftRecord, user: SessionUser, decision: PublishDecision) => Promise<void>;
+  follow: () => Promise<void>;
 }
 
 export function requiredApprovalsIn(source: string): number | undefined {
@@ -156,11 +167,9 @@ export function publishSummary(
 }
 
 export function createPublishing(deps: PublishingDeps): Publishing {
-  const wait =
-    deps.wait ??
-    ((ms: number, run: () => void) => {
-      setTimeout(run, ms).unref();
-    });
+  const pending = deps.pending ?? memorySummaryStore();
+  const now = deps.now ?? Date.now;
+  const trying = new Set<number>();
 
   function check(draft: DraftRecord, user: SessionUser, force: boolean): PublishDecision {
     const required = deps.requiredApprovals();
@@ -182,23 +191,39 @@ export function createPublishing(deps: PublishingDeps): Publishing {
     return reviews.some((review) => markersIn(review.body).includes(PUBLISHED_MARKER));
   }
 
-  async function post(api: HostReviewApi, pull: number, body: string, slug: string) {
-    for (let attempt = 0; ; attempt++) {
-      try {
-        if (!(await alreadyPosted(api, pull))) await api.postVerdict(pull, body, undefined);
-        deps.log.info({ draft: slug, pull }, '[gitquire-reviews] posted the publish summary');
-        return;
-      } catch (err) {
-        const delay = SUMMARY_RETRY_MS[attempt];
-        if (delay === undefined) {
-          deps.log.warn(
-            { err, draft: slug, pull },
-            '[gitquire-reviews] could not post the publish summary',
-          );
-          return;
-        }
-        await new Promise<void>((resolve) => wait(delay, resolve));
+  function retryDelay(attempts: number, err: unknown): number {
+    const delay =
+      SUMMARY_RETRY_MS[Math.min(attempts - 1, SUMMARY_RETRY_MS.length - 1)] ?? 3_600_000;
+    return err instanceof HostRateLimitError ? Math.max(delay, err.untilMs - now()) : delay;
+  }
+
+  async function attempt(api: HostReviewApi, entry: PendingSummary): Promise<void> {
+    if (trying.has(entry.pull)) return;
+    trying.add(entry.pull);
+    const where = { draft: entry.slug, pull: entry.pull };
+    try {
+      if (!(await alreadyPosted(api, entry.pull))) {
+        await api.postVerdict(entry.pull, entry.body, undefined);
       }
+      pending.remove(entry.pull);
+      deps.log.info(where, '[gitquire-reviews] posted the publish summary');
+    } catch (err) {
+      const attempts = entry.attempts + 1;
+      if (now() - entry.since >= SUMMARY_GIVE_UP_MS) {
+        pending.remove(entry.pull);
+        deps.log.warn(
+          { err, ...where, attempts },
+          '[gitquire-reviews] gave up posting the publish summary',
+        );
+        return;
+      }
+      pending.put({ ...entry, attempts, nextAt: now() + retryDelay(attempts, err) });
+      deps.log.warn(
+        { err, ...where, attempts },
+        '[gitquire-reviews] could not post the publish summary yet',
+      );
+    } finally {
+      trying.delete(entry.pull);
     }
   }
 
@@ -216,9 +241,27 @@ export function createPublishing(deps: PublishingDeps): Publishing {
     const api = deps.api;
     if (api === undefined || decision.pull === undefined) return;
     const summary = publishSummary(decision.checks, decision.overridden, reviewSubject(draft));
-    const body = hostBody(user.login, summary, [PUBLISHED_MARKER]);
-    await post(api, decision.pull, body, draft.slug);
+    const at = now();
+    const entry: PendingSummary = {
+      slug: draft.slug,
+      pull: decision.pull,
+      body: hostBody(user.login, summary, [PUBLISHED_MARKER]),
+      since: at,
+      attempts: 0,
+      nextAt: at,
+    };
+    pending.put(entry);
+    await attempt(api, entry);
   }
 
-  return { requiredApprovals: deps.requiredApprovals, check, published };
+  async function follow(): Promise<void> {
+    const api = deps.api;
+    if (api === undefined) return;
+    for (const entry of pending.all()) {
+      if (entry.nextAt > now()) continue;
+      await attempt(api, entry);
+    }
+  }
+
+  return { requiredApprovals: deps.requiredApprovals, check, published, follow };
 }

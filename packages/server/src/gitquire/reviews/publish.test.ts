@@ -1,5 +1,6 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -15,6 +16,7 @@ import {
   git,
   type TestRepos,
 } from '../drafts/test-repo.test-helper.ts';
+import { HostRateLimitError } from '../github-pulls.ts';
 import { runGitSync } from '../repo-bootstrap.ts';
 import type { HostReviewApi, MarkedReview } from './host.ts';
 import { REVIEW_AGENT_HEADER } from './http.ts';
@@ -26,9 +28,11 @@ import {
   publishChecks,
   publishSummary,
   requiredApprovalsIn,
+  SUMMARY_GIVE_UP_MS,
 } from './publish.ts';
 import { createReviewService } from './service.ts';
 import { createReviewStore } from './store.ts';
+import { createSummaryStore, type PendingSummaryStore } from './summary-store.ts';
 
 const ALICE: SessionUser = { id: 42, login: 'alice', name: 'Alice A', avatarUrl: '' };
 const BOB: SessionUser = { id: 43, login: 'bob', name: 'Bob B', avatarUrl: '' };
@@ -185,13 +189,30 @@ const DECISION: PublishDecision = {
 const DRAFT = { slug: 'plan' } as DraftRecord;
 
 describe('the publish summary on the pull request', () => {
-  function publishing(api: HostReviewApi | undefined) {
+  let dir: string;
+  let clock: number;
+
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'gq-summary-'));
+    clock = Date.parse('2026-12-08T12:00:00Z');
+  });
+
+  afterEach(() => {
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  function summaries(): PendingSummaryStore {
+    return createSummaryStore(join(dir, 'publish-summaries.json'));
+  }
+
+  function publishing(api: HostReviewApi | undefined, pending = summaries()) {
     return createPublishing({
       reviews: { state: () => ({ verdicts: [], threads: [] }) },
       requiredApprovals: () => 0,
       api,
       log: silentLog,
-      wait: (_ms, run) => run(),
+      pending,
+      now: () => clock,
     });
   }
 
@@ -229,13 +250,85 @@ describe('the publish summary on the pull request', () => {
     expect(posted).toHaveLength(0);
   });
 
-  it('is retried when the host fails, then given up', async () => {
-    const retried = fakeApi([], 2);
-    await publishing(retried.api).published(DRAFT, ALICE, DECISION);
-    expect(retried.posted).toHaveLength(1);
-    const gone = fakeApi([], 5);
-    await publishing(gone.api).published(DRAFT, ALICE, DECISION);
-    expect(gone.posted).toHaveLength(0);
+  it('is kept on disk and retried from the follow loop with backoff until it posts', async () => {
+    const { api, posted } = fakeApi([], 3);
+    const publisher = publishing(api);
+    await publisher.published(DRAFT, ALICE, DECISION);
+    expect(posted).toHaveLength(0);
+    expect(summaries().all()).toMatchObject([{ slug: 'plan', pull: 7, attempts: 1 }]);
+    await publisher.follow();
+    expect(summaries().all()[0]?.attempts).toBe(1);
+    clock += 30_000;
+    await publisher.follow();
+    expect(summaries().all()[0]?.attempts).toBe(2);
+    clock += 60_000;
+    await publisher.follow();
+    expect(summaries().all()[0]?.attempts).toBe(2);
+    clock += 60_000;
+    await publisher.follow();
+    expect(summaries().all()[0]).toMatchObject({ attempts: 3, nextAt: clock + 300_000 });
+    clock += 300_000;
+    await publisher.follow();
+    expect(posted).toHaveLength(1);
+    expect(posted[0]?.body.trimEnd().endsWith('<!-- gq:published -->')).toBe(true);
+    expect(summaries().all()).toEqual([]);
+    clock += 3_600_000;
+    await publisher.follow();
+    expect(posted).toHaveLength(1);
+  });
+
+  it('is posted after the server restarts', async () => {
+    const { api, posted } = fakeApi([], 1);
+    await publishing(api).published(DRAFT, ALICE, DECISION);
+    expect(posted).toHaveLength(0);
+    clock += 120_000;
+    const restarted = publishing(api);
+    await restarted.follow();
+    expect(posted).toHaveLength(1);
+    expect(posted[0]?.body.startsWith('**@alice** (via GitQuire):')).toBe(true);
+    expect(summaries().all()).toEqual([]);
+  });
+
+  it('is not posted twice when the server restarts after posting it but before noting it', async () => {
+    const { api, posted } = fakeApi([
+      { login: 'gitquire[bot]', bot: true, body: 'x\n\n<!-- gq:published -->' },
+    ]);
+    summaries().put({
+      slug: 'plan',
+      pull: 7,
+      body: 'Published.\n\n<!-- gq:published -->',
+      since: clock,
+      attempts: 1,
+      nextAt: clock,
+    });
+    await publishing(api).follow();
+    expect(posted).toHaveLength(0);
+    expect(summaries().all()).toEqual([]);
+  });
+
+  it('waits out a rate limit the host names', async () => {
+    const { api } = fakeApi();
+    const limited = {
+      ...api,
+      markedReviews: async () => {
+        throw new HostRateLimitError('slow down', clock + 900_000);
+      },
+    } as HostReviewApi;
+    await publishing(limited).published(DRAFT, ALICE, DECISION);
+    expect(summaries().all()[0]?.nextAt).toBe(clock + 900_000);
+  });
+
+  it('is given up after a day of failures', async () => {
+    const { api, posted } = fakeApi([], 1000);
+    const publisher = publishing(api);
+    await publisher.published(DRAFT, ALICE, DECISION);
+    while (summaries().all().length > 0) {
+      clock = summaries().all()[0]?.nextAt ?? clock;
+      await publisher.follow();
+    }
+    expect(posted).toHaveLength(0);
+    expect(clock - Date.parse('2026-12-08T12:00:00Z')).toBeGreaterThanOrEqual(SUMMARY_GIVE_UP_MS);
+    expect(clock - Date.parse('2026-12-08T12:00:00Z')).toBeLessThan(SUMMARY_GIVE_UP_MS + 3_600_000);
   });
 
   it('is not posted without a pull request or a host', async () => {
