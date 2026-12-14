@@ -28,19 +28,23 @@ the bottom shows the status and what to do next. Pages that the draft changes ha
 list (green for new pages, red for deleted ones).
 
 - **Review** opens the review view: the changed pages, what each one changes compared with the live
-  wiki word by word, and review comments on the changes.
+  wiki word by word, and review threads on the changes. See [Reviews](./reviews.mdx).
 - **Ready for review** marks the draft as ready. Mention people (`@anna @ben`) to ask them for a
   review: they get it in their mention inbox, by email if they turned email on, and in the team chat
   if a chat webhook is set up. The link opens the draft.
-- In the review view, select text or use the comment button beside a paragraph to comment on it.
-  Reviewers finish with **Approve**, **Ask for changes** or **Comment**.
-- **Publish** makes the changes live for everyone and closes the draft. Anyone signed in can publish.
+- In the review view, select text or use the comment button beside a paragraph to comment on it, or
+  suggest new wording. Reviewers finish with **Comment only**, **Approve** or **Ask for changes**.
+  After changing the draft, its author can ask a reviewer to look again.
+- **Publish** shows the review checks first, then makes the changes live for everyone and closes
+  the draft. Anyone signed in can publish, unless the wiki needs approvals first (see
+  [Publishing with checks](./reviews.mdx#publishing-with-checks)); assistants never publish.
 - **Live wiki** takes you back without changing anything. The draft stays open.
 
 What you are looking at is remembered per browser, so other tabs in the same browser switch along.
 
-The menu also lists all open drafts, and **All drafts…** shows them grouped by status, with recently
-published and discarded ones.
+The menu also lists all open drafts. **All drafts…** opens **Drafts and reviews**: what waits for
+your review, all open drafts with their review state, recently published and discarded ones, and
+pull requests [proposed on GitHub or Forgejo](./reviews.mdx#pull-requests-proposed-on-the-host).
 
 When you publish, discard or leave a draft you are looking at, you go straight back to the live wiki.
 If someone else publishes or discards it while you are in it, you get one notice ("… published
@@ -71,12 +75,14 @@ makes ends with a line saying whether it went into a draft (and which) or into t
 
 ## How it works
 
-Each draft is a branch named `draft/<name>` in the wiki's repository on the Git host. When the draft is ready for review, GitQuire
-opens a pull request for it. Publishing squashes the draft into one commit on the live branch, with
+Each draft is a branch named `draft/<name>` in the wiki's repository on the Git host. When the draft is ready for review, or
+gets its first review comment, GitQuire opens a pull request for it, and mirrors review threads and
+verdicts with it (see [On GitHub and Forgejo](./reviews.mdx#on-github-and-forgejo)). Publishing squashes the draft into one commit on the live branch, with
 the person who publishes as its author and everyone else who edited the draft as co-authors
 (`Co-authored-by:`), then closes the pull request and deletes the branch. The pull request therefore
-shows as closed, not merged. A draft merged or closed on the host is closed in GitQuire too (checked
-every two minutes).
+shows as closed, not merged, with a summary of the review posted on it. A draft opened from a pull
+request proposed on the host is published by merging that pull request instead. A draft merged or
+closed on the host is closed in GitQuire too (checked every two minutes).
 
 The server runs one extra editor process for each draft that is in use, with its own working copy.
 It starts when someone opens the draft (a few seconds), and stops 10 minutes after the last person
@@ -86,8 +92,9 @@ of memory. Working copies live beside the wikis on the
 [DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md)).
 
 Pull requests are opened with GitQuire's token for the wiki's repository: on GitHub by the GitHub
-App, which needs **Pull requests: read and write** and **Contents: read and write**; on Forgejo with
-the wiki's limited token.
+App, which needs **Pull requests: read and write** and **Contents: read and write**, also for review
+threads and resolving them; on Forgejo with the wiki's limited token (see
+[Forgejo](./forgejo.mdx) for its scopes).
 
 ## API
 
@@ -104,11 +111,15 @@ The paths are relative to the wiki's address, for example
 | `GET /api/gitquire/drafts/<slug>/changes` | Changed pages with their text before and after |
 | `POST /api/gitquire/drafts/<slug>/ready` | Ready for review: `{"logins": ["anna"], "note": "…"}` |
 | `POST /api/gitquire/drafts/<slug>/unready` | Back to draft |
+| `POST /api/gitquire/drafts/<slug>/again` | Ask to look again: `{"logins": ["anna"], "note": "…"}` (the author only) |
 | `POST /api/gitquire/drafts/<slug>/review` | `{"verdict": "approved" \| "changes" \| "comment", "note": "…"}` |
 | `POST /api/gitquire/drafts/<slug>/update` | Bring in the live wiki; send `{"resolved": {"path": "text"}}` to settle conflicts |
-| `POST /api/gitquire/drafts/<slug>/publish` | Publish |
+| `POST /api/gitquire/drafts/<slug>/publish` | Publish; `{"force": true}` publishes with fewer approvals than the wiki needs |
+| `GET /api/gitquire/drafts/proposals` | Pull requests proposed on the host |
+| `POST /api/gitquire/drafts/pr-<number>/adopt` | Open a proposed pull request from the same repository as a draft |
 | `POST /api/gitquire/drafts/<slug>/discard` | Discard |
 | `GET`/`PUT /api/gitquire/drafts/agent-mode` | `{"mode": "live" \| "draft"}` for your AI assistant |
 
 Adding `?draft=<slug>` to the wiki's address opens a draft; `?draft=live` goes back to the live wiki.
-`?review=<slug>` opens the review view of a draft.
+`?review=<slug>` opens the review view of a draft. The endpoints for review threads are listed under
+[Reviews](./reviews.mdx#api).

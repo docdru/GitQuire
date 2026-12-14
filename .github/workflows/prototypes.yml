@@ -119,7 +119,7 @@ jobs:
         run: docker logs "$FORGEJO_ID" 2>&1 | tail -120
 
   forgejo-h5:
-    name: H5 GitQuire on Forgejo (sign-in, sync, drafts, access removed, host down, two hosts)
+    name: H5 GitQuire on Forgejo (sign-in, sync, drafts, review threads, access removed, host down, two hosts)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

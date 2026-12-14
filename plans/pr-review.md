@@ -282,3 +282,44 @@ interface ReviewState {
 Accepting and rejecting suggestions (`POST .../threads/<id>/suggestion` with `{ decision: 'accept' | 'reject' }`) is WP5 and not part of wave A. WP3 shows the buttons disabled until then.
 
 Agents (requests from `/mcp`) may create threads and comments but get 403 on `resolve` and on `review` (V8).
+
+## 11. Release notes draft
+
+Written by WP9 for the release that brings `pr-review` to `main`, in the form of a section of `docs/content/gitquire/changelog.mdx` (on `main`; it is not on this branch). At release time: put it at the top of the changelog with the version and date, and paste the same text at the top of the GitHub release's generated notes (CONTRIBUTING.md, "Making a release"). The version assumes the next feature release after 1.4.0.
+
+```mdx
+## 1.5.0
+
+<date> · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.5.0)
+
+**Review drafts inside GitQuire.** No required upgrade steps. On Forgejo, give each wiki's token
+`write:issue` as well as `write:repository`, so GitQuire can edit review comments in place (see
+[Forgejo](./forgejo.mdx#reviews-on-forgejo)).
+
+- **Review view.** **Review** in the draft bar opens a full-window view: the changed pages with a
+  "viewed" tick, the changes word by word, and review threads next to their passage. Pages that
+  changed after you ticked them are marked. On a phone, one page at a time with the threads in a
+  sheet.
+- **Comments on the change.** Comment on a paragraph or on selected words, reply, edit, resolve.
+  Review threads are never written into the pages; threads whose passage changed are marked
+  outdated.
+- **Suggested changes.** Propose new wording; anyone in the draft accepts it (the suggester becomes
+  co-author) or rejects it.
+- **Verdicts.** **Finish review** with Comment only, Approve or Ask for changes. An approval given
+  before the draft changed shows as "approved an earlier version", and the author can **Ask to look
+  again**. Review threads, replies and verdicts reach people in the mention inbox, by email and in
+  team chat.
+- **GitHub and Forgejo.** Threads, replies and verdicts are mirrored with the draft's pull request,
+  posted by GitQuire's app or bot in the person's name ("@anna (via GitQuire):"); comments written on
+  the host come back into the same threads. A verdict is never a real approval on the host.
+- **Pull requests proposed on the host.** **Drafts and reviews** lists what waits for you and open
+  pull requests made outside GitQuire. Review them in the same view; **Open as draft** adopts one
+  from the same repository, and pull requests from forks stay review only.
+- **Publish checks.** Publish shows approvals, requests for changes and open threads first. A wiki
+  can require approvals of the current version (**Approvals needed before publishing**, default 0);
+  **Publish anyway** overrides it, and a summary of the review is posted on the pull request.
+- **AI assistants** can list review threads, comment, reply and suggest through the `workspace`
+  tool, never resolve, approve, accept or publish.
+
+See [Reviews](./reviews.mdx) for the details.
+```
