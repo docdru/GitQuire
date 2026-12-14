@@ -51,7 +51,6 @@ vi.doMock('@/editor/lint-config-client', () => ({
   },
   useDocLintConfig: () => ({ data: null }),
   useProjectLintConfig: () => ({ data: projectLintConfigData }),
-  fetchEffectiveLintConfig: async () => null,
 }));
 vi.doMock('@/editor/validation-audit-client', () => ({
   AUDIT_SUPERSEDED,

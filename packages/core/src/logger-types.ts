@@ -35,14 +35,3 @@ export type ClassifiedPath = string & { readonly __brand: 'ClassifiedPath' };
 export interface LogPayload {
   readonly [key: string]: Loggable;
 }
-
-export const MAX_BUG_REPORT_ATTACHMENTS = 3;
-export const MAX_BUG_REPORT_ATTACHMENTS_TOTAL_BYTES = 3 * 1024 * 1024;
-
-export const BUG_REPORT_ATTACHMENT_CONTENT_TYPES = [
-  'image/png',
-  'image/jpeg',
-  'image/webp',
-] as const;
-
-export type GqImageAttachmentContentType = (typeof BUG_REPORT_ATTACHMENT_CONTENT_TYPES)[number];

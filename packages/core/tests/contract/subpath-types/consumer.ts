@@ -239,12 +239,6 @@ export type {
   resolveLocale,
 } from '@gitquire/core/i18n/resolve-locale';
 export type {
-  BUG_REPORT_ATTACHMENT_CONTENT_TYPES,
-  GqImageAttachmentContentType,
-  MAX_BUG_REPORT_ATTACHMENTS,
-  MAX_BUG_REPORT_ATTACHMENTS_TOTAL_BYTES,
-} from '@gitquire/core/logger-types';
-export type {
   LOGGER_OWNED_FIELDS,
   parseStructuredConsoleMessage,
   RENDERER_LOG_MAX_BATCH_BYTES,

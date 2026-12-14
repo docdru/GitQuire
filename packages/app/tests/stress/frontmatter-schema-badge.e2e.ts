@@ -22,8 +22,6 @@ let testDocName = '';
 const addPropertiesButton = (page: Page) => page.getByTestId('add-properties-button');
 const missingBadge = (page: Page) => page.getByTestId('add-properties-problem-badge');
 const invalidBadge = (page: Page) => page.getByTestId('property-problem-badge');
-const decoratedBlocks = (page: Page) =>
-  page.locator('.ProseMirror:not(.composer-prosemirror) > .ok-lint-block');
 
 async function seed(page: Page, api: ApiHelpers, markdown: string) {
   await api.replaceDoc(testDocName, markdown);
@@ -86,7 +84,6 @@ test.describe('frontmatter schema violations in WYSIWYG', () => {
   test('a doc missing required frontmatter marks no body block', async ({ page, api }) => {
     await seed(page, api, NO_FRONTMATTER_BODY);
     await expect(missingBadge(page)).toBeVisible();
-    await expect(decoratedBlocks(page)).toHaveCount(0);
   });
 
   test('missing properties report on the Add-properties button', async ({ page, api }) => {
@@ -110,7 +107,6 @@ test.describe('frontmatter schema violations in WYSIWYG', () => {
       /1 property does not match the schema/,
     );
     await expect(missingBadge(page)).toHaveCount(0);
-    await expect(decoratedBlocks(page)).toHaveCount(0);
   });
 
   test('one of each lands on its own affordance', async ({ page, api }) => {
@@ -128,6 +124,5 @@ test.describe('frontmatter schema violations in WYSIWYG', () => {
     await expect(invalidBadge(page)).toHaveCount(0);
     await expect(missingBadge(page)).toHaveCount(0);
     await expect(addPropertiesButton(page)).toHaveAttribute('aria-label', 'Add properties');
-    await expect(decoratedBlocks(page)).toHaveCount(0);
   });
 });

@@ -8,13 +8,7 @@
   "docs/content/gitquire/overview.mdx": {
     "open-knowledge": 3
   },
-  "docs/content/plugins/okf.mdx": {
-    "open-knowledge": 1
-  },
   "docs/content/reference/cli.mdx": {
-    "open-knowledge": 1
-  },
-  "docs/content/workflows/meeting-ingestion.mdx": {
     "open-knowledge": 1
   },
   "docs/scripts/generate-brand-assets.ts": {
@@ -49,12 +43,6 @@
   },
   "docs/src/lib/mdx-serializer.test.ts": {
     "open-knowledge": 23
-  },
-  "docs/src/lib/share-splash.test.ts": {
-    "open-knowledge": 10
-  },
-  "docs/src/lib/share-splash.ts": {
-    "open-knowledge": 2
   },
   "lint-plugins/gq-rules/__fixtures__/no-unwrapped-user-facing-string.fixture.tsx": {
     "open-knowledge": 2
@@ -107,21 +95,8 @@
   "packages/app/src/build/e2e-coverage-contract.test.ts": {
     "open-knowledge": 2
   },
-  "packages/app/src/components/ActivityModeContent.tsx": {
-    "open-knowledge": 1
-  },
-  "packages/app/src/components/ActivityPanelBurstRow.tsx": {
-    "open-knowledge": 2
-  },
-  "packages/app/src/components/ActivityPanelFileRow.tsx": {
-    "open-knowledge": 1
-  },
   "packages/app/src/components/AddPropertiesButton.tsx": {
     "open-knowledge": 1
-  },
-  "packages/app/src/components/AgentDiffPane.tsx": {
-    "open-knowledge": 1,
-    "ok-folder": 1
   },
   "packages/app/src/components/AppHeader.auth-prompt.dom.test.tsx": {
     "open-knowledge": 2
@@ -177,9 +152,6 @@
   "packages/app/src/components/FileSidebar.menu-action.dom.test.tsx": {
     "open-knowledge": 1
   },
-  "packages/app/src/components/FileSidebar.share.dom.test.tsx": {
-    "open-knowledge": 1
-  },
   "packages/app/src/components/FileSidebar.tsx": {
     "open-knowledge": 1
   },
@@ -193,9 +165,6 @@
     "open-knowledge": 1
   },
   "packages/app/src/components/FileTree.problem-badge.dom.test.tsx": {
-    "open-knowledge": 1
-  },
-  "packages/app/src/components/FileTree.share.dom.test.tsx": {
     "open-knowledge": 1
   },
   "packages/app/src/components/FileTree.tsx": {
@@ -252,12 +221,6 @@
   "packages/app/src/components/PropertyWidgets.tsx": {
     "open-knowledge": 2
   },
-  "packages/app/src/components/PublishToGitHubDialog.dom.test.tsx": {
-    "open-knowledge": 5
-  },
-  "packages/app/src/components/PublishToGitHubDialog.tsx": {
-    "open-knowledge": 1
-  },
   "packages/app/src/components/recent-remove-controls.tsx": {
     "open-knowledge": 1
   },
@@ -267,9 +230,6 @@
   "packages/app/src/components/settings/frontmatter-schema-field-editor.tsx": {
     "open-knowledge": 1
   },
-  "packages/app/src/components/settings/LinkPreviewsSection.tsx": {
-    "open-knowledge": 1
-  },
   "packages/app/src/components/settings/OkignoreSection.tsx": {
     "open-knowledge": 3
   },
@@ -277,12 +237,9 @@
     "open-knowledge": 23
   },
   "packages/app/src/components/settings/SettingsDialogBody.sync-mode.dom.test.tsx": {
-    "open-knowledge": 14
+    "open-knowledge": 12
   },
   "packages/app/src/components/settings/SettingsDialogShell.tsx": {
-    "open-knowledge": 1
-  },
-  "packages/app/src/components/ShareButton.tsx": {
     "open-knowledge": 1
   },
   "packages/app/src/components/SyncStatusBadge.dom.test.tsx": {
@@ -317,9 +274,6 @@
     "open-knowledge": 4
   },
   "packages/app/src/editor/anchor-navigation-event.ts": {
-    "open-knowledge": 1
-  },
-  "packages/app/src/editor/apply-lint-fix.ts": {
     "open-knowledge": 1
   },
   "packages/app/src/editor/awareness-user.test.ts": {
@@ -385,9 +339,6 @@
   "packages/app/src/lib/share/clipboard-adapter.test.ts": {
     "open-knowledge": 10
   },
-  "packages/app/src/lib/share/run-share-action.test.ts": {
-    "open-knowledge": 17
-  },
   "packages/app/src/lib/sidebar-drag.ts": {
     "open-knowledge": 1
   },
@@ -433,13 +384,7 @@
   "packages/app/tests/foundation/test-server-inputs.node.test.ts": {
     "open-knowledge": 2
   },
-  "packages/app/tests/integration/api-error-envelope/agent-activity.test.ts": {
-    "ok-folder": 1
-  },
   "packages/app/tests/integration/api-error-envelope/agent-patch.test.ts": {
-    "ok-folder": 1
-  },
-  "packages/app/tests/integration/api-error-envelope/agent-undo.test.ts": {
     "ok-folder": 1
   },
   "packages/app/tests/integration/api-error-envelope/agent-write-batch.test.ts": {
@@ -640,9 +585,6 @@
   "packages/app/tests/stress/find-replace.e2e.ts": {
     "open-knowledge": 2
   },
-  "packages/app/tests/stress/markdown-lint.e2e.ts": {
-    "open-knowledge": 1
-  },
   "packages/app/tests/stress/pseudolocale.e2e.ts": {
     "open-knowledge": 1
   },
@@ -670,12 +612,6 @@
   "packages/cli/src/auth/resolve-auth.test.ts": {
     "open-knowledge": 7
   },
-  "packages/cli/src/commands/audit-scope-composition.test.ts": {
-    "ok-folder": 1
-  },
-  "packages/cli/src/commands/audit.ts": {
-    "ok-folder": 1
-  },
   "packages/cli/src/commands/auth/git-credential-helper.test.ts": {
     "open-knowledge": 1
   },
@@ -686,12 +622,9 @@
     "open-knowledge": 1
   },
   "packages/cli/src/commands/ps.test.ts": {
-    "open-knowledge": 16
+    "open-knowledge": 14
   },
   "packages/cli/src/commands/ps.ts": {
-    "open-knowledge": 2
-  },
-  "packages/cli/src/commands/share/publish.test.ts": {
     "open-knowledge": 2
   },
   "packages/cli/src/commands/start.test.ts": {
@@ -706,11 +639,8 @@
   "packages/cli/src/commands/sync-credential-helper.test.ts": {
     "open-knowledge": 41
   },
-  "packages/cli/src/github/folder-validator.test.ts": {
-    "open-knowledge": 40
-  },
   "packages/cli/src/github/url.test.ts": {
-    "open-knowledge": 15
+    "open-knowledge": 3
   },
   "packages/cli/src/project-anchor.test.ts": {
     "open-knowledge": 2
@@ -764,12 +694,6 @@
   "packages/core/src/logging/secret-scrub.test.ts": {
     "open-knowledge": 2
   },
-  "packages/core/src/markdown/lint/okf-frontmatter/schemas.ts": {
-    "open-knowledge": 6
-  },
-  "packages/core/src/schemas/api/share.test.ts": {
-    "open-knowledge": 1
-  },
   "packages/core/src/schemas/api/sync-seed.test.ts": {
     "open-knowledge": 4
   },
@@ -779,18 +703,6 @@
   "packages/core/src/shadow-repo-layout.ts": {
     "open-knowledge": 5
   },
-  "packages/core/src/sharing/candidate-selection.test.ts": {
-    "open-knowledge": 2
-  },
-  "packages/core/src/sharing/receive-flow.test.ts": {
-    "open-knowledge": 16
-  },
-  "packages/core/src/sharing/share-url-v2.test.ts": {
-    "open-knowledge": 1
-  },
-  "packages/core/src/sharing/share-url.test.ts": {
-    "open-knowledge": 1
-  },
   "packages/core/src/util/doc-name.test.ts": {
     "ok-folder": 1
   },
@@ -799,9 +711,6 @@
   },
   "packages/server/.gitignore": {
     "open-knowledge": 1
-  },
-  "packages/server/share-v2-smoke.ts": {
-    "open-knowledge": 3
   },
   "packages/server/src/agent-id.test.ts": {
     "open-knowledge": 1
@@ -865,12 +774,6 @@
   "packages/server/src/http/local-op-routes.test.ts": {
     "open-knowledge": 1
   },
-  "packages/server/src/http/share-routes.test.ts": {
-    "open-knowledge": 1
-  },
-  "packages/server/src/http/workspace-tools-routes.ts": {
-    "open-knowledge": 1
-  },
   "packages/server/src/incoming-symlink-guard.ts": {
     "open-knowledge": 2,
     "ok-folder": 1
@@ -904,13 +807,6 @@
     "ok-folder": 3
   },
   "packages/server/src/mcp/tools/exec.ts": {
-    "ok-folder": 1
-  },
-  "packages/server/src/mcp/tools/output-schema-strictness.test.ts": {
-    "open-knowledge": 4
-  },
-  "packages/server/src/mcp/tools/share-link.test.ts": {
-    "open-knowledge": 10,
     "ok-folder": 1
   },
   "packages/server/src/mcp/tools/shared.test.ts": {
@@ -953,7 +849,7 @@
     "ok-folder": 2
   },
   "packages/server/src/server-factory.test.ts": {
-    "open-knowledge": 5
+    "open-knowledge": 2
   },
   "packages/server/src/services/version-ops.ts": {
     "open-knowledge": 1
@@ -970,21 +866,8 @@
   "packages/server/src/shadow-repo.ts": {
     "open-knowledge": 25
   },
-  "packages/server/src/share/construct-url.test.ts": {
-    "open-knowledge": 40
-  },
-  "packages/server/src/share/construct-url.ts": {
-    "open-knowledge": 1
-  },
-  "packages/server/src/share/endpoint-real-git.test.ts": {
-    "open-knowledge": 1
-  },
   "packages/server/src/share/git-context.test.ts": {
     "open-knowledge": 53
-  },
-  "packages/server/src/share/publish.integration.test.ts": {
-    "open-knowledge": 1,
-    "ok-folder": 2
   },
   "packages/server/src/showall-stream.test.ts": {
     "ok-folder": 1
@@ -1046,12 +929,6 @@
     "open-knowledge": 1
   },
   "scripts/known-reds.mjs": {
-    "open-knowledge": 1
-  },
-  "test-support/fixtures/share-url-v1-v2.json": {
-    "open-knowledge": 20
-  },
-  "test-support/share/frozen-v1-share-reader.test-helper.ts": {
     "open-knowledge": 1
   },
   "test-support/uncached-tier-reconcile.test.ts": {

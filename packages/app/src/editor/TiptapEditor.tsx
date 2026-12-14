@@ -73,7 +73,7 @@ import { createBareHtmlImageDecoration } from './extensions/bare-html-image-deco
 import { setEditorDocName } from './extensions/doc-context.ts';
 import { setEditorSourceMode } from './extensions/editor-mode-context.ts';
 import { FrozenTableHeaders } from './extensions/frozen-table-headers.ts';
-import { MarkdownLintDecorations } from './extensions/markdown-lint-decorations.ts';
+import { LintNavigation } from './extensions/lint-navigation.ts';
 import { scopeExtensionsToDocument, sharedExtensions } from './extensions/shared.ts';
 import { uploadDecorationPlugin } from './image-upload/index.ts';
 import type { LandingHandle } from './landing-controller';
@@ -299,7 +299,7 @@ export function buildExtensionList(args: BuildEditorOptionsArgs): AnyExtension[]
     }),
     ...guard,
     FrozenTableHeaders,
-    MarkdownLintDecorations.configure({
+    LintNavigation.configure({
       docName: provider.configuration.name ?? '',
       getSource: () => provider.document.getText('source').toString(),
     }),
