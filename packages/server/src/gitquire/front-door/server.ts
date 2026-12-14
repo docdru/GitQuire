@@ -987,7 +987,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
           body: {
             error: 'token-required',
             message:
-              "Enter a token of GitQuire's account limited to this repository, with write:repository.",
+              "Enter a token of GitQuire's account limited to this repository, with write:repository and write:issue.",
           },
         };
       }
