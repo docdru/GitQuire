@@ -100,24 +100,6 @@ import {
   resetConfigDocForTest,
 } from './config-persistence.ts';
 import { bindConflictAuthority, ConflictAuthority } from './conflict-authority.ts';
-import { createGeneratedIndexWarningScope } from './content/generate-index.ts';
-import { type GeneratedArtifactEnv, writeGeneratedArtifact } from './content/generated-artifact.ts';
-import {
-  type GeneratedIndexGitAttributesStatus,
-  inspectGeneratedIndexGitAttributes,
-  updateGeneratedIndexGitAttributes,
-} from './content/generated-index-git-attributes.ts';
-import {
-  collectIndexDirectories,
-  directoryChainToRoot,
-  directoryOf,
-  indexedFieldsChanged,
-  indexedMetadataChanged,
-  isGeneratedIndexDocName,
-  type PreviousIndexedFields,
-  planDirectoryIndexRegenerations,
-  ROOT_INDEX_DOC_NAME,
-} from './content/regenerate-index.ts';
 import {
   type ContentFilter,
   createContentFilter,
@@ -153,17 +135,6 @@ import {
   type DocumentRefreshResult,
   type DocumentRefreshTrigger,
 } from './document-refresh.ts';
-import {
-  type Embedder,
-  type EmbeddingsKeyStore,
-  type LoadOpenAiEmbedderInput,
-  loadOpenAiEmbedder,
-  normalizeProviderId,
-  type ResolvedSemanticConfig,
-  readProjectLocalSemanticConfig,
-  SemanticSearchService,
-  secretsFilePath,
-} from './embeddings/index.ts';
 import {
   applyExternalChange,
   FILE_WATCHER_ORIGIN,
@@ -208,7 +179,11 @@ import type {
   ProbeTokenStore,
   PushPermission,
 } from './github-permissions.ts';
-import { createGitHubTokenResolver } from './github-reference/token-resolver.ts';
+import {
+  applyGitMoveLinkWork,
+  collectGitMoveLinkWork,
+  type GitMoveLinkRewriter,
+} from './gitquire/git-heading-renames.ts';
 import { sessionPrincipalForAuthPayload } from './gitquire/principal-directory.ts';
 import { projectStopState } from './gitquire/process-pool/stop-state.ts';
 import { runGitSync } from './gitquire/repo-bootstrap.ts';
@@ -216,7 +191,6 @@ import { applySettingsAccess, createSettingsWriteGuard } from './gitquire/settin
 import { errnoCode } from './http/handler-utils.ts';
 import type { NativeApiHandle } from './http/http-app.ts';
 import type { LocalApiDispatch } from './http/local-api-dispatch.ts';
-import type { GeneratedIndexSettingsStatus } from './http/workspace-tools-routes.ts';
 import {
   buildIngressPolicy,
   type IngressPolicy,
@@ -224,7 +198,6 @@ import {
   isPeerAdmitted,
 } from './ingress-policy.ts';
 import type { LinkAdvisoryPolicy } from './link-advisory-policy.ts';
-import { ensureOkfSchemaFiles } from './lint/write-okf-schemas.ts';
 import { createLiveDerivedIndexExtension } from './live-derived-index.ts';
 import { wikiFilePath } from './local-target-assessment.ts';
 import {
@@ -326,7 +299,6 @@ import {
   configureShadowGc,
   destroyShadowRepo,
   FILE_SYSTEM_WRITER,
-  GQ_GENERATOR_WRITER,
   initShadowRepo,
   isShadowExcludesDegraded,
   type ParkableDoc,
@@ -373,6 +345,7 @@ interface GitMoveEnd {
 
 interface HandedGitMove {
   oldHead: string | null;
+  compareFrom: string | null;
   oldBranch: string | null;
   top: string | null;
   dirty: string[];
@@ -435,33 +408,9 @@ export interface ServerOptions {
   checkPushPermissionFn?: (opts: CheckPushPermissionOptions) => Promise<PushPermission>;
   pullIntervalSeconds?: number;
   pushIntervalSeconds?: number;
-  embeddingsKeyStore?: EmbeddingsKeyStore | null;
-  embedderLoader?: (input: LoadOpenAiEmbedderInput) => Promise<Embedder | null>;
   watcherClock?: WatcherClock;
   mergeHistoryWriter?: MergeHistoryWriter;
-  generatedIndexTestHooks?: {
-    beforePlan?: (context: { fullSweep: boolean; signal: AbortSignal }) => Promise<void> | void;
-    beforeDecision?: (context: {
-      directory: string;
-      fullSweep: boolean;
-      signal: AbortSignal;
-    }) => Promise<void> | void;
-    afterWrite?: (context: {
-      docName: string;
-      fullSweep: boolean;
-      signal: AbortSignal;
-    }) => Promise<void> | void;
-    onKickWhileInFlight?: () => void;
-    onIdle?: () => void;
-  };
 }
-
-type GeneratedIndexSweepResult =
-  | { status: 'completed'; indexCount: number }
-  | { status: 'disabled'; indexCount: number }
-  | { status: 'blocked'; indexCount: number }
-  | { status: 'failed'; indexCount: number }
-  | { status: 'cancelled'; indexCount: number };
 
 export interface ServerInstance {
   hocuspocus: Hocuspocus;
@@ -478,16 +427,15 @@ export interface ServerInstance {
   readonly durabilityState: DocumentDurabilityState;
   destroy: () => Promise<void>;
   ready: Promise<void>;
-  generatedIndexSweepReady: Promise<GeneratedIndexSweepResult>;
   readonly degraded: readonly string[];
   readonly lockDir: string;
   readonly syncEngine: SyncEngine | null;
   readonly conflicts: ConflictAuthority;
-  readonly getLinkPreviewsEnabled: () => boolean;
   readonly resolveEmbed: (basename: string, sourcePath: string) => string | null;
   readonly resolveTrackedFile: (relativePath: string) => string | undefined;
   readonly recheckDisk: () => Promise<RecheckResult>;
   readonly runGitMove: <T>(step: () => Promise<T>) => Promise<T>;
+  readonly settleGitMoveLinks: () => Promise<void>;
 }
 
 export type FinalPushOutcome = 'pushed' | 'skipped' | 'failed' | 'timeout';
@@ -546,15 +494,6 @@ export const BRANCH_SWITCH_FOLLOW_UP_DELAY_MS = 5_000;
 
 const PARK_SNAPSHOT_ORIGIN = (() => {
   const ctx = Object.freeze({ origin: 'park-snapshot', paired: true as const });
-  return Object.freeze({
-    source: 'local' as const,
-    skipStoreHooks: false,
-    context: ctx,
-  }) satisfies PairedWriteOrigin;
-})();
-
-const GENERATED_ARTIFACT_ORIGIN = (() => {
-  const ctx = Object.freeze({ origin: 'generated-index', paired: true as const });
   return Object.freeze({
     source: 'local' as const,
     skipStoreHooks: false,
@@ -676,7 +615,6 @@ export function createServer(options: ServerOptions): ServerInstance {
   let handedBranch: string | null = null;
   const getStorageBranch = () => handedBranch;
   const getReportedBranch = () => readProjectHeadState(projectDir).branch;
-  const generatedIndexWarningScope = createGeneratedIndexWarningScope(resolve(contentDir));
   let cc1Broadcaster: CC1Broadcaster | null = null;
   const initialBranch = readProjectHeadState(projectDir).branch ?? 'main';
   const diskReceipts = new DiskReceiptLog({
@@ -724,6 +662,9 @@ export function createServer(options: ServerOptions): ServerInstance {
     begin: (holder: string, trigger: string) => Promise<void>;
     end: (holder: string, info: GitMoveEnd) => Promise<void>;
   } | null = null;
+  let gitMoveLinkRewriter: GitMoveLinkRewriter | null = null;
+  let gitMoveLinkQueue: Promise<void> = Promise.resolve();
+  let gitMoveLinksClosed = false;
   const gitMoveAdmissions = new Map<string, () => void>();
   const releaseGitMoveAdmission = (holder: string): void => {
     const release = gitMoveAdmissions.get(holder);
@@ -852,7 +793,16 @@ export function createServer(options: ServerOptions): ServerInstance {
 
   let handedGitMoveCount = 0;
 
+  async function settleGitMoveLinkQueue(): Promise<void> {
+    let settled: Promise<void>;
+    do {
+      settled = gitMoveLinkQueue;
+      await settled;
+    } while (settled !== gitMoveLinkQueue);
+  }
+
   async function beginHandedGitMove(owner: string): Promise<void> {
+    if (!handedGitMoves.has(owner)) await settleGitMoveLinkQueue();
     const running = handedGitMoves.get(owner);
     if (running !== undefined) {
       running.holders++;
@@ -865,6 +815,7 @@ export function createServer(options: ServerOptions): ServerInstance {
     const holdId = `${owner}#${handedGitMoveCount}`;
     const move: HandedGitMove = {
       oldHead: head.oid,
+      compareFrom: head.oid,
       oldBranch: head.branch,
       top: null,
       dirty: [],
@@ -898,10 +849,12 @@ export function createServer(options: ServerOptions): ServerInstance {
     if (start.holders > 0) return;
     handedGitMoves.delete(owner);
     const { holdId } = start;
+    let linkRange: { from: string; to: string } | null = null;
     try {
       const head = readProjectHeadState(projectDir);
       const batchKind = gitMoveKind(start.oldBranch, head.branch);
       if (batchKind === 'within-branch') {
+        linkRange = linkRangeOfGitMove(start.compareFrom, head.oid);
         let paths: string[] | 'all' = 'all';
         if (start.top !== null) {
           try {
@@ -923,19 +876,20 @@ export function createServer(options: ServerOptions): ServerInstance {
         await recheckConfigFiles();
       }
       handedBranch = head.branch;
-      if (gitMoveSteps === null) return;
-      try {
-        await gitMoveSteps.end(holdId, {
-          headMoved: start.oldHead !== head.oid,
-          oldHead: start.oldHead,
-          newHead: head.oid,
-          timeout: false,
-          batchKind,
-          oldBranch: start.oldBranch,
-          newBranch: head.branch,
-        });
-      } catch (err) {
-        log.error({ err, owner }, '[batch] finishing a Git move failed');
+      if (gitMoveSteps !== null) {
+        try {
+          await gitMoveSteps.end(holdId, {
+            headMoved: start.oldHead !== head.oid,
+            oldHead: start.oldHead,
+            newHead: head.oid,
+            timeout: false,
+            batchKind,
+            oldBranch: start.oldBranch,
+            newBranch: head.branch,
+          });
+        } catch (err) {
+          log.error({ err, owner }, '[batch] finishing a Git move failed');
+        }
       }
     } finally {
       releaseGitMoveAdmission(holdId);
@@ -945,6 +899,56 @@ export function createServer(options: ServerOptions): ServerInstance {
         });
       }
     }
+    if (linkRange !== null) queueLinksAfterGitMove(owner, linkRange);
+  }
+
+  function noteLocalCommitInGitMove(owner: string, commit: string): void {
+    const move = handedGitMoves.get(owner);
+    if (move !== undefined) move.compareFrom = commit;
+  }
+
+  function linkRangeOfGitMove(
+    from: string | null,
+    to: string | null,
+  ): { from: string; to: string } | null {
+    if (from === null || to === null || from === to) return null;
+    if (syncEngine?.getMode() === 'follow') return null;
+    return { from, to };
+  }
+
+  function queueLinksAfterGitMove(owner: string, range: { from: string; to: string }): void {
+    if (gitMoveLinksClosed) return;
+    gitMoveLinkQueue = gitMoveLinkQueue.then(() => updateLinksAfterGitMove(owner, range));
+  }
+
+  async function updateLinksAfterGitMove(
+    owner: string,
+    range: { from: string; to: string },
+  ): Promise<void> {
+    const rewriter = gitMoveLinkRewriter;
+    if (gitMoveLinksClosed || rewriter === null) return;
+    let work: Awaited<ReturnType<typeof collectGitMoveLinkWork>>;
+    try {
+      work = await collectGitMoveLinkWork({
+        contentDir: resolve(contentDir),
+        oldHead: range.from,
+        newHead: range.to,
+      });
+    } catch (err) {
+      log.warn({ err, owner }, '[batch] could not compare pages across a Git move');
+      return;
+    }
+    if (work.headingRenames.length === 0 && work.pageRenames.length === 0) return;
+    try {
+      await applyGitMoveLinkWork(work, rewriter, () => gitMoveLinksClosed);
+    } catch (err) {
+      log.error({ err, owner }, '[batch] updating links after a Git move failed');
+    }
+  }
+
+  function closeGitMoveLinks(): Promise<void> {
+    gitMoveLinksClosed = true;
+    return gitMoveLinkQueue;
   }
 
   async function rereadFromDisk(): Promise<DocumentRereadSuccess> {
@@ -1119,7 +1123,6 @@ export function createServer(options: ServerOptions): ServerInstance {
             }
             deleteReconciledBase(docName);
             onUpstreamDelete(docName);
-            scheduleIndexRegenerationAfterRemoval(docName);
             console.info(
               JSON.stringify({
                 event: 'recently-removed-docs-populate',
@@ -1238,9 +1241,7 @@ export function createServer(options: ServerOptions): ServerInstance {
       warn: (message) => log.warn({ message }, '[config] could not read project config for linter'),
     });
     const persisted = project.value.contentRules as PersistedLinterConfig | undefined;
-    const base = persisted ? toEffectiveBase(persisted) : DEFAULT_LINTER_CONFIG;
-    ensureOkfSchemaFiles(projectDir, base.plugins.okf);
-    return base;
+    return persisted ? toEffectiveBase(persisted) : DEFAULT_LINTER_CONFIG;
   }
 
   function readLinkAdvisoryPolicy(): LinkAdvisoryPolicy {
@@ -1255,23 +1256,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       suppressLogLinkAdvisories:
         project.value.validation?.suppressLogLinkAdvisories ?? DEFAULT_SUPPRESS_LOG_LINK_ADVISORIES,
     };
-  }
-
-  function readSemanticSearchConfig(): ResolvedSemanticConfig {
-    return readProjectLocalSemanticConfig(projectDir, {
-      configHomedirOverride,
-      onWarn: (message) => log.warn({ message }, '[config] could not read project-local config'),
-    });
-  }
-
-  function readLinkPreviewsEnabled(): boolean {
-    const local = readConfigSafely({
-      absPath: resolveConfigPath('project-local', projectDir, configHomedirOverride),
-      sideline: false,
-      warn: (message) => log.warn({ message }, '[config] could not read project-local config'),
-    });
-    if (!local.valid) return false;
-    return local.value.linkPreviews?.enabled === true;
   }
 
   function readConfigDiagnostics(): ConfigDiagnosticsReport {
@@ -1316,14 +1300,6 @@ export function createServer(options: ServerOptions): ServerInstance {
     }
   }
 
-  function semanticProviderFingerprint(cfg: ResolvedSemanticConfig): string {
-    return `${normalizeProviderId(cfg.baseUrl)}|${cfg.model}|${cfg.dimensions ?? 'auto'}`;
-  }
-
-  function semanticTransportFingerprint(cfg: ResolvedSemanticConfig): string {
-    return `${cfg.maxBatchSize}|${cfg.maxBatchChars}|${cfg.docTimeoutMs}`;
-  }
-
   let lastAppliedAttachmentFolderPath: string | undefined;
   let projectConfigEpoch = 0;
 
@@ -1342,10 +1318,7 @@ export function createServer(options: ServerOptions): ServerInstance {
     }
   }
 
-  function applyPersistedConfigToConsumers(
-    configDocName: string,
-    generatedIndexEnabledOverride?: boolean,
-  ): void {
+  function applyPersistedConfigToConsumers(configDocName: string): void {
     let appliedAutoSyncMode: SyncMode | undefined;
     if (
       configDocName === CONFIG_DOC_NAME_PROJECT ||
@@ -1362,13 +1335,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       const intervals = readProjectAutoSyncIntervals();
       syncEngine?.setIntervals(intervals.pullIntervalSeconds, intervals.pushIntervalSeconds);
     }
-    const semCfg = readSemanticSearchConfig();
-    semanticSearch.applyConfig({
-      enabled: semCfg.enabled,
-      providerFingerprint: semanticProviderFingerprint(semCfg),
-      transportFingerprint: semanticTransportFingerprint(semCfg),
-      maxBatchSize: semCfg.maxBatchSize,
-    });
     if (configDocName === CONFIG_DOC_NAME_PROJECT) {
       projectConfigEpoch += 1;
       try {
@@ -1391,31 +1357,11 @@ export function createServer(options: ServerOptions): ServerInstance {
         );
       }
       cc1Broadcaster?.signal('lint-config');
-      const generatedIndexEnabled =
-        generatedIndexEnabledOverride ??
-        readLinterBaseConfig().plugins.okf?.generate?.index === true;
-      if (!generatedIndexEnabled) {
-        void updateGeneratedIndexGitAttributes({
-          projectDir,
-          contentDir,
-          generatedDocNames: generatedIndexDocNamesForGitAttributes(),
-          enabled: false,
-        }).then((result) => {
-          if (!result.ok) {
-            log.warn(
-              { state: result.status.state },
-              '[index] could not remove Open Knowledge generated-index Git attributes',
-            );
-          }
-        });
-      }
-      scheduleFullIndexSweep();
     }
     log.info(
       {
         docName: configDocName,
         autoSyncMode: appliedAutoSyncMode,
-        semanticEnabled: semCfg.enabled,
       },
       '[config] applied persisted config to in-process consumers',
     );
@@ -1554,29 +1500,6 @@ export function createServer(options: ServerOptions): ServerInstance {
   let invalidateReferencedAssetsCache: (() => void) | null = null;
   let stalenessWatchdog: StalenessWatchdogHandle | null = null;
 
-  const initialSemanticConfig = readSemanticSearchConfig();
-  const semanticSearch = new SemanticSearchService({
-    loadEmbedder: () => {
-      const cfg = readSemanticSearchConfig();
-      const input: LoadOpenAiEmbedderInput = {
-        keyStore: options.embeddingsKeyStore ?? null,
-        projectDir,
-        config: { baseUrl: cfg.baseUrl, model: cfg.model, dimensions: cfg.dimensions },
-        options: {
-          maxBatchSize: cfg.maxBatchSize,
-          maxBatchChars: cfg.maxBatchChars,
-          docTimeoutMs: cfg.docTimeoutMs,
-        },
-      };
-      return (options.embedderLoader ?? loadOpenAiEmbedder)(input);
-    },
-    cacheDir: join(getLocalDir(projectDir), 'embeddings'),
-    enabled: initialSemanticConfig.enabled,
-    providerFingerprint: semanticProviderFingerprint(initialSemanticConfig),
-    transportFingerprint: semanticTransportFingerprint(initialSemanticConfig),
-    maxBatchSize: initialSemanticConfig.maxBatchSize,
-  });
-
   let loadedPrincipal: Principal | null = null;
   const forceUnloadRequests = new Map<Document, Set<() => boolean>>();
   let shutdownAllowsUnload = false;
@@ -1674,63 +1597,6 @@ export function createServer(options: ServerOptions): ServerInstance {
     cc1Broadcaster?.signal(channel);
   }
 
-  const INDEX_REGENERATION_DEBOUNCE_MS = 500;
-  let indexRegenerationTimer: NodeJS.Timeout | undefined;
-  let indexRegenerationImmediate: NodeJS.Immediate | undefined;
-  let indexRegenerationInFlight: Promise<void> | undefined;
-  let indexRegenerationReady = false;
-  let indexRegenerationClosed = false;
-  const indexRegenerationAbort = new AbortController();
-  const pendingIndexDirectories = new Set<string>();
-  let pendingIndexFullSweep = false;
-  let pendingBootIndexSweep = false;
-
-  let generatedIndexSweepSettled = false;
-  let generatedIndexBootSweepCount = 0;
-  const { promise: generatedIndexSweepReady, resolve: resolveGeneratedIndexSweep } =
-    Promise.withResolvers<GeneratedIndexSweepResult>();
-
-  function settleGeneratedIndexSweep(result: GeneratedIndexSweepResult): void {
-    if (generatedIndexSweepSettled) return;
-    generatedIndexSweepSettled = true;
-    resolveGeneratedIndexSweep(result);
-  }
-
-  type IndexRegenerationRequest =
-    | { fullSweep: true }
-    | { fullSweep: false; directories: ReadonlySet<string> };
-
-  type IndexRegenerationPassResult =
-    | GeneratedIndexSweepResult
-    | { status: 'deferred'; indexCount: number };
-
-  function hasPendingIndexRegeneration(): boolean {
-    return pendingIndexFullSweep || pendingIndexDirectories.size > 0;
-  }
-
-  function armIndexRegeneration(): void {
-    if (indexRegenerationClosed || !indexRegenerationReady) return;
-    if (indexRegenerationTimer !== undefined) clearTimeout(indexRegenerationTimer);
-    indexRegenerationTimer = setTimeout(() => {
-      indexRegenerationTimer = undefined;
-      kickIndexRegeneration();
-    }, INDEX_REGENERATION_DEBOUNCE_MS);
-    indexRegenerationTimer.unref?.();
-  }
-
-  function deferBootIndexSweep(): void {
-    if (indexRegenerationClosed) {
-      settleGeneratedIndexSweep({ status: 'cancelled', indexCount: 0 });
-      return;
-    }
-    pendingIndexFullSweep = true;
-    pendingBootIndexSweep = true;
-    indexRegenerationImmediate = setImmediate(() => {
-      indexRegenerationImmediate = undefined;
-      kickIndexRegeneration();
-    });
-  }
-
   let shadowHousekeepingImmediate: NodeJS.Immediate | undefined;
   let shadowHousekeepingInFlight: Promise<void> | undefined;
   let shadowHousekeepingClosed = false;
@@ -1820,384 +1686,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       }
     } finally {
       if (timer !== undefined) clearTimeout(timer);
-    }
-  }
-
-  function kickIndexRegeneration(): void {
-    if (indexRegenerationClosed || !indexRegenerationReady || !hasPendingIndexRegeneration()) {
-      return;
-    }
-    if (indexRegenerationInFlight !== undefined) {
-      options.generatedIndexTestHooks?.onKickWhileInFlight?.();
-      return;
-    }
-    if (durabilityState.isBatchInProgress()) {
-      armIndexRegeneration();
-      return;
-    }
-
-    const fullSweep = pendingIndexFullSweep;
-    const directories = new Set(pendingIndexDirectories);
-    const includesBootSweep = pendingBootIndexSweep;
-    pendingIndexFullSweep = false;
-    pendingIndexDirectories.clear();
-    pendingBootIndexSweep = false;
-    const request: IndexRegenerationRequest = fullSweep
-      ? { fullSweep: true }
-      : { fullSweep: false, directories };
-
-    indexRegenerationInFlight = (async () => {
-      const result = await regenerateIndexes(request, indexRegenerationAbort.signal);
-      if (result.status === 'deferred') {
-        pendingIndexFullSweep = true;
-        if (includesBootSweep) {
-          generatedIndexBootSweepCount += result.indexCount;
-          pendingBootIndexSweep = true;
-        }
-        return;
-      }
-      if (includesBootSweep) {
-        generatedIndexBootSweepCount += result.indexCount;
-        if (result.status === 'completed' && hasPendingIndexRegeneration()) {
-          pendingBootIndexSweep = true;
-        } else {
-          settleGeneratedIndexSweep({ ...result, indexCount: generatedIndexBootSweepCount });
-        }
-      }
-    })()
-      .catch((err: unknown) => {
-        log.warn({ err }, '[index] index regeneration coordinator failed');
-        if (includesBootSweep) settleGeneratedIndexSweep({ status: 'failed', indexCount: 0 });
-      })
-      .finally(() => {
-        indexRegenerationInFlight = undefined;
-        if (indexRegenerationClosed) {
-          if (includesBootSweep) {
-            settleGeneratedIndexSweep({ status: 'cancelled', indexCount: 0 });
-          }
-          return;
-        }
-        if (hasPendingIndexRegeneration() && indexRegenerationTimer === undefined) {
-          armIndexRegeneration();
-        } else if (!hasPendingIndexRegeneration() && indexRegenerationTimer === undefined) {
-          options.generatedIndexTestHooks?.onIdle?.();
-        }
-      });
-  }
-
-  async function closeIndexRegeneration(): Promise<void> {
-    if (!indexRegenerationClosed) {
-      const inFlight = indexRegenerationInFlight;
-      indexRegenerationClosed = true;
-      indexRegenerationAbort.abort();
-      if (indexRegenerationTimer !== undefined) {
-        clearTimeout(indexRegenerationTimer);
-        indexRegenerationTimer = undefined;
-      }
-      if (indexRegenerationImmediate !== undefined) {
-        clearImmediate(indexRegenerationImmediate);
-        indexRegenerationImmediate = undefined;
-      }
-      pendingIndexDirectories.clear();
-      pendingIndexFullSweep = false;
-      pendingBootIndexSweep = false;
-      if (inFlight === undefined) {
-        settleGeneratedIndexSweep({ status: 'cancelled', indexCount: 0 });
-      }
-    }
-    await indexRegenerationInFlight;
-  }
-
-  function scheduleIndexRegeneration(docName: string): void {
-    if (indexRegenerationClosed || isGeneratedIndexDocName(docName)) return;
-    pendingIndexDirectories.add(directoryOf(docName));
-    armIndexRegeneration();
-  }
-
-  function scheduleSubdirectoryIndexRegeneration(directory: string): void {
-    if (indexRegenerationClosed) return;
-    for (const ancestor of directoryChainToRoot(directory)) {
-      pendingIndexDirectories.add(ancestor);
-    }
-    armIndexRegeneration();
-  }
-
-  function scheduleIndexRegenerationAfterRemoval(docName: string): void {
-    const fileIndex = watcher?.getFileIndex();
-    if (!fileIndex) {
-      scheduleIndexRegeneration(docName);
-      return;
-    }
-
-    const sourceDirectory = directoryOf(docName);
-    const desiredDirectories = collectIndexDirectories(fileIndex.keys());
-    if (desiredDirectories.has(sourceDirectory)) {
-      scheduleIndexRegeneration(docName);
-      return;
-    }
-
-    scheduleSubdirectoryIndexRegeneration(directoryOf(sourceDirectory));
-  }
-
-  function scheduleFullIndexSweep(): void {
-    if (indexRegenerationClosed) return;
-    pendingIndexFullSweep = true;
-    armIndexRegeneration();
-  }
-
-  function currentIndexedFields(docName: string): PreviousIndexedFields | undefined {
-    const entry = watcher?.getFileIndex().get(docName);
-    if (!entry) return undefined;
-    return { title: entry.title, description: entry.description, type: entry.type };
-  }
-
-  let generatedAttributionPending = false;
-  const generatedArtifactEnv: GeneratedArtifactEnv = {
-    origin: GENERATED_ARTIFACT_ORIGIN,
-    writer: GQ_GENERATOR_WRITER,
-    isConflict: (docName) => conflicts.has(docName),
-    getDocument: (docName) => hocuspocus.documents.get(docName),
-    writeDisk: async (absPath, markdown) => {
-      assertContentPath(absPath);
-      tracedMkdirSync(dirname(absPath), { recursive: true });
-      await atomicWriteFile(absPath, markdown, { fs: scopedAtomicFs });
-    },
-    registerWrite: (absPath, markdown) => registerWrite(absPath, contentHash(markdown)),
-    noteFileIndex: (event) =>
-      watcher?.mutateFileIndex({
-        kind: event.kind,
-        path: event.absPath,
-        docName: event.docName,
-        content: event.markdown,
-      }),
-    signalFiles: () => signalChannel('files'),
-    attribute: async (docName, writer) => {
-      recordContributor(docName, writer.id, writer.name, writer.id);
-      generatedAttributionPending = true;
-    },
-  };
-
-  function indexDocNameFor(directory: string): string {
-    return directory === '' ? ROOT_INDEX_DOC_NAME : `${directory}/${ROOT_INDEX_DOC_NAME}`;
-  }
-
-  function generatedIndexDocNamesForGitAttributes(): string[] {
-    const directories = watcher
-      ? collectIndexDirectories(watcher.getFileIndex().keys())
-      : new Set<string>(['']);
-    return [...directories].map(indexDocNameFor);
-  }
-
-  function toGeneratedIndexSettingsStatus(
-    git: GeneratedIndexGitAttributesStatus,
-  ): GeneratedIndexSettingsStatus {
-    const enabled = readLinterBaseConfig().plugins.okf?.generate?.index === true;
-    const admitted = git.state === 'ready' || git.state === 'not-applicable';
-    return {
-      enabled,
-      active: enabled && admitted,
-      git:
-        git.state === 'ready'
-          ? { state: git.state, ownership: git.ownership }
-          : { state: git.state },
-    };
-  }
-
-  function getGeneratedIndexSettingsStatus(): GeneratedIndexSettingsStatus {
-    return toGeneratedIndexSettingsStatus(
-      inspectGeneratedIndexGitAttributes({
-        projectDir,
-        contentDir,
-        generatedDocNames: generatedIndexDocNamesForGitAttributes(),
-      }),
-    );
-  }
-
-  async function setGeneratedIndexEnabled(enabled: boolean): Promise<GeneratedIndexSettingsStatus> {
-    const attributes = await updateGeneratedIndexGitAttributes({
-      projectDir,
-      contentDir,
-      generatedDocNames: generatedIndexDocNamesForGitAttributes(),
-      enabled,
-    });
-    if (!attributes.ok) {
-      return {
-        ...getGeneratedIndexSettingsStatus(),
-        applied: false,
-        reason: attributes.status.state === 'conflict' ? 'git-conflict' : 'git-unavailable',
-      };
-    }
-
-    const configResult = await writeConfigPatch({
-      cwd: projectDir,
-      scope: 'project',
-      patch: { contentRules: { okf: { generate: { index: enabled } } } },
-    });
-    if (!configResult.ok) {
-      try {
-        await attributes.rollback();
-      } catch (err) {
-        log.error({ err }, '[index] could not roll back generated-index Git attributes');
-      }
-      return { ...getGeneratedIndexSettingsStatus(), applied: false, reason: 'config-write' };
-    }
-
-    try {
-      const content = readFileSync(configResult.path, 'utf-8');
-      await applyExternalConfigChange(
-        hocuspocus.documents.get(CONFIG_DOC_NAME_PROJECT) ?? null,
-        CONFIG_DOC_NAME_PROJECT,
-        content,
-        persistence.configPersistenceCtx,
-      );
-    } catch (err) {
-      log.warn({ err }, '[index] generated-index settings reflection deferred to config watcher');
-    }
-    applyPersistedConfigToConsumers(CONFIG_DOC_NAME_PROJECT, enabled);
-    logConfigDiagnostics(CONFIG_DOC_NAME_PROJECT);
-    return { ...getGeneratedIndexSettingsStatus(), applied: true };
-  }
-
-  async function regenerateIndexes(
-    request: IndexRegenerationRequest,
-    signal: AbortSignal,
-  ): Promise<IndexRegenerationPassResult> {
-    let generatedIndexCount = 0;
-    const sweepStartedAt = request.fullSweep ? performance.now() : undefined;
-    const generationIsDisabled = () => readLinterBaseConfig().plugins.okf?.generate?.index !== true;
-    try {
-      if (signal.aborted) return { status: 'cancelled', indexCount: 0 };
-      if (generationIsDisabled()) {
-        return { status: 'disabled', indexCount: 0 };
-      }
-
-      const fileIndex = watcher?.getFileIndex();
-      if (!fileIndex) return { status: 'failed', indexCount: 0 };
-
-      try {
-        await options.generatedIndexTestHooks?.beforePlan?.({
-          fullSweep: request.fullSweep,
-          signal,
-        });
-        if (signal.aborted) return { status: 'cancelled', indexCount: generatedIndexCount };
-        if (generationIsDisabled()) {
-          return { status: 'disabled', indexCount: generatedIndexCount };
-        }
-        if (durabilityState.isBatchInProgress()) {
-          return { status: 'deferred', indexCount: generatedIndexCount };
-        }
-        const decisions = planDirectoryIndexRegenerations({
-          docs: fileIndex,
-          docExtension: getDocExtension,
-          currentMarkdownFor: () => null,
-          warningScope: generatedIndexWarningScope,
-        });
-        const gitAttributes = inspectGeneratedIndexGitAttributes({
-          projectDir,
-          contentDir,
-          generatedDocNames: decisions.map(({ directory }) => indexDocNameFor(directory)),
-        });
-        if (gitAttributes.state !== 'ready' && gitAttributes.state !== 'not-applicable') {
-          log.warn(
-            { state: gitAttributes.state },
-            '[index] generated index regeneration paused by Git attributes',
-          );
-          return { status: 'blocked', indexCount: generatedIndexCount };
-        }
-
-        for (const { directory, markdown } of decisions) {
-          if (!request.fullSweep && !request.directories.has(directory)) continue;
-          if (signal.aborted) {
-            return { status: 'cancelled', indexCount: generatedIndexCount };
-          }
-          if (generationIsDisabled()) {
-            return { status: 'disabled', indexCount: generatedIndexCount };
-          }
-          if (durabilityState.isBatchInProgress()) {
-            return { status: 'deferred', indexCount: generatedIndexCount };
-          }
-
-          await options.generatedIndexTestHooks?.beforeDecision?.({
-            directory,
-            fullSweep: request.fullSweep,
-            signal,
-          });
-          if (signal.aborted) {
-            return { status: 'cancelled', indexCount: generatedIndexCount };
-          }
-          if (generationIsDisabled()) {
-            return { status: 'disabled', indexCount: generatedIndexCount };
-          }
-
-          const docName = indexDocNameFor(directory);
-          const absPath = resolve(contentDir, `${docName}.md`);
-          assertContentPath(absPath);
-          let currentMarkdown: string | null;
-          try {
-            currentMarkdown = readFileSync(absPath, 'utf-8');
-          } catch (error) {
-            if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
-              log.warn(
-                { err: error, path: normalizeFsPath(absPath) },
-                '[index] could not read the existing generated index; treating it as absent',
-              );
-            }
-            currentMarkdown = null;
-          }
-
-          generatedIndexCount += 1;
-          const outcome = await writeGeneratedArtifact(
-            { docName, absPath, markdown, currentMarkdown },
-            generatedArtifactEnv,
-          );
-          if (outcome === 'blocked-conflict') {
-            log.warn(
-              {
-                event: 'generated-index-regeneration',
-                outcome: 'blocked',
-                directory,
-                reason: 'conflict',
-              },
-              '[index] generated index regeneration blocked by active conflict',
-            );
-          } else {
-            log.info(
-              {
-                event: 'generated-index-regeneration',
-                outcome: outcome === 'unchanged' ? 'unchanged' : 'written',
-                directory,
-              },
-              '[index] generated index regeneration completed',
-            );
-          }
-          await options.generatedIndexTestHooks?.afterWrite?.({
-            docName,
-            fullSweep: request.fullSweep,
-            signal,
-          });
-
-          if (!request.fullSweep && directory !== '' && currentMarkdown === null) {
-            scheduleSubdirectoryIndexRegeneration(directoryOf(directory));
-          }
-        }
-      } finally {
-        if (generatedAttributionPending) {
-          await persistence.waitForPendingCommits();
-          await persistence.flushContributors();
-          generatedAttributionPending = false;
-        }
-        if (sweepStartedAt !== undefined) {
-          recordBootPhase(
-            'generatedIndexSweepMs',
-            Math.round((performance.now() - sweepStartedAt) * 100) / 100,
-          );
-          setBootField('generatedIndexCount', generatedIndexCount);
-        }
-      }
-      return { status: 'completed', indexCount: generatedIndexCount };
-    } catch (err) {
-      log.warn({ err }, '[index] index regeneration failed');
-      return { status: 'failed', indexCount: generatedIndexCount };
     }
   }
 
@@ -2539,9 +2027,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       onDiskFlush: (docName, sv, persistedMarkdown, previousMarkdown) => {
         cc1Broadcaster?.emitDiskAck(docName, sv);
         if (isReservedForUserTree(docName)) return;
-        if (indexedFieldsChanged(previousMarkdown, persistedMarkdown, docName)) {
-          scheduleIndexRegeneration(docName);
-        }
         if (!assetReferencesChanged(previousMarkdown, persistedMarkdown)) return;
         invalidateReferencedAssetsCache?.();
         signalChannel('files');
@@ -2947,8 +2432,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       contentDir,
       assertContentPath,
       assertContentSubtree,
-      getGeneratedIndexSettingsStatus,
-      setGeneratedIndexEnabled,
       contentFilter,
       serverInstanceId,
       getFileIndex: () => (watcher ? watcher.getFileIndex() : new Map()),
@@ -2956,33 +2439,17 @@ export function createServer(options: ServerOptions): ServerInstance {
       getAllFilesIndex: () => (watcher ? watcher.getAllFilesIndex() : new Map()),
       getFileIndexGeneration: () => watcher?.getFileIndexGeneration() ?? 0,
       mutateFileIndex: (event) => {
-        const previousIndexedFields =
-          event.kind === 'update' ? currentIndexedFields(event.docName) : undefined;
         watcher?.mutateFileIndex(event);
         switch (event.kind) {
-          case 'update':
-            if (indexedMetadataChanged(previousIndexedFields, event.content, event.docName)) {
-              scheduleIndexRegeneration(event.docName);
-            }
-            break;
           case 'create':
             reviveFrozenResident(event.docName, event.content);
-            scheduleIndexRegeneration(event.docName);
             break;
+          case 'update':
           case 'conflict':
-            scheduleIndexRegeneration(event.docName);
-            break;
           case 'delete':
-            scheduleIndexRegenerationAfterRemoval(event.docName);
-            break;
           case 'rename':
-            scheduleIndexRegenerationAfterRemoval(event.oldDocName);
-            scheduleIndexRegeneration(event.newDocName);
-            break;
           case 'folder-create':
           case 'folder-delete':
-            scheduleSubdirectoryIndexRegeneration(event.relativePath);
-            break;
           case 'asset-create':
           case 'asset-delete':
           case 'file-create':
@@ -3052,16 +2519,10 @@ export function createServer(options: ServerOptions): ServerInstance {
       ready,
       recentlyRemovedDocs,
       serializeDoc,
-      semanticSearch,
-      getSemanticSimilarityFloor: () => readSemanticSearchConfig().similarityFloor,
       getLinterBaseConfig: () => readLinterBaseConfig(),
       getLinkAdvisoryPolicy: readLinkAdvisoryPolicy,
       getProjectConfigEpoch: () => projectConfigEpoch,
-      getLinkPreviewsEnabled: readLinkPreviewsEnabled,
-      resolveGitHubToken: createGitHubTokenResolver(options.detectGh, options.tokenStore),
       getConfigDiagnostics: readConfigDiagnostics,
-      embeddingsSecretsFile: secretsFilePath(configHomedirOverride),
-      readSemanticProviderConfig: readSemanticSearchConfig,
       onReferencedAssetsCacheInvalidator: (invalidate) => {
         invalidateReferencedAssetsCache = invalidate;
       },
@@ -3073,6 +2534,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         refresh: refreshDocumentsFromDisk,
       }),
     );
+    gitMoveLinkRewriter = apiExtension.gitMoveLinkRewriter;
     nativeApi = apiExtension.nativeApi;
     localApi = apiExtension.localApi;
     shutdownLocalOps = apiExtension.shutdownLocalOps;
@@ -4077,9 +3539,6 @@ export function createServer(options: ServerOptions): ServerInstance {
   ): Promise<DiskIntakeOutcome> {
     const { docName, content: theirs } = event;
     onUpstreamAdd(docName);
-    if (indexedMetadataChanged(event.previousIndexedFields, theirs, docName)) {
-      scheduleIndexRegeneration(docName);
-    }
     if (conflicts.findByDocName(docName)?.kind === 'merge-native') {
       try {
         await conflicts.pruneMergeNativeAgainstGit();
@@ -4345,7 +3804,6 @@ export function createServer(options: ServerOptions): ServerInstance {
           reviveFrozenResident(event.docName, event.content);
           await derivedDocumentIndex.recordDiskUpsert(event.docName, event.content);
           signalChannel('files');
-          scheduleIndexRegeneration(event.docName);
           onUpstreamAdd(event.docName);
           break;
         }
@@ -4432,7 +3890,6 @@ export function createServer(options: ServerOptions): ServerInstance {
             }
             signalChannel('files');
             onUpstreamDelete(docName);
-            scheduleIndexRegenerationAfterRemoval(docName);
             console.info(
               JSON.stringify({
                 event: 'recently-removed-docs-populate',
@@ -4508,7 +3965,6 @@ export function createServer(options: ServerOptions): ServerInstance {
             const lateResident = loadedDuringIndex !== document ? loadedDuringIndex : undefined;
             if (lateResident) freezeAsRenamed(lateResident);
             reviveFrozenResident(newDocName, content);
-            scheduleIndexRegeneration(newDocName);
             if (removal.namespaceCurrent()) {
               followRecordsAcrossRename(oldDocName, newDocName, event.newPath);
             }
@@ -4564,7 +4020,6 @@ export function createServer(options: ServerOptions): ServerInstance {
                 source: 'watcher-rename',
               }),
             );
-            scheduleIndexRegenerationAfterRemoval(oldDocName);
           } finally {
             durabilityState.settleRenameCarry(oldDocName, carriedThrough);
             if (!retiredResident) durabilityState.endRenameCarry(oldDocName);
@@ -4614,7 +4069,6 @@ export function createServer(options: ServerOptions): ServerInstance {
         case 'folder-create':
         case 'folder-delete': {
           signalChannel('files');
-          scheduleSubdirectoryIndexRegeneration(event.relativePath);
           break;
         }
         case 'file-create':
@@ -5063,7 +4517,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         }
       };
       shutdownAllowsUnload = true;
-      const authShutdown = Promise.allSettled([shutdownLocalOps()]);
+      const authShutdown = Promise.allSettled([shutdownLocalOps(), closeGitMoveLinks()]);
       let authResult: PromiseSettledResult<void> | undefined;
       try {
         [authResult] = await joinPrelude(authShutdown, 'mutation-drain');
@@ -5099,13 +4553,6 @@ export function createServer(options: ServerOptions): ServerInstance {
       }
       activeRemovals.clear();
       residentOccurrences = new WeakMap();
-
-      try {
-        await joinPrelude(closeIndexRegeneration(), 'generated-index');
-      } catch (err) {
-        log.warn({ err }, '[index] generated index shutdown drain failed');
-        phaseErrors.push({ phase: 'generated-index-drain', error: String(err) });
-      }
 
       for (const unregister of unregisterWorkloadProviders.splice(0)) {
         unregister();
@@ -6243,6 +5690,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         tokenStore: options.tokenStore,
         checkPushPermissionFn: options.checkPushPermissionFn,
         setBatchInProgress: batchFlagFor('sync-engine'),
+        onInterimCommit: (commit) => noteLocalCommitInGitMove('sync-engine', commit),
         onStateChange: (state) => {
           log.info({ state }, `[sync] state → ${state}`);
         },
@@ -6303,20 +5751,15 @@ export function createServer(options: ServerOptions): ServerInstance {
 
   initAsync().then(
     () => {
-      indexRegenerationReady = true;
       resolveReady();
       setImmediate(() => {
         const pruned = diskReceipts.pruneGone(receiptFileIsGone);
         if (pruned > 0)
           log.info({ pruned }, `[disk-receipts] dropped ${pruned} receipt(s) whose file is gone`);
       }).unref();
-      deferBootIndexSweep();
       deferShadowHousekeeping();
     },
     (err) => {
-      indexRegenerationClosed = true;
-      indexRegenerationAbort.abort();
-      settleGeneratedIndexSweep({ status: 'failed', indexCount: 0 });
       void derivedDocumentIndex.close();
       resolveBranchScopeAligned();
       rejectReady(err);
@@ -6338,14 +5781,12 @@ export function createServer(options: ServerOptions): ServerInstance {
     serverInstanceId,
     destroy,
     ready,
-    generatedIndexSweepReady,
     degraded,
     lockDir,
     get syncEngine() {
       return syncEngine;
     },
     conflicts,
-    getLinkPreviewsEnabled: readLinkPreviewsEnabled,
     resolveEmbed,
     resolveTrackedFile,
     recheckDisk: async () => {
@@ -6364,5 +5805,6 @@ export function createServer(options: ServerOptions): ServerInstance {
         await handOver(false);
       }
     },
+    settleGitMoveLinks: settleGitMoveLinkQueue,
   };
 }

@@ -1,5 +1,4 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { MCP_HOSTED_AGENT_HEADER } from '../../mcp/agent-identity.ts';
 import type { SessionUser } from '../access-gate.ts';
 import { DraftError } from '../drafts/service.ts';
 import { sendJson } from '../http-util.ts';
@@ -38,10 +37,7 @@ export function reviewRoute(path: string): ReviewRoute | undefined {
 }
 
 export function isAgentRequest(req: IncomingMessage): boolean {
-  return (
-    req.headers[REVIEW_AGENT_HEADER] !== undefined ||
-    req.headers[MCP_HOSTED_AGENT_HEADER] !== undefined
-  );
+  return req.headers[REVIEW_AGENT_HEADER] !== undefined;
 }
 
 function valid<T>(checked: Checked<T>, code: string): T {

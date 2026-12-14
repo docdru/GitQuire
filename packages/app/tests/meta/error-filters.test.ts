@@ -71,7 +71,7 @@ describe('console records a product endpoint is designed to produce', () => {
     expect(
       records,
       'the shared fixture table gained or lost a case; update this literal deliberately, because deriving it from AUDIT_CONSOLE_RECORD_CASES.length makes this toHaveLength assertion a tautology and lets the table resize silently',
-    ).toHaveLength(7);
+    ).toHaveLength(6);
     const retained = AUDIT_CONSOLE_RECORD_CASES.filter((entry) => entry.retainedByClassifier).map(
       (entry) => chromiumResourceFailureRecord(origin, entry),
     );

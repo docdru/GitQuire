@@ -248,7 +248,6 @@ type ToolActivityKind =
   | 'move'
   | 'links'
   | 'history'
-  | 'lint'
   | 'other';
 
 export interface ToolActivity {
@@ -271,7 +270,6 @@ export function toolActivity(name: string, input: Record<string, unknown>): Tool
     case 'move':
     case 'links':
     case 'history':
-    case 'lint':
       return { kind: name, detail: null };
     default:
       return { kind: 'other', detail: name };

@@ -8,7 +8,6 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import {
   type BridgeDeriveLossReporter,
   createBridgeDeriveLossReporter,
-  DERIVE_LOSS_SITE_AGENT_UNDO,
   DERIVE_LOSS_SITE_AGENT_WRITE_INTAKE,
   DERIVE_LOSS_SITE_FILE_WATCHER_INTAKE,
 } from './bridge-loss-detector.ts';
@@ -194,32 +193,13 @@ describe('checkpoint floor after a derive-timing defer', () => {
     }
   });
 
-  test('agent undo of a single frame: the deferred keystroke lands on the floor, restorable', async () => {
-    const h = await createFloorHarness('floor-agent-undo');
-    try {
-      h.wired.agentWrite('Agent appended line.', 'append');
-      expect(h.wired.ytextString()).toContain('Agent appended line.');
-
-      h.stageDeferredKeystroke();
-
-      expect(h.wired.agentUndo('last')).toBe(true);
-
-      expect(h.wired.ytextString()).not.toContain('Agent appended line.');
-      expect(h.wired.ytextString()).not.toContain(WIRED_PENDING_LINE);
-      expect(h.wired.serializeFragment()).not.toContain(WIRED_PENDING_LINE);
-      await expectRestorableFloorCheckpoint(h, DERIVE_LOSS_SITE_AGENT_UNDO);
-    } finally {
-      await h.cleanup();
-    }
-  });
-
-  test('agent undo checkpoint finishes before its shadow fixture is removed', async () => {
+  test('agent replace checkpoint finishes before its shadow fixture is removed', async () => {
     const wiredCleaned = Promise.withResolvers<void>();
     const releaseWriter = Promise.withResolvers<void>();
     let writerFinished = false;
     let removedBeforeWriterFinished = false;
     let gate: ReturnType<typeof shadowOpGateFor>;
-    const h = await createFloorHarness('floor-agent-undo-cleanup', {
+    const h = await createFloorHarness('floor-agent-replace-cleanup', {
       afterWiredCleanup: wiredCleaned.resolve,
       beforeRemove: async () => {
         removedBeforeWriterFinished = !writerFinished;
@@ -241,9 +221,8 @@ describe('checkpoint floor after a derive-timing defer', () => {
     );
     let cleanup: Promise<void> | undefined;
     try {
-      h.wired.agentWrite('Agent appended line.', 'append');
       h.stageDeferredKeystroke();
-      expect(h.wired.agentUndo('last')).toBe(true);
+      h.wired.agentWriteWithPreDrain('## Replaced\n\nBrand new body.\n', 'replace');
       await writerEntered.promise;
 
       cleanup = h.cleanup();
@@ -265,7 +244,7 @@ describe('checkpoint floor after a derive-timing defer', () => {
     }
   });
 
-  test('agent undo loss event finishes appending before its shadow fixture is removed', async () => {
+  test('agent replace loss event finishes appending before its shadow fixture is removed', async () => {
     const wiredCleaned = Promise.withResolvers<void>();
     const appendEntered = Promise.withResolvers<void>();
     const releaseAppend = Promise.withResolvers<void>();
@@ -274,7 +253,7 @@ describe('checkpoint floor after a derive-timing defer', () => {
     let removedBeforeLossWriteFinished = false;
     let eventBeforeRemove: LossCaptureEvent | undefined;
     let h: FloorHarness;
-    h = await createFloorHarness('floor-agent-undo-loss-append', {
+    h = await createFloorHarness('floor-agent-replace-loss-append', {
       afterWiredCleanup: wiredCleaned.resolve,
       beforeRemove: async () => {
         removedBeforeLossWriteFinished = !appendFinished;
@@ -298,9 +277,8 @@ describe('checkpoint floor after a derive-timing defer', () => {
     };
     let cleanup: Promise<void> | undefined;
     try {
-      h.wired.agentWrite('Agent appended line.', 'append');
       h.stageDeferredKeystroke();
-      expect(h.wired.agentUndo('last')).toBe(true);
+      h.wired.agentWriteWithPreDrain('## Replaced\n\nBrand new body.\n', 'replace');
       cleanup = h.cleanup();
 
       await wiredCleaned.promise;
@@ -310,7 +288,7 @@ describe('checkpoint floor after a derive-timing defer', () => {
       await cleanup;
 
       expect(eventBeforeRemove?.checkpointSha).toBeDefined();
-      expect(eventBeforeRemove?.site).toBe(DERIVE_LOSS_SITE_AGENT_UNDO);
+      expect(eventBeforeRemove?.site).toBe(DERIVE_LOSS_SITE_AGENT_WRITE_INTAKE);
       expect(removedBeforeLossWriteFinished).toBe(false);
     } finally {
       releaseAppend.resolve();

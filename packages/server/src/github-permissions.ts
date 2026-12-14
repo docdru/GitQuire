@@ -88,7 +88,7 @@ function buildHeaders(token: string | undefined): Record<string, string> {
   return headers;
 }
 
-export function isGitHubRateLimited(response: {
+function isGitHubRateLimited(response: {
   readonly status: number;
   readonly headers: Headers;
 }): boolean {

@@ -1,57 +1,5 @@
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 import { z } from 'zod';
-import { FrontmatterDeltaSchema } from '../../frontmatter-diff.ts';
-
-export const ActivityBurstSchema = z
-  .object({
-    stackIndex: z.number().int().min(0),
-    ts: z.number().int().min(0),
-    additions: z.number().int().min(0),
-    deletions: z.number().int().min(0),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type ActivityBurst = z.infer<typeof ActivityBurstSchema>;
-
-export const ActivityFileSchema = z
-  .object({
-    docName: z.string().min(1),
-    additionsTotal: z.number().int().min(0),
-    deletionsTotal: z.number().int().min(0),
-    lastTs: z.number().int().min(0),
-    bursts: z.array(ActivityBurstSchema),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type ActivityFile = z.infer<typeof ActivityFileSchema>;
-
-export const ActivityAgentHeaderSchema = z
-  .object({
-    displayName: z.string().min(1),
-    color: z.string().min(1),
-    icon: z.string().optional(),
-    connectionId: z.string().min(1),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type ActivityAgentHeader = z.infer<typeof ActivityAgentHeaderSchema>;
-
-export const AgentActivitySuccessSchema = z
-  .object({
-    sessionAlive: z.boolean(),
-    agent: ActivityAgentHeaderSchema.nullable(),
-    files: z.array(ActivityFileSchema),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type AgentActivitySuccess = z.infer<typeof AgentActivitySuccessSchema>;
-
-export const AgentBurstDiffSuccessSchema = z
-  .object({
-    diff: z.string(),
-    before: z.string(),
-    after: z.string(),
-    properties: FrontmatterDeltaSchema,
-    generatedAt: z.number().int().min(0),
-  })
-  .loose() satisfies StandardSchemaV1;
-export type AgentBurstDiffSuccess = z.infer<typeof AgentBurstDiffSuccessSchema>;
 
 export const TestResetSuccessSchema = z.object({}).loose() satisfies StandardSchemaV1;
 export type TestResetSuccess = z.infer<typeof TestResetSuccessSchema>;

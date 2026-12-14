@@ -203,9 +203,6 @@ vi.doMock('@/components/ui/toggle-group', () => ({
   },
 }));
 
-vi.doMock('@/components/PublishToGitHubDialog', () => ({
-  PublishToGitHubDialog: () => null,
-}));
 vi.doMock('@/components/AuthModal', () => ({ AuthModal: () => null }));
 vi.doMock('./OkignoreSection', () => ({ OkignoreSection: () => null }));
 vi.doMock('./ProjectTemplatesSection', () => ({ ProjectTemplatesSection: () => null }));
@@ -646,68 +643,6 @@ describe('Settings Sync section — GitHub sign-in prompts', () => {
   });
 });
 
-describe('Settings Sync section — publish-to-GitHub reachability', () => {
-  beforeEach(() => {
-    cleanup();
-    projectLocalConfig = { autoSync: { mode: 'off' } };
-    projectConfig = { autoSync: { default: null }, content: { attachmentFolderPath: './' } };
-    projectLocalSynced = true;
-    projectSynced = true;
-    localPatchCalls = [];
-    toastErrors.length = 0;
-  });
-
-  test('a project with no remote is offered the GitHub publish flow', async () => {
-    syncStatus = {
-      state: 'dormant',
-      hasRemote: false,
-      syncEnabled: false,
-      ahead: 0,
-    } as SyncStatus;
-
-    await renderSyncSection();
-
-    expect(screen.getByTestId('settings-sync-setup')).not.toBeNull();
-  });
-
-  test('a non-GitHub remote is never offered the GitHub publish flow', async () => {
-    syncStatus = {
-      state: 'idle',
-      hasRemote: true,
-      syncEnabled: true,
-      syncMode: 'off',
-      ahead: 0,
-      remote: { label: 'git.example.com/team/wiki', webUrl: null },
-    } as SyncStatus;
-
-    await renderSyncSection();
-
-    expect(screen.queryByTestId('settings-sync-setup')).toBeNull();
-    expect(screen.queryByTestId('settings-sync-empty')).toBeNull();
-    expect(screen.getByTestId('settings-sync-remote-label').textContent).toContain(
-      'git.example.com',
-    );
-  });
-
-  test('a GitHub remote is not offered the publish flow either — it is already published', async () => {
-    syncStatus = {
-      state: 'idle',
-      hasRemote: true,
-      syncEnabled: true,
-      syncMode: 'off',
-      ahead: 0,
-      remote: {
-        label: 'inkeep/open-knowledge',
-        webUrl: 'https://github.com/inkeep/open-knowledge',
-      },
-    } as SyncStatus;
-
-    await renderSyncSection();
-
-    expect(screen.queryByTestId('settings-sync-setup')).toBeNull();
-  });
-});
-
 describe('Settings Sync section: unknown or missing remote never offers auto sync', () => {
   beforeEach(() => {
     cleanup();
@@ -794,7 +729,7 @@ describe('Settings Sync section: unknown or missing remote never offers auto syn
 
     await renderSyncSection();
 
-    expect(screen.getByTestId('settings-sync-setup')).not.toBeNull();
+    expect(screen.getByTestId('settings-sync-empty')).not.toBeNull();
     expect(screen.queryByTestId('settings-sync-no-remote-auto-on')).toBeNull();
   });
 
@@ -820,7 +755,7 @@ describe('Settings Sync section: unknown or missing remote never offers auto syn
     expect(localPatchCalls).toEqual([{ autoSync: { mode: 'off', enabled: null } }]);
   });
 
-  test('turning auto-sync off moves focus to the setup button that stays on screen', async () => {
+  test('turning auto-sync off moves focus to the sync section that stays on screen', async () => {
     syncStatus = {
       state: 'dormant',
       hasRemote: false,
@@ -836,7 +771,7 @@ describe('Settings Sync section: unknown or missing remote never offers auto syn
     await user.click(screen.getByTestId('settings-sync-no-remote-turn-off'));
 
     expect(localPatchCalls).toEqual([{ autoSync: { mode: 'off', enabled: null } }]);
-    expect(document.activeElement).toBe(screen.getByTestId('settings-sync-setup'));
+    expect(document.activeElement).toBe(screen.getByTestId('settings-sync-section'));
   });
 
   test('no remote with auto sync on from the shared default warns and turns it off locally', async () => {

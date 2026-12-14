@@ -211,7 +211,7 @@ describe('what each refusal and each kind of document reports', () => {
     });
   }, 60_000);
 
-  test('a Mermaid write is applied, then merged first when its file changed outside, and its undo reports too', async () => {
+  test('a Mermaid write is applied, then merged first when its file changed outside', async () => {
     const server = await boot();
     const docName = `diagrams/outcome-${randomUUID()}.mmd`;
     const file = join(server.contentDir, docName);
@@ -239,14 +239,6 @@ describe('what each refusal and each kind of document reports', () => {
     });
     expectInClosedSets(second);
     expect(disk(file)).toBe('graph TD\n  A-->Agent\n');
-
-    const undo = await post(server, '/api/agent-undo', {
-      docName,
-      connectionId: 'agent-outcome-agent',
-      agentId: 'outcome-agent',
-    });
-    expect(undo.status).toBe(200);
-    expectInClosedSets(undo);
   }, 60_000);
 
   test('a Mermaid write over a file that no longer holds text is not saved, and says to tell the user', async () => {
@@ -327,47 +319,6 @@ describe('what each refusal and each kind of document reports', () => {
     },
     60_000,
   );
-
-  test('a Mermaid undo whose save runs at once reports that save, never applied', async () => {
-    const server = await createTestServer({
-      gitEnabled: true,
-      debounce: 300_000,
-      maxDebounce: 0,
-    });
-    cleanups.push(() => server.cleanup());
-    const docName = `diagrams/outcome-${randomUUID()}.mmd`;
-    const file = join(server.contentDir, docName);
-    mkdirSync(join(server.contentDir, 'diagrams'), { recursive: true });
-    await rereadFromDisk(server);
-    writeFileSync(file, 'graph TD\n  A-->B\n');
-    await rereadFromDisk(server);
-    const written = await post(server, '/api/agent-write-md', {
-      docName,
-      markdown: 'graph TD\n  A-->C\n',
-      position: 'replace',
-      agentId: 'outcome-agent',
-    });
-    expect(written.body).toMatchObject({ outcome: 'applied' });
-    const notText = Buffer.from([0x67, 0x72, 0xff, 0xfe, 0x0a]);
-    writeFileSync(file, notText);
-    await rereadFromDisk(server);
-
-    const undo = await post(server, '/api/agent-undo', {
-      docName,
-      connectionId: 'agent-outcome-agent',
-      agentId: 'outcome-agent',
-    });
-    expect(undo.status).toBe(503);
-    expect(undo.body).toMatchObject({
-      type: 'urn:ok:error:save-held',
-      reason: 'pending-not-utf8',
-      outcome: 'refused',
-      saved: false,
-      nextStep: 'none',
-    });
-    expect(undo.body).not.toHaveProperty('retryWhen');
-    expect(readFileSync(file).equals(notText)).toBe(true);
-  }, 60_000);
 
   test('a write under a template name that has no file is refused, with the file path to use instead', async () => {
     const server = await boot();

@@ -15,13 +15,6 @@ function onDocCopy(ev: ClipboardEvent): void {
   ev.preventDefault();
   ev.stopImmediatePropagation();
   void copyImage({ src }).then((outcome) => {
-    if (outcome.desktopFailure) {
-      console.warn(
-        '[copy-image] desktop write declined, fell back to the browser clipboard',
-        outcome.desktopFailure.reason,
-        outcome.desktopFailure.detail,
-      );
-    }
     if (!outcome.ok) {
       console.warn('[copy-image] browser clipboard write failed', outcome.reason, outcome.detail);
     }

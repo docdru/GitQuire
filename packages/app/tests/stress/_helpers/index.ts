@@ -135,12 +135,6 @@ export {
   waitForSlashMenuFirstOption,
   waitForSlashMenuOpen,
 } from './slash-menu.ts';
-export {
-  NEWSLETTER_KEY,
-  NEWSLETTER_USED_UP,
-  type NewsletterState,
-  seedNewsletterStateBeforeLoad,
-} from './subscribe-card.ts';
 export { blockMarker, generateTallDoc } from './tall-doc-fixture.ts';
 export { removeAllDuringTeardown } from './teardown-fs.ts';
 export {

@@ -190,25 +190,38 @@ describe('advisory warnings on POST /api/agent-patch', () => {
 });
 
 describe('content-rule (lint) violations on the agent write path', () => {
-  test('markdownlint violations ride warnings[] so agents see what the GUI shows', async () => {
-    const { writeFileSync } = await import('node:fs');
+  test('frontmatter violations ride warnings[] so agents see what the GUI shows', async () => {
+    const { mkdirSync, rmSync, writeFileSync } = await import('node:fs');
     const { join } = await import('node:path');
     const cfgPath = join(server.contentDir, '.gitquire', 'config.yml');
-    writeFileSync(cfgPath, 'contentRules:\n  markdownlint:\n    enabled: true\n', 'utf-8');
+    const schemaDir = join(server.contentDir, '.gitquire', 'schemas');
+    const schemaPath = join(schemaDir, 'advisory.schema.json');
+    mkdirSync(schemaDir, { recursive: true });
+    writeFileSync(
+      schemaPath,
+      JSON.stringify({ type: 'object', properties: { status: { enum: ['ok'] } } }),
+      'utf-8',
+    );
+    writeFileSync(
+      cfgPath,
+      'contentRules:\n  frontmatter:\n    enabled: true\n    schemas:\n      - file: ".gitquire/schemas/advisory.schema.json"\n',
+      'utf-8',
+    );
     try {
       const docName = uniqueDoc('rw-lint-style');
       const { status, body } = await writeMd(
-        '---\ntitle: Hi\n---\n\n# Doc\n\n\tindented\n',
+        '---\ntitle: Hi\nstatus: bad\n---\n\n# Doc\n',
         docName,
       );
       expect(status).toBe(200);
       const lint = (body.warnings ?? []).filter((w) => w.kind === 'lint-violation');
       expect(lint.length).toBeGreaterThan(0);
-      const md010 = lint.find((w) => w.kind === 'lint-violation' && w.code === 'MD010');
-      expect(md010?.kind === 'lint-violation' && md010.source).toBe('markdownlint');
-      expect(md010?.kind === 'lint-violation' && md010.line).toBe(7);
+      const invalid = lint.find((w) => w.kind === 'lint-violation' && w.code === 'enum');
+      expect(invalid?.kind === 'lint-violation' && invalid.source).toBe('frontmatter');
+      expect(invalid?.kind === 'lint-violation' && invalid.line).toBe(3);
     } finally {
       writeFileSync(cfgPath, '', 'utf-8');
+      rmSync(schemaPath, { force: true });
     }
   });
 

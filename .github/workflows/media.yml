@@ -1,0 +1,147 @@
+name: Media
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenes:
+        description: 'Scenes to record, separated by commas (scripts/media/scenes), or all'
+        default: 'smoke,stills,gif-loop'
+      size:
+        description: Video and still size
+        type: choice
+        options: ['1920x1080', '1280x720']
+        default: '1920x1080'
+      store:
+        description: Commit the stills and GIFs to the media-results branch
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  PLAYWRIGHT_VERSION: 1.63.0
+
+concurrency:
+  group: media
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .node-version
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+
+      - name: Build image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          load: true
+          tags: gitquire:media
+
+      - name: Install Playwright
+        run: |
+          set -eu
+          mkdir -p /tmp/pw && cd /tmp/pw
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION" >/dev/null
+
+      - name: Restore Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-ffmpeg
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: cd /tmp/pw && npx playwright install chromium ffmpeg
+
+      - name: Install ffmpeg and gifsicle
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg gifsicle fonts-noto-color-emoji
+
+      - name: Record
+        env:
+          SCENES: ${{ inputs.scenes }}
+          SIZE: ${{ inputs.size }}
+          MEDIA_PLAYWRIGHT_DIR: /tmp/pw
+          MEDIA_DOOR_IMAGE: gitquire:media
+        run: node scripts/media/record.mjs --scenes "$SCENES" --size "$SIZE" --out /tmp/media --work /tmp/media-work
+
+      - name: Convert to MP4 and GIF
+        if: always()
+        run: scripts/media/convert.sh /tmp/media
+
+      - name: Show the outputs
+        if: always()
+        run: |
+          set -eu
+          find /tmp/media -type f -printf '%10s  %p\n' | sort -k2
+          for gif in $(find /tmp/media -name '*.gif'); do
+            echo "$gif: $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$gif")"
+          done
+
+      - name: Logs
+        if: failure()
+        run: tail -n 200 /tmp/media-work/logs/*.log || true
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: media
+          path: |
+            /tmp/media/**/*.png
+            /tmp/media/**/*.mp4
+            /tmp/media/**/*.gif
+          if-no-files-found: warn
+          retention-days: 90
+
+  store:
+    needs: record
+    if: inputs.store
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download the outputs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: media
+          path: /tmp/media
+
+      - name: Store on media-results
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          SCENES: ${{ inputs.scenes }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -eu
+          stamp="$(date -u +%Y-%m-%d-%H%M)-${SHA::7}"
+          mkdir -p /tmp/store && cd /tmp/store
+          git init -q -b media-results
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          if git fetch -q --depth 1 origin media-results; then git checkout -q FETCH_HEAD -b work; else git checkout -q --orphan work; fi
+          mkdir -p "runs/$stamp"
+          (cd /tmp/media && find . -type f \( -name '*.png' -o -name '*.gif' \) -print0 | cpio -0pdm --quiet "/tmp/store/runs/$stamp")
+          printf -- '- [%s](runs/%s) scenes: %s, size: %s\n' "$stamp" "$stamp" "$SCENES" "$SIZE" >> history.md
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "Media $stamp"
+          git push -q origin HEAD:media-results
+          echo "Stills and GIFs stored in https://github.com/$GITHUB_REPOSITORY/tree/media-results/runs/$stamp; MP4s are in the run's media artifact" >> "$GITHUB_STEP_SUMMARY"

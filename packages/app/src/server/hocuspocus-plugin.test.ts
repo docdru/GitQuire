@@ -253,7 +253,6 @@ describe('hocuspocusPlugin.configureServer middleware ordering', () => {
         };
       },
       getLogger: () => ({ info: () => {}, error: () => {} }),
-      makeLazyEmbeddingsKeyStore: () => ({}),
       releaseServerLock: () => {},
       updateServerLockPort: () => {},
     }));
@@ -330,7 +329,6 @@ describe('hocuspocusPlugin.configureServer middleware ordering', () => {
           destroy,
         }),
         getLogger: () => logger,
-        makeLazyEmbeddingsKeyStore: () => ({}),
         releaseServerLock: () => {},
         updateServerLockPort: () => {},
       }));
@@ -414,7 +412,6 @@ describe('hocuspocusPlugin.configureServer middleware ordering', () => {
         destroy,
       }),
       getLogger: () => logger,
-      makeLazyEmbeddingsKeyStore: () => ({}),
       releaseServerLock: () => {},
       updateServerLockPort: () => {},
     }));

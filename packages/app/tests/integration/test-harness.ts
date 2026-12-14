@@ -101,7 +101,6 @@ export interface CreateTestServerOptions {
   configHomedirOverride?: string;
   projectDir?: string;
   mdManager?: MarkdownManager;
-  markdownlintEnabled?: boolean;
   seedProjectConfigYml?: string;
   pullIntervalSeconds?: number;
   pushIntervalSeconds?: number;
@@ -139,11 +138,7 @@ export async function createTestServer(options: CreateTestServerOptions = {}): P
 
       if (options.contentDir === undefined) {
         mkdirSync(join(contentDir, '.gitquire'), { recursive: true });
-        const seedConfig =
-          options.seedProjectConfigYml ??
-          (options.markdownlintEnabled
-            ? 'contentRules:\n  markdownlint:\n    enabled: true\n'
-            : '');
+        const seedConfig = options.seedProjectConfigYml ?? '';
         writeFileSync(join(contentDir, '.gitquire', 'config.yml'), seedConfig, 'utf-8');
       }
 
@@ -590,22 +585,6 @@ export async function agentPatch(
     return { ok: false, status: res.status, error: body.title ?? body.error ?? 'unknown' };
   }
   return { ok: true };
-}
-
-export async function agentUndo(
-  port: number,
-  opts: { docName?: string; connectionId: string; scope?: 'last' | 'session' },
-): Promise<void> {
-  const res = await fetch(`http://127.0.0.1:${port}/api/agent-undo`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      docName: opts.docName,
-      connectionId: opts.connectionId,
-      scope: opts.scope ?? 'last',
-    }),
-  });
-  if (!res.ok) throw new Error(`agent-undo failed: ${res.status}`);
 }
 
 export async function testReset(port: number, docName?: string): Promise<void> {

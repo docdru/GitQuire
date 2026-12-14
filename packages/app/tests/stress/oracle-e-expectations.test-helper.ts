@@ -3,7 +3,6 @@ export type OracleEOp =
   | { kind: 'source-type'; marker: string }
   | { kind: 'agent-write'; position: 'append' | 'prepend' | 'replace'; marker: string }
   | { kind: 'agent-patch'; find: string; replace: string; marker: string }
-  | { kind: 'agent-undo' }
   | { kind: 'external-change'; marker: string }
   | { kind: 'chunked-source-paste'; marker: string }
   | { kind: 'jsx-block'; marker: string }
@@ -47,9 +46,6 @@ export function buildOracleEExpectations(
       case 'external-change':
         preMarkerLines.clear();
         preMarkerLines.set(markerPrefixOf(op.marker), op.marker);
-        break;
-      case 'agent-undo':
-        preMarkerLines.clear();
         break;
     }
   }

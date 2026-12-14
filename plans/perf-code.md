@@ -81,7 +81,7 @@ No. The wiki process serves the built app with `sirv` from the CLI's `dist/publi
 On the server, `doc.getText('source')` is read in 27 modules (sorted by kind):
 
 - **Saving and durability:** `persistence.ts` (store, staleness check), `persistence-staleness-watchdog.ts`, `server-factory.ts` (store hooks, unload, the stop path's store-all, durability snapshot), `external-change.ts` (reconcile, replaced-in-memory checks), `config-persistence.ts`, `mermaid-persistence.ts`, `content/generated-artifact.ts`.
-- **Agent writes and reads:** `http/agent-write-routes.ts` (write, patch, frontmatter, replace; all call the `preDrain` controller first), `agent-sessions.ts`, `agent-activity.ts`, `api-extension.ts` (MCP reads, `read_document`, live contents for search and links), `http/lint-write-routes.ts`, `bridge-intake.ts` (the paired-write primitives).
+- **Agent writes and reads:** `http/agent-write-routes.ts` (write, patch, frontmatter, replace; all call the `preDrain` controller first), `agent-sessions.ts`, `api-extension.ts` (MCP reads, `read_document`, live contents for search and links), `http/lint-write-routes.ts`, `bridge-intake.ts` (the paired-write primitives).
 - **Other HTTP readers:** `http/document-routes.ts`, `http/lint-routes.ts`, `http/folder-template-routes.ts`, `gitquire/settings-admin.ts`, `suggest-links.ts`, `live-derived-index.ts`.
 - **Checkpoints:** `server-observers.ts` itself (`saveInMemoryCheckpoint` of the pre-merge text) and `shadow-repo.ts` through the store path.
 - **Browsers in source mode** read the same Y.Text through live editing (`packages/app/src/editor/provider-pool.ts`, `TiptapEditor.tsx`); they get whatever the server's settlement writes, as one more update.

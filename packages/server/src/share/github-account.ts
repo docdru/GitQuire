@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { getLogger } from '../logger.ts';
 import { asDeclaredGitHubLogin, parseGitRemoteUrl, readOriginRemoteUrl } from './git-context.ts';
-import { redactShareSubprocessStderr } from './publish.ts';
+import { redactShareSubprocessStderr } from './redact-stderr.ts';
 
 const log = getLogger('github-account');
 

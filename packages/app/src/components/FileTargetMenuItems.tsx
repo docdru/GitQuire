@@ -10,7 +10,6 @@ import {
   FoldVertical,
   Pencil,
   Presentation,
-  Share2,
   SquarePen,
   Trash2,
   UnfoldVertical,
@@ -78,7 +77,6 @@ export interface FileTargetMenuItemsProps {
   openWithAi?: ReactNode;
   primitives: FileTargetMenuPrimitives;
   reveal?: RevealAction;
-  share?: { onSelect: () => void };
   present?: { onSelect: () => void };
   onCopyFullPath: () => void;
   onCopyRelativePath: () => void;
@@ -98,7 +96,6 @@ export function FileTargetMenuItems({
   openWithAi,
   primitives,
   reveal,
-  share,
   present,
   onCopyFullPath,
   onCopyRelativePath,
@@ -164,12 +161,6 @@ export function FileTargetMenuItems({
           <Item data-testid="file-tree-menu-present" onSelect={present.onSelect}>
             <Presentation aria-hidden="true" />
             <Trans>Present</Trans>
-          </Item>
-        ) : null}
-        {share ? (
-          <Item data-testid="file-tree-menu-share" onSelect={share.onSelect}>
-            <Share2 aria-hidden="true" />
-            <Trans>Share</Trans>
           </Item>
         ) : null}
         <Sub>

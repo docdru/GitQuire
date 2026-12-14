@@ -19,11 +19,8 @@ const EMBEDDED_HOSTS = [
 ] as const satisfies readonly NonNullable<EmbeddedHost>[];
 
 const EVERY_SURFACE: readonly ClientSurface[] = [
-  deriveClientSurface({ hasDesktopBridge: true, embeddedHost: null }),
-  deriveClientSurface({ hasDesktopBridge: false, embeddedHost: null }),
-  ...EMBEDDED_HOSTS.map((embeddedHost) =>
-    deriveClientSurface({ hasDesktopBridge: false, embeddedHost }),
-  ),
+  deriveClientSurface({ embeddedHost: null }),
+  ...EMBEDDED_HOSTS.map((embeddedHost) => deriveClientSurface({ embeddedHost })),
 ];
 
 describe('client surface derivation', () => {
@@ -31,27 +28,14 @@ describe('client surface derivation', () => {
     expect([...EMBEDDED_HOSTS].sort()).toEqual(Object.keys(UA_PATTERNS).sort());
   });
 
-  test('the desktop bridge marks the OK Desktop window, whatever the user agent says', () => {
-    expect(deriveClientSurface({ hasDesktopBridge: true, embeddedHost: null })).toBe('desktop');
-    for (const host of EMBEDDED_HOSTS) {
-      expect(deriveClientSurface({ hasDesktopBridge: true, embeddedHost: host })).toBe('desktop');
-    }
-  });
-
   test('an embedded agent pane is labelled with its host', () => {
-    expect(deriveClientSurface({ hasDesktopBridge: false, embeddedHost: 'cursor' })).toBe(
-      'embedded:cursor',
-    );
-    expect(deriveClientSurface({ hasDesktopBridge: false, embeddedHost: 'codex' })).toBe(
-      'embedded:codex',
-    );
-    expect(deriveClientSurface({ hasDesktopBridge: false, embeddedHost: 'claude-desktop' })).toBe(
-      'embedded:claude-desktop',
-    );
+    expect(deriveClientSurface({ embeddedHost: 'cursor' })).toBe('embedded:cursor');
+    expect(deriveClientSurface({ embeddedHost: 'codex' })).toBe('embedded:codex');
+    expect(deriveClientSurface({ embeddedHost: 'claude-desktop' })).toBe('embedded:claude-desktop');
   });
 
   test('a plain browser tab is the browser surface', () => {
-    expect(deriveClientSurface({ hasDesktopBridge: false, embeddedHost: null })).toBe('browser');
+    expect(deriveClientSurface({ embeddedHost: null })).toBe('browser');
   });
 
   test('the shared attribute key is ok.client.surface', () => {
@@ -79,11 +63,11 @@ describe('server-side client surface reader', () => {
   test('non-app clients have no surface', () => {
     expect(readClientSurface('mcp')).toBeUndefined();
     expect(readClientSurface('cli')).toBeUndefined();
-    expect(readClientSurface('desktop-main')).toBeUndefined();
   });
 
   test('an unrecognized value collapses to unknown instead of passing through', () => {
     expect(readClientSurface('embedded:windsurf')).toBe('unknown');
+    expect(readClientSurface('desktop')).toBe('unknown');
     expect(readClientSurface('browser, desktop')).toBe('unknown');
     expect(readClientSurface('x'.repeat(4096))).toBe('unknown');
   });

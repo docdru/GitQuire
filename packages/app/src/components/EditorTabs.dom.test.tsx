@@ -253,7 +253,6 @@ vi.doMock('@/lib/file-menu-target-resolvers', () => ({
 }));
 
 vi.doMock('@/editor/DocumentContext', () => ({
-  isBlobRunnerNewTabId: () => false,
   useDocumentContext: () => ({
     activeDocName,
     activeNewTabId,

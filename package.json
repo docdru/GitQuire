@@ -30,7 +30,6 @@
     "test:uncached": "vitest run --config vitest.uncached.config.ts",
     "known-reds": "node scripts/known-reds.mjs",
     "test:vitest-selftest": "vitest run",
-    "smoke:share-v2": "node --import tsx --conditions=development packages/server/share-v2-smoke.ts",
     "lint": "pnpm run lint:biome && pnpm run lint:oxlint",
     "lint:biome": "biome check packages docs *.json *.jsonc *.ts --error-on-warnings",
     "lint:oxlint": "oxlint --max-warnings 0 .",
@@ -42,8 +41,6 @@
     "tier3": "STRESS_FIDELITY=1 pnpm run tier2",
     "measure:fuzz": "cd packages/app && pnpm run measure:fuzz",
     "measure:stress": "cd packages/app && pnpm run measure:stress",
-    "measure:sweep": "cd packages/app && pnpm run measure:sweep",
-    "measure:generated-index-sweep": "pnpm --dir packages/server run measure:generated-index-sweep",
     "measure:observer-a-drain": "pnpm --dir packages/server run measure:observer-a-drain",
 
     "prepare": "bash scripts/husky-prepare.sh",

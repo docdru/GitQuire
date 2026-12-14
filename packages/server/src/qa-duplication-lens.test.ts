@@ -1,11 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { type BridgeRaceRig, createBridgeRaceRig } from './bridge-race-rig.test-helper.ts';
 import { getMetrics } from './metrics.ts';
-import {
-  createWiredPreDrainRig,
-  WIRED_PENDING_LINE,
-  WIRED_STALE_LINE,
-} from './pre-drain-wired.test-helper.ts';
+import { createWiredPreDrainRig, WIRED_PENDING_LINE } from './pre-drain-wired.test-helper.ts';
 
 function count(hay: string, needle: string): number {
   if (needle === '') return 0;
@@ -158,32 +154,6 @@ describe('QA-006: D15 pre-drain applies the pending keystroke exactly ONCE (occu
     vi.setSystemTime(1_000_000);
   });
   afterEach(() => vi.useRealTimers());
-
-  test('CROSS-BLOCK undo: keystroke count===1 in Y.Text AND fragment after the paired op AND after the next natural drain', async () => {
-    const rig = await createWiredPreDrainRig({ docName: 'qa006-undo.md' });
-    try {
-      rig.agentWrite('Agent appended line.', 'append');
-      rig.stageUnpropagatedKeystroke();
-      expect(count(rig.serializeFragment(), WIRED_PENDING_LINE)).toBe(1);
-      expect(count(rig.ytextString(), WIRED_PENDING_LINE)).toBe(0);
-
-      const undone = rig.agentUndo('last');
-      expect(undone).toBe(true);
-
-      expect(count(rig.ytextString(), WIRED_PENDING_LINE)).toBe(1);
-      expect(count(rig.serializeFragment(), WIRED_PENDING_LINE)).toBe(1);
-      expect(count(rig.ytextString(), 'Agent appended line.')).toBe(0);
-      expect(count(rig.serializeFragment(), 'Agent appended line.')).toBe(0);
-
-      rig.agentWrite('Second agent line.', 'append');
-      expect(count(rig.ytextString(), WIRED_PENDING_LINE)).toBe(1);
-      expect(count(rig.serializeFragment(), WIRED_PENDING_LINE)).toBe(1);
-      expect(count(rig.ytextString(), WIRED_STALE_LINE)).toBe(1);
-      console.log('[QA-006] cross-block undo: keystroke count===1 post-op AND post-natural-drain');
-    } finally {
-      await rig.cleanup();
-    }
-  });
 
   test('CROSS-BLOCK append: keystroke count===1 in Y.Text AND fragment after the paired op AND after a further drain', async () => {
     const rig = await createWiredPreDrainRig({ docName: 'qa006-append.md' });

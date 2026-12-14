@@ -10,6 +10,7 @@ type Env = Readonly<Record<string, string | undefined>>;
 
 export const DOOR_TOKEN_SOCKET_ENV = 'GITQUIRE_DOOR_TOKEN_SOCKET';
 export const DOOR_TOKEN_PATH = '/token';
+export const CHAT_WEBHOOK_KEY_PATH = '/chat-webhook-key';
 
 export interface DoorSyncConfig {
   host: HostKind;

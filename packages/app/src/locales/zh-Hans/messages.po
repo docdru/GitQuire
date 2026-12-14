@@ -148,9 +148,6 @@ msgstr "{0, plural, other {# 个未解决的评审讨论串}}"
 msgid "{0, plural, one {# open} other {# open}}"
 msgstr "{0, plural, other {# 个未解决}}"
 
-msgid "{0, plural, one {# option set} other {# options set}}"
-msgstr "{0, plural, other {已设置 # 个选项}}"
-
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, other {# 个插件}}"
 
@@ -166,9 +163,6 @@ msgstr "{0, plural, other {# 处建议修改}}"
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, other {有 # 个模板可用}}"
 
-msgid "{0, plural, one {# template} other {# templates}}"
-msgstr "{0, plural, other {# 个模板}}"
-
 msgid "{0, plural, one {# use} other {# uses}}"
 msgstr "{0, plural, other {# 次使用}}"
 
@@ -181,20 +175,11 @@ msgstr "{0, plural, other {至少找到 # 个模板}}"
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, other {删除 # 个项目}}"
 
-msgid "{0, plural, one {File} other {Files}}"
-msgstr "{0, plural, other {文件}}"
-
-msgid "{0, plural, one {Folder} other {Folders}}"
-msgstr "{0, plural, other {文件夹}}"
-
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, other {当前匹配 {4} 个文档中的 {3} 个。}}"
 
 msgid "{0, plural, one {No problems across # document.} other {No problems across # documents.}}"
 msgstr "{0, plural, other {# 个文档均无问题。}}"
-
-msgid "{0, plural, one {Plugin} other {Plugins}}"
-msgstr "{0, plural, other {插件}}"
 
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, other {项目策略从此次审计中隐藏了 # 个失效链接问题。}}"
@@ -204,6 +189,9 @@ msgstr ""
 
 msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
 msgstr "{0, plural, other {此 wiki 发布前需要当前版本获得 # 个批准。}}"
+
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
 
 msgid "{0} added, {1} removed"
 msgstr "新增 {0} 项，移除 {1} 项"
@@ -289,26 +277,11 @@ msgstr "{conflictCount, plural, other {# 处冲突}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, other {# 个文件有冲突}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} 超过 {capKb} KB，无法随消息发送。请先添加到项目中，再用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} 超过 {capKb} KB，无法随消息发送。只要文件在项目中，就可以用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} 不是文本文件，无法随消息发送。请先添加到项目中，再用 @ 提及。}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} 不是文本文件，无法随消息发送。只要文件在项目中，就可以用 @ 提及。}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, other {# 个文档}}"
-
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, other {已附加 # 张图片}}"
 
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, other {另有 # 位跨文档参与者}}"
@@ -318,9 +291,6 @@ msgstr "{count, plural, other {另有 # 位参与者}}"
 
 msgid "{count, plural, one {# open thread} other {# open threads}}"
 msgstr "{count, plural, other {# 个未解决的讨论串}}"
-
-msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
-msgstr "{count, plural, other {立即修复有已知自动修复方案的 # 个问题。}}"
 
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
@@ -355,9 +325,6 @@ msgstr "{diffMin} 分钟前"
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName} 有 {0}。GitQuire 目前最多可打开 {1} 的文件。"
 
-msgid "{enabledCount}/{0} on"
-msgstr "已开启 {enabledCount}/{0}"
-
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, other {# 个错误}}"
 
@@ -382,12 +349,6 @@ msgstr "{file} 未保存。它在磁盘上发生了变化，而该版本无法�
 
 msgid "{fileCount, plural, one {# file} other {# files}}"
 msgstr "{fileCount, plural, other {# 个文件}}"
-
-msgid "{fileCount, plural, one {file} other {files}}"
-msgstr "{fileCount, plural, other {文件}}"
-
-msgid "{folderCount, plural, one {folder} other {folders}}"
-msgstr "{folderCount, plural, other {文件夹}}"
 
 msgid "{formatted} GitHub stars"
 msgstr "{formatted} 个 GitHub star"
@@ -424,9 +385,6 @@ msgstr "已启用 {label}"
 
 msgid "{label} problems"
 msgstr "{label} 个问题"
-
-msgid "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-msgstr "{laterEdits, plural, other {会移除这个文件上 # 处较新的编辑。}}"
 
 msgid "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 msgstr "{laterEdits, plural, other {回滚 # 处后续编辑。}}"
@@ -476,23 +434,8 @@ msgstr "{others, plural, other {其他 # 个文件}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} 已存在"
-
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name} 已存在。请换一个名称。"
-
-msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
-msgstr "{packName} 已初始化（{projectEntries, plural, other {# 个条目}}）"
-
-msgid "{packName} was already set up. Nothing to do."
-msgstr "{packName} 之前已设置好，无需操作。"
-
 msgid "{pageCount, plural, one {# page} other {# pages}}"
 msgstr "{pageCount, plural, other {# 个页面}}"
-
-msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
-msgstr "{pageCount, plural, other {重新生成嵌入时，全部 {pageCount} 个页面的完整文本都会发送到 <1>{host}</1>。}}"
 
 msgid "{pages} changed · not live yet"
 msgstr ""
@@ -502,9 +445,6 @@ msgstr ""
 
 msgid "{percent}% from top"
 msgstr "距顶部 {percent}%"
-
-msgid "{pluginCount, plural, one {plugin} other {plugins}}"
-msgstr "{pluginCount, plural, other {插件}}"
 
 msgid "{problemCount, plural, one {# property does not match the schema} other {# properties do not match the schema}}"
 msgstr "{problemCount, plural, other {# 个属性与架构不匹配}}"
@@ -523,9 +463,6 @@ msgstr ""
 
 msgid "{seconds} seconds"
 msgstr "{seconds} 秒"
-
-msgid "{seconds}s ago"
-msgstr "{seconds} 秒前"
 
 msgid "{settingsDescriptorLabel} properties"
 msgstr "{settingsDescriptorLabel} 属性"
@@ -547,9 +484,6 @@ msgstr "{strandedCommitCount, plural, other {你有 # 处改动尚未共享，�
 
 msgid "{summary} in this file. Open the Problems panel for details."
 msgstr "此文件中有 {summary}。打开问题面板查看详情。"
-
-msgid "{templateCount, plural, one {template} other {templates}}"
-msgstr "{templateCount, plural, other {模板}}"
 
 msgid "{tokens, plural, one {token} other {tokens}}"
 msgstr "{tokens, plural, other {token}}"
@@ -649,9 +583,6 @@ msgstr "<0>找不到镜像名称。</0><2>{src}</2> 中不存在 <1>{mirrorSourc
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>镜像来源已被移除。</0>文档 <1>{src}</1> 已不可用。"
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>空格</0>跳跃 · <1>↓</1>下蹲"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>此页面的实时引用过多。</0><1>{src}</1> 的此镜像未加载。"
 
@@ -685,9 +616,6 @@ msgstr "30 秒"
 msgid "5 minutes"
 msgstr "5 分钟"
 
-msgid "A <0>Modified</0> badge marks rules your config sets explicitly — directly, or inherited through <1>extends</1>. Unmarked rules keep their default state."
-msgstr "<0>已修改</0>标记表示你的配置显式设置过的规则——直接设置，或通过 <1>extends</1> 继承而来。未标记的规则保持默认状态。"
-
 msgid "A board needs a property that several pages share, with a few different values, such as \"status: To do\" and \"status: Done\"."
 msgstr ""
 
@@ -705,12 +633,6 @@ msgstr "有一个文档存在冲突——请解决冲突以保持它是最新的
 
 msgid "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 msgstr ""
-
-msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-msgstr "密钥已设置，但嵌入服务提供方拒绝了它或无法连接——搜索已退回到关键词匹配。可在「自定义端点」下使用<0>测试连接</0>查看具体问题。"
-
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "遵循 Google Open Knowledge Format 的知识库，一种整理知识的通用方式。如果你希望自己的笔记能与理解该格式的其他工具良好协作，请选这个。"
 
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "一行带脚注<0><1>[1]</1></0>的文字，定义显示在下方。"
@@ -754,9 +676,6 @@ msgstr "已有一个已保存的主题使用此名称。"
 msgid "A short line shown under the title in the template list."
 msgstr "在模板列表中显示在标题下方的一行简介。"
 
-msgid "A simple place to write, with one file per topic and a daily journal. Pick this if you just want to start writing and let the links between notes build up over time."
-msgstr "一个简单的写作空间，每个主题一个文件，外加一份日志。如果你只想先动笔，让笔记之间的链接慢慢生长，请选这个。"
-
 msgid "A synced change to {fileName} could not be merged, so this version stayed. The synced version is in the timeline."
 msgstr "{fileName} 的同步更改无法合并，因此保留了此版本。同步的版本在时间线中。"
 
@@ -780,9 +699,6 @@ msgstr "这里已存在名为 <0>{trimmedSlug}</0> 的模板。保存会创建�
 
 msgid "A title, description, tags — anything that describes this folder."
 msgstr "标题、描述、标签——任何能描述这个文件夹的信息。"
-
-msgid "A token added here only applies to HTTPS remotes, and this project's remote doesn't use HTTPS."
-msgstr "在此添加的令牌只适用于 HTTPS 远程仓库，而此项目的远程仓库不使用 HTTPS。"
 
 msgid "A variable needs two braces on each side, such as {filenameVariable}."
 msgstr "变量两侧各需要两个花括号，例如 {filenameVariable}。"
@@ -823,12 +739,6 @@ msgstr "接受对方的删除"
 msgid "Accepted by {decider}"
 msgstr "已由 {decider} 接受"
 
-msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-msgstr ""
-
-msgid "Access token"
-msgstr "访问令牌"
-
 msgid "Action item"
 msgstr ""
 
@@ -843,9 +753,6 @@ msgstr "{label} 的操作"
 
 msgid "Activate new tab"
 msgstr "激活新标签页"
-
-msgid "Active"
-msgstr "活跃"
 
 msgid "Active panel content for the selected tab shows here."
 msgstr "所选标签页的活动面板内容显示在这里。"
@@ -862,9 +769,6 @@ msgstr ""
 msgid "Add a host"
 msgstr "添加主机"
 
-msgid "Add a key"
-msgstr "添加键"
-
 msgid "Add a note (optional)"
 msgstr "添加备注（可选）"
 
@@ -880,14 +784,8 @@ msgstr ""
 msgid "Add a sort level"
 msgstr ""
 
-msgid "Add a starter pack"
-msgstr "添加入门包"
-
 msgid "Add a wiki"
 msgstr "添加 wiki"
-
-msgid "Add an access token for a GitLab, Gitea, Bitbucket, Azure DevOps or self-hosted git server. Without one, git uses the credentials it already has saved for that host; with one, GitQuire uses the token instead."
-msgstr "为 GitLab、Gitea、Bitbucket、Azure DevOps 或自托管 git 服务器添加访问令牌。没有令牌时，git 会使用它已为该主机保存的凭据；添加令牌后，GitQuire 改用该令牌。"
 
 msgid "Add an API key"
 msgstr ""
@@ -919,9 +817,6 @@ msgstr ""
 msgid "Add host"
 msgstr "添加主机"
 
-msgid "Add it directly to this project."
-msgstr "直接把它添加到这个项目。"
-
 msgid "Add item"
 msgstr "添加项目"
 
@@ -930,9 +825,6 @@ msgstr "向 {keyName} 添加项目"
 
 msgid "Add link"
 msgstr "添加链接"
-
-msgid "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-msgstr "为搜索加入基于语义的排序，即使没有共同关键词，概念相关的页面也能被找到。"
 
 msgid "Add pattern"
 msgstr "添加模式"
@@ -958,9 +850,6 @@ msgstr "添加标签"
 msgid "Add the next matching source selection."
 msgstr "添加下一处与所选来源匹配的内容。"
 
-msgid "Add token"
-msgstr "添加令牌"
-
 msgid "Add value"
 msgstr "添加值"
 
@@ -969,12 +858,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "已添加"
-
-msgid "Adding"
-msgstr "正在添加"
-
-msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
-msgstr "为速度较慢或内存受限的嵌入服务器调整索引请求的大小和超时时间。大多数情况下应保持默认值。"
 
 msgid "Admiral"
 msgstr ""
@@ -990,9 +873,6 @@ msgstr "之后"
 
 msgid "Agent"
 msgstr "智能体"
-
-msgid "Agent activity"
-msgstr "智能体活动"
 
 msgid "Agent configuration file"
 msgstr "智能体配置文件"
@@ -1090,6 +970,9 @@ msgstr "也在 {host} 上"
 msgid "Also on the pull request"
 msgstr "也在拉取请求上"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "发生了意外错误。"
 
@@ -1108,9 +991,6 @@ msgstr "另一个程序正在这里使用 Git——等它完成后再同步一�
 msgid "any"
 msgstr "任意"
 
-msgid "Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and if a .md of the same name exists, reads that one instead."
-msgstr "任何 .mdx 文件。该格式仅限 .md，因此扫描 .md 的阅读器永远不会打开它 - 如果存在同名的 .md，则会读取该文件。"
-
 msgid "any doc named {0}"
 msgstr "任何名为 {0} 的文档"
 
@@ -1120,17 +1000,8 @@ msgstr ""
 msgid "Anyone"
 msgstr ""
 
-msgid "Anyone can see"
-msgstr "任何人都可以查看"
-
 msgid "API key"
 msgstr ""
-
-msgid "API key set"
-msgstr "API 密钥已设置"
-
-msgid "Append-only log of what changed."
-msgstr "记录改动内容的只追加日志。"
 
 msgid "Application"
 msgstr "应用程序"
@@ -1152,9 +1023,6 @@ msgstr "应用更改"
 
 msgid "Apply link"
 msgstr "应用链接"
-
-msgid "Applying your change"
-msgstr "正在应用你的更改"
 
 msgid "Approvals needed before publishing"
 msgstr "发布前所需的批准数"
@@ -1273,29 +1141,17 @@ msgstr "助手无法执行此操作。请让真人来做。"
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
-msgid "Attach images"
-msgstr "附加图片"
-
 msgid "Attachment details aren't available yet."
 msgstr ""
 
 msgid "Attachments"
 msgstr "附件"
 
-msgid "Attachments must total under 3 MB."
-msgstr "附件总大小必须小于 3 MB。"
-
 msgid "Authenticated as {login}."
 msgstr "已以 {login} 身份验证。"
 
-msgid "Authentication failed for this git host. Add a token for it in Settings, or replace the one stored."
-msgstr "这个 git 主机的身份验证失败。请在「设置」中为它添加令牌，或者替换已保存的令牌。"
-
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "权威内容；在所有被引用的地方逐字镜像。"
-
-msgid "Authorize in browser"
-msgstr "在浏览器中授权"
 
 msgid "Auto (Pull and Push)"
 msgstr "自动（拉取和推送）"
@@ -1308,18 +1164,6 @@ msgstr "自动（仅拉取）从你的 git 远程仓库获取更新并自动快�
 
 msgid "Auto (Pull only) never pushes or commits your local changes. They stay only on this machine."
 msgstr "自动（仅拉取）永远不会推送或提交你的本地更改。它们只保留在这台机器上。"
-
-msgid "Auto-fix — no problems here have an automatic fix"
-msgstr "自动修复——这里的问题都没有自动修复方案"
-
-msgid "Auto-fix — nothing to fix"
-msgstr "自动修复——没有需要修复的内容"
-
-msgid "Auto-fix ({count})"
-msgstr "自动修复（{count}）"
-
-msgid "Auto-fix applies only to problems with a known mechanical fix."
-msgstr "自动修复只作用于有已知机械修复方案的问题。"
 
 msgid "Auto-save"
 msgstr "自动保存"
@@ -1336,14 +1180,11 @@ msgstr "自动同步已暂停：你没有向此仓库推送的权限。切换到
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "自动同步会定期从你的远程 git 仓库执行 fetch、pull 和 push，让你的编辑在多台电脑之间保持同步。"
 
-msgid "Available"
-msgstr "可用"
+msgid "Automatic"
+msgstr ""
 
-msgid "Back"
-msgstr "返回"
-
-msgid "Back to document view"
-msgstr "返回文档视图"
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Back to draft"
 msgstr ""
@@ -1365,10 +1206,6 @@ msgstr "反向链接响应的结构与预期不符。"
 
 msgid "Balanced"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "batch"
-msgstr "批次"
 
 msgid "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
 msgstr "当有人用这个模板创建文档时，这会成为该文档的内容。输入 <0>{dateToken}</0> 或 <1>{userToken}</1> 可自动填入今天的日期或作者姓名。"
@@ -1397,15 +1234,8 @@ msgstr "大号章节标题。"
 msgid "Bird wiki"
 msgstr "鸟类维基"
 
-msgctxt "settings search keyword"
-msgid "Bitbucket"
-msgstr "Bitbucket"
-
 msgid "Blank note"
 msgstr "空白笔记"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "由 LaTeX 源码经 KaTeX 渲染的独立数学公式。"
@@ -1437,9 +1267,6 @@ msgstr "两个版本完全相同。选择“采用当前”会让 GitQuire 的�
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "{fileName} 中保留了两个版本。一次同步在与这里相同的位置更改了它，因此同步的版本就在此版本的正下方。"
 
-msgid "Branch"
-msgstr "分支"
-
 msgid "branch {0}"
 msgstr "分支 {0}"
 
@@ -1461,17 +1288,11 @@ msgstr ""
 msgid "Browse hundreds of themes"
 msgstr "浏览数百个主题"
 
-msgid "Browse your repos:"
-msgstr "浏览你的仓库："
-
 msgid "Build a competitor research knowledge base. Start with an overview page, then add cross-linked pages for each competitor, their products and pricing, and the sources behind every claim."
 msgstr "搭建一个竞品调研知识库。先写一页总览，再为每个竞争对手、他们的产品与定价，以及每条论断背后的信息来源添加相互链接的页面。"
 
 msgid "Build a knowledge wiki about the different types of flightless birds. Start with an overview page, then add cross-linked pages for each major group (ratites like ostriches, emus, and kiwis; penguins; and flightless rails), the regions they live in, and a timeline of how flightlessness evolved."
 msgstr "搭建一个关于各种不会飞的鸟类的知识维基。先写一页总览，再为每个主要类群（鸵鸟、鸸鹋、几维鸟等平胸鸟；企鹅；以及不会飞的秧鸡）、它们的分布区域，以及失去飞行能力的演化时间线，添加相互链接的页面。"
-
-msgid "Build and keep track of the world behind your story. A home for your characters, places, factions, and the lore that ties them together, so details stay consistent as you write."
-msgstr "构建并梳理你故事背后的世界。一个安放角色、地点、势力以及把它们串联起来的设定的地方，让细节在写作过程中始终自洽。"
 
 msgid "Bullet list"
 msgstr "无序列表"
@@ -1482,23 +1303,14 @@ msgstr ""
 msgid "by {author}"
 msgstr "作者 {author}"
 
-msgid "By meaning"
-msgstr "按语义"
-
 msgid "By tag"
 msgstr "按标签"
-
-msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
-msgstr "缓存的嵌入向量属于生成它们的端点和模型，因此这会从头重建索引。"
 
 msgid "Callout"
 msgstr ""
 
 msgid "Callouts draw attention to key information."
 msgstr "标注框用于突出关键信息。"
-
-msgid "Can't share this path."
-msgstr "无法共享此路径。"
 
 msgid "Cancel"
 msgstr "取消"
@@ -1517,12 +1329,6 @@ msgstr "无法上传：当前没有打开的文档"
 
 msgid "Change"
 msgstr "更改"
-
-msgid "Change provider"
-msgstr "更换服务提供方"
-
-msgid "Change the embeddings provider?"
-msgstr "要更换嵌入服务提供方吗？"
 
 msgid "Changed"
 msgstr "已修改"
@@ -1566,14 +1372,10 @@ msgstr ""
 msgid "Changes to {pageName}"
 msgstr ""
 
-msgid "Character budget per indexing request"
-msgstr "每次索引请求的字符预算"
-
-msgctxt "settings search keyword"
-msgid "characters"
-msgstr "字符"
-
 msgid "Chat"
+msgstr ""
+
+msgid "Chat notifications"
 msgstr ""
 
 msgid "Chat with Claude or Mistral about the wiki"
@@ -1594,17 +1396,11 @@ msgstr "复选框"
 msgid "Checked by: {0}"
 msgstr "检查者：{0}"
 
-msgid "Checked pages"
-msgstr ""
-
 msgid "Checking for updates"
 msgstr "正在检查更新"
 
 msgid "Checking links"
 msgstr "正在检查链接"
-
-msgid "Checking out files"
-msgstr "正在检出文件"
 
 msgid "Checking sign-in status"
 msgstr "正在检查登录状态"
@@ -1615,17 +1411,14 @@ msgstr "正在检查评审…"
 msgid "Checking your GitHub connection"
 msgstr "正在检查你的 GitHub 连接"
 
-msgid "Checking..."
-msgstr "正在检查…"
-
 msgid "Checking…"
 msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "带复选框的清单。"
 
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "根据 Open Knowledge Format 检查您的项目。随时在“设置”中将其关闭。"
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "选择颜色"
@@ -1657,17 +1450,11 @@ msgstr "清除"
 msgid "Clear {keyName}"
 msgstr "清除 {keyName}"
 
-msgid "Clear a field to restore its default value."
-msgstr "清空字段可恢复其默认值。"
-
 msgid "Clear color"
 msgstr "清除颜色"
 
 msgid "Clear icon"
 msgstr ""
-
-msgid "Clear the field to reset back to the default OpenAI endpoint."
-msgstr "清空该字段即可恢复为默认的 OpenAI 端点。"
 
 msgid "cleared folder properties"
 msgstr "已清除文件夹属性"
@@ -1678,44 +1465,11 @@ msgstr "正在重新连接前清除“{docName}”的本地协作数据。"
 msgid "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
 msgstr ""
 
-msgid "Click an agent's avatar in the presence bar to view their session."
-msgstr "在在线状态栏中点击某个智能体的头像即可查看它的会话。"
-
 msgid "Click to add and fill them in"
 msgstr "点击添加并填写"
 
 msgid "Click to expand"
 msgstr "点击展开"
-
-msgid "Clone"
-msgstr "克隆"
-
-msgid "Clone complete — opening project"
-msgstr "克隆完成——正在打开项目"
-
-msgid "Clone failed — check the URL and try again ({status})"
-msgstr "克隆失败——请检查 URL 后重试（{status}）"
-
-msgid "Clone failed — connection error"
-msgstr "克隆失败——连接出错"
-
-msgid "Clone failed — empty response body"
-msgstr "克隆失败——响应正文为空"
-
-msgid "Clone failed: {cloneError}"
-msgstr "克隆失败：{cloneError}"
-
-msgid "Clone failed: {title}"
-msgstr "克隆失败：{title}"
-
-msgid "Clone from GitHub"
-msgstr "从 GitHub 克隆"
-
-msgid "Clone stream ended unexpectedly — check if the clone completed"
-msgstr "克隆流意外中断——请确认克隆是否已完成"
-
-msgid "Cloning"
-msgstr "正在克隆"
 
 msgid "Close"
 msgstr "关闭"
@@ -1746,9 +1500,6 @@ msgstr "关闭其他"
 
 msgid "Clusters"
 msgstr "聚类"
-
-msgid "Code"
-msgstr "代码"
 
 msgid "Code block"
 msgstr "代码块"
@@ -1852,17 +1603,11 @@ msgstr "提交并同步"
 msgid "Commits happen automatically"
 msgstr "提交会自动进行"
 
-msgid "Common markdown issues — hard tabs, heading increments, list markers, and more."
-msgstr "常见的 markdown 问题——硬制表符、标题层级跳跃、列表标记等等。"
-
 msgid "Community"
 msgstr "社区"
 
 msgid "Competitor research"
 msgstr "竞品调研"
-
-msgid "Complete"
-msgstr "完成"
 
 msgid "Component boundary navigation"
 msgstr "组件边界导航"
@@ -1900,9 +1645,6 @@ msgstr "冲突"
 msgid "Conflicts remaining: {liveRemaining}."
 msgstr "剩余冲突：{liveRemaining} 个。"
 
-msgid "Connect"
-msgstr "连接"
-
 msgid "Connect a GitHub account to browse and publish GitHub repositories."
 msgstr "连接一个 GitHub 账户，以浏览和发布 GitHub 仓库。"
 
@@ -1915,20 +1657,8 @@ msgstr "连接已有仓库"
 msgid "Connect GitHub"
 msgstr "连接 GitHub"
 
-msgid "Connect GitHub to continue."
-msgstr "请先连接 GitHub 再继续。"
-
-msgid "Connect this project to GitHub to share."
-msgstr "把这个项目连接到 GitHub 才能共享。"
-
-msgid "Connect to GitHub"
-msgstr "连接到 GitHub"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "连接到 GitHub Enterprise Server"
-
-msgid "Connected — this endpoint returns {0}-dimension vectors."
-msgstr "已连接——该端点返回 {0} 维向量。"
 
 msgid "Connected as @{login}"
 msgstr "已以 @{login} 身份连接"
@@ -1968,9 +1698,6 @@ msgstr "内容规则"
 
 msgid "Content rules not yet loaded — try again in a moment"
 msgstr "内容规则尚未加载——请稍后再试"
-
-msgid "Continue in browser"
-msgstr "在浏览器中继续"
 
 msgid "Convert"
 msgstr "转换"
@@ -2053,9 +1780,6 @@ msgstr ""
 msgid "Copy selected file or folder"
 msgstr "复制选中的文件或文件夹"
 
-msgid "Copy share link"
-msgstr "复制共享链接"
-
 msgid "Copy source"
 msgstr "复制源码"
 
@@ -2065,17 +1789,8 @@ msgstr "复制文件树中当前聚焦的项目，以便用「粘贴」创建副
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Copying..."
-msgstr "正在复制…"
-
-msgid "Could not access the saved API key. Check the local credential files, then try again."
-msgstr "无法访问已保存的 API 密钥。请检查本地凭据文件，然后重试。"
-
 msgid "Could not complete delete"
 msgstr "无法完成删除"
-
-msgid "Could not construct share URL."
-msgstr "无法构建共享 URL。"
 
 msgid "Could not copy full path"
 msgstr "无法复制完整路径"
@@ -2095,9 +1810,6 @@ msgstr "无法复制该项目"
 msgid "Could not enable sync: {detail}"
 msgstr "无法启用同步：{detail}"
 
-msgid "Could not fix {0} of {total} files."
-msgstr "无法修复 {total} 个文件中的 {0} 个。"
-
 msgid "Could not load templates: {templatesError}. You can still create a blank note."
 msgstr "无法加载模板：{templatesError}。你仍然可以创建空白笔记。"
 
@@ -2112,6 +1824,9 @@ msgstr "无法保存同步偏好：{detail}"
 
 msgid "Could not start creating a new item"
 msgstr "无法开始创建新项目"
+
+msgid "Could not update links to the renamed heading"
+msgstr "无法更新指向重命名标题的链接"
 
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "无法更新其他页面中指向重命名标题的链接"
@@ -2134,20 +1849,8 @@ msgstr ""
 msgid "Couldn't change the thread."
 msgstr "无法更改讨论串。"
 
-msgid "Couldn't clear the key — please try again."
-msgstr "无法清除密钥——请重试。"
-
-msgid "Couldn't complete semantic search — retry"
-msgstr "无法完成语义搜索 — 重试"
-
 msgid "Couldn't confirm the address."
 msgstr ""
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "无法构建共享 URL。请点击「完成」后重新共享。"
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "无法复制。请选中上方的 URL 手动复制。"
 
 msgid "Couldn't create template: {error}"
 msgstr "无法创建模板：{error}"
@@ -2191,9 +1894,6 @@ msgstr "无法加载文档——再输入一次 @ 重试"
 msgid "Couldn't load document"
 msgstr "无法加载文档"
 
-msgid "Couldn't load starter packs: {error}"
-msgstr "无法加载入门包：{error}"
-
 msgid "Couldn't load templates"
 msgstr "无法加载模板"
 
@@ -2221,32 +1921,20 @@ msgstr "无法打开文档"
 msgid "Couldn't open it as a draft."
 msgstr "无法将其作为草稿打开。"
 
-msgid "Couldn't prepare this project for publish."
-msgstr "无法为发布准备此项目。"
-
 msgid "Couldn't publish the draft."
 msgstr ""
 
 msgid "Couldn't re-read the files. Try again."
 msgstr "无法重新读取文件。请重试。"
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "无法连接到协作服务器——{errorDetail}。可尝试 <0>{cliCommand} status</0>，或使用 <1>{cliCommand} diagnose bundle</1> 收集日志。"
-
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "无法连接到 GitHub。要重试吗？"
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "无法连接到协作服务器——{errorDetail}。可尝试 <0>{cliCommand} status</0>。"
 
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "无法访问剪贴板 — 主题内容已显示在下方框中。"
 
 msgid "Couldn’t reach the clipboard."
 msgstr "无法访问剪贴板。"
-
-msgid "Couldn't reach the embeddings provider — retry"
-msgstr "无法连接到嵌入服务提供方——请重试"
-
-msgid "Couldn't reach the endpoint. Check the URL and that the server is up."
-msgstr "无法连接到该端点。请检查 URL，并确认服务器已启动。"
 
 msgid "Couldn't reach the GitQuire server to upload {fileName}."
 msgstr "无法连接到 GitQuire 服务器以上传 {fileName}。"
@@ -2287,9 +1975,6 @@ msgstr "无法恢复 {0}。该名称已被使用。"
 msgid "Couldn’t restore {0}. Try again."
 msgstr "无法恢复 {0}。请重试。"
 
-msgid "Couldn't run the test. Check that GitQuire is still running."
-msgstr "无法运行测试。请确认 GitQuire 仍在运行。"
-
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "无法保存更改。请再次编辑颜色。"
 
@@ -2310,9 +1995,6 @@ msgstr ""
 
 msgid "Couldn't save the email address."
 msgstr ""
-
-msgid "Couldn't save the key — please try again."
-msgstr "无法保存密钥——请重试。"
 
 msgid "Couldn't save the resolution for {filePath}."
 msgstr "无法保存 {filePath} 的解决结果。"
@@ -2383,9 +2065,6 @@ msgstr "基于当前文档或文件夹创建一个文件。"
 msgid "Create a new list item from the current list item."
 msgstr "基于当前列表项创建一个新的列表项。"
 
-msgid "Create a token on {host}"
-msgstr "在 {host} 上创建一个令牌"
-
 msgid "Create and open"
 msgstr ""
 
@@ -2412,9 +2091,6 @@ msgstr "创建模板"
 
 msgid "Create your first file"
 msgstr "创建你的第一个文件"
-
-msgid "Created {owner}/{name}, push failed."
-msgstr "已创建 {owner}/{name}，但推送失败。"
 
 msgid "Created {target}"
 msgstr "已创建 {target}"
@@ -2443,9 +2119,6 @@ msgstr "正在创建…"
 msgid "Custom display text"
 msgstr "自定义显示文本"
 
-msgid "Custom endpoint"
-msgstr "自定义端点"
-
 msgid "Custom HTML with a live preview pane (sandboxed iframe)."
 msgstr "带实时预览面板的自定义 HTML（沙箱 iframe）。"
 
@@ -2472,9 +2145,6 @@ msgstr ""
 
 msgid "Default properties"
 msgstr "默认属性"
-
-msgid "Default: <0>{0}</0>"
-msgstr "默认：<0>{0}</0>"
 
 msgid "Delete"
 msgstr "删除"
@@ -2563,9 +2233,6 @@ msgstr "描述"
 msgid "Description"
 msgstr "描述"
 
-msgid "Description (optional)"
-msgstr "描述（可选）"
-
 msgid "Description for {field}"
 msgstr "{field} 的描述"
 
@@ -2598,12 +2265,6 @@ msgstr "禁用 {0}"
 
 msgid "Disable {file}"
 msgstr "禁用 {file}"
-
-msgid "Disable {id}"
-msgstr "禁用 {id}"
-
-msgid "Disable semantic search"
-msgstr "关闭语义搜索"
 
 msgid "Disable Themes"
 msgstr "禁用主题"
@@ -2677,9 +2338,6 @@ msgstr "文档面板"
 msgid "Document statistics"
 msgstr "文档统计"
 
-msgid "Document structure"
-msgstr "文件结构"
-
 msgid "Document suggestions"
 msgstr "文档建议"
 
@@ -2688,9 +2346,6 @@ msgstr "记录这个仓库的架构：创建一页总览，链接到每个主要
 
 msgid "Documentation"
 msgstr "文档"
-
-msgid "Documentation for {0} (opens in browser)"
-msgstr "{0} 的文档（在浏览器中打开）"
 
 msgid "Documents response did not match expected shape."
 msgstr "文档响应的结构与预期不符。"
@@ -2745,9 +2400,6 @@ msgstr "拖动 {patternText} 以重新排序"
 
 msgid "Drag item {0} to reorder"
 msgstr "拖动项目 {0} 以重新排序"
-
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "拖放、粘贴或附加最多 {MAX_ATTACHMENTS} 张图片。"
 
 msgid "Due {label}"
 msgstr ""
@@ -2808,9 +2460,6 @@ msgstr "编辑 {tag}"
 
 msgid "Edit comment"
 msgstr "编辑评论"
-
-msgid "Edit in config file"
-msgstr "在配置文件中编辑"
 
 msgid "Edit markdown link"
 msgstr "编辑 markdown 链接"
@@ -2908,9 +2557,6 @@ msgstr "元素类型"
 msgid "Email"
 msgstr "电子邮件"
 
-msgid "Email address"
-msgstr "邮箱地址"
-
 msgid "Email for mentions is not set up."
 msgstr ""
 
@@ -2947,19 +2593,6 @@ msgstr ""
 msgid "Embedded line break — the row spans multiple lines."
 msgstr ""
 
-msgid "Embedding request settings"
-msgstr "嵌入请求设置"
-
-msgctxt "settings search keyword"
-msgid "embeddings"
-msgstr "嵌入"
-
-msgid "Embeddings API key"
-msgstr "嵌入服务 API 密钥"
-
-msgid "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-msgstr "嵌入向量只在执行搜索时计算，并缓存在本地的 <0>.gitquire/local</0> 下。"
-
 msgid "Emoji"
 msgstr "表情符号"
 
@@ -2987,9 +2620,6 @@ msgstr "启用 {0}"
 msgid "Enable {file}"
 msgstr "启用 {file}"
 
-msgid "Enable {id}"
-msgstr "启用 {id}"
-
 msgid "Enable Auto (Pull and Push)"
 msgstr "启用自动（拉取和推送）"
 
@@ -3002,29 +2632,14 @@ msgstr "启用自动（仅拉取）"
 msgid "Enable Auto (Pull only)?"
 msgstr "启用自动（仅拉取）？"
 
-msgid "Enable indexes"
-msgstr "启用索引"
-
 msgid "Enable plugins"
 msgstr "启用插件"
-
-msgid "Enable semantic search"
-msgstr "开启语义搜索"
 
 msgid "Enable Themes"
 msgstr "启用主题"
 
-msgid "Enabling index generation"
-msgstr "启用索引生成"
-
 msgid "End"
 msgstr ""
-
-msgid "Ended"
-msgstr "已结束"
-
-msgid "Endpoint"
-msgstr "端点"
 
 msgid "Eng specs"
 msgstr "工程规格"
@@ -3032,14 +2647,8 @@ msgstr "工程规格"
 msgid "Engineer"
 msgstr ""
 
-msgid "Enter"
-msgstr "Enter"
-
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "请输入 6 位十六进制值，例如 #1A2B3C"
-
-msgid "Enter a folder name (e.g. brain)."
-msgstr "请输入文件夹名（例如 brain）。"
 
 msgid "Enter a hostname, such as github.example.com."
 msgstr "请输入主机名，例如 github.example.com。"
@@ -3053,12 +2662,6 @@ msgstr ""
 msgid "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 msgstr ""
 
-msgid "Enter a number of seconds between {minimum} and {maximum}."
-msgstr "请输入 {minimum} 到 {maximum} 之间的秒数。"
-
-msgid "Enter a repository URL or owner/repo"
-msgstr "请输入仓库 URL 或 owner/repo"
-
 msgid "Enter a title for this template."
 msgstr "请为这个模板输入标题。"
 
@@ -3068,20 +2671,8 @@ msgstr ""
 msgid "Enter a valid theme name."
 msgstr "输入有效的主题名称。"
 
-msgid "Enter a valid URL (for example https://api.openai.com/v1)."
-msgstr "请输入有效的 URL（例如 https://api.openai.com/v1）。"
-
-msgid "Enter a whole number between {minimum} and {maximum}."
-msgstr "请输入 {minimum} 到 {maximum} 之间的整数。"
-
-msgid "Enter at least 3 characters to search by meaning."
-msgstr "输入至少 3 个字符以按含义搜索。"
-
 msgid "Enter it again"
 msgstr ""
-
-msgid "Enter the host name git connects to, with an optional :port and no scheme or path, for example git.example.com."
-msgstr "输入 git 连接的主机名，可带可选的 :port，不要包含协议或路径，例如 git.example.com。"
 
 msgctxt "settings search keyword"
 msgid "enterprise"
@@ -3092,9 +2683,6 @@ msgstr "错误"
 
 msgid "Escape"
 msgstr "Esc"
-
-msgid "Every concept document carries a non-empty type. This is the whole of OKF's conformance floor — a document with only a type is fully conformant."
-msgstr "每个概念文档都带有一个非空类型。这是 OKF 的一致性底线的全部 - 只有类型的文档是完全一致的。"
 
 msgid "every doc"
 msgstr "所有文档"
@@ -3165,23 +2753,11 @@ msgstr "关系图展开模式"
 msgid "Expires in {timeLabel}"
 msgstr "{timeLabel}后过期"
 
-msgid "Explain how your codebase works so teammates and AI agents can find their way around. Good for documenting the architecture, the main parts, and the questions new contributors always ask."
-msgstr "讲清楚你的代码库是怎么运作的，让队友和 AI 智能体都能找到方向。适合记录架构、主要组成部分，以及新贡献者总会问到的问题。"
-
 msgid "Explore"
 msgstr "探索"
 
 msgid "External link"
 msgstr "外部链接"
-
-msgid "External link previews"
-msgstr "外部链接预览"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "外部链接预览和 GitHub 引用卡片"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "开启后，把鼠标悬停在链接上会显示一张卡片，包含站点名称、页面标题和描述。"
 
 msgid "External wiki link"
 msgstr "外部维基链接"
@@ -3219,23 +2795,11 @@ msgstr "删除路径失败"
 msgid "Failed to delete property"
 msgstr "删除属性失败"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "关闭链接预览失败——{detail}"
-
-msgid "Failed to disable semantic search — {detail}"
-msgstr "关闭语义搜索失败——{detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "关闭同步失败——{detail}"
 
 msgid "Failed to duplicate path"
 msgstr "复制路径失败"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "开启链接预览失败——{detail}"
-
-msgid "Failed to enable semantic search — {detail}"
-msgstr "开启语义搜索失败——{detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "开启同步失败——{detail}"
@@ -3245,9 +2809,6 @@ msgstr "获取仓库列表失败"
 
 msgid "Failed to import template"
 msgstr "导入模板失败"
-
-msgid "Failed to load activity"
-msgstr "加载动态失败"
 
 msgid "Failed to load attachments"
 msgstr ""
@@ -3345,17 +2906,8 @@ msgstr "保存主题设置失败"
 msgid "Failed to start sign-in — try again"
 msgstr "启动登录失败——请重试"
 
-msgid "Failed to store the token — try again"
-msgstr "保存令牌失败——请重试"
-
 msgid "Failed to update attachment location — {detail}"
 msgstr "更新附件位置失败——{detail}"
-
-msgid "Failed to update markdownlint rules"
-msgstr "更新 markdownlint 规则失败"
-
-msgid "Failed to update performance setting — {detail}"
-msgstr "更新性能设置失败——{detail}"
 
 msgid "Failed to update property"
 msgstr "更新属性失败"
@@ -3365,9 +2917,6 @@ msgstr "更新同步设置失败——{detail}"
 
 msgid "Failed to update sync mode — {detail}"
 msgstr "更新同步模式失败——{detail}"
-
-msgid "Failed to update the embeddings provider — {detail}"
-msgstr "更新嵌入服务提供方失败——{detail}"
 
 msgid "Failed to update the project sync default — {detail}"
 msgstr "更新项目同步默认值失败——{detail}"
@@ -3380,9 +2929,6 @@ msgstr "上传文件失败"
 
 msgid "Fastest, cheapest"
 msgstr ""
-
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "反馈功能暂时不可用。请稍后再试。"
 
 msgid "Fenced code block with monospace text."
 msgstr "使用等宽字体的围栏代码块。"
@@ -3419,9 +2965,6 @@ msgstr "文件拖放区"
 
 msgid "File duplicated"
 msgstr "已创建文件副本"
-
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "文件过大（{sizeKb} KB）— 每个附件上限为 {limitKb} KB。请裁剪或缩小后重试。"
 
 msgid "File name"
 msgstr "文件名"
@@ -3492,27 +3035,6 @@ msgstr ""
 msgid "First page of {title}"
 msgstr ""
 
-msgid "Fix"
-msgstr "修复"
-
-msgid "Fix {flatId}"
-msgstr "修复 {flatId}"
-
-msgid "Fixed {total, plural, one {# file} other {# files}}."
-msgstr "{total, plural, other {已修复 # 个文件}}。"
-
-msgid "Fixing {0} of {1} files"
-msgstr "正在修复第 {0}/{1} 个文件"
-
-msgid "Fixing {0}/{1}"
-msgstr "正在修复 {0}/{1}"
-
-msgid "Fixing files stopped unexpectedly."
-msgstr "修复文件的过程意外中止。"
-
-msgid "Flag common markdown issues in the editor. Powered by <0>markdownlint<1/></0>."
-msgstr "在编辑器中标出常见的 markdown 问题。由 <0>markdownlint<1/></0> 提供支持。"
-
 msgid "Fold or unfold source"
 msgstr "折叠或展开源码"
 
@@ -3543,9 +3065,6 @@ msgstr "文件夹路径必须以 {documentPrefix} 或 {rootPrefix} 开头，且�
 msgid "Folder properties"
 msgstr "文件夹属性"
 
-msgid "Folder share link copied."
-msgstr "已复制文件夹共享链接。"
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "目标文件夹：{linkTitle}。点击可打开总览。"
 
@@ -3555,11 +3074,11 @@ msgstr "脚注"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
-msgid "Formatting"
+msgid "Format"
 msgstr ""
 
-msgid "Formatting looked wrong"
-msgstr "排版看起来不对"
+msgid "Formatting"
+msgstr ""
 
 msgid "Forward-links response did not match expected shape."
 msgstr "出链响应的结构与预期不符。"
@@ -3569,9 +3088,6 @@ msgstr "来自复刻"
 
 msgid "From template"
 msgstr "来自模板"
-
-msgid "Frontmatter"
-msgstr "frontmatter"
 
 msgid "Frontmatter every document created from this template starts with. Values are YAML — a list is <0>[a, b]</0>; <1>{{date}}</1> fills in on create."
 msgstr "用这个模板创建的每个文档都以这段 frontmatter 开头。值使用 YAML——列表写作 <0>[a, b]</0>；<1>{{date}}</1> 会在创建时填入。"
@@ -3585,20 +3101,11 @@ msgstr "完整路径"
 msgid "Full screen"
 msgstr ""
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "游戏结束 · 按<0>空格</0>再玩一次"
-
 msgid "General"
 msgstr "通用"
 
-msgid "Generated files"
-msgstr "生成的文件"
-
 msgid "Get an API key"
 msgstr ""
-
-msgid "Get product updates in your inbox."
-msgstr "把产品动态发到你的邮箱。"
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3611,9 +3118,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "Git 无法跟踪这个文件夹——它是空的，或者只包含被忽略的文件。在你添加一个受跟踪的文档之前，链接不会生效。"
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "git 无法向此主机进行身份验证。请检查 git 为该主机使用的 SSH 密钥或已保存的凭据。"
 
@@ -3623,9 +3127,6 @@ msgstr "git 主机"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "尚未设置 git 身份——提交会使用默认作者。设置你自己的身份，队友才能看到你的名字。"
-
-msgid "Git merge rule"
-msgstr "Git 合并规则"
 
 msgid "Git sync"
 msgstr "Git 同步"
@@ -3643,12 +3144,6 @@ msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
 
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "GitHub 连接已过期。请重新连接以继续。"
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "GitHub 拒绝了该请求。你可能需要在浏览器中为 {owner} 授权 GitQuire。"
-
 msgid "GitHub Enterprise Server hosts"
 msgstr "GitHub Enterprise Server 主机"
 
@@ -3657,10 +3152,6 @@ msgstr "GitHub 登录缺失或已过期。请重新连接以继续同步。"
 
 msgid "github.com is always recognized, so it doesn't need to be added."
 msgstr "github.com 始终会被识别，无需添加。"
-
-msgctxt "settings search keyword"
-msgid "GitLab"
-msgstr "GitLab"
 
 msgid "GitQuire can't sign in to GitHub for this project."
 msgstr "GitQuire 无法为此项目登录 GitHub。"
@@ -3671,23 +3162,11 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire 无法连接到项目服务器以检查索引维护。项目重新连接后，状态会更新。"
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire 在包含 Markdown 的每个文件夹中创建并维护名为 index.md 的导航文件。"
-
-msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "GitQuire 没有为这个主机保存任何凭据。请在「设置」中添加一个令牌，或者让 git 使用它已有的凭据。"
-
 msgid "GitQuire is using this GitHub account."
 msgstr "GitQuire 正在使用这个 GitHub 账户。"
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire 会持续重试，并在文件可以读取后立即显示这些设置。"
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire 在包含 Markdown 的每个文件夹中维护一个名为 index.md 的导航文件，每个文件夹按类型列出该文件夹的文档并链接到其子文件夹。当您的文档发生更改时，它会重写这些文件，并且您自己编辑到其中的任何内容都会被替换。"
 
 msgid "GitQuire on GitHub"
 msgstr "GitHub 上的 GitQuire"
@@ -3700,9 +3179,6 @@ msgstr "这台电脑上的 GitQuire 现在是 v{serverVersion}，但这个标签
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire 会接收通过同步传入的更改。如果有人直接在服务器上更改了内容文件夹中的文件，请在此重新读取。"
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "当文档更改时，GitQuire 会重写这些 index.md 文件，因此对它们的手动编辑将被替换。"
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire 会自动创建提交并推送到你的远程仓库。如果你不希望 git 历史中出现自动提交，就不应该启用自动同步。"
@@ -3740,9 +3216,6 @@ msgstr "跳转到 {1} 的第 {0} 行"
 msgid "Go to the open thread"
 msgstr "前往未解决的讨论串"
 
-msgid "Good"
-msgstr "良好"
-
 msgid "Graph"
 msgstr "关系图"
 
@@ -3769,9 +3242,6 @@ msgstr "guides/install 或 https://example.com"
 
 msgid "Hard break"
 msgstr "强制换行"
-
-msgid "Hard to use"
-msgstr "不好用"
 
 msgid "Header column on/off"
 msgstr ""
@@ -3809,20 +3279,11 @@ msgstr "标题建议"
 msgid "heading-slug"
 msgstr "heading-slug"
 
-msgid "Headings"
-msgstr "标题"
-
 msgid "Heads up"
 msgstr "注意"
 
-msgid "Heads up: editing any rule or option here creates a <0>.markdownlint.json</0> file in your project to save your changes."
-msgstr "注意：在这里编辑任何规则或选项，都会在你的项目中创建一个 <0>.markdownlint.json</0> 文件来保存更改。"
-
 msgid "Hello, world!"
 msgstr "你好，世界！"
-
-msgid "HI"
-msgstr "最高"
 
 msgid "Hidden “{basename}”"
 msgstr "已隐藏“{basename}”"
@@ -3896,41 +3357,20 @@ msgstr "突出显示提示、警告和备注。"
 msgid "History unavailable"
 msgstr "历史记录不可用"
 
-msgid "Home page and entry point."
-msgstr "首页兼入口。"
-
-msgid "Home page and navigation hub."
-msgstr "首页兼导航中枢。"
-
 msgid "Horizontal pill strip + active panel below; click a pill to switch panels."
 msgstr "水平胶囊条，活动面板在下方；点击胶囊可切换面板。"
 
 msgid "Horizontal rule that divides sections."
 msgstr "用于分隔章节的水平分割线。"
 
-msgid "Host"
-msgstr "主机"
-
 msgid "Hotkeys"
 msgstr "快捷键"
-
-msgid "How do you like GitQuire?"
-msgstr "你觉得 GitQuire 怎么样？"
-
-msgid "How does sharing work?"
-msgstr "共享是怎么运作的？"
-
-msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-msgstr "GitQuire 在建立索引时等待每次嵌入请求的时长。搜索请求每次尝试的超时时间固定为 8 秒，不受此设置影响。"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "如何在“问题”、编辑器诊断、审计和代理工具中报告缺失的项目本地文档、文件和图像。"
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
-
-msgid "How to push manually"
-msgstr "如何手动推送"
 
 msgid "How validation findings surface across the project."
 msgstr "校验结果在项目中如何呈现。"
@@ -3940,9 +3380,6 @@ msgstr "HTML"
 
 msgid "HTML preview"
 msgstr "HTML 预览"
-
-msgid "https://github.com/owner/repo or owner/repo"
-msgstr "https://github.com/owner/repo 或 owner/repo"
 
 msgid "Hubs"
 msgstr "中枢页"
@@ -3956,8 +3393,8 @@ msgstr "ID：{0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "如果你正在编辑的内容收到更新，你可以像处理合并冲突那样选择保留哪个版本。"
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "如果你使用 GitHub Enterprise Server，请在此添加其主机，以便 GitQuire 能够登录、检查推送权限，并为托管在其上的仓库创建共享链接。"
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "如果你使用 GitHub Enterprise Server，请在此添加其主机，以便 GitQuire 能够登录并检查托管在其上的仓库的推送权限。"
 
 msgid "Ignore broken links in log.md"
 msgstr "忽略 log.md 中失效的链接"
@@ -4001,29 +3438,11 @@ msgstr "作为模板导入"
 msgid "In"
 msgstr ""
 
-msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
-msgstr "在日志文档中：条目标题以 ISO YYYY-MM-DD 日期开头，最新的在前。您使用多少个 title，以及条目是否为项目符号，都取决于您。"
-
-msgid "In a subfolder"
-msgstr "在子文件夹中"
-
 msgid "In a week"
 msgstr ""
 
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "在智能体对话中，把鼠标悬停在指向 GitHub 拉取请求或议题的链接上时，会向 GitHub 查询其状态；GitQuire 能使用你的 GitHub 登录时会以你的身份查询。"
-
-msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
-msgstr "在索引文档中：条目位于节标题下，每个条目都带有一个链接。围绕列表的散文很好。"
-
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
-
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "在 Git 项目中，GitQuire 会在仓库根目录的 .gitattributes 文件中添加一条限定范围的规则，以便合并并发的索引更改。"
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "在 Git 项目中，GitQuire 还添加了一个作用域 .gitattributes 规则，以便在下一次重建之前合并并发索引更改。"
 
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
@@ -4052,27 +3471,6 @@ msgstr "增加或减少当前列表项的缩进。"
 msgid "Indented blockquote for citations."
 msgstr "用于引用的缩进引文块。"
 
-msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
-msgstr "索引文档不包含 frontmatter，除了知识库根目录中的 frontmatter 。日志文档不被覆盖——OKF不限制它们的frontmatter。"
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "索引维护已暂停，因为另一个 Git 属性控制 index.md。更新 .gitattributes 以便作用域 index.md 路径使用 merge=union，然后重试。"
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "索引维护已暂停，因为 GitQuire 无法确认所需的 Git 合并规则。检查 Git 和 .gitattributes，然后重试。"
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "索引维护停止，因为 GitQuire 无法到达项目服务器。当项目重新连接时重试。"
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "由于无法保存项目设置，索引维护已停止。检查项目文件权限，然后重试。"
-
-msgid "Indexed {embedded} of {total} pages."
-msgstr "已索引 {total} 个页面中的 {embedded} 个。"
-
-msgid "Indexing request timeout (seconds)"
-msgstr "索引请求超时（秒）"
-
 msgid "inherited"
 msgstr "继承"
 
@@ -4084,24 +3482,6 @@ msgstr "继承自 {path}"
 
 msgid "Inherited templates can't be renamed here — rename it in the folder that owns it."
 msgstr "继承来的模板无法在这里重命名——请到拥有它的那个文件夹中重命名。"
-
-msgid "Initialize"
-msgstr "初始化"
-
-msgid "Initialize {selectedPackName}"
-msgstr "初始化 {selectedPackName}"
-
-msgid "Initialize a starter pack"
-msgstr "初始化一个入门包"
-
-msgid "Initialize failed: {errorDetail}"
-msgstr "初始化失败：{errorDetail}"
-
-msgid "Initialize starter pack"
-msgstr "初始化入门包"
-
-msgid "Initializing project"
-msgstr "正在初始化项目"
 
 msgid "Inline code"
 msgstr "行内代码"
@@ -4163,9 +3543,6 @@ msgstr ""
 msgid "Insert, delete, move, copy, and indent source editor lines through CodeMirror's default keymap."
 msgstr "通过 CodeMirror 的默认按键映射，在源码编辑器中插入、删除、移动、复制和缩进行。"
 
-msgid "Install the gh CLI"
-msgstr "安装 gh CLI"
-
 msgid "Invalid color value"
 msgstr "无效的颜色值"
 
@@ -4186,9 +3563,6 @@ msgstr ""
 
 msgid "just now"
 msgstr "刚刚"
-
-msgid "Keep a written record of how your product gets built. A home for proposing ideas, recording decisions, writing specs, and capturing what you learned after something broke."
-msgstr "为你的产品是怎么做出来的留下书面记录。一个提出想法、记录决策、撰写规格，以及在出问题后总结经验的地方。"
 
 msgid "Keep both"
 msgstr "两个都保留"
@@ -4214,20 +3588,11 @@ msgstr ""
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "让此项目与你的 git 远程仓库保持同步。自动（仅拉取）只带来更新而不推送；自动（拉取和推送）还会发送你的编辑。开启自动同步需要确认。"
 
-msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
-msgstr "记录你打交道的人和公司，以及你们之间的会面。适合用来记住某人是谁、你怎么认识他们，以及上次聊了什么。"
-
 msgid "Keep writing"
 msgstr "继续撰写"
 
 msgid "Keep: {title}"
 msgstr ""
-
-msgid "Keeps your knowledge base aligned with the Open Knowledge Format."
-msgstr "让您的知识库与 Open Knowledge Format 保持一致。"
-
-msgid "Key ending in {keyHint}"
-msgstr "以 {keyHint} 结尾的密钥"
 
 msgid "Key removed for {0}."
 msgstr ""
@@ -4256,11 +3621,11 @@ msgstr ""
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
-msgid "Later"
+msgid "Last post on {0}: {1}"
 msgstr ""
 
-msgid "Latest edit"
-msgstr "最近一次编辑"
+msgid "Later"
+msgstr ""
 
 msgid "Le Chat"
 msgstr ""
@@ -4289,26 +3654,11 @@ msgstr "浅色"
 msgid "Light, dark, or follow the OS."
 msgstr "浅色、深色，或跟随系统。"
 
-msgid "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-msgstr "限制每个请求发送的文本总量。超出预算的单个块会单独发送，文档不会再次拆分。"
-
 msgid "line {displayLine}"
 msgstr "第 {displayLine} 行"
 
 msgid "Link"
 msgstr "链接"
-
-msgid "Link copied."
-msgstr "链接已复制。"
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "链接预览设置尚未加载——请稍后再试"
-
-msgid "Link previews"
-msgstr "链接预览"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "链接已生成，但无法复制到剪贴板。"
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -4358,9 +3708,6 @@ msgstr "不支持链接的主题文件"
 msgid "Links"
 msgstr "链接"
 
-msgid "Links & images"
-msgstr "链接与图片"
-
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
 
@@ -4381,9 +3728,6 @@ msgstr "正在加载"
 
 msgid "Loading {fileName}"
 msgstr "正在加载 {fileName}"
-
-msgid "Loading agent activity"
-msgstr "正在加载智能体活动"
 
 msgid "Loading conflict for {filePath}"
 msgstr "正在加载 {filePath} 的冲突"
@@ -4424,20 +3768,11 @@ msgstr "正在加载页面"
 msgid "Loading paths…"
 msgstr "正在加载路径…"
 
-msgid "Loading preview"
-msgstr "正在加载预览"
-
 msgid "Loading relation names"
 msgstr ""
 
-msgid "Loading repositories"
-msgstr "正在加载仓库"
-
 msgid "Loading settings"
 msgstr "正在加载设置"
-
-msgid "Loading starter packs"
-msgstr "正在加载入门包"
 
 msgid "Loading sync status"
 msgstr "正在加载同步状态"
@@ -4450,9 +3785,6 @@ msgstr "正在加载模板"
 
 msgid "Loading timeline history"
 msgstr "正在加载时间线历史"
-
-msgid "Loading..."
-msgstr "正在加载…"
 
 msgid "Loading…"
 msgstr ""
@@ -4472,9 +3804,6 @@ msgstr "无法清除“{docName}”的本地协作数据。请重新加载后重
 msgid "Local commits are keeping this copy from updating"
 msgstr "本地提交使这份副本无法更新"
 
-msgid "Local path"
-msgstr "本地路径"
-
 msgid "Lone ! — negation needs a pattern after it."
 msgstr ""
 
@@ -4493,32 +3822,14 @@ msgstr ""
 msgid "Lost connection to \"{docName}\"."
 msgstr "与“{docName}”的连接已断开。"
 
-msgid "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
-msgstr "调低此值可减少每个请求的内存占用和工作量。批次越小，请求越多，整体索引速度可能变慢。"
-
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
 
 msgid "Mail"
 msgstr ""
 
-msgid "Maintain generated indexes in every folder?"
-msgstr "在每个文件夹中维护 generated 索引？"
-
-msgid "Maintain index.md"
-msgstr "维护index.md"
-
 msgid "Make it an action item"
 msgstr ""
-
-msgid "Malformed apply response"
-msgstr "应用响应格式错误"
-
-msgid "Malformed listPacks response"
-msgstr "listPacks 响应格式错误"
-
-msgid "Malformed plan response"
-msgstr "计划响应格式错误"
 
 msgid "Manage hidden files in Settings → Ignore patterns."
 msgstr "在「设置 → 忽略模式」中管理隐藏文件。"
@@ -4553,20 +3864,11 @@ msgstr "此文件不适用 Markdown 检查。"
 msgid "Markdown source"
 msgstr "Markdown 源码"
 
-msgid "markdownlint rules"
-msgstr "markdownlint 规则"
-
 msgid "Marked done: {text}"
 msgstr ""
 
 msgid "Match case"
 msgstr "区分大小写"
-
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "最多 {MAX_ATTACHMENTS} 个附件"
-
-msgid "Maximum text chunks per indexing request"
-msgstr "每次索引请求的最大文本块数"
 
 msgid "MCP"
 msgstr ""
@@ -4643,9 +3945,6 @@ msgstr "缺失"
 msgid "Missing {0} slot(s): {1}"
 msgstr "缺少 {0} 个颜色槽位：{1}"
 
-msgid "Missing a feature"
-msgstr "缺少某个功能"
-
 msgid "Missing file {identity}. Go to reference."
 msgstr "文件 {identity} 不存在。转到引用位置。"
 
@@ -4661,9 +3960,6 @@ msgstr "页面不存在——点击可创建"
 msgid "Missing page: {linkTitle}. Click to create."
 msgstr "页面不存在：{linkTitle}。点击可创建。"
 
-msgid "Missing pages are indexed when you search. Search again for fuller results."
-msgstr "尚未建立索引的页面会在搜索时建立索引。再次搜索可获得更完整的结果。"
-
 msgid "Missing palette colors"
 msgstr "缺少调色板颜色"
 
@@ -4678,9 +3974,6 @@ msgstr ""
 
 msgid "Model"
 msgstr "模型"
-
-msgid "Model: <0>{0}</0>"
-msgstr "模型：<0>{0}</0>"
 
 msgid "Modified"
 msgstr "已修改"
@@ -4826,9 +4119,6 @@ msgstr "已上移。"
 msgid "Multiple files use this theme name"
 msgstr "多个文件使用了此主题名称"
 
-msgid "my@email.com"
-msgstr "my@email.com"
-
 msgid "name"
 msgstr "名称"
 
@@ -4853,9 +4143,6 @@ msgstr ""
 msgid "Navigate CodeMirror source search results or dismiss the search panel."
 msgstr "在 CodeMirror 源码搜索结果之间移动，或关闭搜索面板。"
 
-msgid "Navigate to {docName}"
-msgstr "跳转到 {docName}"
-
 msgid "Navigation and suggestions"
 msgstr "导航与建议"
 
@@ -4876,9 +4163,6 @@ msgstr "网络错误（`{cliCommand} start` 在运行吗？）"
 
 msgid "New"
 msgstr "新建"
-
-msgid "New best · press <0>Space</0> to play again"
-msgstr "新纪录 · 按<0>空格</0>再玩一次"
 
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "来自远程的新改动会自动出现在你的副本中。"
@@ -4964,20 +4248,11 @@ msgstr ""
 msgid "Next source diagnostic"
 msgstr "下一条源码诊断"
 
-msgid "No <0>.markdownlint.*</0> file yet — every rule runs on the same defaults as the VS Code markdownlint extension: all on, except line length."
-msgstr "还没有 <0>.markdownlint.*</0> 文件——所有规则都按与 VS Code markdownlint 扩展相同的默认值运行：除行长度外全部开启。"
-
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
-msgid "No API key is set for this endpoint. Add one above."
-msgstr "这个端点还没有设置 API 密钥。请在上方添加一个。"
-
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "尚未选择画板。在此块的属性中输入 .excalidraw 文档的路径。"
-
-msgid "No body changes at this version."
-msgstr "这个版本没有正文改动。"
 
 msgid "No body changes in this version"
 msgstr "这个版本没有正文改动"
@@ -5003,14 +4278,8 @@ msgstr "没有共同祖先 — 两个分支都新增了此文件（add/add 冲�
 msgid "No conflict is tracked for this path."
 msgstr "此路径没有正在跟踪的冲突。"
 
-msgid "No content changes at this version."
-msgstr "这个版本没有内容改动。"
-
 msgid "No content changes in this version"
 msgstr "这个版本没有内容改动"
-
-msgid "No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "没有为这个 git 主机保存任何凭据。请在「设置」中添加一个令牌，或者让 git 使用它已有的凭据。"
 
 msgid "No disconnected pages. Pages appear here only when they have no incoming and no outgoing graph edges."
 msgstr "没有孤立页面。只有既无入链又无出链的页面才会出现在这里。"
@@ -5020,12 +4289,6 @@ msgstr "#{tagDocsName} 下没有登记任何文档。"
 
 msgid "No due date"
 msgstr ""
-
-msgid "No edit session yet"
-msgstr "还没有编辑会话"
-
-msgid "No edits yet."
-msgstr "还没有编辑。"
 
 msgid "No emoji found."
 msgstr "没有找到表情符号。"
@@ -5072,9 +4335,6 @@ msgstr "还没有中枢页面。当页面积累起入链后，中枢页就会出
 msgid "No icons match."
 msgstr "没有匹配的图标。"
 
-msgid "No images added."
-msgstr "未添加任何图片。"
-
 msgid "No Incoming"
 msgstr "无入链"
 
@@ -5104,9 +4364,6 @@ msgstr "没有匹配的文档"
 
 msgid "No matching paths"
 msgstr "没有匹配的路径"
-
-msgid "No matching repositories."
-msgstr "没有匹配的仓库。"
 
 msgid "No mentions in pages match."
 msgstr ""
@@ -5162,9 +4419,6 @@ msgstr "还没有页面链接到这里。"
 msgid "No pages match this view."
 msgstr ""
 
-msgid "No pages matched \"{semanticQueryText}\" by meaning."
-msgstr "按语义没有页面与 \"{semanticQueryText}\" 匹配。"
-
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "还没有模式。在下方输入文件夹名或文件名，即可开始隐藏文件。"
 
@@ -5189,17 +4443,11 @@ msgstr ""
 msgid "No relation is named like \"{trimmed}\" yet. Keep typing to use it as a new one."
 msgstr ""
 
-msgid "No repositories found on your GitHub account."
-msgstr "在你的 GitHub 账户中没有找到仓库。"
-
 msgid "no response"
 msgstr "无响应"
 
 msgid "No results"
 msgstr "没有结果"
-
-msgid "No rules match your filters."
-msgstr "没有规则匹配你的筛选条件。"
 
 msgid "No schema files in this project yet — create one to start validating."
 msgstr "这个项目还没有架构文件——创建一个即可开始校验。"
@@ -5209,9 +4457,6 @@ msgstr "没有架构匹配你的搜索。"
 
 msgid "No settings found"
 msgstr "没有找到设置项"
-
-msgid "No starter packs available."
-msgstr "没有可用的入门包。"
 
 msgid "No tags match \"{tagListQuery}\"."
 msgstr "没有标签匹配 \"{tagListQuery}\"。"
@@ -5264,9 +4509,6 @@ msgstr ""
 msgid "None"
 msgstr "无"
 
-msgid "None of these problems have an automatic fix."
-msgstr "这些问题都没有自动修复方案。"
-
 msgid "Not a base16 theme"
 msgstr "不是 base16 主题"
 
@@ -5279,9 +4521,6 @@ msgstr ""
 msgid "Not connected"
 msgstr "未连接"
 
-msgid "Not great"
-msgstr "不太好"
-
 msgid "Not in sidebar"
 msgstr "不在侧边栏中"
 
@@ -5290,9 +4529,6 @@ msgstr "未合并"
 
 msgid "Not now"
 msgstr "暂时不用"
-
-msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-msgstr "对于 <0>{endpointHost}</0> 这样的回环端点不是必需的——大多数本地服务器会忽略它。只有你的服务器需要时才添加。"
 
 msgid "Not yet on {host}"
 msgstr "尚未同步到 {host}"
@@ -5354,20 +4590,11 @@ msgstr "对象"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} 的出现位置"
 
-msgid "Off — external links show only their URL. The server sends no requests."
+msgid "Off"
 msgstr ""
-
-msgid "Off — search ranks by keyword only. No content leaves this computer."
-msgstr "关闭——搜索仅按关键词排序。不会有任何内容离开这台电脑。"
 
 msgid "Offline"
 msgstr "离线"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "开启——把鼠标悬停在外部链接上时，会把它的 URL 发送到目标站点以获取预览；在智能体对话中悬停在 GitHub 引用上时，会向 GitHub 查询。"
-
-msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "开启——你的搜索查询和匹配页面的文本会发送到你的嵌入服务提供方（默认是 OpenAI）来计算嵌入向量。"
 
 msgid "on {host}"
 msgstr "在 {host} 上"
@@ -5378,17 +4605,8 @@ msgstr "在 {host} 上"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
-msgstr "在根索引上，okf_version 被写为带引号的字符串，如 \"0.2\"。不加引号，YAML 将其读取为数字，0.10 默默地变成 0.1。"
-
 msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
 msgstr "只有对草稿当前版本的批准才计数。不够时会拒绝发布，除非发布者选择“仍然发布”；助手永远不能这样做。不需要批准时，发布对话框只会提醒。"
-
-msgid "Only collaborators"
-msgstr "仅协作者"
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5399,14 +4617,8 @@ msgstr ""
 msgid "Only markdown files"
 msgstr "仅 markdown 文件"
 
-msgid "Only modified"
-msgstr "仅显示已修改的"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "仅支持 PNG、JPEG、GIF 和 WebP 图像（收到 {mimeType}）。"
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "只允许 PNG、JPEG 或 WebP 图片。"
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "只有当前文档使用 <0>#{tag}</0>。"
@@ -5418,6 +4630,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5438,20 +4653,8 @@ msgstr ""
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "打开 <0><1>{verificationUri}</1><2/></0>，并输入这个验证码："
 
-msgid "Open a doc to share its URL."
-msgstr "打开一个文档来共享它的 URL。"
-
-msgid "Open a project first."
-msgstr "请先打开一个项目。"
-
 msgid "Open a project to edit."
 msgstr "请打开一个项目以进行编辑。"
-
-msgid "Open activity panel for {tooltipName}"
-msgstr "打开 {tooltipName} 的活动面板"
-
-msgid "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-msgstr "打开 {tooltipName} 的活动面板，它正在编辑 {realCurrentDoc}"
 
 msgid "Open agents"
 msgstr "打开智能体"
@@ -5573,20 +4776,11 @@ msgstr ""
 msgid "Opening the live wiki…"
 msgstr ""
 
-msgid "Opens a folder picker to choose where to clone the repository."
-msgstr "打开文件夹选择器，选择把仓库克隆到哪里。"
-
 msgid "Opens in a new tab"
 msgstr "在新标签页中打开"
 
 msgid "or create a new file <0/>"
 msgstr "或者新建一个文件 <0/>"
-
-msgid "or paste a token"
-msgstr "或者粘贴一个令牌"
-
-msgid "Or to use browser sign-in instead:"
-msgstr "或者改用浏览器登录："
 
 msgid "Ordered list"
 msgstr "有序列表"
@@ -5600,20 +4794,14 @@ msgstr "把我现有的规格整理成一个按领域分组的链接索引，并
 msgid "Organize specs"
 msgstr "整理规格"
 
-msgid "Original file — before this agent's edits."
-msgstr "原始文件——这个智能体编辑之前的版本。"
-
 msgid "Orphan mode"
 msgstr "孤立页模式"
 
 msgid "Orphans"
 msgstr "孤立页"
 
-msgid "Other"
-msgstr "其他"
-
-msgid "Other Git hosts"
-msgstr "其他 Git 主机"
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other wikis, {0} unread"
 msgstr "其他 wiki，{0} 条未读"
@@ -5647,9 +4835,6 @@ msgstr ""
 
 msgid "Overlapping edits"
 msgstr "重叠的编辑"
-
-msgid "Owner"
-msgstr "所有者"
 
 msgid "Page"
 msgstr "页"
@@ -5687,14 +4872,8 @@ msgstr ""
 msgid "Pages and people"
 msgstr ""
 
-msgid "Pages are embedded the first time a search needs them."
-msgstr "页面会在搜索第一次需要它们时生成嵌入向量。"
-
 msgid "Pages as cards in columns, by status or another property."
 msgstr ""
-
-msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
-msgstr "已建立索引的页面：{semanticIndexedCount} / {semanticTotalCount}。"
 
 msgid "Pages to link"
 msgstr ""
@@ -5735,9 +4914,6 @@ msgstr "解析失败"
 msgid "Paste a base16 theme"
 msgstr "粘贴 base16 主题"
 
-msgid "Paste a personal access token for <0>{host}</0>."
-msgstr "粘贴用于 <0>{host}</0> 的个人访问令牌。"
-
 msgid "Paste duplicate"
 msgstr "粘贴副本"
 
@@ -5750,17 +4926,11 @@ msgstr "粘贴图片 URL，或点击上传"
 msgid "Paste link"
 msgstr "粘贴链接"
 
-msgid "Paste URL, owner/repo, or search your repos"
-msgstr "粘贴 URL、owner/repo，或搜索你的仓库"
-
 msgid "Paste was incomplete — {chunksCompleted} of {totalChunks} chunks landed.{restoreSuffix}"
 msgstr "粘贴不完整——{totalChunks} 个分块中只完成了 {chunksCompleted} 个。{restoreSuffix}"
 
 msgid "Paste your {0} API key"
 msgstr ""
-
-msgid "Paste your API key"
-msgstr "粘贴你的 API 密钥"
 
 msgid "Pasted as plain text — some formatting could not be converted."
 msgstr ""
@@ -5810,15 +4980,8 @@ msgstr ""
 msgid "People and pages"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "performance"
-msgstr "性能"
-
 msgid "Person"
 msgstr ""
-
-msgid "Personal access token"
-msgstr "个人访问令牌"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "仅限这台设备。对你在这里打开的每个项目都生效，而且绝不会分享给协作者。"
@@ -5826,14 +4989,8 @@ msgstr "仅限这台设备。对你在这里打开的每个项目都生效，而
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr ""
 
-msgid "Pick a name"
-msgstr "取个名字"
-
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "为浅色模式和深色模式各选一个配色方案。「偏好设置」中的主题设置决定用哪一个；选择「系统」时，则由你的操作系统决定。"
-
-msgid "Pick a starter pack, or start with a blank page."
-msgstr ""
 
 msgid "Pick a theme or create your own."
 msgstr "选择一个主题或创建自己的主题。"
@@ -5859,32 +5016,23 @@ msgstr "纯文本"
 msgid "Plain text"
 msgstr "纯文本"
 
-msgid "Play Blob Run"
-msgstr "玩 Blob Run"
-
-msgid "Please choose Good or Not great."
-msgstr "请选择「良好」或「不太好」。"
-
-msgid "Please enter a valid email address."
-msgstr "请输入有效的电子邮件地址。"
-
-msgid "Please enter a valid email."
-msgstr "请输入有效的邮箱。"
-
 msgid "Plugins"
 msgstr "插件"
 
-msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-msgstr "把语义搜索指向任何兼容 OpenAI 的嵌入端点——自建服务器或其他提供方均可。上方的 API 密钥用于你在这里设置的端点。"
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "偏好设置"
 
 msgid "Preparing search"
 msgstr "正在准备搜索"
-
-msgid "Preparing share URL..."
-msgstr "正在准备共享 URL…"
 
 msgid "Present"
 msgstr ""
@@ -5895,26 +5043,17 @@ msgstr ""
 msgid "Presenting {title}"
 msgstr ""
 
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "按<0>空格</0>或点击 blob 开始"
-
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "按空格键拾取标签页。使用方向键在标签栏内移动，然后按空格键或回车键放下。按 Shift+F10 或菜单键打开标签页的右键菜单，其中包含拆分、关闭、固定等操作。"
 
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "按上方“自定义”中的太阳或月亮图标以使用此主题。"
 
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "预览浏览器无法自动复制。请对上方的 URL 使用 Cmd/Ctrl+C，或在桌面应用中打开 OK。"
-
 msgid "Preview of {filename}"
 msgstr "{filename} 预览"
 
 msgid "Preview tabs"
 msgstr "预览标签页"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "指向本项目其他文档的链接预览始终开启，并从本地索引读取——这类预览不会有任何内容离开你的电脑。"
 
 msgid "Previous change"
 msgstr "上一处改动"
@@ -5927,12 +5066,6 @@ msgstr "上一页"
 
 msgid "Previous slide"
 msgstr ""
-
-msgid "Private"
-msgstr "私有"
-
-msgid "Private repository"
-msgstr "私有仓库"
 
 msgid "Problem indicators in the file explorer"
 msgstr "文件浏览器中的问题标记"
@@ -6009,12 +5142,6 @@ msgstr "由这台电脑上的 GitHub CLI（<0>gh</0>）提供。要切换账户�
 msgid "provisional"
 msgstr "临时"
 
-msgid "Public"
-msgstr "公开"
-
-msgid "Public repository"
-msgstr "公开仓库"
-
 msgid "Publish"
 msgstr "发布"
 
@@ -6023,9 +5150,6 @@ msgstr ""
 
 msgid "Publish anyway"
 msgstr "仍然发布"
-
-msgid "Publish to GitHub"
-msgstr "发布到 GitHub"
 
 msgid "Published"
 msgstr "已发布"
@@ -6044,9 +5168,6 @@ msgstr "发布"
 
 msgid "Publishing settings not yet loaded. Try again in a moment."
 msgstr "发布设置尚未加载。请稍后再试。"
-
-msgid "Publishing..."
-msgstr "正在发布…"
 
 msgid "Publishing…"
 msgstr ""
@@ -6078,9 +5199,6 @@ msgstr "拉取可能会覆盖你本地文件中未提交的编辑。"
 msgid "Push"
 msgstr "推送"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "共享前请先将分支 {branch} 推送到 GitHub。"
-
 msgid "Push failed — check the server logs for details."
 msgstr "推送失败——详情请查看服务器日志。"
 
@@ -6092,9 +5210,6 @@ msgstr "推送我的编辑的频率"
 
 msgid "Push skips"
 msgstr "推送跳过"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "共享前请先将此分支推送到 GitHub。"
 
 msgid "Pushed {pushed}"
 msgstr "{pushed}推送"
@@ -6108,17 +5223,11 @@ msgstr ""
 msgid "Quote"
 msgstr "引用"
 
-msgid "Rate your experience"
-msgstr "为你的体验打分"
-
 msgid "Re-authenticate with GitHub"
 msgstr "重新通过 GitHub 认证"
 
 msgid "Re-authenticate with GitHub Enterprise Server"
 msgstr "重新通过 GitHub Enterprise Server 认证"
-
-msgid "Re-embedding happens as searches run, so coverage restarts at zero and refills."
-msgstr "重新生成嵌入向量会随着搜索进行，因此覆盖率会从零重新累积。"
 
 msgid "Re-read files"
 msgstr "重新读取文件"
@@ -6159,17 +5268,8 @@ msgstr "正在读取工作区"
 msgid "Ready for review"
 msgstr ""
 
-msgid "Ready-made folders and templates to get you started quickly."
-msgstr "现成的文件夹和模板，帮你快速上手。"
-
-msgid "Ready-made folders and templates to get you started quickly. Select a pack to preview what gets created, then add it to your project."
-msgstr "现成的文件夹和模板，帮你快速上手。选择一个包可以预览会创建哪些内容，然后再添加到你的项目中。"
-
 msgid "Ready?"
 msgstr ""
-
-msgid "Receiving objects"
-msgstr "正在接收对象"
 
 msgid "Recently closed"
 msgstr ""
@@ -6182,9 +5282,6 @@ msgstr "需要重新连接"
 
 msgid "Reconnect required to keep syncing."
 msgstr "需要重新连接才能继续同步。"
-
-msgid "Reconnect required to keep syncing. Add a token for this host in Settings, or replace the one stored."
-msgstr "需要重新连接才能继续同步。请在「设置」中为这个主机添加令牌，或者替换已保存的令牌。"
 
 msgid "Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host."
 msgstr "需要重新连接才能继续同步。请检查 git 为此主机使用的 SSH 密钥或已保存的凭据。"
@@ -6234,9 +5331,6 @@ msgstr "重新加载这个标签页即可更新到最新。重新加载前会先
 msgid "Remove"
 msgstr "移除"
 
-msgid "Remove {0}"
-msgstr "移除 {0}"
-
 msgid "Remove {chip}"
 msgstr "移除 {chip}"
 
@@ -6285,6 +5379,9 @@ msgstr "删除路径末尾的斜杠。"
 msgid "Remove the spaces at the start or end of the path."
 msgstr "删除路径开头或结尾的空格。"
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "已移除"
 
@@ -6321,9 +5418,6 @@ msgstr "已渲染"
 msgid "Reopen"
 msgstr "重新打开"
 
-msgid "Reopen this window to sign in with your browser"
-msgstr "重新打开这个窗口，以便用浏览器登录"
-
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -6339,6 +5433,9 @@ msgstr "替换"
 msgid "Replace {keyName}"
 msgstr "替换 {keyName}"
 
+msgid "Replace address…"
+msgstr ""
+
 msgid "Replace all matches"
 msgstr "替换所有匹配项"
 
@@ -6350,9 +5447,6 @@ msgstr "用输入框中的内容替换当前匹配项"
 
 msgid "Replace file"
 msgstr ""
-
-msgid "Replace key"
-msgstr "替换密钥"
 
 msgid "Replace the active match from the replace field."
 msgstr "用替换输入框中的内容替换当前匹配项。"
@@ -6381,9 +5475,6 @@ msgstr "即使你断开连接，你已经克隆的仓库也可能继续通过 gi
 msgid "Repository"
 msgstr "仓库"
 
-msgid "Repository name"
-msgstr "仓库名"
-
 msgid "Repository not found"
 msgstr "找不到仓库"
 
@@ -6402,10 +5493,6 @@ msgstr ""
 msgid "requested"
 msgstr "已请求"
 
-msgctxt "settings search keyword"
-msgid "requests"
-msgstr "请求"
-
 msgid "required"
 msgstr "必填"
 
@@ -6415,14 +5502,8 @@ msgstr "必填"
 msgid "research-note"
 msgstr "research-note"
 
-msgid "Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem, Index.md is read as an ordinary document and loses its meaning."
-msgstr "保留文件以小写形式命名为 index.md 和 log.md。在区分大小写的文件系统上，Index.md 被作为普通文档读取并失去其含义。"
-
 msgid "Reset"
 msgstr "重置"
-
-msgid "Reset {0} to default"
-msgstr "把 {0} 重置为默认值"
 
 msgid "Reset {labelText} to default"
 msgstr "把 {labelText} 重置为默认值"
@@ -6460,9 +5541,6 @@ msgstr "删除前请先解决 {files} 以及另外 {overflow} 个文件上的冲
 msgid "Resolved by {resolver}"
 msgstr "已由 {resolver} 解决"
 
-msgid "Resolving deltas"
-msgstr "正在解析差异"
-
 msgid "Resources"
 msgstr "资源"
 
@@ -6474,12 +5552,6 @@ msgstr "恢复失败"
 
 msgid "Restore failed — document unchanged"
 msgstr "恢复失败——文档未改变"
-
-msgid "Restore to edit {burstNumber} of {docName}"
-msgstr "恢复到 {docName} 的第 {burstNumber} 次编辑"
-
-msgid "Restore to this edit"
-msgstr "恢复到这次编辑"
 
 msgid "Restore to this point"
 msgstr "恢复到这个时间点"
@@ -6502,14 +5574,8 @@ msgstr "已恢复到 {0} 的版本"
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "结果已被截断——这个工作区的文件数超出了搜索可索引的上限。找不到某个文件可能是上限造成的，而不是拼写错误。"
 
-msgid "Retry push"
-msgstr "重试推送"
-
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "在侧边栏中连续点击时复用同一个标签页。关闭后，每次点击都会打开新标签页。"
-
-msgid "Reused if it already exists, created if not."
-msgstr "如果已存在就复用，否则就新建。"
 
 msgid "Review"
 msgstr "查看"
@@ -6546,12 +5612,6 @@ msgstr "根目录"
 
 msgid "Row options"
 msgstr "行选项"
-
-msgid "Rule editing is available for the project's root markdownlint config"
-msgstr "规则编辑仅适用于项目根目录的 markdownlint 配置"
-
-msgid "Rules"
-msgstr "规则"
 
 msgid "Run a project audit from the Problems panel."
 msgstr "在「问题」面板中运行一次项目审查。"
@@ -6613,9 +5673,6 @@ msgstr ""
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "已保存。重启 GitQuire 以应用更改。"
 
-msgid "Saving"
-msgstr "正在保存"
-
 msgid "Saving changes…"
 msgstr "正在保存更改…"
 
@@ -6642,15 +5699,6 @@ msgstr "范围： "
 
 msgid "Search"
 msgstr "搜索"
-
-msgid "Search \"{semanticSubmitQuery}\" by meaning"
-msgstr "按语义搜索 \"{semanticSubmitQuery}\""
-
-msgid "Search by meaning"
-msgstr "按语义搜索"
-
-msgid "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
-msgstr ""
 
 msgid "Search emoji"
 msgstr "搜索表情符号"
@@ -6685,12 +5733,6 @@ msgstr "搜索会匹配文件名、路径和文件夹。打开一个文件即可
 msgid "Search pages"
 msgstr ""
 
-msgid "Search rules"
-msgstr "搜索规则"
-
-msgid "Search rules by id, alias, or name"
-msgstr "按 id、别名或名称搜索规则"
-
 msgid "Search schema files by path"
 msgstr "按路径搜索架构文件"
 
@@ -6699,9 +5741,6 @@ msgstr "搜索架构"
 
 msgid "Search settings"
 msgstr "搜索设置"
-
-msgid "Search settings not yet loaded — try again in a moment"
-msgstr "搜索设置尚未加载——请稍后再试"
 
 msgid "Search templates"
 msgstr "搜索模板"
@@ -6714,9 +5753,6 @@ msgstr ""
 
 msgid "Searching"
 msgstr "正在搜索"
-
-msgid "Searching by meaning"
-msgstr "正在按语义搜索"
 
 msgid "Searching docs"
 msgstr "正在搜索文档"
@@ -6735,9 +5771,6 @@ msgstr "最新的规格见 <0>#design-docs</0>。"
 
 msgid "See <0>Architecture</0> for the system overview."
 msgstr "系统总览见<0>架构</0>。"
-
-msgid "See what's added"
-msgstr "查看将添加的内容"
 
 msgid "Select {name}"
 msgstr "选择 {name}"
@@ -6799,22 +5832,13 @@ msgstr "已选择：{innermostLabel}，在 {parentLabel} 中的第 {position} �
 msgid "Selection statistics"
 msgstr "选区统计"
 
-msgid "Semantic ranking activates the first time an agent runs a search."
-msgstr "语义排序会在智能体第一次执行搜索时启用。"
-
-msgid "Semantic search"
-msgstr "语义搜索"
-
-msgid "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-msgstr "语义搜索为搜索工具加入基于语义的排序，即使没有共同关键词，概念相关的页面也能被找到。"
-
-msgid "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-msgstr "语义搜索已开启，但没有设置 API 密钥——搜索会退回到关键词匹配。请在下方添加一个。"
-
 msgid "Send"
 msgstr "发送"
 
 msgid "Send a new code"
+msgstr ""
+
+msgid "Send a test message"
 msgstr ""
 
 msgid "Send code"
@@ -6822,12 +5846,6 @@ msgstr ""
 
 msgid "Send feedback"
 msgstr "发送反馈"
-
-msgid "Sending"
-msgstr "正在发送"
-
-msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
-msgstr "会发送到 <0>{endpointHost}</0> 以生成你内容的嵌入向量。保存在项目外。"
 
 msgid "Server can't open documents"
 msgstr "服务器无法打开文档"
@@ -6853,16 +5871,13 @@ msgstr "服务器返回的模板响应不完整。"
 msgid "Server switched to branch <0>{branch}</0> — reloading content"
 msgstr "服务器已切换到分支 <0>{branch}</0>，正在重新加载内容"
 
-msgid "Session ended"
-msgstr "会话已结束"
-
-msgid "Session ended — undo unavailable"
-msgstr "会话已结束——无法撤销"
-
 msgid "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6877,14 +5892,8 @@ msgstr ""
 msgid "Set it up on its own page under Plugins."
 msgstr "在「插件」下它自己的页面中进行设置。"
 
-msgid "Set up syncing"
-msgstr "设置同步"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "设置粘贴和拖入的文件保存在哪里。"
-
-msgid "Setting up"
-msgstr "正在设置"
 
 msgid "Settings"
 msgstr "设置"
@@ -6910,32 +5919,11 @@ msgstr "{fileName} 中的设置在同步中发生了变化，现已生效。你�
 msgid "Settings sections"
 msgstr "设置分区"
 
-msgid "Share"
-msgstr "共享"
-
-msgid "Share doc"
-msgstr "共享文档"
-
-msgid "Share folder"
-msgstr "共享文件夹"
-
-msgid "Share URL"
-msgstr "共享 URL"
-
-msgid "Share your email for followups"
-msgstr "留下你的邮箱以便我们跟进"
-
 msgid "Shared default"
 msgstr "共享的默认值"
 
 msgid "Shared repositories"
 msgstr "共享的仓库"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "共享文档需要一个 GitHub 仓库。请为这个项目创建一个。"
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "共享仅支持 GitHub 远程仓库。"
 
 msgid "Shell session"
 msgstr "Shell 会话"
@@ -6949,14 +5937,8 @@ msgstr "显示"
 msgid "Show .gitquire folders"
 msgstr "显示 .gitquire 文件夹"
 
-msgid "Show {0} more"
-msgstr "再显示 {0} 个"
-
 msgid "Show {hidden} more"
 msgstr "再显示 {hidden} 个"
-
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "在编辑器中把鼠标悬停在外部链接上，或在智能体对话中悬停在 GitHub 拉取请求或议题上时显示预览卡片。"
 
 msgid "Show advanced"
 msgstr "显示高级选项"
@@ -6993,9 +5975,6 @@ msgstr "显示隐藏文件"
 
 msgid "Show HTML preview"
 msgstr "显示 HTML 预览"
-
-msgid "Show less"
-msgstr "收起"
 
 msgid "Show only markdown files"
 msgstr "只显示 markdown 文件"
@@ -7035,9 +6014,6 @@ msgstr ""
 
 msgid "Show where I am mentioned"
 msgstr ""
-
-msgid "Showing results for \"{semanticResultsLabel}\""
-msgstr "正在显示 \"{semanticResultsLabel}\" 的结果"
 
 msgid "Showing the first {MAX_ROWS} items."
 msgstr ""
@@ -7093,6 +6069,9 @@ msgstr "大小限制"
 msgid "Skip"
 msgstr "跳过"
 
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
+
 msgid "Slash command menu"
 msgstr "斜杠命令菜单"
 
@@ -7126,9 +6105,6 @@ msgstr "部分模板可能未列出，因为此知识库的文件夹太多，无
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "可能已有人解决了 {filePath} 的冲突 — 请先查看文档的当前内容，再重做你的编辑。"
 
-msgid "Something broke"
-msgstr "有东西坏了"
-
 msgid "Something went wrong"
 msgstr "出了点问题"
 
@@ -7141,14 +6117,8 @@ msgstr "打开“{docName}”时出了点问题。"
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "打开这个文件时出了点问题（HTTP {status}）。"
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "发送你的反馈时出了点问题。请重试。"
-
 msgid "Something went wrong."
 msgstr ""
-
-msgid "Something went wrong. Please try again."
-msgstr "出了点问题。请重试。"
 
 msgid "Sort"
 msgstr ""
@@ -7198,9 +6168,6 @@ msgstr "源码搜索"
 msgid "Source undo or redo"
 msgstr "源码撤销或重做"
 
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "空格跳跃，下方向键下蹲。整个游戏就这么简单。"
-
 msgid "Spending limit"
 msgstr ""
 
@@ -7219,12 +6186,6 @@ msgstr ""
 msgid "Start from"
 msgstr "起始于"
 
-msgid "Start here: what this is and how it's organized."
-msgstr "从这里开始：这是什么，以及它是怎么组织的。"
-
-msgid "Start maintaining index.md"
-msgstr "开始维护 index.md"
-
 msgid "Start source completion"
 msgstr "启动源码补全"
 
@@ -7233,12 +6194,6 @@ msgstr "开始写点什么即可创建这个页面"
 
 msgid "Starter content"
 msgstr "初始内容"
-
-msgid "starter pack"
-msgstr "入门包"
-
-msgid "Starting clone"
-msgstr "正在开始克隆"
 
 msgid "Starting sign-in flow"
 msgstr "正在启动登录流程"
@@ -7249,9 +6204,6 @@ msgstr "状态"
 msgid "Status"
 msgstr "状态"
 
-msgid "Stay in the loop"
-msgstr "保持关注"
-
 msgid "Still loading"
 msgstr "仍在加载"
 
@@ -7261,20 +6213,8 @@ msgstr "停止"
 msgid "Stop emailing me"
 msgstr ""
 
-msgid "Stop fixing files"
-msgstr "停止修复文件"
-
-msgid "Stop fixing. Files already fixed stay fixed."
-msgstr "停止修复。已修复的文件保持已修复状态。"
-
-msgid "Stop maintaining index.md"
-msgstr "停止维护 index.md"
-
 msgid "Stop presenting"
 msgstr ""
-
-msgid "Stopped fixing. Files already fixed stay fixed."
-msgstr "已停止修复。已修复的文件保持已修复状态。"
 
 msgid "Stopped."
 msgstr ""
@@ -7287,21 +6227,6 @@ msgstr "删除线"
 
 msgid "Structure"
 msgstr ""
-
-msgid "Style"
-msgstr "样式"
-
-msgid "Subfolder name"
-msgstr "子文件夹名"
-
-msgid "Subscribe"
-msgstr "订阅"
-
-msgid "Subscribing..."
-msgstr "正在订阅…"
-
-msgid "Subscriptions aren't available right now."
-msgstr "订阅功能暂时不可用。"
 
 msgid "Suggest"
 msgstr "建议"
@@ -7339,9 +6264,6 @@ msgstr "交换文件侧边栏与文档面板的位置"
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "在可视化编辑器和源码编辑器之间切换，并保持当前位置。"
 
-msgid "Switch to a branch to share."
-msgstr "请切换到某个分支后再共享。"
-
 msgid "Switch to Auto (Pull only)"
 msgstr "切换到自动（仅拉取）"
 
@@ -7359,9 +6281,6 @@ msgstr "同步与共享"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "同步失败——详情请查看服务器日志。"
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "同步正在失败。详情请查看同步状态。"
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "同步已暂停，因为传入的更改会使某个符号链接指向仓库之外或私有文件，或其目标无法检查。请让推送这些更改的人修复该链接；如果你的 Git 早于 2.38，请更新 Git。之后自动同步会恢复；在手动模式下，请重新拉取。"
@@ -7386,9 +6305,6 @@ msgstr ""
 
 msgid "Sync mode"
 msgstr "同步模式"
-
-msgid "Sync now"
-msgstr "立即同步"
 
 msgid "Sync paused"
 msgstr "同步已暂停"
@@ -7422,12 +6338,6 @@ msgstr "已从磁盘同步"
 
 msgid "Synced version"
 msgstr "同步的版本"
-
-msgid "Synced. The link is up to date."
-msgstr "已同步。链接是最新的。"
-
-msgid "Syncing"
-msgstr "正在同步"
 
 msgid "System"
 msgstr "跟随系统"
@@ -7465,17 +6375,11 @@ msgstr "tag-name"
 msgid "Tags matching \"{tagListQuery}\""
 msgstr "匹配 \"{tagListQuery}\" 的标签"
 
-msgid "Take a piece of writing from a rough idea to a finished draft to something you're ready to share. Good for blog posts, essays, or anything you want to move through clear stages."
-msgstr "把一段文字从粗略的想法带到完成的初稿，再到可以拿出去分享的成品。适合博客文章、随笔，或者任何你想分阶段推进的写作。"
-
 msgid "Task list"
 msgstr "任务清单"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
-
-msgid "Tell us more (optional)"
-msgstr "再多说一些（可选）"
 
 msgid "Template \"{label}\" deleted"
 msgstr "已删除模板“{label}”"
@@ -7504,20 +6408,11 @@ msgstr "模板"
 msgid "Templates available"
 msgstr "可用模板"
 
-msgid "Test connection"
-msgstr "测试连接"
-
-msgid "Testing"
-msgstr "正在测试"
+msgid "Test message sent. Check the channel."
+msgstr ""
 
 msgid "Text"
 msgstr "文本"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "感谢订阅。请留意你的邮箱，我们会发送产品动态。"
-
-msgid "Thanks for the feedback!"
-msgstr "感谢你的反馈！"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr ""
@@ -7534,14 +6429,14 @@ msgstr "该冲突已不再可用。"
 msgid "That did not go through. Check the server logs and try again."
 msgstr "操作没有成功。请查看服务器日志后重试。"
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "无法将此内容解析为 YAML 或 JSON，请检查第 {0} 行。"
 
 msgid "That doesn’t parse as YAML or JSON."
 msgstr "无法将此内容解析为 YAML 或 JSON。"
-
-msgid "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "无法使用那个端点。请输入 https:// 的 URL——http:// 只允许用于回环端点。"
 
 msgid "That host is already in the list."
 msgstr "该主机已在列表中。"
@@ -7555,8 +6450,8 @@ msgstr "解析成功，但这不是 base16 主题。"
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "用这个模板创建的每个文档所获得的 <0>type</0>（例如 <1>research-note</1>）。让新文档符合 Open Knowledge Format。"
 
-msgid "The agent's persona, values, and voice."
-msgstr "智能体的人设、价值观和语气。"
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The AI chat could not be loaded."
 msgstr ""
@@ -7572,9 +6467,6 @@ msgstr ""
 
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
 msgstr ""
-
-msgid "The attested-computation contract. Only applies to documents typed Attested Computation, where OKF requires a runtime; ordinary concepts are unaffected."
-msgstr "经证明的计算合约。仅适用于类型为 Attested Computation 的文档，其中 OKF 需要 runtime；普通概念不受影响。"
 
 msgid "The audit could not be completed. Try again."
 msgstr "审查未能完成。请重试。"
@@ -7597,6 +6489,9 @@ msgstr ""
 msgid "The chat could not be opened."
 msgstr ""
 
+msgid "The chat setting could not be read."
+msgstr ""
+
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
 msgstr ""
 
@@ -7614,6 +6509,9 @@ msgstr ""
 
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr ""
+
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr "git 为此主机使用的凭据缺少推送所需的权限。"
 
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "默认分支受保护——推送需要通过 pull request。"
@@ -7636,15 +6534,6 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
-msgid "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-msgstr "嵌入提供商的向量大小不断变化。GitQuire 重启前，语义搜索将保持关闭。"
-
-msgid "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-msgstr "端点有响应，但返回的不是兼容 OpenAI 的嵌入响应。请检查基础 URL。"
-
-msgid "The endpoint didn't respond in time."
-msgstr "端点未在规定时间内响应。"
-
 msgid "The file on disk, and the id agents use."
 msgstr "磁盘上的文件，以及智能体使用的 id。"
 
@@ -7654,14 +6543,8 @@ msgstr "文件已恢复为较旧的版本。当前版本是 GitQuire 保护的�
 msgid "The file was restored to an older version. Open it to choose which version to keep."
 msgstr "文件已恢复为较旧的版本。打开它以选择要保留的版本。"
 
-msgid "The folders and templates are already here, so there's nothing to add."
-msgstr "文件夹和模板都已经在这里了，没有需要添加的内容。"
-
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "公式 <0>c = √(a² + b²)</0> 以行内形式渲染。"
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "索引文件保留在原处。 GitQuire 仅删除它添加的 Git 规则。"
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "界面仍是你当时阅读的语言。请检查网络连接，然后重新加载再试一次。"
@@ -7690,9 +6573,6 @@ msgstr ""
 msgid "The menu label agents pick this template by (required)."
 msgstr "智能体选择这个模板时看到的菜单标签（必填）。"
 
-msgid "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-msgstr "你的端点提供的模型 id。它的向量维度会自动检测——清空该字段即可恢复为 {DEFAULT_EMBEDDINGS_MODEL}。"
-
 msgid "The page could not be saved."
 msgstr ""
 
@@ -7717,26 +6597,11 @@ msgstr "这个文档顶部的属性块有格式错误。请切换到源码模式
 msgid "The properties changed, but could not be compared — the YAML did not parse. Both versions are shown as written."
 msgstr "属性有改动，但无法比较——YAML 解析失败。两个版本均按原样显示。"
 
-msgid "The provenance, trust, and lifecycle families: sources, generated, verified, status, and stale_after. Every field is optional, and absence is never an error."
-msgstr "出处、信任和生命周期系列：sources、generated、verified、status 和 stale_after。每个字段都是可选的，缺席绝不是一个错误。"
-
 msgid "The provider asks to slow down. Wait a minute and try again."
 msgstr ""
 
 msgid "The provider is busy. Try again in a moment."
 msgstr ""
-
-msgid "The provider is rate-limiting this key. Try again in a moment."
-msgstr "服务提供方正在对这个密钥限流。请稍后再试。"
-
-msgid "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-msgstr "服务提供方拒绝了这个请求（HTTP {0}）。请检查 API 密钥和模型 id。"
-
-msgid "The provider rejected the request. Check the API key and the model id."
-msgstr "服务提供方拒绝了这个请求。请检查 API 密钥和模型 id。"
-
-msgid "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
-msgstr "提供商的向量大小不断变化。请重启 GitQuire，然后再按含义搜索。"
 
 msgid "The quoted text is no longer in the page."
 msgstr ""
@@ -7765,6 +6630,9 @@ msgstr "架构文件不存在或加载失败——添加字段会自动创建它
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "服务器无法读取此项目的同步状态，因此已隐藏同步选项。同步状态一加载完成，选项就会显示在这里；关闭并重新打开设置也会重试。"
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "服务器有响应，但 server.lock 中还没有端口"
 
@@ -7774,14 +6642,8 @@ msgstr ""
 msgid "The server stopped."
 msgstr "服务器已停止。"
 
-msgid "The shapes of title, description, resource, and tags when you use them. None are required; declaring one only pins its type, so tags written as a comma-separated string is flagged."
-msgstr "使用 title、description、resource 和 tags 时的形状。不需要；声明一个仅固定其类型，因此标记为以逗号分隔的字符串形式编写的 tags 。"
-
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
-
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "保存的令牌缺少这个主机推送所需的权限。"
 
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "队友第一次打开此项目时采用的同步模式。它保存在项目的 GitQuire 设置中，因此只有当下方的配置共享设为已共享时才会传给他们。"
@@ -7789,11 +6651,14 @@ msgstr "队友第一次打开此项目时采用的同步模式。它保存在项
 msgid "The template's filename (without `.md`)."
 msgstr "模板的文件名（不含 `.md`）。"
 
-msgid "The token needs the repo and read:user scopes."
-msgstr "这个令牌需要 repo 和 read:user 权限范围。"
+msgid "The test message was not posted: {0}"
+msgstr ""
 
-msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
-msgstr "git 随令牌一起发送的用户名。有些主机要求填写固定值：Bitbucket API 令牌填 <0>x-bitbucket-api-token-auth</0>，Bitbucket 仓库或工作区访问令牌填 <1>x-token-auth</1>，GitLab 填 <2>oauth2</2>。Gitea 请填你的 Gitea 用户名。Azure DevOps 可填任意值。"
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "工作区在不加载它的情况下打开，以便应用能够启动。"
@@ -7837,13 +6702,13 @@ msgstr ""
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "这些链接仍会显示在“链接”中，但不属于修复队列。"
 
-msgid "These rules come from your project's <0>{configFile}</0> file, which fully governs linting for this project. Turn rules on or off and edit their options here; changes write back to the file."
-msgstr "这些规则来自你项目的 <0>{configFile}</0> 文件，该文件完全决定了这个项目的检查行为。可以在这里开关规则并编辑它们的选项；更改会写回该文件。"
-
 msgid "Thinking…"
 msgstr "正在思考…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7870,15 +6735,6 @@ msgstr "此组件已被移除。"
 msgid "This doc"
 msgstr "这个文档"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "这个文档有未推送的改动。接收方看到的会是最后一次推送的版本。"
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "这个文档还没有同步到 GitHub。下次同步后链接就会生效。"
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "这个文档还不在 GitHub 上。在推送之前链接不会生效。"
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "这个文档已经在编辑器中打开了。请用「打开」来折叠关系图。"
 
@@ -7893,9 +6749,6 @@ msgstr ""
 
 msgid "This draft was already published or discarded."
 msgstr ""
-
-msgid "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
-msgstr "这个端点忽略了你配置的向量维度。移除 <0>search.semantic.dimensions</0> 即可使用模型自己的维度。"
 
 msgid "This field carries additional schema keywords the editor does not show — they are preserved on save."
 msgstr "这个字段带有编辑器不显示的额外架构关键字——保存时会予以保留。"
@@ -7921,20 +6774,11 @@ msgstr "此文件已在当前分支中删除（delete-modify 冲突）。"
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "此文件已在传入分支中删除（modify-delete 冲突）。"
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "这个文件夹有未推送的改动。接收方看到的会是最后一次推送的版本。"
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "这个文件夹还没有同步到 GitHub。下次同步后链接就会生效。"
-
 msgid "This folder is empty."
 msgstr "这个文件夹是空的。"
 
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "这个文件夹还不在 GitHub 上。在推送之前链接不会生效。"
-
-msgid "This GitHub URL can't be shared."
-msgstr "无法分享此 GitHub URL。"
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
 
 msgid "This isn’t a regular theme file"
 msgstr "这不是常规主题文件"
@@ -7953,12 +6797,6 @@ msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
-
-msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
-msgstr "这个需要查看您的文件，而不仅仅是打开的文档，因此它会在您运行项目审核时出现，而不是在您键入时出现。"
-
-msgid "This pack is already set up here."
-msgstr "这个包在这里已经设置好了。"
 
 msgid "This page"
 msgstr "本页"
@@ -7993,9 +6831,6 @@ msgstr "这会永久移除 {path}。在重新创建它，或者由上级文件�
 msgid "This project"
 msgstr "本项目"
 
-msgid "This project has no GitHub remote."
-msgstr "此项目没有 GitHub 远程仓库。"
-
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "这个项目只存在于这台电脑上。把它连接到 GitHub 即可备份并与他人共享。"
 
@@ -8008,16 +6843,13 @@ msgstr "此仓库还没有任何提交——重新打开项目即可创建第一
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "这个架构带有编辑器不显示的根级高级规则（{0}）——它们仍然参与校验，并在每次编辑后保留。打开架构文件即可查看。"
 
-msgid "This sends content off your machine"
-msgstr "这会把内容发送到你的电脑之外"
-
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
 msgid "This server does not send mail to that domain."
+msgstr ""
+
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
 msgstr ""
 
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
@@ -8025,12 +6857,6 @@ msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
 msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
-msgstr ""
-
-msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
-msgstr "这项设置按电脑生效，不会与协作者共享。除非你的端点是不需要密钥的本地服务器，否则需要一个 API 密钥（在下方设置）。"
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "此标签页无法确认你的编辑已保存，因此没有重新加载。你的编辑仍然保留在这里。"
@@ -8059,18 +6885,17 @@ msgstr ""
 msgid "This wiki needs more approvals of the current version before publishing."
 msgstr "此 wiki 发布前需要当前版本获得更多批准。"
 
-msgid "This window can't store a token — open Settings from the main app window."
-msgstr "这个窗口无法保存令牌——请从应用主窗口打开「设置」。"
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
+msgstr ""
 
 msgid "Timeline"
 msgstr "时间线"
 
 msgid "Timeline view"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "timeout"
-msgstr "超时"
 
 msgid "Tint and badge files that have lint or link problems, without opening them."
 msgstr "为存在检查或链接问题的文件着色并加标记，无需打开它们。"
@@ -8153,13 +6978,6 @@ msgstr "切换下划线格式。"
 msgid "Toggles the pattern {0}/**"
 msgstr "切换模式 {0}/**"
 
-msgctxt "settings search keyword"
-msgid "token"
-msgstr "令牌"
-
-msgid "Token stored for {login} on {host}. To remove it, run <0>{cliCommand} auth signout --host {host}</0>."
-msgstr "已为 {host} 上的 {login} 保存令牌。要移除它，请运行 <0>{cliCommand} auth signout --host {host}</0>。"
-
 msgid "Tokens and connected apps"
 msgstr ""
 
@@ -8175,11 +6993,11 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "此页面的实时引用过多。此画板未加载。"
 
-msgid "Too many wrong codes. Ask for a new one."
+msgid "Too many requests. Wait a minute and try again."
 msgstr ""
 
-msgid "Too slow"
-msgstr "太慢了"
+msgid "Too many wrong codes. Ask for a new one."
+msgstr ""
 
 msgid "Top linked pages"
 msgstr "被链接最多的页面"
@@ -8193,8 +7011,8 @@ msgstr "树状视图选项"
 msgid "Try again"
 msgstr "重试"
 
-msgid "Turn it off any time in Settings."
-msgstr "随时在“设置”中将其关闭。"
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "关闭自动同步"
@@ -8202,41 +7020,11 @@ msgstr "关闭自动同步"
 msgid "Turn off Only markdown files"
 msgstr "关闭「只显示 markdown 文件」"
 
-msgid "Turn on"
-msgstr "开启"
-
-msgid "Turn on external link previews?"
-msgstr "要开启外部链接预览吗？"
-
-msgid "Turn on semantic search?"
-msgstr "要开启语义搜索吗？"
-
-msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
-msgstr "把你读过的东西变成清晰可信的文章。保存来源，弄清它的含义，再留下最终版本，以便日后可以放心引用。"
-
-msgid "Turning it off"
-msgstr "将其关闭"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "关闭索引维护失败，因为 GitQuire 无法连接到项目服务器。项目重新连接后重试。"
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "关闭索引维护失败，因为 GitQuire 无法更新 Git 合并规则。检查 Git 和 .gitattributes，然后重试。"
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "关闭索引维护失败，因为 .gitattributes 中的 GitQuire 部分已被编辑或不完整。删除该部分，然后重试。"
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "关闭索引维护失败，因为无法保存项目设置。检查项目文件权限，然后重试。"
-
 msgid "Type"
 msgstr "类型"
 
 msgid "Type '/' for commands"
 msgstr "输入“/”打开命令"
-
-msgid "Type a query, then press <0>↵</0> to search your pages by meaning."
-msgstr "输入查询内容，然后按 <0>↵</0> 按语义搜索你的页面。"
 
 msgid "Type changed"
 msgstr "类型已更改"
@@ -8253,20 +7041,8 @@ msgstr "未提交的改动"
 msgid "Underline"
 msgstr "下划线"
 
-msgid "Undid {dropCount} edits on {docName}"
-msgstr "已撤销 {docName} 上的 {dropCount} 次编辑"
-
-msgid "Undid the last edit on {docName}"
-msgstr "已撤销 {docName} 上的最后一次编辑"
-
 msgid "Undo"
 msgstr "撤销"
-
-msgid "Undo buttons are disabled — per-session state has been garbage-collected."
-msgstr "撤销按钮已禁用——按会话保存的状态已被回收。"
-
-msgid "Undo failed: {message}"
-msgstr "撤销失败：{message}"
 
 msgid "Undo or redo"
 msgstr "撤销或重做"
@@ -8276,9 +7052,6 @@ msgstr "通过 TipTap 的协作历史撤销或重做可视化编辑器中的更�
 
 msgid "Undo or redo your own edits, leaving edits from collaborators and agents in place."
 msgstr "撤销或重做你自己的编辑，协作者和智能体的编辑保持不变。"
-
-msgid "Undo to this edit?"
-msgstr "要撤销到这次编辑吗？"
 
 msgid "Undo your resolutions to change this."
 msgstr "撤销已做的解决操作后才能更改。"
@@ -8345,9 +7118,6 @@ msgstr "无法解析图片 {identity}。转到引用位置。"
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "不支持的文件类型：{fileType}。"
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""
@@ -8445,20 +7215,8 @@ msgstr "将 {0} 用于当前的浅色模式"
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "每个文件夹名称中最多使用一次 {filenameVariable}。"
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr ""
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "使用小写的 .yaml 或 .yml 扩展名"
-
-msgid "Use a starter pack"
-msgstr "使用入门包"
-
-msgid "Use a token instead"
-msgstr "改用令牌"
-
-msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "请使用 https:// 的 URL——http:// 只允许用于回环端点。"
 
 msgid "Use another address"
 msgstr ""
@@ -8475,8 +7233,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "文件夹名称之间只用一个斜杠。"
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "使用对方的版本"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8486,12 +7250,6 @@ msgstr "用户"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "用户插件是这台设备的个人设置——在这里开启或关闭它们。每个启用的插件在设置侧边栏的「插件」下都有自己的页面。"
-
-msgid "Username"
-msgstr "用户名"
-
-msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
-msgstr "正在使用 <0>GITQUIRE_EMBEDDINGS_API_KEY</0> 环境变量（在 GitQuire 之外管理）。"
 
 msgid "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
 msgstr "按 JSON Schema 文件校验文档的 frontmatter，并用 glob 限定适用的文档集。"
@@ -8520,9 +7278,6 @@ msgstr "查看"
 msgid "View as text"
 msgstr "以文本方式查看"
 
-msgid "View diff for edit {burstNumber} of {docName}"
-msgstr "查看 {docName} 第 {burstNumber} 次编辑的差异"
-
 msgid "View in source markdown"
 msgstr "在 markdown 源码中查看"
 
@@ -8537,9 +7292,6 @@ msgstr ""
 
 msgid "Vimeo video player"
 msgstr ""
-
-msgid "Visibility"
-msgstr "可见性"
 
 msgid "Visual"
 msgstr "可视化"
@@ -8592,32 +7344,21 @@ msgstr "我们无法检查你的 GitHub 连接。"
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr ""
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "我们会创建一个仓库并开始同步——不需要用终端。"
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "我们将根据此名称创建安全的主题 ID。"
+
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
 
 msgid "What a draft needs before it goes live."
 msgstr "草稿上线前需要满足的条件。"
 
-msgid "What gets created"
-msgstr "会创建什么"
-
-msgid "What got in the way?"
-msgstr "是什么妨碍了你？"
-
-msgid "What is a starter pack?"
-msgstr "什么是入门包？"
-
-msgid "What is this knowledge base for?"
-msgstr "这个知识库是做什么用的？"
-
 msgid "What should reviewers look at?"
 msgstr ""
-
-msgid "What the agent may read, write, and surface."
-msgstr "智能体可以读取、写入和呈现的内容。"
 
 msgid "What would you like to create?"
 msgstr "你想创建什么？"
@@ -8634,20 +7375,14 @@ msgstr ""
 msgid "When someone mentions you in a comment or an action item, it shows up under the @ button. You can also get it by email. This setting is the same in all wikis you open with this account."
 msgstr ""
 
-msgid "When the agent runs its scheduled work."
-msgstr "智能体执行定时任务的时间。"
-
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "把鼠标悬停在外部链接上时，它的 URL 会发送到目标站点以获取页面的预览元数据——每个被预览的链接一次请求。"
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
 
-msgid "Where should it live?"
-msgstr "它应该保存在哪里？"
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""
@@ -8655,14 +7390,8 @@ msgstr ""
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
 
-msgid "Whitespace"
-msgstr "空白字符"
-
 msgid "Who should review?"
 msgstr ""
-
-msgid "Who you are, so the agent has your context."
-msgstr "你是谁，好让智能体了解你的背景。"
 
 msgid "Whole wiki"
 msgstr ""
@@ -8678,12 +7407,6 @@ msgstr "维基链接"
 
 msgid "Wiki link suggestions"
 msgstr "维基链接建议"
-
-msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
-msgstr "像 [[Page]] 这样的 Wiki 链接 — 一种受支持的链接方式，但外部阅读器无法解析任何内容并显示括号。"
-
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "将创建为 <0>{sanitizedName}</0>"
 
 msgid "Will notify: {0}"
 msgstr ""
@@ -8712,9 +7435,6 @@ msgstr ""
 msgid "Write it myself"
 msgstr ""
 
-msgid "writing"
-msgstr "写作"
-
 msgid "Wrote {detail}"
 msgstr ""
 
@@ -8739,9 +7459,6 @@ msgstr "你同意发布此草稿。"
 msgid "You are here"
 msgstr ""
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "你最多可以附加 {MAX_ATTACHMENTS} 张图片。"
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "之后可以在<0>「设置 → 同步」</0>中更改。"
 
@@ -8762,9 +7479,6 @@ msgstr "你没有推送到这个仓库的权限。"
 
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "你没有向此仓库推送的权限。自动（仅拉取）仍可让你的副本保持最新。"
-
-msgid "You don't have write access to this repo."
-msgstr "你没有这个仓库的写入权限。"
 
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
@@ -8793,17 +7507,8 @@ msgstr "你推送的频率高于检查更新的频率。如果其他人也在这
 msgid "You're signed out — sign in to resume syncing."
 msgstr "你已退出登录——请登录以继续同步。"
 
-msgid "You're subscribed!"
-msgstr "订阅成功！"
-
-msgid "you@company.com"
-msgstr "you@company.com"
-
 msgid "Your {providerLabel} key"
 msgstr ""
-
-msgid "Your change is still being saved — run the test again in a moment."
-msgstr "你的更改还在保存中——请稍后再运行一次测试。"
 
 msgid "Your chats (kept {0} days)"
 msgstr ""
@@ -8835,9 +7540,6 @@ msgstr "你的 GitHub 会话已过期——请重新登录以验证推送权限�
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "你的 GitHub 令牌缺少必需的权限范围。请尝试重新登录。"
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "你的知识库现在已经在 GitHub 上，地址是 <0>{ownerLogin}/{repoName}</0>。"
-
 msgid "Your last open document couldn't be restored."
 msgstr "无法恢复你上次打开的文档。"
 
@@ -8847,20 +7549,11 @@ msgstr ""
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "你的远程 URL 中指定了 {declaredLogin}，但无法使用该账户的凭据。"
 
-msgid "Your repositories"
-msgstr "你的仓库"
-
 msgid "your review is requested"
 msgstr "请求你评审"
 
-msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "你的搜索查询和匹配页面的全文会发送到你的嵌入服务提供方（默认是 OpenAI）来计算嵌入向量。"
-
 msgid "Your settings could not be saved."
 msgstr ""
-
-msgid "Your share link is ready below."
-msgstr "你的共享链接已在下方生成。"
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr ""

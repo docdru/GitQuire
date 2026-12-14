@@ -148,9 +148,6 @@ msgstr "{0, plural, other {# utas tinjauan terbuka}}"
 msgid "{0, plural, one {# open} other {# open}}"
 msgstr "{0, plural, other {# terbuka}}"
 
-msgid "{0, plural, one {# option set} other {# options set}}"
-msgstr "{0, plural, other {# opsi disetel}}"
-
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, other {# plugin}}"
 
@@ -166,9 +163,6 @@ msgstr "{0, plural, other {# usulan perubahan}}"
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, other {# templat tersedia}}"
 
-msgid "{0, plural, one {# template} other {# templates}}"
-msgstr "{0, plural, other {# templat}}"
-
 msgid "{0, plural, one {# use} other {# uses}}"
 msgstr "{0, plural, other {# penggunaan}}"
 
@@ -181,20 +175,11 @@ msgstr "{0, plural, other {Setidaknya # templat ditemukan}}"
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, other {Hapus # item}}"
 
-msgid "{0, plural, one {File} other {Files}}"
-msgstr "{0, plural, other {Berkas}}"
-
-msgid "{0, plural, one {Folder} other {Folders}}"
-msgstr "{0, plural, other {Folder}}"
-
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, other {Saat ini cocok dengan {3} dari {4} dokumen.}}"
 
 msgid "{0, plural, one {No problems across # document.} other {No problems across # documents.}}"
 msgstr "{0, plural, other {Tidak ada masalah di # dokumen.}}"
-
-msgid "{0, plural, one {Plugin} other {Plugins}}"
-msgstr "{0, plural, other {Plugin}}"
 
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, other {Kebijakan proyek menyembunyikan # temuan tautan rusak dari audit ini.}}"
@@ -204,6 +189,9 @@ msgstr ""
 
 msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
 msgstr "{0, plural, other {Wiki ini memerlukan # persetujuan atas versi saat ini sebelum diterbitkan.}}"
+
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
 
 msgid "{0} added, {1} removed"
 msgstr "{0} ditambahkan, {1} dihapus"
@@ -289,26 +277,11 @@ msgstr "{conflictCount, plural, other {# konflik}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, other {# berkas berkonflik}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} lebih besar dari {capKb} KB, jadi tidak bisa dikirim bersama pesan. Tambahkan ke proyek, lalu sebut dengan @.}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} lebih besar dari {capKb} KB, jadi tidak bisa dikirim bersama pesan. Sebut dengan @ setelah ada di proyek.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, other {{files} bukan file teks, jadi tidak bisa dikirim bersama pesan. Tambahkan ke proyek, lalu sebut dengan @.}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, other {{files} bukan file teks, jadi tidak bisa dikirim bersama pesan. Sebut dengan @ setelah ada di proyek.}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, other {# dokumen}}"
-
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, other {# gambar dilampirkan}}"
 
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, other {# peserta lagi dari dokumen lain}}"
@@ -318,9 +291,6 @@ msgstr "{count, plural, other {# peserta lagi}}"
 
 msgid "{count, plural, one {# open thread} other {# open threads}}"
 msgstr "{count, plural, other {# utas terbuka}}"
-
-msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
-msgstr "{count, plural, other {Langsung memperbaiki # masalah yang punya perbaikan otomatis yang diketahui.}}"
 
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
@@ -355,9 +325,6 @@ msgstr "{diffMin} mnt lalu"
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName} berukuran {0}. Saat ini GitQuire membuka berkas hingga {1}."
 
-msgid "{enabledCount}/{0} on"
-msgstr "{enabledCount}/{0} aktif"
-
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, other {# galat}}"
 
@@ -382,12 +349,6 @@ msgstr "{file} tidak disimpan. File berubah di disk, dan versi itu tidak dapat d
 
 msgid "{fileCount, plural, one {# file} other {# files}}"
 msgstr "{fileCount, plural, other {# berkas}}"
-
-msgid "{fileCount, plural, one {file} other {files}}"
-msgstr "{fileCount, plural, other {berkas}}"
-
-msgid "{folderCount, plural, one {folder} other {folders}}"
-msgstr "{folderCount, plural, other {folder}}"
 
 msgid "{formatted} GitHub stars"
 msgstr "{formatted} bintang GitHub"
@@ -424,9 +385,6 @@ msgstr "{label} diaktifkan"
 
 msgid "{label} problems"
 msgstr "{label} masalah"
-
-msgid "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-msgstr "{laterEdits, plural, other {Menghapus # suntingan yang lebih baru pada berkas ini.}}"
 
 msgid "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 msgstr "{laterEdits, plural, other {Mengembalikan # suntingan berikutnya.}}"
@@ -476,23 +434,8 @@ msgstr "{others, plural, other {# lainnya}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} sudah ada"
-
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name} sudah ada. Pilih nama lain."
-
-msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
-msgstr "{packName} diinisialisasi ({projectEntries, plural, other {# entri}})"
-
-msgid "{packName} was already set up. Nothing to do."
-msgstr "{packName} sudah disiapkan. Tidak ada yang perlu dilakukan."
-
 msgid "{pageCount, plural, one {# page} other {# pages}}"
 msgstr "{pageCount, plural, other {# halaman}}"
-
-msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
-msgstr "{pageCount, plural, other {Teks lengkap dari seluruh {pageCount} halaman akan dikirim ke <1>{host}</1> saat di-embed ulang.}}"
 
 msgid "{pages} changed · not live yet"
 msgstr ""
@@ -502,9 +445,6 @@ msgstr ""
 
 msgid "{percent}% from top"
 msgstr "{percent}% dari atas"
-
-msgid "{pluginCount, plural, one {plugin} other {plugins}}"
-msgstr "{pluginCount, plural, other {plugin}}"
 
 msgid "{problemCount, plural, one {# property does not match the schema} other {# properties do not match the schema}}"
 msgstr "{problemCount, plural, other {# properti tidak sesuai skema}}"
@@ -523,9 +463,6 @@ msgstr ""
 
 msgid "{seconds} seconds"
 msgstr "{seconds} detik"
-
-msgid "{seconds}s ago"
-msgstr "{seconds} dtk lalu"
 
 msgid "{settingsDescriptorLabel} properties"
 msgstr "Properti {settingsDescriptorLabel}"
@@ -547,9 +484,6 @@ msgstr "{strandedCommitCount, plural, other {Anda punya # perubahan yang belum d
 
 msgid "{summary} in this file. Open the Problems panel for details."
 msgstr "{summary} di file ini. Buka panel Masalah untuk detailnya."
-
-msgid "{templateCount, plural, one {template} other {templates}}"
-msgstr "{templateCount, plural, other {templat}}"
 
 msgid "{tokens, plural, one {token} other {tokens}}"
 msgstr "{tokens, plural, other {token}}"
@@ -645,9 +579,6 @@ msgstr "<0>Nama cermin tidak ditemukan.</0> Tidak ada <1>{mirrorSourceTag}</1> d
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>Sumber cermin dihapus.</0> Dokumen <1>{src}</1> sudah tidak tersedia."
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "<0>Spasi</0> untuk melompat · <1>↓</1> untuk menunduk"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>Terlalu banyak referensi langsung di halaman ini.</0> Cermin <1>{src}</1> ini tidak dimuat."
 
@@ -681,9 +612,6 @@ msgstr "30 detik"
 msgid "5 minutes"
 msgstr "5 menit"
 
-msgid "A <0>Modified</0> badge marks rules your config sets explicitly — directly, or inherited through <1>extends</1>. Unmarked rules keep their default state."
-msgstr "Lencana <0>Diubah</0> menandai aturan yang disetel konfigurasi Anda secara eksplisit — langsung, atau diwarisi lewat <1>extends</1>. Aturan tanpa lencana tetap pada keadaan bawaannya."
-
 msgid "A board needs a property that several pages share, with a few different values, such as \"status: To do\" and \"status: Done\"."
 msgstr ""
 
@@ -701,12 +629,6 @@ msgstr "Sebuah dokumen mengalami konflik — selesaikan agar tetap mutakhir."
 
 msgid "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 msgstr ""
-
-msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-msgstr "Kuncinya sudah disetel, tetapi penyedia embedding menolaknya atau tidak dapat dihubungi — pencarian kembali ke pencocokan kata kunci. Gunakan <0>Uji koneksi</0> di Endpoint khusus untuk melihat apa yang salah."
-
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "Basis pengetahuan yang mengikuti Open Knowledge Format dari Google, cara bersama untuk menata apa yang Anda tahu. Pilih ini jika Anda ingin catatan Anda bekerja baik dengan alat lain yang memahami format tersebut."
 
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "Sebuah baris dengan catatan kaki<0><1>[1]</1></0> dan definisi yang ditampilkan di bawah."
@@ -750,9 +672,6 @@ msgstr "Tema tersimpan lain sudah menggunakan nama ini."
 msgid "A short line shown under the title in the template list."
 msgstr "Satu baris singkat yang ditampilkan di bawah judul pada daftar templat."
 
-msgid "A simple place to write, with one file per topic and a daily journal. Pick this if you just want to start writing and let the links between notes build up over time."
-msgstr "Tempat sederhana untuk menulis, dengan satu berkas per topik dan jurnal harian. Pilih ini jika Anda hanya ingin mulai menulis dan membiarkan tautan antarcatatan tumbuh seiring waktu."
-
 msgid "A synced change to {fileName} could not be merged, so this version stayed. The synced version is in the timeline."
 msgstr "Perubahan tersinkron pada {fileName} tidak dapat digabungkan, jadi versi ini dipertahankan. Versi tersinkron ada di linimasa."
 
@@ -776,9 +695,6 @@ msgstr "Templat bernama <0>{trimmedSlug}</0> sudah ada di sini. Menyimpan akan m
 
 msgid "A title, description, tags — anything that describes this folder."
 msgstr "Judul, deskripsi, tag — apa saja yang menggambarkan folder ini."
-
-msgid "A token added here only applies to HTTPS remotes, and this project's remote doesn't use HTTPS."
-msgstr "Token yang ditambahkan di sini hanya berlaku untuk remote HTTPS, dan remote proyek ini tidak memakai HTTPS."
 
 msgid "A variable needs two braces on each side, such as {filenameVariable}."
 msgstr "Variabel memerlukan dua kurung kurawal di setiap sisi, seperti {filenameVariable}."
@@ -819,12 +735,6 @@ msgstr "Terima penghapusan mereka"
 msgid "Accepted by {decider}"
 msgstr "Diterima oleh {decider}"
 
-msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-msgstr ""
-
-msgid "Access token"
-msgstr "Token akses"
-
 msgid "Action item"
 msgstr ""
 
@@ -839,9 +749,6 @@ msgstr "Tindakan untuk {label}"
 
 msgid "Activate new tab"
 msgstr "Aktifkan tab baru"
-
-msgid "Active"
-msgstr "Aktif"
 
 msgid "Active panel content for the selected tab shows here."
 msgstr "Isi panel aktif untuk tab yang dipilih muncul di sini."
@@ -858,9 +765,6 @@ msgstr ""
 msgid "Add a host"
 msgstr "Tambahkan host"
 
-msgid "Add a key"
-msgstr "Tambahkan kunci"
-
 msgid "Add a note (optional)"
 msgstr "Tambahkan catatan (opsional)"
 
@@ -876,14 +780,8 @@ msgstr ""
 msgid "Add a sort level"
 msgstr ""
 
-msgid "Add a starter pack"
-msgstr "Tambahkan paket awal"
-
 msgid "Add a wiki"
 msgstr "Tambahkan wiki"
-
-msgid "Add an access token for a GitLab, Gitea, Bitbucket, Azure DevOps or self-hosted git server. Without one, git uses the credentials it already has saved for that host; with one, GitQuire uses the token instead."
-msgstr "Tambahkan token akses untuk server GitLab, Gitea, Bitbucket, Azure DevOps, atau git yang di-host sendiri. Tanpa token, git memakai kredensial yang sudah tersimpan untuk host tersebut; dengan token, GitQuire memakai token itu sebagai gantinya."
 
 msgid "Add an API key"
 msgstr ""
@@ -915,9 +813,6 @@ msgstr ""
 msgid "Add host"
 msgstr "Tambahkan host"
 
-msgid "Add it directly to this project."
-msgstr "Tambahkan langsung ke proyek ini."
-
 msgid "Add item"
 msgstr "Tambahkan item"
 
@@ -926,9 +821,6 @@ msgstr "Tambahkan item ke {keyName}"
 
 msgid "Add link"
 msgstr "Tambahkan tautan"
-
-msgid "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-msgstr "Menambahkan pemeringkatan berbasis makna ke pencarian agar halaman yang berkaitan secara konsep tetap muncul meski tidak berbagi kata kunci."
 
 msgid "Add pattern"
 msgstr "Tambahkan pola"
@@ -954,9 +846,6 @@ msgstr "Tambahkan tag"
 msgid "Add the next matching source selection."
 msgstr "Menambahkan pilihan sumber berikutnya yang cocok."
 
-msgid "Add token"
-msgstr "Tambah token"
-
 msgid "Add value"
 msgstr "Tambahkan nilai"
 
@@ -965,12 +854,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "Ditambahkan"
-
-msgid "Adding"
-msgstr "Menambahkan"
-
-msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
-msgstr "Sesuaikan ukuran dan batas waktu permintaan pengindeksan untuk server embedding yang lambat atau terbatas memori. Sebagian besar penyiapan sebaiknya mempertahankan nilai bawaan."
 
 msgid "Admiral"
 msgstr ""
@@ -986,9 +869,6 @@ msgstr "Sesudah"
 
 msgid "Agent"
 msgstr "Agen"
-
-msgid "Agent activity"
-msgstr "Aktivitas agen"
 
 msgid "Agent configuration file"
 msgstr "Berkas konfigurasi agen"
@@ -1086,6 +966,9 @@ msgstr "juga di {host}"
 msgid "Also on the pull request"
 msgstr "Juga di pull request"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "Terjadi galat yang tidak terduga."
 
@@ -1104,9 +987,6 @@ msgstr "Program lain sedang memakai Git di sini — tunggu sampai selesai, lalu 
 msgid "any"
 msgstr "apa saja"
 
-msgid "Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and if a .md of the same name exists, reads that one instead."
-msgstr "File .mdx apa pun. Formatnya hanya .md saja, sehingga pembaca yang memindai .md tidak akan pernah membukanya — dan jika ada .md dengan nama yang sama, maka yang dibaca adalah yang tersebut."
-
 msgid "any doc named {0}"
 msgstr "dokumen mana pun bernama {0}"
 
@@ -1116,17 +996,8 @@ msgstr ""
 msgid "Anyone"
 msgstr ""
 
-msgid "Anyone can see"
-msgstr "Siapa pun bisa melihat"
-
 msgid "API key"
 msgstr ""
-
-msgid "API key set"
-msgstr "Kunci API disetel"
-
-msgid "Append-only log of what changed."
-msgstr "Log tambah-saja tentang apa yang berubah."
 
 msgid "Application"
 msgstr "Aplikasi"
@@ -1148,9 +1019,6 @@ msgstr "Terapkan perubahan"
 
 msgid "Apply link"
 msgstr "Terapkan tautan"
-
-msgid "Applying your change"
-msgstr "Menerapkan perubahan Anda"
 
 msgid "Approvals needed before publishing"
 msgstr "Persetujuan yang diperlukan sebelum menerbitkan"
@@ -1269,29 +1137,17 @@ msgstr "Asisten tidak dapat melakukan ini. Minta seseorang melakukannya."
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
-msgid "Attach images"
-msgstr "Lampirkan gambar"
-
 msgid "Attachment details aren't available yet."
 msgstr ""
 
 msgid "Attachments"
 msgstr "Lampiran"
 
-msgid "Attachments must total under 3 MB."
-msgstr "Total lampiran harus di bawah 3 MB."
-
 msgid "Authenticated as {login}."
 msgstr "Diautentikasi sebagai {login}."
 
-msgid "Authentication failed for this git host. Add a token for it in Settings, or replace the one stored."
-msgstr "Autentikasi gagal untuk host git ini. Tambahkan token untuknya di Pengaturan, atau ganti token yang tersimpan."
-
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "Konten otoritatif; dicerminkan apa adanya di mana pun ia dirujuk."
-
-msgid "Authorize in browser"
-msgstr "Beri izin di peramban"
 
 msgid "Auto (Pull and Push)"
 msgstr "Otomatis (Pull dan Push)"
@@ -1304,18 +1160,6 @@ msgstr "Otomatis (hanya Pull) mengambil pembaruan dari repositori git remote And
 
 msgid "Auto (Pull only) never pushes or commits your local changes. They stay only on this machine."
 msgstr "Otomatis (hanya Pull) tidak pernah melakukan push atau commit perubahan lokal Anda. Semuanya tetap hanya di mesin ini."
-
-msgid "Auto-fix — no problems here have an automatic fix"
-msgstr "Perbaikan otomatis — tidak ada masalah di sini yang punya perbaikan otomatis"
-
-msgid "Auto-fix — nothing to fix"
-msgstr "Perbaikan otomatis — tidak ada yang perlu diperbaiki"
-
-msgid "Auto-fix ({count})"
-msgstr "Perbaikan otomatis ({count})"
-
-msgid "Auto-fix applies only to problems with a known mechanical fix."
-msgstr "Perbaikan otomatis hanya berlaku untuk masalah yang punya perbaikan mekanis yang diketahui."
 
 msgid "Auto-save"
 msgstr "Simpan otomatis"
@@ -1332,14 +1176,11 @@ msgstr "Sinkronisasi otomatis dijeda: Anda tidak punya izin push ke repositori i
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "Sinkronisasi otomatis secara berkala melakukan fetch, pull, dan push commit ke repositori git remote Anda agar suntingan Anda tetap selaras antarkomputer."
 
-msgid "Available"
-msgstr "Tersedia"
+msgid "Automatic"
+msgstr ""
 
-msgid "Back"
-msgstr "Kembali"
-
-msgid "Back to document view"
-msgstr "Kembali ke tampilan dokumen"
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Back to draft"
 msgstr ""
@@ -1361,10 +1202,6 @@ msgstr "Respons tautan balik tidak sesuai bentuk yang diharapkan."
 
 msgid "Balanced"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "batch"
-msgstr "batch"
 
 msgid "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
 msgstr "Menjadi isi dokumen ketika seseorang membuat dokumen dari templat ini. Ketik <0>{dateToken}</0> atau <1>{userToken}</1> untuk mengisi tanggal hari ini atau nama penulis secara otomatis."
@@ -1393,15 +1230,8 @@ msgstr "Judul bagian besar."
 msgid "Bird wiki"
 msgstr "Wiki burung"
 
-msgctxt "settings search keyword"
-msgid "Bitbucket"
-msgstr "Bitbucket"
-
 msgid "Blank note"
 msgstr "Catatan kosong"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "Persamaan matematika blok yang dirender dengan KaTeX dari sumber LaTeX."
@@ -1433,9 +1263,6 @@ msgstr "Kedua versi identik. Memilih Terima yang sekarang membuat perlindungan G
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "Kedua versi dipertahankan di {fileName}. Sinkronisasi mengubahnya di tempat yang sama dengan di sini, jadi versi tersinkron ada tepat di bawah versi ini."
 
-msgid "Branch"
-msgstr "Cabang"
-
 msgid "branch {0}"
 msgstr "cabang {0}"
 
@@ -1457,17 +1284,11 @@ msgstr ""
 msgid "Browse hundreds of themes"
 msgstr "Jelajahi ratusan tema"
 
-msgid "Browse your repos:"
-msgstr "Jelajahi repo Anda:"
-
 msgid "Build a competitor research knowledge base. Start with an overview page, then add cross-linked pages for each competitor, their products and pricing, and the sources behind every claim."
 msgstr "Bangun basis pengetahuan riset pesaing. Mulai dengan halaman ikhtisar, lalu tambahkan halaman yang saling tertaut untuk tiap pesaing, produk dan harganya, serta sumber di balik setiap klaim."
 
 msgid "Build a knowledge wiki about the different types of flightless birds. Start with an overview page, then add cross-linked pages for each major group (ratites like ostriches, emus, and kiwis; penguins; and flightless rails), the regions they live in, and a timeline of how flightlessness evolved."
 msgstr "Bangun wiki pengetahuan tentang berbagai jenis burung yang tidak bisa terbang. Mulai dengan halaman ikhtisar, lalu tambahkan halaman yang saling tertaut untuk tiap kelompok besar (ratit seperti burung unta, emu, dan kiwi; penguin; serta mandar yang tidak bisa terbang), wilayah tempat mereka hidup, dan lini masa bagaimana ketidakmampuan terbang itu berkembang."
-
-msgid "Build and keep track of the world behind your story. A home for your characters, places, factions, and the lore that ties them together, so details stay consistent as you write."
-msgstr "Bangun dan pantau dunia di balik cerita Anda. Rumah bagi tokoh, tempat, faksi, dan latar cerita yang mengikat semuanya, agar detailnya tetap konsisten selama Anda menulis."
 
 msgid "Bullet list"
 msgstr "Daftar berpoin"
@@ -1478,23 +1299,14 @@ msgstr ""
 msgid "by {author}"
 msgstr "oleh {author}"
 
-msgid "By meaning"
-msgstr "Berdasarkan makna"
-
 msgid "By tag"
 msgstr "Berdasarkan tag"
-
-msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
-msgstr "Embedding dalam cache milik endpoint dan model yang menghasilkannya, jadi ini membangun ulang indeksnya dari nol."
 
 msgid "Callout"
 msgstr ""
 
 msgid "Callouts draw attention to key information."
 msgstr "Kotak sorot menarik perhatian ke informasi penting."
-
-msgid "Can't share this path."
-msgstr "Tidak dapat membagikan jalur ini."
 
 msgid "Cancel"
 msgstr "Batal"
@@ -1513,12 +1325,6 @@ msgstr "Tidak bisa mengunggah: tidak ada dokumen yang terbuka"
 
 msgid "Change"
 msgstr "Ubah"
-
-msgid "Change provider"
-msgstr "Ganti penyedia"
-
-msgid "Change the embeddings provider?"
-msgstr "Ganti penyedia embedding?"
 
 msgid "Changed"
 msgstr "Diubah"
@@ -1562,14 +1368,10 @@ msgstr ""
 msgid "Changes to {pageName}"
 msgstr ""
 
-msgid "Character budget per indexing request"
-msgstr "Anggaran karakter per permintaan pengindeksan"
-
-msgctxt "settings search keyword"
-msgid "characters"
-msgstr "karakter"
-
 msgid "Chat"
+msgstr ""
+
+msgid "Chat notifications"
 msgstr ""
 
 msgid "Chat with Claude or Mistral about the wiki"
@@ -1590,17 +1392,11 @@ msgstr "Kotak centang"
 msgid "Checked by: {0}"
 msgstr "Diperiksa oleh: {0}"
 
-msgid "Checked pages"
-msgstr ""
-
 msgid "Checking for updates"
 msgstr "Memeriksa pembaruan"
 
 msgid "Checking links"
 msgstr "Memeriksa tautan"
-
-msgid "Checking out files"
-msgstr "Mengambil berkas"
 
 msgid "Checking sign-in status"
 msgstr "Memeriksa status masuk"
@@ -1611,17 +1407,14 @@ msgstr "Memeriksa tinjauan…"
 msgid "Checking your GitHub connection"
 msgstr "Memeriksa koneksi GitHub Anda"
 
-msgid "Checking..."
-msgstr "Memeriksa..."
-
 msgid "Checking…"
 msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "Daftar periksa dengan kotak centang."
 
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "Periksa proyek Anda terhadap Open Knowledge Format. Matikan kapan saja di Pengaturan."
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "Pilih warna"
@@ -1653,17 +1446,11 @@ msgstr "Bersihkan"
 msgid "Clear {keyName}"
 msgstr "Bersihkan {keyName}"
 
-msgid "Clear a field to restore its default value."
-msgstr "Kosongkan kolom untuk mengembalikan nilai defaultnya."
-
 msgid "Clear color"
 msgstr "Hapus warna"
 
 msgid "Clear icon"
 msgstr ""
-
-msgid "Clear the field to reset back to the default OpenAI endpoint."
-msgstr "Kosongkan bidang ini untuk kembali ke endpoint OpenAI bawaan."
 
 msgid "cleared folder properties"
 msgstr "properti folder dibersihkan"
@@ -1674,44 +1461,11 @@ msgstr "Membersihkan data kolaborasi lokal untuk \"{docName}\" sebelum menyambun
 msgid "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
 msgstr ""
 
-msgid "Click an agent's avatar in the presence bar to view their session."
-msgstr "Klik avatar seorang agen di bilah kehadiran untuk melihat sesinya."
-
 msgid "Click to add and fill them in"
 msgstr "Klik untuk menambahkan dan mengisinya"
 
 msgid "Click to expand"
 msgstr "Klik untuk membuka"
-
-msgid "Clone"
-msgstr "Kloning"
-
-msgid "Clone complete — opening project"
-msgstr "Kloning selesai — membuka proyek"
-
-msgid "Clone failed — check the URL and try again ({status})"
-msgstr "Kloning gagal — periksa URL lalu coba lagi ({status})"
-
-msgid "Clone failed — connection error"
-msgstr "Kloning gagal — galat koneksi"
-
-msgid "Clone failed — empty response body"
-msgstr "Kloning gagal — badan respons kosong"
-
-msgid "Clone failed: {cloneError}"
-msgstr "Kloning gagal: {cloneError}"
-
-msgid "Clone failed: {title}"
-msgstr "Kloning gagal: {title}"
-
-msgid "Clone from GitHub"
-msgstr "Kloning dari GitHub"
-
-msgid "Clone stream ended unexpectedly — check if the clone completed"
-msgstr "Aliran kloning berakhir tak terduga — periksa apakah kloningnya selesai"
-
-msgid "Cloning"
-msgstr "Mengkloning"
 
 msgid "Close"
 msgstr "Tutup"
@@ -1742,9 +1496,6 @@ msgstr "Tutup yang lain"
 
 msgid "Clusters"
 msgstr "Klaster"
-
-msgid "Code"
-msgstr "Kode"
 
 msgid "Code block"
 msgstr "Blok kode"
@@ -1848,17 +1599,11 @@ msgstr "Commit dan sinkronkan"
 msgid "Commits happen automatically"
 msgstr "Commit terjadi otomatis"
 
-msgid "Common markdown issues — hard tabs, heading increments, list markers, and more."
-msgstr "Masalah markdown yang umum — tab keras, lompatan tingkat judul, penanda daftar, dan lainnya."
-
 msgid "Community"
 msgstr "Komunitas"
 
 msgid "Competitor research"
 msgstr "Riset pesaing"
-
-msgid "Complete"
-msgstr "Lengkap"
 
 msgid "Component boundary navigation"
 msgstr "Navigasi batas komponen"
@@ -1896,9 +1641,6 @@ msgstr "Konflik"
 msgid "Conflicts remaining: {liveRemaining}."
 msgstr "Konflik tersisa: {liveRemaining}."
 
-msgid "Connect"
-msgstr "Hubungkan"
-
 msgid "Connect a GitHub account to browse and publish GitHub repositories."
 msgstr "Hubungkan akun GitHub untuk menjelajahi dan menerbitkan repositori GitHub."
 
@@ -1911,20 +1653,8 @@ msgstr "Hubungkan repositori yang sudah ada"
 msgid "Connect GitHub"
 msgstr "Hubungkan GitHub"
 
-msgid "Connect GitHub to continue."
-msgstr "Hubungkan GitHub untuk melanjutkan."
-
-msgid "Connect this project to GitHub to share."
-msgstr "Hubungkan proyek ini ke GitHub untuk membagikannya."
-
-msgid "Connect to GitHub"
-msgstr "Hubungkan ke GitHub"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "Hubungkan ke GitHub Enterprise Server"
-
-msgid "Connected — this endpoint returns {0}-dimension vectors."
-msgstr "Terhubung — endpoint ini mengembalikan vektor berdimensi {0}."
 
 msgid "Connected as @{login}"
 msgstr "Terhubung sebagai @{login}"
@@ -1964,9 +1694,6 @@ msgstr "Aturan konten"
 
 msgid "Content rules not yet loaded — try again in a moment"
 msgstr "Aturan konten belum dimuat — coba lagi sebentar"
-
-msgid "Continue in browser"
-msgstr "Lanjutkan di peramban"
 
 msgid "Convert"
 msgstr "Ubah"
@@ -2049,9 +1776,6 @@ msgstr ""
 msgid "Copy selected file or folder"
 msgstr "Salin berkas atau folder terpilih"
 
-msgid "Copy share link"
-msgstr "Salin tautan berbagi"
-
 msgid "Copy source"
 msgstr "Salin sumber"
 
@@ -2061,17 +1785,8 @@ msgstr "Menyalin item pohon berkas yang sedang difokus agar Tempel bisa menggand
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Copying..."
-msgstr "Menyalin..."
-
-msgid "Could not access the saved API key. Check the local credential files, then try again."
-msgstr "Tidak dapat mengakses kunci API yang disimpan. Periksa file kredensial lokal, lalu coba lagi."
-
 msgid "Could not complete delete"
 msgstr "Penghapusan tidak dapat diselesaikan"
-
-msgid "Could not construct share URL."
-msgstr "URL berbagi tidak dapat disusun."
 
 msgid "Could not copy full path"
 msgstr "Jalur lengkap tidak dapat disalin"
@@ -2091,9 +1806,6 @@ msgstr "Item tidak dapat digandakan"
 msgid "Could not enable sync: {detail}"
 msgstr "Sinkronisasi tidak dapat diaktifkan: {detail}"
 
-msgid "Could not fix {0} of {total} files."
-msgstr "Tidak dapat memperbaiki {0} dari {total} berkas."
-
 msgid "Could not load templates: {templatesError}. You can still create a blank note."
 msgstr "Templat tidak dapat dimuat: {templatesError}. Anda tetap bisa membuat catatan kosong."
 
@@ -2108,6 +1820,9 @@ msgstr "Preferensi sinkronisasi tidak dapat disimpan: {detail}"
 
 msgid "Could not start creating a new item"
 msgstr "Pembuatan item baru tidak dapat dimulai"
+
+msgid "Could not update links to the renamed heading"
+msgstr "Tidak dapat memperbarui tautan ke judul yang diganti namanya"
 
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "Tidak dapat memperbarui tautan ke judul yang diganti namanya di halaman lain"
@@ -2130,20 +1845,8 @@ msgstr ""
 msgid "Couldn't change the thread."
 msgstr "Tidak dapat mengubah utas."
 
-msgid "Couldn't clear the key — please try again."
-msgstr "Kuncinya tidak bisa dibersihkan — silakan coba lagi."
-
-msgid "Couldn't complete semantic search — retry"
-msgstr "Pencarian semantik tidak dapat diselesaikan — coba lagi"
-
 msgid "Couldn't confirm the address."
 msgstr ""
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "URL berbagi tidak bisa disusun. Tekan Selesai lalu bagikan ulang."
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "Tidak bisa menyalin. Pilih URL di atas untuk menyalinnya secara manual."
 
 msgid "Couldn't create template: {error}"
 msgstr "Templat tidak bisa dibuat: {error}"
@@ -2187,9 +1890,6 @@ msgstr "Dokumen tidak bisa dimuat — ketik @ lagi untuk mencoba ulang"
 msgid "Couldn't load document"
 msgstr "Dokumen tidak bisa dimuat"
 
-msgid "Couldn't load starter packs: {error}"
-msgstr "Paket awal tidak bisa dimuat: {error}"
-
 msgid "Couldn't load templates"
 msgstr "Templat tidak bisa dimuat"
 
@@ -2217,32 +1917,20 @@ msgstr "Dokumen tidak bisa dibuka"
 msgid "Couldn't open it as a draft."
 msgstr "Tidak dapat membukanya sebagai draf."
 
-msgid "Couldn't prepare this project for publish."
-msgstr "Tidak dapat menyiapkan proyek ini untuk diterbitkan."
-
 msgid "Couldn't publish the draft."
 msgstr ""
 
 msgid "Couldn't re-read the files. Try again."
 msgstr "Tidak dapat membaca ulang file. Coba lagi."
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "Server kolaborasi tidak bisa dihubungi — {errorDetail}. Coba <0>{cliCommand} status</0> atau kumpulkan log dengan <1>{cliCommand} diagnose bundle</1>."
-
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "GitHub tidak bisa dihubungi. Coba lagi?"
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "Server kolaborasi tidak bisa dihubungi — {errorDetail}. Coba <0>{cliCommand} status</0>."
 
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "Papan klip tidak dapat diakses — tema ada di kotak di bawah."
 
 msgid "Couldn’t reach the clipboard."
 msgstr "Papan klip tidak dapat diakses."
-
-msgid "Couldn't reach the embeddings provider — retry"
-msgstr "Penyedia embedding tidak bisa dihubungi — coba lagi"
-
-msgid "Couldn't reach the endpoint. Check the URL and that the server is up."
-msgstr "Endpoint tidak bisa dihubungi. Periksa URL-nya dan pastikan servernya menyala."
 
 msgid "Couldn't reach the GitQuire server to upload {fileName}."
 msgstr "Server GitQuire tidak bisa dihubungi untuk mengunggah {fileName}."
@@ -2283,9 +1971,6 @@ msgstr "{0} tidak dapat dipulihkan. Nama itu sudah digunakan."
 msgid "Couldn’t restore {0}. Try again."
 msgstr "{0} tidak dapat dipulihkan. Coba lagi."
 
-msgid "Couldn't run the test. Check that GitQuire is still running."
-msgstr "Pengujiannya tidak bisa dijalankan. Pastikan GitQuire masih berjalan."
-
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "Perubahan tidak dapat disimpan. Coba sunting warna lagi."
 
@@ -2306,9 +1991,6 @@ msgstr ""
 
 msgid "Couldn't save the email address."
 msgstr ""
-
-msgid "Couldn't save the key — please try again."
-msgstr "Kuncinya tidak bisa disimpan — silakan coba lagi."
 
 msgid "Couldn't save the resolution for {filePath}."
 msgstr "Penyelesaian untuk {filePath} tidak bisa disimpan."
@@ -2379,9 +2061,6 @@ msgstr "Membuat berkas dari konteks dokumen atau folder saat ini."
 msgid "Create a new list item from the current list item."
 msgstr "Membuat item daftar baru dari item daftar saat ini."
 
-msgid "Create a token on {host}"
-msgstr "Buat token di {host}"
-
 msgid "Create and open"
 msgstr ""
 
@@ -2408,9 +2087,6 @@ msgstr "Buat templat"
 
 msgid "Create your first file"
 msgstr "Buat berkas pertama Anda"
-
-msgid "Created {owner}/{name}, push failed."
-msgstr "{owner}/{name} dibuat, tetapi push gagal."
 
 msgid "Created {target}"
 msgstr "{target} dibuat"
@@ -2439,9 +2115,6 @@ msgstr "Membuat…"
 msgid "Custom display text"
 msgstr "Teks tampilan khusus"
 
-msgid "Custom endpoint"
-msgstr "Endpoint khusus"
-
 msgid "Custom HTML with a live preview pane (sandboxed iframe)."
 msgstr "HTML khusus dengan panel pratinjau langsung (iframe tersekat)."
 
@@ -2468,9 +2141,6 @@ msgstr ""
 
 msgid "Default properties"
 msgstr "Properti bawaan"
-
-msgid "Default: <0>{0}</0>"
-msgstr "Bawaan: <0>{0}</0>"
 
 msgid "Delete"
 msgstr "Hapus"
@@ -2559,9 +2229,6 @@ msgstr "deskripsi"
 msgid "Description"
 msgstr "Deskripsi"
 
-msgid "Description (optional)"
-msgstr "Deskripsi (opsional)"
-
 msgid "Description for {field}"
 msgstr "Deskripsi untuk {field}"
 
@@ -2594,12 +2261,6 @@ msgstr "Nonaktifkan {0}"
 
 msgid "Disable {file}"
 msgstr "Nonaktifkan {file}"
-
-msgid "Disable {id}"
-msgstr "Nonaktifkan {id}"
-
-msgid "Disable semantic search"
-msgstr "Nonaktifkan pencarian semantik"
 
 msgid "Disable Themes"
 msgstr "Nonaktifkan Tema"
@@ -2673,9 +2334,6 @@ msgstr "Panel dokumen"
 msgid "Document statistics"
 msgstr "Statistik dokumen"
 
-msgid "Document structure"
-msgstr "Struktur dokumen"
-
 msgid "Document suggestions"
 msgstr "Saran dokumen"
 
@@ -2684,9 +2342,6 @@ msgstr "Dokumentasikan arsitektur repo ini: buat halaman ikhtisar yang menaut ke
 
 msgid "Documentation"
 msgstr "Dokumentasi"
-
-msgid "Documentation for {0} (opens in browser)"
-msgstr "Dokumentasi untuk {0} (terbuka di peramban)"
 
 msgid "Documents response did not match expected shape."
 msgstr "Respons dokumen tidak sesuai bentuk yang diharapkan."
@@ -2741,9 +2396,6 @@ msgstr "Seret {patternText} untuk menata ulang"
 
 msgid "Drag item {0} to reorder"
 msgstr "Seret item {0} untuk menata ulang"
-
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "Letakkan, tempel, atau lampirkan hingga {MAX_ATTACHMENTS} gambar."
 
 msgid "Due {label}"
 msgstr ""
@@ -2804,9 +2456,6 @@ msgstr "Sunting {tag}"
 
 msgid "Edit comment"
 msgstr "Edit komentar"
-
-msgid "Edit in config file"
-msgstr "Sunting di berkas konfigurasi"
 
 msgid "Edit markdown link"
 msgstr "Sunting tautan markdown"
@@ -2904,9 +2553,6 @@ msgstr "Tipe elemen"
 msgid "Email"
 msgstr "Surel"
 
-msgid "Email address"
-msgstr "Alamat surel"
-
 msgid "Email for mentions is not set up."
 msgstr ""
 
@@ -2943,19 +2589,6 @@ msgstr ""
 msgid "Embedded line break — the row spans multiple lines."
 msgstr ""
 
-msgid "Embedding request settings"
-msgstr "Pengaturan permintaan embedding"
-
-msgctxt "settings search keyword"
-msgid "embeddings"
-msgstr "embedding"
-
-msgid "Embeddings API key"
-msgstr "Kunci API embedding"
-
-msgid "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-msgstr "Embedding hanya dihitung ketika sebuah pencarian berjalan dan disimpan dalam cache lokal di <0>.gitquire/local</0>."
-
 msgid "Emoji"
 msgstr "Emoji"
 
@@ -2983,9 +2616,6 @@ msgstr "Aktifkan {0}"
 msgid "Enable {file}"
 msgstr "Aktifkan {file}"
 
-msgid "Enable {id}"
-msgstr "Aktifkan {id}"
-
 msgid "Enable Auto (Pull and Push)"
 msgstr "Aktifkan Otomatis (Pull dan Push)"
 
@@ -2998,29 +2628,14 @@ msgstr "Aktifkan Otomatis (hanya Pull)"
 msgid "Enable Auto (Pull only)?"
 msgstr "Aktifkan Otomatis (hanya Pull)?"
 
-msgid "Enable indexes"
-msgstr "Aktifkan indeks"
-
 msgid "Enable plugins"
 msgstr "Aktifkan plugin"
-
-msgid "Enable semantic search"
-msgstr "Aktifkan pencarian semantik"
 
 msgid "Enable Themes"
 msgstr "Aktifkan Tema"
 
-msgid "Enabling index generation"
-msgstr "Mengaktifkan pembuatan indeks"
-
 msgid "End"
 msgstr ""
-
-msgid "Ended"
-msgstr "Berakhir"
-
-msgid "Endpoint"
-msgstr "Endpoint"
 
 msgid "Eng specs"
 msgstr "Spesifikasi teknik"
@@ -3028,14 +2643,8 @@ msgstr "Spesifikasi teknik"
 msgid "Engineer"
 msgstr ""
 
-msgid "Enter"
-msgstr "Enter"
-
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "Masukkan nilai heksa 6 digit seperti #1A2B3C"
-
-msgid "Enter a folder name (e.g. brain)."
-msgstr "Masukkan nama folder (mis. otak)."
 
 msgid "Enter a hostname, such as github.example.com."
 msgstr "Masukkan nama host, misalnya github.example.com."
@@ -3049,12 +2658,6 @@ msgstr ""
 msgid "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 msgstr ""
 
-msgid "Enter a number of seconds between {minimum} and {maximum}."
-msgstr "Masukkan jumlah detik antara {minimum} dan {maximum}."
-
-msgid "Enter a repository URL or owner/repo"
-msgstr "Masukkan URL repositori atau pemilik/repo"
-
 msgid "Enter a title for this template."
 msgstr "Masukkan judul untuk templat ini."
 
@@ -3064,20 +2667,8 @@ msgstr ""
 msgid "Enter a valid theme name."
 msgstr "Masukkan nama tema yang valid."
 
-msgid "Enter a valid URL (for example https://api.openai.com/v1)."
-msgstr "Masukkan URL yang valid (misalnya https://api.openai.com/v1)."
-
-msgid "Enter a whole number between {minimum} and {maximum}."
-msgstr "Masukkan bilangan bulat antara {minimum} dan {maximum}."
-
-msgid "Enter at least 3 characters to search by meaning."
-msgstr "Masukkan minimal 3 karakter untuk mencari berdasarkan makna."
-
 msgid "Enter it again"
 msgstr ""
-
-msgid "Enter the host name git connects to, with an optional :port and no scheme or path, for example git.example.com."
-msgstr "Masukkan nama host yang dihubungi git, dengan :port opsional dan tanpa skema atau path, misalnya git.example.com."
 
 msgctxt "settings search keyword"
 msgid "enterprise"
@@ -3088,9 +2679,6 @@ msgstr "Galat"
 
 msgid "Escape"
 msgstr "Escape"
-
-msgid "Every concept document carries a non-empty type. This is the whole of OKF's conformance floor — a document with only a type is fully conformant."
-msgstr "Setiap dokumen konsep memiliki tipe yang tidak kosong. Ini adalah keseluruhan batas kesesuaian OKF — dokumen yang hanya memiliki satu jenis sudah sepenuhnya sesuai."
 
 msgid "every doc"
 msgstr "semua dokumen"
@@ -3161,23 +2749,11 @@ msgstr "Mode graf terbentang"
 msgid "Expires in {timeLabel}"
 msgstr "Kedaluwarsa dalam {timeLabel}"
 
-msgid "Explain how your codebase works so teammates and AI agents can find their way around. Good for documenting the architecture, the main parts, and the questions new contributors always ask."
-msgstr "Jelaskan cara kerja basis kode Anda agar rekan tim dan agen AI bisa menemukan arah. Cocok untuk mendokumentasikan arsitektur, bagian-bagian utamanya, dan pertanyaan yang selalu diajukan kontributor baru."
-
 msgid "Explore"
 msgstr "Jelajahi"
 
 msgid "External link"
 msgstr "Tautan eksternal"
-
-msgid "External link previews"
-msgstr "Pratinjau tautan eksternal"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "Pratinjau tautan eksternal dan kartu referensi GitHub"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "Pratinjau tautan eksternal menampilkan kartu berisi nama situs, judul halaman, dan deskripsi saat Anda mengarahkan kursor ke sebuah tautan."
 
 msgid "External wiki link"
 msgstr "Tautan wiki eksternal"
@@ -3215,23 +2791,11 @@ msgstr "Gagal menghapus jalur"
 msgid "Failed to delete property"
 msgstr "Gagal menghapus properti"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "Gagal menonaktifkan pratinjau tautan — {detail}"
-
-msgid "Failed to disable semantic search — {detail}"
-msgstr "Gagal menonaktifkan pencarian semantik — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "Gagal menonaktifkan sinkronisasi — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "Gagal menggandakan jalur"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "Gagal mengaktifkan pratinjau tautan — {detail}"
-
-msgid "Failed to enable semantic search — {detail}"
-msgstr "Gagal mengaktifkan pencarian semantik — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "Gagal mengaktifkan sinkronisasi — {detail}"
@@ -3241,9 +2805,6 @@ msgstr "Gagal mengambil repositori"
 
 msgid "Failed to import template"
 msgstr "Gagal mengimpor templat"
-
-msgid "Failed to load activity"
-msgstr "Gagal memuat aktivitas"
 
 msgid "Failed to load attachments"
 msgstr ""
@@ -3341,17 +2902,8 @@ msgstr "Gagal menyimpan pengaturan tema"
 msgid "Failed to start sign-in — try again"
 msgstr "Gagal memulai proses masuk — coba lagi"
 
-msgid "Failed to store the token — try again"
-msgstr "Gagal menyimpan token — coba lagi"
-
 msgid "Failed to update attachment location — {detail}"
 msgstr "Gagal memperbarui lokasi lampiran — {detail}"
-
-msgid "Failed to update markdownlint rules"
-msgstr "Gagal memperbarui aturan markdownlint"
-
-msgid "Failed to update performance setting — {detail}"
-msgstr "Gagal memperbarui pengaturan performa — {detail}"
 
 msgid "Failed to update property"
 msgstr "Gagal memperbarui properti"
@@ -3361,9 +2913,6 @@ msgstr "Gagal memperbarui sinkronisasi — {detail}"
 
 msgid "Failed to update sync mode — {detail}"
 msgstr "Gagal memperbarui mode sinkronisasi — {detail}"
-
-msgid "Failed to update the embeddings provider — {detail}"
-msgstr "Gagal memperbarui penyedia embedding — {detail}"
 
 msgid "Failed to update the project sync default — {detail}"
 msgstr "Gagal memperbarui sinkronisasi bawaan proyek — {detail}"
@@ -3376,9 +2925,6 @@ msgstr "Gagal mengunggah berkas"
 
 msgid "Fastest, cheapest"
 msgstr ""
-
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "Masukan tidak tersedia saat ini. Silakan coba lagi nanti."
 
 msgid "Fenced code block with monospace text."
 msgstr "Blok kode berpagar dengan teks monospasi."
@@ -3415,9 +2961,6 @@ msgstr "Area jatuhkan berkas"
 
 msgid "File duplicated"
 msgstr "Berkas digandakan"
-
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "Berkas terlalu besar ({sizeKb} KB) — setiap lampiran dibatasi {limitKb} KB. Pangkas atau ubah ukurannya, lalu coba lagi."
 
 msgid "File name"
 msgstr "Nama berkas"
@@ -3488,27 +3031,6 @@ msgstr ""
 msgid "First page of {title}"
 msgstr ""
 
-msgid "Fix"
-msgstr "Perbaiki"
-
-msgid "Fix {flatId}"
-msgstr "Perbaiki {flatId}"
-
-msgid "Fixed {total, plural, one {# file} other {# files}}."
-msgstr "{total, plural, other {# berkas diperbaiki}}."
-
-msgid "Fixing {0} of {1} files"
-msgstr "Memperbaiki {0} dari {1} berkas"
-
-msgid "Fixing {0}/{1}"
-msgstr "Memperbaiki {0}/{1}"
-
-msgid "Fixing files stopped unexpectedly."
-msgstr "Perbaikan berkas berhenti secara tidak terduga."
-
-msgid "Flag common markdown issues in the editor. Powered by <0>markdownlint<1/></0>."
-msgstr "Menandai masalah markdown yang umum di penyunting. Ditenagai <0>markdownlint<1/></0>."
-
 msgid "Fold or unfold source"
 msgstr "Lipat atau buka lipatan sumber"
 
@@ -3539,9 +3061,6 @@ msgstr "Jalur folder harus diawali {documentPrefix} atau {rootPrefix} dan tidak 
 msgid "Folder properties"
 msgstr "Properti folder"
 
-msgid "Folder share link copied."
-msgstr "Tautan berbagi folder disalin."
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "Folder tujuan: {linkTitle}. Klik untuk membuka ikhtisarnya."
 
@@ -3551,11 +3070,11 @@ msgstr "Catatan kaki"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
-msgid "Formatting"
+msgid "Format"
 msgstr ""
 
-msgid "Formatting looked wrong"
-msgstr "Format terlihat salah"
+msgid "Formatting"
+msgstr ""
 
 msgid "Forward-links response did not match expected shape."
 msgstr "Respons tautan keluar tidak sesuai bentuk yang diharapkan."
@@ -3565,9 +3084,6 @@ msgstr "dari fork"
 
 msgid "From template"
 msgstr "Dari templat"
-
-msgid "Frontmatter"
-msgstr "frontmatter"
 
 msgid "Frontmatter every document created from this template starts with. Values are YAML — a list is <0>[a, b]</0>; <1>{{date}}</1> fills in on create."
 msgstr "Frontmatter yang mengawali setiap dokumen yang dibuat dari templat ini. Nilainya berupa YAML — daftar ditulis <0>[a, b]</0>; <1>{{date}}</1> terisi saat pembuatan."
@@ -3581,20 +3097,11 @@ msgstr "Jalur lengkap"
 msgid "Full screen"
 msgstr ""
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "Permainan berakhir · tekan <0>Spasi</0> untuk main lagi"
-
 msgid "General"
 msgstr "Umum"
 
-msgid "Generated files"
-msgstr "File yang dihasilkan"
-
 msgid "Get an API key"
 msgstr ""
-
-msgid "Get product updates in your inbox."
-msgstr "Dapatkan kabar terbaru produk di kotak masuk Anda."
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3607,9 +3114,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "Git tidak bisa melacak folder ini — folder ini kosong atau hanya berisi berkas yang diabaikan. Tautannya tidak akan berfungsi sampai Anda menambahkan dokumen yang dilacak."
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "git tidak dapat mengautentikasi ke host ini. Periksa kunci SSH atau kredensial tersimpan yang dipakai git untuk host tersebut."
 
@@ -3619,9 +3123,6 @@ msgstr "host git"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "Identitas git belum disetel — commit memakai penulis bawaan. Setel milik Anda agar rekan tim melihat nama Anda."
-
-msgid "Git merge rule"
-msgstr "Git aturan penggabungan"
 
 msgid "Git sync"
 msgstr "Sinkronisasi git"
@@ -3639,12 +3140,6 @@ msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
 
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "Koneksi GitHub kedaluwarsa. Hubungkan lagi untuk melanjutkan."
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "GitHub menolak permintaan ini. Anda mungkin perlu mengizinkan GitQuire untuk {owner} di peramban Anda."
-
 msgid "GitHub Enterprise Server hosts"
 msgstr "Host GitHub Enterprise Server"
 
@@ -3653,10 +3148,6 @@ msgstr "Status masuk GitHub tidak ada atau kedaluwarsa. Sambungkan ulang untuk m
 
 msgid "github.com is always recognized, so it doesn't need to be added."
 msgstr "github.com selalu dikenali, jadi tidak perlu ditambahkan."
-
-msgctxt "settings search keyword"
-msgid "GitLab"
-msgstr "GitLab"
 
 msgid "GitQuire can't sign in to GitHub for this project."
 msgstr "GitQuire tidak dapat masuk ke GitHub untuk proyek ini."
@@ -3667,23 +3158,11 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire tidak dapat menjangkau server proyek untuk memeriksa pemeliharaan indeks. Status akan diperbarui saat proyek tersambung kembali."
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire membuat dan memelihara file navigasi bernama index.md di setiap folder yang berisi Markdown."
-
-msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "GitQuire tidak menyimpan kredensial apa pun untuk host ini. Tambahkan token di Pengaturan, atau biarkan git memakai kredensial yang sudah dimilikinya."
-
 msgid "GitQuire is using this GitHub account."
 msgstr "GitQuire memakai akun GitHub ini."
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire terus mencoba lagi dan akan menampilkannya segera setelah berkas dapat dibaca."
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire menyimpan file navigasi bernama index.md di setiap folder yang berisi Markdown, masing-masing mencantumkan dokumen folder tersebut berdasarkan jenis dan tautan ke subfoldernya. Itu menulis ulang file-file ini saat dokumen Anda berubah, dan apa pun yang Anda edit sendiri ke dalamnya akan diganti."
 
 msgid "GitQuire on GitHub"
 msgstr "GitQuire di GitHub"
@@ -3696,9 +3175,6 @@ msgstr "GitQuire di komputer ini sekarang v{serverVersion}, tetapi tab ini masih
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire menerima perubahan yang masuk melalui sinkronisasi. Jika seseorang mengubah file di folder konten langsung di server, baca ulang di sini."
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "GitQuire menulis ulang file index.md ini seiring perubahan dokumen, sehingga pengeditan manual pada file tersebut diganti."
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire akan membuat commit dan mengirimkannya ke remote Anda secara otomatis. Jika Anda tidak ingin commit otomatis di riwayat git Anda, sebaiknya jangan aktifkan sinkronisasi otomatis."
@@ -3736,9 +3212,6 @@ msgstr "Ke baris {0} di {1}"
 msgid "Go to the open thread"
 msgstr "Buka utas yang terbuka"
 
-msgid "Good"
-msgstr "Bagus"
-
 msgid "Graph"
 msgstr "Graf"
 
@@ -3765,9 +3238,6 @@ msgstr "guides/install atau https://contoh.com"
 
 msgid "Hard break"
 msgstr "Ganti baris paksa"
-
-msgid "Hard to use"
-msgstr "Sulit dipakai"
 
 msgid "Header column on/off"
 msgstr ""
@@ -3805,20 +3275,11 @@ msgstr "Saran judul"
 msgid "heading-slug"
 msgstr "slug-judul"
 
-msgid "Headings"
-msgstr "Judul"
-
 msgid "Heads up"
 msgstr "Perhatian"
 
-msgid "Heads up: editing any rule or option here creates a <0>.markdownlint.json</0> file in your project to save your changes."
-msgstr "Perhatian: menyunting aturan atau opsi apa pun di sini membuat berkas <0>.markdownlint.json</0> di proyek Anda untuk menyimpan perubahannya."
-
 msgid "Hello, world!"
 msgstr "Halo, dunia!"
-
-msgid "HI"
-msgstr "MAKS"
 
 msgid "Hidden “{basename}”"
 msgstr "“{basename}” disembunyikan"
@@ -3892,41 +3353,20 @@ msgstr "Menyoroti tip, peringatan, dan catatan."
 msgid "History unavailable"
 msgstr "Riwayat tidak tersedia"
 
-msgid "Home page and entry point."
-msgstr "Halaman utama dan titik masuk."
-
-msgid "Home page and navigation hub."
-msgstr "Halaman utama dan pusat navigasi."
-
 msgid "Horizontal pill strip + active panel below; click a pill to switch panels."
 msgstr "Deretan pil mendatar + panel aktif di bawahnya; klik sebuah pil untuk berganti panel."
 
 msgid "Horizontal rule that divides sections."
 msgstr "Garis mendatar yang memisahkan bagian."
 
-msgid "Host"
-msgstr "Host"
-
 msgid "Hotkeys"
 msgstr "Tombol pintas"
-
-msgid "How do you like GitQuire?"
-msgstr "Bagaimana pendapat Anda tentang GitQuire?"
-
-msgid "How does sharing work?"
-msgstr "Bagaimana cara kerja berbagi?"
-
-msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-msgstr "Berapa lama GitQuire menunggu setiap permintaan embedding saat pengindeksan. Permintaan pencarian memiliki batas waktu tetap 8 detik per percobaan, yang tidak berubah oleh pengaturan ini."
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "Cara dokumen, file, dan gambar lokal proyek yang hilang dilaporkan di Masalah, diagnostik editor, audit, dan alat agen."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
-
-msgid "How to push manually"
-msgstr "Cara push manual"
 
 msgid "How validation findings surface across the project."
 msgstr "Bagaimana temuan validasi muncul di seluruh proyek."
@@ -3936,9 +3376,6 @@ msgstr "HTML"
 
 msgid "HTML preview"
 msgstr "Pratinjau HTML"
-
-msgid "https://github.com/owner/repo or owner/repo"
-msgstr "https://github.com/pemilik/repo atau pemilik/repo"
 
 msgid "Hubs"
 msgstr "Pusat"
@@ -3952,8 +3389,8 @@ msgstr "ID: {0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "Jika sebuah pembaruan datang untuk hal yang sedang Anda sunting, Anda memilih versi mana yang disimpan, seperti konflik penggabungan."
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "Jika Anda menggunakan GitHub Enterprise Server, tambahkan host-nya di sini agar GitQuire dapat masuk, memeriksa izin push, dan membuat tautan berbagi untuk repositori yang dihosting di sana."
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "Jika Anda menggunakan GitHub Enterprise Server, tambahkan host-nya di sini agar GitQuire dapat masuk dan memeriksa izin push untuk repositori yang dihosting di sana."
 
 msgid "Ignore broken links in log.md"
 msgstr "Abaikan tautan rusak di log.md"
@@ -3997,29 +3434,11 @@ msgstr "Impor sebagai templat"
 msgid "In"
 msgstr ""
 
-msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
-msgstr "Dalam dokumen log: judul entri diawali dengan tanggal ISO YYYY-MM-DD, terbaru terlebih dahulu. Berapa banyak title yang Anda gunakan, dan apakah entri merupakan poin, terserah Anda."
-
-msgid "In a subfolder"
-msgstr "Di subfolder"
-
 msgid "In a week"
 msgstr ""
 
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "Di chat agen, mengarahkan kursor ke tautan pull request atau issue GitHub meminta statusnya dari GitHub, dengan login GitHub Anda jika GitQuire dapat menggunakannya."
-
-msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
-msgstr "Dalam dokumen indeks: entri berada di bawah judul bagian dan masing-masing membawa tautan. Prosa seputar daftar itu baik-baik saja."
-
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
-
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "Dalam proyek Git, GitQuire menambahkan aturan tercakup ke file .gitattributes di root repositori agar perubahan indeks yang bersamaan dapat digabungkan."
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "Dalam proyek Git, GitQuire juga menambahkan aturan cakupan .gitattributes sehingga perubahan indeks secara bersamaan digabungkan sebelum pembangunan kembali berikutnya."
 
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
@@ -4048,27 +3467,6 @@ msgstr "Menambah atau mengurangi indentasi item daftar saat ini."
 msgid "Indented blockquote for citations."
 msgstr "Kutipan blok berindentasi untuk mengutip sumber."
 
-msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
-msgstr "Dokumen indeks tidak membawa frontmatter, kecuali dokumen yang ada di akar basis pengetahuan Anda. Dokumen log tidak tercakup — OKF tidak membatasi frontmatter mereka."
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "Pemeliharaan indeks dihentikan sementara karena atribut Git lainnya mengontrol index.md. Perbarui .gitattributes sehingga jalur index.md yang dicakup menggunakan merge=union, lalu coba lagi."
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "Pemeliharaan indeks dihentikan sementara karena GitQuire tidak dapat mengonfirmasi aturan penggabungan Git yang diperlukan. Centang Git dan .gitattributes, lalu coba lagi."
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "Pemeliharaan indeks terhenti karena GitQuire tidak dapat menjangkau server proyek. Coba lagi saat proyek tersambung kembali."
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "Pemeliharaan indeks tidak dilakukan karena pengaturan proyek tidak dapat disimpan. Periksa izin file proyek, lalu coba lagi."
-
-msgid "Indexed {embedded} of {total} pages."
-msgstr "{embedded} dari {total} halaman terindeks."
-
-msgid "Indexing request timeout (seconds)"
-msgstr "Batas waktu permintaan pengindeksan (detik)"
-
 msgid "inherited"
 msgstr "diwarisi"
 
@@ -4080,24 +3478,6 @@ msgstr "Diwarisi dari {path}"
 
 msgid "Inherited templates can't be renamed here — rename it in the folder that owns it."
 msgstr "Templat warisan tidak bisa diganti namanya di sini — ganti namanya di folder yang memilikinya."
-
-msgid "Initialize"
-msgstr "Inisialisasi"
-
-msgid "Initialize {selectedPackName}"
-msgstr "Inisialisasi {selectedPackName}"
-
-msgid "Initialize a starter pack"
-msgstr "Inisialisasi sebuah paket awal"
-
-msgid "Initialize failed: {errorDetail}"
-msgstr "Inisialisasi gagal: {errorDetail}"
-
-msgid "Initialize starter pack"
-msgstr "Inisialisasi paket awal"
-
-msgid "Initializing project"
-msgstr "Menginisialisasi proyek"
 
 msgid "Inline code"
 msgstr "Kode sebaris"
@@ -4159,9 +3539,6 @@ msgstr ""
 msgid "Insert, delete, move, copy, and indent source editor lines through CodeMirror's default keymap."
 msgstr "Menyisipkan, menghapus, memindahkan, menyalin, dan mengindentasi baris penyunting sumber lewat peta tombol bawaan CodeMirror."
 
-msgid "Install the gh CLI"
-msgstr "Pasang CLI gh"
-
 msgid "Invalid color value"
 msgstr "Nilai warna tidak valid"
 
@@ -4182,9 +3559,6 @@ msgstr ""
 
 msgid "just now"
 msgstr "baru saja"
-
-msgid "Keep a written record of how your product gets built. A home for proposing ideas, recording decisions, writing specs, and capturing what you learned after something broke."
-msgstr "Simpan catatan tertulis tentang bagaimana produk Anda dibangun. Rumah untuk mengusulkan ide, mencatat keputusan, menulis spesifikasi, dan merekam apa yang Anda pelajari setelah sesuatu rusak."
 
 msgid "Keep both"
 msgstr "Simpan keduanya"
@@ -4210,20 +3584,11 @@ msgstr ""
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "Jaga proyek ini tetap sinkron dengan remote git Anda. Otomatis (hanya Pull) membawa pembaruan tanpa push; Otomatis (Pull dan Push) juga mengirim suntingan Anda. Mengaktifkan sinkronisasi otomatis memerlukan konfirmasi."
 
-msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
-msgstr "Catat orang dan perusahaan yang bekerja dengan Anda serta pertemuan yang Anda adakan dengan mereka. Cocok untuk mengingat siapa seseorang, dari mana Anda mengenalnya, dan apa yang terakhir Anda bicarakan."
-
 msgid "Keep writing"
 msgstr "Lanjutkan menulis"
 
 msgid "Keep: {title}"
 msgstr ""
-
-msgid "Keeps your knowledge base aligned with the Open Knowledge Format."
-msgstr "Menjaga basis pengetahuan Anda tetap selaras dengan Open Knowledge Format."
-
-msgid "Key ending in {keyHint}"
-msgstr "Kunci yang berakhiran {keyHint}"
 
 msgid "Key removed for {0}."
 msgstr ""
@@ -4252,11 +3617,11 @@ msgstr ""
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
-msgid "Later"
+msgid "Last post on {0}: {1}"
 msgstr ""
 
-msgid "Latest edit"
-msgstr "Suntingan terakhir"
+msgid "Later"
+msgstr ""
 
 msgid "Le Chat"
 msgstr ""
@@ -4285,26 +3650,11 @@ msgstr "Terang"
 msgid "Light, dark, or follow the OS."
 msgstr "Terang, gelap, atau ikuti sistem."
 
-msgid "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-msgstr "Membatasi total teks yang dikirim dalam setiap permintaan. Potongan yang lebih besar dikirim sendiri; dokumen tidak dipecah lagi."
-
 msgid "line {displayLine}"
 msgstr "baris {displayLine}"
 
 msgid "Link"
 msgstr "Tautan"
-
-msgid "Link copied."
-msgstr "Tautan disalin."
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "Pengaturan pratinjau tautan belum dimuat — coba lagi sebentar"
-
-msgid "Link previews"
-msgstr "Pratinjau tautan"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "Tautan siap, tetapi tidak dapat disalin ke papan klip."
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -4354,9 +3704,6 @@ msgstr "Berkas tema tertaut tidak didukung"
 msgid "Links"
 msgstr "Tautan"
 
-msgid "Links & images"
-msgstr "Tautan & gambar"
-
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
 
@@ -4377,9 +3724,6 @@ msgstr "Memuat"
 
 msgid "Loading {fileName}"
 msgstr "Memuat {fileName}"
-
-msgid "Loading agent activity"
-msgstr "Memuat aktivitas agen"
 
 msgid "Loading conflict for {filePath}"
 msgstr "Memuat konflik untuk {filePath}"
@@ -4420,20 +3764,11 @@ msgstr "Memuat halaman"
 msgid "Loading paths…"
 msgstr "Memuat jalur…"
 
-msgid "Loading preview"
-msgstr "Memuat pratinjau"
-
 msgid "Loading relation names"
 msgstr ""
 
-msgid "Loading repositories"
-msgstr "Memuat repositori"
-
 msgid "Loading settings"
 msgstr "Memuat pengaturan"
-
-msgid "Loading starter packs"
-msgstr "Memuat paket awal"
 
 msgid "Loading sync status"
 msgstr "Memuat status sinkronisasi"
@@ -4446,9 +3781,6 @@ msgstr "Memuat templat"
 
 msgid "Loading timeline history"
 msgstr "Memuat riwayat lini masa"
-
-msgid "Loading..."
-msgstr "Memuat..."
 
 msgid "Loading…"
 msgstr ""
@@ -4468,9 +3800,6 @@ msgstr "Data kolaborasi lokal untuk \"{docName}\" tidak dapat dibersihkan. Muat 
 msgid "Local commits are keeping this copy from updating"
 msgstr "Commit lokal menghalangi salinan ini diperbarui"
 
-msgid "Local path"
-msgstr "Jalur lokal"
-
 msgid "Lone ! — negation needs a pattern after it."
 msgstr ""
 
@@ -4489,32 +3818,14 @@ msgstr ""
 msgid "Lost connection to \"{docName}\"."
 msgstr "Koneksi ke \"{docName}\" terputus."
 
-msgid "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
-msgstr "Turunkan nilai ini untuk mengurangi penggunaan memori dan beban per permintaan. Batch yang lebih kecil mengirim lebih banyak permintaan dan dapat memperlambat pengindeksan secara keseluruhan."
-
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
 
 msgid "Mail"
 msgstr ""
 
-msgid "Maintain generated indexes in every folder?"
-msgstr "Pertahankan indeks generated di setiap folder?"
-
-msgid "Maintain index.md"
-msgstr "Pertahankan index.md"
-
 msgid "Make it an action item"
 msgstr ""
-
-msgid "Malformed apply response"
-msgstr "Respons apply salah bentuk"
-
-msgid "Malformed listPacks response"
-msgstr "Respons listPacks salah bentuk"
-
-msgid "Malformed plan response"
-msgstr "Respons plan salah bentuk"
 
 msgid "Manage hidden files in Settings → Ignore patterns."
 msgstr "Kelola berkas tersembunyi di Pengaturan → Pola abaikan."
@@ -4549,20 +3860,11 @@ msgstr "Pemeriksaan Markdown tidak berlaku untuk file ini."
 msgid "Markdown source"
 msgstr "Sumber markdown"
 
-msgid "markdownlint rules"
-msgstr "Aturan markdownlint"
-
 msgid "Marked done: {text}"
 msgstr ""
 
 msgid "Match case"
 msgstr "Cocokkan huruf besar-kecil"
-
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "Maksimal {MAX_ATTACHMENTS} lampiran"
-
-msgid "Maximum text chunks per indexing request"
-msgstr "Maksimum potongan teks per permintaan pengindeksan"
 
 msgid "MCP"
 msgstr ""
@@ -4639,9 +3941,6 @@ msgstr "Hilang"
 msgid "Missing {0} slot(s): {1}"
 msgstr "Slot warna yang belum ada ({0}): {1}"
 
-msgid "Missing a feature"
-msgstr "Ada fitur yang kurang"
-
 msgid "Missing file {identity}. Go to reference."
 msgstr "File {identity} tidak ditemukan. Buka referensi."
 
@@ -4657,9 +3956,6 @@ msgstr "Halaman belum ada — klik untuk membuat"
 msgid "Missing page: {linkTitle}. Click to create."
 msgstr "Halaman belum ada: {linkTitle}. Klik untuk membuat."
 
-msgid "Missing pages are indexed when you search. Search again for fuller results."
-msgstr "Halaman yang belum terindeks akan diindeks saat Anda mencari. Cari lagi untuk mendapatkan hasil yang lebih lengkap."
-
 msgid "Missing palette colors"
 msgstr "Warna palet tidak lengkap"
 
@@ -4674,9 +3970,6 @@ msgstr ""
 
 msgid "Model"
 msgstr "Model"
-
-msgid "Model: <0>{0}</0>"
-msgstr "Model: <0>{0}</0>"
 
 msgid "Modified"
 msgstr "Diubah"
@@ -4822,9 +4115,6 @@ msgstr "Dipindahkan ke atas."
 msgid "Multiple files use this theme name"
 msgstr "Beberapa berkas menggunakan nama tema ini"
 
-msgid "my@email.com"
-msgstr "saya@email.com"
-
 msgid "name"
 msgstr "nama"
 
@@ -4849,9 +4139,6 @@ msgstr ""
 msgid "Navigate CodeMirror source search results or dismiss the search panel."
 msgstr "Menelusuri hasil pencarian sumber CodeMirror atau menutup panel pencariannya."
 
-msgid "Navigate to {docName}"
-msgstr "Pergi ke {docName}"
-
 msgid "Navigation and suggestions"
 msgstr "Navigasi dan saran"
 
@@ -4872,9 +4159,6 @@ msgstr "kesalahan jaringan (apakah `{cliCommand} start` sedang berjalan?)"
 
 msgid "New"
 msgstr "Baru"
-
-msgid "New best · press <0>Space</0> to play again"
-msgstr "Rekor baru · tekan <0>Spasi</0> untuk main lagi"
 
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "Perubahan baru dari remote Anda muncul di salinan Anda secara otomatis."
@@ -4960,20 +4244,11 @@ msgstr ""
 msgid "Next source diagnostic"
 msgstr "Diagnostik sumber berikutnya"
 
-msgid "No <0>.markdownlint.*</0> file yet — every rule runs on the same defaults as the VS Code markdownlint extension: all on, except line length."
-msgstr "Belum ada berkas <0>.markdownlint.*</0> — setiap aturan berjalan dengan bawaan yang sama seperti ekstensi markdownlint VS Code: semuanya aktif, kecuali panjang baris."
-
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
-msgid "No API key is set for this endpoint. Add one above."
-msgstr "Tidak ada kunci API yang disetel untuk endpoint ini. Tambahkan satu di atas."
-
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "Belum ada papan yang dipilih. Masukkan path dokumen .excalidraw di properti blok ini."
-
-msgid "No body changes at this version."
-msgstr "Tidak ada perubahan isi utama pada versi ini."
 
 msgid "No body changes in this version"
 msgstr "Tidak ada perubahan isi utama pada versi ini"
@@ -4999,14 +4274,8 @@ msgstr "Tidak ada leluhur bersama — kedua cabang menambahkan berkas ini (konfl
 msgid "No conflict is tracked for this path."
 msgstr "Tidak ada konflik yang dilacak untuk jalur ini."
 
-msgid "No content changes at this version."
-msgstr "Tidak ada perubahan isi pada versi ini."
-
 msgid "No content changes in this version"
 msgstr "Tidak ada perubahan isi pada versi ini"
-
-msgid "No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "Tidak ada kredensial yang tersimpan untuk host git ini. Tambahkan token di Pengaturan, atau biarkan git memakai kredensial yang sudah dimilikinya."
 
 msgid "No disconnected pages. Pages appear here only when they have no incoming and no outgoing graph edges."
 msgstr "Tidak ada halaman yang terputus. Halaman muncul di sini hanya bila ia tidak punya sisi graf masuk maupun keluar."
@@ -5016,12 +4285,6 @@ msgstr "Tidak ada dokumen yang terdaftar di bawah #{tagDocsName}."
 
 msgid "No due date"
 msgstr ""
-
-msgid "No edit session yet"
-msgstr "Belum ada sesi penyuntingan"
-
-msgid "No edits yet."
-msgstr "Belum ada suntingan."
 
 msgid "No emoji found."
 msgstr "Tidak ada emoji yang ditemukan."
@@ -5068,9 +4331,6 @@ msgstr "Belum ada halaman pusat. Pusat muncul begitu halaman mengumpulkan tautan
 msgid "No icons match."
 msgstr "Tidak ada ikon yang cocok."
 
-msgid "No images added."
-msgstr "Tidak ada gambar yang ditambahkan."
-
 msgid "No Incoming"
 msgstr "Tidak Ada Masuk"
 
@@ -5100,9 +4360,6 @@ msgstr "Tidak ada dokumen yang cocok"
 
 msgid "No matching paths"
 msgstr "Tidak ada jalur yang cocok"
-
-msgid "No matching repositories."
-msgstr "Tidak ada repositori yang cocok."
 
 msgid "No mentions in pages match."
 msgstr ""
@@ -5158,9 +4415,6 @@ msgstr "Belum ada halaman yang menaut ke sini."
 msgid "No pages match this view."
 msgstr ""
 
-msgid "No pages matched \"{semanticQueryText}\" by meaning."
-msgstr "Tidak ada halaman yang cocok dengan \"{semanticQueryText}\" berdasarkan makna."
-
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "Belum ada pola. Ketik nama folder atau berkas di bawah untuk mulai menyembunyikan berkas."
 
@@ -5185,17 +4439,11 @@ msgstr ""
 msgid "No relation is named like \"{trimmed}\" yet. Keep typing to use it as a new one."
 msgstr ""
 
-msgid "No repositories found on your GitHub account."
-msgstr "Tidak ada repositori yang ditemukan di akun GitHub Anda."
-
 msgid "no response"
 msgstr "tanpa respons"
 
 msgid "No results"
 msgstr "Tidak ada hasil"
-
-msgid "No rules match your filters."
-msgstr "Tidak ada aturan yang cocok dengan filter Anda."
 
 msgid "No schema files in this project yet — create one to start validating."
 msgstr "Belum ada berkas skema di proyek ini — buat satu untuk mulai memvalidasi."
@@ -5205,9 +4453,6 @@ msgstr "Tidak ada skema yang cocok dengan pencarian Anda."
 
 msgid "No settings found"
 msgstr "Tidak ada pengaturan yang ditemukan"
-
-msgid "No starter packs available."
-msgstr "Tidak ada paket awal yang tersedia."
 
 msgid "No tags match \"{tagListQuery}\"."
 msgstr "Tidak ada tag yang cocok dengan \"{tagListQuery}\"."
@@ -5260,9 +4505,6 @@ msgstr ""
 msgid "None"
 msgstr "Tidak ada"
 
-msgid "None of these problems have an automatic fix."
-msgstr "Tidak satu pun masalah ini punya perbaikan otomatis."
-
 msgid "Not a base16 theme"
 msgstr "Bukan tema base16"
 
@@ -5275,9 +4517,6 @@ msgstr ""
 msgid "Not connected"
 msgstr "Tidak terhubung"
 
-msgid "Not great"
-msgstr "Kurang bagus"
-
 msgid "Not in sidebar"
 msgstr "Tidak ada di bilah sisi"
 
@@ -5286,9 +4525,6 @@ msgstr "Tidak digabungkan"
 
 msgid "Not now"
 msgstr "Nanti saja"
-
-msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-msgstr "Tidak diperlukan untuk endpoint loopback seperti <0>{endpointHost}</0> — kebanyakan server lokal mengabaikannya. Tambahkan hanya jika milik Anda memerlukannya."
 
 msgid "Not yet on {host}"
 msgstr "Belum ada di {host}"
@@ -5350,20 +4586,11 @@ msgstr "Objek"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "Kemunculan {localizedFirstMessage}"
 
-msgid "Off — external links show only their URL. The server sends no requests."
+msgid "Off"
 msgstr ""
-
-msgid "Off — search ranks by keyword only. No content leaves this computer."
-msgstr "Mati — pencarian hanya memeringkat berdasarkan kata kunci. Tidak ada konten yang keluar dari komputer ini."
 
 msgid "Offline"
 msgstr "Luring"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "Aktif — mengarahkan kursor ke tautan eksternal mengirim URL-nya ke situs tujuan untuk mengambil pratinjau, dan mengarahkan kursor ke referensi GitHub di chat agen memintanya dari GitHub."
-
-msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "Aktif — kueri pencarian Anda dan teks halaman yang cocok dikirim ke penyedia embedding Anda (OpenAI secara bawaan) untuk menghitung embedding."
 
 msgid "on {host}"
 msgstr "di {host}"
@@ -5374,17 +4601,8 @@ msgstr "Di {host}"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
-msgstr "Pada indeks root, okf_version ditulis sebagai string yang dikutip seperti \"0.2\". Tanpa tanda kutip, YAML membacanya sebagai angka dan 0.10 diam-diam menjadi 0.1."
-
 msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
 msgstr "Hanya persetujuan atas versi draf saat ini yang dihitung. Jika kurang, penerbitan ditolak kecuali orang yang menerbitkan memilih Tetap terbitkan; asisten tidak pernah bisa. Jika tidak ada yang diperlukan, dialog penerbitan hanya memberi peringatan."
-
-msgid "Only collaborators"
-msgstr "Hanya kolaborator"
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5395,14 +4613,8 @@ msgstr ""
 msgid "Only markdown files"
 msgstr "Hanya berkas markdown"
 
-msgid "Only modified"
-msgstr "Hanya yang diubah"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "Hanya gambar PNG, JPEG, GIF, dan WebP yang didukung (diterima {mimeType})."
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "Hanya gambar PNG, JPEG, atau WebP yang diizinkan."
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "Hanya dokumen saat ini yang memakai <0>#{tag}</0>."
@@ -5414,6 +4626,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5434,20 +4649,8 @@ msgstr ""
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "Buka <0><1>{verificationUri}</1><2/></0> lalu masukkan kode ini:"
 
-msgid "Open a doc to share its URL."
-msgstr "Buka sebuah dokumen untuk membagikan URL-nya."
-
-msgid "Open a project first."
-msgstr "Buka proyek terlebih dahulu."
-
 msgid "Open a project to edit."
 msgstr "Buka sebuah proyek untuk menyunting."
-
-msgid "Open activity panel for {tooltipName}"
-msgstr "Buka panel aktivitas untuk {tooltipName}"
-
-msgid "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-msgstr "Buka panel aktivitas untuk {tooltipName}, yang sedang menyunting {realCurrentDoc}"
 
 msgid "Open agents"
 msgstr "Buka agen"
@@ -5569,20 +4772,11 @@ msgstr ""
 msgid "Opening the live wiki…"
 msgstr ""
 
-msgid "Opens a folder picker to choose where to clone the repository."
-msgstr "Membuka pemilih folder untuk memilih tempat mengkloning repositorinya."
-
 msgid "Opens in a new tab"
 msgstr "Terbuka di tab baru"
 
 msgid "or create a new file <0/>"
 msgstr "atau buat berkas baru <0/>"
-
-msgid "or paste a token"
-msgstr "atau tempelkan sebuah token"
-
-msgid "Or to use browser sign-in instead:"
-msgstr "Atau, untuk memakai proses masuk lewat peramban:"
 
 msgid "Ordered list"
 msgstr "Daftar berurut"
@@ -5596,20 +4790,14 @@ msgstr "Tata spesifikasi saya yang sudah ada menjadi indeks tertaut yang dikelom
 msgid "Organize specs"
 msgstr "Tata spesifikasi"
 
-msgid "Original file — before this agent's edits."
-msgstr "Berkas asli — sebelum suntingan agen ini."
-
 msgid "Orphan mode"
 msgstr "Mode yatim"
 
 msgid "Orphans"
 msgstr "Yatim"
 
-msgid "Other"
-msgstr "Lainnya"
-
-msgid "Other Git hosts"
-msgstr "Host Git lainnya"
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other wikis, {0} unread"
 msgstr "Wiki lain, {0} belum dibaca"
@@ -5643,9 +4831,6 @@ msgstr ""
 
 msgid "Overlapping edits"
 msgstr "Suntingan bertumpang tindih"
-
-msgid "Owner"
-msgstr "Pemilik"
 
 msgid "Page"
 msgstr "Halaman"
@@ -5683,14 +4868,8 @@ msgstr ""
 msgid "Pages and people"
 msgstr ""
 
-msgid "Pages are embedded the first time a search needs them."
-msgstr "Halaman di-embed pertama kali ketika sebuah pencarian membutuhkannya."
-
 msgid "Pages as cards in columns, by status or another property."
 msgstr ""
-
-msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
-msgstr "Halaman terindeks: {semanticIndexedCount} dari {semanticTotalCount}."
 
 msgid "Pages to link"
 msgstr ""
@@ -5731,9 +4910,6 @@ msgstr "Penguraian gagal"
 msgid "Paste a base16 theme"
 msgstr "Tempel tema base16"
 
-msgid "Paste a personal access token for <0>{host}</0>."
-msgstr "Tempelkan token akses pribadi untuk <0>{host}</0>."
-
 msgid "Paste duplicate"
 msgstr "Tempel gandaan"
 
@@ -5746,17 +4922,11 @@ msgstr "Tempelkan URL gambar atau klik unggah"
 msgid "Paste link"
 msgstr "Tempel tautan"
 
-msgid "Paste URL, owner/repo, or search your repos"
-msgstr "Tempelkan URL, pemilik/repo, atau cari di repo Anda"
-
 msgid "Paste was incomplete — {chunksCompleted} of {totalChunks} chunks landed.{restoreSuffix}"
 msgstr "Penempelan belum lengkap — {chunksCompleted} dari {totalChunks} potongan sudah masuk.{restoreSuffix}"
 
 msgid "Paste your {0} API key"
 msgstr ""
-
-msgid "Paste your API key"
-msgstr "Tempelkan kunci API Anda"
 
 msgid "Pasted as plain text — some formatting could not be converted."
 msgstr ""
@@ -5806,15 +4976,8 @@ msgstr ""
 msgid "People and pages"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "performance"
-msgstr "performa"
-
 msgid "Person"
 msgstr ""
-
-msgid "Personal access token"
-msgstr "Token akses pribadi"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "Pribadi untuk perangkat ini. Berlaku untuk setiap proyek yang Anda buka di sini dan tidak pernah dibagikan ke kolaborator."
@@ -5822,14 +4985,8 @@ msgstr "Pribadi untuk perangkat ini. Berlaku untuk setiap proyek yang Anda buka 
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr ""
 
-msgid "Pick a name"
-msgstr "Pilih sebuah nama"
-
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "Pilih satu palet untuk mode terang dan satu untuk mode gelap. Pengaturan tema di Preferensi memilih di antara keduanya — pada “Sistem”, sistem operasi Anda yang memilih."
-
-msgid "Pick a starter pack, or start with a blank page."
-msgstr ""
 
 msgid "Pick a theme or create your own."
 msgstr "Pilih tema atau buat tema Anda sendiri."
@@ -5855,32 +5012,23 @@ msgstr "Polos"
 msgid "Plain text"
 msgstr "Teks biasa"
 
-msgid "Play Blob Run"
-msgstr "Mainkan Blob Run"
-
-msgid "Please choose Good or Not great."
-msgstr "Silakan pilih Bagus atau Kurang bagus."
-
-msgid "Please enter a valid email address."
-msgstr "Silakan masukkan alamat surel yang valid."
-
-msgid "Please enter a valid email."
-msgstr "Silakan masukkan surel yang valid."
-
 msgid "Plugins"
 msgstr "Plugin"
 
-msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-msgstr "Arahkan pencarian semantik ke endpoint embedding mana pun yang kompatibel dengan OpenAI — server milik sendiri atau penyedia lain. Kunci API di atas berlaku untuk endpoint mana pun yang Anda setel di sini."
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "Preferensi"
 
 msgid "Preparing search"
 msgstr "Menyiapkan pencarian"
-
-msgid "Preparing share URL..."
-msgstr "Menyiapkan URL berbagi..."
 
 msgid "Present"
 msgstr ""
@@ -5891,26 +5039,17 @@ msgstr ""
 msgid "Presenting {title}"
 msgstr ""
 
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "Tekan <0>Spasi</0> atau ketuk blob untuk mulai"
-
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "Tekan Spasi untuk mengambil tab. Gunakan tombol panah untuk memindahkannya di dalam bilah tab, lalu tekan Spasi atau Enter untuk melepaskannya. Tekan Shift+F10 atau tombol Menu untuk membuka menu konteks tab, yang berisi tindakan pisah, tutup, sematkan, dan lainnya."
 
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "Tekan ikon matahari atau bulan pada “Custom” di atas untuk memakai tema ini."
 
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "Peramban pratinjau tidak bisa menyalin otomatis. Gunakan Cmd/Ctrl+C pada URL di atas, atau buka OK di aplikasi desktop."
-
 msgid "Preview of {filename}"
 msgstr "Pratinjau {filename}"
 
 msgid "Preview tabs"
 msgstr "Tab pratinjau"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "Pratinjau tautan ke dokumen lain di proyek ini selalu aktif dan dibaca dari indeks lokal — untuk yang itu, tidak ada yang keluar dari komputer Anda."
 
 msgid "Previous change"
 msgstr "Perubahan sebelumnya"
@@ -5923,12 +5062,6 @@ msgstr "Halaman sebelumnya"
 
 msgid "Previous slide"
 msgstr ""
-
-msgid "Private"
-msgstr "Pribadi"
-
-msgid "Private repository"
-msgstr "Repositori pribadi"
 
 msgid "Problem indicators in the file explorer"
 msgstr "Penanda masalah di penjelajah berkas"
@@ -6005,12 +5138,6 @@ msgstr "Disediakan oleh GitHub CLI (<0>gh</0>) di komputer ini. Untuk berganti a
 msgid "provisional"
 msgstr "sementara"
 
-msgid "Public"
-msgstr "Publik"
-
-msgid "Public repository"
-msgstr "Repositori publik"
-
 msgid "Publish"
 msgstr "Terbitkan"
 
@@ -6019,9 +5146,6 @@ msgstr ""
 
 msgid "Publish anyway"
 msgstr "Tetap terbitkan"
-
-msgid "Publish to GitHub"
-msgstr "Terbitkan ke GitHub"
 
 msgid "Published"
 msgstr "Diterbitkan"
@@ -6040,9 +5164,6 @@ msgstr "Penerbitan"
 
 msgid "Publishing settings not yet loaded. Try again in a moment."
 msgstr "Pengaturan penerbitan belum dimuat. Coba lagi sebentar lagi."
-
-msgid "Publishing..."
-msgstr "Menerbitkan..."
 
 msgid "Publishing…"
 msgstr ""
@@ -6074,9 +5195,6 @@ msgstr "Pull bisa menimpa suntingan yang belum di-commit di berkas lokal Anda."
 msgid "Push"
 msgstr "Push"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "Push cabang {branch} ke GitHub sebelum berbagi."
-
 msgid "Push failed — check the server logs for details."
 msgstr "Push gagal — periksa log server untuk detailnya."
 
@@ -6088,9 +5206,6 @@ msgstr "Kirim suntingan saya setiap"
 
 msgid "Push skips"
 msgstr "Push melewati"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "Push cabang ini ke GitHub sebelum berbagi."
 
 msgid "Pushed {pushed}"
 msgstr "Dikirim {pushed}"
@@ -6104,17 +5219,11 @@ msgstr ""
 msgid "Quote"
 msgstr "Kutipan"
 
-msgid "Rate your experience"
-msgstr "Nilai pengalaman Anda"
-
 msgid "Re-authenticate with GitHub"
 msgstr "Autentikasi ulang dengan GitHub"
 
 msgid "Re-authenticate with GitHub Enterprise Server"
 msgstr "Autentikasi ulang dengan GitHub Enterprise Server"
-
-msgid "Re-embedding happens as searches run, so coverage restarts at zero and refills."
-msgstr "Embedding dihitung ulang seiring pencarian berjalan, jadi cakupannya dimulai lagi dari nol lalu terisi kembali."
 
 msgid "Re-read files"
 msgstr "Baca ulang file"
@@ -6155,17 +5264,8 @@ msgstr "Membaca working tree"
 msgid "Ready for review"
 msgstr ""
 
-msgid "Ready-made folders and templates to get you started quickly."
-msgstr "Folder dan templat siap pakai agar Anda cepat memulai."
-
-msgid "Ready-made folders and templates to get you started quickly. Select a pack to preview what gets created, then add it to your project."
-msgstr "Folder dan templat siap pakai agar Anda cepat memulai. Pilih sebuah paket untuk melihat apa yang akan dibuat, lalu tambahkan ke proyek Anda."
-
 msgid "Ready?"
 msgstr ""
-
-msgid "Receiving objects"
-msgstr "Menerima objek"
 
 msgid "Recently closed"
 msgstr ""
@@ -6178,9 +5278,6 @@ msgstr "Perlu menyambung ulang"
 
 msgid "Reconnect required to keep syncing."
 msgstr "Perlu menyambung ulang untuk melanjutkan sinkronisasi."
-
-msgid "Reconnect required to keep syncing. Add a token for this host in Settings, or replace the one stored."
-msgstr "Perlu menyambung ulang untuk melanjutkan sinkronisasi. Tambahkan token untuk host ini di Pengaturan, atau ganti token yang tersimpan."
 
 msgid "Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host."
 msgstr "Perlu menyambung ulang untuk melanjutkan sinkronisasi. Periksa kunci SSH atau kredensial tersimpan yang dipakai git untuk host ini."
@@ -6230,9 +5327,6 @@ msgstr "Muat ulang tab ini untuk memperbaruinya. Suntingan Anda disimpan sebelum
 msgid "Remove"
 msgstr "Hapus"
 
-msgid "Remove {0}"
-msgstr "Hapus {0}"
-
 msgid "Remove {chip}"
 msgstr "Hapus {chip}"
 
@@ -6281,6 +5375,9 @@ msgstr "Hapus garis miring di akhir jalur."
 msgid "Remove the spaces at the start or end of the path."
 msgstr "Hapus spasi di awal atau akhir jalur."
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "Dihapus"
 
@@ -6317,9 +5414,6 @@ msgstr "Dirender"
 msgid "Reopen"
 msgstr "Buka kembali"
 
-msgid "Reopen this window to sign in with your browser"
-msgstr "Buka lagi jendela ini untuk masuk lewat peramban Anda"
-
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -6335,6 +5429,9 @@ msgstr "Ganti"
 msgid "Replace {keyName}"
 msgstr "Ganti {keyName}"
 
+msgid "Replace address…"
+msgstr ""
+
 msgid "Replace all matches"
 msgstr "Ganti semua kecocokan"
 
@@ -6346,9 +5443,6 @@ msgstr "Ganti kecocokan saat ini dari bidangnya"
 
 msgid "Replace file"
 msgstr ""
-
-msgid "Replace key"
-msgstr "Ganti kunci"
 
 msgid "Replace the active match from the replace field."
 msgstr "Mengganti kecocokan yang aktif dengan isi bidang penggantian."
@@ -6377,9 +5471,6 @@ msgstr "Repositori yang sudah Anda kloning mungkin tetap tersinkron lewat kreden
 msgid "Repository"
 msgstr "Repositori"
 
-msgid "Repository name"
-msgstr "Nama repositori"
-
 msgid "Repository not found"
 msgstr "Repositori tidak ditemukan"
 
@@ -6398,10 +5489,6 @@ msgstr ""
 msgid "requested"
 msgstr "diminta"
 
-msgctxt "settings search keyword"
-msgid "requests"
-msgstr "permintaan"
-
 msgid "required"
 msgstr "wajib"
 
@@ -6411,14 +5498,8 @@ msgstr "Wajib"
 msgid "research-note"
 msgstr "catatan-riset"
 
-msgid "Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem, Index.md is read as an ordinary document and loses its meaning."
-msgstr "File yang dicadangkan diberi nama index.md dan log.md dalam huruf kecil. Pada sistem file peka huruf besar-kecil, Index.md dibaca sebagai dokumen biasa dan kehilangan maknanya."
-
 msgid "Reset"
 msgstr "Setel ulang"
-
-msgid "Reset {0} to default"
-msgstr "Setel ulang {0} ke bawaan"
 
 msgid "Reset {labelText} to default"
 msgstr "Setel ulang {labelText} ke bawaan"
@@ -6456,9 +5537,6 @@ msgstr "Selesaikan konflik pada {files} dan {overflow} berkas lainnya sebelum me
 msgid "Resolved by {resolver}"
 msgstr "Diselesaikan oleh {resolver}"
 
-msgid "Resolving deltas"
-msgstr "Menyelesaikan delta"
-
 msgid "Resources"
 msgstr "Sumber daya"
 
@@ -6470,12 +5548,6 @@ msgstr "Gagal memulihkan"
 
 msgid "Restore failed — document unchanged"
 msgstr "Gagal memulihkan — dokumen tidak berubah"
-
-msgid "Restore to edit {burstNumber} of {docName}"
-msgstr "Pulihkan hingga suntingan {burstNumber} pada {docName}"
-
-msgid "Restore to this edit"
-msgstr "Pulihkan hingga suntingan ini"
 
 msgid "Restore to this point"
 msgstr "Pulihkan hingga titik ini"
@@ -6498,14 +5570,8 @@ msgstr "Dipulihkan ke versi dari {0}"
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "Hasil dibatasi — ruang kerja ini punya lebih banyak berkas daripada yang bisa diindeks pencarian. Berkas yang hilang bisa jadi efek batasan itu, bukan salah ketik."
 
-msgid "Retry push"
-msgstr "Coba push lagi"
-
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "Pakai ulang satu tab saat Anda mengeklik lewat bilah sisi. Bila mati, setiap klik terbuka di tabnya sendiri."
-
-msgid "Reused if it already exists, created if not."
-msgstr "Dipakai ulang jika sudah ada, dibuat jika belum."
 
 msgid "Review"
 msgstr "Tinjau"
@@ -6542,12 +5608,6 @@ msgstr "akar"
 
 msgid "Row options"
 msgstr "Opsi baris"
-
-msgid "Rule editing is available for the project's root markdownlint config"
-msgstr "Penyuntingan aturan tersedia untuk konfigurasi markdownlint di akar proyek"
-
-msgid "Rules"
-msgstr "Aturan"
 
 msgid "Run a project audit from the Problems panel."
 msgstr "Jalankan audit proyek dari panel Masalah."
@@ -6609,9 +5669,6 @@ msgstr ""
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "Tersimpan. Mulai ulang GitQuire untuk menerapkan perubahan."
 
-msgid "Saving"
-msgstr "Menyimpan"
-
 msgid "Saving changes…"
 msgstr "Menyimpan perubahan…"
 
@@ -6638,15 +5695,6 @@ msgstr "Cakupan: "
 
 msgid "Search"
 msgstr "Cari"
-
-msgid "Search \"{semanticSubmitQuery}\" by meaning"
-msgstr "Cari \"{semanticSubmitQuery}\" berdasarkan makna"
-
-msgid "Search by meaning"
-msgstr "Cari berdasarkan makna"
-
-msgid "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
-msgstr ""
 
 msgid "Search emoji"
 msgstr "Cari emoji"
@@ -6681,12 +5729,6 @@ msgstr "Pencarian mencocokkan nama berkas, jalur, dan folder. Buka sebuah berkas
 msgid "Search pages"
 msgstr ""
 
-msgid "Search rules"
-msgstr "Cari aturan"
-
-msgid "Search rules by id, alias, or name"
-msgstr "Cari aturan berdasarkan id, alias, atau nama"
-
 msgid "Search schema files by path"
 msgstr "Cari berkas skema berdasarkan jalur"
 
@@ -6695,9 +5737,6 @@ msgstr "Cari skema"
 
 msgid "Search settings"
 msgstr "Cari di pengaturan"
-
-msgid "Search settings not yet loaded — try again in a moment"
-msgstr "Pengaturan pencarian belum dimuat — coba lagi sebentar"
 
 msgid "Search templates"
 msgstr "Cari templat"
@@ -6710,9 +5749,6 @@ msgstr ""
 
 msgid "Searching"
 msgstr "Mencari"
-
-msgid "Searching by meaning"
-msgstr "Mencari berdasarkan makna"
 
 msgid "Searching docs"
 msgstr "Mencari dokumen"
@@ -6731,9 +5767,6 @@ msgstr "Lihat <0>#design-docs</0> untuk spesifikasi terbaru."
 
 msgid "See <0>Architecture</0> for the system overview."
 msgstr "Lihat <0>Arsitektur</0> untuk ikhtisar sistemnya."
-
-msgid "See what's added"
-msgstr "Lihat yang ditambahkan"
 
 msgid "Select {name}"
 msgstr "Pilih {name}"
@@ -6795,22 +5828,13 @@ msgstr "Dipilih: {innermostLabel}, {position} dari {total} dalam {parentLabel}"
 msgid "Selection statistics"
 msgstr "Statistik pilihan"
 
-msgid "Semantic ranking activates the first time an agent runs a search."
-msgstr "Pemeringkatan semantik aktif pertama kali ketika sebuah agen menjalankan pencarian."
-
-msgid "Semantic search"
-msgstr "Pencarian semantik"
-
-msgid "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-msgstr "Pencarian semantik menambahkan pemeringkatan berbasis makna ke alat pencarian agar halaman yang berkaitan secara konsep tetap muncul meski tanpa kata kunci yang sama."
-
-msgid "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-msgstr "Pencarian semantik aktif, tetapi tidak ada kunci API yang disetel — pencarian kembali ke pencocokan kata kunci. Tambahkan satu di bawah."
-
 msgid "Send"
 msgstr "Kirim"
 
 msgid "Send a new code"
+msgstr ""
+
+msgid "Send a test message"
 msgstr ""
 
 msgid "Send code"
@@ -6818,12 +5842,6 @@ msgstr ""
 
 msgid "Send feedback"
 msgstr "Kirim masukan"
-
-msgid "Sending"
-msgstr "Mengirim"
-
-msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
-msgstr "Dikirim ke <0>{endpointHost}</0> untuk meng-embed konten Anda. Disimpan di luar proyek."
 
 msgid "Server can't open documents"
 msgstr "Server tidak bisa membuka dokumen"
@@ -6849,16 +5867,13 @@ msgstr "Server mengembalikan respons templat yang tidak lengkap."
 msgid "Server switched to branch <0>{branch}</0> — reloading content"
 msgstr "Server beralih ke branch <0>{branch}</0> — memuat ulang konten"
 
-msgid "Session ended"
-msgstr "Sesi berakhir"
-
-msgid "Session ended — undo unavailable"
-msgstr "Sesi berakhir — pembatalan tidak tersedia"
-
 msgid "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6873,14 +5888,8 @@ msgstr ""
 msgid "Set it up on its own page under Plugins."
 msgstr "Siapkan di halamannya sendiri di bawah Plugin."
 
-msgid "Set up syncing"
-msgstr "Siapkan sinkronisasi"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "Tentukan tempat berkas yang ditempel dan dijatuhkan disimpan."
-
-msgid "Setting up"
-msgstr "Menyiapkan"
 
 msgid "Settings"
 msgstr "Pengaturan"
@@ -6906,32 +5915,11 @@ msgstr "Pengaturan di {fileName} berubah dalam sinkronisasi dan kini berlaku. Sa
 msgid "Settings sections"
 msgstr "Bagian pengaturan"
 
-msgid "Share"
-msgstr "Bagikan"
-
-msgid "Share doc"
-msgstr "Bagikan dokumen"
-
-msgid "Share folder"
-msgstr "Bagikan folder"
-
-msgid "Share URL"
-msgstr "URL berbagi"
-
-msgid "Share your email for followups"
-msgstr "Bagikan surel Anda untuk tindak lanjut"
-
 msgid "Shared default"
 msgstr "Bawaan bersama"
 
 msgid "Shared repositories"
 msgstr "Repositori bersama"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "Membagikan sebuah dokumen memerlukan repositori GitHub. Buat satu untuk proyek ini."
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "Berbagi hanya mendukung remote GitHub."
 
 msgid "Shell session"
 msgstr "Sesi shell"
@@ -6945,14 +5933,8 @@ msgstr "Tampilkan"
 msgid "Show .gitquire folders"
 msgstr "Tampilkan folder .gitquire"
 
-msgid "Show {0} more"
-msgstr "Tampilkan {0} lagi"
-
 msgid "Show {hidden} more"
 msgstr "Tampilkan {hidden} lagi"
-
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "Menampilkan kartu pratinjau saat Anda mengarahkan kursor ke tautan eksternal di penyunting atau ke pull request atau issue GitHub di chat agen."
 
 msgid "Show advanced"
 msgstr "Tampilkan opsi lanjutan"
@@ -6989,9 +5971,6 @@ msgstr "Tampilkan berkas tersembunyi"
 
 msgid "Show HTML preview"
 msgstr "Tampilkan pratinjau HTML"
-
-msgid "Show less"
-msgstr "Tampilkan lebih sedikit"
 
 msgid "Show only markdown files"
 msgstr "Tampilkan hanya berkas markdown"
@@ -7031,9 +6010,6 @@ msgstr ""
 
 msgid "Show where I am mentioned"
 msgstr ""
-
-msgid "Showing results for \"{semanticResultsLabel}\""
-msgstr "Menampilkan hasil untuk \"{semanticResultsLabel}\""
 
 msgid "Showing the first {MAX_ROWS} items."
 msgstr ""
@@ -7089,6 +6065,9 @@ msgstr "batas ukuran"
 msgid "Skip"
 msgstr "Lewati"
 
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
+
 msgid "Slash command menu"
 msgstr "Menu perintah garis miring"
 
@@ -7122,9 +6101,6 @@ msgstr "Beberapa templat mungkin tidak tercantum karena basis pengetahuan ini me
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "Mungkin seseorang sudah menyelesaikan {filePath} — periksa isi dokumen saat ini sebelum mengulangi suntingan Anda."
 
-msgid "Something broke"
-msgstr "Ada yang rusak"
-
 msgid "Something went wrong"
 msgstr "Ada yang tidak beres"
 
@@ -7137,14 +6113,8 @@ msgstr "Ada yang tidak beres saat membuka \"{docName}\"."
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "Ada yang tidak beres saat membuka berkas ini (HTTP {status})."
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "Ada yang tidak beres saat mengirim masukan Anda. Silakan coba lagi."
-
 msgid "Something went wrong."
 msgstr ""
-
-msgid "Something went wrong. Please try again."
-msgstr "Ada yang tidak beres. Silakan coba lagi."
 
 msgid "Sort"
 msgstr ""
@@ -7194,9 +6164,6 @@ msgstr "Pencarian di sumber"
 msgid "Source undo or redo"
 msgstr "Batalkan atau ulangi di sumber"
 
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "Spasi untuk melompat, panah bawah untuk menunduk. Hanya itu permainannya."
-
 msgid "Spending limit"
 msgstr ""
 
@@ -7215,12 +6182,6 @@ msgstr ""
 msgid "Start from"
 msgstr "Mulai dari"
 
-msgid "Start here: what this is and how it's organized."
-msgstr "Mulai di sini: apa ini dan bagaimana penataannya."
-
-msgid "Start maintaining index.md"
-msgstr "Mulai pertahankan index.md"
-
 msgid "Start source completion"
 msgstr "Mulai pelengkapan sumber"
 
@@ -7229,12 +6190,6 @@ msgstr "Mulai menulis untuk membuat halaman ini"
 
 msgid "Starter content"
 msgstr "Isi awal"
-
-msgid "starter pack"
-msgstr "paket awal"
-
-msgid "Starting clone"
-msgstr "Memulai kloning"
 
 msgid "Starting sign-in flow"
 msgstr "Memulai alur masuk"
@@ -7245,9 +6200,6 @@ msgstr "status"
 msgid "Status"
 msgstr "Status"
 
-msgid "Stay in the loop"
-msgstr "Terus ikuti kabar terbaru"
-
 msgid "Still loading"
 msgstr "Masih memuat"
 
@@ -7257,20 +6209,8 @@ msgstr "Hentikan"
 msgid "Stop emailing me"
 msgstr ""
 
-msgid "Stop fixing files"
-msgstr "Berhenti memperbaiki berkas"
-
-msgid "Stop fixing. Files already fixed stay fixed."
-msgstr "Berhenti memperbaiki. Berkas yang sudah diperbaiki tetap terperbaiki."
-
-msgid "Stop maintaining index.md"
-msgstr "Berhenti mempertahankan index.md"
-
 msgid "Stop presenting"
 msgstr ""
-
-msgid "Stopped fixing. Files already fixed stay fixed."
-msgstr "Perbaikan dihentikan. Berkas yang sudah diperbaiki tetap terperbaiki."
 
 msgid "Stopped."
 msgstr ""
@@ -7283,21 +6223,6 @@ msgstr "Coret"
 
 msgid "Structure"
 msgstr ""
-
-msgid "Style"
-msgstr "Gaya"
-
-msgid "Subfolder name"
-msgstr "Nama subfolder"
-
-msgid "Subscribe"
-msgstr "Berlangganan"
-
-msgid "Subscribing..."
-msgstr "Berlangganan..."
-
-msgid "Subscriptions aren't available right now."
-msgstr "Langganan tidak tersedia saat ini."
 
 msgid "Suggest"
 msgstr "Usulkan"
@@ -7335,9 +6260,6 @@ msgstr "Tukar posisi bilah sisi berkas dan panel dokumen"
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "Beralih antara penyunting visual dan sumber, tanpa kehilangan posisi Anda."
 
-msgid "Switch to a branch to share."
-msgstr "Beralih ke sebuah cabang untuk berbagi."
-
 msgid "Switch to Auto (Pull only)"
 msgstr "Beralih ke Otomatis (hanya Pull)"
 
@@ -7355,9 +6277,6 @@ msgstr "Sinkronisasi & berbagi"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "Sinkronisasi gagal — periksa log server untuk detailnya."
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "Sinkronisasi sedang gagal. Lihat status sinkronisasi untuk detailnya."
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "Sinkronisasi dijeda karena perubahan yang masuk membuat symlink mengarah ke luar repositori atau ke berkas pribadi, atau targetnya tidak dapat diperiksa. Minta orang yang melakukan push untuk memperbaiki tautannya, atau perbarui Git jika versi Anda lebih lama dari 2.38. Setelah itu sinkronisasi otomatis berlanjut; dalam mode Manual, lakukan pull lagi."
@@ -7382,9 +6301,6 @@ msgstr ""
 
 msgid "Sync mode"
 msgstr "Mode sinkronisasi"
-
-msgid "Sync now"
-msgstr "Sinkronkan sekarang"
 
 msgid "Sync paused"
 msgstr "Sinkronisasi dijeda"
@@ -7418,12 +6334,6 @@ msgstr "Tersinkron dari disk"
 
 msgid "Synced version"
 msgstr "Versi tersinkron"
-
-msgid "Synced. The link is up to date."
-msgstr "Tersinkron. Tautannya sudah mutakhir."
-
-msgid "Syncing"
-msgstr "Menyinkronkan"
 
 msgid "System"
 msgstr "Sistem"
@@ -7461,17 +6371,11 @@ msgstr "nama-tag"
 msgid "Tags matching \"{tagListQuery}\""
 msgstr "Tag yang cocok dengan \"{tagListQuery}\""
 
-msgid "Take a piece of writing from a rough idea to a finished draft to something you're ready to share. Good for blog posts, essays, or anything you want to move through clear stages."
-msgstr "Bawa sebuah tulisan dari ide kasar menjadi draf jadi lalu menjadi sesuatu yang siap Anda bagikan. Cocok untuk pos blog, esai, atau apa pun yang ingin Anda jalankan lewat tahapan yang jelas."
-
 msgid "Task list"
 msgstr "Daftar tugas"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
-
-msgid "Tell us more (optional)"
-msgstr "Ceritakan lebih banyak (opsional)"
 
 msgid "Template \"{label}\" deleted"
 msgstr "Templat \"{label}\" dihapus"
@@ -7500,20 +6404,11 @@ msgstr "Templat"
 msgid "Templates available"
 msgstr "Templat tersedia"
 
-msgid "Test connection"
-msgstr "Uji koneksi"
-
-msgid "Testing"
-msgstr "Menguji"
+msgid "Test message sent. Check the channel."
+msgstr ""
 
 msgid "Text"
 msgstr "Teks"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "Terima kasih sudah berlangganan. Pantau kotak masuk Anda untuk kabar terbaru produk."
-
-msgid "Thanks for the feedback!"
-msgstr "Terima kasih atas masukannya!"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr ""
@@ -7530,14 +6425,14 @@ msgstr "Konflik itu sudah tidak tersedia."
 msgid "That did not go through. Check the server logs and try again."
 msgstr "Itu tidak berhasil. Periksa log server lalu coba lagi."
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "Ini tidak dapat diurai sebagai YAML atau JSON — periksa baris {0}."
 
 msgid "That doesn’t parse as YAML or JSON."
 msgstr "Ini tidak dapat diurai sebagai YAML atau JSON."
-
-msgid "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "Endpoint itu tidak bisa dipakai. Masukkan URL https:// — http:// hanya diizinkan untuk endpoint loopback."
 
 msgid "That host is already in the list."
 msgstr "Host tersebut sudah ada di daftar."
@@ -7551,8 +6446,8 @@ msgstr "Berhasil diurai, tetapi ini bukan tema base16."
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "<0>type</0> yang didapat setiap dokumen yang dibuat dari templat ini (mis. <1>research-note</1>). Menjaga dokumen baru tetap sesuai Open Knowledge Format."
 
-msgid "The agent's persona, values, and voice."
-msgstr "Kepribadian, nilai, dan gaya bicara agen."
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The AI chat could not be loaded."
 msgstr ""
@@ -7568,9 +6463,6 @@ msgstr ""
 
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
 msgstr ""
-
-msgid "The attested-computation contract. Only applies to documents typed Attested Computation, where OKF requires a runtime; ordinary concepts are unaffected."
-msgstr "Kontrak perhitungan yang dibuktikan. Hanya berlaku untuk dokumen yang diketik Attested Computation, dimana OKF memerlukan runtime; konsep biasa tidak terpengaruh."
 
 msgid "The audit could not be completed. Try again."
 msgstr "Audit tidak dapat diselesaikan. Coba lagi."
@@ -7593,6 +6485,9 @@ msgstr ""
 msgid "The chat could not be opened."
 msgstr ""
 
+msgid "The chat setting could not be read."
+msgstr ""
+
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
 msgstr ""
 
@@ -7610,6 +6505,9 @@ msgstr ""
 
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr ""
+
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr "Kredensial yang dipakai git untuk host ini tidak memiliki izin yang diperlukan untuk push."
 
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "Cabang bawaannya terlindungi — push memerlukan pull request."
@@ -7632,15 +6530,6 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
-msgid "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-msgstr "Ukuran vektor penyedia embedding terus berubah. Pencarian semantik dinonaktifkan hingga GitQuire dimulai ulang."
-
-msgid "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-msgstr "Endpoint-nya menjawab, tetapi bukan dengan respons embedding yang kompatibel dengan OpenAI. Periksa URL dasarnya."
-
-msgid "The endpoint didn't respond in time."
-msgstr "Endpoint-nya tidak merespons tepat waktu."
-
 msgid "The file on disk, and the id agents use."
 msgstr "Berkas di disk, dan id yang dipakai agen."
 
@@ -7650,14 +6539,8 @@ msgstr "Berkas dipulihkan ke versi yang lebih lama. Yang sekarang adalah versi y
 msgid "The file was restored to an older version. Open it to choose which version to keep."
 msgstr "Berkas dipulihkan ke versi yang lebih lama. Buka berkas untuk memilih versi yang ingin dipertahankan."
 
-msgid "The folders and templates are already here, so there's nothing to add."
-msgstr "Folder dan templatnya sudah ada di sini, jadi tidak ada yang perlu ditambahkan."
-
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "Rumus <0>c = √(a² + b²)</0> dirender sebaris."
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "File indeks tetap di tempatnya. GitQuire hanya menghapus aturan Git yang ditambahkannya."
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "Antarmuka masih dalam bahasa yang tadi Anda baca. Periksa koneksi Anda, lalu muat ulang untuk mencoba lagi."
@@ -7686,9 +6569,6 @@ msgstr ""
 msgid "The menu label agents pick this template by (required)."
 msgstr "Label menu yang dipakai agen untuk memilih templat ini (wajib)."
 
-msgid "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-msgstr "Id model yang dilayani endpoint Anda. Ukuran vektornya terdeteksi otomatis — kosongkan bidang ini untuk kembali ke {DEFAULT_EMBEDDINGS_MODEL}."
-
 msgid "The page could not be saved."
 msgstr ""
 
@@ -7713,26 +6593,11 @@ msgstr "Blok properti di bagian atas dokumen ini punya galat format. Beralihlah 
 msgid "The properties changed, but could not be compared — the YAML did not parse. Both versions are shown as written."
 msgstr "Properti berubah, tetapi tidak bisa dibandingkan — YAML gagal diurai. Kedua versi ditampilkan apa adanya."
 
-msgid "The provenance, trust, and lifecycle families: sources, generated, verified, status, and stale_after. Every field is optional, and absence is never an error."
-msgstr "Keluarga asal, kepercayaan, dan siklus hidup: sources, generated, verified, status, dan stale_after. Setiap bidang bersifat opsional, dan ketidakhadiran tidak pernah merupakan kesalahan."
-
 msgid "The provider asks to slow down. Wait a minute and try again."
 msgstr ""
 
 msgid "The provider is busy. Try again in a moment."
 msgstr ""
-
-msgid "The provider is rate-limiting this key. Try again in a moment."
-msgstr "Penyedianya sedang membatasi laju kunci ini. Coba lagi sebentar."
-
-msgid "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-msgstr "Penyedianya menolak permintaannya (HTTP {0}). Periksa kunci API dan id modelnya."
-
-msgid "The provider rejected the request. Check the API key and the model id."
-msgstr "Penyedianya menolak permintaannya. Periksa kunci API dan id modelnya."
-
-msgid "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
-msgstr "Ukuran vektor penyedia terus berubah. Mulai ulang GitQuire sebelum mencari berdasarkan makna lagi."
 
 msgid "The quoted text is no longer in the page."
 msgstr ""
@@ -7761,6 +6626,9 @@ msgstr "Berkas skemanya tidak ada atau gagal dimuat — menambahkan sebuah bidan
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "Server tidak dapat membaca status sinkronisasi proyek ini, jadi opsi sinkronisasi disembunyikan. Opsi akan muncul di sini begitu status sinkronisasi dimuat; menutup lalu membuka kembali Pengaturan juga akan mencoba lagi."
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "server merespons tetapi server.lock belum memiliki port"
 
@@ -7770,14 +6638,8 @@ msgstr ""
 msgid "The server stopped."
 msgstr "Server berhenti."
 
-msgid "The shapes of title, description, resource, and tags when you use them. None are required; declaring one only pins its type, so tags written as a comma-separated string is flagged."
-msgstr "Bentuk title, description, resource, dan tags saat Anda menggunakannya. Tidak ada yang diperlukan; mendeklarasikan satu hanya menyematkan tipenya, jadi tags yang ditulis sebagai string yang dipisahkan koma akan ditandai."
-
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
-
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "Token yang tersimpan tidak memiliki izin yang dibutuhkan host ini untuk melakukan push."
 
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "Mode sinkronisasi yang digunakan rekan tim saat pertama kali membuka proyek ini. Mode ini disimpan di pengaturan GitQuire proyek, jadi hanya sampai ke mereka jika Berbagi konfigurasi di bawah diatur ke Dibagikan."
@@ -7785,11 +6647,14 @@ msgstr "Mode sinkronisasi yang digunakan rekan tim saat pertama kali membuka pro
 msgid "The template's filename (without `.md`)."
 msgstr "Nama berkas templatnya (tanpa `.md`)."
 
-msgid "The token needs the repo and read:user scopes."
-msgstr "Token itu memerlukan cakupan repo dan read:user."
+msgid "The test message was not posted: {0}"
+msgstr ""
 
-msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
-msgstr "Nama pengguna yang dikirim git bersama token. Beberapa host mengharapkan nilai tetap: ketik <0>x-bitbucket-api-token-auth</0> untuk token API Bitbucket, <1>x-token-auth</1> untuk token akses repositori atau workspace Bitbucket, atau <2>oauth2</2> untuk GitLab. Untuk Gitea, gunakan nama pengguna Gitea Anda. Azure DevOps menerima nilai apa pun."
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "Ruang kerja terbuka tanpanya agar aplikasi dapat dimulai."
@@ -7833,13 +6698,13 @@ msgstr ""
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "Tautan ini tetap terlihat di Tautan dan bukan bagian dari antrean perbaikan."
 
-msgid "These rules come from your project's <0>{configFile}</0> file, which fully governs linting for this project. Turn rules on or off and edit their options here; changes write back to the file."
-msgstr "Aturan-aturan ini berasal dari berkas <0>{configFile}</0> proyek Anda, yang sepenuhnya mengatur lint untuk proyek ini. Nyalakan atau matikan aturan dan sunting opsinya di sini; perubahannya ditulis kembali ke berkas itu."
-
 msgid "Thinking…"
 msgstr "Berpikir…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7866,15 +6731,6 @@ msgstr "Komponen ini telah dihapus."
 msgid "This doc"
 msgstr "Dokumen ini"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "Dokumen ini punya perubahan yang belum dikirim. Penerima akan melihat versi terakhir yang dikirim."
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "Dokumen ini belum tersinkron ke GitHub. Tautannya akan berfungsi setelah sinkronisasi berikutnya."
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "Dokumen ini belum ada di GitHub. Tautannya tidak akan berfungsi sampai ia dikirim."
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "Dokumen ini sudah aktif di penyunting. Gunakan Buka untuk menciutkan graf."
 
@@ -7889,9 +6745,6 @@ msgstr ""
 
 msgid "This draft was already published or discarded."
 msgstr ""
-
-msgid "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
-msgstr "Endpoint ini mengabaikan ukuran vektor yang Anda atur. Hapus <0>search.semantic.dimensions</0> untuk memakai ukuran milik modelnya sendiri."
 
 msgid "This field carries additional schema keywords the editor does not show — they are preserved on save."
 msgstr "Bidang ini membawa kata kunci skema tambahan yang tidak ditampilkan penyunting — semuanya dipertahankan saat disimpan."
@@ -7917,20 +6770,11 @@ msgstr "Berkas ini dihapus di cabang saat ini (konflik delete-modify)."
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "Berkas ini dihapus di cabang masuk (konflik modify-delete)."
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "Folder ini punya perubahan yang belum dikirim. Penerima akan melihat versi terakhir yang dikirim."
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "Folder ini belum tersinkron ke GitHub. Tautannya akan berfungsi setelah sinkronisasi berikutnya."
-
 msgid "This folder is empty."
 msgstr "Folder ini kosong."
 
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "Folder ini belum ada di GitHub. Tautannya tidak akan berfungsi sampai ia dikirim."
-
-msgid "This GitHub URL can't be shared."
-msgstr "URL GitHub ini tidak dapat dibagikan."
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
 
 msgid "This isn’t a regular theme file"
 msgstr "Ini bukan berkas tema biasa"
@@ -7949,12 +6793,6 @@ msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
-
-msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
-msgstr "Yang ini perlu melihat file Anda, bukan hanya dokumen yang terbuka, sehingga muncul saat Anda menjalankan audit proyek, bukan saat Anda mengetik."
-
-msgid "This pack is already set up here."
-msgstr "Paket ini sudah disiapkan di sini."
 
 msgid "This page"
 msgstr "Halaman ini"
@@ -7989,9 +6827,6 @@ msgstr "Ini menghapus {path} secara permanen. Agen yang merujuk templat ini berd
 msgid "This project"
 msgstr "Proyek ini"
 
-msgid "This project has no GitHub remote."
-msgstr "Proyek ini tidak memiliki remote GitHub."
-
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "Proyek ini hanya ada di komputer ini. Hubungkan ke GitHub untuk mencadangkannya dan membagikannya dengan orang lain."
 
@@ -8004,16 +6839,13 @@ msgstr "Repositori ini belum punya commit — buka lagi proyeknya untuk membuat 
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "Skema ini membawa aturan lanjutan tingkat akar yang tidak ditampilkan penyunting ({0}) — semuanya tetap memvalidasi dan bertahan pada setiap suntingan. Buka berkas skemanya untuk melihatnya."
 
-msgid "This sends content off your machine"
-msgstr "Ini mengirim konten keluar dari komputer Anda"
-
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
 msgid "This server does not send mail to that domain."
+msgstr ""
+
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
 msgstr ""
 
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
@@ -8021,12 +6853,6 @@ msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
 msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
-msgstr ""
-
-msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
-msgstr "Pengaturan ini berlaku per komputer dan tidak dibagikan dengan kolaborator. Ia memerlukan kunci API (setel di bawah) kecuali endpoint Anda adalah server lokal yang tidak memerlukannya."
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "Tab ini tidak dapat memastikan suntingan Anda sudah tersimpan, jadi tidak dimuat ulang. Suntingan Anda masih ada di sini."
@@ -8055,18 +6881,17 @@ msgstr ""
 msgid "This wiki needs more approvals of the current version before publishing."
 msgstr "Wiki ini memerlukan lebih banyak persetujuan atas versi saat ini sebelum diterbitkan."
 
-msgid "This window can't store a token — open Settings from the main app window."
-msgstr "Jendela ini tidak bisa menyimpan token — buka Pengaturan dari jendela utama aplikasi."
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
+msgstr ""
 
 msgid "Timeline"
 msgstr "Lini masa"
 
 msgid "Timeline view"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "timeout"
-msgstr "batas waktu"
 
 msgid "Tint and badge files that have lint or link problems, without opening them."
 msgstr "Mewarnai dan menandai berkas yang punya masalah lint atau tautan, tanpa perlu membukanya."
@@ -8149,13 +6974,6 @@ msgstr "Menyalakan atau mematikan format garis bawah."
 msgid "Toggles the pattern {0}/**"
 msgstr "Mengaktifkan atau menonaktifkan pola {0}/**"
 
-msgctxt "settings search keyword"
-msgid "token"
-msgstr "token"
-
-msgid "Token stored for {login} on {host}. To remove it, run <0>{cliCommand} auth signout --host {host}</0>."
-msgstr "Token disimpan untuk {login} di {host}. Untuk menghapusnya, jalankan <0>{cliCommand} auth signout --host {host}</0>."
-
 msgid "Tokens and connected apps"
 msgstr ""
 
@@ -8171,11 +6989,11 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "Terlalu banyak referensi langsung di halaman ini. Papan ini tidak dimuat."
 
-msgid "Too many wrong codes. Ask for a new one."
+msgid "Too many requests. Wait a minute and try again."
 msgstr ""
 
-msgid "Too slow"
-msgstr "Terlalu lambat"
+msgid "Too many wrong codes. Ask for a new one."
+msgstr ""
 
 msgid "Top linked pages"
 msgstr "Halaman paling banyak ditaut"
@@ -8189,8 +7007,8 @@ msgstr "Opsi tampilan pohon"
 msgid "Try again"
 msgstr "Coba lagi"
 
-msgid "Turn it off any time in Settings."
-msgstr "Matikan kapan saja di Pengaturan."
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "Matikan sinkronisasi otomatis"
@@ -8198,41 +7016,11 @@ msgstr "Matikan sinkronisasi otomatis"
 msgid "Turn off Only markdown files"
 msgstr "Matikan Hanya berkas markdown"
 
-msgid "Turn on"
-msgstr "Nyalakan"
-
-msgid "Turn on external link previews?"
-msgstr "Nyalakan pratinjau tautan eksternal?"
-
-msgid "Turn on semantic search?"
-msgstr "Nyalakan pencarian semantik?"
-
-msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
-msgstr "Ubah apa yang Anda baca menjadi artikel yang jelas dan tepercaya. Simpan sebuah sumber, cari tahu maknanya, lalu simpan versi finalnya agar bisa Anda andalkan nanti."
-
-msgid "Turning it off"
-msgstr "Mematikannya"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "Gagal menonaktifkan pemeliharaan indeks karena GitQuire tidak dapat menjangkau server proyek. Coba lagi saat proyek tersambung kembali."
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "Gagal menonaktifkan pemeliharaan indeks karena GitQuire tidak dapat memperbarui aturan penggabungan Git. Periksa Git dan .gitattributes, lalu coba lagi."
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "Gagal menonaktifkan pemeliharaan indeks karena bagian GitQuire di .gitattributes telah diedit atau tidak lengkap. Hapus bagian tersebut, lalu coba lagi."
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "Gagal menonaktifkan pemeliharaan indeks karena pengaturan proyek tidak dapat disimpan. Periksa izin file proyek, lalu coba lagi."
-
 msgid "Type"
 msgstr "Tipe"
 
 msgid "Type '/' for commands"
 msgstr "Ketik '/' untuk melihat perintah"
-
-msgid "Type a query, then press <0>↵</0> to search your pages by meaning."
-msgstr "Ketik sebuah kueri, lalu tekan <0>↵</0> untuk mencari di halaman Anda berdasarkan makna."
 
 msgid "Type changed"
 msgstr "Tipe berubah"
@@ -8249,20 +7037,8 @@ msgstr "Perubahan yang belum di-commit"
 msgid "Underline"
 msgstr "Garis bawah"
 
-msgid "Undid {dropCount} edits on {docName}"
-msgstr "{dropCount} suntingan pada {docName} dibatalkan"
-
-msgid "Undid the last edit on {docName}"
-msgstr "Suntingan terakhir pada {docName} dibatalkan"
-
 msgid "Undo"
 msgstr "Batalkan"
-
-msgid "Undo buttons are disabled — per-session state has been garbage-collected."
-msgstr "Tombol pembatalan dinonaktifkan — keadaan per sesi sudah dibersihkan dari memori."
-
-msgid "Undo failed: {message}"
-msgstr "Gagal membatalkan: {message}"
 
 msgid "Undo or redo"
 msgstr "Batalkan atau ulangi"
@@ -8272,9 +7048,6 @@ msgstr "Membatalkan atau mengulangi perubahan penyunting visual lewat riwayat ko
 
 msgid "Undo or redo your own edits, leaving edits from collaborators and agents in place."
 msgstr "Membatalkan atau mengulangi suntingan Anda sendiri, tanpa mengusik suntingan kolaborator dan agen."
-
-msgid "Undo to this edit?"
-msgstr "Batalkan hingga suntingan ini?"
 
 msgid "Undo your resolutions to change this."
 msgstr "Batalkan resolusi Anda untuk mengubah ini."
@@ -8341,9 +7114,6 @@ msgstr "Gambar {identity} tidak dapat ditentukan. Buka referensi."
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "Tipe berkas tidak didukung: {fileType}."
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""
@@ -8441,20 +7211,8 @@ msgstr "Pakai {0} untuk mode terang yang aktif"
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "Gunakan {filenameVariable} paling banyak sekali di setiap nama folder."
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr ""
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "Pakai ekstensi .yaml atau .yml dalam huruf kecil"
-
-msgid "Use a starter pack"
-msgstr "Pakai paket awal"
-
-msgid "Use a token instead"
-msgstr "Pakai token saja"
-
-msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "Pakai URL https:// — http:// hanya diizinkan untuk endpoint loopback."
 
 msgid "Use another address"
 msgstr ""
@@ -8471,8 +7229,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "Gunakan satu garis miring di antara nama folder."
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "Pakai versi mereka"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8482,12 +7246,6 @@ msgstr "Pengguna"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "Plugin pengguna bersifat pribadi untuk perangkat ini — nyalakan atau matikan di sini. Setiap plugin yang aktif mendapat halamannya sendiri di bawah Plugin pada bilah sisi pengaturan."
-
-msgid "Username"
-msgstr "Nama pengguna"
-
-msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
-msgstr "Memakai variabel lingkungan <0>GITQUIRE_EMBEDDINGS_API_KEY</0> (dikelola di luar GitQuire)."
 
 msgid "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
 msgstr "Memvalidasi frontmatter dokumen terhadap berkas JSON Schema, dibatasi ke kumpulan dokumen lewat glob."
@@ -8516,9 +7274,6 @@ msgstr "Tampilan"
 msgid "View as text"
 msgstr "Lihat sebagai teks"
 
-msgid "View diff for edit {burstNumber} of {docName}"
-msgstr "Lihat perbedaan untuk suntingan {burstNumber} pada {docName}"
-
 msgid "View in source markdown"
 msgstr "Lihat di markdown sumber"
 
@@ -8533,9 +7288,6 @@ msgstr ""
 
 msgid "Vimeo video player"
 msgstr ""
-
-msgid "Visibility"
-msgstr "Visibilitas"
 
 msgid "Visual"
 msgstr "Visual"
@@ -8588,32 +7340,21 @@ msgstr "Kami tidak bisa memeriksa koneksi GitHub Anda."
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr ""
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "Kami akan membuat sebuah repositori dan mulai menyinkronkan — tanpa perlu terminal."
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "Kami akan membuat ID tema yang aman dari nama ini."
+
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
 
 msgid "What a draft needs before it goes live."
 msgstr "Apa yang diperlukan draf sebelum tayang."
 
-msgid "What gets created"
-msgstr "Apa yang dibuat"
-
-msgid "What got in the way?"
-msgstr "Apa yang menghambat?"
-
-msgid "What is a starter pack?"
-msgstr "Apa itu paket awal?"
-
-msgid "What is this knowledge base for?"
-msgstr "Untuk apa basis pengetahuan ini?"
-
 msgid "What should reviewers look at?"
 msgstr ""
-
-msgid "What the agent may read, write, and surface."
-msgstr "Apa yang boleh dibaca, ditulis, dan ditampilkan agen."
 
 msgid "What would you like to create?"
 msgstr "Apa yang ingin Anda buat?"
@@ -8630,20 +7371,14 @@ msgstr ""
 msgid "When someone mentions you in a comment or an action item, it shows up under the @ button. You can also get it by email. This setting is the same in all wikis you open with this account."
 msgstr ""
 
-msgid "When the agent runs its scheduled work."
-msgstr "Kapan agennya menjalankan pekerjaan terjadwalnya."
-
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "Ketika Anda mengarahkan kursor ke tautan eksternal, URL-nya dikirim ke situs tujuan untuk mengambil metadata pratinjau halaman itu — satu permintaan per tautan yang dipratinjau."
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
 
-msgid "Where should it live?"
-msgstr "Di mana ia sebaiknya berada?"
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""
@@ -8651,14 +7386,8 @@ msgstr ""
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
 
-msgid "Whitespace"
-msgstr "Spasi"
-
 msgid "Who should review?"
 msgstr ""
-
-msgid "Who you are, so the agent has your context."
-msgstr "Siapa Anda, agar agennya punya konteks Anda."
 
 msgid "Whole wiki"
 msgstr ""
@@ -8674,12 +7403,6 @@ msgstr "Tautan wiki"
 
 msgid "Wiki link suggestions"
 msgstr "Saran tautan wiki"
-
-msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
-msgstr "Tautan wiki seperti [[Page]] — cara yang didukung untuk membuat tautan di sini, tetapi pembaca eksternal tidak menyelesaikan apa pun dan memperlihatkan tanda kurung."
-
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "Akan dibuat sebagai <0>{sanitizedName}</0>"
 
 msgid "Will notify: {0}"
 msgstr ""
@@ -8708,9 +7431,6 @@ msgstr ""
 msgid "Write it myself"
 msgstr ""
 
-msgid "writing"
-msgstr "menulis"
-
 msgid "Wrote {detail}"
 msgstr ""
 
@@ -8735,9 +7455,6 @@ msgstr "Anda setuju draf ini diterbitkan."
 msgid "You are here"
 msgstr ""
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "Anda bisa melampirkan hingga {MAX_ATTACHMENTS} gambar."
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "Anda bisa mengubah ini nanti di <0>Pengaturan → Sinkronisasi</0>."
 
@@ -8758,9 +7475,6 @@ msgstr "Anda tidak punya izin push ke repo ini."
 
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "Anda tidak punya izin push ke repositori ini. Otomatis (hanya Pull) tetap bisa menjaga salinan Anda mutakhir."
-
-msgid "You don't have write access to this repo."
-msgstr "Anda tidak punya akses tulis ke repo ini."
 
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
@@ -8789,17 +7503,8 @@ msgstr "Anda melakukan push lebih sering daripada memeriksa pembaruan. Jika oran
 msgid "You're signed out — sign in to resume syncing."
 msgstr "Anda sudah keluar — masuk untuk melanjutkan sinkronisasi."
 
-msgid "You're subscribed!"
-msgstr "Anda sudah berlangganan!"
-
-msgid "you@company.com"
-msgstr "anda@perusahaan.com"
-
 msgid "Your {providerLabel} key"
 msgstr ""
-
-msgid "Your change is still being saved — run the test again in a moment."
-msgstr "Perubahan Anda masih disimpan — jalankan pengujiannya lagi sebentar."
 
 msgid "Your chats (kept {0} days)"
 msgstr ""
@@ -8831,9 +7536,6 @@ msgstr "Sesi GitHub Anda kedaluwarsa — masuk lagi untuk memverifikasi akses pu
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "Token GitHub Anda kehilangan cakupan yang wajib. Coba masuk lagi."
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "Basis pengetahuan Anda kini ada di GitHub di <0>{ownerLogin}/{repoName}</0>."
-
 msgid "Your last open document couldn't be restored."
 msgstr "Dokumen terakhir yang Anda buka tidak dapat dipulihkan."
 
@@ -8843,20 +7545,11 @@ msgstr ""
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "URL remote Anda menyebut {declaredLogin}, tetapi kredensial akun itu tidak dapat digunakan."
 
-msgid "Your repositories"
-msgstr "Repositori Anda"
-
 msgid "your review is requested"
 msgstr "tinjauan Anda diminta"
 
-msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "Kueri pencarian Anda dan teks lengkap halaman yang cocok dikirim ke penyedia embedding Anda (OpenAI secara bawaan) untuk menghitung embedding."
-
 msgid "Your settings could not be saved."
 msgstr ""
-
-msgid "Your share link is ready below."
-msgstr "Tautan berbagi Anda sudah siap di bawah."
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr ""

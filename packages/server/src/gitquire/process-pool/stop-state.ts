@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { pathOf, sendJson } from '../http-util.ts';
-import { isInternalRequest } from '../internal-request.ts';
+import { isDirectInternalRequest } from '../internal-request.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
 import { STOP_STATE_PATH, type StopState } from './pool.ts';
 
@@ -53,7 +53,7 @@ export function createStopStateRoute(
 ): (req: IncomingMessage, res: ServerResponse) => boolean {
   return (req, res) => {
     if (pathOf(req).path !== STOP_STATE_PATH) return false;
-    if (!isInternalRequest(req)) {
+    if (!isDirectInternalRequest(req)) {
       sendJson(res, 403, { error: 'internal-only' });
       return true;
     }

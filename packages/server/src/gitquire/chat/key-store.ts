@@ -1,6 +1,6 @@
-import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createSealer, type SealedText } from '../sealing.ts';
 import { CHAT_PROVIDERS, type ChatProvider } from './models.ts';
 
 const KEY_INFO = 'gitquire-ai-chat-keys-v1';
@@ -14,10 +14,7 @@ export interface StoredKeyInfo {
   unreadable?: boolean;
 }
 
-interface SealedKey {
-  iv: string;
-  tag: string;
-  data: string;
+interface SealedKey extends SealedText {
   hint: string;
   savedAt: string;
 }
@@ -87,9 +84,7 @@ export function createSealedKeyStore(
   secret: string,
 ): SealedKeyStore {
   if (secret.length < 32) throw new Error('The AI chat needs a session secret of 32+ characters.');
-  const masterKey = Buffer.from(
-    hkdfSync('sha256', Buffer.from(secret, 'utf8'), Buffer.alloc(0), KEY_INFO, 32),
-  );
+  const sealer = createSealer(secret, KEY_INFO);
 
   function readFile(owner: string): KeyFile {
     const file = fileOf(owner);
@@ -114,22 +109,12 @@ export function createSealedKeyStore(
     renameSync(temporary, file);
   }
 
-  function aad(owner: string, provider: ChatProvider): Buffer {
-    return Buffer.from(`${owner}:${provider}`, 'utf8');
+  function context(owner: string, provider: ChatProvider): string {
+    return `${owner}:${provider}`;
   }
 
   function open(owner: string, provider: ChatProvider, sealed: SealedKey): string | undefined {
-    try {
-      const decipher = createDecipheriv('aes-256-gcm', masterKey, Buffer.from(sealed.iv, 'base64'));
-      decipher.setAAD(aad(owner, provider));
-      decipher.setAuthTag(Buffer.from(sealed.tag, 'base64'));
-      return Buffer.concat([
-        decipher.update(Buffer.from(sealed.data, 'base64')),
-        decipher.final(),
-      ]).toString('utf8');
-    } catch {
-      return undefined;
-    }
+    return sealer.open(sealed, context(owner, provider));
   }
 
   return {
@@ -160,14 +145,8 @@ export function createSealedKeyStore(
       return readFile(owner)[provider]?.savedAt;
     },
     set(owner, provider, key, now = new Date()) {
-      const iv = randomBytes(12);
-      const cipher = createCipheriv('aes-256-gcm', masterKey, iv);
-      cipher.setAAD(aad(owner, provider));
-      const data = Buffer.concat([cipher.update(key, 'utf8'), cipher.final()]);
       const sealed: SealedKey = {
-        iv: iv.toString('base64'),
-        tag: cipher.getAuthTag().toString('base64'),
-        data: data.toString('base64'),
+        ...sealer.seal(key, context(owner, provider)),
         hint: keyHint(key),
         savedAt: now.toISOString(),
       };

@@ -91,7 +91,7 @@ describe('loopback bind discipline (server test sources)', () => {
 
   test('there are test files to scan (sanity)', () => {
     expect(files.length).toBeGreaterThan(0);
-    expect(files.some((f) => f.path.endsWith('share/publish.integration.test.ts'))).toBe(true);
+    expect(files.some((f) => f.path.endsWith('mcp-http.test.ts'))).toBe(true);
   });
 
   test('every .listen( call binds an explicit loopback host literal', () => {

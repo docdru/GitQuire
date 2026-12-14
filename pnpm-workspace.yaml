@@ -2,11 +2,6 @@ packages:
   - 'packages/*'
   - 'docs'
 
-packageExtensions:
-  '@hookform/resolvers@5':
-    peerDependencies:
-      zod: '^3.25.0 || ^4.0.0'
-
 engineStrict: true
 
 # Corepack selects packageManager. Avoid a second pnpm bootstrap and its env

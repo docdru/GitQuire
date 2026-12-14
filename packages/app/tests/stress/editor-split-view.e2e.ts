@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { afterEditorFocusSync, expect, test, waitForActiveProviderSynced } from './_helpers';
@@ -446,7 +446,7 @@ test.describe('vertical editor splits', () => {
     await page.goto(`/#/${docs[0].name}`);
     await waitForActiveProviderSynced(page);
     await expect(editorForDoc(page, docs[0].name)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Share doc' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Settings', exact: true })).toBeVisible();
 
     for (const doc of docs.slice(1)) {
       await page
@@ -1064,20 +1064,13 @@ test.describe('vertical editor splits', () => {
   test('keyboard split isolates source navigation and closing every tab leaves the empty state', async ({
     page,
     api,
-    workerServer,
   }) => {
     const suffix = testId();
     const first = `split-keyboard-a-${suffix}`;
     const second = `split-keyboard-b-${suffix}`;
-    mkdirSync(join(workerServer.contentDir, '.gitquire'), { recursive: true });
-    writeFileSync(
-      join(workerServer.contentDir, '.gitquire', 'config.yml'),
-      'contentRules:\n  markdownlint:\n    enabled: true\n',
-      'utf-8',
-    );
     await api.seedDocs([
       { name: first, markdown: `# First ${suffix}\n\nfirst body` },
-      { name: second, markdown: `# Second ${suffix}\n\n\tindented with a hard tab` },
+      { name: second, markdown: `# Second ${suffix}\n\nSee [[split-ghost-${suffix}]] here` },
     ]);
     await page.setViewportSize(WIDE_VIEWPORT);
     await page.goto(`/#/${first}`);
@@ -1123,7 +1116,7 @@ test.describe('vertical editor splits', () => {
           .locator('.cm-activeLine')
           .textContent(),
       )
-      .toContain('indented with a hard tab');
+      .toContain(`split-ghost-${suffix}`);
     expect(
       await sourceEditorForDoc(page, first)
         .locator('xpath=ancestor::*[contains(@class,"cm-editor")][1]')
@@ -1165,7 +1158,7 @@ test.describe('vertical editor splits', () => {
     await page.goto(`/#/${docs[0].name}`);
     await waitForActiveProviderSynced(page);
     await expect(editorForDoc(page, docs[0].name)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Share doc' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Settings', exact: true })).toBeVisible();
 
     for (const doc of docs.slice(1)) {
       await page

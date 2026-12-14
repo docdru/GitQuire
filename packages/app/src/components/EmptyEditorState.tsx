@@ -1,39 +1,21 @@
 import { DocumentListSuccessSchema, type TemplatesListSuccess } from '@gitquire/core/schemas/api';
-import { Trans, useLingui } from '@lingui/react/macro';
-import { Info } from 'lucide-react';
+import { useLingui } from '@lingui/react/macro';
 import { useEffect, useRef, useState } from 'react';
 import { CopyablePromptList } from '@/components/empty-state/CopyablePromptList';
 import { CreateView, FileCreationActions } from '@/components/empty-state/CreateView';
 import { EmptyStateHeader } from '@/components/empty-state/EmptyStateHeader';
 import { getEmptyStateCopy } from '@/components/empty-state/empty-state-copy';
 import { filterVisibleEntries } from '@/components/file-tree-utils';
-import { PackCardGrid } from '@/components/PackCardGrid';
-import { SeedDialog } from '@/components/SeedDialog';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { type AsyncState, useAllTemplates } from '@/hooks/use-folder-config';
 import { useIsEmbedded } from '@/hooks/use-is-embedded';
-import { emitCreateTopLevelFile } from '@/lib/create-file-events';
-import type { GqPackId } from '@/lib/desktop-bridge-types';
 import { subscribeToDocumentsChanged } from '@/lib/documents-events';
 import { fetchDocumentListShared } from '@/lib/documents-fetch';
 import { cn } from '@/lib/utils';
 
-export function EmptyEditorState({
-  agentsOpen = false,
-  onRageStreak,
-}: {
-  agentsOpen?: boolean;
-  onRageStreak?: () => void;
-}) {
+export function EmptyEditorState({ agentsOpen = false }: { agentsOpen?: boolean }) {
   const templatesState = useAllTemplates();
-  const [seedDialogOpen, setSeedDialogOpen] = useState(false);
-  const [seedDialogInitialPackId, setSeedDialogInitialPackId] = useState<GqPackId | undefined>(
-    undefined,
-  );
   const [documentCount, setDocumentCount] = useState<number | null>(null);
-  const [celebrateSignal, setCelebrateSignal] = useState(0);
   const documentCountResolvedRef = useRef(false);
-  const celebrateTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     let cancelled = false;
@@ -66,31 +48,11 @@ export function EmptyEditorState({
     return () => {
       cancelled = true;
       unsubscribe();
-      clearTimeout(celebrateTimerRef.current);
     };
   }, []);
 
-  function handleSeedApplied() {
-    clearTimeout(celebrateTimerRef.current);
-    celebrateTimerRef.current = setTimeout(() => setCelebrateSignal((prev) => prev + 1), 500);
-    fetchDocumentListShared()
-      .then(({ ok, body }) => {
-        if (!ok) return;
-        const success = DocumentListSuccessSchema.safeParse(body);
-        if (success.success) {
-          setDocumentCount(countEntries(success.data.documents));
-        }
-      })
-      .catch(() => {});
-  }
-
   const messageReady = documentCount !== null;
   const isOnboarding = documentCount === 0;
-
-  function handleDialogOpenChange(next: boolean) {
-    setSeedDialogOpen(next);
-    if (!next) setSeedDialogInitialPackId(undefined);
-  }
 
   if (agentsOpen) {
     return (
@@ -105,12 +67,7 @@ export function EmptyEditorState({
           )}
         >
           {messageReady ? (
-            <PanelEmptyState
-              templatesState={templatesState}
-              isOnboarding={isOnboarding}
-              celebrateSignal={celebrateSignal}
-              onRageStreak={onRageStreak}
-            />
+            <PanelEmptyState templatesState={templatesState} isOnboarding={isOnboarding} />
           ) : null}
         </div>
       </div>
@@ -125,31 +82,11 @@ export function EmptyEditorState({
       <div className="flex w-full flex-1 flex-col items-center px-4 @md/emptystate:px-10 @2xl/emptystate:px-16">
         {messageReady ? (
           isOnboarding ? (
-            <OnboardingView
-              onRageStreak={onRageStreak}
-              celebrateSignal={celebrateSignal}
-              onPackSelect={(packId) => {
-                setSeedDialogInitialPackId(packId);
-                setSeedDialogOpen(true);
-              }}
-            />
+            <OnboardingView templatesState={templatesState} />
           ) : (
-            <CreateView
-              templatesState={templatesState}
-              onRageStreak={onRageStreak}
-              celebrateSignal={celebrateSignal}
-              onAddStarterPack={() => {
-                setSeedDialogOpen(true);
-              }}
-            />
+            <CreateView templatesState={templatesState} />
           )
         ) : null}
-        <SeedDialog
-          open={seedDialogOpen}
-          onOpenChange={handleDialogOpenChange}
-          onSeedApplied={handleSeedApplied}
-          initialPackId={seedDialogInitialPackId}
-        />
       </div>
     </div>
   );
@@ -166,87 +103,30 @@ export function countEntries(
 function PanelEmptyState({
   templatesState,
   isOnboarding,
-  celebrateSignal,
-  onRageStreak,
 }: {
   templatesState: AsyncState<TemplatesListSuccess>;
   isOnboarding: boolean;
-  celebrateSignal: number;
-  onRageStreak?: () => void;
 }) {
   const { t } = useLingui();
   const isEmbedded = useIsEmbedded();
   const { title, subtitle } = getEmptyStateCopy({ isOnboarding, isEmbedded });
   return (
     <div className="flex w-full max-w-5xl flex-col gap-8">
-      <EmptyStateHeader
-        title={t(title)}
-        subtitle={t(subtitle)}
-        celebrateSignal={celebrateSignal}
-        onRageStreak={onRageStreak}
-      />
+      <EmptyStateHeader title={t(title)} subtitle={t(subtitle)} />
       <FileCreationActions templatesState={templatesState} compact />
     </div>
   );
 }
 
-function OnboardingView({
-  celebrateSignal,
-  onPackSelect,
-  onRageStreak,
-}: {
-  celebrateSignal: number;
-  onPackSelect: (packId: GqPackId) => void;
-  onRageStreak?: () => void;
-}) {
+function OnboardingView({ templatesState }: { templatesState: AsyncState<TemplatesListSuccess> }) {
   const { t } = useLingui();
   const isEmbedded = useIsEmbedded();
   const { title, subtitle } = getEmptyStateCopy({ isOnboarding: true, isEmbedded });
   return (
     <div className="flex w-full flex-col gap-10 py-12 max-w-5xl my-auto">
-      <EmptyStateHeader
-        title={t(title)}
-        subtitle={t(subtitle)}
-        celebrateSignal={celebrateSignal}
-        onRageStreak={onRageStreak}
-      />
+      <EmptyStateHeader title={t(title)} subtitle={t(subtitle)} />
       {isEmbedded ? <CopyablePromptList scenario="new-project" /> : null}
-      <div className="flex w-full flex-col gap-3">
-        <TemplateDivider label={t`Use a starter pack`} />
-        <PackCardGrid
-          onPackSelect={onPackSelect}
-          onCreateBlankFile={() => emitCreateTopLevelFile()}
-          collapsedPackIds={['okf', 'entity-vault']}
-        />
-      </div>
-    </div>
-  );
-}
-
-function TemplateDivider({ label }: { label: string }) {
-  const { t } = useLingui();
-  return (
-    <div className="flex items-center gap-1.5">
-      <span className="font-mono text-2xs uppercase tracking-wider text-muted-foreground whitespace-nowrap">
-        {label}
-      </span>
-      <Tooltip>
-        <TooltipTrigger
-          className="text-muted-foreground transition-colors hover:text-foreground"
-          aria-label={t`What is a starter pack?`}
-          data-testid="starter-pack-info"
-        >
-          <Info className="size-3.5" aria-hidden />
-        </TooltipTrigger>
-        <TooltipContent className="max-w-xs">
-          <p className="leading-relaxed wrap-break-word">
-            <Trans>
-              Ready-made folders and templates to get you started quickly. Select a pack to preview
-              what gets created, then add it to your project.
-            </Trans>
-          </p>
-        </TooltipContent>
-      </Tooltip>
+      <FileCreationActions templatesState={templatesState} />
     </div>
   );
 }

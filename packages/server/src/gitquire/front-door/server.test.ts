@@ -18,6 +18,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { AddableRepo, BotAccess, DoorHost, HostRepo, RepoAccess } from '../host/types.ts';
 import { createPersonTickets, type PersonTickets } from '../people/ticket.ts';
+import { createStatusEvents, type StatusEvents } from '../status/events.ts';
 import { ACCESS_TTL_MS, createWikiAccess } from './access.ts';
 import type { AllowedOwners } from './allowed-owners.ts';
 import { createAppFiles } from './app-files.ts';
@@ -114,6 +115,7 @@ interface Rig {
   gone: Set<number>;
   forgotten: string[];
   memory: { usedBytes: number; limitBytes: number };
+  events: StatusEvents;
   advance: (ms: number) => void;
 }
 
@@ -199,6 +201,7 @@ async function rig(
     now,
   });
   const memory = { usedBytes: 0, limitBytes: 1000 };
+  const events = createStatusEvents({ now });
   const processes = createWikiProcesses({
     memory: () => memory,
     dataDir: data,
@@ -210,6 +213,7 @@ async function rig(
     tokenSocket: () => '/tmp/none.sock',
     log: silentLog,
     bootstrap: async () => {},
+    events,
     now,
   });
   cleanup.push(() => processes.stopAll());
@@ -257,6 +261,7 @@ async function rig(
     ...(options.seen === undefined ? {} : { seen: options.seen }),
     ...(options.appFiles === undefined ? {} : { appFiles: options.appFiles }),
     wikiRemoved: (key) => forgotten.push(key),
+    events,
     log: silentLog,
     now,
     randomState: () => 'state-1',
@@ -288,6 +293,7 @@ async function rig(
     bot,
     forgotten,
     memory,
+    events,
     advance: (ms) => {
       time += ms;
     },
@@ -430,6 +436,15 @@ describe('front door', () => {
     expect(await api.json()).toEqual({ error: 'server-busy' });
     expect(r.processes.isRunning('github-2')).toBe(false);
     expect(r.processes.isRunning('github-1')).toBe(true);
+    expect(r.events.list().map(({ kind, wiki, text }) => ({ kind, wiki, text }))).toEqual([
+      {
+        kind: 'busy',
+        wiki: 'github-2',
+        text: 'Answered "server busy" to alice opening github/team/b.',
+      },
+      { kind: 'start', wiki: 'github-1', text: 'Started github/team/a in 0.0 s.' },
+    ]);
+    expect(r.events.busy()).toMatchObject({ today: 2, last7Days: 2 });
   });
 
   it('gives a person with one wiki "no wiki here" for the other, without naming it', async () => {
@@ -831,7 +846,6 @@ describe('wiki list and Add a wiki pages', () => {
     expect(mine).toContain('<a class="card" href="/w/github/team/b/">');
     expect(mine).toContain('<a class="card add" href="/add-wiki">');
     expect(mine).toContain('<p>Signed in as alice.</p><p>This server hosts wikis from team.</p>');
-    expect(mine).toContain('class="mascot"');
     const his = await (await get(r, '/', bob, { accept: 'text/html' })).text();
     expect(his).toContain('You have no wikis on this server yet.');
     expect(his).not.toContain('team/a');

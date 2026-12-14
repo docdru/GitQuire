@@ -64,7 +64,7 @@ import {
 
 const DESCRIPTION = [
   'Edit exactly one `document`, `folder`, or `template`: body find/replace OR metadata, never both in one call. Requires the Hocuspocus server.',
-  '`document: {path, find, replace, occurrence?}` edits body only; frontmatter-intersecting finds are rejected. occurrence selects a match (1 = first). `{path, frontmatter}` merge-patches metadata; null deletes a key.',
+  '`document: {path, find, replace, occurrence?}` edits body only; frontmatter-intersecting finds are rejected. occurrence selects a match (1 = first); links to a renamed heading update automatically. `{path, frontmatter}` merge-patches metadata; null deletes a key.',
   "`folder: {path, frontmatter}` patches metadata (no body). `template: {path: '<folder>/<name>', ...}` takes body find/replace/occurrence or frontmatter.",
   'Optional summary: one-line outcome ≤80 chars for any edit, persisted to git history; avoid secrets or PII.',
   'Follow nextStep (retry|re-read|none). merged-first, both-kept and projection-held landed: re-read, never retry. mermaid-parse-error: the edit landed; fix the fence.',

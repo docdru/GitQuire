@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import type { IncomingMessage } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -67,16 +67,9 @@ async function post(
 
 test('accepted config actions preserve their synchronous invalidation schedule', async () => {
   const signals: string[] = [];
-  const { contentDir, extension } = createRig({
+  const { extension } = createRig({
     signalChannel: (channel) => signals.push(channel),
   });
-
-  const markdown = await post(extension, '/api/lint/markdownlint-config', {
-    ruleId: 'MD012',
-    value: false,
-  });
-  expect(markdown.status).toBe(200);
-  expect(signals.splice(0)).toEqual(['lint-config']);
 
   const file = '.gitquire/schemas/signals.schema.json';
   const created = await post(extension, '/api/lint/frontmatter-schema', { file });
@@ -107,41 +100,10 @@ test('accepted config actions preserve their synchronous invalidation schedule',
     delete: true,
   });
   expect(idempotentDelete.status).toBe(200);
-  expect(signals.splice(0)).toEqual(['files', 'lint-config']);
-
-  writeFileSync(join(contentDir, '.markdownlint.json'), JSON.stringify({ MD012: false }));
-  const removed = await post(extension, '/api/lint/markdownlint-config', {
-    ruleId: 'MD012',
-    value: null,
-  });
-  expect(removed.status).toBe(200);
-  expect(signals.splice(0)).toEqual(['lint-config']);
-
-  const markdownNoop = await post(extension, '/api/lint/markdownlint-config', {
-    ruleId: 'MD012',
-    value: null,
-  });
-  expect(markdownNoop.status).toBe(200);
-  expect(signals).toEqual(['lint-config']);
+  expect(signals).toEqual(['files', 'lint-config']);
 });
 
 test('refused and failed config writes leave accepted-write invalidation silent', async () => {
-  const markdownSignals: string[] = [];
-  const markdownRig = createRig({
-    signalChannel: (channel) => markdownSignals.push(channel),
-  });
-  writeFileSync(
-    join(markdownRig.contentDir, '.markdownlint.cjs'),
-    'module.exports = { MD012: false };\n',
-  );
-  const declined = await post(markdownRig.extension, '/api/lint/markdownlint-config', {
-    ruleId: 'MD012',
-    value: true,
-  });
-  expect(declined.status).toBe(409);
-  expect(declined.body.type).toBe('urn:ok:error:config-not-writable');
-  expect(markdownSignals).toEqual([]);
-
   const frontmatterSignals: string[] = [];
   const frontmatterRig = createRig({
     signalChannel: (channel) => frontmatterSignals.push(channel),
@@ -152,20 +114,6 @@ test('refused and failed config writes leave accepted-write invalidation silent'
   expect(refused.status).toBe(409);
   expect(refused.body.type).toBe('urn:ok:error:config-not-writable');
   expect(frontmatterSignals).toEqual([]);
-
-  const markdownFailureSignals: string[] = [];
-  const markdownFailureRig = createRig({
-    signalChannel: (channel) => markdownFailureSignals.push(channel),
-  });
-  mkdirSync(join(markdownFailureRig.contentDir, '.markdownlint.json'));
-  const markdownFailure = await post(
-    markdownFailureRig.extension,
-    '/api/lint/markdownlint-config',
-    { ruleId: 'MD012', value: false },
-  );
-  expect(markdownFailure.status).toBe(500);
-  expect(markdownFailure.body.title).toBe('Failed to write markdownlint config.');
-  expect(markdownFailureSignals).toEqual([]);
 
   const frontmatterFailureSignals: string[] = [];
   const frontmatterFailureRig = createRig({
@@ -183,26 +131,6 @@ test('refused and failed config writes leave accepted-write invalidation silent'
 });
 
 test('saved config changes and invalidation survive an effective-config reread failure', async () => {
-  const markdownSignals: string[] = [];
-  const markdownRig = createRig({
-    getLinterBaseConfig: () => {
-      throw new Error('controlled reread failure');
-    },
-    signalChannel: (channel) => markdownSignals.push(channel),
-  });
-  const markdown = await post(markdownRig.extension, '/api/lint/markdownlint-config', {
-    ruleId: 'MD012',
-    value: false,
-  });
-  expect(markdown.status).toBe(500);
-  expect(markdown.body.title).toBe(
-    'The markdownlint rule was saved, but the effective config could not be re-read.',
-  );
-  expect(readFileSync(join(markdownRig.contentDir, '.markdownlint.json'), 'utf-8')).toContain(
-    '"MD012": false',
-  );
-  expect(markdownSignals).toEqual(['lint-config']);
-
   const frontmatterSignals: string[] = [];
   const frontmatterRig = createRig({
     getLinterBaseConfig: () => {

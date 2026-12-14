@@ -20,24 +20,3 @@ export interface DeviceErrorEvent {
 }
 
 export type AuthEvent = DeviceVerificationEvent | DeviceCompleteEvent | DeviceErrorEvent;
-
-type ClonePhase = 'receiving' | 'resolving' | 'checking' | 'init' | 'done' | string;
-
-export interface CloneProgressEvent {
-  type: 'progress';
-  phase: ClonePhase;
-  pct: number;
-}
-
-export interface CloneCompleteEvent {
-  type: 'complete';
-  port: number;
-  dir: string;
-}
-
-export interface CloneErrorEvent {
-  type: 'error';
-  message: string;
-}
-
-export type CloneEvent = CloneProgressEvent | CloneCompleteEvent | CloneErrorEvent;

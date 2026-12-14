@@ -80,22 +80,6 @@ describe('PRD-7260 — persisted config change reaches in-process consumers with
     await pollUntil(() => srv.instance.syncEngine?.getStatus().syncEnabled === true, 15_000);
   }, 90_000);
 
-  test('semantic search hot-applies search.semantic.enabled from a client patch', async () => {
-    const statusUrl = `http://127.0.0.1:${srv.port}/api/semantic-status`;
-
-    const before = await (await fetch(statusUrl)).json();
-    expect(before.enabled).toBe(false);
-
-    const result = binding.patch({ search: { semantic: { enabled: true } } });
-    expect(result.ok).toBe(true);
-
-    await pollUntil(async () => {
-      const res = await fetch(statusUrl);
-      const body = await res.json();
-      return body.enabled === true;
-    }, 15_000);
-  }, 90_000);
-
   test('attachment-folder admission hot-applies from a project config patch', async () => {
     const configPath = join(srv.contentDir, '.gitquire', 'config.yml');
     expect(srv.instance.contentFilter.isExcluded('assets/new.png')).toBe(true);

@@ -56,8 +56,6 @@ describe.skipIf(!popplerPresent)('PDF text in search', () => {
         ranking: undefined,
         scopes: undefined,
         limit: undefined,
-        semanticParam: false,
-        source: 'api',
       });
 
     await vi.waitFor(
@@ -78,8 +76,6 @@ describe.skipIf(!popplerPresent)('PDF text in search', () => {
       ranking: undefined,
       scopes: undefined,
       limit: undefined,
-      semanticParam: false,
-      source: 'api',
     });
     expect(names.results.map((row) => row.path)).toContain('r.pdf');
   });

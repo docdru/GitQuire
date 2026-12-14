@@ -27,12 +27,6 @@ vi.doMock('@/components/empty-state/empty-state-copy', () => ({
 vi.doMock('@/components/empty-state/CopyablePromptList', () => ({
   CopyablePromptList: () => <div data-testid="copyable-prompt-list" />,
 }));
-vi.doMock('@/components/PackCardGrid', () => ({
-  PackCardGrid: () => <div data-testid="pack-card-grid" />,
-}));
-vi.doMock('@/components/SeedDialog', () => ({
-  SeedDialog: () => null,
-}));
 vi.doMock('@/hooks/use-is-embedded', () => ({
   useIsEmbedded: () => false,
 }));
@@ -91,8 +85,6 @@ const { EmptyEditorState } = await import('./EmptyEditorState');
 
 const { subscribeToCreateTopLevelFile } = await import('@/lib/create-file-events');
 
-const { TooltipProvider } = await import('@/components/ui/tooltip');
-
 describe('EmptyEditorState file creation with session panels', () => {
   test.each([[[]], [['welcome']]])(
     'the document-list fixture satisfies the real success schema: %j',
@@ -101,14 +93,13 @@ describe('EmptyEditorState file creation with session panels', () => {
     },
   );
 
-  test('closed panels show the starter-pack action and both create paths, and no composer', async () => {
+  test('closed panels show both create paths and no composer', async () => {
     const onCreate = vi.fn();
     const unsubscribe = subscribeToCreateTopLevelFile(onCreate);
     try {
       render(<EmptyEditorState />);
       await screen.findByRole('region', { name: 'From template' });
       expect(screen.queryByTestId('create-prompt-composer')).toBeNull();
-      expect(screen.getByRole('button', { name: 'Add a starter pack' })).toBeTruthy();
 
       fireEvent.click(screen.getByRole('button', { name: templateRowName }));
       expect(onCreate).toHaveBeenLastCalledWith({
@@ -121,14 +112,18 @@ describe('EmptyEditorState file creation with session panels', () => {
     }
   });
 
-  test('closed panels on an empty project show the onboarding starter packs', async () => {
+  test('closed panels on an empty project show both create paths', async () => {
     fetchDocumentListShared.mockResolvedValue(documentListResult([]));
-    render(
-      <TooltipProvider>
-        <EmptyEditorState />
-      </TooltipProvider>,
-    );
-    expect(await screen.findByTestId('pack-card-grid')).toBeTruthy();
+    const onCreate = vi.fn();
+    const unsubscribe = subscribeToCreateTopLevelFile(onCreate);
+    try {
+      render(<EmptyEditorState />);
+      await screen.findByRole('region', { name: 'From template' });
+      fireEvent.click(screen.getByRole('button', { name: /or create a new file/ }));
+      expect(onCreate).toHaveBeenLastCalledWith({ initialDir: '' });
+    } finally {
+      unsubscribe();
+    }
   });
 
   describe('agents open', () => {
@@ -146,8 +141,6 @@ describe('EmptyEditorState file creation with session panels', () => {
         fireEvent.click(screen.getByRole('button', { name: /or create a new file/ }));
         expect(onCreate).toHaveBeenLastCalledWith({ initialDir: '' });
         expect(screen.queryByTestId('create-prompt-composer')).toBeNull();
-        expect(screen.queryByTestId('pack-card-grid')).toBeNull();
-        expect(screen.queryByRole('button', { name: 'Add a starter pack' })).toBeNull();
       } finally {
         unsubscribe();
       }

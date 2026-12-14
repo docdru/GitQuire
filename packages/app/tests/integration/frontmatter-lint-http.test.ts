@@ -11,10 +11,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   FrontmatterSchemasListSuccessSchema,
-  LintAuditResponseSchema,
   LintConfigResponseSchema,
-  LintDocResultSchema,
-  LintFixResultSchema,
+  ValidationAuditResponseSchema,
 } from '@gitquire/core';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { HARNESS_BOOT_TIMEOUT_MS } from './harness-boot-timeout';
@@ -126,11 +124,16 @@ function api(pathAndQuery: string): string {
   return `http://127.0.0.1:${server.port}${pathAndQuery}`;
 }
 
-describe('GET /api/lint — frontmatter diagnostics', () => {
+async function auditDoc(doc: string) {
+  const res = await fetch(api(`/api/audit?doc=${encodeURIComponent(doc)}`));
+  expect(res.status).toBe(200);
+  const body = ValidationAuditResponseSchema.parse(await res.json());
+  return { diagnostics: body.files.flatMap((file) => file.diagnostics), warnings: body.warnings };
+}
+
+describe('GET /api/audit?doc= — frontmatter diagnostics', () => {
   test('a matching doc reports the worked-example diagnostics', async () => {
-    const res = await fetch(api('/api/lint?doc=docs%2Fguide'));
-    expect(res.status).toBe(200);
-    const body = LintDocResultSchema.parse(await res.json());
+    const body = await auditDoc('docs/guide');
     const byCode = new Map(body.diagnostics.map((d) => [d.code, d]));
     const required = byCode.get('required');
     const enumViolation = byCode.get('enum');
@@ -143,27 +146,22 @@ describe('GET /api/lint — frontmatter diagnostics', () => {
   });
 
   test('a missing-required diagnostic carries frontmatterProperty across the wire', async () => {
-    const res = await fetch(api('/api/lint?doc=docs%2Fguide'));
-    expect(res.status).toBe(200);
-    const raw = (await res.json()) as { diagnostics: Array<Record<string, unknown>> };
-    const required = raw.diagnostics.find((d) => d.code === 'required');
+    const body = await auditDoc('docs/guide');
+    const required = body.diagnostics.find((d) => d.code === 'required');
     expect(required?.frontmatterScope).toBe('missing');
     expect(required?.frontmatterProperty).toBe('owner');
   });
 
   test('a doc excluded by the negated glob gets no frontmatter diagnostics', async () => {
-    const res = await fetch(api('/api/lint?doc=docs%2Findex'));
-    const body = LintDocResultSchema.parse(await res.json());
+    const body = await auditDoc('docs/index');
     expect(body.diagnostics.filter((d) => d.source === 'frontmatter')).toEqual([]);
   });
 
   test('a 2020-12 schema validates, including $defs/$ref and prefixItems', async () => {
-    const res = await fetch(api('/api/lint?doc=modern%2Fspec'));
-    expect(res.status).toBe(200);
-    const body = LintDocResultSchema.parse(await res.json());
+    const body = await auditDoc('modern/spec');
     const frontmatter = body.diagnostics.filter((d) => d.source === 'frontmatter');
 
-    expect(body.warnings?.some((w) => w.includes('modern.schema.json'))).toBe(false);
+    expect(body.warnings.some((w) => w.includes('modern.schema.json'))).toBe(false);
 
     const enumViolation = frontmatter.find((d) => d.code === 'enum');
     expect(enumViolation?.message).toContain('draft, review, published');
@@ -175,51 +173,33 @@ describe('GET /api/lint — frontmatter diagnostics', () => {
   });
 
   test('a 2019-09 schema validates, including $defs/$ref and dependentRequired', async () => {
-    const res = await fetch(api('/api/lint?doc=nineteen%2Fnote'));
-    expect(res.status).toBe(200);
-    const body = LintDocResultSchema.parse(await res.json());
+    const body = await auditDoc('nineteen/note');
     const frontmatter = body.diagnostics.filter((d) => d.source === 'frontmatter');
 
-    expect(body.warnings?.some((w) => w.includes('nineteen.schema.json'))).toBe(false);
+    expect(body.warnings.some((w) => w.includes('nineteen.schema.json'))).toBe(false);
     expect(frontmatter.map((d) => d.code).sort()).toEqual(['dependentRequired', 'pattern']);
 
     const pattern = frontmatter.find((d) => d.code === 'pattern');
     expect(pattern?.range.start.line).toBe(1);
   });
 
-  test('single-doc responses carry the schemaError on the additive warnings channel, never per-doc', async () => {
-    const res = await fetch(api('/api/lint?doc=docs%2Fguide'));
-    const body = LintDocResultSchema.parse(await res.json());
-    expect(body.warnings?.some((w) => w.includes('missing.schema.json'))).toBe(true);
+  test('single-doc responses carry the schemaError on the warnings channel, never per-doc', async () => {
+    const body = await auditDoc('docs/guide');
+    expect(body.warnings.some((w) => w.includes('missing.schema.json'))).toBe(true);
     expect(body.diagnostics.every((d) => !d.message.includes('missing.schema.json'))).toBe(true);
   });
 });
 
-describe('GET /api/lint/audit — aggregation + config channel', () => {
+describe('GET /api/audit — aggregation + config channel', () => {
   test('audit aggregates frontmatter diagnostics and dedupes schemaErrors into warnings', async () => {
-    const res = await fetch(api('/api/lint/audit?path=docs'));
+    const res = await fetch(api('/api/audit?path=docs'));
     expect(res.status).toBe(200);
-    const body = LintAuditResponseSchema.parse(await res.json());
+    const body = ValidationAuditResponseSchema.parse(await res.json());
     const guide = body.files.find((f) => f.file === 'docs/guide.md');
     expect(guide?.diagnostics.some((d) => d.source === 'frontmatter')).toBe(true);
     expect(body.files.find((f) => f.file === 'docs/index.md')).toBeUndefined();
     const schemaErrors = body.warnings.filter((w) => w.includes('missing.schema.json'));
     expect(schemaErrors).toHaveLength(1);
-  });
-});
-
-describe('POST /api/lint/fix — config channel', () => {
-  test('a schemaError reaches warnings when no content fix is available', async () => {
-    const res = await fetch(api('/api/lint/fix'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ docName: 'docs/guide', agentId: 'frontmatter-fix-agent' }),
-    });
-    expect(res.status).toBe(200);
-    const body = LintFixResultSchema.parse(await res.json());
-    expect(body.fixedCount).toBe(0);
-    expect(body.ran).toEqual(['frontmatter']);
-    expect(body.warnings?.some((warning) => warning.includes('missing.schema.json'))).toBe(true);
   });
 });
 

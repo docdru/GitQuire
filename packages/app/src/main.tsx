@@ -16,7 +16,6 @@ import { AppErrorBoundary } from '@/components/AppErrorBoundary';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { installClientFetchWrapper } from '@/lib/client-fetch';
-import { installContactEmailStore } from '@/lib/contact-email-store';
 import { wikiPrefix } from '@/lib/gitquire/wiki-prefix';
 import { i18n } from '@/lib/i18n';
 import { installClientLogForwarder } from '@/lib/install-client-log-forwarder';
@@ -26,7 +25,6 @@ import {
   shouldInstallColdMountInstrumentation,
 } from '@/lib/perf/cold-mount-instrumentation';
 import { requestStoragePersistence } from '@/lib/request-storage-persistence';
-import { installSubscribeCardStore } from '@/lib/subscribe-card-store';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import 'react-medium-image-zoom/dist/styles.css';
@@ -45,10 +43,6 @@ if (shouldInstallColdMountInstrumentation()) {
 if (import.meta.env.DEV || import.meta.env.MODE === 'test') {
   initWebVitals();
 }
-
-installSubscribeCardStore();
-
-installContactEmailStore();
 
 const queryClient = new QueryClient({
   defaultOptions: {

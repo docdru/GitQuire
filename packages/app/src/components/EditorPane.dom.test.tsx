@@ -82,7 +82,6 @@ vi.doMock('@/editor/DocumentContext', () => ({
     collabUrl: 'ws://test',
     activeProvider,
   }),
-  isBlobRunnerNewTabId: () => false,
 }));
 
 const promotePreviewTabMock = vi.fn(() => {});

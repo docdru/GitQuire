@@ -11,7 +11,6 @@ import type { LocalApiDispatch } from './http/local-api-dispatch.ts';
 import {
   type AgentIdentity,
   MCP_CONNECTION_ID_HEADER,
-  MCP_HOSTED_AGENT_HEADER,
   sanitizeClientName,
 } from './mcp/agent-identity.ts';
 import { installJsonSchemaDialect } from './mcp/json-schema-dialect.ts';
@@ -63,7 +62,6 @@ function createSessionServer(
   opts: McpHttpHandlerOptions,
   transport: StreamableHTTPServerTransport,
   forwardedConnectionId: string | undefined,
-  isHostedAgent: boolean,
 ): McpHttpSession {
   const config = opts.config;
   const server = new McpServer({
@@ -108,7 +106,6 @@ function createSessionServer(
     },
     config,
     identityRef,
-    isHostedAgent,
   });
 
   installJsonSchemaDialect(server);
@@ -190,20 +187,13 @@ export function createMcpHttpHandler(opts: McpHttpHandlerOptions): McpHttpHandle
         );
       }
 
-      const isHostedAgent = firstHeader(req.headers[MCP_HOSTED_AGENT_HEADER]) === '1';
-
       const transport = new StreamableHTTPServerTransport({
         maxRequestBodySize: MCP_MAX_REQUEST_BODY_BYTES,
         sessionIdGenerator: () => randomUUID(),
         enableJsonResponse: true,
         onsessioninitialized: async (newSessionId) => {
           try {
-            const session = createSessionServer(
-              opts,
-              transport,
-              forwardedConnectionId,
-              isHostedAgent,
-            );
+            const session = createSessionServer(opts, transport, forwardedConnectionId);
             if (owner !== undefined && forwardedConnectionId !== undefined) {
               bindAgentConnection(forwardedConnectionId, owner);
               session.ownerId = owner.id;

@@ -3,7 +3,6 @@ import { PrincipalSuccessSchema } from '@gitquire/core/schemas/api';
 import type { Principal } from '@gitquire/core/types/principal';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import { createContext, type ReactNode, use, useEffect, useRef, useState } from 'react';
-import { isDocPanelOnScreen } from '@/components/doc-panel-visibility';
 import type { ResolvedNavigationTarget } from '@/components/navigation-targets';
 import { docNameForNavigationTarget } from '@/components/navigation-targets';
 import { consumePrewarmClick } from '@/components/prewarm-correlation';
@@ -163,7 +162,6 @@ interface DocumentContextValue {
   activeNewTabId: string | null;
   isNewTabActive: boolean;
   openNewTab: () => void;
-  openBlobRunner: () => void;
   activateNewTab: (tabId: string) => void;
   closeNewTab: (tabId: string) => void;
   reopenClosedTab: () => void;
@@ -194,11 +192,6 @@ interface DocumentContextValue {
   retryCollab: () => void;
   contentRecycleNotice: ContentRecycleNotice | null;
   dismissContentRecycleNotice: () => void;
-  docPanelMode: 'doc' | 'agent';
-  docPanelAgentId: string | null;
-  docPanelExpandSignal: number;
-  openActivityPanel: (connectionId: string, targetDoc: string | null) => void;
-  closeActivityPanel: () => void;
 }
 
 export interface OpenTargetOptions {
@@ -267,23 +260,6 @@ function readInitialLocalTabSession() {
 }
 
 const NEW_TAB_PREFIX = 'new-tab:';
-
-const BLOB_RUNNER_NEW_TAB_PREFIX = 'new-tab:blob-runner:';
-
-export type NewTabSurface = 'files' | 'blob-runner';
-
-const NEW_TAB_PREFIX_BY_SURFACE: Record<NewTabSurface, string> = {
-  files: NEW_TAB_PREFIX,
-  'blob-runner': BLOB_RUNNER_NEW_TAB_PREFIX,
-};
-
-function newTabSurfaceOf(tabId: string): NewTabSurface {
-  if (isBlobRunnerNewTabId(tabId)) return 'blob-runner';
-  return 'files';
-}
-export function isBlobRunnerNewTabId(id: string | null | undefined): boolean {
-  return id?.startsWith(BLOB_RUNNER_NEW_TAB_PREFIX) ?? false;
-}
 
 function hashFromTabId(tabId: string): string {
   const tab = parseEditorTabId(tabId);
@@ -497,9 +473,6 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
   const restoreOutcomeRef = useRef<TabSessionRestoreOutcome>('unread');
   const [principal, setPrincipal] = useState<Principal | null>(null);
   const [systemProvider, setSystemProvider] = useState<HocuspocusProvider | null>(null);
-  const [docPanelMode, setDocPanelModeState] = useState<'doc' | 'agent'>('doc');
-  const [docPanelAgentId, setDocPanelAgentId] = useState<string | null>(null);
-  const [docPanelExpandSignal, setDocPanelExpandSignal] = useState<number>(0);
   const {
     collabUrl,
     terminal: collabTerminal,
@@ -1123,15 +1096,10 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
     openDocument(docName);
   };
 
-  function activateOrOpenSurfaceNewTab(paneId: EditorPaneId, surface: NewTabSurface) {
+  function activateOrOpenNewTab(paneId: EditorPaneId) {
     const pane = workspaceRef.current.panes.find((candidate) => candidate.id === paneId);
     if (!pane) return;
-    const activeOnSurface =
-      pane.activeNewTabId !== null && newTabSurfaceOf(pane.activeNewTabId) === surface
-        ? pane.activeNewTabId
-        : null;
-    const existingTabId =
-      activeOnSurface ?? pane.newTabIds.find((tabId) => newTabSurfaceOf(tabId) === surface);
+    const existingTabId = pane.activeNewTabId ?? pane.newTabIds[0];
     if (existingTabId) {
       updatePaneState(
         pane.id,
@@ -1146,7 +1114,7 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const nextNewTabId = `${NEW_TAB_PREFIX_BY_SURFACE[surface]}${nextNewTabOrdinalRef.current}`;
+    const nextNewTabId = `${NEW_TAB_PREFIX}${nextNewTabOrdinalRef.current}`;
     nextNewTabOrdinalRef.current += 1;
     commitWorkspace(
       transitionEditorWorkspace(workspaceRef.current, {
@@ -1208,11 +1176,6 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
 
   const activateTabById = (tabId: string) =>
     activateTabInPaneById(workspaceRef.current.focusedPaneId, tabId);
-
-  const openBlobRunner = () => {
-    revealEditor();
-    activateOrOpenSurfaceNewTab(workspaceRef.current.focusedPaneId, 'blob-runner');
-  };
 
   const openNewTabInPaneById = (paneId: EditorPaneId) => {
     const pane = workspaceRef.current.panes.find((candidate) => candidate.id === paneId);
@@ -1547,7 +1510,7 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
       const pane = focusedPane(workspaceRef.current);
       if (pane.activeNewTabId !== null) return;
       if (pane.openTabs.length === 0 && pane.newTabIds.length === 0) return;
-      activateOrOpenSurfaceNewTab(pane.id, 'files');
+      activateOrOpenNewTab(pane.id);
     },
     closeDocument: (docName: string) => {
       markTabSessionClosedDuringRestore();
@@ -1571,7 +1534,6 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
     activeNewTabId: surfacePane.activeNewTabId,
     isNewTabActive: surfacePane.activeNewTabId !== null,
     openNewTab: openNewTabById,
-    openBlobRunner,
     activateNewTab: (tabId: string) =>
       activateNewTabInPaneById(workspaceRef.current.focusedPaneId, tabId),
     closeNewTab: closeNewTabById,
@@ -1700,36 +1662,9 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
     dismissContentRecycleNotice: () => setContentRecycleNotice(null),
     collabLastError,
     retryCollab,
-    docPanelMode,
-    docPanelAgentId,
-    docPanelExpandSignal,
-    openActivityPanel: (connectionId: string, targetDoc: string | null) => {
-      if (!activeDocName && targetDoc) {
-        navigateToHash(hashFromDocName(targetDoc));
-        setDocPanelAgentId(connectionId);
-        setDocPanelModeState('agent');
-        setDocPanelExpandSignal((prev) => prev + 1);
-        return;
-      }
-      if (docPanelMode === 'agent' && docPanelAgentId === connectionId && isDocPanelOnScreen()) {
-        setDocPanelModeState('doc');
-        return;
-      }
-      setDocPanelAgentId(connectionId);
-      setDocPanelModeState('agent');
-      setDocPanelExpandSignal((prev) => prev + 1);
-    },
-    closeActivityPanel: () => {
-      setDocPanelModeState('doc');
-      setDocPanelAgentId(null);
-    },
   };
 
   return <DocumentContext value={value}>{children}</DocumentContext>;
-}
-
-export function useOpenBlobRunner(): (() => void) | null {
-  return use(DocumentContext)?.openBlobRunner ?? null;
 }
 
 export function useDocumentContext(): DocumentContextValue {

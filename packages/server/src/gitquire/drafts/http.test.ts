@@ -2,13 +2,13 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { join } from 'node:path';
 import { Duplex, Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { MCP_HOSTED_AGENT_HEADER } from '../../mcp/agent-identity.ts';
 import type { SessionUser } from '../access-gate.ts';
 import {
   INTERNAL_REQUEST_HEADER,
   internalRequestHeaders,
   isInternalRequest,
 } from '../internal-request.ts';
+import { ServerBusyError } from '../process-pool/memory.ts';
 import { runGitSync } from '../repo-bootstrap.ts';
 import {
   encodeProxiedUser,
@@ -195,14 +195,12 @@ describe('drafts HTTP', () => {
 
   it('refuses verdicts from assistants but takes them from people', async () => {
     await service.create(ALICE, 'Plan');
-    for (const header of [REVIEW_AGENT_HEADER, MCP_HOSTED_AGENT_HEADER]) {
-      const refused = await call('/api/gitquire/drafts/plan/review', {
-        method: 'POST',
-        body: { verdict: 'approved', note: '' },
-        headers: { [header]: '1' },
-      });
-      expect(refused.status).toBe(403);
-    }
+    const refused = await call('/api/gitquire/drafts/plan/review', {
+      method: 'POST',
+      body: { verdict: 'approved', note: '' },
+      headers: { [REVIEW_AGENT_HEADER]: '1' },
+    });
+    expect(refused.status).toBe(403);
     expect(service.get('plan')?.reviews).toEqual([]);
     signedIn = BOB;
     const given = await call('/api/gitquire/drafts/plan/review', {
@@ -587,5 +585,39 @@ describe('drafts HTTP behind the front door', () => {
     expect(proxiedUser(upstream)?.login).toBe('alice');
     expect(upstream.headers[FORWARDED_PREFIX_HEADER]).toBe('/w/team/wiki');
     expect(upstream.headers[FORWARDED_VIEW_HEADER]).toBeUndefined();
+  });
+
+  it('counts the busy answers it gives, and only those', async () => {
+    await service.create(ALICE, 'Plan');
+    let failure: Error = new ServerBusyError();
+    http = createDraftsHttp({
+      service,
+      instances: {
+        ...fakeInstances(repos),
+        ensure: async () => {
+          throw failure;
+        },
+      },
+      sessionUser: proxiedUser,
+      agentOwner: proxiedUser,
+      log: silentLog,
+    });
+    expect(http.busyAnswers()).toBe(0);
+    const json = await call('/api/documents', {
+      headers: fromFrontDoor({ [FORWARDED_VIEW_HEADER]: 'plan' }),
+    });
+    expect(json.status).toBe(503);
+    expect(json.json()).toMatchObject({ error: 'server-busy' });
+    const page = await call('/notes', {
+      headers: fromFrontDoor({ [FORWARDED_VIEW_HEADER]: 'plan', accept: 'text/html' }),
+    });
+    expect(page.status).toBe(503);
+    expect(http.busyAnswers()).toBe(2);
+    failure = new Error('clone failed');
+    const broken = await call('/api/documents', {
+      headers: fromFrontDoor({ [FORWARDED_VIEW_HEADER]: 'plan' }),
+    });
+    expect(broken.json()).toMatchObject({ error: 'draft-unavailable' });
+    expect(http.busyAnswers()).toBe(2);
   });
 });

@@ -3,6 +3,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { readProcRss } from '../status/proc-rss.ts';
 import { proxyRequest } from './forward.ts';
 import {
   createPrivateSocketDir,
@@ -88,6 +89,18 @@ describe('process pool', () => {
     const answer = await socketGet(socket, '/hello');
     expect(JSON.parse(answer.body)).toEqual({ url: '/hello', port: null, args: ['start'] });
     expect(children.isRunning('alpha')).toBe(true);
+  });
+
+  it('tells the pid of a child it holds, only while it holds it', async () => {
+    const children = pool();
+    const cwd = tempDir();
+    await children.ensure('alpha', async () => ({ cwd, env: { ...process.env } }));
+    const pid = children.pid('alpha');
+    expect(pid).toBeGreaterThan(1);
+    expect(readProcRss(Number(pid))).toBeGreaterThan(0);
+    expect(children.pid('nobody')).toBeUndefined();
+    await children.stop('alpha');
+    expect(children.pid('alpha')).toBeUndefined();
   });
 
   it('starts a child with the heap limit it was given', async () => {

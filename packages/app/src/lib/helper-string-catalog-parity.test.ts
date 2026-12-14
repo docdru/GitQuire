@@ -2,8 +2,6 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { formatContainerAriaLabel } from '@/editor/utils/editor-strings';
-import { presentPublishError, resolveNameCheckStatus } from '@/lib/share/publish-wizard';
-import { mapShareErrorToToast } from '@/lib/share/run-share-action';
 import { extractedMessages } from '../../scripts/lingui-message-origins.mjs';
 import { MIGRATED_MODULES } from './helper-string-catalog-parity.reads';
 
@@ -44,55 +42,6 @@ describe('every migrated helper module contributes its messages to the catalog',
 
 describe('helper messages round-trip to a catalog id with named placeholders', () => {
   const cases: ReadonlyArray<readonly [name: string, produce: () => string]> = [
-    ['share error: detached head', () => mapShareErrorToToast('detached-head')],
-    [
-      'share error: unpushed branch',
-      () => mapShareErrorToToast('branch-not-on-origin', '{branch}'),
-    ],
-    ['share error: no branch name', () => mapShareErrorToToast('branch-not-on-origin')],
-    ['share error: non-GitHub remote', () => mapShareErrorToToast('non-github-remote')],
-    ['share error: unshareable path', () => mapShareErrorToToast('invalid-path')],
-    ['share error: unsupported share URL', () => mapShareErrorToToast('unsupported-share-url')],
-    ['share error: no remote', () => mapShareErrorToToast('no-remote')],
-    [
-      'publish: repository name taken',
-      () => presentPublishError('name-conflict', '{owner}', '{name}').banner,
-    ],
-    [
-      'publish: organization needs SSO authorization',
-      () => presentPublishError('saml-sso', '{owner}', '{name}').banner,
-    ],
-    [
-      'publish: repository created but push failed',
-      () => presentPublishError('push-failed', '{owner}', '{name}').banner,
-    ],
-    [
-      'publish: GitHub connection expired',
-      () => presentPublishError('auth-required', '{owner}', '{name}').banner,
-    ],
-    [
-      'publish: project could not be prepared',
-      () => presentPublishError('init-failed', '{owner}', '{name}').banner,
-    ],
-    [
-      'publish: GitHub unreachable',
-      () => presentPublishError('network', '{owner}', '{name}').banner,
-    ],
-    [
-      'publish: no project open',
-      () => presentPublishError('no-project', '{owner}', '{name}').banner,
-    ],
-    [
-      'publish: name check could not authenticate',
-      () => {
-        const status = resolveNameCheckStatus(
-          { ok: false, error: 'auth-required' },
-          '{owner}',
-          '{name}',
-        );
-        return status.kind === 'error' ? status.banner : '';
-      },
-    ],
     [
       'editor: empty container label',
       () => formatContainerAriaLabel('{componentLabel}', undefined, 0),

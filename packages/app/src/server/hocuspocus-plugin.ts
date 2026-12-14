@@ -12,7 +12,6 @@ import {
   createCollaborationHost,
   createServer,
   getLogger,
-  makeLazyEmbeddingsKeyStore,
   releaseServerLock,
   updateServerLockPort,
 } from '@gitquire/server';
@@ -195,7 +194,6 @@ async function attachOkServer(
     gitEnabled: !isTestIsolated || gitEnabledForTest,
     enableTestRoutes: true,
     quiet: true,
-    embeddingsKeyStore: makeLazyEmbeddingsKeyStore(),
     capabilities: ['http', 'ws', 'ui'],
     ...(localOpCliArgs === undefined ? {} : { localOpCliArgs }),
   });

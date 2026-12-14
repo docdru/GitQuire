@@ -5,7 +5,6 @@ import { bootCompositionRig, rawRequest } from './composition-rig.test-helper.ts
 export async function bootArtifactAdmissionRig(root: string): Promise<BootedServer> {
   const server = await bootCompositionRig(root, { enableTestRoutes: true });
   await server.ready;
-  await server.generatedIndexSweepReady;
   return server;
 }
 

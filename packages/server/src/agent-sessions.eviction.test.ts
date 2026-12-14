@@ -5,8 +5,6 @@ import {
   type AgentDirectConnection,
   AgentSessionCapacityError,
   AgentSessionManager,
-  applyAgentMarkdownWrite,
-  applyAgentUndo,
 } from './agent-sessions.ts';
 import { getMetrics, resetMetrics } from './metrics.ts';
 
@@ -168,7 +166,7 @@ describe('LRU-idle eviction at the session cap', () => {
     await manager.closeAll();
   });
 
-  test('eviction runs the disconnect teardown spine: DC disconnected, UM destroyed, entry removed', async () => {
+  test('eviction runs the disconnect teardown spine: DC disconnected, entry removed', async () => {
     const manager = new AgentSessionManager(mockHocuspocus as never, {
       maxSessions: 1,
       minEvictableIdleMs: 0,
@@ -179,33 +177,6 @@ describe('LRU-idle eviction at the session cap', () => {
 
     expect(manager.hasSession('doc-victim.md', 'agent-teardown')).toBe(false);
     expect((victim.dc as unknown as { isDisconnected: () => boolean }).isDisconnected()).toBe(true);
-    expect(victim.um.undoStack.length).toBe(0);
-
-    await manager.closeAll();
-  });
-
-  test('undo after eviction fails cleanly: hasSession is false and a fresh session has no undo stack', async () => {
-    const manager = new AgentSessionManager(mockHocuspocus as never, {
-      maxSessions: 1,
-      minEvictableIdleMs: 0,
-    });
-
-    const session = await manager.getSession('doc-undo.md', 'agent-undo-evict');
-    session.dc.document.transact(() => {
-      applyAgentMarkdownWrite(session.dc.document, '# Before eviction\n', 'replace');
-    }, session.origin);
-    session.um.stopCapturing();
-    expect(session.um.undoStack.length).toBeGreaterThan(0);
-
-    await manager.getSession('doc-other.md', 'agent-undo-evict');
-
-    expect(manager.hasSession('doc-undo.md', 'agent-undo-evict')).toBe(false);
-
-    const fresh = await manager.getSession('doc-undo.md', 'agent-undo-evict');
-    expect(fresh).not.toBe(session);
-    expect(fresh.um.undoStack.length).toBe(0);
-    expect(applyAgentUndo(fresh, 'session')).toBe(false);
-    expect(fresh.dc.document.getText('source').toString()).toBe('# Before eviction\n');
 
     await manager.closeAll();
   });

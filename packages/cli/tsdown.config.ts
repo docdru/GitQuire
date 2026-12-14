@@ -53,7 +53,6 @@ const alwaysBundlePureJsDeps = [
   /^token-types(\/|$)/,
   /^uint8array-extras(\/|$)/,
   /^yaml(\/|$)/,
-  /^yazl(\/|$)/,
   // yjs must stay inlined in the standalone build (same no-node_modules
   // constraint as the rest of this list), and must stay EXTERNAL in the
   // library build below — see that config's `neverBundle`.

@@ -195,11 +195,6 @@ function expectTracksScroll(
 async function seed(api: ApiHelpers, page: Page, baseURL: string): Promise<string> {
   const docName = `outline-active-${randomUUID().slice(0, 8)}`;
   await api.createPage(`${docName}.md`);
-  await page.addInitScript(() => {
-    try {
-      localStorage.setItem('ok-acp-follow-file-v1', '0');
-    } catch {}
-  });
   await page.goto(`/#/${docName}`);
   await waitForActiveProviderSynced(page);
   await page.waitForSelector('.ProseMirror:not(.composer-prosemirror)');

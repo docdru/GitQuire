@@ -4,7 +4,6 @@ import { setImmediate as yieldToEventLoop } from 'node:timers/promises';
 import {
   AUDIT_EMPTY_SCOPE_WARNING,
   deriveValidationRunSources,
-  fixDocument,
   type LintDiagnostic,
   type LinterConfig,
   type LintPluginFailure,
@@ -107,35 +106,6 @@ export async function lintDoc(
   const diagnostics = await lintDocument(text, cfg, docRelPath, onPluginFailure);
   if (cacheKey !== null && failures.length === 0) cache?.set(cacheKey, diagnostics);
   return { file: docRelPath, diagnostics, ran, failures };
-}
-
-export async function lintAndFixSource(
-  opts: AuditOptions & {
-    docRelPath: string;
-    source: string;
-    onConfigProblem?: (problem: string) => void;
-  },
-): Promise<{
-  cfg: LinterConfig;
-  before: LintDiagnostic[];
-  fixed: string;
-  ran: LintPluginId[];
-  failures: LintPluginFailure[];
-}> {
-  const { projectDir, contentDir, baseConfig, docRelPath, source, onConfigProblem } = opts;
-  const cfg = resolveEffectiveLinterConfig(contentDir, baseConfig, {
-    docName: docRelPath,
-    projectDir,
-    onProblem: onConfigProblem,
-  });
-  const ran = deriveValidationRunSources(cfg, { mode: 'lint' });
-  const failures: LintPluginFailure[] = [];
-  const onPluginFailure = (failure: LintPluginFailure): void => {
-    failures.push(failure);
-  };
-  const before = await lintDocument(source, cfg, docRelPath, onPluginFailure);
-  const fixed = fixDocument(source, cfg, docRelPath, onPluginFailure);
-  return { cfg, before, fixed, ran, failures };
 }
 
 export function collectDocFiles(opts: {

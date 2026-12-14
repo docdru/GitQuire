@@ -29,6 +29,12 @@
       "types": "./dist/gitquire-comment-threads.d.mts",
       "default": "./dist/gitquire-comment-threads.mjs"
     },
+    "./gitquire/heading-renames": {
+      "@gitquire/source": "./src/gitquire/heading-renames.ts",
+      "development": "./src/gitquire/heading-renames.ts",
+      "types": "./dist/gitquire-heading-renames.d.mts",
+      "default": "./dist/gitquire-heading-renames.mjs"
+    },
     "./gitquire/typed-links": {
       "@gitquire/source": "./src/gitquire/typed-links.ts",
       "development": "./src/gitquire/typed-links.ts",
@@ -40,12 +46,6 @@
       "development": "./src/gitquire/view-block.ts",
       "types": "./dist/gitquire-view-block.d.mts",
       "default": "./dist/gitquire-view-block.mjs"
-    },
-    "./gitquire/mascot": {
-      "@gitquire/source": "./src/gitquire/mascot.ts",
-      "development": "./src/gitquire/mascot.ts",
-      "types": "./dist/gitquire-mascot.d.mts",
-      "default": "./dist/gitquire-mascot.mjs"
     },
     "./gitquire/naming": {
       "@gitquire/source": "./src/gitquire/naming.ts",
@@ -70,12 +70,6 @@
       "development": "./src/keepalive/keepalive.ts",
       "types": "./dist/keepalive.d.mts",
       "default": "./dist/keepalive.mjs"
-    },
-    "./acp/thread-protocol": {
-      "@gitquire/source": "./src/acp/thread-protocol.ts",
-      "development": "./src/acp/thread-protocol.ts",
-      "types": "./dist/acp-thread-protocol.d.mts",
-      "default": "./dist/acp-thread-protocol.mjs"
     },
     "./desktop-bridge": {
       "@gitquire/source": "./src/desktop-bridge.ts",
@@ -521,12 +515,6 @@
       "types": "./dist/search-workspace-search.d.mts",
       "default": "./dist/search-workspace-search.mjs"
     },
-    "./seed-plan-work": {
-      "@gitquire/source": "./src/seed-plan-work.ts",
-      "development": "./src/seed-plan-work.ts",
-      "types": "./dist/seed-plan-work.d.mts",
-      "default": "./dist/seed-plan-work.mjs"
-    },
     "./sync-paused-reason": {
       "@gitquire/source": "./src/sync-paused-reason.ts",
       "development": "./src/sync-paused-reason.ts",
@@ -701,7 +689,6 @@
     "src"
   ],
   "dependencies": {
-    "@agentclientprotocol/sdk": "^1.1.0",
     "@handlewithcare/remark-prosemirror": "0.1.5",
     "@opentelemetry/api": "^1.9.0",
     "@orama/orama": "^3.1.18",
@@ -727,14 +714,12 @@
     "decode-named-character-reference": "^1.3.0",
     "diff-match-patch": "^1.0.5",
     "ipaddr.js": "^2.3.0",
-    "markdownlint": "^0.41.0",
     "mdast-util-from-markdown": "^2.0.3",
     "mdast-util-math": "^3.0.0",
     "mdast-util-mdx": "3.0.0",
     "mdast-util-mdx-expression": "^2.0.1",
     "mdast-util-mdx-jsx": "3.2.0",
     "mdast-util-to-markdown": "^2.1.2",
-    "mdast-util-to-string": "^4.0.0",
     "micromark-extension-mdx": "2.1.0",
     "micromark-util-classify-character": "^2.0.1",
     "micromark-util-decode-numeric-character-reference": "^2.0.2",
@@ -753,10 +738,8 @@
     "remark-rehype": "^11.1.2",
     "remark-stringify": "^11.0.0",
     "unified": "^11.0.5",
-    "unified-lint-rule": "^3.0.0",
     "unist-util-visit": "^5.1.0",
     "vfile": "^6.0.0",
-    "vfile-message": "^4.0.3",
     "yaml": "^2.7.1",
     "yjs": "^13.6.30",
     "zod": "^4.6.7"
@@ -772,7 +755,6 @@
     "test:perf:regression": "node --import tsx tests/perf/run-regression-gate.ts",
     "test:health:unit": "vitest run tests/health/parse-health-gate.test.ts",
     "test:health": "node --import tsx tests/health/parse-health-gate.ts tests/health/baseline.json",
-    "generate:lint-catalog": "node --import tsx scripts/generate-markdownlint-catalog.ts && biome check --write src/markdown/lint/rule-catalog.generated.ts",
     "regen-schema-snapshot": "node --import tsx scripts/regen-schema-snapshot.ts"
   },
   "devDependencies": {

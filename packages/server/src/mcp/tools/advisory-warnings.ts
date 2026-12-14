@@ -7,6 +7,7 @@ import {
   type BrokenLinkSuppression,
   BrokenLinkSuppressionSchema,
   type DiskEditReconciledWarning,
+  type HeadingLinksWarning,
   isReconcileMergeOutcome,
   isWriteWarningKind,
   type LinkCheckDeferredWarning,
@@ -78,11 +79,26 @@ function linkCheckDeferredEntries(warnings: AdvisoryWarning[]): LinkCheckDeferre
   return warnings.filter((w): w is LinkCheckDeferredWarning => w.kind === 'link-check-deferred');
 }
 
+const HEADING_LINK_KINDS: ReadonlySet<string> = new Set<HeadingLinksWarning['kind']>([
+  'heading-links-updated',
+  'heading-links-missing',
+  'heading-links-not-updated',
+]);
+
+function headingLinkEntries(warnings: AdvisoryWarning[]): HeadingLinksWarning[] {
+  return warnings.filter((w): w is HeadingLinksWarning => HEADING_LINK_KINDS.has(w.kind));
+}
+
+function formatHeadingLinkLine(d: HeadingLinksWarning): string {
+  return d.kind === 'heading-links-updated' ? d.message : `⚠ ${d.message}`;
+}
+
 const RELAYED_KINDS: ReadonlySet<string> = new Set<string>([
   ...WRITE_WARNING_KINDS,
   'mermaid-parse-error',
   'lint-violation',
   'link-check-deferred',
+  ...HEADING_LINK_KINDS,
 ]);
 
 function unrecognizedEntries(warnings: AdvisoryWarning[]): AdvisoryWarning[] {
@@ -112,6 +128,7 @@ export function formatAdvisoryLines(warnings: AdvisoryWarning[]): string[] {
   if (render.length > 0) lines.push(formatRenderWarningsLine(render));
   lines.push(...lintEntries(warnings).map(formatLintLine));
   lines.push(...linkCheckDeferredEntries(warnings).map((d) => `⚠ ${d.message}`));
+  lines.push(...headingLinkEntries(warnings).map(formatHeadingLinkLine));
   lines.push(...unrecognizedEntries(warnings).map(formatUnrecognizedLine));
   return lines;
 }
@@ -126,6 +143,7 @@ export function formatAdvisoryBriefs(warnings: AdvisoryWarning[]): string[] {
       '⚠ Links not checked yet: the link index is still building or busy (see warnings).',
     );
   }
+  briefs.push(...headingLinkEntries(warnings).map(formatHeadingLinkLine));
   briefs.push(...unrecognizedEntries(warnings).map(formatUnrecognizedBrief));
   return briefs;
 }

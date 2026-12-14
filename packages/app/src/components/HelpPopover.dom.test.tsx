@@ -75,13 +75,6 @@ describe('HelpPopover runtime behavior', () => {
     expect(within(dialog).getByRole('navigation', { name: 'Community' })).not.toBeNull();
   });
 
-  test('omits the desktop-only Report a bug action in the web host', async () => {
-    await renderOpenHelpPopover();
-
-    const nav = screen.getByRole('navigation', { name: 'Resources' });
-    expect(within(nav).queryByRole('button', { name: 'Report a bug' })).toBeNull();
-  });
-
   test('renders Resources links in the required order', async () => {
     await renderOpenHelpPopover();
 
@@ -119,13 +112,6 @@ describe('HelpPopover runtime behavior', () => {
         hasIcon: true,
       },
     ]);
-  });
-
-  test('does not advertise the hidden game', async () => {
-    await renderOpenHelpPopover();
-
-    const nav = screen.getByRole('navigation', { name: 'Resources' });
-    expect(within(nav).queryByRole('button', { name: 'Blob Run' })).toBeNull();
   });
 
   test('shows the fetched GitHub star count on the GitHub row', async () => {

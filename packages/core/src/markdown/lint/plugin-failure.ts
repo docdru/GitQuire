@@ -2,7 +2,7 @@ import type { LintPluginId } from './types.ts';
 
 export interface LintPluginFailure {
   source: LintPluginId;
-  phase: 'lint' | 'fix';
+  phase: 'lint';
   docName?: string;
   message: string;
 }

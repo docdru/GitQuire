@@ -37,10 +37,6 @@ const PARSER_MUTATION_SOURCES: readonly ParserMutationSource[] = [
   },
 ];
 
-const MUTATING_PARSER_RESERVATIONS: ReadonlySet<string> = new Set(
-  PARSER_MUTATION_SOURCES.flatMap(({ reservations }) => reservations.map(({ to }) => to)),
-);
-
 function protectWithMutationSource(
   protectedSource: string,
   mutationSource: ParserMutationSource,
@@ -55,8 +51,4 @@ function protectWithMutationSource(
 
 export function protectParserSource(source: string): string {
   return PARSER_MUTATION_SOURCES.reduce(protectWithMutationSource, source);
-}
-
-export function isMutatingParserReservation(value: string): boolean {
-  return MUTATING_PARSER_RESERVATIONS.has(value);
 }

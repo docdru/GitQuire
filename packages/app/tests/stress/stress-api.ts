@@ -34,19 +34,6 @@ async function agentWriteMd(markdown: string, docName = 'test-doc'): Promise<voi
   if (!res.ok) throw new Error(`agent-write-md failed: ${res.status}`);
 }
 
-async function agentUndo(
-  connectionId: string,
-  docName = 'test-doc',
-  scope: 'last' | 'session' = 'last',
-): Promise<{ ok: boolean }> {
-  const res = await fetch(`${BASE}/api/agent-undo`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ connectionId, docName, scope }),
-  });
-  return res.ok ? { ok: true } : { ok: false };
-}
-
 function createProvider(): { provider: HocuspocusProvider; doc: Y.Doc; destroy: () => void } {
   const doc = new Y.Doc();
   const provider = new HocuspocusProvider({
@@ -139,28 +126,6 @@ async function runS1(tier: Tier, doc: Y.Doc): Promise<void> {
   }
 }
 
-async function runS3(tier: Tier, doc: Y.Doc): Promise<void> {
-  const N = tier.lines >= 10000 ? 3 : 5;
-  const connectionId = 'agent-stress-s3';
-
-  for (let i = 0; i < N; i++) {
-    const content = generateMarkdown(tier.lines);
-    await agentWriteMd(`${content}\n\n## API Write ${i + 1}\n`);
-    await wait(1000);
-  }
-
-  for (let i = 0; i < N; i++) {
-    await agentUndo(connectionId, 'test-doc', 'last');
-    await wait(500);
-  }
-
-  const ytext = doc.getText('source');
-  const text = ytext.toString();
-  if (text.includes('API Write')) {
-    throw new Error('Y.Text still contains agent content after full undo chain');
-  }
-}
-
 async function runS5(tier: Tier, doc: Y.Doc): Promise<void> {
   for (let i = 0; i < 5; i++) {
     const content = generateMarkdown(tier.lines);
@@ -203,10 +168,6 @@ async function main(): Promise<void> {
 
   for (const tier of TIERS) {
     await runScenario('S1-propagation', tier, (doc) => runS1(tier, doc));
-  }
-
-  for (const tier of TIERS) {
-    await runScenario('S3-undo-chain', tier, (doc) => runS3(tier, doc));
   }
 
   for (const tier of TIERS) {

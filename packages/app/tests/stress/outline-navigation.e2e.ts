@@ -36,11 +36,6 @@ const DOC = [
 async function seedDoc(api: ApiHelpers, page: Page, baseURL: string): Promise<string> {
   const docName = `outline-${randomUUID().slice(0, 8)}`;
   await api.createPage(`${docName}.md`);
-  await page.addInitScript(() => {
-    try {
-      localStorage.setItem('ok-acp-follow-file-v1', '0');
-    } catch {}
-  });
   await page.goto(`/#/${docName}`);
   await page.waitForFunction(() => Boolean(window.__activeProvider?.isSynced), null, {
     timeout: 15_000,
@@ -227,11 +222,6 @@ const DOC_WITH_FENCED_HASH_COMMENT = [
 async function seedFencedDoc(api: ApiHelpers, page: Page, baseURL: string): Promise<string> {
   const docName = `outline-fence-${randomUUID().slice(0, 8)}`;
   await api.createPage(`${docName}.md`);
-  await page.addInitScript(() => {
-    try {
-      localStorage.setItem('ok-acp-follow-file-v1', '0');
-    } catch {}
-  });
   await page.goto(`/#/${docName}`);
   await page.waitForFunction(() => Boolean(window.__activeProvider?.isSynced), null, {
     timeout: 15_000,

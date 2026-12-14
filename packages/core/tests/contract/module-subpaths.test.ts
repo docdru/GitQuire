@@ -52,7 +52,7 @@ import * as frontmatterDiffSubpath from '@gitquire/core/frontmatter-diff';
 import * as gitWorktreeInventoryModelSubpath from '@gitquire/core/git/worktree-inventory-model';
 import * as gitWorktreeSelectorModelSubpath from '@gitquire/core/git/worktree-selector-model';
 import * as gitquireCommentThreadsSubpath from '@gitquire/core/gitquire/comment-threads';
-import * as gitquireMascotSubpath from '@gitquire/core/gitquire/mascot';
+import * as gitquireHeadingRenamesSubpath from '@gitquire/core/gitquire/heading-renames';
 import * as gitquireNamingSubpath from '@gitquire/core/gitquire/naming';
 import * as gitquirePdfEmbedSubpath from '@gitquire/core/gitquire/pdf-embed';
 import * as gitquireTypedLinksSubpath from '@gitquire/core/gitquire/typed-links';
@@ -79,7 +79,6 @@ import * as registryTypesSubpath from '@gitquire/core/registry/types';
 import * as schemasApiSubpath from '@gitquire/core/schemas/api';
 import * as schemasCc1Subpath from '@gitquire/core/schemas/cc1';
 import * as searchWorkspaceSearchSubpath from '@gitquire/core/search/workspace-search';
-import * as seedPlanWorkSubpath from '@gitquire/core/seed-plan-work';
 import * as serverBarrel from '@gitquire/core/server';
 import * as syncPausedReasonSubpath from '@gitquire/core/sync-paused-reason';
 import * as themeBase16Subpath from '@gitquire/core/theme/base16';
@@ -117,7 +116,6 @@ const PRE_EXISTING_KEYS = [
   './git-repository',
   './server',
   './keepalive',
-  './acp/thread-protocol',
   './desktop-bridge',
 ];
 
@@ -173,7 +171,7 @@ const MODULE_SUBPATHS: Record<string, object> = {
   './git/worktree-inventory-model': gitWorktreeInventoryModelSubpath,
   './git/worktree-selector-model': gitWorktreeSelectorModelSubpath,
   './gitquire/comment-threads': gitquireCommentThreadsSubpath,
-  './gitquire/mascot': gitquireMascotSubpath,
+  './gitquire/heading-renames': gitquireHeadingRenamesSubpath,
   './gitquire/naming': gitquireNamingSubpath,
   './gitquire/pdf-embed': gitquirePdfEmbedSubpath,
   './gitquire/typed-links': gitquireTypedLinksSubpath,
@@ -200,7 +198,6 @@ const MODULE_SUBPATHS: Record<string, object> = {
   './schemas/api': schemasApiSubpath,
   './schemas/cc1': schemasCc1Subpath,
   './search/workspace-search': searchWorkspaceSearchSubpath,
-  './seed-plan-work': seedPlanWorkSubpath,
   './sync-paused-reason': syncPausedReasonSubpath,
   './theme/base16': themeBase16Subpath,
   './theme/theme-plugins': themeThemePluginsSubpath,

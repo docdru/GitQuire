@@ -9,8 +9,8 @@ import {
   subscribeToValidationStore,
 } from './validation-store';
 
-const lintWarning = { severity: 'warning', source: 'markdownlint' };
-const lintError = { severity: 'error', source: 'markdownlint' };
+const lintWarning = { severity: 'warning', source: 'frontmatter' };
+const lintError = { severity: 'error', source: 'frontmatter' };
 const deadLink = { severity: 'error', source: 'links' };
 
 beforeEach(() => {

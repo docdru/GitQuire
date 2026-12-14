@@ -10,10 +10,6 @@ export const PAIRED_INTAKE_DETECTION: Record<string, PairedIntakeDetectionEntry>
     mode: 'detect',
     why: 'An agent write can race un-propagated WYSIWYG content; the pre-write baseline excludes the write itself, so only a never-propagated keystroke trips.',
   },
-  'agent-undo': {
-    mode: 'detect',
-    why: 'The Observer-B agent-undo derive; the pre-undo baseline excludes the undo’s own removal, so only a never-propagated keystroke trips.',
-  },
   'file-watcher': {
     mode: 'detect',
     why: 'An external disk write overwriting a dirty open doc drops un-propagated content; the pre-write baseline excludes the incoming change itself.',
@@ -29,10 +25,6 @@ export const PAIRED_INTAKE_DETECTION: Record<string, PairedIntakeDetectionEntry>
   'park-snapshot': {
     mode: 'suppress',
     why: 'A read-only snapshot capture that makes no Y.Doc mutation, so no content can be lost.',
-  },
-  'generated-index': {
-    mode: 'suppress',
-    why: 'A rebuild of a file OK authors: its content is derived from the other documents, and replacing a hand edit is the stated contract of generating it, not a loss.',
   },
 };
 

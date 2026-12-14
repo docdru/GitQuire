@@ -1,20 +1,16 @@
-import type { CopyImageRequest, CopyImageResult } from '@gitquire/core/desktop-bridge';
+interface CopyImageRequest {
+  readonly src: string;
+}
 
 export type CopyImageOutcome =
-  | { ok: true; via: 'desktop' | 'browser'; desktopFailure?: CopyImageDesktopFailure }
+  | { ok: true }
   | {
       ok: false;
       reason: 'clipboard-unavailable' | 'fetch-failed' | 'write-error';
       detail: string;
-      desktopFailure?: CopyImageDesktopFailure;
     };
 
-type CopyImageDesktopFailure =
-  | Extract<CopyImageResult, { ok: false }>
-  | { ok: false; reason: 'bridge-threw'; detail: string };
-
 export interface CopyImageEnv {
-  readonly desktopCopyImage: ((request: CopyImageRequest) => Promise<CopyImageResult>) | null;
   readonly writeClipboard: ((items: ClipboardItem[]) => Promise<void>) | null;
   readonly createClipboardItem: (items: Record<string, Blob>) => ClipboardItem;
   readonly fetch: typeof fetch;
@@ -23,24 +19,6 @@ export interface CopyImageEnv {
 export async function copyImage(
   request: CopyImageRequest,
   env: CopyImageEnv = browserCopyImageEnv(),
-): Promise<CopyImageOutcome> {
-  let desktopFailure: CopyImageDesktopFailure | undefined;
-  if (env.desktopCopyImage) {
-    try {
-      const result = await env.desktopCopyImage(request);
-      if (result.ok) return { ok: true, via: 'desktop' };
-      desktopFailure = result;
-    } catch (err) {
-      desktopFailure = { ok: false, reason: 'bridge-threw', detail: errorMessage(err) };
-    }
-  }
-  const outcome = await copyImageInBrowser(request, env);
-  return desktopFailure ? { ...outcome, desktopFailure } : outcome;
-}
-
-async function copyImageInBrowser(
-  request: CopyImageRequest,
-  env: CopyImageEnv,
 ): Promise<CopyImageOutcome> {
   if (!env.writeClipboard) {
     return {
@@ -63,13 +41,12 @@ async function copyImageInBrowser(
   } catch (err) {
     return { ok: false, reason: 'write-error', detail: errorMessage(err) };
   }
-  return { ok: true, via: 'browser' };
+  return { ok: true };
 }
 
 function browserCopyImageEnv(): CopyImageEnv {
   const clipboard = typeof navigator === 'undefined' ? undefined : navigator.clipboard;
   return {
-    desktopCopyImage: null,
     writeClipboard: clipboard?.write ? (items) => clipboard.write(items) : null,
     createClipboardItem: (items) => new ClipboardItem(items),
     fetch: (input, init) => fetch(input, init),

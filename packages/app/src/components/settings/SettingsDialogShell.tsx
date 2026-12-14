@@ -19,7 +19,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useDocumentContext } from '@/editor/DocumentContext';
 import type { ConfigContextValue } from '@/lib/config-context';
 import { useConfigContext } from '@/lib/config-provider';
-import { isFileProtocolPage } from '@/lib/file-protocol-page';
 import { useGitQuireFeatures } from '@/lib/gitquire/features';
 import { withoutHiddenSettings } from '@/lib/gitquire/settings-visibility';
 import { subscribeToSettingsSection } from '@/lib/use-settings-route';
@@ -115,8 +114,6 @@ function SettingsDialogFrame({
   const [activeId, setActiveId] = useState(resolveSectionId(initialSection ?? 'preferences'));
   const [searchQuery, setSearchQuery] = useState('');
   const [fieldFlash, setFieldFlash] = useState<{ path: string } | null>(null);
-  const [ruleQuery, setRuleQuery] = useState<{ query: string; nonce: number } | null>(null);
-  const navNonceRef = useRef(0);
   const contentRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -199,8 +196,6 @@ function SettingsDialogFrame({
 
   const themeEnabled = merged?.appearance?.colorThemeEnabled !== false;
 
-  const isFileProtocolRenderer = isFileProtocolPage();
-
   const declaredGroups: SidebarGroup[] = [
     {
       id: 'agents',
@@ -272,17 +267,6 @@ function SettingsDialogFrame({
                 t({ message: 'git host', context: 'settings search keyword' }),
               ],
             },
-            {
-              id: 'host-tokens',
-              label: t`Other Git hosts`,
-              anchor: 'section:host-tokens',
-              keywords: [
-                t({ message: 'token', context: 'settings search keyword' }),
-                t({ message: 'GitLab', context: 'settings search keyword' }),
-                t({ message: 'Bitbucket', context: 'settings search keyword' }),
-                t({ message: 'git host', context: 'settings search keyword' }),
-              ],
-            },
           ] satisfies SidebarSubsection[],
         },
         { id: 'user-plugins-manage', label: t`Plugins` },
@@ -310,27 +294,17 @@ function SettingsDialogFrame({
           ] satisfies SidebarSubsection[],
         },
         {
-          id: 'search',
-          label: t`Search`,
-          subsections: [
-            {
-              id: 'performance',
-              label: t`Embedding request settings`,
-              anchor: 'search.semantic.maxBatchSize',
-              keywords: [
-                t({ message: 'batch', context: 'settings search keyword' }),
-                t({ message: 'characters', context: 'settings search keyword' }),
-                t({ message: 'timeout', context: 'settings search keyword' }),
-                t({ message: 'embeddings', context: 'settings search keyword' }),
-                t({ message: 'requests', context: 'settings search keyword' }),
-                t({ message: 'performance', context: 'settings search keyword' }),
-                'Ollama',
-              ],
-            },
-          ] satisfies SidebarSubsection[],
+          id: 'chat-notifications',
+          label: t`Chat notifications`,
+          keywords: [
+            'Slack',
+            'Teams',
+            'Discord',
+            'Mattermost',
+            t({ message: 'webhook', context: 'settings search keyword' }),
+          ],
         },
         { id: 'plugins-manage', label: t`Plugins` },
-        ...(isFileProtocolRenderer ? [] : [{ id: 'link-previews', label: t`Link previews` }]),
         { id: 'project-templates', label: t`Templates` },
         { id: 'okignore', label: t`Ignore patterns` },
       ],
@@ -359,13 +333,9 @@ function SettingsDialogFrame({
   const searchEntries = buildSettingsSearchIndex({ groups, translate: t });
 
   function handleNavigate(entry: SettingsSearchEntry) {
-    navNonceRef.current += 1;
-    const nonce = navNonceRef.current;
     setActiveId(entry.sectionId);
     if (entry.kind === 'field' && entry.targetField) {
       setFieldFlash({ path: entry.targetField });
-    } else if (entry.kind === 'rule' && entry.ruleId) {
-      setRuleQuery({ query: entry.ruleId, nonce });
     }
     setSearchQuery('');
   }
@@ -419,7 +389,6 @@ function SettingsDialogFrame({
                 userLoadFailed={userLoadFailed === true}
                 okignoreBinding={okignoreBinding}
                 okignoreSynced={okignoreSynced}
-                markdownlintRuleQuery={ruleQuery}
               />
             </Suspense>
           </SettingsDialogErrorBoundary>
@@ -456,7 +425,6 @@ function SettingsSidebar({
       : entries.filter((entry) => matchesCommandQuery(entry.label, query, entry.keywords));
   const sectionResults = results.filter((entry) => entry.kind === 'section');
   const fieldResults = results.filter((entry) => entry.kind === 'field');
-  const ruleResults = results.filter((entry) => entry.kind === 'rule');
 
   return (
     <nav
@@ -498,18 +466,6 @@ function SettingsSidebar({
             {fieldResults.length > 0 ? (
               <CommandGroup heading={t`Settings`}>
                 {fieldResults.map((entry) => (
-                  <SettingsSearchResultItem
-                    key={entry.id}
-                    entry={entry}
-                    query={query}
-                    onNavigate={onNavigate}
-                  />
-                ))}
-              </CommandGroup>
-            ) : null}
-            {ruleResults.length > 0 ? (
-              <CommandGroup heading={t`markdownlint rules`}>
-                {ruleResults.map((entry) => (
                   <SettingsSearchResultItem
                     key={entry.id}
                     entry={entry}

@@ -84,7 +84,6 @@ describe('AuthModal host probe refusal', () => {
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
     expect(toastErrorCalls).toEqual(['GitHub sign-in is unavailable for this host.']);
     expect(screen.queryByText('Starting sign-in flow')).toBeNull();
-    expect(screen.queryByText('Create a token on gitlab.example.com')).toBeNull();
   });
 
   test('a probe that throws falls through to the sign-in flow instead of closing', async () => {
@@ -109,7 +108,7 @@ describe('AuthModal host probe refusal', () => {
     expect(toastErrorCalls).toEqual([]);
   });
 
-  test('an enterprise host probe still reaches the token step', async () => {
+  test('an enterprise host probe reaches the enterprise sign-in step', async () => {
     const onOpenChange = renderModal(async () => ({
       authenticated: false,
       host: 'ghe.example.com',
@@ -158,7 +157,7 @@ describe('AuthModal host probe refusal', () => {
     }
   });
 
-  test('an enterprise answer arriving after the timeout does not switch to the token step', async () => {
+  test('an enterprise answer arriving after the timeout does not switch to the enterprise step', async () => {
     vi.useFakeTimers();
     try {
       let answer: ((status: AuthQueryStatus) => void) | undefined;

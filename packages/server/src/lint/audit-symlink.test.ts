@@ -9,13 +9,22 @@ let root: string;
 let outside: string;
 
 const SECRET = 'TOP-SECRET-OUTSIDE-CONTENT';
-const DOC_WITH_TAB = '# Title\n\n\tindented with a tab\n';
+const DOC_WITHOUT_TITLE = '# Title\n\nNo frontmatter.\n';
 
 const base: LinterConfig = {
   ...DEFAULT_LINTER_CONFIG,
   plugins: {
     ...DEFAULT_LINTER_CONFIG.plugins,
-    markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: true },
+    frontmatter: {
+      enabled: true,
+      schemas: [
+        {
+          file: 'title.schema.json',
+          key: 'title',
+          schema: { type: 'object', required: ['title'] },
+        },
+      ],
+    },
   },
 };
 
@@ -38,7 +47,7 @@ describe('lintDoc symlink containment', () => {
   });
 
   test('lints a symlink resolving inside the content dir', async () => {
-    writeFileSync(join(root, 'real.md'), DOC_WITH_TAB, 'utf-8');
+    writeFileSync(join(root, 'real.md'), DOC_WITHOUT_TITLE, 'utf-8');
     symlinkSync(join(root, 'real.md'), join(root, 'alias.md'));
     const result = await lintDoc({
       projectDir: root,
@@ -47,7 +56,7 @@ describe('lintDoc symlink containment', () => {
       docRelPath: 'alias.md',
     });
     expect(result.file).toBe('alias.md');
-    expect(result.diagnostics.some((d) => d.code === 'MD010')).toBe(true);
+    expect(result.diagnostics.some((d) => d.code === 'required')).toBe(true);
   });
 });
 
@@ -80,7 +89,7 @@ describe('auditProject symlink containment', () => {
 
   test('a scope through a symlinked dir resolving inside the content dir lints fine', async () => {
     mkdirSync(join(root, 'realdir'));
-    writeFileSync(join(root, 'realdir', 'doc.md'), DOC_WITH_TAB, 'utf-8');
+    writeFileSync(join(root, 'realdir', 'doc.md'), DOC_WITHOUT_TITLE, 'utf-8');
     symlinkSync(join(root, 'realdir'), join(root, 'aliasdir'));
     const audit = await auditProject({
       projectDir: root,

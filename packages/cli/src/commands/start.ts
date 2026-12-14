@@ -25,7 +25,6 @@ import {
   startedByFrontDoor,
 } from '@gitquire/server';
 import { Command, InvalidArgumentError, Option } from 'commander';
-import { makeLazyEmbeddingsKeyStore } from '../auth/embeddings-key-store.ts';
 import { detectGh, detectGhAccounts } from '../auth/gh-detect.ts';
 import { makeLazyProbeTokenStore } from '../auth/token-store.ts';
 import { PACKAGE_VERSION } from '../constants.ts';
@@ -234,7 +233,6 @@ export async function bootStartServer(opts: BootStartServerOptions): Promise<Boo
   }
 
   const tokenStore = makeLazyProbeTokenStore();
-  const embeddingsKeyStore = makeLazyEmbeddingsKeyStore();
 
   {
     const drainLockDir = resolveLockDir(cwd);
@@ -266,7 +264,6 @@ export async function bootStartServer(opts: BootStartServerOptions): Promise<Boo
     detectGh,
     detectGhAccounts,
     tokenStore,
-    embeddingsKeyStore,
     localOpCliArgs: [process.execPath, process.argv[1]],
     idleShutdownMs: idleThresholdMs,
     ...(opts.serverRuntime !== undefined ? { serverRuntime: opts.serverRuntime } : {}),

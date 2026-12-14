@@ -27,7 +27,7 @@ export interface AwarenessState {
 export interface AgentFocusEntry {
   agentName: string;
   currentDoc: string | null;
-  writeKind: 'write' | 'edit' | 'undo' | 'rollback-apply' | null;
+  writeKind: 'write' | 'edit' | 'rollback-apply' | null;
   ts: number;
 }
 

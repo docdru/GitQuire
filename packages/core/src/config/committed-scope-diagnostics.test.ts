@@ -39,13 +39,13 @@ describe('detectCommittedProjectLocalKeys', () => {
     expect(findings[0]?.envVar).toBeUndefined();
   });
 
-  test('flags nested project-local leaves (search + sidebar)', () => {
+  test('flags nested project-local leaves (autoSync + sidebar)', () => {
     expect(
       paths({
-        search: { semantic: { enabled: true } },
+        autoSync: { pullIntervalSeconds: 30 },
         appearance: { sidebar: { showHiddenFiles: true } },
       }),
-    ).toEqual(['appearance.sidebar.showHiddenFiles', 'search.semantic.enabled']);
+    ).toEqual(['appearance.sidebar.showHiddenFiles', 'autoSync.pullIntervalSeconds']);
   });
 
   test('does NOT flag project-scope keys (the committed, shared shape)', () => {

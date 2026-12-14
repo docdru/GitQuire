@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import { isLockProcessRunning, readProcessState } from '@gitquire/server';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { runClean } from './clean.ts';
-import { makeServerLockCheck } from './diagnose-health-checks/server-lock.ts';
 import { inspectLock } from './lock-state.ts';
 import { runPs } from './ps.ts';
 import { buildStatusReport, renderStatusText } from './status.ts';
@@ -64,15 +63,6 @@ test('status identifies unverified ownership without inventing a host or server 
   expect(text).toContain('unverified owner');
   expect(text).toContain('pid=4242');
   expect(text).not.toContain('undefined');
-});
-
-test('diagnose points to the live local PID and protects its lock', async () => {
-  const result = await makeServerLockCheck({ inspect }).run({ cwd: project });
-  expect(result.status).toBe('warn');
-  expect(result.summary).toContain('unverified owner');
-  expect(result.remediation).toContain('process 4242');
-  expect(result.remediation).toContain('Do not remove the lock file');
-  expect(JSON.stringify(result)).not.toContain('undefined');
 });
 
 test.each([

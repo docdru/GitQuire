@@ -162,13 +162,6 @@ function dockMoveIdentity(command: DockMoveCommand): CommandIdentity {
 
 export const COMMAND_IDENTITIES: readonly CommandIdentity[] = [
   {
-    id: 'open-blob-run',
-    labelKey: 'blobRun',
-    keywords: ['game', 'blob', 'runner', 'play', 'easter egg', 'dino'],
-    availability: {},
-    palette: { group: 'app', visibility: 'search-only' },
-  },
-  {
     id: 'new-file',
     menuActionId: 'new-doc',
     labelKey: 'newFile',
@@ -200,13 +193,6 @@ export const COMMAND_IDENTITIES: readonly CommandIdentity[] = [
     keywords: ['slides slideshow presentation deck', 'present', 'full screen'],
     shortcutId: 'present-page',
     availability: { requiresActiveDoc: true },
-    palette: { group: 'commands', visibility: 'always' },
-  },
-  {
-    id: 'initialize-starter-pack',
-    labelKey: 'initializeStarterPack',
-    keywords: ['scaffold', 'seed', 'pack', 'starter'],
-    availability: {},
     palette: { group: 'commands', visibility: 'always' },
   },
   {

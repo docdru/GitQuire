@@ -28,7 +28,7 @@ test.describe('multi-agent presence — sectioned PresenceBar (FR-9)', () => {
     const configDir = join(workerServer.contentDir, '.gitquire');
     const configPath = join(configDir, 'config.yml');
     const originalConfig = existsSync(configPath) ? readFileSync(configPath) : null;
-    const callerConfig = 'contentRules:\n  markdownlint:\n    enabled: true\n';
+    const callerConfig = 'contentRules:\n  frontmatter:\n    enabled: true\n';
     mkdirSync(configDir, { recursive: true });
     writeFileSync(configPath, callerConfig, 'utf-8');
     try {
@@ -138,85 +138,5 @@ test.describe('multi-agent presence — sectioned PresenceBar (FR-9)', () => {
       '[data-presence-badge="agent"][aria-label*="Cursor"]',
     );
     await expect(crossAvatar.first()).toHaveAttribute('data-presence-crossdoc', 'true');
-  });
-
-  test('clicking the cross-doc avatar opens the Activity Panel (D-P9 LOCKED replaces nav)', async ({
-    page,
-    api,
-  }) => {
-    const docFoo = 'doc-mp-nav-foo';
-    const docBar = 'doc-mp-nav-bar';
-    const cursorBarId = agentId('cursor-nav-bar');
-    await api.seedDocs([
-      { name: docFoo, markdown: '# foo' },
-      { name: docBar, markdown: '# bar body' },
-    ]);
-
-    await page.goto(`/#/${docFoo}`);
-    const bar = page.locator('[data-slot="presence-bar"]');
-
-    await api.writeAsAgent(docFoo, '# Claude on foo', {
-      agentId: agentId('claude-nav-foo'),
-      agentName: 'Claude',
-      clientName: 'claude-code',
-    });
-    await api.writeAsAgent(docBar, '# Cursor on bar', {
-      agentId: cursorBarId,
-      agentName: 'Cursor',
-      clientName: 'cursor',
-    });
-
-    const crossDocAvatar = bar.locator(
-      '[data-presence-section="crossdoc"] [data-presence-badge="agent"][data-presence-crossdoc="true"]',
-      { hasText: '' },
-    );
-    await expect(crossDocAvatar.first()).toBeVisible({ timeout: 10_000 });
-    await api.writeAsAgent(docBar, '# Cursor on bar', {
-      agentId: cursorBarId,
-      agentName: 'Cursor',
-      clientName: 'cursor',
-    });
-    await crossDocAvatar.first().click();
-
-    const panel = page.locator('[data-testid="activity-panel"]');
-    await expect(panel).toBeVisible({ timeout: 10_000 });
-    expect(page.url()).toContain(`#/${docFoo}`);
-    expect(page.url()).not.toContain(`#/${docBar}`);
-  });
-
-  test('clicking a cross-doc avatar with NO doc selected navigates then opens the panel', async ({
-    page,
-    api,
-  }) => {
-    const docBar = 'doc-mp-nodoc-bar';
-    const cursorBarId = agentId('cursor-nodoc-bar');
-    await api.seedDocs([{ name: docBar, markdown: '# bar body' }]);
-
-    await page.goto('/');
-    const bar = page.locator('[data-slot="presence-bar"]');
-    const panel = page.locator('[data-testid="activity-panel"]');
-
-    expect(page.url()).not.toContain(`#/${docBar}`);
-    await expect(panel).toBeHidden();
-
-    await api.writeAsAgent(docBar, '# Cursor on bar', {
-      agentId: cursorBarId,
-      agentName: 'Cursor',
-      clientName: 'cursor',
-    });
-
-    const crossDocAvatar = bar.locator(
-      '[data-presence-section="crossdoc"] [data-presence-badge="agent"][data-presence-crossdoc="true"]',
-    );
-    await expect(crossDocAvatar.first()).toBeVisible({ timeout: 10_000 });
-    await api.writeAsAgent(docBar, '# Cursor on bar', {
-      agentId: cursorBarId,
-      agentName: 'Cursor',
-      clientName: 'cursor',
-    });
-    await crossDocAvatar.first().click();
-
-    await expect.poll(() => page.url()).toContain(`#/${docBar}`);
-    await expect(panel).toBeVisible({ timeout: 10_000 });
   });
 });

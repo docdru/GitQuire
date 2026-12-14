@@ -6,7 +6,6 @@ import { join, resolve } from 'node:path';
 import { LOCAL_DIR } from '@gitquire/core';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { configureTestGitRepository } from '../../../test-support/configure-git-fixture.test-helper.ts';
-import { createGitTriangle, type GitTriangle } from '../tests/support/git-fixture.test-helper.ts';
 import { renameTrackedPathInGit } from './api-extension.ts';
 import { ConflictAuthority } from './conflict-authority.ts';
 import { readProjectGitLog } from './content/project-log.ts';
@@ -19,8 +18,6 @@ import {
   type ShadowHandle,
   type WriterIdentity,
 } from './shadow-repo.ts';
-import { computeShareFreshness } from './share/freshness.ts';
-import { computeShareTargetStatus } from './share/target-status.ts';
 import { simpleGit } from './simple-git-client.ts';
 import { SyncEngine } from './sync-engine.ts';
 import { getDocumentHistory } from './timeline-query.ts';
@@ -82,18 +79,6 @@ beforeEach(async () => {
 
 afterEach(async () => {
   await rm(tmpDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
-});
-
-const triangles: GitTriangle[] = [];
-
-function newTriangle(): GitTriangle {
-  const t = createGitTriangle();
-  triangles.push(t);
-  return t;
-}
-
-afterEach(() => {
-  for (const t of triangles.splice(0)) t.cleanup();
 });
 
 async function initProjectWithBareRemote(): Promise<string> {
@@ -164,58 +149,6 @@ describe('pathspec name invariance — sync-engine stageContentFiles (site 1)', 
     } finally {
       await engine.destroy();
     }
-  });
-});
-
-describe('pathspec name invariance — share freshness probes (site 2)', () => {
-  test('an uncommitted edit to a ":"-named doc reads stale, exactly as a plain doc does', async () => {
-    const t = newTriangle();
-    t.writeWorkingTree(MAGIC_PREFIX_DOC, 'v1\n');
-    t.writeWorkingTree(PLAIN_DOC, 'v1\n');
-    addByLiteralPathspec(t.senderDir, [MAGIC_PREFIX_DOC, PLAIN_DOC]);
-    t.git(t.senderDir, ['commit', '-m', 'seed both']);
-    t.git(t.senderDir, ['push', 'origin', t.branch]);
-
-    t.writeWorkingTree(MAGIC_PREFIX_DOC, 'v2 local edit\n');
-    t.writeWorkingTree(PLAIN_DOC, 'v2 local edit\n');
-
-    expect(await computeShareFreshness(t.senderDir, t.branch, PLAIN_DOC, 'doc')).toBe('stale');
-    expect(await computeShareFreshness(t.senderDir, t.branch, MAGIC_PREFIX_DOC, 'doc')).toBe(
-      'stale',
-    );
-  });
-
-  test('an untracked doc inside a ":"-named folder makes that folder stale', async () => {
-    const t = newTriangle();
-    t.writeWorkingTree(':folder/a.md', 'a\n');
-    addByLiteralPathspec(t.senderDir, [':folder/a.md']);
-    t.git(t.senderDir, ['commit', '-m', 'seed colon folder']);
-    t.git(t.senderDir, ['push', 'origin', t.branch]);
-
-    t.writeWorkingTree(':folder/new.md', 'brand new, unstaged\n');
-
-    expect(await computeShareFreshness(t.senderDir, t.branch, ':folder', 'folder')).toBe('stale');
-  });
-});
-
-describe('pathspec name invariance — share target status (site 12)', () => {
-  test('a ":"-named doc deleted on origin reads deleted, not never-on-branch', async () => {
-    const t = newTriangle();
-    t.writeWorkingTree(MAGIC_PREFIX_DOC, '# will be removed with no successor\n');
-    addByLiteralPathspec(t.senderDir, [MAGIC_PREFIX_DOC]);
-    t.git(t.senderDir, ['commit', '-m', 'seed colon doc']);
-    t.git(t.senderDir, ['push', 'origin', t.branch]);
-
-    const receiver = t.cloneReceiver();
-
-    t.git(t.senderDir, ['rm', '--', `:(literal)${MAGIC_PREFIX_DOC}`]);
-    t.git(t.senderDir, ['commit', '-m', 'delete colon doc']);
-    t.git(t.senderDir, ['push', 'origin', t.branch]);
-
-    const status = await computeShareTargetStatus(receiver, t.branch, MAGIC_PREFIX_DOC, 'doc', {
-      credentialConfig: [],
-    });
-    expect(status.verdict).toBe('deleted');
   });
 });
 

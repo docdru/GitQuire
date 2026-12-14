@@ -433,32 +433,3 @@ describe('agent-write flush: a document renamed outside the app while the write 
     expect(body.detail).toContain('Do not re-create the document under its old name');
   });
 });
-
-describe('a route the app also calls, when the save is still running at the end of the wait', () => {
-  test('agent undo keeps its 200 and says projection-held, so the app does not undo twice', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const docName = 'undo-held';
-    expect((await postAgentWrite(docName)).status).toBe(200);
-    durabilityState.holdWriteAdmission();
-    durabilityState.openDeferredStore(docName);
-    const flushWaiting = whenFlushStartsWaiting();
-
-    const responding = post('/api/agent-undo', {
-      docName,
-      connectionId: 'agent-claude-1',
-      scope: 'last',
-    });
-    await flushWaiting;
-    await vi.advanceTimersByTimeAsync(WRITE_WAIT_BUDGET_MS);
-    const response = await responding;
-
-    expect(response.status).toBe(200);
-    expect(JSON.parse(response.body)).toMatchObject({
-      undone: true,
-      outcome: 'projection-held',
-      saved: false,
-      nextStep: 're-read',
-    });
-  });
-});

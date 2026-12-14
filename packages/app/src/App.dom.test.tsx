@@ -216,10 +216,6 @@ vi.doMock('@/lib/transports/auth-query-transport', () => ({
   httpAuthQueryTransport: () => ({}),
 }));
 
-vi.doMock('@/lib/transports/clone-transport', () => ({
-  httpCloneTransport: () => ({}),
-}));
-
 const { App } = await import('./App');
 
 function appMain(): HTMLElement {

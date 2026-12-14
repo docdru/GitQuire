@@ -201,6 +201,38 @@ describe('render-family bounds phrasing', () => {
   });
 });
 
+describe('heading-link lines', () => {
+  const headingWarnings: AdvisoryWarning[] = [
+    {
+      kind: 'heading-links-updated',
+      docNames: ['a', 'b'],
+      message: 'Updated links to renamed headings in: a.md, b.md',
+    },
+    {
+      kind: 'heading-links-missing',
+      headings: [{ slug: 'setup', links: 3, pages: 2 }],
+      message: '3 links in 2 pages point to #setup, which no longer exists',
+    },
+    {
+      kind: 'heading-links-not-updated',
+      message:
+        'Links to renamed headings may not all have been updated (#a → #b); the write itself landed.',
+    },
+  ];
+
+  test('parse and print as one short line each, in single and batch results', () => {
+    const parsed = parseAdvisoryWarnings(headingWarnings);
+    expect(parsed).toEqual(headingWarnings);
+    const expected = [
+      'Updated links to renamed headings in: a.md, b.md',
+      '⚠ 3 links in 2 pages point to #setup, which no longer exists',
+      '⚠ Links to renamed headings may not all have been updated (#a → #b); the write itself landed.',
+    ];
+    expect(formatAdvisoryLines(parsed ?? [])).toEqual(expected);
+    expect(formatAdvisoryBriefs(parsed ?? [])).toEqual(expected);
+  });
+});
+
 const noSuchDoc: BrokenLink = {
   href: './wiki/x',
   resolvedTo: 'wiki/wiki/x',
@@ -347,9 +379,9 @@ describe('formatBrokenLinkBrief', () => {
 describe('content-rule (lint) violations', () => {
   const lint = (over: Partial<LintViolationWarning> = {}): LintViolationWarning => ({
     kind: 'lint-violation',
-    source: 'markdownlint',
-    code: 'MD010',
-    message: 'Hard tabs',
+    source: 'frontmatter',
+    code: 'required',
+    message: 'Missing required property',
     severity: 'warning',
     line: 3,
     column: 1,
@@ -360,28 +392,28 @@ describe('content-rule (lint) violations', () => {
     const lines = formatAdvisoryLines([
       lint(),
       lint({
-        code: 'MD043',
-        message: 'Required heading structure',
+        code: 'type',
+        message: 'Property has the wrong type',
         severity: 'error',
         line: 1,
       }),
     ]);
     expect(lines).toHaveLength(2);
-    expect(lines[0]).toContain('markdownlint/MD010');
+    expect(lines[0]).toContain('frontmatter/required');
     expect(lines[0]).toContain('line 3');
-    expect(lines[1]).toContain('markdownlint/MD043');
+    expect(lines[1]).toContain('frontmatter/type');
     expect(lines[1]).toContain('error');
   });
 
   test('formatAdvisoryBriefs emits a brief per violation', () => {
     const briefs = formatAdvisoryBriefs([lint()]);
-    expect(briefs.some((b) => b.includes('MD010'))).toBe(true);
+    expect(briefs.some((b) => b.includes('frontmatter/required'))).toBe(true);
   });
 
   test('coexists with render + integrity entries', () => {
     const lines = formatAdvisoryLines([mermaidWarning(), lint()]);
     expect(lines.some((l) => l.toLowerCase().includes('mermaid'))).toBe(true);
-    expect(lines.some((l) => l.includes('MD010'))).toBe(true);
+    expect(lines.some((l) => l.includes('frontmatter/required'))).toBe(true);
   });
 });
 

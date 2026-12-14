@@ -93,6 +93,19 @@ const OLD_SETTINGS: readonly OldSetting[] = [
   { name: 'GITQUIRE_MCP_AUTOSTART', instead: removed('AI agents connect to the front door') },
 ];
 
+const IGNORED_SETTINGS: readonly string[] = [
+  'GITQUIRE_SEMANTIC_SEARCH',
+  'GITQUIRE_EMBEDDINGS_API_KEY',
+  'GITQUIRE_EMBEDDINGS_API_KEY_FILE',
+  'GITQUIRE_EMBEDDINGS_URL',
+  'GITQUIRE_EMBEDDINGS_MODEL',
+  'GITQUIRE_EMBEDDINGS_DIMENSIONS',
+];
+
+export function ignoredSettingsIn(env: Env): string[] {
+  return IGNORED_SETTINGS.filter((name) => env[name] !== undefined);
+}
+
 const OLD_PREFIX = 'OK_';
 
 function hostKeyHint(env: Env): string {

@@ -43,7 +43,6 @@ import { PanelHeader, PanelTitle } from '@/components/ui/panel';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { closeAgentDiff } from '@/lib/agent-diff-store';
 import { createSelfSchedulingPoll, type PollOutcome } from '@/lib/self-scheduling-poll';
 import {
   closeTimelineDiff,
@@ -432,7 +431,6 @@ function EntryRow({
   }, []);
 
   const handleActivate = () => {
-    closeAgentDiff();
     openTimelineDiff({
       docName,
       sha: entry.sha,

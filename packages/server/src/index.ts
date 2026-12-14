@@ -68,10 +68,6 @@ export {
   type ServerExitReason,
 } from './boot.ts';
 export {
-  type AuditSuppressionTarget,
-  formatAuditBrokenLinkSuppressionLine,
-} from './broken-link-suppression.ts';
-export {
   CC1_CONTRACT_VERSION,
   CC1Broadcaster,
   isConfigDoc,
@@ -130,29 +126,6 @@ export {
   type StoreFailure,
   type StorePublishOutcome,
 } from './document-durability-state.ts';
-export { EmbeddingsSecretStoreError } from './embeddings/credential-errors.ts';
-export {
-  canonicalProjectKey,
-  clearAllEmbeddingsKeys,
-  createEmbeddingsSecretStore,
-  DEFAULT_EMBEDDINGS_DIMENSIONS,
-  describeStoredEmbeddingsKey,
-  EMBEDDINGS_API_KEY_ENV,
-  type EmbeddingsCredentialSource,
-  type EmbeddingsKeyPresence,
-  type EmbeddingsKeyReader,
-  type EmbeddingsKeySource,
-  type EmbeddingsKeyStore,
-  type EmbeddingsProjectListing,
-  type EmbeddingsSecretStore,
-  FileEmbeddingsBackend,
-  makeLazyEmbeddingsKeyStore,
-  type ResolvedEmbeddingsCredential,
-  type ResolvedEmbeddingsKey,
-  type ResolvedSemanticConfig,
-  readProjectLocalSemanticConfig,
-  resolveEmbeddingsCredential,
-} from './embeddings/index.ts';
 export {
   applyExternalChange,
   createExternalChangeHandler,
@@ -286,29 +259,9 @@ export {
   writeRootGitignoreForNewRepo,
 } from './init-project.ts';
 export {
-  AUDIT_EMPTY_SCOPE_WARNING,
-  type AuditScope,
-  type AuditScopeResolution,
-  auditScopeNotFoundTitle,
-  resolveAuditScope,
-} from './lint/audit-scope.ts';
-export {
-  type DiscoveredMarkdownlintConfig,
-  discoverMarkdownlintConfig,
-  findNativeMarkdownlintFile,
-  readOwnNativeRules,
-  resolveNativeMarkdownlintConfig,
-} from './lint/markdownlint-discovery.ts';
-export {
-  type WriteMarkdownlintResult,
-  writeMarkdownlintRule,
-} from './lint/markdownlint-write.ts';
-export {
-  composeEffectiveLinterConfig,
   composeFrontmatterSchemasConfig,
   type ResolveLinterConfigOptions,
   resolveEffectiveLinterConfig,
-  resolveNativeConfigForDoc,
 } from './lint/resolve-config.ts';
 export {
   createLiveDerivedIndexExtension,
@@ -319,26 +272,17 @@ export {
   type AuthEvent,
   type AuthReposResponse,
   type AuthStatusResponse,
-  type CloneCompleteEvent,
-  type CloneErrorEvent,
-  type CloneEvent,
-  type CloneProgressEvent,
   type DeviceCompleteEvent,
   type DeviceErrorEvent,
   type DeviceVerificationEvent,
   type LocalOpCliInvocation,
-  type RawCloneEvent,
   type RepoEntry,
   type RunAuthQueryOptions,
-  type RunCloneController,
-  type RunCloneOptions,
   type RunDeviceFlowController,
   type RunDeviceFlowOptions,
   runAuthReposSubprocess,
   runAuthStatusSubprocess,
-  runCloneSubprocess,
   runDeviceFlowSubprocess,
-  validateCloneInputs,
 } from './local-ops/index.ts';
 export {
   createTestLogger,
@@ -369,11 +313,7 @@ export { getCurrentMcpLogger, McpLogger, runWithMcpLogger } from './mcp/logger.t
 export { installPrettyZodErrors } from './mcp/pretty-zod-errors.ts';
 export { buildExecResult, type ExecStructuredResult } from './mcp/tools/exec.ts';
 export { registerAllTools } from './mcp/tools/index.ts';
-export {
-  encodeDocName,
-  encodeFolderRoute,
-  resolveUiInfo,
-} from './mcp/tools/preview-url.ts';
+export { encodeDocName, resolveUiInfo } from './mcp/tools/preview-url.ts';
 export {
   createMcpHttpHandler,
   type McpHttpHandler,
@@ -475,34 +415,6 @@ export {
   splitMarkdownBlocks,
 } from './reconciliation.ts';
 export { resolvePackageVersion } from './resolve-package-version.ts';
-export {
-  type ApplyError,
-  type ApplyResult,
-  applySeed,
-  buildStarterFolderFrontmatterYaml,
-  coercePackId,
-  DEFAULT_PACK_ID,
-  type FileEntry,
-  formatPackRationale,
-  isKnownPackId,
-  listStarterPacks,
-  type PackId,
-  planSeed,
-  resolvePack,
-  type ScaffoldPlan,
-  type SeedOptions,
-  SeedPrerequisiteError,
-  SeedRootDirError,
-  type SkipEntry,
-  STARTER_FOLDER_FRONTMATTER_FILENAME,
-  STARTER_PACK_IDS,
-  STARTER_PACKS,
-  type StarterFolder,
-  type StarterPack,
-  type StarterPackEntryCounts,
-  type StarterPackFolderInfo,
-  type StarterPackInfo,
-} from './seed/index.ts';
 export { serializeError } from './serialize-error.ts';
 export { ServerAuthorityCollisionError, ServerAuthorityRegistryError } from './server-authority.ts';
 export { createServer, type ServerInstance, type ServerOptions } from './server-factory.ts';
@@ -557,7 +469,6 @@ export {
 } from './shadow-repo.ts';
 export {
   countShadowObjects,
-  countStaleAgentWipRefs,
   countWipRefs,
   hasGcLogLatch,
   type ShadowObjectStats,
@@ -576,7 +487,7 @@ export {
   type GitHubAccountSource,
   resolveGitHubAccountFromUrl,
 } from './share/github-account.ts';
-export { redactShareSubprocessStderr } from './share/publish.ts';
+export { redactShareSubprocessStderr } from './share/redact-stderr.ts';
 export { GIT_ALLOWED_ENVIRONMENT, simpleGit } from './simple-git-client.ts';
 export { type SpawnDetachedOutcome, spawnDetached } from './spawn-detached.ts';
 export {

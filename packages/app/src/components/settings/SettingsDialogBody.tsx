@@ -6,6 +6,7 @@ import { type ComponentType, lazy } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AiChatSettings } from '@/gitquire-chat/AiChatSettings';
 import { AgentsSettings } from '@/gitquire-settings/AgentsSettings';
+import { ChatWebhookSetting } from '@/gitquire-settings/ChatWebhookSetting';
 import { MentionEmailSettings } from '@/gitquire-settings/MentionEmailSettings';
 import { PublishRuleSection } from '@/gitquire-settings/PublishRuleSection';
 import { WikiAdminGate } from '@/gitquire-settings/WikiAdminGate';
@@ -26,12 +27,6 @@ const ContentRulesSection = lazySection(
 );
 const SectionSkeleton = lazySection(async () => (await import('./field-controls')).SectionSkeleton);
 const HotkeysSection = lazySection(async () => (await import('./HotkeysSection')).HotkeysSection);
-const LinkPreviewsSection = lazySection(
-  async () => (await import('./LinkPreviewsSection')).LinkPreviewsSection,
-);
-const MarkdownlintPluginSection = lazySection(
-  async () => (await import('./LintingSection')).MarkdownlintPluginSection,
-);
 const ProjectPluginsManageSection = lazySection(
   async () => (await import('./LintingSection')).ProjectPluginsManageSection,
 );
@@ -44,7 +39,6 @@ const OkignoreSection = lazySection(
 const ProjectTemplatesSection = lazySection(
   async () => (await import('./ProjectTemplatesSection')).ProjectTemplatesSection,
 );
-const SearchSection = lazySection(async () => (await import('./SearchSection')).SearchSection);
 const SyncSection = lazySection(async () => (await import('./SyncSection')).SyncSection);
 const ThemePluginSection = lazySection(
   async () => (await import('./ThemePluginSection')).ThemePluginSection,
@@ -109,7 +103,6 @@ interface SettingsDialogBodyProps {
   userLoadFailed?: boolean;
   okignoreBinding: OkignoreBinding | null;
   okignoreSynced: boolean;
-  markdownlintRuleQuery?: { query: string; nonce: number } | null;
 }
 
 export function SettingsDialogBody(props: SettingsDialogBodyProps) {
@@ -126,7 +119,6 @@ function SettingsDialogSection({
   userLoadFailed = false,
   okignoreBinding,
   okignoreSynced,
-  markdownlintRuleQuery,
 }: SettingsDialogBodyProps) {
   const { t } = useLingui();
   if (activeId === 'preferences') {
@@ -200,11 +192,8 @@ function SettingsDialogSection({
       </section>
     );
   }
-  if (activeId === 'search') {
-    return <SearchSection />;
-  }
-  if (activeId === 'link-previews') {
-    return <LinkPreviewsSection />;
+  if (activeId === 'chat-notifications') {
+    return <ChatWebhookSetting />;
   }
   if (activeId === 'plugins-manage') {
     return <ProjectPluginsManageSection />;
@@ -218,9 +207,6 @@ function SettingsDialogSection({
     ) : (
       <UserConfigPending loadFailed={userLoadFailed} />
     );
-  }
-  if (activeId === 'plugin:markdownlint') {
-    return <MarkdownlintPluginSection initialRuleQuery={markdownlintRuleQuery ?? null} />;
   }
   if (activeId.startsWith('plugin:')) {
     return <LintPluginSection key={activeId} id={activeId.slice('plugin:'.length)} />;

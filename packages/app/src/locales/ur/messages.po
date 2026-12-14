@@ -148,9 +148,6 @@ msgstr "{0, plural, one {# کھلا جائزہ تھریڈ} other {# کھلے ج�
 msgid "{0, plural, one {# open} other {# open}}"
 msgstr "{0, plural, one {# کھلا} other {# کھلے}}"
 
-msgid "{0, plural, one {# option set} other {# options set}}"
-msgstr "{0, plural, one {# آپشن مقرر} other {# آپشنز مقرر}}"
-
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr "{0, plural, one {# پلگ اِن} other {# پلگ اِنز}}"
 
@@ -166,9 +163,6 @@ msgstr "{0, plural, one {# تجویز کردہ تبدیلی} other {# تجویز
 msgid "{0, plural, one {# template available} other {# templates available}}"
 msgstr "{0, plural, one {# ٹیمپلیٹ دستیاب} other {# ٹیمپلیٹس دستیاب}}"
 
-msgid "{0, plural, one {# template} other {# templates}}"
-msgstr "{0, plural, one {# ٹیمپلیٹ} other {# ٹیمپلیٹس}}"
-
 msgid "{0, plural, one {# use} other {# uses}}"
 msgstr "{0, plural, one {# استعمال} other {# استعمالات}}"
 
@@ -181,20 +175,11 @@ msgstr "{0, plural, one {کم از کم # ٹیمپلیٹ ملا} other {کم ا�
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, one {حذف کریں} other {# آئٹمز حذف کریں}}"
 
-msgid "{0, plural, one {File} other {Files}}"
-msgstr "{0, plural, one {فائل} other {فائلیں}}"
-
-msgid "{0, plural, one {Folder} other {Folders}}"
-msgstr "{0, plural, one {فولڈر} other {فولڈرز}}"
-
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, one {ابھی {2} میں سے {1} دستاویز مماثل ہے۔} other {ابھی {4} میں سے {3} دستاویزات مماثل ہیں۔}}"
 
 msgid "{0, plural, one {No problems across # document.} other {No problems across # documents.}}"
 msgstr "{0, plural, one {# دستاویز میں کوئی مسئلہ نہیں۔} other {# دستاویزات میں کوئی مسئلہ نہیں۔}}"
-
-msgid "{0, plural, one {Plugin} other {Plugins}}"
-msgstr "{0, plural, one {پلگ اِن} other {پلگ اِنز}}"
 
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, one {پروجیکٹ پالیسی اس آڈٹ سے خراب لنک کا # نتیجہ چھپاتی ہے۔} other {پروجیکٹ پالیسی اس آڈٹ سے خراب لنکس کے # نتائج چھپاتی ہے۔}}"
@@ -204,6 +189,9 @@ msgstr ""
 
 msgid "{0, plural, one {This wiki needs # approval of the current version before publishing.} other {This wiki needs # approvals of the current version before publishing.}}"
 msgstr "{0, plural, one {شائع کرنے سے پہلے اس وکی کو موجودہ ورژن کی # منظوری درکار ہے۔} other {شائع کرنے سے پہلے اس وکی کو موجودہ ورژن کی # منظوریاں درکار ہیں۔}}"
+
+msgid "{0} · set by @{1} on {2}"
+msgstr ""
 
 msgid "{0} added, {1} removed"
 msgstr "{0} شامل، {1} ہٹائے گئے"
@@ -289,26 +277,11 @@ msgstr "{conflictCount, plural, one {# تصادم} other {# تصادمات}}"
 msgid "{conflictCount, plural, one {# file conflicted} other {# files conflicted}}"
 msgstr "{conflictCount, plural, one {# فائل متصادم} other {# فائلیں متصادم}}"
 
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} {capKb} KB سے بڑی ہے، اس لیے اسے پیغام کے ساتھ نہیں بھیجا جا سکتا۔ اسے اپنے پروجیکٹ میں شامل کریں، پھر @ کے ساتھ اس کا ذکر کریں۔} other {{files} میں سے ہر ایک {capKb} KB سے بڑی ہے، اس لیے انہیں پیغام کے ساتھ نہیں بھیجا جا سکتا۔ انہیں اپنے پروجیکٹ میں شامل کریں، پھر @ کے ساتھ ان کا ذکر کریں۔}}"
-
-msgid "{count, plural, one {{files} is larger than {capKb} KB, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} are each larger than {capKb} KB, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} {capKb} KB سے بڑی ہے، اس لیے اسے پیغام کے ساتھ نہیں بھیجا جا سکتا۔ پروجیکٹ میں ہونے پر @ کے ساتھ اس کا ذکر کریں۔} other {{files} میں سے ہر ایک {capKb} KB سے بڑی ہے، اس لیے انہیں پیغام کے ساتھ نہیں بھیجا جا سکتا۔ پروجیکٹ میں ہونے پر @ کے ساتھ ان کا ذکر کریں۔}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Add it to your project, then mention it with @.} other {{files} aren't text files, so they can't be sent with the message. Add them to your project, then mention them with @.}}"
-msgstr "{count, plural, one {{files} ٹیکسٹ فائل نہیں ہے، اس لیے اسے پیغام کے ساتھ نہیں بھیجا جا سکتا۔ اسے اپنے پروجیکٹ میں شامل کریں، پھر @ کے ساتھ اس کا ذکر کریں۔} other {{files} ٹیکسٹ فائلیں نہیں ہیں، اس لیے انہیں پیغام کے ساتھ نہیں بھیجا جا سکتا۔ انہیں اپنے پروجیکٹ میں شامل کریں، پھر @ کے ساتھ ان کا ذکر کریں۔}}"
-
-msgid "{count, plural, one {{files} isn't a text file, so it can't be sent with the message. Mention it with @ once it's in your project.} other {{files} aren't text files, so they can't be sent with the message. Mention them with @ once they're in your project.}}"
-msgstr "{count, plural, one {{files} ٹیکسٹ فائل نہیں ہے، اس لیے اسے پیغام کے ساتھ نہیں بھیجا جا سکتا۔ پروجیکٹ میں ہونے پر @ کے ساتھ اس کا ذکر کریں۔} other {{files} ٹیکسٹ فائلیں نہیں ہیں، اس لیے انہیں پیغام کے ساتھ نہیں بھیجا جا سکتا۔ پروجیکٹ میں ہونے پر @ کے ساتھ ان کا ذکر کریں۔}}"
-
 msgid "{count, plural, one {# dated page} other {# dated pages}}"
 msgstr ""
 
 msgid "{count, plural, one {# doc} other {# docs}}"
 msgstr "{count, plural, one {# دستاویز} other {# دستاویزات}}"
-
-msgid "{count, plural, one {# image attached} other {# images attached}}"
-msgstr "{count, plural, one {# تصویر منسلک کی گئی} other {# تصاویر منسلک کی گئیں}}"
 
 msgid "{count, plural, one {# more cross-doc participant} other {# more cross-doc participants}}"
 msgstr "{count, plural, one {# مزید کراس دستاویز شریک} other {# مزید کراس دستاویز شرکاء}}"
@@ -318,9 +291,6 @@ msgstr "{count, plural, one {# مزید شریک} other {# مزید شرکاء}}
 
 msgid "{count, plural, one {# open thread} other {# open threads}}"
 msgstr "{count, plural, one {# کھلا تھریڈ} other {# کھلے تھریڈ}}"
-
-msgid "{count, plural, one {Instantly fixes the # problem that has a known automatic fix.} other {Instantly fixes the # problems that have a known automatic fix.}}"
-msgstr "{count, plural, one {فوری طور پر وہ # مسئلہ حل کرتا ہے جس کا معلوم خودکار حل موجود ہے۔} other {فوری طور پر وہ # مسائل حل کرتا ہے جن کا معلوم خودکار حل موجود ہے۔}}"
 
 msgid "{count, plural, one {linked from # page} other {linked from # pages}}"
 msgstr ""
@@ -355,9 +325,6 @@ msgstr "{diffMin} منٹ پہلے"
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName} کا حجم {0} ہے۔ GitQuire فی الحال {1} تک کی فائلیں کھولتا ہے۔"
 
-msgid "{enabledCount}/{0} on"
-msgstr "{enabledCount}/{0} فعال"
-
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, one {# خرابی} other {# خرابیاں}}"
 
@@ -382,12 +349,6 @@ msgstr "{file} محفوظ نہیں ہوئی۔ یہ ڈسک پر بدل گئی، �
 
 msgid "{fileCount, plural, one {# file} other {# files}}"
 msgstr "{fileCount, plural, one {# فائل} other {# فائلیں}}"
-
-msgid "{fileCount, plural, one {file} other {files}}"
-msgstr "{fileCount, plural, one {فائل} other {فائلیں}}"
-
-msgid "{folderCount, plural, one {folder} other {folders}}"
-msgstr "{folderCount, plural, one {فولڈر} other {فولڈرز}}"
 
 msgid "{formatted} GitHub stars"
 msgstr "{formatted} GitHub ستارے"
@@ -424,9 +385,6 @@ msgstr "{label} فعال"
 
 msgid "{label} problems"
 msgstr "{label} مسائل"
-
-msgid "{laterEdits, plural, one {Removes # newer edit on this file.} other {Removes # newer edits on this file.}}"
-msgstr "{laterEdits, plural, one {اس فائل پر # نئی ترمیم ہٹاتا ہے۔} other {اس فائل پر # نئی ترامیم ہٹاتا ہے۔}}"
 
 msgid "{laterEdits, plural, one {Rolls back # later edit.} other {Rolls back # later edits.}}"
 msgstr "{laterEdits, plural, one {# بعد کی ترمیم واپس لیتا ہے۔} other {# بعد کی ترامیم واپس لیتا ہے۔}}"
@@ -476,23 +434,8 @@ msgstr "{others, plural, one {# دیگر} other {# دیگر}}"
 msgid "{overdue, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
-msgid "{owner}/{name} already exists"
-msgstr "{owner}/{name} پہلے سے موجود ہے"
-
-msgid "{owner}/{name} already exists. Pick a different name."
-msgstr "{owner}/{name} پہلے سے موجود ہے۔ کوئی اور نام منتخب کریں۔"
-
-msgid "{packName} initialized ({projectEntries, plural, one {# entry} other {# entries}})"
-msgstr "{packName} کا ابتدائیہ مکمل ({projectEntries, plural, one {# اندراج} other {# اندراجات}})"
-
-msgid "{packName} was already set up. Nothing to do."
-msgstr "{packName} پہلے ہی ترتیب دی جا چکی تھی۔ کچھ کرنے کو نہیں۔"
-
 msgid "{pageCount, plural, one {# page} other {# pages}}"
 msgstr "{pageCount, plural, one {# صفحہ} other {# صفحات}}"
-
-msgid "{pageCount, plural, one {The full text of your 1 page will be sent to <0>{host}</0> as it is re-embedded.} other {The full text of all {pageCount} pages will be sent to <1>{host}</1> as they are re-embedded.}}"
-msgstr "{pageCount, plural, one {آپ کے 1 صفحے کا مکمل متن <0>{host}</0> کو بھیجا جائے گا جب اسے دوبارہ ایمبیڈ کیا جائے گا۔} other {تمام {pageCount} صفحات کا مکمل متن <1>{host}</1> کو بھیجا جائے گا جب انہیں دوبارہ ایمبیڈ کیا جائے گا۔}}"
 
 msgid "{pages} changed · not live yet"
 msgstr ""
@@ -502,9 +445,6 @@ msgstr ""
 
 msgid "{percent}% from top"
 msgstr "اوپر سے {percent}%"
-
-msgid "{pluginCount, plural, one {plugin} other {plugins}}"
-msgstr "{pluginCount, plural, one {پلگ اِن} other {پلگ اِنز}}"
 
 msgid "{problemCount, plural, one {# property does not match the schema} other {# properties do not match the schema}}"
 msgstr "{problemCount, plural, one {# خصوصیت اسکیما سے میل نہیں کھاتی} other {# خصوصیات اسکیما سے میل نہیں کھاتیں}}"
@@ -523,9 +463,6 @@ msgstr ""
 
 msgid "{seconds} seconds"
 msgstr "{seconds} سیکنڈ"
-
-msgid "{seconds}s ago"
-msgstr "{seconds} سیکنڈ پہلے"
 
 msgid "{settingsDescriptorLabel} properties"
 msgstr "{settingsDescriptorLabel} کی خصوصیات"
@@ -547,9 +484,6 @@ msgstr "{strandedCommitCount, plural, one {آپ کے پاس 1 تبدیلی ہے 
 
 msgid "{summary} in this file. Open the Problems panel for details."
 msgstr "اس فائل میں {summary}۔ تفصیلات کے لیے مسائل پینل کھولیں۔"
-
-msgid "{templateCount, plural, one {template} other {templates}}"
-msgstr "{templateCount, plural, one {ٹیمپلیٹ} other {ٹیمپلیٹس}}"
 
 msgid "{tokens, plural, one {token} other {tokens}}"
 msgstr "{tokens, plural, one {ٹوکن} other {ٹوکنز}}"
@@ -649,9 +583,6 @@ msgstr "<0>مرر کا نام نہیں ملا۔</0> <2>{src}</2> میں کوئی
 msgid "<0>Mirror source removed.</0> The doc <1>{src}</1> is no longer available."
 msgstr "<0>مرر کا ماخذ ہٹا دیا گیا۔</0> دستاویز <1>{src}</1> اب دستیاب نہیں۔"
 
-msgid "<0>Space</0> to jump · <1>↓</1> to duck"
-msgstr "چھلانگ کے لیے <0>اسپیس</0> · جھکنے کے لیے <1>↓</1>"
-
 msgid "<0>Too many live references on this page.</0> This mirror of <1>{src}</1> was not loaded."
 msgstr "<0>اس صفحے پر بہت زیادہ لائیو حوالے ہیں۔</0> <1>{src}</1> کا یہ مرر لوڈ نہیں کیا گیا۔"
 
@@ -685,9 +616,6 @@ msgstr "30 سیکنڈ"
 msgid "5 minutes"
 msgstr "5 منٹ"
 
-msgid "A <0>Modified</0> badge marks rules your config sets explicitly — directly, or inherited through <1>extends</1>. Unmarked rules keep their default state."
-msgstr "<0>ترمیم شدہ</0> کا نشان ان قواعد کو ظاہر کرتا ہے جو آپ کی کنفیگ واضح طور پر مقرر کرتی ہے — براہِ راست، یا <1>extends</1> کے ذریعے وراثت میں۔ بغیر نشان والے قواعد اپنی طے شدہ حالت پر رہتے ہیں۔"
-
 msgid "A board needs a property that several pages share, with a few different values, such as \"status: To do\" and \"status: Done\"."
 msgstr ""
 
@@ -705,12 +633,6 @@ msgstr "ایک دستاویز میں تصادم ہے — اسے تازہ رکھ�
 
 msgid "A draft is your own copy of the wiki. Change anything; nothing goes live until someone publishes it. Others keep seeing the live wiki."
 msgstr ""
-
-msgid "A key is set, but the embeddings provider rejected it or was unreachable — search fell back to keyword matching. Use <0>Test connection</0> under Custom endpoint to see what went wrong."
-msgstr "ایک کلید مقرر ہے، مگر ایمبیڈنگز فراہم کنندہ نے اسے مسترد کر دیا یا وہ ناقابلِ رسائی تھا — تلاش کلیدی الفاظ کی مماثلت پر واپس آ گئی۔ خرابی جاننے کے لیے «حسبِ ضرورت اینڈ پوائنٹ» کے تحت <0>کنکشن جانچیں</0> استعمال کریں۔"
-
-msgid "A knowledge base that follows Google's Open Knowledge Format, a shared way of organizing what you know. Pick this if you want your notes to work well with other tools that understand the format."
-msgstr "ایک نالج بیس جو Google کے Open Knowledge Format کی پیروی کرتا ہے، جو آپ کی معلومات کو منظم کرنے کا ایک مشترکہ طریقہ ہے۔ اگر آپ چاہتے ہیں کہ آپ کے نوٹس اس فارمیٹ کو سمجھنے والے دیگر ٹولز کے ساتھ اچھی طرح کام کریں تو یہ منتخب کریں۔"
 
 msgid "A line with a footnote<0><1>[1]</1></0> and a definition shown below."
 msgstr "ایک سطر جس میں فٹ نوٹ<0><1>[1]</1></0> اور نیچے دکھائی گئی تعریف ہے۔"
@@ -754,9 +676,6 @@ msgstr "اس نام کی ایک محفوظ شدہ تھیم پہلے سے موج�
 msgid "A short line shown under the title in the template list."
 msgstr "ٹیمپلیٹ کی فہرست میں عنوان کے نیچے دکھائی جانے والی مختصر سطر۔"
 
-msgid "A simple place to write, with one file per topic and a daily journal. Pick this if you just want to start writing and let the links between notes build up over time."
-msgstr "لکھنے کے لیے ایک سادہ جگہ، ہر موضوع کے لیے ایک فائل اور روزانہ کا جریدہ۔ اگر آپ صرف لکھنا شروع کرنا چاہتے ہیں اور نوٹس کے درمیان روابط کو وقت کے ساتھ بننے دینا چاہتے ہیں تو یہ منتخب کریں۔"
-
 msgid "A synced change to {fileName} could not be merged, so this version stayed. The synced version is in the timeline."
 msgstr "{fileName} میں سنک سے آئی تبدیلی ضم نہیں ہو سکی، اس لیے یہ ورژن رکھا گیا۔ سنک والا ورژن ٹائم لائن میں ہے۔"
 
@@ -780,9 +699,6 @@ msgstr "<0>{trimmedSlug}</0> نام کا ٹیمپلیٹ یہاں پہلے سے �
 
 msgid "A title, description, tags — anything that describes this folder."
 msgstr "عنوان، تفصیل، ٹیگز — کوئی بھی چیز جو اس فولڈر کو بیان کرے۔"
-
-msgid "A token added here only applies to HTTPS remotes, and this project's remote doesn't use HTTPS."
-msgstr "یہاں شامل کیا گیا ٹوکن صرف HTTPS ریموٹس پر لاگو ہوتا ہے، اور اس پروجیکٹ کا ریموٹ HTTPS استعمال نہیں کرتا۔"
 
 msgid "A variable needs two braces on each side, such as {filenameVariable}."
 msgstr "متغیر کے ہر طرف دو قوسین درکار ہیں، جیسے {filenameVariable}۔"
@@ -823,12 +739,6 @@ msgstr "ان کا حذف قبول کریں"
 msgid "Accepted by {decider}"
 msgstr "{decider} نے قبول کیا"
 
-msgid "Access to the saved API key timed out. Wait for the other operation on the secrets file to finish, then try again."
-msgstr ""
-
-msgid "Access token"
-msgstr "رسائی ٹوکن"
-
 msgid "Action item"
 msgstr ""
 
@@ -843,9 +753,6 @@ msgstr "{label} کے لیے اعمال"
 
 msgid "Activate new tab"
 msgstr "نیا ٹیب فعال کریں"
-
-msgid "Active"
-msgstr "فعال"
 
 msgid "Active panel content for the selected tab shows here."
 msgstr "منتخب ٹیب کے فعال پینل کا مواد یہاں دکھایا جاتا ہے۔"
@@ -862,9 +769,6 @@ msgstr ""
 msgid "Add a host"
 msgstr "ہوسٹ شامل کریں"
 
-msgid "Add a key"
-msgstr "کلید شامل کریں"
-
 msgid "Add a note (optional)"
 msgstr "نوٹ شامل کریں (اختیاری)"
 
@@ -880,14 +784,8 @@ msgstr ""
 msgid "Add a sort level"
 msgstr ""
 
-msgid "Add a starter pack"
-msgstr "ابتدائی پیک شامل کریں"
-
 msgid "Add a wiki"
 msgstr "وکی شامل کریں"
-
-msgid "Add an access token for a GitLab, Gitea, Bitbucket, Azure DevOps or self-hosted git server. Without one, git uses the credentials it already has saved for that host; with one, GitQuire uses the token instead."
-msgstr "GitLab، Gitea، Bitbucket، Azure DevOps یا خود میزبانی والے git سرور کے لیے رسائی ٹوکن شامل کریں۔ ٹوکن کے بغیر git اس ہوسٹ کے لیے پہلے سے محفوظ اسناد استعمال کرتا ہے؛ ٹوکن ہونے پر GitQuire ان کی جگہ ٹوکن استعمال کرتا ہے۔"
 
 msgid "Add an API key"
 msgstr ""
@@ -919,9 +817,6 @@ msgstr ""
 msgid "Add host"
 msgstr "ہوسٹ شامل کریں"
 
-msgid "Add it directly to this project."
-msgstr "اسے براہِ راست اس پروجیکٹ میں شامل کریں۔"
-
 msgid "Add item"
 msgstr "آئٹم شامل کریں"
 
@@ -930,9 +825,6 @@ msgstr "{keyName} میں آئٹم شامل کریں"
 
 msgid "Add link"
 msgstr "لنک شامل کریں"
-
-msgid "Add meaning-based ranking to search so conceptually-related pages surface even when they share no keywords."
-msgstr "تلاش میں معنی پر مبنی درجہ بندی شامل کریں تاکہ تصوراتی طور پر متعلقہ صفحات اس وقت بھی سامنے آئیں جب ان میں کوئی مشترک کلیدی الفاظ نہ ہوں۔"
 
 msgid "Add pattern"
 msgstr "پیٹرن شامل کریں"
@@ -958,9 +850,6 @@ msgstr "ٹیگ شامل کریں"
 msgid "Add the next matching source selection."
 msgstr "اگلا مماثل سورس انتخاب شامل کریں۔"
 
-msgid "Add token"
-msgstr "ٹوکن شامل کریں"
-
 msgid "Add value"
 msgstr "قدر شامل کریں"
 
@@ -969,12 +858,6 @@ msgstr ""
 
 msgid "Added"
 msgstr "شامل کر دیا گیا"
-
-msgid "Adding"
-msgstr "شامل کیا جا رہا ہے"
-
-msgid "Adjust indexing request size and timeout for slow or memory-constrained embedding servers. Most setups should keep the defaults."
-msgstr "سست یا محدود میموری والے ایمبیڈنگ سرورز کے لیے انڈیکسنگ درخواست کا حجم اور ٹائم آؤٹ ایڈجسٹ کریں۔ زیادہ تر سیٹ اپ میں طے شدہ اقدار ہی رکھنی چاہییں۔"
 
 msgid "Admiral"
 msgstr ""
@@ -990,9 +873,6 @@ msgstr "بعد"
 
 msgid "Agent"
 msgstr "ایجنٹ"
-
-msgid "Agent activity"
-msgstr "ایجنٹ کی سرگرمی"
 
 msgid "Agent configuration file"
 msgstr "ایجنٹ کی کنفیگریشن فائل"
@@ -1090,6 +970,9 @@ msgstr "{host} پر بھی"
 msgid "Also on the pull request"
 msgstr "پل ریکویسٹ پر بھی"
 
+msgid "An own channel is chosen, but no address is saved."
+msgstr ""
+
 msgid "An unexpected error occurred."
 msgstr "ایک غیر متوقع خرابی پیش آئی۔"
 
@@ -1108,9 +991,6 @@ msgstr "کوئی دوسرا پروگرام یہاں Git استعمال کر رہ
 msgid "any"
 msgstr "کوئی بھی"
 
-msgid "Any .mdx file. The format is .md-only, so a reader scanning for .md never opens it — and if a .md of the same name exists, reads that one instead."
-msgstr "کوئی بھی .mdx فائل۔ فارمیٹ صرف .md ہے، لہذا .md کے لئے اسکین کرنے والا ریڈر اسے کبھی نہیں کھولتا ہے — اور اگر اسی نام کا .md موجود ہے تو اس کی بجائے اسے پڑھتا ہے۔"
-
 msgid "any doc named {0}"
 msgstr "{0} نام کی کوئی بھی دستاویز"
 
@@ -1120,17 +1000,8 @@ msgstr ""
 msgid "Anyone"
 msgstr ""
 
-msgid "Anyone can see"
-msgstr "کوئی بھی دیکھ سکتا ہے"
-
 msgid "API key"
 msgstr ""
-
-msgid "API key set"
-msgstr "API کلید مقرر ہے"
-
-msgid "Append-only log of what changed."
-msgstr "کیا بدلا اس کا صرف اضافے والا لاگ۔"
 
 msgid "Application"
 msgstr "ایپلیکیشن"
@@ -1152,9 +1023,6 @@ msgstr "تبدیلیاں لاگو کریں"
 
 msgid "Apply link"
 msgstr "لنک لاگو کریں"
-
-msgid "Applying your change"
-msgstr "آپ کی تبدیلی لاگو کی جا رہی ہے"
 
 msgid "Approvals needed before publishing"
 msgstr "شائع کرنے سے پہلے درکار منظوریاں"
@@ -1273,29 +1141,17 @@ msgstr "اسسٹنٹ یہ نہیں کر سکتے۔ کسی شخص سے کروائ
 msgid "Attach a file. A PDF shows as a thumbnail you can open in the page; other files as a download row."
 msgstr ""
 
-msgid "Attach images"
-msgstr "تصاویر منسلک کریں"
-
 msgid "Attachment details aren't available yet."
 msgstr ""
 
 msgid "Attachments"
 msgstr "منسلکات"
 
-msgid "Attachments must total under 3 MB."
-msgstr "منسلکات کا مجموعی حجم 3 MB سے کم ہونا چاہیے۔"
-
 msgid "Authenticated as {login}."
 msgstr "{login} کے طور پر تصدیق کی گئی۔"
 
-msgid "Authentication failed for this git host. Add a token for it in Settings, or replace the one stored."
-msgstr "اس git ہوسٹ کے لیے تصدیق ناکام رہی۔ ترتیبات میں اس کے لیے ٹوکن شامل کریں، یا محفوظ ٹوکن بدل دیں۔"
-
 msgid "Authoritative content; mirrored verbatim everywhere it's referenced."
 msgstr "مستند مواد؛ جہاں بھی اس کا حوالہ ہو وہاں لفظ بہ لفظ منعکس ہوتا ہے۔"
-
-msgid "Authorize in browser"
-msgstr "براؤزر میں اجازت دیں"
 
 msgid "Auto (Pull and Push)"
 msgstr "خودکار (کھینچیں اور پُش)"
@@ -1308,18 +1164,6 @@ msgstr "خودکار (صرف کھینچیں) آپ کی ریموٹ git ریپاز
 
 msgid "Auto (Pull only) never pushes or commits your local changes. They stay only on this machine."
 msgstr "خودکار (صرف کھینچیں) آپ کی مقامی تبدیلیاں کبھی پُش یا کمٹ نہیں کرتا۔ وہ صرف اسی مشین پر رہتی ہیں۔"
-
-msgid "Auto-fix — no problems here have an automatic fix"
-msgstr "خودکار اصلاح — یہاں کسی مسئلے کا خودکار حل نہیں ہے"
-
-msgid "Auto-fix — nothing to fix"
-msgstr "خودکار اصلاح — ٹھیک کرنے کو کچھ نہیں"
-
-msgid "Auto-fix ({count})"
-msgstr "خودکار اصلاح ({count})"
-
-msgid "Auto-fix applies only to problems with a known mechanical fix."
-msgstr "خودکار اصلاح صرف ان مسائل پر لاگو ہوتی ہے جن کا معلوم میکانکی حل موجود ہو۔"
 
 msgid "Auto-save"
 msgstr "خودکار محفوظ"
@@ -1336,14 +1180,11 @@ msgstr "خودکار مطابقت پذیری روکی گئی ہے: آپ کو ا�
 msgid "Auto-sync periodically fetches, pulls, and pushes commits to your remote git repository so your edits stay in sync across machines."
 msgstr "خودکار مطابقت پذیری وقتاً فوقتاً آپ کی ریموٹ git ریپازٹری سے کمٹس لاتی، کھینچتی اور بھیجتی ہے تاکہ آپ کی ترامیم مشینوں کے درمیان ہم آہنگ رہیں۔"
 
-msgid "Available"
-msgstr "دستیاب"
+msgid "Automatic"
+msgstr ""
 
-msgid "Back"
-msgstr "واپس"
-
-msgid "Back to document view"
-msgstr "دستاویز کے منظر پر واپس"
+msgid "Automatic · {0}"
+msgstr ""
 
 msgid "Back to draft"
 msgstr ""
@@ -1365,10 +1206,6 @@ msgstr "بیک لنکس کا جواب متوقع ساخت سے میل نہیں �
 
 msgid "Balanced"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "batch"
-msgstr "بیچ"
 
 msgid "Becomes the document's content when someone creates a doc from this template. Type <0>{dateToken}</0> or <1>{userToken}</1> to fill in today's date or the author's name automatically."
 msgstr "جب کوئی اس ٹیمپلیٹ سے دستاویز بناتا ہے تو یہ دستاویز کا مواد بن جاتا ہے۔ آج کی تاریخ یا مصنف کا نام خودکار بھرنے کے لیے <0>{dateToken}</0> یا <1>{userToken}</1> لکھیں۔"
@@ -1397,15 +1234,8 @@ msgstr "بڑا سیکشن عنوان۔"
 msgid "Bird wiki"
 msgstr "پرندوں کی وکی"
 
-msgctxt "settings search keyword"
-msgid "Bitbucket"
-msgstr "Bitbucket"
-
 msgid "Blank note"
 msgstr "خالی نوٹ"
-
-msgid "Blob Run"
-msgstr "Blob Run"
 
 msgid "Block math equation rendered with KaTeX from a LaTeX source string."
 msgstr "LaTeX سورس سٹرنگ سے KaTeX کے ذریعے رینڈر کی گئی بلاک ریاضی مساوات۔"
@@ -1437,9 +1267,6 @@ msgstr "دونوں ورژن یکساں ہیں۔ موجودہ قبول کریں �
 msgid "Both versions were kept in {fileName}. A sync changed it in the same place as here, so the synced version is directly under this one."
 msgstr "{fileName} میں دونوں ورژن رکھے گئے۔ ایک سنک نے اسے یہیں والی جگہ پر بدلا، اس لیے سنک والا ورژن اس کے بالکل نیچے ہے۔"
 
-msgid "Branch"
-msgstr "برانچ"
-
 msgid "branch {0}"
 msgstr "برانچ {0}"
 
@@ -1461,17 +1288,11 @@ msgstr ""
 msgid "Browse hundreds of themes"
 msgstr "سینکڑوں تھیمز دیکھیں"
 
-msgid "Browse your repos:"
-msgstr "اپنی ریپوز براؤز کریں:"
-
 msgid "Build a competitor research knowledge base. Start with an overview page, then add cross-linked pages for each competitor, their products and pricing, and the sources behind every claim."
 msgstr "حریفوں کی تحقیق کا نالج بیس بنائیں۔ ایک جائزہ صفحے سے شروع کریں، پھر ہر حریف، ان کی مصنوعات اور قیمتوں، اور ہر دعوے کے پیچھے موجود مآخذ کے لیے باہم مربوط صفحات شامل کریں۔"
 
 msgid "Build a knowledge wiki about the different types of flightless birds. Start with an overview page, then add cross-linked pages for each major group (ratites like ostriches, emus, and kiwis; penguins; and flightless rails), the regions they live in, and a timeline of how flightlessness evolved."
 msgstr "اڑنے سے قاصر پرندوں کی مختلف اقسام پر ایک نالج وکی بنائیں۔ ایک جائزہ صفحے سے شروع کریں، پھر ہر بڑے گروہ (شترمرغ، ایمو اور کیوی جیسے ریٹائٹس؛ پینگوئنز؛ اور اڑنے سے قاصر ریلز)، ان کے رہائشی خطوں، اور اڑنے کی صلاحیت کے خاتمے کے ارتقا کی زمانی ترتیب کے لیے باہم مربوط صفحات شامل کریں۔"
-
-msgid "Build and keep track of the world behind your story. A home for your characters, places, factions, and the lore that ties them together, so details stay consistent as you write."
-msgstr "اپنی کہانی کے پس منظر کی دنیا بنائیں اور اس کا حساب رکھیں۔ آپ کے کرداروں، مقامات، دھڑوں اور انہیں باہم جوڑنے والی روایات کا ٹھکانہ، تاکہ لکھتے وقت تفصیلات ہم آہنگ رہیں۔"
 
 msgid "Bullet list"
 msgstr "بلٹ فہرست"
@@ -1482,23 +1303,14 @@ msgstr ""
 msgid "by {author}"
 msgstr "از {author}"
 
-msgid "By meaning"
-msgstr "معنی کے لحاظ سے"
-
 msgid "By tag"
 msgstr "ٹیگ کے لحاظ سے"
-
-msgid "Cached embeddings belong to the endpoint and model that produced them, so this rebuilds the index from scratch."
-msgstr "محفوظ شدہ ایمبیڈنگز اسی اینڈ پوائنٹ اور ماڈل سے تعلق رکھتی ہیں جس نے انہیں بنایا، اس لیے یہ اشاریہ سرے سے دوبارہ بناتا ہے۔"
 
 msgid "Callout"
 msgstr ""
 
 msgid "Callouts draw attention to key information."
 msgstr "کال آؤٹ اہم معلومات کی طرف توجہ دلاتے ہیں۔"
-
-msgid "Can't share this path."
-msgstr "یہ راستہ شیئر نہیں کیا جا سکتا۔"
 
 msgid "Cancel"
 msgstr "منسوخ کریں"
@@ -1517,12 +1329,6 @@ msgstr "اپ لوڈ نہیں ہو سکتا: کوئی دستاویز کھلی ن�
 
 msgid "Change"
 msgstr "تبدیل کریں"
-
-msgid "Change provider"
-msgstr "فراہم کنندہ بدلیں"
-
-msgid "Change the embeddings provider?"
-msgstr "ایمبیڈنگز فراہم کنندہ بدلیں؟"
 
 msgid "Changed"
 msgstr "تبدیل شدہ"
@@ -1566,14 +1372,10 @@ msgstr ""
 msgid "Changes to {pageName}"
 msgstr ""
 
-msgid "Character budget per indexing request"
-msgstr "فی انڈیکسنگ درخواست حروف کا بجٹ"
-
-msgctxt "settings search keyword"
-msgid "characters"
-msgstr "حروف"
-
 msgid "Chat"
+msgstr ""
+
+msgid "Chat notifications"
 msgstr ""
 
 msgid "Chat with Claude or Mistral about the wiki"
@@ -1594,17 +1396,11 @@ msgstr "چیک باکس"
 msgid "Checked by: {0}"
 msgstr "جانچا گیا: {0}"
 
-msgid "Checked pages"
-msgstr ""
-
 msgid "Checking for updates"
 msgstr "اپ ڈیٹس دیکھے جا رہے ہیں"
 
 msgid "Checking links"
 msgstr "لنکس کی جانچ ہو رہی ہے"
-
-msgid "Checking out files"
-msgstr "فائلیں چیک آؤٹ کی جا رہی ہیں"
 
 msgid "Checking sign-in status"
 msgstr "سائن اِن کی حالت جانچی جا رہی ہے"
@@ -1615,17 +1411,14 @@ msgstr "جائزہ جانچا جا رہا ہے…"
 msgid "Checking your GitHub connection"
 msgstr "آپ کا GitHub کنکشن جانچا جا رہا ہے"
 
-msgid "Checking..."
-msgstr "جانچا جا رہا ہے..."
-
 msgid "Checking…"
 msgstr ""
 
 msgid "Checklist with checkboxes."
 msgstr "چیک باکسز کے ساتھ چیک لسٹ۔"
 
-msgid "Checks your project against the Open Knowledge Format. Turn it off any time in Settings."
-msgstr "آپ کے پروجیکٹ کو Open Knowledge Format کے خلاف چیک کرتا ہے۔ اسے کسی بھی وقت ترتیبات میں بند کریں۔"
+msgid "Choose a format from the list."
+msgstr ""
 
 msgid "Choose color"
 msgstr "رنگ منتخب کریں"
@@ -1657,17 +1450,11 @@ msgstr "صاف کریں"
 msgid "Clear {keyName}"
 msgstr "{keyName} صاف کریں"
 
-msgid "Clear a field to restore its default value."
-msgstr "کسی فیلڈ کی ڈیفالٹ قدر بحال کرنے کے لیے اسے خالی کریں۔"
-
 msgid "Clear color"
 msgstr "رنگ ہٹائیں"
 
 msgid "Clear icon"
 msgstr ""
-
-msgid "Clear the field to reset back to the default OpenAI endpoint."
-msgstr "طے شدہ OpenAI اینڈ پوائنٹ پر واپس جانے کے لیے فیلڈ صاف کریں۔"
 
 msgid "cleared folder properties"
 msgstr "فولڈر کی خصوصیات صاف کیں"
@@ -1678,44 +1465,11 @@ msgstr "دوبارہ منسلک ہونے سے پہلے «{docName}» کا مقا
 msgid "Click <0>Connect</0>, sign in with {host} and approve access. Claude can then work in the wiki on the web, in the desktop app and on your phone."
 msgstr ""
 
-msgid "Click an agent's avatar in the presence bar to view their session."
-msgstr "کسی ایجنٹ کا سیشن دیکھنے کے لیے موجودگی بار میں اس کے اوتار پر کلک کریں۔"
-
 msgid "Click to add and fill them in"
 msgstr "انہیں شامل کرنے اور بھرنے کے لیے کلک کریں"
 
 msgid "Click to expand"
 msgstr "پھیلانے کے لیے کلک کریں"
-
-msgid "Clone"
-msgstr "کلون"
-
-msgid "Clone complete — opening project"
-msgstr "کلون مکمل — پروجیکٹ کھولا جا رہا ہے"
-
-msgid "Clone failed — check the URL and try again ({status})"
-msgstr "کلون ناکام — URL جانچیں اور دوبارہ کوشش کریں ({status})"
-
-msgid "Clone failed — connection error"
-msgstr "کلون ناکام — کنکشن کی خرابی"
-
-msgid "Clone failed — empty response body"
-msgstr "کلون ناکام — جوابی مواد خالی ہے"
-
-msgid "Clone failed: {cloneError}"
-msgstr "کلون ناکام: {cloneError}"
-
-msgid "Clone failed: {title}"
-msgstr "کلون ناکام: {title}"
-
-msgid "Clone from GitHub"
-msgstr "GitHub سے کلون کریں"
-
-msgid "Clone stream ended unexpectedly — check if the clone completed"
-msgstr "کلون کی سٹریم غیر متوقع طور پر ختم ہو گئی — دیکھیں کہ کلون مکمل ہوا یا نہیں"
-
-msgid "Cloning"
-msgstr "کلون کیا جا رہا ہے"
 
 msgid "Close"
 msgstr "بند کریں"
@@ -1746,9 +1500,6 @@ msgstr "باقی بند کریں"
 
 msgid "Clusters"
 msgstr "کلسٹرز"
-
-msgid "Code"
-msgstr "کوڈ"
 
 msgid "Code block"
 msgstr "کوڈ بلاک"
@@ -1852,17 +1603,11 @@ msgstr "کمٹ کریں اور مطابق کریں"
 msgid "Commits happen automatically"
 msgstr "کمٹس خودکار طور پر ہوتے ہیں"
 
-msgid "Common markdown issues — hard tabs, heading increments, list markers, and more."
-msgstr "Markdown کے عام مسائل — ہارڈ ٹیبز، عنوانات کی سطحوں کا اضافہ، فہرست کے نشانات، اور مزید۔"
-
 msgid "Community"
 msgstr "کمیونٹی"
 
 msgid "Competitor research"
 msgstr "حریفوں کی تحقیق"
-
-msgid "Complete"
-msgstr "مکمل"
 
 msgid "Component boundary navigation"
 msgstr "جزو کی حد میں نیویگیشن"
@@ -1900,9 +1645,6 @@ msgstr "تنازعات"
 msgid "Conflicts remaining: {liveRemaining}."
 msgstr "باقی کنفلکٹس: {liveRemaining}۔"
 
-msgid "Connect"
-msgstr "منسلک کریں"
-
 msgid "Connect a GitHub account to browse and publish GitHub repositories."
 msgstr "GitHub ریپازٹریز براؤز کرنے اور شائع کرنے کے لیے کوئی GitHub اکاؤنٹ جوڑیں۔"
 
@@ -1915,20 +1657,8 @@ msgstr "موجودہ ریپازٹری منسلک کریں"
 msgid "Connect GitHub"
 msgstr "GitHub منسلک کریں"
 
-msgid "Connect GitHub to continue."
-msgstr "جاری رکھنے کے لیے GitHub منسلک کریں۔"
-
-msgid "Connect this project to GitHub to share."
-msgstr "شیئر کرنے کے لیے اس پروجیکٹ کو GitHub سے منسلک کریں۔"
-
-msgid "Connect to GitHub"
-msgstr "GitHub سے منسلک ہوں"
-
 msgid "Connect to GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server سے منسلک ہوں"
-
-msgid "Connected — this endpoint returns {0}-dimension vectors."
-msgstr "منسلک — یہ اینڈ پوائنٹ {0} ابعاد والے ویکٹرز لوٹاتا ہے۔"
 
 msgid "Connected as @{login}"
 msgstr "@{login} کے طور پر منسلک"
@@ -1968,9 +1698,6 @@ msgstr "مواد کے قواعد"
 
 msgid "Content rules not yet loaded — try again in a moment"
 msgstr "مواد کے قواعد ابھی لوڈ نہیں ہوئے — تھوڑی دیر بعد دوبارہ کوشش کریں"
-
-msgid "Continue in browser"
-msgstr "براؤزر میں جاری رکھیں"
 
 msgid "Convert"
 msgstr "تبدیل کریں"
@@ -2053,9 +1780,6 @@ msgstr ""
 msgid "Copy selected file or folder"
 msgstr "منتخب فائل یا فولڈر نقل کریں"
 
-msgid "Copy share link"
-msgstr "شیئر لنک نقل کریں"
-
 msgid "Copy source"
 msgstr "سورس نقل کریں"
 
@@ -2065,17 +1789,8 @@ msgstr "فوکس شدہ فائل ٹری آئٹم نقل کریں تاکہ «چس
 msgid "Copy this connector address, then follow the steps for your assistant:"
 msgstr ""
 
-msgid "Copying..."
-msgstr "نقل کیا جا رہا ہے..."
-
-msgid "Could not access the saved API key. Check the local credential files, then try again."
-msgstr "محفوظ API کلید تک رسائی نہیں ہو سکی۔ مقامی کریڈینشل فائلیں چیک کریں، پھر دوبارہ کوشش کریں۔"
-
 msgid "Could not complete delete"
 msgstr "حذف مکمل نہیں ہو سکا"
-
-msgid "Could not construct share URL."
-msgstr "شیئر URL نہیں بنایا جا سکا۔"
 
 msgid "Could not copy full path"
 msgstr "مکمل راستہ نقل نہیں ہو سکا"
@@ -2095,9 +1810,6 @@ msgstr "آئٹم کی نقل نہیں بنائی جا سکی"
 msgid "Could not enable sync: {detail}"
 msgstr "مطابقت پذیری فعال نہیں ہو سکی: {detail}"
 
-msgid "Could not fix {0} of {total} files."
-msgstr "{total} میں سے {0} فائلیں درست نہیں کی جا سکیں۔"
-
 msgid "Could not load templates: {templatesError}. You can still create a blank note."
 msgstr "ٹیمپلیٹس لوڈ نہیں ہو سکے: {templatesError}۔ آپ اب بھی خالی نوٹ بنا سکتے ہیں۔"
 
@@ -2112,6 +1824,9 @@ msgstr "مطابقت پذیری کی ترجیح محفوظ نہیں ہو سکی:
 
 msgid "Could not start creating a new item"
 msgstr "نیا آئٹم بنانا شروع نہیں ہو سکا"
+
+msgid "Could not update links to the renamed heading"
+msgstr "نئے نام والے عنوان کے لنکس اپ ڈیٹ نہیں ہو سکے"
 
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "دوسرے صفحات میں نئے نام والے عنوان کے لنکس اپ ڈیٹ نہیں ہو سکے"
@@ -2134,20 +1849,8 @@ msgstr ""
 msgid "Couldn't change the thread."
 msgstr "تھریڈ بدلا نہیں جا سکا۔"
 
-msgid "Couldn't clear the key — please try again."
-msgstr "کلید صاف نہیں ہو سکی — براہِ کرم دوبارہ کوشش کریں۔"
-
-msgid "Couldn't complete semantic search — retry"
-msgstr "معنوی تلاش مکمل نہیں ہو سکی — دوبارہ کوشش کریں"
-
 msgid "Couldn't confirm the address."
 msgstr ""
-
-msgid "Couldn't construct the share URL. Try Done and re-share."
-msgstr "شیئر URL نہیں بنایا جا سکا۔ «مکمل» آزمائیں اور دوبارہ شیئر کریں۔"
-
-msgid "Couldn't copy. Select the URL above to copy it manually."
-msgstr "نقل نہیں ہو سکا۔ دستی طور پر نقل کرنے کے لیے اوپر دیا گیا URL منتخب کریں۔"
 
 msgid "Couldn't create template: {error}"
 msgstr "ٹیمپلیٹ نہیں بن سکا: {error}"
@@ -2191,9 +1894,6 @@ msgstr "دستاویزات لوڈ نہیں ہو سکیں — دوبارہ کوش
 msgid "Couldn't load document"
 msgstr "دستاویز لوڈ نہیں ہو سکی"
 
-msgid "Couldn't load starter packs: {error}"
-msgstr "ابتدائی پیکس لوڈ نہیں ہو سکے: {error}"
-
 msgid "Couldn't load templates"
 msgstr "ٹیمپلیٹس لوڈ نہیں ہو سکے"
 
@@ -2221,32 +1921,20 @@ msgstr "دستاویز نہیں کھل سکی"
 msgid "Couldn't open it as a draft."
 msgstr "اسے ڈرافٹ کے طور پر نہیں کھولا جا سکا۔"
 
-msgid "Couldn't prepare this project for publish."
-msgstr "اس پروجیکٹ کو اشاعت کے لیے تیار نہیں کیا جا سکا۔"
-
 msgid "Couldn't publish the draft."
 msgstr ""
 
 msgid "Couldn't re-read the files. Try again."
 msgstr "فائلیں دوبارہ نہیں پڑھی جا سکیں۔ دوبارہ کوشش کریں۔"
 
-msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0> or collect logs with <1>{cliCommand} diagnose bundle</1>."
-msgstr "اشتراکی سرور تک رسائی نہیں ہو سکی — {errorDetail}۔ <0>{cliCommand} status</0> آزمائیں یا <1>{cliCommand} diagnose bundle</1> کے ذریعے لاگز جمع کریں۔"
-
-msgid "Couldn't reach GitHub. Try again?"
-msgstr "GitHub تک رسائی نہیں ہو سکی۔ دوبارہ کوشش کریں؟"
+msgid "Couldn't reach collab server — {errorDetail}. Try <0>{cliCommand} status</0>."
+msgstr "اشتراکی سرور تک رسائی نہیں ہو سکی — {errorDetail}۔ <0>{cliCommand} status</0> آزمائیں۔"
 
 msgid "Couldn’t reach the clipboard — the theme is in the box below."
 msgstr "کلپ بورڈ تک رسائی نہیں ہو سکی — تھیم نیچے موجود خانے میں ہے۔"
 
 msgid "Couldn’t reach the clipboard."
 msgstr "کلپ بورڈ تک رسائی نہیں ہو سکی۔"
-
-msgid "Couldn't reach the embeddings provider — retry"
-msgstr "ایمبیڈنگز فراہم کنندہ تک رسائی نہیں ہو سکی — دوبارہ کوشش کریں"
-
-msgid "Couldn't reach the endpoint. Check the URL and that the server is up."
-msgstr "اینڈ پوائنٹ تک رسائی نہیں ہو سکی۔ URL دیکھیں اور یہ کہ سرور چل رہا ہے۔"
 
 msgid "Couldn't reach the GitQuire server to upload {fileName}."
 msgstr "{fileName} اپ لوڈ کرنے کے لیے GitQuire سرور تک رسائی نہیں ہو سکی۔"
@@ -2287,9 +1975,6 @@ msgstr "{0} بحال نہیں کیا جا سکا۔ یہ نام پہلے سے ا�
 msgid "Couldn’t restore {0}. Try again."
 msgstr "{0} بحال نہیں کیا جا سکا۔ دوبارہ کوشش کریں۔"
 
-msgid "Couldn't run the test. Check that GitQuire is still running."
-msgstr "ٹیسٹ نہیں چل سکا۔ دیکھیں کہ GitQuire اب بھی چل رہا ہے۔"
-
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "تبدیلیاں محفوظ نہیں ہو سکیں۔ کسی رنگ میں دوبارہ ترمیم کر کے دیکھیں۔"
 
@@ -2310,9 +1995,6 @@ msgstr ""
 
 msgid "Couldn't save the email address."
 msgstr ""
-
-msgid "Couldn't save the key — please try again."
-msgstr "کلید محفوظ نہیں ہو سکی — براہِ کرم دوبارہ کوشش کریں۔"
 
 msgid "Couldn't save the resolution for {filePath}."
 msgstr "{filePath} کا حل محفوظ نہیں ہو سکا۔"
@@ -2383,9 +2065,6 @@ msgstr "موجودہ دستاویز یا فولڈر کے سیاق سے فائل 
 msgid "Create a new list item from the current list item."
 msgstr "موجودہ فہرست آئٹم سے نیا فہرست آئٹم بنائیں۔"
 
-msgid "Create a token on {host}"
-msgstr "{host} پر ٹوکن بنائیں"
-
 msgid "Create and open"
 msgstr ""
 
@@ -2412,9 +2091,6 @@ msgstr "ٹیمپلیٹ بنائیں"
 
 msgid "Create your first file"
 msgstr "اپنی پہلی فائل بنائیں"
-
-msgid "Created {owner}/{name}, push failed."
-msgstr "{owner}/{name} بن گیا، لیکن پش ناکام رہا۔"
 
 msgid "Created {target}"
 msgstr "{target} بن گیا"
@@ -2443,9 +2119,6 @@ msgstr "بنائی جا رہی ہے…"
 msgid "Custom display text"
 msgstr "حسبِ ضرورت ظاہری متن"
 
-msgid "Custom endpoint"
-msgstr "حسبِ ضرورت اینڈ پوائنٹ"
-
 msgid "Custom HTML with a live preview pane (sandboxed iframe)."
 msgstr "براہِ راست پیش منظر کے پین کے ساتھ حسبِ ضرورت HTML (سینڈ باکسڈ iframe)۔"
 
@@ -2472,9 +2145,6 @@ msgstr ""
 
 msgid "Default properties"
 msgstr "طے شدہ خصوصیات"
-
-msgid "Default: <0>{0}</0>"
-msgstr "طے شدہ: <0>{0}</0>"
 
 msgid "Delete"
 msgstr "حذف کریں"
@@ -2563,9 +2233,6 @@ msgstr "تفصیل"
 msgid "Description"
 msgstr "تفصیل"
 
-msgid "Description (optional)"
-msgstr "تفصیل (اختیاری)"
-
 msgid "Description for {field}"
 msgstr "{field} کی تفصیل"
 
@@ -2598,12 +2265,6 @@ msgstr "{0} بند کریں"
 
 msgid "Disable {file}"
 msgstr "{file} بند کریں"
-
-msgid "Disable {id}"
-msgstr "{id} کو غیر فعال کریں"
-
-msgid "Disable semantic search"
-msgstr "معنوی تلاش بند کریں"
 
 msgid "Disable Themes"
 msgstr "تھیمز بند کریں"
@@ -2677,9 +2338,6 @@ msgstr "دستاویز کے پینلز"
 msgid "Document statistics"
 msgstr "دستاویز کے اعداد و شمار"
 
-msgid "Document structure"
-msgstr "دستاویز کا ڈھانچہ"
-
 msgid "Document suggestions"
 msgstr "دستاویزات کی تجاویز"
 
@@ -2688,9 +2346,6 @@ msgstr "اس ریپو کے ڈھانچے کی دستاویز بنائیں: ایک
 
 msgid "Documentation"
 msgstr "دستاویزات"
-
-msgid "Documentation for {0} (opens in browser)"
-msgstr "{0} کی دستاویزات (براؤزر میں کھلتی ہیں)"
 
 msgid "Documents response did not match expected shape."
 msgstr "دستاویزات کا جواب متوقع ساخت سے میل نہیں کھایا۔"
@@ -2745,9 +2400,6 @@ msgstr "ترتیب بدلنے کے لیے {patternText} کھینچیں"
 
 msgid "Drag item {0} to reorder"
 msgstr "ترتیب بدلنے کے لیے آئٹم {0} کھینچیں"
-
-msgid "Drop, paste, or attach up to {MAX_ATTACHMENTS} images."
-msgstr "زیادہ سے زیادہ {MAX_ATTACHMENTS} تصاویر چھوڑیں، پیسٹ کریں یا منسلک کریں۔"
 
 msgid "Due {label}"
 msgstr ""
@@ -2808,9 +2460,6 @@ msgstr "{tag} میں ترمیم کریں"
 
 msgid "Edit comment"
 msgstr "تبصرہ ترمیم کریں"
-
-msgid "Edit in config file"
-msgstr "کنفیگ فائل میں ترمیم کریں"
 
 msgid "Edit markdown link"
 msgstr "Markdown لنک میں ترمیم کریں"
@@ -2908,9 +2557,6 @@ msgstr "عنصر کی قسم"
 msgid "Email"
 msgstr "ای میل"
 
-msgid "Email address"
-msgstr "ای میل پتہ"
-
 msgid "Email for mentions is not set up."
 msgstr ""
 
@@ -2947,19 +2593,6 @@ msgstr ""
 msgid "Embedded line break — the row spans multiple lines."
 msgstr ""
 
-msgid "Embedding request settings"
-msgstr "ایمبیڈنگ درخواست کی ترتیبات"
-
-msgctxt "settings search keyword"
-msgid "embeddings"
-msgstr "ایمبیڈنگز"
-
-msgid "Embeddings API key"
-msgstr "ایمبیڈنگز API کلید"
-
-msgid "Embeddings are computed only when a search runs and are cached locally under <0>.gitquire/local</0>."
-msgstr "ایمبیڈنگز صرف اسی وقت شمار ہوتی ہیں جب کوئی تلاش چلے، اور <0>.gitquire/local</0> کے تحت مقامی طور پر محفوظ ہوتی ہیں۔"
-
 msgid "Emoji"
 msgstr "ایموجی"
 
@@ -2987,9 +2620,6 @@ msgstr "{0} فعال کریں"
 msgid "Enable {file}"
 msgstr "{file} فعال کریں"
 
-msgid "Enable {id}"
-msgstr "{id} کو فعال کریں"
-
 msgid "Enable Auto (Pull and Push)"
 msgstr "خودکار (کھینچیں اور پُش) فعال کریں"
 
@@ -3002,29 +2632,14 @@ msgstr "خودکار (صرف کھینچیں) فعال کریں"
 msgid "Enable Auto (Pull only)?"
 msgstr "خودکار (صرف کھینچیں) فعال کریں؟"
 
-msgid "Enable indexes"
-msgstr "اشاریہ جات کو فعال کریں۔"
-
 msgid "Enable plugins"
 msgstr "پلگ اِنز فعال کریں"
-
-msgid "Enable semantic search"
-msgstr "معنوی تلاش فعال کریں"
 
 msgid "Enable Themes"
 msgstr "تھیمز فعال کریں"
 
-msgid "Enabling index generation"
-msgstr "انڈیکس جنریشن کو فعال کرنا"
-
 msgid "End"
 msgstr ""
-
-msgid "Ended"
-msgstr "ختم ہو گیا"
-
-msgid "Endpoint"
-msgstr "اینڈ پوائنٹ"
 
 msgid "Eng specs"
 msgstr "انجینئرنگ اسپیکس"
@@ -3032,14 +2647,8 @@ msgstr "انجینئرنگ اسپیکس"
 msgid "Engineer"
 msgstr ""
 
-msgid "Enter"
-msgstr "درج کریں"
-
 msgid "Enter a 6-digit hex like #1A2B3C"
 msgstr "#1A2B3C جیسی 6 ہندسوں کی ہیکس قدر درج کریں"
-
-msgid "Enter a folder name (e.g. brain)."
-msgstr "فولڈر کا نام درج کریں (مثلاً brain)۔"
 
 msgid "Enter a hostname, such as github.example.com."
 msgstr "ہوسٹ نیم درج کریں، جیسے github.example.com۔"
@@ -3053,12 +2662,6 @@ msgstr ""
 msgid "Enter a number (e.g. 100), a number with a CSS unit (e.g. 100px, 50%, 26rem), or one of: auto, inherit, initial, unset."
 msgstr ""
 
-msgid "Enter a number of seconds between {minimum} and {maximum}."
-msgstr "{minimum} اور {maximum} کے درمیان سیکنڈ کی تعداد درج کریں۔"
-
-msgid "Enter a repository URL or owner/repo"
-msgstr "ریپازٹری کا URL یا owner/repo درج کریں"
-
 msgid "Enter a title for this template."
 msgstr "اس ٹیمپلیٹ کے لیے عنوان درج کریں۔"
 
@@ -3068,20 +2671,8 @@ msgstr ""
 msgid "Enter a valid theme name."
 msgstr "درست تھیم نام درج کریں۔"
 
-msgid "Enter a valid URL (for example https://api.openai.com/v1)."
-msgstr "درست URL درج کریں (مثلاً https://api.openai.com/v1)۔"
-
-msgid "Enter a whole number between {minimum} and {maximum}."
-msgstr "{minimum} اور {maximum} کے درمیان ایک صحیح عدد درج کریں۔"
-
-msgid "Enter at least 3 characters to search by meaning."
-msgstr "معنی کے لحاظ سے تلاش کرنے کے لیے کم از کم 3 حروف درج کریں۔"
-
 msgid "Enter it again"
 msgstr ""
-
-msgid "Enter the host name git connects to, with an optional :port and no scheme or path, for example git.example.com."
-msgstr "وہ ہوسٹ نام درج کریں جس سے git جڑتا ہے، اختیاری :port کے ساتھ اور بغیر اسکیم یا پاتھ کے، مثلاً git.example.com۔"
 
 msgctxt "settings search keyword"
 msgid "enterprise"
@@ -3092,9 +2683,6 @@ msgstr "خرابی"
 
 msgid "Escape"
 msgstr "Escape"
-
-msgid "Every concept document carries a non-empty type. This is the whole of OKF's conformance floor — a document with only a type is fully conformant."
-msgstr "ہر تصوراتی دستاویز میں ایک غیر خالی قسم ہوتی ہے۔ یہ OKF کا پورا کنفارمنس فلور ہے — صرف ایک قسم کے ساتھ ایک دستاویز مکمل طور پر موافق ہے۔"
 
 msgid "every doc"
 msgstr "ہر دستاویز"
@@ -3165,23 +2753,11 @@ msgstr "پھیلا ہوا گراف موڈ"
 msgid "Expires in {timeLabel}"
 msgstr "{timeLabel} میں میعاد ختم"
 
-msgid "Explain how your codebase works so teammates and AI agents can find their way around. Good for documenting the architecture, the main parts, and the questions new contributors always ask."
-msgstr "بیان کریں کہ آپ کا کوڈ بیس کیسے کام کرتا ہے تاکہ ساتھی اور AI ایجنٹس اس میں راستہ پا سکیں۔ ڈھانچے، بنیادی حصوں، اور ان سوالات کی دستاویز بندی کے لیے مفید جو نئے معاونین ہمیشہ پوچھتے ہیں۔"
-
 msgid "Explore"
 msgstr "دریافت کریں"
 
 msgid "External link"
 msgstr "بیرونی لنک"
-
-msgid "External link previews"
-msgstr "بیرونی لنکس کے پیش منظر"
-
-msgid "External link previews and GitHub reference cards"
-msgstr "بیرونی لنکس کے پیش منظر اور GitHub حوالوں کے کارڈ"
-
-msgid "External link previews show a card with the site name, page title, and description when you hover a link."
-msgstr "بیرونی لنکس کے پیش منظر لنک پر ماؤس لے جانے پر سائٹ کا نام، صفحے کا عنوان اور تفصیل والا کارڈ دکھاتے ہیں۔"
 
 msgid "External wiki link"
 msgstr "بیرونی وکی لنک"
@@ -3219,23 +2795,11 @@ msgstr "راستہ حذف نہیں ہو سکا"
 msgid "Failed to delete property"
 msgstr "خصوصیت حذف نہیں ہو سکی"
 
-msgid "Failed to disable link previews — {detail}"
-msgstr "لنکس کے پیش منظر بند نہیں ہو سکے — {detail}"
-
-msgid "Failed to disable semantic search — {detail}"
-msgstr "معنوی تلاش بند نہیں ہو سکی — {detail}"
-
 msgid "Failed to disable sync — {detail}"
 msgstr "مطابقت پذیری بند نہیں ہو سکی — {detail}"
 
 msgid "Failed to duplicate path"
 msgstr "راستے کی نقل نہیں بن سکی"
-
-msgid "Failed to enable link previews — {detail}"
-msgstr "لنکس کے پیش منظر فعال نہیں ہو سکے — {detail}"
-
-msgid "Failed to enable semantic search — {detail}"
-msgstr "معنوی تلاش فعال نہیں ہو سکی — {detail}"
 
 msgid "Failed to enable sync — {detail}"
 msgstr "مطابقت پذیری فعال نہیں ہو سکی — {detail}"
@@ -3245,9 +2809,6 @@ msgstr "ریپوزٹریز حاصل نہیں ہو سکیں"
 
 msgid "Failed to import template"
 msgstr "ٹیمپلیٹ درآمد نہیں ہو سکا"
-
-msgid "Failed to load activity"
-msgstr "سرگرمی لوڈ نہیں ہو سکی"
 
 msgid "Failed to load attachments"
 msgstr ""
@@ -3345,17 +2906,8 @@ msgstr "تھیم کی ترتیب محفوظ نہیں ہو سکی"
 msgid "Failed to start sign-in — try again"
 msgstr "سائن اِن شروع نہیں ہو سکا — دوبارہ کوشش کریں"
 
-msgid "Failed to store the token — try again"
-msgstr "ٹوکن محفوظ نہیں ہو سکا — دوبارہ کوشش کریں"
-
 msgid "Failed to update attachment location — {detail}"
 msgstr "منسلکات کا مقام تازہ نہیں ہو سکا — {detail}"
-
-msgid "Failed to update markdownlint rules"
-msgstr "markdownlint کے قواعد تازہ نہیں ہو سکے"
-
-msgid "Failed to update performance setting — {detail}"
-msgstr "کارکردگی کی ترتیب تازہ نہیں ہو سکی — {detail}"
 
 msgid "Failed to update property"
 msgstr "خصوصیت تازہ نہیں ہو سکی"
@@ -3365,9 +2917,6 @@ msgstr "مطابقت پذیری تازہ نہیں ہو سکی — {detail}"
 
 msgid "Failed to update sync mode — {detail}"
 msgstr "مطابقت پذیری کا موڈ تازہ نہیں ہو سکا — {detail}"
-
-msgid "Failed to update the embeddings provider — {detail}"
-msgstr "ایمبیڈنگز فراہم کنندہ تازہ نہیں ہو سکا — {detail}"
 
 msgid "Failed to update the project sync default — {detail}"
 msgstr "پروجیکٹ کی طے شدہ مطابقت پذیری تازہ نہیں ہو سکی — {detail}"
@@ -3380,9 +2929,6 @@ msgstr "فائل اپ لوڈ نہیں ہو سکی"
 
 msgid "Fastest, cheapest"
 msgstr ""
-
-msgid "Feedback isn't available right now. Please try again later."
-msgstr "رائے ابھی دستیاب نہیں۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔"
 
 msgid "Fenced code block with monospace text."
 msgstr "یکساں چوڑائی والے متن کے ساتھ باڑ والا کوڈ بلاک۔"
@@ -3419,9 +2965,6 @@ msgstr "فائل ڈراپ زون"
 
 msgid "File duplicated"
 msgstr "فائل کی نقل بن گئی"
-
-msgid "File is too large ({sizeKb} KB) — each attachment is capped at {limitKb} KB. Crop or resize it and try again."
-msgstr "فائل بہت بڑی ہے ({sizeKb} KB) — ہر منسلکہ کی حد {limitKb} KB ہے۔ اسے کراپ کریں یا سائز چھوٹا کر کے دوبارہ کوشش کریں۔"
 
 msgid "File name"
 msgstr "فائل کا نام"
@@ -3492,27 +3035,6 @@ msgstr ""
 msgid "First page of {title}"
 msgstr ""
 
-msgid "Fix"
-msgstr "ٹھیک کریں"
-
-msgid "Fix {flatId}"
-msgstr "{flatId} ٹھیک کریں"
-
-msgid "Fixed {total, plural, one {# file} other {# files}}."
-msgstr "{total, plural, one {# فائل درست کی گئی} other {# فائلیں درست کی گئیں}}۔"
-
-msgid "Fixing {0} of {1} files"
-msgstr "{1} میں سے {0} فائلیں ٹھیک کی جا رہی ہیں"
-
-msgid "Fixing {0}/{1}"
-msgstr "{0}/{1} ٹھیک کیا جا رہا ہے"
-
-msgid "Fixing files stopped unexpectedly."
-msgstr "فائلیں درست کرنے کا عمل غیر متوقع طور پر رک گیا۔"
-
-msgid "Flag common markdown issues in the editor. Powered by <0>markdownlint<1/></0>."
-msgstr "ایڈیٹر میں Markdown کے عام مسائل نشان زد کریں۔ <0>markdownlint<1/></0> سے تقویت یافتہ۔"
-
 msgid "Fold or unfold source"
 msgstr "سورس تہ کریں یا کھولیں"
 
@@ -3543,9 +3065,6 @@ msgstr "فولڈر کا راستہ {documentPrefix} یا {rootPrefix} سے شر�
 msgid "Folder properties"
 msgstr "فولڈر کی خصوصیات"
 
-msgid "Folder share link copied."
-msgstr "فولڈر شیئر لنک کاپی ہو گیا۔"
-
 msgid "Folder target: {linkTitle}. Click to open the overview."
 msgstr "فولڈر کا ہدف: {linkTitle}۔ جائزہ کھولنے کے لیے کلک کریں۔"
 
@@ -3555,11 +3074,11 @@ msgstr "فٹ نوٹ"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
-msgid "Formatting"
+msgid "Format"
 msgstr ""
 
-msgid "Formatting looked wrong"
-msgstr "فارمیٹنگ غلط لگی"
+msgid "Formatting"
+msgstr ""
 
 msgid "Forward-links response did not match expected shape."
 msgstr "باہر جانے والے لنکس کا جواب متوقع ساخت سے میل نہیں کھایا۔"
@@ -3569,9 +3088,6 @@ msgstr "فورک سے"
 
 msgid "From template"
 msgstr "ٹیمپلیٹ سے"
-
-msgid "Frontmatter"
-msgstr "frontmatter"
 
 msgid "Frontmatter every document created from this template starts with. Values are YAML — a list is <0>[a, b]</0>; <1>{{date}}</1> fills in on create."
 msgstr "وہ frontmatter جس سے اس ٹیمپلیٹ سے بننے والی ہر دستاویز شروع ہوتی ہے۔ اقدار YAML میں ہیں — فہرست یوں لکھی جاتی ہے <0>[a, b]</0>؛ اور <1>{{date}}</1> بناتے وقت بھر جاتا ہے۔"
@@ -3585,20 +3101,11 @@ msgstr "مکمل راستہ"
 msgid "Full screen"
 msgstr ""
 
-msgid "Game over · press <0>Space</0> to play again"
-msgstr "کھیل ختم · دوبارہ کھیلنے کے لیے <0>اسپیس</0> دبائیں"
-
 msgid "General"
 msgstr "عمومی"
 
-msgid "Generated files"
-msgstr "تیار کردہ فائلیں۔"
-
 msgid "Get an API key"
 msgstr ""
-
-msgid "Get product updates in your inbox."
-msgstr "مصنوعات کی اپ ڈیٹس اپنے اِن باکس میں پائیں۔"
 
 msgctxt "settings search keyword"
 msgid "gh"
@@ -3611,9 +3118,6 @@ msgstr "GHES"
 msgid "Git"
 msgstr "Git"
 
-msgid "Git can't track this folder — it's empty or contains only ignored files. The link won't work until you add a tracked document."
-msgstr "Git اس فولڈر کو ٹریک نہیں کر سکتا — یہ خالی ہے یا اس میں صرف نظر انداز شدہ فائلیں ہیں۔ جب تک آپ کوئی ٹریک شدہ دستاویز شامل نہ کریں لنک کام نہیں کرے گا۔"
-
 msgid "Git couldn't authenticate with this host. Check the SSH key or saved credentials git uses for it."
 msgstr "git اس ہوسٹ کے ساتھ تصدیق نہیں کر سکا۔ اس کے لیے git جو SSH کلید یا محفوظ اسناد استعمال کرتا ہے، انہیں چیک کریں۔"
 
@@ -3623,9 +3127,6 @@ msgstr "git ہوسٹ"
 
 msgid "Git identity isn't set — commits use a default author. Set yours so teammates see your name."
 msgstr "Git کی شناخت مقرر نہیں — کمٹس طے شدہ مصنف استعمال کرتے ہیں۔ اپنی شناخت مقرر کریں تاکہ ساتھی آپ کا نام دیکھیں۔"
-
-msgid "Git merge rule"
-msgstr "Git ضم کرنے کا اصول"
 
 msgid "Git sync"
 msgstr "Git مطابقت پذیری"
@@ -3643,12 +3144,6 @@ msgctxt "settings search keyword"
 msgid "GitHub CLI"
 msgstr "GitHub CLI"
 
-msgid "GitHub connection expired. Connect again to continue."
-msgstr "GitHub کنکشن ختم ہو گیا۔ جاری رکھنے کے لیے دوبارہ منسلک ہوں۔"
-
-msgid "GitHub denied the request. You may need to authorize GitQuire for {owner} in your browser."
-msgstr "GitHub نے درخواست مسترد کر دی۔ ممکن ہے آپ کو اپنے براؤزر میں {owner} کے لیے GitQuire کو اجازت دینی پڑے۔"
-
 msgid "GitHub Enterprise Server hosts"
 msgstr "GitHub Enterprise Server ہوسٹس"
 
@@ -3657,10 +3152,6 @@ msgstr "GitHub کا سائن اِن غائب یا میعاد ختم ہے۔ مط�
 
 msgid "github.com is always recognized, so it doesn't need to be added."
 msgstr "github.com ہمیشہ پہچانا جاتا ہے، اس لیے اسے شامل کرنے کی ضرورت نہیں۔"
-
-msgctxt "settings search keyword"
-msgid "GitLab"
-msgstr "GitLab"
 
 msgid "GitQuire can't sign in to GitHub for this project."
 msgstr "GitQuire اس پروجیکٹ کے لیے GitHub میں سائن اِن نہیں کر سکتا۔"
@@ -3671,23 +3162,11 @@ msgstr ""
 msgid "GitQuire could not be reached. Check your connection and try again."
 msgstr ""
 
-msgid "GitQuire could not reach the project server to check index maintenance. The status updates when the project reconnects."
-msgstr "GitQuire انڈیکس کی دیکھ بھال کی جانچ کے لیے پروجیکٹ سرور تک نہیں پہنچ سکا۔ جب پروجیکٹ دوبارہ جڑ جائے گا تو حالت اپ ڈیٹ ہو جائے گی۔"
-
-msgid "GitQuire creates and maintains a navigation file named index.md in every folder that contains Markdown."
-msgstr "GitQuire ہر فولڈر میں index.md نامی نیویگیشن فائل بناتا اور برقرار رکھتا ہے جس میں Markdown ہوتا ہے۔"
-
-msgid "GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "GitQuire نے اس ہوسٹ کے لیے کوئی کریڈینشل محفوظ نہیں کیا۔ ترتیبات میں ٹوکن شامل کریں، یا git کو وہ کریڈینشلز استعمال کرنے دیں جو اس کے پاس پہلے سے ہیں۔"
-
 msgid "GitQuire is using this GitHub account."
 msgstr "GitQuire یہی GitHub اکاؤنٹ استعمال کر رہا ہے۔"
 
 msgid "GitQuire keeps retrying and shows them as soon as the file can be read."
 msgstr "GitQuire دوبارہ کوشش کرتا رہتا ہے اور فائل پڑھنے کے قابل ہوتے ہی انہیں دکھا دے گا۔"
-
-msgid "GitQuire maintains a navigation file named index.md in every folder that contains Markdown, each listing that folder's documents by type and linking to its subfolders. It rewrites these files as your documents change, and anything you edit into them yourself is replaced."
-msgstr "GitQuire ہر فولڈر میں index.md نامی ایک نیویگیشن فائل کو برقرار رکھتا ہے جس میں Markdown ہوتا ہے، ہر ایک فولڈر کے دستاویزات کو ٹائپ اور اس کے ذیلی فولڈرز سے لنک کرکے درج کرتا ہے۔ یہ ان فائلوں کو دوبارہ لکھتا ہے جیسے آپ کی دستاویزات تبدیل ہوتی ہیں، اور جو کچھ بھی آپ خود ان میں ترمیم کرتے ہیں اسے تبدیل کر دیا جاتا ہے۔"
 
 msgid "GitQuire on GitHub"
 msgstr "GitHub پر GitQuire"
@@ -3700,9 +3179,6 @@ msgstr "اس کمپیوٹر پر GitQuire اب v{serverVersion} ہے، لیکن 
 
 msgid "GitQuire picks up changes that come in through sync. If someone changed files in the content folder directly on the server, re-read them here."
 msgstr "GitQuire سنک کے ذریعے آنے والی تبدیلیاں لے لیتا ہے۔ اگر کسی نے سرور پر براہ راست کنٹینٹ فولڈر کی فائلیں بدلی ہیں تو انہیں یہاں دوبارہ پڑھیں۔"
-
-msgid "GitQuire rewrites these index.md files as documents change, so manual edits to them are replaced."
-msgstr "GitQuire ان index.md فائلوں کو دوبارہ لکھتا ہے جیسے ہی دستاویزات میں تبدیلی آتی ہے، لہذا ان میں دستی ترامیم تبدیل کردی جاتی ہیں۔"
 
 msgid "GitQuire will create commits and push them to your remote automatically. If you do not want automatic commits in your git history, you should not enable auto-sync."
 msgstr "GitQuire کمٹس بنا کر خودکار طور پر آپ کے ریموٹ پر پُش کرے گا۔ اگر آپ اپنی git تاریخ میں خودکار کمٹس نہیں چاہتے تو خودکار مطابقت پذیری فعال نہ کریں۔"
@@ -3740,9 +3216,6 @@ msgstr "{1} میں سطر {0} پر جائیں"
 msgid "Go to the open thread"
 msgstr "کھلے تھریڈ پر جائیں"
 
-msgid "Good"
-msgstr "اچھا"
-
 msgid "Graph"
 msgstr "گراف"
 
@@ -3769,9 +3242,6 @@ msgstr "guides/install یا https://example.com"
 
 msgid "Hard break"
 msgstr "سخت وقفہ"
-
-msgid "Hard to use"
-msgstr "استعمال میں مشکل"
 
 msgid "Header column on/off"
 msgstr ""
@@ -3809,20 +3279,11 @@ msgstr "عنوانات کی تجاویز"
 msgid "heading-slug"
 msgstr "heading-slug"
 
-msgid "Headings"
-msgstr "عنوانات"
-
 msgid "Heads up"
 msgstr "خیال رہے"
 
-msgid "Heads up: editing any rule or option here creates a <0>.markdownlint.json</0> file in your project to save your changes."
-msgstr "خیال رہے: یہاں کسی بھی قاعدے یا آپشن میں ترمیم آپ کی تبدیلیاں محفوظ کرنے کے لیے آپ کے پروجیکٹ میں ایک <0>.markdownlint.json</0> فائل بنا دیتی ہے۔"
-
 msgid "Hello, world!"
 msgstr "سلام، دنیا!"
-
-msgid "HI"
-msgstr "بلند ترین"
 
 msgid "Hidden “{basename}”"
 msgstr "چھپا ہوا “{basename}”"
@@ -3896,41 +3357,20 @@ msgstr "مشورے، انتباہات اور نوٹس نمایاں کریں۔"
 msgid "History unavailable"
 msgstr "تاریخ دستیاب نہیں"
 
-msgid "Home page and entry point."
-msgstr "ہوم پیج اور داخلی نقطہ۔"
-
-msgid "Home page and navigation hub."
-msgstr "ہوم پیج اور نیویگیشن کا مرکز۔"
-
 msgid "Horizontal pill strip + active panel below; click a pill to switch panels."
 msgstr "افقی پِل سٹرپ + نیچے فعال پینل؛ پینل بدلنے کے لیے کسی پِل پر کلک کریں۔"
 
 msgid "Horizontal rule that divides sections."
 msgstr "افقی لکیر جو سیکشنز کو الگ کرتی ہے۔"
 
-msgid "Host"
-msgstr "ہوسٹ"
-
 msgid "Hotkeys"
 msgstr "شارٹ کٹ کلیدیں"
-
-msgid "How do you like GitQuire?"
-msgstr "GitQuire آپ کو کیسا لگا؟"
-
-msgid "How does sharing work?"
-msgstr "اشتراک کیسے کام کرتا ہے؟"
-
-msgid "How long GitQuire waits for each embedding request while indexing. Search requests use a fixed 8-second timeout per attempt, unchanged by this setting."
-msgstr "انڈیکس بناتے وقت GitQuire ہر ایمبیڈنگ درخواست کے لیے کتنی دیر انتظار کرتا ہے۔ تلاش کی درخواستوں کے ہر کوشش کے لیے وقت کی حد 8 سیکنڈ مقرر ہے اور یہ سیٹنگ اسے تبدیل نہیں کرتی۔"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "گم شدہ پروجیکٹ-لوکل دستاویزات، فائلوں اور تصاویر کو مسائل، ایڈیٹر تشخیصات، آڈٹس اور ایجنٹ ٹولز میں کیسے رپورٹ کیا جاتا ہے۔"
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
-
-msgid "How to push manually"
-msgstr "دستی طور پر پُش کیسے کریں"
 
 msgid "How validation findings surface across the project."
 msgstr "توثیق کے نتائج پورے پروجیکٹ میں کیسے ظاہر ہوتے ہیں۔"
@@ -3940,9 +3380,6 @@ msgstr "HTML"
 
 msgid "HTML preview"
 msgstr "HTML کا پیش منظر"
-
-msgid "https://github.com/owner/repo or owner/repo"
-msgstr "https://github.com/owner/repo یا owner/repo"
 
 msgid "Hubs"
 msgstr "مراکز"
@@ -3956,8 +3393,8 @@ msgstr "ID: {0}"
 msgid "If an update arrives for something you are editing, you choose which version to keep, like a merge conflict."
 msgstr "اگر آپ جس چیز میں ترمیم کر رہے ہیں اس کی اپ ڈیٹ آ جائے تو آپ خود منتخب کرتے ہیں کہ کون سا ورژن رکھنا ہے، بالکل ضم کے تصادم کی طرح۔"
 
-msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in, check push permission, and create share links for repositories hosted there."
-msgstr "اگر آپ GitHub Enterprise Server استعمال کرتے ہیں تو اس کا ہوسٹ یہاں شامل کریں تاکہ GitQuire سائن ان کر سکے، push کی اجازت چیک کر سکے، اور وہاں ہوسٹ کی گئی ریپوزیٹریز کے لیے شیئر لنکس بنا سکے۔"
+msgid "If you use a GitHub Enterprise Server, add its host here so GitQuire can sign in and check push permission for repositories hosted there."
+msgstr "اگر آپ GitHub Enterprise Server استعمال کرتے ہیں تو اس کا ہوسٹ یہاں شامل کریں تاکہ GitQuire سائن ان کر سکے اور وہاں ہوسٹ کی گئی ریپوزیٹریز کے لیے push کی اجازت چیک کر سکے۔"
 
 msgid "Ignore broken links in log.md"
 msgstr "log.md میں ٹوٹے ہوئے لنکس نظر انداز کریں"
@@ -4001,29 +3438,11 @@ msgstr "ٹیمپلیٹ کے طور پر درآمد کریں"
 msgid "In"
 msgstr ""
 
-msgid "In a log document: entry headings lead with an ISO YYYY-MM-DD date, newest first. How many titles you use, and whether entries are bullets, is up to you."
-msgstr "لاگ دستاویز میں: اندراج کی سرخیاں ISO YYYY-MM-DD تاریخ کے ساتھ لیڈ کرتی ہیں، سب سے پہلے۔ آپ کتنے title استعمال کرتے ہیں، اور آیا اندراجات گولیاں ہیں، یہ آپ پر منحصر ہے۔"
-
-msgid "In a subfolder"
-msgstr "ذیلی فولڈر میں"
-
 msgid "In a week"
 msgstr ""
 
-msgid "In an agent chat, hovering a link to a GitHub pull request or issue asks GitHub for its status, signed in as you when GitQuire can use your GitHub sign-in."
-msgstr "ایجنٹ چیٹ میں کسی GitHub پُل ریکویسٹ یا ایشو کے لنک پر ماؤس لے جانے سے GitHub سے اس کی حالت پوچھی جاتی ہے، اور جب GitQuire آپ کا GitHub سائن اِن استعمال کر سکے تو آپ کے طور پر۔"
-
-msgid "In an index document: entries sit under a section heading and each one carries a link. Prose around the lists is fine."
-msgstr "انڈیکس دستاویز میں: اندراجات ایک سیکشن کی سرخی کے نیچے بیٹھتے ہیں اور ہر ایک میں ایک لنک ہوتا ہے۔ فہرستوں کے ارد گرد نثر ٹھیک ہے."
-
 msgid "In Claude, open <0>Customize → Connectors</0>, click <1>+</1> and choose <2>Add custom connector</2>. Name it GitQuire, paste the address and click <3>Add</3>."
 msgstr ""
-
-msgid "In Git projects, GitQuire adds a scoped rule to the repository-root .gitattributes file so concurrent index changes combine."
-msgstr "Git پروجیکٹس میں، GitQuire ریپوزٹری کی روٹ .gitattributes فائل میں محدود دائرۂ کار کا اصول شامل کرتا ہے تاکہ بیک وقت انڈیکس کی تبدیلیاں یکجا ہو سکیں۔"
-
-msgid "In Git projects, GitQuire also adds a scoped .gitattributes rule so concurrent index changes combine before the next rebuild."
-msgstr "Git پروجیکٹس میں، GitQuire ایک دائرہ کار .gitattributes قاعدہ بھی شامل کرتا ہے تاکہ اگلی دوبارہ تعمیر سے پہلے ہم آہنگ انڈیکس کی تبدیلیاں یکجا ہوجائیں۔"
 
 msgid "In Le Chat, open <0>Intelligence → Connectors</0>, click <1>+ Add Connector</1> and switch to <2>Custom MCP Connector</2>. Name it <3>gitquire</3> (no spaces), paste the address and click <4>Connect</4>."
 msgstr ""
@@ -4052,27 +3471,6 @@ msgstr "موجودہ فہرست آئٹم کی اندروں یا باہر کی ج
 msgid "Indented blockquote for citations."
 msgstr "حوالوں کے لیے اندر کی طرف کھسکا ہوا اقتباس۔"
 
-msgid "Index documents carry no frontmatter, except the one at your knowledge base's root. Log documents are not covered — OKF does not constrain their frontmatter."
-msgstr "انڈیکس دستاویزات میں کوئی frontmatter نہیں ہے، سوائے آپ کے علم کی بنیاد پر موجود دستاویز کے۔ لاگ دستاویزات کا احاطہ نہیں کیا گیا ہے — OKF ان کے frontmatter کو محدود نہیں کرتا ہے۔"
-
-msgid "Index maintenance is paused because another Git attribute controls index.md. Update .gitattributes so the scoped index.md paths use merge=union, then try again."
-msgstr "انڈیکس کی دیکھ بھال موقوف ہے کیونکہ ایک اور Git وصف کنٹرول کرتا ہے index.md۔ .gitattributes کو اپ ڈیٹ کریں تاکہ دائرہ کار والے index.md راستے merge=union استعمال کریں، پھر دوبارہ کوشش کریں۔"
-
-msgid "Index maintenance is paused because GitQuire could not confirm the required Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "انڈیکس کی دیکھ بھال موقوف ہے کیونکہ GitQuire مطلوبہ Git انضمام کے اصول کی تصدیق نہیں کر سکا۔ Git اور .gitattributes کو چیک کریں، پھر دوبارہ کوشش کریں۔"
-
-msgid "Index maintenance stayed off because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "انڈیکس کی دیکھ بھال بند رہی کیونکہ GitQuire پروجیکٹ سرور تک نہیں پہنچ سکا۔ جب پروجیکٹ دوبارہ جڑ جائے تو دوبارہ کوشش کریں۔"
-
-msgid "Index maintenance stayed off because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "انڈیکس کی دیکھ بھال بند رہی کیونکہ پروجیکٹ کی ترتیب کو محفوظ نہیں کیا جا سکا۔ پروجیکٹ فائل کی اجازتوں کو چیک کریں، پھر دوبارہ کوشش کریں۔"
-
-msgid "Indexed {embedded} of {total} pages."
-msgstr "{total} میں سے {embedded} صفحات اشاریہ بند ہو گئے۔"
-
-msgid "Indexing request timeout (seconds)"
-msgstr "انڈیکسنگ درخواست کا ٹائم آؤٹ (سیکنڈ)"
-
 msgid "inherited"
 msgstr "وراثت میں ملا"
 
@@ -4084,24 +3482,6 @@ msgstr "{path} سے وراثت میں ملا"
 
 msgid "Inherited templates can't be renamed here — rename it in the folder that owns it."
 msgstr "وراثت میں ملے ٹیمپلیٹس کا نام یہاں نہیں بدلا جا سکتا — اسے اسی فولڈر میں بدلیں جو اس کا مالک ہے۔"
-
-msgid "Initialize"
-msgstr "ابتدائیہ کریں"
-
-msgid "Initialize {selectedPackName}"
-msgstr "{selectedPackName} کا ابتدائیہ کریں"
-
-msgid "Initialize a starter pack"
-msgstr "کسی ابتدائی پیک کا ابتدائیہ کریں"
-
-msgid "Initialize failed: {errorDetail}"
-msgstr "ابتدائیہ ناکام: {errorDetail}"
-
-msgid "Initialize starter pack"
-msgstr "ابتدائی پیک کا ابتدائیہ کریں"
-
-msgid "Initializing project"
-msgstr "پروجیکٹ کا ابتدائیہ ہو رہا ہے"
 
 msgid "Inline code"
 msgstr "اِن لائن کوڈ"
@@ -4163,9 +3543,6 @@ msgstr ""
 msgid "Insert, delete, move, copy, and indent source editor lines through CodeMirror's default keymap."
 msgstr "CodeMirror کے طے شدہ کی میپ کے ذریعے سورس ایڈیٹر کی سطریں داخل کریں، حذف کریں، منتقل کریں، نقل کریں اور کھسکائیں۔"
 
-msgid "Install the gh CLI"
-msgstr "gh CLI نصب کریں"
-
 msgid "Invalid color value"
 msgstr "رنگ کی قدر درست نہیں"
 
@@ -4186,9 +3563,6 @@ msgstr ""
 
 msgid "just now"
 msgstr "ابھی ابھی"
-
-msgid "Keep a written record of how your product gets built. A home for proposing ideas, recording decisions, writing specs, and capturing what you learned after something broke."
-msgstr "اس کا تحریری ریکارڈ رکھیں کہ آپ کی مصنوع کیسے بنتی ہے۔ خیالات پیش کرنے، فیصلے درج کرنے، اسپیکس لکھنے، اور کچھ ٹوٹنے کے بعد سیکھے گئے اسباق محفوظ کرنے کا ٹھکانہ۔"
 
 msgid "Keep both"
 msgstr "دونوں رکھیں"
@@ -4214,20 +3588,11 @@ msgstr ""
 msgid "Keep this project in sync with your git remote. Auto (Pull only) brings in updates without pushing; Auto (Pull and Push) sends your edits too. Turning auto-sync on requires confirmation."
 msgstr "اس پروجیکٹ کو اپنے git ریموٹ کے ساتھ مطابقت میں رکھیں۔ خودکار (صرف کھینچیں) پُش کیے بغیر اپ ڈیٹس لاتا ہے؛ خودکار (کھینچیں اور پُش) آپ کی ترامیم بھی بھیجتا ہے۔ خودکار مطابقت پذیری آن کرنے کے لیے تصدیق درکار ہے۔"
 
-msgid "Keep track of the people and companies you work with and the meetings you have with them. Good for remembering who someone is, how you know them, and what you last talked about."
-msgstr "ان لوگوں اور کمپنیوں کا حساب رکھیں جن کے ساتھ آپ کام کرتے ہیں اور ان کے ساتھ ہونے والی ملاقاتوں کا۔ یہ یاد رکھنے کے لیے مفید کہ کوئی کون ہے، آپ اسے کیسے جانتے ہیں، اور آخری بار کس بارے میں بات ہوئی تھی۔"
-
 msgid "Keep writing"
 msgstr "لکھنا جاری رکھیں"
 
 msgid "Keep: {title}"
 msgstr ""
-
-msgid "Keeps your knowledge base aligned with the Open Knowledge Format."
-msgstr "آپ کے علمی ذخیرے کو Open Knowledge Format کے مطابق رکھتا ہے۔"
-
-msgid "Key ending in {keyHint}"
-msgstr "{keyHint} پر ختم ہونے والی کلید"
 
 msgid "Key removed for {0}."
 msgstr ""
@@ -4256,11 +3621,11 @@ msgstr ""
 msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill is based on these counts; GitQuire does not know the prices."
 msgstr ""
 
-msgid "Later"
+msgid "Last post on {0}: {1}"
 msgstr ""
 
-msgid "Latest edit"
-msgstr "تازہ ترین ترمیم"
+msgid "Later"
+msgstr ""
 
 msgid "Le Chat"
 msgstr ""
@@ -4289,26 +3654,11 @@ msgstr "روشن"
 msgid "Light, dark, or follow the OS."
 msgstr "روشن، تاریک، یا OS کی پیروی۔"
 
-msgid "Limits the combined text sent in each request. A single larger chunk is sent on its own; documents are not split again."
-msgstr "ہر درخواست میں بھیجے جانے والے مجموعی متن کو محدود کرتا ہے۔ بڑا واحد ٹکڑا الگ بھیجا جاتا ہے؛ دستاویزات دوبارہ تقسیم نہیں ہوتیں۔"
-
 msgid "line {displayLine}"
 msgstr "سطر {displayLine}"
 
 msgid "Link"
 msgstr "لنک"
-
-msgid "Link copied."
-msgstr "لنک نقل ہو گیا۔"
-
-msgid "Link preview settings not yet loaded — try again in a moment"
-msgstr "لنک کے پیش منظر کی ترتیبات ابھی لوڈ نہیں ہوئیں — تھوڑی دیر بعد دوبارہ کوشش کریں"
-
-msgid "Link previews"
-msgstr "لنک کے پیش منظر"
-
-msgid "Link ready but could not copy to clipboard."
-msgstr "لنک تیار ہے، مگر کلپ بورڈ پر کاپی نہیں ہو سکا۔"
 
 msgid "Link relation, used {usedCount} times"
 msgstr ""
@@ -4358,9 +3708,6 @@ msgstr "منسلک تھیم فائلوں کی معاونت نہیں ہے"
 msgid "Links"
 msgstr "لنکس"
 
-msgid "Links & images"
-msgstr "لنکس اور تصاویر"
-
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
 
@@ -4381,9 +3728,6 @@ msgstr "لوڈ ہو رہا ہے"
 
 msgid "Loading {fileName}"
 msgstr "{fileName} لوڈ ہو رہی ہے"
-
-msgid "Loading agent activity"
-msgstr "ایجنٹ کی سرگرمی لوڈ ہو رہی ہے"
 
 msgid "Loading conflict for {filePath}"
 msgstr "{filePath} کا تصادم لوڈ ہو رہا ہے"
@@ -4424,20 +3768,11 @@ msgstr "صفحات لوڈ ہو رہے ہیں"
 msgid "Loading paths…"
 msgstr "راستے لوڈ ہو رہے ہیں…"
 
-msgid "Loading preview"
-msgstr "پیش منظر لوڈ ہو رہا ہے"
-
 msgid "Loading relation names"
 msgstr ""
 
-msgid "Loading repositories"
-msgstr "ریپازٹریز لوڈ ہو رہی ہیں"
-
 msgid "Loading settings"
 msgstr "ترتیبات لوڈ ہو رہی ہیں"
-
-msgid "Loading starter packs"
-msgstr "ابتدائی پیکس لوڈ ہو رہے ہیں"
 
 msgid "Loading sync status"
 msgstr "مطابقت پذیری کی حالت لوڈ ہو رہی ہے"
@@ -4450,9 +3785,6 @@ msgstr "ٹیمپلیٹس لوڈ ہو رہے ہیں"
 
 msgid "Loading timeline history"
 msgstr "ٹائم لائن کی تاریخ لوڈ ہو رہی ہے"
-
-msgid "Loading..."
-msgstr "لوڈ ہو رہا ہے..."
 
 msgid "Loading…"
 msgstr ""
@@ -4472,9 +3804,6 @@ msgstr "«{docName}» کا مقامی اشتراکی ڈیٹا صاف نہیں ہ
 msgid "Local commits are keeping this copy from updating"
 msgstr "مقامی کمٹس اس نقل کو تازہ ہونے سے روک رہے ہیں"
 
-msgid "Local path"
-msgstr "مقامی راستہ"
-
 msgid "Lone ! — negation needs a pattern after it."
 msgstr ""
 
@@ -4493,32 +3822,14 @@ msgstr ""
 msgid "Lost connection to \"{docName}\"."
 msgstr "«{docName}» سے رابطہ ختم ہو گیا۔"
 
-msgid "Lower this to reduce memory use and work per request. Smaller batches send more requests and may make indexing slower overall."
-msgstr "فی درخواست میموری کے استعمال اور کام کو کم کرنے کے لیے اسے گھٹائیں۔ چھوٹے بیچ زیادہ درخواستیں بھیجتے ہیں اور مجموعی انڈیکسنگ سست کر سکتے ہیں۔"
-
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
 
 msgid "Mail"
 msgstr ""
 
-msgid "Maintain generated indexes in every folder?"
-msgstr "ہر فولڈر میں generated اشاریہ جات کو برقرار رکھیں؟"
-
-msgid "Maintain index.md"
-msgstr "برقرار رکھیں index.md"
-
 msgid "Make it an action item"
 msgstr ""
-
-msgid "Malformed apply response"
-msgstr "اپلائی کا جواب بگڑا ہوا ہے"
-
-msgid "Malformed listPacks response"
-msgstr "listPacks کا جواب بگڑا ہوا ہے"
-
-msgid "Malformed plan response"
-msgstr "پلان کا جواب بگڑا ہوا ہے"
 
 msgid "Manage hidden files in Settings → Ignore patterns."
 msgstr "چھپی ہوئی فائلیں ترتیبات ← نظر انداز کرنے کے پیٹرنز میں سنبھالیں۔"
@@ -4553,20 +3864,11 @@ msgstr "Markdown کی جانچیں اس فائل پر لاگو نہیں ہوتی
 msgid "Markdown source"
 msgstr "Markdown سورس"
 
-msgid "markdownlint rules"
-msgstr "markdownlint کے قواعد"
-
 msgid "Marked done: {text}"
 msgstr ""
 
 msgid "Match case"
 msgstr "حروف کی حالت ملائیں"
-
-msgid "Maximum {MAX_ATTACHMENTS} attachments"
-msgstr "زیادہ سے زیادہ {MAX_ATTACHMENTS} منسلکات"
-
-msgid "Maximum text chunks per indexing request"
-msgstr "فی انڈیکسنگ درخواست زیادہ سے زیادہ متن کے ٹکڑے"
 
 msgid "MCP"
 msgstr ""
@@ -4643,9 +3945,6 @@ msgstr "غائب"
 msgid "Missing {0} slot(s): {1}"
 msgstr "غائب رنگ سلاٹس ({0}): {1}"
 
-msgid "Missing a feature"
-msgstr "ایک خصوصیت غائب ہے"
-
 msgid "Missing file {identity}. Go to reference."
 msgstr "غائب فائل {identity}۔ حوالہ پر جائیں۔"
 
@@ -4661,9 +3960,6 @@ msgstr "غائب صفحہ — بنانے کے لیے کلک کریں"
 msgid "Missing page: {linkTitle}. Click to create."
 msgstr "غائب صفحہ: {linkTitle}۔ بنانے کے لیے کلک کریں۔"
 
-msgid "Missing pages are indexed when you search. Search again for fuller results."
-msgstr "باقی صفحات تلاش کرتے وقت انڈیکس کیے جاتے ہیں۔ مزید مکمل نتائج کے لیے دوبارہ تلاش کریں۔"
-
 msgid "Missing palette colors"
 msgstr "پیلیٹ کے رنگ غائب ہیں"
 
@@ -4678,9 +3974,6 @@ msgstr ""
 
 msgid "Model"
 msgstr "ماڈل"
-
-msgid "Model: <0>{0}</0>"
-msgstr "ماڈل: <0>{0}</0>"
 
 msgid "Modified"
 msgstr "ترمیم شدہ"
@@ -4826,9 +4119,6 @@ msgstr "اوپر منتقل کر دیا گیا۔"
 msgid "Multiple files use this theme name"
 msgstr "متعدد فائلیں اس تھیم کا نام استعمال کرتی ہیں"
 
-msgid "my@email.com"
-msgstr "my@email.com"
-
 msgid "name"
 msgstr "نام"
 
@@ -4853,9 +4143,6 @@ msgstr ""
 msgid "Navigate CodeMirror source search results or dismiss the search panel."
 msgstr "CodeMirror کے سورس تلاش نتائج میں گھومیں یا تلاش کا پینل برخاست کریں۔"
 
-msgid "Navigate to {docName}"
-msgstr "{docName} پر جائیں"
-
 msgid "Navigation and suggestions"
 msgstr "نیویگیشن اور تجاویز"
 
@@ -4876,9 +4163,6 @@ msgstr "نیٹ ورک کی خرابی (کیا `{cliCommand} start` چل رہا �
 
 msgid "New"
 msgstr "نیا"
-
-msgid "New best · press <0>Space</0> to play again"
-msgstr "نیا ریکارڈ · دوبارہ کھیلنے کے لیے <0>اسپیس</0> دبائیں"
 
 msgid "New changes from your remote appear in your copy automatically."
 msgstr "آپ کے ریموٹ کی نئی تبدیلیاں خودکار طور پر آپ کی نقل میں آ جاتی ہیں۔"
@@ -4964,20 +4248,11 @@ msgstr ""
 msgid "Next source diagnostic"
 msgstr "اگلی سورس تشخیص"
 
-msgid "No <0>.markdownlint.*</0> file yet — every rule runs on the same defaults as the VS Code markdownlint extension: all on, except line length."
-msgstr "ابھی کوئی <0>.markdownlint.*</0> فائل نہیں — ہر قاعدہ انہی طے شدہ اقدار پر چلتا ہے جو VS Code کے markdownlint ایکسٹینشن کی ہیں: سب فعال، سوائے سطر کی لمبائی کے۔"
-
 msgid "No action items yet. Add a task list to any page (\"- [ ] Call the printer due: 2026-12-01\") and it shows up here."
 msgstr ""
 
-msgid "No API key is set for this endpoint. Add one above."
-msgstr "اس اینڈ پوائنٹ کے لیے کوئی API کلید مقرر نہیں۔ اوپر ایک شامل کریں۔"
-
 msgid "No board selected. Enter the path to a .excalidraw doc in this block's properties."
 msgstr "کوئی بورڈ منتخب نہیں کیا گیا۔ اس بلاک کی خصوصیات میں کسی ‎.excalidraw دستاویز کا راستہ درج کریں۔"
-
-msgid "No body changes at this version."
-msgstr "اس ورژن میں متن کی کوئی تبدیلی نہیں۔"
 
 msgid "No body changes in this version"
 msgstr "اس ورژن میں متن کی کوئی تبدیلی نہیں"
@@ -5003,14 +4278,8 @@ msgstr "کوئی مشترکہ سلف نہیں — دونوں برانچوں نے
 msgid "No conflict is tracked for this path."
 msgstr "اس پاتھ کے لیے کوئی تنازع ٹریک نہیں کیا جا رہا ہے۔"
 
-msgid "No content changes at this version."
-msgstr "اس ورژن میں مواد کی کوئی تبدیلی نہیں۔"
-
 msgid "No content changes in this version"
 msgstr "اس ورژن میں مواد کی کوئی تبدیلی نہیں"
-
-msgid "No credential is stored for this git host. Add a token in Settings, or let git use the credentials it already has."
-msgstr "اس git ہوسٹ کے لیے کوئی کریڈینشل محفوظ نہیں ہے۔ ترتیبات میں ٹوکن شامل کریں، یا git کو وہ کریڈینشلز استعمال کرنے دیں جو اس کے پاس پہلے سے ہیں۔"
 
 msgid "No disconnected pages. Pages appear here only when they have no incoming and no outgoing graph edges."
 msgstr "کوئی منقطع صفحہ نہیں۔ صفحات یہاں صرف اسی وقت ظاہر ہوتے ہیں جب ان کے گراف میں نہ آنے والے اور نہ جانے والے کنارے ہوں۔"
@@ -5020,12 +4289,6 @@ msgstr "#{tagDocsName} کے تحت کوئی دستاویز رجسٹرڈ نہیں
 
 msgid "No due date"
 msgstr ""
-
-msgid "No edit session yet"
-msgstr "ابھی کوئی ترمیمی سیشن نہیں"
-
-msgid "No edits yet."
-msgstr "ابھی کوئی ترمیم نہیں۔"
 
 msgid "No emoji found."
 msgstr "کوئی ایموجی نہیں ملا۔"
@@ -5072,9 +4335,6 @@ msgstr "ابھی کوئی مرکزی صفحہ نہیں۔ مراکز اسی وق�
 msgid "No icons match."
 msgstr "کوئی آئیکن مماثل نہیں۔"
 
-msgid "No images added."
-msgstr "کوئی تصویر شامل نہیں کی گئی۔"
-
 msgid "No Incoming"
 msgstr "کوئی آنے والا نہیں"
 
@@ -5104,9 +4364,6 @@ msgstr "کوئی مماثل دستاویز نہیں"
 
 msgid "No matching paths"
 msgstr "کوئی مماثل راستہ نہیں"
-
-msgid "No matching repositories."
-msgstr "کوئی مماثل ریپازٹری نہیں۔"
 
 msgid "No mentions in pages match."
 msgstr ""
@@ -5162,9 +4419,6 @@ msgstr "ابھی کوئی صفحہ یہاں لنک نہیں کرتا۔"
 msgid "No pages match this view."
 msgstr ""
 
-msgid "No pages matched \"{semanticQueryText}\" by meaning."
-msgstr "«{semanticQueryText}» سے معنی کے لحاظ سے کوئی صفحہ مماثل نہیں ہوا۔"
-
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
 msgstr "ابھی کوئی پیٹرن نہیں۔ فائلیں چھپانا شروع کرنے کے لیے نیچے فولڈر یا فائل کا نام لکھیں۔"
 
@@ -5189,17 +4443,11 @@ msgstr ""
 msgid "No relation is named like \"{trimmed}\" yet. Keep typing to use it as a new one."
 msgstr ""
 
-msgid "No repositories found on your GitHub account."
-msgstr "آپ کے GitHub اکاؤنٹ پر کوئی ریپازٹری نہیں ملی۔"
-
 msgid "no response"
 msgstr "کوئی جواب نہیں"
 
 msgid "No results"
 msgstr "کوئی نتیجہ نہیں"
-
-msgid "No rules match your filters."
-msgstr "آپ کے فلٹرز سے کوئی قاعدہ مماثل نہیں۔"
 
 msgid "No schema files in this project yet — create one to start validating."
 msgstr "اس پروجیکٹ میں ابھی کوئی اسکیما فائل نہیں — توثیق شروع کرنے کے لیے ایک بنائیں۔"
@@ -5209,9 +4457,6 @@ msgstr "آپ کی تلاش سے کوئی اسکیما مماثل نہیں۔"
 
 msgid "No settings found"
 msgstr "کوئی ترتیب نہیں ملی"
-
-msgid "No starter packs available."
-msgstr "کوئی ابتدائی پیک دستیاب نہیں۔"
 
 msgid "No tags match \"{tagListQuery}\"."
 msgstr "«{tagListQuery}» سے کوئی ٹیگ مماثل نہیں۔"
@@ -5264,9 +4509,6 @@ msgstr ""
 msgid "None"
 msgstr "کوئی نہیں"
 
-msgid "None of these problems have an automatic fix."
-msgstr "ان میں سے کسی مسئلے کا خودکار حل نہیں ہے۔"
-
 msgid "Not a base16 theme"
 msgstr "یہ base16 تھیم نہیں ہے"
 
@@ -5279,9 +4521,6 @@ msgstr ""
 msgid "Not connected"
 msgstr "منسلک نہیں"
 
-msgid "Not great"
-msgstr "زیادہ اچھا نہیں"
-
 msgid "Not in sidebar"
 msgstr "سائیڈ بار میں نہیں"
 
@@ -5290,9 +4529,6 @@ msgstr "مرج نہیں ہوا"
 
 msgid "Not now"
 msgstr "ابھی نہیں"
-
-msgid "Not required for a loopback endpoint like <0>{endpointHost}</0> — most local servers ignore it. Add one only if yours needs it."
-msgstr "<0>{endpointHost}</0> جیسے loopback اینڈ پوائنٹ کے لیے ضروری نہیں — زیادہ تر مقامی سرورز اسے نظر انداز کرتے ہیں۔ صرف اسی صورت شامل کریں جب آپ کے سرور کو درکار ہو۔"
 
 msgid "Not yet on {host}"
 msgstr "ابھی {host} پر نہیں"
@@ -5354,20 +4590,11 @@ msgstr "آبجیکٹ"
 msgid "Occurrences of {localizedFirstMessage}"
 msgstr "{localizedFirstMessage} کے واقعات"
 
-msgid "Off — external links show only their URL. The server sends no requests."
+msgid "Off"
 msgstr ""
-
-msgid "Off — search ranks by keyword only. No content leaves this computer."
-msgstr "بند — تلاش صرف کلیدی الفاظ سے درجہ بندی کرتی ہے۔ کوئی مواد اس کمپیوٹر سے باہر نہیں جاتا۔"
 
 msgid "Offline"
 msgstr "آف لائن"
-
-msgid "On — hovering an external link sends its URL to the destination site to fetch a preview, and hovering a GitHub reference in an agent chat asks GitHub for it."
-msgstr "فعال — بیرونی لنک پر ماؤس لے جانے سے اس کا URL پیش منظر لانے کے لیے منزل کی سائٹ کو بھیجا جاتا ہے، اور ایجنٹ چیٹ میں کسی GitHub حوالے پر ماؤس لے جانے سے GitHub سے پوچھا جاتا ہے۔"
-
-msgid "On — your search queries and the text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "فعال — آپ کے تلاش استفسارات اور مماثل صفحات کا متن ایمبیڈنگز شمار کرنے کے لیے آپ کے ایمبیڈنگز فراہم کنندہ (طے شدہ طور پر OpenAI) کو بھیجے جاتے ہیں۔"
 
 msgid "on {host}"
 msgstr "{host} پر"
@@ -5378,17 +4605,8 @@ msgstr "{host} پر"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
-msgid "On the root index, okf_version is written as a quoted string like \"0.2\". Unquoted, YAML reads it as a number and 0.10 silently becomes 0.1."
-msgstr "روٹ انڈیکس پر، okf_version کو \"0.2\" کی طرح کوٹڈ سٹرنگ کے طور پر لکھا جاتا ہے۔ بغیر حوالہ، YAML اسے ایک نمبر کے طور پر پڑھتا ہے اور 0.10 خاموشی سے 0.1 بن جاتا ہے۔"
-
 msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
 msgstr "صرف ڈرافٹ کے موجودہ ورژن کی منظوریاں گنی جاتی ہیں۔ کم ہوں تو اشاعت مسترد کر دی جاتی ہے، جب تک شائع کرنے والا شخص پھر بھی شائع کریں نہ چنے؛ اسسٹنٹ کبھی نہیں کر سکتے۔ جب کوئی درکار نہ ہو تو اشاعت کا ڈائیلاگ صرف خبردار کرتا ہے۔"
-
-msgid "Only collaborators"
-msgstr "صرف ساتھی"
-
-msgid "Only external links trigger a request. Links to other pages in this wiki preview from the wiki's own index."
-msgstr ""
 
 msgid "Only Le Chat administrators can add connectors. On the Free, Pro and Student plans, that is the account owner."
 msgstr ""
@@ -5399,14 +4617,8 @@ msgstr ""
 msgid "Only markdown files"
 msgstr "صرف Markdown فائلیں"
 
-msgid "Only modified"
-msgstr "صرف ترمیم شدہ"
-
-msgid "Only PNG, JPEG, GIF, and WebP images are supported (got {mimeType})."
-msgstr "صرف PNG، JPEG، GIF اور WebP تصاویر معاون ہیں ({mimeType} موصول ہوا)۔"
-
-msgid "Only PNG, JPEG, or WebP images are allowed."
-msgstr "صرف PNG، JPEG یا WebP تصاویر کی اجازت ہے۔"
+msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
+msgstr ""
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "صرف موجودہ دستاویز <0>#{tag}</0> استعمال کرتی ہے۔"
@@ -5418,6 +4630,9 @@ msgid "Only wiki admins can change these settings. Ask {names}, or a maintainer 
 msgstr ""
 
 msgid "Only wiki admins can change these settings. Ask {names}."
+msgstr ""
+
+msgid "Only wiki admins can change this setting."
 msgstr ""
 
 msgid "Open"
@@ -5438,20 +4653,8 @@ msgstr ""
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "<0><1>{verificationUri}</1><2/></0> کھولیں اور یہ کوڈ درج کریں:"
 
-msgid "Open a doc to share its URL."
-msgstr "کسی دستاویز کا URL شیئر کرنے کے لیے اسے کھولیں۔"
-
-msgid "Open a project first."
-msgstr "پہلے کوئی پروجیکٹ کھولیں۔"
-
 msgid "Open a project to edit."
 msgstr "ترمیم کے لیے کوئی پروجیکٹ کھولیں۔"
-
-msgid "Open activity panel for {tooltipName}"
-msgstr "{tooltipName} کے لیے سرگرمی کا پینل کھولیں"
-
-msgid "Open activity panel for {tooltipName}, editing {realCurrentDoc}"
-msgstr "{tooltipName} کے لیے سرگرمی کا پینل کھولیں، {realCurrentDoc} میں ترمیم کر رہا ہے"
 
 msgid "Open agents"
 msgstr "ایجنٹس کھولیں"
@@ -5573,20 +4776,11 @@ msgstr ""
 msgid "Opening the live wiki…"
 msgstr ""
 
-msgid "Opens a folder picker to choose where to clone the repository."
-msgstr "ریپازٹری کہاں کلون کرنی ہے، یہ منتخب کرنے کے لیے فولڈر منتخب کنندہ کھولتا ہے۔"
-
 msgid "Opens in a new tab"
 msgstr "نئے ٹیب میں کھلتا ہے"
 
 msgid "or create a new file <0/>"
 msgstr "یا نئی فائل بنائیں <0/>"
-
-msgid "or paste a token"
-msgstr "یا کوئی ٹوکن چسپاں کریں"
-
-msgid "Or to use browser sign-in instead:"
-msgstr "یا اس کے بجائے براؤزر سے سائن اِن کرنے کے لیے:"
 
 msgid "Ordered list"
 msgstr "مرتب فہرست"
@@ -5600,20 +4794,14 @@ msgstr "میری موجودہ اسپیکس کو شعبے کے لحاظ سے گر
 msgid "Organize specs"
 msgstr "اسپیکس منظم کریں"
 
-msgid "Original file — before this agent's edits."
-msgstr "اصل فائل — اس ایجنٹ کی ترامیم سے پہلے۔"
-
 msgid "Orphan mode"
 msgstr "یتیم موڈ"
 
 msgid "Orphans"
 msgstr "یتیم صفحات"
 
-msgid "Other"
-msgstr "دیگر"
-
-msgid "Other Git hosts"
-msgstr "دیگر Git ہوسٹس"
+msgid "Other (plain JSON)"
+msgstr ""
 
 msgid "Other wikis, {0} unread"
 msgstr "دیگر وکی، {0} غیر پڑھی ہوئی"
@@ -5647,9 +4835,6 @@ msgstr ""
 
 msgid "Overlapping edits"
 msgstr "ٹکراتی ترامیم"
-
-msgid "Owner"
-msgstr "مالک"
 
 msgid "Page"
 msgstr "صفحہ"
@@ -5687,14 +4872,8 @@ msgstr ""
 msgid "Pages and people"
 msgstr ""
 
-msgid "Pages are embedded the first time a search needs them."
-msgstr "صفحات پہلی بار اسی وقت ایمبیڈ ہوتے ہیں جب کسی تلاش کو ان کی ضرورت پڑے۔"
-
 msgid "Pages as cards in columns, by status or another property."
 msgstr ""
-
-msgid "Pages indexed: {semanticIndexedCount} of {semanticTotalCount}."
-msgstr "انڈیکس شدہ صفحات: {semanticTotalCount} میں سے {semanticIndexedCount}۔"
 
 msgid "Pages to link"
 msgstr ""
@@ -5735,9 +4914,6 @@ msgstr "پارس ناکام"
 msgid "Paste a base16 theme"
 msgstr "ایک base16 تھیم چسپاں کریں"
 
-msgid "Paste a personal access token for <0>{host}</0>."
-msgstr "<0>{host}</0> کے لیے ذاتی رسائی ٹوکن چسپاں کریں۔"
-
 msgid "Paste duplicate"
 msgstr "نقل چسپاں کریں"
 
@@ -5750,17 +4926,11 @@ msgstr "تصویر کا URL چسپاں کریں یا اپ لوڈ پر کلک ک�
 msgid "Paste link"
 msgstr "لنک چسپاں کریں"
 
-msgid "Paste URL, owner/repo, or search your repos"
-msgstr "URL، owner/repo چسپاں کریں، یا اپنی ریپوز میں تلاش کریں"
-
 msgid "Paste was incomplete — {chunksCompleted} of {totalChunks} chunks landed.{restoreSuffix}"
 msgstr "چسپاں کرنا نامکمل رہا — {totalChunks} میں سے {chunksCompleted} حصے پہنچے۔{restoreSuffix}"
 
 msgid "Paste your {0} API key"
 msgstr ""
-
-msgid "Paste your API key"
-msgstr "اپنی API کلید چسپاں کریں"
 
 msgid "Pasted as plain text — some formatting could not be converted."
 msgstr ""
@@ -5810,15 +4980,8 @@ msgstr ""
 msgid "People and pages"
 msgstr ""
 
-msgctxt "settings search keyword"
-msgid "performance"
-msgstr "کارکردگی"
-
 msgid "Person"
 msgstr ""
-
-msgid "Personal access token"
-msgstr "ذاتی رسائی ٹوکن"
 
 msgid "Personal to this device. Applies to every project you open here and is never shared with collaborators."
 msgstr "اسی آلے تک محدود۔ یہاں آپ جو بھی پروجیکٹ کھولیں اس پر لاگو ہوتا ہے اور کبھی ساتھیوں کے ساتھ مشترک نہیں ہوتا۔"
@@ -5826,14 +4989,8 @@ msgstr "اسی آلے تک محدود۔ یہاں آپ جو بھی پروجیکٹ
 msgid "Pick a date. In an action item it becomes the due date."
 msgstr ""
 
-msgid "Pick a name"
-msgstr "کوئی نام منتخب کریں"
-
 msgid "Pick a palette for light mode and one for dark mode. The theme setting in Preferences chooses between them — on “System”, so does your OS."
 msgstr "روشن موڈ کے لیے ایک پیلیٹ اور تاریک موڈ کے لیے دوسرا منتخب کریں۔ ترجیحات میں تھیم کی ترتیب ان میں سے انتخاب کرتی ہے — “سسٹم” پر آپ کا OS بھی۔"
-
-msgid "Pick a starter pack, or start with a blank page."
-msgstr ""
 
 msgid "Pick a theme or create your own."
 msgstr "ایک تھیم منتخب کریں یا اپنی تھیم بنائیں۔"
@@ -5859,32 +5016,23 @@ msgstr "سادہ"
 msgid "Plain text"
 msgstr "سادہ متن"
 
-msgid "Play Blob Run"
-msgstr "Blob Run کھیلیں"
-
-msgid "Please choose Good or Not great."
-msgstr "براہِ کرم «اچھا» یا «زیادہ اچھا نہیں» منتخب کریں۔"
-
-msgid "Please enter a valid email address."
-msgstr "براہِ کرم درست ای میل پتہ درج کریں۔"
-
-msgid "Please enter a valid email."
-msgstr "براہِ کرم درست ای میل درج کریں۔"
-
 msgid "Plugins"
 msgstr "پلگ اِنز"
 
-msgid "Point semantic search at any OpenAI-compatible embeddings endpoint — a self-hosted server or another provider. The API key above is for whichever endpoint you set here."
-msgstr "معنوی تلاش کو OpenAI سے ہم آہنگ کسی بھی ایمبیڈنگز اینڈ پوائنٹ کی طرف موڑیں — خود میزبان سرور یا کوئی دوسرا فراہم کنندہ۔ اوپر دی گئی API کلید اسی اینڈ پوائنٹ کے لیے ہے جو آپ یہاں مقرر کریں۔"
+msgid "Post mentions in comments and action items, and review requests, from this wiki to a team chat channel."
+msgstr ""
+
+msgid "Posts are failing since {0}: {1}. GitQuire tries again, at most once an hour."
+msgstr ""
+
+msgid "Posts go to the server's channel, and the saved address is removed. To use it again, paste it again."
+msgstr ""
 
 msgid "Preferences"
 msgstr "ترجیحات"
 
 msgid "Preparing search"
 msgstr "تلاش تیار کی جا رہی ہے"
-
-msgid "Preparing share URL..."
-msgstr "شیئر URL تیار کیا جا رہا ہے..."
 
 msgid "Present"
 msgstr ""
@@ -5895,26 +5043,17 @@ msgstr ""
 msgid "Presenting {title}"
 msgstr ""
 
-msgid "Press <0>Space</0> or tap the blob to start"
-msgstr "شروع کرنے کے لیے <0>اسپیس</0> دبائیں یا blob پر ٹیپ کریں"
-
 msgid "Press Space to pick up a tab. Use the arrow keys to move it within a tab strip, then press Space or Enter to drop it. Press Shift+F10 or the Menu key to open the tab context menu for split, close, pin, and other tab actions."
 msgstr "ٹیب اٹھانے کے لیے Space دبائیں۔ اسے ٹیب پٹی کے اندر منتقل کرنے کے لیے تیر والی کلیدیں استعمال کریں، پھر چھوڑنے کے لیے Space یا Enter دبائیں۔ تقسیم، بند، پن اور دیگر ٹیب اعمال والا سیاقی مینو کھولنے کے لیے Shift+F10 یا Menu کلید دبائیں۔"
 
 msgid "Press the sun or moon on “Custom” above to use this theme."
 msgstr "اس تھیم کو استعمال کرنے کے لیے اوپر “حسبِ ضرورت” پر سورج یا چاند دبائیں۔"
 
-msgid "Preview browsers can't auto-copy. Use Cmd/Ctrl+C on the URL above, or open OK in the desktop app."
-msgstr "پیش منظر کے براؤزر خودکار نقل نہیں کر سکتے۔ اوپر دیے گئے URL پر Cmd/Ctrl+C استعمال کریں، یا OK کو ڈیسک ٹاپ ایپ میں کھولیں۔"
-
 msgid "Preview of {filename}"
 msgstr "{filename} کا پیش منظر"
 
 msgid "Preview tabs"
 msgstr "پیش منظر کے ٹیبز"
-
-msgid "Previews of links to other documents in this project are always on and read from the local index — nothing leaves your computer for those."
-msgstr "اس پروجیکٹ کی دیگر دستاویزات کے لنکس کے پیش منظر ہمیشہ فعال رہتے ہیں اور مقامی اشاریے سے پڑھے جاتے ہیں — ان کے لیے آپ کے کمپیوٹر سے کچھ باہر نہیں جاتا۔"
 
 msgid "Previous change"
 msgstr "پچھلی تبدیلی"
@@ -5927,12 +5066,6 @@ msgstr "پچھلا صفحہ"
 
 msgid "Previous slide"
 msgstr ""
-
-msgid "Private"
-msgstr "نجی"
-
-msgid "Private repository"
-msgstr "نجی ریپازٹری"
 
 msgid "Problem indicators in the file explorer"
 msgstr "فائل ایکسپلورر میں مسائل کے اشارے"
@@ -6009,12 +5142,6 @@ msgstr "اس کمپیوٹر پر GitHub CLI (<0>gh</0>) کی طرف سے فرا�
 msgid "provisional"
 msgstr "عارضی"
 
-msgid "Public"
-msgstr "عوامی"
-
-msgid "Public repository"
-msgstr "عوامی ریپازٹری"
-
 msgid "Publish"
 msgstr "شائع کریں"
 
@@ -6023,9 +5150,6 @@ msgstr ""
 
 msgid "Publish anyway"
 msgstr "پھر بھی شائع کریں"
-
-msgid "Publish to GitHub"
-msgstr "GitHub پر شائع کریں"
 
 msgid "Published"
 msgstr "شائع شدہ"
@@ -6044,9 +5168,6 @@ msgstr "اشاعت"
 
 msgid "Publishing settings not yet loaded. Try again in a moment."
 msgstr "اشاعت کی ترتیبات ابھی لوڈ نہیں ہوئیں۔ تھوڑی دیر میں دوبارہ کوشش کریں۔"
-
-msgid "Publishing..."
-msgstr "شائع کیا جا رہا ہے..."
 
 msgid "Publishing…"
 msgstr ""
@@ -6078,9 +5199,6 @@ msgstr "کھینچنے سے آپ کی مقامی فائلوں میں غیر کم
 msgid "Push"
 msgstr "پُش کریں"
 
-msgid "Push {branch} to GitHub before sharing."
-msgstr "شیئر کرنے سے پہلے برانچ {branch} کو GitHub پر پش کریں۔"
-
 msgid "Push failed — check the server logs for details."
 msgstr "پُش ناکام رہا — تفصیلات کے لیے سرور کے لاگز دیکھیں۔"
 
@@ -6092,9 +5210,6 @@ msgstr "میری ترامیم بھیجنے کا وقفہ"
 
 msgid "Push skips"
 msgstr "پُش نظرانداز کرتا ہے"
-
-msgid "Push this branch to GitHub before sharing."
-msgstr "شیئر کرنے سے پہلے اس برانچ کو GitHub پر پش کریں۔"
 
 msgid "Pushed {pushed}"
 msgstr "{pushed} بھیجا گیا"
@@ -6108,17 +5223,11 @@ msgstr ""
 msgid "Quote"
 msgstr "اقتباس"
 
-msgid "Rate your experience"
-msgstr "اپنے تجربے کی درجہ بندی کریں"
-
 msgid "Re-authenticate with GitHub"
 msgstr "GitHub سے دوبارہ توثیق کریں"
 
 msgid "Re-authenticate with GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server سے دوبارہ توثیق کریں"
-
-msgid "Re-embedding happens as searches run, so coverage restarts at zero and refills."
-msgstr "دوبارہ ایمبیڈنگ تلاش چلنے کے دوران ہوتی ہے، اس لیے احاطہ صفر سے شروع ہو کر دوبارہ بھرتا ہے۔"
 
 msgid "Re-read files"
 msgstr "فائلیں دوبارہ پڑھیں"
@@ -6159,17 +5268,8 @@ msgstr "ورکنگ ٹری پڑھی جا رہی ہے"
 msgid "Ready for review"
 msgstr ""
 
-msgid "Ready-made folders and templates to get you started quickly."
-msgstr "جلد شروع کرنے کے لیے تیار شدہ فولڈرز اور ٹیمپلیٹس۔"
-
-msgid "Ready-made folders and templates to get you started quickly. Select a pack to preview what gets created, then add it to your project."
-msgstr "جلد شروع کرنے کے لیے تیار شدہ فولڈرز اور ٹیمپلیٹس۔ کیا بنے گا اس کا پیش منظر دیکھنے کے لیے کوئی پیک منتخب کریں، پھر اسے اپنے پروجیکٹ میں شامل کریں۔"
-
 msgid "Ready?"
 msgstr ""
-
-msgid "Receiving objects"
-msgstr "اشیاء وصول کی جا رہی ہیں"
 
 msgid "Recently closed"
 msgstr ""
@@ -6182,9 +5282,6 @@ msgstr "دوبارہ منسلک ہونا ضروری ہے"
 
 msgid "Reconnect required to keep syncing."
 msgstr "مطابقت پذیری جاری رکھنے کے لیے دوبارہ منسلک ہونا ضروری ہے۔"
-
-msgid "Reconnect required to keep syncing. Add a token for this host in Settings, or replace the one stored."
-msgstr "مطابقت پذیری جاری رکھنے کے لیے دوبارہ منسلک ہونا ضروری ہے۔ ترتیبات میں اس ہوسٹ کے لیے ٹوکن شامل کریں، یا محفوظ ٹوکن بدل دیں۔"
 
 msgid "Reconnect required to keep syncing. Check the SSH key or saved credentials git uses for this host."
 msgstr "مطابقت پذیری جاری رکھنے کے لیے دوبارہ منسلک ہونا ضروری ہے۔ اس ہوسٹ کے لیے git جو SSH کلید یا محفوظ اسناد استعمال کرتا ہے، انہیں چیک کریں۔"
@@ -6234,9 +5331,6 @@ msgstr "اسے تازہ کرنے کے لیے یہ ٹیب دوبارہ لوڈ ک�
 msgid "Remove"
 msgstr "ہٹائیں"
 
-msgid "Remove {0}"
-msgstr "{0} ہٹائیں"
-
 msgid "Remove {chip}"
 msgstr "{chip} ہٹائیں"
 
@@ -6285,6 +5379,9 @@ msgstr "راستے کے آخر سے سلیش ہٹا دیں۔"
 msgid "Remove the spaces at the start or end of the path."
 msgstr "راستے کے شروع یا آخر کی خالی جگہیں ہٹا دیں۔"
 
+msgid "Remove this wiki's chat address?"
+msgstr ""
+
 msgid "Removed"
 msgstr "ہٹا دیا گیا"
 
@@ -6321,9 +5418,6 @@ msgstr "رینڈر شدہ"
 msgid "Reopen"
 msgstr "دوبارہ کھولیں"
 
-msgid "Reopen this window to sign in with your browser"
-msgstr "اپنے براؤزر سے سائن اِن کرنے کے لیے یہ ونڈو دوبارہ کھولیں"
-
 msgid "Reopen: {text}"
 msgstr ""
 
@@ -6339,6 +5433,9 @@ msgstr "تبدیل کریں"
 msgid "Replace {keyName}"
 msgstr "{keyName} تبدیل کریں"
 
+msgid "Replace address…"
+msgstr ""
+
 msgid "Replace all matches"
 msgstr "تمام مماثلتیں تبدیل کریں"
 
@@ -6350,9 +5447,6 @@ msgstr "فیلڈ سے موجودہ مماثلت تبدیل کریں"
 
 msgid "Replace file"
 msgstr ""
-
-msgid "Replace key"
-msgstr "کلید تبدیل کریں"
 
 msgid "Replace the active match from the replace field."
 msgstr "تبدیلی کے فیلڈ سے فعال مماثلت تبدیل کریں۔"
@@ -6381,9 +5475,6 @@ msgstr "جو ریپازٹریز آپ پہلے ہی کلون کر چکے ہیں �
 msgid "Repository"
 msgstr "ریپازٹری"
 
-msgid "Repository name"
-msgstr "ریپازٹری کا نام"
-
 msgid "Repository not found"
 msgstr "ریپازٹری نہیں ملی"
 
@@ -6402,10 +5493,6 @@ msgstr ""
 msgid "requested"
 msgstr "درخواست کی گئی"
 
-msgctxt "settings search keyword"
-msgid "requests"
-msgstr "درخواستیں"
-
 msgid "required"
 msgstr "لازمی"
 
@@ -6415,14 +5502,8 @@ msgstr "درکار"
 msgid "research-note"
 msgstr "research-note"
 
-msgid "Reserved files are named index.md and log.md in lowercase. On a case-sensitive filesystem, Index.md is read as an ordinary document and loses its meaning."
-msgstr "محفوظ فائلوں کو چھوٹے حروف میں index.md اور log.md کا نام دیا گیا ہے۔ کیس حساس فائل سسٹم پر، Index.md کو ایک عام دستاویز کے طور پر پڑھا جاتا ہے اور اس کا مطلب کھو جاتا ہے۔"
-
 msgid "Reset"
 msgstr "دوبارہ ترتیب دیں"
-
-msgid "Reset {0} to default"
-msgstr "{0} کو طے شدہ پر واپس کریں"
 
 msgid "Reset {labelText} to default"
 msgstr "{labelText} کو طے شدہ پر واپس کریں"
@@ -6460,9 +5541,6 @@ msgstr "حذف کرنے سے پہلے {files} اور مزید {overflow} فائ�
 msgid "Resolved by {resolver}"
 msgstr "{resolver} نے حل کیا"
 
-msgid "Resolving deltas"
-msgstr "ڈیلٹا حل کیے جا رہے ہیں"
-
 msgid "Resources"
 msgstr "وسائل"
 
@@ -6474,12 +5552,6 @@ msgstr "بحالی ناکام"
 
 msgid "Restore failed — document unchanged"
 msgstr "بحالی ناکام — دستاویز میں کوئی تبدیلی نہیں"
-
-msgid "Restore to edit {burstNumber} of {docName}"
-msgstr "{docName} کی ترمیم {burstNumber} پر بحال کریں"
-
-msgid "Restore to this edit"
-msgstr "اس ترمیم پر بحال کریں"
 
 msgid "Restore to this point"
 msgstr "اس نقطے پر بحال کریں"
@@ -6502,14 +5574,8 @@ msgstr "{0} کے ورژن پر بحال کر دیا گیا"
 msgid "Results capped — this workspace has more files than search can index. A missing file may be a cap artifact, not a typo."
 msgstr "نتائج محدود — اس ورک اسپیس میں اتنی فائلیں ہیں جتنی تلاش اشاریہ بند نہیں کر سکتی۔ کوئی غائب فائل اس حد کا نتیجہ ہو سکتی ہے، املا کی غلطی نہیں۔"
 
-msgid "Retry push"
-msgstr "پُش دوبارہ آزمائیں"
-
 msgid "Reuse one tab when clicking through the sidebars. Off opens every click in its own tab."
 msgstr "سائیڈ بارز میں کلک کرتے وقت ایک ہی ٹیب دوبارہ استعمال کریں۔ بند ہونے پر ہر کلک اپنے الگ ٹیب میں کھلتا ہے۔"
-
-msgid "Reused if it already exists, created if not."
-msgstr "اگر پہلے سے موجود ہو تو دوبارہ استعمال ہوتا ہے، ورنہ بن جاتا ہے۔"
 
 msgid "Review"
 msgstr "جائزہ لیں"
@@ -6546,12 +5612,6 @@ msgstr "جڑ"
 
 msgid "Row options"
 msgstr "قطار کے اختیارات"
-
-msgid "Rule editing is available for the project's root markdownlint config"
-msgstr "قاعدے کی ترمیم پروجیکٹ کی جڑ والی markdownlint کنفیگ کے لیے دستیاب ہے"
-
-msgid "Rules"
-msgstr "قواعد"
 
 msgid "Run a project audit from the Problems panel."
 msgstr "مسائل کے پینل سے پروجیکٹ کا آڈٹ چلائیں۔"
@@ -6613,9 +5673,6 @@ msgstr ""
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "محفوظ ہو گیا۔ تبدیلی لاگو کرنے کے لیے GitQuire دوبارہ شروع کریں۔"
 
-msgid "Saving"
-msgstr "محفوظ کیا جا رہا ہے"
-
 msgid "Saving changes…"
 msgstr "تبدیلیاں محفوظ ہو رہی ہیں…"
 
@@ -6642,15 +5699,6 @@ msgstr "دائرہ کار: "
 
 msgid "Search"
 msgstr "تلاش"
-
-msgid "Search \"{semanticSubmitQuery}\" by meaning"
-msgstr "«{semanticSubmitQuery}» کو معنی کے لحاظ سے تلاش کریں"
-
-msgid "Search by meaning"
-msgstr "معنی کے لحاظ سے تلاش کریں"
-
-msgid "Search by meaning isn't working right now. Ask whoever runs GitQuire to check the embeddings provider."
-msgstr ""
 
 msgid "Search emoji"
 msgstr "ایموجی تلاش کریں"
@@ -6685,12 +5733,6 @@ msgstr "تلاش فائلوں کے نام، راستے اور فولڈرز سے 
 msgid "Search pages"
 msgstr ""
 
-msgid "Search rules"
-msgstr "قواعد تلاش کریں"
-
-msgid "Search rules by id, alias, or name"
-msgstr "قواعد کو شناخت، عرف یا نام سے تلاش کریں"
-
 msgid "Search schema files by path"
 msgstr "اسکیما فائلیں راستے سے تلاش کریں"
 
@@ -6699,9 +5741,6 @@ msgstr "اسکیماز تلاش کریں"
 
 msgid "Search settings"
 msgstr "ترتیبات تلاش کریں"
-
-msgid "Search settings not yet loaded — try again in a moment"
-msgstr "تلاش کی ترتیبات ابھی لوڈ نہیں ہوئیں — تھوڑی دیر بعد دوبارہ کوشش کریں"
 
 msgid "Search templates"
 msgstr "ٹیمپلیٹس تلاش کریں"
@@ -6714,9 +5753,6 @@ msgstr ""
 
 msgid "Searching"
 msgstr "تلاش جاری ہے"
-
-msgid "Searching by meaning"
-msgstr "معنی کے لحاظ سے تلاش جاری ہے"
 
 msgid "Searching docs"
 msgstr "دستاویزات تلاش کی جا رہی ہیں"
@@ -6735,9 +5771,6 @@ msgstr "تازہ ترین اسپیکس کے لیے <0>#design-docs</0> دیکھ�
 
 msgid "See <0>Architecture</0> for the system overview."
 msgstr "نظام کے جائزے کے لیے <0>Architecture</0> دیکھیں۔"
-
-msgid "See what's added"
-msgstr "دیکھیں کیا شامل ہوگا"
 
 msgid "Select {name}"
 msgstr "{name} منتخب کریں"
@@ -6799,22 +5832,13 @@ msgstr "منتخب: {innermostLabel}، {parentLabel} میں {total} میں سے 
 msgid "Selection statistics"
 msgstr "انتخاب کے اعداد و شمار"
 
-msgid "Semantic ranking activates the first time an agent runs a search."
-msgstr "معنوی درجہ بندی پہلی بار اسی وقت فعال ہوتی ہے جب کوئی ایجنٹ تلاش چلائے۔"
-
-msgid "Semantic search"
-msgstr "معنوی تلاش"
-
-msgid "Semantic search adds meaning-based ranking to the search tool so conceptually-related pages surface even without shared keywords."
-msgstr "معنوی تلاش، تلاش کے ٹول میں معنی پر مبنی درجہ بندی شامل کرتی ہے تاکہ تصوراتی طور پر متعلقہ صفحات مشترک کلیدی الفاظ کے بغیر بھی سامنے آئیں۔"
-
-msgid "Semantic search is on, but no API key is set — search falls back to keyword matching. Add one below."
-msgstr "معنوی تلاش فعال ہے، مگر کوئی API کلید مقرر نہیں — تلاش کلیدی الفاظ کی مماثلت پر واپس آ جاتی ہے۔ نیچے ایک شامل کریں۔"
-
 msgid "Send"
 msgstr "بھیجیں"
 
 msgid "Send a new code"
+msgstr ""
+
+msgid "Send a test message"
 msgstr ""
 
 msgid "Send code"
@@ -6822,12 +5846,6 @@ msgstr ""
 
 msgid "Send feedback"
 msgstr "رائے بھیجیں"
-
-msgid "Sending"
-msgstr "بھیجا جا رہا ہے"
-
-msgid "Sent to <0>{endpointHost}</0> to embed your content. Stored outside the project."
-msgstr "آپ کا مواد ایمبیڈ کرنے کے لیے <0>{endpointHost}</0> کو بھیجا جاتا ہے۔ پروجیکٹ سے باہر محفوظ ہوتا ہے۔"
 
 msgid "Server can't open documents"
 msgstr "سرور دستاویزات نہیں کھول سکتا"
@@ -6853,16 +5871,13 @@ msgstr "سرور نے نامکمل ٹیمپلیٹ جواب بھیجا۔"
 msgid "Server switched to branch <0>{branch}</0> — reloading content"
 msgstr "سرور برانچ <0>{branch}</0> پر منتقل ہو گیا — مواد دوبارہ لوڈ ہو رہا ہے"
 
-msgid "Session ended"
-msgstr "سیشن ختم ہو گیا"
-
-msgid "Session ended — undo unavailable"
-msgstr "سیشن ختم ہو گیا — واپسی دستیاب نہیں"
-
 msgid "Set a monthly spending limit at the provider (links below). It stops the key once the limit is reached."
 msgstr ""
 
 msgid "Set a spending limit"
+msgstr ""
+
+msgid "Set by the server admin. Messages name the wiki."
 msgstr ""
 
 msgid "Set git identity"
@@ -6877,14 +5892,8 @@ msgstr ""
 msgid "Set it up on its own page under Plugins."
 msgstr "اسے پلگ اِنز کے تحت اس کے اپنے صفحے پر ترتیب دیں۔"
 
-msgid "Set up syncing"
-msgstr "مطابقت پذیری ترتیب دیں"
-
 msgid "Set where pasted and dropped files are stored."
 msgstr "مقرر کریں کہ چسپاں اور چھوڑی گئی فائلیں کہاں محفوظ ہوں۔"
-
-msgid "Setting up"
-msgstr "ترتیب دیا جا رہا ہے"
 
 msgid "Settings"
 msgstr "ترتیبات"
@@ -6910,32 +5919,11 @@ msgstr "{fileName} کی ترتیبات ایک سنک میں بدلیں اور ا
 msgid "Settings sections"
 msgstr "ترتیبات کے سیکشنز"
 
-msgid "Share"
-msgstr "شیئر کریں"
-
-msgid "Share doc"
-msgstr "دستاویز شیئر کریں"
-
-msgid "Share folder"
-msgstr "فولڈر شیئر کریں"
-
-msgid "Share URL"
-msgstr "شیئر URL"
-
-msgid "Share your email for followups"
-msgstr "رابطے کے لیے اپنا ای میل شیئر کریں"
-
 msgid "Shared default"
 msgstr "مشترکہ طے شدہ"
 
 msgid "Shared repositories"
 msgstr "مشترکہ ریپازٹریز"
-
-msgid "Sharing a doc needs a GitHub repository. Create one for this project."
-msgstr "دستاویز شیئر کرنے کے لیے GitHub ریپازٹری درکار ہے۔ اس پروجیکٹ کے لیے ایک بنائیں۔"
-
-msgid "Sharing supports GitHub remotes only."
-msgstr "شیئرنگ صرف GitHub ریموٹس کے ساتھ کام کرتی ہے۔"
 
 msgid "Shell session"
 msgstr "Shell سیشن"
@@ -6949,14 +5937,8 @@ msgstr "دکھائیں"
 msgid "Show .gitquire folders"
 msgstr ".gitquire فولڈرز دکھائیں"
 
-msgid "Show {0} more"
-msgstr "{0} مزید دکھائیں"
-
 msgid "Show {hidden} more"
 msgstr "{hidden} مزید دکھائیں"
-
-msgid "Show a preview card when you hover an external link in the editor or a GitHub pull request or issue in an agent chat."
-msgstr "ایڈیٹر میں بیرونی لنک پر یا ایجنٹ چیٹ میں کسی GitHub پُل ریکویسٹ یا ایشو پر ماؤس لے جانے پر پیش منظر کا کارڈ دکھائیں۔"
 
 msgid "Show advanced"
 msgstr "اعلیٰ آپشنز دکھائیں"
@@ -6993,9 +5975,6 @@ msgstr "چھپی ہوئی فائلیں دکھائیں"
 
 msgid "Show HTML preview"
 msgstr "HTML کا پیش منظر دکھائیں"
-
-msgid "Show less"
-msgstr "کم دکھائیں"
 
 msgid "Show only markdown files"
 msgstr "صرف Markdown فائلیں دکھائیں"
@@ -7035,9 +6014,6 @@ msgstr ""
 
 msgid "Show where I am mentioned"
 msgstr ""
-
-msgid "Showing results for \"{semanticResultsLabel}\""
-msgstr "«{semanticResultsLabel}» کے نتائج دکھائے جا رہے ہیں"
 
 msgid "Showing the first {MAX_ROWS} items."
 msgstr ""
@@ -7093,6 +6069,9 @@ msgstr "حجم کی حد"
 msgid "Skip"
 msgstr "چھوڑ دیں"
 
+msgid "Slack, Microsoft Teams, Discord, Mattermost or Rocket.Chat incoming webhook."
+msgstr ""
+
 msgid "Slash command menu"
 msgstr "سلیش کمانڈ کا مینو"
 
@@ -7126,9 +6105,6 @@ msgstr "کچھ ٹیمپلیٹس شاید فہرست میں نہ ہوں، کیو�
 msgid "Someone may have already resolved {filePath} — check the document's current content before redoing your edit."
 msgstr "ہو سکتا ہے کسی نے {filePath} کا تنازع پہلے ہی حل کر دیا ہو — اپنی ترمیم دوبارہ کرنے سے پہلے دستاویز کا موجودہ مواد دیکھ لیں۔"
 
-msgid "Something broke"
-msgstr "کچھ ٹوٹ گیا"
-
 msgid "Something went wrong"
 msgstr "کچھ غلط ہو گیا"
 
@@ -7141,14 +6117,8 @@ msgstr "«{docName}» کھولتے ہوئے کچھ غلط ہو گیا۔"
 msgid "Something went wrong opening this file (HTTP {status})."
 msgstr "یہ فائل کھولتے ہوئے کچھ غلط ہو گیا (HTTP {status})۔"
 
-msgid "Something went wrong sending your feedback. Please try again."
-msgstr "آپ کی رائے بھیجتے ہوئے کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔"
-
 msgid "Something went wrong."
 msgstr ""
-
-msgid "Something went wrong. Please try again."
-msgstr "کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔"
 
 msgid "Sort"
 msgstr ""
@@ -7198,9 +6168,6 @@ msgstr "سورس کی تلاش"
 msgid "Source undo or redo"
 msgstr "سورس میں واپسی یا دوبارہ"
 
-msgid "Space to jump, down arrow to duck. That is the whole game."
-msgstr "چھلانگ کے لیے اسپیس، جھکنے کے لیے نیچے کا تیر۔ بس یہی پورا کھیل ہے۔"
-
 msgid "Spending limit"
 msgstr ""
 
@@ -7219,12 +6186,6 @@ msgstr ""
 msgid "Start from"
 msgstr "یہاں سے شروع کریں"
 
-msgid "Start here: what this is and how it's organized."
-msgstr "یہاں سے شروع کریں: یہ کیا ہے اور کیسے منظم ہے۔"
-
-msgid "Start maintaining index.md"
-msgstr "index.md کو برقرار رکھنا شروع کریں"
-
 msgid "Start source completion"
 msgstr "سورس کی تکمیل شروع کریں"
 
@@ -7233,12 +6194,6 @@ msgstr "یہ صفحہ بنانے کے لیے لکھنا شروع کریں"
 
 msgid "Starter content"
 msgstr "ابتدائی مواد"
-
-msgid "starter pack"
-msgstr "ابتدائی پیک"
-
-msgid "Starting clone"
-msgstr "کلون شروع کیا جا رہا ہے"
 
 msgid "Starting sign-in flow"
 msgstr "سائن اِن کا عمل شروع کیا جا رہا ہے"
@@ -7249,9 +6204,6 @@ msgstr "حالت"
 msgid "Status"
 msgstr "حالت"
 
-msgid "Stay in the loop"
-msgstr "باخبر رہیں"
-
 msgid "Still loading"
 msgstr "ابھی بھی لوڈ ہو رہا ہے"
 
@@ -7261,20 +6213,8 @@ msgstr "روکیں"
 msgid "Stop emailing me"
 msgstr ""
 
-msgid "Stop fixing files"
-msgstr "فائلیں ٹھیک کرنا روکیں"
-
-msgid "Stop fixing. Files already fixed stay fixed."
-msgstr "ٹھیک کرنا روکیں۔ جو فائلیں پہلے ہی ٹھیک ہو چکی ہیں وہ ٹھیک ہی رہیں گی۔"
-
-msgid "Stop maintaining index.md"
-msgstr "برقرار رکھنا بند کریں index.md"
-
 msgid "Stop presenting"
 msgstr ""
-
-msgid "Stopped fixing. Files already fixed stay fixed."
-msgstr "ٹھیک کرنا رک گیا۔ جو فائلیں پہلے ہی ٹھیک ہو چکی ہیں وہ ٹھیک ہی رہیں گی۔"
 
 msgid "Stopped."
 msgstr ""
@@ -7287,21 +6227,6 @@ msgstr "درمیان سے کٹا ہوا"
 
 msgid "Structure"
 msgstr ""
-
-msgid "Style"
-msgstr "انداز"
-
-msgid "Subfolder name"
-msgstr "ذیلی فولڈر کا نام"
-
-msgid "Subscribe"
-msgstr "رکن بنیں"
-
-msgid "Subscribing..."
-msgstr "رکنیت لی جا رہی ہے..."
-
-msgid "Subscriptions aren't available right now."
-msgstr "رکنیتیں ابھی دستیاب نہیں۔"
 
 msgid "Suggest"
 msgstr "تجویز دیں"
@@ -7339,9 +6264,6 @@ msgstr "فائل سائیڈ بار اور دستاویز کے پینل کی جگ
 msgid "Switch between the visual and source editors, keeping your place."
 msgstr "اپنی جگہ برقرار رکھتے ہوئے بصری اور سورس ایڈیٹر کے درمیان بدلیں۔"
 
-msgid "Switch to a branch to share."
-msgstr "شیئر کرنے کے لیے کسی برانچ پر جائیں۔"
-
 msgid "Switch to Auto (Pull only)"
 msgstr "خودکار (صرف کھینچیں) پر جائیں"
 
@@ -7359,9 +6281,6 @@ msgstr "مطابقت پذیری اور اشتراک"
 
 msgid "Sync failed — check the server logs for details."
 msgstr "مطابقت پذیری ناکام رہی — تفصیلات کے لیے سرور کے لاگز دیکھیں۔"
-
-msgid "Sync is failing. See the sync status for details."
-msgstr "مطابقت پذیری ناکام ہو رہی ہے۔ تفصیلات کے لیے مطابقت پذیری کی حالت دیکھیں۔"
 
 msgid "Sync is paused because incoming changes leave a symlink pointing outside the repository or into private files, or with a target that cannot be checked. Ask whoever pushed them to fix the link, or update Git if yours is older than 2.38. Automatic sync then resumes; in Manual mode, pull again."
 msgstr "مطابقت پذیری روکی گئی ہے کیونکہ آنے والی تبدیلیوں کے بعد ایک سِم لنک ریپازٹری سے باہر یا نجی فائلوں کی طرف اشارہ کرتا ہے، یا اس کے ہدف کی جانچ نہیں ہو سکتی۔ جس نے یہ تبدیلیاں پُش کی ہیں اس سے لنک درست کرنے کو کہیں، یا اگر آپ کا Git ورژن 2.38 سے پرانا ہے تو Git اپ ڈیٹ کریں۔ اس کے بعد خودکار مطابقت پذیری دوبارہ شروع ہو جائے گی؛ دستی موڈ میں دوبارہ کھینچیں۔"
@@ -7386,9 +6305,6 @@ msgstr ""
 
 msgid "Sync mode"
 msgstr "مطابقت پذیری کا موڈ"
-
-msgid "Sync now"
-msgstr "ابھی مطابق کریں"
 
 msgid "Sync paused"
 msgstr "مطابقت پذیری روکی ہوئی"
@@ -7422,12 +6338,6 @@ msgstr "ڈسک سے مطابق"
 
 msgid "Synced version"
 msgstr "سنک والا ورژن"
-
-msgid "Synced. The link is up to date."
-msgstr "مطابق ہو گیا۔ لنک تازہ ترین ہے۔"
-
-msgid "Syncing"
-msgstr "مطابقت پذیری جاری ہے"
 
 msgid "System"
 msgstr "سسٹم"
@@ -7465,17 +6375,11 @@ msgstr "tag-name"
 msgid "Tags matching \"{tagListQuery}\""
 msgstr "«{tagListQuery}» سے مماثل ٹیگز"
 
-msgid "Take a piece of writing from a rough idea to a finished draft to something you're ready to share. Good for blog posts, essays, or anything you want to move through clear stages."
-msgstr "کسی تحریر کو خام خیال سے مکمل مسودے تک اور پھر شیئر کرنے کے قابل چیز تک لے جائیں۔ بلاگ پوسٹس، مضامین، یا کسی بھی ایسی چیز کے لیے مفید جسے آپ واضح مراحل سے گزارنا چاہتے ہیں۔"
-
 msgid "Task list"
 msgstr "کاموں کی فہرست"
 
 msgid "Tell the team \"{0}\" can be checked. Mention people to notify them in their inbox (and by email if they turned it on)."
 msgstr ""
-
-msgid "Tell us more (optional)"
-msgstr "ہمیں مزید بتائیں (اختیاری)"
 
 msgid "Template \"{label}\" deleted"
 msgstr "ٹیمپلیٹ «{label}» حذف ہو گیا"
@@ -7504,20 +6408,11 @@ msgstr "ٹیمپلیٹس"
 msgid "Templates available"
 msgstr "دستیاب ٹیمپلیٹس"
 
-msgid "Test connection"
-msgstr "کنکشن جانچیں"
-
-msgid "Testing"
-msgstr "جانچا جا رہا ہے"
+msgid "Test message sent. Check the channel."
+msgstr ""
 
 msgid "Text"
 msgstr "متن"
-
-msgid "Thanks for subscribing. Watch your inbox for product updates."
-msgstr "رکنیت لینے کا شکریہ۔ مصنوعات کی اپ ڈیٹس کے لیے اپنا اِن باکس دیکھتے رہیں۔"
-
-msgid "Thanks for the feedback!"
-msgstr "رائے دینے کا شکریہ!"
 
 msgid "That action item changed on its page. Reload to see it."
 msgstr ""
@@ -7534,14 +6429,14 @@ msgstr "وہ کنفلکٹ اب دستیاب نہیں ہے۔"
 msgid "That did not go through. Check the server logs and try again."
 msgstr "یہ مکمل نہیں ہوا۔ سرور لاگ دیکھیں اور دوبارہ کوشش کریں۔"
 
+msgid "That did not work. Try again."
+msgstr ""
+
 msgid "That doesn’t parse as YAML or JSON — check line {0}."
 msgstr "اسے YAML یا JSON کے طور پر پارس نہیں کیا جا سکتا — سطر {0} دیکھیں۔"
 
 msgid "That doesn’t parse as YAML or JSON."
 msgstr "اسے YAML یا JSON کے طور پر پارس نہیں کیا جا سکتا۔"
-
-msgid "That endpoint can't be used. Enter an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "وہ اینڈ پوائنٹ استعمال نہیں ہو سکتا۔ https:// والا URL درج کریں — http:// کی اجازت صرف loopback اینڈ پوائنٹس کے لیے ہے۔"
 
 msgid "That host is already in the list."
 msgstr "یہ ہوسٹ پہلے سے فہرست میں ہے۔"
@@ -7555,8 +6450,8 @@ msgstr "یہ پارس ہو گیا، لیکن یہ base16 تھیم نہیں ہے�
 msgid "The <0>type</0> every document created from this template gets (e.g. <1>research-note</1>). Keeps new docs Open Knowledge Format–conformant."
 msgstr "وہ <0>type</0> جو اس ٹیمپلیٹ سے بننے والی ہر دستاویز کو ملتا ہے (مثلاً <1>research-note</1>)۔ نئی دستاویزات کو Open Knowledge Format سے ہم آہنگ رکھتا ہے۔"
 
-msgid "The agent's persona, values, and voice."
-msgstr "ایجنٹ کی شخصیت، اقدار اور لہجہ۔"
+msgid "The address must start with https://."
+msgstr ""
 
 msgid "The AI chat could not be loaded."
 msgstr ""
@@ -7572,9 +6467,6 @@ msgstr ""
 
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
 msgstr ""
-
-msgid "The attested-computation contract. Only applies to documents typed Attested Computation, where OKF requires a runtime; ordinary concepts are unaffected."
-msgstr "تصدیق شدہ حساب کا معاہدہ۔ صرف Attested Computation ٹائپ شدہ دستاویزات پر لاگو ہوتا ہے، جہاں OKF کو runtime کی ضرورت ہوتی ہے؛ عام تصورات متاثر نہیں ہوتے ہیں۔"
 
 msgid "The audit could not be completed. Try again."
 msgstr "آڈٹ مکمل نہیں ہو سکا۔ دوبارہ کوشش کریں۔"
@@ -7597,6 +6489,9 @@ msgstr ""
 msgid "The chat could not be opened."
 msgstr ""
 
+msgid "The chat setting could not be read."
+msgstr ""
+
 msgid "The chat shows how many tokens each conversation used. Long chats cost more, because the whole conversation is sent with every message; start a new chat for a new topic."
 msgstr ""
 
@@ -7614,6 +6509,9 @@ msgstr ""
 
 msgid "The conversation is written to a new wiki page as your edit, so the team can read it. Tool details are summarised."
 msgstr ""
+
+msgid "The credentials git uses for this host lack the permissions it needs to push."
+msgstr "اس ہوسٹ کے لیے git جو اسناد استعمال کرتا ہے ان میں پُش کرنے کے لیے درکار اجازتیں نہیں ہیں۔"
 
 msgid "The default branch is protected — pushes need a pull request."
 msgstr "طے شدہ برانچ محفوظ ہے — پُش کے لیے پُل ریکویسٹ درکار ہے۔"
@@ -7636,15 +6534,6 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
-msgid "The embeddings provider's vector size kept changing. Semantic search is off until GitQuire restarts."
-msgstr "ایمبیڈنگ فراہم کنندہ کے ویکٹر کا سائز مسلسل بدلتا رہا۔ GitQuire دوبارہ شروع ہونے تک معنوی تلاش بند رہے گی۔"
-
-msgid "The endpoint answered, but not with an OpenAI-compatible embeddings response. Check the base URL."
-msgstr "اینڈ پوائنٹ نے جواب دیا، مگر OpenAI سے ہم آہنگ ایمبیڈنگز جواب نہیں۔ بنیادی URL دیکھیں۔"
-
-msgid "The endpoint didn't respond in time."
-msgstr "اینڈ پوائنٹ نے وقت پر جواب نہیں دیا۔"
-
 msgid "The file on disk, and the id agents use."
 msgstr "ڈسک پر موجود فائل، اور وہ شناخت جو ایجنٹس استعمال کرتے ہیں۔"
 
@@ -7654,14 +6543,8 @@ msgstr "فائل کو ایک پرانے ورژن پر بحال کیا گیا ہ�
 msgid "The file was restored to an older version. Open it to choose which version to keep."
 msgstr "فائل کو ایک پرانے ورژن پر بحال کیا گیا ہے۔ یہ منتخب کرنے کے لیے اسے کھولیں کہ کون سا ورژن رکھنا ہے۔"
 
-msgid "The folders and templates are already here, so there's nothing to add."
-msgstr "فولڈرز اور ٹیمپلیٹس یہاں پہلے سے موجود ہیں، اس لیے شامل کرنے کو کچھ نہیں۔"
-
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "فارمولا <0>c = √(a² + b²)</0> اِن لائن رینڈر ہوتا ہے۔"
-
-msgid "The index files stay in place. GitQuire removes only the Git rule it added."
-msgstr "انڈیکس فائلیں اپنی جگہ پر رہتی ہیں۔ GitQuire صرف اس Git اصول کو ہٹاتا ہے جو اس نے شامل کیا ہے۔"
 
 msgid "The interface is still in the language you were reading. Check your connection, then reload to try again."
 msgstr "انٹرفیس اب بھی اسی زبان میں ہے جو آپ پڑھ رہے تھے۔ اپنا کنکشن دیکھیں، پھر دوبارہ کوشش کے لیے ری لوڈ کریں۔"
@@ -7690,9 +6573,6 @@ msgstr ""
 msgid "The menu label agents pick this template by (required)."
 msgstr "وہ مینو لیبل جس سے ایجنٹس یہ ٹیمپلیٹ منتخب کرتے ہیں (درکار)۔"
 
-msgid "The model id your endpoint serves. Its vector size is detected automatically — clear the field to go back to {DEFAULT_EMBEDDINGS_MODEL}."
-msgstr "وہ ماڈل شناخت جو آپ کا اینڈ پوائنٹ فراہم کرتا ہے۔ اس کا ویکٹر حجم خودکار طور پر معلوم ہو جاتا ہے — {DEFAULT_EMBEDDINGS_MODEL} پر واپس جانے کے لیے فیلڈ صاف کریں۔"
-
 msgid "The page could not be saved."
 msgstr ""
 
@@ -7717,26 +6597,11 @@ msgstr "اس دستاویز کے اوپر خصوصیات کے بلاک میں ف
 msgid "The properties changed, but could not be compared — the YAML did not parse. Both versions are shown as written."
 msgstr "خصوصیات تبدیل ہوئیں، مگر ان کا موازنہ نہیں ہو سکا — YAML پارس نہیں ہوا۔ دونوں ورژن جیسے لکھے گئے تھے ویسے ہی دکھائے جا رہے ہیں۔"
 
-msgid "The provenance, trust, and lifecycle families: sources, generated, verified, status, and stale_after. Every field is optional, and absence is never an error."
-msgstr "اصل، اعتماد، اور لائف سائیکل فیملیز: sources، generated، verified، status، اور stale_after۔ ہر فیلڈ اختیاری ہے، اور غیر موجودگی کبھی بھی غلطی نہیں ہوتی۔"
-
 msgid "The provider asks to slow down. Wait a minute and try again."
 msgstr ""
 
 msgid "The provider is busy. Try again in a moment."
 msgstr ""
-
-msgid "The provider is rate-limiting this key. Try again in a moment."
-msgstr "فراہم کنندہ اس کلید کی شرح محدود کر رہا ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔"
-
-msgid "The provider rejected the request (HTTP {0}). Check the API key and the model id."
-msgstr "فراہم کنندہ نے درخواست مسترد کر دی (HTTP {0})۔ API کلید اور ماڈل شناخت دیکھیں۔"
-
-msgid "The provider rejected the request. Check the API key and the model id."
-msgstr "فراہم کنندہ نے درخواست مسترد کر دی۔ API کلید اور ماڈل شناخت دیکھیں۔"
-
-msgid "The provider's vector size kept changing. Restart GitQuire before searching by meaning again."
-msgstr "فراہم کنندہ کے ویکٹر کا سائز مسلسل بدلتا رہا۔ معنی کے لحاظ سے دوبارہ تلاش کرنے سے پہلے GitQuire کو دوبارہ شروع کریں۔"
 
 msgid "The quoted text is no longer in the page."
 msgstr ""
@@ -7765,6 +6630,9 @@ msgstr "اسکیما فائل موجود نہیں یا لوڈ نہیں ہو سک
 msgid "The server couldn't read this project's sync status, so sync options are hidden. They appear here as soon as the sync status loads; closing and reopening Settings also retries."
 msgstr "سرور اس پروجیکٹ کی مطابقت پذیری کی حالت نہیں پڑھ سکا، اس لیے مطابقت پذیری کے اختیارات چھپا دیے گئے ہیں۔ مطابقت پذیری کی حالت لوڈ ہوتے ہی وہ یہاں ظاہر ہوں گے؛ ترتیبات بند کر کے پھر سے کھولنے سے بھی دوبارہ کوشش ہوتی ہے۔"
 
+msgid "The server is not ready to save the address yet. Try again in a minute."
+msgstr ""
+
 msgid "the server responded but server.lock has no port yet"
 msgstr "سرور نے جواب دیا مگر server.lock میں ابھی کوئی پورٹ نہیں"
 
@@ -7774,14 +6642,8 @@ msgstr ""
 msgid "The server stopped."
 msgstr "سرور رک گیا۔"
 
-msgid "The shapes of title, description, resource, and tags when you use them. None are required; declaring one only pins its type, so tags written as a comma-separated string is flagged."
-msgstr "title، description، resource، اور tags کی شکلیں جب آپ انہیں استعمال کرتے ہیں۔ کسی کی ضرورت نہیں ہے؛ صرف ایک کا اعلان کرنا اس کی قسم کو پن کرتا ہے، لہذا tags کوما سے الگ کردہ سٹرنگ کے طور پر لکھا جاتا ہے۔"
-
 msgid "The smaller models are much cheaper and fine for most questions."
 msgstr ""
-
-msgid "The stored token is missing the permissions this host needs to push."
-msgstr "محفوظ ٹوکن میں وہ اجازتیں نہیں ہیں جو اس ہوسٹ کو پُش کرنے کے لیے درکار ہیں۔"
 
 msgid "The sync mode teammates start with the first time they open this project. It's saved in the project's GitQuire settings, so it only reaches them when Config sharing below is set to Shared."
 msgstr "وہ مطابقت پذیری موڈ جس سے ساتھی اس پروجیکٹ کو پہلی بار کھولنے پر شروع کرتے ہیں۔ یہ پروجیکٹ کی GitQuire ترتیبات میں محفوظ ہوتا ہے، اس لیے یہ ان تک صرف تب پہنچتا ہے جب نیچے کنفیگ کا اشتراک مشترک پر سیٹ ہو۔"
@@ -7789,11 +6651,14 @@ msgstr "وہ مطابقت پذیری موڈ جس سے ساتھی اس پروجی
 msgid "The template's filename (without `.md`)."
 msgstr "ٹیمپلیٹ کی فائل کا نام (`.md` کے بغیر)۔"
 
-msgid "The token needs the repo and read:user scopes."
-msgstr "ٹوکن کو repo اور read:user دائرہ کار درکار ہیں۔"
+msgid "The test message was not posted: {0}"
+msgstr ""
 
-msgid "The username git sends with the token. Some hosts expect a fixed value: type <0>x-bitbucket-api-token-auth</0> for a Bitbucket API token, <1>x-token-auth</1> for a Bitbucket repository or workspace access token, or <2>oauth2</2> for GitLab. For Gitea, use your Gitea username. Azure DevOps accepts any value."
-msgstr "وہ صارف نام جو git ٹوکن کے ساتھ بھیجتا ہے۔ کچھ ہوسٹس ایک مقررہ قدر کی توقع کرتے ہیں: Bitbucket API ٹوکن کے لیے <0>x-bitbucket-api-token-auth</0>، Bitbucket ریپوزٹری یا ورک اسپیس رسائی ٹوکن کے لیے <1>x-token-auth</1>، یا GitLab کے لیے <2>oauth2</2> لکھیں۔ Gitea کے لیے اپنا Gitea صارف نام استعمال کریں۔ Azure DevOps کوئی بھی قدر قبول کرتا ہے۔"
+msgid "The wiki goes back to the server's channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
 
 msgid "The workspace opened without it so the app could start."
 msgstr "ایپ شروع ہو سکے اس لیے ورک اسپیس اس کے بغیر کھلی۔"
@@ -7837,13 +6702,13 @@ msgstr ""
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "یہ لنکس، لنکس پینل میں نظر آتے رہتے ہیں اور مرمت کی قطار کا حصہ نہیں ہیں۔"
 
-msgid "These rules come from your project's <0>{configFile}</0> file, which fully governs linting for this project. Turn rules on or off and edit their options here; changes write back to the file."
-msgstr "یہ قواعد آپ کے پروجیکٹ کی <0>{configFile}</0> فائل سے آتے ہیں، جو اس پروجیکٹ کے لِنٹنگ کو مکمل طور پر چلاتی ہے۔ قواعد یہاں فعال یا بند کریں اور ان کے آپشنز میں ترمیم کریں؛ تبدیلیاں واپس فائل میں لکھی جاتی ہیں۔"
-
 msgid "Thinking…"
 msgstr "سوچا جا رہا ہے…"
 
 msgid "This action item notifies @{login}."
+msgstr ""
+
+msgid "This address points to a private or local network, which a wiki cannot use. A server admin can allow a chat server on the private network with GITQUIRE_CHAT_WEBHOOK_HOSTS."
 msgstr ""
 
 msgid "This agent doesn't offer slash commands"
@@ -7870,15 +6735,6 @@ msgstr "یہ جزو ہٹا دیا گیا ہے۔"
 msgid "This doc"
 msgstr "یہ دستاویز"
 
-msgid "This doc has unpushed changes. Recipients will see the last pushed version."
-msgstr "اس دستاویز میں غیر پُش شدہ تبدیلیاں ہیں۔ وصول کنندگان آخری پُش شدہ ورژن دیکھیں گے۔"
-
-msgid "This doc hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "یہ دستاویز ابھی GitHub سے مطابق نہیں ہوئی۔ لنک اگلی مطابقت پذیری کے بعد کام کرے گا۔"
-
-msgid "This doc isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "یہ دستاویز ابھی GitHub پر نہیں ہے۔ پُش ہونے تک لنک کام نہیں کرے گا۔"
-
 msgid "This document is already active in the editor. Use Open to collapse the graph."
 msgstr "یہ دستاویز ایڈیٹر میں پہلے ہی فعال ہے۔ گراف سکیڑنے کے لیے «کھولیں» استعمال کریں۔"
 
@@ -7893,9 +6749,6 @@ msgstr ""
 
 msgid "This draft was already published or discarded."
 msgstr ""
-
-msgid "This endpoint ignored the vector size you configured. Remove <0>search.semantic.dimensions</0> to use the model's own size."
-msgstr "اس اینڈ پوائنٹ نے آپ کا مقرر کردہ ویکٹر حجم نظر انداز کر دیا۔ ماڈل کا اپنا حجم استعمال کرنے کے لیے <0>search.semantic.dimensions</0> ہٹا دیں۔"
 
 msgid "This field carries additional schema keywords the editor does not show — they are preserved on save."
 msgstr "اس فیلڈ میں اسکیما کے اضافی کلیدی الفاظ ہیں جو ایڈیٹر نہیں دکھاتا — محفوظ کرتے وقت وہ برقرار رہتے ہیں۔"
@@ -7921,20 +6774,11 @@ msgstr "یہ فائل موجودہ برانچ پر حذف کر دی گئی تھ�
 msgid "This file was deleted on the incoming branch (modify-delete conflict)."
 msgstr "یہ فائل آنے والی برانچ پر حذف کر دی گئی تھی (modify-delete تنازع)۔"
 
-msgid "This folder has unpushed changes. Recipients will see the last pushed version."
-msgstr "اس فولڈر میں غیر پُش شدہ تبدیلیاں ہیں۔ وصول کنندگان آخری پُش شدہ ورژن دیکھیں گے۔"
-
-msgid "This folder hasn't synced to GitHub yet. The link will work after the next sync."
-msgstr "یہ فولڈر ابھی GitHub سے مطابق نہیں ہوا۔ لنک اگلی مطابقت پذیری کے بعد کام کرے گا۔"
-
 msgid "This folder is empty."
 msgstr "یہ فولڈر خالی ہے۔"
 
-msgid "This folder isn't on GitHub yet. The link won't work until it's pushed."
-msgstr "یہ فولڈر ابھی GitHub پر نہیں ہے۔ پُش ہونے تک لنک کام نہیں کرے گا۔"
-
-msgid "This GitHub URL can't be shared."
-msgstr "اس GitHub URL کا اشتراک نہیں کیا جا سکتا۔"
+msgid "This is not a web address. Paste the whole webhook address."
+msgstr ""
 
 msgid "This isn’t a regular theme file"
 msgstr "یہ عام تھیم فائل نہیں ہے"
@@ -7953,12 +6797,6 @@ msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
 msgstr ""
-
-msgid "This one needs to see your files, not just the open document, so it appears when you run a project audit rather than while you type."
-msgstr "اس کو آپ کی فائلوں کو دیکھنے کی ضرورت ہے، نہ صرف کھلی دستاویز، لہذا یہ تب ظاہر ہوتا ہے جب آپ ٹائپ کرتے وقت کے بجائے پروجیکٹ آڈٹ چلاتے ہیں۔"
-
-msgid "This pack is already set up here."
-msgstr "یہ پیک یہاں پہلے سے ترتیب دیا جا چکا ہے۔"
 
 msgid "This page"
 msgstr "یہ صفحہ"
@@ -7993,9 +6831,6 @@ msgstr "یہ {path} کو مستقل طور پر ہٹا دیتا ہے۔ جو ای
 msgid "This project"
 msgstr "یہ پروجیکٹ"
 
-msgid "This project has no GitHub remote."
-msgstr "اس پروجیکٹ کا کوئی GitHub ریموٹ نہیں۔"
-
 msgid "This project lives only on this computer. Connect it to GitHub to back it up and share it with other people."
 msgstr "یہ پروجیکٹ صرف اسی کمپیوٹر پر ہے۔ اس کا بیک اپ رکھنے اور دوسروں کے ساتھ شیئر کرنے کے لیے اسے GitHub سے منسلک کریں۔"
 
@@ -8008,16 +6843,13 @@ msgstr "اس ریپازٹری میں ابھی کوئی کمٹ نہیں ہے — 
 msgid "This schema carries root-level advanced rules the editor does not show ({0}) — they still validate and survive every edit. Open the schema file to see them."
 msgstr "اس اسکیما میں جڑ کی سطح کے اعلیٰ قواعد ہیں جو ایڈیٹر نہیں دکھاتا ({0}) — وہ اب بھی توثیق کرتے ہیں اور ہر ترمیم کے بعد باقی رہتے ہیں۔ انہیں دیکھنے کے لیے اسکیما فائل کھولیں۔"
 
-msgid "This sends content off your machine"
-msgstr "یہ مواد آپ کی مشین سے باہر بھیجتا ہے"
-
-msgid "This sends link addresses from the server to other sites"
-msgstr ""
-
 msgid "This server can't send email yet. An administrator turns it on with GITQUIRE_SMTP_URL and GITQUIRE_MAIL_FROM."
 msgstr ""
 
 msgid "This server does not send mail to that domain."
+msgstr ""
+
+msgid "This server has no chat channel. A server admin sets one with GITQUIRE_CHAT_WEBHOOK_URL."
 msgstr ""
 
 msgid "This server is not connected to a GitHub repository. Set up the GitHub App to sync (see DEPLOY.md)."
@@ -8025,12 +6857,6 @@ msgstr ""
 
 msgid "This server is not set up for AI assistants on the web and on phones yet (it needs GITQUIRE_MCP_CONNECTORS=on and a public HTTPS address). You can still connect Claude Code with a personal token."
 msgstr ""
-
-msgid "This setting applies to everyone using this wiki."
-msgstr ""
-
-msgid "This setting is per-machine and isn't shared with collaborators. It needs an API key (set below) unless your endpoint is a local server that doesn't require one."
-msgstr "یہ ترتیب ہر مشین کے لیے الگ ہے اور ساتھیوں کے ساتھ مشترک نہیں ہوتی۔ اسے ایک API کلید درکار ہے (نیچے مقرر کریں) الّا یہ کہ آپ کا اینڈ پوائنٹ کوئی مقامی سرور ہو جسے اس کی ضرورت نہ ہو۔"
 
 msgid "This tab couldn't confirm that your edits are saved, so it didn't reload. Your edits are still here."
 msgstr "یہ ٹیب تصدیق نہیں کر سکا کہ آپ کی ترامیم محفوظ ہو گئی ہیں، اس لیے دوبارہ لوڈ نہیں ہوا۔ آپ کی ترامیم ابھی بھی یہیں ہیں۔"
@@ -8059,18 +6885,17 @@ msgstr ""
 msgid "This wiki needs more approvals of the current version before publishing."
 msgstr "شائع کرنے سے پہلے اس وکی کو موجودہ ورژن کی مزید منظوریاں درکار ہیں۔"
 
-msgid "This window can't store a token — open Settings from the main app window."
-msgstr "یہ ونڈو ٹوکن محفوظ نہیں کر سکتی — ایپ کی مرکزی ونڈو سے ترتیبات کھولیں۔"
+msgid "This wiki posts nothing to chat, and the saved address is removed. To use it again, paste it again."
+msgstr ""
+
+msgid "This wiki posts nothing to chat. The inbox and email are not affected."
+msgstr ""
 
 msgid "Timeline"
 msgstr "ٹائم لائن"
 
 msgid "Timeline view"
 msgstr ""
-
-msgctxt "settings search keyword"
-msgid "timeout"
-msgstr "وقت کی حد"
 
 msgid "Tint and badge files that have lint or link problems, without opening them."
 msgstr "جن فائلوں میں لِنٹ یا لنک کے مسائل ہوں انہیں کھولے بغیر رنگ اور نشان دیں۔"
@@ -8153,13 +6978,6 @@ msgstr "خطِ تحت کی فارمیٹنگ بدلیں۔"
 msgid "Toggles the pattern {0}/**"
 msgstr "پیٹرن {0}/** ٹوگل کریں"
 
-msgctxt "settings search keyword"
-msgid "token"
-msgstr "ٹوکن"
-
-msgid "Token stored for {login} on {host}. To remove it, run <0>{cliCommand} auth signout --host {host}</0>."
-msgstr "{host} پر {login} کے لیے ٹوکن محفوظ کر لیا گیا۔ اسے ہٹانے کے لیے <0>{cliCommand} auth signout --host {host}</0> چلائیں۔"
-
 msgid "Tokens and connected apps"
 msgstr ""
 
@@ -8175,11 +6993,11 @@ msgstr ""
 msgid "Too many live references on this page. This board was not loaded."
 msgstr "اس صفحے پر بہت زیادہ لائیو حوالے ہیں۔ یہ بورڈ لوڈ نہیں کیا گیا۔"
 
-msgid "Too many wrong codes. Ask for a new one."
+msgid "Too many requests. Wait a minute and try again."
 msgstr ""
 
-msgid "Too slow"
-msgstr "بہت سست"
+msgid "Too many wrong codes. Ask for a new one."
+msgstr ""
 
 msgid "Top linked pages"
 msgstr "سب سے زیادہ لنک شدہ صفحات"
@@ -8193,8 +7011,8 @@ msgstr "ٹری منظر کے آپشنز"
 msgid "Try again"
 msgstr "دوبارہ کوشش کریں"
 
-msgid "Turn it off any time in Settings."
-msgstr "اسے کسی بھی وقت ترتیبات میں بند کریں۔"
+msgid "Turn off"
+msgstr ""
 
 msgid "Turn off auto-sync"
 msgstr "خودکار مطابقت پذیری بند کریں"
@@ -8202,41 +7020,11 @@ msgstr "خودکار مطابقت پذیری بند کریں"
 msgid "Turn off Only markdown files"
 msgstr "«صرف Markdown فائلیں» بند کریں"
 
-msgid "Turn on"
-msgstr "فعال کریں"
-
-msgid "Turn on external link previews?"
-msgstr "بیرونی لنکس کے پیش منظر فعال کریں؟"
-
-msgid "Turn on semantic search?"
-msgstr "معنوی تلاش فعال کریں؟"
-
-msgid "Turn the things you read into clear, trusted articles. Save a source, figure out what it means, then keep the final version so you can rely on it later."
-msgstr "جو کچھ آپ پڑھتے ہیں اسے واضح، قابلِ اعتماد مضامین میں بدلیں۔ کوئی ماخذ محفوظ کریں، اس کا مطلب سمجھیں، پھر حتمی ورژن رکھیں تاکہ بعد میں اس پر بھروسہ کر سکیں۔"
-
-msgid "Turning it off"
-msgstr "اسے آف کرنا"
-
-msgid "Turning off index maintenance failed because GitQuire could not reach the project server. Try again when the project reconnects."
-msgstr "انڈیکس کی دیکھ بھال بند نہیں ہو سکی کیونکہ GitQuire پروجیکٹ سرور تک نہیں پہنچ سکا۔ جب پروجیکٹ دوبارہ جڑ جائے تو دوبارہ کوشش کریں۔"
-
-msgid "Turning off index maintenance failed because GitQuire could not update the Git merge rule. Check Git and .gitattributes, then try again."
-msgstr "انڈیکس کی دیکھ بھال بند نہیں ہو سکی کیونکہ GitQuire Git انضمام کے اصول کو اپ ڈیٹ نہیں کر سکا۔ Git اور .gitattributes کو چیک کریں، پھر دوبارہ کوشش کریں۔"
-
-msgid "Turning off index maintenance failed because the GitQuire section of .gitattributes was edited or is incomplete. Remove that section, then try again."
-msgstr "انڈیکس کی دیکھ بھال بند نہیں ہو سکی کیونکہ .gitattributes میں GitQuire والا حصہ ترمیم شدہ یا نامکمل ہے۔ اس حصے کو ہٹا دیں، پھر دوبارہ کوشش کریں۔"
-
-msgid "Turning off index maintenance failed because the project setting could not be saved. Check the project file permissions, then try again."
-msgstr "انڈیکس کی دیکھ بھال بند نہیں ہو سکی کیونکہ پروجیکٹ کی ترتیب کو محفوظ نہیں کیا جا سکا۔ پروجیکٹ فائل کی اجازتوں کو چیک کریں، پھر دوبارہ کوشش کریں۔"
-
 msgid "Type"
 msgstr "قسم"
 
 msgid "Type '/' for commands"
 msgstr "کمانڈز دیکھنے کے لیے '/' ٹائپ کریں"
-
-msgid "Type a query, then press <0>↵</0> to search your pages by meaning."
-msgstr "کوئی استفسار لکھیں، پھر اپنے صفحات کو معنی کے لحاظ سے تلاش کرنے کے لیے <0>↵</0> دبائیں۔"
 
 msgid "Type changed"
 msgstr "قسم تبدیل ہوئی"
@@ -8253,20 +7041,8 @@ msgstr "غیر کمٹ شدہ تبدیلیاں"
 msgid "Underline"
 msgstr "خطِ تحت"
 
-msgid "Undid {dropCount} edits on {docName}"
-msgstr "{docName} پر {dropCount} ترامیم واپس لے لی گئیں"
-
-msgid "Undid the last edit on {docName}"
-msgstr "{docName} پر آخری ترمیم واپس لے لی گئی"
-
 msgid "Undo"
 msgstr "واپس لیں"
-
-msgid "Undo buttons are disabled — per-session state has been garbage-collected."
-msgstr "واپسی کے بٹن بند ہیں — فی سیشن حالت میموری سے صاف ہو چکی ہے۔"
-
-msgid "Undo failed: {message}"
-msgstr "واپسی ناکام: {message}"
 
 msgid "Undo or redo"
 msgstr "واپسی یا دوبارہ"
@@ -8276,9 +7052,6 @@ msgstr "TipTap کی اشتراکی تاریخ کے ذریعے بصری ایڈی�
 
 msgid "Undo or redo your own edits, leaving edits from collaborators and agents in place."
 msgstr "اپنی ترامیم واپس لیں یا دوبارہ کریں، ساتھیوں اور ایجنٹس کی ترامیم اپنی جگہ چھوڑتے ہوئے۔"
-
-msgid "Undo to this edit?"
-msgstr "اس ترمیم تک واپس جائیں؟"
 
 msgid "Undo your resolutions to change this."
 msgstr "اسے تبدیل کرنے کے لیے اپنی ریزولوشنز واپس لیں۔"
@@ -8345,9 +7118,6 @@ msgstr "ناقابلِ حل تصویر {identity}۔ حوالہ پر جائیں۔
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""
-
-msgid "Unsupported file type: {fileType}."
-msgstr "غیر معاون فائل کی قسم: {fileType}۔"
 
 msgid "Until then, mentions still go to {0}."
 msgstr ""
@@ -8445,20 +7215,8 @@ msgstr "فعال روشن موڈ کے لیے {0} استعمال کریں"
 msgid "Use {filenameVariable} at most once in each folder name."
 msgstr "ہر فولڈر کے نام میں {filenameVariable} زیادہ سے زیادہ ایک بار استعمال کریں۔"
 
-msgid "Use <0>{copyShortcut}</0> to copy the link below."
-msgstr ""
-
 msgid "Use a lowercase .yaml or .yml extension"
 msgstr "چھوٹے حروف والی .yaml یا .yml ایکسٹینشن استعمال کریں"
-
-msgid "Use a starter pack"
-msgstr "کوئی ابتدائی پیک استعمال کریں"
-
-msgid "Use a token instead"
-msgstr "اس کے بجائے ٹوکن استعمال کریں"
-
-msgid "Use an https:// URL — http:// is only allowed for loopback endpoints."
-msgstr "https:// والا URL استعمال کریں — http:// کی اجازت صرف loopback اینڈ پوائنٹس کے لیے ہے۔"
 
 msgid "Use another address"
 msgstr ""
@@ -8475,8 +7233,14 @@ msgstr ""
 msgid "Use one slash between folder names."
 msgstr "فولڈر کے ناموں کے درمیان ایک سلیش استعمال کریں۔"
 
+msgid "Use the server's channel"
+msgstr ""
+
 msgid "Use their version"
 msgstr "ان کا ورژن لیں"
+
+msgid "Use this wiki's own channel"
+msgstr ""
 
 msgid "Used {0}"
 msgstr ""
@@ -8486,12 +7250,6 @@ msgstr "صارف"
 
 msgid "User plugins are personal to this device — turn them on or off here. Each enabled plugin gets its own page under Plugins in the settings sidebar."
 msgstr "صارف کے پلگ اِنز اسی آلے تک محدود ہیں — انہیں یہاں فعال یا بند کریں۔ ہر فعال پلگ اِن کو ترتیبات کے سائیڈ بار میں پلگ اِنز کے تحت اپنا صفحہ ملتا ہے۔"
-
-msgid "Username"
-msgstr "صارف نام"
-
-msgid "Using the <0>GITQUIRE_EMBEDDINGS_API_KEY</0> environment variable (managed outside GitQuire)."
-msgstr "<0>GITQUIRE_EMBEDDINGS_API_KEY</0> ماحولیاتی متغیر استعمال ہو رہا ہے (GitQuire سے باہر سنبھالا جاتا ہے)۔"
 
 msgid "Validate document frontmatter against JSON Schema files, scoped to doc sets by glob."
 msgstr "دستاویز کے frontmatter کی توثیق JSON Schema فائلوں سے کریں، جو گلوب کے ذریعے دستاویزات کے مجموعوں تک محدود ہوں۔"
@@ -8520,9 +7278,6 @@ msgstr "منظر"
 msgid "View as text"
 msgstr "متن کے طور پر دیکھیں"
 
-msgid "View diff for edit {burstNumber} of {docName}"
-msgstr "{docName} کی ترمیم {burstNumber} کا فرق دیکھیں"
-
 msgid "View in source markdown"
 msgstr "سورس Markdown میں دیکھیں"
 
@@ -8537,9 +7292,6 @@ msgstr ""
 
 msgid "Vimeo video player"
 msgstr ""
-
-msgid "Visibility"
-msgstr "ظاہری حیثیت"
 
 msgid "Visual"
 msgstr "بصری"
@@ -8592,32 +7344,21 @@ msgstr "ہم آپ کا GitHub کنکشن نہیں جانچ سکے۔"
 msgid "We sent a code to {pending}. Enter it to turn on email."
 msgstr ""
 
-msgid "We'll create a repository and start syncing — no terminal needed."
-msgstr "ہم ایک ریپازٹری بنا کر مطابقت پذیری شروع کر دیں گے — کسی ٹرمینل کی ضرورت نہیں۔"
-
 msgid "We’ll create a safe theme ID from this name."
 msgstr "ہم اس نام سے ایک محفوظ تھیم ID بنائیں گے۔"
+
+msgctxt "settings search keyword"
+msgid "webhook"
+msgstr ""
+
+msgid "Webhook address"
+msgstr ""
 
 msgid "What a draft needs before it goes live."
 msgstr "لائیو ہونے سے پہلے ڈرافٹ کو کیا درکار ہے۔"
 
-msgid "What gets created"
-msgstr "کیا بنتا ہے"
-
-msgid "What got in the way?"
-msgstr "کیا رکاوٹ بنا؟"
-
-msgid "What is a starter pack?"
-msgstr "ابتدائی پیک کیا ہے؟"
-
-msgid "What is this knowledge base for?"
-msgstr "یہ نالج بیس کس لیے ہے؟"
-
 msgid "What should reviewers look at?"
 msgstr ""
-
-msgid "What the agent may read, write, and surface."
-msgstr "ایجنٹ کیا پڑھ، لکھ اور ظاہر کر سکتا ہے۔"
 
 msgid "What would you like to create?"
 msgstr "آپ کیا بنانا چاہیں گے؟"
@@ -8634,20 +7375,14 @@ msgstr ""
 msgid "When someone mentions you in a comment or an action item, it shows up under the @ button. You can also get it by email. This setting is the same in all wikis you open with this account."
 msgstr ""
 
-msgid "When the agent runs its scheduled work."
-msgstr "ایجنٹ اپنا طے شدہ کام کب چلاتا ہے۔"
-
 msgid "When this is on, your assistant works in the draft you have open, or in its own draft for you to review and publish. When it is off, its edits go straight to the live wiki."
 msgstr ""
-
-msgid "When you hover an external link, its URL is sent to the destination site to fetch the page's preview metadata — one request per previewed link."
-msgstr "جب آپ کسی بیرونی لنک پر ماؤس لے جاتے ہیں تو صفحے کا پیش منظر ڈیٹا لانے کے لیے اس کا URL منزل کی سائٹ کو بھیجا جاتا ہے — ہر پیش منظر والے لنک کے لیے ایک درخواست۔"
 
 msgid "Where @{person} is mentioned in the text of a page. These do not notify anyone."
 msgstr ""
 
-msgid "Where should it live?"
-msgstr "یہ کہاں رہنا چاہیے؟"
+msgid "Where this wiki posts"
+msgstr ""
 
 msgid "Where to ask"
 msgstr ""
@@ -8655,14 +7390,8 @@ msgstr ""
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
 
-msgid "Whitespace"
-msgstr "خالی جگہ"
-
 msgid "Who should review?"
 msgstr ""
-
-msgid "Who you are, so the agent has your context."
-msgstr "آپ کون ہیں، تاکہ ایجنٹ کو آپ کا سیاق معلوم ہو۔"
 
 msgid "Whole wiki"
 msgstr ""
@@ -8678,12 +7407,6 @@ msgstr "وکی لنک"
 
 msgid "Wiki link suggestions"
 msgstr "وکی لنک کی تجاویز"
-
-msgid "Wiki-links like [[Page]] — a supported way to link here, but an external reader resolves nothing and shows the brackets."
-msgstr "وکی لنکس جیسے [[Page]] — یہاں لنک کرنے کا ایک معاون طریقہ ہے، لیکن ایک بیرونی ریڈر کچھ بھی حل نہیں کرتا اور بریکٹ دکھاتا ہے۔"
-
-msgid "Will be created as <0>{sanitizedName}</0>"
-msgstr "<0>{sanitizedName}</0> کے نام سے بنے گا"
 
 msgid "Will notify: {0}"
 msgstr ""
@@ -8712,9 +7435,6 @@ msgstr ""
 msgid "Write it myself"
 msgstr ""
 
-msgid "writing"
-msgstr "لکھائی"
-
 msgid "Wrote {detail}"
 msgstr ""
 
@@ -8739,9 +7459,6 @@ msgstr "آپ اس ڈرافٹ کو شائع کرنے پر راضی ہیں۔"
 msgid "You are here"
 msgstr ""
 
-msgid "You can attach up to {MAX_ATTACHMENTS} images."
-msgstr "آپ زیادہ سے زیادہ {MAX_ATTACHMENTS} تصاویر منسلک کر سکتے ہیں۔"
-
 msgid "You can change this later in <0>Settings → Sync</0>."
 msgstr "آپ اسے بعد میں <0>ترتیبات ← مطابقت پذیری</0> میں بدل سکتے ہیں۔"
 
@@ -8762,9 +7479,6 @@ msgstr "آپ کو اس ریپو میں پُش کرنے کی اجازت نہیں�
 
 msgid "You don't have permission to push to this repo. Auto (Pull only) can still keep your copy up to date."
 msgstr "آپ کو اس ریپازٹری میں پُش کرنے کی اجازت نہیں۔ خودکار (صرف کھینچیں) پھر بھی آپ کی کاپی تازہ رکھ سکتا ہے۔"
-
-msgid "You don't have write access to this repo."
-msgstr "آپ کو اس ریپو میں لکھنے کی رسائی نہیں۔"
 
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
@@ -8793,17 +7507,8 @@ msgstr "آپ اپ ڈیٹس دیکھنے سے زیادہ بار پُش کر رہ�
 msgid "You're signed out — sign in to resume syncing."
 msgstr "آپ سائن آؤٹ ہیں — مطابقت پذیری جاری رکھنے کے لیے سائن اِن کریں۔"
 
-msgid "You're subscribed!"
-msgstr "آپ رکن بن گئے!"
-
-msgid "you@company.com"
-msgstr "you@company.com"
-
 msgid "Your {providerLabel} key"
 msgstr ""
-
-msgid "Your change is still being saved — run the test again in a moment."
-msgstr "آپ کی تبدیلی ابھی محفوظ ہو رہی ہے — تھوڑی دیر بعد ٹیسٹ دوبارہ چلائیں۔"
 
 msgid "Your chats (kept {0} days)"
 msgstr ""
@@ -8835,9 +7540,6 @@ msgstr "آپ کا GitHub سیشن ختم ہو گیا — پُش کی رسائی 
 msgid "Your GitHub token is missing required scopes. Try signing in again."
 msgstr "آپ کے GitHub ٹوکن میں مطلوبہ دائرہ کار غائب ہیں۔ دوبارہ سائن اِن کر کے دیکھیں۔"
 
-msgid "Your knowledge base is now on GitHub at <0>{ownerLogin}/{repoName}</0>."
-msgstr "آپ کا نالج بیس اب GitHub پر <0>{ownerLogin}/{repoName}</0> پر ہے۔"
-
 msgid "Your last open document couldn't be restored."
 msgstr "آپ کا آخری کھلا دستاویز بحال نہیں کیا جا سکا۔"
 
@@ -8847,20 +7549,11 @@ msgstr ""
 msgid "Your remote URL names {declaredLogin}, but that account's credentials couldn't be used."
 msgstr "آپ کے ریموٹ URL میں {declaredLogin} درج ہے، لیکن اس اکاؤنٹ کی کریڈینشلز استعمال نہیں ہو سکیں۔"
 
-msgid "Your repositories"
-msgstr "آپ کی ریپازٹریز"
-
 msgid "your review is requested"
 msgstr "آپ کے جائزے کی درخواست ہے"
 
-msgid "Your search queries and the full text of matching pages are sent to your embeddings provider (OpenAI by default) to compute embeddings."
-msgstr "آپ کے تلاش استفسارات اور مماثل صفحات کا مکمل متن ایمبیڈنگز شمار کرنے کے لیے آپ کے ایمبیڈنگز فراہم کنندہ (طے شدہ طور پر OpenAI) کو بھیجے جاتے ہیں۔"
-
 msgid "Your settings could not be saved."
 msgstr ""
-
-msgid "Your share link is ready below."
-msgstr "آپ کا شیئر لنک نیچے تیار ہے۔"
 
 msgid "Your spending limit at the provider was reached. Raise it there or wait until next month."
 msgstr ""

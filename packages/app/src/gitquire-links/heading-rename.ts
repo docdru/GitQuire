@@ -1,4 +1,11 @@
 import { isSamePageWikiLink } from '@gitquire/core/extensions/wiki-link';
+import {
+  detectHeadingRenamesBetween,
+  HEADING_RENAME_MAX_SLUG_LENGTH,
+  HEADING_RENAME_MAX_TEXT_LENGTH,
+  type HeadingSlugChange,
+} from '@gitquire/core/gitquire/heading-renames';
+import type { HeadingRenameOrigin } from '@gitquire/core/schemas/api';
 import { classifyMarkdownHref } from '@gitquire/core/utils/link-targets';
 import { getHeadingSlug, toWikiLinkSlug } from '@gitquire/core/utils/slug';
 import { resolveWikiLinkTargetDocName } from '@gitquire/core/utils/wiki-link-resolve';
@@ -11,33 +18,37 @@ import { toast } from 'sonner';
 import { getEditorDocName } from '../editor/extensions/doc-context';
 import { getPageListCache } from '../editor/page-list-cache';
 
-export interface HeadingSlugChange {
-  fromSlug: string;
-  toSlug: string;
-  toText: string;
-}
-
 interface HeadingAt {
   pos: number;
   slug: string;
   text: string;
 }
 
+interface AlignableHeadingAt extends HeadingAt {
+  level: number;
+  section: string;
+}
+
 interface PendingHeading {
   fromSlug: string | null;
+  fromUndoRedo?: boolean;
 }
 
 interface HeadingRenameState {
   pending: ReadonlyMap<number, PendingHeading>;
 }
 
+export interface SendHeadingRenamesOptions {
+  includeSourcePage?: boolean;
+  origin?: HeadingRenameOrigin;
+}
+
 export type SendHeadingRenames = (
   docName: string,
   renames: readonly HeadingSlugChange[],
+  options?: SendHeadingRenamesOptions,
 ) => Promise<void>;
 
-const MAX_SLUG_LENGTH = 500;
-const MAX_TEXT_LENGTH = 1000;
 const WIKI_ANCHOR_UNSAFE_RE = /[[\]|#\\`\n\r]/;
 
 export const headingRenameKey = new PluginKey<HeadingRenameState>('gqHeadingRename');
@@ -57,11 +68,63 @@ export function headingsOf(doc: PmNode): HeadingAt[] {
   return headings;
 }
 
+function alignableHeadingsOf(doc: PmNode): AlignableHeadingAt[] {
+  const headings: AlignableHeadingAt[] = [];
+  const slugCounts = new Map<string, number>();
+  doc.descendants((node, pos) => {
+    if (node.type.name === 'heading') {
+      headings.push({
+        pos,
+        level: typeof node.attrs.level === 'number' ? node.attrs.level : 1,
+        slug: getHeadingSlug(node.textContent, slugCounts),
+        text: node.textContent.trim(),
+        section: '',
+      });
+      return false;
+    }
+    const current = headings.at(-1);
+    if (current && node.childCount === 0) current.section += JSON.stringify(node.toJSON());
+    return true;
+  });
+  return headings;
+}
+
+function syncMeta(tr: Transaction): { isChangeOrigin?: boolean; isUndoRedoOperation?: boolean } {
+  return (
+    (tr.getMeta(ySyncPluginKey) as
+      | { isChangeOrigin?: boolean; isUndoRedoOperation?: boolean }
+      | undefined) ?? {}
+  );
+}
+
 function isLocalEdit(tr: Transaction): boolean {
-  const meta = tr.getMeta(ySyncPluginKey) as
-    | { isChangeOrigin?: boolean; isUndoRedoOperation?: boolean }
-    | undefined;
-  return meta?.isChangeOrigin !== true || meta.isUndoRedoOperation === true;
+  return syncMeta(tr).isChangeOrigin !== true;
+}
+
+function isUndoRedo(tr: Transaction): boolean {
+  const meta = syncMeta(tr);
+  return meta.isChangeOrigin === true && meta.isUndoRedoOperation === true;
+}
+
+function trackUndoRedo(tr: Transaction, previous: HeadingRenameState): HeadingRenameState {
+  const before = alignableHeadingsOf(tr.before);
+  const after = alignableHeadingsOf(tr.doc);
+  const renamed = new Map(
+    detectHeadingRenamesBetween(before, after).map((change) => [change.fromSlug, change.toSlug]),
+  );
+  const afterBySlug = new Map(after.map((heading) => [heading.slug, heading]));
+  const pending = new Map<number, PendingHeading>();
+  for (const heading of before) {
+    const now = afterBySlug.get(renamed.get(heading.slug) ?? heading.slug);
+    if (!now) continue;
+    const entry = previous.pending.get(heading.pos);
+    const fromSlug = entry ? entry.fromSlug : heading.slug;
+    if (fromSlug === now.slug) continue;
+    const fromUndoRedo =
+      (fromSlug !== null && heading.slug !== now.slug) || entry?.fromUndoRedo === true;
+    pending.set(now.pos, fromUndoRedo ? { fromSlug, fromUndoRedo } : { fromSlug });
+  }
+  return { pending };
 }
 
 function wasSplit(tr: Transaction, pos: number, oldText: string, newText: string): boolean {
@@ -78,6 +141,7 @@ export function trackHeadingEdits(
   previous: HeadingRenameState,
 ): HeadingRenameState {
   if (!tr.docChanged) return previous;
+  if (isUndoRedo(tr)) return trackUndoRedo(tr, previous);
   const pending = new Map<number, PendingHeading>();
   for (const [pos, entry] of previous.pending) {
     const mapped = tr.mapping.mapResult(pos, 1);
@@ -106,22 +170,34 @@ export function trackHeadingEdits(
   return { pending };
 }
 
-export function settledRenames(state: EditorState): HeadingSlugChange[] {
+export function settledRenames(state: EditorState, onlyUndoRedo = false): HeadingSlugChange[] {
   const pending = headingRenameKey.getState(state)?.pending;
   if (!pending || pending.size === 0) return [];
   const byPos = new Map(headingsOf(state.doc).map((h) => [h.pos, h]));
   const renames: HeadingSlugChange[] = [];
   for (const [pos, entry] of pending) {
+    if (onlyUndoRedo && entry.fromUndoRedo !== true) continue;
     const now = byPos.get(pos);
     if (!now || entry.fromSlug === null || now.slug === '' || now.slug === entry.fromSlug) continue;
-    if (now.slug.length > MAX_SLUG_LENGTH || entry.fromSlug.length > MAX_SLUG_LENGTH) continue;
+    if (
+      now.slug.length > HEADING_RENAME_MAX_SLUG_LENGTH ||
+      entry.fromSlug.length > HEADING_RENAME_MAX_SLUG_LENGTH
+    )
+      continue;
     renames.push({
       fromSlug: entry.fromSlug,
       toSlug: now.slug,
-      toText: now.text.length > MAX_TEXT_LENGTH ? '' : now.text,
+      toText: now.text.length > HEADING_RENAME_MAX_TEXT_LENGTH ? '' : now.text,
     });
   }
   return renames;
+}
+
+function hasUndoRedoPending(state: EditorState): boolean {
+  const pending = headingRenameKey.getState(state)?.pending;
+  if (!pending) return false;
+  for (const entry of pending.values()) if (entry.fromUndoRedo === true) return true;
+  return false;
 }
 
 function selectionInPendingHeading(state: EditorState): boolean {
@@ -219,20 +295,24 @@ export function rewriteLinksOnPage(
   return changed ? tr.setMeta(headingRenameKey, 'links').setMeta('addToHistory', false) : null;
 }
 
-export const sendHeadingRenames: SendHeadingRenames = async (docName, renames) => {
+export const sendHeadingRenames: SendHeadingRenames = async (docName, renames, options = {}) => {
   try {
     const response = await fetch('/api/rename-heading', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ docName, renames }),
+      body: JSON.stringify({ docName, renames, ...options }),
     });
     if (!response.ok) throw new Error(`rename-heading responded ${response.status}`);
-    const body = (await response.json()) as { rewrittenDocs?: unknown[] };
-    const count = body.rewrittenDocs?.length ?? 0;
+    const body = (await response.json()) as { rewrittenDocs?: Array<{ docName?: unknown }> };
+    const count = (body.rewrittenDocs ?? []).filter((doc) => doc.docName !== docName).length;
     if (count > 0) toast.success(t`Updated links to the renamed heading in other pages`);
   } catch (err) {
-    console.warn('[heading-rename] could not update links in other pages', err);
-    toast.error(t`Could not update links to the renamed heading in other pages`);
+    console.warn('[heading-rename] could not update links to the renamed heading', err);
+    toast.error(
+      options.includeSourcePage
+        ? t`Could not update links to the renamed heading`
+        : t`Could not update links to the renamed heading in other pages`,
+    );
   }
 };
 
@@ -240,11 +320,13 @@ interface HeadingRenameOptions {
   send: SendHeadingRenames | null;
 }
 
-function commit(editor: Editor, send: SendHeadingRenames | null): void {
+function commit(editor: Editor, send: SendHeadingRenames | null, onlyUndoRedo: boolean): void {
   if (editor.isDestroyed) return;
   const { state } = editor;
-  const renames = settledRenames(state);
-  const clear = state.tr.setMeta(headingRenameKey, 'clear').setMeta('addToHistory', false);
+  const renames = settledRenames(state, onlyUndoRedo);
+  const clear = state.tr
+    .setMeta(headingRenameKey, onlyUndoRedo ? 'clear-undo-redo' : 'clear')
+    .setMeta('addToHistory', false);
   editor.view.dispatch(clear);
   const docName = getEditorDocName(editor);
   if (renames.length === 0 || !docName) return;
@@ -264,12 +346,16 @@ export const HeadingRename = Extension.create<HeadingRenameOptions>({
     const editor = this.editor;
     const send = this.options.send;
     let queued = false;
-    const commitSoon = () => {
+    let queuedAll = false;
+    const commitSoon = (all: boolean) => {
+      queuedAll ||= all;
       if (queued) return;
       queued = true;
       queueMicrotask(() => {
+        const onlyUndoRedo = !queuedAll;
         queued = false;
-        commit(editor, send);
+        queuedAll = false;
+        commit(editor, send, onlyUndoRedo);
       });
     };
     return [
@@ -278,14 +364,20 @@ export const HeadingRename = Extension.create<HeadingRenameOptions>({
         state: {
           init: () => ({ pending: new Map() }),
           apply: (tr, previous) => {
-            if (tr.getMeta(headingRenameKey) === 'clear') return { pending: new Map() };
+            const meta = tr.getMeta(headingRenameKey);
+            if (meta === 'clear') return { pending: new Map() };
+            if (meta === 'clear-undo-redo') {
+              const kept = [...previous.pending].filter(([, entry]) => entry.fromUndoRedo !== true);
+              return { pending: new Map(kept) };
+            }
             return trackHeadingEdits(tr, previous);
           },
         },
         props: {
           handleDOMEvents: {
             blur: () => {
-              if ((headingRenameKey.getState(editor.state)?.pending.size ?? 0) > 0) commitSoon();
+              if ((headingRenameKey.getState(editor.state)?.pending.size ?? 0) > 0)
+                commitSoon(true);
               return false;
             },
           },
@@ -293,9 +385,10 @@ export const HeadingRename = Extension.create<HeadingRenameOptions>({
         view() {
           return {
             update(view) {
-              const pending = headingRenameKey.getState(view.state)?.pending;
-              if (!pending || pending.size === 0) return;
-              if (!selectionInPendingHeading(view.state)) commitSoon();
+              const state = headingRenameKey.getState(view.state);
+              if (!state || state.pending.size === 0) return;
+              if (!selectionInPendingHeading(view.state)) commitSoon(true);
+              else if (hasUndoRedoPending(view.state)) commitSoon(false);
             },
           };
         },

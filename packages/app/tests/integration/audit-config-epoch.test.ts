@@ -21,8 +21,6 @@ let server: TestServer;
 
 const SEED_CONFIG = [
   'contentRules:',
-  '  markdownlint:',
-  '    enabled: true',
   '  frontmatter:',
   '    enabled: true',
   '    schemas:',
@@ -50,10 +48,10 @@ function api(pathAndQuery: string): string {
   return `http://127.0.0.1:${server.port}${pathAndQuery}`;
 }
 
-function seedTabbedCorpus(folder: string): void {
+function seedCorpus(folder: string): void {
   const lines = ['# Title', ''];
   for (let i = 0; i < LINE_COUNT; i += 1) {
-    lines.push(`Paragraph ${i} with\ta hard tab and some filler text.`, '');
+    lines.push(`Paragraph ${i} with some filler text.`, '');
   }
   const text = lines.join('\n');
   mkdirSync(folder, { recursive: true });
@@ -66,59 +64,13 @@ async function auditScope(scope = SCOPE): Promise<Response> {
   return fetch(api(`/api/audit?path=${scope}`));
 }
 
-function md010Count(body: unknown): number {
-  const parsed = ValidationAuditResponseSchema.parse(body);
-  return parsed.files.flatMap((f) => f.diagnostics).filter((d) => d.code === 'MD010').length;
-}
-
 describe('GET /api/audit across a lint-config change', () => {
-  test(
-    'an audit issued after a rule write is never served the pre-write plane',
-    async () => {
-      const folder = join(server.contentDir, SCOPE);
-      const nativeFile = join(server.contentDir, '.markdownlint.json');
-      seedTabbedCorpus(folder);
-      let auditBarrier: AuditBarrier | undefined;
-      try {
-        const before = await fetch(api(`/api/audit?path=${SCOPE}%2Fdoc-0.md`));
-        expect(before.status).toBe(200);
-        expect(md010Count(await before.json())).toBeGreaterThan(0);
-
-        auditBarrier = pauseAuditAtDocument(`${SCOPE}/doc-1.md`);
-        const first = auditScope();
-        await auditBarrier.waitUntilStarted();
-
-        const write = await fetch(api('/api/lint/markdownlint-config'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ruleId: 'MD010', value: false }),
-        });
-        expect(write.status).toBe(200);
-        auditBarrier.release();
-
-        const after = await auditScope();
-        expect(after.status).toBe(200);
-        expect(md010Count(await after.json())).toBe(0);
-
-        const firstRes = await first;
-        expect(firstRes.status).toBe(409);
-        const problem = (await firstRes.json()) as { type?: string };
-        expect(problem.type).toBe('urn:ok:error:audit-superseded');
-      } finally {
-        auditBarrier?.dispose();
-        rmSync(folder, { recursive: true, force: true });
-        rmSync(nativeFile, { force: true });
-      }
-    },
-    TEST_TIMEOUT_MS,
-  );
-
   test(
     'an in-flight audit is superseded when the committed project config changes',
     async () => {
       const folder = join(server.contentDir, SCOPE);
       const configPath = join(server.contentDir, '.gitquire', 'config.yml');
-      seedTabbedCorpus(folder);
+      seedCorpus(folder);
       writeFileSync(join(folder, 'log.md'), '# Log\n\n[[missing-history-target]]\n', 'utf-8');
 
       const ydoc = new Y.Doc();
@@ -187,7 +139,6 @@ describe('GET /api/audit across a lint-config change', () => {
         );
         expect(after).toBeDefined();
         const afterBody = ValidationAuditResponseSchema.parse(await after?.json());
-        expect(md010Count(afterBody)).toBeGreaterThan(0);
         expect(afterBody.brokenLinkSuppression).toBeUndefined();
         expect(
           afterBody.files
@@ -211,7 +162,7 @@ describe('GET /api/audit across a lint-config change', () => {
       const scope = `${SCOPE}/frontmatter`;
       const folder = join(server.contentDir, scope);
       const schemaPath = join(server.contentDir, '.gitquire', 'schemas', 'audit-epoch.schema.json');
-      seedTabbedCorpus(folder);
+      seedCorpus(folder);
       mkdirSync(join(server.contentDir, '.gitquire', 'schemas'), { recursive: true });
       writeFileSync(schemaPath, JSON.stringify({ type: 'object', properties: {} }), 'utf-8');
       const auditBarrier = pauseAuditAtDocument(`${scope}/doc-1.md`);
@@ -262,37 +213,18 @@ describe('GET /api/audit across a lint-config change', () => {
     async () => {
       const scope = `${SCOPE}/rejected`;
       const folder = join(server.contentDir, scope);
-      const executableConfig = join(server.contentDir, '.markdownlint.cjs');
-      const brokenConfig = join(server.contentDir, '.markdownlint.json');
       const blockedSchemaParent = join(server.contentDir, 'blocked-schema-parent');
-      seedTabbedCorpus(folder);
+      seedCorpus(folder);
       const auditBarrier = pauseAuditAtDocument(`${scope}/doc-1.md`);
       try {
         const first = auditScope(scope);
         await auditBarrier.waitUntilStarted();
-        writeFileSync(executableConfig, 'module.exports = { MD012: false };\n', 'utf-8');
-        const declined = await fetch(api('/api/lint/markdownlint-config'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ruleId: 'MD012', value: false }),
-        });
-        expect(declined.status).toBe(409);
-
         const refused = await fetch(api('/api/lint/frontmatter-schema'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ file: '../escape.schema.json' }),
         });
         expect(refused.status).toBe(409);
-
-        rmSync(executableConfig, { force: true });
-        mkdirSync(brokenConfig);
-        const failedMarkdown = await fetch(api('/api/lint/markdownlint-config'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ruleId: 'MD012', value: false }),
-        });
-        expect(failedMarkdown.status).toBe(500);
 
         writeFileSync(blockedSchemaParent, 'not a directory', 'utf-8');
         const failedFrontmatter = await fetch(api('/api/lint/frontmatter-schema'), {
@@ -308,8 +240,6 @@ describe('GET /api/audit across a lint-config change', () => {
       } finally {
         auditBarrier.dispose();
         rmSync(folder, { recursive: true, force: true });
-        rmSync(executableConfig, { force: true });
-        rmSync(brokenConfig, { recursive: true, force: true });
         rmSync(blockedSchemaParent, { force: true });
       }
     },

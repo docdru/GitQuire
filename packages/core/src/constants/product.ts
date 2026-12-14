@@ -98,7 +98,7 @@ export function desktopProductForCliCommand(command: string | null | undefined):
 
 export const CHECKOUT_CLI_COMMAND = 'node <checkout>/packages/cli/dist/cli.mjs';
 
-export const DEV_FALLBACK_CLI_REFUSAL = `This dev build has no built CLI, so it will not sign in, sign out, store a token, clone a project or start a project server through the installed OpenKnowledge (Stable) CLI. Run pnpm build in the checkout, then restart this dev build.`;
+export const DEV_FALLBACK_CLI_REFUSAL = `This dev build has no built CLI, so it will not sign in, sign out or start a project server through the installed OpenKnowledge (Stable) CLI. Run pnpm build in the checkout, then restart this dev build.`;
 
 function isChannelKey(key: string): boolean {
   return key.toUpperCase() === GQ_CHANNEL_ENV;
@@ -126,10 +126,7 @@ type EnvOverlay = Readonly<Record<string, string | undefined>>;
 
 const STABLE_FALLBACK_REFUSED_COMMANDS: readonly (readonly string[])[] = [
   ['auth', 'login'],
-  ['auth', 'pat'],
-  ['auth', 'token'],
   ['auth', 'signout'],
-  ['clone'],
   ['start'],
 ];
 

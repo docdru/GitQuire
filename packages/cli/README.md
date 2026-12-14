@@ -1,6 +1,6 @@
 # @gitquire/cli
 
-The GitQuire command line: the self-hosted server and the web app GitQuire serves, plus commands for working on a project (`init`, `sync`, `lint`, `comments convert`, …). It installs two names for the same command, `gq` and `gitquire`. The old names `ok` and `open-knowledge` still work for now and print a notice.
+The GitQuire command line: the self-hosted server and the web app GitQuire serves, plus commands for working on a project (`init`, `sync`, `comments convert`, …). It installs two names for the same command, `gq` and `gitquire`. The old names `ok` and `open-knowledge` still work for now and print a notice.
 
 This package is not published to npm. It ships inside GitQuire's Docker image (`ghcr.io/docdru/gitquire`); see [DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md).
 

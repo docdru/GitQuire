@@ -19,27 +19,19 @@ import {
 import { type Config, loggerFactory, trustSystemCertificates } from '@gitquire/server';
 import { Command } from 'commander';
 import { getCliLogger, initCliLogger } from './cli-logger.ts';
-import { auditCommand } from './commands/audit.ts';
 import { authCommand } from './commands/auth/index.ts';
-import { bugReportCommand } from './commands/bug-report.ts';
 import { cleanCommand } from './commands/clean.ts';
-import { cloneCommand } from './commands/clone.ts';
 import { commentsCommand } from './commands/comments.ts';
 import { configCommand, shouldAnnounceRemovedKeys } from './commands/config.ts';
-import { diagnoseCommand } from './commands/diagnose.ts';
-import { embeddingsCommand } from './commands/embeddings/index.ts';
 import { frontDoorCommand } from './commands/front-door.ts';
 import { gitquireBootstrapCommand } from './commands/gitquire-bootstrap.ts';
 import { initCommand } from './commands/init.ts';
-import { lintCommand } from './commands/lint.ts';
 import { migrateCommand } from './commands/migrate.ts';
 import { previewCommand } from './commands/preview.ts';
 import { psCommand } from './commands/ps.ts';
 import { pullCommand } from './commands/pull.ts';
 import { pushCommand } from './commands/push.ts';
 import { rereadCommand, rereadIfRunning } from './commands/reread.ts';
-import { seedCommand } from './commands/seed.ts';
-import { shareCommand } from './commands/share/index.ts';
 import { sharingCommand } from './commands/sharing/index.ts';
 import { runStartCommand, startCommand } from './commands/start.ts';
 import { statusCommand } from './commands/status.ts';
@@ -98,12 +90,7 @@ program
 
     const actionOpts = actionCommand.opts<{ json?: boolean }>();
     const actionName = actionCommand.name();
-    if (
-      actionOpts.json === true &&
-      (actionName === 'clone' ||
-        actionName === 'init' ||
-        (actionName === 'status' && actionCommand.parent?.name() === 'embeddings'))
-    ) {
+    if (actionOpts.json === true && actionName === 'init') {
       loggerFactory.configure({ pinoConfig: { consoleDestination: 2 } });
     }
 
@@ -145,18 +132,12 @@ program.addCommand(start);
 
 program.addCommand(initCommand());
 
-program.addCommand(seedCommand());
-
 program.addCommand(migrateCommand());
 
 const preview = previewCommand(() => resolvedConfig);
 program.addCommand(preview);
 
-program.addCommand(lintCommand(() => resolvedConfig));
-
 program.addCommand(commentsCommand(() => resolvedConfig));
-
-program.addCommand(auditCommand(() => resolvedConfig));
 
 const uiTombstone = new Command('ui')
   .description(`Removed: the editor UI is served by \`${currentCliCommandName()} start\``)
@@ -181,24 +162,14 @@ program.addCommand(frontDoorCommand(), { hidden: true });
 
 program.addCommand(psCommand());
 
-program.addCommand(diagnoseCommand());
-
-program.addCommand(bugReportCommand());
-
 program.addCommand(configCommand());
 
 program.addCommand(authCommand(getCliLogger));
-
-program.addCommand(embeddingsCommand());
-
-program.addCommand(cloneCommand(() => resolvedConfig));
 
 program.addCommand(syncCommand(() => resolvedConfig));
 program.addCommand(pushCommand(() => resolvedConfig));
 program.addCommand(pullCommand(() => resolvedConfig));
 program.addCommand(rereadCommand());
-
-program.addCommand(shareCommand());
 
 program.addCommand(sharingCommand());
 

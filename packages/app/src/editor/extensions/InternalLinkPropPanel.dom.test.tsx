@@ -1,4 +1,3 @@
-import type { LinkPreviewMetadata } from '@gitquire/core';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Editor } from '@tiptap/core';
 import type { ReactNode } from 'react';
@@ -62,25 +61,6 @@ vi.doMock('./mark-interaction-bridge', () => ({
 
 vi.doMock('./use-headings', () => ({
   useHeadings: () => [],
-}));
-
-const loadHarness: { calls: number; result: LinkPreviewMetadata | null } = {
-  calls: 0,
-  result: null,
-};
-const configHarness = { enabled: false };
-
-vi.doMock('../link-preview/external-link-preview.ts', () => ({
-  loadLinkPreview: (_url: string, _signal?: AbortSignal) => {
-    loadHarness.calls += 1;
-    return Promise.resolve(loadHarness.result);
-  },
-}));
-
-vi.doMock('../../lib/config-provider', () => ({
-  useConfigContext: () => ({
-    projectLocalConfig: { linkPreviews: { enabled: configHarness.enabled } },
-  }),
 }));
 
 let createdDocName = 'created/doc';
@@ -149,9 +129,6 @@ afterEach(() => {
     from: 0,
     to: 4,
   };
-  loadHarness.calls = 0;
-  loadHarness.result = null;
-  configHarness.enabled = false;
   pageListHarness.pages = new Set<string>();
   pageListHarness.pagesBySlug = new Map<string, string>();
   pageListHarness.pagesByBasename = new Map<string, string>();
@@ -381,88 +358,5 @@ describe('InternalLinkPropPanel', () => {
     fireEvent.click(destination);
     expect(onNavigate).toHaveBeenCalledWith(false);
     expect(onClose).toHaveBeenCalled();
-  });
-});
-
-const EXTERNAL_URL = 'https://example.com/some/page';
-
-const EXTERNAL_PREVIEW: LinkPreviewMetadata = {
-  domain: 'example.com',
-  title: 'Example Domain',
-  description: 'An illustrative example page.',
-};
-
-function externalMarkInfo(): CurrentMarkInfo {
-  return { id: 'm1', markType: 'link', attrs: { href: EXTERNAL_URL }, from: 0, to: 4 };
-}
-
-function renderExternalPanel() {
-  return render(
-    <TooltipProvider>
-      <InternalLinkPropPanel
-        editor={makeEditor()}
-        nodeId="m1"
-        sourceDocName="notes/source"
-        onClose={() => {}}
-        onNavigate={() => true}
-      />
-    </TooltipProvider>,
-  );
-}
-
-function externalCard(container: HTMLElement): HTMLElement | null {
-  return container.querySelector('[data-slot="external-link-preview-card"]');
-}
-
-function pillText(container: HTMLElement): string {
-  return container.querySelector('[data-slot="internal-link-prop-panel-text"]')?.textContent ?? '';
-}
-
-const nextTick = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
-
-describe('InternalLinkPropPanel — external link preview', () => {
-  test('enabled: enhances the pill to the Option B card when the preview lands', async () => {
-    currentMarkInfo = externalMarkInfo();
-    configHarness.enabled = true;
-    loadHarness.result = EXTERNAL_PREVIEW;
-
-    const { container } = renderExternalPanel();
-
-    expect(pillText(container)).toContain(EXTERNAL_URL);
-    expect(container.querySelector('[data-slot="internal-link-prop-panel-edit"]')).toBeTruthy();
-    expect(container.querySelector('[data-slot="internal-link-prop-panel-remove"]')).toBeTruthy();
-
-    expect(await screen.findByText('Example Domain')).toBeDefined();
-    expect(externalCard(container)).toBeTruthy();
-    expect(loadHarness.calls).toBe(1);
-  });
-
-  test('enabled: a failed preview leaves exactly the URL pill and no card', async () => {
-    currentMarkInfo = externalMarkInfo();
-    configHarness.enabled = true;
-    loadHarness.result = null;
-
-    const { container } = renderExternalPanel();
-
-    await waitFor(() => expect(loadHarness.calls).toBe(1));
-    await nextTick();
-
-    expect(externalCard(container)).toBeNull();
-    expect(pillText(container)).toContain(EXTERNAL_URL);
-    expect(container.querySelector('[data-slot="internal-link-prop-panel-edit"]')).toBeTruthy();
-  });
-
-  test('disabled: sends no request and shows only the pill', async () => {
-    currentMarkInfo = externalMarkInfo();
-    configHarness.enabled = false;
-    loadHarness.result = EXTERNAL_PREVIEW;
-
-    const { container } = renderExternalPanel();
-
-    await nextTick();
-
-    expect(loadHarness.calls).toBe(0);
-    expect(externalCard(container)).toBeNull();
-    expect(pillText(container)).toContain(EXTERNAL_URL);
   });
 });

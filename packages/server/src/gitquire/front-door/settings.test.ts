@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { oldSettingsIn, refuseTrailingComments } from './old-settings.ts';
+import { ignoredSettingsIn, oldSettingsIn, refuseTrailingComments } from './old-settings.ts';
 import {
   FrontDoorConfigError,
   FrontDoorSetupNeeded,
@@ -152,6 +152,49 @@ describe('front door settings', () => {
       ),
     ).toThrow(/https/);
   });
+
+  it('accepts chat webhook hosts given as host names', () => {
+    expect(() =>
+      resolveFrontDoorSettings(
+        { ...github, GITQUIRE_CHAT_WEBHOOK_HOSTS: 'Mattermost.internal, chat.example.org,' },
+        '/data',
+      ),
+    ).not.toThrow();
+  });
+
+  it('stops on a chat webhook host with a scheme, path or port, naming the entry', () => {
+    for (const [bad, named] of [
+      ['https://chat.example.org', 'entry 2'],
+      ['chat.example.org/hooks', 'entry 2'],
+      ['chat:8065', '"chat:8065"'],
+    ] as const) {
+      expect(() =>
+        resolveFrontDoorSettings(
+          { ...github, GITQUIRE_CHAT_WEBHOOK_HOSTS: `ok.example.org, ${bad}` },
+          '/data',
+        ),
+      ).toThrow(
+        expect.objectContaining({
+          name: 'FrontDoorConfigError',
+          message: expect.stringContaining(named),
+        }),
+      );
+    }
+  });
+
+  it('stops on a wrong chat webhook host even while other settings are still missing', () => {
+    expect(() =>
+      resolveFrontDoorSettings(
+        { GITQUIRE_HOSTS: 'github', GITQUIRE_CHAT_WEBHOOK_HOSTS: 'chat:8065' },
+        '/data',
+      ),
+    ).toThrow(
+      expect.objectContaining({
+        name: 'FrontDoorConfigError',
+        message: expect.stringContaining('"chat:8065"'),
+      }),
+    );
+  });
 });
 
 describe('old settings (O3)', () => {
@@ -205,6 +248,15 @@ describe('old settings (O3)', () => {
       'GITQUIRE_HOST_URL → GITQUIRE_HOST_FORGEJO_URL',
       'GITQUIRE_HOST_TOKEN_FILE → GITQUIRE_HOST_FORGEJO_TOKEN_FILE',
       "GITQUIRE_HOST_REPO_TOKEN → removed: a server administrator enters each wiki's token in the app",
+    ]);
+  });
+
+  it('only warns about the settings of search by meaning', () => {
+    const env = { GITQUIRE_SEMANTIC_SEARCH: 'on', GITQUIRE_EMBEDDINGS_API_KEY_FILE: '/run/k' };
+    expect(oldSettingsIn(env)).toEqual([]);
+    expect(ignoredSettingsIn(env)).toEqual([
+      'GITQUIRE_SEMANTIC_SEARCH',
+      'GITQUIRE_EMBEDDINGS_API_KEY_FILE',
     ]);
   });
 
@@ -298,8 +350,8 @@ describe('the session secret and the mail server URL as files', () => {
     expect(() => withSecretFiles({ GITQUIRE_SMTP_URL_FILE: '/run/none' }, read)).toThrow(
       /Could not read GITQUIRE_SMTP_URL_FILE \(\/run\/none\)/,
     );
-    expect(() => withSecretFiles({ GITQUIRE_EMBEDDINGS_API_KEY_FILE: '/run/empty' }, read)).toThrow(
-      'GITQUIRE_EMBEDDINGS_API_KEY_FILE (/run/empty) is empty.',
+    expect(() => withSecretFiles({ GITQUIRE_SMTP_URL_FILE: '/run/empty' }, read)).toThrow(
+      'GITQUIRE_SMTP_URL_FILE (/run/empty) is empty.',
     );
   });
 

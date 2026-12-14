@@ -40,7 +40,6 @@ describe('agent-session LRU eviction (real Hocuspocus + persistence)', () => {
 
     const fresh = await manager.getSession(docName, 'agent-evict-int');
     expect(fresh.dc.document.getText('source').toString()).toBe(content);
-    expect(fresh.um.undoStack.length).toBe(0);
     expect(fresh.origin.context.session_id).toBe(session.origin.context.session_id);
 
     await manager.closeAll();

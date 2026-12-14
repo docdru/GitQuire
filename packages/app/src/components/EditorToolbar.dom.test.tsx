@@ -185,10 +185,7 @@ describe('EditorToolbar runtime layout', () => {
   test('two schemas requiring one property badge once and list it once', async () => {
     const { partitionFrontmatterProblems } = await import('@/editor/useFrontmatterDiagnostics');
     const user = userEvent.setup();
-    const bothRequireType = [
-      { ...missing('type'), source: 'okf' as const, code: 'frontmatter-required' },
-      missing('type'),
-    ];
+    const bothRequireType = [{ ...missing('type'), code: 'frontmatter-required' }, missing('type')];
     await renderToolbar('docs/Page.md', partitionFrontmatterProblems(bothRequireType).missing);
 
     expect((await screen.findByTestId('add-properties-problem-badge')).textContent).toBe('1');

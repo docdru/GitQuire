@@ -59,10 +59,6 @@ vi.mock('@/components/HelpPopover', () => ({
   HelpPopover: () => null,
 }));
 
-vi.mock('@/components/PublishToGitHubDialog', () => ({
-  PublishToGitHubDialog: () => null,
-}));
-
 const connectedStatus: GitSyncStatus = {
   state: 'idle',
   lastSyncUtc: null,

@@ -399,4 +399,21 @@ describe('RenameHeadingRequestSchema', () => {
       false,
     );
   });
+
+  test('takes an optional includeSourcePage flag and a client origin', () => {
+    const body = {
+      docName: 'a',
+      renames: [change],
+      includeSourcePage: true,
+      origin: 'source-mode',
+    };
+    expect(RenameHeadingRequestSchema.safeParse(body).success).toBe(true);
+    expect(RenameHeadingRequestSchema.safeParse({ ...body, origin: 'editor' }).success).toBe(true);
+    for (const origin of ['agent', 'git', 'disk']) {
+      expect(RenameHeadingRequestSchema.safeParse({ ...body, origin }).success).toBe(false);
+    }
+    expect(
+      RenameHeadingRequestSchema.safeParse({ ...body, includeSourcePage: 'yes' }).success,
+    ).toBe(false);
+  });
 });

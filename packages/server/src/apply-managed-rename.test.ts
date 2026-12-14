@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
+  applyGitPageRenameMap,
   applyRenameMap,
   buildRenameMap,
   ManagedRenameCollisionError,
@@ -423,5 +424,89 @@ describe('applyRenameMap across canonically equivalent spellings', () => {
       markdown: 'See [R](./archive/Rene%CC%81.md) and [[archive/Rene\u0301|people/Ren\u00e9]].\n',
       rewrites: 2,
     });
+  });
+});
+
+describe('applyGitPageRenameMap — a page Git already moved', () => {
+  const renames = new Map([['notes/a', 'archive/a']]);
+  const context = createWikiRenameContext(['notes/a', 'notes/b', 'guide'], renames);
+  const after = new Set(['archive/a', 'notes/b', 'guide']);
+  const assets = new Set(['notes/pic.png', 'files/spec.pdf', 'notes/data.csv', 'files/LICENSE']);
+  const targets = {
+    pageExists: (docName: string) => after.has(docName),
+    pageDestination: (docName: string) => {
+      const destination = renames.get(docName) ?? docName;
+      return after.has(destination) ? destination : null;
+    },
+    assetExists: (path: string) => assets.has(path),
+  };
+
+  test('fixes relative links on the moved page that broke with the move', () => {
+    const page = '# A\n\n[B](b.md), [self](a.md#top), [g](../guide.md) and ![p](pic.png).\n';
+    expect(applyGitPageRenameMap(page, 'archive/a', 'notes/a', context, targets).markdown).toBe(
+      '# A\n\n[B](../notes/b.md), [self](a.md#top), [g](../guide.md) and ![p](../notes/pic.png).\n',
+    );
+  });
+
+  test('fixes relative links to attachments on the moved page that broke with the move', () => {
+    const page =
+      '# A\n\n[spec](../files/spec.pdf#p2), [data](data.csv), [license](../files/LICENSE) and [gone](../files/old.pdf).\n';
+    expect(
+      applyGitPageRenameMap(page, 'archive/deep/a', 'notes/a', context, targets).markdown,
+    ).toBe(
+      '# A\n\n[spec](../../files/spec.pdf#p2), [data](../../notes/data.csv), [license](../../files/LICENSE) and [gone](../files/old.pdf).\n',
+    );
+  });
+
+  test('leaves relative links the push already fixed', () => {
+    const page = '# A\n\n[B](../notes/b.md), [g](../guide.md) and ![p](../notes/pic.png).\n';
+    expect(applyGitPageRenameMap(page, 'archive/a', 'notes/a', context, targets)).toEqual({
+      markdown: page,
+      rewrites: 0,
+      renamedFrom: new Set(),
+    });
+  });
+
+  test('rewrites links to the moved page in other pages only while they point to the old path', () => {
+    const stale = 'See [A](notes/a.md#x) and [[notes/a]].\n';
+    expect(applyGitPageRenameMap(stale, 'guide', undefined, context, targets).markdown).toBe(
+      'See [A](archive/a.md#x) and [[archive/a|notes/a]].\n',
+    );
+    const fixed = 'See [A](archive/a.md#x) and [[archive/a]].\n';
+    expect(applyGitPageRenameMap(fixed, 'guide', undefined, context, targets).rewrites).toBe(0);
+  });
+
+  test('names the moves whose links it rewrote', () => {
+    const two = createWikiRenameContext(
+      ['notes/a', 'notes/b', 'guide', 'hub'],
+      new Map([
+        ['notes/a', 'archive/a'],
+        ['notes/b', 'archive/b'],
+      ]),
+    );
+    const onlyA = applyGitPageRenameMap(
+      'See [[notes/a]] and [g](guide.md).\n',
+      'hub',
+      undefined,
+      two,
+      targets,
+    );
+    expect([...onlyA.renamedFrom]).toEqual(['notes/a']);
+    const both = applyGitPageRenameMap(
+      'See [A](notes/a.md) and [B](notes/b.md).\n',
+      'hub',
+      undefined,
+      two,
+      targets,
+    );
+    expect([...both.renamedFrom].sort()).toEqual(['notes/a', 'notes/b']);
+    const moved = applyGitPageRenameMap(
+      '[g](../guide.md) and [B](b.md).\n',
+      'archive/a',
+      'notes/a',
+      context,
+      targets,
+    );
+    expect([...moved.renamedFrom]).toEqual(['notes/a']);
   });
 });

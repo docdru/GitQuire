@@ -24,17 +24,8 @@ import {
   Link2,
   type LucideIcon,
   RefreshCw,
-  Wrench,
 } from 'lucide-react';
-import {
-  type ReactElement,
-  type ReactNode,
-  useEffect,
-  useEffectEvent,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import { type ReactElement, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import type { PanelTab } from '@/components/DocPanel';
 import {
@@ -59,23 +50,13 @@ import {
 } from '@/components/ui/panel';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import {
-  fixLintDoc,
-  subscribeToLintConfigChanged,
-  useProjectLintConfig,
-} from '@/editor/lint-config-client';
+import { subscribeToLintConfigChanged, useProjectLintConfig } from '@/editor/lint-config-client';
 import { localizedValidationMessage } from '@/editor/localized-validation-message';
 import { rememberPendingSourceNavigation } from '@/editor/source-editor-navigation';
 import { AUDIT_SUPERSEDED, runValidationAudit } from '@/editor/validation-audit-client';
 import { createPageFromSeedAndUpdate } from '@/lib/create-page';
 import { filePathToDocName, hashFromDocName } from '@/lib/doc-hash';
 import { invalidatesLocalTargetAudit, subscribeToDocumentsChanged } from '@/lib/documents-events';
-import {
-  cancelProjectFixSweep,
-  startProjectFixSweep,
-  subscribeToProjectFixSweepSettled,
-  useProjectFixSweep,
-} from '@/lib/project-fix-sweep-store';
 import { openProjectPluginsSettings } from '@/lib/use-settings-route';
 import { cn } from '@/lib/utils';
 import { replaceValidationFromAudit } from '@/lib/validation-store';
@@ -304,10 +285,6 @@ function diagnosticKey(diagnostic: DiagnosticLike): string {
   return `${diagnostic.source}/${diagnostic.code}-${diagnostic.range.start.line}-${diagnostic.range.start.character}-${diagnostic.message}`;
 }
 
-function countFixable(diagnostics: readonly DiagnosticLike[]): number {
-  return diagnostics.reduce((n, d) => n + ((d.fixes?.length ?? 0) > 0 ? 1 : 0), 0);
-}
-
 function CreatePageButton({
   target,
   creating,
@@ -336,87 +313,11 @@ function CreatePageButton({
   );
 }
 
-function ActionTooltip({
-  tip,
-  testId,
-  children,
-}: {
-  tip: ReactNode;
-  testId: string;
-  children: ReactNode;
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <span className="inline-flex shrink-0">{children}</span>
-      </TooltipTrigger>
-      <TooltipContent data-testid={testId}>{tip}</TooltipContent>
-    </Tooltip>
-  );
-}
-
-function AutoFixButton({
-  count,
-  problemCount,
-  disabled,
-  onClick,
-  children,
-}: {
-  count: number;
-  problemCount: number;
-  disabled: boolean;
-  onClick: () => void;
-  children?: ReactNode;
-}) {
-  const { t } = useLingui();
-  return (
-    <ActionTooltip
-      testId="problems-auto-fix-tip"
-      tip={
-        count > 0 ? (
-          <Plural
-            value={count}
-            one="Instantly fixes the # problem that has a known automatic fix."
-            other="Instantly fixes the # problems that have a known automatic fix."
-          />
-        ) : problemCount === 0 ? (
-          <Trans>Auto-fix applies only to problems with a known mechanical fix.</Trans>
-        ) : (
-          <Trans>None of these problems have an automatic fix.</Trans>
-        )
-      }
-    >
-      <Button
-        size="sm"
-        variant="ghost"
-        className="h-6 shrink-0 px-2 text-xs"
-        disabled={disabled}
-        onClick={onClick}
-        aria-label={
-          children !== undefined
-            ? undefined
-            : problemCount === 0
-              ? t`Auto-fix — nothing to fix`
-              : count === 0
-                ? t`Auto-fix — no problems here have an automatic fix`
-                : undefined
-        }
-        data-testid="problems-auto-fix"
-      >
-        <Wrench aria-hidden="true" className="size-3" />
-        {children ?? <Trans>Auto-fix ({count})</Trans>}
-      </Button>
-    </ActionTooltip>
-  );
-}
-
 export function ProblemsPanel({
   docName,
   diagnostics,
   linkFindingsStatus = 'loaded',
   brokenLinkSuppression,
-  onFix,
-  onAutoFix,
   onDestinationComplete,
   onDestinationRequested,
 }: {
@@ -424,8 +325,6 @@ export function ProblemsPanel({
   diagnostics: DiagnosticLike[];
   linkFindingsStatus?: 'idle' | 'loading' | 'loaded' | 'failed';
   brokenLinkSuppression?: BrokenLinkSuppression;
-  onFix?: (diagnostic: DiagnosticLike) => void;
-  onAutoFix?: () => void;
   onDestinationComplete?: (target: HTMLElement) => void;
   onDestinationRequested?: (
     docName: string,
@@ -453,7 +352,6 @@ export function ProblemsPanel({
     activePlugins !== null &&
     activePlugins.length > 0;
   const [audit, setAudit] = useState<ProjectAuditState>({ status: 'idle' });
-  const projectFixing = useProjectFixSweep();
   const pageList = useOptionalPageList();
   const [creatingTarget, setCreatingTarget] = useState<string | null>(null);
   const mountedRef = useRef(true);
@@ -464,7 +362,6 @@ export function ProblemsPanel({
     };
   }, []);
   const onLintConfigChangedRef = useRef<() => void>(() => {});
-  const onSweepSettledRef = useRef<() => void>(() => {});
   const settledAuditRef = useRef<ProjectAuditState>({ status: 'idle' });
   useEffect(() => {
     if (audit.status !== 'loading') settledAuditRef.current = audit;
@@ -472,7 +369,6 @@ export function ProblemsPanel({
   const loadGenRef = useRef(0);
 
   const sorted = [...diagnostics].sort(compareDiagnostics);
-  const docFixableCount = countFixable(sorted);
 
   async function loadAudit() {
     loadGenRef.current += 1;
@@ -510,20 +406,6 @@ export function ProblemsPanel({
     if (mountedRef.current && audit.status === 'loaded') await loadAudit();
   }
 
-  const projectFixableFiles =
-    audit.status === 'loaded'
-      ? audit.result.files.filter((file) =>
-          file.diagnostics.some((d) => (d.fixes?.length ?? 0) > 0),
-        )
-      : [];
-
-  function fixAllProjectFiles() {
-    void startProjectFixSweep({
-      items: projectFixableFiles,
-      fixItem: (file) => fixLintDoc(filePathToDocName(file.file)),
-    });
-  }
-
   function handleScopeChange(next: PanelScope) {
     setScope(next);
     if (next === 'project' && audit.status === 'idle') void loadAudit();
@@ -555,17 +437,6 @@ export function ProblemsPanel({
     if (pending !== null) onDocPanelTabRequest('problems', pending);
     return subscribeToDocPanelTabRequests(onDocPanelTabRequest);
   }, []);
-
-  useEffect(() => {
-    onSweepSettledRef.current = () => {
-      if (audit.status === 'idle' || audit.status === 'failed') return;
-      void loadAudit().catch((err) => {
-        console.warn('[lint] post-sweep re-audit failed', err);
-        if (mountedRef.current) setAudit({ status: 'failed' });
-      });
-    };
-  });
-  useEffect(() => subscribeToProjectFixSweepSettled(() => onSweepSettledRef.current()), []);
 
   function handleNav(diagnostic: DiagnosticLike) {
     const detail = { ...lintNavDetailOf(docName, diagnostic), onNavigated: onDestinationComplete };
@@ -599,34 +470,14 @@ export function ProblemsPanel({
   }
 
   function renderDocActions(diagnostic: DiagnosticLike): ReactElement | null {
-    const fixable = onFix !== undefined && (diagnostic.fixes?.length ?? 0) > 0;
-    const canCreate = canCreateMissingPage(diagnostic) && pageList !== null;
-    if (!fixable && !canCreate) return null;
-    const flatId = `${diagnostic.source}/${diagnostic.code}`;
+    if (!canCreateMissingPage(diagnostic) || pageList === null) return null;
     return (
-      <>
-        {canCreate ? (
-          <CreatePageButton
-            target={diagnostic.linkTarget ?? ''}
-            creating={creatingTarget === diagnostic.linkTarget}
-            disabled={creatingTarget !== null}
-            onCreate={() => void createLinkTarget(diagnostic)}
-          />
-        ) : null}
-        {fixable ? (
-          <Button
-            size="sm"
-            variant="ghost"
-            className="h-6 shrink-0 px-2 text-xs"
-            onClick={() => onFix?.(diagnostic)}
-            aria-label={t`Fix ${flatId}`}
-            data-testid="problems-fix"
-          >
-            <Wrench aria-hidden="true" className="size-3" />
-            <Trans>Fix</Trans>
-          </Button>
-        ) : null}
-      </>
+      <CreatePageButton
+        target={diagnostic.linkTarget ?? ''}
+        creating={creatingTarget === diagnostic.linkTarget}
+        disabled={creatingTarget !== null}
+        onCreate={() => void createLinkTarget(diagnostic)}
+      />
     );
   }
 
@@ -711,31 +562,17 @@ export function ProblemsPanel({
               </PanelEmpty>
             )
           ) : (
-            <>
-              {onAutoFix !== undefined ? (
-                <div className="flex flex-wrap items-center justify-end gap-1 px-2 pb-1">
-                  {onAutoFix !== undefined && (
-                    <AutoFixButton
-                      count={docFixableCount}
-                      problemCount={sorted.length}
-                      disabled={docFixableCount === 0}
-                      onClick={onAutoFix}
-                    />
-                  )}
-                </div>
-              ) : null}
-              <ul aria-label={t`Problems`} className="flex flex-col gap-0.5">
-                {groupDiagnostics(sorted).map((group) => (
-                  <DiagnosticGroupItem
-                    key={group.key}
-                    group={group}
-                    onNavigate={handleNav}
-                    navTitle={(diagnostic) => t`Go to line ${diagnostic.range.start.line + 1}`}
-                    renderActions={renderDocActions}
-                  />
-                ))}
-              </ul>
-            </>
+            <ul aria-label={t`Problems`} className="flex flex-col gap-0.5">
+              {groupDiagnostics(sorted).map((group) => (
+                <DiagnosticGroupItem
+                  key={group.key}
+                  group={group}
+                  onNavigate={handleNav}
+                  navTitle={(diagnostic) => t`Go to line ${diagnostic.range.start.line + 1}`}
+                  renderActions={renderDocActions}
+                />
+              ))}
+            </ul>
           )}
         </PanelBody>
       ) : (
@@ -743,15 +580,6 @@ export function ProblemsPanel({
           audit={audit}
           onRefresh={() => void loadAudit()}
           onNavigate={handleProjectNav}
-          fixableCount={projectFixableFiles.reduce((n, f) => n + countFixable(f.diagnostics), 0)}
-          problemCount={
-            audit.status === 'loaded'
-              ? audit.result.files.reduce((n, f) => n + f.diagnostics.length, 0)
-              : 0
-          }
-          fixing={projectFixing}
-          onAutoFix={fixAllProjectFiles}
-          onCancelFix={cancelProjectFixSweep}
           onCreateTarget={pageList !== null ? (d) => void createLinkTarget(d) : undefined}
           creatingTarget={creatingTarget}
         />
@@ -764,22 +592,12 @@ function ProjectAuditBody({
   audit,
   onRefresh,
   onNavigate,
-  fixableCount,
-  problemCount,
-  fixing,
-  onAutoFix,
-  onCancelFix,
   onCreateTarget,
   creatingTarget,
 }: {
   audit: ProjectAuditState;
   onRefresh: () => void;
   onNavigate: (filePath: string, diagnostic: DiagnosticLike) => void;
-  fixableCount: number;
-  problemCount: number;
-  fixing: { done: number; total: number } | null;
-  onAutoFix: () => void;
-  onCancelFix: () => void;
   onCreateTarget?: (diagnostic: DiagnosticLike) => void;
   creatingTarget: string | null;
 }) {
@@ -854,7 +672,7 @@ function ProjectAuditBody({
                   className="size-6 shrink-0 text-muted-foreground"
                   aria-label={t`Re-run the project audit`}
                   data-testid="problems-audit-refresh"
-                  disabled={loading || fixing !== null}
+                  disabled={loading}
                   onClick={onRefresh}
                 >
                   <RefreshCw aria-hidden="true" className="size-3.5" />
@@ -865,44 +683,6 @@ function ProjectAuditBody({
               </TooltipContent>
             </Tooltip>
           </div>
-        </div>
-        <div className="flex flex-wrap items-center justify-end gap-1">
-          {fixing !== null ? (
-            <span className="sr-only" role="status">
-              {t`Fixing ${fixing.done} of ${fixing.total} files`}
-            </span>
-          ) : null}
-          {fixing !== null ? (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-6 shrink-0 px-2 text-muted-foreground"
-                  aria-label={t`Stop fixing files`}
-                  data-testid="problems-cancel-fix"
-                  onClick={onCancelFix}
-                >
-                  <Trans>Stop</Trans>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent data-testid="problems-cancel-fix-tooltip">
-                <Trans>Stop fixing. Files already fixed stay fixed.</Trans>
-              </TooltipContent>
-            </Tooltip>
-          ) : null}
-          <AutoFixButton
-            count={fixableCount}
-            problemCount={problemCount}
-            disabled={loading || fixing !== null || fixableCount === 0}
-            onClick={onAutoFix}
-          >
-            {fixing !== null ? (
-              <Trans>
-                Fixing {fixing.done}/{fixing.total}
-              </Trans>
-            ) : undefined}
-          </AutoFixButton>
         </div>
       </div>
 

@@ -46,7 +46,6 @@ describe(`${RULE} oxlint rule`, () => {
   test('covers the guard it was promoted for, and neither definition site of the contract', () => {
     expect(isInScope(RULE, 'packages/server/src/http/history-routes.ts')).toBe(true);
     expect(isInScope(RULE, 'packages/core/src/schemas/api/share.ts')).toBe(false);
-    expect(isInScope(RULE, 'docs/src/lib/share-splash.ts')).toBe(false);
     expect(isInScope(RULE, 'packages/server/src/http/history-routes.test.ts')).toBe(false);
   });
 

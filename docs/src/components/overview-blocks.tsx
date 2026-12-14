@@ -85,9 +85,9 @@ export const PATHS: Path[] = [
     desc: 'Connect Claude, Claude Code or Mistral Le Chat to the wiki through /mcp.',
   },
   {
-    href: '/docs/workflows/karpathy-llm-wiki',
-    title: 'Set up an LLM Wiki',
-    desc: 'Build a Karpathy-style LLM Wiki',
+    href: '/docs/advanced/folders-and-templates',
+    title: 'Shape your wiki',
+    desc: 'Give folders their own properties and templates so every new page starts right.',
   },
 ];
 

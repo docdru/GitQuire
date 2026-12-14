@@ -7,12 +7,17 @@ import {
   createActionItemMentions,
   WRITER_WINDOW_MS,
 } from './action-item-mentions.ts';
+import { type ChatPost, chatStatePath, createChatNotifier } from './chat-notifier.ts';
 import {
-  type ChatPost,
-  chatStatePath,
-  createChatNotifier,
-  resolveChatConfig,
-} from './chat-notifier.ts';
+  CHAT_WEBHOOK_API,
+  CHAT_WEBHOOK_TEST_API,
+  createChatWebhookApi,
+} from './chat-webhook-api.ts';
+import {
+  type ChatWebhookKey,
+  type ChatWebhooks,
+  createChatWebhooks,
+} from './chat-webhook-config.ts';
 import { GitHubUnavailableError } from './github-app.ts';
 import { type GitHubPullsClient, GitHubRequestError } from './github-pulls.ts';
 import { parseHostKind } from './host/names.ts';
@@ -58,6 +63,9 @@ export interface GitQuireRoutesDeps {
   chatRoundMs?: number;
   chatStateFile?: string;
   postToChat?: ChatPost;
+  postToOwnChat?: ChatPost;
+  chatWebhookKey?: ChatWebhookKey;
+  chatSettings?: boolean;
   extraMentions?: () => Mention[];
   notify?: boolean;
 }
@@ -65,6 +73,7 @@ export interface GitQuireRoutesDeps {
 export interface GitQuireRoutes {
   handle: (req: IncomingMessage, res: ServerResponse) => boolean;
   chatRound: () => Promise<number>;
+  chatWebhooks: ChatWebhooks;
   stop: () => void;
 }
 
@@ -415,22 +424,53 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
     deps.mentionStateFile ?? mentionStatePath(deps.projectDir),
   );
 
-  const chat = resolveChatConfig(deps.env ?? process.env);
-  if (chat.kind === 'invalid') {
-    deps.log.warn({ reason: chat.reason }, '[gitquire-chat] chat notifications are off');
+  const chatWebhooks = createChatWebhooks({
+    env: deps.env ?? process.env,
+    projectDir: deps.projectDir,
+    ...(deps.chatWebhookKey === undefined ? {} : { key: deps.chatWebhookKey }),
+    ...(deps.postToChat === undefined ? {} : { serverPost: deps.postToChat }),
+    ...(deps.postToOwnChat === undefined ? {} : { ownPost: deps.postToOwnChat }),
+  });
+  if (chatWebhooks.server.kind === 'invalid') {
+    deps.log.warn(
+      { reason: chatWebhooks.server.reason },
+      "[gitquire-chat] the server's chat channel is off",
+    );
   }
-  const chatNotifier =
-    chat.kind === 'on'
-      ? createChatNotifier({
-          index: mentionIndex,
-          config: chat.config,
-          stateFile: deps.chatStateFile ?? chatStatePath(deps.projectDir),
-          post: deps.postToChat,
-          log: deps.log,
-        })
-      : undefined;
+  const chatStateFile = deps.chatStateFile ?? chatStatePath(deps.projectDir);
+  const chatNotifier = createChatNotifier({
+    index: mentionIndex,
+    config: chatWebhooks.target,
+    stateFile: chatStateFile,
+    log: deps.log,
+  });
+  const chatWebhookApi = createChatWebhookApi({
+    webhooks: chatWebhooks,
+    stateFile: chatStateFile,
+    env: deps.env ?? process.env,
+    log: deps.log,
+  });
+
+  async function answerChatWebhook(
+    req: IncomingMessage,
+    res: ServerResponse,
+    path: string,
+    method: string,
+  ): Promise<void> {
+    if (deps.chatSettings === false) {
+      throw new HttpError(
+        404,
+        'not-in-draft',
+        "A wiki's chat setting is changed in the live wiki, not in a draft.",
+      );
+    }
+    const reply = await chatWebhookApi.answer(method, path, deps.sessionUser?.(req), () =>
+      readJson(req),
+    );
+    sendJson(res, reply.status, reply.body);
+  }
   function startChatRounds(): NodeJS.Timeout | undefined {
-    if (deps.notify === false || chatNotifier === undefined) return undefined;
+    if (deps.notify === false) return undefined;
     const timer = setInterval(() => {
       chatNotifier.round().catch(() => undefined);
     }, deps.chatRoundMs ?? DEFAULT_CHAT_ROUND_MS);
@@ -515,6 +555,9 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
       return listPageMentionsOf(req, res);
     }
     if (path === '/api/gitquire/people' && method === 'GET') return listPeople(req, res);
+    if (path === CHAT_WEBHOOK_API || path === CHAT_WEBHOOK_TEST_API) {
+      return answerChatWebhook(req, res, path, method);
+    }
     if (
       path === '/api/gitquire/me/settings' ||
       path === '/api/gitquire/mentions/email' ||
@@ -555,7 +598,8 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
 
   return {
     handle,
-    chatRound: () => chatNotifier?.round() ?? Promise.resolve(0),
+    chatRound: () => chatNotifier.round(),
+    chatWebhooks,
     stop: () => clearInterval(chatTimer),
   };
 }

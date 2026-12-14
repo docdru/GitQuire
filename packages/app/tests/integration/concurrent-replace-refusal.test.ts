@@ -1,6 +1,3 @@
-import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import * as Y from 'yjs';
 import { connectMcpTestClient } from '../../../server/src/mcp/client.test-helper.ts';
@@ -345,93 +342,6 @@ describe('concurrent whole-document replace refusal', () => {
       expect(
         server.instance.hocuspocus.documents.get(docName)?.getText('source').toString(),
       ).toContain('Second unattributed');
-    } finally {
-      await server.cleanup();
-    }
-  });
-
-  test('an anonymous lint fix does not arm the refusal against an anonymous replace', async () => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'ok-anonymous-lint-')));
-    mkdirSync(join(root, '.gitquire', 'local', 'principal.json'), { recursive: true });
-    writeFileSync(
-      join(root, '.gitquire', 'config.yml'),
-      'contentRules:\n  markdownlint:\n    enabled: true\n',
-      'utf-8',
-    );
-    const docName = `anonymous-lint-${crypto.randomUUID()}`;
-    writeFileSync(join(root, `${docName}.md`), '# Doc\n\n\tindented with a hard tab\n', 'utf-8');
-    const server = await createTestServer({
-      contentDir: root,
-      projectDir: root,
-      debounce: 50,
-      maxDebounce: 200,
-    });
-    try {
-      const fix = await fetch(`${server.baseUrl}/api/lint/fix`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ docName }),
-      });
-      expect(fix.status).toBe(200);
-      expect(((await fix.json()) as { fixedCount: number }).fixedCount).toBeGreaterThanOrEqual(1);
-      expect(
-        server.instance.sessionManager.getLiveSession(docName, 'principal-anonymous'),
-      ).toBeDefined();
-
-      const response = await write(server, {
-        docName,
-        markdown: '# Anonymous replacement\n\nReplaced.\n',
-        position: 'replace',
-      });
-      expect(response.status).toBe(200);
-      expect(
-        server.instance.hocuspocus.documents.get(docName)?.getText('source').toString(),
-      ).toContain('Anonymous replacement');
-    } finally {
-      await server.cleanup();
-    }
-  });
-
-  test('an identified lint fix arms the refusal against an unattributed replace', async () => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'ok-identified-lint-')));
-    mkdirSync(join(root, '.gitquire'), { recursive: true });
-    writeFileSync(
-      join(root, '.gitquire', 'config.yml'),
-      'contentRules:\n  markdownlint:\n    enabled: true\n',
-      'utf-8',
-    );
-    const docName = `identified-lint-${crypto.randomUUID()}`;
-    writeFileSync(join(root, `${docName}.md`), '# Doc\n\n\tindented with a hard tab\n', 'utf-8');
-    const server = await createTestServer({
-      contentDir: root,
-      projectDir: root,
-      debounce: 50,
-      maxDebounce: 200,
-    });
-    try {
-      const fix = await fetch(`${server.baseUrl}/api/lint/fix`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ docName, agentId: 'lint-writer' }),
-      });
-      expect(fix.status).toBe(200);
-      expect(((await fix.json()) as { fixedCount: number }).fixedCount).toBeGreaterThanOrEqual(1);
-      expect(
-        server.instance.sessionManager.getLiveSession(docName, 'agent-lint-writer'),
-      ).toBeDefined();
-
-      const response = await write(server, {
-        docName,
-        markdown: '# Identified lint replacement\n\nReplaced.\n',
-        position: 'replace',
-      });
-      expect(response.status).toBe(409);
-      expect(((await response.json()) as Record<string, unknown>).type).toBe(
-        'urn:ok:error:concurrent-overwrite-refused',
-      );
-      expect(
-        server.instance.hocuspocus.documents.get(docName)?.getText('source').toString(),
-      ).not.toContain('Identified lint replacement');
     } finally {
       await server.cleanup();
     }

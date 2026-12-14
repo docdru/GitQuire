@@ -1,4 +1,3 @@
-import { type SearchSemanticStatus, SearchSemanticStatusSchema } from '@gitquire/core/schemas/api';
 import {
   createWorkspaceSearchCorpus,
   createWorkspaceSearchDocument,
@@ -41,7 +40,7 @@ interface WorkspaceEntrySearchCorpus {
 export const EMPTY_QUERY_NAV_LIMIT = 20;
 const MATCH_QUERY_NAV_LIMIT = 50;
 const API_SEARCH_LIMIT = 50;
-export const SEMANTIC_RESULT_LIMIT = 30;
+export const COMMAND_PALETTE_SEARCH_TIMEOUT_MS = 3000;
 
 let cachedEntriesFingerprint = '';
 let cachedEntrySearchCorpus: WorkspaceEntrySearchCorpus | null = null;
@@ -216,14 +215,12 @@ interface WorkspaceSearchApiResponse {
   }>;
   truncated?: boolean;
   ready?: boolean;
-  semantic?: SearchSemanticStatus;
 }
 
 export interface WorkspaceSearchFetchResult {
   entries: WorkspaceSearchEntry[];
   truncated: boolean;
   ready: boolean;
-  semantic: SearchSemanticStatus | null;
 }
 
 function toWorkspaceSearchEntry(
@@ -251,10 +248,10 @@ function toWorkspaceSearchEntry(
 
 export async function fetchWorkspaceSearchEntries(
   query: string,
-  options: { signal?: AbortSignal; limit?: number; semantic?: boolean } = {},
+  options: { signal?: AbortSignal; limit?: number } = {},
 ): Promise<WorkspaceSearchFetchResult> {
   const normalizedQuery = query.trim();
-  if (!normalizedQuery) return { entries: [], truncated: false, ready: true, semantic: null };
+  if (!normalizedQuery) return { entries: [], truncated: false, ready: true };
 
   const response = await fetch('/api/search', {
     method: 'POST',
@@ -262,11 +259,9 @@ export async function fetchWorkspaceSearchEntries(
     body: JSON.stringify({
       query: normalizedQuery,
       intent: 'full_text',
-      ranking: options.semantic ? 'relevance' : 'navigation',
+      ranking: 'navigation',
       scopes: ['page', 'folder', 'content', 'file'],
       limit: options.limit ?? API_SEARCH_LIMIT,
-      source: 'omnibar',
-      ...(options.semantic ? { semantic: true } : {}),
     }),
     signal: options.signal,
   });
@@ -277,16 +272,11 @@ export async function fetchWorkspaceSearchEntries(
 
   const payload = (await response.json()) as WorkspaceSearchApiResponse;
   const entries = (payload.results ?? []).map(toWorkspaceSearchEntry).filter((entry) => !!entry);
-  const semantic = SearchSemanticStatusSchema.safeParse(payload.semantic);
-  if (payload.semantic !== undefined && !semantic.success) {
-    console.warn('[semantic-search] response returned an invalid semantic status');
-  }
 
   return {
     entries,
     truncated: payload.truncated === true,
     ready: payload.ready !== false,
-    semantic: semantic.success ? semantic.data : null,
   };
 }
 

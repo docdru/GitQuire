@@ -16,8 +16,8 @@ see a wiki only while they can write to its repository.
 
 Then, as needed: [repository sync](#repository-sync), [drafts](#drafts),
 [mention emails](#mention-emails), [chat notifications](#chat-notifications),
-[AI agents](#ai-agents), [AI chat](#ai-chat), [search by meaning](#search-by-meaning),
-[wiki administration](#wiki-administration). For upgrades see
+[AI agents](#ai-agents), [AI chat](#ai-chat), [wiki administration](#wiki-administration),
+[server status page](#server-status-page). For upgrades see
 [Versions and upgrades](#versions-and-upgrades) and
 [Settings that are refused](#settings-that-are-refused); every variable is listed in the
 [reference](#environment-variable-reference).
@@ -35,13 +35,37 @@ names the settings still missing and the callback address to register at the hos
 answers, `/readyz` says not ready); no wiki is reachable. The set-up page shows no secret and no
 wiki name.
 
-To keep the settings in a file, use [`deploy/compose.yaml`](./deploy/compose.yaml). Put it in a
-folder with `gitquire.env` (start from
-[`deploy/gitquire.env.example`](./deploy/gitquire.env.example), one `NAME=value` per line; it leaves
-`GITQUIRE_SESSION_SECRET` empty on purpose, so fill in the output of `openssl rand -hex 32`) and, for
-GitHub, the GitHub App's private key as `app.pem` (for Forgejo alone, delete the `app.pem` line
-from `compose.yaml`, and add the Forgejo settings from [Forgejo](#forgejo) to `gitquire.env`).
-Then:
+Set it up in this order:
+
+1. **Choose the address people will open.** It becomes `GITQUIRE_EXTERNAL_URL`, and the host's
+   sign-in application is registered for it. To try GitQuire on your own computer, use
+   `http://localhost:8080`. On a server, use its name, for example `https://wiki.example.org`
+   (see [Behind nginx](#behind-nginx)). Always open GitQuire at exactly this address: opened at
+   another one (`127.0.0.1` instead of `localhost`, `http` instead of `https`), sign-in ends with
+   "Sign-in expired" and forms are refused.
+2. **Register GitQuire at the Git host** as described under [GitHub](#github) or
+   [Forgejo](#forgejo). You come back with a client ID and secret and, for GitHub, an App ID and a
+   private key file; for Forgejo, the bot's token.
+3. **Write the settings.** Put [`deploy/compose.yaml`](./deploy/compose.yaml) in a folder with
+   `gitquire.env` (start from [`deploy/gitquire.env.example`](./deploy/gitquire.env.example), one
+   `NAME=value` per line; it leaves `GITQUIRE_SESSION_SECRET` empty on purpose, so fill in the
+   output of `openssl rand -hex 32`). For GitHub, save the App's private key in the same folder as
+   `app.pem`. For Forgejo alone, set `GITQUIRE_HOSTS=forgejo`, delete the `GITQUIRE_HOST_GITHUB_…`
+   lines (GitQuire refuses settings of a host it does not list), use the Forgejo lines of the
+   example instead, and delete the `app.pem` line from `compose.yaml` (otherwise Docker creates an
+   empty `app.pem` folder there).
+4. **Start it** with `docker compose up -d` and open the address. If a setting is still missing,
+   the set-up page names it. If the page does not load at all, a setting was refused: the reason
+   is in `docker compose logs gitquire`, and the container keeps restarting until it is fixed.
+5. **Sign in and choose Add a wiki** ([Add a wiki](#add-a-wiki)).
+
+`deploy/compose.yaml` publishes the port on `127.0.0.1` only. On a server, reach it through nginx
+([Behind nginx](#behind-nginx)), or for a first test from your own computer through an SSH tunnel
+(`ssh -L 8080:127.0.0.1:8080 <server>`, then open `http://localhost:8080`, with
+`GITQUIRE_EXTERNAL_URL=http://localhost:8080`). Paths in `…_FILE` settings are paths inside the
+container: mount each such file, as `compose.yaml` does for `app.pem`.
+
+With `compose.yaml`:
 
 | Task | Command |
 | --- | --- |
@@ -55,15 +79,15 @@ Put comments in `gitquire.env` on lines of their own: `docker run --env-file` an
 trailing `# …` as part of the value, and GitQuire refuses such a value.
 
 Every secret can also be given as a file, by adding `_FILE` to its name: a host's `_CLIENT_SECRET`,
-`_TOKEN` and `_APP_PRIVATE_KEY`, `GITQUIRE_SESSION_SECRET_FILE`, `GITQUIRE_SMTP_URL_FILE`,
-`GITQUIRE_EMBEDDINGS_API_KEY_FILE` and `GITQUIRE_CHAT_WEBHOOK_URL_FILE` (for
+`_TOKEN` and `_APP_PRIVATE_KEY`, `GITQUIRE_SESSION_SECRET_FILE`, `GITQUIRE_SMTP_URL_FILE`
+and `GITQUIRE_CHAT_WEBHOOK_URL_FILE` (for
 example `GITQUIRE_HOST_FORGEJO_TOKEN_FILE=/run/secrets/forgejo-bot`). Setting both forms of one
 setting, or naming an empty file, stops the start.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `GITQUIRE_EXTERNAL_URL` | required | The address people open, without a path, for example `https://wiki.example.org` |
-| `GITQUIRE_SESSION_SECRET` | required | At least 32 random characters (`openssl rand -hex 32`); signs the session cookie and seals saved AI keys. Or `GITQUIRE_SESSION_SECRET_FILE` |
+| `GITQUIRE_SESSION_SECRET` | required | At least 32 random characters (`openssl rand -hex 32`); signs the session cookie and seals saved AI keys and each wiki's own chat address; changing it means those keys and addresses must be entered again. Or `GITQUIRE_SESSION_SECRET_FILE` |
 | `GITQUIRE_SESSION_DAYS` | `7` | How long a sign-in lasts |
 | `GITQUIRE_HOSTS` | required | The Git hosts, see [Describe your Git hosts](#describe-your-git-hosts) |
 | `PORT` | `8080` | Listen port |
@@ -71,15 +95,20 @@ setting, or naming an empty file, stops the start.
 | `GITQUIRE_GIT_NAME`, `GITQUIRE_GIT_EMAIL` | `GitQuire`, `gitquire@localhost` | Git identity for commits not made by a signed-in person |
 | `GITQUIRE_AGENTS_FILE` | on | `off` stops GitQuire from writing its section of `AGENTS.md` (rules for AI agents) at the root of each wiki |
 
-Run exactly one container per volume. Health checks: `GET /healthz` and `GET /readyz`.
+Run exactly one container per volume. Health checks: `GET /healthz` and `GET /readyz`. What the
+server is doing beyond that (memory, running wikis, failed pushes, busy answers) is on the
+[server status page](#server-status-page).
 
 ### Behind nginx
 
 Start from [`deploy/nginx/sites-available/gitquire.conf`](./deploy/nginx/sites-available/gitquire.conf).
 It forwards WebSocket upgrades (live editing needs them) and allows uploads up to 50 MB. Publish the
 container port on loopback only (`-p 127.0.0.1:8080:8080`, as `deploy/compose.yaml` does) so nginx
-is the only way in, and set `GITQUIRE_EXTERNAL_URL` to the address people open: `http://` until
-certbot has added HTTPS, then `https://` (restart the container after changing it). If something
+is the only way in, and set `GITQUIRE_EXTERNAL_URL` to the `https://` address people will open, and
+register the callback with `https://` at the host. Plain http is only for certbot's check: don't
+sign in to GitQuire until certbot has added HTTPS. Certbot needs the name to point
+at the server and port 80 open (`apt install certbot python3-certbot-nginx` on Debian and Ubuntu).
+The configuration file has its own steps at the top. If something
 else already uses port 8080 on the host, change only the left side of the mapping
 (`127.0.0.1:8082:8080`) and point nginx's `proxy_pass` at that port.
 
@@ -124,7 +153,7 @@ GITQUIRE_HOST_FORGEJO_ADMINS=alice
 | GitHub: `GITQUIRE_HOST_<KEY>_APP_ID`, `_APP_PRIVATE_KEY_FILE` (or `_APP_PRIVATE_KEY`) | The GitHub App, see [GitHub](#github). |
 | Forgejo: `GITQUIRE_HOST_<KEY>_TOKEN` | The bot's unlimited token, see [Forgejo](#forgejo). |
 | `GITQUIRE_HOST_<KEY>_ALLOWED_OWNERS` | Required: the users or organisations on this host whose repositories may become wikis, separated by commas. See [Allowed owners](#allowed-owners). |
-| `GITQUIRE_HOST_<KEY>_ADMINS` | Server administrators on this host. They see every disconnected wiki and why, can revoke anyone's agent tokens, and on Forgejo they are the only ones who add a wiki, because they enter its token. |
+| `GITQUIRE_HOST_<KEY>_ADMINS` | Server administrators on this host. They see every disconnected wiki and why, can revoke anyone's agent tokens, and on Forgejo they are the only ones who add a wiki, because they enter its token. They see the [server status page](#server-status-page) for this host's wikis. |
 | `GITQUIRE_HOST_<KEY>_LABEL` | Optional: the host's name shown to people. |
 | `GITQUIRE_HOST_<KEY>_COMMIT_EMAIL_FORMAT` | Optional: the email address commits are authored with, built from `{login}` and `{id}` of the person's account. GitHub default `{id}+{login}@users.noreply.github.com`, which GitHub links to the account (set it for GitHub Enterprise Server's no-reply domain); Forgejo default `{login}@noreply.<host name>`, which matches Forgejo's default `NO_REPLY_ADDRESS`. |
 
@@ -140,26 +169,51 @@ promised.
 
 ### GitHub
 
-GitQuire uses one GitHub App, for sign-in and for Git:
+GitQuire uses one GitHub App, for sign-in and for Git. The field names below are GitHub's as of
+December 2026; GitHub renames them now and then.
 
-1. Create a GitHub App (GitHub → Settings → Developer settings → GitHub Apps → New):
+1. Create a GitHub App: profile picture → **Settings** → **Developer settings** → **GitHub Apps** →
+   **New GitHub App** (for an app owned by an organization: the organization's **Settings** →
+   **Developer settings** → **GitHub Apps**). Fill in:
+   - **GitHub App name:** any name not taken on GitHub, for example `GitQuire for Team`. People see
+     it when they sign in.
+   - **Homepage URL:** your `GITQUIRE_EXTERNAL_URL`.
    - **Callback URL:** `<GITQUIRE_EXTERNAL_URL>/auth/github/callback` (with the host's key in place
-     of `github` if it is another). Add `http://localhost:8080/auth/github/callback` too for local use.
-   - **Repository permissions:** Contents read and write, Pull requests read and write, Metadata
-     read. **Account permissions:** Email addresses read (for [mention emails](#mention-emails) to
-     the account's address).
-   - Uncheck **Webhook → Active**.
+     of `github` if it is another), exactly as the set-up page and the start log show it. GitQuire
+     always sends this address, so a callback URL only helps when it matches
+     `GITQUIRE_EXTERNAL_URL`; with **Add callback URL** you can keep a second one, such as
+     `http://localhost:8080/auth/github/callback` for a local test.
+   - Leave **Expire user authorization tokens** as it is, and leave **Request user authorization
+     (OAuth) during installation** and **Enable Device Flow** unchecked: with the first, GitHub sends
+     people back after installing without a sign-in GitQuire started, and they can end up on
+     "Sign-in expired".
+   - **Setup URL** (optional): `<GITQUIRE_EXTERNAL_URL>/add-wiki`, so that installing the app leads
+     back to **Add a wiki**.
+   - Under **Webhook**, uncheck **Active**; GitQuire needs no webhook, so the webhook URL and secret
+     stay empty.
+   - **Permissions → Repository permissions:** Contents **Read and write**, Pull requests **Read and
+     write**; Metadata **Read-only** is selected by itself. **Account permissions:** Email addresses
+     **Read-only** (for [mention emails](#mention-emails) to the account's address). Nothing else.
    - **Where can this GitHub App be installed?** Choose **Any account** if the app belongs to your
      personal account. A private app can only be authorized by its owner (or, for an app owned by
      an organization, by the organization's members); everyone else gets a 404 page from GitHub
-     at sign-in. "Any account" lets others sign in and install the app on their own accounts, but
-     GitQuire still opens only repositories they can write to, of the owners you allow. To change
-     it later: the app's settings → Advanced → **Make public**.
-2. Note the **App ID** and the **Client ID**, generate a **client secret** and a **private key**
-   (`.pem`).
-3. Install the app on the repositories that will become wikis (or on the whole account).
+     at sign-in. It can also only be installed on the account that owns it, so an app of your
+     personal account must be public to be installed on an organization. "Any account" lets others
+     sign in and install the app on their own accounts, but GitQuire still opens only repositories
+     they can write to, of the owners you allow. To change it later: the app's settings →
+     Advanced → **Make public**.
+   - Choose **Create GitHub App**.
+2. On the app's settings page, note the **App ID** and the **Client ID** (two different values),
+   choose **Generate a new client secret** and copy it at once (GitHub shows it only once), and
+   generate a **private key** (under **Private keys**, or **Credentials → Key pairs** on newer
+   pages). The browser downloads a `.pem` file; save it as `app.pem` next to `compose.yaml`.
+3. Install the app: **Install App** in the app's settings (or its public page → **Install**), pick
+   each account whose repositories will become wikis, and choose **All repositories** or **Only
+   select repositories**. You can also do this later from **Add a wiki**, which links the
+   installation page.
 4. Set `GITQUIRE_HOST_GITHUB_CLIENT_ID`, `_CLIENT_SECRET`, `_APP_ID`, `_APP_PRIVATE_KEY_FILE` and
-   `_ALLOWED_OWNERS`, as in the example above.
+   `_ALLOWED_OWNERS` (the account names as in `github.com/<owner>`), and `_ADMINS` with your own
+   GitHub login, as in `deploy/gitquire.env.example`.
 
 Git authenticates with short-lived installation tokens, each limited to one wiki's repository, that
 GitQuire mints and refreshes itself. No personal token is used, and the tokens are never persisted:
@@ -179,20 +233,26 @@ repository**, which a server administrator enters when adding the wiki
 ([Add a wiki](#add-a-wiki)). A token limited to one repository cannot ask about other people's
 access, which is why there are two kinds. Wiki and draft processes get only the limited token.
 
-Set up once, as a Forgejo administrator:
+Set up once, as a Forgejo administrator (menu names as in Forgejo 15; other versions may word them
+differently):
 
 1. Create a user for GitQuire, for example `gitquire-bot`.
-2. Sign in as the bot, open **Settings → Applications** and create the unlimited token with
-   `read:repository` and `read:user`. Forgejo creates tokens only for someone signed in as the bot,
-   so GitQuire cannot make them itself.
+2. Sign in as the bot, open **Settings → Applications** and create the unlimited token: repository
+   access **All (public, private, and limited)**, and the permissions repository **Read** and user
+   **Read** (the scopes `read:repository` and `read:user`). Forgejo creates tokens only for someone
+   signed in as the bot, so GitQuire cannot make them itself.
 3. Under **Settings → Applications → OAuth2 applications** (of any account, or site-wide as an
-   administrator), create an application named GitQuire with the redirect URI
-   `<GITQUIRE_EXTERNAL_URL>/auth/forgejo/callback`. GitQuire asks for `read:user read:repository`
-   at sign-in, uses the token once to see who signed in and whether they may write, and does not
-   keep it.
-4. Set `GITQUIRE_HOST_FORGEJO_URL`, `_CLIENT_ID`, `_CLIENT_SECRET`, `_TOKEN_FILE` and
-   `_ALLOWED_OWNERS`, as in the example above (and `_API_URL` if GitQuire reaches Forgejo over the
-   Docker network). `_URL` is the server's public address, `https://`
+   administrator under **Site administration → Integrations → Applications**), create an
+   application named GitQuire with the redirect URI
+   `<GITQUIRE_EXTERNAL_URL>/auth/forgejo/callback`, and leave **Confidential client** checked.
+   Forgejo then shows the client ID and the client secret. GitQuire asks for
+   `read:user read:repository` at sign-in, uses the token once to see who signed in and whether
+   they may write, and does not keep it.
+4. Set `GITQUIRE_HOSTS=forgejo` (or add `forgejo` to the list), `GITQUIRE_HOST_FORGEJO_URL`,
+   `_CLIENT_ID`, `_CLIENT_SECRET`, `_TOKEN` (or `_TOKEN_FILE`), `_ALLOWED_OWNERS` and `_ADMINS`, as
+   in `deploy/gitquire.env.example` (and `_API_URL` if GitQuire reaches Forgejo over the Docker
+   network). `_ADMINS` is your own Forgejo login: on Forgejo only server administrators add wikis,
+   so without it nobody can. `_URL` is the server's public address, `https://`
    only (Git sends the token only over https), with a port if it is not 443; a server under a path
    (`https://example.org/git`) is not supported yet.
 
@@ -224,13 +284,15 @@ yet.
 **On Forgejo** a server administrator adds each wiki, because Forgejo lets nobody but the bot
 itself create the bot's tokens:
 
-1. Make the bot an **Administrator** collaborator of the repository (the page names the account).
-   With write access only, Forgejo refuses to tell GitQuire whether someone lost access, and
+1. Make the bot an **Administrator** collaborator of the repository (the page names the account):
+   in the repository, **Settings → Collaborators**, add the bot and set its access to
+   **Administrator**. With write access only, Forgejo refuses to tell GitQuire whether someone lost access, and
    GitQuire would never cut anyone off.
 2. Sign in to Forgejo as the bot, open **Settings → Applications**, and create a token with
-   `write:repository` and `write:issue`, **Specific repositories**, and only this repository.
-   `write:issue` lets GitQuire edit review comments on pull requests in place; without it, an edit
-   deletes the comment on Forgejo and posts it again.
+   **Specific repositories** (add only this repository) and the permissions repository **Read and
+   write** (`write:repository`) and issue **Read and write** (`write:issue`). `write:issue` lets
+   GitQuire edit review comments on pull requests in place; without it, an edit deletes the comment
+   on Forgejo and posts it again.
 3. Enter it on the Add a wiki page next to the repository and choose **Make this a wiki**.
 
 GitQuire checks that the bot is an administrator of the repository, that the token can push to it,
@@ -313,6 +375,9 @@ commit. Commits are authored by the people who made the edits (see
 The front door also asks the host every 10 minutes whether a sleeping wiki's branch moved
 (`GITQUIRE_BRANCH_WATCH_SECONDS`) and starts it, so mentions pushed through Git are mailed too.
 
+When each wiki last pulled and pushed, and the host's answer when a push fails, is on the
+[server status page](#server-status-page).
+
 ## Drafts
 
 People edit the live wiki, or a draft: their own copy that becomes live when someone publishes it
@@ -381,10 +446,55 @@ comments do.
 
 ## Chat notifications
 
-Set `GITQUIRE_CHAT_WEBHOOK_URL` to an incoming webhook of Slack, Microsoft Teams (Workflows),
-Discord, Mattermost or Rocket.Chat; other services get plain JSON. The format is guessed from the
-URL, or set `GITQUIRE_CHAT_FORMAT` to `slack`, `teams`, `discord` or `generic`. Mentions that exist
-when the webhook is first set up are not posted. Messages name the wiki.
+GitQuire posts new mentions in comments and action items, and review requests, to a team chat
+channel: Slack, Microsoft Teams (Workflows), Discord, Mattermost or Rocket.Chat through an incoming
+webhook; other services get plain JSON. Messages name the wiki. Mentions that exist when a channel is
+first set up, or when a wiki moves to another channel, are not posted.
+
+**Per wiki:** a wiki's administrators choose under **Settings → Wiki administration → Chat
+notifications**:
+
+- **Use the server's channel**: posts go to `GITQUIRE_CHAT_WEBHOOK_URL`. This is what a wiki does
+  until someone chooses, so a server with that variable set behaves as before. Without the variable
+  the choice is greyed out and the wiki posts nothing. **Send a test message** then posts into the
+  server's channel, so every wiki's administrators can post a test there.
+- **Use this wiki's own channel**: paste the webhook address, and optionally pick the format; **Send
+  a test message** checks it. After saving, the page shows only the service, the host and a masked
+  path, who set it and when, and whether the last post went through. To change it, choose **Replace
+  address…** or **Remove** (back to the server's channel). Choosing the server's channel or Off
+  also removes the saved address, after a confirmation.
+- **Off**: this wiki posts nothing to chat, even when the server has a channel. The inbox and mention
+  emails are not affected.
+
+A change applies within a minute, without a restart. Each wiki can send 5 test messages a minute. Everyone else sees the page
+read-only, as the rest of [Wiki administration](#wiki-administration).
+
+**Where it is kept:** in the wiki's folder on the volume,
+`.gitquire/local/gitquire/chat-webhook.json`, outside Git and readable only by the server's user. The
+address is sealed (AES-256-GCM, key derived from `GITQUIRE_SESSION_SECRET`), never shown again in
+full, and not written to the log (only its host). It stays with the wiki's folder
+(`/data/wikis/<host key>-<repository id>/`), so a renamed repository keeps its channel. A webhook address lets anyone who has it post to the channel, which is
+why it is never stored in the repository.
+
+**Which addresses a wiki may use:** only `https://` addresses on the public internet. GitQuire looks
+the host up when the address is saved and again at each post, and refuses private, loopback and
+link-local addresses (for example `10.x`, `192.168.x`, `127.0.0.1`, `169.254.x`, `::1`, `fc00::/7`).
+Redirects are refused. To let wikis use a chat server on your own network, such as a self-hosted
+Mattermost or Rocket.Chat, list its host names in `GITQUIRE_CHAT_WEBHOOK_HOSTS`, separated by commas
+(`GITQUIRE_CHAT_WEBHOOK_HOSTS=mattermost.internal,rocketchat.corp.lan`): host names only (IP addresses and `localhost` are refused), without
+`https://`, a path or a port. A wrong entry stops the start and names the entry. List only chat servers on
+your own network: a listed name is no longer checked for private addresses, for every wiki.
+
+**The server's channel:** set `GITQUIRE_CHAT_WEBHOOK_URL` (or `GITQUIRE_CHAT_WEBHOOK_URL_FILE`) to an
+incoming webhook. It must use `https://` (`http://localhost` is allowed for tests); being set by the
+server admin, it may point to a private address. The format is guessed from the URL, or set
+`GITQUIRE_CHAT_FORMAT` to `slack`, `teams`, `discord` or `generic`.
+
+| Variable | Meaning |
+| --- | --- |
+| `GITQUIRE_CHAT_WEBHOOK_URL` | The server's channel, used by every wiki that has not chosen its own or Off. Or `GITQUIRE_CHAT_WEBHOOK_URL_FILE` |
+| `GITQUIRE_CHAT_FORMAT` | `slack`, `teams`, `discord` or `generic` for the server's channel; guessed from the URL when unset |
+| `GITQUIRE_CHAT_WEBHOOK_HOSTS` | Host names wikis may use for their own channel even on a private network, comma-separated |
 
 ## AI agents
 
@@ -474,39 +584,14 @@ Nothing runs until someone adds a key:
 | `GITQUIRE_AI_CHAT` | `off` hides the AI chat for everyone. On by default. |
 | `GITQUIRE_ANTHROPIC_BASE_URL`, `GITQUIRE_MISTRAL_BASE_URL` | Send provider calls through a gateway or proxy instead, e.g. `https://ai-gateway.example.com/anthropic`. A gateway may not stream, which still works, only without the gradual display. |
 
-## Search by meaning
-
-The command palette (⌘K) and the MCP `search` tool find pages by their words. Search by meaning
-adds a **By meaning** mode to the palette and lets agents find related pages that share no
-keywords. It is off by default and set by the server, for every wiki:
-
-| Variable | Meaning |
-| --- | --- |
-| `GITQUIRE_SEMANTIC_SEARCH` | `on` turns it on. |
-| `GITQUIRE_EMBEDDINGS_API_KEY` | API key for the embeddings provider. Not needed for a provider on the same machine, such as Ollama on `localhost`. |
-| `GITQUIRE_EMBEDDINGS_URL` | Base URL of an OpenAI-compatible embeddings API. Default `https://api.openai.com/v1`. |
-| `GITQUIRE_EMBEDDINGS_MODEL` | Embeddings model. Default `text-embedding-3-small`. |
-
-Know what you're choosing:
-
-- **Page text leaves the server.** The wikis' pages, and every search typed in **By meaning** mode,
-  are sent to the embeddings provider. Pages excluded by `.gitignore` or `.okignore` are never
-  sent. Use a self-hosted provider such as Ollama if that matters to you.
-- **One key, billed per use.** Pages are embedded the first time someone searches by meaning and
-  again when they change. With OpenAI's small model, a typical team wiki costs cents.
-- **Changing the URL or model re-embeds every page.** Vectors are cached in each wiki's folder in
-  `.gitquire/local/embeddings/`.
-
-The key is only ever sent to `GITQUIRE_EMBEDDINGS_URL`. The environment is the only place to change
-this.
-
 ## Wiki administration
 
 Settings under **User** in the app are personal and kept with the person's other data. Settings
-under **Wiki administration** apply to everyone in that wiki: attachments, content rules, sync, link
-previews, plugins, templates, skills and ignore patterns. Most are saved in the repository
-(`.gitquire/config.yml`, `.okignore`, `.gitquire/templates/`); sync and link previews are saved in
-the wiki's folder on the volume, in `.gitquire/local/config.yml`.
+under **Wiki administration** apply to everyone in that wiki: attachments, content rules, sync,
+[chat notifications](#chat-notifications), plugins, templates, skills and ignore patterns. Most
+are saved in the repository (`.gitquire/config.yml`, `.okignore`, `.gitquire/templates/`); sync
+settings are saved in the wiki's folder on the volume, in `.gitquire/local/config.yml`, and chat
+notifications beside them, sealed.
 
 A wiki's administrators are the people with the **Admin** or **Maintain** role on its repository
 (on Forgejo, repository administrators). Everyone else sees these pages greyed out and read-only,
@@ -562,6 +647,10 @@ For that the image carries `poppler-utils` (`pdfinfo`, `pdftoppm`, `pdftotext`),
 
 ## Known limits
 
+For what GitQuire does not do and what has not been tried by hand yet, see
+[Known limits](https://github.com/docdru/GitQuire/blob/main/docs/content/gitquire/known-limits.mdx)
+in the docs. The points below add details for running the server.
+
 - Accounts on two hosts are not linked, and an AI connection reaches one host.
 - Memory: see [Sizing](#sizing).
 - All wikis share one browser origin and one container user; the separation is the front door's
@@ -602,6 +691,64 @@ instead of 0.5 s. On 4 vCPU / 8 GB five busy wikis stay well within limits with 
 without it processes are killed at 20 busy wikis. For one big wiki on a roomy machine,
 `GITQUIRE_PROCESS_HEAP_MB=0` is faster.
 
+Whether memory is close to the 80 % line, which wikis are running and how often people got the
+busy answer is on the [server status page](#server-status-page).
+
+## Server status page
+
+`/admin/status` shows a server administrator the state of the server, so that "why is it slow, busy
+or not pushing?" needs no shell. Server administrators find it as **Server status** in the footer of
+the wiki list (`/?all`; someone with a single wiki is taken straight into it from `/`, so open
+`/admin/status` directly). Everyone else gets the ordinary "not found" page there.
+
+![The server status page: a notice about a wiki that does not push, tiles for memory, wikis, drafts, busy answers, data volume and AI assistants, the table of wikis and the recent events](./docs/public/screenshots/admin-status.png)
+
+Server administrators are the logins in `GITQUIRE_HOST_<KEY>_ADMINS`. Each sees the wikis of the
+hosts they are administrator on, plus the totals for the whole server; someone who is administrator
+on every host sees every wiki. The page reloads itself every 30 seconds while it is open; the
+numbers are at most 5 seconds old.
+
+**Needs a look** at the top lists what to act on: a wiki that has not pushed for more than 30
+minutes, conflicts, memory above 80 %, a disconnected wiki, or a running wiki that did not answer
+within 2 seconds.
+
+| Part | Meaning |
+| --- | --- |
+| Memory | What the container uses now (page cache it can give back is not counted), of its memory limit or, without one, the machine's memory. The line marks 80 %: above it, GitQuire puts wikis nobody has used for a minute to sleep and answers "busy" when it cannot make room (see [Sizing](#sizing)). The heap limit for each wiki and draft is `GITQUIRE_PROCESS_HEAP_MB`. |
+| Wikis | How many are **running**, **starting**, **asleep** (stopped after `GITQUIRE_WIKI_IDLE_MINUTES` without use; they start again when someone opens them) and **disconnected** (GitQuire lost access to the repository, or its owner left the allowed list; the table says why). |
+| Drafts | Drafts running now, and drafts open, in how many wikis. |
+| Busy answers | How often someone got "This server is busy. Try again in a minute." (an HTTP 503) today and in the last 7 days, and when last: a wiki or draft that could not start for lack of memory, or too many AI assistant sessions. More than a few a week means the server needs more memory or fewer wikis open at once. |
+| Data volume | Space used and free on `/data`. |
+| AI assistants | Open AI assistant sessions, of the number allowed at once (80 per Git host). |
+
+The table has one row per wiki: its state, the memory its process and its drafts use, its drafts,
+its last sync, when it was last used and how many people have it open. The last sync shows when the
+wiki last pulled and pushed and, when pushing fails, the host's answer and how many tries failed.
+For an asleep wiki the last sync and drafts are read from its folder on the volume; looking never
+wakes a wiki.
+
+Two buttons act on one running wiki; an asleep or disconnected wiki has none. Both are written to
+the events with the administrator's login.
+
+- **Put to sleep** stops a running wiki now, the same way it stops after being idle. It refuses
+  while people have the wiki open or work is not pushed yet.
+- **Sync now** asks a running wiki to pull and push right away instead of waiting for the next
+  round, for example after you fixed a token. An asleep wiki syncs when someone next opens it.
+
+**Recent events** lists the last 200 events: wikis put to sleep, started or failing to start, busy
+answers (the same busy answer to the same person at most once a minute), disconnected wikis and
+the buttons above. A failing push shows as a "needs a look"
+notice and in the wiki's row instead. They are kept in memory since
+GitQuire last started and are gone after a restart. The full log is still
+`docker compose logs gitquire`.
+
+The same data is JSON at `/api/front-door/status`, for a signed-in server administrator only, with
+the same host boundaries: wikis, notices and events of a host you are not administrator on are left
+out, and an item about a wiki is never shown without its wiki. There is no token for monitoring tools. Error texts from Git can contain
+a remote address with credentials, so tokens, passwords and `user:password@` in them are replaced by
+`[redacted]` before they reach the page, the JSON or the events. The page and the JSON are sent
+with `Cache-Control: no-store`, and the page cannot be shown in a frame.
+
 ## How a wiki's process is reached
 
 Each wiki's editor process listens on a Unix socket in a private folder and on a port bound to
@@ -614,7 +761,9 @@ container as one trust boundary. Started any
 other way, `gitquire start` refuses to run (exit code 78). The process takes the person from the
 front door and never reads the session cookie, sets no cookies, has no agent tokens or sign-in of
 its own, and gets no host credentials: it asks the front door for a token limited to its own
-repository and asks again before that token runs out. The front door strips any `x-gitquire-*`
+repository and asks again before that token runs out. In the same way it asks for the key that
+seals its own chat address (derived from `GITQUIRE_SESSION_SECRET` and the wiki), which the front
+door gives only to a wiki that is connected. The front door strips any `x-gitquire-*`
 header that comes from a browser and forwards a request with a person only after its own access
 check.
 
@@ -687,6 +836,10 @@ longer reads is set, even to an empty value, and names the new one (exit code 78
 | `GITQUIRE_PORT` | `PORT` |
 | Any `OK_*` | `GITQUIRE_*` with the same rest of the name |
 
+The settings of the removed search by meaning (`GITQUIRE_SEMANTIC_SEARCH`, `GITQUIRE_EMBEDDINGS_*`)
+do not stop the start: the front door logs a warning naming them. Delete them, and revoke the
+embeddings API key.
+
 ### From a several-wikis volume
 
 A volume made with `GITQUIRE_WIKIS=on` by an earlier image starts with only the settings renamed
@@ -731,10 +884,9 @@ read, and an `OK_*` environment variable stops the start like the other old sett
 | `GITQUIRE_GIT_NAME`, `GITQUIRE_GIT_EMAIL`, `GITQUIRE_AGENTS_FILE` | [Quick start](#quick-start) |
 | `GITQUIRE_HOSTS`, `GITQUIRE_HOST_<KEY>_…` | [Describe your Git hosts](#describe-your-git-hosts) |
 | `GITQUIRE_SMTP_URL`, `GITQUIRE_MAIL_FROM`, `GITQUIRE_MAIL_DOMAINS` | [Mention emails](#mention-emails) |
-| `GITQUIRE_CHAT_WEBHOOK_URL`, `GITQUIRE_CHAT_FORMAT` | [Chat notifications](#chat-notifications) |
+| `GITQUIRE_CHAT_WEBHOOK_URL`, `GITQUIRE_CHAT_FORMAT`, `GITQUIRE_CHAT_WEBHOOK_HOSTS` | [Chat notifications](#chat-notifications) |
 | `GITQUIRE_AGENT_TOKEN_DAYS`, `GITQUIRE_MCP_CONNECTORS` | [AI agents](#ai-agents) |
 | `GITQUIRE_AI_CHAT`, `GITQUIRE_ANTHROPIC_BASE_URL`, `GITQUIRE_MISTRAL_BASE_URL` | [AI chat](#ai-chat) |
-| `GITQUIRE_SEMANTIC_SEARCH`, `GITQUIRE_EMBEDDINGS_API_KEY`, `GITQUIRE_EMBEDDINGS_URL`, `GITQUIRE_EMBEDDINGS_MODEL` | [Search by meaning](#search-by-meaning) |
 | `GITQUIRE_NAMING` | [Wiki administration](#wiki-administration) |
 | `GITQUIRE_ACCESS_CHECK_SECONDS`, `GITQUIRE_WIKI_IDLE_MINUTES`, `GITQUIRE_BRANCH_WATCH_SECONDS`, `GITQUIRE_PROCESS_HEAP_MB` | [Known limits](#known-limits) |
 | `GITQUIRE_DRAFT_IDLE_MINUTES` | [Drafts](#drafts) |

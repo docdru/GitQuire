@@ -14,8 +14,6 @@ export const SPAWN_ERROR_LOG_MAX_BYTES = 256 * 1024;
 
 export const SPAWN_ATTEMPT_MARKER = '=== spawn attempt ';
 
-export const ACP_LAUNCH_FAILURE_LOG = 'acp-launch-failures.log';
-
 export function spawnErrorLogOpenMode(currentSizeBytes: number | undefined): 'a' | 'w' {
   if (currentSizeBytes === undefined) return 'a';
   return currentSizeBytes >= SPAWN_ERROR_LOG_MAX_BYTES ? 'w' : 'a';
@@ -31,7 +29,5 @@ export function sliceLastSpawnAttempt(raw: string): string {
   const endOfHeaderLine = raw.indexOf('\n', lastHeader);
   return endOfHeaderLine === -1 ? '' : raw.slice(endOfHeaderLine + 1);
 }
-
-export const SERVER_EXIT_LOG = 'last-server-exit.json';
 
 export const SERVER_CRASH_LOG = 'last-server-crash.json';

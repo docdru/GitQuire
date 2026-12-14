@@ -21,7 +21,7 @@ const frontmatterEnabled: LinterConfig = {
   ...DEFAULT_LINTER_CONFIG,
   enabled: true,
   plugins: {
-    markdownlint: { ...DEFAULT_LINTER_CONFIG.plugins.markdownlint, enabled: true },
+    ...DEFAULT_LINTER_CONFIG.plugins,
     frontmatter: {
       ...DEFAULT_LINTER_CONFIG.plugins.frontmatter,
       enabled: true,
@@ -38,7 +38,7 @@ const frontmatterDisabled: LinterConfig = {
   },
 };
 
-const MISSING_TITLE_WITH_TAB = '---\nx: 1\n---\n\n\ttabbed line\n';
+const MISSING_TITLE = '---\nx: 1\n---\n\nbody\n';
 
 afterEach(() => cleanup());
 
@@ -49,7 +49,7 @@ describe('useFrontmatterDiagnostics', () => {
   });
 
   test('returns [] when linting is disabled', () => {
-    const { provider } = fakeProvider(MISSING_TITLE_WITH_TAB);
+    const { provider } = fakeProvider(MISSING_TITLE);
     const { result } = renderHook(() =>
       useFrontmatterDiagnostics(provider, { ...frontmatterEnabled, enabled: false }),
     );
@@ -57,13 +57,13 @@ describe('useFrontmatterDiagnostics', () => {
   });
 
   test('returns [] when the frontmatter plugin is disabled', () => {
-    const { provider } = fakeProvider(MISSING_TITLE_WITH_TAB);
+    const { provider } = fakeProvider(MISSING_TITLE);
     const { result } = renderHook(() => useFrontmatterDiagnostics(provider, frontmatterDisabled));
     expect(result.current).toEqual([]);
   });
 
-  test('reports the frontmatter violation and suppresses markdownlint', async () => {
-    const { provider } = fakeProvider(MISSING_TITLE_WITH_TAB);
+  test('reports the frontmatter violation', async () => {
+    const { provider } = fakeProvider(MISSING_TITLE);
     const { result } = renderHook(() => useFrontmatterDiagnostics(provider, frontmatterEnabled));
     await waitFor(() =>
       expect(result.current.some((d) => d.source === 'frontmatter' && d.code === 'required')).toBe(
@@ -71,7 +71,6 @@ describe('useFrontmatterDiagnostics', () => {
       ),
     );
     expect(result.current.every((d) => d.source === 'frontmatter')).toBe(true);
-    expect(result.current.some((d) => d.code === 'MD010')).toBe(false);
   });
 
   test('re-lints (debounced) when the source text changes', async () => {
@@ -90,7 +89,7 @@ describe('useFrontmatterDiagnostics', () => {
   });
 
   test('unobserves the source text on unmount', async () => {
-    const { provider, doc } = fakeProvider(MISSING_TITLE_WITH_TAB);
+    const { provider, doc } = fakeProvider(MISSING_TITLE);
     const ytext = doc.getText('source');
     const observeSpy = vi.spyOn(ytext, 'observe');
     const unobserveSpy = vi.spyOn(ytext, 'unobserve');

@@ -38,7 +38,6 @@ test('test flush waits for accepted artifact attribution before acknowledging se
   try {
     server = await bootCompositionRig(root, { enableTestRoutes: true });
     await server.ready;
-    await server.generatedIndexSweepReady;
     gated = true;
     const write = await rawRequest(server.port, '/api/template', {
       method: 'PUT',

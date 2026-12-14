@@ -329,48 +329,6 @@ describe(`CLI Linux e2e (${SUT_MODE} SUT)`, () => {
     expect(existsSync(join(H.contentDir, '.gitquire'))).toBe(true);
   });
 
-  test('2c. gq clone --json keeps fresh clone stdout parseable as JSONL', async () => {
-    const isolated = isolatedCliRunner('ok-clone-jsonl-fresh-');
-    const run = join(isolated.root, 'run');
-    mkdirSync(run, { recursive: true });
-    isolated.fixtureGit(['init', '-q']);
-    isolated.fixtureGit(['config', 'maintenance.auto', 'false']);
-    isolated.fixtureGit(['config', 'user.email', 'e2e@ok.test']);
-    isolated.fixtureGit(['config', 'user.name', 'OK E2E']);
-
-    const source = join(isolated.root, 'source');
-    const bare = join(isolated.root, 'remote.git');
-    const cloneUrl = 'https://127.0.0.1/owner/repo';
-    mkdirSync(source, { recursive: true });
-    isolated.fixtureGit(['init', '-q', '--initial-branch=main'], source);
-    isolated.fixtureGit(['config', 'maintenance.auto', 'false'], source);
-    isolated.fixtureGit(['config', 'user.email', 'e2e@ok.test'], source);
-    isolated.fixtureGit(['config', 'user.name', 'OK E2E'], source);
-    writeFileSync(join(source, 'README.md'), '# Clone fixture\n', 'utf8');
-    isolated.fixtureGit(['add', 'README.md'], source);
-    isolated.fixtureGit(['commit', '-q', '-m', 'fixture'], source);
-    isolated.fixtureGit(['-c', 'maintenance.auto=false', 'clone', '-q', '--bare', source, bare]);
-    isolated.fixtureGit(['config', 'maintenance.auto', 'false'], bare);
-
-    const result = await isolated.runCli(['clone', cloneUrl, '../clone', '--json'], run, {
-      GIT_CONFIG_COUNT: '1',
-      GIT_CONFIG_KEY_0: `url.file://${bare}.insteadOf`,
-      GIT_CONFIG_VALUE_0: cloneUrl,
-    });
-
-    expect(result.stderr, outputOf(result)).toMatch(SERVER_INFO_RECORD);
-    const lines = result.stdout.endsWith('\n')
-      ? result.stdout.slice(0, -1).split('\n')
-      : result.stdout.split('\n');
-    expect(lines.length).toBeGreaterThan(0);
-    for (const [index, line] of lines.entries()) {
-      expect(
-        () => JSON.parse(line),
-        `stdout line ${index + 1}: ${line}\n${outputOf(result)}`,
-      ).not.toThrow();
-    }
-  });
-
   test('2d. gq init --no-mcp --json keeps stdout parseable as JSON', async () => {
     const isolated = isolatedCliRunner('ok-init-json-');
 

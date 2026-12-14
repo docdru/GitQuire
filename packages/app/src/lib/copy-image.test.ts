@@ -1,4 +1,3 @@
-import type { CopyImageResult } from '@gitquire/core/desktop-bridge';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { type CopyImageEnv, copyImage } from './copy-image.ts';
 
@@ -10,7 +9,6 @@ class FakeClipboardItem {
 
 function env(overrides: Partial<CopyImageEnv> = {}): CopyImageEnv {
   return {
-    desktopCopyImage: null,
     writeClipboard: vi.fn(async () => {}),
     createClipboardItem: (items) => new FakeClipboardItem(items) as unknown as ClipboardItem,
     fetch: vi.fn(
@@ -28,49 +26,10 @@ function writtenItems(write: CopyImageEnv['writeClipboard']): Record<string, Blo
   return items[0].items;
 }
 
-describe('copyImage — desktop first', () => {
-  test('a desktop success does not touch the browser clipboard', async () => {
-    const e = env({
-      desktopCopyImage: vi.fn(async (): Promise<CopyImageResult> => ({ ok: true })),
-    });
-    await expect(copyImage(REQUEST, e)).resolves.toEqual({ ok: true, via: 'desktop' });
-    expect(e.desktopCopyImage).toHaveBeenCalledWith(REQUEST);
-    expect(e.writeClipboard).not.toHaveBeenCalled();
-    expect(e.fetch).not.toHaveBeenCalled();
-  });
-
-  test('a declined desktop write falls back to the browser and reports why', async () => {
-    const e = env({
-      desktopCopyImage: vi.fn(
-        async (): Promise<CopyImageResult> => ({ ok: false, reason: 'empty-image', detail: 'svg' }),
-      ),
-    });
-    await expect(copyImage(REQUEST, e)).resolves.toEqual({
-      ok: true,
-      via: 'browser',
-      desktopFailure: { ok: false, reason: 'empty-image', detail: 'svg' },
-    });
-    expect(writtenItems(e.writeClipboard)['image/png'].type).toBe('image/png');
-  });
-
-  test('a throwing desktop bridge falls back to the browser', async () => {
-    const e = env({
-      desktopCopyImage: vi.fn(async (): Promise<CopyImageResult> => {
-        throw new Error('ipc gone');
-      }),
-    });
-    await expect(copyImage(REQUEST, e)).resolves.toEqual({
-      ok: true,
-      via: 'browser',
-      desktopFailure: { ok: false, reason: 'bridge-threw', detail: 'ipc gone' },
-    });
-  });
-});
-
 describe('copyImage — browser clipboard', () => {
   test('writes the fetched image under image/png', async () => {
     const e = env();
-    await expect(copyImage(REQUEST, e)).resolves.toEqual({ ok: true, via: 'browser' });
+    await expect(copyImage(REQUEST, e)).resolves.toEqual({ ok: true });
     expect(e.fetch).toHaveBeenCalledWith(
       REQUEST.src,
       expect.objectContaining({ signal: expect.anything() }),
@@ -158,10 +117,10 @@ describe('copyImage — default environment', () => {
     );
   }
 
-  test('writes only image/png through navigator.clipboard without a desktop bridge', async () => {
+  test('writes only image/png through navigator.clipboard', async () => {
     const write = vi.fn(async (_items: ClipboardItem[]) => {});
     stubBrowser({ write });
-    await expect(copyImage(REQUEST)).resolves.toEqual({ ok: true, via: 'browser' });
+    await expect(copyImage(REQUEST)).resolves.toEqual({ ok: true });
     expect(fetch).toHaveBeenCalledWith(REQUEST.src, expect.anything());
     expect(writtenItems(write)['image/png'].type).toBe('image/png');
   });

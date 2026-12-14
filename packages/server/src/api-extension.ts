@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { readdir, realpath, stat } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { dirname, extname, join, posix, relative, resolve, sep } from 'node:path';
 import {
   type AdvisoryWarning,
   AGENT_ICON_COLORS,
@@ -27,6 +27,7 @@ import {
   DEFAULT_LINTER_CONFIG,
   type DocumentListEntry,
   type DocumentRereadSuccess,
+  encodeHrefPathSegment,
   type HeadingEntry,
   type InlineAssetMediaKind,
   type LinterConfig,
@@ -37,6 +38,7 @@ import {
   type ProblemType,
   parseFrontmatterRecord,
   readFmMap,
+  resolveName,
   scanHeadingLine,
   stripFrontmatter,
   type ValidationDiagnostic,
@@ -78,7 +80,6 @@ import {
 } from './conflict-errors.ts';
 import { toContentDivergenceWarning } from './content-divergence-gate.ts';
 import { recordContributor } from './contributor-tracker.ts';
-import type { ResolvedSemanticConfig, SemanticSearchService } from './embeddings/index.ts';
 import {
   FrontmatterMalformedError,
   frontmatterRefusalDetail,
@@ -121,9 +122,11 @@ import {
   REFUSAL_OUTCOMES,
 } from './agent-write-outcome.ts';
 import {
+  applyGitPageRenameMap,
   applyRenameMap,
   BacklinkIndexRequiredError,
   buildRenameMap,
+  type GitPageRenameRewrite,
   ManagedRenameDestinationExistsError,
   ManagedRenameInvalidRequestError,
   ManagedRenameMissingDocumentError,
@@ -206,6 +209,13 @@ import { tracedMkdirSync, tracedRenameSync, tracedWriteFileSync } from './fs-tra
 import { withParentLock } from './git-handle.ts';
 import { isPathTrackedInGit } from './git-tracked-paths.ts';
 import {
+  type AgentHeadingLinkWriter,
+  agentWriterActor,
+  createAgentHeadingLinkFollower,
+  type MissingHeadingLinks,
+} from './gitquire/agent-heading-links.ts';
+import type { GitMoveLinkRewriter, GitPageRenamesResult } from './gitquire/git-heading-renames.ts';
+import {
   AGENT_SESSION_CAPACITY_DETAIL,
   AGENT_SESSION_CAPACITY_EXTENSIONS,
   AGENT_SESSION_CAPACITY_TITLE,
@@ -238,15 +248,10 @@ import { createLocalOpRoutes } from './http/local-op-routes.ts';
 import { createMetricsRoutes } from './http/metrics-routes.ts';
 import { getRequestId } from './http/request-id.ts';
 import { withValidation } from './http/request-validation.ts';
-import { createSeedRoutes } from './http/seed-routes.ts';
-import { createShareRoutes } from './http/share-routes.ts';
 import { successResponse } from './http/success-response.ts';
 import { createSyncRoutes } from './http/sync-routes.ts';
 import { createSystemActionsRoutes } from './http/system-actions-routes.ts';
-import {
-  createWorkspaceToolsRoutes,
-  type GeneratedIndexSettingsStatus,
-} from './http/workspace-tools-routes.ts';
+import { createWorkspaceToolsRoutes } from './http/workspace-tools-routes.ts';
 import {
   buildIngressPolicy,
   type IngressPolicy,
@@ -261,7 +266,6 @@ import {
   projectWriteAdvisoryLinks,
   type WriteLinkAdvisoryProjection,
 } from './link-advisory-policy.ts';
-import type { GuardedFetch } from './link-preview/metadata.ts';
 import {
   checkLocalOpSecurity as checkLocalOpSecurityBase,
   createConcurrencyGuard,
@@ -280,8 +284,11 @@ import {
   withManagedRenameRecovery,
 } from './managed-rename-journal.ts';
 import {
+  countLinksToHeading,
   createWikiRenameContext,
   type HeadingRename,
+  type HeadingRenameOptions,
+  headingRenameCommitSubject,
   rewriteAssetReferencesForRename,
   rewriteHeadingLinks,
   rewriteWikiLinksForRenameMap,
@@ -304,7 +311,7 @@ import type { PairedWriteOrigin } from './server-observers.ts';
 import { createAssetService } from './services/assets.ts';
 import { createFileOpsService, DuplicateNameExhaustedError } from './services/file-ops.ts';
 import { createSearchService } from './services/search.ts';
-import { SERVICE_WRITER, type ShadowRef } from './shadow-repo.ts';
+import { GQ_GENERATOR_WRITER, SERVICE_WRITER, type ShadowRef } from './shadow-repo.ts';
 import {
   createSyncCredentialConfigResolver,
   readDeclaredGitHubHosts,
@@ -1218,8 +1225,6 @@ interface ApiExtensionBaseOptions {
   contentDir: string;
   assertContentPath?: (path: string) => void;
   assertContentSubtree?: (path: string) => void;
-  getGeneratedIndexSettingsStatus?: () => GeneratedIndexSettingsStatus;
-  setGeneratedIndexEnabled?: (enabled: boolean) => Promise<GeneratedIndexSettingsStatus>;
   serverInstanceId: string;
   getFileIndex: () => ReadonlyMap<string, FileIndexEntry>;
   getAttachmentFolderPath?: () => string;
@@ -1257,10 +1262,6 @@ interface ApiExtensionBaseOptions {
   localOpCliArgs?: string[];
   authStreamHeartbeatMs?: number;
   projectDir?: string;
-  linkPreviewFetch?: GuardedFetch;
-  getLinkPreviewsEnabled?: () => boolean;
-  resolveGitHubToken?: (host: string) => Promise<string | null>;
-  githubReferenceFetch?: typeof fetch;
   getConfigDiagnostics?: () => ConfigDiagnosticsReport;
   resolveEmbed?: (basename: string, sourcePath: string) => string | null;
   getBridgeLossReporter?: () => BridgeDeriveLossReporter | undefined;
@@ -1281,10 +1282,6 @@ interface ApiExtensionBaseOptions {
   recentlyRemovedDocs?: RecentlyRemovedDocs;
   serializeDoc?: (docName: string) => string | null;
   evictManagedArtifactLkg?: (docName: string) => void;
-  semanticSearch?: SemanticSearchService;
-  getSemanticSimilarityFloor?: () => number | undefined;
-  embeddingsSecretsFile?: string;
-  readSemanticProviderConfig?: () => ResolvedSemanticConfig;
   getLinterBaseConfig?: () => LinterConfig;
   getLinkAdvisoryPolicy: () => LinkAdvisoryPolicy;
   getProjectConfigEpoch: () => number;
@@ -1645,6 +1642,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
   nativeApi: NativeApiHandle;
   localApi: LocalApiDispatch;
   shutdownLocalOps(): Promise<void>;
+  gitMoveLinkRewriter: GitMoveLinkRewriter;
 } {
   const { takeInPaths, takeInFolder } = options;
   const { durabilityState } = options;
@@ -1676,8 +1674,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     hocuspocus,
     sessionManager,
     contentDir,
-    getGeneratedIndexSettingsStatus,
-    setGeneratedIndexEnabled,
     serverInstanceId,
     getFileIndex,
     getAttachmentFolderPath,
@@ -1729,17 +1725,9 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     recentlyRemovedDocs,
     serializeDoc,
     evictManagedArtifactLkg,
-    semanticSearch,
-    getSemanticSimilarityFloor,
-    embeddingsSecretsFile,
-    readSemanticProviderConfig,
     getLinterBaseConfig,
     getLinkAdvisoryPolicy,
     getProjectConfigEpoch,
-    linkPreviewFetch,
-    getLinkPreviewsEnabled,
-    resolveGitHubToken,
-    githubReferenceFetch,
     getConfigDiagnostics,
   } = options;
   const docNoticeLedger = options.docNotices;
@@ -2782,17 +2770,32 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     return renamedAssets;
   }
 
-  async function headingRenameScanSet(
+  function headingRenameScanSet(
     targetDocName: string,
     docNames: readonly string[],
   ): Promise<ReadonlySet<string>> {
+    return renameScanSet([targetDocName], docNames);
+  }
+
+  async function renameScanSet(
+    targetDocNames: readonly string[],
+    docNames: readonly string[],
+    linksByWikiTarget?: (wikiTargets: readonly string[]) => boolean,
+  ): Promise<ReadonlySet<string>> {
     if (!derivedDocumentIndex) return new Set(docNames);
     const scan = new Set<string>(hocuspocus.documents.keys());
-    for (const entry of await derivedDocumentIndex.getBacklinks(targetDocName)) {
-      scan.add(entry.source);
+    for (const targetDocName of targetDocNames) {
+      for (const entry of await derivedDocumentIndex.getBacklinks(targetDocName)) {
+        scan.add(entry.source);
+      }
     }
     const inventory = await derivedDocumentIndex.getRenameSourceInventory();
     const indexed = new Map(inventory.map((entry) => [entry.docName, entry.indexedMtimeMs]));
+    if (linksByWikiTarget) {
+      for (const { docName, wikiTargets } of inventory) {
+        if (linksByWikiTarget(wikiTargets)) scan.add(docName);
+      }
+    }
     const unchecked = docNames.filter((docName) => !scan.has(docName));
     for (let offset = 0; offset < unchecked.length; offset += 128) {
       const batch = unchecked.slice(offset, offset + 128);
@@ -2814,23 +2817,35 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
 
   async function _performHeadingRename(
     rename: HeadingRename,
+    options: HeadingRenameOptions = {},
   ): Promise<{ rewrittenDocs: ManagedRenameRewrittenDoc[] }> {
+    const includeSourcePage = options.includeSourcePage === true;
+    const rewriteOptions = { includeSourcePage };
     return runSerialized(async () =>
       withSpan(
         'rename.executeHeadingRewrites',
-        { attributes: { 'rename.kind': 'heading' } },
+        {
+          attributes: {
+            'rename.kind': 'heading',
+            'rename.origin': options.origin ?? 'editor',
+            'rename.include_source_page': includeSourcePage,
+          },
+        },
         async (span) => {
           const docNames = [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b));
           const lookup = buildProjectWikiLinkLookup(docNames);
-          const scanSet = await headingRenameScanSet(rename.docName, docNames);
+          const scanSet = new Set(await headingRenameScanSet(rename.docName, docNames));
+          if (includeSourcePage) scanSet.add(rename.docName);
           const candidates: string[] = [];
           for (const docName of docNames) {
             if (!scanSet.has(docName)) continue;
-            if (docName === rename.docName) continue;
+            if (docName === rename.docName && !includeSourcePage) continue;
             if (isPersistenceExcludedDoc(docName) || isDocNameContentExcluded(docName)) continue;
             const content = readCurrentDocumentContent(docName);
             if (typeof content !== 'string') continue;
-            if (rewriteHeadingLinks(content, docName, rename, lookup).rewrites > 0) {
+            if (
+              rewriteHeadingLinks(content, docName, rename, lookup, rewriteOptions).rewrites > 0
+            ) {
               candidates.push(docName);
             }
           }
@@ -2848,7 +2863,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             );
             const content = readCurrentDocumentContent(docName);
             if (typeof content !== 'string') continue;
-            const rewritten = rewriteHeadingLinks(content, docName, rename, lookup);
+            const rewritten = rewriteHeadingLinks(content, docName, rename, lookup, rewriteOptions);
             if (rewritten.rewrites === 0) continue;
             pending.push({ docName, ...rewritten });
           }
@@ -2863,7 +2878,13 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             if (document) {
               document.transact(() => {
                 const ytext = document.getText('source');
-                result = rewriteHeadingLinks(ytext.toString(), entry.docName, rename, lookup);
+                result = rewriteHeadingLinks(
+                  ytext.toString(),
+                  entry.docName,
+                  rename,
+                  lookup,
+                  rewriteOptions,
+                );
                 if (result.rewrites === 0) return;
                 composeAndWriteRawBody(document, result.markdown, 'managed-rename', false);
               }, MANAGED_RENAME_ORIGIN);
@@ -2871,7 +2892,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
               const latest = readCurrentDocumentContent(entry.docName);
               result =
                 typeof latest === 'string'
-                  ? rewriteHeadingLinks(latest, entry.docName, rename, lookup)
+                  ? rewriteHeadingLinks(latest, entry.docName, rename, lookup, rewriteOptions)
                   : { markdown: '', rewrites: 0 };
             }
             if (result.rewrites === 0) continue;
@@ -2886,6 +2907,158 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
           await recordDerivedMutationsBestEffort(derivedMutations, 'heading-rename');
           span.setAttribute('rename.rewrite_count', rewrittenDocs.length);
           return { rewrittenDocs };
+        },
+      ),
+    );
+  }
+
+  function contentAssetExists(assetPath: string): boolean {
+    try {
+      return existsSync(resolveContentEntryPath(contentDir, 'folder', assetPath));
+    } catch {
+      return false;
+    }
+  }
+
+  async function _performGitPageRenames(
+    renames: readonly RenamedDocMapping[],
+    shouldStop: () => boolean = () => false,
+  ): Promise<GitPageRenamesResult> {
+    return runSerialized(async () =>
+      withSpan(
+        'rename.executeGitPageRewrites',
+        { attributes: { 'rename.kind': 'git-page', 'rename.affected_docs': renames.length } },
+        async (span) => {
+          const docNames = [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b));
+          const present = new Set(docNames);
+          const fromNames = new Set(renames.map(({ fromDocName }) => fromDocName));
+          const pairs = renames.filter(
+            ({ fromDocName, toDocName }) =>
+              fromDocName !== toDocName &&
+              present.has(toDocName) &&
+              !present.has(fromDocName) &&
+              !fromNames.has(toDocName),
+          );
+          if (pairs.length === 0) {
+            return { appliedRenames: [], rewrittenDocs: [], skippedInConflict: [] };
+          }
+          const movedFrom = new Map(
+            pairs.map(({ fromDocName, toDocName }) => [toDocName, fromDocName]),
+          );
+          const wikiContext = createWikiRenameContext(
+            docNames.map((docName) => movedFrom.get(docName) ?? docName),
+            buildRenameMap(
+              pairs.map(({ fromDocName, toDocName }) => ({ from: fromDocName, to: toDocName })),
+            ),
+          );
+          const targets = {
+            pageExists: (docName: string) =>
+              resolveName(wikiContext.after.pages, docName) !== undefined,
+            pageDestination: (oldTarget: string) => {
+              const before = resolveName(wikiContext.before.pages, oldTarget);
+              if (before === undefined) return null;
+              const destination = wikiContext.renames.get(before) ?? before;
+              return resolveName(wikiContext.after.pages, destination) !== undefined
+                ? destination
+                : null;
+            },
+            assetExists: contentAssetExists,
+          };
+          const needles = new Set<string>();
+          for (const { fromDocName } of pairs) {
+            const leaf = posix.basename(fromDocName).toLowerCase();
+            needles.add(leaf);
+            needles.add(encodeHrefPathSegment(leaf).toLowerCase());
+          }
+          const mayLinkToMovedPage = (content: string): boolean => {
+            const lower = content.toLowerCase();
+            for (const needle of needles) if (lower.includes(needle)) return true;
+            return rewriteWikiLinksForRenameMap(content, wikiContext).rewrites > 0;
+          };
+          const rewrite = (docName: string, content: string) =>
+            applyGitPageRenameMap(content, docName, movedFrom.get(docName), wikiContext, targets);
+          const scanSet = new Set(
+            await renameScanSet(
+              pairs.flatMap(({ fromDocName, toDocName }) => [fromDocName, toDocName]),
+              docNames,
+              (wikiTargets) =>
+                wikiTargets.some(
+                  (target) => wikiLinkRenameDestination(target, wikiContext) !== null,
+                ),
+            ),
+          );
+          for (const docName of movedFrom.keys()) scanSet.add(docName);
+          const candidates: string[] = [];
+          for (const docName of docNames) {
+            if (shouldStop()) break;
+            if (!scanSet.has(docName)) continue;
+            if (isPersistenceExcludedDoc(docName) || isDocNameContentExcluded(docName)) continue;
+            const content = readCurrentDocumentContent(docName);
+            if (typeof content !== 'string') continue;
+            if (!movedFrom.has(docName) && !mayLinkToMovedPage(content)) continue;
+            if (rewrite(docName, content).rewrites > 0) candidates.push(docName);
+          }
+          const skippedInConflict: string[] = [];
+          const pending: string[] = [];
+          for (const docName of candidates) {
+            if (shouldStop()) break;
+            if (conflicts.findByDocName(docName) !== undefined) {
+              skippedInConflict.push(docName);
+              continue;
+            }
+            await reconcileDiskBeforeAgentWrite(
+              durabilityState,
+              hocuspocus,
+              docName,
+              contentDir,
+              undefined,
+              getBridgeLossReporter?.(),
+              conflicts,
+              mergeHistory,
+            );
+            if (conflicts.findByDocName(docName) !== undefined) {
+              skippedInConflict.push(docName);
+              continue;
+            }
+            pending.push(docName);
+          }
+          span.setAttribute('rename.rewrite_candidates', pending.length);
+
+          const rewrittenDocs: ManagedRenameRewrittenDoc[] = [];
+          const derivedMutations: DerivedDocumentIndexMutation[] = [];
+          const appliedFrom = new Set<string>();
+          for (const docName of pending) {
+            if (shouldStop()) break;
+            const document = hocuspocus.documents.get(docName);
+            let result: GitPageRenameRewrite = {
+              markdown: '',
+              rewrites: 0,
+              renamedFrom: new Set(),
+            };
+            if (document) {
+              document.transact(() => {
+                result = rewrite(docName, document.getText('source').toString());
+                if (result.rewrites === 0) return;
+                composeAndWriteRawBody(document, result.markdown, 'managed-rename', false);
+              }, MANAGED_RENAME_ORIGIN);
+            } else {
+              const latest = readCurrentDocumentContent(docName);
+              if (typeof latest === 'string') result = rewrite(docName, latest);
+            }
+            if (result.rewrites === 0) continue;
+            writeManagedRenameDocumentToDisk(docName, result.markdown, document);
+            derivedMutations.push({
+              kind: 'link-rewrite',
+              documentName: docName,
+              markdown: result.markdown,
+            });
+            rewrittenDocs.push({ docName, rewrites: result.rewrites });
+            for (const from of result.renamedFrom) appliedFrom.add(from);
+          }
+          await recordDerivedMutationsBestEffort(derivedMutations, 'git-page-rename');
+          span.setAttribute('rename.rewrite_count', rewrittenDocs.length);
+          const appliedRenames = pairs.filter(({ fromDocName }) => appliedFrom.has(fromDocName));
+          return { appliedRenames, rewrittenDocs, skippedInConflict };
         },
       ),
     );
@@ -3664,9 +3837,10 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     actor: RenameAttributionActor,
     defaultSummarySubject: string,
     entries: readonly RenameAttributionEntry[],
-    options: { context: string; onAnonymous?: () => void },
+    options: { context: string; onAnonymous?: () => void; countWrite?: boolean },
   ): SummaryResponse | undefined {
     if (entries.length === 0) return undefined;
+    const countWrite = options.countWrite ?? true;
     switch (actor.kind) {
       case 'agent': {
         const agentProvidedSummary = actor.summary.kind === 'value';
@@ -3690,8 +3864,10 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             i === 0 ? fields.stored : undefined,
           );
         }
-        incrementAgentWriteCalls();
-        countNormalizedSummary(effectiveNormalized, !agentProvidedSummary);
+        if (countWrite) {
+          incrementAgentWriteCalls();
+          countNormalizedSummary(effectiveNormalized, !agentProvidedSummary);
+        }
         for (const { docName } of entries) {
           flushDocToGit(docName, 'rename-path');
         }
@@ -3711,7 +3887,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             i === 0 ? fields.stored : undefined,
           );
         }
-        countNormalizedSummary(actor.summary, false);
+        if (countWrite) countNormalizedSummary(actor.summary, false);
         for (const { docName } of entries) {
           flushDocToGit(docName, 'rename-path');
         }
@@ -3727,6 +3903,61 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
         );
       }
     }
+  }
+
+  async function countMissingHeadingLinks(
+    docName: string,
+    slugs: readonly string[],
+  ): Promise<MissingHeadingLinks> {
+    if (slugs.length === 0) return { headings: [], pages: 0 };
+    const docNames = [...getFileIndex().keys()].sort((a, b) => a.localeCompare(b));
+    const scanSet = await headingRenameScanSet(docName, docNames);
+    const sources = docNames.filter((source) => source !== docName && scanSet.has(source));
+    if (sources.length === 0) return { headings: [], pages: 0 };
+    const lookup = buildProjectWikiLinkLookup(docNames);
+    const counts = new Map(slugs.map((slug) => [slug, { links: 0, pages: 0 }]));
+    const pagesWithMissing = new Set<string>();
+    for (const source of sources) {
+      if (isPersistenceExcludedDoc(source) || isDocNameContentExcluded(source)) continue;
+      const content = readCurrentDocumentContent(source);
+      if (typeof content !== 'string') continue;
+      for (const slug of slugs) {
+        const links = countLinksToHeading(content, source, docName, slug, lookup);
+        const count = counts.get(slug);
+        if (links === 0 || count === undefined) continue;
+        count.links += links;
+        count.pages += 1;
+        pagesWithMissing.add(source);
+      }
+    }
+    return {
+      headings: slugs.flatMap((slug) => {
+        const count = counts.get(slug);
+        return count && count.links > 0 ? [{ slug, ...count }] : [];
+      }),
+      pages: pagesWithMissing.size,
+    };
+  }
+
+  const followAgentHeadingRenames = createAgentHeadingLinkFollower({
+    performHeadingRename: _performHeadingRename,
+    recordHeadingRenameWrite: (rename, rewrittenDocNames, actor, origin) => {
+      const subject = headingRenameCommitSubject(rename, origin);
+      attributeRenameWriteToActor(
+        { ...actor, summary: normalizeSummary(undefined) },
+        subject,
+        rewrittenDocNames.map((docName) => ({ docName, subject })),
+        { context: 'agentHeadingRename', countWrite: false },
+      );
+      void commitOkArtifactWrite('agent-heading-rename');
+    },
+    countMissingHeadingLinks,
+    displayPath: docNameToRelativePath,
+    warn: (fields, message) => log.warn(fields, message),
+  });
+
+  function agentHeadingLinkActor(writer: AgentHeadingLinkWriter): RenameAttributionActor {
+    return agentWriterActor(writer, buildAgentActor(writer));
   }
 
   function okArtifactKey(
@@ -3759,6 +3990,23 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
       summaryFields.stored,
       previousPaths,
     );
+  }
+
+  async function commitGitMoveLinkRewrites(
+    entries: readonly RenameAttributionEntry[],
+  ): Promise<void> {
+    if (entries.length === 0) return;
+    for (const entry of entries) {
+      recordContributor(
+        entry.docName,
+        GQ_GENERATOR_WRITER.id,
+        GQ_GENERATOR_WRITER.name,
+        GQ_GENERATOR_WRITER.id,
+        entry.subject,
+      );
+      flushDocToGit(entry.docName, 'git-move-links');
+    }
+    await commitOkArtifactWrite('git-move-links');
   }
 
   type GqArtifactFlush = 'flushed' | 'unavailable' | 'failed';
@@ -3843,6 +4091,8 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
 
         let disposeEffectCapture: (() => void) | undefined;
         let writtenThrough: WrittenThrough | undefined;
+        let agentWriteBefore = '';
+        let agentWriteAfter = '';
         try {
           const icon = iconFromClientName(clientName);
           const color = AGENT_ICON_COLORS[icon] ?? colorFromSeed(colorSeed ?? agentId);
@@ -3862,6 +4112,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             clientName,
           );
           agentWritePreDrain(session.dc.document, `${content}\n`, 'append');
+          agentWriteBefore = session.dc.document.getText('source').toString();
           session.dc.document.transact(() => {
             const beforeBlocks = snapshotBlocks(session.dc.document);
             applyAgentMarkdownWrite(
@@ -3887,6 +4138,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
               ...(changedBlocks !== undefined ? { changedBlocks } : {}),
             });
           }, session.origin);
+          agentWriteAfter = session.dc.document.getText('source').toString();
           writtenThrough = writtenThroughOf(session.dc.document);
           durabilityState.markAgentWriteStore(docName);
           recordContributor(
@@ -3917,11 +4169,28 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
         flushDocToDisk(docName, 'agent-write');
         onAgentWrite?.();
 
+        const headingLinkWarnings = await followAgentHeadingRenames({
+          docName,
+          before: agentWriteBefore,
+          after: agentWriteAfter,
+          actor: agentHeadingLinkActor({
+            writerId: agentId,
+            displayName: agentName,
+            colorSeed,
+            clientName,
+            clientVersion,
+            label,
+          }),
+        });
         const agentWriteWarning = buildReconcileWarning(agentWriteReconcile);
+        const agentWriteWarnings: AdvisoryWarning[] = [
+          ...(agentWriteWarning ? [agentWriteWarning] : []),
+          ...headingLinkWarnings,
+        ];
         const agentWriteBody = {
           timestamp,
           ...(summaryResponse ? { summary: summaryResponse } : {}),
-          ...(agentWriteWarning ? { warnings: [agentWriteWarning] } : {}),
+          ...(agentWriteWarnings.length > 0 ? { warnings: agentWriteWarnings } : {}),
         };
         const agentWriteOutcome = outcomeOfSavedWrite(agentWriteReconcile, flushOutcome);
         if (agentWriteOutcome.outcome === 'both-kept') {
@@ -4081,6 +4350,8 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
           summaryResponse?: SummaryResponse;
           warnings: AdvisoryWarning[];
           diverged: boolean;
+          before: string;
+          after: string;
         }
 
         const results: (BatchResult | undefined)[] = new Array(body.docs.length);
@@ -4164,6 +4435,8 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                   clientName,
                 );
                 agentWritePreDrain(session.dc.document, entry.markdown, entry.position ?? 'append');
+                const entryBefore = session.dc.document.getText('source').toString();
+                let entryAfter = entryBefore;
                 try {
                   session.dc.document.transact(() => {
                     const beforeBlocks = snapshotBlocks(session.dc.document);
@@ -4189,11 +4462,9 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                       ...(changedBlocks !== undefined ? { changedBlocks } : {}),
                     });
                   }, session.origin);
+                  entryAfter = session.dc.document.getText('source').toString();
                   writtenThroughByDoc.set(resolvedDocName, writtenThroughOf(session.dc.document));
-                  writtenSourceByDoc.set(
-                    resolvedDocName,
-                    session.dc.document.getText('source').toString(),
-                  );
+                  writtenSourceByDoc.set(resolvedDocName, entryAfter);
                   durabilityState.markAgentWriteStore(resolvedDocName);
                 } finally {
                   disposeEntryEffectCapture();
@@ -4226,6 +4497,8 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                   summaryResponse,
                   warnings,
                   diverged: writeDivergence !== undefined,
+                  before: entryBefore,
+                  after: entryAfter,
                 });
               } catch (e) {
                 results[i] = classifyEntryFailure(resolvedDocName, e);
@@ -4272,6 +4545,19 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                 };
                 continue;
               }
+              const headingLinkWarnings = await followAgentHeadingRenames({
+                docName: p.docName,
+                before: p.before,
+                after: p.after,
+                actor: agentHeadingLinkActor({
+                  writerId: agentId,
+                  displayName: agentName,
+                  colorSeed,
+                  clientName,
+                  clientVersion,
+                  label,
+                }),
+              });
               const writtenSource =
                 hocuspocus.documents.get(p.docName)?.getText('source').toString() ??
                 writtenSourceByDoc.get(p.docName) ??
@@ -4282,7 +4568,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                 p.docName,
                 linkPolicy.suppressLogLinkAdvisories,
               );
-              const warnings = [...p.warnings, ...linkAdvisory.warnings];
+              const warnings = [...p.warnings, ...headingLinkWarnings, ...linkAdvisory.warnings];
               results[p.index] = {
                 status: 'written',
                 docName: p.docName,
@@ -4532,8 +4818,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     getAllFilesIndex,
     getFileIndexGeneration,
     getSearchMaxEntries,
-    semanticSearch,
-    getSemanticSimilarityFloor,
     ready,
     parseFrontmatterDoc,
   });
@@ -4698,10 +4982,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     isRoutePeerAdmitted,
     isAllowedWorkspaceHostHeader,
     getPrincipal,
-    semanticSearch,
-    readSemanticProviderConfig,
-    embeddingsSecretsFile,
-    getFileIndex,
     shadowRef,
     getCurrentBranch,
     getReportedBranch,
@@ -4724,28 +5004,12 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     localTargetInventory: linkedLocalTargetInventory,
   });
   const lintWriteRoutes = createLintWriteRoutes({
-    conflicts,
     contentDir,
     projectDir,
     signalLintConfigChanged,
     getLinterBaseConfig,
     unmatchedGlobProblems,
     signalChannel,
-    requireNonEmptyDocName,
-    resolveAlias,
-    getPrincipal,
-    resolveDocFilePath,
-    summaryResponseFields,
-    sessionManager,
-    options,
-    agentPresenceBroadcaster,
-    buildAgentActor,
-    flushDiskAndDetectOutcome,
-    markAgentWriteStore: (docName) => durabilityState.markAgentWriteStore(docName),
-    respondPersistenceFailure,
-    respondStaleExternalWrite,
-    flushDocToDisk,
-    log,
   });
   const historyRoutes = createHistoryRoutes({
     contentRoot,
@@ -4759,19 +5023,9 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     docTreePathCandidates,
   });
   const workspaceToolsRoutes = createWorkspaceToolsRoutes({
-    contentDir,
-    projectDir,
     homeDirOverride,
     savedThemeLockTimeoutMs,
-    log,
     searchService,
-    linkPreviewFetch,
-    getLinkPreviewsEnabled,
-    declaredGitHubHosts,
-    resolveGitHubToken,
-    githubReferenceFetch,
-    getGeneratedIndexSettingsStatus,
-    setGeneratedIndexEnabled,
   });
   const docNoticeRoutes = createDocNoticeRoutes({
     docNotices: options.docNotices ?? null,
@@ -4790,18 +5044,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     serializeDoc,
     setBatchInProgress,
   });
-  const shareRoutes = createShareRoutes({
-    declaredGitHubHosts,
-    projectDir,
-    contentDir,
-    log,
-    checkLocalOpSecurity,
-    localOpCliArgs,
-    localOpGuard,
-    getSyncEngine,
-    resolveCredentialConfig: resolveSyncCredentialConfig,
-    toGitRelativePath,
-  });
+
   const gitRoutes = createGitRoutes({
     projectDir,
     contentDir,
@@ -4823,9 +5066,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     localOpGuard,
     getSyncEngine,
     authStreamHeartbeatMs,
-    embeddingsSecretsFile,
-    readSemanticProviderConfig,
-    semanticSearch,
   });
   const fileOpsRoutes = createFileOpsRoutes({
     takeInPaths,
@@ -4855,10 +5095,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     _performManagedRenameForDocs,
     _performHeadingRename,
     isValidRelativeContentPath,
-  });
-  const seedRoutes = createSeedRoutes({
-    contentDir,
-    checkLocalOpSecurity,
   });
   const systemActionsRoutes = createSystemActionsRoutes({
     checkLocalOpSecurity,
@@ -4934,7 +5170,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     flushDocToGit,
     flushGitCommit,
     commitOkArtifactWrite,
-    isSafeDocName,
     shadowRef,
     getPrincipal,
     contentRoot,
@@ -4943,6 +5178,8 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     docTreePathCandidates,
     stripDefaultPathTruncation,
     renameAttributionCounter,
+    followAgentHeadingRenames,
+    agentHeadingLinkActor,
   });
   const testRoutes = createTestRoutes({
     agentPresence: agentPresenceBroadcaster,
@@ -4981,11 +5218,9 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     workspaceToolsRoutes,
     syncRoutes,
     docNoticeRoutes,
-    shareRoutes,
     gitRoutes,
     localOpRoutes,
     fileOpsRoutes,
-    seedRoutes,
     systemActionsRoutes,
     folderTemplateRoutes,
   ];
@@ -5060,6 +5295,11 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     },
     nativeApi,
     localApi,
+    gitMoveLinkRewriter: {
+      performPageRenames: _performGitPageRenames,
+      performHeadingRename: _performHeadingRename,
+      commitLinkRewrites: commitGitMoveLinkRewrites,
+    },
     shutdownLocalOps: async () => {
       closingMutations = true;
       const results = await Promise.allSettled([...pendingMutations, localOpRoutes.shutdown()]);

@@ -8,7 +8,7 @@ import {
 
 describe('globals.css comment stripping', () => {
   test('a `/*` inside a quoted at-rule argument does not open a comment', () => {
-    const css = '@source "../node_modules/streamdown/dist/*.js";\n.target { padding: 0 }\n/* x */';
+    const css = '@source "./**/*.{tsx,ts,jsx,js}";\n.target { padding: 0 }\n/* x */';
     expect(
       blankComments(css).includes('.target { padding: 0 }'),
       'the naive `replace(/\\/\\*[\\s\\S]*?\\*\\//g, "")` opens a comment at the `/*` inside the ' +

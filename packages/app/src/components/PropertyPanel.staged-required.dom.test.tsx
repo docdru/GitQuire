@@ -44,7 +44,6 @@ function configWithSchema(schema: Record<string, unknown> = SCHEMA): LinterConfi
   return {
     enabled: true,
     plugins: {
-      markdownlint: { enabled: false, rules: {} },
       frontmatter: {
         enabled: true,
         schemas: [{ appliesTo: '**', file: 'doc.json', schema }],

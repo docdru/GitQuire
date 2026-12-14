@@ -60,15 +60,14 @@ export interface DeriveLossDetectOptions {
   baselineFullMd: string;
 }
 
-export const DERIVE_LOSS_SITE_AGENT_UNDO = 'agent-undo-derive';
 export const DERIVE_LOSS_SITE_FILE_WATCHER_INTAKE = 'file-watcher-intake';
 export const DERIVE_LOSS_SITE_AGENT_WRITE_INTAKE = 'agent-write-intake';
 
 export type BridgeDeriveLossReporter = (
   docName: string,
   obs: DeriveLossObservation,
-  writerId?: string | null,
-  site?: string,
+  writerId: string | null,
+  site: string,
 ) => void;
 
 export interface BridgeDeriveLossReporterDeps {
@@ -81,7 +80,7 @@ export interface BridgeDeriveLossReporterDeps {
 export function createBridgeDeriveLossReporter(
   deps: BridgeDeriveLossReporterDeps,
 ): BridgeDeriveLossReporter {
-  return (docName, obs, writerId = null, site = DERIVE_LOSS_SITE_AGENT_UNDO) => {
+  return (docName, obs, writerId, site) => {
     const dropped = detectPairedIntakeLoss(obs);
     if (dropped.length === 0) return;
     const lostLen = dropped.reduce((n, s) => n + s.length, 0);

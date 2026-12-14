@@ -6,7 +6,6 @@ import {
   BrokenLinkSuppressionSchema,
   currentCliCommandName,
   getAgentCanonicalDescriptors,
-  isAuditEmptyScopeWarning,
   SERVER_TIMEOUT_ERROR_PREFIX,
   SERVER_UNREACHABLE_ERROR_PREFIX,
   UNREADABLE_WARNINGS_TEXT,
@@ -96,7 +95,7 @@ export const previewAttachWarningField = z
 const brokenLinksOutputField = z
   .array(BrokenLinkSchema)
   .describe(
-    'Outbound internal links in the just-written doc that do not resolve. Always present — `[]` means every link resolves UNLESS `brokenLinkSuppression` is also present, in which case a project policy withheld findings, or `warnings` carries `link-check-deferred`, in which case the links were not checked because the server is still starting or busy with other writes. A withholding that arrives in a shape this build cannot validate is dropped rather than relayed, so `brokenLinkSuppression` stays absent even though findings were withheld. The `audit` tool is the surface that discloses that case, through its `warnings`. Each: `{ href (as written), resolvedTo (the docName or content-root file path it pointed at, or null), reason: "no-such-doc" | "no-such-file" | "unresolvable" | "excluded" }`. `excluded` means the file exists on disk but a .gitignore or .okignore rule keeps it out of the project; a `!` rule in .okignore re-includes it or its folder. Report-only — the write landed regardless; fix in a follow-up edit.',
+    'Outbound internal links in the just-written doc that do not resolve. Always present — `[]` means every link resolves UNLESS `brokenLinkSuppression` is also present, in which case a project policy withheld findings, or `warnings` carries `link-check-deferred`, in which case the links were not checked because the server is still starting or busy with other writes. A withholding that arrives in a shape this build cannot validate is dropped rather than relayed, so `brokenLinkSuppression` stays absent even though findings were withheld. Each: `{ href (as written), resolvedTo (the docName or content-root file path it pointed at, or null), reason: "no-such-doc" | "no-such-file" | "unresolvable" | "excluded" }`. `excluded` means the file exists on disk but a .gitignore or .okignore rule keeps it out of the project; a `!` rule in .okignore re-includes it or its folder. Report-only — the write landed regardless; fix in a follow-up edit.',
   );
 
 const brokenLinkSuppressionOutputField = BrokenLinkSuppressionSchema.optional().describe(
@@ -121,7 +120,7 @@ export const documentResultBaseShape = {
     .min(1)
     .optional()
     .describe(
-      "Advisory entries discriminated by `kind`. Write-integrity kinds — `content-divergence` (converged Y.Text didn't byte-match what you composed) and `disk-edit-reconciled` (an out-of-band disk edit was folded in before your write) — mean re-read the doc. The renderability kind `mermaid-parse-error` means the write landed but that fence will not render — fix it and re-edit. `link-check-deferred` means links were not checked because the server is still starting or busy with other writes — that doc is re-checked only by a later write or edit of it, or an `audit`, which can time out until startup finishes.",
+      'Advisory entries discriminated by `kind`. Write-integrity kinds — `content-divergence` (converged Y.Text didn\'t byte-match what you composed) and `disk-edit-reconciled` (an out-of-band disk edit was folded in before your write) — mean re-read the doc. The renderability kind `mermaid-parse-error` means the write landed but that fence will not render — fix it and re-edit. `link-check-deferred` means links were not checked because the server is still starting or busy with other writes — that doc is re-checked only by a later write or edit of it, or by `links({ kind: "dead" })` once startup finishes.',
     ),
   brokenLinks: brokenLinksOutputField,
   brokenLinkSuppression: brokenLinkSuppressionOutputField,
@@ -589,79 +588,4 @@ export function alignWarningCodes(
   return rawCodes.every((code) => known.has(code))
     ? { warnings: text, warningCodes: rawCodes }
     : { warnings: text };
-}
-
-export const AUDIT_FILE_CAP = 10;
-export const AUDIT_FILE_DIAGNOSTIC_CAP = 10;
-
-export const AUDIT_WARNING_CAP = 10;
-
-const ATTRIBUTED_VALIDATION_FAILURE = /^(?:source(?: family)?|validator) "/;
-
-export function capAuditWarnings(warnings: readonly string[]): {
-  shownWarnings: string[];
-  omittedWarningCount: number;
-} {
-  const attributed: string[] = [];
-  const generic: string[] = [];
-  for (const warning of warnings) {
-    (ATTRIBUTED_VALIDATION_FAILURE.test(warning) ? attributed : generic).push(warning);
-  }
-  const shownWarnings = [...attributed, ...generic].slice(0, AUDIT_WARNING_CAP);
-  return {
-    shownWarnings,
-    omittedWarningCount: warnings.length - shownWarnings.length,
-  };
-}
-
-export function degradationBlock(
-  kind: 'Lint' | 'Audit',
-  shown: readonly string[],
-  omitted = 0,
-): string[] {
-  const degraded = shown.filter((warning) => !isAuditEmptyScopeWarning(warning));
-  const total = degraded.length + omitted;
-  if (total === 0) return [];
-  return [
-    `${kind} incomplete — ${total} warning${total === 1 ? '' : 's'} (findings may be partial):`,
-    ...degraded.map((warning) => `  ⚠ ${warning}`),
-    ...(omitted > 0 ? [`  … and ${omitted} more warning${omitted === 1 ? '' : 's'}`] : []),
-  ];
-}
-
-export function zeroFindingsSummary(
-  kind: 'Lint' | 'Audit',
-  fileCount: number,
-  warnings: readonly string[],
-  scope: string,
-): string {
-  if (fileCount === 0 && warnings.some(isAuditEmptyScopeWarning))
-    return `No documents were checked${scope}; this scope contains no admitted documents.`;
-  const documents = `${fileCount} document${fileCount === 1 ? '' : 's'}${scope}`;
-  return warnings.length > 0
-    ? `No problems found across ${documents}, but the ${kind.toLowerCase()} could not fully complete.`
-    : `No problems across ${documents}.`;
-}
-
-export interface FormattableDiagnostic {
-  severity?: string;
-  range?: { start?: { line?: number } };
-  source?: string;
-  code?: string;
-  message?: string;
-}
-
-export function formatDiagnosticLine(d: FormattableDiagnostic): string {
-  const marker = d.severity === 'error' ? '✘' : '⚠';
-  const startLine = d.range?.start?.line;
-  const where = startLine !== undefined ? `line ${startLine + 1}` : 'line ?';
-  const flatId = d.source !== undefined && d.code !== undefined ? `${d.source}/${d.code}` : '?';
-  return `  ${marker} ${where} ${flatId}: ${d.message ?? ''}`.trimEnd();
-}
-
-export function countSummary(errorCount: number, warningCount: number): string {
-  const parts: string[] = [];
-  if (errorCount > 0) parts.push(`${errorCount} error${errorCount === 1 ? '' : 's'}`);
-  if (warningCount > 0) parts.push(`${warningCount} warning${warningCount === 1 ? '' : 's'}`);
-  return parts.length > 0 ? parts.join(', ') : 'no problems';
 }

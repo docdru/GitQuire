@@ -2,7 +2,6 @@ import { mkdirSync, utimesSync, writeFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
-import { okfAdvertisedSchemaMappings } from '@gitquire/core';
 import { commitWip, initShadowRepo, type WriterIdentity } from '@gitquire/server';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { configureTestGitRepository } from '../../../../test-support/configure-git-fixture.test-helper.ts';
@@ -327,50 +326,6 @@ describe('schemas_applicable — read-time schema advertisement', () => {
       frontmatterSchemas: MAPPINGS,
     });
     expect(meta.schemas_applicable).toEqual(['.gitquire/schemas/doc.schema.json']);
-  });
-
-  test('the OKF profile advertises by path, scoped per document', async () => {
-    const project = await bootstrapProject();
-    mkdirSync(resolve(project, 'notes'), { recursive: true });
-    writeFileSync(resolve(project, 'notes', 'concept.md'), '---\ntype: Metric\n---\n');
-    writeFileSync(resolve(project, 'index.md'), '---\nokf_version: "0.2"\n---\n');
-    writeFileSync(resolve(project, 'notes', 'index.md'), '# Notes\n');
-    writeFileSync(resolve(project, 'log.md'), '---\ntype: Log\n---\n');
-
-    const advertise = async (path: string) =>
-      (
-        await enrichPath(path, {
-          projectDir: project,
-          frontmatterSchemas: okfAdvertisedSchemaMappings(undefined),
-        })
-      ).schemas_applicable;
-
-    expect(await advertise('notes/concept.md')).toEqual([
-      '.gitquire/okf/required.schema.json',
-      '.gitquire/okf/recommended.schema.json',
-      '.gitquire/okf/provenance.schema.json',
-      '.gitquire/okf/computation.schema.json',
-    ]);
-    expect(await advertise('index.md')).toEqual(['.gitquire/okf/root-index.schema.json']);
-    expect(await advertise('notes/index.md')).toEqual(['.gitquire/okf/reserved-index.schema.json']);
-    expect(await advertise('log.md')).toBeUndefined();
-  });
-
-  test('a rule switched off stops advertising its schema', async () => {
-    const project = await bootstrapProject();
-    mkdirSync(resolve(project, 'notes'), { recursive: true });
-    writeFileSync(resolve(project, 'notes', 'concept.md'), '---\ntype: Metric\n---\n');
-    const meta = await enrichPath('notes/concept.md', {
-      projectDir: project,
-      frontmatterSchemas: okfAdvertisedSchemaMappings({
-        'frontmatter-provenance': false,
-        'frontmatter-computation': false,
-      }),
-    });
-    expect(meta.schemas_applicable).toEqual([
-      '.gitquire/okf/required.schema.json',
-      '.gitquire/okf/recommended.schema.json',
-    ]);
   });
 
   test('a disabled mapping is not advertised', async () => {

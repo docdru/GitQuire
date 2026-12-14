@@ -8,8 +8,25 @@ import { createTestServer, type TestServer } from './test-harness.ts';
 
 let server: TestServer;
 
+const STATUS_SCHEMA = { type: 'object', properties: { status: { enum: ['ok'] } } };
+
+const SEED_CONFIG = [
+  'contentRules:',
+  '  frontmatter:',
+  '    enabled: true',
+  '    schemas:',
+  '      - file: ".gitquire/schemas/status.schema.json"',
+  '',
+].join('\n');
+
 beforeAll(async () => {
-  server = await createTestServer({ markdownlintEnabled: true });
+  server = await createTestServer({ seedProjectConfigYml: SEED_CONFIG });
+  mkdirSync(join(server.contentDir, '.gitquire', 'schemas'), { recursive: true });
+  writeFileSync(
+    join(server.contentDir, '.gitquire', 'schemas', 'status.schema.json'),
+    JSON.stringify(STATUS_SCHEMA),
+    'utf-8',
+  );
 }, HARNESS_BOOT_TIMEOUT_MS);
 
 afterAll(async () => {
@@ -27,10 +44,10 @@ function api(pathAndQuery: string): string {
   return `http://127.0.0.1:${server.port}${pathAndQuery}`;
 }
 
-function writeCorpus(folder: string, separator: '\t' | ' '): void {
-  const lines = ['# Title', ''];
+function writeCorpus(folder: string, status: 'bad' | 'ok'): void {
+  const lines = ['---', `status: ${status}`, '---', '', '# Title', ''];
   for (let i = 0; i < LINE_COUNT; i += 1) {
-    lines.push(`Paragraph ${i} with${separator}a hard tab and some filler text.`, '');
+    lines.push(`Paragraph ${i} with some filler text.`, '');
   }
   const text = lines.join('\n');
   mkdirSync(folder, { recursive: true });
@@ -43,10 +60,10 @@ async function auditScope(): Promise<Response> {
   return fetch(api(`/api/audit?path=${SCOPE}`));
 }
 
-function parseAudit(body: unknown): { md010: number; fileCount: number } {
+function parseAudit(body: unknown): { invalid: number; fileCount: number } {
   const parsed = ValidationAuditResponseSchema.parse(body);
   return {
-    md010: parsed.files.flatMap((f) => f.diagnostics).filter((d) => d.code === 'MD010').length,
+    invalid: parsed.files.flatMap((f) => f.diagnostics).filter((d) => d.code === 'enum').length,
     fileCount: parsed.fileCount,
   };
 }
@@ -56,12 +73,12 @@ describe('GET /api/audit across a branch switch', () => {
     'an audit issued after a branch switch is never served the pre-switch plane',
     async () => {
       const folder = join(server.contentDir, SCOPE);
-      writeCorpus(folder, '\t');
+      writeCorpus(folder, 'bad');
       let auditBarrier: AuditBarrier | undefined;
       try {
         const before = await fetch(api(`/api/audit?path=${SCOPE}%2Fdoc-0.md`));
         expect(before.status).toBe(200);
-        expect(parseAudit(await before.json()).md010).toBeGreaterThan(0);
+        expect(parseAudit(await before.json()).invalid).toBeGreaterThan(0);
 
         auditBarrier = pauseAuditAtDocument(`${SCOPE}/doc-1.md`);
         const first = auditScope();
@@ -75,13 +92,13 @@ describe('GET /api/audit across a branch switch', () => {
 
         auditBarrier.release();
 
-        writeCorpus(folder, ' ');
+        writeCorpus(folder, 'ok');
 
         const after = await auditScope();
         expect(after.status).toBe(200);
         const afterPlane = parseAudit(await after.json());
         expect(afterPlane.fileCount).toBe(DOC_COUNT);
-        expect(afterPlane.md010).toBe(0);
+        expect(afterPlane.invalid).toBe(0);
 
         const firstRes = await first;
         expect(firstRes.status).toBe(409);

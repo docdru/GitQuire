@@ -140,7 +140,7 @@ exec sleep 60 1>/dev/null 2>/dev/null
     expect(events).toHaveLength(1);
     expect(events[0]?.type).toBe('error');
     if (events[0]?.type === 'error') {
-      expect(events[0].message).toContain('personal access token');
+      expect(events[0].message).toContain('try updating the GitHub CLI');
     }
   });
 });

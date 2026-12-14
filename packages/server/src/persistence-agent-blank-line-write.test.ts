@@ -1,4 +1,4 @@
-import { appendFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
@@ -13,14 +13,9 @@ let server: BootedServer;
 
 beforeAll(async () => {
   contentDir = mkdtempSync(resolve(tmpdir(), 'ok-agent-blank-line-'));
-  writeFileSync(resolve(contentDir, 'lint-target.md'), HEADINGS_WITHOUT_BLANK_LINES, 'utf-8');
   writeFileSync(resolve(contentDir, 'edit-target.md'), HEADINGS_WITHOUT_BLANK_LINES, 'utf-8');
   server = await bootCompositionRig(contentDir);
   await server.ready;
-  appendFileSync(
-    resolve(contentDir, '.gitquire', 'config.yml'),
-    '\ncontentRules:\n  enabled: true\n  markdownlint:\n    enabled: true\n',
-  );
 }, 60_000);
 
 afterAll(async () => {
@@ -35,16 +30,6 @@ function post(path: string, body: Record<string, unknown>) {
     body: JSON.stringify({ agentName: 'blank-line-agent', clientName: 'test', ...body }),
   });
 }
-
-test('lint fix whose only change is blank lines below headings reaches disk', async () => {
-  const res = await post('/api/lint/fix', { docName: 'lint-target' });
-  expect(res.status).toBe(200);
-  const body = (await res.json()) as { fixedCount: number };
-  expect(body.fixedCount).toBeGreaterThan(0);
-  expect(readFileSync(resolve(contentDir, 'lint-target.md'), 'utf-8')).toBe(
-    '# Title\n\nIntro para.\n\n## Section A\n\nBody A.\n\n## Section B\n\nBody B.\n',
-  );
-});
 
 test('agent patch that only inserts a blank line below a heading reaches disk', async () => {
   const res = await post('/api/agent-patch', {

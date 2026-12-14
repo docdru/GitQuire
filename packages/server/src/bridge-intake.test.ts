@@ -8,11 +8,7 @@ import { yXmlFragmentToProseMirrorRootNode } from '@tiptap/y-tiptap';
 import { beforeEach, describe, expect, test } from 'vitest';
 import * as Y from 'yjs';
 import { ROLLBACK_ORIGIN } from './api-extension.ts';
-import {
-  composeAndWriteRawBody,
-  deriveFragmentFromYtext,
-  replaceRawBody,
-} from './bridge-intake.ts';
+import { composeAndWriteRawBody, replaceRawBody } from './bridge-intake.ts';
 import { FILE_WATCHER_ORIGIN } from './external-change.ts';
 import { mdManager, schema } from './md-manager.ts';
 
@@ -433,46 +429,5 @@ describe('replaceRawBody — primitive contract', () => {
       }, ROLLBACK_ORIGIN);
     }).not.toThrow();
     expect(doc.getText('source').toString()).toBe('');
-  });
-});
-
-describe('deriveFragmentFromYtext — primitive contract', () => {
-  let doc: Y.Doc;
-
-  beforeEach(() => {
-    doc = new Y.Doc();
-  });
-
-  test('writes ZERO bytes to Y.Text — distinguishing-feature pin', () => {
-    doc.transact(() => {
-      composeAndWriteRawBody(doc, '# Heading\n\nbody\n', 'file-watcher');
-    }, FILE_WATCHER_ORIGIN);
-
-    let textMutations = 0;
-    const observer = (): void => {
-      textMutations++;
-    };
-    const ytext = doc.getText('source');
-    ytext.observe(observer);
-
-    doc.transact(() => {
-      deriveFragmentFromYtext(doc);
-    }, FILE_WATCHER_ORIGIN);
-
-    ytext.unobserve(observer);
-    expect(textMutations).toBe(0);
-  });
-
-  test('preserves Y.Text bytes verbatim across the call', () => {
-    const seed = '# Heading\n\nbody\n';
-    doc.transact(() => {
-      composeAndWriteRawBody(doc, seed, 'file-watcher');
-    }, FILE_WATCHER_ORIGIN);
-
-    doc.transact(() => {
-      deriveFragmentFromYtext(doc);
-    }, FILE_WATCHER_ORIGIN);
-
-    expect(doc.getText('source').toString()).toBe(seed);
   });
 });

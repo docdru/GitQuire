@@ -1,5 +1,5 @@
 import { detectEmbeddedHostFromBrowser } from '@gitquire/core/constants/embedded-host';
-import { isFrontmatterSchemaAsset, isMarkdownlintJsonConfig } from '@gitquire/core/markdown/lint';
+import { isFrontmatterSchemaAsset } from '@gitquire/core/markdown/lint';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ChevronLeft, PanelRightClose } from 'lucide-react';
@@ -15,7 +15,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react';
 import { createPortal } from 'react-dom';
 import { useGroupRef, usePanelRef } from 'react-resizable-panels';
@@ -36,7 +35,6 @@ import { FolderOverview } from '@/components/FolderOverview';
 import { LargeFileEditorState } from '@/components/LargeFileEditorState';
 import { MountStalledAffordance } from '@/components/MountStalledAffordance';
 import { NothingOpen } from '@/components/NothingOpen';
-import { GqBlobRunnerPage } from '@/components/OkBlobRunnerPage';
 import { PropertyProvider, useProperties } from '@/components/PropertyContext';
 import { paneLabel } from '@/components/pane-icons';
 import { SettingsDialogShell } from '@/components/settings/SettingsDialogShell';
@@ -49,11 +47,7 @@ import {
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { SidebarInset, useSidebar } from '@/components/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import {
-  isBlobRunnerNewTabId,
-  useDocumentContext,
-  useDocumentTransition,
-} from '@/editor/DocumentContext';
+import { useDocumentContext, useDocumentTransition } from '@/editor/DocumentContext';
 import { FindReplaceController } from '@/editor/find-replace/FindReplaceController';
 import { useDocLintConfig } from '@/editor/lint-config-client';
 import { mountPromiseHasResolved } from '@/editor/mount-promise';
@@ -66,7 +60,6 @@ import {
 import { useDocConflict } from '@/hooks/use-conflicts';
 import { useDocumentStats } from '@/hooks/use-document-stats';
 import { useSelectionStats } from '@/hooks/use-selection-stats';
-import { closeAgentDiff, useAgentDiffView } from '@/lib/agent-diff-store';
 import { docNameFromHash, hashFromDocName, isSameHash } from '@/lib/doc-hash';
 import { getInitialDocPanelWidth, writeDocPanelWidth } from '@/lib/doc-panel-width-store';
 import { type DockLayout, dockPaneMinExtent, EMPTY_DOCK_LAYOUT } from '@/lib/dock-layout';
@@ -82,10 +75,6 @@ import type { PaneId } from '@/lib/pane-visibility-store';
 import { ProfilerBoundary } from '@/lib/perf';
 import { moveHostPreservingScroll, observeHostScrollRestore } from '@/lib/preserve-subtree-scroll';
 import { revealEditor, revealEditorBeforeActing } from '@/lib/reveal-editor';
-import {
-  matchesShareReceiveMiss,
-  pendingReceiveNavStore,
-} from '@/lib/share/pending-receive-nav-store';
 import { RIGHT_COLLAPSE_THRESHOLD, resolvePartition } from '@/lib/sidebar-partition';
 import {
   applyToggleAtEveryWidth,
@@ -99,7 +88,6 @@ import { EditorContentOnScreenContext } from '@/lib/use-editor-pane-on-screen';
 import { useSettingsRoute } from '@/lib/use-settings-route';
 import { cn } from '@/lib/utils';
 import { setViewMenuState } from '@/lib/view-menu-state-store';
-import { withViewTransition } from '@/lib/view-transition';
 import { useSyncStatus } from '@/presence/use-sync-status';
 import { shouldShowBottomComposer, shouldShowFolderComposer } from './bottom-composer-gate';
 import { EditorActivityPool } from './EditorActivityPool';
@@ -121,11 +109,6 @@ import {
 import { DOC_PANEL_ID, findResidualPanelId } from './editor-area-rail-registry';
 import { computeStickyRepinLayout } from './editor-area-sticky-repin';
 import { GitQuireAskClaude } from './GitQuireAskClaude';
-
-const LazyActivityModeContent = lazy(async () => {
-  const mod = await import('@/components/ActivityModeContent');
-  return { default: mod.ActivityModeContent };
-});
 
 const BLOCKED_RAIL_LAYOUT_RETRY_DEADLINE_MS = 60_000;
 const DESTINATION_FOCUS_DEADLINE_MS = 10_000;
@@ -327,11 +310,6 @@ function runRailLayoutRetry({
   retry(30);
 }
 
-const LazyLintConfigEditor = lazy(async () => {
-  const mod = await import('@/components/LintConfigEditor');
-  return { default: mod.LintConfigEditor };
-});
-
 const LazySchemaConfigEditor = lazy(async () => {
   const mod = await import('@/components/SchemaConfigEditor');
   return { default: mod.SchemaConfigEditor };
@@ -389,10 +367,6 @@ function PaneDocumentToolbar({
 const LazyTimelineDiffPane = lazy(async () => {
   const mod = await import('@/components/TimelineDiffPane');
   return { default: mod.TimelineDiffPane };
-});
-const LazyAgentDiffPane = lazy(async () => {
-  const mod = await import('@/components/AgentDiffPane');
-  return { default: mod.AgentDiffPane };
 });
 
 const DOC_PANEL_MIN_WIDTH_PX = 300;
@@ -576,17 +550,7 @@ function EditorAreaInner({
   renderWorkspaceHeader = renderTabsWithoutHeader,
 }: EditorAreaProps) {
   const { t } = useLingui();
-  const {
-    activeDocName,
-    activeProvider,
-    activeTarget,
-    activeNewTabId,
-    recycleDocument,
-    docPanelMode,
-    docPanelAgentId,
-    docPanelExpandSignal,
-    closeActivityPanel,
-  } = useDocumentContext();
+  const { activeDocName, activeProvider, activeTarget, recycleDocument } = useDocumentContext();
   const { openDocumentTransition } = useDocumentTransition();
   const stats = useDocumentStats(activeProvider, activeDocName);
   const editingSurface = editingSurfaceFor(activeDocName, editorMode);
@@ -600,42 +564,7 @@ function EditorAreaInner({
   useEffect(() => {
     if (timelineDiff && timelineDiff.docName !== activeDocName) closeTimelineDiff();
   }, [activeDocName, timelineDiff]);
-  const agentDiff = useAgentDiffView();
-  const agentDiffDoc = agentDiff?.docName ?? null;
-  const agentDiffNavTargetRef = useRef<string | null>(null);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally keyed only on the target doc; activeDocName/openDocumentTransition are read fresh, not tracked, so this fires only when the current edit's doc changes and never fights a manual nav-away
-  useEffect(() => {
-    if (agentDiffDoc == null) {
-      agentDiffNavTargetRef.current = null;
-      return;
-    }
-    agentDiffNavTargetRef.current = agentDiffDoc;
-    if (agentDiffDoc !== activeDocName) {
-      const nextHash = hashFromDocName(agentDiffDoc);
-      if (isSameHash(window.location.hash, nextHash)) openDocumentTransition(agentDiffDoc);
-      else window.location.hash = nextHash;
-    }
-  }, [agentDiffDoc]);
-  useEffect(() => {
-    if (agentDiffDoc == null) return;
-    if (agentDiffDoc === activeDocName) {
-      agentDiffNavTargetRef.current = null;
-      return;
-    }
-    if (agentDiffNavTargetRef.current === agentDiffDoc) return;
-    closeAgentDiff();
-  }, [activeDocName, agentDiffDoc]);
-  useEffect(() => {
-    const agentPanelOpen = docPanelMode === 'agent' && docPanelAgentId !== null;
-    if (!agentPanelOpen) closeAgentDiff();
-  }, [docPanelMode, docPanelAgentId]);
   const activeDocConflict = useDocConflict(activeDocName);
-  const pendingReceiveNav = useSyncExternalStore(
-    pendingReceiveNavStore.subscribe,
-    pendingReceiveNavStore.getSnapshot,
-    pendingReceiveNavStore.getSnapshot,
-  );
-  const shareReceiveMiss = matchesShareReceiveMiss(activeTarget, pendingReceiveNav);
 
   const [embeddedHost] = useState(() => detectEmbeddedHostFromBrowser());
   const isEmbedded = embeddedHost !== null;
@@ -1274,7 +1203,6 @@ function EditorAreaInner({
 
   const openRequestedDocPanelTab = useEffectEvent((tab: PanelTab) => {
     revealEditor();
-    if (docPanelMode === 'agent') closeActivityPanel();
     onActiveTabChange(tab);
     expandDocPanel();
   });
@@ -1290,13 +1218,6 @@ function EditorAreaInner({
       openRequestedDocPanelTab(tab);
     });
   }, []);
-
-  const expandDocPanelEvent = useEffectEvent(() => expandDocPanel());
-  useEffect(() => {
-    if (docPanelExpandSignal === 0) return;
-    revealEditor();
-    expandDocPanelEvent();
-  }, [docPanelExpandSignal]);
 
   useLayoutEffect(() => {
     if (!isCollapsed || docPanelCover) return;
@@ -1342,7 +1263,6 @@ function EditorAreaInner({
   const previousDocNameRef = useRef<string | null>(null);
   const [previousDocName, setPreviousDocName] = useState<string | null>(null);
   const [composerDismissed, setComposerDismissed] = useState(false);
-  const [blobRunRevealedTabId, setBlobRunRevealedTabId] = useState<string | null>(null);
   const activeDocumentHistoryName =
     activeTarget?.kind === 'large-file' ? activeTarget.docName : activeDocName;
   useEffect(() => {
@@ -1395,36 +1315,6 @@ function EditorAreaInner({
         {showFolderAskClaude ? <GitQuireAskClaude folderPath={activeTarget.folderPath} /> : null}
       </div>
     );
-    const showAgentActivity = docPanelMode === 'agent' && docPanelAgentId !== null;
-    if (showAgentActivity) {
-      docSlotContent = (
-        <Suspense
-          fallback={
-            <div
-              role="status"
-              aria-busy="true"
-              className="flex h-full items-center justify-center text-sm text-muted-foreground"
-            >
-              <Trans>Loading agent activity</Trans>
-            </div>
-          }
-        >
-          <LazyActivityModeContent
-            showBackButton={false}
-            onDestinationRequested={requestDocPanelDestination}
-          />
-        </Suspense>
-      );
-    }
-  } else if (
-    activeTarget?.kind === 'asset' &&
-    isMarkdownlintJsonConfig(activeTarget.assetPath.split('/').pop() ?? activeTarget.assetPath)
-  ) {
-    viewContent = (
-      <Suspense fallback={<ConfigEditorFallback />}>
-        <LazyLintConfigEditor key={activeTarget.assetPath} assetPath={activeTarget.assetPath} />
-      </Suspense>
-    );
   } else if (activeTarget?.kind === 'asset' && isFrontmatterSchemaAsset(activeTarget.assetPath)) {
     viewContent = (
       <Suspense fallback={<ConfigEditorFallback />}>
@@ -1446,22 +1336,8 @@ function EditorAreaInner({
       docSlotContent = <div className="min-h-0 flex-1" />;
       docSlotHeldForLoad = true;
       skeletonReplacesWorkspace = true;
-    } else if (isBlobRunnerNewTabId(activeNewTabId)) {
-      viewContent = <GqBlobRunnerPage />;
     } else {
-      viewContent =
-        blobRunRevealedTabId !== null && blobRunRevealedTabId === activeNewTabId ? (
-          <GqBlobRunnerPage autoStart />
-        ) : (
-          <EmptyEditorState
-            agentsOpen={agentsVisible}
-            onRageStreak={
-              activeNewTabId
-                ? () => withViewTransition(() => setBlobRunRevealedTabId(activeNewTabId))
-                : undefined
-            }
-          />
-        );
+      viewContent = <EmptyEditorState agentsOpen={agentsVisible} />;
     }
   } else {
     const bottomComposerFits =
@@ -1471,8 +1347,7 @@ function EditorAreaInner({
         isEmbedded,
         activeDocName,
       }) &&
-      !(timelineDiff && timelineDiff.docName === activeDocName) &&
-      !(agentDiff && agentDiffDoc === activeDocName);
+      !(timelineDiff && timelineDiff.docName === activeDocName);
     const showAskClaude = askClaudeAvailable && bottomComposerFits;
     const renderEditorContent = (activityMount: ReactNode) => (
       <div className="relative flex h-full flex-col">
@@ -1496,17 +1371,6 @@ function EditorAreaInner({
               <Suspense fallback={null}>
                 <LazyTimelineDiffPane
                   view={timelineDiff}
-                  isPanelCollapsed={isCollapsed && !docPanelCover}
-                  onTogglePanel={togglePanel}
-                  onDestinationComplete={completeDocPanelDestination}
-                  onDestinationFailed={reportCoveredDiffFailure}
-                />
-              </Suspense>
-            ) : null}
-            {agentDiff && agentDiffDoc === activeDocName ? (
-              <Suspense fallback={null}>
-                <LazyAgentDiffPane
-                  view={agentDiff}
                   isPanelCollapsed={isCollapsed && !docPanelCover}
                   onTogglePanel={togglePanel}
                   onDestinationComplete={completeDocPanelDestination}
@@ -1544,8 +1408,6 @@ function EditorAreaInner({
         isSourceMode={isSourceMode}
         activeTab={activeTab}
         onActiveTabChange={onActiveTabChange}
-        mode={docPanelMode}
-        isCollapsed={isCollapsed && !docPanelCover}
         onDestinationComplete={completeDocPanelDestination}
         onDestinationRequested={requestDocPanelDestination}
       />
@@ -1793,16 +1655,6 @@ function EditorAreaInner({
     if (target?.kind === 'folder') {
       return <FolderOverview folderPath={target.folderPath} />;
     }
-    if (
-      target?.kind === 'asset' &&
-      isMarkdownlintJsonConfig(target.assetPath.split('/').pop() ?? target.assetPath)
-    ) {
-      return (
-        <Suspense fallback={<ConfigEditorFallback />}>
-          <LazyLintConfigEditor key={target.assetPath} assetPath={target.assetPath} />
-        </Suspense>
-      );
-    }
     if (target?.kind === 'asset' && isFrontmatterSchemaAsset(target.assetPath)) {
       return (
         <Suspense fallback={<ConfigEditorFallback />}>
@@ -1832,23 +1684,20 @@ function EditorAreaInner({
     parkingHost,
     visibleDocNames,
   }: EditorWorkspaceActivityBindings): ReactNode {
-    const renderableVisibleDocNames = shareReceiveMiss
-      ? new Set([...visibleDocNames].filter((docName) => docName !== activeDocName))
-      : visibleDocNames;
     const focusedDocName =
-      activeDocName && renderableVisibleDocNames.has(activeDocName) ? activeDocName : undefined;
+      activeDocName && visibleDocNames.has(activeDocName) ? activeDocName : undefined;
     const deferredDocName =
-      deferredActiveDocName && renderableVisibleDocNames.has(deferredActiveDocName)
+      deferredActiveDocName && visibleDocNames.has(deferredActiveDocName)
         ? deferredActiveDocName
         : undefined;
     const poolActiveDocName = focusedDocName
       ? (deferredDocName ?? focusedDocName)
-      : renderableVisibleDocNames.values().next().value;
+      : visibleDocNames.values().next().value;
     if (!poolActiveDocName) return null;
     return (
       <EditorActivityPool
         activeDocName={poolActiveDocName}
-        visibleDocNames={renderableVisibleDocNames}
+        visibleDocNames={visibleDocNames}
         activityHosts={activityHosts}
         parkingHost={parkingHost}
         renderToolbar={(docName, provider) => (

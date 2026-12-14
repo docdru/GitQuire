@@ -15,16 +15,6 @@ vi.mock('@/components/RenderedDiffView', async (importOriginal) => {
   };
 });
 
-vi.mock('@/lib/use-activity-panel', () => ({
-  fetchAgentBurstDiff: () =>
-    Promise.resolve({
-      diff: '--- a\n+++ b\n@@ -1,3 +1,3 @@\n line one\n-original line\n+changed line\n line three\n',
-      before: 'line one\noriginal line\nline three\n',
-      after: 'line one\nchanged line\nline three\n',
-      properties: { changes: [], unparseable: null },
-    }),
-}));
-
 vi.doMock('@lingui/react/macro', () => ({
   ...actualLinguiMacro,
   Trans: ({ children }: { children?: ReactNode }) => <>{children}</>,
@@ -33,8 +23,6 @@ vi.doMock('@lingui/react/macro', () => ({
 
 const { collectChangeAnchors, watchPierreShadowRoots } = await import('./diff-change-nav');
 const { ActivityPanelDiffView } = await import('@/components/ActivityPanelDiffView');
-const { AgentDiffPane } = await import('@/components/AgentDiffPane');
-const { TooltipProvider } = await import('@/components/ui/tooltip');
 
 const SIMPLE_BEFORE = 'line one\nline two\noriginal line\nline four\nline five\n';
 const SIMPLE_AFTER = 'line one\nline two\nchanged line\nline four\nline five\n';
@@ -186,41 +174,5 @@ describe('data-line-type canary', () => {
     expect(
       root.querySelector('[data-content] > [data-line-type="change-deletion"]'),
     ).not.toBeNull();
-  });
-});
-
-describe('AgentDiffPane scroll-to-first-change via Pierre', () => {
-  const view = {
-    agentId: 'agent-1',
-    agentName: 'Agent',
-    agentColor: '#888888',
-    docName: 'notes',
-    keptCount: 1,
-    maxVersions: 3,
-  };
-
-  test('scrollIntoView is called on a Pierre change row after the settle sequence', async () => {
-    const scrolled: HTMLElement[] = [];
-    vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(function (
-      this: HTMLElement,
-    ) {
-      scrolled.push(this);
-    });
-
-    render(
-      <TooltipProvider>
-        <AgentDiffPane view={view} isPanelCollapsed={false} onTogglePanel={() => {}} />
-      </TooltipProvider>,
-    );
-
-    await waitFor(
-      () => {
-        const pierreRow = scrolled.find((el) =>
-          el.matches('[data-line-type="change-addition"], [data-line-type="change-deletion"]'),
-        );
-        expect(pierreRow).toBeDefined();
-      },
-      { timeout: 5000 },
-    );
   });
 });

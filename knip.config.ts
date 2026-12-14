@@ -25,8 +25,8 @@ export default {
     'zod',
   ],
   ignoreBinaries: [
-    'ps', // process listing — diagnose.ts, process-scan.ts
-    'lsof', // open-file listing — diagnose.ts, process-scan.ts
+    'ps', // process listing — process-scan.ts
+    'lsof', // open-file listing — process-scan.ts
     'taskkill', // Windows process-tree termination — mcp/npm-child.test-helper.ts
     'mkfifo', // named-pipe creation — file-watcher-recheck.test.ts
   ],
@@ -42,7 +42,6 @@ export default {
     '{tech-probes,reports,specs}/**': ['files', 'exports', 'types'],
     'tests/integration/**': ['files'],
     'packages/core/src/desktop-bridge.ts': ['files', 'types'],
-    'packages/app/src/components/CloneDialog.tsx': ['files'],
     'docs/content/**/*.mdx': ['files'],
     'docs/_snippets/**/*.mdx': ['files'],
     'packages/app/src/components/McpConsentDialogBody.tsx': ['duplicates'],
@@ -62,25 +61,10 @@ export default {
     '**/*.reads.{ts,mjs}': ['files', 'exports'],
     'scripts/assert-smoke-not-vacuous.mjs': ['files'],
     'scripts/assert-app-built.mjs': ['files'],
-    'scripts/acp-mcp-rig/*.mjs': ['files'],
-    'docs/src/lib/share-splash.ts': ['exports', 'types'],
-    'packages/app/src/components/PublishToGitHubDialog.tsx': ['types'],
-    'packages/app/src/components/ShareButton.tsx': ['types'],
-    'packages/app/src/components/ShareReceiveDialog.tsx': ['types'],
-    'packages/app/src/lib/share/clone-controller.ts': ['types'],
-    'packages/app/src/lib/share/publish-wizard.ts': ['exports', 'types'],
-    'packages/app/src/lib/share/receive-flow.ts': ['types'],
-    'packages/app/src/lib/share/run-share-action.ts': ['types'],
-    'packages/cli/src/commands/share/owners.ts': ['types'],
-    'packages/cli/src/commands/share/publish.ts': ['types'],
     'packages/cli/src/commands/init.ts': ['types'],
     'packages/app/src/lib/desktop-bridge-types.ts': ['types'],
     'packages/server/src/share/git-context.ts': ['types'],
     'packages/server/src/git-preflight.ts': ['exports'],
-    'packages/cli/src/commands/diagnose-health.ts': ['exports'],
-    'packages/cli/src/commands/diagnose-health-checks/git.ts': ['exports'],
-    'packages/cli/src/commands/diagnose-health-checks/index.ts': ['exports', 'types'],
-    'packages/cli/src/commands/diagnose-health-checks/types.ts': ['types'],
   },
   workspaces: {
     '.': {

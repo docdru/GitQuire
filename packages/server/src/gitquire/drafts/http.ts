@@ -57,6 +57,7 @@ export interface DraftsHttpDeps {
 export interface DraftsHttp {
   handleRequest: (req: IncomingMessage, res: ServerResponse) => boolean;
   handleUpgrade: (req: IncomingMessage, socket: Duplex, head: Buffer) => boolean;
+  busyAnswers: () => number;
 }
 
 function wantsPage(req: IncomingMessage): boolean {
@@ -125,6 +126,7 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
   const { service, instances } = deps;
   const lastView = new Map<number, string | null>();
   const sticky = new Map<string, string>();
+  let busyAnswers = 0;
 
   function viewOf(req: IncomingMessage): string | undefined {
     const value = forwardedView(req);
@@ -432,6 +434,8 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
       return;
     }
     const message = err instanceof Error ? err.message : 'The draft could not be opened.';
+    const busy = err instanceof ServerBusyError;
+    if (busy) busyAnswers++;
     if ((req.headers.accept ?? '').includes('text/html')) {
       res.writeHead(503, {
         'Content-Type': 'text/html; charset=utf-8',
@@ -443,7 +447,6 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
       );
       return;
     }
-    const busy = err instanceof ServerBusyError;
     sendJson(
       res,
       503,
@@ -610,5 +613,5 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
     return true;
   }
 
-  return { handleRequest, handleUpgrade };
+  return { handleRequest, handleUpgrade, busyAnswers: () => busyAnswers };
 }

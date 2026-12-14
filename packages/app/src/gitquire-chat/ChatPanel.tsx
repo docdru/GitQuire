@@ -134,8 +134,6 @@ function ToolLine({ item }: { item: Item & { kind: 'tool' } }) {
         return t`Looked at links`;
       case 'history':
         return t`Looked at the page history`;
-      case 'lint':
-        return t`Checked pages`;
       default:
         return t`Used ${detail ?? ''}`;
     }

@@ -36,6 +36,8 @@ type ActorIdentity =
     }
   | { kind: 'invalid-summary' };
 
+export type AttributableActor = Exclude<ActorIdentity, { kind: 'invalid-summary' }>;
+
 export function extractActorIdentity(
   body: Record<string, unknown>,
   getPrincipal: (() => Principal | null) | undefined,

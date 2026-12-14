@@ -10,7 +10,6 @@ import {
   AGENT_WRITE_ORIGIN,
   AgentSessionManager,
   applyAgentMarkdownWrite,
-  applyAgentUndo,
 } from './agent-sessions.ts';
 import { createApiExtension } from './api-extension.test-helper.ts';
 
@@ -884,41 +883,6 @@ describe('byte-0 promotion refusal reaches every write surface', () => {
       expect(entry.error.detail).not.toContain('Quote string values');
 
       expect(session.dc.document.getText('source').toString()).toBe('');
-    } finally {
-      await cleanup();
-    }
-  });
-});
-
-describe('agent-undo round-trip across FM-touching writes', () => {
-  test('applyAgentUndo reverts FM region in lock-step with body changes', async () => {
-    const { sessionManager, cleanup } = setup();
-    try {
-      const session = await sessionManager.getSession('doc-fm-undo.md');
-      const document = session.dc.document;
-
-      document.transact(() => {
-        applyAgentMarkdownWrite(
-          document,
-          '---\ntitle: Original\nstatus: draft\n---\n# Body\n',
-          'replace',
-        );
-      }, session.origin);
-      session.um.stopCapturing();
-
-      document.transact(() => {
-        applyAgentMarkdownWrite(
-          document,
-          '---\ntitle: Updated\nstatus: draft\n---\n# Body\n',
-          'replace',
-        );
-      }, session.origin);
-
-      expect(fmMap(document)).toEqual({ title: 'Updated', status: 'draft' });
-
-      const undone = applyAgentUndo(session, 'last');
-      expect(undone).toBe(true);
-      expect(fmMap(document)).toEqual({ title: 'Original', status: 'draft' });
     } finally {
       await cleanup();
     }

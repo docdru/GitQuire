@@ -94,6 +94,8 @@ export function fakeInstances(repos: TestRepos): DraftInstances & { halted: stri
     touch: () => undefined,
     hold: () => () => undefined,
     isRunning: () => false,
+    running: () => [],
+    pid: () => undefined,
     stop: async () => undefined,
     remove: erase,
     halt: async (slug) => {

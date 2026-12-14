@@ -11,3 +11,9 @@ export function derivePeopleKeySecret(sessionSecret: string): string {
     .update('gitquire-ai-chat-keys:people', 'utf8')
     .digest('hex');
 }
+
+export function deriveChatWebhookSecret(sessionSecret: string, wikiKey: string): string {
+  return createHmac('sha256', sessionSecret)
+    .update(`gitquire-chat-webhook:${wikiKey}`, 'utf8')
+    .digest('hex');
+}

@@ -36,15 +36,11 @@ describe('resolveProjectAnchor — command gating', () => {
     },
   );
 
-  test.each(['lint', 'audit'])('anchors validation command %s', (name) => {
-    expect(resolveProjectAnchor(name, '/proj/sub/dir', stubHit)).toBe('/proj');
-  });
-
   test('anchors the bare-`ok` dispatch (undefined command name)', () => {
     expect(resolveProjectAnchor(undefined, '/proj/sub/dir', stubHit)).toBe('/proj');
   });
 
-  test.each(['init', 'seed', 'clone', 'open', 'ps', 'config', 'diagnose'])(
+  test.each(['init', 'open', 'ps', 'config'])(
     'keeps literal-cwd semantics for %s without probing the filesystem',
     (name) => {
       let called = false;

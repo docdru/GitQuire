@@ -2,10 +2,10 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable, Writable } from 'node:stream';
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { gitCredentialHostKey } from '@gitquire/core';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { FileBackend } from '../../auth/token-store.ts';
 import { type CredentialGetLogContext, handleCredentialGet } from './git-credential-get.ts';
-import { runTokenPaste } from './token.ts';
 
 function makeStream(content: string): Readable {
   return Readable.from([Buffer.from(content, 'utf-8')]);
@@ -110,18 +110,9 @@ describe('handleCredentialGet', () => {
     expect(result()).toBe('username=alice\npassword=gho_abc\n');
   });
 
-  test('serves the credential that gq auth token stored for a non-GitHub host', async () => {
+  test('serves a credential stored for a non-GitHub host', async () => {
     const store = makeStore(tmpDir);
-    const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
-    try {
-      await runTokenPaste(
-        { host: 'git.example.internal', username: 'alice', json: false },
-        store,
-        async () => 'tok_internal_123',
-      );
-    } finally {
-      stderrSpy.mockRestore();
-    }
+    await store.set('git.example.internal', 'alice', 'tok_internal_123', { gitProtocol: 'https' });
     const input = makeStream('protocol=https\nhost=git.example.internal\n\n');
     const { writable, result } = makeOutput();
 
@@ -131,13 +122,8 @@ describe('handleCredentialGet', () => {
     expect(result()).toBe('username=alice\npassword=tok_internal_123\n');
   });
 
-  async function storeWithTokenPaste(store: FileBackend, host: string): Promise<void> {
-    const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
-    try {
-      await runTokenPaste({ host, username: 'alice', json: false }, store, async () => 'tok_A');
-    } finally {
-      stderrSpy.mockRestore();
-    }
+  async function storeHostToken(store: FileBackend, host: string): Promise<void> {
+    await store.set(gitCredentialHostKey(host), 'alice', 'tok_A', { gitProtocol: 'https' });
   }
 
   test.each([
@@ -149,7 +135,7 @@ describe('handleCredentialGet', () => {
     ['git.example.internal', 'host=git.example.internal:443\n\n'],
   ])('a token stored for %s answers git request %j', async (stored, request) => {
     const store = makeStore(tmpDir);
-    await storeWithTokenPaste(store, stored);
+    await storeHostToken(store, stored);
     const { writable, result } = makeOutput();
 
     const code = await handleCredentialGet(makeStream(request), writable, store);
@@ -165,7 +151,7 @@ describe('handleCredentialGet', () => {
     ['git.example.internal', 'protocol=http\nhost=git.example.internal:80\n\n'],
   ])('a token stored for %s does not answer git request %j', async (stored, request) => {
     const store = makeStore(tmpDir);
-    await storeWithTokenPaste(store, stored);
+    await storeHostToken(store, stored);
     const { writable, result } = makeOutput();
 
     const code = await handleCredentialGet(makeStream(request), writable, store);

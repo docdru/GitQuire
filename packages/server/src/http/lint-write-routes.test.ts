@@ -1,16 +1,11 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import type { IncomingMessage } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
-import { Hocuspocus } from '@hocuspocus/server';
-import { afterEach, describe, expect, test, vi } from 'vitest';
-import { AgentSessionManager } from '../agent-sessions.ts';
+import { afterEach, describe, expect, test } from 'vitest';
 import { makeCaptureRes } from '../composition-rig.test-helper.ts';
-import { createTestConflictAuthority } from '../conflict-authority.test-helper.ts';
-import { DocInConflictError } from '../conflict-errors.ts';
-import { loggerFactory } from '../logger.ts';
 import { createLintWriteRoutes } from './lint-write-routes.ts';
 
 type Deps = Parameters<typeof createLintWriteRoutes>[0];
@@ -28,33 +23,16 @@ function notDispatched(): never {
 function buildGroup(overrides: Partial<Deps> = {}) {
   const contentDir = mkdtempSync(join(tmpdir(), 'ok-lint-write-routes-'));
   roots.push(contentDir);
-  const hocuspocus = new Hocuspocus({ quiet: true });
   const deps = {
-    conflicts: createTestConflictAuthority(contentDir),
     contentDir,
     projectDir: undefined,
     signalLintConfigChanged: notDispatched,
     getLinterBaseConfig: undefined,
     unmatchedGlobProblems: () => [],
     signalChannel: undefined,
-    requireNonEmptyDocName: notDispatched,
-    resolveAlias: (docName) => docName,
-    getPrincipal: undefined,
-    resolveDocFilePath: notDispatched,
-    summaryResponseFields: () => ({ stored: undefined }),
-    sessionManager: new AgentSessionManager(hocuspocus),
-    options: {},
-    agentPresenceBroadcaster: undefined,
-    buildAgentActor: notDispatched,
-    flushDiskAndDetectOutcome: notDispatched,
-    markAgentWriteStore: notDispatched,
-    respondPersistenceFailure: notDispatched,
-    respondStaleExternalWrite: notDispatched,
-    flushDocToDisk: notDispatched,
-    log: loggerFactory.getLogger('test'),
     ...overrides,
   } satisfies Deps;
-  return { contentDir, group: createLintWriteRoutes(deps), sessionManager: deps.sessionManager };
+  return { contentDir, group: createLintWriteRoutes(deps) };
 }
 
 function makeReq(path: string, body: unknown): IncomingMessage {
@@ -77,141 +55,43 @@ async function dispatch(
   return captured;
 }
 
-const PATHS = ['/api/lint/markdownlint-config', '/api/lint/frontmatter-schema', '/api/lint/fix'];
-
 describe('createLintWriteRoutes table', () => {
-  test('registers exactly the three lint write paths and classifies all three as mutating', async () => {
-    const { group, sessionManager } = buildGroup();
-    try {
-      expect([...group.paths].sort()).toEqual([...PATHS].sort());
-      for (const path of PATHS) expect(group.table.isMutating(path), path).toBe(true);
-    } finally {
-      await sessionManager.closeAll();
-    }
+  test('registers only the frontmatter schema write path and classifies it as mutating', () => {
+    const { group } = buildGroup();
+    expect([...group.paths]).toEqual(['/api/lint/frontmatter-schema']);
+    expect(group.table.isMutating('/api/lint/frontmatter-schema')).toBe(true);
   });
 });
 
 describe('createLintWriteRoutes config handlers', () => {
-  test('persists a markdownlint rule before invalidating the shared config generation', async () => {
-    const signals: string[] = [];
-    const { contentDir, group, sessionManager } = buildGroup({
-      signalLintConfigChanged: () => signals.push('lint-config'),
-    });
-    try {
-      const response = await dispatch(group, '/api/lint/markdownlint-config', {
-        ruleId: 'MD012',
-        value: false,
-      });
-      expect(response.status).toBe(200);
-      expect(readFileSync(join(contentDir, '.markdownlint.json'), 'utf8')).toContain(
-        '"MD012": false',
-      );
-      expect(signals).toEqual(['lint-config']);
-    } finally {
-      await sessionManager.closeAll();
-    }
-  });
-
   test('creates a frontmatter schema and schedules files before lint invalidation', async () => {
     const signals: string[] = [];
-    const { contentDir, group, sessionManager } = buildGroup({
+    const { contentDir, group } = buildGroup({
       signalChannel: (channel) => signals.push(channel),
       signalLintConfigChanged: () => signals.push('lint-config'),
     });
-    try {
-      const response = await dispatch(group, '/api/lint/frontmatter-schema', {
-        file: '.gitquire/schemas/native.schema.json',
-      });
-      expect(response.status).toBe(200);
-      expect(
-        JSON.parse(readFileSync(join(contentDir, '.gitquire/schemas/native.schema.json'), 'utf8')),
-      ).toEqual({ $schema: 'http://json-schema.org/draft-07/schema#', type: 'object' });
-      expect(signals).toEqual(['files', 'lint-config']);
-    } finally {
-      await sessionManager.closeAll();
-    }
+    const response = await dispatch(group, '/api/lint/frontmatter-schema', {
+      file: '.gitquire/schemas/native.schema.json',
+    });
+    expect(response.status).toBe(200);
+    expect(
+      JSON.parse(readFileSync(join(contentDir, '.gitquire/schemas/native.schema.json'), 'utf8')),
+    ).toEqual({ $schema: 'http://json-schema.org/draft-07/schema#', type: 'object' });
+    expect(signals).toEqual(['files', 'lint-config']);
   });
 
   test('rejects __proto__ schema fields with a caller-facing validation detail', async () => {
-    const { group, sessionManager } = buildGroup();
-    try {
-      const response = await dispatch(group, '/api/lint/frontmatter-schema', {
-        file: '.gitquire/schemas/native.schema.json',
-        field: '__proto__',
-        constraint: { type: 'string' },
-      });
-      expect(response.status).toBe(400);
-      expect(response.headers['content-type']).toContain('application/problem+json');
-      expect(JSON.parse(response.body)).toMatchObject({
-        type: 'urn:ok:error:invalid-request',
-        detail: 'field: schema property name cannot be __proto__',
-      });
-    } finally {
-      await sessionManager.closeAll();
-    }
-  });
-});
-
-describe('createLintWriteRoutes lint-fix refusal responses', () => {
-  test('returns authority metadata and allowed resolutions for a conflict', async () => {
-    const { contentDir, group, sessionManager } = buildGroup({
-      requireNonEmptyDocName: (docName) => docName ?? null,
-      resolveDocFilePath: () => 'note.md',
-      conflicts: {
-        findByDocName: () => ({
-          kind: 'reconcile',
-          file: 'note.md',
-          detectedAt: '2026-09-14T00:00:00.000Z',
-          reason: 'disk-markers',
-          stages: { base: 'base', ours: 'ours', theirs: 'theirs' },
-        }),
-      },
+    const { group } = buildGroup();
+    const response = await dispatch(group, '/api/lint/frontmatter-schema', {
+      file: '.gitquire/schemas/native.schema.json',
+      field: '__proto__',
+      constraint: { type: 'string' },
     });
-    const getSession = vi
-      .spyOn(sessionManager, 'getSession')
-      .mockRejectedValue(new DocInConflictError({ file: 'note.md' }));
-    try {
-      writeFileSync(join(contentDir, 'note.md'), '# Heading\n');
-      const response = await dispatch(group, '/api/lint/fix', { docName: 'note' });
-      expect(response.status).toBe(409);
-      expect(JSON.parse(response.body)).toMatchObject({
-        file: 'note.md',
-        conflict: { kind: 'reconcile', reason: 'disk-markers' },
-        resolutionOptions: ['mine', 'content', 'delete'],
-      });
-    } finally {
-      getSession.mockRestore();
-      await sessionManager.closeAll();
-    }
-  });
-
-  test('returns the retryable problem when the session limit is full', async () => {
-    const hocuspocus = new Hocuspocus({ quiet: true });
-    const sessionManager = new AgentSessionManager(hocuspocus, {
-      maxSessions: 1,
-      minEvictableIdleMs: Number.POSITIVE_INFINITY,
+    expect(response.status).toBe(400);
+    expect(response.headers['content-type']).toContain('application/problem+json');
+    expect(JSON.parse(response.body)).toMatchObject({
+      type: 'urn:ok:error:invalid-request',
+      detail: 'field: schema property name cannot be __proto__',
     });
-    try {
-      await sessionManager.getSession('occupied', 'agent-occupant');
-      const { contentDir, group } = buildGroup({
-        sessionManager,
-        requireNonEmptyDocName: (docName) => docName ?? null,
-        resolveDocFilePath: () => 'note.md',
-      });
-      writeFileSync(join(contentDir, 'note.md'), '# Heading  \n');
-      const response = await dispatch(group, '/api/lint/fix', { docName: 'note' });
-      expect(response.status).toBe(503);
-      expect(response.headers['content-type']).toContain('application/problem+json');
-      expect(response.headers['retry-after']).toBe('10');
-      expect(JSON.parse(response.body)).toMatchObject({
-        status: 503,
-        type: 'urn:ok:error:too-many-agent-sessions',
-        committed: false,
-        retryAfterSeconds: 10,
-      });
-      expect(readFileSync(join(contentDir, 'note.md'), 'utf-8')).toBe('# Heading  \n');
-    } finally {
-      await sessionManager.closeAll();
-    }
   });
 });

@@ -1,0 +1,21 @@
+{
+  "people": {
+    "alice": { "id": 1001, "login": "alice", "name": "Alice" },
+    "bob": { "id": 1002, "login": "bob", "name": "Bob" },
+    "carla": { "id": 1003, "login": "carla", "name": "Carla" }
+  },
+  "owner": "atlas-team",
+  "admin": "alice",
+  "wikis": [
+    {
+      "id": 701,
+      "name": "project-atlas",
+      "levels": { "alice": "admin", "bob": "write", "carla": "write" }
+    },
+    {
+      "id": 702,
+      "name": "atlas-design",
+      "levels": { "alice": "admin", "bob": "write", "carla": "write" }
+    }
+  ]
+}

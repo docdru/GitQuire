@@ -41,7 +41,7 @@ describe('parseAppliesToGlobProblem', () => {
   test('returns null for problems that are not glob findings', () => {
     for (const other of [
       'frontmatter schema .gitquire/schemas/doc.schema.json: cannot read (ENOENT)',
-      '[.markdownlint.json] malformed markdownlint config',
+      '[other.json] malformed other config',
       '',
     ]) {
       expect(parseAppliesToGlobProblem(other)).toBeNull();
@@ -83,6 +83,6 @@ describe('indexGlobProblemsByFile', () => {
   });
 
   test('is empty when nothing parses', () => {
-    expect(indexGlobProblemsByFile(['[.markdownlint.json] malformed'])).toEqual(new Map());
+    expect(indexGlobProblemsByFile(['[other.json] malformed'])).toEqual(new Map());
   });
 });

@@ -33,7 +33,7 @@ import {
 } from './proposals.ts';
 import { type DraftRemote, forgejoRemote, gitHubRemote, plainGitRemote } from './remote.ts';
 import { createDraftService, type DraftService } from './service.ts';
-import { createDraftStore, draftsDir, draftsStatePath } from './store.ts';
+import { createDraftStore, type DraftStore, draftsDir, draftsStatePath } from './store.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
 
@@ -67,11 +67,16 @@ export interface Drafts {
   reviews: ReviewService;
   instances: DraftInstances;
   proposals?: Proposals;
+  store: DraftStore;
   stop: () => Promise<void>;
 }
 
 export interface LiveServerHandle {
-  current?: { pull: () => Promise<unknown>; reread: () => Promise<unknown> };
+  current?: {
+    pull: () => Promise<unknown>;
+    reread: () => Promise<unknown>;
+    sync?: () => boolean;
+  };
 }
 
 function pullLiveSoon(env: Env, live: LiveServerHandle | undefined): void {
@@ -360,6 +365,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     reviews,
     instances,
     ...(proposals === undefined ? {} : { proposals }),
+    store,
     stop: async () => {
       clearInterval(follow);
       sync.stop();

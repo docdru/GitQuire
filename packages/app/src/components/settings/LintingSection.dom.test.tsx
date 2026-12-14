@@ -1,10 +1,7 @@
-import { type Config, type ConfigBinding, OKF_RULE_GROUPS, OKF_RULE_IDS } from '@gitquire/core';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import type { Config, ConfigBinding } from '@gitquire/core';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { isLintPluginOffered } from '@/lib/gitquire/settings-visibility';
-import { expectVisualClassTokens } from '@/test-utils/visual-contract';
 import { LINT_PLUGIN_META } from './lint-plugin-meta';
 import { describedTextOf } from './settings-a11y.test-helper';
 
@@ -31,52 +28,6 @@ let mockProjectConfig: Config | null = null;
 let mockUserConfig: Config | null = null;
 let mockProjectSynced = true;
 let mockProjectBinding: ConfigBinding | null = null;
-const generatedIndexApiCalls: boolean[] = [];
-let mockGeneratedIndexActive: boolean | null = null;
-let mockGeneratedIndexGitState:
-  | 'not-applicable'
-  | 'ready'
-  | 'missing'
-  | 'conflict'
-  | 'unavailable'
-  | null = null;
-let mockGeneratedIndexApplyResult: {
-  applied: boolean;
-  reason?: 'git-conflict' | 'git-unavailable' | 'config-write';
-} | null = null;
-let mockGeneratedIndexFetchRejects = false;
-
-function configuredGeneratedIndexEnabled(): boolean {
-  return mockProjectConfig?.contentRules?.okf?.generate?.index === true;
-}
-
-async function generatedIndexFetch(input: string | URL | Request, init?: RequestInit) {
-  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
-  if (url !== '/api/generated-index/settings') throw new TypeError(`unmocked fetch: ${url}`);
-  if (mockGeneratedIndexFetchRejects) throw new TypeError('Failed to fetch');
-
-  const requested =
-    init?.method === 'POST'
-      ? (JSON.parse(String(init.body)) as { enabled: boolean }).enabled
-      : configuredGeneratedIndexEnabled();
-  if (init?.method === 'POST') generatedIndexApiCalls.push(requested);
-  const applyResult =
-    init?.method === 'POST' ? (mockGeneratedIndexApplyResult ?? { applied: true }) : {};
-  const effectiveEnabled =
-    'applied' in applyResult && applyResult.applied === false
-      ? configuredGeneratedIndexEnabled()
-      : requested;
-  return new Response(
-    JSON.stringify({
-      enabled: effectiveEnabled,
-      active: mockGeneratedIndexActive ?? effectiveEnabled,
-      git: { state: mockGeneratedIndexGitState ?? 'not-applicable' },
-      ...applyResult,
-    }),
-    { status: 200, headers: { 'content-type': 'application/json' } },
-  );
-}
-
 vi.doMock('@/lib/config-provider', () => ({
   useConfigContext: () => ({
     userBinding: null,
@@ -95,32 +46,12 @@ vi.doMock('@/lib/config-provider', () => ({
 }));
 
 let mockProjectLintData: unknown = null;
-const writeMarkdownlintRuleCalls: Array<[string, unknown]> = [];
-function projectDataWithMarkdownlintRules(
-  rules: Record<string, unknown>,
-  configFile?: string,
-): unknown {
-  return {
-    ...(configFile ? { configFile } : {}),
-    effective: {
-      enabled: true,
-      plugins: {
-        markdownlint: { enabled: true, rules },
-      },
-    },
-  };
-}
 vi.doMock('@/editor/lint-config-client', () => ({
   emitLintConfigChanged: () => {},
   subscribeToLintConfigChanged: () => () => {},
   runLintAudit: async () => null,
   useDocLintConfig: () => ({ data: null }),
   useProjectLintConfig: () => ({ data: mockProjectLintData }),
-  fetchEffectiveLintConfig: async () => null,
-  writeMarkdownlintRule: async (ruleId: string, value: unknown) => {
-    writeMarkdownlintRuleCalls.push([ruleId, value]);
-    return { ok: true, response: mockProjectLintData };
-  },
 }));
 
 interface ToastOptions {
@@ -145,23 +76,16 @@ vi.doMock('sonner', () => ({
   },
 }));
 
-const {
-  ProjectPluginsManageSection,
-  UserPluginsManageSection,
-  MarkdownlintPluginSection,
-  OkfPluginSection,
-} = await import('./LintingSection');
+const { ProjectPluginsManageSection, UserPluginsManageSection } = await import('./LintingSection');
 
 interface SliceOverrides {
-  markdownlint?: Record<string, unknown>;
-  okf?: Record<string, unknown>;
+  frontmatter?: Record<string, unknown>;
 }
 
 function configWith(linter: SliceOverrides): Config {
   return {
     contentRules: {
-      markdownlint: { enabled: true, ...linter.markdownlint },
-      ...(linter.okf === undefined ? {} : { okf: { enabled: true, ...linter.okf } }),
+      frontmatter: { enabled: true, ...linter.frontmatter },
     },
   } as unknown as Config;
 }
@@ -195,15 +119,8 @@ beforeEach(() => {
   mockProjectSynced = true;
   mockProjectBinding = null;
   mockProjectLintData = null;
-  writeMarkdownlintRuleCalls.length = 0;
   successToasts.length = 0;
-  generatedIndexApiCalls.length = 0;
-  mockGeneratedIndexActive = null;
-  mockGeneratedIndexGitState = null;
-  mockGeneratedIndexApplyResult = null;
-  mockGeneratedIndexFetchRejects = false;
   errorToasts.length = 0;
-  vi.stubGlobal('fetch', generatedIndexFetch);
   window.location.hash = '';
 });
 
@@ -217,7 +134,7 @@ describe('ProjectPluginsManageSection', () => {
     const { binding } = makeBinding();
     mockProjectBinding = binding;
     render(<ProjectPluginsManageSection />);
-    expect(screen.getByTestId('settings-plugin-toggle-markdownlint')).toBeDefined();
+    expect(screen.getByTestId('settings-plugin-toggle-frontmatter')).toBeDefined();
     expect(screen.queryByTestId('settings-plugin-toggle-theme')).toBeNull();
     expect(screen.queryByTestId('settings-linting-audit')).toBeNull();
     expect(screen.getByTestId('settings-plugins-audit-pointer').textContent).toContain(
@@ -226,14 +143,11 @@ describe('ProjectPluginsManageSection', () => {
     const list = screen.getByTestId('settings-plugins-list');
     const labelled = (badge: HTMLElement) => badge.closest('label')?.textContent ?? '';
     const tagged = within(list).queryAllByText('Beta').map(labelled).sort();
-    const expected = LINT_PLUGIN_META.filter(isLintPluginOffered)
-      .filter((plugin) => plugin.beta)
-      .map((plugin) => plugin.label);
+    const expected = LINT_PLUGIN_META.filter((plugin) => plugin.beta).map((plugin) => plugin.label);
     expect(tagged).toHaveLength(expected.length);
     for (const label of expected) {
       expect(tagged.some((text) => text.includes(label))).toBe(true);
     }
-    expect(tagged.some((text) => text.includes('markdownlint'))).toBe(false);
   });
 
   test('every plugin toggle is described by its own row description', () => {
@@ -241,9 +155,6 @@ describe('ProjectPluginsManageSection', () => {
     mockProjectBinding = binding;
     render(<ProjectPluginsManageSection />);
 
-    expect(describedTextOf('settings-plugin-toggle-markdownlint')).toContain(
-      'Common markdown issues',
-    );
     expect(describedTextOf('settings-plugin-toggle-frontmatter')).toContain(
       'Validate document frontmatter',
     );
@@ -253,17 +164,10 @@ describe('ProjectPluginsManageSection', () => {
     const { binding, calls } = makeBinding();
     mockProjectBinding = binding;
     render(<ProjectPluginsManageSection />);
-    await userEvent.click(screen.getByTestId('settings-plugin-toggle-markdownlint'));
+    await userEvent.click(screen.getByTestId('settings-plugin-toggle-frontmatter'));
     expect(calls).toContainEqual({
-      contentRules: { markdownlint: { enabled: false } },
+      contentRules: { frontmatter: { enabled: false } },
     });
-  });
-
-  test('the OKF plugin is not offered in GitQuire', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    render(<ProjectPluginsManageSection />);
-    expect(screen.queryByTestId('settings-plugin-toggle-okf')).toBeNull();
   });
 
   test('enabling a plugin offers its settings panel, and the offer deep-links there', async () => {
@@ -287,11 +191,11 @@ describe('ProjectPluginsManageSection', () => {
     render(<ProjectPluginsManageSection />);
 
     await userEvent.click(screen.getByTestId('settings-plugin-toggle-frontmatter'));
-    await userEvent.click(screen.getByTestId('settings-plugin-toggle-markdownlint'));
+    await userEvent.click(screen.getByTestId('settings-plugin-toggle-frontmatter'));
 
     expect(successToasts.map((toast) => toast.id)).toEqual([
       'plugin-enabled-frontmatter',
-      'plugin-enabled-markdownlint',
+      'plugin-enabled-frontmatter',
     ]);
     expect(successToasts[0]?.description).toBe('Set it up on its own page under Plugins.');
     expect(successToasts[0]?.duration).toBe(8000);
@@ -301,7 +205,7 @@ describe('ProjectPluginsManageSection', () => {
     const { binding } = makeBinding();
     mockProjectBinding = binding;
     render(<ProjectPluginsManageSection />);
-    await userEvent.click(screen.getByTestId('settings-plugin-toggle-markdownlint'));
+    await userEvent.click(screen.getByTestId('settings-plugin-toggle-frontmatter'));
     expect(successToasts).toHaveLength(0);
   });
 
@@ -319,7 +223,7 @@ describe('ProjectPluginsManageSection', () => {
     mockProjectSynced = false;
     render(<ProjectPluginsManageSection />);
     expect(
-      (screen.getByTestId('settings-plugin-toggle-markdownlint') as HTMLButtonElement).disabled,
+      (screen.getByTestId('settings-plugin-toggle-frontmatter') as HTMLButtonElement).disabled,
     ).toBe(true);
   });
 });
@@ -330,7 +234,7 @@ describe('UserPluginsManageSection', () => {
     mockProjectBinding = binding;
     render(<UserPluginsManageSection userBinding={null} />);
     expect(screen.getByTestId('settings-plugin-toggle-theme')).toBeDefined();
-    expect(screen.queryByTestId('settings-plugin-toggle-markdownlint')).toBeNull();
+    expect(screen.queryByTestId('settings-plugin-toggle-frontmatter')).toBeNull();
   });
 
   test('every user-scope toggle is described by its row description, like the project rows', () => {
@@ -365,444 +269,4 @@ describe('UserPluginsManageSection', () => {
     successToasts[0]?.action?.onClick();
     expect(window.location.hash).toBe('#settings/plugin:theme');
   });
-});
-
-describe('MarkdownlintPluginSection', () => {
-  test('renders the full-catalog rule browser', () => {
-    mockProjectLintData = projectDataWithMarkdownlintRules({ default: true });
-    render(
-      <TooltipProvider>
-        <MarkdownlintPluginSection />
-      </TooltipProvider>,
-    );
-    expect(screen.getByTestId('settings-plugin-markdownlint')).toBeDefined();
-    expect(screen.getByTestId('settings-linting-markdownlint-rules')).toBeDefined();
-    expect(screen.getByTestId('markdownlint-rule-search')).toBeDefined();
-    expect(screen.getByTestId('markdownlint-rule-row-MD001')).toBeDefined();
-    expect(screen.getByTestId('settings-scope-badge-project')).toBeDefined();
-    expect(screen.queryByTestId('settings-scope-badge-user')).toBeNull();
-  });
-
-  test('links its docs page from the panel header', () => {
-    mockProjectLintData = projectDataWithMarkdownlintRules({ default: true });
-    render(
-      <TooltipProvider>
-        <MarkdownlintPluginSection />
-      </TooltipProvider>,
-    );
-    const docs = screen.getByTestId(
-      'settings-plugin-markdownlint-title-docs-link',
-    ) as HTMLAnchorElement;
-    expect(docs.getAttribute('href')).toBe(
-      'https://docdru.github.io/GitQuire/docs/advanced/content-rules/markdownlint',
-    );
-    expect(docs.getAttribute('aria-label')).toBe('Learn more about markdownlint');
-  });
-
-  test('names the project config file in the description when one is present', () => {
-    mockProjectLintData = projectDataWithMarkdownlintRules({ MD010: false }, '.markdownlint.json');
-    render(
-      <TooltipProvider>
-        <MarkdownlintPluginSection />
-      </TooltipProvider>,
-    );
-    const rules = screen.getByTestId('settings-linting-markdownlint-rules');
-    expect(rules.textContent).toContain('.markdownlint.json');
-    expect(rules.textContent).toContain('governs linting');
-  });
-});
-
-describe('OkfPluginSection', () => {
-  function renderPanel() {
-    render(
-      <TooltipProvider>
-        <OkfPluginSection />
-      </TooltipProvider>,
-    );
-  }
-
-  async function generatedIndexToggle(): Promise<HTMLButtonElement> {
-    const toggle = screen.getByTestId('settings-okf-generate-index') as HTMLButtonElement;
-    await waitFor(() => expect(toggle.disabled).toBe(false));
-    return toggle;
-  }
-
-  function generatedIndexNoticeText(): string {
-    return screen.getByTestId('settings-okf-generate-index-status').textContent ?? '';
-  }
-
-  function generatedIndexSwitchState(): string | null {
-    return screen.getByTestId('settings-okf-generate-index').getAttribute('aria-checked');
-  }
-
-  const generatedIndexRefusals = [
-    {
-      reason: 'git-conflict',
-      gitState: 'conflict',
-      activeWhenEnabled: false,
-      remedy: '.gitattributes',
-    },
-    {
-      reason: 'git-unavailable',
-      gitState: 'unavailable',
-      activeWhenEnabled: false,
-      remedy: 'Check Git',
-    },
-    {
-      reason: 'config-write',
-      gitState: 'ready',
-      activeWhenEnabled: true,
-      remedy: 'file permissions',
-    },
-  ] as const;
-
-  test('renders the okf plugin panel with its identity header and concise description', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    renderPanel();
-    const panel = screen.getByTestId('settings-plugin-okf');
-    expect(panel).toBeDefined();
-    expect(within(panel).getByText('OKF')).toBeDefined();
-    expect(screen.getByTestId('settings-scope-badge-project')).toBeDefined();
-    expect(screen.queryByTestId('settings-scope-badge-user')).toBeNull();
-    expect(panel.textContent).toContain(
-      'Keeps your knowledge base aligned with the Open Knowledge Format.',
-    );
-  });
-
-  test('the header carries the Beta tag and a link to the plugin docs', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    renderPanel();
-    const panel = screen.getByTestId('settings-plugin-okf');
-    expect(within(panel).getByText('Beta')).toBeDefined();
-    const docsLink = screen.getByTestId('settings-plugin-okf-title-docs-link');
-    expect(docsLink.getAttribute('href')).toBe(
-      LINT_PLUGIN_META.find((plugin) => plugin.id === 'okf')?.docUrl,
-    );
-  });
-
-  test('renders a switch per registered rule, all on when config says nothing', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    renderPanel();
-    const list = screen.getByTestId('settings-okf-rules-list');
-    for (const id of OKF_RULE_IDS) {
-      const toggle = within(list).getByTestId(`settings-okf-rule-toggle-${id}`);
-      expect(toggle.getAttribute('aria-checked')).toBe('true');
-    }
-    expect(screen.getByTestId('settings-plugin-okf').textContent).toContain(
-      `${OKF_RULE_IDS.length}/${OKF_RULE_IDS.length} on`,
-    );
-  });
-
-  test('rules render inside their declared group, and every rule is reachable through one', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    renderPanel();
-
-    const seen: string[] = [];
-    for (const group of OKF_RULE_GROUPS) {
-      const block = screen.getByTestId(`settings-okf-rule-group-${group.id}`);
-      for (const id of group.ids) {
-        expect(within(block).getByTestId(`settings-okf-rule-toggle-${id}`)).toBeDefined();
-        seen.push(id);
-      }
-      expect(block.textContent?.length ?? 0).toBeGreaterThan(group.ids.join('').length);
-    }
-    expect([...seen].sort()).toEqual([...OKF_RULE_IDS].sort());
-    expect(new Set(seen).size).toBe(seen.length);
-  });
-
-  test('a rule set to false in config renders off, its siblings stay on', () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { rules: { 'no-wiki-links': false } } });
-    renderPanel();
-    expect(
-      screen.getByTestId('settings-okf-rule-toggle-no-wiki-links').getAttribute('aria-checked'),
-    ).toBe('false');
-    expect(
-      screen.getByTestId('settings-okf-rule-toggle-index-shape').getAttribute('aria-checked'),
-    ).toBe('true');
-    expect(screen.getByTestId('settings-plugin-okf').textContent).toContain(
-      `${OKF_RULE_IDS.length - 1}/${OKF_RULE_IDS.length} on`,
-    );
-  });
-
-  test('turning a rule off sends that rule as false', async () => {
-    const { binding, calls } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { rules: { 'log-shape': false } } });
-    renderPanel();
-    await userEvent.click(screen.getByTestId('settings-okf-rule-toggle-index-shape'));
-    expect(calls).toContainEqual({
-      contentRules: { okf: { rules: { 'index-shape': false } } },
-    });
-  });
-
-  test('turning a rule back on sends null, which deletes the key', async () => {
-    const { binding, calls } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { rules: { 'index-shape': false } } });
-    renderPanel();
-    await userEvent.click(screen.getByTestId('settings-okf-rule-toggle-index-shape'));
-    expect(calls).toContainEqual({
-      contentRules: { okf: { rules: { 'index-shape': null } } },
-    });
-  });
-
-  test('rule switches are disabled until the config binding is ready', () => {
-    mockProjectBinding = null;
-    mockProjectSynced = false;
-    renderPanel();
-    const toggle = screen.getByTestId('settings-okf-rule-toggle-index-shape') as HTMLButtonElement;
-    expect(toggle.disabled).toBe(true);
-  });
-
-  test('enabling generation asks for confirmation before writing any file', async () => {
-    const user = userEvent.setup();
-    const { binding, calls } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: {} });
-    renderPanel();
-
-    await user.click(await generatedIndexToggle());
-
-    const dialog = await screen.findByRole('dialog', {
-      name: 'Maintain generated indexes in every folder?',
-    });
-    expect(dialog.textContent).toContain('index.md');
-    expect(dialog.textContent).toContain('.gitattributes');
-    expect(dialog.textContent).toMatch(/every folder/i);
-    expect(dialog.querySelector('[data-slot="dialog-body"]')).not.toBeNull();
-    const note = within(dialog).getByRole('note');
-    expect(note.textContent).toContain('Heads up');
-    expect(note.textContent).toContain('Generated files');
-    expect(note.textContent).toContain('Git merge rule');
-    expect(note.textContent).toContain('Turning it off');
-    expect(within(dialog).getByRole('button', { name: 'Cancel' })).toBeDefined();
-    expect(within(dialog).getByRole('button', { name: 'Enable indexes' })).toBeDefined();
-    expect(calls).toEqual([]);
-    expect(generatedIndexApiCalls).toEqual([]);
-    expect(screen.getByTestId('settings-okf-generate-index').getAttribute('aria-checked')).toBe(
-      'false',
-    );
-  });
-
-  test('the confirmation footer weights the confirm above the dismiss', async () => {
-    const user = userEvent.setup();
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: {} });
-    renderPanel();
-
-    await user.click(await generatedIndexToggle());
-    const dialog = await screen.findByRole('dialog', {
-      name: 'Maintain generated indexes in every folder?',
-    });
-
-    const cancel = within(dialog).getByRole('button', { name: 'Cancel' });
-    const confirm = within(dialog).getByTestId('settings-okf-generate-index-confirm-accept');
-
-    expect(cancel.getAttribute('data-variant')).toBe('outline');
-    expect(confirm.getAttribute('data-variant')).toBe('default');
-    expectVisualClassTokens(confirm.className, [
-      'font-mono',
-      'uppercase',
-      'bg-primary',
-      'text-primary-foreground',
-    ]);
-  });
-
-  test('declining the confirmation leaves generation off and writes nothing', async () => {
-    const user = userEvent.setup();
-    const { binding, calls } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: {} });
-    renderPanel();
-
-    await user.click(await generatedIndexToggle());
-    await screen.findByRole('dialog');
-    await user.click(screen.getByRole('button', { name: 'Cancel' }));
-
-    expect(calls).toEqual([]);
-    expect(generatedIndexApiCalls).toEqual([]);
-    expect(screen.getByTestId('settings-okf-generate-index').getAttribute('aria-checked')).toBe(
-      'false',
-    );
-  });
-
-  test('confirming the disclosure coordinates enablement through the settings endpoint', async () => {
-    const user = userEvent.setup();
-    const { binding, calls } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: {} });
-    renderPanel();
-
-    await user.click(await generatedIndexToggle());
-    await screen.findByRole('dialog');
-    await user.click(screen.getByTestId('settings-okf-generate-index-confirm-accept'));
-
-    await waitFor(() => expect(generatedIndexApiCalls).toEqual([true]));
-    expect(calls).toEqual([]);
-  });
-
-  test('disabling generation uses the settings endpoint with no confirmation or index removal', async () => {
-    const user = userEvent.setup();
-    const { binding, calls } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { generate: { index: true } } });
-    renderPanel();
-
-    await user.click(await generatedIndexToggle());
-
-    expect(screen.queryByRole('dialog')).toBeNull();
-    await waitFor(() => expect(generatedIndexApiCalls).toEqual([false]));
-    expect(calls).toEqual([]);
-  });
-
-  test('an enabled setting stays on and can be disabled when Git admission degrades', async () => {
-    const user = userEvent.setup();
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { generate: { index: true } } });
-    mockGeneratedIndexActive = false;
-    renderPanel();
-
-    const toggle = await generatedIndexToggle();
-    expect(toggle.getAttribute('aria-checked')).toBe('true');
-    await user.click(toggle);
-
-    expect(screen.queryByRole('dialog')).toBeNull();
-    await waitFor(() => expect(generatedIndexApiCalls).toEqual([false]));
-  });
-
-  test('a config that could not be saved says so rather than reporting generation on', async () => {
-    const user = userEvent.setup();
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: {} });
-    mockGeneratedIndexApplyResult = { applied: false, reason: 'config-write' };
-    renderPanel();
-
-    await user.click(await generatedIndexToggle());
-    await screen.findByRole('dialog');
-    await user.click(screen.getByTestId('settings-okf-generate-index-confirm-accept'));
-
-    const notice = await screen.findByTestId('settings-okf-generate-index-status');
-    expect(notice.textContent).toContain('the project setting could not be saved');
-    expect(screen.getByTestId('settings-okf-generate-index').getAttribute('aria-checked')).toBe(
-      'false',
-    );
-  });
-
-  test('an unreachable project server reads as a connection problem, not a silent no-op', async () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: {} });
-    mockGeneratedIndexFetchRejects = true;
-    renderPanel();
-
-    const notice = await screen.findByTestId('settings-okf-generate-index-status');
-    expect(notice.textContent).toContain('could not reach the project server');
-  });
-
-  test('an unconfirmable Git merge rule pauses generation and names Git as the cause', async () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { generate: { index: true } } });
-    mockGeneratedIndexGitState = 'unavailable';
-    mockGeneratedIndexActive = false;
-    renderPanel();
-
-    const notice = await screen.findByTestId('settings-okf-generate-index-status');
-    expect(notice.textContent).toContain('could not confirm the required Git merge rule');
-    expect(notice.textContent).not.toContain('another Git attribute');
-  });
-
-  test.each(generatedIndexRefusals)(
-    'a refused disable with $reason says turning index maintenance off failed while the switch stays on',
-    async ({ reason, gitState, activeWhenEnabled, remedy }) => {
-      const user = userEvent.setup();
-      const { binding } = makeBinding();
-      mockProjectBinding = binding;
-      mockProjectConfig = configWith({ okf: { generate: { index: true } } });
-      mockGeneratedIndexGitState = gitState;
-      mockGeneratedIndexActive = activeWhenEnabled;
-      mockGeneratedIndexApplyResult = { applied: false, reason };
-      renderPanel();
-
-      await user.click(await generatedIndexToggle());
-
-      await waitFor(() =>
-        expect(generatedIndexNoticeText()).toContain('Turning off index maintenance failed'),
-      );
-      const text = generatedIndexNoticeText();
-      expect(text).toContain(remedy);
-      expect(text).not.toContain('stayed off');
-      expect(text).not.toContain('is paused');
-      expect(generatedIndexApiCalls).toEqual([false]);
-      expect(generatedIndexSwitchState()).toBe('true');
-    },
-  );
-
-  test('a disable that cannot reach the project server says turning index maintenance off failed', async () => {
-    const user = userEvent.setup();
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { generate: { index: true } } });
-    renderPanel();
-
-    const toggle = await generatedIndexToggle();
-    expect(screen.queryByTestId('settings-okf-generate-index-status')).toBeNull();
-    mockGeneratedIndexFetchRejects = true;
-    await user.click(toggle);
-
-    await waitFor(() =>
-      expect(generatedIndexNoticeText()).toContain('Turning off index maintenance failed'),
-    );
-    const text = generatedIndexNoticeText();
-    expect(text).toContain('could not reach the project server');
-    expect(text).not.toContain('stayed off');
-    expect(text).not.toContain('is paused');
-    expect(generatedIndexSwitchState()).toBe('true');
-  });
-
-  test('an unreachable status check while generation is on does not claim index maintenance stayed off', async () => {
-    const { binding } = makeBinding();
-    mockProjectBinding = binding;
-    mockProjectConfig = configWith({ okf: { generate: { index: true } } });
-    mockGeneratedIndexFetchRejects = true;
-    renderPanel();
-
-    const notice = await screen.findByTestId('settings-okf-generate-index-status');
-    expect(notice.textContent).toContain('could not reach the project server');
-    expect(notice.textContent).not.toContain('stayed off');
-    expect(notice.textContent).not.toContain('Turning off index maintenance failed');
-    expect(generatedIndexSwitchState()).toBe('true');
-  });
-
-  test.each(generatedIndexRefusals)(
-    'a refused enable with $reason keeps its enable feedback',
-    async ({ reason, gitState, remedy }) => {
-      const user = userEvent.setup();
-      const { binding } = makeBinding();
-      mockProjectBinding = binding;
-      mockProjectConfig = configWith({ okf: {} });
-      mockGeneratedIndexGitState = gitState;
-      mockGeneratedIndexApplyResult = { applied: false, reason };
-      renderPanel();
-
-      await user.click(await generatedIndexToggle());
-      await screen.findByRole('dialog');
-      await user.click(screen.getByTestId('settings-okf-generate-index-confirm-accept'));
-
-      const notice = await screen.findByTestId('settings-okf-generate-index-status');
-      expect(notice.textContent).toContain(remedy);
-      expect(notice.textContent).not.toContain('Turning off index maintenance failed');
-      expect(generatedIndexApiCalls).toEqual([true]);
-      expect(generatedIndexSwitchState()).toBe('false');
-    },
-  );
 });

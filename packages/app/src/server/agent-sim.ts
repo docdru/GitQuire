@@ -324,7 +324,7 @@ if (usePatch) {
   console.log(`Writes: ${count}${count > 1 ? ' (rapid, 100ms apart)' : ''}`);
   console.log(`Presence: Agent connects with awareness (Claude, #D97757, type: agent)`);
   console.log(`Activity: Y.Map('agent-flash') updated per write for flash plugins`);
-  console.log(`Undo: writes tracked with 'agent-write' origin\n`);
+  console.log(`Origin: writes carry the 'agent-write' origin\n`);
 
   if (count > 1) {
     for (let i = 0; i < count; i++) {
@@ -340,5 +340,4 @@ if (usePatch) {
   console.log('\nDone. Check the browser for:');
   console.log('  - Agent in presence bar (Claude badge)');
   console.log('  - Region flash on new content');
-  console.log('  - "Undo Agent Edit" button enabled');
 }

@@ -1,15 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import {
-  classifySemanticProviderError,
   createWorkspaceSearchCorpusInSlices,
   createWorkspaceSearchDocument,
-  isHiddenDocName,
-  type SearchSemanticStatus,
-  type SearchSource,
   type SearchSuccess,
-  type SemanticQueryOutcome,
   searchWorkspaceCorpus,
-  semanticProviderErrorBlocks,
   updateWorkspaceSearchCorpusInSlices,
   type WorkspaceSearchCorpus,
   type WorkspaceSearchDocument,
@@ -17,11 +11,8 @@ import {
   type WorkspaceSearchRanking,
   type WorkspaceSearchResult,
   type WorkspaceSearchScope,
-  type WorkspaceSemanticInput,
 } from '@gitquire/core';
 import { isConfigDoc, isSystemDoc } from '../cc1-broadcast.ts';
-import { recordSemanticQuery } from '../embeddings/embeddings-telemetry.ts';
-import { SEMANTIC_MIN_QUERY_LENGTH, type SemanticSearchService } from '../embeddings/index.ts';
 import {
   type AllFileEntries,
   type FileIndexEntry,
@@ -163,22 +154,12 @@ function entrySearchAliases(contentDir: string, name: string, entry: FileIndexEn
   return fileIndexEntryMembers(contentDir, name, entry).members.map((member) => member.path);
 }
 
-interface SemanticResolution {
-  input?: WorkspaceSemanticInput;
-  status?: SearchSemanticStatus;
-  queryEmbedMs: number | null;
-  pageTotal: number;
-  capable: boolean;
-}
-
 export interface SearchServiceDeps {
   contentDir: string;
   projectDir?: string;
   getAllFilesIndex: () => AllFileEntries;
   getFileIndexGeneration?: () => number;
   getSearchMaxEntries: () => number;
-  semanticSearch?: SemanticSearchService;
-  getSemanticSimilarityFloor?: () => number | undefined;
   ready?: Promise<unknown>;
   parseFrontmatterDoc: (raw: string) => { frontmatter: Record<string, unknown>; body: string };
 }
@@ -190,78 +171,12 @@ export interface SearchService {
     ranking: WorkspaceSearchRanking | undefined;
     scopes: WorkspaceSearchScope[] | undefined;
     limit: number | undefined;
-    semanticParam: boolean | undefined;
-    source: SearchSource;
   }): Promise<SearchSuccess>;
   prewarm(): void;
 }
 
 export function createSearchService(deps: SearchServiceDeps): SearchService {
-  const {
-    contentDir,
-    projectDir,
-    getAllFilesIndex,
-    getFileIndexGeneration,
-    semanticSearch,
-    getSemanticSimilarityFloor,
-    ready,
-  } = deps;
-
-  async function resolveSemantic(
-    query: string,
-    intent: WorkspaceSearchIntent,
-    semanticParam: boolean | undefined,
-    corpus: WorkspaceSearchCorpus,
-  ): Promise<SemanticResolution> {
-    const embeddableDocs = corpus.documents.filter((d) => !isHiddenDocName(d.path));
-    const pageTotal = embeddableDocs.reduce((n, d) => n + (d.kind === 'page' ? 1 : 0), 0);
-    if (!semanticSearch?.isEnabled() || semanticParam !== true) {
-      return { queryEmbedMs: null, pageTotal, capable: false };
-    }
-
-    void semanticSearch.embedCorpus(embeddableDocs);
-
-    let input: WorkspaceSemanticInput | undefined;
-    let queryEmbedMs: number | null = null;
-    if (intent === 'full_text' && query.trim().length >= SEMANTIC_MIN_QUERY_LENGTH) {
-      const startedAt = performance.now();
-      const scores = await semanticSearch.queryScores(query, embeddableDocs);
-      queryEmbedMs = performance.now() - startedAt;
-      if (scores && scores.size > 0) {
-        const similarityFloor = getSemanticSimilarityFloor?.();
-        input = similarityFloor !== undefined ? { scores, similarityFloor } : { scores };
-      }
-    }
-
-    const status = semanticSearch.getStatus();
-    const blockingProviderFailure = semanticProviderErrorBlocks(status, 'query')
-      ? classifySemanticProviderError(status)
-      : null;
-    const outcome: SemanticQueryOutcome =
-      blockingProviderFailure ??
-      (!status.ready
-        ? 'warming'
-        : !status.capable
-          ? 'incapable'
-          : status.embeddedCount === 0
-            ? 'warming'
-            : query.trim().length < SEMANTIC_MIN_QUERY_LENGTH
-              ? 'query_too_short'
-              : 'no_match');
-    return {
-      input,
-      status: {
-        capable: status.capable,
-        applied: false,
-        outcome,
-        providerErrorReason: status.providerErrorReason,
-        coverage: { embedded: status.embeddedCount, total: pageTotal },
-      },
-      queryEmbedMs,
-      pageTotal,
-      capable: status.capable,
-    };
-  }
+  const { contentDir, projectDir, getAllFilesIndex, getFileIndexGeneration, ready } = deps;
 
   const pageDocCache = new Map<string, { key: string; doc: WorkspaceSearchDocument }>();
   const pdfDocCache = new Map<string, { key: string; doc: WorkspaceSearchDocument }>();
@@ -500,40 +415,13 @@ export function createSearchService(deps: SearchServiceDeps): SearchService {
         };
       }
       const { corpus, truncated } = await getWorkspaceSearchCorpus();
-      const semantic = await resolveSemantic(
-        params.query,
-        params.intent,
-        params.semanticParam,
-        corpus,
-      );
       const results = searchWorkspaceCorpus(corpus, params.query, {
         intent: params.intent,
         ranking: params.ranking,
         scopes: params.scopes,
         limit: params.limit,
-        semantic: semantic.input,
       });
       const entries = results.map((r) => toSearchResultEntry(r, params.query));
-
-      let semanticStatus: SearchSemanticStatus | undefined;
-      if (semantic.status) {
-        const vectorContributors = entries.reduce(
-          (n, e) => n + (e.signals.vector !== undefined ? 1 : 0),
-          0,
-        );
-        const applied = vectorContributors > 0;
-        const outcome: SemanticQueryOutcome = applied ? 'applied' : semantic.status.outcome;
-        semanticStatus = { ...semantic.status, applied, outcome };
-        recordSemanticQuery({
-          outcome,
-          source: params.source,
-          capable: semantic.capable,
-          embedded: semantic.status.coverage.embedded,
-          total: semantic.pageTotal,
-          queryEmbedMs: semantic.queryEmbedMs,
-          vectorContributors,
-        });
-      }
 
       return {
         query: params.query,
@@ -541,7 +429,6 @@ export function createSearchService(deps: SearchServiceDeps): SearchService {
         results: entries,
         elapsedMs: Math.max(0, performance.now() - startedAt),
         ready: true,
-        ...(semanticStatus ? { semantic: semanticStatus } : {}),
         ...(truncated ? { truncated: true } : {}),
       };
     },

@@ -606,16 +606,6 @@ describe('resolveWriterFromOrigin', () => {
     expect(writer?.email).toBe('agent-conn-abc123@openknowledge.local');
   });
 
-  test('local undo origin with session_id → agent-<sessionId> writer', () => {
-    const origin = {
-      source: 'local',
-      skipStoreHooks: false,
-      context: { origin: 'agent-undo', paired: true, session_id: 'conn-xyz789' },
-    };
-    const writer = resolveWriterFromOrigin(origin);
-    expect(writer?.id).toBe('agent-conn-xyz789');
-  });
-
   test('local file-watcher origin → FILE_SYSTEM_WRITER', () => {
     const origin = {
       source: 'local',

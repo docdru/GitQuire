@@ -22,7 +22,6 @@ import {
   ContextMenuSubTrigger,
 } from '@/components/ui/context-menu';
 import { openPresentation } from '@/gitquire-presentation/presentation-route';
-import { useGitSyncStatusDetailed } from '@/hooks/use-git-sync-status';
 import { useConfigContext } from '@/lib/config-provider';
 import { emitCreateTopLevelFile } from '@/lib/create-file-events';
 import { resolveActiveTargetRelativePath } from '@/lib/file-menu-target-resolvers';
@@ -32,12 +31,6 @@ import {
   emitFileTreeMenuActionImportTemplate,
 } from '@/lib/file-tree-menu-action-events';
 import { scheduleClipboardWrite } from '@/lib/share/clipboard-adapter';
-import {
-  buildDocShareInput,
-  buildFolderShareInput,
-  runShareAction,
-  type ShareTargetInput,
-} from '@/lib/share/run-share-action';
 import { useWorkspace } from '@/lib/use-workspace';
 import { joinWorkspacePath } from '@/lib/workspace-paths';
 
@@ -60,12 +53,6 @@ function relativePathForTarget(target: EditorTabFileTarget, docExt?: string): st
     return resolveActiveTargetRelativePath(target);
   }
   return `${target.docName}${docExt ?? '.md'}`;
-}
-
-function shareInputForTarget(target: EditorTabFileTarget): ShareTargetInput | null {
-  if (target.kind === 'asset') return null;
-  if (target.kind === 'folder') return buildFolderShareInput(target.folderPath);
-  return buildDocShareInput(target.docName);
 }
 
 function okignoreTargetForTarget(
@@ -91,13 +78,10 @@ export function EditorTabTargetMenuItems({
   const { t } = useLingui();
   const workspace = useWorkspace();
   const { okignoreBinding } = useConfigContext();
-  const { status: gitSyncStatus } = useGitSyncStatusDetailed();
   const relativePath = relativePathForTarget(target, docExt);
   const isManaged = hasOkPathSegment(relativePath);
   const isAsset = target.kind === 'asset';
   const isFolder = target.kind === 'folder';
-  const shareInput = shareInputForTarget(target);
-  const canShare = gitSyncStatus?.hasRemote === true && shareInput !== null;
   const okignoreTarget = okignoreTargetForTarget(target, docExt);
 
   function copyPath(path: string, successMessage: string, errorMessage: string) {
@@ -107,23 +91,6 @@ export function EditorTabTargetMenuItems({
         console.warn('[EditorTabTargetMenuItems] clipboard write failed:', error);
         toast.error(errorMessage);
       });
-  }
-
-  function shareTarget() {
-    if (!shareInput) return;
-    void runShareAction(
-      {
-        ...shareInput,
-        hasRemote: true,
-        onClickWhenNoRemote: () => toast.error(t`Connect this project to GitHub to share.`),
-      },
-      {
-        clipboardWrite: scheduleClipboardWrite,
-        toastSuccess: (message) => toast.success(message),
-        toastError: (message) => toast.error(message),
-        logEvent: (message) => console.log(message),
-      },
-    );
   }
 
   function hideTarget() {
@@ -167,7 +134,6 @@ export function EditorTabTargetMenuItems({
             }
           : undefined
       }
-      share={canShare ? { onSelect: shareTarget } : undefined}
       present={
         target.kind === 'doc' ? { onSelect: () => openPresentation(target.docName) } : undefined
       }

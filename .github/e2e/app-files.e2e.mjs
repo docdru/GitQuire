@@ -91,6 +91,7 @@ test('a second load fetches no hashed file over the network and revalidates inde
   page,
 }) => {
   await loadApp(page);
+  await page.evaluate(() => Promise.all([...document.fonts].map((font) => font.load())));
   const requests = await watchNetwork(page);
   await loadApp(page);
   const seen = requests();

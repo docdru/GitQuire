@@ -6,7 +6,7 @@ description: Validate document frontmatter against standard JSON Schema files �
 
 Frontmatter schemas is a content-rules linter that validates each document's YAML frontmatter against [JSON Schema](https://json-schema.org/) files. The schema files are plain, portable JSON Schema — nothing OK-specific in them — so the same files work with any external tool that understands the standard.
 
-This page covers the schema mappings, the schema files, the no-code editors, and what agents see. For the linter-agnostic parts — where problems appear, the Problems panel, `gq lint`, and agent advisories — see the [content rules overview](/docs/advanced/content-rules/overview).
+This page covers the schema mappings, the schema files, the no-code editors, and what agents see. For the linter-agnostic parts — where problems appear, the Problems panel, and agent advisories — see the [content rules overview](/docs/advanced/content-rules/overview).
 
 ## Schema mappings
 
@@ -33,7 +33,7 @@ contentRules:
 
 ## Schema files
 
-A schema file that is missing, malformed, or refused by the validator is a **configuration problem** — it shows at the top of the Problems panel's project scope, in `gq lint` warnings, and on the MCP `lint` tool, never as a per-doc diagnostic.
+A schema file that is missing, malformed, or refused by the validator is a **configuration problem** — it shows at the top of the Problems panel's project scope, never as a per-doc diagnostic.
 
 A doc with no frontmatter block (or unparsable YAML) validates as an empty object — so `required` fields still report on brand-new docs. The reverse also works: a schema with `"maxProperties": 0` enforces that docs carry no frontmatter at all.
 
@@ -68,18 +68,7 @@ status: shipped
 # Guide
 ```
 
-`gq lint` (and the Problems panel) reports both violations, each carrying source `frontmatter` and the violated JSON Schema keyword as its code:
-
-```text
-docs/guide.md
-  1:1     warning  Frontmatter property "owner" is required  frontmatter/required
-  2:1     warning  Frontmatter property "status" must be one of: draft, review, published (got "shipped")  frontmatter/enum
-
-2 problems (0 errors, 2 warnings) across 1 file.
-Checks run: frontmatter.
-```
-
-As a diagnostic in `gq lint --json` or the MCP `lint` tool's structured content (0-based, end-exclusive ranges — the text report is 1-based):
+The Problems panel reports both violations, each carrying source `frontmatter` and the violated JSON Schema keyword as its code: `frontmatter/required` for the missing `owner` and `frontmatter/enum` for the `status` value. As a diagnostic in the `/api/audit` response (0-based, end-exclusive ranges):
 
 ```json
 {
@@ -91,13 +80,9 @@ As a diagnostic in `gq lint --json` or the MCP `lint` tool's structured content 
 }
 ```
 
-**Anchoring.** A violation on a key underlines that key's line (the `enum` finding above sits on line 2, where `status:` is written); a missing `required` field anchors to the opening `---` fence; a doc with no fence anchors to the top. And a broken schema file is never a per-doc finding — it rides the configuration channel instead, as a `!` line in `gq lint`:
+**Anchoring.** A violation on a key underlines that key's line (the `enum` finding above sits on line 2, where `status:` is written); a missing `required` field anchors to the opening `---` fence; a doc with no fence anchors to the top. And a broken schema file is never a per-doc finding — it rides the configuration channel instead.
 
-```text
-! frontmatter schema .gitquire/schemas/missing.schema.json: cannot read (ENOENT: no such file or directory, …)
-```
-
-Frontmatter findings are always **warnings** — there's no severity promotion yet, so `gq lint --errors-only` won't gate on them — and none carry `fixes` (choosing the right value is a human decision), so `gq lint --fix` and the MCP `fix: true` leave them in place, still reported.
+Frontmatter findings are always **warnings** — there's no severity promotion yet — and none are fixed automatically: choosing the right value is a human decision.
 
 ## The settings editor
 
@@ -107,7 +92,7 @@ The toggle is the only control over whether a schema validates. Turning it off k
 
 ## The schema editor
 
-Opening a schema file in the editor (any `*.schema.json`, or a `.json` under `.gitquire/schemas/`) gets a **Source / Fields** toggle, like the markdownlint config's rule browser. **Source** shows the raw JSON; **Fields** is a no-code editor: each frontmatter field as a row with its type (string, number, boolean, enum, array, object), required toggle, description, allowed values, and pattern — recursing into object fields and array-of-object elements for nested frontmatter.
+Opening a schema file in the editor (any `*.schema.json`, or a `.json` under `.gitquire/schemas/`) gets a **Source / Fields** toggle. **Source** shows the raw JSON; **Fields** is a no-code editor: each frontmatter field as a row with its type (string, number, boolean, enum, array, object), required toggle, description, allowed values, and pattern — recursing into object fields and array-of-object elements for nested frontmatter.
 
 Edits are **non-destructive**: the editor merges only the field you changed, and keywords it doesn't model (`allOf`, `if`/`then`, `x-` extensions, …) survive verbatim — with a note when the schema carries root-level advanced rules the Fields view doesn't show. Your hand-written schema stays yours.
 
@@ -119,7 +104,7 @@ Adding a property is schema-aware too. The **Add properties** button carries a b
 
 ## AI agents
 
-Beyond the shared `lint` tool and write advisories (see the [overview](/docs/advanced/content-rules/overview#ai-agents)), reads advertise the contract up front: `exec` listings and reads carry a `schemas:` entry naming the schema files that govern each doc — and each folder, so an agent learns the expected shape **before** writing the first doc there. An `exec("ls docs/")` comes back with:
+Beyond write advisories (see the [overview](/docs/advanced/content-rules/overview#ai-agents)), reads advertise the contract up front: `exec` listings and reads carry a `schemas:` entry naming the schema files that govern each doc — and each folder, so an agent learns the expected shape **before** writing the first doc there. An `exec("ls docs/")` comes back with:
 
 ```text
 - **docs/** (directory) — schemas: .gitquire/schemas/doc.schema.json — 2 md files — most recent: guide.md (docs/guide.md, 2026-07-21)
@@ -144,7 +129,6 @@ The server resolves the globs; agents never evaluate `appliesTo` themselves. And
 
 ## See also
 
-- [Content rules overview](/docs/advanced/content-rules/overview): where problems show up, the Problems panel, `gq lint`, and agents
-- [markdownlint](/docs/advanced/content-rules/markdownlint): the sibling linter for markdown style
+- [Content rules overview](/docs/advanced/content-rules/overview): where problems show up, the Problems panel, and agents
 - [Configuration reference](/docs/reference/configuration): `config.yml` and what's shared via git
 - [JSON Schema specification links](https://json-schema.org/specification-links): the supported dialects

@@ -18,22 +18,22 @@ const range = (
 
 describe('mapLintDiagnostics', () => {
   test('maps a range to absolute offsets on the right line', () => {
-    const doc = docOf('# Title\n\nhas a\ttab here\n');
+    const doc = docOf('---\nstatus: done\n---\n');
     const results: LintDiagnostic[] = [
       {
-        range: range(2, 5, 2, 6),
+        range: range(1, 8, 1, 12),
         severity: 'warning',
-        source: 'markdownlint',
-        code: 'MD010',
-        message: 'Hard tabs',
+        source: 'frontmatter',
+        code: 'enum',
+        message: 'Invalid status',
       },
     ];
     const [d] = mapLintDiagnostics(doc, results);
-    const line3 = doc.line(3);
-    expect(d?.from).toBe(line3.from + 5);
-    expect(d?.to).toBe(line3.from + 6);
+    const line2 = doc.line(2);
+    expect(d?.from).toBe(line2.from + 8);
+    expect(d?.to).toBe(line2.from + 12);
     expect(d?.severity).toBe('warning');
-    expect(d?.source).toBe('markdownlint/MD010');
+    expect(d?.source).toBe('frontmatter/enum');
   });
 
   test('a whole-line range spans to end of line', () => {
@@ -59,31 +59,13 @@ describe('mapLintDiagnostics', () => {
       {
         range: range(998, 0, 998, 5),
         severity: 'warning',
-        source: 'markdownlint',
-        code: 'MD047',
+        source: 'frontmatter',
+        code: 'required',
         message: 'x',
       },
     ];
     expect(() => mapLintDiagnostics(doc, results)).not.toThrow();
     expect(mapLintDiagnostics(doc, results)).toHaveLength(1);
-  });
-
-  test('attaches a Fix action only when fixes are present', () => {
-    const doc = docOf('a\tb\n');
-    const base: LintDiagnostic = {
-      range: range(0, 1, 0, 2),
-      severity: 'warning',
-      source: 'markdownlint',
-      code: 'MD010',
-      message: 'Hard tabs',
-    };
-    const withFix: LintDiagnostic[] = [
-      { ...base, fixes: [{ range: range(0, 1, 0, 2), newText: '    ' }] },
-    ];
-    const noFix: LintDiagnostic[] = [base];
-    expect(mapLintDiagnostics(doc, withFix)[0]?.actions).toHaveLength(1);
-    expect(mapLintDiagnostics(doc, withFix)[0]?.actions?.[0]?.name).toBe('Fix');
-    expect(mapLintDiagnostics(doc, noFix)[0]?.actions).toBeUndefined();
   });
 });
 

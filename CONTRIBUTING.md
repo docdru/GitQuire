@@ -9,6 +9,8 @@ pull requests are all welcome.
 - **Want to change something?** Open a pull request. For anything larger than a small fix, open
   an issue first so we can agree on the approach before you spend time on it.
 - **Security problem?** Please don't open a public issue; see [SECURITY.md](./.github/SECURITY.md).
+- **New to the code?** Read [Architecture in 10 minutes](./docs/content/gitquire/architecture.mdx)
+  first: it shows how the processes fit together and where to start for common changes.
 
 ## How GitQuire relates to OpenKnowledge
 
@@ -165,7 +167,7 @@ you leave a P0 or P1 as it is.
 - The Mistral job needs the repository secret `MISTRAL_API_KEY`, the Claude job
   `ANTHROPIC_API_KEY`. A job whose secret is not set ends green with a notice and posts nothing, so
   adding or removing a secret switches that reviewer on or off. An invalid key fails the job.
-- Pull requests with more than 50 changed files get a "review skipped" comment.
+- Pull requests with more than 250 changed files get a "review skipped" comment. Generated files and translation catalogs do not count.
 
 ## What CI runs
 
@@ -218,11 +220,17 @@ A release is one merged pull request that changes the version.
 1. On a branch from `main`, run `node scripts/release-version.mjs 1.3.0`. It writes the version to the
    four packages, the docs package and `THIRD_PARTY_NOTICES.md`, and refuses a version that is not
    newer than the current one. A pre-release is written as `1.3.0-rc.1`.
-2. Commit as `Release 1.3.0`, open a pull request and merge it when `ci-ok` is green.
-3. The run on `main` builds and smoke-tests the amd64 and arm64 images as for every commit. Its `release` job then
+2. In the same pull request, add the release summary as a new section at the top of
+   `docs/content/gitquire/changelog.mdx`: version, the day you plan to merge, the summary you will
+   put at the top of the release notes, and a link to `releases/tag/v1.3.0`, which works once the
+   release exists. If the release happens on another day, correct the date afterwards.
+3. Commit as `Release 1.3.0`, open a pull request and merge it when `ci-ok` is green.
+4. The run on `main` builds and smoke-tests the amd64 and arm64 images as for every commit. Its `release` job then
    sees a version without a tag and
    - tags the tested image as `1.3.0` and `1.3` (a pre-release gets only its own tag),
    - creates the Git tag `v1.3.0` and a GitHub release with generated notes.
+5. Edit that GitHub release and paste the same summary as in the changelog at the top of the
+   generated notes.
 
 Nothing is released while the packages carry `0.0.0-unknown`, or when the version's tag already
 exists. If the run on `main` is cancelled by a later push, the next run makes the release from its

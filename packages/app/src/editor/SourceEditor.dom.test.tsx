@@ -828,3 +828,95 @@ describe('SourceEditor undo after leaving and returning to source mode', () => {
     expect(ytext.toString()).toBe('');
   });
 });
+
+describe('SourceEditor settles a heading rename when source mode goes away', () => {
+  let renameBodies: unknown[] = [];
+
+  beforeEach(() => {
+    renameBodies = [];
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === '/api/rename-heading') {
+        renameBodies.push(JSON.parse(String(init?.body)));
+        return Response.json({ rewrittenDocs: [] });
+      }
+      if (url === '/api/pages') return Response.json({ pages: [] });
+      if (url === '/api/documents') return Response.json({ documents: [] });
+      if (url === '/api/tags') return Response.json({ tags: [] });
+      return Response.json({}, { status: 404 });
+    }) as unknown as typeof fetch;
+  });
+
+  afterEach(() => {
+    cleanup();
+    for (const docName of mountedDocNames) {
+      evictCmEditor(docName);
+    }
+    mountedDocNames.clear();
+    globalThis.fetch = originalFetch;
+  });
+
+  async function mountAndRenameHeading(docName: string): Promise<{
+    cm: EditorView;
+    rerender: (state: { visible: boolean; sourceMode?: boolean }) => void;
+  }> {
+    const { provider, ytext } = makeProvider(docName, '## Install\n\ntext\n');
+    const view = render(<ActivityHarness provider={provider} ytext={ytext} visible={true} />);
+    const content = await findCmContent(view.container);
+    const cm = EditorView.findFromDOM(content);
+    if (!cm) throw new Error('no CodeMirror view');
+    await act(async () => {
+      const end = '## Install'.length;
+      cm.dispatch({
+        changes: { from: end, insert: ' it' },
+        selection: EditorSelection.cursor(end + 3),
+        userEvent: 'input.type',
+      });
+    });
+    expect(renameBodies).toEqual([]);
+    return {
+      cm,
+      rerender: ({ visible, sourceMode }) =>
+        view.rerender(
+          <ActivityHarness
+            provider={provider}
+            ytext={ytext}
+            visible={visible}
+            sourceMode={sourceMode}
+          />,
+        ),
+    };
+  }
+
+  const expectedBody = (docName: string) => ({
+    docName,
+    renames: [{ fromSlug: 'install', toSlug: 'install-it', toText: 'Install it' }],
+    includeSourcePage: true,
+    origin: 'source-mode',
+  });
+
+  test('switching to visual mode with the caret on the heading sends once', async () => {
+    const { cm, rerender } = await mountAndRenameHeading('source-rename-flip');
+    await act(async () => rerender({ visible: true, sourceMode: false }));
+    expect(renameBodies).toEqual([expectedBody('source-rename-flip')]);
+    await act(async () => {
+      cm.contentDOM.dispatchEvent(new FocusEvent('blur'));
+    });
+    await act(async () => rerender({ visible: true, sourceMode: true }));
+    expect(renameBodies).toEqual([expectedBody('source-rename-flip')]);
+  });
+
+  test('hiding the tab with the caret on the heading sends once', async () => {
+    const { rerender } = await mountAndRenameHeading('source-rename-hide');
+    await act(async () => rerender({ visible: false }));
+    expect(renameBodies).toEqual([expectedBody('source-rename-hide')]);
+  });
+
+  test('evicting the cached view with the caret on the heading sends once', async () => {
+    await mountAndRenameHeading('source-rename-evict');
+    await act(async () => {
+      evictCmEditor('source-rename-evict');
+    });
+    expect(renameBodies).toEqual([expectedBody('source-rename-evict')]);
+  });
+});

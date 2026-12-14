@@ -11,7 +11,6 @@ import {
 } from '../../http/agent-session-capacity.ts';
 import { register as registerEdit } from './edit.ts';
 import { type FetchTestServer, startFetchTestServer } from './fetch-test-server.test-helper.ts';
-import { register as registerLint } from './lint.ts';
 import type { ServerInstance } from './shared.ts';
 import { register as registerWrite } from './write.ts';
 
@@ -96,7 +95,7 @@ describe('MCP write paths relaying an agent-session capacity refusal', () => {
           if (body.docName === 'notes/templated-invalid') return invalidFrontmatterPatch();
           return capacityRefusal();
         }
-        if (pathname === '/api/agent-patch' || pathname === '/api/lint/fix') {
+        if (pathname === '/api/agent-patch') {
           return capacityRefusal();
         }
         return Response.json({ error: `unexpected route ${pathname}` }, { status: 500 });
@@ -118,7 +117,6 @@ describe('MCP write paths relaying an agent-session capacity refusal', () => {
     for (const [name, register] of [
       ['write', registerWrite],
       ['edit', registerEdit],
-      ['lint', registerLint],
     ] as const) {
       const server = {
         registerTool(
@@ -210,13 +208,6 @@ describe('MCP write paths relaying an agent-session capacity refusal', () => {
     const result = await tool('edit')({
       document: { path: 'notes/plain', frontmatter: { status: 'draft' } },
     });
-
-    expect(result.isError).toBe(true);
-    expect(result.content[0]?.text).toBe(`Error: ${REFUSAL_TEXT}`);
-  });
-
-  it('lint fix shows the detail and retry interval', async () => {
-    const result = await tool('lint')({ document: 'notes/plain', fix: true });
 
     expect(result.isError).toBe(true);
     expect(result.content[0]?.text).toBe(`Error: ${REFUSAL_TEXT}`);

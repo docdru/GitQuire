@@ -12,9 +12,7 @@ import {
 import { HeaderPaneButtons, useHeaderPaneButtonSet } from '@/components/HeaderPaneButtons';
 import { HeaderSearchBar, onPillRenderError } from '@/components/HeaderSearchBar';
 import { HelpPopover } from '@/components/HelpPopover';
-import { PublishToGitHubDialog } from '@/components/PublishToGitHubDialog';
 import { SettingsButton } from '@/components/SettingsButton';
-import { ShareButton, type ShareButtonProps } from '@/components/ShareButton';
 import { displayState, SyncStatusBadge } from '@/components/SyncStatusBadge';
 import { WebProjectName } from '@/components/WebProjectName';
 import { useDocumentContext } from '@/editor/DocumentContext';
@@ -23,11 +21,6 @@ import { useGitSyncStatusDetailed } from '@/hooks/use-git-sync-status';
 import { useTrailingOverflow } from '@/hooks/use-trailing-overflow';
 import { authPromptStore } from '@/lib/auth-prompt-store';
 import { PERSONAL_GIT_CREDENTIALS_ENABLED } from '@/lib/gitquire/personal-git-credentials';
-import {
-  buildDocShareInput,
-  buildFolderShareInput,
-  type ShareTargetInput,
-} from '@/lib/share/run-share-action';
 import { cn } from '@/lib/utils';
 import { PresenceBar } from '@/presence/PresenceBar';
 import { SyncToastHost } from '@/presence/SyncToastHost';
@@ -85,9 +78,8 @@ interface AppHeaderProps {
 
 export function AppHeader({ onOpenSearch }: AppHeaderProps) {
   const { t } = useLingui();
-  const { activeDocName, activeTarget, activeProvider, systemProvider } = useDocumentContext();
+  const { activeDocName, activeProvider, systemProvider } = useDocumentContext();
   const presence = usePresence(activeProvider, systemProvider, activeDocName);
-  const [publishOpen, setPublishOpen] = useState(false);
   const [overflowOpen, setOverflowOpen] = useState(false);
   const badgeCompactRef = useRef(false);
   const leadingBadgesRef = useRef({ width: 0, labelWidth: 0, hasLabel: false });
@@ -95,22 +87,12 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
   const [leading, setLeading] = useState<HTMLDivElement | null>(null);
   const [trailing, setTrailing] = useState<HTMLDivElement | null>(null);
   const [centre, setCentre] = useState<HTMLDivElement | null>(null);
-  const shareButtonRef = useRef<HTMLButtonElement>(null);
   const overflowTriggerRef = useRef<HTMLButtonElement>(null);
   const overflowFocusRemovedRef = useRef(false);
 
-  const shareInput: ShareTargetInput | null = (() => {
-    if (activeTarget?.kind === 'folder') return buildFolderShareInput(activeTarget.folderPath);
-    if (activeDocName) {
-      return buildDocShareInput(activeDocName);
-    }
-    if (!activeTarget && !activeDocName) return buildFolderShareInput('');
-    return null;
-  })();
   const { status: gitSyncStatus } = useGitSyncStatusDetailed();
   const paneButtonSet = useHeaderPaneButtonSet();
   const trailingContentSignature = [
-    String(shareInput != null),
     gitSyncStatus?.hasRemote ? displayState(gitSyncStatus) : 'no-remote',
     paneButtonSet.join(','),
     presence.current.length,
@@ -180,14 +162,9 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
     }
   });
 
-  const renderTrailingActions = (onClickWhenNoRemote: ShareButtonProps['onClickWhenNoRemote']) => (
+  const renderTrailingActions = () => (
     <>
       <PresenceBar {...presence} />
-      <ShareButton
-        input={shareInput}
-        onClickWhenNoRemote={onClickWhenNoRemote}
-        triggerRef={shareButtonRef}
-      />
       <SyncStatusBadge
         onSignIn={
           PERSONAL_GIT_CREDENTIALS_ENABLED ? () => authPromptStore.request('auth') : undefined
@@ -253,21 +230,13 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
             onOpenChange={setOverflowOpen}
             unmountedWhileFocusedRef={overflowFocusRemovedRef}
           >
-            {renderTrailingActions(() => {
-              setOverflowOpen(false);
-              setPublishOpen(true);
-            })}
+            {renderTrailingActions()}
           </HeaderOverflowActions>
         ) : (
-          renderTrailingActions(() => setPublishOpen(true))
+          renderTrailingActions()
         )}
         <HeaderPaneButtons />
         <SyncToastHost />
-        <PublishToGitHubDialog
-          open={publishOpen}
-          onOpenChange={setPublishOpen}
-          returnFocus={() => (shareButtonRef.current ?? overflowTriggerRef.current)?.focus()}
-        />
       </div>
     </header>
   );

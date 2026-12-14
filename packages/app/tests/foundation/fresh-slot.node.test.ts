@@ -33,7 +33,6 @@ function freshSlot(): string {
   write(root, '.gitquire/local/principal.json', '{}');
   write(root, '.gitquire/local/server.lock', '{}');
   write(root, '.gitquire/local/state.json', '{}');
-  write(root, '.gitquire/local/acp-registry-cache.json', '{}');
   write(root, '.gitquire/local/stale-external-writes.json', '{}');
   write(root, '.gitquire/local/receipts.jsonl', '');
   write(root, '.gitquire/local/removed-docs.json', '{}');

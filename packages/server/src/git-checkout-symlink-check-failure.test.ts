@@ -32,7 +32,7 @@ function git(cwd: string, ...args: string[]): string {
   }).trim();
 }
 
-describe('share-link branch switch when the symlink check cannot run', () => {
+describe('branch switch when the symlink check cannot run', () => {
   let tmpDir = '';
   let projectDir = '';
 

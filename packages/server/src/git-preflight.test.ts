@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, join, relative } from 'node:path';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import {
   assertGitAvailable,
   buildGuidance,
@@ -277,32 +277,5 @@ describe('MIN_GIT_VERSION', () => {
 
   test('is at least 2.20 (the hard floor for `git init --initial-branch`)', () => {
     expect(compareSemver(MIN_GIT_VERSION, '2.20.0')).toBeGreaterThanOrEqual(0);
-  });
-});
-
-describe('git remediation names the running channel CLI', () => {
-  afterEach(() => vi.unstubAllEnvs());
-
-  const verify = (command: string) =>
-    `Run \`${command} diagnose health --check git\` to verify your installation.`;
-
-  test('Stable keeps the gq diagnose line on both errors', () => {
-    vi.stubEnv('GITQUIRE_CHANNEL', 'stable');
-    const guidance = buildGuidance();
-    expect(new GitNotAvailableError('linux', guidance).message.split('\n')).toContain(verify('gq'));
-    expect(
-      new GitTooOldError('linux', '2.10.0', '2.31.0', '/usr/bin/git', guidance).message.split('\n'),
-    ).toContain(verify('gq'));
-  });
-
-  test('Beta names gq-beta diagnose on both errors', () => {
-    vi.stubEnv('GITQUIRE_CHANNEL', 'beta');
-    const guidance = buildGuidance();
-    expect(new GitNotAvailableError('linux', guidance).message.split('\n')).toContain(
-      verify('gq-beta'),
-    );
-    expect(
-      new GitTooOldError('linux', '2.10.0', '2.31.0', '/usr/bin/git', guidance).message.split('\n'),
-    ).toContain(verify('gq-beta'));
   });
 });

@@ -203,10 +203,6 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
       'content.dir',
       'contentRules.frontmatter.enabled',
       'contentRules.frontmatter.schemas',
-      'contentRules.markdownlint.enabled',
-      'contentRules.okf.enabled',
-      'contentRules.okf.generate.index',
-      'contentRules.okf.rules',
       'drafts.requiredApprovals',
       'lossCapture.enabled',
       'lossCapture.maxBytes',
@@ -222,7 +218,7 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
     ]);
   });
 
-  test('project-local-strict fields cover autoSync.mode + autoSync.enabled + appearance.sidebar.* + linkPreviews.enabled + search.semantic.* + terminal.*', () => {
+  test('project-local-strict fields cover autoSync.mode + autoSync.enabled + appearance.sidebar.* + terminal.*', () => {
     const leaves: { path: string[]; schema: unknown }[] = [];
     walkLeaves(ConfigSchema, [], leaves);
     const projectLocalStrict = leaves
@@ -238,15 +234,6 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
       'autoSync.pullIntervalSeconds',
       'autoSync.pushIntervalSeconds',
       'autoSync.resumeMode',
-      'linkPreviews.enabled',
-      'search.semantic.baseUrl',
-      'search.semantic.dimensions',
-      'search.semantic.docTimeoutMs',
-      'search.semantic.enabled',
-      'search.semantic.maxBatchChars',
-      'search.semantic.maxBatchSize',
-      'search.semantic.model',
-      'search.semantic.similarityFloor',
       'server.allowExternal',
       'server.bind',
       'server.idleShutdown',

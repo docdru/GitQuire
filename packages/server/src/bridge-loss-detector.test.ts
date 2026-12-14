@@ -2,18 +2,13 @@ import { readFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
-import { normalizeBridge, pendingContentLines, stripFrontmatter } from '@gitquire/core';
+import { normalizeBridge, stripFrontmatter } from '@gitquire/core';
 import { updateYFragment } from '@tiptap/y-tiptap';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import * as Y from 'yjs';
-import {
-  composeAndWriteRawBody,
-  deriveFragmentFromYtext,
-  replaceRawBody,
-} from './bridge-intake.ts';
+import { composeAndWriteRawBody, replaceRawBody } from './bridge-intake.ts';
 import {
   createBridgeDeriveLossReporter,
-  DERIVE_LOSS_SITE_AGENT_UNDO,
   DERIVE_LOSS_SITE_AGENT_WRITE_INTAKE,
   DERIVE_LOSS_SITE_FILE_WATCHER_INTAKE,
   type DeriveLossObservation,
@@ -112,50 +107,6 @@ describe('detectDeriveLoss (the twin verdict)', () => {
   });
 });
 
-describe('deriveFragmentFromYtext observation', () => {
-  it('reports the un-propagated fragment content the derive discards', () => {
-    const doc = seedDivergedDoc(
-      '# Title\n\nOriginal line',
-      '# Title\n\nOriginal line\n\nPending keystroke',
-    );
-    let captured: DeriveLossObservation | undefined;
-    const baselineFullMd = doc.getText('source').toString();
-    doc.transact(() => {
-      deriveFragmentFromYtext(doc, undefined, {
-        report: (obs) => {
-          captured = obs;
-        },
-        baselineFullMd,
-      });
-    });
-    expect(captured).toBeDefined();
-    const dropped = detectDeriveLoss(captured as DeriveLossObservation);
-    expect(dropped).toContain('Pending keystroke');
-    expect((captured as DeriveLossObservation).restorePayload).toContain('Pending keystroke');
-    doc.destroy();
-  });
-
-  it('reports no loss for an ordinary in-sync derive', () => {
-    const md = '# Title\n\nOnly line';
-    const doc = new Y.Doc();
-    doc.getText('source').insert(0, md);
-    buildFragment(doc, stripFrontmatter(md).body);
-    let captured: DeriveLossObservation | undefined;
-    const baselineFullMd = doc.getText('source').toString();
-    doc.transact(() => {
-      deriveFragmentFromYtext(doc, undefined, {
-        report: (obs) => {
-          captured = obs;
-        },
-        baselineFullMd,
-      });
-    });
-    expect(captured).toBeDefined();
-    expect(detectDeriveLoss(captured as DeriveLossObservation)).toEqual([]);
-    doc.destroy();
-  });
-});
-
 describe('createBridgeDeriveLossReporter (real shadow + ring)', () => {
   let tmpDir: string;
 
@@ -186,8 +137,8 @@ describe('createBridgeDeriveLossReporter (real shadow + ring)', () => {
     const doc = seedDivergedDoc('# Title\n\nOriginal', '# Title\n\nOriginal\n\nPending keystroke');
     const baselineFullMd = doc.getText('source').toString();
     doc.transact(() => {
-      deriveFragmentFromYtext(doc, undefined, {
-        report: (obs) => reporter('intro', obs, 'agent-1'),
+      replaceRawBody(doc, '# Title\n\nAgent replacement', undefined, undefined, {
+        report: (obs) => reporter('intro', obs, 'agent-1', DERIVE_LOSS_SITE_AGENT_WRITE_INTAKE),
         baselineFullMd,
       });
     });
@@ -225,8 +176,8 @@ describe('createBridgeDeriveLossReporter (real shadow + ring)', () => {
     buildFragment(doc, stripFrontmatter(md).body);
     const baselineFullMd = doc.getText('source').toString();
     doc.transact(() => {
-      deriveFragmentFromYtext(doc, undefined, {
-        report: (obs) => reporter('intro', obs),
+      replaceRawBody(doc, md, undefined, undefined, {
+        report: (obs) => reporter('intro', obs, null, DERIVE_LOSS_SITE_AGENT_WRITE_INTAKE),
         baselineFullMd,
       });
     });
@@ -744,46 +695,6 @@ describe('paired-intake floor through the real pipeline (real shadow + ring)', (
       (e) =>
         e.event === 'detector-trip' &&
         e.site === DERIVE_LOSS_SITE_FILE_WATCHER_INTAKE &&
-        Boolean(e.checkpointSha),
-    );
-    const hist = await getDocumentHistory(shadow, { docName: 'intro' }, '');
-    expect(
-      hist.entries.some(
-        (e) => e.sha === trip.checkpointSha && e.checkpoint?.kind === 'bridge-derive-loss',
-      ),
-    ).toBe(true);
-  });
-
-  it('agent-undo (deriveFragmentFromYtext): the line predicate participates in the floor for every derive caller', async () => {
-    const { projectRoot, shadow, ring, reporter } = await setup();
-    const doc = seedDivergedDoc(
-      '## Guide\n\nOriginal.',
-      '## Guide\n\nOriginal.\n\nPending line here.',
-    );
-    const baselineFullMd = doc.getText('source').toString();
-    let captured: DeriveLossObservation | undefined;
-    doc.transact(() => {
-      deriveFragmentFromYtext(doc, undefined, {
-        report: (obs) => {
-          captured = obs;
-          reporter('intro', obs, 'agent-1', DERIVE_LOSS_SITE_AGENT_UNDO);
-        },
-        baselineFullMd,
-      });
-    });
-    doc.destroy();
-    const obs = captured as DeriveLossObservation;
-    expect(pendingContentLines(obs.pendingBody, obs.ytextDerivedBody, obs.baselineBody)).toContain(
-      'Pending line here.',
-    );
-    expect(detectPairedIntakeLoss(obs)).toContain('Pending line here.');
-
-    const trip = await pollForEvent(
-      projectRoot,
-      ring,
-      (e) =>
-        e.event === 'detector-trip' &&
-        e.site === DERIVE_LOSS_SITE_AGENT_UNDO &&
         Boolean(e.checkpointSha),
     );
     const hist = await getDocumentHistory(shadow, { docName: 'intro' }, '');

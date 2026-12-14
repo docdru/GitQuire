@@ -118,4 +118,10 @@ describe('stop-state route', () => {
     expect(inside.out.status).toBe(200);
     expect(JSON.parse(inside.out.body)).toMatchObject({ pushedAndClean: true });
   });
+
+  it('refuses a request forwarded for a person, even with the secret', async () => {
+    const forwarded = call({ ...internalRequestHeaders(), 'x-gitquire-user': 'alice' });
+    await forwarded.done;
+    expect(forwarded.out.status).toBe(403);
+  });
 });

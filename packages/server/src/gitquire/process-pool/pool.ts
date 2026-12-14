@@ -81,6 +81,7 @@ export interface ProcessPool {
   hold: (id: string) => () => void;
   isRunning: (id: string) => boolean;
   running: () => string[];
+  pid: (id: string) => number | undefined;
   unheld: () => Array<{ id: string; idleSinceMs: number }>;
   stop: (id: string) => Promise<void>;
   halt: (id: string) => Promise<void>;
@@ -99,8 +100,25 @@ export function socketGet(
   path: string,
   headers: Record<string, string> = internalRequestHeaders(),
 ): Promise<SocketAnswer> {
+  return socketRequest(socketPath, path, 'GET', headers);
+}
+
+export function socketPost(
+  socketPath: string,
+  path: string,
+  headers: Record<string, string> = internalRequestHeaders(),
+): Promise<SocketAnswer> {
+  return socketRequest(socketPath, path, 'POST', { ...headers, 'Content-Length': '0' });
+}
+
+function socketRequest(
+  socketPath: string,
+  path: string,
+  method: 'GET' | 'POST',
+  headers: Record<string, string>,
+): Promise<SocketAnswer> {
   return new Promise((resolve, reject) => {
-    const req = request({ socketPath, path, method: 'GET', headers }, (res) => {
+    const req = request({ socketPath, path, method, headers }, (res) => {
       const chunks: Buffer[] = [];
       res.on('data', (chunk: Buffer) => chunks.push(chunk));
       res.on('end', () =>
@@ -361,6 +379,7 @@ export function createProcessPool(deps: ProcessPoolDeps): ProcessPool {
     },
     isRunning: (id) => entries.has(id),
     running: () => [...entries.keys()],
+    pid: (id) => entries.get(id)?.child.pid,
     unheld: () =>
       [...entries]
         .filter(([, entry]) => entry.holds === 0)

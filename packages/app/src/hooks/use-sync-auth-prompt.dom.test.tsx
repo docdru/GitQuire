@@ -32,9 +32,6 @@ vi.doMock('@lingui/react/macro', () => ({
 const { authPromptStore } = await import('@/lib/auth-prompt-store');
 const { useSyncAuthPrompt } = await import('./use-sync-auth-prompt');
 
-const NO_CREDENTIAL_COPY =
-  'GitQuire has no credential stored for this host. Add a token in Settings, or let git use the credentials it already has.';
-
 type Remote = Parameters<typeof useSyncAuthPrompt>[0];
 
 const GITHUB_REMOTE: Remote = {
@@ -99,26 +96,15 @@ describe('useSyncAuthPrompt', () => {
     expect(toastInfoCalls).toEqual([]);
   });
 
-  test('a non-GitHub remote gets the stored-credential sentence and no modal', () => {
+  test('a non-GitHub HTTPS remote is pointed at the credentials git uses, with no modal or action', () => {
     const onPrompt = vi.fn();
     render(<TestComponent remote={GITEA_HTTPS_REMOTE} onPrompt={onPrompt} />);
 
     act(() => authPromptStore.request());
 
     expect(onPrompt).not.toHaveBeenCalled();
-    expect(toastInfoCalls).toEqual([NO_CREDENTIAL_COPY]);
-    expect(toastInfoCalls[0]).not.toContain('GitHub sign');
-  });
-
-  test('the notice carries an action that opens Account settings, where the token form lives', () => {
-    render(<TestComponent remote={GITEA_HTTPS_REMOTE} onPrompt={vi.fn()} />);
-
-    act(() => authPromptStore.request());
-
-    const action = toastInfoActions[0];
-    expect(action?.label).toBe('Add token');
-    action?.onClick();
-    expect(window.location.hash).toBe('#settings/account');
+    expect(toastInfoCalls).toEqual([NO_TOKEN_COPY]);
+    expect(toastInfoActions[0]).toBeUndefined();
   });
 
   test('a pending request is consumed either way, so it cannot replay', () => {
@@ -131,7 +117,7 @@ describe('useSyncAuthPrompt', () => {
     expect(toastInfoCalls).toHaveLength(1);
   });
 
-  test('an SSH remote is pointed at its SSH key, with no Add token action', () => {
+  test('an SSH remote is pointed at its SSH key, with no action', () => {
     const onPrompt = vi.fn();
     render(<TestComponent remote={GITEA_SSH_REMOTE} onPrompt={onPrompt} />);
 

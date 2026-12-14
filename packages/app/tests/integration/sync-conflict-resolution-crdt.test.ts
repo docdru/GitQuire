@@ -263,27 +263,6 @@ describe('FR7 + FR9: mutating handlers refuse with RFC 9457 slim 409 during conf
     await expectDocInConflict409(res, `${docName}.md`);
   }, 60_000);
 
-  test('POST /api/agent-undo returns 409 doc-in-conflict', async () => {
-    const { docName, server } = await seedConflictedDoc();
-    await server.instance.sessionManager.getSession(docName, 'agent-undo-gate', {
-      displayName: 'Undo Gate',
-      colorSeed: 'u',
-    });
-
-    const res = await fetch(`http://127.0.0.1:${server.port}/api/agent-undo`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        docName,
-        connectionId: 'agent-undo-gate',
-        agentId: 'agent-undo-gate',
-        agentName: 'Undo Gate',
-        scope: 'last',
-      }),
-    });
-    await expectDocInConflict409(res, `${docName}.md`);
-  }, 60_000);
-
   test('POST /api/rollback returns 409 doc-in-conflict', async () => {
     const { docName, server } = await seedConflictedDoc();
     const res = await fetch(`http://127.0.0.1:${server.port}/api/rollback`, {

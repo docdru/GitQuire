@@ -1,22 +1,16 @@
 import type { ConfigBinding } from '@gitquire/core/config/bind-config-doc';
-import { isGitCredentialHost } from '@gitquire/core/constants/github';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AuthModal } from '@/components/AuthModal';
-import { isGitHubRemote, remoteTakesStoredToken } from '@/components/SyncStatusBadge';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
-import { type GitSyncStatus, useGitSyncStatus } from '@/hooks/use-git-sync-status';
 import { recordAuthStatus } from '@/lib/auth-state-cache';
-import { okCliCommandName } from '@/lib/channel-cli-copy';
 import {
   type AuthQueryStatus,
   type AuthQueryTransport,
   httpAuthQueryTransport,
 } from '@/lib/transports/auth-query-transport';
-import { type AuthTransport, httpAuthTransport } from '@/lib/transports/auth-transport';
+import type { AuthTransport } from '@/lib/transports/auth-transport';
 import { EnterpriseHostsSection } from './EnterpriseHostsSection';
 import { SettingsSectionHeader } from './SettingsSectionHeader';
 
@@ -38,7 +32,6 @@ export function AccountSection({
 }: AccountSectionProps) {
   const { t } = useLingui();
   const resolvedQuery = authQueryTransport ?? httpAuthQueryTransport();
-  const remote = useGitSyncStatus()?.remote ?? null;
   const [status, setStatus] = useState<StatusState>({ phase: 'loading' });
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [disconnecting, setDisconnecting] = useState(false);
@@ -122,8 +115,6 @@ export function AccountSection({
         )}
 
         <EnterpriseHostsSection binding={userBinding} />
-
-        <HostTokenForm authTransport={authTransport} remote={remote} />
       </div>
 
       <AuthModal
@@ -134,7 +125,6 @@ export function AccountSection({
         }}
         transport={authTransport}
         host={status.phase === 'loaded' ? status.result.host : undefined}
-        ghAvailable={status.phase === 'loaded' ? status.result.ghAvailable : undefined}
         onSuccess={() => {
           void loadStatus();
         }}
@@ -195,244 +185,6 @@ function GitHubAccountStatus({
     )
   ) : (
     <DisconnectedRow onConnect={onConnect} />
-  );
-}
-
-export function hostFromRemoteLabel(label: string): string {
-  const candidate = label.split('/')[0] ?? '';
-  return isGitCredentialHost(candidate) ? candidate : '';
-}
-
-function HostTokenSuccess({ login, host }: { login: string; host: string }) {
-  const cliCommand = okCliCommandName();
-  return (
-    <p
-      role="status"
-      className="text-1sm text-muted-foreground"
-      data-testid="settings-account-host-token-success"
-    >
-      <Trans>
-        Token stored for {login} on {host}. To remove it, run{' '}
-        <code translate="no">
-          {cliCommand} auth signout --host {host}
-        </code>
-        .
-      </Trans>
-    </p>
-  );
-}
-
-const PASSWORD_MANAGER_OPT_OUT = {
-  'data-1p-ignore': true,
-  'data-lpignore': 'true',
-  'data-bwignore': true,
-  'data-form-type': 'other',
-} as const;
-
-function HostTokenForm({
-  authTransport,
-  remote,
-}: {
-  authTransport?: AuthTransport;
-  remote: GitSyncStatus['remote'] | null;
-}) {
-  const { t } = useLingui();
-  const resolvedAuth = authTransport ?? httpAuthTransport();
-  const remoteLabel = remote?.label ?? null;
-  const remoteIsGitHub = remote ? isGitHubRemote(remote) : false;
-  const remoteTakesTokens = remoteTakesStoredToken(remote);
-  const hostId = useId();
-  const hostErrorId = useId();
-  const usernameId = useId();
-  const usernameHintId = useId();
-  const tokenId = useId();
-  const [host, setHost] = useState('');
-  const [username, setUsername] = useState('');
-  const [token, setToken] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [hostInvalid, setHostInvalid] = useState(false);
-  const [success, setSuccess] = useState<{ login: string; host: string } | null>(null);
-  const submittingRef = useRef(false);
-  const hostPrefillLockedRef = useRef(false);
-
-  useEffect(() => {
-    if (hostPrefillLockedRef.current) return;
-    if (remoteLabel === null || remoteIsGitHub || !remoteTakesTokens) return;
-    const seeded = hostFromRemoteLabel(remoteLabel);
-    if (!seeded) return;
-    hostPrefillLockedRef.current = true;
-    setHost(seeded);
-  }, [remoteLabel, remoteIsGitHub, remoteTakesTokens]);
-
-  async function handleSubmit() {
-    if (submittingRef.current) return;
-    const trimmedHost = host.trim();
-    const trimmedUsername = username.trim();
-    const trimmedToken = token.trim();
-    if (!trimmedHost || !trimmedUsername || !trimmedToken) return;
-    if (!isGitCredentialHost(trimmedHost)) {
-      setSuccess(null);
-      setHostInvalid(true);
-      setError(
-        t`Enter the host name git connects to, with an optional :port and no scheme or path, for example git.example.com.`,
-      );
-      return;
-    }
-    setHostInvalid(false);
-    if (!resolvedAuth.hostToken) {
-      setError(t`This window can't store a token — open Settings from the main app window.`);
-      return;
-    }
-    submittingRef.current = true;
-    setSubmitting(true);
-    setError(null);
-    setSuccess(null);
-    const result = await resolvedAuth
-      .hostToken(trimmedHost, trimmedUsername, trimmedToken)
-      .catch((err: unknown) => {
-        console.warn('[AccountSection] storing a host token failed', err);
-        return { ok: false as const, login: undefined, error: t`Connection error — try again` };
-      });
-    setSubmitting(false);
-    submittingRef.current = false;
-    if (result.ok) {
-      setToken('');
-      setSuccess({ login: result.login || trimmedUsername, host: trimmedHost });
-    } else {
-      setError(result.error ?? t`Failed to store the token — try again`);
-    }
-  }
-
-  return (
-    <section
-      aria-labelledby="settings-host-tokens-title"
-      className="space-y-4"
-      data-field="section:host-tokens"
-    >
-      <div>
-        <h4 id="settings-host-tokens-title" className="text-sm font-medium">
-          <Trans>Other Git hosts</Trans>
-        </h4>
-        <p className="text-1sm text-muted-foreground">
-          <Trans>
-            Add an access token for a GitLab, Gitea, Bitbucket, Azure DevOps or self-hosted git
-            server. Without one, git uses the credentials it already has saved for that host; with
-            one, GitQuire uses the token instead.
-          </Trans>
-        </p>
-      </div>
-
-      <form
-        className="space-y-3 rounded-lg border bg-card p-3"
-        data-testid="settings-account-host-token"
-        aria-labelledby="settings-host-tokens-title"
-        autoComplete="off"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void handleSubmit();
-        }}
-      >
-        {remoteLabel !== null && !remoteIsGitHub && !remoteTakesTokens ? (
-          <p
-            className="text-1sm text-muted-foreground"
-            data-testid="settings-account-host-token-not-https"
-          >
-            <Trans>
-              A token added here only applies to HTTPS remotes, and this project's remote doesn't
-              use HTTPS.
-            </Trans>
-          </p>
-        ) : null}
-
-        <div className="space-y-1">
-          <Label htmlFor={hostId}>
-            <Trans>Host</Trans>
-          </Label>
-          <Input
-            id={hostId}
-            type="text"
-            placeholder="git.example.com"
-            autoComplete="off"
-            {...PASSWORD_MANAGER_OPT_OUT}
-            aria-invalid={hostInvalid || undefined}
-            aria-describedby={hostInvalid && error ? hostErrorId : undefined}
-            value={host}
-            onChange={(e) => {
-              hostPrefillLockedRef.current = true;
-              setHost(e.target.value);
-              if (hostInvalid) {
-                setHostInvalid(false);
-                setError(null);
-              }
-            }}
-          />
-        </div>
-
-        <div className="space-y-1">
-          <Label htmlFor={usernameId}>
-            <Trans>Username</Trans>
-          </Label>
-          <Input
-            id={usernameId}
-            type="text"
-            autoComplete="off"
-            {...PASSWORD_MANAGER_OPT_OUT}
-            aria-describedby={usernameHintId}
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-          />
-          <p
-            id={usernameHintId}
-            className="text-1sm text-muted-foreground"
-            data-testid="settings-account-host-token-username-hint"
-          >
-            <Trans>
-              The username git sends with the token. Some hosts expect a fixed value: type{' '}
-              <code translate="no">x-bitbucket-api-token-auth</code> for a Bitbucket API token,{' '}
-              <code translate="no">x-token-auth</code> for a Bitbucket repository or workspace
-              access token, or <code translate="no">oauth2</code> for GitLab. For Gitea, use your
-              Gitea username. Azure DevOps accepts any value.
-            </Trans>
-          </p>
-        </div>
-
-        <div className="space-y-1">
-          <Label htmlFor={tokenId}>
-            <Trans>Access token</Trans>
-          </Label>
-          <Input
-            id={tokenId}
-            type="password"
-            autoComplete="off"
-            {...PASSWORD_MANAGER_OPT_OUT}
-            value={token}
-            onChange={(e) => setToken(e.target.value)}
-          />
-        </div>
-
-        <Button
-          type="submit"
-          data-testid="settings-account-host-token-submit"
-          disabled={submitting || !host.trim() || !username.trim() || !token.trim()}
-        >
-          {submitting ? <Trans>Adding</Trans> : <Trans>Add token</Trans>}
-        </Button>
-
-        {success ? <HostTokenSuccess login={success.login} host={success.host} /> : null}
-
-        {error ? (
-          <p
-            id={hostInvalid ? hostErrorId : undefined}
-            role="alert"
-            className="text-sm text-destructive"
-            data-testid="settings-account-host-token-error"
-          >
-            {error}
-          </p>
-        ) : null}
-      </form>
-    </section>
   );
 }
 

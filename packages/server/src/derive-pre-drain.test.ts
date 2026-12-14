@@ -23,28 +23,6 @@ describe('pre-drain paired-vector arms (H15)', () => {
     vi.useRealTimers();
   });
 
-  test('CROSS-BLOCK undo: the pending keystroke survives in Y.Text and the re-derived fragment', async () => {
-    const rig = await createWiredPreDrainRig({ docName: 'cross-undo.md' });
-    try {
-      rig.agentWrite('Agent appended line.', 'append');
-      expect(rig.ytextString()).toContain('Agent appended line.');
-
-      rig.stageUnpropagatedKeystroke();
-      expect(rig.serializeFragment()).toContain(WIRED_PENDING_LINE);
-      expect(rig.ytextString()).not.toContain(WIRED_PENDING_LINE);
-
-      const undone = rig.agentUndo('last');
-
-      expect(undone).toBe(true);
-      expect(rig.ytextString()).toContain(WIRED_PENDING_LINE);
-      expect(rig.serializeFragment()).toContain(WIRED_PENDING_LINE);
-      expect(rig.ytextString()).not.toContain('Agent appended line.');
-      expect(rig.serializeFragment()).not.toContain('Agent appended line.');
-    } finally {
-      await rig.cleanup();
-    }
-  });
-
   test('CROSS-BLOCK agent append: the pending keystroke survives and the append lands', async () => {
     const rig = await createWiredPreDrainRig({ docName: 'cross-append.md' });
     try {
@@ -68,11 +46,10 @@ describe('pre-drain paired-vector arms (H15)', () => {
       setupOverrides: { preDrainEnabled: false },
     });
     try {
-      rig.agentWrite('Agent appended line.', 'append');
       rig.stageUnpropagatedKeystroke();
       expect(rig.serializeFragment()).toContain(WIRED_PENDING_LINE);
 
-      rig.agentUndo('last');
+      rig.agentWriteWithPreDrain('A fresh agent paragraph.', 'append');
 
       expect(rig.ytextString()).not.toContain(WIRED_PENDING_LINE);
       expect(rig.serializeFragment()).not.toContain(WIRED_PENDING_LINE);
@@ -115,21 +92,6 @@ describe('pre-drain paired-vector arms (H15)', () => {
       expect(verdict?.preDrain).toBe(false);
       expect(rig.ytextString()).toBe(before);
       expect(rig.ytextString()).not.toContain(WIRED_PENDING_LINE);
-    } finally {
-      await rig.cleanup();
-    }
-  });
-
-  test('NO-TARGET: an undo with an empty stack neither flushes nor throws', async () => {
-    const rig = await createWiredPreDrainRig({ docName: 'no-target.md' });
-    try {
-      rig.stageUnpropagatedKeystroke();
-      const before = rig.ytextString();
-
-      const undone = rig.agentUndo('last');
-
-      expect(undone).toBe(false);
-      expect(rig.ytextString()).toBe(before);
     } finally {
       await rig.cleanup();
     }

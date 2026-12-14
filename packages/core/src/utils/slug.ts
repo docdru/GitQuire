@@ -1,3 +1,6 @@
+export const HEADING_RENAME_MAX_SLUG_LENGTH = 500;
+export const HEADING_RENAME_MAX_TEXT_LENGTH = 1000;
+
 export interface HeadingEntry {
   level: number;
   text: string;

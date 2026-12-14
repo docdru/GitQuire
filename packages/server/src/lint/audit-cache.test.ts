@@ -7,7 +7,7 @@ function diagnostic(code: string): LintDiagnostic {
   return {
     range: { start: { line: 0, character: 0 }, end: { line: 0, character: 1 } },
     severity: 'warning',
-    source: 'markdownlint',
+    source: 'frontmatter',
     code,
     message: `${code} fired`,
   };
@@ -21,31 +21,31 @@ const BASE_KEY = {
   configFingerprint: 'fp-1',
 };
 
-function withMarkdownlint(rules: Record<string, unknown>): LinterConfig {
+function withSchema(schema: Record<string, unknown>): LinterConfig {
   const config = structuredClone(DEFAULT_LINTER_CONFIG);
-  config.plugins.markdownlint.enabled = true;
-  config.plugins.markdownlint.rules = rules as LinterConfig['plugins']['markdownlint']['rules'];
+  config.plugins.frontmatter.enabled = true;
+  config.plugins.frontmatter.schemas = [{ file: 'doc.schema.json', key: 'doc', schema }];
   return config;
 }
 
 describe('AuditCache.fingerprintConfig', () => {
-  test('is stable for equal configs and differs when a rule changes', () => {
-    const a = AuditCache.fingerprintConfig(withMarkdownlint({ MD013: true }));
-    const b = AuditCache.fingerprintConfig(withMarkdownlint({ MD013: true }));
-    const toggledOff = AuditCache.fingerprintConfig(withMarkdownlint({ MD013: false }));
+  test('is stable for equal configs and differs when a schema changes', () => {
+    const a = AuditCache.fingerprintConfig(withSchema({ required: ['title'] }));
+    const b = AuditCache.fingerprintConfig(withSchema({ required: ['title'] }));
+    const relaxed = AuditCache.fingerprintConfig(withSchema({}));
     expect(a).toBe(b);
-    expect(toggledOff).not.toBe(a);
+    expect(relaxed).not.toBe(a);
   });
 
-  test('differs when a rule OPTION changes, not just its enablement', () => {
-    const at80 = AuditCache.fingerprintConfig(withMarkdownlint({ MD013: { line_length: 80 } }));
-    const at120 = AuditCache.fingerprintConfig(withMarkdownlint({ MD013: { line_length: 120 } }));
+  test('differs when a schema constraint value changes, not just its presence', () => {
+    const at80 = AuditCache.fingerprintConfig(withSchema({ maxProperties: 80 }));
+    const at120 = AuditCache.fingerprintConfig(withSchema({ maxProperties: 120 }));
     expect(at120).not.toBe(at80);
   });
 
   test('differs when a plugin is enabled', () => {
     const off = AuditCache.fingerprintConfig(DEFAULT_LINTER_CONFIG);
-    const on = AuditCache.fingerprintConfig(withMarkdownlint({}));
+    const on = AuditCache.fingerprintConfig(withSchema({}));
     expect(on).not.toBe(off);
   });
 });
@@ -74,30 +74,30 @@ describe('AuditCache', () => {
     expect(cache.get(key)).toBeNull();
     expect(cache.stats()).toMatchObject({ hits: 0, misses: 1, entries: 0 });
 
-    cache.set(key, [diagnostic('MD010')]);
-    expect(cache.get(key)).toEqual([diagnostic('MD010')]);
+    cache.set(key, [diagnostic('required')]);
+    expect(cache.get(key)).toEqual([diagnostic('required')]);
     expect(cache.stats()).toMatchObject({ hits: 1, misses: 1, entries: 1 });
   });
 
   test('a caller mutating what it received cannot corrupt the entry', () => {
     const cache = new AuditCache();
     const key = AuditCache.key(BASE_KEY);
-    cache.set(key, [diagnostic('MD010'), diagnostic('MD012')]);
+    cache.set(key, [diagnostic('required'), diagnostic('type')]);
 
     const first = cache.get(key);
     expect(first).not.toBeNull();
     first?.splice(0, 1);
     first?.push(diagnostic('INJECTED'));
 
-    expect(cache.get(key)).toEqual([diagnostic('MD010'), diagnostic('MD012')]);
+    expect(cache.get(key)).toEqual([diagnostic('required'), diagnostic('type')]);
   });
 
   test('re-setting a key replaces rather than double-counting its bytes', () => {
     const cache = new AuditCache();
     const key = AuditCache.key(BASE_KEY);
-    cache.set(key, [diagnostic('MD010')]);
+    cache.set(key, [diagnostic('required')]);
     const afterFirst = cache.stats().bytes;
-    cache.set(key, [diagnostic('MD010')]);
+    cache.set(key, [diagnostic('required')]);
     expect(cache.stats()).toMatchObject({ entries: 1, bytes: afterFirst });
   });
 
@@ -128,7 +128,7 @@ describe('AuditCache', () => {
 
   test('clear drops entries and counters', () => {
     const cache = new AuditCache();
-    cache.set(AuditCache.key(BASE_KEY), [diagnostic('MD010')]);
+    cache.set(AuditCache.key(BASE_KEY), [diagnostic('required')]);
     cache.clear();
     expect(cache.stats()).toEqual({ hits: 0, misses: 0, entries: 0, bytes: 0 });
   });

@@ -5,7 +5,6 @@ import {
   assetPathFromHash,
   clearHashWithoutNavigation,
   docNameFromHash,
-  encodeShareTargetForHash,
   filePathToDocName,
   hashFromAssetPath,
   hashFromDocName,
@@ -227,13 +226,6 @@ describe('doc and folder hashes round-trip through the browser', () => {
     expect(docNameFromHash(hash)).not.toBeNull();
     expect(docNameFromHash(hash)).toBe('#Heading\uFFFD');
   });
-
-  test('the same names round-trip through the share-target encoder', () => {
-    for (const docName of ['# 2 - Tokens', '#Heading', 'A # B', 'What now?', '100% done']) {
-      const hash = browserNormalizedHash(encodeShareTargetForHash('doc', docName));
-      expect(docNameFromHash(hash)).toBe(docName);
-    }
-  });
 });
 
 describe('isSameHash', () => {
@@ -421,44 +413,6 @@ describe('pushHashWithoutNavigation', () => {
       '/app?workspace=ok',
     );
     expect(isManagedHashHistoryState(replaceState.mock.calls[0]?.[0])).toBe(true);
-  });
-});
-
-describe('encodeShareTargetForHash', () => {
-  test('doc target → #/<doc> with no branch', () => {
-    expect(encodeShareTargetForHash('doc', 'intro.md')).toBe('#/intro.md');
-  });
-
-  test('doc target → #/<doc>?branch=<branch> when branch present', () => {
-    expect(encodeShareTargetForHash('doc', 'intro.md', 'main')).toBe('#/intro.md?branch=main');
-  });
-
-  test('doc target URL-encodes nested doc names (slash → %2F)', () => {
-    expect(encodeShareTargetForHash('doc', 'notes/meeting')).toBe('#/notes%2Fmeeting');
-  });
-
-  test('doc target encodes slashed branch names', () => {
-    expect(encodeShareTargetForHash('doc', 'docs/page.md', 'feat/foo')).toBe(
-      '#/docs%2Fpage.md?branch=feat%2Ffoo',
-    );
-  });
-
-  test('doc target treats null / empty branch as absent (back-compat)', () => {
-    expect(encodeShareTargetForHash('doc', 'intro.md', null)).toBe('#/intro.md');
-    expect(encodeShareTargetForHash('doc', 'intro.md', '')).toBe('#/intro.md');
-  });
-
-  test('folder target → trailing-slash folder hash', () => {
-    expect(encodeShareTargetForHash('folder', 'docs/sub')).toBe('#/docs/sub/');
-  });
-
-  test('content-root folder target (empty path) → root hash #/', () => {
-    expect(encodeShareTargetForHash('folder', '')).toBe('#/');
-  });
-
-  test('folder target ignores branch (no ?branch= appended)', () => {
-    expect(encodeShareTargetForHash('folder', 'docs/sub', 'main')).toBe('#/docs/sub/');
-    expect(encodeShareTargetForHash('folder', '', 'main')).toBe('#/');
   });
 });
 

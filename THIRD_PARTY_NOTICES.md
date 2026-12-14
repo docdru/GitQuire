@@ -594,11 +594,6 @@ Apache License
    limitations under the License.
 ```
 
-### `@agentclientprotocol/sdk@1.2.1`
-Homepage: https://github.com/agentclientprotocol/typescript-sdk#readme
-
-Copyright 2025 Zed Industries, Inc. and contributors
-
 ### `@chevrotain/cst-dts-gen@11.0.3`
 Homepage: https://github.com/Chevrotain/chevrotain
 
@@ -1391,11 +1386,6 @@ Homepage: https://github.com/honojs/node-server
 
 Copyright (c) 2022 - present, Yusuke Wada and Hono contributors
 
-### `@hookform/resolvers@5.4.0`
-Homepage: https://react-hook-form.com
-
-Copyright (c) 2019-present Beier(Bill) Luo
-
 ### `@iconify/types@2.0.0`
 Homepage: https://github.com/iconify/iconify
 
@@ -2101,11 +2091,6 @@ Homepage: https://github.com/sindresorhus/merge-streams
 
 Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 
-### `@standard-schema/utils@0.3.0`
-Homepage: https://github.com/standard-schema/standard-schema
-
-Copyright (c) 2024 Fabian Hiller
-
 ### `@tabby_ai/hijri-converter@1.0.5`
 
 Copyright (c) 2023 Tabby FZ-LLC
@@ -2774,11 +2759,6 @@ Copyright 2014 Andrey Sitnik <andrey@sitnik.es> and other contributors
 Homepage: https://github.com/feross/buffer
 
 Copyright (c) Feross Aboukhadijeh, and other contributors.
-
-### `buffer-crc32@1.0.0`
-Homepage: https://github.com/brianloveswords/buffer-crc32
-
-Copyright (c) 2013-2024 Brian J. Brennan
 
 ### `buffer-image-size@0.6.4`
 Homepage: https://github.com/evidentpoint/buffer-image-size
@@ -4009,11 +3989,6 @@ Homepage: https://github.com/wooorm/markdown-table
 
 Copyright (c) Titus Wormer <tituswormer@gmail.com>
 
-### `markdownlint@0.41.1`
-Homepage: https://github.com/DavidAnson/markdownlint
-
-Copyright (c) David Anson
-
 ### `marked@16.4.2`
 Homepage: https://marked.js.org
 
@@ -4146,11 +4121,6 @@ Copyright (c) Titus Wormer <tituswormer@gmail.com>
 
 ### `micromark-core-commonmark@2.0.3`
 Homepage: https://github.com/micromark/micromark/tree/main/packages/micromark-core-commonmark
-
-Copyright (c) Titus Wormer <tituswormer@gmail.com>
-
-### `micromark-extension-directive@4.0.0`
-Homepage: https://github.com/micromark/micromark-extension-directive
 
 Copyright (c) Titus Wormer <tituswormer@gmail.com>
 
@@ -5279,11 +5249,6 @@ Homepage: http://github.com/mscdex/streamsearch
 
 Copyright Brian White. All rights reserved.
 
-### `string-width@8.2.1`
-Homepage: https://github.com/sindresorhus/string-width
-
-Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
-
 ### `string-width@7.2.0`
 Homepage: https://github.com/sindresorhus/string-width
 
@@ -5510,11 +5475,6 @@ Homepage: https://unifiedjs.com
 
 Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>
 
-### `unified-lint-rule@3.0.1`
-Homepage: https://github.com/remarkjs/remark-lint/tree/main/packages/unified-lint-rule
-
-_(No LICENSE file in package; SPDX identifier in `package.json` is the sole declared grant.)_
-
 ### `unist-util-find-after@5.0.0`
 Homepage: https://github.com/syntax-tree/unist-util-find-after
 
@@ -5699,11 +5659,6 @@ Copyright (c) 2014 - Kevin Jahns <kevin.jahns@rwth-aachen.de>. - Chair of Comput
 Homepage: https://github.com/yjs/y-protocols#readme
 
 Copyright (c) 2019 Kevin Jahns <kevin.jahns@protonmail.com>.
-
-### `yazl@3.3.1`
-Homepage: https://github.com/thejoshwolfe/yazl
-
-Copyright (c) 2014 Josh Wolfe
 
 ### `yjs@13.6.31`
 Homepage: https://docs.yjs.dev

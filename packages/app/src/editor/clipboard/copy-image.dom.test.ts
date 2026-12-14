@@ -31,7 +31,7 @@ function editorImage(attrs: { src: string }): HTMLImageElement {
 
 describe('copy-image listener', () => {
   test('a copy on an editor image hands its src to the copy-image service', () => {
-    copyImage.mockResolvedValue({ ok: true, via: 'browser' });
+    copyImage.mockResolvedValue({ ok: true });
     const event = copyFrom(editorImage({ src: 'http://localhost:5173/a.png' }));
     expect(event.defaultPrevented).toBe(true);
     expect(copyImage).toHaveBeenCalledWith({ src: 'http://localhost:5173/a.png' });
@@ -58,16 +58,15 @@ describe('copy-image listener', () => {
     expect(copyImage).not.toHaveBeenCalled();
   });
 
-  test('a desktop fallback and a failed browser write are both logged', async () => {
+  test('a failed browser write is logged', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     copyImage.mockResolvedValue({
       ok: false,
       reason: 'write-error',
       detail: 'NotAllowedError',
-      desktopFailure: { ok: false, reason: 'empty-image', detail: 'svg' },
     });
     copyFrom(editorImage({ src: 'http://localhost:5173/a.svg' }));
-    await vi.waitFor(() => expect(warn).toHaveBeenCalledTimes(2));
-    expect(warn.mock.calls.map((call) => call[1])).toEqual(['empty-image', 'write-error']);
+    await vi.waitFor(() => expect(warn).toHaveBeenCalledTimes(1));
+    expect(warn.mock.calls.map((call) => call[1])).toEqual(['write-error']);
   });
 });

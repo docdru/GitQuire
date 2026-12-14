@@ -64,18 +64,6 @@ export const MAX_REQUIRED_APPROVALS = 20;
 
 const DEFAULT_LOSS_CAPTURE_MAX_BYTES = 12_582_912;
 
-export const DEFAULT_EMBEDDINGS_BASE_URL = 'https://api.openai.com/v1';
-export const DEFAULT_EMBEDDINGS_MODEL = 'text-embedding-3-small';
-export const DEFAULT_EMBEDDINGS_MAX_BATCH_SIZE = 96;
-export const DEFAULT_EMBEDDINGS_MAX_BATCH_CHARS = 96_000;
-export const DEFAULT_EMBEDDINGS_DOC_TIMEOUT_MS = 30_000;
-export const MIN_EMBEDDINGS_MAX_BATCH_SIZE = 1;
-export const MAX_EMBEDDINGS_MAX_BATCH_SIZE = 2_048;
-export const MIN_EMBEDDINGS_MAX_BATCH_CHARS = 1;
-export const MAX_EMBEDDINGS_MAX_BATCH_CHARS = 16_384_000;
-export const MIN_EMBEDDINGS_DOC_TIMEOUT_MS = 1;
-export const MAX_EMBEDDINGS_DOC_TIMEOUT_MS = 600_000;
-
 export const DEFAULT_SERVER_BIND: readonly string[] = Object.freeze(['127.0.0.1']);
 
 export const IDLE_SHUTDOWN_DURATION_RE = /^[1-9]\d*(s|m|h)$/;
@@ -83,31 +71,6 @@ export const IDLE_SHUTDOWN_DURATION_RE = /^[1-9]\d*(s|m|h)$/;
 const HTTP_URL_SCHEME_RE = /^https?:\/\//;
 
 export const DEFAULT_TUNNEL_PORT = 24550;
-
-export type EmbeddingsBaseUrlProblem = 'invalid-url' | 'insecure-scheme';
-
-export function isLoopbackEmbeddingsUrl(baseUrl: string): boolean {
-  let url: URL;
-  try {
-    url = new URL(baseUrl);
-  } catch {
-    return false;
-  }
-  const host = url.hostname.toLowerCase();
-  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
-}
-
-export function checkEmbeddingsBaseUrl(baseUrl: string): EmbeddingsBaseUrlProblem | null {
-  let url: URL;
-  try {
-    url = new URL(baseUrl);
-  } catch {
-    return 'invalid-url';
-  }
-  if (url.protocol === 'https:') return null;
-  if (url.protocol === 'http:' && isLoopbackEmbeddingsUrl(baseUrl)) return null;
-  return 'insecure-scheme';
-}
 
 export function normalizeAttachmentFolderPath(value: string): string {
   const trimmed = value.trim();
@@ -675,7 +638,7 @@ export const ConfigSchema = z.looseObject({
               reload: 'live',
               defaultScope: 'project',
               description:
-                'Write per-project diagnostic spans + logs under the user-level GitQuire logs directory for `gq diagnose bundle`. Files stay local unless shared, including in a support bundle. Set false for sensitive workspaces. Shared across collaborators.',
+                'Write per-project diagnostic spans + logs under the user-level GitQuire logs directory. Files stay local. Set false for sensitive workspaces. Shared across collaborators.',
             })
             .default(true),
           spans: z
@@ -745,7 +708,7 @@ export const ConfigSchema = z.looseObject({
           reload: 'live',
           defaultScope: 'project',
           description:
-            'Record bridge loss-class events (content-free) under .gitquire/local/loss-capture/ for `gq diagnose bundle`. Local-only — never leaves the machine until you run bundle. Set false for sensitive workspaces. Shared across collaborators.',
+            'Record bridge loss-class events (content-free) under .gitquire/local/loss-capture/. Local-only — never leaves the machine. Set false for sensitive workspaces. Shared across collaborators.',
         })
         .default(true),
       maxBytes: z
@@ -791,7 +754,7 @@ export const ConfigSchema = z.looseObject({
               reload: 'live',
               defaultScope: 'project',
               description:
-                'Detect content the bridge silently dropped at its reconciliation boundary (an Observer-A apply arm or a paired agent-undo derive) and write a recovery checkpoint plus a content-free loss event. Detection only — never blocks a write. Default ON — disable only to isolate a suspected regression.',
+                'Detect content the bridge silently dropped at its reconciliation boundary (an Observer-A apply arm or a paired agent-write or file-watcher intake) and write a recovery checkpoint plus a content-free loss event. Detection only — never blocks a write. Default ON — disable only to isolate a suspected regression.',
             })
             .default(true),
         })
@@ -849,150 +812,8 @@ export const ConfigSchema = z.looseObject({
       preDrain: { enabled: true },
       flushOnHide: { enabled: true },
     }),
-  search: z
-    .looseObject({
-      semantic: z
-        .looseObject({
-          enabled: z
-            .boolean()
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                'Add semantic (embeddings) ranking to the MCP search tool, fused with the lexical engine so conceptually-related pages surface even with no shared keywords. When ON and an API key is set (`gq embeddings set-key`), the search query and matching document content are sent to the configured embeddings provider — content egress. Default OFF. Per-machine (project-local) — not shared with collaborators.',
-            })
-            .default(false),
-          baseUrl: z
-            .string()
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                'Base URL of the OpenAI-compatible embeddings API (default https://api.openai.com/v1). Override to point at a self-hosted server (Ollama / vLLM / LM Studio) or another provider. The API key is NOT stored here — set it with `gq embeddings set-key` (stored in `~/.gitquire/secrets.yml` on the server, never in the project); it is sent to whichever endpoint this names.',
-            })
-            .default(DEFAULT_EMBEDDINGS_BASE_URL),
-          model: z
-            .string()
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                'Embeddings model id (default text-embedding-3-small). Must be served by the provider at baseUrl. Changing it re-embeds the corpus (the cache is keyed by provider + model + dimensions).',
-            })
-            .default(DEFAULT_EMBEDDINGS_MODEL),
-          dimensions: z
-            .number()
-            .int()
-            .positive()
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                "Optional output vector dimensions. Omit (recommended) to detect the model's native size from its first response — that is what lets a non-OpenAI model work without knowing its size up front. Set a smaller value (text-embedding-3 supports e.g. 512 / 1024) to shrink the on-disk cache, trading a little retrieval quality; a server that ignores the request param then fails loudly instead of silently. Changing it re-embeds the corpus.",
-            })
-            .optional(),
-          similarityFloor: z
-            .number()
-            .min(0)
-            .max(1)
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                'Optional hard cutoff: drop any "by meaning" match whose cosine similarity is below this value. Off by default (0) because retrieval is rank-based (the closest pages are returned regardless of absolute score) and the right cutoff is model-specific. Set it only to suppress weak matches for a specific provider/model whose cosine scale you know. Most setups should leave it unset and rely on the result-count cap.',
-            })
-            .optional(),
-          maxBatchSize: z
-            .number()
-            .int()
-            .min(MIN_EMBEDDINGS_MAX_BATCH_SIZE)
-            .max(MAX_EMBEDDINGS_MAX_BATCH_SIZE)
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                "Maximum number of text chunks sent in one indexing request (1–2048, default 96). The ceiling follows OpenAI's input-array limit; other providers may impose different limits. Larger requests may still be split by the character budget. Changing it preserves cached vectors and document chunking; it applies to the next indexing pass. Invalid values use the default and are reported by gq config validate and server logs.",
-            })
-            .default(DEFAULT_EMBEDDINGS_MAX_BATCH_SIZE)
-            .catch(DEFAULT_EMBEDDINGS_MAX_BATCH_SIZE),
-          maxBatchChars: z
-            .number()
-            .int()
-            .min(MIN_EMBEDDINGS_MAX_BATCH_CHARS)
-            .max(MAX_EMBEDDINGS_MAX_BATCH_CHARS)
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                'Approximate cumulative character budget per indexing request (1–16384000, default 96000). A single chunk can exceed this budget. OpenAI separately caps total input at 300000 tokens per request; this character budget does not enforce that limit, and high values can produce rejected requests. Other providers have their own limits. Changing it preserves cached vectors and document chunking; it applies to the next indexing pass. Invalid values use the default and are reported by gq config validate and server logs.',
-            })
-            .default(DEFAULT_EMBEDDINGS_MAX_BATCH_CHARS)
-            .catch(DEFAULT_EMBEDDINGS_MAX_BATCH_CHARS),
-          docTimeoutMs: z
-            .number()
-            .int()
-            .min(MIN_EMBEDDINGS_DOC_TIMEOUT_MS)
-            .max(MAX_EMBEDDINGS_DOC_TIMEOUT_MS)
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                'Timeout in milliseconds for each indexing request attempt (1–600000, default 30000). A request can retry four times, and a failed grouped request can trigger individual-document requests. There is no total indexing-pass deadline: large timeouts can delay newly queued work for hours. The query timeout remains 8 seconds per attempt. Changing it preserves cached vectors and applies to the next indexing pass; an in-progress pass keeps its current timeout. Invalid values use the default and are reported by gq config validate and server logs.',
-            })
-            .default(DEFAULT_EMBEDDINGS_DOC_TIMEOUT_MS)
-            .catch(DEFAULT_EMBEDDINGS_DOC_TIMEOUT_MS),
-        })
-        .default({
-          enabled: false,
-          baseUrl: DEFAULT_EMBEDDINGS_BASE_URL,
-          model: DEFAULT_EMBEDDINGS_MODEL,
-          maxBatchSize: DEFAULT_EMBEDDINGS_MAX_BATCH_SIZE,
-          maxBatchChars: DEFAULT_EMBEDDINGS_MAX_BATCH_CHARS,
-          docTimeoutMs: DEFAULT_EMBEDDINGS_DOC_TIMEOUT_MS,
-        }),
-    })
-    .default({
-      semantic: {
-        enabled: false,
-        baseUrl: DEFAULT_EMBEDDINGS_BASE_URL,
-        model: DEFAULT_EMBEDDINGS_MODEL,
-        maxBatchSize: DEFAULT_EMBEDDINGS_MAX_BATCH_SIZE,
-        maxBatchChars: DEFAULT_EMBEDDINGS_MAX_BATCH_CHARS,
-        docTimeoutMs: DEFAULT_EMBEDDINGS_DOC_TIMEOUT_MS,
-      },
-    }),
   contentRules: z
     .looseObject({
-      markdownlint: z
-        .object({
-          enabled: z
-            .boolean()
-            .register(fieldRegistry, {
-              scope: 'project',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project',
-              description: 'Whether the markdownlint plugin (body rules) contributes diagnostics.',
-            })
-            .default(false),
-        })
-        .default({ enabled: false }),
       frontmatter: z
         .object({
           enabled: z
@@ -1025,52 +846,9 @@ export const ConfigSchema = z.looseObject({
             .default([]),
         })
         .default({ enabled: false, schemas: [] }),
-      okf: z
-        .object({
-          enabled: z
-            .boolean()
-            .register(fieldRegistry, {
-              scope: 'project',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project',
-              description:
-                'Whether the OKF plugin (Open Knowledge Format portability + conformance rules) contributes diagnostics. Advisory warnings; never blocks a write.',
-            })
-            .default(false),
-          rules: z
-            .record(z.string(), z.boolean())
-            .register(fieldRegistry, {
-              scope: 'project',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project',
-              description:
-                'Per-rule opt-outs for the OKF plugin, keyed by rule id (e.g. no-wiki-links). Omit a rule to leave it enabled; set false to silence it while keeping the plugin on.',
-            })
-            .optional(),
-          generate: z
-            .object({
-              index: z
-                .boolean()
-                .register(fieldRegistry, {
-                  scope: 'project',
-                  agentSettable: false,
-                  reload: 'live',
-                  defaultScope: 'project',
-                  description:
-                    'Whether OK generates and maintains a navigation index.md in every folder that contains Markdown, each listing the documents in that folder grouped by frontmatter type and linking to its subfolders. OK owns these files: edits to them are replaced on the next rebuild.',
-                })
-                .default(false),
-            })
-            .default({ index: false }),
-        })
-        .default({ enabled: false, generate: { index: false } }),
     })
     .default({
-      markdownlint: { enabled: false },
       frontmatter: { enabled: false, schemas: [] },
-      okf: { enabled: false, generate: { index: false } },
     }),
   validation: z
     .looseObject({
@@ -1142,21 +920,6 @@ export const ConfigSchema = z.looseObject({
     })
     .default([])
     .catch([]),
-  linkPreviews: z
-    .looseObject({
-      enabled: z
-        .boolean()
-        .register(fieldRegistry, {
-          scope: 'project-local',
-          agentSettable: false,
-          reload: 'live',
-          defaultScope: 'project-local',
-          description:
-            "Show a rich preview card (site name, page title, description, favicon) when you hover an external link in the editor, and a status card when you hover a GitHub pull request or issue link in an agent chat. When ON, hovering an external link sends that link's URL to the destination site to fetch its preview metadata, and hovering a GitHub reference asks the GitHub host's API for it, signed in as you when a GitHub sign-in is available — outbound egress, one request per previewed link. Default ON; set to false to turn external previews off. Per-machine (project-local) — not shared with collaborators. Previews of links to other documents in this project are read from the local index with no network request and are always on.",
-        })
-        .default(true),
-    })
-    .default({ enabled: true }),
   server: z
     .looseObject({
       port: z

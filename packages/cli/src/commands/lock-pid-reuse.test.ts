@@ -2,12 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import {
-  getMachineId,
-  lockFilePath,
-  type ProcessLockMetadata,
-  resolveLockDir,
-} from '@gitquire/server';
+import { getMachineId, lockFilePath, type ProcessLockMetadata } from '@gitquire/server';
 import { afterEach, describe, expect, test } from 'vitest';
 import {
   installSignalBoundary,
@@ -23,7 +18,6 @@ import {
   stopOwnedProcess,
 } from '../../../../test-support/owned-process.test-helper.ts';
 import { runClean } from './clean.ts';
-import { makeServerLockCheck } from './diagnose-health-checks/server-lock.ts';
 import { inspectLock } from './lock-state.ts';
 import { runPs } from './ps.ts';
 import { runStatus } from './status.ts';
@@ -144,16 +138,6 @@ describe('a server lock whose pid now belongs to a process started after the loc
     ]);
   });
 
-  test('gq diagnose warns about a stale lock and points at gq clean', async () => {
-    const { root, lockDir } = await seedServerLock(lockWrittenBeforeProcessStarted);
-    expect(resolveLockDir(root)).toBe(lockDir);
-
-    const result = await makeServerLockCheck().run({ cwd: root });
-
-    expect(result).toMatchObject({ name: 'server-lock', status: 'warn' });
-    expect(result.remediation).toContain('gq clean');
-  });
-
   test('gq stop signals nothing when the reading it was handed still showed the lock live', async () => {
     const { lockDir, lockPath, lock, holder } = await seedServerLock(
       lockWrittenBeforeProcessStarted,
@@ -252,16 +236,6 @@ describe('a server lock held by the live process that wrote it', () => {
         }),
       }),
     ]);
-  });
-
-  test('gq diagnose reports the lock held by the writer', async () => {
-    const { root, lockDir, holder } = await seedServerLock(lockWrittenByRunningProcess);
-    expect(resolveLockDir(root)).toBe(lockDir);
-
-    const result = await makeServerLockCheck().run({ cwd: root });
-
-    expect(result).toMatchObject({ name: 'server-lock', status: 'fail' });
-    expect(result.summary).toContain(`pid ${holder.pid}`);
   });
 
   test('gq stop sends SIGTERM to the writer when handed a reading of its lock', async () => {

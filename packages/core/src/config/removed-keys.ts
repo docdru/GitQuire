@@ -85,6 +85,33 @@ export const REMOVED_KEYS: readonly RemovedKey[] = [
     },
   },
   {
+    path: ['contentRules', 'okf', 'enabled'],
+    get redirect() {
+      return [
+        'contentRules.okf.enabled has been removed with the OKF plugin it configured.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
+    path: ['contentRules', 'okf', 'rules'],
+    get redirect() {
+      return [
+        'contentRules.okf.rules has been removed with the OKF plugin it configured.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
+    path: ['contentRules', 'okf', 'generate'],
+    get redirect() {
+      return [
+        'contentRules.okf.generate has been removed with the generated index pages it configured.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
     path: ['bridge', 'backgroundThrottle'],
     get redirect() {
       return [
@@ -255,6 +282,33 @@ export const REMOVED_KEYS: readonly RemovedKey[] = [
     get redirect() {
       return [
         'server.openBrowser has been removed: GitQuire runs in a container and never opens a browser.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
+    path: ['contentRules', 'markdownlint'],
+    get redirect() {
+      return [
+        'contentRules.markdownlint has been removed with the markdownlint body checks.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
+    path: ['linkPreviews'],
+    get redirect() {
+      return [
+        'linkPreviews.* has been removed with the external link previews and GitHub reference cards it configured.',
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
+    path: ['search', 'semantic'],
+    get redirect() {
+      return [
+        'search.semantic has been removed with search by meaning; search uses full-text ranking only.',
         migrateHint(),
       ].join(' ');
     },

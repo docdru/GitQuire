@@ -68,10 +68,6 @@ vi.doMock('@/lib/config-provider', () => ({
   useConfigContext: () => ({ okignoreBinding: { current: () => '', patch: vi.fn() } }),
 }));
 
-vi.doMock('@/hooks/use-git-sync-status', () => ({
-  useGitSyncStatusDetailed: () => ({ status: { hasRemote: true } }),
-}));
-
 vi.doMock('@/components/template-menu-rows', () => ({
   TemplateMenuRows: () => null,
 }));
@@ -118,11 +114,6 @@ describe('EditorTabTargetMenuItems — template doc tab', () => {
     const relativePath = screen.getByRole('menuitem', { name: 'Relative path' });
     fireEvent.click(relativePath);
     expect(scheduleClipboardWrite).toHaveBeenCalledWith('docs/.gitquire/templates/note.md');
-  });
-
-  test('Share stays available (a template content doc has a real shareable path)', () => {
-    renderMenu(docTarget('docs/.gitquire/templates/note'));
-    expect(screen.getByRole('menuitem', { name: 'Share' })).toBeTruthy();
   });
 
   test('a project-root template tab is gated identically', () => {

@@ -1,4 +1,4 @@
-import { redactedStderrDetail } from './clone-error-classify.ts';
+import { redactedStderrDetail } from './stderr-detail.ts';
 import {
   LOCAL_OP_AUTH_SUBPROCESS_TIMEOUT_MS,
   type LocalOpCliInvocation,

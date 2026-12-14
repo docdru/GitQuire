@@ -13,15 +13,9 @@ import { splitPayloadFrontmatter } from './payload-frontmatter.ts';
 
 export { colorFromSeed } from '@gitquire/core';
 
-import * as Y from 'yjs';
-import type { YjsStackItemShape } from './agent-activity.ts';
+import type * as Y from 'yjs';
 import { type RawWriterId, UNIDENTIFIED_WRITER_ID } from './agent-id.ts';
-import {
-  composeAndWriteRawBody,
-  deriveFragmentFromYtext,
-  type PrecomputedParse,
-  replaceRawBody,
-} from './bridge-intake.ts';
+import { composeAndWriteRawBody, type PrecomputedParse, replaceRawBody } from './bridge-intake.ts';
 import {
   type BridgeDeriveLossReporter,
   DERIVE_LOSS_SITE_AGENT_WRITE_INTAKE,
@@ -389,90 +383,6 @@ function applyAgentMarkdownWriteInner(
   }
 }
 
-/**
- * Y.Text-is-truth agent undo, the only sanctioned server-side undo write surface: after
- * `session.um.undo()` Y.Text holds the intended post-undo bytes and XmlFragment derives from them
- * (precedent #38). There is no canonicalize-write-back step, which would defeat that contract.
- */
-export function applyAgentUndo(
-  session: SessionRecord,
-  scope: 'last' | 'session' | 'count',
-  embedResolver?: {
-    resolveEmbed: (basename: string, sourcePath: string) => string | null;
-    sourcePath: string;
-  },
-  count?: number,
-): boolean {
-  const undoDoc = session.dc.document;
-  if (isDocInConflict(undoDoc)) {
-    throw new DocInConflictError({ file: docNameToFile(undoDoc.name) });
-  }
-  return withSpanSync(
-    'agent.applyAgentUndo',
-    {
-      attributes: {
-        'doc.name': session.dc.document.name,
-        'agent.undo_scope': scope,
-      },
-    },
-    () => {
-      const undone = applyAgentUndoInner(session, scope, embedResolver, count);
-      setActiveSpanAttributes({ 'agent.undo_effective': undone });
-      return undone;
-    },
-  );
-}
-
-function applyAgentUndoInner(
-  session: SessionRecord,
-  scope: 'last' | 'session' | 'count',
-  embedResolver?: {
-    resolveEmbed: (basename: string, sourcePath: string) => string | null;
-    sourcePath: string;
-  },
-  count?: number,
-): boolean {
-  const { dc, um, undoOrigin } = session;
-  const document = dc.document;
-
-  const framesToPop =
-    scope === 'last'
-      ? 1
-      : scope === 'count'
-        ? Math.min(Math.max(0, count ?? 0), um.undoStack.length)
-        : um.undoStack.length;
-
-  if (framesToPop === 1 && um.undoStack.length > 0) {
-    getPreDrainController(document as unknown as Y.Doc)?.preDrain({
-      kind: 'agent-undo',
-      stackItem: um.undoStack[um.undoStack.length - 1] as unknown as YjsStackItemShape,
-    });
-  }
-
-  let undone = false;
-  const reporter = session.bridgeLossReporter;
-  const detect: DeriveLossDetectOptions | undefined =
-    reporter && shouldRunPairedIntakeDetection(undoOrigin.context.origin)
-      ? {
-          report: (obs) => reporter(session.docName, obs, session.agentId),
-          baselineFullMd: document.getText('source').toString(),
-        }
-      : undefined;
-  document.transact(() => {
-    for (let i = 0; i < framesToPop && um.undoStack.length > 0; i++) {
-      um.undo();
-      undone = true;
-    }
-    if (undone) deriveFragmentFromYtext(document, embedResolver, detect);
-  }, undoOrigin);
-
-  log.debug(
-    { docName: session.docName, agentId: session.agentId, scope, framesToPop, undone },
-    '[agent-session] applied agent undo',
-  );
-  return undone;
-}
-
 export interface AgentSessionIdentity {
   displayName: string;
   colorSeed: string;
@@ -483,8 +393,6 @@ export interface AgentSessionIdentity {
 interface SessionRecord {
   dc: AgentDirectConnection;
   origin: PairedWriteOrigin;
-  undoOrigin: PairedWriteOrigin;
-  um: Y.UndoManager;
   agentId: string;
   docName: string;
   bridgeLossReporter?: BridgeDeriveLossReporter;
@@ -509,24 +417,6 @@ function createSessionOrigin(
   if (principalId !== undefined) context.principal = principalId;
   if (displayName !== undefined) context.display_name = displayName;
   if (colorSeed !== undefined) context.color_seed = colorSeed;
-  Object.freeze(context);
-  const origin: PairedWriteOrigin = {
-    source: 'local',
-    skipStoreHooks: false,
-    context,
-  };
-  Object.freeze(origin);
-  return origin;
-}
-
-function createUndoOrigin(sessionId: string, agentType?: string): PairedWriteOrigin {
-  // precedent #1: typed transaction origin; paired: true so observers short-circuit.
-  const context: Record<string, unknown> & { origin: string; paired: true } = {
-    origin: 'agent-undo',
-    paired: true as const,
-    session_id: sessionId,
-  };
-  if (agentType !== undefined) context.agent_type = agentType;
   Object.freeze(context);
   const origin: PairedWriteOrigin = {
     source: 'local',
@@ -736,7 +626,6 @@ export class AgentSessionManager {
       identity?.displayName,
       identity?.colorSeed,
     );
-    const undoOrigin = createUndoOrigin(rawSessionId, agentType);
 
     const sessionContext = {
       session_id: rawSessionId,
@@ -754,22 +643,6 @@ export class AgentSessionManager {
       '[agent-session] DirectConnection opened',
     );
 
-    const um = new Y.UndoManager(
-      [dc.document.getText('source'), dc.document.getMap('agent-flash')],
-      {
-        trackedOrigins: new Set([origin]),
-        captureTimeout: 500,
-        captureTransaction: (tr: { origin: unknown }) => tr.origin !== undoOrigin,
-        ignoreRemoteMapChanges: true,
-      },
-    );
-
-    const stampTime = ({ stackItem }: { stackItem: { meta: Map<unknown, unknown> } }): void => {
-      stackItem.meta.set('time', Date.now());
-    };
-    um.on('stack-item-added', stampTime);
-    um.on('stack-item-updated', stampTime);
-
     log.info(
       { docName, agentId, sessionId: rawSessionId },
       `[agent-session] Created session for: ${docName} / ${agentId}`,
@@ -778,8 +651,6 @@ export class AgentSessionManager {
     return {
       dc,
       origin,
-      undoOrigin,
-      um,
       agentId,
       docName,
       lastUsedAt: Date.now(),
@@ -825,16 +696,9 @@ export class AgentSessionManager {
       '[agent-session] closing session',
     );
     try {
-      try {
-        session.um.destroy();
-      } catch (err) {
-        log.error({ err, ...context }, '[agent-session] um.destroy() failed');
-      }
-      try {
-        await session.dc.disconnect();
-      } catch (err) {
-        log.error({ err, ...context }, '[agent-session] dc.disconnect() failed');
-      }
+      await session.dc.disconnect();
+    } catch (err) {
+      log.error({ err, ...context }, '[agent-session] dc.disconnect() failed');
     } finally {
       this.sessions.delete(key);
     }

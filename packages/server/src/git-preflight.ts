@@ -1,7 +1,6 @@
 import { type SpawnSyncOptions, spawnSync } from 'node:child_process';
 import { accessSync, existsSync, constants as fsConstants, statSync } from 'node:fs';
 import { isAbsolute, join, delimiter as PATH_DELIM } from 'node:path';
-import { currentCliCommandName } from '@gitquire/core';
 
 export const MIN_GIT_VERSION = '2.31.0';
 
@@ -247,9 +246,6 @@ function buildMissingMessage(g: InstallGuidance): string {
   }
   lines.push('');
   lines.push(`See: ${g.url}`);
-  lines.push(
-    `Run \`${currentCliCommandName()} diagnose health --check git\` to verify your installation.`,
-  );
   return lines.join('\n');
 }
 
@@ -259,7 +255,6 @@ function buildProbeTimeoutMessage(g: InstallGuidance, probe: GitProbeFailures): 
     '',
     `Probe results: PATH=${probe.path}, fallback=${probe.fallback ?? 'not attempted'}.`,
     'Retry GitQuire; if it keeps failing, pull or rebuild the image.',
-    `Run \`${currentCliCommandName()} diagnose health --check git\` to verify your installation.`,
   ].join('\n');
 }
 
@@ -280,9 +275,6 @@ function buildTooOldMessage(
   }
   lines.push('');
   lines.push(`See: ${g.url}`);
-  lines.push(
-    `Run \`${currentCliCommandName()} diagnose health --check git\` to verify your installation.`,
-  );
   return lines.join('\n');
 }
 

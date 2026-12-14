@@ -314,7 +314,6 @@ vi.doMock('@/editor/DocumentContext', () => ({
     activeDocName,
     activeTarget,
   }),
-  isBlobRunnerNewTabId: () => false,
 }));
 
 function templateEntries(folderPath: string | null) {

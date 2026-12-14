@@ -64,10 +64,7 @@ export class UnsupportedMediaTypeError extends Error {
   }
 }
 
-export function respondUnsupportedMediaType(
-  res: ServerResponse,
-  handler: string | undefined,
-): void {
+function respondUnsupportedMediaType(res: ServerResponse, handler: string | undefined): void {
   errorResponse(res, 415, 'urn:ok:error:unsupported-media-type', 'Request body must be JSON.', {
     handler,
     detail: 'Send the request body as JSON with the header Content-Type: application/json.',

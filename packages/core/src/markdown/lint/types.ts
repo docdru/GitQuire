@@ -1,7 +1,6 @@
 import type { BrokenLinkReason } from '../../schemas/api/agent-write.ts';
-import type { OkfRuleId } from './okf-rule-meta.ts';
 
-export const LINT_PLUGIN_IDS = ['markdownlint', 'frontmatter', 'okf'] as const;
+export const LINT_PLUGIN_IDS = ['frontmatter'] as const;
 export type LintPluginId = (typeof LINT_PLUGIN_IDS)[number];
 
 export type LintSeverity = 'error' | 'warning' | 'info' | 'hint';
@@ -16,11 +15,6 @@ export interface LintRange {
   end: LintPosition;
 }
 
-export interface LintTextEdit {
-  range: LintRange;
-  newText: string;
-}
-
 export const FRONTMATTER_SCOPES = ['missing', 'invalid'] as const;
 export type FrontmatterScope = (typeof FRONTMATTER_SCOPES)[number];
 
@@ -30,7 +24,6 @@ export interface LintDiagnostic {
   source: LintPluginId;
   code: string;
   message: string;
-  fixes?: LintTextEdit[];
   frontmatterScope?: FrontmatterScope;
   frontmatterProperty?: string;
 }
@@ -88,20 +81,6 @@ export const DEFAULT_LINKS_VALIDATION: LinksValidationSetting = 'warning';
 
 export const DEFAULT_SUPPRESS_LOG_LINK_ADVISORIES = true;
 
-type MarkdownlintRuleParams = Record<string, unknown>;
-
-export const MARKDOWNLINT_RULE_SEVERITIES = ['error', 'warning'] as const;
-export type MarkdownlintRuleSeverity = (typeof MARKDOWNLINT_RULE_SEVERITIES)[number];
-
-export type MarkdownlintRuleWriteValue = boolean | MarkdownlintRuleParams;
-
-export type MarkdownlintRuleSetting = MarkdownlintRuleWriteValue | MarkdownlintRuleSeverity;
-
-export interface MarkdownlintSlice {
-  enabled: boolean;
-  rules: Record<string, MarkdownlintRuleSetting>;
-}
-
 export interface FrontmatterSchemaMapping {
   appliesTo?: string | string[];
   file: string;
@@ -116,40 +95,4 @@ export interface ResolvedFrontmatterSchemaEntry extends FrontmatterSchemaMapping
 export interface FrontmatterSlice {
   enabled: boolean;
   schemas: ResolvedFrontmatterSchemaEntry[];
-}
-
-export interface OkfSlice {
-  enabled: boolean;
-  rules?: Partial<Record<OkfRuleId, boolean>>;
-  generate?: { index?: boolean };
-}
-
-interface RuleOptionSpecBase {
-  key: string;
-  description: string;
-}
-
-export type RuleOptionSpec =
-  | (RuleOptionSpecBase & { type: 'boolean'; default?: boolean })
-  | (RuleOptionSpecBase & {
-      type: 'integer';
-      default?: number;
-      minimum?: number;
-      maximum?: number;
-    })
-  | (RuleOptionSpecBase & { type: 'string'; default?: string })
-  | (RuleOptionSpecBase & { type: 'enum'; enum: readonly string[]; default?: string })
-  | (RuleOptionSpecBase & { type: 'string-array'; default?: readonly string[] })
-  | (RuleOptionSpecBase & { type: 'unsupported'; default?: unknown });
-
-export type RuleOptionType = RuleOptionSpec['type'];
-
-export interface RuleCatalogEntry {
-  id: string;
-  alias: string;
-  aliases: readonly string[];
-  name: string;
-  docUrl: string;
-  tags: readonly string[];
-  options: readonly RuleOptionSpec[];
 }

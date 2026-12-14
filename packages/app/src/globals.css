@@ -29,19 +29,6 @@
 @source "./**/*.{tsx,ts,jsx,js}";
 
 /*
- * Streamdown (ACP thread markdown) ships its utility classes inside its
- * prebuilt dist chunks, which no auto-detected source root covers — without
- * these lines its blocks render unstyled. Globs (not index.js) because the
- * class strings live in the hashed chunk files, not the entry. The paths are
- * pnpm-isolated (the packages/app/node_modules symlinks), NOT root-hoisted:
- * a root-relative ../../../node_modules glob matches nothing under pnpm and
- * silently drops every streamdown-only utility — e.g. the -mt-10 that
- * overlays the copy button on the code-block header, and the
- * text-[var(--sdm-c,…)] token colors that syntax highlighting paints with.
- */
-@source "../node_modules/streamdown/dist/*.js";
-
-/*
  * The HTML entries are the only place the `antialiased` body class is used,
  * and they sit outside the src glob above. Keep in sync with the classes in
  * index.html.
@@ -182,26 +169,9 @@
     }
   }
 
-  /* Undo button nudge — scale + glow when transitioning to enabled */
-  @keyframes undo-ready {
-    0% {
-      transform: scale(0.95);
-      box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-    }
-    40% {
-      transform: scale(1.02);
-      box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.15);
-    }
-    100% {
-      transform: scale(1);
-      box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-    }
-  }
-
   --animate-agent-flash: agent-flash 2s var(--ease-out-strong) forwards;
   --animate-agent-insert-flash: agent-insert-flash 1.4s var(--ease-out-strong) forwards;
   --animate-agent-breathing: agent-breathing 2.4s ease-in-out infinite;
-  --animate-undo-ready: undo-ready 600ms var(--ease-out-strong) forwards;
 
   @keyframes agent-ready-settle {
     from {
@@ -626,407 +596,6 @@ body[style*="pointer-events: none"] .corner-card-column .floating-card-surface {
     > *:nth-child(-n + 3) {
     animation: ok-agent-flash-bar 2s ease forwards;
     box-shadow: inset 3px 0 0 var(--color-agent);
-  }
-}
-
-/* OK Blob mascot */
-
-/* 3D wrapper — hosts perspective + cursor-following rotateX/rotateY so the
-   head can tilt independently of the click-bounce transform on .ok-blob-group.
-   Inline-flex avoids inline-block whitespace gaps. */
-.ok-blob-3d-wrapper {
-  display: inline-flex;
-  perspective: 400px;
-  transform-style: preserve-3d;
-  will-change: transform;
-  /* Rapid-click on the mascot would otherwise trigger the browser's
-     double-click/triple-click selection gesture and select surrounding text. */
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-/* Group wrapper — the click bounce animates the group so body + eyes squish together. */
-.ok-blob-group {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-}
-
-.ok-blob-body {
-  fill: var(--color-azure-blue);
-  animation: ok-blob-squish 6s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center bottom;
-}
-.dark .ok-blob-body {
-  fill: var(--color-sky-blue);
-}
-
-.ok-blob-eye {
-  fill: var(--color-azure-blue);
-  animation: ok-blob-blink 6s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.dark .ok-blob-eye {
-  fill: var(--color-sky-blue);
-}
-.ok-blob-eye-right {
-  animation-delay: 0.04s;
-}
-
-/* Single blink then long pause */
-@keyframes ok-blob-blink {
-  0%,
-  28%,
-  34%,
-  100% {
-    transform: scaleY(1);
-  }
-  30%,
-  32% {
-    transform: scaleY(0.05);
-  }
-}
-
-/* Body squish synced to the blink */
-@keyframes ok-blob-squish {
-  0%,
-  28%,
-  38%,
-  100% {
-    transform: scaleY(1) scaleX(1);
-  }
-  30% {
-    transform: scaleY(0.97) scaleX(1.02);
-  }
-  33% {
-    transform: scaleY(1.02) scaleX(0.99);
-  }
-  36% {
-    transform: scaleY(1) scaleX(1);
-  }
-}
-
-/* Click — happy ^^ eyes + bounce */
-.ok-blob-eye-hidden {
-  opacity: 0;
-}
-
-.ok-blob-happy-eye {
-  stroke: var(--color-azure-blue);
-  transition: opacity 100ms ease;
-}
-.dark .ok-blob-happy-eye {
-  stroke: var(--color-sky-blue);
-}
-
-@keyframes ok-blob-click-bounce {
-  0% {
-    transform: scaleY(1) scaleX(1);
-  }
-  20% {
-    transform: scaleY(0.9) scaleX(1.08);
-  }
-  45% {
-    transform: scaleY(1.06) scaleX(0.96);
-  }
-  70% {
-    transform: scaleY(0.98) scaleX(1.01);
-  }
-  100% {
-    transform: scaleY(1) scaleX(1);
-  }
-}
-
-/* Level 2 — rapid click, bouncier + snappier */
-@keyframes ok-blob-click-bounce-2 {
-  0% {
-    transform: scaleY(1) scaleX(1);
-  }
-  20% {
-    transform: scaleY(0.84) scaleX(1.13);
-  }
-  45% {
-    transform: scaleY(1.1) scaleX(0.93);
-  }
-  70% {
-    transform: scaleY(0.97) scaleX(1.02);
-  }
-  100% {
-    transform: scaleY(1) scaleX(1);
-  }
-}
-
-/* Level 3 — rage click, max squish + max stretch */
-@keyframes ok-blob-click-bounce-3 {
-  0% {
-    transform: scaleY(1) scaleX(1);
-  }
-  18% {
-    transform: scaleY(0.76) scaleX(1.2);
-  }
-  42% {
-    transform: scaleY(1.16) scaleX(0.88);
-  }
-  65% {
-    transform: scaleY(0.96) scaleX(1.03);
-  }
-  85% {
-    transform: scaleY(1.02) scaleX(0.99);
-  }
-  100% {
-    transform: scaleY(1) scaleX(1);
-  }
-}
-
-.ok-blob-clicked-1 {
-  animation: ok-blob-click-bounce 500ms var(--ease-out-strong) forwards;
-}
-.ok-blob-clicked-2 {
-  animation: ok-blob-click-bounce-2 550ms var(--ease-out-strong) forwards;
-}
-.ok-blob-clicked-3 {
-  animation: ok-blob-click-bounce-3 650ms var(--ease-out-strong) forwards;
-}
-
-/* Firework burst — radial particles launch from the blob center, translate
-   outward with varied distance/size/delay/duration, then fade. Per-particle
-   variation is pumped in via CSS custom properties (--fx-tx, --fx-ty,
-   --fx-delay, --fx-duration) set inline by the React component so one keyframe
-   serves every spark. */
-.ok-blob-firework {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ok-blob-firework-pop var(--fx-duration, 700ms) var(--ease-out-strong)
-    var(--fx-delay, 0ms) forwards;
-}
-
-@keyframes ok-blob-firework-pop {
-  0% {
-    transform: translate(0, 0) scale(0.2);
-    opacity: 0;
-  }
-  12% {
-    transform: translate(calc(var(--fx-tx, 0px) * 0.22), calc(var(--fx-ty, 0px) * 0.22)) scale(1.35);
-    opacity: 1;
-  }
-  70% {
-    transform: translate(var(--fx-tx, 0px), var(--fx-ty, 0px)) scale(0.7);
-    opacity: 0.7;
-  }
-  100% {
-    transform: translate(var(--fx-tx, 0px), var(--fx-ty, 0px)) scale(0.1);
-    opacity: 0;
-  }
-}
-
-/* Sleeping state — closed eyelids + gentler body motion + floating "z"s.
-   The sleeping class lives on the group, so descendant selectors pause the
-   blink/squish animations without removing them entirely (a very slow rest
-   cycle reads as breathing). */
-.ok-blob-sleeping .ok-blob-body {
-  animation: ok-blob-sleeping-breathe 4.8s ease-in-out infinite;
-}
-.ok-blob-sleeping .ok-blob-eye {
-  animation: none;
-}
-
-.ok-blob-sleeping-eye {
-  stroke: var(--color-azure-blue);
-  opacity: 0.9;
-}
-.dark .ok-blob-sleeping-eye {
-  stroke: var(--color-sky-blue);
-}
-
-@keyframes ok-blob-sleeping-breathe {
-  0%,
-  100% {
-    transform: scaleY(1) scaleX(1);
-  }
-  50% {
-    transform: scaleY(0.985) scaleX(1.01);
-  }
-}
-
-/* Floating z letters — drift up + fade. Two instances with staggered delay
-   and different travel so the rhythm doesn't look mechanical. */
-.ok-blob-z {
-  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
-  font-size: 6px;
-  font-style: italic;
-  font-weight: 600;
-  fill: var(--color-azure-blue);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.dark .ok-blob-z {
-  fill: var(--color-sky-blue);
-}
-.ok-blob-z-1 {
-  animation: ok-blob-z-float 2.4s ease-out 0s infinite;
-}
-.ok-blob-z-2 {
-  animation: ok-blob-z-float 2.4s ease-out 1.2s infinite;
-}
-
-@keyframes ok-blob-z-float {
-  0% {
-    transform: translate(0, 0) scale(0.7);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate(3px, -6px) scale(1.1);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ok-blob-eye {
-    animation: none;
-  }
-  .ok-blob-body {
-    animation: none;
-  }
-  .ok-blob-clicked-1,
-  .ok-blob-clicked-2,
-  .ok-blob-clicked-3 {
-    animation: none;
-  }
-  .ok-blob-firework {
-    display: none;
-  }
-  .ok-blob-sleeping .ok-blob-body,
-  .ok-blob-z-1,
-  .ok-blob-z-2 {
-    animation: none;
-  }
-  .ok-blob-z {
-    opacity: 0.7;
-  }
-}
-
-/* Working avatar (agent-thread "working" row) — the personality layer on top of
-   the JS-driven shape morph in WorkingAvatar.tsx. The morph itself sets `d`
-   every frame; everything here is squash, blink and squint applied on top.
-   `transform-box: fill-box` is required — SVG children default to the
-   viewport's coordinate box, so a percentage transform-origin would otherwise
-   resolve against the wrong rect. */
-/* The row arrives when a turn opens. Short enough to stay under the
-   interactive-UI ceiling — this is a state change you see on every turn, not a
-   scroll reveal you see once. Compositor-only (opacity + transform). */
-.ok-working-enter {
-  animation: ok-working-enter 180ms var(--ease-out-strong) both;
-}
-
-@keyframes ok-working-enter {
-  from {
-    opacity: 0;
-    transform: translateY(2px);
-  }
-}
-
-/* The status line rewrites itself several times a turn as the agent moves
-   between tools, and a hard text swap reads as a glitch rather than a change.
-   A short fade with a touch of blur bridges the two states — the blur is what
-   makes an un-crossfadeable swap (the outgoing text is already gone) still
-   read as one transformation. Kept well under the 20px where blur gets
-   expensive. */
-.ok-working-status {
-  animation: ok-working-status-in 200ms var(--ease-out-strong) both;
-}
-
-@keyframes ok-working-status-in {
-  from {
-    opacity: 0;
-    filter: blur(2px);
-  }
-}
-
-.ok-working-group {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-
-/* Needed by the squint below — SVG children resolve a percentage
-   transform-origin against the viewport box, not their own. */
-.ok-working-eye {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-
-/* Four squash beats per cycle — the "still going" tell on long tasks. The
-   strong in-out curve is what makes each beat land as a squash; the built-in
-   `ease-in-out` is too weak and reads as a slow pulse instead. */
-.ok-working-pop .ok-working-group {
-  animation: ok-working-pop 4.8s var(--ease-in-out-strong) infinite;
-}
-
-@keyframes ok-working-pop {
-  0%,
-  25%,
-  50%,
-  75%,
-  100% {
-    transform: scale(1);
-  }
-  12%,
-  37%,
-  62%,
-  87% {
-    transform: scale(1.1, 0.9);
-  }
-}
-
-/* Effort tell. Replaces the ambient blink by specificity — the mascot is
-   squinting at the work, not idly blinking at you. */
-.ok-working-squint .ok-working-eye {
-  animation: ok-working-squint 1.8s ease-in-out infinite;
-}
-
-@keyframes ok-working-squint {
-  0%,
-  44%,
-  100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(0.35);
-  }
-  56% {
-    transform: scaleY(1);
-  }
-}
-
-/* Reduced motion pins the avatar to its resting pose. The shape morph is
-   suppressed in JS (the rAF loop never subscribes), so only the CSS layer
-   needs stopping here. The entrance keeps its opacity fade and loses only the
-   spatial travel — the fade is what tells you a new row appeared, and dropping
-   it would make the working state blink into existence with no warning. */
-@media (prefers-reduced-motion: reduce) {
-  .ok-working-group,
-  .ok-working-eye,
-  .ok-working-pop .ok-working-group,
-  .ok-working-squint .ok-working-eye {
-    animation: none;
-  }
-  .ok-working-enter {
-    animation-name: ok-working-enter-fade;
-  }
-  /* The status swap keeps its fade but drops the blur — blur is a spatial
-     effect, and the fade alone still marks the line as having changed. */
-  .ok-working-status {
-    animation-name: ok-working-enter-fade;
-  }
-}
-
-@keyframes ok-working-enter-fade {
-  from {
-    opacity: 0;
   }
 }
 
@@ -3074,13 +2643,6 @@ body[data-editor-tab-dragging] * {
   }
 }
 
-/* Undo button — scale nudge + glow ring when transitioning to enabled.
-   The `data-undo-state` attribute is set by AgentUndoButton based on canUndo polling.
-   The animation only fires when state transitions from 'disabled' to 'ready' — not on every render. */
-[data-undo-state="ready"][data-undo-just-enabled="true"] {
-  animation: undo-ready 600ms var(--ease-out-strong) forwards;
-}
-
 /* Button press feedback — every interactive button gets scale(0.97) on :active.
    Emil principle: "Buttons must feel responsive to press." */
 button {
@@ -3216,92 +2778,11 @@ button:active:not(:disabled) {
   );
 }
 
-/* shadcn Attachment component utilities (src/components/ui/attachment.tsx).
-   The registry item references these but ships none of them, and the repo's own
-   scroll-fade masks use different class names, so they're defined here.
-
-   `.scroll-fade-x` mirrors `.scroll-fade-mask-x`: this static rule is the
-   Firefox fallback (always-on edge fade); the @supports block below makes the
-   fade scroll-driven in Chromium/Electron, so an edge only fades when there's
-   content to scroll past it — without it the first card's left edge is always
-   masked and appears clipped. */
-.scroll-fade-x {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    black 1rem,
-    black calc(100% - 1rem),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    black 1rem,
-    black calc(100% - 1rem),
-    transparent 100%
-  );
-}
-
-@supports (animation-timeline: scroll(self)) {
-  .scroll-fade-x {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      rgba(0, 0, 0, var(--scroll-fade-left)) 0,
-      black 1rem,
-      black calc(100% - 1rem),
-      rgba(0, 0, 0, var(--scroll-fade-right)) 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      rgba(0, 0, 0, var(--scroll-fade-left)) 0,
-      black 1rem,
-      black calc(100% - 1rem),
-      rgba(0, 0, 0, var(--scroll-fade-right)) 100%
-    );
-    animation-name: scroll-fade-left-in, scroll-fade-right-out;
-    animation-duration: auto;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: scroll(self inline);
-    animation-range:
-      0 1rem,
-      calc(100% - 1rem) 100%;
-  }
-}
-
 .scrollbar-none {
   scrollbar-width: none;
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
-}
-
-/* `shimmer` is applied through a `group-data-[state=…]/attachment:shimmer`
-   variant, so it must be a real Tailwind utility (not a plain class) for the
-   variant to resolve. Only the uploading/processing attachment states trigger
-   it — the feedback picker's attachments are always `done`. */
-@utility shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--muted-foreground) 25%,
-    var(--foreground) 50%,
-    var(--muted-foreground) 75%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: shimmer 1.5s linear infinite;
-}
-
-@keyframes shimmer {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
-  }
 }
 
 @supports (animation-timeline: scroll(self)) {
@@ -3429,9 +2910,6 @@ button:active:not(:disabled) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-undo-state="ready"][data-undo-just-enabled="true"] {
-    animation: none;
-  }
   button:active:not(:disabled) {
     transform: none;
   }
@@ -5953,21 +5431,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   }
 }
 
-@keyframes undo-ready-dark {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-  }
-  40% {
-    transform: scale(1.02);
-    box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.3);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
-  }
-}
-
 /* Full motion only: under reduced motion the agent flash is the accent-bar
    fade in both themes. */
 @media (prefers-reduced-motion: no-preference) {
@@ -5994,10 +5457,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
    still stands). */
 .dark .ok-landing-flash {
   animation-name: agent-flash-dark;
-}
-
-.dark [data-undo-state="ready"][data-undo-just-enabled="true"] {
-  animation-name: undo-ready-dark;
 }
 
 /* ========================================================================
@@ -6099,38 +5558,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
   border-radius: var(--radius-sm, 0.25rem);
 }
 
-/* WYSIWYG markdown-lint decorations (markdown-lint-decorations.ts). Source mode
-   underlines the exact error range; WYSIWYG has no source columns, so we flag
-   the top-level block a diagnostic falls in with the SAME wavy underline visual
-   language — applied to the block's text via a node decoration. No background
-   fill or accent bar (those read as a heavy full-width highlight); just the
-   recognizable squiggle, reusing the --lint-*-color tokens so the two surfaces
-   match in light and dark. The native `title` tooltip the plugin sets on the
-   block lists the rule + message on hover. */
-.ProseMirror .ok-lint-block {
-  text-decoration-line: underline;
-  text-decoration-style: wavy;
-  text-decoration-color: var(--lint-warning-color);
-  text-decoration-skip-ink: none;
-  text-underline-offset: 0.2em;
-}
-.ProseMirror .ok-lint-block.ok-lint-block-error {
-  text-decoration-color: var(--lint-error-color);
-}
-/* Textless blocks (thematic break, block image) carry no inline text, so the
-   wavy text-decoration above paints nothing. Swap it for an outline that reads
-   the same warning/error color. The base .ok-lint-block class stays applied for
-   the hover-tooltip lookup; here we cancel its (invisible) underline. */
-.ProseMirror .ok-lint-block-atom {
-  text-decoration: none;
-  outline: 2px dashed var(--lint-warning-color);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-.ProseMirror .ok-lint-block-atom.ok-lint-block-error {
-  outline-color: var(--lint-error-color);
-}
-
 /* Image failures use the same warning/error language as link audit and source
    diagnostics. A present target that the browser cannot decode is a warning;
    a target proven absent by the project inventory is an error. The labeled
@@ -6167,42 +5594,6 @@ html [data-editor-file-list-slot] [data-slot="sidebar-inner"] {
 .ProseMirror td [data-image-error="true"] {
   display: block;
 }
-/* Hover tooltip for a decorated lint block (markdown-lint-decorations.ts). A
-   styled, instant alternative to the native `title` — OK popover tokens,
-   one diagnostic per line. It DOES take pointer events: the Fix button has to
-   be clickable and the enter/leave handlers keep the box alive while the
-   pointer travels to it, so it also swallows clicks on the region it covers
-   (the line above the hovered one). Any keypress retires it. */
-.ok-lint-tooltip {
-  position: absolute;
-  z-index: 50;
-  max-width: 22rem;
-  padding: 0.375rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm, 0.25rem);
-  background-color: var(--popover);
-  color: var(--popover-foreground);
-  box-shadow: var(--shadow-md, 0 2px 8px oklch(0% 0 0 / 0.15));
-  font-size: 0.75rem;
-  line-height: 1.1rem;
-  white-space: pre-line;
-  pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-}
-.ok-lint-tooltip-message {
-  white-space: pre-line;
-}
-/* Fix button styling comes from the shadcn buttonVariants recipe applied in
-   markdown-lint-decorations.ts; this guard keeps the recipe's inline-flex from
-   overriding the `hidden` attribute on the imperative DOM element. */
-.ok-lint-tooltip-fix[hidden] {
-  display: none;
-}
-.ok-lint-tooltip[hidden] {
-  display: none;
-}
-
 /* Shrink-propagation for pane-clipped suggestion pickers.
 
    The pane cap is an inline `max-width` on the portaled wrapper, and a

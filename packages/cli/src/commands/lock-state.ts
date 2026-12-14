@@ -142,9 +142,7 @@ function keepTheLockUntilConfirmed(lockPath: string): string {
   );
 }
 
-export function describeForeignHostRemedy(
-  state: Extract<LockState, { status: 'foreign-host' }>,
-): string {
+function describeForeignHostRemedy(state: Extract<LockState, { status: 'foreign-host' }>): string {
   const { lock, lockPath } = state;
   const remedy =
     typeof lock.machineId === 'string'

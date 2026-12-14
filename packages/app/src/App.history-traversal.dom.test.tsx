@@ -147,7 +147,6 @@ vi.doMock('@/components/ui/sidebar', () => ({
   SidebarInset: ({ children }: { children: ReactNode }) => <section>{children}</section>,
 }));
 vi.doMock('@/lib/transports/auth-query-transport', () => ({ httpAuthQueryTransport: () => ({}) }));
-vi.doMock('@/lib/transports/clone-transport', () => ({ httpCloneTransport: () => ({}) }));
 
 const { App } = await import('./App');
 

@@ -291,12 +291,10 @@ itself make a call site git-correct.
 that arrives over the wire, in two shapes. Directly, at the two GET query parameters:
 `/api/history`'s (`http/history-routes.ts:102`) and `/api/git/branch-info`'s
 (`http/git-routes.ts:121`). Inside the request schema, at every POST body's `branch` field —
-`CheckoutRequestSchema` and `ShareTargetStatusRequestSchema` through the shared `refineBranchName`
-helper (`packages/core/src/schemas/api/share.ts:166`), and `LocalOpCloneRequestSchema` through a bare
-`.refine(isValidBranchName, ...)` (`packages/core/src/schemas/api/_envelope.ts:171`). The refinement
+`CheckoutRequestSchema` through the `refineBranchName` helper
+(`packages/core/src/schemas/api/share.ts:17`). The refinement
 on the schema, not a hand-written call in the handler, is the idiom for a new route. Outside
-`packages/server` the contract also gates `packages/core`'s share-URL serialize and decode
-(`sharing/share-url.ts:178`, `:296`) and the desktop worktree checkout
+`packages/server` the contract also gates the desktop worktree checkout
 (`packages/desktop/src/main/worktree-service.ts:139`).
 
 Being on that list is not the same as being git-correct, and `/api/git/branch-info` is the standing
@@ -318,21 +316,8 @@ through `getCurrentBranch?.() ?? 'main'` across `packages/server/src` — grep t
 live set rather than trusting a census here, which nothing pins — and guarding at the origin would
 silently re-namespace a user's checkpoints under `main`.
 
-**Two different exclusions, for two different reasons.** `packages/core` is out of scope because it
-*is* the definition. `docs/src/lib/share-splash.ts` is out of scope for a weaker reason: it holds
-`isValidShareBranch`, a live re-implementation of the same seven rules, added after single ownership
-was declared. It is behaviourally faithful today, and
-[`docs/src/lib/share-splash.test.ts`](../../docs/src/lib/share-splash.test.ts) now pins that with an
-agreement test that drives a shared corpus through the public `buildSplashViewModel` seam and
-compares each verdict against `isValidBranchName`. The corpus is a sample, not a per-rule matrix: it
-pins the sampled verdicts, and an amendment outside it still needs the clone updated by hand. One
-rule is not merely unsampled but unreachable through that seam: an empty branch yields a
-four-segment path, which `parseGitHubBlobUrl` rejects on segment count (`share-splash.ts:328`)
-before it ever reaches the predicate, so the clone's own empty-string rule stays unpinned there.
-Converging it outright would pull the `@gitquire/core` barrel into
-the docs client bundle — the module is reachable from `'use client'` components and core declares no
-`sideEffects` — so it would first need the predicate extracted behind a narrow subpath export, which
-this change does not do.
+**Why `packages/core` is excluded.** `packages/core` is out of scope because it
+*is* the definition.
 
 What it does **not** catch: the regex must be a literal at the call site. A hoisted
 `const BRANCH_RE = /.../; BRANCH_RE.test(branch)`, or `new RegExp(...).test(branch)`, evades it —
@@ -519,7 +504,7 @@ Rule: [`lint-plugins/gq-rules/rules/no-physical-direction-utility.mjs`](rules/no
 
 ### `no-raw-route-hash-construction`
 
-Sole route-hash builder. [`packages/app/src/lib/doc-hash.ts`](../../packages/app/src/lib/doc-hash.ts) owns the `#/` route prefix. Every other file in the app asks it for a hash — `hashFromDocName`, `hashFromFolderPath`, `hashFromAssetPath` or `encodeShareTargetForHash` — rather than joining a name onto the prefix itself.
+Sole route-hash builder. [`packages/app/src/lib/doc-hash.ts`](../../packages/app/src/lib/doc-hash.ts) owns the `#/` route prefix. Every other file in the app asks it for a hash — `hashFromDocName`, `hashFromFolderPath` or `hashFromAssetPath` — rather than joining a name onto the prefix itself.
 
 **Why.** A doc or folder name reaches the router through `window.location.hash`, and the WHATWG fragment percent-encode set does not include `#`, `?` or `%`. A hash built by hand therefore hands those characters to `docNameFromHash` as routing syntax: it reads the text before the first one, so a leading `#` yields null and the app opens a New Tab instead of the document, while a `#` mid-name resolves silently to a truncation. The rule is structural rather than a set of fixes because the prefix is trivially easy to spell, so hand-built copies accumulate faster than they are found, and each one fails silently: the link is still built, it just points somewhere else.
 
@@ -593,7 +578,7 @@ Included: `packages/core/src/**/*.ts`, `packages/server/src/**/*.ts`, `packages/
 
 The rule does NOT catch:
 
-- **A pathspec operand passed with no `--` at all.** `sg.raw('add', contentRoot)` is the shape four positions in `shadow-repo.ts` and `persistence.ts` used, and the predicate is keyed on the separator, so it is structurally invisible. That shape is also invisible to a `'--'` source grep, which is how it survived the original enumeration. The same blindness covers `simple-git`'s typed path-taking methods — `.add` / `.rm` / `.checkout` / `.mv` take a pathspec operand with no separator to key on. The only production instance today is the benign constant `git.add('.')` at [`packages/cli/src/commands/share/publish.ts`](../../packages/cli/src/commands/share/publish.ts).
+- **A pathspec operand passed with no `--` at all.** `sg.raw('add', contentRoot)` is the shape four positions in `shadow-repo.ts` and `persistence.ts` used, and the predicate is keyed on the separator, so it is structurally invisible. That shape is also invisible to a `'--'` source grep, which is how it survived the original enumeration. The same blindness covers `simple-git`'s typed path-taking methods — `.add` / `.rm` / `.checkout` / `.mv` take a pathspec operand with no separator to key on.
 - **`GIT_LITERAL_PATHSPECS` / `--literal-pathspecs`.** Under that setting git takes the string `:(literal)x` as a filename and matches nothing, so it is mutually exclusive with everything this rule steers callers toward. Nothing detects it; adopting it would silently break every converted operand in the tree. An operator who already exports it can restore magic parsing per invocation with `git --no-literal-pathspecs` (shipped in git 1.8.2, so it predates this project's `MIN_GIT_VERSION` floor rather than being bounded by it) or `GIT_LITERAL_PATHSPECS=0`.
 - **A separator assembled at runtime** — a variable, a template literal, or a concatenation holding `--`. No single node carries the value. Defeatable on purpose rather than by accident.
 - **A varargs `'--'` passed to anything other than `.raw`.** `simple-git`'s `raw` is the only varargs git API in the tree; a new one would need adding to the predicate.
@@ -619,7 +604,7 @@ Owned-process signalling. `process.kill(target, signal)` — and the desktop tes
 - **The lifeline's own `kill -s KILL 0`.** That watcher ends the group it belongs to with `kill -s KILL 0` when its supervisor's end of the lifeline closes. It is the only signal to a literal `0` the STOP rule allows, and these two are its only acts beyond signalling a handle before it exits.
 - **Negation is not laundering.** `-<expr>` is judged by exactly the same tests as `<expr>`, so a negated `?? <n>` fallback fires just as the bare fallback does, and only a pid already taken from a handle survives the minus sign.
 - **Filter a nullable pid out of a list** instead of substituting a sentinel.
-- **A pid parsed from a file or a `ps` row is not a signal target**, because `isValidLockPid()` checks its range, not its owner. Stop that process through its owner, or report it. The one sanctioned exception is a `server.lock` pid at the two sites that stop a server through its lock, `runStop` (`packages/cli/src/commands/stop.ts`) and the desktop's `terminateServerByPid` (`packages/desktop/src/main/window-manager.ts`). Each signals only after `assessLockHolder` (`packages/server/src/process-identity.ts`) reads the pid's current holder as the process that wrote the lock, immediately before every signal, and refuses otherwise; a reused pid is never signalled. A new site that stops a server through its lock routes through one of these two rather than adding its own kill.
+- **A pid parsed from a file or a `ps` row is not a signal target**, because `isValidLockPid()` checks its range, not its owner. Stop that process through its owner, or report it. The one sanctioned exception is a `server.lock` pid at the one site that stops a server through its lock, `runStop` (`packages/cli/src/commands/stop.ts`). It signals only after `assessLockHolder` (`packages/server/src/process-identity.ts`) reads the pid's current holder as the process that wrote the lock, immediately before every signal, and refuses otherwise; a reused pid is never signalled. A new site that stops a server through its lock routes through it rather than adding its own kill.
 
 **The reaper seam is what is absent.** `signalOwnedGroup`, `signalOwnedPids`, `reapOwnedTree` and `recordingSignalSender` have no definition on this head, so the seam's own sanctioned shape — an injected sender — is the one thing you cannot write here yet. Once the seam lands, a guard test that must feed it a sentinel passes `recordingSignalSender().send` — not the recorder itself — in the sender slot, which is the third argument to `signalOwnedGroup` and `signalOwnedPids` but the fourth to `reapOwnedTree`, and asserts the recorded calls. The rule stops firing only when a real sender value occupies that slot: passing `undefined` or `void 0` explicitly injects nothing and still fires, and passing `process.kill` itself is no escape either.
 
@@ -760,7 +745,7 @@ The rule checks the message argument and the options object's `description` of a
 
 The rule does NOT catch:
 
-- **`message` on a non-error name.** `toast.error(result.message)` and ``t`Message not sent: ${frame.message}` `` are raw text from a result or a server frame, but the name says nothing about it. Five such toasts exist today (`RestartServerButton`, `DocumentErrorBoundary`, `NetworkAccessSection`, `presence/use-sync-toasts.ts`, `lib/acp/thread-client.ts`).
+- **`message` on a non-error name.** `toast.error(result.message)` and ``t`Message not sent: ${frame.message}` `` are raw text from a result or a server frame, but the name says nothing about it. Four such toasts exist today (`RestartServerButton`, `DocumentErrorBoundary`, `NetworkAccessSection`, `presence/use-sync-toasts.ts`).
 - **Raw text under another name.** `description: detail` or `description: result.detail` where `detail` came from an error, and a variable assigned from `err.message` on an earlier line and then passed to the toast. The rule reads the call's own arguments only.
 - **Formatting helpers other than `errorText`.** `humanFormat(result.error)` is treated as mapped copy, not raw text.
 - **`toast.promise`** and its `error` callback, and toasts built from a JSX element.

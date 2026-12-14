@@ -43,8 +43,7 @@ const KILL_SWITCHES: readonly MechanismRow[] = [
     offFile: 'server/src/derive-pre-drain.test.ts',
     offTitle: 'kill-switch OFF: the cross-block keystroke is NOT flushed (left for the floor)',
     onFile: 'server/src/derive-pre-drain.test.ts',
-    onTitle:
-      'CROSS-BLOCK undo: the pending keystroke survives in Y.Text and the re-derived fragment',
+    onTitle: 'CROSS-BLOCK agent append: the pending keystroke survives and the append lands',
   },
   {
     leaf: 'bridge.flushOnHide.enabled',

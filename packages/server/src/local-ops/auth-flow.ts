@@ -1,4 +1,4 @@
-import { redactedStderrDetail, stderrDetailSuffix } from './clone-error-classify.ts';
+import { redactedStderrDetail, stderrDetailSuffix } from './stderr-detail.ts';
 import { type LocalOpCliInvocation, runOkCliSubprocess } from './subprocess.ts';
 import type { LocalOpSubprocessLifetime } from './subprocess-lifetime.ts';
 import type { AuthEvent } from './types.ts';

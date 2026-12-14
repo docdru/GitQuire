@@ -3,7 +3,6 @@ import type { DocNoticeWire } from '@gitquire/core/schemas/api';
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { createServedBindingLog } from '@/test-utils/served-binding.test-helper';
 import {
   expectVisualClassTokens,
   expectVisualClassTokensAbsent,
@@ -61,16 +60,8 @@ let mockOkignoreBinding: OkignoreBinding | null = null;
 let mockOkignoreSynced = false;
 let mockCollabUrl: string | null = 'ws://test.invalid';
 let mockBodyMode: BodyMode = 'probe';
-let mockProjectConfig: unknown = { contentRules: { markdownlint: { enabled: true } } };
+let mockProjectConfig: unknown = { contentRules: { frontmatter: { enabled: true } } };
 let mockMerged: unknown = null;
-
-const servedCore = createServedBindingLog();
-
-vi.doMock('@gitquire/core/markdown/lint', () =>
-  servedCore.serve('@gitquire/core/markdown/lint', {
-    MARKDOWNLINT_RULE_CATALOG: [],
-  }),
-);
 
 vi.doMock('@/components/settings/SettingsDialogBodyLazy', () => ({
   SettingsDialogBodyLazy: (props: BodyProps) => {
@@ -125,7 +116,7 @@ describe('SettingsDialogShell userBinding gating (Tier-3 mount)', () => {
     mockOkignoreSynced = false;
     mockCollabUrl = 'ws://test.invalid';
     mockBodyMode = 'probe';
-    mockProjectConfig = { contentRules: { markdownlint: { enabled: true } } };
+    mockProjectConfig = { contentRules: { frontmatter: { enabled: true } } };
     mockMerged = null;
     consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
   });
@@ -226,7 +217,7 @@ describe('SettingsDialogShell userBinding gating (Tier-3 mount)', () => {
     render(<SettingsDialogShell open={true} onOpenChange={() => {}} />);
     expect(screen.queryByTestId('settings-sidebar-item-user-plugins-manage')).toBeNull();
     expect(screen.getByTestId('settings-sidebar-item-plugins-manage')).toBeTruthy();
-    expect(screen.getByTestId('settings-sidebar-item-plugin:markdownlint')).toBeTruthy();
+    expect(screen.getByTestId('settings-sidebar-item-plugin:frontmatter')).toBeTruthy();
     expect(screen.getByTestId('settings-sidebar-item-plugin:theme')).toBeTruthy();
   });
 
@@ -263,36 +254,36 @@ describe('SettingsDialogShell userBinding gating (Tier-3 mount)', () => {
   });
 
   test('an in-dialog deep link re-activates its section even when the hash already matches', async () => {
-    window.location.hash = '#settings/plugin:markdownlint';
+    window.location.hash = '#settings/plugin:frontmatter';
     render(
       <SettingsDialogShell
         open={true}
-        initialSection="plugin:markdownlint"
+        initialSection="plugin:frontmatter"
         onOpenChange={() => {}}
       />,
     );
-    expect(probeProps[probeProps.length - 1]?.activeId).toBe('plugin:markdownlint');
+    expect(probeProps[probeProps.length - 1]?.activeId).toBe('plugin:frontmatter');
 
     await userEvent.click(screen.getByTestId('settings-sidebar-item-hotkeys'));
     expect(probeProps[probeProps.length - 1]?.activeId).toBe('hotkeys');
-    expect(window.location.hash).toBe('#settings/plugin:markdownlint');
+    expect(window.location.hash).toBe('#settings/plugin:frontmatter');
 
     const { openPluginSettings } = await import('@/lib/use-settings-route');
     await act(async () => {
-      openPluginSettings('markdownlint');
+      openPluginSettings('frontmatter');
     });
-    expect(probeProps[probeProps.length - 1]?.activeId).toBe('plugin:markdownlint');
+    expect(probeProps[probeProps.length - 1]?.activeId).toBe('plugin:frontmatter');
   });
 
   test('builds sidebar ids for enabled plugins that match pluginSettingsSectionId', async () => {
     const { pluginSettingsSectionId } = await import('@/lib/use-settings-route');
     mockProjectConfig = {
-      contentRules: { markdownlint: { enabled: true }, frontmatter: { enabled: true } },
+      contentRules: { frontmatter: { enabled: true } },
     };
 
     render(<SettingsDialogShell open={true} onOpenChange={() => {}} />);
 
-    for (const id of ['markdownlint', 'frontmatter']) {
+    for (const id of ['frontmatter']) {
       expect(
         screen.getByTestId(`settings-sidebar-item-${pluginSettingsSectionId(id)}`),
       ).toBeTruthy();
@@ -317,22 +308,6 @@ describe('SettingsDialogShell userBinding gating (Tier-3 mount)', () => {
     expectVisualClassTokensAbsent(className, ['max-h-[calc(100dvh-6rem)]']);
     expect(screen.queryByTestId('dialog-drag-strip')).toBeNull();
   });
-
-  test('settings search finds no markdownlint rule because the lint replacement serves an empty catalog', async () => {
-    const user = userEvent.setup();
-    const since = servedCore.mark();
-    render(<SettingsDialogShell open={true} onOpenChange={() => {}} />);
-    expect(screen.getByTestId('settings-sidebar-item-plugin:markdownlint')).toBeTruthy();
-
-    await user.type(screen.getByTestId('settings-search-input'), 'MD013');
-    await waitFor(() => {
-      expect(screen.getByTestId('settings-search-empty')).toBeDefined();
-    });
-    expect(screen.queryByTestId('settings-search-result-rule:MD013')).toBeNull();
-    expect(
-      servedCore.readersOf('@gitquire/core/markdown/lint', 'MARKDOWNLINT_RULE_CATALOG', since),
-    ).toEqual(['components/settings/settings-search-index.ts']);
-  });
 });
 
 describe('a settings file notice inside the Settings dialog', () => {
@@ -355,7 +330,7 @@ describe('a settings file notice inside the Settings dialog', () => {
   beforeEach(() => {
     resetProbe();
     mockBodyMode = 'probe';
-    mockProjectConfig = { contentRules: { markdownlint: { enabled: true } } };
+    mockProjectConfig = { contentRules: { frontmatter: { enabled: true } } };
     serverNotices = [NOTICE];
     originalFetch = globalThis.fetch;
     globalThis.fetch = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {

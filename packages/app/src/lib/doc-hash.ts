@@ -150,17 +150,6 @@ export function hashFromFolderPath(folderPath: string, anchor?: string | null): 
   return anchor ? `${base}#${encodeSegment(anchor)}` : base;
 }
 
-export function encodeShareTargetForHash(
-  kind: 'doc' | 'folder',
-  path: string,
-  branch?: string | null,
-): string {
-  if (kind === 'folder') return hashFromFolderPath(path);
-  const base = `#/${encodeSegment(path)}`;
-  if (branch === undefined || branch === null || branch === '') return base;
-  return `${base}?branch=${encodeSegment(branch)}`;
-}
-
 export function isContentRootHash(hash: string): boolean {
   if (hash === '#/') return true;
   if (!hash.startsWith('#/')) return false;
