@@ -57,8 +57,12 @@ can read it through `exec` or the document tools.
 | `.gitquire/local/gitquire/mentions.json` | Who has read which mention |
 | `.gitquire/local/gitquire/action-item-mentions.json` | When each action item mention was first seen |
 | `.gitquire/local/gitquire/chat.json` | What the team chat webhook has posted |
+| `.gitquire/local/gitquire/chat-webhook.json` | The wiki's own chat channel, if its administrators set one; the address is sealed |
 | `.gitquire/local/gitquire/chats/` | AI chats, per person, deleted 90 days after their last message |
 | `.gitquire/local/gitquire/drafts.json` | The drafts the wiki knows about |
+| `.gitquire/local/gitquire/reviews.json` | Review threads and suggested changes on drafts, and which pages each reviewer marked as viewed |
+| `.gitquire/local/gitquire/review-sync.json` | Which review threads and replies are mirrored with which comments on the pull request |
+| `.gitquire/local/gitquire/proposals.json` | Open pull requests made outside GitQuire that can be reviewed in the app |
 | `.gitquire/local/config.yml` | Settings that belong to this server, such as sync |
 | `.gitquire/local/pdf/` | PDF thumbnails and text; safe to delete, they are made again |
 | `.gitquire/local/cache/` | Link, tag and backlink caches; safe to delete, they are rebuilt |
