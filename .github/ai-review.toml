@@ -84,6 +84,17 @@ send = ["packages/server/src/gitquire/front-door/access.ts"]
 
 [[related.rules]]
 when = [
+  "packages/server/src/gitquire/reviews/",
+  "packages/server/src/gitquire/github-reviews.ts",
+  "packages/server/src/gitquire/forgejo-reviews.ts",
+  "packages/server/src/gitquire/github-pulls.ts",
+  "packages/server/src/gitquire/forgejo-pulls.ts",
+  "packages/server/src/gitquire/drafts/remote.ts",
+]
+send = ["packages/server/src/gitquire/reviews/host.ts"]
+
+[[related.rules]]
+when = [
   "packages/core/src/gitquire/view-block.ts",
   "packages/app/src/lib/gitquire/view-block.ts",
   "packages/server/src/gitquire/agents-file.ts",
