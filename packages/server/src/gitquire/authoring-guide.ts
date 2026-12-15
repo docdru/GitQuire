@@ -102,9 +102,10 @@ const ACTION_ITEM_FORM: AuthoringForm = {
   fallbackDisplayName: 'Action item',
   description: 'A task list item that shows up in the Action items view.',
   authoring: 'markdown',
-  example: '- [ ] Send the notes to the board @bob due: 2026-12-01\n- [x] Collect screenshots',
+  example:
+    '- [ ] Send the notes to the board @bob due: 2026-12-01\n- [x] Collect screenshots → [[Launch screenshots]]',
   guidance:
-    'A task list item anywhere in a page. `@login` makes it that person’s item and notifies them; a due date goes inside the item as `due: YYYY-MM-DD` (a `due` property in the frontmatter does not count for items). Tick it with `- [x]`.',
+    'A task list item anywhere in a page. `@login` makes it that person’s item and notifies them; a due date goes inside the item as `due: YYYY-MM-DD` (a `due` property in the frontmatter does not count for items). Tick it with `- [x]`. To say how a done item was resolved, add ` → ` and the result after the task text (`- [x] Call the gardener → Gardener comes on 2026-01-12`): only the part before the arrow is struck through.',
   summary:
     '**Action item** — `- [ ] text @login due: YYYY-MM-DD`; the mention assigns and notifies the person, `- [x]` marks it done.',
 };

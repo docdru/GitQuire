@@ -71,6 +71,7 @@ import { EditorContent } from './EditorContent';
 import { isUserIntentOrigin } from './extensions/autonomous-fragment-edit.ts';
 import { createBareHtmlImageDecoration } from './extensions/bare-html-image-decoration';
 import { setEditorDocName } from './extensions/doc-context.ts';
+import { GitQuireDoneTaskParts } from './extensions/done-task-parts';
 import { setEditorSourceMode } from './extensions/editor-mode-context.ts';
 import { FrozenTableHeaders } from './extensions/frozen-table-headers.ts';
 import { LintNavigation } from './extensions/lint-navigation.ts';
@@ -261,6 +262,7 @@ export function buildExtensionList(args: BuildEditorOptionsArgs): AnyExtension[]
     }),
     GitQuireRelationFields,
     GitQuirePeopleMentions,
+    GitQuireDoneTaskParts,
     collaboration,
     Extension.create({
       name: 'imageUploadDecoration',

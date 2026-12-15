@@ -1434,8 +1434,23 @@ section[data-editor-pane-id] {
 }
 
 .ProseMirror li[data-type="taskItem"][data-checked="true"] > div {
-  text-decoration: line-through;
   color: var(--muted-foreground);
+}
+
+.ProseMirror:not(.gq-done-task-parts) li[data-type="taskItem"][data-checked="true"] > div {
+  text-decoration: line-through;
+}
+
+.ProseMirror .gq-task-done-text {
+  text-decoration: line-through;
+}
+
+.ProseMirror .gq-task-resolution-arrow {
+  color: var(--primary);
+}
+
+.ProseMirror .gq-task-resolution {
+  color: var(--foreground);
 }
 
 /* Blockquote */
