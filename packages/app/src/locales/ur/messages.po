@@ -811,6 +811,9 @@ msgstr "فیلڈ شامل کریں"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "فائل یا فولڈر کا پیٹرن شامل کریں، مثلاً guides/**/*"
 
+msgid "Add folder icon"
+msgstr "فولڈر آئیکن شامل کریں"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr ""
 
@@ -1330,6 +1333,9 @@ msgstr "اپ لوڈ نہیں ہو سکتا: کوئی دستاویز کھلی ن�
 msgid "Change"
 msgstr "تبدیل کریں"
 
+msgid "Change folder icon"
+msgstr "فولڈر آئیکن تبدیل کریں"
+
 msgid "Changed"
 msgstr "تبدیل شدہ"
 
@@ -1821,6 +1827,9 @@ msgstr "سرور تک رسائی نہیں ہو سکی"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "مطابقت پذیری کی ترجیح محفوظ نہیں ہو سکی: {detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "فولڈر آئیکن محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"
 
 msgid "Could not start creating a new item"
 msgstr "نیا آئٹم بنانا شروع نہیں ہو سکا"
@@ -3049,6 +3058,9 @@ msgstr "فولڈر"
 
 msgid "Folder duplicated"
 msgstr "فولڈر کی نقل بن گئی"
+
+msgid "Folder icon"
+msgstr "فولڈر آئیکن"
 
 msgid "Folder name"
 msgstr "فولڈر کا نام"
@@ -5360,6 +5372,9 @@ msgstr "فیلڈ {field} ہٹائیں"
 
 msgid "Remove from recent projects"
 msgstr "حالیہ پروجیکٹس سے ہٹائیں"
+
+msgid "Remove icon"
+msgstr "آئیکن ہٹائیں"
 
 msgid "Remove item {0}"
 msgstr "آئٹم {0} ہٹائیں"

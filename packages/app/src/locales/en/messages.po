@@ -811,6 +811,9 @@ msgstr "Add field"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "Add file or folder pattern, e.g. guides/**/*"
 
+msgid "Add folder icon"
+msgstr "Add folder icon"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr "Add headings to this page to fill the table of contents."
 
@@ -1330,6 +1333,9 @@ msgstr "Cannot upload: no document is open"
 msgid "Change"
 msgstr "Change"
 
+msgid "Change folder icon"
+msgstr "Change folder icon"
+
 msgid "Changed"
 msgstr "Changed"
 
@@ -1821,6 +1827,9 @@ msgstr "Could not reach server"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "Could not save sync preference: {detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "Could not save the folder icon. Try again."
 
 msgid "Could not start creating a new item"
 msgstr "Could not start creating a new item"
@@ -3049,6 +3058,9 @@ msgstr "Folder"
 
 msgid "Folder duplicated"
 msgstr "Folder duplicated"
+
+msgid "Folder icon"
+msgstr "Folder icon"
 
 msgid "Folder name"
 msgstr "Folder name"
@@ -5360,6 +5372,9 @@ msgstr "Remove field {field}"
 
 msgid "Remove from recent projects"
 msgstr "Remove from recent projects"
+
+msgid "Remove icon"
+msgstr "Remove icon"
 
 msgid "Remove item {0}"
 msgstr "Remove item {0}"

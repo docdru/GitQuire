@@ -811,6 +811,9 @@ msgstr "إضافة حقل"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "أضف نمط ملف أو مجلد، مثل guides/**/*"
 
+msgid "Add folder icon"
+msgstr "إضافة أيقونة للمجلد"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr ""
 
@@ -1330,6 +1333,9 @@ msgstr "تعذّر الرفع: لا يوجد مستند مفتوح"
 msgid "Change"
 msgstr "تغيير"
 
+msgid "Change folder icon"
+msgstr "تغيير أيقونة المجلد"
+
 msgid "Changed"
 msgstr "تغيّر"
 
@@ -1821,6 +1827,9 @@ msgstr "تعذّر الوصول إلى الخادم"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "تعذّر حفظ تفضيل المزامنة: {detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "تعذّر حفظ أيقونة المجلد. حاول مرة أخرى."
 
 msgid "Could not start creating a new item"
 msgstr "تعذّر بدء إنشاء عنصر جديد"
@@ -3049,6 +3058,9 @@ msgstr "مجلد"
 
 msgid "Folder duplicated"
 msgstr "تم تكرار المجلد"
+
+msgid "Folder icon"
+msgstr "أيقونة المجلد"
 
 msgid "Folder name"
 msgstr "اسم المجلد"
@@ -5360,6 +5372,9 @@ msgstr "إزالة الحقل {field}"
 
 msgid "Remove from recent projects"
 msgstr "الإزالة من المشاريع الحديثة"
+
+msgid "Remove icon"
+msgstr "إزالة الأيقونة"
 
 msgid "Remove item {0}"
 msgstr "إزالة العنصر {0}"

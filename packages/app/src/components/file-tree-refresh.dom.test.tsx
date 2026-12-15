@@ -105,6 +105,11 @@ vi.doMock('sonner', () => ({
   },
 }));
 
+vi.doMock('@/lib/gitquire/folder-icons', () => ({
+  useFolderIcons: () => new Map<string, string>(),
+  refreshFolderIcons: async () => {},
+}));
+
 vi.doMock('next-themes', () => ({
   useTheme: () => ({ resolvedTheme: 'light' }),
 }));

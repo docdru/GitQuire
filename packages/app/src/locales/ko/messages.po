@@ -811,6 +811,9 @@ msgstr "필드 추가"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "파일 또는 폴더 패턴 추가, 예: guides/**/*"
 
+msgid "Add folder icon"
+msgstr "폴더 아이콘 추가"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr ""
 
@@ -1330,6 +1333,9 @@ msgstr "업로드할 수 없습니다. 열린 문서가 없습니다"
 msgid "Change"
 msgstr "변경"
 
+msgid "Change folder icon"
+msgstr "폴더 아이콘 변경"
+
 msgid "Changed"
 msgstr "변경됨"
 
@@ -1821,6 +1827,9 @@ msgstr "서버에 연결하지 못했습니다"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "동기화 환경설정을 저장할 수 없습니다: {detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "폴더 아이콘을 저장할 수 없습니다. 다시 시도하세요."
 
 msgid "Could not start creating a new item"
 msgstr "새 항목 만들기를 시작하지 못했습니다"
@@ -3049,6 +3058,9 @@ msgstr "폴더"
 
 msgid "Folder duplicated"
 msgstr "폴더를 복제했습니다"
+
+msgid "Folder icon"
+msgstr "폴더 아이콘"
 
 msgid "Folder name"
 msgstr "폴더 이름"
@@ -5360,6 +5372,9 @@ msgstr "필드 {field} 제거"
 
 msgid "Remove from recent projects"
 msgstr "최근 프로젝트에서 제거"
+
+msgid "Remove icon"
+msgstr "아이콘 제거"
 
 msgid "Remove item {0}"
 msgstr "항목 {0} 제거"

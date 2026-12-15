@@ -528,6 +528,8 @@ export {
   FolderConfigPutRequestSchema,
   FolderConfigPutSuccessSchema,
   type FolderConfigWarningCode,
+  type FolderIconsSuccess,
+  FolderIconsSuccessSchema,
   ForwardLinkDocEntrySchema,
   ForwardLinkEntrySchema,
   ForwardLinkExternalEntrySchema,

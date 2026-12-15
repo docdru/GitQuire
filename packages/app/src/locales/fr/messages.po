@@ -811,6 +811,9 @@ msgstr "Ajouter un champ"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "Ajoutez un motif de fichier ou de dossier, par ex. guides/**/*"
 
+msgid "Add folder icon"
+msgstr "Ajouter une icône de dossier"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr ""
 
@@ -1330,6 +1333,9 @@ msgstr "Envoi impossible : aucun document n'est ouvert"
 msgid "Change"
 msgstr "Modifier"
 
+msgid "Change folder icon"
+msgstr "Modifier l’icône du dossier"
+
 msgid "Changed"
 msgstr "Modifié"
 
@@ -1821,6 +1827,9 @@ msgstr "Impossible de joindre le serveur"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "Impossible d'enregistrer la préférence de synchronisation : {detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "Impossible d’enregistrer l’icône du dossier. Réessayez."
 
 msgid "Could not start creating a new item"
 msgstr "Impossible de commencer la création d'un nouvel élément"
@@ -3049,6 +3058,9 @@ msgstr "Dossier"
 
 msgid "Folder duplicated"
 msgstr "Dossier dupliqué"
+
+msgid "Folder icon"
+msgstr "Icône du dossier"
 
 msgid "Folder name"
 msgstr "Nom du dossier"
@@ -5360,6 +5372,9 @@ msgstr "Retirer le champ {field}"
 
 msgid "Remove from recent projects"
 msgstr "Retirer des projets récents"
+
+msgid "Remove icon"
+msgstr "Retirer l’icône"
 
 msgid "Remove item {0}"
 msgstr "Retirer l'élément {0}"

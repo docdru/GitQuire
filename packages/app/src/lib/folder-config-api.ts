@@ -1,4 +1,5 @@
 import { emitTemplatesChanged } from './documents-events.ts';
+import { refreshFolderIcons } from './gitquire/folder-icons.ts';
 import { parseApiError } from './parse-api-error.ts';
 
 type FolderFrontmatterPatch = Record<string, unknown>;
@@ -26,6 +27,7 @@ export async function saveFolderConfig(
     if (!res.ok) {
       return { ok: false, error: await readErrorBody(res) };
     }
+    if (Object.hasOwn(frontmatter, 'icon')) void refreshFolderIcons();
     return { ok: true };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : String(err) };

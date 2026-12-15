@@ -43,9 +43,15 @@ function buildGroup() {
 }
 
 describe('createFolderTemplateRoutes table', () => {
-  test('registers exactly the four folder-template paths', () => {
+  test('registers exactly the five folder-template paths', () => {
     expect([...buildGroup().paths].sort()).toEqual(
-      ['/api/folder-config', '/api/template', '/api/template/import', '/api/templates'].sort(),
+      [
+        '/api/folder-config',
+        '/api/folder-icons',
+        '/api/template',
+        '/api/template/import',
+        '/api/templates',
+      ].sort(),
     );
   });
 
