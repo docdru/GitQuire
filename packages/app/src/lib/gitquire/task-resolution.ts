@@ -39,3 +39,17 @@ export function doneTaskParts(text: string): DoneTaskPart[] {
     { kind: 'resolution', from: arrow.to, to: text.length },
   ];
 }
+
+export interface OpenTaskPart {
+  mention: boolean;
+  from: number;
+  to: number;
+}
+
+export function openTaskParts(text: string): OpenTaskPart[] {
+  return doneAndMentions(text, 0, text.length).map((part) => ({
+    mention: part.kind === 'mention',
+    from: part.from,
+    to: part.to,
+  }));
+}
