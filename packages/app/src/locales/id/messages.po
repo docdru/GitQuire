@@ -807,6 +807,9 @@ msgstr "Tambahkan bidang"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "Tambahkan pola berkas atau folder, mis. guides/**/*"
 
+msgid "Add folder icon"
+msgstr "Tambahkan ikon folder"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr ""
 
@@ -1326,6 +1329,9 @@ msgstr "Tidak bisa mengunggah: tidak ada dokumen yang terbuka"
 msgid "Change"
 msgstr "Ubah"
 
+msgid "Change folder icon"
+msgstr "Ubah ikon folder"
+
 msgid "Changed"
 msgstr "Diubah"
 
@@ -1817,6 +1823,9 @@ msgstr "Server tidak dapat dihubungi"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "Preferensi sinkronisasi tidak dapat disimpan: {detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "Tidak dapat menyimpan ikon folder. Coba lagi."
 
 msgid "Could not start creating a new item"
 msgstr "Pembuatan item baru tidak dapat dimulai"
@@ -3045,6 +3054,9 @@ msgstr "Folder"
 
 msgid "Folder duplicated"
 msgstr "Folder digandakan"
+
+msgid "Folder icon"
+msgstr "Ikon folder"
 
 msgid "Folder name"
 msgstr "Nama folder"
@@ -5356,6 +5368,9 @@ msgstr "Hapus bidang {field}"
 
 msgid "Remove from recent projects"
 msgstr "Hapus dari proyek terbaru"
+
+msgid "Remove icon"
+msgstr "Hapus ikon"
 
 msgid "Remove item {0}"
 msgstr "Hapus item {0}"

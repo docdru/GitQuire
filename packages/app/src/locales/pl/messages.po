@@ -811,6 +811,9 @@ msgstr "Dodaj pole"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "Dodaj wzorzec pliku lub folderu, np. guides/**/*"
 
+msgid "Add folder icon"
+msgstr "Dodaj ikonę folderu"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr ""
 
@@ -1330,6 +1333,9 @@ msgstr "Nie można wgrać: nie jest otwarty żaden dokument"
 msgid "Change"
 msgstr "Zmień"
 
+msgid "Change folder icon"
+msgstr "Zmień ikonę folderu"
+
 msgid "Changed"
 msgstr "Zmieniono"
 
@@ -1821,6 +1827,9 @@ msgstr "Nie udało się połączyć z serwerem"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "Nie udało się zapisać ustawienia synchronizacji: {detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "Nie udało się zapisać ikony folderu. Spróbuj ponownie."
 
 msgid "Could not start creating a new item"
 msgstr "Nie udało się rozpocząć tworzenia nowego elementu"
@@ -3049,6 +3058,9 @@ msgstr "Folder"
 
 msgid "Folder duplicated"
 msgstr "Folder zduplikowany"
+
+msgid "Folder icon"
+msgstr "Ikona folderu"
 
 msgid "Folder name"
 msgstr "Nazwa folderu"
@@ -5360,6 +5372,9 @@ msgstr "Usuń pole {field}"
 
 msgid "Remove from recent projects"
 msgstr "Usuń z ostatnich projektów"
+
+msgid "Remove icon"
+msgstr "Usuń ikonę"
 
 msgid "Remove item {0}"
 msgstr "Usuń element {0}"

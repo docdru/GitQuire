@@ -807,6 +807,9 @@ msgstr "ফিল্ড যোগ করুন"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "ফাইল বা ফোল্ডার প্যাটার্ন যোগ করুন, যেমন guides/**/*"
 
+msgid "Add folder icon"
+msgstr "ফোল্ডারের আইকন যোগ করুন"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr ""
 
@@ -1326,6 +1329,9 @@ msgstr "আপলোড করা যাচ্ছে না: কোনো নথ
 msgid "Change"
 msgstr "পরিবর্তন করুন"
 
+msgid "Change folder icon"
+msgstr "ফোল্ডারের আইকন পরিবর্তন করুন"
+
 msgid "Changed"
 msgstr "পরিবর্তিত"
 
@@ -1817,6 +1823,9 @@ msgstr "সার্ভারের নাগাল পাওয়া যায
 
 msgid "Could not save sync preference: {detail}"
 msgstr "সিঙ্ক পছন্দ সংরক্ষণ করা যায়নি: {detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "ফোল্ডারের আইকন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"
 
 msgid "Could not start creating a new item"
 msgstr "নতুন আইটেম তৈরি শুরু করা যায়নি"
@@ -3045,6 +3054,9 @@ msgstr "ফোল্ডার"
 
 msgid "Folder duplicated"
 msgstr "ফোল্ডারের প্রতিলিপি হয়েছে"
+
+msgid "Folder icon"
+msgstr "ফোল্ডারের আইকন"
 
 msgid "Folder name"
 msgstr "ফোল্ডারের নাম"
@@ -5356,6 +5368,9 @@ msgstr "ফিল্ড {field} সরান"
 
 msgid "Remove from recent projects"
 msgstr "সাম্প্রতিক প্রকল্প থেকে সরান"
+
+msgid "Remove icon"
+msgstr "আইকন সরান"
 
 msgid "Remove item {0}"
 msgstr "আইটেম {0} সরান"

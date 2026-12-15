@@ -9,6 +9,7 @@ import {
   FolderConfigPutRequestSchema,
   FolderConfigPutSuccessSchema,
   type FolderConfigWarningCode,
+  FolderIconsSuccessSchema,
   instantiateDoc,
   type Principal,
   type ProblemType,
@@ -46,6 +47,7 @@ import {
   applyFolderFrontmatterPatch,
   type FolderFrontmatterErrorCode,
 } from '../content/folder-frontmatter-write.ts';
+import { collectFolderIcons } from '../content/folder-icons.ts';
 import { resolveProjectTemplates } from '../content/templates-resolver.ts';
 import {
   applyTemplateDelete,
@@ -129,6 +131,7 @@ export interface FolderTemplateRouteDeps {
   renamePathOnDisk: (sourcePath: string, destinationPath: string) => void;
   splitContentPath: (path: string) => { parent: string; basename: string };
   mutateFileIndex: ((event: DiskEvent) => void) | undefined;
+  listFolderPaths?: () => Iterable<string>;
 }
 
 const FOLDER_FRONTMATTER_ERROR_META = {
@@ -434,6 +437,7 @@ export function createFolderTemplateRoutes(deps: FolderTemplateRouteDeps): ApiRo
               `folder-frontmatter-${result.action === 'deleted' ? 'delete' : 'edit'}: ${result.path}`,
             );
             scheduleOkArtifactFlush('folder-config-put');
+            signalChannel?.('files');
           }
         }
 
@@ -1368,6 +1372,18 @@ export function createFolderTemplateRoutes(deps: FolderTemplateRouteDeps): ApiRo
     { handler: 'template-import', method: 'POST' },
   );
 
+  const handleFolderIcons = withValidation(
+    EmptyRequestSchema,
+    catchErrors(
+      async (_req, res) => {
+        const icons = collectFolderIcons(contentDir, deps.listFolderPaths?.() ?? []);
+        successResponse(res, 200, FolderIconsSuccessSchema, { icons }, { handler: 'folder-icons' });
+      },
+      { handler: 'folder-icons', title: 'Failed to list folder icons.' },
+    ),
+    { handler: 'folder-icons', method: 'GET', skipBodyParse: true },
+  );
+
   const handleTemplatesList = withValidation(
     EmptyRequestSchema,
     catchErrors(
@@ -1394,6 +1410,7 @@ export function createFolderTemplateRoutes(deps: FolderTemplateRouteDeps): ApiRo
     {
       '/api/templates': handleTemplatesList,
       '/api/folder-config': handleFolderConfig,
+      '/api/folder-icons': handleFolderIcons,
       '/api/template': handleTemplate,
       '/api/template/import': handleTemplateImport,
     },
