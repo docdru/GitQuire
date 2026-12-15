@@ -9,6 +9,119 @@ upgrade needs a manual step, the release says so first. The image tags and how t
 [Versions and upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades)
 in `DEPLOY.md`.
 
+## 1.5.0
+
+15 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.5.0)
+
+**Check these when you upgrade.** Nothing stops the start, but some setups need a change:
+
+- **Forgejo: give each wiki's token `write:issue`** as well as `write:repository`. Reviews work
+  without it, but editing a review comment that is mirrored to the pull request then deletes it
+  there and posts it again. As the bot, create a new token with both scopes for the repository and
+  delete the old one; the wiki then shows as disconnected, and a server administrator enters the
+  new token in the wiki list (see [Forgejo](./forgejo.mdx#reviews-on-forgejo)).
+- **AI agents and scripts: removed MCP tools and `gq` commands.** The MCP tools `preview_url`,
+  `share_link`, `lint` and `audit` and the `semantic` option of `search` are gone, so each wiki
+  now offers 13 tools. Remove them from saved prompts, skills and scripts. The `gq` commands
+  `clone`, `auth pat`, `auth token`, `seed`, `lint`, `audit`, `diagnose`, `bug-report`,
+  `embeddings` and `share` are gone too.
+- **Settings to delete.** `GITQUIRE_SEMANTIC_SEARCH` and `GITQUIRE_EMBEDDINGS_*` are ignored, and
+  the start logs a warning naming them: delete them and revoke the embeddings API key. In a wiki's
+  `.gitquire/config.yml`, `linkPreviews`, `search.semantic`, `contentRules.okf` and
+  `contentRules.markdownlint` are dropped with a notice; delete them from the file.
+- **Leftovers you can delete:** `.gitquire/local/link-previews/` and `.gitquire/local/embeddings/`
+  in each wiki's folder on the volume, and `.gitquire/okf/*.schema.json`. If a wiki had generated
+  index pages turned on, its `index.md` files are now ordinary pages that nothing updates, and the
+  generated-indexes block in the repository's `.gitattributes` can be removed.
+- **Removed features** that came with the fork: preview cards for links to outside sites and GitHub
+  issue cards (previews of the wiki's own pages stay), share links and **Publish to GitHub**,
+  search by meaning, Markdown style lint and auto-fix, the OKF plugin, generated index pages,
+  starter packs, and the agent activity panel with its per-edit undo (page history and restore
+  stay).
+
+**Review drafts inside GitQuire**
+
+- **Review view.** **Review** in the draft bar opens a full-window view: the changed pages with a
+  "viewed" tick, the changes word by word, and review threads next to their passage. Pages that
+  changed after you ticked them are marked. On a phone, one page at a time with the threads in a
+  sheet.
+- **Comments and suggested changes.** Comment on a paragraph or on selected words, reply, edit,
+  resolve. Propose new wording; anyone in the draft accepts it (the suggester becomes co-author) or
+  rejects it. Review threads are never written into the pages; threads whose passage changed are
+  marked outdated.
+- **Verdicts.** **Finish review** with Comment only, Approve or Ask for changes. An approval given
+  before the draft changed shows as "approved an earlier version", and the author can **Ask to look
+  again**. Review threads, replies and verdicts reach people in the mention inbox, by email and in
+  team chat.
+- **GitHub and Forgejo.** Threads, replies, suggestions and verdicts are mirrored with the draft's
+  pull request, posted by GitQuire's app or bot in the person's name ("@anna (via GitQuire):");
+  comments written on the host come back into the same threads. A suggestion committed with
+  GitHub's **Commit suggestion** button is marked accepted in GitQuire. A verdict is never a real
+  approval on the host.
+- **Pull requests proposed on the host.** **Drafts and reviews** lists what waits for you and open
+  pull requests made outside GitQuire. Review them in the same view; **Open as draft** adopts one
+  from the same repository, and pull requests from forks stay review only.
+- **Publish checks.** Publish shows approvals, requests for changes and open threads first. A wiki
+  can require approvals of the current version (**Approvals needed before publishing**, default 0);
+  **Publish anyway** overrides it. A summary of the review is posted on the pull request, and
+  retried until it goes through, also after a restart.
+- **AI assistants** can list review threads, comment, reply and suggest through the `workspace`
+  tool, never resolve, approve, accept or publish.
+
+See [Reviews](./reviews.mdx) for the details.
+
+**A chat channel per wiki**
+
+- **Settings → Wiki administration → Chat notifications** lets a wiki's administrators send its
+  mentions and review requests to the server's channel, to the wiki's own Slack, Teams, Discord,
+  Mattermost or Rocket.Chat channel, or nowhere. The page sends a test message, shows only a masked
+  address once saved, and says whether the last post went through. `GITQUIRE_CHAT_WEBHOOK_URL` stays
+  the default for wikis that have not chosen.
+- A wiki's own address must be a public `https://` address. To allow a chat server on your own
+  network, list its host name in the new `GITQUIRE_CHAT_WEBHOOK_HOSTS`; a bad entry stops the
+  start with a message naming it. See
+  [Chat notifications](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#chat-notifications)
+  in `DEPLOY.md`.
+
+**Links follow heading renames from everywhere**
+
+- Links to a renamed heading are now updated when it is renamed in source mode, by an AI agent, or
+  in a Git pull, not only in the visual editor. Undo and redo of a rename in the visual editor
+  update them back.
+- An agent's `write` or `edit` result names the pages whose links were updated, and warns about
+  links to a heading the write removed.
+- After a pull, the updated pages go out with the next push in Auto (Pull and Push) and Manual; Auto
+  (Pull only) changes nothing. See [Sync](../features/git/sync.mdx#links-after-a-pull).
+
+**Server status page**
+
+- `/admin/status` shows server administrators memory against the 80 % sleep line, running and
+  sleeping wikis, drafts, failed pushes and sync errors, busy answers, the data volume, AI
+  assistant sessions and recent events, with **Put to sleep** and **Sync now**. See
+  [Server status](./server-status.mdx).
+
+**Folder icons**
+
+- A folder can have an emoji icon, shown in the sidebar before its name and in the folder overview.
+  Click the folder symbol next to the overview's title to pick one, or **Remove icon**. It is the
+  folder's `icon` property in `<folder>/.gitquire/frontmatter.yml`, so it can also be set in the
+  folder's properties, by an AI agent or in Git. See
+  [Folder icon](../advanced/folders-and-templates.mdx#folder-icon).
+
+**Say how a todo was resolved**
+
+- In a ticked task, write an arrow and the result after it (` → `, ` -> ` or ` --> `, with a space
+  on each side): only the text before the arrow is struck through, and the resolution, which can
+  hold a link, stays readable, in the editor and in action item lists. @mentions in a done task are
+  no longer struck through. See [Action items](./views.mdx#action-items).
+
+**Docs**
+
+- New pages: [Architecture in 10 minutes](./architecture.mdx),
+  [How GitQuire compares](./compare.mdx), [Known limits](./known-limits.mdx) and this changelog.
+  The Quick start in the README and `DEPLOY.md` was rewritten after a first-time walk-through, and
+  the set-up page now names the `_ADMINS` setting that Forgejo needs.
+
 ## 1.4.0
 
 7 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.4.0)

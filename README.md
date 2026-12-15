@@ -77,7 +77,8 @@ GitQuire can be reviewed too. A wiki can require approvals before publishing. Se
 ### 🔗 Links that stay correct
 
 `[[Meeting Notes 2026]]` wiki links, a backlinks panel, and links rewritten automatically when a
-page is renamed or moved. A broken-links list shows every link to a page that doesn't exist and
+page is renamed or moved. Links to a heading (`[[Page#Heading]]`) follow when the heading is
+renamed, whether in the editor, in source mode, by an AI agent or in a Git pull. A broken-links list shows every link to a page that doesn't exist and
 where it comes from. Typed links (`supersedes:: [[Decision 9]]`, or a property such as
 `blocks: "[[Task B]]"`) say how pages relate and show up in links, backlinks and the graph.
 

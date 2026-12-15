@@ -6186,7 +6186,7 @@ Homepage: https://github.com/tjvr/moo
 
 Copyright (c) 2017, Tim Radvan (tjvr)
 
-### `protobufjs@7.6.5`
+### `protobufjs@7.6.6`
 Homepage: https://protobufjs.github.io/protobuf.js/
 
 Copyright (c) 2016, Daniel Wirtz  All rights reserved.
@@ -6317,7 +6317,7 @@ The following packages are under licenses that do not require attribution (BlueO
 - `@excalidraw/fractional-indexing@0.18.0-abeeaeb` — CC0-1.0
 - `@isaacs/nonrecursive-glob-match@1.1.0` — BlueOak-1.0.0
 - `isexe@3.1.5` — BlueOak-1.0.0
-- `minimatch@11.0.8` — BlueOak-1.0.0
+- `minimatch@11.0.10` — BlueOak-1.0.0
 - `robust-predicates@3.0.3` — Unlicense
 - `tslib@2.8.1` — 0BSD
 
@@ -6379,9 +6379,9 @@ The following packages are patched in this repository via pnpm's `patchedDepende
 
 The generator did not auto-categorize the following packages. Each requires individual review before next-release ship.
 
-- `@gitquire/app@1.4.0` — GPL-3.0-or-later
-- `@gitquire/core@1.4.0` — GPL-3.0-or-later
-- `@gitquire/server@1.4.0` — GPL-3.0-or-later
+- `@gitquire/app@1.5.0` — GPL-3.0-or-later
+- `@gitquire/core@1.5.0` — GPL-3.0-or-later
+- `@gitquire/server@1.5.0` — GPL-3.0-or-later
 
 ---
 
