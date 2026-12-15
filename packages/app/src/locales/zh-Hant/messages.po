@@ -811,6 +811,9 @@ msgstr "新增欄位"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "新增檔案或資料夾模式，例如 guides/**/*"
 
+msgid "Add folder icon"
+msgstr "新增資料夾圖示"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr ""
 
@@ -1330,6 +1333,9 @@ msgstr "無法上傳：目前沒有開啟任何文件"
 msgid "Change"
 msgstr "變更"
 
+msgid "Change folder icon"
+msgstr "變更資料夾圖示"
+
 msgid "Changed"
 msgstr "已修改"
 
@@ -1821,6 +1827,9 @@ msgstr "無法連上伺服器"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "無法儲存同步偏好設定：{detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "無法儲存資料夾圖示，請再試一次。"
 
 msgid "Could not start creating a new item"
 msgstr "無法開始建立新項目"
@@ -3049,6 +3058,9 @@ msgstr "資料夾"
 
 msgid "Folder duplicated"
 msgstr "已建立資料夾副本"
+
+msgid "Folder icon"
+msgstr "資料夾圖示"
 
 msgid "Folder name"
 msgstr "資料夾名稱"
@@ -5360,6 +5372,9 @@ msgstr "移除欄位 {field}"
 
 msgid "Remove from recent projects"
 msgstr "從最近的專案中移除"
+
+msgid "Remove icon"
+msgstr "移除圖示"
 
 msgid "Remove item {0}"
 msgstr "移除項目 {0}"

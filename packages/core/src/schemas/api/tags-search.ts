@@ -78,6 +78,16 @@ export const FolderConfigPutSuccessSchema = z
   .loose() satisfies StandardSchemaV1;
 export type FolderConfigPutSuccess = z.infer<typeof FolderConfigPutSuccessSchema>;
 
+export const FolderIconsSuccessSchema = z
+  .object({
+    icons: z.record(z.string(), z.string()).meta({
+      description:
+        "Folder path to the `icon` value of that folder's `.gitquire/frontmatter.yml`, for every folder that sets one.",
+    }),
+  })
+  .loose() satisfies StandardSchemaV1;
+export type FolderIconsSuccess = z.infer<typeof FolderIconsSuccessSchema>;
+
 export const TemplateFrontmatterSchema = z
   .record(z.string(), z.unknown())
   .meta({ description: 'Free-form frontmatter map embedded in template payloads.' });

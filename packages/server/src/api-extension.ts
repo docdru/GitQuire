@@ -5129,6 +5129,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     renamePathOnDisk,
     splitContentPath,
     mutateFileIndex,
+    listFolderPaths: () => getFolderIndex?.().keys() ?? [],
   });
   const assetRoutes = createAssetRoutes({ assetService, log });
   const documentRefreshRoutes = createDocumentRefreshRoutes({

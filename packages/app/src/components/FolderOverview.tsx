@@ -2,8 +2,9 @@
 
 import { t } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { ArrowDown, ArrowUp, ArrowUpDown, File, Folder, FolderOpen, Plus } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, File, Folder, Plus } from 'lucide-react';
 import { useState } from 'react';
+import { FolderIconButton } from '@/components/FolderIconButton';
 import { FolderPropertiesCard } from '@/components/FolderPropertiesCard';
 import { FolderTimelineCard } from '@/components/FolderTimelineCard';
 import {
@@ -25,6 +26,7 @@ import {
 } from '@/components/ui/table';
 import { useFolderConfig } from '@/hooks/use-folder-config';
 import { hashFromDocName } from '@/lib/doc-hash';
+import { useFolderIcons } from '@/lib/gitquire/folder-icons';
 
 type SortKey = 'name' | 'modified';
 type SortDir = 'asc' | 'desc';
@@ -102,10 +104,23 @@ function SortableHeader({
   );
 }
 
+function FolderEntryIcon({ icon }: { icon: string | undefined }) {
+  if (icon === undefined) return <Folder className="size-4 shrink-0 text-muted-foreground" />;
+  return (
+    <span
+      aria-hidden="true"
+      className="flex size-4 shrink-0 items-center justify-center text-sm leading-none"
+    >
+      {icon}
+    </span>
+  );
+}
+
 export function FolderOverview({ folderPath }: { folderPath: string }) {
   const { t } = useLingui();
   const { folderPaths, loading, pages, pageTitles, pageMeta } = usePageList();
   const folderConfigHandle = useFolderConfig(folderPath);
+  const folderIcons = useFolderIcons();
   const { state: folderConfig, refresh: refreshFolderConfig } = folderConfigHandle;
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>('name');
@@ -169,7 +184,7 @@ export function FolderOverview({ folderPath }: { folderPath: string }) {
           <div className="flex flex-col gap-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-center gap-2">
-                <FolderOpen className="size-5 text-muted-foreground" />
+                <FolderIconButton folderPath={folderPath} onChange={refreshFolderConfig} />
                 <h1 className="text-2xl font-light tracking-tight">{heading}</h1>
               </div>
               <Button onClick={() => setCreateDialogOpen(true)}>
@@ -237,7 +252,7 @@ export function FolderOverview({ folderPath }: { folderPath: string }) {
                           className="flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           {entry.kind === 'folder' ? (
-                            <Folder className="size-4 shrink-0 text-muted-foreground" />
+                            <FolderEntryIcon icon={folderIcons.get(entry.path)} />
                           ) : (
                             <File className="size-4 shrink-0 text-muted-foreground" />
                           )}

@@ -811,6 +811,9 @@ msgstr "添加字段"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "添加文件或文件夹模式，例如 guides/**/*"
 
+msgid "Add folder icon"
+msgstr "添加文件夹图标"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr ""
 
@@ -1330,6 +1333,9 @@ msgstr "无法上传：当前没有打开的文档"
 msgid "Change"
 msgstr "更改"
 
+msgid "Change folder icon"
+msgstr "更改文件夹图标"
+
 msgid "Changed"
 msgstr "已修改"
 
@@ -1821,6 +1827,9 @@ msgstr "无法连接到服务器"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "无法保存同步偏好：{detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "无法保存文件夹图标，请重试。"
 
 msgid "Could not start creating a new item"
 msgstr "无法开始创建新项目"
@@ -3049,6 +3058,9 @@ msgstr "文件夹"
 
 msgid "Folder duplicated"
 msgstr "已创建文件夹副本"
+
+msgid "Folder icon"
+msgstr "文件夹图标"
 
 msgid "Folder name"
 msgstr "文件夹名"
@@ -5360,6 +5372,9 @@ msgstr "移除字段 {field}"
 
 msgid "Remove from recent projects"
 msgstr "从最近的项目中移除"
+
+msgid "Remove icon"
+msgstr "移除图标"
 
 msgid "Remove item {0}"
 msgstr "移除项目 {0}"

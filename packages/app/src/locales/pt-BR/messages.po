@@ -807,6 +807,9 @@ msgstr "Adicionar campo"
 msgid "Add file or folder pattern, e.g. guides/**/*"
 msgstr "Adicione um padrão de arquivo ou pasta, ex.: guides/**/*"
 
+msgid "Add folder icon"
+msgstr "Adicionar ícone da pasta"
+
 msgid "Add headings to this page to fill the table of contents."
 msgstr ""
 
@@ -1326,6 +1329,9 @@ msgstr "Não é possível enviar: nenhum documento está aberto"
 msgid "Change"
 msgstr "Alterar"
 
+msgid "Change folder icon"
+msgstr "Alterar ícone da pasta"
+
 msgid "Changed"
 msgstr "Alterado"
 
@@ -1817,6 +1823,9 @@ msgstr "Não foi possível contatar o servidor"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "Não foi possível salvar a preferência de sincronização: {detail}"
+
+msgid "Could not save the folder icon. Try again."
+msgstr "Não foi possível salvar o ícone da pasta. Tente novamente."
 
 msgid "Could not start creating a new item"
 msgstr "Não foi possível começar a criar um novo item"
@@ -3045,6 +3054,9 @@ msgstr "Pasta"
 
 msgid "Folder duplicated"
 msgstr "Pasta duplicada"
+
+msgid "Folder icon"
+msgstr "Ícone da pasta"
 
 msgid "Folder name"
 msgstr "Nome da pasta"
@@ -5356,6 +5368,9 @@ msgstr "Remover o campo {field}"
 
 msgid "Remove from recent projects"
 msgstr "Remover dos projetos recentes"
+
+msgid "Remove icon"
+msgstr "Remover ícone"
 
 msgid "Remove item {0}"
 msgstr "Remover o item {0}"
