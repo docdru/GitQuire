@@ -4,6 +4,7 @@ import { useLingui } from '@lingui/react/macro';
 import { LayoutList, Pencil } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { ActionItemText } from '@/components/ActionItemText';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { hashFromDocName } from '@/lib/doc-hash';
@@ -252,10 +253,8 @@ function ActionsEmbed({
               onCheckedChange={(checked) => toggle(item, checked === true)}
               className="mt-0.5"
             />
-            <span
-              className={cn('min-w-0 flex-1', item.done && 'text-muted-foreground line-through')}
-            >
-              {text}
+            <span className="min-w-0 flex-1">
+              <ActionItemText text={text} done={item.done} />
             </span>
             {item.due !== undefined && (
               <span

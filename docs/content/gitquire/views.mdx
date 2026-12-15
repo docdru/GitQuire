@@ -100,6 +100,15 @@ Give an item a due date by writing it in the item, as `due: 2026-12-01`, `due 20
 - [ ] Send the notes to the board @bob due: 2026-12-01
 ```
 
+To note how a finished item was resolved, write an arrow and the result after the task: ` → `,
+` -> ` or ` --> `, with a space on each side. Only the text before the arrow is struck through, in
+the editor and in the list, and mentions stay readable. The resolution can hold a link to the page
+or issue that settled it.
+
+```markdown
+- [x] Call the gardener @alice → Gardener comes on 2026-01-12, see [[Garden]]
+```
+
 Grouped by due date, open items past their date come first as **Overdue**, then **Today**, **Next 7
 days** and **Later**. Finished items whose date has passed are under **Done, due earlier**; items
 without a date under **No due date**.
