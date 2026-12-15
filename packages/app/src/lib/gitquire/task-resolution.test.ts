@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { doneTaskParts, resolutionArrow } from './task-resolution';
+import { doneTaskParts, openTaskParts, resolutionArrow } from './task-resolution';
 
 function parts(text: string): [string, string][] {
   return doneTaskParts(text).map((part) => [part.kind, text.slice(part.from, part.to)]);
@@ -54,5 +54,23 @@ describe('doneTaskParts', () => {
 
   test('an email address is not a mention', () => {
     expect(parts('Mail bob@example.com')).toEqual([['done', 'Mail bob@example.com']]);
+  });
+});
+
+describe('openTaskParts', () => {
+  function open(text: string): [boolean, string][] {
+    return openTaskParts(text).map((part) => [part.mention, text.slice(part.from, part.to)]);
+  }
+
+  test('marks each mention and keeps the rest as text', () => {
+    expect(open('@drueffer Check about Bausparvertrag with @bob')).toEqual([
+      [true, '@drueffer'],
+      [false, ' Check about Bausparvertrag with '],
+      [true, '@bob'],
+    ]);
+  });
+
+  test('ignores email addresses and arrows', () => {
+    expect(open('Mail ann@example.com -> done')).toEqual([[false, 'Mail ann@example.com -> done']]);
   });
 });
