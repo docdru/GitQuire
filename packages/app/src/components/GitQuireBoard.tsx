@@ -1,6 +1,7 @@
 import { plural } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
 import { useId, useState } from 'react';
+import { ActionItemText } from '@/components/ActionItemText';
 import { type Choice, ChoiceSelect } from '@/components/GitQuireChoice';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -274,14 +275,8 @@ function ActionRow({
         onCheckedChange={(checked) => onToggle(item, checked === true)}
         className="mt-0.5"
       />
-      <Label
-        htmlFor={checkboxId}
-        className={cn(
-          'min-w-0 flex-1 font-normal leading-normal',
-          item.done && 'text-muted-foreground line-through',
-        )}
-      >
-        {text}
+      <Label htmlFor={checkboxId} className="min-w-0 flex-1 font-normal leading-normal">
+        <ActionItemText text={text} done={item.done} />
       </Label>
       <DueLabel item={item} today={today} />
       {showPage && (
