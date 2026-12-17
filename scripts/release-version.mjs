@@ -18,8 +18,6 @@ export const VERSION_FILES = [
 export const NOTICES_FILE = 'THIRD_PARTY_NOTICES.md';
 export const SUMMARIES_DIR = 'docs/releases';
 
-// What `setVersion` writes when the version has no summary yet. Everything in HTML comments is
-// dropped when the release is made, so an untouched stub counts as no summary.
 export const SUMMARY_STUB = `<!--
 Release summary: Markdown that goes at the top of the GitHub release notes, above the list of pull
 requests that GitHub generates. Start with upgrade steps when the upgrade needs any, then the
@@ -131,7 +129,6 @@ export function summaryPath(version, root = REPO_ROOT) {
   return join(root, SUMMARIES_DIR, `${version}.md`);
 }
 
-// The release summary for a version without its HTML comments, or '' when there is none.
 export function releaseSummary(version, root = REPO_ROOT) {
   const path = summaryPath(version, root);
   if (!existsSync(path)) return '';

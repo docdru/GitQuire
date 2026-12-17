@@ -423,8 +423,6 @@ jobs:
           set -eu
           prerelease=""
           case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
-          # The summary from docs/releases/$VERSION.md (written in the release pull request) goes
-          # first, above the image line and the pull requests that --generate-notes lists.
           notes=$(mktemp)
           node scripts/release-version.mjs --summary > "$notes"
           if [ -s "$notes" ]; then
