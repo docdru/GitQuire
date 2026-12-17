@@ -8,7 +8,10 @@ import {
   imageTags,
   NOTICES_FILE,
   parseReleaseVersion,
+  releaseSummary,
+  SUMMARY_STUB,
   setVersion,
+  summaryPath,
   UNRELEASED_VERSION,
   VERSION_FILES,
 } from './release-version.mjs';
@@ -68,7 +71,11 @@ describe('release versions', () => {
 describe('setVersion', () => {
   test('writes the version to every package and to the notices, and nowhere else', () => {
     const root = fixture();
-    expect(setVersion('0.1.0', root)).toEqual({ previous: UNRELEASED_VERSION, version: '0.1.0' });
+    expect(setVersion('0.1.0', root)).toEqual({
+      previous: UNRELEASED_VERSION,
+      version: '0.1.0',
+      summary: summaryPath('0.1.0', root),
+    });
     expect(currentVersion(root)).toBe('0.1.0');
     for (const file of VERSION_FILES) {
       expect(readFileSync(join(root, file), 'utf8')).toContain('"y": { "version": "9.9.9" }');
@@ -97,5 +104,33 @@ describe('setVersion', () => {
 describe('this repository', () => {
   test('all packages carry one version', () => {
     expect(() => currentVersion()).not.toThrow();
+  });
+});
+
+describe('release summaries', () => {
+  test('setVersion writes a stub that adds nothing to the notes', () => {
+    const root = fixture();
+    setVersion('0.1.0', root);
+    expect(readFileSync(summaryPath('0.1.0', root), 'utf8')).toBe(SUMMARY_STUB);
+    expect(releaseSummary('0.1.0', root)).toBe('');
+  });
+
+  test('setVersion keeps a summary that is already written', () => {
+    const root = fixture();
+    mkdirSync(dirname(summaryPath('0.1.0', root)), { recursive: true });
+    writeFileSync(summaryPath('0.1.0', root), 'Written first.\n');
+    setVersion('0.1.0', root);
+    expect(releaseSummary('0.1.0', root)).toBe('Written first.\n');
+  });
+
+  test('drops comments and surrounding blank lines, and is empty without a file', () => {
+    const root = fixture();
+    expect(releaseSummary('0.1.0', root)).toBe('');
+    mkdirSync(dirname(summaryPath('0.1.0', root)), { recursive: true });
+    writeFileSync(
+      summaryPath('0.1.0', root),
+      `${SUMMARY_STUB}\n**Upgrade:** rename X.\n<!-- note -->\n\n- One\n- Two\n\n`,
+    );
+    expect(releaseSummary('0.1.0', root)).toBe('**Upgrade:** rename X.\n\n\n- One\n- Two\n');
   });
 });

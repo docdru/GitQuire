@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -16,6 +16,15 @@ export const VERSION_FILES = [
   'docs/package.json',
 ];
 export const NOTICES_FILE = 'THIRD_PARTY_NOTICES.md';
+export const SUMMARIES_DIR = 'docs/releases';
+
+export const SUMMARY_STUB = `<!--
+Release summary: Markdown that goes at the top of the GitHub release notes, above the list of pull
+requests that GitHub generates. Start with upgrade steps when the upgrade needs any, then the
+highlights. Use full https:// links: the notes are not part of the docs site.
+Delete this comment. A file that holds nothing but comments adds nothing to the notes.
+-->
+`;
 
 const RELEASE_VERSION = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*))?$/;
 const VERSION_LINE = /^( {2}"version": ")([^"]*)(",?)$/m;
@@ -108,7 +117,25 @@ export function setVersion(version, root = REPO_ROOT) {
     noticesPath,
     readFileSync(noticesPath, 'utf8').replace(NOTICES_WORKSPACE_ENTRY, `$1${version}$2`),
   );
-  return { previous, version };
+  const summary = summaryPath(version, root);
+  if (!existsSync(summary)) {
+    mkdirSync(dirname(summary), { recursive: true });
+    writeFileSync(summary, SUMMARY_STUB);
+  }
+  return { previous, version, summary };
+}
+
+export function summaryPath(version, root = REPO_ROOT) {
+  return join(root, SUMMARIES_DIR, `${version}.md`);
+}
+
+export function releaseSummary(version, root = REPO_ROOT) {
+  const path = summaryPath(version, root);
+  if (!existsSync(path)) return '';
+  const text = readFileSync(path, 'utf8')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .trim();
+  return text === '' ? '' : `${text}\n`;
 }
 
 function main(argv) {
@@ -121,15 +148,20 @@ function main(argv) {
     process.stdout.write(`${imageTags(currentVersion()).join(' ')}\n`);
     return 0;
   }
+  if (argument === '--summary') {
+    process.stdout.write(releaseSummary(currentVersion()));
+    return 0;
+  }
   if (argument === undefined || argument.startsWith('-')) {
     process.stderr.write(
-      'Usage: node scripts/release-version.mjs <version> | --print | --image-tags\n',
+      'Usage: node scripts/release-version.mjs <version> | --print | --image-tags | --summary\n',
     );
     return 2;
   }
-  const { previous, version } = setVersion(argument);
+  const { previous, version, summary } = setVersion(argument);
   process.stdout.write(
-    `Version ${previous} -> ${version}. Commit the change as "Release ${version}" and open a pull request.\n`,
+    `Version ${previous} -> ${version}. Write the release summary in ${relative(REPO_ROOT, summary)}, ` +
+      `then commit the change as "Release ${version}" and open a pull request.\n`,
   );
   return 0;
 }
