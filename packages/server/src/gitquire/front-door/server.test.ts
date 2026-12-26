@@ -1278,17 +1278,16 @@ describe('app files served by the front door', () => {
     expect(page.headers.get('location')).toContain('/auth/github/login');
   });
 
-  it('serves index.html after the access check without starting the wiki', async () => {
+  it('serves index.html after the access check and wakes the wiki without waiting for it', async () => {
     const session = await signIn(r, 'alice');
     const index = await get(r, '/w/github/team/a/', session);
     expect(index.status).toBe(200);
     expect(await index.text()).toContain('GitQuire');
     expect(index.headers.get('cache-control')).toBe('no-cache');
     expect(index.headers.get('content-security-policy')).toContain("script-src 'self'");
-    expect(r.processes.isRunning('github-1')).toBe(false);
+    await expect.poll(() => r.processes.isRunning('github-1')).toBe(true);
     const script = await get(r, '/w/github/team/a/assets/index-AbCdEf12.js', session);
     expect(script.headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
-    expect(r.processes.isRunning('github-1')).toBe(false);
 
     const api = (await (await get(r, '/w/github/team/a/api/x', session)).json()) as { url: string };
     expect(api.url).toBe('/api/x');

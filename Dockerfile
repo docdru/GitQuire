@@ -46,7 +46,11 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /out/gitquire.tgz /tmp/gitquire.tgz
-RUN npm install -g /tmp/gitquire.tgz && rm /tmp/gitquire.tgz && gitquire --version
+RUN npm install -g /tmp/gitquire.tgz && rm /tmp/gitquire.tgz
+
+# This first run fills Node's compile cache, so every wiki process starts faster.
+ENV NODE_COMPILE_CACHE=/var/cache/gitquire/node-compile
+RUN gitquire --version && test -n "$(ls -A "$NODE_COMPILE_CACHE")"
 
 ENV PORT=8080 \
     GITQUIRE_BIND=0.0.0.0

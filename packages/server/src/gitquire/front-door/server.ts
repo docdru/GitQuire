@@ -1305,6 +1305,12 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     }
   }
 
+  function wakeAhead(wiki: WikiRecord): void {
+    processes.ensure(wiki).catch((err: unknown) => {
+      deps.log.warn({ err, wiki: wiki.key }, '[gitquire-door] could not wake a wiki ahead');
+    });
+  }
+
   async function toWiki(
     req: IncomingMessage,
     res: ServerResponse,
@@ -1752,6 +1758,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
             (req.method === 'GET' || req.method === 'HEAD')
           ) {
             deps.appFiles.serve(req, res, '/');
+            if (req.method === 'GET') wakeAhead(match.wiki);
             return undefined;
           }
           return toWiki(req, res, seat, match.wiki, `${match.rest}${match.search}`, view, decision);

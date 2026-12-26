@@ -2,7 +2,7 @@ import { type ChildProcess, spawn as nodeSpawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import type { GateLogger } from '../access-gate.ts';
-import { DOOR_TOKEN_SOCKET_ENV } from '../door-token.ts';
+import { DOOR_TOKEN_SOCKET_ENV, resolveDoorSyncConfig } from '../door-token.ts';
 import { HOST_KEY_ENV, HOST_LABEL_ENV } from '../host/names.ts';
 import { repoChange } from '../host/renames.ts';
 import type { DoorHost, Refusal } from '../host/types.ts';
@@ -29,6 +29,7 @@ import {
   socketGet,
   socketPost,
 } from '../process-pool/pool.ts';
+import { resumeCheckout } from '../repo-bootstrap.ts';
 import { REPO_ID_ENV } from '../repo-pin.ts';
 import { safeEqual } from '../signed-cookie.ts';
 import { memoryPercent, type StatusEventSink, wikiLabel } from '../status/events.ts';
@@ -81,6 +82,7 @@ const PASSED_SYSTEM = new Set([
   'TMPDIR',
   'TERM',
   'NODE_ENV',
+  'NODE_COMPILE_CACHE',
   'NODE_EXTRA_CA_CERTS',
   'NODE_USE_ENV_PROXY',
   'SSL_CERT_FILE',
@@ -272,7 +274,11 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
   async function check(wiki: WikiRecord): Promise<WikiCheck> {
     const entry = deps.hostOf(wiki);
     if (entry === undefined) return 'closed';
-    const change = repoChange(wiki, await entry.host.repoById(wiki.id));
+    const [lookup, healthUnderStoredName] = await Promise.all([
+      entry.host.repoById(wiki.id),
+      entry.host.health(wiki),
+    ]);
+    const change = repoChange(wiki, lookup);
     if (change.change === 'unreachable') return wiki.state === 'on' ? 'unreachable' : 'closed';
     if (change.change === 'gone' || change.change === 'mismatch') {
       deps.table.disconnect(wiki.key, 'gone');
@@ -294,7 +300,7 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       deps.table.disconnect(wiki.key, 'owner-not-allowed');
       return 'closed';
     }
-    const health = await entry.host.health(wiki);
+    const health = change.change === 'same' ? healthUnderStoredName : await entry.host.health(wiki);
     if (health === 'unreachable') return wiki.state === 'on' ? 'unreachable' : 'closed';
     if (health !== 'ok') {
       deps.table.disconnect(wiki.key, health.slice('refused:'.length) as Refusal);
@@ -466,7 +472,9 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       host: host?.settings,
       ...(botLogin === undefined ? {} : { botLogin }),
     });
-    await bootstrap(dir, env, secret);
+    const door = resolveDoorSyncConfig(env);
+    const resumed = door !== undefined && (await resumeCheckout(dir, door));
+    if (!resumed) await bootstrap(dir, env, secret);
     startedAs.set(wiki.key, `${wiki.owner}/${wiki.name}`);
     return { cwd: dir, env, secret };
   }

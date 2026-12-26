@@ -1,6 +1,8 @@
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { promisify } from 'node:util';
+import type { DoorSyncConfig } from './door-token.ts';
 import type { GitHubAppClient, GitHubAppConfig } from './github-app.ts';
 
 export type RunGit = (
@@ -95,4 +97,29 @@ export function ensureAutoSyncMode(dir: string): 'written' | 'kept' {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, 'autoSync:\n  mode: full\n');
   return 'written';
+}
+
+function cloneUrlOf(door: Pick<DoorSyncConfig, 'host' | 'repo' | 'webUrl' | 'gitHost'>): string {
+  const base = door.host === 'forgejo' ? door.webUrl : `https://${door.gitHost}`;
+  return `${base}/${door.repo.owner}/${door.repo.name}.git`;
+}
+
+const execFileAsync = promisify(execFile);
+
+export async function resumeCheckout(
+  dir: string,
+  door: Pick<DoorSyncConfig, 'host' | 'repo' | 'webUrl' | 'gitHost'>,
+): Promise<boolean> {
+  if (!existsSync(join(dir, '.git')) || !existsSync(join(dir, '.gitquire'))) return false;
+  const git = (...args: string[]) =>
+    execFileAsync('git', args, { cwd: dir, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+  try {
+    await git('rev-parse', '--verify', '--quiet', 'HEAD');
+    await git('remote', 'set-url', 'origin', cloneUrlOf(door));
+    await git('config', 'fetch.prune', 'true');
+    ensureAutoSyncMode(dir);
+    return true;
+  } catch {
+    return false;
+  }
 }
