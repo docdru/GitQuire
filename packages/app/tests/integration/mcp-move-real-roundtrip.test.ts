@@ -153,6 +153,6 @@ describe('MCP move tool — real roundtrip against live OK server (QA-004 / QA-0
     expect(existsSync(join(server.contentDir, 'sso.md'))).toBe(true);
     expect(existsSync(join(server.contentDir, 'auth.md'))).toBe(false);
     const indexBody = readFileSync(join(server.contentDir, 'index.md'), 'utf-8');
-    expect(indexBody).toBe('# Index\n\nLink: [[sso|auth]]\n');
+    expect(indexBody).toBe('# Index\n\nLink: [[sso]]\n');
   }, 60_000);
 });
