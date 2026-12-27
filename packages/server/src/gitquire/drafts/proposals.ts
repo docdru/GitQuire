@@ -388,7 +388,7 @@ export function createProposals(deps: ProposalsDeps): Proposals {
     try {
       const seen = new Set<string>();
       const pages = parseNameStatus(
-        runGit(['diff', '--name-status', '--no-renames', base, tip], path),
+        runGit(['diff', '-z', '--name-status', '--no-renames', base, tip], path),
       )
         .filter((page) => {
           if (!isPagePath(page.path) || seen.has(page.path)) return false;

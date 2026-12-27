@@ -91,6 +91,26 @@ describe('diff lines', () => {
   });
 });
 
+describe('page names in a diff from the host', () => {
+  it('reads names with spaces, quoted umlauts and quotes', () => {
+    const diff = [
+      'diff --git a/Meeting Notes.md b/Meeting Notes.md',
+      '--- a/Meeting Notes.md\t',
+      '+++ b/Meeting Notes.md\t',
+      '@@ -1 +1 @@',
+      '-a',
+      '+b',
+      'diff --git "a/gr\\303\\266\\303\\237e \\"x\\".md" "b/gr\\303\\266\\303\\237e \\"x\\".md"',
+      '--- "a/gr\\303\\266\\303\\237e \\"x\\".md"',
+      '+++ "b/gr\\303\\266\\303\\237e \\"x\\".md"',
+      '@@ -1 +1 @@',
+      '-a',
+      '+b',
+    ].join('\n');
+    expect([...diffLinesByPath(diff).keys()]).toEqual(['Meeting Notes.md', 'größe "x".md']);
+  });
+});
+
 describe('suggestions on the host', () => {
   const text = '# Title\n\nOne two\nthree four.\n\nEnd.\n';
 

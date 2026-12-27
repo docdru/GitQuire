@@ -222,11 +222,31 @@ export interface DiffLines {
 
 const HUNK_RE = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/;
 
+const QUOTED_PIECE_RE = /\\([0-7]{3}|.)|[^\\]+/g;
+const QUOTED_CONTROL: Readonly<Record<string, string>> = {
+  a: '\x07',
+  b: '\b',
+  t: '\t',
+  n: '\n',
+  v: '\v',
+  f: '\f',
+  r: '\r',
+};
+
+function unquoteGitPath(value: string): string {
+  if (value.length < 2 || !value.startsWith('"') || !value.endsWith('"')) return value;
+  const pieces = [...value.slice(1, -1).matchAll(QUOTED_PIECE_RE)].map(([piece, escaped]) => {
+    if (escaped === undefined) return Buffer.from(piece);
+    if (escaped.length === 3) return Buffer.from([Number.parseInt(escaped, 8)]);
+    return Buffer.from(QUOTED_CONTROL[escaped] ?? escaped);
+  });
+  return Buffer.concat(pieces).toString('utf8');
+}
+
 function diffPath(raw: string): string | undefined {
   const value = raw.trim();
   if (value === '/dev/null') return undefined;
-  const unquoted = value.startsWith('"') && value.endsWith('"') ? value.slice(1, -1) : value;
-  return unquoted.replace(/^[ab]\//, '');
+  return unquoteGitPath(value).replace(/^[ab]\//, '');
 }
 
 export function diffLinesByPath(diff: string): Map<string, DiffLines> {

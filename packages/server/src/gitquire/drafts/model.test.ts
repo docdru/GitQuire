@@ -64,7 +64,7 @@ describe('servedByLive', () => {
 
 describe('changed pages', () => {
   it('parses git name-status output', () => {
-    expect(parseNameStatus('M\ta.md\nA\tb/c.md\nD\told.md\nR100\tx.md\ty.md\n')).toEqual([
+    expect(parseNameStatus('M\0a.md\0A\0b/c.md\0D\0old.md\0R100\0x.md\0y.md\0')).toEqual([
       { path: 'a.md', change: 'modified' },
       { path: 'b/c.md', change: 'added' },
       { path: 'old.md', change: 'deleted' },

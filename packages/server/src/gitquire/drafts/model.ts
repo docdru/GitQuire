@@ -1,3 +1,5 @@
+import { parseNameStatusZ } from '../../git-paths.ts';
+
 export const DRAFT_BRANCH_PREFIX = 'draft/';
 export const EDITS_HEADER = 'x-gitquire-edits';
 export const EDITS_DRAFT_HEADER = 'x-gitquire-edits-draft';
@@ -131,19 +133,14 @@ export interface ChangedPage {
 
 export function parseNameStatus(output: string): ChangedPage[] {
   const pages: ChangedPage[] = [];
-  for (const line of output.split('\n')) {
-    if (line.trim() === '') continue;
-    const [code, ...rest] = line.split('\t');
-    const status = code?.[0];
-    if (status === 'R' && rest.length >= 2) {
-      pages.push({ path: rest[0] as string, change: 'deleted' });
-      pages.push({ path: rest[1] as string, change: 'added' });
+  for (const { status, from, to } of parseNameStatusZ(output)) {
+    if (status.startsWith('R')) {
+      pages.push({ path: from, change: 'deleted' });
+      pages.push({ path: to, change: 'added' });
       continue;
     }
-    const path = rest[0];
-    if (path === undefined) continue;
     const change = status === 'A' ? 'added' : status === 'D' ? 'deleted' : 'modified';
-    pages.push({ path, change });
+    pages.push({ path: to, change });
   }
   return pages;
 }

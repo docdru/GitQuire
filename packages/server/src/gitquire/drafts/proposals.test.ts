@@ -152,6 +152,16 @@ describe('proposed pull requests', () => {
     expect(record?.baseSha).toBe(git(['rev-parse', 'main'], repos.origin).trim());
   });
 
+  it('shows changed pages whose names have spaces or umlauts', async () => {
+    const head = pushPull(9, undefined, 'Größe und Maße.md', '# New\n');
+    pulls = [pull(9, { fork: true, headSha: head, head: 'patch-1', headRepo: 'mvidal/r' })];
+    files = { 9: [{ path: 'Größe und Maße.md', change: 'added' }] };
+    await proposals.prepare('pr-9');
+    expect(proposals.changes('pr-9')).toMatchObject([
+      { path: 'Größe und Maße.md', change: 'added', after: '# New\n' },
+    ]);
+  });
+
   it('keeps verdicts on a pull request and refuses one from its author', async () => {
     pulls = [pull(1, {})];
     files = { 1: [{ path: 'hello.md', change: 'modified' }] };

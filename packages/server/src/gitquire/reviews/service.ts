@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { splitNulSeparatedPaths } from '../../git-paths.ts';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { headSha as gitHead } from '../drafts/git-ops.ts';
 import { type DraftRecord, isOpen, isPagePath } from '../drafts/model.ts';
@@ -214,10 +215,9 @@ export function createReviewService(deps: ReviewServiceDeps): ReviewService {
     let result: Set<string> | null;
     try {
       result = new Set(
-        runGit(['diff', '--name-only', '--no-renames', from, to], dir)
-          .split('\n')
-          .map((line) => line.trim())
-          .filter((line) => line !== ''),
+        splitNulSeparatedPaths(
+          runGit(['diff', '-z', '--name-only', '--no-renames', from, to], dir),
+        ),
       );
     } catch {
       result = null;

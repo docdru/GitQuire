@@ -12,6 +12,7 @@ import { createTestRepos, fakeInstances, git, type TestRepos } from './test-repo
 const ALICE: SessionUser = { id: 42, login: 'alice', name: 'Alice A', avatarUrl: '' };
 const BOB: SessionUser = { id: 43, login: 'bob', name: 'Bob B', avatarUrl: '' };
 const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
+const AWKWARD_NAMES = ['Meeting Notes.md', 'größe.md', '🚀 Launch "beta".md'];
 const START = '# Hello\n\nFirst paragraph.\n\nSecond paragraph.\n';
 
 let repos: TestRepos;
@@ -203,6 +204,31 @@ describe('drafts', () => {
     expect(await service.update(draft.slug, ALICE)).toEqual({ kind: 'updated' });
     expect(await service.update(draft.slug, ALICE)).toEqual({ kind: 'up-to-date' });
     expect(service.changes(draft.slug).map((page) => page.path)).toEqual(['hello.md']);
+  });
+
+  it.each(AWKWARD_NAMES)('saves, lists and publishes a new page named %s', async (path) => {
+    const draft = await draftWith('Names', { [path]: '# New\n' });
+    expect(service.changes(draft.slug)).toMatchObject([
+      { path, change: 'added', after: '# New\n' },
+    ]);
+    await service.markReady(draft.slug, ALICE, [], '');
+    expect(originFile('draft/names', path)).toBe('# New\n');
+    expect(service.changes(draft.slug)).toMatchObject([{ path, change: 'added' }]);
+    await service.publish(draft.slug, ALICE);
+    expect(originFile('main', path)).toBe('# New\n');
+  });
+
+  it.each(AWKWARD_NAMES)('reports and resolves a conflict in a page named %s', async (path) => {
+    repos.pushFromElsewhere(path, 'Start.\n');
+    const draft = await draftWith('Names', { [path]: 'Draft.\n' });
+    repos.pushFromElsewhere(path, 'Live.\n');
+    expect(service.drift(draft.slug)).toEqual({ behind: 1, pages: [path] });
+    const result = await service.update(draft.slug, ALICE);
+    expect(result).toMatchObject({ kind: 'conflicts', files: [{ path }] });
+    expect(await service.update(draft.slug, ALICE, { [path]: 'Both.\n' })).toEqual({
+      kind: 'updated',
+    });
+    expect(originFile('draft/names', path)).toBe('Both.\n');
   });
 
   it('discards a draft and deletes its branch', async () => {

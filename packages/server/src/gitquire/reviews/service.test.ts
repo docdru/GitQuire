@@ -377,6 +377,13 @@ describe('verdicts', () => {
     ]);
   });
 
+  it('turns stale when a page with spaces and umlauts in its name changes', async () => {
+    const { slug } = await draftWith({ 'Größe und Maße.md': 'first\n' });
+    reviews.verdict(slug, bob, 'approved', '');
+    commitInDraft(slug, { 'Größe und Maße.md': 'second\n' });
+    expect(reviews.state(slug, ALICE).verdicts[0]).toMatchObject({ stale: true });
+  });
+
   it('is not stale when the head moved without changing the draft pages', async () => {
     const { slug } = await draftWith({ 'hello.md': 'changed\n' });
     reviews.verdict(slug, bob, 'changes', 'Please fix');
