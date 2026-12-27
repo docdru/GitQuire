@@ -59,6 +59,18 @@ describe('symlinked folders', () => {
   });
 });
 
+describe('ignored folders', () => {
+  it('are never picked in place of the typed folder', () => {
+    const dir = project();
+    mkdirSync(join(dir, 'build'));
+    const isIgnored = (folder: string) => folder === 'build';
+    expect(nameRequestedPath(dir, 'Build/Plan.md', true, 'natural')).toBe('build/Plan.md');
+    expect(nameRequestedPath(dir, 'Build/Plan.md', true, 'natural', { isIgnored })).toBe(
+      'Build/Plan.md',
+    );
+  });
+});
+
 describe('findNameClash', () => {
   it('finds a sibling that differs by case, or is the hyphenated form', () => {
     const dir = project();

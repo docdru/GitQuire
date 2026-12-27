@@ -53,7 +53,11 @@ function entriesOf(contentDir: string, folder: string) {
   }
 }
 
-function useExistingFolders(contentDir: string, path: string): string {
+function useExistingFolders(
+  contentDir: string,
+  path: string,
+  isIgnored: (folder: string) => boolean,
+): string {
   const segments = path.split('/');
   const leaf = segments.pop() ?? '';
   let parent = '';
@@ -64,7 +68,10 @@ function useExistingFolders(contentDir: string, path: string): string {
       continue;
     }
     const twin = entriesOf(contentDir, parent).find(
-      (entry) => entry.isDirectory() && namesClash(segment, entry.name, false),
+      (entry) =>
+        entry.isDirectory() &&
+        namesClash(segment, entry.name, false) &&
+        !isIgnored(parent === '' ? entry.name : `${parent}/${entry.name}`),
     );
     const name = twin?.name ?? segment;
     parent = parent === '' ? name : `${parent}/${name}`;
@@ -77,16 +84,17 @@ export function nameRequestedPath(
   path: string,
   lastIsFile: boolean,
   rule: NamingRule,
-  options: { keepLeaf?: boolean } = {},
+  options: { keepLeaf?: boolean; isIgnored?: (folder: string) => boolean } = {},
 ): string {
+  const { isIgnored = () => false, ...ruleOptions } = options;
   const named = applyNamingRule(path, {
     rule,
     lastIsFile,
     keepFolder: (folder) => isExistingFolder(contentDir, folder),
-    ...options,
+    ...ruleOptions,
   });
   if (rule === 'off' || named.startsWith('/') || named.split('/').includes('..')) return named;
-  return useExistingFolders(contentDir, named);
+  return useExistingFolders(contentDir, named, isIgnored);
 }
 
 function clashesInFolder(leaf: string, existing: string, isFolder: boolean): boolean {
