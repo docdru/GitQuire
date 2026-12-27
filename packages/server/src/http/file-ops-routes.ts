@@ -493,6 +493,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
   }
 
   const namingRule = () => projectNamingRule(projectDir);
+  const isIgnored = (folder: string) => contentFilter?.isDirExcluded(folder) ?? false;
 
   function respondIfNameClashes(
     res: ServerResponse,
@@ -525,7 +526,9 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           return;
         }
 
-        const filePath = nameRequestedPath(contentDir, body.path, true, namingRule());
+        const filePath = nameRequestedPath(contentDir, body.path, true, namingRule(), {
+          isIgnored,
+        });
         if (!isSupportedDocFile(filePath)) {
           errorResponse(
             res,
@@ -725,7 +728,9 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           });
           return;
         }
-        const folderPath = nameRequestedPath(contentDir, body.path, false, namingRule());
+        const folderPath = nameRequestedPath(contentDir, body.path, false, namingRule(), {
+          isIgnored,
+        });
         if (!isValidRelativeContentPath(body.path) || !isValidRelativeContentPath(folderPath)) {
           errorResponse(
             res,
@@ -1037,6 +1042,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
         }
         const { kind, fromPath } = body;
         const toPath = nameRequestedPath(contentDir, body.toPath, kind !== 'folder', namingRule(), {
+          isIgnored,
           keepLeaf: leafStem(fromPath) === leafStem(body.toPath),
         });
         if (
