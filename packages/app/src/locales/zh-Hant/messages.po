@@ -7281,6 +7281,9 @@ msgstr "這一項必填"
 msgid "Values for {keyName}"
 msgstr "{keyName} 的值"
 
+msgid "Version {appVersion}"
+msgstr "版本 {appVersion}"
+
 msgid "Version in GitQuire"
 msgstr "GitQuire 中的版本"
 

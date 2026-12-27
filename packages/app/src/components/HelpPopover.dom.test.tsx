@@ -26,6 +26,11 @@ vi.doMock('@gitquire/core/utils/github-stars', async (importActual) =>
 
 vi.doMock('@/lib/external-link', () => ({}));
 
+vi.doMock('@/lib/client-version', async (importActual) => ({
+  ...(await importActual<typeof import('@/lib/client-version')>()),
+  BROWSER_RUNTIME_VERSION: '12.3.4',
+}));
+
 async function renderOpenHelpPopover() {
   const { HelpPopover } = await import('./HelpPopover');
   render(
@@ -128,6 +133,13 @@ describe('HelpPopover runtime behavior', () => {
     const nav = screen.getByRole('navigation', { name: 'Product updates' });
     const whatsNew = within(nav).getByRole('link', { name: "What's new" });
     expect(whatsNew.getAttribute('href')).toBe('https://github.com/docdru/GitQuire/releases');
+  });
+
+  test('shows the version of the running app', async () => {
+    await renderOpenHelpPopover();
+
+    const dialog = screen.getByRole('dialog', { name: 'Resources' });
+    expect(within(dialog).getByText('Version 12.3.4')).not.toBeNull();
   });
 });
 

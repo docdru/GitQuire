@@ -7277,6 +7277,9 @@ msgstr "मान आवश्यक है"
 msgid "Values for {keyName}"
 msgstr "{keyName} के मान"
 
+msgid "Version {appVersion}"
+msgstr "संस्करण {appVersion}"
+
 msgid "Version in GitQuire"
 msgstr "GitQuire में संस्करण"
 
