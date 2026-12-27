@@ -394,6 +394,7 @@ export interface FileOpsRouteDeps {
     kind: 'file' | 'folder',
     options?: {
       retitle?: (content: string) => string;
+      moves?: readonly { fromPath: string; toPath: string }[];
       actor?: {
         writerId: string;
         displayName: string;

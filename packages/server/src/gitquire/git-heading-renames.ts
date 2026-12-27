@@ -75,7 +75,7 @@ export interface GitMoveLinkOutcome {
   subject: string | null;
 }
 
-function runGit(cwd: string, args: readonly string[], input?: string): Promise<Buffer> {
+export function runGit(cwd: string, args: readonly string[], input?: string): Promise<Buffer> {
   const timeoutMs = parseGitTimeoutMs();
   return new Promise((resolve, reject) => {
     const child = spawn('git', ['-c', 'core.quotePath=false', ...args], {
