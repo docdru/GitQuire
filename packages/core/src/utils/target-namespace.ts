@@ -45,7 +45,9 @@ function insertSorted<Key extends string>(buckets: Buckets<Key>, key: Key, name:
 function removeFrom<Key extends string>(buckets: Buckets<Key>, key: Key, name: string): void {
   const bucket = buckets.get(key);
   if (bucket === undefined) return;
-  bucket.splice(bucket.indexOf(name), 1);
+  const index = bucket.indexOf(name);
+  if (index === -1) return;
+  bucket.splice(index, 1);
   if (bucket.length === 0) buckets.delete(key);
 }
 
