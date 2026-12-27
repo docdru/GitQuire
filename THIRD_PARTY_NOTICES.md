@@ -3216,7 +3216,7 @@ Homepage: https://github.com/ljharb/es-object-atoms#readme
 
 Copyright (c) 2024 Jordan Harband
 
-### `es-toolkit@1.49.0`
+### `es-toolkit@1.54.0`
 Homepage: https://es-toolkit.dev
 
 Copyright (c) 2024 Viva Republica, Inc.
@@ -3597,7 +3597,7 @@ Homepage: https://github.com/mcollina/help-me
 
 Copyright (c) 2014-2022 Matteo Collina
 
-### `hono@4.13.17`
+### `hono@4.13.28`
 Homepage: https://hono.dev
 
 Copyright (c) 2021 - present, Yusuke Wada and Hono contributors
@@ -4524,7 +4524,7 @@ Homepage: https://github.com/nodeca/pako
 
 Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
 
-### `papaparse@5.5.4`
+### `papaparse@5.7.2`
 Homepage: https://www.papaparse.com/
 
 Copyright (c) 2015 Matthew Holt
