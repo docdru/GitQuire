@@ -16,7 +16,7 @@ Case, spaces, accents, emoji and most punctuation stay as typed. The exceptions:
 | `aux` | `aux page.md` | Windows reserves `CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9` and `LPT1`–`LPT9`, with any extension. |
 | `Café` typed on a Mac | `Café.md` | Every name is stored in one Unicode form (NFC). |
 
-- **Clashes are refused.** A new name is refused if a page, folder or file beside it differs only by case or Unicode form, or is its hyphenated form (`Meeting Notes` beside `meeting-notes.md`): links that open the old page would silently switch to the new one. A page may still sit beside a folder of the same name.
+- **Clashes are refused.** A new name is refused if a page, folder or file beside it differs only by case or Unicode form, or if one is the hyphenated form of the other (`Meeting Notes` beside `meeting-notes.md`): links that open the old page would silently switch to the new one. A page may still sit beside a folder of the same name.
 - **Folders.** Creating `projects/Plan` uses an existing `Projects` folder.
 - **Moves keep the name.** Only the folder part of the new path follows the rule.
 - **Unchanged.** `/` still means a folder; names starting with `.` or `_` are left alone; uploads keep their own rule.

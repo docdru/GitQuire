@@ -114,9 +114,9 @@ describe('name clashes', () => {
     expect(namesClash('Notes.md', 'Notes 2.md', true)).toBe(false);
   });
 
-  test('a name clashes with its own hyphenated form, not with other loose matches', () => {
+  test('a name clashes with its hyphenated form in both directions, not with other loose matches', () => {
     expect(namesClash('Meeting Notes.md', 'meeting-notes.md', true)).toBe(true);
-    expect(namesClash('meeting-notes.md', 'Meeting Notes.md', true)).toBe(false);
+    expect(namesClash('meeting-notes.md', 'Meeting Notes.md', true)).toBe(true);
     expect(namesClash('C++.md', 'C.md', true)).toBe(false);
     expect(namesClash('Release v1.2', 'release-v1-2', false)).toBe(true);
   });

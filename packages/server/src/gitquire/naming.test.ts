@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -48,6 +48,14 @@ describe('nameRequestedPath', () => {
       'Projects/team-notes/Kick Off.md',
     );
     expect(nameRequestedPath(dir, 'projects/Plan.md', true, 'off')).toBe('projects/Plan.md');
+  });
+});
+
+describe('symlinked folders', () => {
+  it('are never picked in place of the typed folder', () => {
+    const dir = project();
+    symlinkSync(project(), join(dir, 'Shared'));
+    expect(nameRequestedPath(dir, 'shared/Plan.md', true, 'natural')).toBe('shared/Plan.md');
   });
 });
 
