@@ -53,6 +53,12 @@
       "types": "./dist/gitquire-naming.d.mts",
       "default": "./dist/gitquire-naming.mjs"
     },
+    "./gitquire/page-title": {
+      "@gitquire/source": "./src/gitquire/page-title.ts",
+      "development": "./src/gitquire/page-title.ts",
+      "types": "./dist/gitquire-page-title.d.mts",
+      "default": "./dist/gitquire-page-title.mjs"
+    },
     "./gitquire/pdf-embed": {
       "@gitquire/source": "./src/gitquire/pdf-embed.ts",
       "development": "./src/gitquire/pdf-embed.ts",

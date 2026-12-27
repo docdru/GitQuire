@@ -17,6 +17,7 @@ import {
   toWikiLinkSlug,
   type WikiLinkLookupIndex,
 } from '@gitquire/core';
+import { namesClash } from '@gitquire/core/gitquire/naming';
 import type { Nodes as MdastNodes } from 'mdast';
 import {
   createJsxSrcAttrRe,
@@ -884,18 +885,38 @@ export interface WikiRenameContext {
   readonly before: WikiLinkLookupIndex;
   readonly after: WikiLinkLookupIndex;
   readonly renames: ReadonlyMap<string, string>;
+  readonly linksShowNewName: boolean;
 }
 
 export function createWikiRenameContext(
   docNames: Iterable<string>,
   renameMap: ReadonlyMap<string, string>,
+  linksShowNewName = false,
 ): WikiRenameContext {
   const renames = new Map(renameMap);
   const before = buildProjectWikiLinkLookup(docNames);
   const after = buildProjectWikiLinkLookup(
     [...before.pages].map((page) => renames.get(page) ?? page),
   );
-  return { before, after, renames };
+  return { before, after, renames, linksShowNewName };
+}
+
+function leafOf(docName: string): string {
+  return docName.slice(docName.lastIndexOf('/') + 1);
+}
+
+function targetShowingNewName(
+  target: string,
+  desired: string,
+  context: WikiRenameContext,
+): string | null {
+  if (!context.linksShowNewName) return null;
+  const original = resolveWikiLinkTargetDocName(target, context.before);
+  if (original === undefined || leafOf(original) === leafOf(desired)) return null;
+  if (target.trim().includes('/') || !namesClash(target.trim(), leafOf(original), false))
+    return null;
+  const name = leafOf(desired);
+  return resolveWikiLinkTargetDocName(name, context.after) === desired ? name : null;
 }
 
 export function canonicalDocNameBeforeRename(context: WikiRenameContext): CanonicalDocName {
@@ -929,6 +950,8 @@ export function rewriteWikiLinksForRenameMap(
     const nextTarget =
       resolveWikiLinkTargetDocName(withSuffix, context.after) === desired ? withSuffix : desired;
     if (link.alias) return renderWikiLinkSegments(link, nextTarget);
+    const newName = targetShowingNewName(link.target, desired, context);
+    if (newName !== null) return renderWikiLinkSegments(link, newName);
     const display = getWikiLinkText({ target: link.target, alias: null, anchor: link.anchor });
     return renderWikiLinkSegments(
       { ...link, alias: display, aliasRaw: display },
