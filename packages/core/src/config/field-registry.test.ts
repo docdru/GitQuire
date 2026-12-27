@@ -206,6 +206,7 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
       'drafts.requiredApprovals',
       'lossCapture.enabled',
       'lossCapture.maxBytes',
+      'naming.style',
       'server.externalUrl',
       'server.port',
       'telemetry.localSink.attributeDenylist',

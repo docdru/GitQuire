@@ -1,11 +1,20 @@
+import fc from 'fast-check';
 import { describe, expect, test } from 'vitest';
-import { applyNamingRule, parseNamingRule, slugifySegment, titleSeed } from './naming.ts';
+import {
+  applyNamingRule,
+  namesClash,
+  naturalSegment,
+  parseNamingRule,
+  slugifySegment,
+  titleSeed,
+} from './naming.ts';
 
 describe('naming rule', () => {
   test('defaults to slug and can be turned off', () => {
     expect(parseNamingRule(undefined)).toBe('slug');
     expect(parseNamingRule(' OFF ')).toBe('off');
     expect(parseNamingRule('kebab')).toBe('slug');
+    expect(parseNamingRule('Natural')).toBe('natural');
   });
 
   test('slugifies names and keeps short extensions', () => {
@@ -37,5 +46,83 @@ describe('naming rule', () => {
   test('seeds a readable title only when the name changed', () => {
     expect(titleSeed('notes/Meeting Notes.md', 'notes/meeting-notes.md')).toBe('# Meeting Notes\n');
     expect(titleSeed('notes/meeting-notes.md', 'notes/meeting-notes.md')).toBe('');
+  });
+});
+
+describe('natural names', () => {
+  test.each([
+    ['Meeting Notes 2026.md', 'Meeting Notes 2026.md'],
+    ['Q1: Plan?.md', 'Q1 - Plan.md'],
+    ['10:30 Standup.md', '10-30 Standup.md'],
+    ['Agenda:.md', 'Agenda.md'],
+    ['Issue #12 [draft].md', 'Issue 12 (draft).md'],
+    ['Pros | Cons.md', 'Pros - Cons.md'],
+    ['Say "hi" <now>*.md', 'Say hi now.md'],
+    ['  Two   spaces  .MD', 'Two spaces.md'],
+    ['Notes..md', 'Notes.md'],
+    ['aux.md', 'aux page.md'],
+    ['Con.notes.md', 'Con page.notes.md'],
+    ['Console.md', 'Console.md'],
+    ['Cafe\u0301.md', 'Caf\u00e9.md'],
+    ['Größe & Maße – 100%.md', 'Größe & Maße – 100%.md'],
+    ['👩\u200d💻 Team.md', '👩\u200d💻 Team.md'],
+    ['Zero\u200bwidth\u202e.md', 'Zerowidth.md'],
+    ['v1.2 notes.md', 'v1.2 notes.md'],
+    ['???.md', 'Untitled.md'],
+    ['Photo.PNG', 'Photo.PNG'],
+    ['.gitquire', '.gitquire'],
+    ['_Drafts.md', '_Drafts.md'],
+  ])('%s is saved as %s', (typed, saved) => {
+    expect(naturalSegment(typed, true)).toBe(saved);
+  });
+
+  test('a folder name keeps its dots but not a trailing one', () => {
+    expect(naturalSegment('Release v1.2', false)).toBe('Release v1.2');
+    expect(naturalSegment('Archive.', false)).toBe('Archive');
+  });
+
+  test('long names are cut without splitting a character', () => {
+    const saved = naturalSegment(`${'é'.repeat(300)}.md`, true);
+    expect(new TextEncoder().encode(saved).length).toBeLessThanOrEqual(200);
+    expect(saved).toMatch(/^é+\.md$/);
+  });
+
+  test('every name is safe on Windows and in wiki links, and naming it again changes nothing', () => {
+    const typed = fc.oneof(
+      fc.string({ unit: 'grapheme' }),
+      fc.string({ unit: fc.constantFrom(...'aB .:?*"<>|\\[]#^-_1'.split(''), 'con', 'nul') }),
+    );
+    fc.assert(
+      fc.property(typed, (text) => {
+        fc.pre(text !== '' && !text.includes('/') && !text.startsWith('.'));
+        const saved = naturalSegment(`${text}.md`, true);
+        expect(saved).not.toMatch(/[:?*"<>|\\[\]#^/]/);
+        expect(saved).toMatch(/^[^\s.](.*[^\s.])?\.md$/u);
+        expect(saved).not.toMatch(/^(con|prn|aux|nul|com[1-9]|lpt[1-9])\s*\./i);
+        expect(naturalSegment(saved, true)).toBe(saved);
+      }),
+      { numRuns: 2000 },
+    );
+  });
+});
+
+describe('name clashes', () => {
+  test('names that differ only by case or Unicode form clash', () => {
+    expect(namesClash('Notes.md', 'notes.md', true)).toBe(true);
+    expect(namesClash('Caf\u00e9.md', 'Cafe\u0301.md', true)).toBe(true);
+    expect(namesClash('Notes.md', 'Notes 2.md', true)).toBe(false);
+  });
+
+  test('a name clashes with its own hyphenated form, not with other loose matches', () => {
+    expect(namesClash('Meeting Notes.md', 'meeting-notes.md', true)).toBe(true);
+    expect(namesClash('meeting-notes.md', 'Meeting Notes.md', true)).toBe(false);
+    expect(namesClash('C++.md', 'C.md', true)).toBe(false);
+    expect(namesClash('Release v1.2', 'release-v1-2', false)).toBe(true);
+  });
+
+  test('a moved item keeps its name', () => {
+    expect(
+      applyNamingRule('Archive/Team Plan.md', { rule: 'slug', lastIsFile: true, keepLeaf: true }),
+    ).toBe('archive/Team Plan.md');
   });
 });

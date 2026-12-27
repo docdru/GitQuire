@@ -65,7 +65,12 @@ import {
   PrivateStateSymlinkError,
 } from '../fs-safety.ts';
 import { classifyFsPath, normalizeFsPath } from '../fs-traced.ts';
-import { nameRequestedPath, titleSeedFor } from '../gitquire/naming.ts';
+import {
+  findNameClash,
+  nameRequestedPath,
+  projectNamingRule,
+  titleSeedFor,
+} from '../gitquire/naming.ts';
 import { pdfDerivedFor } from '../gitquire/pdf/pdf-derived.ts';
 import { resolveWikiPdf } from '../gitquire/pdf/pdf-routes.ts';
 import {
@@ -154,6 +159,10 @@ function classifyDuplicatePathFilesystemProblem(
     };
   }
   return null;
+}
+
+function leafStem(path: string): string {
+  return stripDocExtension(path.slice(path.lastIndexOf('/') + 1));
 }
 
 type RenameAttributionActor = Exclude<
@@ -483,6 +492,26 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
     return { path: assetPath, ambiguous: candidates.length > 1 };
   }
 
+  const namingRule = () => projectNamingRule(projectDir);
+
+  function respondIfNameClashes(
+    res: ServerResponse,
+    path: string,
+    handler: 'create-page' | 'create-folder' | 'rename-path',
+    renamedFrom?: string,
+  ): boolean {
+    const existingPath = findNameClash(contentDir, path, namingRule(), renamedFrom);
+    if (existingPath === undefined) return false;
+    errorResponse(
+      res,
+      409,
+      'urn:ok:error:doc-already-exists',
+      `"${stripDocExtension(existingPath)}" already exists, and the names are too alike to keep both.`,
+      { handler, extensions: { existingPath } },
+    );
+    return true;
+  }
+
   const handleCreatePage = withValidation(
     CreatePageRequestSchema,
     async (_req, res, body) => {
@@ -496,7 +525,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           return;
         }
 
-        const filePath = nameRequestedPath(contentDir, body.path, true);
+        const filePath = nameRequestedPath(contentDir, body.path, true, namingRule());
         if (!isSupportedDocFile(filePath)) {
           errorResponse(
             res,
@@ -565,6 +594,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           );
           return;
         }
+        if (respondIfNameClashes(res, filePath, 'create-page')) return;
         const templateName =
           typeof (body as Record<string, unknown>).template === 'string'
             ? ((body as Record<string, unknown>).template as string).trim()
@@ -695,7 +725,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           });
           return;
         }
-        const folderPath = nameRequestedPath(contentDir, body.path, false);
+        const folderPath = nameRequestedPath(contentDir, body.path, false, namingRule());
         if (!isValidRelativeContentPath(body.path) || !isValidRelativeContentPath(folderPath)) {
           errorResponse(
             res,
@@ -727,6 +757,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           return;
         }
 
+        if (respondIfNameClashes(res, folderPath, 'create-folder')) return;
         const outcome = fileOpsService.createFolder(folderPath);
         if (!outcome.ok) {
           errorResponse(res, 409, 'urn:ok:error:doc-already-exists', 'Folder already exists.', {
@@ -1005,7 +1036,9 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           return;
         }
         const { kind, fromPath } = body;
-        const toPath = nameRequestedPath(contentDir, body.toPath, kind !== 'folder');
+        const toPath = nameRequestedPath(contentDir, body.toPath, kind !== 'folder', namingRule(), {
+          keepLeaf: leafStem(fromPath) === leafStem(body.toPath),
+        });
         if (
           !isValidRelativeContentPath(fromPath) ||
           !isValidRelativeContentPath(body.toPath) ||
@@ -1067,6 +1100,11 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           kind === 'asset' && isSupportedDocFile(fromPath) && isSupportedDocFile(toPath)
             ? 'file'
             : kind;
+        const onDisk = (path: string) =>
+          operationKind === 'file' && !isSupportedDocFile(path)
+            ? `${path}${getDocExtension(fromPath)}`
+            : path;
+        if (respondIfNameClashes(res, onDisk(toPath), 'rename-path', onDisk(fromPath))) return;
         if (operationKind === 'asset') {
           let result: {
             renamedAssets: RenamedAssetMapping[];

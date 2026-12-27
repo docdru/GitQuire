@@ -1,10 +1,15 @@
-import { type NamingRule, parseNamingRule, slugifySegment } from '@gitquire/core/gitquire/naming';
+import {
+  DEFAULT_NAMING_RULE,
+  type NamingRule,
+  nameSegment,
+  parseNamingRule,
+} from '@gitquire/core/gitquire/naming';
 
 interface NamingResponse {
   rule?: unknown;
 }
 
-let rule: NamingRule = 'slug';
+let rule: NamingRule = DEFAULT_NAMING_RULE;
 let loading: Promise<void> | undefined;
 
 export function loadNamingRule(): Promise<void> {
@@ -23,6 +28,6 @@ export function nameLastSegment(path: string, isFile: boolean, active = rule): s
   const trimmed = trailingSlash ? path.slice(0, -1) : path;
   const slash = trimmed.lastIndexOf('/');
   const leaf = trimmed.slice(slash + 1);
-  const named = `${trimmed.slice(0, slash + 1)}${slugifySegment(leaf, isFile)}`;
+  const named = `${trimmed.slice(0, slash + 1)}${nameSegment(leaf, isFile, active)}`;
   return trailingSlash ? `${named}/` : named;
 }

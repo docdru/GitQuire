@@ -215,6 +215,7 @@ import {
   type MissingHeadingLinks,
 } from './gitquire/agent-heading-links.ts';
 import type { GitMoveLinkRewriter, GitPageRenamesResult } from './gitquire/git-heading-renames.ts';
+import { findNameClash } from './gitquire/naming.ts';
 import {
   AGENT_SESSION_CAPACITY_DETAIL,
   AGENT_SESSION_CAPACITY_EXTENSIONS,
@@ -1009,7 +1010,10 @@ function nextAvailableDuplicateDocName(
   const { parent, basename } = splitContentPath(sourceDocName);
   for (let attempt = 1; attempt <= 10_000; attempt += 1) {
     const candidate = joinContentPath(parent, duplicateBasename(basename, attempt));
-    if (!docNameExistsWithAnySupportedExtension(contentDir, candidate)) {
+    if (
+      !docNameExistsWithAnySupportedExtension(contentDir, candidate) &&
+      findNameClash(contentDir, `${candidate}.md`, 'natural') === undefined
+    ) {
       return { docName: candidate, attempt };
     }
   }
@@ -1024,7 +1028,9 @@ function nextAvailableDuplicateFolderPath(
   for (let attempt = 1; attempt <= 10_000; attempt += 1) {
     const candidate = joinContentPath(parent, duplicateBasename(basename, attempt));
     const fullPath = resolveUncheckedContentEntryPath(contentDir, 'folder', candidate);
-    if (!existsSync(fullPath)) return { folderPath: candidate, attempt };
+    if (!existsSync(fullPath) && findNameClash(contentDir, candidate, 'natural') === undefined) {
+      return { folderPath: candidate, attempt };
+    }
   }
   throw new DuplicateNameExhaustedError(sourceFolderPath);
 }
