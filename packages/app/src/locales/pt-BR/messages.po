@@ -7277,6 +7277,9 @@ msgstr "O valor é obrigatório"
 msgid "Values for {keyName}"
 msgstr "Valores de {keyName}"
 
+msgid "Version {appVersion}"
+msgstr "Versão {appVersion}"
+
 msgid "Version in GitQuire"
 msgstr "Versão no GitQuire"
 

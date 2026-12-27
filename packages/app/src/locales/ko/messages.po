@@ -7281,6 +7281,9 @@ msgstr "값이 필요합니다"
 msgid "Values for {keyName}"
 msgstr "{keyName} 값"
 
+msgid "Version {appVersion}"
+msgstr "버전 {appVersion}"
+
 msgid "Version in GitQuire"
 msgstr "GitQuire의 버전"
 

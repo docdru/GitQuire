@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { BROWSER_RUNTIME_VERSION } from '@/lib/client-version';
 import { DOCS_URL, GITHUB_REPO_URL, ISSUES_URL } from '@/lib/social-links';
 import { cn } from '@/lib/utils';
 import { GithubIcon } from './icons/github';
@@ -88,6 +89,7 @@ const SectionHeading: FC<{ children: ReactNode }> = ({ children }) => (
 
 export const HelpPopover: FC = () => {
   const { t } = useLingui();
+  const appVersion = BROWSER_RUNTIME_VERSION;
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [starCount, setStarCount] = useState<number | null>(null);
 
@@ -164,6 +166,10 @@ export const HelpPopover: FC = () => {
             </ul>
           </nav>
         </div>
+
+        <p className="mt-3 border-t px-2 pt-2 text-xs tabular-nums text-muted-foreground">
+          <Trans>Version {appVersion}</Trans>
+        </p>
       </PopoverContent>
     </Popover>
   );

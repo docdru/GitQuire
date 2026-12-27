@@ -7281,6 +7281,9 @@ msgstr "Wartość jest wymagana"
 msgid "Values for {keyName}"
 msgstr "Wartości dla {keyName}"
 
+msgid "Version {appVersion}"
+msgstr "Wersja {appVersion}"
+
 msgid "Version in GitQuire"
 msgstr "Wersja w GitQuire"
 
