@@ -285,6 +285,11 @@ function recordsProcessStart(lock: LockHolderIdentity): boolean {
   return parseProcessStartToken(lock.processStart) !== undefined;
 }
 
+function recordsBootPair(lock: LockHolderIdentity): boolean {
+  const token = parseProcessStartToken(lock.processStart);
+  return token !== undefined && 'bootId' in token;
+}
+
 export function assessLockHolder(
   lock: LockHolderIdentity,
   options: ClassifyLockHolderOptions = {},
@@ -303,6 +308,7 @@ export function assessLockHolder(
     options.refuseHolderStartedAfterLock ?? false,
   );
   if (!sameMachine) {
+    if (comparison.verdict === 'replaced' && recordsBootPair(lock)) return comparison;
     return comparison.verdict === 'writer' && recordsProcessStart(lock)
       ? comparison
       : { verdict: 'unverified', cause: 'foreign-host' };

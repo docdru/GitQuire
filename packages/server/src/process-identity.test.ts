@@ -318,6 +318,41 @@ describe('assessLockHolder', () => {
     ).toEqual({ verdict: 'unverified', cause: 'foreign-host' });
   });
 
+  test.each([
+    {
+      name: 'a later process of the same boot has replaced the writer',
+      live: bootDerivedStart(0, { ...BOOT_PAIR_TOKEN, startTicks: 5_001 }),
+      expected: { verdict: 'replaced' },
+    },
+    {
+      name: 'a process of another boot has replaced the writer',
+      live: bootDerivedStart(0, { ...BOOT_PAIR_TOKEN, bootId: 'boot-b' }),
+      expected: { verdict: 'replaced' },
+    },
+    {
+      name: 'the process with the recorded start is the writer',
+      live: bootDerivedStart(0, BOOT_PAIR_TOKEN),
+      expected: { verdict: 'writer' },
+    },
+    {
+      name: 'an earlier process of the same boot is unverified',
+      live: bootDerivedStart(0, { ...BOOT_PAIR_TOKEN, startTicks: 4_999 }),
+      expected: { verdict: 'unverified', cause: 'foreign-host' },
+    },
+    {
+      name: 'a process whose boot cannot be read is unverified',
+      live: bootDerivedStart(0),
+      expected: { verdict: 'unverified', cause: 'foreign-host' },
+    },
+  ])('for a boot pair recorded in another container, $name', ({ live, expected }) => {
+    expect(
+      assessLockHolder(
+        lockWrittenAt({ machineId: 'another-machine-0000', processStart: BOOT_PAIR_TOKEN }),
+        { isAlive: () => true, readProcessStart: () => live },
+      ),
+    ).toEqual(expected);
+  });
+
   test('does not read the start of a holder named by a lock that records no owner', () => {
     const readPids: number[] = [];
     expect(

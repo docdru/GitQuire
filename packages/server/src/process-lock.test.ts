@@ -1186,6 +1186,37 @@ describe('machine identity + fail-closed liveness (duplicate-server regression)'
     expect(md.pid).toBe(livePid);
   });
 
+  test.each([
+    { holder: 'another running process', pid: aliveForeignPid },
+    { holder: 'the starting process itself', pid: () => process.pid },
+  ])('replaces the lock of a replaced container whose pid now belongs to $holder', ({ pid }) => {
+    const reusedPid = pid();
+    const token = processStartTokenFromOs(reusedPid);
+    if (!('bootId' in token)) throw new Error('expected a boot pair');
+    mkdirSync(lockDir, { recursive: true });
+    const left: ProcessLockMetadata = {
+      pid: reusedPid,
+      hostname: 'replaced-container',
+      port: 9000,
+      startedAt: new Date().toISOString(),
+      worktreeRoot: '/data/wikis/example',
+      machineId: 'machine-id-of-the-replaced-container',
+      processStart: { ...token, startTicks: token.startTicks - 1 },
+    };
+    writeFileSync(lockPath, JSON.stringify(left), 'utf-8');
+
+    acquireProcessLock({
+      lockName: LOCK_NAME,
+      lockDir,
+      metadata: { port: 3001, worktreeRoot: '/data/wikis/example' },
+    });
+    const md: ProcessLockMetadata = JSON.parse(readFileSync(lockPath, 'utf-8'));
+    expect({ pid: md.pid, machineId: md.machineId }).toEqual({
+      pid: process.pid,
+      machineId: getMachineId(),
+    });
+  });
+
   test('replaces a foreign-machine lock whose pid is dead locally', () => {
     mkdirSync(lockDir, { recursive: true });
     const remote: ProcessLockMetadata = {
