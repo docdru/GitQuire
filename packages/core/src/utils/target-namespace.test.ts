@@ -49,6 +49,19 @@ describe('createTargetNamespace', () => {
     expect(twins.resolve(VIET_PARTIAL)).toBe(VIET_NFD);
   });
 
+  test('matching without regard to case follows adds, deletes and clears', () => {
+    const names = createTargetNamespace('document', ['Languages/C++']);
+    expect(names.resolveIgnoringCase('languages/c++')).toBe('Languages/C++');
+    expect(names.resolveLeafIgnoringCase('c++')).toBe('Languages/C++');
+    names.add('Archive/c++');
+    expect(names.resolveLeafIgnoringCase('C++')).toBe('Archive/c++');
+    names.delete('Archive/c++');
+    expect(names.resolveLeafIgnoringCase('C++')).toBe('Languages/C++');
+    names.clear();
+    expect(names.resolveIgnoringCase('Languages/C++')).toBeUndefined();
+    expect(names.resolveLeafIgnoringCase('C++')).toBeUndefined();
+  });
+
   test('add and delete are idempotent and keep resolution in step with membership', () => {
     const names = createTargetNamespace('document', []);
     expect(names.add(RENE_NFC)).toBe(names);
