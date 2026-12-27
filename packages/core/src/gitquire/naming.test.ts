@@ -71,7 +71,7 @@ describe('natural names', () => {
     ['???.md', 'Untitled.md'],
     ['Photo.PNG', 'Photo.PNG'],
     ['.gitquire', '.gitquire'],
-    ['_Drafts.md', '_Drafts.md'],
+    ['_drafts: old.md', '_drafts: old.md'],
   ])('%s is saved as %s', (typed, saved) => {
     expect(naturalSegment(typed, true)).toBe(saved);
   });
@@ -94,7 +94,7 @@ describe('natural names', () => {
     );
     fc.assert(
       fc.property(typed, (text) => {
-        fc.pre(text !== '' && !text.includes('/') && !text.startsWith('.'));
+        fc.pre(text !== '' && !text.includes('/') && !/^[._]/.test(text));
         const saved = naturalSegment(`${text}.md`, true);
         expect(saved).not.toMatch(/[:?*"<>|\\[\]#^/]/);
         expect(saved).toMatch(/^[^\s.](.*[^\s.])?\.md$/u);

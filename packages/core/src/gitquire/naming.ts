@@ -53,7 +53,7 @@ function naturalStem(text: string, maxBytes: number): string {
 }
 
 export function naturalSegment(segment: string, hasExtension: boolean): string {
-  if (segment.startsWith('.')) return segment;
+  if (segment.startsWith('.') || segment.startsWith('_')) return segment;
   const found = hasExtension ? (NATURAL_EXTENSION_RE.exec(segment.trim())?.[0] ?? '') : '';
   const extension = PAGE_EXTENSION_RE.test(found) ? found.toLowerCase() : found;
   const trimmed = segment.trim();
