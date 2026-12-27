@@ -9,6 +9,27 @@ upgrade needs a manual step, the release says so first. The image tags and how t
 [Versions and upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades)
 in `DEPLOY.md`.
 
+## 1.6.0
+
+27 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.6.0)
+
+**Wikis open faster.** No upgrade steps.
+
+- **A sleeping wiki wakes in about half the time.** GitQuire stops a wiki nobody has used for a
+  while (30 minutes by default) and starts it again on the next visit. That start now begins as soon
+  as the browser asks for the app, skips a second setup process and asks the Git host in parallel.
+  In our measurement with 300 pages, the page list appeared after about 1.7 seconds instead of 3,
+  and the page after 2.3 seconds instead of 3.7. A wiki that is already running opens as fast as
+  before.
+- **Keep wikis awake.** The new setting `GITQUIRE_WIKIS_KEPT_AWAKE` says how many wikis never go to
+  sleep from lack of use (0 to 1000, default 0, which changes nothing). For one or two wikis on
+  their own machine, set it to that number: they then also start with the server, so the first visit
+  after a restart or an upgrade is fast too. With more wikis than the number, the most recently
+  visited ones stay awake. Plan about 400 MB of memory for each; when memory runs short, a kept wiki
+  can still be put to sleep. See [Known
+  limits](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#known-limits) and
+  [Sizing](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#sizing) in `DEPLOY.md`.
+
 ## 1.5.0
 
 15 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.5.0)
