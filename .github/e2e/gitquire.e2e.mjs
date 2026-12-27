@@ -85,8 +85,8 @@ test('a new page can be named right away', async ({ page }) => {
   expect(response.status(), body).toBe(200);
   await describeState(page, 'after page rename');
 
-  await expect(treeItem(page, 'meeting-notes.md')).toBeVisible();
-  await expect.poll(() => existsOnDisk('meeting-notes.md')).toBe(true);
+  await expect(treeItem(page, 'Meeting Notes.md')).toBeVisible();
+  await expect.poll(() => existsOnDisk('Meeting Notes.md')).toBe(true);
   expect(existsOnDisk('untitled.md')).toBe(false);
   expect(existsOnDisk('Untitled.md')).toBe(false);
 });
@@ -100,8 +100,8 @@ test('a new folder can be named right away', async ({ page }) => {
   expect(response.status(), body).toBe(200);
   await describeState(page, 'after folder rename');
 
-  await expect(treeItem(page, 'project-plans')).toBeVisible();
-  await expect.poll(() => existsOnDisk('project-plans')).toBe(true);
+  await expect(treeItem(page, 'Project Plans')).toBeVisible();
+  await expect.poll(() => existsOnDisk('Project Plans')).toBe(true);
   expect(existsOnDisk('new-folder')).toBe(false);
 });
 
