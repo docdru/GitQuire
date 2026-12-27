@@ -131,6 +131,20 @@ export function readableTitle(path: string): string {
   return (hasExtension ? leaf.slice(0, dot) : leaf).trim();
 }
 
+export function retitleNewPage(
+  content: string,
+  previousName: string,
+  title: string,
+  name: string,
+): string {
+  if (title === '') return content;
+  const body = content.trim();
+  if (body === '') return title === name ? content : `# ${title}\n`;
+  const onlyHeading = /^#[ \t]+([^\r\n]+)$/.exec(body)?.[1];
+  if (onlyHeading === undefined || !namesClash(onlyHeading, previousName, false)) return content;
+  return `# ${title}\n`;
+}
+
 export function titleSeed(requestedPath: string, namedPath: string): string {
   if (requestedPath === namedPath) return '';
   const title = readableTitle(requestedPath);

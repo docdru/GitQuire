@@ -108,6 +108,7 @@ import type { RecentlyRemovedDocs } from './recently-removed-docs.ts';
 
 export { extractPageTitle } from './page-identity.ts';
 
+import { retitleNewPage } from '@gitquire/core/gitquire/naming';
 import {
   parseAgentBodyFields,
   type RawWriterId,
@@ -3308,6 +3309,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     toPath: string,
     kind: ContentEntryKind,
     options?: {
+      title?: string;
       actor?: {
         writerId: string;
         displayName: string;
@@ -3698,7 +3700,14 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                 snapshotContents.get(fromDocName) ??
                 readFileSync(destinationPath, 'utf-8');
               const renamedSource = applyRenameAndAssetReferenceRewrites(
-                sourceCurrentContent,
+                options?.title === undefined
+                  ? sourceCurrentContent
+                  : retitleNewPage(
+                      sourceCurrentContent,
+                      stripDocExtension(splitContentPath(fromDocName).basename),
+                      options.title,
+                      stripDocExtension(splitContentPath(toDocName).basename),
+                    ),
                 fromDocName,
                 toDocName,
                 renamedAssets,
