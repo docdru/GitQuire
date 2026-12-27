@@ -119,7 +119,7 @@ afterAll(async () => {
 test('write surfaces broken outbound links (doubling + escape-root + broken wiki) in the same response', async () => {
   const session = await openMcpSession(server.port);
   const folder = `wiki-${randomUUID().slice(0, 8)}`;
-  const docName = `${folder}/OVERVIEW`;
+  const docName = `${folder}/overview`;
   const content = [
     '# Wiki Overview',
     '',
@@ -504,14 +504,9 @@ test('bare-name wiki links are validated the way the editor navigates them', asy
   const plain = `${folder}/analysis`;
   const sourceDoc = `notes-${suffix}/index`;
 
+  mkdirSync(join(server.contentDir, folder), { recursive: true });
   for (const target of [dotted, plain]) {
-    await callTool(
-      server.port,
-      session,
-      'write',
-      { document: { path: target, content: '# Target\n\nBody.\n', position: 'replace' } },
-      server.contentDir,
-    );
+    writeFileSync(join(server.contentDir, `${target}.md`), '# Target\n\nBody.\n');
     await awaitFileWatcherIndexed(server, target);
   }
 
