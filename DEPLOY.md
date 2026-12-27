@@ -305,8 +305,9 @@ refused", and a server administrator enters a new one in the wiki list.
 
 Each wiki opens at `/w/<host key>/<owner>/<repo>/`, for example `/w/github/team/handbook/`, and
 runs in its own editor process, started when someone opens it (a few seconds) and stopped after 30
-minutes without use, once it is pushed and clean. Inside a wiki, the repository name in the header
-opens a menu of the person's wikis to switch between.
+minutes without use, once it is pushed and clean. To keep wikis running so that they open at once,
+set `GITQUIRE_WIKIS_KEPT_AWAKE` (see [Known limits](#known-limits)). Inside a wiki, the repository
+name in the header opens a menu of the person's wikis to switch between.
 
 ### Allowed owners
 
@@ -667,7 +668,7 @@ in the docs. The points below add details for running the server.
 | Setting | Meaning |
 | --- | --- |
 | `GITQUIRE_ACCESS_CHECK_SECONDS` | How long the front door keeps a person's access answer before asking the host again, 1 to 3600, default 300. Open live-editing connections are checked every minute, or at this interval when it is shorter, so a person who loses access is cut off within this time plus a minute. Shorter means more host calls. |
-| `GITQUIRE_WIKI_IDLE_MINUTES` | How long a wiki's process keeps running without use, default 30. It stops only once it is pushed and clean, and starts again on the next request. |
+| `GITQUIRE_WIKI_IDLE_MINUTES` | How long a wiki's process keeps running without use, default 30. It stops only once it is pushed and clean, and starts again on the next request. `GITQUIRE_WIKIS_KEPT_AWAKE` exempts wikis from this. |
 | `GITQUIRE_WIKIS_KEPT_AWAKE` | How many wikis stay awake however long nobody uses them, so that they open at once; 0 to 1000, default 0. With more wikis than this, the most recently visited ones stay awake. If it covers all your wikis, GitQuire also starts them when the server starts. A kept wiki still sleeps when memory runs short (see [Sizing](#sizing) for what each one needs). For one or two wikis on their own machine, set it to that number. |
 | `GITQUIRE_BRANCH_WATCH_SECONDS` | How often the front door asks the host whether a sleeping wiki's branch moved, at least 10, default 600. After a failed check a wiki is asked again after twice the time, up to two hours. |
 | `GITQUIRE_PROCESS_HEAP_MB` | Heap limit in MB for each wiki and draft process (Node's `--max-old-space-size`), 64 to 65536, default 256; `0` for no limit. Without a limit each process sizes its heap from the whole machine's memory and keeps garbage it has not collected yet. |
@@ -716,7 +717,7 @@ within 2 seconds.
 | Part | Meaning |
 | --- | --- |
 | Memory | What the container uses now (page cache it can give back is not counted), of its memory limit or, without one, the machine's memory. The line marks 80 %: above it, GitQuire puts wikis nobody has used for a minute to sleep and answers "busy" when it cannot make room (see [Sizing](#sizing)). The heap limit for each wiki and draft is `GITQUIRE_PROCESS_HEAP_MB`. |
-| Wikis | How many are **running**, **starting**, **asleep** (stopped after `GITQUIRE_WIKI_IDLE_MINUTES` without use; they start again when someone opens them) and **disconnected** (GitQuire lost access to the repository, or its owner left the allowed list; the table says why). |
+| Wikis | How many are **running**, **starting**, **asleep** (stopped after `GITQUIRE_WIKI_IDLE_MINUTES` without use, unless `GITQUIRE_WIKIS_KEPT_AWAKE` keeps them running; they start again when someone opens them) and **disconnected** (GitQuire lost access to the repository, or its owner left the allowed list; the table says why). |
 | Drafts | Drafts running now, and drafts open, in how many wikis. |
 | Busy answers | How often someone got "This server is busy. Try again in a minute." (an HTTP 503) today and in the last 7 days, and when last: a wiki or draft that could not start for lack of memory, or too many AI assistant sessions. More than a few a week means the server needs more memory or fewer wikis open at once. |
 | Data volume | Space used and free on `/data`. |
