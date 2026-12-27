@@ -811,7 +811,8 @@ To go back, put the old version in the `image:` line and repeat step 4. When the
 an upgrade changes files on the volume, restore the backup as well. Edits that were already pushed
 stay on the host.
 
-`docker compose exec gitquire gitquire --version` prints the version a running server has. An
+The Resources menu in a wiki (the question mark at the top right) shows the version, and
+`docker compose exec gitquire gitquire --version` prints it on the server. An
 image built from `main` between two releases reports the version of the last release.
 
 ### Settings that are refused
