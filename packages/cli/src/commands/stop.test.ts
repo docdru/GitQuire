@@ -9,6 +9,7 @@ import {
   isProcessAlive,
   lockFilePath,
   machineIdFilePath,
+  type ProcessLockMetadata,
 } from '@gitquire/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { LockState } from './lock-state.ts';
@@ -451,7 +452,10 @@ describe('runStop identity check at the signal', () => {
     clock: 'creation' as const,
   });
 
-  function lockState(status: 'alive' | 'foreign-host', owner: Record<string, string>): LockState {
+  function lockState(
+    status: 'alive' | 'foreign-host',
+    owner: Pick<ProcessLockMetadata, 'hostname'> & Partial<ProcessLockMetadata>,
+  ): LockState {
     return {
       status,
       lockPath,
@@ -486,6 +490,33 @@ describe('runStop identity check at the signal', () => {
     });
     return { outcome, killed, logs, errors, warnings };
   }
+
+  test('a pid reused after its container was replaced is not signalled, and clean, which refuses that lock, is not suggested', async () => {
+    const { outcome, killed, errors } = run(
+      lockState('foreign-host', {
+        hostname: 'replaced-container',
+        machineId: '6f1c2d4e-0000-4000-8000-000000000000',
+        processStart: { bootId: 'boot-a', startTicks: 5_000 },
+      }),
+      {
+        isAlive: () => true,
+        readProcessStart: () => ({
+          startedAtMs: Date.now(),
+          clock: 'boot-derived',
+          bootId: 'boot-a',
+          startTicks: 5_001,
+        }),
+      },
+    );
+
+    expect(await outcome).toEqual({ stopped: [], failed: [], hadTargets: true });
+    expect(killed).toEqual([]);
+    expect(errors).toEqual([
+      `Process 100 is no longer the server that wrote ${lockPath}; it was not signalled. ` +
+        'The lock was written on another machine or in a container that has since been replaced. ' +
+        'If that machine or container no longer runs, start GitQuire again and it replaces the stale lock.',
+    ]);
+  });
 
   test('a pid now held by a process started after the lock is reported stale and not signalled', async () => {
     const { outcome, killed, logs, errors } = run(thisMachine(), {

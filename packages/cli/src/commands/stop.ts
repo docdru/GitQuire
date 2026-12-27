@@ -288,7 +288,10 @@ export async function runStop(deps: RunStopDeps): Promise<StopOutcome> {
       case 'replaced':
         error(
           `Process ${target.pid} is no longer the server that wrote ${serverState.lockPath}; it was not signalled. ` +
-            `Run \`${currentCliCommandName()} clean\` to remove the stale lock.`,
+            (serverState.status === 'foreign-host'
+              ? 'The lock was written on another machine or in a container that has since been replaced. ' +
+                'If that machine or container no longer runs, start GitQuire again and it replaces the stale lock.'
+              : `Run \`${currentCliCommandName()} clean\` to remove the stale lock.`),
         );
         break;
       case 'unverified':
