@@ -61,6 +61,9 @@ msgstr "\"{docName}\" নেই।"
 msgid "\"{docName}\" took too long. Check your connection."
 msgstr "\"{docName}\" খুব বেশি সময় নিয়েছে। আপনার সংযোগ দেখুন।"
 
+msgid "“{existingName}” already exists, and the names are too alike to keep both."
+msgstr "“{existingName}” আগে থেকেই আছে, আর নাম দুটি এত কাছাকাছি যে একসঙ্গে রাখা যাবে না।"
+
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
@@ -69,6 +72,9 @@ msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" এখানে আগে থেকেই আছে"
+
+msgid "“As typed” keeps capitals and spaces and replaces only characters that break Windows or wiki links. Existing pages keep their names."
+msgstr "“যেমন লেখা হয়েছে” বড় হাতের অক্ষর ও ফাঁকা জায়গা রাখে এবং শুধু সেই অক্ষরগুলো বদলায় যা Windows বা উইকি লিংকে সমস্যা করে। বিদ্যমান পাতাগুলোর নাম একই থাকে।"
 
 msgid "\"frontmatter\" is a reserved property name"
 msgstr "\"frontmatter\" একটি সংরক্ষিত প্রপার্টি নাম"
@@ -1049,6 +1055,12 @@ msgstr "আপনি কি নিশ্চিত যে {itemName} মুছে
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "আপনি কি নিশ্চিত যে নির্বাচিত {targetCount}টি আইটেম মুছে ফেলতে চান? ফোল্ডার ও তার ভেতরের সব ফাইল মুছে যাবে। এই কাজ ফেরানো যাবে না।"
+
+msgid "As typed"
+msgstr "যেমন লেখা হয়েছে"
+
+msgid "As typed, no checks"
+msgstr "যেমন লেখা হয়েছে, যাচাই ছাড়া"
 
 msgid "Ascending"
 msgstr ""
@@ -2899,6 +2911,9 @@ msgstr "ক্রম বদলাতে ব্যর্থ"
 msgid "Failed to save content rules — {0}"
 msgstr "বিষয়বস্তুর নিয়ম সংরক্ষণ করতে ব্যর্থ — {0}"
 
+msgid "Failed to save the page name settings: {0}"
+msgstr "পাতার নামের সেটিংস সংরক্ষণ করা যায়নি: {0}"
+
 msgid "Failed to save the publishing settings: {0}"
 msgstr "প্রকাশের সেটিংস সংরক্ষণ করা যায়নি: {0}"
 
@@ -2976,6 +2991,9 @@ msgstr "ফাইলের নাম"
 
 msgid "File name (created in .gitquire/schemas/)"
 msgstr "ফাইলের নাম (.gitquire/schemas/-এ তৈরি হয়)"
+
+msgid "File name style"
+msgstr "ফাইলের নামের ধরন"
 
 msgid "File sidebar"
 msgstr "ফাইল সাইডবার"
@@ -3376,6 +3394,9 @@ msgstr "হটকি"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "অনুপস্থিত প্রজেক্ট-লোকাল ডকুমেন্ট, ফাইল ও ছবিগুলো সমস্যা, এডিটর ডায়াগনস্টিকস, অডিট এবং এজেন্ট টুলে কীভাবে রিপোর্ট করা হয়।"
+
+msgid "How new and renamed pages and folders are named as files."
+msgstr "নতুন ও নাম বদলানো পাতা ও ফোল্ডারের ফাইলের নাম কীভাবে রাখা হয়।"
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
@@ -3829,6 +3850,9 @@ msgstr ""
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "\"{docName}\"-এর সঙ্গে সংযোগ হারিয়েছে।"
+
+msgid "Lowercase with hyphens"
+msgstr "হাইফেনসহ ছোট হাতের অক্ষর"
 
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
@@ -4727,6 +4751,9 @@ msgstr ""
 msgid "Open or close visual-editor find."
 msgstr "দৃশ্য-সম্পাদকের খোঁজা খুলুন বা বন্ধ করুন।"
 
+msgid "Open page"
+msgstr "পাতা খুলুন"
+
 msgid "Open preview when agent edits"
 msgstr "এজেন্ট সম্পাদনা করলে প্রাকদর্শন খুলুন"
 
@@ -4864,6 +4891,12 @@ msgstr "পাতার লিংক"
 
 msgid "Page name"
 msgstr ""
+
+msgid "Page name settings not yet loaded. Try again in a moment."
+msgstr "পাতার নামের সেটিংস এখনও লোড হয়নি। একটু পরে আবার চেষ্টা করুন।"
+
+msgid "Page names"
+msgstr "পাতার নাম"
 
 msgid "Page not found"
 msgstr "পাতা পাওয়া যায়নি"
@@ -5671,6 +5704,9 @@ msgstr ""
 
 msgid "Saved as {saved}."
 msgstr ""
+
+msgid "Saved as <0>{name}</0>"
+msgstr "<0>{name}</0> নামে সংরক্ষিত হবে"
 
 msgid "Saved as <0>{slug}.md</0>"
 msgstr "<0>{slug}.md</0> হিসেবে সংরক্ষিত"

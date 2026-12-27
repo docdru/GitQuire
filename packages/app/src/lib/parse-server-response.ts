@@ -1,11 +1,12 @@
 import { t } from '@lingui/core/macro';
 import type { z } from 'zod';
+import { existingPathIn } from './gitquire/name-clash';
 import { parseApiError } from './parse-api-error.ts';
 
 export async function parseServerResponse(
   res: Response,
   fallbackErrorTitle: string,
-): Promise<{ ok: true; body: unknown } | { ok: false; title: string }> {
+): Promise<{ ok: true; body: unknown } | { ok: false; title: string; existingPath?: string }> {
   let body: unknown = null;
   let parseErr: unknown;
   try {
@@ -30,7 +31,12 @@ export async function parseServerResponse(
     const status = res.status;
     return { ok: false, title: t`Server error (HTTP ${status}): ${detail}` };
   }
-  return { ok: false, title: parseApiError(body) ?? fallbackErrorTitle };
+  const existingPath = existingPathIn(body);
+  return {
+    ok: false,
+    title: parseApiError(body) ?? fallbackErrorTitle,
+    ...(existingPath === undefined ? {} : { existingPath }),
+  };
 }
 
 export function parseSuccessOrWarn<TIn, TOut>(

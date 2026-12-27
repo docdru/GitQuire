@@ -61,6 +61,9 @@ msgstr "\"{docName}\" doesn't exist."
 msgid "\"{docName}\" took too long. Check your connection."
 msgstr "\"{docName}\" took too long. Check your connection."
 
+msgid "“{existingName}” already exists, and the names are too alike to keep both."
+msgstr "“{existingName}” already exists, and the names are too alike to keep both."
+
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
@@ -69,6 +72,9 @@ msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" already exists here"
+
+msgid "“As typed” keeps capitals and spaces and replaces only characters that break Windows or wiki links. Existing pages keep their names."
+msgstr "“As typed” keeps capitals and spaces and replaces only characters that break Windows or wiki links. Existing pages keep their names."
 
 msgid "\"frontmatter\" is a reserved property name"
 msgstr "\"frontmatter\" is a reserved property name"
@@ -1053,6 +1059,12 @@ msgstr "Are you sure you want to delete {itemName}? This action cannot be undone
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
+
+msgid "As typed"
+msgstr "As typed"
+
+msgid "As typed, no checks"
+msgstr "As typed, no checks"
 
 msgid "Ascending"
 msgstr "Ascending"
@@ -2903,6 +2915,9 @@ msgstr "Failed to reorder"
 msgid "Failed to save content rules — {0}"
 msgstr "Failed to save content rules — {0}"
 
+msgid "Failed to save the page name settings: {0}"
+msgstr "Failed to save the page name settings: {0}"
+
 msgid "Failed to save the publishing settings: {0}"
 msgstr "Failed to save the publishing settings: {0}"
 
@@ -2980,6 +2995,9 @@ msgstr "File name"
 
 msgid "File name (created in .gitquire/schemas/)"
 msgstr "File name (created in .gitquire/schemas/)"
+
+msgid "File name style"
+msgstr "File name style"
 
 msgid "File sidebar"
 msgstr "File sidebar"
@@ -3380,6 +3398,9 @@ msgstr "Hotkeys"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
+
+msgid "How new and renamed pages and folders are named as files."
+msgstr "How new and renamed pages and folders are named as files."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr "How often the server pulls changes from GitHub."
@@ -3833,6 +3854,9 @@ msgstr "Loom video player"
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "Lost connection to \"{docName}\"."
+
+msgid "Lowercase with hyphens"
+msgstr "Lowercase with hyphens"
 
 msgid "lucide:Lightbulb or 📘"
 msgstr "lucide:Lightbulb or 📘"
@@ -4731,6 +4755,9 @@ msgstr "Open or close the AI chat panel on the right."
 msgid "Open or close visual-editor find."
 msgstr "Open or close visual-editor find."
 
+msgid "Open page"
+msgstr "Open page"
+
 msgid "Open preview when agent edits"
 msgstr "Open preview when agent edits"
 
@@ -4868,6 +4895,12 @@ msgstr "Page link"
 
 msgid "Page name"
 msgstr "Page name"
+
+msgid "Page name settings not yet loaded. Try again in a moment."
+msgstr "Page name settings not yet loaded. Try again in a moment."
+
+msgid "Page names"
+msgstr "Page names"
 
 msgid "Page not found"
 msgstr "Page not found"
@@ -5675,6 +5708,9 @@ msgstr "Saved as {docName}.md"
 
 msgid "Saved as {saved}."
 msgstr "Saved as {saved}."
+
+msgid "Saved as <0>{name}</0>"
+msgstr "Saved as <0>{name}</0>"
 
 msgid "Saved as <0>{slug}.md</0>"
 msgstr "Saved as <0>{slug}.md</0>"

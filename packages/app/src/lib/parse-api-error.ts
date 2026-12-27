@@ -1,3 +1,5 @@
+import { existingPathIn, nameClashMessage } from './gitquire/name-clash';
+
 interface RfcProblemBody {
   type?: unknown;
   contentControlAdmission?: unknown;
@@ -7,6 +9,8 @@ interface RfcProblemBody {
 
 export function parseApiError(body: unknown, includeDetail = false): string | undefined {
   if (body === null || typeof body !== 'object') return undefined;
+  const existingPath = existingPathIn(body);
+  if (existingPath !== undefined) return nameClashMessage(existingPath);
   const candidate = body as RfcProblemBody;
   if (typeof candidate.title === 'string' && candidate.title.length > 0) {
     if (

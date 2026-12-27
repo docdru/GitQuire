@@ -27,12 +27,15 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { SavedAs } from '@/gitquire-names/SavedAsHint';
 import {
   type FolderConfigHandle,
   type TemplateMenuEntry,
   useFolderConfig,
 } from '@/hooks/use-folder-config';
 import { createPageRequest, openCreatedPage } from '@/lib/create-page-request';
+import { existingPageHash } from '@/lib/gitquire/name-clash';
+import { changedName, useNamingRule } from '@/lib/gitquire/naming';
 import {
   isEditableShortcutTarget,
   matchesKeyboardShortcut,
@@ -144,9 +147,13 @@ export function NewItemDialog({
   const [selectedTemplate, setSelectedTemplate] = useState<string>(BLANK_TEMPLATE_VALUE);
   const [templateUserPicked, setTemplateUserPicked] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [clashHash, setClashHash] = useState<string | undefined>(undefined);
   const [busy, setBusy] = useState(false);
+  const namingRule = useNamingRule(open);
   const [errorField, setErrorField] = useState<'folder' | 'file' | 'form' | null>(null);
   const errorId = useId();
+  const savedFileId = useId();
+  const savedFolderId = useId();
   const folderInputId = useId();
   const fileInputId = useId();
   const templatePickerLabelId = useId();
@@ -166,7 +173,7 @@ export function NewItemDialog({
       );
       setTemplateUserPicked(false);
       setTemplatePickerOpen(false);
-      setFileName(kind === 'file' ? (suggestedName ?? 'untitled') : 'index');
+      setFileName(kind === 'file' ? (suggestedName ?? 'Untitled') : 'index');
     }
   }, [open, kind, suggestedName, initialTemplate]);
 
@@ -199,6 +206,13 @@ export function NewItemDialog({
     setFileName(next);
     setError(null);
   }
+
+  const typedFile = fileName.trim();
+  const savedFile =
+    typedFile === ''
+      ? undefined
+      : changedName(detectExtension(typedFile) ? typedFile : `${typedFile}.md`, true, namingRule);
+  const savedFolder = kind === 'folder' ? changedName(folderName, false, namingRule) : undefined;
 
   function composePath(): string {
     return composeNewItemPath({
@@ -238,6 +252,7 @@ export function NewItemDialog({
 
     setBusy(true);
     setError(null);
+    setClashHash(undefined);
     setErrorField(null);
     const path = composePath();
     const templateParam =
@@ -246,6 +261,7 @@ export function NewItemDialog({
     setBusy(false);
     if (!result.ok) {
       setError(result.error);
+      setClashHash(existingPageHash(result.existingPath));
       setErrorField('form');
       return;
     }
@@ -316,7 +332,9 @@ export function NewItemDialog({
                 placeholder="folder-name"
                 autoFocus
                 aria-describedby={
-                  error && (errorField === 'folder' || errorField === 'form') ? errorId : undefined
+                  error && (errorField === 'folder' || errorField === 'form')
+                    ? errorId
+                    : savedFolder && savedFolderId
                 }
                 aria-invalid={
                   error && (errorField === 'folder' || errorField === 'form') ? true : undefined
@@ -335,6 +353,11 @@ export function NewItemDialog({
                   }
                 }}
               />
+              {savedFolder !== undefined && (
+                <p id={savedFolderId} className="text-1sm text-muted-foreground">
+                  <SavedAs name={savedFolder} />
+                </p>
+              )}
             </div>
           )}
           <div className="flex flex-col gap-2">
@@ -349,7 +372,9 @@ export function NewItemDialog({
               placeholder="my-note"
               autoFocus={kind === 'file'}
               aria-describedby={
-                error && (errorField === 'file' || errorField === 'form') ? errorId : undefined
+                error && (errorField === 'file' || errorField === 'form')
+                  ? errorId
+                  : savedFile && savedFileId
               }
               aria-invalid={
                 error && (errorField === 'file' || errorField === 'form') ? true : undefined
@@ -359,9 +384,26 @@ export function NewItemDialog({
                 if (e.key === 'Enter' && !isSubmitDisabled) void handleCreate();
               }}
             />
+            {savedFile !== undefined && (
+              <p id={savedFileId} className="text-1sm text-muted-foreground">
+                <SavedAs name={savedFile} />
+              </p>
+            )}
             {error && (
               <p id={errorId} role="alert" className="text-1sm text-destructive">
                 {error}
+                {clashHash !== undefined && (
+                  <>
+                    {' '}
+                    <a
+                      href={clashHash}
+                      className="underline underline-offset-2"
+                      onClick={() => onOpenChange(false)}
+                    >
+                      <Trans>Open page</Trans>
+                    </a>
+                  </>
+                )}
               </p>
             )}
           </div>

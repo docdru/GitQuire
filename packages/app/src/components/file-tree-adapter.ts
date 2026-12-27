@@ -14,6 +14,7 @@ import {
   isDocumentEntry,
   isFolderEntry,
 } from '@/components/file-tree-utils';
+import { nextFreeName } from '@/lib/gitquire/naming';
 import { GQ_SIDEBAR_DRAG_MIME } from '@/lib/sidebar-drag';
 
 const DEFAULT_TREE_EXTENSION = '.md';
@@ -296,22 +297,15 @@ export function createTreePlaceholder(
   existingTreePaths: readonly string[],
 ): { addPath: string; renamePath: string } {
   const parent = folderPathToTreeDirectoryPath(parentFolderPath);
-  const existing = new Set(existingTreePaths);
-  for (let i = 0; i < 100; i++) {
-    const suffix = i === 0 ? '' : ` ${i + 1}`;
-    if (kind === 'file') {
-      const candidate = `${parent}Untitled${suffix}${DEFAULT_TREE_EXTENSION}`;
-      if (!existing.has(candidate)) return { addPath: candidate, renamePath: candidate };
-      continue;
-    }
-
-    const directory = `${parent}New Folder${suffix}/`;
-    if (!existing.has(directory)) {
-      return { addPath: directory, renamePath: directory };
-    }
-  }
-
-  throw new Error('Could not allocate a unique tree placeholder');
+  const siblings = existingTreePaths
+    .filter((path) => path.startsWith(parent) && path.endsWith('/') === (kind === 'folder'))
+    .map((path) => path.slice(parent.length).replace(/\/$/, ''))
+    .map((name) => (kind === 'file' ? name.replace(TREE_EXTENSION_PATTERN, '') : name));
+  const path =
+    kind === 'file'
+      ? `${parent}${nextFreeName('Untitled', siblings)}${DEFAULT_TREE_EXTENSION}`
+      : `${parent}${nextFreeName('New Folder', siblings)}/`;
+  return { addPath: path, renamePath: path };
 }
 
 export function createPagePathFromTreeDestination(

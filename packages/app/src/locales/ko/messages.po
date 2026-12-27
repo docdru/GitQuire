@@ -61,6 +61,9 @@ msgstr "\"{docName}\" 문서가 존재하지 않습니다."
 msgid "\"{docName}\" took too long. Check your connection."
 msgstr "\"{docName}\" 문서를 여는 데 너무 오래 걸렸습니다. 연결을 확인하세요."
 
+msgid "“{existingName}” already exists, and the names are too alike to keep both."
+msgstr "“{existingName}”이(가) 이미 있으며, 두 이름이 너무 비슷해 함께 둘 수 없습니다."
+
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
@@ -69,6 +72,9 @@ msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "여기에 \"{trimmed}\"이 이미 있습니다"
+
+msgid "“As typed” keeps capitals and spaces and replaces only characters that break Windows or wiki links. Existing pages keep their names."
+msgstr "“입력한 그대로”는 대문자와 공백을 유지하고 Windows나 위키 링크에서 문제가 되는 문자만 바꿉니다. 기존 페이지의 이름은 그대로 유지됩니다."
 
 msgid "\"frontmatter\" is a reserved property name"
 msgstr "\"frontmatter\"는 예약된 속성 이름입니다"
@@ -1053,6 +1059,12 @@ msgstr "{itemName}을 삭제하시겠습니까? 이 작업은 취소할 수 없�
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "선택한 {targetCount}개 항목을 삭제하시겠습니까? 폴더와 내부의 모든 파일도 삭제됩니다. 이 작업은 취소할 수 없습니다."
+
+msgid "As typed"
+msgstr "입력한 그대로"
+
+msgid "As typed, no checks"
+msgstr "입력한 그대로, 검사 안 함"
 
 msgid "Ascending"
 msgstr ""
@@ -2903,6 +2915,9 @@ msgstr "순서 변경 실패"
 msgid "Failed to save content rules — {0}"
 msgstr "콘텐츠 규칙을 저장하지 못했습니다: {0}"
 
+msgid "Failed to save the page name settings: {0}"
+msgstr "페이지 이름 설정을 저장하지 못했습니다: {0}"
+
 msgid "Failed to save the publishing settings: {0}"
 msgstr "게시 설정을 저장하지 못했습니다: {0}"
 
@@ -2980,6 +2995,9 @@ msgstr "파일 이름"
 
 msgid "File name (created in .gitquire/schemas/)"
 msgstr "파일 이름 (.gitquire/schemas/에 생성됨)"
+
+msgid "File name style"
+msgstr "파일 이름 형식"
 
 msgid "File sidebar"
 msgstr "파일 사이드바"
@@ -3380,6 +3398,9 @@ msgstr "단축키"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "프로젝트 로컬 문서, 파일, 이미지의 누락을 Problems, 편집기 진단, 감사, 에이전트 도구에서 보고하는 방식을 설정합니다."
+
+msgid "How new and renamed pages and folders are named as files."
+msgstr "새로 만들거나 이름을 바꾼 페이지와 폴더의 파일 이름을 정하는 방식입니다."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
@@ -3833,6 +3854,9 @@ msgstr ""
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "\"{docName}\" 연결이 끊겼습니다."
+
+msgid "Lowercase with hyphens"
+msgstr "소문자와 하이픈"
 
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
@@ -4731,6 +4755,9 @@ msgstr ""
 msgid "Open or close visual-editor find."
 msgstr "비주얼 편집기 찾기를 열거나 닫습니다."
 
+msgid "Open page"
+msgstr "페이지 열기"
+
 msgid "Open preview when agent edits"
 msgstr "에이전트가 편집할 때 미리보기를 엽니다."
 
@@ -4868,6 +4895,12 @@ msgstr "페이지 링크"
 
 msgid "Page name"
 msgstr ""
+
+msgid "Page name settings not yet loaded. Try again in a moment."
+msgstr "페이지 이름 설정을 아직 불러오지 못했습니다. 잠시 후 다시 시도하세요."
+
+msgid "Page names"
+msgstr "페이지 이름"
 
 msgid "Page not found"
 msgstr "페이지를 찾을 수 없습니다"
@@ -5675,6 +5708,9 @@ msgstr ""
 
 msgid "Saved as {saved}."
 msgstr ""
+
+msgid "Saved as <0>{name}</0>"
+msgstr "<0>{name}</0>(으)로 저장됨"
 
 msgid "Saved as <0>{slug}.md</0>"
 msgstr "<0>{slug}.md</0>로 저장됨"

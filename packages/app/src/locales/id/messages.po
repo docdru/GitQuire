@@ -61,6 +61,9 @@ msgstr "\"{docName}\" tidak ada."
 msgid "\"{docName}\" took too long. Check your connection."
 msgstr "\"{docName}\" terlalu lama. Periksa koneksi Anda."
 
+msgid "“{existingName}” already exists, and the names are too alike to keep both."
+msgstr "“{existingName}” sudah ada, dan kedua nama terlalu mirip untuk disimpan bersama."
+
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
@@ -69,6 +72,9 @@ msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" sudah ada di sini"
+
+msgid "“As typed” keeps capitals and spaces and replaces only characters that break Windows or wiki links. Existing pages keep their names."
+msgstr "“Seperti yang diketik” mempertahankan huruf besar dan spasi serta hanya mengganti karakter yang bermasalah di Windows atau tautan wiki. Halaman yang sudah ada tetap memakai namanya."
 
 msgid "\"frontmatter\" is a reserved property name"
 msgstr "\"frontmatter\" adalah nama properti yang dicadangkan"
@@ -1049,6 +1055,12 @@ msgstr "Yakin ingin menghapus {itemName}? Tindakan ini tidak bisa dibatalkan."
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Yakin ingin menghapus {targetCount} item terpilih? Folder dan semua berkas di dalamnya akan dihapus. Tindakan ini tidak bisa dibatalkan."
+
+msgid "As typed"
+msgstr "Seperti yang diketik"
+
+msgid "As typed, no checks"
+msgstr "Seperti yang diketik, tanpa pemeriksaan"
 
 msgid "Ascending"
 msgstr ""
@@ -2899,6 +2911,9 @@ msgstr "Gagal menata ulang"
 msgid "Failed to save content rules — {0}"
 msgstr "Gagal menyimpan aturan konten — {0}"
 
+msgid "Failed to save the page name settings: {0}"
+msgstr "Gagal menyimpan pengaturan nama halaman: {0}"
+
 msgid "Failed to save the publishing settings: {0}"
 msgstr "Gagal menyimpan pengaturan penerbitan: {0}"
 
@@ -2976,6 +2991,9 @@ msgstr "Nama berkas"
 
 msgid "File name (created in .gitquire/schemas/)"
 msgstr "Nama berkas (dibuat di .gitquire/schemas/)"
+
+msgid "File name style"
+msgstr "Gaya nama file"
 
 msgid "File sidebar"
 msgstr "Bilah sisi berkas"
@@ -3376,6 +3394,9 @@ msgstr "Tombol pintas"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "Cara dokumen, file, dan gambar lokal proyek yang hilang dilaporkan di Masalah, diagnostik editor, audit, dan alat agen."
+
+msgid "How new and renamed pages and folders are named as files."
+msgstr "Cara file halaman dan folder yang baru atau diganti namanya diberi nama."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
@@ -3829,6 +3850,9 @@ msgstr ""
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "Koneksi ke \"{docName}\" terputus."
+
+msgid "Lowercase with hyphens"
+msgstr "Huruf kecil dengan tanda hubung"
 
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
@@ -4727,6 +4751,9 @@ msgstr ""
 msgid "Open or close visual-editor find."
 msgstr "Membuka atau menutup pencarian penyunting visual."
 
+msgid "Open page"
+msgstr "Buka halaman"
+
 msgid "Open preview when agent edits"
 msgstr "Buka pratinjau saat agen menyunting"
 
@@ -4864,6 +4891,12 @@ msgstr "Tautan halaman"
 
 msgid "Page name"
 msgstr ""
+
+msgid "Page name settings not yet loaded. Try again in a moment."
+msgstr "Pengaturan nama halaman belum dimuat. Coba lagi sebentar lagi."
+
+msgid "Page names"
+msgstr "Nama halaman"
 
 msgid "Page not found"
 msgstr "Halaman tidak ditemukan"
@@ -5671,6 +5704,9 @@ msgstr ""
 
 msgid "Saved as {saved}."
 msgstr ""
+
+msgid "Saved as <0>{name}</0>"
+msgstr "Disimpan sebagai <0>{name}</0>"
 
 msgid "Saved as <0>{slug}.md</0>"
 msgstr "Disimpan sebagai <0>{slug}.md</0>"

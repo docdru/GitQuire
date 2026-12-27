@@ -3,12 +3,13 @@ import { t } from '@lingui/core/macro';
 import { emitDocumentsChanged } from '@/lib/documents-events';
 import { parseServerResponse } from '@/lib/parse-server-response';
 import { hashFromDocName } from './doc-hash';
+import { nextFreeName } from './gitquire/naming';
 
 export async function createPageRequest(args: {
   path: string;
   template?: string;
   kind: 'file' | 'folder';
-}): Promise<{ ok: true; docName: string } | { ok: false; error: string }> {
+}): Promise<{ ok: true; docName: string } | { ok: false; error: string; existingPath?: string }> {
   const requestBody: { path: string; template?: string } = { path: args.path };
   if (args.template !== undefined) requestBody.template = args.template;
 
@@ -20,7 +21,10 @@ export async function createPageRequest(args: {
     });
     const status = res.status;
     const parsed = await parseServerResponse(res, t`Server error (HTTP ${status})`);
-    if (!parsed.ok) return { ok: false, error: parsed.title };
+    if (!parsed.ok) {
+      const { title, existingPath } = parsed;
+      return { ok: false, error: title, ...(existingPath === undefined ? {} : { existingPath }) };
+    }
     const success = CreatePageSuccessSchema.safeParse(parsed.body);
     if (!success.success) {
       return {
@@ -43,8 +47,8 @@ export function openCreatedPage(docName: string, addPage: (docName: string) => v
 
 export function nextUntitledDocName(dir: string, takenDocNames: ReadonlySet<string>): string {
   const prefix = dir ? `${dir}/` : '';
-  for (let n = 1; ; n++) {
-    const candidate = `${prefix}untitled${n === 1 ? '' : `-${n}`}`;
-    if (!takenDocNames.has(candidate)) return candidate;
-  }
+  const siblings = [...takenDocNames]
+    .filter((docName) => docName.startsWith(prefix))
+    .map((docName) => docName.slice(prefix.length));
+  return `${prefix}${nextFreeName('Untitled', siblings)}`;
 }

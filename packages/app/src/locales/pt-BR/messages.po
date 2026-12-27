@@ -61,6 +61,9 @@ msgstr "\"{docName}\" não existe."
 msgid "\"{docName}\" took too long. Check your connection."
 msgstr "\"{docName}\" demorou demais. Verifique sua conexão."
 
+msgid "“{existingName}” already exists, and the names are too alike to keep both."
+msgstr "“{existingName}” já existe, e os nomes são parecidos demais para manter os dois."
+
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
@@ -69,6 +72,9 @@ msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "\"{trimmed}\" já existe aqui"
+
+msgid "“As typed” keeps capitals and spaces and replaces only characters that break Windows or wiki links. Existing pages keep their names."
+msgstr "“Como digitado” mantém maiúsculas e espaços e substitui apenas os caracteres que causam problemas no Windows ou em links wiki. As páginas existentes mantêm seus nomes."
 
 msgid "\"frontmatter\" is a reserved property name"
 msgstr "\"frontmatter\" é um nome de propriedade reservado"
@@ -1049,6 +1055,12 @@ msgstr "Tem certeza de que quer excluir {itemName}? Esta ação não pode ser de
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Tem certeza de que quer excluir os {targetCount} itens selecionados? As pastas e todos os arquivos dentro delas serão excluídos. Esta ação não pode ser desfeita."
+
+msgid "As typed"
+msgstr "Como digitado"
+
+msgid "As typed, no checks"
+msgstr "Como digitado, sem verificações"
 
 msgid "Ascending"
 msgstr ""
@@ -2899,6 +2911,9 @@ msgstr "Falha ao reordenar"
 msgid "Failed to save content rules — {0}"
 msgstr "Falha ao salvar as regras de conteúdo — {0}"
 
+msgid "Failed to save the page name settings: {0}"
+msgstr "Falha ao salvar as configurações de nomes de página: {0}"
+
 msgid "Failed to save the publishing settings: {0}"
 msgstr "Falha ao salvar as configurações de publicação: {0}"
 
@@ -2976,6 +2991,9 @@ msgstr "Nome do arquivo"
 
 msgid "File name (created in .gitquire/schemas/)"
 msgstr "Nome do arquivo (criado em .gitquire/schemas/)"
+
+msgid "File name style"
+msgstr "Estilo dos nomes de arquivo"
 
 msgid "File sidebar"
 msgstr "Barra lateral de arquivos"
@@ -3376,6 +3394,9 @@ msgstr "Atalhos de teclado"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "Como documentos, arquivos e imagens locais do projeto ausentes são informados em Problemas, diagnósticos do editor, auditorias e ferramentas de agente."
+
+msgid "How new and renamed pages and folders are named as files."
+msgstr "Como são nomeados os arquivos de páginas e pastas novas ou renomeadas."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
@@ -3829,6 +3850,9 @@ msgstr ""
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "A conexão com \"{docName}\" foi perdida."
+
+msgid "Lowercase with hyphens"
+msgstr "Minúsculas com hifens"
 
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
@@ -4727,6 +4751,9 @@ msgstr ""
 msgid "Open or close visual-editor find."
 msgstr "Abre ou fecha a busca do editor visual."
 
+msgid "Open page"
+msgstr "Abrir página"
+
 msgid "Open preview when agent edits"
 msgstr "Abrir a pré-visualização quando o agente editar"
 
@@ -4864,6 +4891,12 @@ msgstr "Link para página"
 
 msgid "Page name"
 msgstr ""
+
+msgid "Page name settings not yet loaded. Try again in a moment."
+msgstr "As configurações de nomes de página ainda não foram carregadas. Tente de novo em instantes."
+
+msgid "Page names"
+msgstr "Nomes das páginas"
 
 msgid "Page not found"
 msgstr "Página não encontrada"
@@ -5671,6 +5704,9 @@ msgstr ""
 
 msgid "Saved as {saved}."
 msgstr ""
+
+msgid "Saved as <0>{name}</0>"
+msgstr "Salvo como <0>{name}</0>"
 
 msgid "Saved as <0>{slug}.md</0>"
 msgstr "Salvo como <0>{slug}.md</0>"

@@ -61,6 +61,9 @@ msgstr "« {docName} » n'existe pas."
 msgid "\"{docName}\" took too long. Check your connection."
 msgstr "« {docName} » a pris trop de temps. Vérifiez votre connexion."
 
+msgid "“{existingName}” already exists, and the names are too alike to keep both."
+msgstr "« {existingName} » existe déjà, et les noms se ressemblent trop pour garder les deux."
+
 msgid "\"{name}\""
 msgstr "« {name} »"
 
@@ -69,6 +72,9 @@ msgstr "« {quote} »"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "« {trimmed} » existe déjà ici"
+
+msgid "“As typed” keeps capitals and spaces and replaces only characters that break Windows or wiki links. Existing pages keep their names."
+msgstr "« Tel que saisi » conserve les majuscules et les espaces et ne remplace que les caractères qui posent problème sous Windows ou dans les liens wiki. Les pages existantes gardent leur nom."
 
 msgid "\"frontmatter\" is a reserved property name"
 msgstr "« frontmatter » est un nom de propriété réservé"
@@ -1053,6 +1059,12 @@ msgstr "Voulez-vous vraiment supprimer {itemName} ? Cette action est irréversib
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "Voulez-vous vraiment supprimer les {targetCount} éléments sélectionnés ? Les dossiers et tous les fichiers qu'ils contiennent seront supprimés. Cette action est irréversible."
+
+msgid "As typed"
+msgstr "Tel que saisi"
+
+msgid "As typed, no checks"
+msgstr "Tel que saisi, sans vérification"
 
 msgid "Ascending"
 msgstr ""
@@ -2903,6 +2915,9 @@ msgstr "Échec de la réorganisation"
 msgid "Failed to save content rules — {0}"
 msgstr "Échec de l'enregistrement des règles de contenu — {0}"
 
+msgid "Failed to save the page name settings: {0}"
+msgstr "Échec de l'enregistrement des réglages des noms de page : {0}"
+
 msgid "Failed to save the publishing settings: {0}"
 msgstr "Échec de l'enregistrement des réglages de publication : {0}"
 
@@ -2980,6 +2995,9 @@ msgstr "Nom du fichier"
 
 msgid "File name (created in .gitquire/schemas/)"
 msgstr "Nom du fichier (créé dans .gitquire/schemas/)"
+
+msgid "File name style"
+msgstr "Style des noms de fichier"
 
 msgid "File sidebar"
 msgstr "Barre latérale des fichiers"
@@ -3380,6 +3398,9 @@ msgstr "Raccourcis clavier"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "Comment les documents, fichiers et images locaux au projet manquants sont signalés dans Problèmes, les diagnostics de l’éditeur, les audits et les outils d’agent."
+
+msgid "How new and renamed pages and folders are named as files."
+msgstr "Comment sont nommés les fichiers des pages et dossiers nouveaux ou renommés."
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
@@ -3833,6 +3854,9 @@ msgstr ""
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "Connexion perdue avec « {docName} »."
+
+msgid "Lowercase with hyphens"
+msgstr "Minuscules avec traits d'union"
 
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
@@ -4731,6 +4755,9 @@ msgstr ""
 msgid "Open or close visual-editor find."
 msgstr "Ouvre ou ferme la recherche de l'éditeur visuel."
 
+msgid "Open page"
+msgstr "Ouvrir la page"
+
 msgid "Open preview when agent edits"
 msgstr "Ouvrir l'aperçu quand l'agent modifie"
 
@@ -4868,6 +4895,12 @@ msgstr "Lien de page"
 
 msgid "Page name"
 msgstr ""
+
+msgid "Page name settings not yet loaded. Try again in a moment."
+msgstr "Les réglages des noms de page ne sont pas encore chargés. Réessayez dans un instant."
+
+msgid "Page names"
+msgstr "Noms des pages"
 
 msgid "Page not found"
 msgstr "Page introuvable"
@@ -5675,6 +5708,9 @@ msgstr ""
 
 msgid "Saved as {saved}."
 msgstr ""
+
+msgid "Saved as <0>{name}</0>"
+msgstr "Enregistré sous <0>{name}</0>"
 
 msgid "Saved as <0>{slug}.md</0>"
 msgstr "Enregistré sous <0>{slug}.md</0>"

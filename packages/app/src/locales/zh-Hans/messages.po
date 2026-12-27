@@ -61,6 +61,9 @@ msgstr "“{docName}”不存在。"
 msgid "\"{docName}\" took too long. Check your connection."
 msgstr "“{docName}”耗时过长。请检查你的网络连接。"
 
+msgid "“{existingName}” already exists, and the names are too alike to keep both."
+msgstr "“{existingName}”已存在，两个名称过于相似，无法同时保留。"
+
 msgid "\"{name}\""
 msgstr "“{name}”"
 
@@ -69,6 +72,9 @@ msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "“{trimmed}”在这里已存在"
+
+msgid "“As typed” keeps capitals and spaces and replaces only characters that break Windows or wiki links. Existing pages keep their names."
+msgstr "“按输入内容”会保留大写字母和空格，只替换在 Windows 或维基链接中会出问题的字符。现有页面的名称保持不变。"
 
 msgid "\"frontmatter\" is a reserved property name"
 msgstr "“frontmatter”是保留的属性名"
@@ -1053,6 +1059,12 @@ msgstr "确定要删除 {itemName} 吗？此操作无法撤销。"
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "确定要删除选中的 {targetCount} 个项目吗？文件夹及其中的所有文件都会被删除。此操作无法撤销。"
+
+msgid "As typed"
+msgstr "按输入内容"
+
+msgid "As typed, no checks"
+msgstr "按输入内容，不做检查"
 
 msgid "Ascending"
 msgstr ""
@@ -2903,6 +2915,9 @@ msgstr "重新排序失败"
 msgid "Failed to save content rules — {0}"
 msgstr "保存内容规则失败——{0}"
 
+msgid "Failed to save the page name settings: {0}"
+msgstr "无法保存页面名称设置：{0}"
+
 msgid "Failed to save the publishing settings: {0}"
 msgstr "无法保存发布设置：{0}"
 
@@ -2980,6 +2995,9 @@ msgstr "文件名"
 
 msgid "File name (created in .gitquire/schemas/)"
 msgstr "文件名（创建在 .gitquire/schemas/ 中）"
+
+msgid "File name style"
+msgstr "文件名样式"
 
 msgid "File sidebar"
 msgstr "文件侧边栏"
@@ -3380,6 +3398,9 @@ msgstr "快捷键"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "如何在“问题”、编辑器诊断、审计和代理工具中报告缺失的项目本地文档、文件和图像。"
+
+msgid "How new and renamed pages and folders are named as files."
+msgstr "新建和重命名的页面与文件夹如何命名文件。"
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
@@ -3833,6 +3854,9 @@ msgstr ""
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "与“{docName}”的连接已断开。"
+
+msgid "Lowercase with hyphens"
+msgstr "小写并用连字符连接"
 
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
@@ -4731,6 +4755,9 @@ msgstr ""
 msgid "Open or close visual-editor find."
 msgstr "打开或关闭可视化编辑器的查找。"
 
+msgid "Open page"
+msgstr "打开页面"
+
 msgid "Open preview when agent edits"
 msgstr "智能体编辑时打开预览"
 
@@ -4868,6 +4895,12 @@ msgstr "页面链接"
 
 msgid "Page name"
 msgstr ""
+
+msgid "Page name settings not yet loaded. Try again in a moment."
+msgstr "页面名称设置尚未加载。请稍后再试。"
+
+msgid "Page names"
+msgstr "页面名称"
 
 msgid "Page not found"
 msgstr "找不到页面"
@@ -5675,6 +5708,9 @@ msgstr ""
 
 msgid "Saved as {saved}."
 msgstr ""
+
+msgid "Saved as <0>{name}</0>"
+msgstr "保存为 <0>{name}</0>"
 
 msgid "Saved as <0>{slug}.md</0>"
 msgstr "已保存为 <0>{slug}.md</0>"

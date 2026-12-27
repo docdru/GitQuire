@@ -61,6 +61,9 @@ msgstr "«{docName}» موجود نہیں ہے۔"
 msgid "\"{docName}\" took too long. Check your connection."
 msgstr "«{docName}» میں بہت زیادہ وقت لگا۔ اپنا کنکشن دیکھیں۔"
 
+msgid "“{existingName}” already exists, and the names are too alike to keep both."
+msgstr "“{existingName}” پہلے سے موجود ہے، اور دونوں نام اتنے ملتے جلتے ہیں کہ ساتھ نہیں رکھے جا سکتے۔"
+
 msgid "\"{name}\""
 msgstr "«{name}»"
 
@@ -69,6 +72,9 @@ msgstr "“{quote}”"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "«{trimmed}» یہاں پہلے سے موجود ہے"
+
+msgid "“As typed” keeps capitals and spaces and replaces only characters that break Windows or wiki links. Existing pages keep their names."
+msgstr "“جیسا ٹائپ کیا گیا” بڑے حروف اور خالی جگہیں برقرار رکھتا ہے اور صرف وہ حروف بدلتا ہے جو Windows یا وکی لنک میں مسئلہ پیدا کرتے ہیں۔ موجودہ صفحات کے نام وہی رہتے ہیں۔"
 
 msgid "\"frontmatter\" is a reserved property name"
 msgstr "«frontmatter» ایک محفوظ خصوصیت کا نام ہے"
@@ -1053,6 +1059,12 @@ msgstr "کیا آپ واقعی {itemName} حذف کرنا چاہتے ہیں؟ ی
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "کیا آپ واقعی {targetCount} منتخب آئٹمز حذف کرنا چاہتے ہیں؟ فولڈرز اور ان کے اندر کی تمام فائلیں حذف ہو جائیں گی۔ یہ عمل واپس نہیں لیا جا سکتا۔"
+
+msgid "As typed"
+msgstr "جیسا ٹائپ کیا گیا"
+
+msgid "As typed, no checks"
+msgstr "جیسا ٹائپ کیا گیا، بغیر جانچ"
 
 msgid "Ascending"
 msgstr ""
@@ -2903,6 +2915,9 @@ msgstr "ترتیب نہیں بدلی جا سکی"
 msgid "Failed to save content rules — {0}"
 msgstr "مواد کے قواعد محفوظ نہیں ہو سکے — {0}"
 
+msgid "Failed to save the page name settings: {0}"
+msgstr "صفحات کے ناموں کی ترتیبات محفوظ نہیں ہو سکیں: {0}"
+
 msgid "Failed to save the publishing settings: {0}"
 msgstr "اشاعت کی ترتیبات محفوظ نہیں ہو سکیں: {0}"
 
@@ -2980,6 +2995,9 @@ msgstr "فائل کا نام"
 
 msgid "File name (created in .gitquire/schemas/)"
 msgstr "فائل کا نام (‎.gitquire/schemas/ میں بنتی ہے)"
+
+msgid "File name style"
+msgstr "فائل کے نام کا انداز"
 
 msgid "File sidebar"
 msgstr "فائل سائیڈ بار"
@@ -3380,6 +3398,9 @@ msgstr "شارٹ کٹ کلیدیں"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "گم شدہ پروجیکٹ-لوکل دستاویزات، فائلوں اور تصاویر کو مسائل، ایڈیٹر تشخیصات، آڈٹس اور ایجنٹ ٹولز میں کیسے رپورٹ کیا جاتا ہے۔"
+
+msgid "How new and renamed pages and folders are named as files."
+msgstr "نئے اور نام بدلے گئے صفحات اور فولڈرز کی فائلوں کے نام کیسے رکھے جاتے ہیں۔"
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
@@ -3833,6 +3854,9 @@ msgstr ""
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "«{docName}» سے رابطہ ختم ہو گیا۔"
+
+msgid "Lowercase with hyphens"
+msgstr "ہائفن کے ساتھ چھوٹے حروف"
 
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
@@ -4731,6 +4755,9 @@ msgstr ""
 msgid "Open or close visual-editor find."
 msgstr "بصری ایڈیٹر کی تلاش کھولیں یا بند کریں۔"
 
+msgid "Open page"
+msgstr "صفحہ کھولیں"
+
 msgid "Open preview when agent edits"
 msgstr "ایجنٹ کی ترمیم پر پیش منظر کھولیں"
 
@@ -4868,6 +4895,12 @@ msgstr "صفحے کا لنک"
 
 msgid "Page name"
 msgstr ""
+
+msgid "Page name settings not yet loaded. Try again in a moment."
+msgstr "صفحات کے ناموں کی ترتیبات ابھی لوڈ نہیں ہوئیں۔ تھوڑی دیر میں دوبارہ کوشش کریں۔"
+
+msgid "Page names"
+msgstr "صفحات کے نام"
 
 msgid "Page not found"
 msgstr "صفحہ نہیں ملا"
@@ -5675,6 +5708,9 @@ msgstr ""
 
 msgid "Saved as {saved}."
 msgstr ""
+
+msgid "Saved as <0>{name}</0>"
+msgstr "<0>{name}</0> کے طور پر محفوظ ہوگا"
 
 msgid "Saved as <0>{slug}.md</0>"
 msgstr "<0>{slug}.md</0> کے نام سے محفوظ ہوا"
