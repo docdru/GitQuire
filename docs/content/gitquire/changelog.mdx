@@ -9,6 +9,23 @@ upgrade needs a manual step, the release says so first. The image tags and how t
 [Versions and upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades)
 in `DEPLOY.md`.
 
+## 1.7.0
+
+27 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.7.0)
+
+**The version in the app, and dependency updates.** No upgrade steps.
+
+- **See which version is running.** The Resources menu (the question mark at the top right) now ends
+  with the version, such as "Version 1.7.0". A tab left open across an upgrade shows the version it
+  loaded; reload it to get the new one.
+- **Security fixes in dependencies.** Papaparse 5.7.2, which reads CSV files in the read-only shell
+  for AI assistants, no longer spends excessive CPU time on specially crafted files. Hono, the web
+  framework of the server, is updated to 4.13.28; we found no use in GitQuire of the features its
+  security fixes cover. es-toolkit (used by Mermaid diagrams) and the build tool Vite are updated
+  too.
+- **Docs.** Every place that says when a wiki goes to sleep now also names
+  `GITQUIRE_WIKIS_KEPT_AWAKE`, the setting from 1.6.0 that keeps wikis awake.
+
 ## 1.6.0
 
 27 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.6.0)

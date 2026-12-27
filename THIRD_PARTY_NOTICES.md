@@ -6379,9 +6379,9 @@ The following packages are patched in this repository via pnpm's `patchedDepende
 
 The generator did not auto-categorize the following packages. Each requires individual review before next-release ship.
 
-- `@gitquire/app@1.6.0` — GPL-3.0-or-later
-- `@gitquire/core@1.6.0` — GPL-3.0-or-later
-- `@gitquire/server@1.6.0` — GPL-3.0-or-later
+- `@gitquire/app@1.7.0` — GPL-3.0-or-later
+- `@gitquire/core@1.7.0` — GPL-3.0-or-later
+- `@gitquire/server@1.7.0` — GPL-3.0-or-later
 
 ---
 
