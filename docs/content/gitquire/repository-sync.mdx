@@ -17,9 +17,10 @@ wiki. No personal token is used, and the token is never written into the reposit
 
 There is nothing to set up beyond the host: a wiki follows its repository's default branch, and on
 an empty repository GitQuire creates the branch and pushes the first commit. On `docker stop`, each
-wiki pushes what is not pushed yet. A wiki that nobody uses is stopped after 30 minutes and started
-again when someone opens it, or when the front door sees that its branch moved on the host (checked
-every 10 minutes), so mentions pushed through Git still reach people.
+wiki pushes what is not pushed yet. A wiki that nobody uses is stopped after 30 minutes (unless
+`GITQUIRE_WIKIS_KEPT_AWAKE` keeps it awake) and started again when someone opens it, or when the
+front door sees that its branch moved on the host (checked every 10 minutes), so mentions pushed
+through Git still reach people.
 
 If a host can't be reached at start, GitQuire warns and tries again later; a host whose settings it
 refuses stops the start with exit code 78 and a message saying what to fix.

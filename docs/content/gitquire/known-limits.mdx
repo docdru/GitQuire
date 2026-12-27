@@ -40,7 +40,8 @@ In 4 GB that is about ten small wikis or 18 drafts. When memory is above 80 %, t
 the longest-idle wiki or draft to sleep; if none can sleep, it answers **"This server is busy. Try
 again in a minute."** instead of opening another one. In the load test that answer came at 10 to 11
 wikis open at once and at 16 to 18 drafts in use. A sleeping wiki wakes on the next visit, which
-takes a few seconds.
+takes a few seconds; `GITQUIRE_WIKIS_KEPT_AWAKE` keeps wikis awake instead (see
+[Known limits](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#known-limits) in `DEPLOY.md`).
 
 On that machine the load test passed with 20 people typing in one page, 25 people signed in to one
 wiki and a wiki of 1,000 pages, each on its own. It failed at 50 people in one wiki and at 5,000
