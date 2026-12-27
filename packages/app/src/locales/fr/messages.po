@@ -70,6 +70,12 @@ msgstr "« {existingName} » existe déjà."
 msgid "\"{name}\""
 msgstr "« {name} »"
 
+msgid "“{name}” and “{alike}” are too alike. Some computers cannot keep both, and links can open the wrong one."
+msgstr "« {name} » et « {alike} » se ressemblent trop. Certains ordinateurs ne peuvent pas garder les deux, et les liens peuvent ouvrir le mauvais."
+
+msgid "“{name}” does not work on Windows or in wiki links. “{savedAs}” does."
+msgstr "« {name} » ne fonctionne pas sous Windows ni dans les liens wiki. « {savedAs} » fonctionne."
+
 msgid "“{quote}”"
 msgstr "« {quote} »"
 
@@ -990,6 +996,9 @@ msgstr "Une erreur inattendue s'est produite."
 
 msgid "Anchor in this page"
 msgstr "Ancre dans cette page"
+
+msgid "And {hidden} more"
+msgstr "Et {hidden} de plus"
 
 msgid "and {moreAttendees} more"
 msgstr ""
@@ -3004,6 +3013,9 @@ msgstr "Nom du fichier (créé dans .gitquire/schemas/)"
 
 msgid "File name style"
 msgstr "Style des noms de fichier"
+
+msgid "File names"
+msgstr "Noms de fichier"
 
 msgid "File sidebar"
 msgstr "Barre latérale des fichiers"

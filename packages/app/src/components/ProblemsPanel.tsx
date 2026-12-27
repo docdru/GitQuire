@@ -54,6 +54,7 @@ import { subscribeToLintConfigChanged, useProjectLintConfig } from '@/editor/lin
 import { localizedValidationMessage } from '@/editor/localized-validation-message';
 import { rememberPendingSourceNavigation } from '@/editor/source-editor-navigation';
 import { AUDIT_SUPERSEDED, runValidationAudit } from '@/editor/validation-audit-client';
+import { NameProblems, useNameProblems } from '@/gitquire-names/NameProblems';
 import { createPageFromSeedAndUpdate } from '@/lib/create-page';
 import { filePathToDocName, hashFromDocName } from '@/lib/doc-hash';
 import { invalidatesLocalTargetAudit, subscribeToDocumentsChanged } from '@/lib/documents-events';
@@ -602,6 +603,7 @@ function ProjectAuditBody({
   creatingTarget: string | null;
 }) {
   const { t } = useLingui();
+  const nameProblems = useNameProblems(audit.status === 'loaded' ? audit.result : undefined);
   const loading = audit.status === 'loading' || audit.status === 'idle';
   const loadedFiles = audit.status === 'loaded' ? audit.result.files : [];
   const [expandedFiles, setExpandedFiles] = useState<ReadonlySet<string>>(() => new Set());
@@ -711,9 +713,12 @@ function ProjectAuditBody({
         </PanelError>
       )}
 
+      {audit.status === 'loaded' && <NameProblems problems={nameProblems} />}
+
       {audit.status === 'loaded' && (
         <ProjectAuditResults
           result={audit.result}
+          hasNameProblems={nameProblems.length > 0}
           onNavigate={onNavigate}
           onCreateTarget={onCreateTarget}
           creatingTarget={creatingTarget}
@@ -748,6 +753,7 @@ function BrokenLinkSuppressionNote({ suppression }: { suppression: BrokenLinkSup
 
 function ProjectAuditResults({
   result,
+  hasNameProblems,
   onNavigate,
   onCreateTarget,
   creatingTarget,
@@ -755,6 +761,7 @@ function ProjectAuditResults({
   onToggleFile,
 }: {
   result: ValidationAuditResponse;
+  hasNameProblems: boolean;
   onNavigate: (filePath: string, diagnostic: DiagnosticLike) => void;
   onCreateTarget?: (diagnostic: DiagnosticLike) => void;
   creatingTarget: string | null;
@@ -787,7 +794,9 @@ function ProjectAuditResults({
         <BrokenLinkSuppressionNote suppression={result.brokenLinkSuppression} />
       )}
       {result.files.length === 0 ? (
-        result.brokenLinkSuppression === undefined && emptyScopeWarnings.length === 0 ? (
+        result.brokenLinkSuppression === undefined &&
+        emptyScopeWarnings.length === 0 &&
+        !hasNameProblems ? (
           <PanelEmpty className="px-2">
             <Plural
               value={result.fileCount}

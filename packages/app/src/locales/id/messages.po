@@ -70,6 +70,12 @@ msgstr "“{existingName}” sudah ada."
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
+msgid "“{name}” and “{alike}” are too alike. Some computers cannot keep both, and links can open the wrong one."
+msgstr "“{name}” dan “{alike}” terlalu mirip. Sebagian komputer tidak dapat menyimpan keduanya, dan tautan bisa membuka yang salah."
+
+msgid "“{name}” does not work on Windows or in wiki links. “{savedAs}” does."
+msgstr "“{name}” tidak berfungsi di Windows atau di tautan wiki. “{savedAs}” berfungsi."
+
 msgid "“{quote}”"
 msgstr "“{quote}”"
 
@@ -986,6 +992,9 @@ msgstr "Terjadi galat yang tidak terduga."
 
 msgid "Anchor in this page"
 msgstr "Jangkar di halaman ini"
+
+msgid "And {hidden} more"
+msgstr "Dan {hidden} lagi"
 
 msgid "and {moreAttendees} more"
 msgstr ""
@@ -3000,6 +3009,9 @@ msgstr "Nama berkas (dibuat di .gitquire/schemas/)"
 
 msgid "File name style"
 msgstr "Gaya nama file"
+
+msgid "File names"
+msgstr "Nama file"
 
 msgid "File sidebar"
 msgstr "Bilah sisi berkas"
