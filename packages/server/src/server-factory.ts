@@ -4909,6 +4909,8 @@ export function createServer(options: ServerOptions): ServerInstance {
   const degraded: string[] = [];
 
   async function initAsync(): Promise<void> {
+    const syncCredentialConfigReady = resolveSyncCredentialConfig();
+    syncCredentialConfigReady.catch(() => undefined);
     try {
       loadedPrincipal = await loadPrincipal(projectDir);
       log.info({ principalId: loadedPrincipal.id }, '[server] principal loaded');
@@ -5659,7 +5661,7 @@ export function createServer(options: ServerOptions): ServerInstance {
       log.warn({ err }, '[conflicts] boot prune of merge-native entries failed');
     }
 
-    const syncCredentialConfig = await resolveSyncCredentialConfig();
+    const syncCredentialConfig = await syncCredentialConfigReady;
     const bootAutoSyncMode = readProjectAutoSyncMode();
     const bootAutoSyncIntervals = readProjectAutoSyncIntervals();
     if (bootAutoSyncMode.mode !== 'off') {

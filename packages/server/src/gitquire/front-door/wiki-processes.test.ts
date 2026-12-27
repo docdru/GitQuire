@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -10,6 +10,7 @@ import {
   MIN_IDLE_BEFORE_MAKING_ROOM_MS,
   ServerBusyError,
 } from '../process-pool/memory.ts';
+import { runGitSync } from '../repo-bootstrap.ts';
 import { createStatusEvents, type StatusEvents } from '../status/events.ts';
 import type { AllowedOwners } from './allowed-owners.ts';
 import { createWikiProcesses, WIKI_IDLE_MS, WikiClosedError, wikiEnv } from './wiki-processes.ts';
@@ -180,7 +181,7 @@ function setup(
   options: {
     dirty?: boolean;
     lookup?: RepoLookup;
-    health?: HostHealth;
+    health?: HostHealth | Promise<HostHealth>;
     memory?: () => MemoryUse | undefined;
   } = {},
 ) {
@@ -196,7 +197,7 @@ function setup(
   let time = 1_000_000;
   const answers = {
     lookup: options.lookup ?? ({ state: 'found', repo } as RepoLookup),
-    health: options.health ?? ('ok' as HostHealth),
+    health: options.health ?? ('ok' as HostHealth | Promise<HostHealth>),
   };
   const host: Pick<DoorHost, 'repoById' | 'health'> = {
     repoById: async (id) =>
@@ -252,6 +253,35 @@ describe('wiki processes', () => {
     expect(processes.wikiOfSecret('x')).toBeUndefined();
     const handed = JSON.parse(readFileSync(join(data, 'wikis', 'github-5', 'HANDED'), 'utf8'));
     expect(handed).toEqual({ handed: processes.secretOf('github-5'), inEnv: [] });
+  });
+
+  it('wakes a wiki that is already checked out without setting it up again', async () => {
+    const { data, wiki, processes, bootstrapped } = setup();
+    const dir = join(data, 'wikis', 'github-5');
+    mkdirSync(join(dir, '.gitquire'), { recursive: true });
+    runGitSync(['init', '--initial-branch', 'main'], dir);
+    runGitSync(['remote', 'add', 'origin', 'https://github.com/team/before.git'], dir);
+    runGitSync(['commit', '--allow-empty', '--no-gpg-sign', '-m', 'first'], dir, {
+      GIT_AUTHOR_NAME: 'alice',
+      GIT_AUTHOR_EMAIL: 'alice@example.org',
+      GIT_COMMITTER_NAME: 'alice',
+      GIT_COMMITTER_EMAIL: 'alice@example.org',
+    });
+    await processes.ensure(wiki);
+    expect(processes.isRunning('github-5')).toBe(true);
+    expect(bootstrapped).toEqual([]);
+    expect(runGitSync(['config', '--get', 'remote.origin.url'], dir).trim()).toBe(
+      'https://github.com/team/wiki.git',
+    );
+  });
+
+  it('disconnects a repository that is gone without waiting for the health answer', async () => {
+    const { wiki, table, processes } = setup({
+      lookup: { state: 'gone' },
+      health: new Promise<HostHealth>(() => {}),
+    });
+    expect(await processes.check(wiki)).toBe('closed');
+    expect(table.byKey(wiki.key)?.reason).toBe('gone');
   });
 
   it('stops an idle wiki only when it says it is pushed and clean (R6)', async () => {

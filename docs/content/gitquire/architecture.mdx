@@ -89,8 +89,9 @@ drafts. It spawns `gitquire start` with a private Unix socket (`GITQUIRE_SOCKET`
 process answers, and stops it gracefully.
 
 - **Start.** `front-door/wiki-processes.ts` first checks the repository on the host (renamed,
-  moved, gone or access withdrawn disconnects the wiki), then runs `gitquire gitquire-bootstrap` to
-  clone or update the checkout in `/data/wikis/<key>` (`repo-bootstrap.ts`), then starts the
+  moved, gone or access withdrawn disconnects the wiki). The first time, it runs
+  `gitquire gitquire-bootstrap` to clone into `/data/wikis/<key>`; later it only refreshes the
+  settings of that checkout itself (`resumeCheckout` in `repo-bootstrap.ts`). Then it starts the
   process with only the settings listed in `wikiEnv`.
 - **Heap limit.** Each process gets `--max-old-space-size` from `GITQUIRE_PROCESS_HEAP_MB`
   (default 256 MB, `0` for no limit), so one large wiki cannot take the whole container.
@@ -100,7 +101,8 @@ process answers, and stops it gracefully.
   it starts another wiki or draft above 80 %, it first puts the longest-idle one to sleep; if it
   cannot make room, the visitor gets a "busy, try again in a minute" answer. While memory stays
   above 80 %, it also puts wikis nobody has used for a minute to sleep, every 15 seconds.
-- **Wake.** The next request starts the process again. `front-door/branch-watch.ts` checks every
+- **Wake.** The next request starts the process again; opening the app's page already does, so the
+  wiki starts while the browser loads the app. `front-door/branch-watch.ts` checks every
   10 minutes by default (`GITQUIRE_BRANCH_WATCH_SECONDS`) whether a sleeping wiki's branch moved on the host and wakes it, so mentions pushed
   through Git still reach people.
 - **Stop.** On `docker stop`, each process pushes what is not pushed yet (`pushBeforeStop` in
