@@ -32,7 +32,7 @@ let client: Client;
 beforeAll(async () => {
   root = mkdtempSync(join(tmpdir(), 'ok-mcp-frontmatter-key-'));
   for (const [name] of cases) writeFileSync(join(root, `${name}.md`), original);
-  writeFileSync(join(root, 'ordinary.md'), original);
+  writeFileSync(join(root, 'ordinary.md'), '# Body\n');
   server = await bootCompositionRig(root);
   await server.ready;
   handler = createMcpHttpHandler({
