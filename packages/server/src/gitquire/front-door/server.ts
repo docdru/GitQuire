@@ -1306,6 +1306,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
   }
 
   function wakeAhead(wiki: WikiRecord): void {
+    processes.touch(wiki.key);
     processes.ensure(wiki).catch((err: unknown) => {
       deps.log.warn({ err, wiki: wiki.key }, '[gitquire-door] could not wake a wiki ahead');
     });
