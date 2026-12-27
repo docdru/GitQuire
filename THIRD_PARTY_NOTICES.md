@@ -4539,7 +4539,7 @@ Homepage: https://github.com/sindresorhus/parse-ms
 
 Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 
-### `parse5@7.3.0`
+### `parse5@8.1.1`
 Homepage: https://parse5.js.org
 
 Copyright (c) 2013-2019 Ivan Nikulin (ifaaan@gmail.com, https://github.com/inikulin)
@@ -5965,12 +5965,12 @@ Homepage: https://github.com/alexeyraspopov/picocolors
 
 Copyright (c) 2021-2024 Oleksii Raspopov, Kostiantyn Denysov, Anton Verinov
 
-### `semver@6.3.1`
+### `semver@6.3.2`
 Homepage: https://github.com/npm/node-semver
 
 Copyright (c) Isaac Z. Schlueter and Contributors
 
-### `semver@7.8.5`
+### `semver@7.8.6`
 Homepage: https://github.com/npm/node-semver
 
 Copyright (c) Isaac Z. Schlueter and Contributors
@@ -6278,7 +6278,7 @@ Homepage: https://github.com/fb55/entities
 
 Copyright (c) Felix Böhm
 
-### `entities@6.0.1`
+### `entities@9.0.0`
 Homepage: https://github.com/fb55/entities
 
 Copyright (c) Felix Böhm
