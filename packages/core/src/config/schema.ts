@@ -919,7 +919,7 @@ export const ConfigSchema = z.looseObject({
           reload: 'live',
           defaultScope: 'project',
           description:
-            "How new and renamed pages and folders are named on disk: 'natural' keeps the name as typed and replaces only characters that break Windows clones or wiki links, 'slug' uses lowercase words joined by hyphens, 'off' keeps the name exactly as typed without any check. Unset follows the server's GITQUIRE_NAMING. Shared with collaborators (project scope, `.gitquire/config.yml`); only wiki admins can change it.",
+            "How new and renamed pages and folders are named on disk: 'natural' keeps the name as typed and replaces only characters that break Windows clones or wiki links, 'slug' uses lowercase words joined by hyphens, 'off' keeps the name exactly as typed without any check. Unset follows the server's GITQUIRE_NAMING ('natural' by default). Shared with collaborators (project scope, `.gitquire/config.yml`); only wiki admins can change it.",
         })
         .optional(),
     })

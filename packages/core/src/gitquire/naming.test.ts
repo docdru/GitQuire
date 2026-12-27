@@ -12,9 +12,9 @@ import {
 
 describe('naming rule', () => {
   test('defaults to slug and can be turned off', () => {
-    expect(parseNamingRule(undefined)).toBe('slug');
+    expect(parseNamingRule(undefined)).toBe('natural');
     expect(parseNamingRule(' OFF ')).toBe('off');
-    expect(parseNamingRule('kebab')).toBe('slug');
+    expect(parseNamingRule('kebab')).toBe('natural');
     expect(parseNamingRule('Natural')).toBe('natural');
   });
 

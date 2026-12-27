@@ -4173,6 +4173,9 @@ msgstr "Moved up."
 msgid "Multiple files use this theme name"
 msgstr "Multiple files use this theme name"
 
+msgid "My note"
+msgstr "My note"
+
 msgid "name"
 msgstr "name"
 
@@ -5171,6 +5174,9 @@ msgstr "Project-level pages with no incoming graph edges."
 
 msgid "Project-level pages with no outgoing graph edges."
 msgstr "Project-level pages with no outgoing graph edges."
+
+msgid "Projects"
+msgstr "Projects"
 
 msgid "Properties"
 msgstr "Properties"

@@ -1,21 +1,67 @@
 ---
 title: Page names and links
 icon: LuLink
-description: Link-friendly file names, wiki links that always resolve, and links rewritten on rename.
+description: File names that match page titles, wiki links that always resolve, and links rewritten on rename.
 ---
 
-When you create or rename a page or folder, GitQuire turns the new name into lowercase words joined
-by hyphens: *Meeting Notes 2026* is saved as `meeting-notes-2026.md`. A new page keeps what you
-typed as its `# Title`, so the readable name isn't lost.
+A page's file name is its title: *Meeting Notes 2026* is saved as `Meeting Notes 2026.md`. Capitals,
+spaces, accents and emoji stay as you type them.
 
-- Folders that already exist keep their names; only new names are changed.
-- Names starting with `.` or `_` are left alone.
-- The rule applies to pages created in the editor, by agents and through the API alike.
-- Set `GITQUIRE_NAMING=off` to keep names exactly as typed.
+## Characters that are replaced
+
+A few characters do not work in file names on Windows or have a meaning in wiki links. They stay in
+the title and are replaced in the file name. While you type, GitQuire shows the name it will save.
+
+| You type | Saved as |
+| --- | --- |
+| `Q1: Plan?` | `Q1 - Plan.md` |
+| `Issue #12 [draft]` | `Issue 12 (draft).md` |
+| `C#` | `C.md` |
+| `aux` (a name Windows reserves) | `aux page.md` |
+
+Names starting with `.` or `_` are left alone.
+
+## Title and file name stay equal
+
+When you change a page's title, its file is renamed once you leave the title, and links to it are
+updated. A short message says so and offers **Undo**. Renaming the page in the sidebar changes its
+title too. The title is the `title` property, or else the first `# Heading`.
+
+- `README`, `index`, `AGENTS.md`, `CLAUDE.md` and `log.md` keep their names.
+- If the name is taken, the title stays as typed and the file keeps its name.
+- When an AI agent changes a title, the file is renamed as well, and the agent is told the new name.
+- Changes that come in through Git never rename a page.
+- The old address of a page in GitQuire opens the renamed page. Links from elsewhere to the file on
+  your Git host stop working when a file is renamed.
+
+## Names that are too alike
+
+GitQuire refuses a name that differs from another in the same folder only by capitals or by how an
+accent is stored, because some computers cannot keep both. It also refuses `Meeting Notes` beside
+`meeting-notes.md`, because links would silently open the other page. The message links to the page
+that is already there. Creating a page in `projects/` uses an existing `Projects` folder.
+
+Names that arrive through Git are never changed or blocked. The **Project** list of the Problems
+panel shows the ones that are too alike or do not work everywhere, under **File names**.
+
+## Choose another style
+
+Wiki admins choose the style of their wiki under **Settings → Wiki administration → Preferences →
+Page names**. It is stored as `naming.style` in `.gitquire/config.yml`:
+
+| Style | Meaning |
+| --- | --- |
+| `natural` | As typed, with the replacements above (default) |
+| `slug` | Lowercase words joined by hyphens: `meeting-notes-2026.md` |
+| `off` | Exactly as typed, without any check; editing a title does not rename the file |
+
+For wikis that have not chosen, the server's `GITQUIRE_NAMING` decides. Changing the style never
+renames existing pages; they get a new name when someone next edits their title or renames them.
 
 ## Links keep working
 
-`[[Meeting Notes 2026]]` finds `meeting-notes-2026.md`, because wiki links are matched the same way.
+`[[Meeting Notes 2026]]` finds `Meeting Notes 2026.md` and also `meeting-notes-2026.md`, so links
+work in wikis that have both kinds of names. The exact name wins when both exist.
 Renaming or moving a page rewrites the links that point at it, and the backlinks panel shows which
 pages link where. See also [links and backlinks](../reference/core-concepts.md#links-and-backlinks).
 Links in a page's properties count too, and are rewritten the same way.

@@ -4173,6 +4173,9 @@ msgstr "已向上移動。"
 msgid "Multiple files use this theme name"
 msgstr "多個檔案使用這個主題名稱"
 
+msgid "My note"
+msgstr "我的筆記"
+
 msgid "name"
 msgstr "名稱"
 
@@ -5171,6 +5174,9 @@ msgstr "沒有連入關係圖邊的專案層級頁面。"
 
 msgid "Project-level pages with no outgoing graph edges."
 msgstr "沒有連出關係圖邊的專案層級頁面。"
+
+msgid "Projects"
+msgstr "專案"
 
 msgid "Properties"
 msgstr "屬性"

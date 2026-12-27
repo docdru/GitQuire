@@ -4173,6 +4173,9 @@ msgstr "اوپر منتقل کر دیا گیا۔"
 msgid "Multiple files use this theme name"
 msgstr "متعدد فائلیں اس تھیم کا نام استعمال کرتی ہیں"
 
+msgid "My note"
+msgstr "میرا نوٹ"
+
 msgid "name"
 msgstr "نام"
 
@@ -5171,6 +5174,9 @@ msgstr "پروجیکٹ کی سطح کے وہ صفحات جن کے گراف می�
 
 msgid "Project-level pages with no outgoing graph edges."
 msgstr "پروجیکٹ کی سطح کے وہ صفحات جن کے گراف میں جانے والے کنارے نہیں۔"
+
+msgid "Projects"
+msgstr "پروجیکٹس"
 
 msgid "Properties"
 msgstr "خصوصیات"

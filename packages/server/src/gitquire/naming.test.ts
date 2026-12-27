@@ -8,6 +8,7 @@ import {
   namingStyleIn,
   projectNamingRule,
   titleSeedFor,
+  unknownNamingValue,
 } from './naming.ts';
 
 const dirs: string[] = [];
@@ -92,6 +93,15 @@ describe('findNameClash', () => {
   });
 });
 
+describe('unknownNamingValue', () => {
+  it('finds a value that is no style', () => {
+    expect(unknownNamingValue({ GITQUIRE_NAMING: ' kebab ' })).toBe('kebab');
+    for (const value of [undefined, '', ' ', 'natural', 'Slug', 'off']) {
+      expect(unknownNamingValue({ GITQUIRE_NAMING: value })).toBeUndefined();
+    }
+  });
+});
+
 describe('projectNamingRule', () => {
   it('takes the wiki setting first, then the server default', () => {
     const dir = project();
@@ -102,7 +112,7 @@ describe('projectNamingRule', () => {
     expect(projectNamingRule(dir, { GITQUIRE_NAMING: 'natural' })).toBe('off');
     writeFileSync(config, 'naming:\n  style: kebab\n');
     expect(projectNamingRule(dir, { GITQUIRE_NAMING: 'natural' })).toBe('natural');
-    expect(projectNamingRule(undefined, {})).toBe('slug');
+    expect(projectNamingRule(undefined, {})).toBe('natural');
   });
 
   it('ignores a broken config file', () => {

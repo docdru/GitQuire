@@ -4173,6 +4173,9 @@ msgstr "تم النقل إلى أعلى."
 msgid "Multiple files use this theme name"
 msgstr "تستخدم ملفات متعددة اسم السمة هذا"
 
+msgid "My note"
+msgstr "ملاحظتي"
+
 msgid "name"
 msgstr "الاسم"
 
@@ -5171,6 +5174,9 @@ msgstr "صفحات على مستوى المشروع بلا حواف واردة �
 
 msgid "Project-level pages with no outgoing graph edges."
 msgstr "صفحات على مستوى المشروع بلا حواف صادرة في الرسم البياني."
+
+msgid "Projects"
+msgstr "المشاريع"
 
 msgid "Properties"
 msgstr "الخصائص"

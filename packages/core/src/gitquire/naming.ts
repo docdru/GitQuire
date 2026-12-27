@@ -2,7 +2,7 @@ import { toWikiLinkSlug } from '../utils/slug.ts';
 
 export const NAMING_RULES = ['natural', 'slug', 'off'] as const;
 export type NamingRule = (typeof NAMING_RULES)[number];
-export const DEFAULT_NAMING_RULE: NamingRule = 'slug';
+export const DEFAULT_NAMING_RULE: NamingRule = 'natural';
 
 const EXTENSION_RE = /^\.[a-z0-9]{1,8}$/;
 

@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import type { IncomingMessage } from 'node:http';
 import { join } from 'node:path';
 import type { Duplex } from 'node:stream';
+import { DEFAULT_NAMING_RULE, NAMING_RULES } from '@gitquire/core/gitquire/naming';
 import { checkPushPermission, type DetectGhFn } from '../github-permissions.ts';
 import type { AccessGate, GateLogger } from './access-gate.ts';
 import { principalFromUser } from './access-gate.ts';
@@ -36,6 +37,7 @@ import { createForgejoRepoClient } from './host/forgejo-repo.ts';
 import { hostNamesFromEnv, setHostNames } from './host/names.ts';
 import type { HostNames } from './host/types.ts';
 import { startedByFrontDoor } from './internal-request.ts';
+import { unknownNamingValue } from './naming.ts';
 import type { ScanFilter } from './page-scan.ts';
 import { setSessionPrincipalResolver } from './principal-directory.ts';
 import { createStopStateRoute, projectStopState } from './process-pool/stop-state.ts';
@@ -254,6 +256,15 @@ function repoSyncFromEnv(env: Env): RepoSync | undefined {
   };
 }
 
+function warnOnUnknownNaming(env: Env, log: GateLogger): void {
+  const value = unknownNamingValue(env);
+  if (value === undefined) return;
+  log.warn(
+    { value },
+    `[gitquire] GITQUIRE_NAMING is not one of ${NAMING_RULES.join(', ')}; using ${DEFAULT_NAMING_RULE}`,
+  );
+}
+
 function writeAgentsFile(env: Env, dir: string, log: GateLogger): void {
   try {
     const outcome = ensureAgentsFile(dir, env);
@@ -280,6 +291,7 @@ export function createGitQuireHttp(
     syncStatus?: () => SyncStatusSource | null | undefined;
   },
 ): GitQuireHttp {
+  warnOnUnknownNaming(env, options.log);
   const repoSync = options.tokens === undefined ? undefined : repoSyncFromEnv(env);
   const pulls =
     repoSync === undefined || options.tokens === undefined
