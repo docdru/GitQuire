@@ -314,10 +314,11 @@ export function register(server: ServerInstance, deps: MoveDeps): void {
       let previewUrlSource: PreviewUrlSource | undefined;
       let previousPreviewUrl: string | undefined;
       if (kind === 'file') {
-        const newPreview = await resolvePreviewUrlForTool(toPath, previewDeps, cwd);
+        const movedTo = renamed[0]?.toDocName ?? toPath;
+        const newPreview = await resolvePreviewUrlForTool(movedTo, previewDeps, cwd);
         const oldPreview = await resolvePreviewUrlForTool(fromPath, previewDeps, cwd);
         if (newPreview) {
-          previewUrls[toPath] = newPreview.url;
+          previewUrls[movedTo] = newPreview.url;
           previewUrlSource = newPreview.source;
         }
         if (oldPreview) previousPreviewUrl = oldPreview.url;

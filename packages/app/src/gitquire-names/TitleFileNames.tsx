@@ -1,3 +1,4 @@
+import { renameForTitle } from '@gitquire/core/gitquire/page-title';
 import { RenamePathSuccessSchema } from '@gitquire/core/schemas/api';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import { useLingui } from '@lingui/react/macro';
@@ -13,7 +14,7 @@ import { toastFailedRequest } from '@/lib/gitquire/name-clash';
 import { useNamingRule } from '@/lib/gitquire/naming';
 import { parseServerResponse } from '@/lib/parse-server-response';
 import { followSettledTitles } from './follow-settled-titles';
-import { renameForTitle, SettledTitles } from './title-file-name';
+import { SettledTitles } from './title-file-name';
 import type { SettledTitle } from './title-settled';
 
 const POLL_MS = 100;

@@ -286,6 +286,8 @@ export const AgentWriteSuccessSchema = z
   .loose() satisfies StandardSchemaV1;
 export type AgentWriteSuccess = z.infer<typeof AgentWriteSuccessSchema>;
 
+const TitleChangeSchema = z.object({ from: z.string().min(1), to: z.string().min(1) });
+
 export const AgentWriteMdSuccessSchema = z
   .object({
     ...agentWriteOutcomeWireFields,
@@ -294,6 +296,7 @@ export const AgentWriteMdSuccessSchema = z
     systemSubscriberCount: z.number().int().nonnegative(),
     hints: z.array(OrphanHintSchema).optional(),
     summary: SummaryResponseFieldSchema.optional(),
+    titleChange: TitleChangeSchema.optional(),
     warnings: AdvisoryWarningsSchema.optional(),
     brokenLinks: BrokenLinksSchema,
     brokenLinkSuppression: BrokenLinkSuppressionSchema.optional(),
@@ -308,6 +311,7 @@ export const AgentPatchSuccessSchema = z
     subscriberCount: z.number().int().nonnegative(),
     systemSubscriberCount: z.number().int().nonnegative(),
     summary: SummaryResponseFieldSchema.optional(),
+    titleChange: TitleChangeSchema.optional(),
     warnings: AdvisoryWarningsSchema.optional(),
     brokenLinks: BrokenLinksSchema,
     brokenLinkSuppression: BrokenLinkSuppressionSchema.optional(),
@@ -397,6 +401,7 @@ export const FrontmatterPatchSuccessSchema = z
     systemSubscriberCount: z.number().int().nonnegative(),
     appliedKeys: z.array(z.string()),
     summary: SummaryResponseFieldSchema.optional(),
+    titleChange: TitleChangeSchema.optional(),
     warnings: AdvisoryWarningsSchema.optional(),
     brokenLinks: BrokenLinksSchema,
     brokenLinkSuppression: BrokenLinkSuppressionSchema.optional(),

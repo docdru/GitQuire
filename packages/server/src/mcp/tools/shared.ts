@@ -114,6 +114,12 @@ export function docExtensionOnDisk(
 }
 
 export const documentResultBaseShape = {
+  path: z
+    .string()
+    .optional()
+    .describe(
+      "The page's path to use from now on. Present when it differs from the path you passed.",
+    ),
   summary: summaryOutputSchema.optional(),
   warnings: z
     .array(AdvisoryWarningSchema)

@@ -5,7 +5,7 @@ import {
   viewBlockProblemsInMarkdown,
 } from '@gitquire/core/gitquire/view-block';
 import { describe, expect, test } from 'vitest';
-import { AGENTS_SECTION } from './agents-file.ts';
+import { agentsSection } from './agents-file.ts';
 import {
   agentsFileSections,
   authoringSummary,
@@ -57,10 +57,10 @@ describe('authoring guide', () => {
   });
 
   test('AGENTS.md explains views, properties and mirrors instead of only forbidding them', () => {
-    expect(AGENTS_SECTION).toContain(agentsFileSections());
-    expect(AGENTS_SECTION).toContain('## View');
-    expect(AGENTS_SECTION).toContain('## Mirror');
-    expect(AGENTS_SECTION).toContain('    ```gitquire-view');
-    expect(AGENTS_SECTION).not.toContain('blocks unchanged; they are saved views, not text');
+    expect(agentsSection('slug')).toContain(agentsFileSections());
+    expect(agentsSection('slug')).toContain('## View');
+    expect(agentsSection('slug')).toContain('## Mirror');
+    expect(agentsSection('slug')).toContain('    ```gitquire-view');
+    expect(agentsSection('slug')).not.toContain('blocks unchanged; they are saved views, not text');
   });
 });

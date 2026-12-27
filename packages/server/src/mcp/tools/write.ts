@@ -28,6 +28,7 @@ import { mergePatch } from '../../content/frontmatter-merge.ts';
 import { parentFolderOf } from '../../content/nested-folder-rules.ts';
 import { applySubstitution } from '../../content/substitution.ts';
 import { resolveTemplatesAvailable } from '../../content/templates-resolver.ts';
+import { nameNewAgentPage } from '../../gitquire/agent-page-names.ts';
 import { internalRequestHeaders } from '../../gitquire/internal-request.ts';
 import type { LocalApiDispatch } from '../../http/local-api-dispatch.ts';
 import { splitPayloadFrontmatter } from '../../payload-frontmatter.ts';
@@ -41,6 +42,7 @@ import {
   parseBrokenLinkSuppression,
   parseBrokenLinks,
 } from './advisory-warnings.ts';
+import { followTitleWithFileName } from './page-path.ts';
 import { buildPreviewAttachWarning, resolvePreviewUrl, startUiTextHint } from './preview-url.ts';
 import type { ConfigOrResolver, ServerInstance, ServerUrlOrResolver } from './shared.ts';
 import {
@@ -100,7 +102,7 @@ import {
 const DESCRIPTION = [
   'Create/replace exactly one `document`, `folder`, `template`, or `asset`; use `documents` for an ordered batch. Requires the Hocuspocus server.',
   'Nested paths such as `guides/overview` can be documents; put all requested blocks in one `document.content`. Use `folder` only for separate pages.',
-  '`document: {path, content|template, frontmatter?, position?}`: content and template are exclusive. Existing docs require position: replace/append/prepend; new docs default replace. Links to a renamed heading update automatically. frontmatter with literal content forces replace, even with append/prepend. Recent edits by another writer can refuse replace; follow the recovery response; append/prepend/edit bypass this refusal. Peers are per MCP connection; own writes and writers sharing a connection do not refuse each other; connected editors can. No agentId is needed.',
+  '`document: {path, content|template, frontmatter?, position?}`: content and template are exclusive. Existing docs require position: replace/append/prepend; new docs default replace. The result names the saved path when it differs from yours. Links to a renamed heading update automatically. frontmatter with literal content forces replace, even with append/prepend. Recent edits by another writer can refuse replace; follow the recovery response; append/prepend/edit bypass this refusal. Peers are per MCP connection; own writes and writers sharing a connection do not refuse each other; connected editors can. No agentId is needed.',
   "`folder: {path, frontmatter?}` creates NEW folders; edit existing ones. `template: {path: '<folder>/<name>', content, frontmatter: {title, description?, tags?}}` creates reusable doc templates.",
   '`asset: {path, content|source}` uploads binary image/file: base64 content or local source path. `documents` takes document specs and reports each result.',
   'Optional summary: one-line outcome ≤80 chars, persisted to git history; avoid secrets or PII. Batches need per-entry summary; top-level is ignored.',
@@ -139,6 +141,7 @@ type WriteOneResult =
       templateHint?: readonly { name: string; description?: string }[];
       outcome?: WriteOutcome;
       frontmatterNote?: string;
+      pathNote?: string;
       raw: WriteApiResult;
     }
   | { docName: string; ok: false; error: string; outcome?: WriteOutcome };
@@ -244,7 +247,20 @@ async function writeOneDoc(
       error: okReservedPathRedirect(spec.path) ?? normalized.error,
     };
   }
-  const docName = normalized.docName;
+  const requestedDocName = normalized.docName;
+  const requestedExt = spec.extension ?? requestedDocExtension(spec.path);
+  const existingExt = docExtensionOnDisk(contentDir, requestedDocName) ?? null;
+  const docExists = existingExt !== null;
+  const named = docExists
+    ? { ok: true as const, docName: requestedDocName }
+    : nameNewAgentPage({
+        projectDir: cwd,
+        contentDir,
+        docName: requestedDocName,
+        extension: requestedExt ?? '.md',
+      });
+  if (!named.ok) return { docName: requestedDocName, ok: false, error: named.error };
+  const { docName } = named;
   const identity = deps.identityRef?.current;
 
   if (spec.template === undefined && spec.content === undefined) {
@@ -266,10 +282,6 @@ async function writeOneDoc(
 
   let effectiveMarkdown = spec.content ?? '';
   const hasFrontmatter = spec.frontmatter !== undefined && Object.keys(spec.frontmatter).length > 0;
-
-  const existingExt = docExtensionOnDisk(contentDir, docName) ?? null;
-  const docExists = existingExt !== null;
-  const requestedExt = spec.extension ?? requestedDocExtension(spec.path);
 
   let effectivePosition: string;
   if (spec.position !== undefined) {
@@ -406,8 +418,16 @@ async function writeOneDoc(
     !docExists && (effectivePosition === 'append' || effectivePosition === 'prepend')
       ? effectivePosition
       : undefined;
+  const now = docExists
+    ? await followTitleWithFileName({ url, projectDir: cwd, docName, result, identity })
+    : { docName };
+  const pathNote =
+    docName === requestedDocName
+      ? now.note
+      : `Saved as "${docName}", following this wiki's file name style. Use this path from now on.`;
   return {
-    docName,
+    docName: now.docName,
+    ...(pathNote === undefined ? {} : { pathNote }),
     ok: true,
     position: effectivePosition,
     ...(createdByPosition ? { createdByPosition } : {}),
@@ -453,23 +473,28 @@ async function handleFolder(
     );
   }
 
-  const lines = [`Created folder ${folder.path}.`];
+  const path = typeof result.path === 'string' ? result.path : folder.path;
+  const lines = [
+    path === folder.path
+      ? `Created folder ${path}.`
+      : `Created folder ${path} (saved name of "${folder.path}"). Use this path from now on.`,
+  ];
   if (folder.frontmatter !== undefined && Object.keys(folder.frontmatter).length > 0) {
     const fm = await httpPut(url, '/api/folder-config', {
-      path: folder.path,
+      path,
       frontmatter: folder.frontmatter,
       ...(summary !== undefined ? { summary } : {}),
       ...agentIdentityFields(identity),
     });
     if (!fm.ok) {
       return textPlusStructured(
-        `Created folder ${folder.path}, but writing its properties failed: ${fm.error}. Use edit({ folder: { path: "${folder.path}", frontmatter } }) to retry the properties.`,
-        { folder: { ok: true, path: folder.path, frontmatterError: String(fm.error) } },
+        `Created folder ${path}, but writing its properties failed: ${fm.error}. Use edit({ folder: { path: "${path}", frontmatter } }) to retry the properties.`,
+        { folder: { ok: true, path, frontmatterError: String(fm.error) } },
       );
     }
-    lines.push(`Set folder properties (${folder.path}/.gitquire/frontmatter.yml).`);
+    lines.push(`Set folder properties (${path}/.gitquire/frontmatter.yml).`);
   }
-  return textPlusStructured(lines.join('\n'), { folder: { ok: true, path: folder.path } });
+  return textPlusStructured(lines.join('\n'), { folder: { ok: true, path } });
 }
 
 async function handleTemplate(
@@ -739,6 +764,7 @@ async function handleBatch(
     const notes = [
       ...(fmNote ? [fmNote] : []),
       ...(r.frontmatterNote ? [r.frontmatterNote] : []),
+      ...(r.pathNote ? [r.pathNote] : []),
       ...(r.extensionNote ? [r.extensionNote] : []),
     ];
     return notes.map((n) => `${spec.path} — ${n}`);
@@ -798,6 +824,7 @@ async function handleSingleDoc(
   const fmNote = frontmatterIgnoredNote(w.position, spec.content);
   if (fmNote) lines.push(fmNote);
   if (w.frontmatterNote) lines.push(w.frontmatterNote);
+  if (w.pathNote) lines.push(w.pathNote);
   if (w.extensionNote) lines.push(w.extensionNote);
   if (noPreviewAnywhere && !preview) lines.push(startUiTextHint());
   if (summaryHint) lines.push(summaryHint);
@@ -818,6 +845,7 @@ async function handleSingleDoc(
 
   const document: Record<string, unknown> = {
     brokenLinks,
+    ...(w.pathNote ? { path: w.docName } : {}),
   };
   if (brokenLinkSuppression) document.brokenLinkSuppression = brokenLinkSuppression;
   if (hints) document.hints = hints;
