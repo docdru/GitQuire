@@ -1,0 +1,539 @@
+{
+  "scenario": "s10",
+  "title": "Wiki process killed while typing (real browser)",
+  "startedAt": "2026-12-27T08:52:55.455Z",
+  "machine": {
+    "target": "docker",
+    "limits": {
+      "cpus": "2",
+      "memory": "4g"
+    },
+    "serverEnv": {},
+    "hostCpus": "4",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "hostMemory": "16366604",
+    "image": "sha256:321f4c77297ee6cea50a2dfcb81b4730875afc2fef031a48f71e84a70a67bbcb",
+    "commit": "b4c99a1936233bc697b09ad8ad393d8491f8184e",
+    "runner": "GitHub Actions 1000026755"
+  },
+  "hold": "180",
+  "repeats": 3,
+  "runs": [
+    [
+      {
+        "level": {
+          "kills": 1,
+          "everyMs": 600,
+          "deleteBefore": false
+        },
+        "killAtMs": [
+          7406
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-3/Topic 00013\",\"deltaBytes\":72,\"fullStateBytes\":7643}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-3/Topic 00013\",\"branch\":\"main\",\"serverInstanceId\":\"e9c40221-7463-4ff2-8ca3-0d139a3dd949\",\"project\":\"535151b6\",\"surface\":\"fragment\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-3/Topic 00013\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 1,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "phrases.typed": 36,
+          "phrases.accepted": 36,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 47377
+      },
+      {
+        "level": {
+          "kills": 4,
+          "everyMs": 600,
+          "deleteBefore": false
+        },
+        "killAtMs": [
+          7403,
+          19303,
+          31242,
+          43205
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-3/Topic 00013\",\"deltaBytes\":63,\"fullStateBytes\":7633}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-3/Topic 00013\",\"branch\":\"main\",\"serverInstanceId\":\"2e0dfd25-522e-418d-98be-a11bfbdf2c0b\",\"project\":\"535151b6\",\"surface\":\"fragment\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-3/Topic 00013\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-3/Topic 00013\",\"deltaBytes\":505,\"fullStateBytes\":8031}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-3/Topic 00013\",\"branch\":\"main\",\"serverInstanceId\":\"56e53f42-3717-45ec-ae77-e9ecbe44466c\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-3/Topic 00013\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-3/Topic 00013\",\"deltaBytes\":675,\"fullStateBytes\":8341}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-3/Topic 00013\",\"branch\":\"main\",\"serverInstanceId\":\"2f3d7d81-170f-41c9-baac-fe067f5b996d\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-3/Topic 00013\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-3/Topic 00013\",\"deltaBytes\":837,\"fullStateBytes\":8666}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-3/Topic 00013\",\"branch\":\"main\",\"serverInstanceId\":\"d7325392-35d0-4f8b-90b2-234d0428cb2b\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-3/Topic 00013\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 4,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "phrases.typed": 89,
+          "phrases.accepted": 89,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 71437
+      },
+      {
+        "level": {
+          "kills": 2,
+          "everyMs": 150,
+          "deleteBefore": false
+        },
+        "killAtMs": [
+          7100,
+          19153
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-3/Topic 00013\",\"deltaBytes\":639,\"fullStateBytes\":8300}",
+          "{\"event\":\"ok-pool-mismatch-transition-deduped\",\"reason\":\"claim-already-handled\",\"staleClaim\":\"b03da4bc-4660-4386-a77c-6b61bc837a2f\"}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-3/Topic 00013\",\"branch\":\"main\",\"serverInstanceId\":\"b03da4bc-4660-4386-a77c-6b61bc837a2f\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-3/Topic 00013\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-3/Topic 00013\",\"deltaBytes\":1418,\"fullStateBytes\":9683}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-3/Topic 00013\",\"branch\":\"main\",\"serverInstanceId\":\"5ee7fd98-679f-4b6e-97ab-0272d86d84b4\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-3/Topic 00013\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 2,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "phrases.typed": 197,
+          "phrases.accepted": 195,
+          "phrases.notAccepted": 2,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 47794
+      },
+      {
+        "level": {
+          "kills": 1,
+          "everyMs": 600,
+          "deleteBefore": true
+        },
+        "killAtMs": [
+          7472
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-3/Topic 00013\",\"deltaBytes\":80,\"fullStateBytes\":7672}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-3/Topic 00013\",\"branch\":\"main\",\"serverInstanceId\":\"e24cc9db-ec3c-47bc-968d-48b903ed5e84\",\"project\":\"535151b6\",\"surface\":\"fragment\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-3/Topic 00013\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 1,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "deleted.back": 0,
+          "phrases.typed": 36,
+          "phrases.accepted": 35,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 36173
+      }
+    ],
+    [
+      {
+        "level": {
+          "kills": 1,
+          "everyMs": 600,
+          "deleteBefore": false
+        },
+        "killAtMs": [
+          7415
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-4/Topic 00014\",\"deltaBytes\":63,\"fullStateBytes\":3856}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-4/Topic 00014\",\"branch\":\"main\",\"serverInstanceId\":\"9966f292-ae0d-48d8-8215-c22db2f23043\",\"project\":\"535151b6\",\"surface\":\"fragment\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-4/Topic 00014\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 1,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "phrases.typed": 35,
+          "phrases.accepted": 35,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 36437
+      },
+      {
+        "level": {
+          "kills": 4,
+          "everyMs": 600,
+          "deleteBefore": false
+        },
+        "killAtMs": [
+          7409,
+          19329,
+          31252,
+          43164
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-4/Topic 00014\",\"deltaBytes\":63,\"fullStateBytes\":3856}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-4/Topic 00014\",\"branch\":\"main\",\"serverInstanceId\":\"464c0c2e-6a18-4fa0-92a5-4a8b1ecb9fbd\",\"project\":\"535151b6\",\"surface\":\"fragment\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-4/Topic 00014\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-4/Topic 00014\",\"deltaBytes\":506,\"fullStateBytes\":4162}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-4/Topic 00014\",\"branch\":\"main\",\"serverInstanceId\":\"cb1ea2cd-fc99-47a7-ae42-93c54d9c09be\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-4/Topic 00014\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-4/Topic 00014\",\"deltaBytes\":675,\"fullStateBytes\":4555}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-4/Topic 00014\",\"branch\":\"main\",\"serverInstanceId\":\"cc55d053-0ce0-46e3-8ed5-8b0271bfb1ce\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-4/Topic 00014\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-4/Topic 00014\",\"deltaBytes\":840,\"fullStateBytes\":4882}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-4/Topic 00014\",\"branch\":\"main\",\"serverInstanceId\":\"37c53b28-983b-4ff4-a044-a4c8d49e9569\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-4/Topic 00014\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 4,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "phrases.typed": 89,
+          "phrases.accepted": 89,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 71002
+      },
+      {
+        "level": {
+          "kills": 2,
+          "everyMs": 150,
+          "deleteBefore": false
+        },
+        "killAtMs": [
+          7048,
+          19119
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-4/Topic 00014\",\"deltaBytes\":649,\"fullStateBytes\":4541}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-4/Topic 00014\",\"branch\":\"main\",\"serverInstanceId\":\"1cf0e2f0-bad7-4170-abd7-4d5cc0a29a9a\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-4/Topic 00014\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-4/Topic 00014\",\"deltaBytes\":1101,\"fullStateBytes\":5893}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-mismatch-transition-deduped\",\"reason\":\"claim-already-handled\",\"staleClaim\":\"505e452e-4eb2-4091-a128-570229678136\"}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-4/Topic 00014\",\"branch\":\"main\",\"serverInstanceId\":\"505e452e-4eb2-4091-a128-570229678136\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-4/Topic 00014\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 2,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "phrases.typed": 198,
+          "phrases.accepted": 198,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 47830
+      },
+      {
+        "level": {
+          "kills": 1,
+          "everyMs": 600,
+          "deleteBefore": true
+        },
+        "killAtMs": [
+          7463
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-4/Topic 00014\",\"deltaBytes\":71,\"fullStateBytes\":3886}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-4/Topic 00014\",\"branch\":\"main\",\"serverInstanceId\":\"bc28c85c-140f-4ea4-8bc8-279b7c865b4a\",\"project\":\"535151b6\",\"surface\":\"fragment\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-4/Topic 00014\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 1,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "deleted.back": 0,
+          "phrases.typed": 35,
+          "phrases.accepted": 34,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 36334
+      }
+    ],
+    [
+      {
+        "level": {
+          "kills": 1,
+          "everyMs": 600,
+          "deleteBefore": false
+        },
+        "killAtMs": [
+          7391
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-5/Topic 00015\",\"deltaBytes\":63,\"fullStateBytes\":4893}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-5/Topic 00015\",\"branch\":\"main\",\"serverInstanceId\":\"64f1133d-c195-4869-afda-93e7b1f1b560\",\"project\":\"535151b6\",\"surface\":\"fragment\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-5/Topic 00015\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 1,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "phrases.typed": 35,
+          "phrases.accepted": 35,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 36290
+      },
+      {
+        "level": {
+          "kills": 4,
+          "everyMs": 600,
+          "deleteBefore": false
+        },
+        "killAtMs": [
+          7401,
+          19551,
+          31487,
+          43414
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-5/Topic 00015\",\"deltaBytes\":72,\"fullStateBytes\":4903}",
+          "{\"event\":\"ok-pool-mismatch-transition-deduped\",\"reason\":\"claim-already-handled\",\"staleClaim\":\"904b654a-bd06-42c7-be18-68282a121c1a\"}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-5/Topic 00015\",\"branch\":\"main\",\"serverInstanceId\":\"904b654a-bd06-42c7-be18-68282a121c1a\",\"project\":\"535151b6\",\"surface\":\"fragment\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-5/Topic 00015\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-5/Topic 00015\",\"deltaBytes\":423,\"fullStateBytes\":5295}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-5/Topic 00015\",\"branch\":\"main\",\"serverInstanceId\":\"fbc6cf18-1683-44db-8c72-ab98f28d783d\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-5/Topic 00015\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-5/Topic 00015\",\"deltaBytes\":600,\"fullStateBytes\":5621}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-5/Topic 00015\",\"branch\":\"main\",\"serverInstanceId\":\"c77ad8c5-d996-49cb-b80c-c10626b2c139\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-5/Topic 00015\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-5/Topic 00015\",\"deltaBytes\":753,\"fullStateBytes\":5954}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-5/Topic 00015\",\"branch\":\"main\",\"serverInstanceId\":\"eac5852f-11f4-44cc-8ea9-d1e56ab2df98\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-5/Topic 00015\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 4,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "phrases.typed": 91,
+          "phrases.accepted": 91,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 71463
+      },
+      {
+        "level": {
+          "kills": 2,
+          "everyMs": 150,
+          "deleteBefore": false
+        },
+        "killAtMs": [
+          7053,
+          19099
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-5/Topic 00015\",\"deltaBytes\":617,\"fullStateBytes\":5452}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-5/Topic 00015\",\"branch\":\"main\",\"serverInstanceId\":\"4963a326-db83-45a9-a21f-14d83edfc773\",\"project\":\"535151b6\",\"surface\":\"insertions\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-5/Topic 00015\",\"remaining\":0}",
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-5/Topic 00015\",\"deltaBytes\":144,\"fullStateBytes\":6929}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-5/Topic 00015\",\"branch\":\"main\",\"serverInstanceId\":\"001b9a34-a718-4c1d-95f1-698f9a075c0d\",\"project\":\"535151b6\",\"surface\":\"fragment\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-5/Topic 00015\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 2,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "phrases.typed": 200,
+          "phrases.accepted": 200,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 47303
+      },
+      {
+        "level": {
+          "kills": 1,
+          "everyMs": 600,
+          "deleteBefore": true
+        },
+        "killAtMs": [
+          7528
+        ],
+        "missing": [],
+        "browserNotes": [
+          "{\"event\":\"ok-pool-mismatch-recycle-begin\",\"entryCount\":1,\"branch\":\"main\"}",
+          "{\"event\":\"ok-pool-restart-recovery-begin\",\"phase\":\"clearing-local-cache\",\"docCount\":1}",
+          "{\"event\":\"ok-pool-mismatch-buffer-captured\",\"docName\":\"area-5/Topic 00015\",\"deltaBytes\":80,\"fullStateBytes\":4932}",
+          "{\"event\":\"ok-pool-mismatch-clears-begin\",\"count\":1}",
+          "{\"event\":\"ok-pool-restart-recovery-reconnecting\",\"docCount\":1,\"failedCount\":0}",
+          "{\"event\":\"ok-buffer-replay-content-applied\",\"docName\":\"area-5/Topic 00015\",\"branch\":\"main\",\"serverInstanceId\":\"d05a13ef-44a5-454f-ac12-95d7c5014af8\",\"project\":\"535151b6\",\"surface\":\"fragment\"}",
+          "{\"event\":\"ok-pool-restart-recovery-synced\",\"docName\":\"area-5/Topic 00015\",\"remaining\":0}"
+        ],
+        "timings": {},
+        "counts": {
+          "kill.signals": 1,
+          "lost.silent": 0,
+          "lost.offered": 0,
+          "deleted.back": 0,
+          "phrases.typed": 36,
+          "phrases.accepted": 35,
+          "phrases.notAccepted": 0,
+          "lost.notSaved": 0,
+          "lost.shownNotSaved": 0,
+          "doubled.server": 0,
+          "notice.shown": 0
+        },
+        "wallMs": 35442
+      }
+    ]
+  ]
+}
