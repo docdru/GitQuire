@@ -86,7 +86,7 @@ describe('renaming a page that many pages link to', () => {
     expect(captured.status).toBe(200);
     for (let i = 0; i < linking; i++) {
       expect(readFileSync(join(dir, `page-${i}.md`), 'utf-8')).toContain(
-        '[[center|hub]] and [[center|hub]]',
+        '[[center]] and [[center]]',
       );
     }
     if (tookMs > 300) {
