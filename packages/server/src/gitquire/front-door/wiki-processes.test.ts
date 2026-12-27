@@ -183,6 +183,7 @@ function setup(
     lookup?: RepoLookup;
     health?: HostHealth | Promise<HostHealth>;
     memory?: () => MemoryUse | undefined;
+    keptAwake?: number;
   } = {},
 ) {
   const data = tempDir();
@@ -222,6 +223,7 @@ function setup(
       if (options.dirty) writeFileSync(join(dir, 'DIRTY'), '');
     },
     memory: options.memory ?? (() => undefined),
+    keptAwake: options.keptAwake,
     events,
     now: () => time,
   });
@@ -306,6 +308,55 @@ describe('wiki processes', () => {
     dirty.advance(WIKI_IDLE_MS + 1);
     await dirty.processes.sweep();
     expect(dirty.processes.isRunning('github-5')).toBe(true);
+  });
+
+  it('keeps the most recently visited wikis awake however long nobody uses them', async () => {
+    const { wiki, processes, advance, another } = setup({ keptAwake: 1 });
+    const visited = another(6);
+    const wokenByGit = another(7);
+    await processes.ensure(wiki);
+    processes.touch(wiki.key);
+    advance(1000);
+    await processes.ensure(visited);
+    processes.touch(visited.key);
+    advance(1000);
+    await processes.ensure(wokenByGit);
+    advance(10 * WIKI_IDLE_MS);
+    await processes.sweep();
+    expect(processes.isRunning('github-5')).toBe(false);
+    expect(processes.isRunning('github-6')).toBe(true);
+    expect(processes.isRunning('github-7')).toBe(false);
+    await processes.sweep();
+    expect(processes.isRunning('github-6')).toBe(true);
+  });
+
+  it('still puts a kept wiki to sleep when memory is tight or it is disconnected', async () => {
+    const use = { usedBytes: 0, limitBytes: 1000 };
+    const { wiki, table, processes, advance } = setup({ keptAwake: 1, memory: () => use });
+    await processes.ensure(wiki);
+    advance(MIN_IDLE_BEFORE_MAKING_ROOM_MS);
+    use.usedBytes = 900;
+    await processes.relieveMemory();
+    expect(processes.isRunning('github-5')).toBe(false);
+    use.usedBytes = 0;
+    await processes.ensure(wiki);
+    table.disconnect(wiki.key, 'removed');
+    await processes.sweep();
+    expect(processes.isRunning('github-5')).toBe(false);
+  });
+
+  it('starts the wikis at server start only when all of them stay awake', async () => {
+    const all = setup({ keptAwake: 2 });
+    all.another(6);
+    await all.processes.wakeKept();
+    expect(all.processes.isRunning('github-5')).toBe(true);
+    expect(all.processes.isRunning('github-6')).toBe(true);
+
+    const some = setup({ keptAwake: 1 });
+    some.another(6);
+    await some.processes.wakeKept();
+    expect(some.processes.isRunning('github-5')).toBe(false);
+    expect(some.processes.isRunning('github-6')).toBe(false);
   });
 
   it('puts the longest-idle wiki to sleep before waking another when memory is above 80 %', async () => {
