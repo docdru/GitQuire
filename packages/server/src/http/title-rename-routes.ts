@@ -97,7 +97,8 @@ export function createTitleRenameRoutes(deps: TitleRenameRouteDeps): ApiRouteGro
     const target = await stat(join(contentDir, to)).catch(() => undefined);
     if (target === undefined) return false;
     const source = await stat(join(contentDir, from)).catch(() => undefined);
-    return source?.ino !== target.ino;
+    if (source === undefined) return true;
+    return source.ino !== target.ino;
   }
 
   async function proposals(): Promise<TitleRenameProposal[]> {

@@ -489,6 +489,7 @@ export class DerivedDocumentIndex
     return this.runCommand(async () => {
       let tagsChanged = false;
       let since = performance.now();
+      this.renameTogether(mutations);
       for (const mutation of mutations) {
         if (performance.now() - since >= MUTATION_SLICE_MS) {
           await new Promise<void>((resolve) => setImmediate(resolve));
@@ -787,6 +788,18 @@ export class DerivedDocumentIndex
       this.localTargetIndex.removeSource(oldDocumentName);
       this.localTargetIndex.removeSource(newDocumentName);
     }
+  }
+
+  private renameTogether(mutations: readonly DerivedDocumentIndexMutation[]): void {
+    const renames = mutations.flatMap((mutation) =>
+      mutation.kind === 'rename' && this.isAdmitted(mutation.newDocumentName)
+        ? [{ from: mutation.oldDocumentName, to: mutation.newDocumentName }]
+        : [],
+    );
+    if (renames.length < 2) return;
+    const sources = new Set(renames.map(({ from }) => from));
+    if (renames.some(({ to }) => sources.has(to))) return;
+    this.localTargetIndex.renameDocuments(renames);
   }
 
   private isAdmitted(documentName: string): boolean {

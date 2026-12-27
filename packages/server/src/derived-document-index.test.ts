@@ -1377,4 +1377,40 @@ describe('DerivedDocumentIndex local-target projection', () => {
     expect(await restarted.getBacklinks('second')).toHaveLength(0);
     expect(rebuild).toHaveBeenCalledTimes(1);
   });
+
+  test('renames recorded together leave the same link targets as one after another', async () => {
+    const pages: Record<string, string> = {
+      'plan-b': '[a](./meeting-notes.md) [b](./road-map.md) [c](./Old%20Name.md)\n',
+      'meeting-notes': '[a](./plan-b.md) [b](./Plan%20B.md) [c](./New%20Page.md)\n',
+      'team/road-map': '[a](../plan-b.md) [b](./road-map.md)\n',
+      'old-name': '[a](./team/road-map.md)\n',
+      hub: '[a](./plan-b.md) [b](./new-page.md) [c](./Minutes.md) [d](./team/Road%20Map.md)\n',
+    };
+    const renames: Record<string, string> = {
+      'plan-b': 'Plan B',
+      'meeting-notes': 'Minutes',
+      'team/road-map': 'team/Road Map',
+      'old-name': 'New Page',
+    };
+    const mutations = Object.entries(renames).map(([from, to]) => ({
+      kind: 'rename' as const,
+      oldDocumentName: from,
+      newDocumentName: to,
+      markdown: pages[from] ?? '',
+    }));
+    const record = async (steps: Array<typeof mutations>) => {
+      const rig = createRig();
+      for (const [docName, markdown] of Object.entries(pages)) {
+        writeDoc(rig, `${docName}.md`, markdown);
+      }
+      await settleStartup(rig);
+      for (const step of steps) await rig.index.recordDirectMutations(step);
+      const targets = await rig.index.getLocalTargetAssessmentsForSources();
+      return targets.toSorted((a, b) => a.source.localeCompare(b.source));
+    };
+
+    const together = await record([mutations]);
+    expect(together).toHaveLength(Object.keys(pages).length);
+    expect(together).toEqual(await record(mutations.map((mutation) => [mutation])));
+  });
 });

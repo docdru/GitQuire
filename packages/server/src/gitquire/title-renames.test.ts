@@ -183,7 +183,8 @@ describe('renaming existing pages to match their titles', () => {
     const count = 1000;
     const pages: Record<string, string> = {};
     for (let i = 0; i < count; i++) {
-      pages[`page-${i}.md`] = `# Chapter ${i}\n\nNext: [[page-${(i + 1) % count}]]\n`;
+      pages[`page-${i}.md`] =
+        `# Chapter ${i}\n\nNext: [[page-${(i + 1) % count}]], [first](./page-0.md)\n`;
     }
     const url = await openWiki(pages);
     const all = await preview(url);
@@ -192,8 +193,12 @@ describe('renaming existing pages to match their titles', () => {
     const res = await apply(url, all);
     console.info(`renamed in ${Math.round(performance.now() - started)} ms`);
     expect(await res.json()).toMatchObject({ skipped: [], linkedPages: count });
-    expect(read('Chapter 0.md')).toBe('# Chapter 0\n\nNext: [[Chapter 1]]\n');
-    expect(read(`Chapter ${count - 1}.md`)).toContain('Next: [[Chapter 0]]');
+    expect(read('Chapter 0.md')).toBe(
+      '# Chapter 0\n\nNext: [[Chapter 1]], [first](./Chapter%200.md)\n',
+    );
+    expect(read(`Chapter ${count - 1}.md`)).toContain(
+      'Next: [[Chapter 0]], [first](./Chapter%200.md)',
+    );
     expect(git('ls-files', 'page-*')).toBe('');
     expect(await preview(url)).toEqual([]);
   });
