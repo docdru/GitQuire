@@ -116,22 +116,28 @@ export function createTitleRenameRoutes(deps: TitleRenameRouteDeps): ApiRouteGro
     return checked;
   }
 
-  const handlePreview = withValidation(
+  const handleTitleRenamesPreview = withValidation(
     EmptySchema,
     async (req, res) => {
-      if (refusedForMembers(req, res, 'title-renames')) return;
-      successResponse(
-        res,
-        200,
-        PreviewResponseSchema,
-        { renames: await proposals() },
-        { handler: 'title-renames' },
-      );
+      const handler = 'title-renames';
+      if (refusedForMembers(req, res, handler)) return;
+      try {
+        const renames = await proposals();
+        successResponse(res, 200, PreviewResponseSchema, { renames }, { handler });
+      } catch (err) {
+        errorResponse(
+          res,
+          500,
+          'urn:ok:error:internal-server-error',
+          'Could not list the pages to rename.',
+          { handler, cause: err },
+        );
+      }
     },
     { handler: 'title-renames', method: 'GET', skipBodyParse: true },
   );
 
-  const handleApply = withValidation(
+  const handleTitleRenamesApply = withValidation(
     ApplySchema,
     async (req, res, body) => {
       const handler = 'title-renames-apply';
@@ -217,7 +223,10 @@ export function createTitleRenameRoutes(deps: TitleRenameRouteDeps): ApiRouteGro
   );
 
   return createApiRouteGroup(
-    { '/api/title-renames': handlePreview, '/api/title-renames/apply': handleApply },
+    {
+      '/api/title-renames': handleTitleRenamesPreview,
+      '/api/title-renames/apply': handleTitleRenamesApply,
+    },
     { mutating: ['/api/title-renames/apply'] },
   );
 }
