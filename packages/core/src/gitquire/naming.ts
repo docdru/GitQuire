@@ -71,7 +71,10 @@ export function nameSegment(segment: string, hasExtension: boolean, rule: Naming
 export function namesClash(name: string, existing: string, hasExtension: boolean): boolean {
   const fold = (value: string) => value.normalize('NFC').toLowerCase();
   if (fold(name) === fold(existing)) return true;
-  return existing !== name && existing === slugifySegment(name, hasExtension);
+  return (
+    existing === slugifySegment(name, hasExtension) ||
+    name === slugifySegment(existing, hasExtension)
+  );
 }
 
 function isExemptSegment(segment: string): boolean {
