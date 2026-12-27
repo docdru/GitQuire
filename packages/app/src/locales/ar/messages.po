@@ -7281,6 +7281,9 @@ msgstr "القيمة مطلوبة"
 msgid "Values for {keyName}"
 msgstr "قيم {keyName}"
 
+msgid "Version {appVersion}"
+msgstr "الإصدار {appVersion}"
+
 msgid "Version in GitQuire"
 msgstr "النسخة في GitQuire"
 

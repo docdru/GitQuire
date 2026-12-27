@@ -7277,6 +7277,9 @@ msgstr "Nilai wajib diisi"
 msgid "Values for {keyName}"
 msgstr "Nilai untuk {keyName}"
 
+msgid "Version {appVersion}"
+msgstr "Versi {appVersion}"
+
 msgid "Version in GitQuire"
 msgstr "Versi di GitQuire"
 

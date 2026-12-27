@@ -7277,6 +7277,9 @@ msgstr "মান আবশ্যক"
 msgid "Values for {keyName}"
 msgstr "{keyName}-এর মান"
 
+msgid "Version {appVersion}"
+msgstr "সংস্করণ {appVersion}"
+
 msgid "Version in GitQuire"
 msgstr "GitQuire-এর সংস্করণ"
 

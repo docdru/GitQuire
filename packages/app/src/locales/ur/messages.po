@@ -7281,6 +7281,9 @@ msgstr "قدر درکار ہے"
 msgid "Values for {keyName}"
 msgstr "{keyName} کی اقدار"
 
+msgid "Version {appVersion}"
+msgstr "ورژن {appVersion}"
+
 msgid "Version in GitQuire"
 msgstr "GitQuire میں ورژن"
 
