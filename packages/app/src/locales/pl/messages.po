@@ -199,6 +199,9 @@ msgstr "{0, plural, one {Brak problemów w # dokumencie.} few {Brak problemów w
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, one {Zasady projektu ukrywają # znaleziony problem z uszkodzonym linkiem z tego audytu.} few {Zasady projektu ukrywają # znalezione problemy z uszkodzonymi linkami z tego audytu.} many {Zasady projektu ukrywają # znalezionych problemów z uszkodzonymi linkami z tego audytu.} other {Zasady projektu ukrywają # znalezionego problemu z uszkodzonym linkiem z tego audytu.}}"
 
+msgid "{0, plural, one {Rename # page} other {Rename # pages}}"
+msgstr "{0, plural, one {Zmień nazwę # strony} few {Zmień nazwy # stron} many {Zmień nazwy # stron} other {Zmień nazwy # strony}}"
+
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
@@ -216,6 +219,9 @@ msgstr ""
 
 msgid "{0} is over {destination}."
 msgstr "{0} przekracza {destination}."
+
+msgid "{0} of {1} selected"
+msgstr "Wybrano {0} z {1}"
 
 msgid "{0} pages"
 msgstr ""
@@ -237,6 +243,9 @@ msgstr "{0} został już usunięty."
 
 msgid "{0} was not moved."
 msgstr "{0} nie został przeniesiony."
+
+msgid "{0}: “{1}” is taken by {2}"
+msgstr "{0}: nazwa „{1}” jest zajęta przez {2}"
 
 msgid "{0}d ago"
 msgstr "{0} dni temu"
@@ -470,6 +479,9 @@ msgstr "{propertyCount, plural, one {# właściwość} few {# właściwości} ma
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "Właściwości: {propPanelDescriptorLabel}"
 
+msgid "{renamed, plural, one {Renamed # page} other {Renamed # pages}}"
+msgstr "{renamed, plural, one {Zmieniono nazwę # strony} few {Zmieniono nazwy # stron} many {Zmieniono nazwy # stron} other {Zmieniono nazwy # strony}}"
+
 msgid "{resolvedCount} resolved"
 msgstr "rozwiązane: {resolvedCount}"
 
@@ -484,6 +496,9 @@ msgstr "właściwości: {settingsDescriptorLabel}"
 
 msgid "{shown, plural, one {# item} other {# items}}"
 msgstr ""
+
+msgid "{skipped, plural, one {# page was skipped because it changed in the meantime} other {# pages were skipped because they changed in the meantime}}"
+msgstr "{skipped, plural, one {Pominięto # stronę, bo w międzyczasie się zmieniła} few {Pominięto # strony, bo w międzyczasie się zmieniły} many {Pominięto # stron, bo w międzyczasie się zmieniły} other {Pominięto # strony, bo w międzyczasie się zmieniły}}"
 
 msgid "{slot} color — {0}"
 msgstr "kolor {slot} — {0}"
@@ -1002,6 +1017,9 @@ msgstr "I jeszcze {hidden}"
 
 msgid "and {moreAttendees} more"
 msgstr ""
+
+msgid "Another page in the folder has the same name or one that is too alike."
+msgstr "Inna strona w tym folderze ma taką samą lub zbyt podobną nazwę."
 
 msgid "Another program is using Git here — wait for it to finish, then sync again (it holds .git/index.lock)"
 msgstr "Inny program używa tutaj Gita — poczekaj, aż skończy, a potem synchronizuj ponownie (trzyma .git/index.lock)"
@@ -1635,6 +1653,9 @@ msgstr "Zatwierdzenia odbywają się automatycznie"
 
 msgid "Community"
 msgstr "Społeczność"
+
+msgid "Comparing names and titles"
+msgstr "Porównywanie nazw i tytułów"
 
 msgid "Competitor research"
 msgstr "Analiza konkurencji"
@@ -2726,6 +2747,9 @@ msgstr "każdy dokument"
 msgid "Every open action item in the wiki, by person."
 msgstr ""
 
+msgid "Every page is already named like its title."
+msgstr "Każda strona ma już nazwę zgodną z tytułem."
+
 msgid "Everyone"
 msgstr ""
 
@@ -2758,6 +2782,9 @@ msgstr "Wykluczony plik {identity}. Przejdź do odnośnika."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Wykluczony obraz {identity}. Przejdź do odnośnika."
+
+msgid "Existing pages"
+msgstr "Istniejące strony"
 
 msgid "Exit full screen"
 msgstr ""
@@ -3758,6 +3785,9 @@ msgstr "Powiązane pliki motywów nie są obsługiwane"
 
 msgid "Links"
 msgstr "Linki"
+
+msgid "Links are updated and old addresses in the wiki keep working. Links from elsewhere to a file on the Git host stop working. Folders keep their names."
+msgstr "Linki zostaną zaktualizowane, a stare adresy w wiki będą nadal działać. Linki z zewnątrz do pliku na serwerze Git przestaną działać. Foldery zachowają swoje nazwy."
 
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
@@ -5466,6 +5496,15 @@ msgstr "Zmień nazwę {keyName}"
 msgid "Rename draft"
 msgstr ""
 
+msgid "Rename pages"
+msgstr "Zmień nazwy stron"
+
+msgid "Rename pages to match their titles"
+msgstr "Zmień nazwy stron na zgodne z tytułami"
+
+msgid "Rename pages whose file name does not match their title. You see every new name first."
+msgstr "Zmień nazwy stron, których nazwa pliku nie zgadza się z tytułem. Najpierw zobaczysz każdą nową nazwę."
+
 msgid "Rename succeeded but the sidebar may be out of date — refresh to resync"
 msgstr "Nazwa zmieniona, ale pasek boczny może być nieaktualny — odśwież, aby zsynchronizować"
 
@@ -5483,6 +5522,9 @@ msgstr "Zmieniono nazwę na „{0}”"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "Zmiana nazwy zmienia plik na dysku oraz identyfikator, którego agenci używają do wyboru tego szablonu."
+
+msgid "Renaming…"
+msgstr "Zmienianie nazw…"
 
 msgid "render error"
 msgstr "błąd renderowania"
@@ -6639,6 +6681,9 @@ msgstr "Język, którym posługuje się GitQuire; System podąża za systemem op
 msgid "The list is cut off."
 msgstr ""
 
+msgid "The list of pages could not be loaded."
+msgstr "Nie udało się wczytać listy stron."
+
 msgid "The live wiki changed in the same places. Update the draft first."
 msgstr ""
 
@@ -6659,6 +6704,9 @@ msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
+
+msgid "The pages could not be renamed. Try again in a moment."
+msgstr "Nie udało się zmienić nazw stron. Spróbuj ponownie za chwilę."
 
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "Fragment się zmienił, więc tej sugestii nie można już zastosować."
@@ -6777,8 +6825,14 @@ msgstr ""
 msgid "There is no address waiting for a code."
 msgstr ""
 
+msgid "These drafts are still open. Publish them first: a draft that changes a renamed page can end in a conflict."
+msgstr "Te szkice są nadal otwarte. Najpierw je opublikuj: szkic, który zmienia stronę o nowej nazwie, może skończyć się konfliktem."
+
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "Te łącza pozostają widoczne w panelu Linki i nie wchodzą w kolejkę napraw."
+
+msgid "These pages keep their names"
+msgstr "Te strony zachowają swoje nazwy"
 
 msgid "Thinking…"
 msgstr "Myślenie…"

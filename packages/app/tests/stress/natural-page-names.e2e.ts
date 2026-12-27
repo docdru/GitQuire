@@ -108,4 +108,44 @@ test.describe('page names that follow the title', () => {
     await expect(other.locator(pageText).first()).toContainText('Kept text');
     await other.close();
   });
+
+  test('an admin renames existing pages to match their titles', async ({
+    page,
+    api,
+    workerServer,
+  }) => {
+    const { contentDir } = workerServer;
+    await page.route('**/api/gitquire/drafts', (route) =>
+      route.fulfill({
+        json: {
+          enabled: true,
+          me: 'alice',
+          viewing: null,
+          drafts: [{ slug: 'spring', title: 'Spring plan', status: 'review' }],
+        },
+      }),
+    );
+    for (const [name, content] of [
+      ['plan-b', '# Project Plan\n\nKept text\n'],
+      ['keep-me', '# Keep Me Here\n\nSee [[plan-b]]\n'],
+    ] as const) {
+      await api.createPage(`${name}.md`);
+      await api.replaceDoc(name, content);
+    }
+    await expect
+      .poll(() => readFileSync(join(contentDir, 'keep-me.md'), 'utf-8'))
+      .toContain('Keep Me Here');
+
+    await page.goto('/#settings/project-preferences');
+    await page.getByTestId('settings-rename-pages').click();
+    const dialog = page.getByTestId('rename-pages-dialog');
+    await expect(dialog.getByTestId('rename-pages-drafts')).toContainText('Spring plan');
+    await dialog.getByRole('checkbox', { name: /selected/ }).uncheck();
+    await dialog.getByRole('checkbox', { name: /Project Plan\.md/ }).check();
+    await dialog.getByRole('button', { name: 'Rename 1 page' }).click();
+    await expect(dialog).toHaveCount(0);
+    expect(existsSync(join(contentDir, 'plan-b.md'))).toBe(false);
+    expect(readFileSync(join(contentDir, 'Project Plan.md'), 'utf-8')).toContain('Kept text');
+    expect(readFileSync(join(contentDir, 'keep-me.md'), 'utf-8')).toContain('[[Project Plan]]');
+  });
 });

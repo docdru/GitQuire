@@ -199,6 +199,9 @@ msgstr "{0, plural, one {# दस्तावेज़ में कोई स�
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, one {प्रोजेक्ट नीति इस ऑडिट से टूटी लिंक का # परिणाम छिपाती है।} other {प्रोजेक्ट नीति इस ऑडिट से टूटी लिंक के # परिणाम छिपाती है।}}"
 
+msgid "{0, plural, one {Rename # page} other {Rename # pages}}"
+msgstr "{0, plural, one {# पेज का नाम बदलें} other {# पेजों के नाम बदलें}}"
+
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
@@ -216,6 +219,9 @@ msgstr ""
 
 msgid "{0} is over {destination}."
 msgstr "{0} {destination} के ऊपर है।"
+
+msgid "{0} of {1} selected"
+msgstr "{1} में से {0} चुने गए"
 
 msgid "{0} pages"
 msgstr ""
@@ -237,6 +243,9 @@ msgstr "{0} पहले ही हटा दिया गया था।"
 
 msgid "{0} was not moved."
 msgstr "{0} को स्थानांतरित नहीं किया गया।"
+
+msgid "{0}: “{1}” is taken by {2}"
+msgstr "{0}: “{1}” नाम {2} के पास है"
 
 msgid "{0}d ago"
 msgstr "{0} दिन पहले"
@@ -470,6 +479,9 @@ msgstr "{propertyCount, plural, one {# प्रॉपर्टी} other {# प
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "{propPanelDescriptorLabel} प्रॉपर्टी"
 
+msgid "{renamed, plural, one {Renamed # page} other {Renamed # pages}}"
+msgstr "{renamed, plural, one {# पेज का नाम बदला गया} other {# पेजों के नाम बदले गए}}"
+
 msgid "{resolvedCount} resolved"
 msgstr "{resolvedCount} हल"
 
@@ -484,6 +496,9 @@ msgstr "{settingsDescriptorLabel} प्रॉपर्टी"
 
 msgid "{shown, plural, one {# item} other {# items}}"
 msgstr ""
+
+msgid "{skipped, plural, one {# page was skipped because it changed in the meantime} other {# pages were skipped because they changed in the meantime}}"
+msgstr "{skipped, plural, one {# पेज छोड़ा गया क्योंकि वह इस बीच बदल गया} other {# पेज छोड़े गए क्योंकि वे इस बीच बदल गए}}"
 
 msgid "{slot} color — {0}"
 msgstr "{slot} रंग — {0}"
@@ -998,6 +1013,9 @@ msgstr "और {hidden} अन्य"
 
 msgid "and {moreAttendees} more"
 msgstr ""
+
+msgid "Another page in the folder has the same name or one that is too alike."
+msgstr "फ़ोल्डर के किसी दूसरे पेज का नाम यही है या बहुत मिलता-जुलता है।"
 
 msgid "Another program is using Git here — wait for it to finish, then sync again (it holds .git/index.lock)"
 msgstr "कोई दूसरा प्रोग्राम यहाँ Git का उपयोग कर रहा है — उसके पूरा होने की प्रतीक्षा करें, फिर दोबारा सिंक करें (वह .git/index.lock रोके हुए है)"
@@ -1631,6 +1649,9 @@ msgstr "कमिट अपने आप होते हैं"
 
 msgid "Community"
 msgstr "समुदाय"
+
+msgid "Comparing names and titles"
+msgstr "नामों और शीर्षकों की तुलना हो रही है"
 
 msgid "Competitor research"
 msgstr "प्रतिस्पर्धी शोध"
@@ -2722,6 +2743,9 @@ msgstr "हर दस्तावेज़"
 msgid "Every open action item in the wiki, by person."
 msgstr ""
 
+msgid "Every page is already named like its title."
+msgstr "हर पेज का नाम पहले से उसके शीर्षक जैसा है।"
+
 msgid "Everyone"
 msgstr ""
 
@@ -2754,6 +2778,9 @@ msgstr "बहिष्कृत फ़ाइल {identity}। संदर्�
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "बहिष्कृत चित्र {identity}। संदर्भ पर जाएँ।"
+
+msgid "Existing pages"
+msgstr "मौजूदा पेज"
 
 msgid "Exit full screen"
 msgstr ""
@@ -3754,6 +3781,9 @@ msgstr "लिंक की गई थीम फ़ाइलें समर्�
 
 msgid "Links"
 msgstr "लिंक"
+
+msgid "Links are updated and old addresses in the wiki keep working. Links from elsewhere to a file on the Git host stop working. Folders keep their names."
+msgstr "लिंक अपडेट किए जाते हैं और विकी के पुराने पते काम करते रहते हैं। Git होस्ट की फ़ाइल पर बाहर से आने वाले लिंक काम करना बंद कर देते हैं। फ़ोल्डरों के नाम वही रहते हैं।"
 
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
@@ -5462,6 +5492,15 @@ msgstr "{keyName} का नाम बदलें"
 msgid "Rename draft"
 msgstr ""
 
+msgid "Rename pages"
+msgstr "पेजों के नाम बदलें"
+
+msgid "Rename pages to match their titles"
+msgstr "पेजों के नाम शीर्षकों के अनुसार बदलें"
+
+msgid "Rename pages whose file name does not match their title. You see every new name first."
+msgstr "उन पेजों के नाम बदलें जिनका फ़ाइल नाम उनके शीर्षक से मेल नहीं खाता। आप पहले हर नया नाम देखेंगे।"
+
 msgid "Rename succeeded but the sidebar may be out of date — refresh to resync"
 msgstr "नाम बदल गया पर साइडबार पुराना हो सकता है — फिर से सिंक करने के लिए ताज़ा करें"
 
@@ -5479,6 +5518,9 @@ msgstr "नाम बदलकर “{0}” किया गया"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "नाम बदलने पर डिस्क की फ़ाइल और वह id दोनों बदल जाते हैं जिससे एजेंट यह टेम्पलेट चुनते हैं।"
+
+msgid "Renaming…"
+msgstr "नाम बदले जा रहे हैं…"
 
 msgid "render error"
 msgstr "रेंडर त्रुटि"
@@ -6635,6 +6677,9 @@ msgstr "वह भाषा जिसमें GitQuire बात करता �
 msgid "The list is cut off."
 msgstr ""
 
+msgid "The list of pages could not be loaded."
+msgstr "पेजों की सूची लोड नहीं हो सकी।"
+
 msgid "The live wiki changed in the same places. Update the draft first."
 msgstr ""
 
@@ -6655,6 +6700,9 @@ msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
+
+msgid "The pages could not be renamed. Try again in a moment."
+msgstr "पेजों के नाम नहीं बदले जा सके। थोड़ी देर में फिर कोशिश करें।"
 
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "अंश बदल गया है, इसलिए यह सुझाव अब लागू नहीं हो सकता।"
@@ -6773,8 +6821,14 @@ msgstr ""
 msgid "There is no address waiting for a code."
 msgstr ""
 
+msgid "These drafts are still open. Publish them first: a draft that changes a renamed page can end in a conflict."
+msgstr "ये ड्राफ़्ट अभी खुले हैं। पहले इन्हें प्रकाशित करें: नाम बदले गए पेज को बदलने वाला ड्राफ़्ट टकराव में खत्म हो सकता है।"
+
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "ये लिंक लिंक पैनल में दिखाई देती रहती हैं और मरम्मत कतार का हिस्सा नहीं हैं।"
+
+msgid "These pages keep their names"
+msgstr "इन पेजों के नाम वही रहेंगे"
 
 msgid "Thinking…"
 msgstr "सोचा जा रहा है…"
