@@ -274,11 +274,9 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
   async function check(wiki: WikiRecord): Promise<WikiCheck> {
     const entry = deps.hostOf(wiki);
     if (entry === undefined) return 'closed';
-    const [lookup, healthUnderStoredName] = await Promise.all([
-      entry.host.repoById(wiki.id),
-      entry.host.health(wiki),
-    ]);
-    const change = repoChange(wiki, lookup);
+    const healthUnderStoredName = entry.host.health(wiki);
+    healthUnderStoredName.catch(() => undefined);
+    const change = repoChange(wiki, await entry.host.repoById(wiki.id));
     if (change.change === 'unreachable') return wiki.state === 'on' ? 'unreachable' : 'closed';
     if (change.change === 'gone' || change.change === 'mismatch') {
       deps.table.disconnect(wiki.key, 'gone');
@@ -300,7 +298,9 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       deps.table.disconnect(wiki.key, 'owner-not-allowed');
       return 'closed';
     }
-    const health = change.change === 'same' ? healthUnderStoredName : await entry.host.health(wiki);
+    const health = await (change.change === 'same'
+      ? healthUnderStoredName
+      : entry.host.health(wiki));
     if (health === 'unreachable') return wiki.state === 'on' ? 'unreachable' : 'closed';
     if (health !== 'ok') {
       deps.table.disconnect(wiki.key, health.slice('refused:'.length) as Refusal);

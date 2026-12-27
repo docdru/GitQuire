@@ -181,7 +181,7 @@ function setup(
   options: {
     dirty?: boolean;
     lookup?: RepoLookup;
-    health?: HostHealth;
+    health?: HostHealth | Promise<HostHealth>;
     memory?: () => MemoryUse | undefined;
   } = {},
 ) {
@@ -197,7 +197,7 @@ function setup(
   let time = 1_000_000;
   const answers = {
     lookup: options.lookup ?? ({ state: 'found', repo } as RepoLookup),
-    health: options.health ?? ('ok' as HostHealth),
+    health: options.health ?? ('ok' as HostHealth | Promise<HostHealth>),
   };
   const host: Pick<DoorHost, 'repoById' | 'health'> = {
     repoById: async (id) =>
@@ -273,6 +273,15 @@ describe('wiki processes', () => {
     expect(runGitSync(['config', '--get', 'remote.origin.url'], dir).trim()).toBe(
       'https://github.com/team/wiki.git',
     );
+  });
+
+  it('disconnects a repository that is gone without waiting for the health answer', async () => {
+    const { wiki, table, processes } = setup({
+      lookup: { state: 'gone' },
+      health: new Promise<HostHealth>(() => {}),
+    });
+    expect(await processes.check(wiki)).toBe('closed');
+    expect(table.byKey(wiki.key)?.reason).toBe('gone');
   });
 
   it('stops an idle wiki only when it says it is pushed and clean (R6)', async () => {
