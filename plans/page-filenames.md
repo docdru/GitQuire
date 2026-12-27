@@ -36,7 +36,7 @@ Values: `natural`, `slug` (lowercase words joined by hyphens) and `off` (exactly
 
 ## Title and filename
 
-The title is the `title` property if the page has one, otherwise its first heading.
+The title is the `title` property if the page has one, otherwise its first level-1 heading. Other heading levels and code blocks do not count.
 
 - **When.** Once the cursor leaves the title or the editor loses focus, never per key press.
 - **What.** The same rename as in the sidebar, links included, with a short message and an Undo button. Renaming in the sidebar updates the title.
@@ -47,7 +47,8 @@ The title is the `title` property if the page has one, otherwise its first headi
 - **Agents.** A title change renames too, and the tool result reports the new path. Git pushes never rename.
 - **Drafts.** The rename stays in the draft until it is published.
 - **Other styles.** `slug` renames to the hyphenated form; `off` never renames automatically.
-- **Old addresses.** A list of old names keeps old GitQuire addresses working.
+- **Old addresses.** The server already keeps a list of old names (`removed-docs.json`), so an old GitQuire address opens the renamed page.
+- **Links.** With `natural`, `[[Old]]` becomes `[[New]]`, so links show the new name. A link with its own text keeps that text.
 
 ## Work packages
 

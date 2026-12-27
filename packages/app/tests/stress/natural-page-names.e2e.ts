@@ -1,26 +1,41 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test } from './_helpers';
+import type { Page } from '@playwright/test';
+import { expect, test, waitForActiveProviderSynced } from './_helpers';
 
-test('a new page keeps its typed name, shows what is saved, and refuses a look-alike', async ({
-  page,
-  workerServer,
-}) => {
-  const { contentDir } = workerServer;
-  const configDir = join(contentDir, '.gitquire');
-  const configPath = join(configDir, 'config.yml');
-  mkdirSync(configDir, { recursive: true });
-  const config = existsSync(configPath) ? readFileSync(configPath, 'utf-8') : '';
-  writeFileSync(configPath, `${config}\nnaming:\n  style: natural\n`);
+const pageText = '.ProseMirror:not(.composer-prosemirror)';
 
-  await page.route('**/api/gitquire/naming', (route) =>
-    route.fulfill({ json: { rule: 'natural' } }),
-  );
+function sidebarItem(page: Page, name: string) {
+  return page
+    .locator('[data-slot="sidebar-container"]')
+    .getByRole('treeitem', { name, exact: true });
+}
 
-  try {
+async function openPage(page: Page, docName: string): Promise<void> {
+  await page.goto(`/#/${encodeURIComponent(docName)}`);
+  await waitForActiveProviderSynced(page);
+  await expect(page.locator(pageText).first()).toBeVisible();
+}
+
+test.describe('page names that follow the title', () => {
+  test.beforeEach(async ({ page, workerServer }) => {
+    const configDir = join(workerServer.contentDir, '.gitquire');
+    const configPath = join(configDir, 'config.yml');
+    mkdirSync(configDir, { recursive: true });
+    const config = existsSync(configPath) ? readFileSync(configPath, 'utf-8') : '';
+    if (!config.includes('naming:')) {
+      writeFileSync(configPath, `${config}\nnaming:\n  style: natural\n`);
+    }
+    await page.route('**/api/gitquire/naming', (route) =>
+      route.fulfill({ json: { rule: 'natural' } }),
+    );
+  });
+
+  test('a new page keeps its typed name, shows what is saved, and refuses a look-alike', async ({
+    page,
+  }) => {
     await page.goto('/');
-    const sidebar = page.locator('[data-slot="sidebar-container"]');
-    await expect(sidebar.getByRole('treeitem').first()).toBeVisible();
+    await expect(sidebarItem(page, 'test-doc.md')).toBeVisible();
 
     const newFile = page.getByRole('button', { name: 'New file', exact: true });
     const renameInput = page.getByRole('textbox', { name: /rename Untitled/i });
@@ -30,9 +45,7 @@ test('a new page keeps its typed name, shows what is saved, and refuses a look-a
     await expect(hint).toHaveText('Saved as Q1 - Plan.md');
     await renameInput.press('Enter');
     await expect(hint).toHaveCount(0);
-    await expect(
-      sidebar.getByRole('treeitem', { name: 'Q1 - Plan.md', exact: true }),
-    ).toBeVisible();
+    await expect(sidebarItem(page, 'Q1 - Plan.md')).toBeVisible();
     await expect(page.locator('.ProseMirror h1').first()).toHaveText('Q1: Plan?');
     await expect(page).toHaveURL(/#\/Q1%20-%20Plan$/);
 
@@ -43,7 +56,56 @@ test('a new page keeps its typed name, shows what is saved, and refuses a look-a
     await expect(toast).toBeVisible();
     await toast.getByRole('button', { name: 'Open page' }).click();
     await expect(page).toHaveURL(/#\/Q1%20-%20Plan$/);
-  } finally {
-    writeFileSync(configPath, config);
-  }
+  });
+
+  test('editing the title renames the file, typing goes on, and Undo brings both back', async ({
+    page,
+    api,
+    workerServer,
+  }) => {
+    const { contentDir } = workerServer;
+    await api.createPage('meeting-notes.md');
+    await api.replaceDoc('meeting-notes', '# Meeting notes\n\nFirst line\n');
+    await openPage(page, 'meeting-notes');
+
+    const heading = page.locator('.ProseMirror h1').first();
+    await heading.click();
+    await page.keyboard.press('End');
+    await page.keyboard.type(' 2027');
+    await page.locator('.ProseMirror p', { hasText: 'First line' }).click();
+    await page.keyboard.press('End');
+    await page.keyboard.type(' goes on');
+
+    await expect(sidebarItem(page, 'Meeting notes 2027.md')).toBeVisible();
+    await expect(page).toHaveURL(/#\/Meeting%20notes%202027$/);
+    await waitForActiveProviderSynced(page);
+    await expect(page.locator(pageText).first()).toBeFocused();
+    await page.keyboard.type(' and on');
+    await expect(page.locator(pageText).first()).toContainText('First line goes on and on');
+    expect(existsSync(join(contentDir, 'meeting-notes.md'))).toBe(false);
+
+    const toast = page.locator('[data-sonner-toast]', { hasText: 'Renamed to' });
+    await toast.getByRole('button', { name: 'Undo' }).click();
+    await expect(sidebarItem(page, 'meeting-notes.md')).toBeVisible();
+    await expect(heading).toHaveText('Meeting notes');
+    await expect(page.locator(pageText).first()).toContainText('First line goes on and on');
+  });
+
+  test('an old address opens the renamed page', async ({ page, api }) => {
+    await api.createPage('old-name.md');
+    await api.replaceDoc('old-name', '# Old name\n\nKept text\n');
+    await openPage(page, 'old-name');
+    await page.locator('.ProseMirror h1').first().click();
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Shift+End');
+    await page.keyboard.type('Entirely different');
+    await page.locator('.ProseMirror p', { hasText: 'Kept text' }).click();
+    await expect(page).toHaveURL(/#\/Entirely%20different$/);
+
+    const other = await page.context().newPage();
+    await other.goto('/#/old-name');
+    await expect(other).toHaveURL(/#\/Entirely%20different$/);
+    await expect(other.locator(pageText).first()).toContainText('Kept text');
+    await other.close();
+  });
 });

@@ -29,6 +29,7 @@ import { EditorLifecycleFlush } from '@/editor/EditorLifecycleFlush';
 import { parseEditorTabId, tabIdForNavigationTarget } from '@/editor/editor-tabs';
 import { previewOpenDisposition } from '@/editor/preview-open-disposition';
 import { StaleTabReloadPrompt } from '@/editor/StaleTabReloadPrompt';
+import { TitleFileNames } from '@/gitquire-names/TitleFileNames';
 import { PresentationHost } from '@/gitquire-presentation/PresentationHost';
 import { ConflictsProvider } from '@/hooks/use-conflicts';
 import { DocNoticesProvider } from '@/hooks/use-doc-notices';
@@ -443,6 +444,7 @@ function AppBody() {
         <ValidationFreshness />
         <NavigationHandler />
         <NewItemShortcutHandler />
+        <TitleFileNames />
         <SettingsShortcutHandler />
         <CommandPalette open={commandPaletteOpen} onOpenChange={setCommandPaletteOpen} />
         <PresentationHost />

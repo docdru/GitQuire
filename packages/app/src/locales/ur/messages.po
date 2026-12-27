@@ -64,6 +64,9 @@ msgstr "«{docName}» میں بہت زیادہ وقت لگا۔ اپنا کنکش
 msgid "“{existingName}” already exists, and the names are too alike to keep both."
 msgstr "“{existingName}” پہلے سے موجود ہے، اور دونوں نام اتنے ملتے جلتے ہیں کہ ساتھ نہیں رکھے جا سکتے۔"
 
+msgid "“{existingName}” already exists."
+msgstr "“{existingName}” پہلے سے موجود ہے۔"
+
 msgid "\"{name}\""
 msgstr "«{name}»"
 
@@ -1836,6 +1839,9 @@ msgstr "ٹیمپلیٹس لوڈ نہیں ہو سکے۔ بعد میں دوبار�
 
 msgid "Could not reach server"
 msgstr "سرور تک رسائی نہیں ہو سکی"
+
+msgid "Could not rename the file to match the title"
+msgstr "عنوان سے ملانے کے لیے فائل کا نام تبدیل نہیں ہو سکا"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "مطابقت پذیری کی ترجیح محفوظ نہیں ہو سکی: {detail}"
@@ -5453,6 +5459,9 @@ msgstr "نام تبدیل شدہ"
 
 msgid "Renamed {0} → {1}"
 msgstr "{0} کا نام بدل کر {1} کر دیا گیا"
+
+msgid "Renamed to “{0}”"
+msgstr "نام بدل کر “{0}” کر دیا گیا"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "نام بدلنے سے ڈسک پر فائل اور وہ شناخت بدل جاتی ہے جو ایجنٹس یہ ٹیمپلیٹ منتخب کرنے کے لیے استعمال کرتے ہیں۔"

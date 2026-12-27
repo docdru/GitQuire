@@ -64,6 +64,9 @@ msgstr "\"{docName}\" में बहुत समय लगा। अपना
 msgid "“{existingName}” already exists, and the names are too alike to keep both."
 msgstr "“{existingName}” पहले से मौजूद है, और दोनों नाम इतने मिलते-जुलते हैं कि साथ नहीं रखे जा सकते।"
 
+msgid "“{existingName}” already exists."
+msgstr "“{existingName}” पहले से मौजूद है।"
+
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
@@ -1832,6 +1835,9 @@ msgstr "टेम्पलेट लोड नहीं हो सके। ब�
 
 msgid "Could not reach server"
 msgstr "सर्वर तक नहीं पहुँचा जा सका"
+
+msgid "Could not rename the file to match the title"
+msgstr "शीर्षक से मेल खाने के लिए फ़ाइल का नाम नहीं बदला जा सका"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "सिंक वरीयता नहीं सहेजी जा सकी: {detail}"
@@ -5449,6 +5455,9 @@ msgstr "नाम बदला गया"
 
 msgid "Renamed {0} → {1}"
 msgstr "नाम बदला {0} → {1}"
+
+msgid "Renamed to “{0}”"
+msgstr "नाम बदलकर “{0}” किया गया"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "नाम बदलने पर डिस्क की फ़ाइल और वह id दोनों बदल जाते हैं जिससे एजेंट यह टेम्पलेट चुनते हैं।"

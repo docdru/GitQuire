@@ -64,6 +64,9 @@ msgstr "\"{docName}\" took too long. Check your connection."
 msgid "“{existingName}” already exists, and the names are too alike to keep both."
 msgstr "“{existingName}” already exists, and the names are too alike to keep both."
 
+msgid "“{existingName}” already exists."
+msgstr "“{existingName}” already exists."
+
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
@@ -1836,6 +1839,9 @@ msgstr "Could not load templates. Try again later."
 
 msgid "Could not reach server"
 msgstr "Could not reach server"
+
+msgid "Could not rename the file to match the title"
+msgstr "Could not rename the file to match the title"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "Could not save sync preference: {detail}"
@@ -5453,6 +5459,9 @@ msgstr "Renamed"
 
 msgid "Renamed {0} → {1}"
 msgstr "Renamed {0} → {1}"
+
+msgid "Renamed to “{0}”"
+msgstr "Renamed to “{0}”"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "Renaming changes the file on disk and the id agents use to pick this template."

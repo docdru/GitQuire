@@ -55,6 +55,7 @@ import {
   partitionFrontmatterProblems,
   useFrontmatterDiagnostics,
 } from '@/editor/useFrontmatterDiagnostics';
+import { announceTitle } from '@/gitquire-names/title-settled';
 import { usePublishFrontmatterSelection } from '@/hooks/use-selection-context';
 import { enumConstraintsForDoc } from '@/lib/frontmatter-enum-constraints';
 import { schemaFieldsForDoc } from '@/lib/frontmatter-schema-fields';
@@ -128,12 +129,22 @@ export function PropertyPanel({ provider, reservedKeys, identitySlot }: Property
   const panelRef = useRef<HTMLDivElement>(null);
   usePublishFrontmatterSelection(panelRef, docName);
 
+  function announceTitleProperty(value: unknown): void {
+    const title = typeof value === 'string' ? value.trim() : '';
+    const previous = typeof map.title === 'string' ? map.title.trim() : '';
+    if (docName === '' || title === '' || title === previous) return;
+    announceTitle({ docName, title, previousTitle: previous === '' ? undefined : previous });
+  }
+
   function commitPatch(patch: FrontmatterPatch): PatchResult {
     if (!binding) {
       return { ok: false, error: t`Connecting` };
     }
     const result = binding.patch(patch);
-    if (result.ok) return { ok: true };
+    if (result.ok) {
+      announceTitleProperty(patch.title);
+      return { ok: true };
+    }
     if (result.error.code === 'WRITE_ERROR') {
       console.warn('[PropertyPanel] binding write error:', result.error.detail);
       return { ok: false, error: result.error.detail };
