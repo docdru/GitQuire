@@ -40,6 +40,7 @@ export interface FrontDoorSettings {
   mcpConnectors: boolean;
   accessCheckMs: number;
   wikiIdleMs: number;
+  wikisKeptAwake: number;
   hosts: readonly HostSettings[];
 }
 
@@ -48,17 +49,19 @@ const DEFAULT_SESSION_DAYS = 7;
 const DEFAULT_AGENT_TOKEN_DAYS = 90;
 const DEFAULT_ACCESS_CHECK_SECONDS = 300;
 const DEFAULT_WIKI_IDLE_MINUTES = 30;
+const DEFAULT_WIKIS_KEPT_AWAKE = 0;
 
 function numberSetting(
   env: Env,
   name: string,
   fallback: number,
-  range: { min: number; max: number; what: string },
+  range: { min: number; max: number; what: string; whole?: boolean },
 ): number {
   const raw = nonEmpty(env[name]);
   if (raw === undefined) return fallback;
   const value = Number(raw);
-  if (!Number.isFinite(value) || value < range.min || value > range.max) {
+  const allowed = range.whole === true ? Number.isInteger(value) : Number.isFinite(value);
+  if (!allowed || value < range.min || value > range.max) {
     throw new FrontDoorConfigError(`${name} must be ${range.what}, got "${raw}".`);
   }
   return value;
@@ -183,6 +186,12 @@ export function resolveFrontDoorSettings(
       what: 'a number of minutes between 0.01 and 1440',
     },
   );
+  const wikisKeptAwake = numberSetting(env, 'GITQUIRE_WIKIS_KEPT_AWAKE', DEFAULT_WIKIS_KEPT_AWAKE, {
+    min: 0,
+    max: 1000,
+    what: 'a whole number between 0 and 1000',
+    whole: true,
+  });
   return {
     dataDir: resolve(dataDir),
     externalUrl,
@@ -194,6 +203,7 @@ export function resolveFrontDoorSettings(
     ),
     accessCheckMs: Math.round(accessCheckSeconds * 1000),
     wikiIdleMs: Math.round(wikiIdleMinutes * 60 * 1000),
+    wikisKeptAwake,
     hosts: listed.hosts,
   };
 }

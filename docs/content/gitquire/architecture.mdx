@@ -96,7 +96,8 @@ process answers, and stops it gracefully.
 - **Heap limit.** Each process gets `--max-old-space-size` from `GITQUIRE_PROCESS_HEAP_MB`
   (default 256 MB, `0` for no limit), so one large wiki cannot take the whole container.
 - **Sleep.** A wiki nobody used for 30 minutes (by default, `GITQUIRE_WIKI_IDLE_MINUTES`) is stopped, but only after its stop-state route says
-  everything is pushed and clean (`process-pool/stop-state.ts`). An open WebSocket keeps it awake.
+  everything is pushed and clean (`process-pool/stop-state.ts`). An open WebSocket keeps it awake,
+  and so does `GITQUIRE_WIKIS_KEPT_AWAKE` for that many of the most recently visited wikis.
 - **Memory.** The front door reads the container's cgroup memory (`process-pool/memory.ts`). Before
   it starts another wiki or draft above 80 %, it first puts the longest-idle one to sleep; if it
   cannot make room, the visitor gets a "busy, try again in a minute" answer. While memory stays

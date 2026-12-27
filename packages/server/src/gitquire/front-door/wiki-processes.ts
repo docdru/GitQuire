@@ -166,6 +166,7 @@ export interface WikiProcesses {
   hold: (key: string) => () => void;
   isRunning: (key: string) => boolean;
   sweep: () => Promise<void>;
+  wakeKept: () => Promise<void>;
   relieveMemory: () => Promise<void>;
   sleep: (key: string) => Promise<SleepOutcome>;
   syncNow: (key: string) => Promise<SyncNowOutcome>;
@@ -197,6 +198,7 @@ export interface WikiProcessesDeps {
   bootstrap?: (dir: string, env: Record<string, string>, secret: string) => Promise<void>;
   socketDir?: string;
   idleMs?: number;
+  keptAwake?: number;
   heapMb?: number;
   memory?: ReadMemory;
   events?: StatusEventSink;
@@ -241,6 +243,8 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
   const secrets = new Map<string, string>();
   const bySocket = new Map<string, string>();
   const lastUsed = new Map<string, number>();
+  const lastVisited = new Map<string, number>();
+  const keptAwake = deps.keptAwake ?? 0;
   const holds = new Map<string, number>();
   const startedAs = new Map<string, string>();
   const starting = new Set<string>();
@@ -524,14 +528,36 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     }
   }
 
+  function keptKeys(): Set<string> {
+    const visited = (key: string) => lastVisited.get(key) ?? 0;
+    return new Set(
+      pool
+        .running()
+        .filter((key) => deps.table.byKey(key)?.state === 'on')
+        .sort((a, b) => visited(b) - visited(a))
+        .slice(0, keptAwake),
+    );
+  }
+
+  async function wakeKept(): Promise<void> {
+    const wikis = deps.table.list().filter((wiki) => wiki.state === 'on');
+    if (wikis.length > keptAwake) return;
+    for (const wiki of wikis) {
+      await ensure(wiki).catch((err: unknown) =>
+        deps.log.warn({ err, wiki: wiki.key }, '[gitquire-wikis] could not wake a kept wiki'),
+      );
+    }
+  }
+
   async function sweep(): Promise<void> {
     forgetStopped();
+    const kept = keptKeys();
     for (const key of pool.running()) {
       if ((holds.get(key) ?? 0) > 0) continue;
       const wiki = deps.table.byKey(key);
       const renamed = wiki !== undefined && startedAs.get(key) !== `${wiki.owner}/${wiki.name}`;
       const closed = wiki === undefined || wiki.state !== 'on';
-      const idle = now() - (lastUsed.get(key) ?? 0) > idleMs;
+      const idle = !kept.has(key) && now() - (lastUsed.get(key) ?? 0) > idleMs;
       if (renamed || closed || idle) {
         const why = renamed ? 'renamed' : closed ? 'disconnected' : 'idle';
         const idleMinutes = Math.round((now() - (lastUsed.get(key) ?? 0)) / 60_000);
@@ -574,6 +600,7 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
     },
     touch: (key) => {
       lastUsed.set(key, now());
+      lastVisited.set(key, now());
     },
     hold: (key) => {
       holds.set(key, (holds.get(key) ?? 0) + 1);
@@ -583,12 +610,14 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
         released = true;
         holds.set(key, Math.max(0, (holds.get(key) ?? 1) - 1));
         lastUsed.set(key, now());
+        lastVisited.set(key, now());
       };
     },
     isRunning: pool.isRunning,
     snapshot,
     lastUsedAt: (key) => lastUsed.get(key),
     sweep,
+    wakeKept,
     relieveMemory,
     sleep,
     syncNow,
@@ -606,6 +635,7 @@ export function createWikiProcesses(deps: WikiProcessesDeps): WikiProcesses {
       bySocket.delete(pool.socketPath(key));
       startedAs.delete(key);
       lastUsed.delete(key);
+      lastVisited.delete(key);
       holds.delete(key);
     },
   };

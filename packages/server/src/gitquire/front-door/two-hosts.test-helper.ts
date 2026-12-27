@@ -217,6 +217,7 @@ export async function twoHostRig(
     mcpConnectors: options.connectors === true,
     accessCheckMs: 300_000,
     wikiIdleMs: 30 * 60_000,
+    wikisKeptAwake: 0,
     hosts: [],
   };
   const entries: DoorHostEntry[] = kinds.map((kind, index) => {

@@ -493,6 +493,7 @@ export async function startFrontDoor(
     table,
     tokenSocket: () => tokenSocketPath,
     idleMs: settings.wikiIdleMs,
+    keptAwake: settings.wikisKeptAwake,
     heapMb,
     events,
     log,
@@ -621,6 +622,7 @@ export async function startFrontDoor(
     },
     '[gitquire-door] front door started',
   );
+  void processes.wakeKept();
 
   return {
     server,

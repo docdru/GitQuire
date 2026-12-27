@@ -96,6 +96,18 @@ describe('front door settings', () => {
     ).toThrow(/GITQUIRE_WIKI_IDLE_MINUTES must be/);
   });
 
+  it('reads how many wikis stay awake, none by default', () => {
+    expect(resolveFrontDoorSettings(github, '/data').wikisKeptAwake).toBe(0);
+    const kept = (value: string) =>
+      resolveFrontDoorSettings({ ...github, GITQUIRE_WIKIS_KEPT_AWAKE: value }, '/data');
+    expect(kept('2').wikisKeptAwake).toBe(2);
+    for (const wrong of ['1.5', '-1', 'all']) {
+      expect(() => kept(wrong), wrong).toThrow(
+        /GITQUIRE_WIKIS_KEPT_AWAKE must be a whole number between 0 and 1000/,
+      );
+    }
+  });
+
   it('reads the agent settings', () => {
     const plain = resolveFrontDoorSettings(github, '/data');
     expect(plain.agentTokenDays).toBe(90);
