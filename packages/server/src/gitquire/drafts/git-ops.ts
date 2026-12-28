@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathspecArgs } from '@gitquire/core';
+import { parsePorcelainPaths, splitNulSeparatedPaths } from '../../git-paths.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
 import { type ChangedPage, isPagePath, parseNameStatus } from './model.ts';
 
@@ -33,12 +34,12 @@ export function headSha(runGit: RunGit, dir: string, ref = 'HEAD'): string {
 }
 
 export function changedPages(runGit: RunGit, dir: string, baseSha: string): ChangedPage[] {
-  const tracked = parseNameStatus(runGit(['diff', '--name-status', '--no-renames', baseSha], dir));
-  const untracked = runGit(['ls-files', '--others', '--exclude-standard'], dir)
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line !== '')
-    .map((path): ChangedPage => ({ path, change: 'added' }));
+  const tracked = parseNameStatus(
+    runGit(['diff', '-z', '--name-status', '--no-renames', baseSha], dir),
+  );
+  const untracked = splitNulSeparatedPaths(
+    runGit(['ls-files', '-z', '--others', '--exclude-standard'], dir),
+  ).map((path): ChangedPage => ({ path, change: 'added' }));
   const seen = new Set<string>();
   const pages: ChangedPage[] = [];
   for (const page of [...tracked, ...untracked]) {
@@ -65,12 +66,9 @@ export function commitPending(
   message: string,
   who?: GitIdentity,
 ): boolean {
-  const status = runGit(['status', '--porcelain', '--untracked-files=all', '--no-renames'], dir);
-  const paths = status
-    .split('\n')
-    .filter((line) => line.length > 3)
-    .map((line) => line.slice(3))
-    .filter((path) => isPagePath(path));
+  const paths = parsePorcelainPaths(
+    runGit(['status', '--porcelain', '-z', '--untracked-files=all', '--no-renames'], dir),
+  ).filter(isPagePath);
   if (paths.length === 0) return false;
   runGit(['add', '-A', ...pathspecArgs(paths)], dir);
   if (tryGit(runGit, ['diff', '--cached', '--quiet'], dir) !== undefined) return false;
@@ -162,10 +160,7 @@ function parseDiff3(merged: string): ConflictChunk[] {
 }
 
 function unmergedPaths(runGit: RunGit, dir: string): string[] {
-  return runGit(['diff', '--name-only', '--diff-filter=U'], dir)
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line !== '');
+  return splitNulSeparatedPaths(runGit(['diff', '-z', '--name-only', '--diff-filter=U'], dir));
 }
 
 function stage(runGit: RunGit, dir: string, n: 1 | 2 | 3, path: string): string {

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathspecArgs } from '@gitquire/core';
+import { splitNulSeparatedPaths } from '../../git-paths.ts';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { noreplyEmail, principalFromUser } from '../access-gate.ts';
 import { hostNames } from '../host/names.ts';
@@ -341,13 +342,9 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
       const behind = Number(
         runGit(['rev-list', '--count', `${draft.baseSha}..${live}`], deps.projectDir).trim(),
       );
-      const pages = runGit(
-        ['diff', '--name-only', '--no-renames', draft.baseSha, live],
-        deps.projectDir,
-      )
-        .split('\n')
-        .map((line) => line.trim())
-        .filter((line) => line !== '' && isPagePath(line));
+      const pages = splitNulSeparatedPaths(
+        runGit(['diff', '-z', '--name-only', '--no-renames', draft.baseSha, live], deps.projectDir),
+      ).filter(isPagePath);
       return { behind: Number.isFinite(behind) ? behind : 0, pages };
     } catch {
       return { behind: 0, pages: [] };
