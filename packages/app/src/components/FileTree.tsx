@@ -196,6 +196,7 @@ import {
   subscribeToFileTreeMenuActionRename,
 } from '@/lib/file-tree-menu-action-events';
 import { importTemplate } from '@/lib/folder-config-api';
+import { hiddenAssetFolders } from '@/lib/gitquire/asset-folders';
 import { FILE_TREE_DRAFT_BADGE_CSS } from '@/lib/gitquire/draft-tree-badges';
 import { useFolderIcons } from '@/lib/gitquire/folder-icons';
 import { applyFolderTreeIcons, FILE_TREE_FOLDER_ICON_CSS } from '@/lib/gitquire/folder-tree-icons';
@@ -729,6 +730,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
     showHiddenFiles,
     showOnlyMarkdownFiles,
     showOkFolders,
+    hiddenAssetFolders: hiddenAssetFolders(merged, pages),
     messages: {
       fallbackErrorTitle: t`Failed to load documents`,
       schemaMismatchTitle: t`Documents response did not match expected shape.`,

@@ -15,6 +15,7 @@ type SidebarVisibilityConfig = {
   appearance?: {
     sidebar?: {
       showHiddenFiles?: boolean;
+      showAssetFolders?: boolean;
       showOnlyMarkdownFiles?: boolean;
     };
   };
@@ -25,12 +26,23 @@ let projectLocalSynced = true;
 let projectLocalBindingNull = false;
 let patchResultOk = true;
 const patchCalls: unknown[] = [];
+const userPatchCalls: unknown[] = [];
+
+vi.doMock('@/components/PageListContext', () => ({
+  useOptionalPageList: () => ({ pages: new Set(['notes/meeting']) }),
+}));
 const toastErrors: unknown[][] = [];
 
 vi.doMock('@/lib/config-provider', () => ({
   useConfigContext: () => ({
     merged: mergedConfig as Config | null,
     projectLocalSynced,
+    userBinding: {
+      patch: (value: unknown) => {
+        userPatchCalls.push(value);
+        return { ok: true, appliedPaths: [], effective: {} };
+      },
+    },
     projectLocalBinding: projectLocalBindingNull
       ? null
       : {
@@ -64,6 +76,7 @@ describe('NotInSidebarIndicator', () => {
     projectLocalBindingNull = false;
     patchResultOk = true;
     patchCalls.length = 0;
+    userPatchCalls.length = 0;
     toastErrors.length = 0;
   });
 
@@ -124,6 +137,18 @@ describe('NotInSidebarIndicator', () => {
     expect(indicator()).toBeTruthy();
     expect(hiddenFilesFlip()).toBeTruthy();
     expect(onlyMarkdownFlip()).toBeNull();
+  });
+
+  test('a file in an asset folder offers to show asset folders for this person', () => {
+    const entry = { kind: 'asset' as const, path: 'notes/meeting.assets/photo.png' };
+    const rendered = render(<NotInSidebarIndicator entry={entry} />);
+    fireEvent.click(screen.getByTestId('not-in-sidebar-flip-asset-folders'));
+    expect(userPatchCalls).toEqual([{ appearance: { sidebar: { showAssetFolders: true } } }]);
+    expect(patchCalls).toEqual([]);
+
+    mergedConfig = { appearance: { sidebar: { showAssetFolders: true } } };
+    rendered.rerender(<NotInSidebarIndicator entry={entry} />);
+    expect(indicator()).toBeNull();
   });
 
   test('renders nothing when the doc has a visible row', () => {

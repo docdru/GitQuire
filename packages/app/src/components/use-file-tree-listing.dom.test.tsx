@@ -1,5 +1,6 @@
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import { type AssetFolders, createAssetFolders } from '@/lib/gitquire/asset-folders';
 import type {
   FileTreeListingRequest,
   FileTreeListingSource,
@@ -71,12 +72,14 @@ interface ListingVisibility {
   showHiddenFiles: boolean;
   showOnlyMarkdownFiles: boolean;
   showOkFolders: boolean;
+  hiddenAssetFolders: AssetFolders | null;
 }
 
 const defaultVisibility: ListingVisibility = {
   showHiddenFiles: false,
   showOnlyMarkdownFiles: false,
   showOkFolders: false,
+  hiddenAssetFolders: null,
 };
 
 function renderListing(
@@ -184,6 +187,7 @@ describe('useFileTreeListing', () => {
     expect(result.current.documents).toEqual([documentEntry('README'), documentEntry('.hidden')]);
 
     rerender({
+      ...defaultVisibility,
       showHiddenFiles: true,
       showOnlyMarkdownFiles: true,
       showOkFolders: true,
@@ -198,6 +202,33 @@ describe('useFileTreeListing', () => {
       documentEntry('.hidden'),
       folderEntry('.gitquire'),
     ]);
+  });
+
+  test('refetches when asset folders are shown, not when unrelated pages change', async () => {
+    const { source, pending } = createListingSource();
+    const { result, rerender } = renderListing(source, {
+      ...defaultVisibility,
+      hiddenAssetFolders: createAssetFolders(undefined, ['a']),
+    });
+    const entries = [documentEntry('a'), folderEntry('a.assets')];
+    await waitFor(() => expect(pending).toHaveLength(1));
+    await act(async () => {
+      pending[0]?.resolve({ kind: 'entries', entries, truncated: false });
+    });
+    expect(result.current.documents).toEqual([documentEntry('a')]);
+
+    rerender({
+      ...defaultVisibility,
+      hiddenAssetFolders: createAssetFolders(undefined, ['a', 'b']),
+    });
+    expect(pending).toHaveLength(1);
+
+    rerender(defaultVisibility);
+    await waitFor(() => expect(pending).toHaveLength(2));
+    await act(async () => {
+      pending[1]?.resolve({ kind: 'entries', entries, truncated: false });
+    });
+    expect(result.current.documents).toEqual(entries);
   });
 
   test('normalizes a rejected root source as a network failure', async () => {

@@ -147,10 +147,11 @@ describe('content.attachmentFolderPath', () => {
 });
 
 describe('appearance.sidebar view toggles', () => {
-  test('sidebar defaults: hidden files off, only-markdown off, .gitquire folders off', () => {
+  test('sidebar defaults: hidden files off, asset folders off, only-markdown off, .gitquire folders off', () => {
     const sidebar = ConfigSchema.parse({ appearance: { sidebar: {} } }).appearance.sidebar;
     expect(sidebar).toEqual({
       showHiddenFiles: false,
+      showAssetFolders: false,
       showOnlyMarkdownFiles: false,
       showOkFolders: false,
     });
@@ -161,6 +162,7 @@ describe('appearance.sidebar view toggles', () => {
       appearance: {
         sidebar: {
           showHiddenFiles: true,
+          showAssetFolders: true,
           showOnlyMarkdownFiles: true,
           showOkFolders: true,
         },
@@ -168,6 +170,7 @@ describe('appearance.sidebar view toggles', () => {
     }).appearance.sidebar;
     expect(sidebar).toEqual({
       showHiddenFiles: true,
+      showAssetFolders: true,
       showOnlyMarkdownFiles: true,
       showOkFolders: true,
     });

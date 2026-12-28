@@ -1,5 +1,6 @@
 import { type DocumentListEntry, DocumentListEntrySchema } from '@gitquire/core';
 import { describe, expect, test } from 'vitest';
+import { createAssetFolders } from '@/lib/gitquire/asset-folders';
 import {
   attributeTreeHiddenAxes,
   classifyEmptyTree,
@@ -376,13 +377,44 @@ describe('filterVisibleEntries — axis composition', () => {
   });
 });
 
+describe('hidden asset folders', () => {
+  const hiddenAssetFolders = createAssetFolders(undefined, ['notes/meeting']);
+  const entries = [
+    { kind: 'folder' as const, path: 'notes' },
+    { kind: 'folder' as const, path: 'notes/meeting.assets' },
+    { kind: 'document' as const, docName: 'notes/meeting' },
+    { kind: 'asset' as const, path: 'notes/meeting.assets/photo.png' },
+    { kind: 'asset' as const, path: 'notes/report.pdf' },
+  ];
+
+  test('filters the folder and its files, and nothing else', () => {
+    expect(
+      filterVisibleEntries(entries, { hiddenAssetFolders }).map((e) => e.docName ?? e.path),
+    ).toEqual(['notes', 'notes/meeting', 'notes/report.pdf']);
+  });
+
+  test('keeps everything when asset folders are shown', () => {
+    expect(filterVisibleEntries(entries, { hiddenAssetFolders: null })).toEqual(entries);
+  });
+
+  test('attributes an opened file to the asset-folders axis', () => {
+    const entry = { kind: 'asset' as const, path: 'notes/meeting.assets/photo.png' };
+    expect(attributeTreeHiddenAxes(entry, { hiddenAssetFolders })).toEqual({
+      hiddenFiles: false,
+      onlyMarkdownFiles: false,
+      assetFolders: true,
+    });
+  });
+});
+
 describe('attributeTreeHiddenAxes', () => {
-  const none = { hiddenFiles: false, onlyMarkdownFiles: false };
+  const none = { hiddenFiles: false, onlyMarkdownFiles: false, assetFolders: false };
 
   test('dot-path markdown doc attributes hidden-files at defaults', () => {
     expect(attributeTreeHiddenAxes({ kind: 'document', docName: '.scratch/note' })).toEqual({
       hiddenFiles: true,
       onlyMarkdownFiles: false,
+      assetFolders: false,
     });
   });
 
@@ -414,7 +446,7 @@ describe('attributeTreeHiddenAxes', () => {
   test('non-markdown file attributes only-markdown when the toggle is on', () => {
     expect(
       attributeTreeHiddenAxes({ kind: 'asset', path: 'data.csv' }, { showOnlyMarkdownFiles: true }),
-    ).toEqual({ hiddenFiles: false, onlyMarkdownFiles: true });
+    ).toEqual({ hiddenFiles: false, onlyMarkdownFiles: true, assetFolders: false });
   });
 
   test('non-markdown file attributes nothing at defaults', () => {
@@ -426,10 +458,11 @@ describe('attributeTreeHiddenAxes', () => {
     expect(attributeTreeHiddenAxes(entry, { showOnlyMarkdownFiles: true })).toEqual({
       hiddenFiles: true,
       onlyMarkdownFiles: true,
+      assetFolders: false,
     });
     expect(
       attributeTreeHiddenAxes(entry, { showHiddenFiles: true, showOnlyMarkdownFiles: true }),
-    ).toEqual({ hiddenFiles: false, onlyMarkdownFiles: true });
+    ).toEqual({ hiddenFiles: false, onlyMarkdownFiles: true, assetFolders: false });
     expect(attributeTreeHiddenAxes(entry, { showHiddenFiles: true })).toEqual(none);
   });
 

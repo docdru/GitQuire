@@ -1,9 +1,12 @@
+import type { ConfigBinding } from '@gitquire/core/config/bind-config-doc';
 import { humanFormat } from '@gitquire/core/config/errors';
 import { useLingui } from '@lingui/react/macro';
 import { EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
+import { useOptionalPageList } from '@/components/PageListContext';
 import { Button } from '@/components/ui/button';
 import { useConfigContext } from '@/lib/config-provider';
+import { hiddenAssetFolders } from '@/lib/gitquire/asset-folders';
 import { cn } from '@/lib/utils';
 import { attributeTreeHiddenAxes } from './file-tree-utils';
 
@@ -14,21 +17,27 @@ interface NotInSidebarIndicatorProps {
 
 export function NotInSidebarIndicator({ entry, className }: NotInSidebarIndicatorProps) {
   const { t } = useLingui();
-  const { projectLocalBinding, projectLocalSynced, merged } = useConfigContext();
+  const { projectLocalBinding, projectLocalSynced, userBinding, merged } = useConfigContext();
+  const pageList = useOptionalPageList();
   if (merged === null || !projectLocalSynced) return null;
   const sidebar = merged?.appearance?.sidebar;
   const axes = attributeTreeHiddenAxes(entry, {
     showHiddenFiles: sidebar?.showHiddenFiles ?? false,
     showOnlyMarkdownFiles: sidebar?.showOnlyMarkdownFiles ?? false,
+    hiddenAssetFolders: pageList === null ? null : hiddenAssetFolders(merged, pageList.pages),
   });
-  if (!axes.hiddenFiles && !axes.onlyMarkdownFiles) return null;
+  if (!axes.hiddenFiles && !axes.onlyMarkdownFiles && !axes.assetFolders) return null;
 
-  const patchSidebarVisibility = (patch: {
-    showHiddenFiles?: boolean;
-    showOnlyMarkdownFiles?: boolean;
-  }) => {
-    if (projectLocalBinding === null) return;
-    const result = projectLocalBinding.patch({ appearance: { sidebar: patch } });
+  const patchSidebarVisibility = (
+    patch: {
+      showHiddenFiles?: boolean;
+      showOnlyMarkdownFiles?: boolean;
+      showAssetFolders?: boolean;
+    },
+    binding: ConfigBinding | null = projectLocalBinding,
+  ) => {
+    if (binding === null) return;
+    const result = binding.patch({ appearance: { sidebar: patch } });
     if (!result.ok) {
       console.warn(
         '[NotInSidebarIndicator] sidebar visibility flip rejected:',
@@ -62,6 +71,20 @@ export function NotInSidebarIndicator({ entry, className }: NotInSidebarIndicato
           data-testid="not-in-sidebar-flip-hidden-files"
         >
           {t`Hidden files`}
+        </Button>
+      ) : null}
+      {axes.assetFolders ? (
+        <Button
+          variant="outline"
+          size="sm"
+          className={flipChipClass}
+          disabled={!userBinding}
+          onClick={() => patchSidebarVisibility({ showAssetFolders: true }, userBinding)}
+          aria-label={t`Show asset folders`}
+          title={t`Show asset folders`}
+          data-testid="not-in-sidebar-flip-asset-folders"
+        >
+          {t`Asset folders`}
         </Button>
       ) : null}
       {axes.onlyMarkdownFiles ? (

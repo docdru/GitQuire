@@ -56,6 +56,7 @@ const INTENTS: ReadonlyArray<readonly [string, string]> = [
   ['collapse folders', 'collapse-all-tree'],
   ['show dotfiles', 'toggle-show-hidden-files'],
   ['hidden files', 'toggle-show-hidden-files'],
+  ['asset folders', 'toggle-show-asset-folders'],
   ['only markdown', 'toggle-show-only-markdown-files'],
   ['show ok folders', 'toggle-show-ok-folders'],
   ['show sidebar', 'toggle-sidebar'],

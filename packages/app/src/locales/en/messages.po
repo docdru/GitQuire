@@ -1165,6 +1165,9 @@ msgstr "asks you to review \"{draftTitle}\""
 msgid "Asset"
 msgstr "Asset"
 
+msgid "Asset folders"
+msgstr "Asset folders"
+
 msgid "Asset reference"
 msgstr "Asset reference"
 
@@ -6068,6 +6071,9 @@ msgstr "Show AI chat"
 
 msgid "Show All Files stream failed."
 msgstr "Show All Files stream failed."
+
+msgid "Show asset folders"
+msgstr "Show asset folders"
 
 msgid "Show diagram"
 msgstr "Show diagram"

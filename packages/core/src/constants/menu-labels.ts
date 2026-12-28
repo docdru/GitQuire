@@ -8,6 +8,7 @@ export const MENU_LABELS = {
   fullPath: 'Full path',
   relativePath: 'Relative path',
   showHiddenFiles: 'Show hidden files',
+  showAssetFolders: 'Show asset folders',
   showOkFolders: 'Show .gitquire folders',
   showOnlyMarkdownFiles: 'Show only markdown files',
   expandAll: 'Expand all',

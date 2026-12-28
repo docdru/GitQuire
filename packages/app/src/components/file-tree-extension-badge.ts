@@ -51,7 +51,7 @@ export function applyExtensionBadges(root: ParentNode): void {
 
     row.setAttribute(GQ_EXT_ROW_ATTR, '');
     row.removeAttribute(GQ_FULLNAME_ROW_ATTR);
-    trimTrailingDotInBasenameSegment(basenameSeg);
+    setSegmentText(basenameSeg, leafName(treePath).slice(0, -ext.length).replace(/\.+$/, ''));
 
     const isMarkdown = ext.toLowerCase() === '.md';
     if (isMarkdown) {
@@ -102,23 +102,13 @@ function leafName(treePath: string): string {
   return slash >= 0 ? trimmed.slice(slash + 1) : trimmed;
 }
 
-function mapSegmentTextNodes(segment: HTMLElement, transform: (current: string) => string): void {
+function setSegmentText(segment: HTMLElement, text: string): void {
   const contentDivs = segment.querySelectorAll<HTMLElement>('[data-truncate-content]');
   for (const contentDiv of contentDivs) {
     const firstChild = contentDiv.firstChild;
     if (!firstChild || firstChild.nodeType !== Node.TEXT_NODE) continue;
-    const current = firstChild.textContent ?? '';
-    const next = transform(current);
-    if (next !== current) firstChild.textContent = next;
+    if (firstChild.textContent !== text) firstChild.textContent = text;
   }
-}
-
-function setSegmentText(segment: HTMLElement, text: string): void {
-  mapSegmentTextNodes(segment, () => text);
-}
-
-function trimTrailingDotInBasenameSegment(basenameSeg: HTMLElement): void {
-  mapSegmentTextNodes(basenameSeg, (current) => current.replace(/\.+$/, ''));
 }
 
 function upsertBadge(row: HTMLElement, label: string): void {

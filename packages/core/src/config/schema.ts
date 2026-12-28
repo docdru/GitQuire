@@ -489,6 +489,17 @@ export const ConfigSchema = z.looseObject({
                 'Show only markdown documents (.md/.mdx) and folders in the file tree, hiding other file types from view. View-only: hidden files stay on disk and remain reachable via links and search. Per-machine (project-local) — not shared with collaborators.',
             })
             .default(false),
+          showAssetFolders: z
+            .boolean()
+            .register(fieldRegistry, {
+              scope: 'user',
+              agentSettable: false,
+              reload: 'live',
+              defaultScope: 'user',
+              description:
+                "Show asset folders in the file tree: the folders where uploads are stored, as set by content.attachmentFolderPath, and any folder named like the default '<page>.assets'. Off by default, so the tree shows pages. A folder that contains a page is always shown. View-only: files in hidden folders stay reachable via links and search. A personal preference (user scope).",
+            })
+            .default(false),
           showOkFolders: z
             .boolean()
             .register(fieldRegistry, {

@@ -1161,6 +1161,9 @@ msgstr "आपसे “{draftTitle}” की समीक्षा करन�
 msgid "Asset"
 msgstr "एसेट"
 
+msgid "Asset folders"
+msgstr ""
+
 msgid "Asset reference"
 msgstr "एसेट संदर्भ"
 
@@ -6063,6 +6066,9 @@ msgid "Show AI chat"
 msgstr ""
 
 msgid "Show All Files stream failed."
+msgstr ""
+
+msgid "Show asset folders"
 msgstr ""
 
 msgid "Show diagram"

@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react';
 import { subscribeToDocumentsChanged } from '@/lib/documents-events';
+import type { AssetFolders } from '@/lib/gitquire/asset-folders';
 import { createRefreshScheduler } from '@/lib/refresh-scheduler';
 import { fileEntryToTreePath, treeDirectoryPathToFolderPath } from './file-tree-adapter';
 import {
@@ -26,6 +27,7 @@ interface FileTreeListingOptions {
   showHiddenFiles: boolean;
   showOnlyMarkdownFiles: boolean;
   showOkFolders: boolean;
+  hiddenAssetFolders: AssetFolders | null;
   messages: ListingMessages;
   source?: FileTreeListingSource;
 }
@@ -46,6 +48,7 @@ export function useFileTreeListing({
   showHiddenFiles,
   showOnlyMarkdownFiles,
   showOkFolders,
+  hiddenAssetFolders,
   messages,
   source = httpFileTreeListingSource,
 }: FileTreeListingOptions): FileTreeListingHandle {
@@ -56,7 +59,12 @@ export function useFileTreeListing({
   const [unfilteredRootEntryCount, setUnfilteredRootEntryCount] = useState(0);
 
   const documentsRef = useRef(documents);
-  const visibilityRef = useRef({ showHiddenFiles, showOnlyMarkdownFiles, showOkFolders });
+  const visibilityRef = useRef({
+    showHiddenFiles,
+    showOnlyMarkdownFiles,
+    showOkFolders,
+    hiddenAssetFolders,
+  });
   const messagesRef = useRef(messages);
   const expandedFolderPathsRef = useRef<ReadonlySet<string>>(new Set());
   const optimisticAddsRef = useRef<Map<string, number>>(new Map());
@@ -237,8 +245,15 @@ export function useFileTreeListing({
   }, [messages.fallbackErrorTitle, messages.schemaMismatchTitle, source]);
 
   useLayoutEffect(() => {
-    visibilityRef.current = { showHiddenFiles, showOnlyMarkdownFiles, showOkFolders };
-  }, [showHiddenFiles, showOnlyMarkdownFiles, showOkFolders]);
+    visibilityRef.current = {
+      showHiddenFiles,
+      showOnlyMarkdownFiles,
+      showOkFolders,
+      hiddenAssetFolders,
+    };
+  }, [showHiddenFiles, showOnlyMarkdownFiles, showOkFolders, hiddenAssetFolders]);
+
+  const hiddenAssetFoldersKey = hiddenAssetFolders?.key ?? null;
 
   const firstVisibilityEffectRunRef = useRef(true);
   // biome-ignore lint/correctness/useExhaustiveDependencies: visibility values are transition triggers; the layout effect owns ref synchronization and this effect schedules through a stable ref.
@@ -248,7 +263,7 @@ export function useFileTreeListing({
       return;
     }
     requestRefreshRef.current?.();
-  }, [showHiddenFiles, showOnlyMarkdownFiles, showOkFolders]);
+  }, [showHiddenFiles, showOnlyMarkdownFiles, showOkFolders, hiddenAssetFoldersKey]);
 
   return {
     documents,

@@ -2,6 +2,7 @@ import { isManagedArtifactDocName } from '@gitquire/core/constants/cc1';
 import type { InlineAssetMediaKind } from '@gitquire/core/constants/upload';
 import type { DocumentListEntry } from '@gitquire/core/schemas/api';
 import { isHiddenDocName, isProjectSkillBundlePath } from '@gitquire/core/util/doc-name';
+import type { AssetFolders } from '@/lib/gitquire/asset-folders';
 
 export interface DocumentEntry {
   kind: 'document';
@@ -160,6 +161,7 @@ interface TreeVisibility {
   showHiddenFiles?: boolean;
   showOnlyMarkdownFiles?: boolean;
   showOkFolders?: boolean;
+  hiddenAssetFolders?: AssetFolders | null;
 }
 
 export function hasOkPathSegment(ref: string): boolean {
@@ -174,6 +176,18 @@ function failsHiddenFilesAxis(ref: string, showHiddenFiles: boolean): boolean {
   return !showHiddenFiles && isHiddenDocName(ref);
 }
 
+function failsAssetFoldersAxis(
+  entry: { kind?: unknown },
+  ref: string,
+  hiddenAssetFolders: AssetFolders | null,
+): boolean {
+  if (hiddenAssetFolders === null || entry.kind === 'document') return false;
+  return (
+    hiddenAssetFolders.isInAssetFolder(ref) ||
+    (entry.kind === 'folder' && hiddenAssetFolders.isAssetFolder(ref))
+  );
+}
+
 export function filterVisibleEntries<T extends { kind?: unknown; docName?: string; path?: string }>(
   entries: ReadonlyArray<T>,
   visibility: TreeVisibility = {},
@@ -182,6 +196,7 @@ export function filterVisibleEntries<T extends { kind?: unknown; docName?: strin
     showHiddenFiles = false,
     showOnlyMarkdownFiles = false,
     showOkFolders = false,
+    hiddenAssetFolders = null,
   } = visibility;
   return entries.filter((entry) => {
     const ref = entry.docName ?? entry.path ?? '';
@@ -197,6 +212,7 @@ export function filterVisibleEntries<T extends { kind?: unknown; docName?: strin
       return showHiddenFiles || ancestorPath === '' || !isHiddenDocName(ancestorPath);
     }
     if (isProjectSkillBundlePath(ref)) return false;
+    if (failsAssetFoldersAxis(entry, ref, hiddenAssetFolders)) return false;
     return !failsHiddenFilesAxis(ref, showHiddenFiles);
   });
 }
@@ -204,8 +220,12 @@ export function filterVisibleEntries<T extends { kind?: unknown; docName?: strin
 export function attributeTreeHiddenAxes(
   entry: { kind?: unknown; docName?: string; path?: string },
   visibility: TreeVisibility = {},
-): { hiddenFiles: boolean; onlyMarkdownFiles: boolean } {
-  const { showHiddenFiles = false, showOnlyMarkdownFiles = false } = visibility;
+): { hiddenFiles: boolean; onlyMarkdownFiles: boolean; assetFolders: boolean } {
+  const {
+    showHiddenFiles = false,
+    showOnlyMarkdownFiles = false,
+    hiddenAssetFolders = null,
+  } = visibility;
   const ref = entry.docName ?? entry.path ?? '';
   if (
     ref === '' ||
@@ -213,11 +233,12 @@ export function attributeTreeHiddenAxes(
     isProjectSkillBundlePath(ref) ||
     hasOkPathSegment(ref)
   ) {
-    return { hiddenFiles: false, onlyMarkdownFiles: false };
+    return { hiddenFiles: false, onlyMarkdownFiles: false, assetFolders: false };
   }
   return {
     hiddenFiles: failsHiddenFilesAxis(ref, showHiddenFiles),
     onlyMarkdownFiles: failsOnlyMarkdownAxis(entry.kind, showOnlyMarkdownFiles),
+    assetFolders: failsAssetFoldersAxis(entry, ref, hiddenAssetFolders),
   };
 }
 

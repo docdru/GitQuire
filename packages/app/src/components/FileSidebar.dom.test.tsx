@@ -94,6 +94,7 @@ let mergedConfig: {
   appearance?: {
     sidebar?: {
       showHiddenFiles?: boolean;
+      showAssetFolders?: boolean;
       showOnlyMarkdownFiles?: boolean;
     };
   };
@@ -115,6 +116,18 @@ const treeCalls = {
   startCreating: vi.fn((_kind: 'file' | 'folder', _parentDir: string) => {}),
   startCreatingFromTemplate: vi.fn((_parentDir: string) => {}),
 };
+const userPatch = vi.fn((_patch: unknown) => ({ ok: true as const }));
+let pageList: {
+  pages: Set<string>;
+  folderPaths: Set<string>;
+  assetPaths: Set<string>;
+  filePaths: Set<string>;
+} | null = null;
+
+vi.doMock('@/components/PageListContext', () => ({
+  useOptionalPageList: () => pageList,
+}));
+
 const projectLocalPatch = vi.fn((_patch: unknown) => projectPatchResult);
 
 function setFolderState(next: FolderState) {
@@ -352,6 +365,8 @@ vi.doMock('@/hooks/use-folder-config', () => ({
 vi.doMock('@/lib/config-provider', () => ({
   useConfigContext: () => ({
     merged: mergedConfig,
+    userSynced: true,
+    userBinding: { patch: userPatch },
     projectLocalSynced,
     projectLocalBinding: projectLocalBindingNull
       ? null
@@ -395,6 +410,8 @@ describe('FileSidebar runtime behavior', () => {
     mergedConfig = { appearance: { sidebar: { showHiddenFiles: false } } };
     projectLocalBindingNull = false;
     projectLocalSynced = true;
+    pageList = null;
+    userPatch.mockClear();
     projectPatchResult = { ok: true };
     toastSuccesses = [];
     toastErrors = [];
@@ -578,6 +595,43 @@ describe('FileSidebar runtime behavior', () => {
     );
     expect(toastErrors[0]?.[0]).toBe('Could not update sidebar settings');
     expect(toastErrors[0]?.[1]).toEqual({ description: 'scope violation' });
+  });
+
+  test('the asset folders button toggles the personal setting', async () => {
+    pageList = {
+      pages: new Set(['meeting']),
+      folderPaths: new Set(['meeting.assets']),
+      assetPaths: new Set(),
+      filePaths: new Set(),
+    };
+    const rendered = await renderSidebar();
+    const button = () => screen.getByRole('button', { name: 'Show asset folders' });
+    expect(button().getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(button());
+    expect(userPatch).toHaveBeenLastCalledWith({
+      appearance: { sidebar: { showAssetFolders: true } },
+    });
+    expect(projectLocalPatch).not.toHaveBeenCalled();
+
+    rendered.unmount();
+    mergedConfig = { appearance: { sidebar: { showAssetFolders: true } } };
+    await renderSidebar();
+    expect(button().getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(button());
+    expect(userPatch).toHaveBeenLastCalledWith({
+      appearance: { sidebar: { showAssetFolders: false } },
+    });
+  });
+
+  test('a wiki without asset folders has no asset folders button', async () => {
+    pageList = {
+      pages: new Set(['meeting']),
+      folderPaths: new Set(['notes']),
+      assetPaths: new Set(['photo.png']),
+      filePaths: new Set(),
+    };
+    await renderSidebar();
+    expect(screen.queryByRole('button', { name: 'Show asset folders' })).toBeNull();
   });
 
   test('toolbar and empty-space menu hide "New from template" when no templates exist', async () => {

@@ -11,6 +11,7 @@ import {
   FoldVertical,
   ListCollapse,
   PanelLeftClose,
+  Paperclip,
   SquarePen,
   UnfoldVertical,
 } from 'lucide-react';
@@ -28,6 +29,7 @@ import { ConflictsSection } from '@/components/ConflictsSection';
 import { FileTree, type FileTreeHandle } from '@/components/FileTree';
 import { defaultInitialDir, hasOkPathSegment } from '@/components/file-tree-utils';
 import { subscribeToFilesSectionReveal } from '@/components/files-section-reveal-store';
+import { useOptionalPageList } from '@/components/PageListContext';
 import {
   SidebarToolbarButton as ToolbarButton,
   type SidebarToolbarButtonProps as ToolbarButtonProps,
@@ -81,6 +83,7 @@ import {
   emitFileTreeMenuActionDuplicate,
   emitFileTreeMenuActionRename,
 } from '@/lib/file-tree-menu-action-events';
+import { createAssetFolders, hasAssetFolders } from '@/lib/gitquire/asset-folders';
 import { useGitQuireRepository } from '@/lib/gitquire/repository';
 import { subscribeLocalMenuAction } from '@/lib/local-menu-action-bus';
 import { isOverlayLayerOpen } from '@/lib/overlay-layers';
@@ -206,13 +209,22 @@ function FileSidebarInner() {
   const repository = useGitQuireRepository();
   const projectName =
     repository?.name || workspace?.contentDir.split('/').filter(Boolean).pop() || t`Files`;
-  const { projectLocalBinding, projectLocalSynced, merged } = useConfigContext();
+  const { projectLocalBinding, projectLocalSynced, userBinding, userSynced, merged } =
+    useConfigContext();
+  const pageList = useOptionalPageList();
   const projectLocalBindingReady = projectLocalSynced && projectLocalBinding !== null;
   const settingsLoadingReason = useSettingsLoadingReason();
   const pendingSettingsReason = projectLocalBindingReady ? null : settingsLoadingReason;
   const showHiddenFiles = merged?.appearance?.sidebar?.showHiddenFiles ?? false;
   const showOkFolders = merged?.appearance?.sidebar?.showOkFolders ?? false;
   const showOnlyMarkdownFiles = merged?.appearance?.sidebar?.showOnlyMarkdownFiles ?? false;
+  const showAssetFolders = merged?.appearance?.sidebar?.showAssetFolders ?? false;
+  const wikiHasAssetFolders =
+    pageList !== null &&
+    hasAssetFolders(
+      createAssetFolders(merged?.content?.attachmentFolderPath, pageList.pages),
+      pageList,
+    );
   const [filesOpen, setFilesOpen] = useState(true);
   useEffect(() => subscribeToFilesSectionReveal(() => setFilesOpen(true)), []);
   const showExpandAll = hasFolders && !allExpanded;
@@ -280,6 +292,19 @@ function FileSidebarInner() {
       });
     }
   };
+  const setAssetFoldersShown = (shown: boolean) => {
+    if (!userSynced || !userBinding) {
+      toast.info(settingsLoadingReason, { id: 'sidebar-settings-not-ready' });
+      return;
+    }
+    const result = userBinding.patch({ appearance: { sidebar: { showAssetFolders: shown } } });
+    if (!result.ok) {
+      console.warn('[FileSidebar] asset folders toggle rejected:', humanFormat(result.error));
+      toast.error(t`Could not update sidebar settings`, {
+        description: humanFormat(result.error),
+      });
+    }
+  };
   const preventPendingSettingsSelection = (event: Event) => {
     if (!projectLocalBindingReady) event.preventDefault();
   };
@@ -293,6 +318,7 @@ function FileSidebarInner() {
   useEffect(() => {
     const snapshot = {
       showHiddenFiles,
+      showAssetFolders,
       showOkFolders,
       showOnlyMarkdownFiles,
       canExpandAll: showExpandAll,
@@ -302,6 +328,7 @@ function FileSidebarInner() {
     setViewMenuState(snapshot);
   }, [
     showHiddenFiles,
+    showAssetFolders,
     showOkFolders,
     showOnlyMarkdownFiles,
     showExpandAll,
@@ -309,7 +336,7 @@ function FileSidebarInner() {
     sidebarState,
   ]);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: patchSidebarVisibility is behaviorally stable — its binding, readiness, and t inputs are already deps; listing the helper itself would re-create the subscription every render (sibling pattern: CommandPalette's refreshSemanticStatus).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: patchSidebarVisibility and setAssetFoldersShown are behaviorally stable — their binding, readiness, and t inputs are already deps; listing the helpers themselves would re-create the subscription every render (sibling pattern: CommandPalette's refreshSemanticStatus).
   useEffect(() => {
     return subscribeLocalMenuAction((action) => {
       const isOkManagedTarget =
@@ -391,6 +418,11 @@ function FileSidebarInner() {
           patchSidebarVisibility({ showHiddenFiles: !showHiddenFiles });
           return;
         }
+        case 'toggle-show-asset-folders': {
+          revealEditorBeforeActing();
+          setAssetFoldersShown(!showAssetFolders);
+          return;
+        }
         case 'toggle-show-only-markdown-files': {
           revealEditorBeforeActing();
           patchSidebarVisibility({ showOnlyMarkdownFiles: !showOnlyMarkdownFiles });
@@ -429,8 +461,11 @@ function FileSidebarInner() {
     initialCreateDir,
     projectLocalBinding,
     projectLocalBindingReady,
+    userBinding,
+    userSynced,
     settingsLoadingReason,
     showHiddenFiles,
+    showAssetFolders,
     showOkFolders,
     showOnlyMarkdownFiles,
     toggleSidebar,
@@ -590,6 +625,16 @@ function FileSidebarInner() {
                           </DropdownMenuContent>
                         ) : null}
                       </DropdownMenu>
+                      {wikiHasAssetFolders ? (
+                        <ToolbarButton
+                          icon={Paperclip}
+                          label={t`Show asset folders`}
+                          aria-pressed={showAssetFolders}
+                          className="aria-pressed:bg-sidebar-accent aria-pressed:text-sidebar-accent-foreground"
+                          onClick={() => setAssetFoldersShown(!showAssetFolders)}
+                          data-testid="toggle-asset-folders"
+                        />
+                      ) : null}
                       <ToolbarButton
                         icon={SquarePen}
                         label={t`New file`}

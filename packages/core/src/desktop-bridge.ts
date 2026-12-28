@@ -39,6 +39,7 @@ export type GqMenuAction =
   | 'copy-full-path'
   | 'copy-relative-path'
   | 'toggle-show-hidden-files'
+  | 'toggle-show-asset-folders'
   | 'toggle-show-ok-folders'
   | 'toggle-show-only-markdown-files'
   | 'expand-all-tree'
@@ -92,6 +93,7 @@ export type GqLocalOpAuthReposResponse =
 
 export interface GqEditorViewMenuStateSnapshot {
   readonly showHiddenFiles: boolean;
+  readonly showAssetFolders: boolean;
   readonly showOkFolders: boolean;
   readonly showOnlyMarkdownFiles: boolean;
   readonly canExpandAll: boolean;
