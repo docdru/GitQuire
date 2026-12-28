@@ -128,7 +128,7 @@ describe('front-door status collector', () => {
     const r = rig(
       [
         wiki(1, 'handbook'),
-        wiki(2, 'family'),
+        wiki(2, 'notes'),
         wiki(3, 'old', { state: 'disconnected', reason: 'token' }),
       ],
       [live('github-1')],
@@ -202,7 +202,7 @@ describe('front-door status collector', () => {
   });
 
   it('never asks or wakes an asleep wiki, and shows no drafts file as none open', async () => {
-    const r = rig([wiki(2, 'family')], []);
+    const r = rig([wiki(2, 'notes')], []);
     const report = await createStatusCollector(r.deps).collect();
     expect(r.asked).toEqual([]);
     expect(report.wikis[0]).toMatchObject({

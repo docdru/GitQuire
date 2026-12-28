@@ -7,7 +7,7 @@ const NOW = Date.parse('2026-12-08T21:00:12.000Z');
 const viewer = {
   hosts: [
     { key: 'github', label: 'GitHub', admins: ['docdru'] },
-    { key: 'forgejo', label: 'Forgejo', admins: ['daniel'] },
+    { key: 'forgejo', label: 'Forgejo', admins: ['alice'] },
   ],
 };
 
@@ -23,7 +23,7 @@ describe('renderStatusPage', () => {
     expect(page).toContain(
       '71% used. Idle wikis go to sleep above 80%. Each wiki may use up to 256 MB.',
     );
-    expect(page).toContain('<span class="owner">github/attentionlab/</span><b>handbook</b>');
+    expect(page).toContain('<span class="owner">github/acme/</span><b>handbook</b>');
     expect(page).toContain('now · 3 people');
     expect(page).toContain('2 min ago <span class="ok"');
     expect(page).toContain('<span class="warn">push failing</span>');
@@ -31,7 +31,7 @@ describe('renderStatusPage', () => {
     expect(page).toContain('<time datetime="2026-12-08T20:41:00.000Z">20:41</time>');
     expect(page).toContain('<time datetime="2026-12-03T09:14:00.000Z">3 Dec 09:14</time>');
     expect(page).toContain(
-      'Only server administrators see this page: docdru (GitHub), daniel (Forgejo).',
+      'Only server administrators see this page: docdru (GitHub), alice (Forgejo).',
     );
     expect(page).toContain('<a href="/api/front-door/status">As JSON</a>');
     expect(page).toContain('overflow-x:auto');
@@ -59,12 +59,12 @@ describe('renderStatusPage', () => {
   test('escapes wiki names, error texts, events and notices', () => {
     const report = statusReportFixture();
     const evil = '<img src=x onerror=alert(1)>';
-    const family = report.wikis[1];
-    if (family === undefined || family.sync === null) throw new Error('fixture changed');
-    family.name = evil;
-    family.owner = `"${evil}`;
-    family.key = `k"><script>alert(1)</script>`;
-    family.sync.pushError = `</div><script>alert(2)</script>`;
+    const notes = report.wikis[1];
+    if (notes === undefined || notes.sync === null) throw new Error('fixture changed');
+    notes.name = evil;
+    notes.owner = `"${evil}`;
+    notes.key = `k"><script>alert(1)</script>`;
+    notes.sync.pushError = `</div><script>alert(2)</script>`;
     report.events.push({ at: '2026-12-08T20:00:00.000Z', kind: 'push-failed', text: evil });
     report.attention.push({ kind: 'memory-tight', text: `<b onclick=x>${evil}</b>` });
     report.server.version = '<script>v</script>';
@@ -86,7 +86,7 @@ describe('renderStatusPage', () => {
     const script = /<script>(.*?)<\/script>/.exec(page)?.[1] ?? '';
     expect(script).toContain('location.replace(location.pathname)');
     expect(script).toContain('30000');
-    expect(script).not.toMatch(/handbook|family|1\.4\.0|docdru/);
+    expect(script).not.toMatch(/handbook|notes|1\.4\.0|docdru/);
   });
 
   test('shows a fixed sentence for a known action result and nothing for anything else', () => {
@@ -126,19 +126,19 @@ describe('reportForViewer', () => {
       at: '2026-12-08T20:00:00.000Z',
       kind: 'push-failed',
       wiki: 'forgejo-7',
-      text: 'family failed',
+      text: 'notes failed',
     });
     report.attention.push({ kind: 'memory-tight', text: 'memory above 80%' });
     const github = reportForViewer(report, ['github']);
     expect(github.wikis.map((wiki) => wiki.key)).toEqual(['github-101']);
-    expect(github.events.map((event) => event.text)).not.toContain('family failed');
+    expect(github.events.map((event) => event.text)).not.toContain('notes failed');
     expect(github.events).toHaveLength(2);
     expect(github.attention.map((item) => item.kind)).toEqual(['memory-tight']);
     expect(github.server).toEqual(report.server);
 
     const forgejo = reportForViewer(report, ['forgejo']);
     expect(forgejo.wikis.map((wiki) => wiki.key)).toEqual(['forgejo-7', 'forgejo-9']);
-    expect(forgejo.events.map((event) => event.text)).toEqual(['family failed']);
+    expect(forgejo.events.map((event) => event.text)).toEqual(['notes failed']);
     expect(forgejo.attention).toHaveLength(2);
 
     expect(reportForViewer(report, ['github', 'forgejo'])).toEqual(report);
@@ -148,11 +148,11 @@ describe('reportForViewer', () => {
   test('an item about one wiki that lost its wiki key is shown to nobody', () => {
     const report = statusReportFixture();
     report.events = [
-      { at: '2026-12-08T20:00:00.000Z', kind: 'start', text: 'Started forgejo/docdru/family' },
+      { at: '2026-12-08T20:00:00.000Z', kind: 'start', text: 'Started forgejo/docdru/notes' },
       { at: '2026-12-08T20:01:00.000Z', kind: 'busy', text: 'too many sessions' },
     ];
     report.attention = [
-      { kind: 'push-failing', text: 'forgejo/docdru/family does not push' },
+      { kind: 'push-failing', text: 'forgejo/docdru/notes does not push' },
       { kind: 'memory-tight', text: 'memory above 80%' },
     ];
     const shown = reportForViewer(report, ['github', 'forgejo']);
