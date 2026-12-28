@@ -100,6 +100,7 @@ vi.doMock('@/components/PageListContext', () => ({
     <div data-testid="page-list-provider">{children}</div>
   ),
   usePageList: () => ({
+    pageTitles: new Map<string, string>(),
     assetPaths,
     filePaths,
     folderPaths,

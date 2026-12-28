@@ -91,6 +91,7 @@ vi.doMock('@/components/PageListContext', () => {
     assetPaths: new Set<string>(),
     filePaths: new Set<string>(),
     folderPaths: new Set<string>(),
+    pageTitles: new Map<string, string>(),
     loading: false,
     pageMeta: new Map<string, unknown>(),
     pages,
