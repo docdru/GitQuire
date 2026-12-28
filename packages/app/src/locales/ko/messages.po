@@ -70,6 +70,12 @@ msgstr "“{existingName}”이(가) 이미 있습니다."
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
+msgid "“{name}” and “{alike}” are too alike. Some computers cannot keep both, and links can open the wrong one."
+msgstr "“{name}”와(과) “{alike}”은(는) 너무 비슷합니다. 일부 컴퓨터에서는 둘 다 둘 수 없고, 링크가 엉뚱한 쪽을 열 수 있습니다."
+
+msgid "“{name}” does not work on Windows or in wiki links. “{savedAs}” does."
+msgstr "“{name}”은(는) Windows나 위키 링크에서 작동하지 않습니다. “{savedAs}”은(는) 작동합니다."
+
 msgid "“{quote}”"
 msgstr "“{quote}”"
 
@@ -990,6 +996,9 @@ msgstr "예기치 않은 오류가 발생했습니다."
 
 msgid "Anchor in this page"
 msgstr "이 페이지의 앵커"
+
+msgid "And {hidden} more"
+msgstr "외 {hidden}개"
 
 msgid "and {moreAttendees} more"
 msgstr ""
@@ -3004,6 +3013,9 @@ msgstr "파일 이름 (.gitquire/schemas/에 생성됨)"
 
 msgid "File name style"
 msgstr "파일 이름 형식"
+
+msgid "File names"
+msgstr "파일 이름"
 
 msgid "File sidebar"
 msgstr "파일 사이드바"

@@ -1,4 +1,7 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { GitHubUnavailableError } from './github-app.ts';
 import type {
@@ -180,6 +183,22 @@ describe('GitQuire routes', () => {
     });
     const out = await call(routes, request('/api/gitquire/naming'));
     expect(out.body).toEqual({ rule: 'off' });
+  });
+
+  it('reports page names that clash or are unsafe', async () => {
+    const projectDir = mkdtempSync(join(tmpdir(), 'gq-name-problems-'));
+    writeFileSync(join(projectDir, 'Issue #12.md'), '# Issue\n');
+    writeFileSync(join(projectDir, 'Plan.md'), '# Plan\n');
+    const routes = createGitQuireRoutes({
+      projectDir,
+      log: silentLog,
+      runGit: fakeGit(baseRepo()),
+    });
+    const out = await call(routes, request('/api/gitquire/name-problems'));
+    expect(out.body).toEqual({
+      problems: [{ path: 'Issue #12.md', folder: false, savedAs: 'Issue 12.md' }],
+    });
+    rmSync(projectDir, { recursive: true, force: true });
   });
 
   it('reports the GitHub repository', async () => {

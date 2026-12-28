@@ -70,6 +70,12 @@ msgstr "“{existingName}”已存在。"
 msgid "\"{name}\""
 msgstr "“{name}”"
 
+msgid "“{name}” and “{alike}” are too alike. Some computers cannot keep both, and links can open the wrong one."
+msgstr "“{name}”和“{alike}”过于相似。有些电脑无法同时保留两者，链接也可能打开错误的那个。"
+
+msgid "“{name}” does not work on Windows or in wiki links. “{savedAs}” does."
+msgstr "“{name}”在 Windows 或维基链接中无法使用，“{savedAs}”可以。"
+
 msgid "“{quote}”"
 msgstr "“{quote}”"
 
@@ -990,6 +996,9 @@ msgstr "发生了意外错误。"
 
 msgid "Anchor in this page"
 msgstr "本页中的锚点"
+
+msgid "And {hidden} more"
+msgstr "还有 {hidden} 个"
 
 msgid "and {moreAttendees} more"
 msgstr ""
@@ -3004,6 +3013,9 @@ msgstr "文件名（创建在 .gitquire/schemas/ 中）"
 
 msgid "File name style"
 msgstr "文件名样式"
+
+msgid "File names"
+msgstr "文件名"
 
 msgid "File sidebar"
 msgstr "文件侧边栏"

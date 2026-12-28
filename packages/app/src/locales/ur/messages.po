@@ -70,6 +70,12 @@ msgstr "“{existingName}” پہلے سے موجود ہے۔"
 msgid "\"{name}\""
 msgstr "«{name}»"
 
+msgid "“{name}” and “{alike}” are too alike. Some computers cannot keep both, and links can open the wrong one."
+msgstr "“{name}” اور “{alike}” بہت ملتے جلتے ہیں۔ کچھ کمپیوٹر دونوں کو ساتھ نہیں رکھ سکتے، اور لنک غلط والا کھول سکتے ہیں۔"
+
+msgid "“{name}” does not work on Windows or in wiki links. “{savedAs}” does."
+msgstr "“{name}” Windows پر یا وکی لنک میں کام نہیں کرتا۔ “{savedAs}” کرتا ہے۔"
+
 msgid "“{quote}”"
 msgstr "“{quote}”"
 
@@ -990,6 +996,9 @@ msgstr "ایک غیر متوقع خرابی پیش آئی۔"
 
 msgid "Anchor in this page"
 msgstr "اس صفحے میں اینکر"
+
+msgid "And {hidden} more"
+msgstr "اور مزید {hidden}"
 
 msgid "and {moreAttendees} more"
 msgstr ""
@@ -3004,6 +3013,9 @@ msgstr "فائل کا نام (‎.gitquire/schemas/ میں بنتی ہے)"
 
 msgid "File name style"
 msgstr "فائل کے نام کا انداز"
+
+msgid "File names"
+msgstr "فائلوں کے نام"
 
 msgid "File sidebar"
 msgstr "فائل سائیڈ بار"

@@ -31,6 +31,7 @@ import {
   mentionsInMarkdown,
 } from './mentions.ts';
 import { mergedGoneBranches } from './merged-branches.ts';
+import { nameProblemsIn } from './name-problems.ts';
 import { projectNamingRule } from './naming.ts';
 import { listPageMentions, type PageMentions, pageMentionsIn } from './page-mentions.ts';
 import { createObjectListCache, type PageFacts, pageFacts } from './page-objects.ts';
@@ -533,6 +534,12 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
     }
     if (path === '/api/gitquire/naming' && method === 'GET') {
       sendJson(res, 200, { rule: projectNamingRule(deps.projectDir, deps.env) });
+      return;
+    }
+    if (path === '/api/gitquire/name-problems' && method === 'GET') {
+      const paths = pageScan.all().map((page) => page.path);
+      const rule = projectNamingRule(deps.projectDir, deps.env);
+      sendJson(res, 200, { problems: nameProblemsIn(paths, rule) });
       return;
     }
     if (path === '/api/gitquire/repository' && method === 'GET') {
