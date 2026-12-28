@@ -509,6 +509,9 @@ msgstr "{slot} کی ہیکس قدر"
 msgid "{stale} approved an earlier version."
 msgstr "{stale} نے پچھلا ورژن منظور کیا۔"
 
+msgid "{status}: {name}. Go to its place on the page"
+msgstr ""
+
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, one {آپ کے پاس 1 تبدیلی ہے جو آپ نے شیئر نہیں کی۔ یہ اسی کمپیوٹر پر رہے گی۔} other {آپ کے پاس # تبدیلیاں ہیں جو آپ نے شیئر نہیں کیں۔ یہ اسی کمپیوٹر پر رہیں گی۔}}"
 
@@ -951,9 +954,6 @@ msgstr ""
 
 msgid "All files"
 msgstr "تمام فائلیں"
-
-msgid "All files are hidden by view filters."
-msgstr "تمام فائلیں ویو فلٹرز سے چھپی ہوئی ہیں۔"
 
 msgid "All mentions of @{login}"
 msgstr ""
@@ -1888,9 +1888,6 @@ msgstr "نئے نام والے عنوان کے لنکس اپ ڈیٹ نہیں ہ�
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "دوسرے صفحات میں نئے نام والے عنوان کے لنکس اپ ڈیٹ نہیں ہو سکے"
 
-msgid "Could not update sidebar settings"
-msgstr "سائیڈ بار کی ترتیبات تازہ نہیں ہو سکیں"
-
 msgid "Couldn't accept the suggestion."
 msgstr "تجویز قبول نہیں ہو سکی۔"
 
@@ -2777,12 +2774,6 @@ msgstr "Excalidraw کینوس"
 msgid "Excluded"
 msgstr "خارج شدہ"
 
-msgid "Excluded file {identity}. Go to reference."
-msgstr "خارج شدہ فائل {identity}۔ حوالہ پر جائیں۔"
-
-msgid "Excluded image {identity}. Go to reference."
-msgstr "خارج شدہ تصویر {identity}۔ حوالہ پر جائیں۔"
-
 msgid "Existing pages"
 msgstr "موجودہ صفحات"
 
@@ -2872,9 +2863,6 @@ msgstr "ریپوزٹریز حاصل نہیں ہو سکیں"
 
 msgid "Failed to import template"
 msgstr "ٹیمپلیٹ درآمد نہیں ہو سکا"
-
-msgid "Failed to load attachments"
-msgstr ""
 
 msgid "Failed to load backlinks"
 msgstr "بیک لنکس لوڈ نہیں ہو سکے"
@@ -3016,9 +3004,6 @@ msgstr "فیلڈز"
 
 msgid "File"
 msgstr "فائل"
-
-msgid "File {identity}. Go to reference."
-msgstr "فائل {identity}۔ حوالہ پر جائیں۔"
 
 msgid "File already exists"
 msgstr "فائل پہلے سے موجود ہے"
@@ -3279,6 +3264,12 @@ msgstr "متن کے فیلڈز سے باہر عالمی"
 msgid "Go back"
 msgstr "واپس جائیں"
 
+msgid "Go to {name} on the page"
+msgstr ""
+
+msgid "Go to its place on the page"
+msgstr ""
+
 msgid "Go to line"
 msgstr "سطر پر جائیں"
 
@@ -3485,9 +3476,6 @@ msgstr "نظر انداز کرنے کے پیٹرنز (خام متن)"
 
 msgid "Ignored"
 msgstr "نظر انداز شدہ"
-
-msgid "Image {identity}. Go to reference."
-msgstr "تصویر {identity}۔ حوالہ پر جائیں۔"
 
 msgid "Image couldn't be displayed"
 msgstr "تصویر دکھائی نہیں جا سکی"
@@ -4029,14 +4017,8 @@ msgstr "غائب"
 msgid "Missing {0} slot(s): {1}"
 msgstr "غائب رنگ سلاٹس ({0}): {1}"
 
-msgid "Missing file {identity}. Go to reference."
-msgstr "غائب فائل {identity}۔ حوالہ پر جائیں۔"
-
 msgid "Missing file extension. Accepts: {accepted}."
 msgstr ""
-
-msgid "Missing image {identity}. Go to reference."
-msgstr "غائب تصویر {identity}۔ حوالہ پر جائیں۔"
 
 msgid "Missing page — click to create"
 msgstr "غائب صفحہ — بنانے کے لیے کلک کریں"
@@ -4389,9 +4371,6 @@ msgstr "کوئی اقتباس نہیں"
 msgid "No file or folder selected"
 msgstr "کوئی فائل یا فولڈر منتخب نہیں"
 
-msgid "No files yet."
-msgstr "ابھی کوئی فائل نہیں۔"
-
 msgid "No folders in this project yet."
 msgstr "اس پروجیکٹ میں ابھی کوئی فولڈر نہیں ہے۔"
 
@@ -4504,6 +4483,9 @@ msgid "No pages link here yet."
 msgstr "ابھی کوئی صفحہ یہاں لنک نہیں کرتا۔"
 
 msgid "No pages match this view."
+msgstr ""
+
+msgid "No pages yet."
 msgstr ""
 
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
@@ -4692,6 +4674,9 @@ msgstr "{host} پر"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
+msgid "On this page"
+msgstr ""
+
 msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
 msgstr "صرف ڈرافٹ کے موجودہ ورژن کی منظوریاں گنی جاتی ہیں۔ کم ہوں تو اشاعت مسترد کر دی جاتی ہے، جب تک شائع کرنے والا شخص پھر بھی شائع کریں نہ چنے؛ اسسٹنٹ کبھی نہیں کر سکتے۔ جب کوئی درکار نہ ہو تو اشاعت کا ڈائیلاگ صرف خبردار کرتا ہے۔"
 
@@ -4700,9 +4685,6 @@ msgstr ""
 
 msgid "Only maintainers of {repo} can change these settings."
 msgstr ""
-
-msgid "Only markdown files"
-msgstr "صرف Markdown فائلیں"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -4891,6 +4873,9 @@ msgid "Orphans"
 msgstr "یتیم صفحات"
 
 msgid "Other (plain JSON)"
+msgstr ""
+
+msgid "Other files"
 msgstr ""
 
 msgid "Other wikis, {0} unread"
@@ -5631,9 +5616,6 @@ msgstr "طے شدہ پر واپس کریں"
 msgid "Reset view"
 msgstr "منظر دوبارہ ترتیب دیں"
 
-msgid "Reset view filters"
-msgstr "منظر کے فلٹرز دوبارہ ترتیب دیں"
-
 msgid "Resize {handleKey}"
 msgstr "{handleKey} کا حجم بدلیں"
 
@@ -6018,9 +6000,6 @@ msgstr "مقرر کریں کہ چسپاں اور چھوڑی گئی فائلیں 
 msgid "Settings"
 msgstr "ترتیبات"
 
-msgid "Settings are still loading. Try again in a moment."
-msgstr "ترتیبات ابھی لوڈ ہو رہی ہیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔"
-
 msgid "Settings content"
 msgstr "ترتیبات کا مواد"
 
@@ -6090,14 +6069,14 @@ msgstr "فائلیں دکھائیں"
 msgid "Show Files ({sidebarShortcutLabel})"
 msgstr "فائلیں دکھائیں ({sidebarShortcutLabel})"
 
+msgid "Show hidden and other files"
+msgstr ""
+
 msgid "Show hidden files"
 msgstr "چھپی ہوئی فائلیں دکھائیں"
 
 msgid "Show HTML preview"
 msgstr "HTML کا پیش منظر دکھائیں"
-
-msgid "Show only markdown files"
-msgstr "صرف Markdown فائلیں دکھائیں"
 
 msgid "Show or hide AI chat"
 msgstr ""
@@ -6110,6 +6089,9 @@ msgstr "فائلیں دکھائیں یا چھپائیں"
 
 msgid "Show original"
 msgstr "اصل دکھائیں"
+
+msgid "Show other files"
+msgstr ""
 
 msgid "Show panel"
 msgstr "پینل دکھائیں"
@@ -6341,6 +6323,9 @@ msgstr ""
 
 msgid "Stored at <0>.gitquire/templates/</0> in this project. Available in every folder (folder-scoped templates can override by filename)."
 msgstr "اس پروجیکٹ میں <0>.gitquire/templates/</0> پر محفوظ۔ ہر فولڈر میں دستیاب (فولڈر تک محدود ٹیمپلیٹس فائل کے نام سے اسے منسوخ کر سکتے ہیں)۔"
+
+msgid "Stored but not used"
+msgstr ""
 
 msgid "Strikethrough"
 msgstr "درمیان سے کٹا ہوا"
@@ -7149,9 +7134,6 @@ msgstr ""
 msgid "Turn off auto-sync"
 msgstr "خودکار مطابقت پذیری بند کریں"
 
-msgid "Turn off Only markdown files"
-msgstr "«صرف Markdown فائلیں» بند کریں"
-
 msgid "Type"
 msgstr "قسم"
 
@@ -7241,12 +7223,6 @@ msgstr "ناقابلِ شناخت وکی لنک"
 
 msgid "Unresolvable"
 msgstr "ناقابلِ حل"
-
-msgid "Unresolvable file {identity}. Go to reference."
-msgstr "ناقابلِ حل فائل {identity}۔ حوالہ پر جائیں۔"
-
-msgid "Unresolvable image {identity}. Go to reference."
-msgstr "ناقابلِ حل تصویر {identity}۔ حوالہ پر جائیں۔"
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""

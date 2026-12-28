@@ -2,13 +2,14 @@
 
 import { t } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { ArrowDown, ArrowUp, ArrowUpDown, File, Folder, Plus } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, File, Folder, Paperclip, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { FolderIconButton } from '@/components/FolderIconButton';
 import { FolderPropertiesCard } from '@/components/FolderPropertiesCard';
 import { FolderTimelineCard } from '@/components/FolderTimelineCard';
 import {
   buildFolderOverviewData,
+  compareEntryKinds,
   type FolderOverviewEntry,
 } from '@/components/folder-overview-data';
 import { NewItemDialog } from '@/components/NewItemDialog';
@@ -25,8 +26,11 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useFolderConfig } from '@/hooks/use-folder-config';
-import { hashFromDocName } from '@/lib/doc-hash';
+import { useConfigContext } from '@/lib/config-provider';
+import { hashFromAssetPath, hashFromDocName } from '@/lib/doc-hash';
+import { createAssetFolders } from '@/lib/gitquire/asset-folders';
 import { useFolderIcons } from '@/lib/gitquire/folder-icons';
+import { useTreeView } from '@/lib/gitquire/tree-view-store';
 
 type SortKey = 'name' | 'modified';
 type SortDir = 'asc' | 'desc';
@@ -52,7 +56,7 @@ function sortEntries(
   dir: SortDir,
 ): FolderOverviewEntry[] {
   return [...entries].sort((a, b) => {
-    if (a.kind !== b.kind) return a.kind === 'folder' ? -1 : 1;
+    if (a.kind !== b.kind) return compareEntryKinds(a, b);
     let cmp = 0;
     switch (key) {
       case 'name':
@@ -118,7 +122,10 @@ function FolderEntryIcon({ icon }: { icon: string | undefined }) {
 
 export function FolderOverview({ folderPath }: { folderPath: string }) {
   const { t } = useLingui();
-  const { folderPaths, loading, pages, pageTitles, pageMeta } = usePageList();
+  const { assetPaths, filePaths, folderPaths, loading, pages, pageTitles, pageMeta } =
+    usePageList();
+  const { merged } = useConfigContext();
+  const { showOtherFiles } = useTreeView();
   const folderConfigHandle = useFolderConfig(folderPath);
   const folderIcons = useFolderIcons();
   const { state: folderConfig, refresh: refreshFolderConfig } = folderConfigHandle;
@@ -164,7 +171,16 @@ export function FolderOverview({ folderPath }: { folderPath: string }) {
     );
   }
 
-  const data = buildFolderOverviewData(folderPath, { pages, pageTitles, pageMeta, folderPaths });
+  const assetFolders = createAssetFolders(merged?.content?.attachmentFolderPath, pages);
+  const data = buildFolderOverviewData(folderPath, {
+    pages,
+    pageTitles,
+    pageMeta,
+    folderPaths: showOtherFiles
+      ? folderPaths
+      : new Set([...folderPaths].filter((path) => !assetFolders.isWithinAssetFolder(path))),
+    otherFiles: [...assetPaths, ...filePaths],
+  });
   const sorted = sortEntries(data.children, sortKey, sortDir);
   const heading = data.title || (folderPath === '' ? t`All files` : data.title);
 
@@ -248,11 +264,17 @@ export function FolderOverview({ folderPath }: { folderPath: string }) {
                     <TableRow key={entry.path}>
                       <TableCell>
                         <a
-                          href={hashFromDocName(entry.path)}
+                          href={
+                            entry.kind === 'other-file'
+                              ? hashFromAssetPath(entry.path)
+                              : hashFromDocName(entry.path)
+                          }
                           className="flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           {entry.kind === 'folder' ? (
                             <FolderEntryIcon icon={folderIcons.get(entry.path)} />
+                          ) : entry.kind === 'other-file' ? (
+                            <Paperclip className="size-4 shrink-0 text-muted-foreground" />
                           ) : (
                             <File className="size-4 shrink-0 text-muted-foreground" />
                           )}

@@ -1,8 +1,10 @@
 import { i18n } from '@lingui/core';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { MouseEventHandler, ReactNode } from 'react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { createRef, type MouseEventHandler, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { emitDocumentsChanged } from '@/lib/documents-events';
+import { setTreeView } from '@/lib/gitquire/tree-view-store';
+import type { FileTreeHandle } from './FileTree';
 
 i18n.load('en', {});
 i18n.activate('en');
@@ -13,7 +15,7 @@ function PassThrough({ children }: { children?: ReactNode }) {
 
 const SHOW_ALL_DEPTH1_URL = '/api/documents?showAll=true&dir=&depth=1';
 
-let mergedConfig: unknown = { appearance: { sidebar: {} } };
+let mergedConfig: unknown = {};
 let showAllResponseFactory: () => Response = () => jsonResponse({ documents: [] });
 let responseByUrl = new Map<string, (init?: RequestInit) => Response | Promise<Response>>();
 const fetchUrls: string[] = [];
@@ -170,7 +172,11 @@ class StubModel {
 const model = new StubModel();
 const openTargetMock = vi.fn(() => {});
 
-vi.doMock('sonner', () => ({ toast: { success: vi.fn(() => {}), error: vi.fn(() => {}) } }));
+const toastSuccessMock = vi.fn(
+  (_title: string, _options?: { action?: { label: string; onClick: () => void } }) => {},
+);
+
+vi.doMock('sonner', () => ({ toast: { success: toastSuccessMock, error: vi.fn(() => {}) } }));
 vi.doMock('next-themes', () => ({ useTheme: () => ({ resolvedTheme: 'light' }) }));
 vi.doMock('@/editor/DocumentContext', () => ({
   useDocumentContext: () => ({
@@ -281,7 +287,8 @@ describe('FileTree showAll lazy root seed', () => {
   let consoleWarnSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
-    mergedConfig = { appearance: { sidebar: {} } };
+    mergedConfig = {};
+    setTreeView({ showOtherFiles: true, showHiddenFiles: false, showOkFolders: false });
     showAllResponseFactory = () => jsonResponse({ documents: [] });
     responseByUrl = new Map();
     fetchUrls.length = 0;
@@ -334,7 +341,7 @@ describe('FileTree showAll lazy root seed', () => {
   });
 
   test('Show hidden files alone gates dot-segment entries in the disk-walk listing', async () => {
-    mergedConfig = { appearance: { sidebar: { showHiddenFiles: false } } };
+    act(() => setTreeView({ showOtherFiles: true, showHiddenFiles: false }));
     showAllResponseFactory = () =>
       jsonResponse({
         documents: [docEntry('README'), docEntry('.secret-note')],
@@ -346,7 +353,7 @@ describe('FileTree showAll lazy root seed', () => {
     await waitFor(() => expect(model.items.has('README.md')).toBe(true));
     expect(model.items.has('.secret-note.md')).toBe(false);
 
-    mergedConfig = { appearance: { sidebar: { showHiddenFiles: true } } };
+    act(() => setTreeView({ showOtherFiles: true, showHiddenFiles: true }));
     view.rerender(<FileTree />);
 
     await waitFor(() => expect(model.items.has('.secret-note.md')).toBe(true));
@@ -442,7 +449,7 @@ describe('FileTree showAll lazy root seed', () => {
   });
 
   test('with preview tabs disabled, a document click appends a tab', async () => {
-    mergedConfig = { appearance: { sidebar: {} }, editor: { previewTabs: false } };
+    mergedConfig = { editor: { previewTabs: false } };
     showAllResponseFactory = () =>
       jsonResponse({
         documents: [docEntry('foo'), docEntry('README')],
@@ -609,7 +616,7 @@ describe('FileTree showAll lazy root seed', () => {
 
     await waitFor(() => expect(fetchUrls).toContain(SHOW_ALL_DEPTH1_URL));
     await new Promise((resolve) => setTimeout(resolve, 30));
-    expect(screen.queryByText(/No files yet|Create your first/i)).toBeNull();
+    expect(screen.queryByText(/No pages yet|Create your first/i)).toBeNull();
     expect(screen.queryByRole('status')).not.toBeNull();
     expect(model.items.size).toBe(0);
 
@@ -638,7 +645,8 @@ describe('FileTree showAll lazy folder expansion', () => {
   let consoleWarnSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
-    mergedConfig = { appearance: { sidebar: {} } };
+    mergedConfig = {};
+    setTreeView({ showOtherFiles: true, showHiddenFiles: false, showOkFolders: false });
     showAllResponseFactory = () =>
       jsonResponse({
         documents: [folderEntry('team', true), folderEntry('empty', false), docEntry('README')],
@@ -846,7 +854,8 @@ describe('FileTree showAll scoped refresh', () => {
   let consoleWarnSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
-    mergedConfig = { appearance: { sidebar: {} } };
+    mergedConfig = {};
+    setTreeView({ showOtherFiles: true, showHiddenFiles: false, showOkFolders: false });
     showAllResponseFactory = () =>
       jsonResponse({
         documents: [folderEntry('team', true), folderEntry('empty', false), docEntry('README')],
@@ -1020,7 +1029,8 @@ describe('FileTree only-markdown visibility', () => {
   let consoleWarnSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
-    mergedConfig = { appearance: { sidebar: {} } };
+    mergedConfig = {};
+    setTreeView({ showOtherFiles: true, showHiddenFiles: false, showOkFolders: false });
     showAllResponseFactory = () => jsonResponse({ documents: [] });
     responseByUrl = new Map();
     fetchUrls.length = 0;
@@ -1050,8 +1060,8 @@ describe('FileTree only-markdown visibility', () => {
     expect(model.items.has('team/')).toBe(true);
   });
 
-  test('only-markdown ON hides non-markdown leaves; documents and folders (even markdown-empty ones) stay', async () => {
-    mergedConfig = { appearance: { sidebar: { showOnlyMarkdownFiles: true } } };
+  test('the default view hides non-markdown leaves; documents and folders (even markdown-empty ones) stay', async () => {
+    act(() => setTreeView({ showOtherFiles: false }));
     showAllResponseFactory = () =>
       jsonResponse({
         documents: [
@@ -1070,7 +1080,7 @@ describe('FileTree only-markdown visibility', () => {
     expect(model.items.has('data.csv')).toBe(false);
   });
 
-  test('flipping only-markdown refetches through the scheduler and preserves folder expansion', async () => {
+  test('switching other files off refetches through the scheduler and preserves folder expansion', async () => {
     showAllResponseFactory = () =>
       jsonResponse({
         documents: [docEntry('README'), assetEntry('data.csv'), folderEntry('team', true)],
@@ -1088,7 +1098,7 @@ describe('FileTree only-markdown visibility', () => {
     await waitFor(() => expect(model.items.has('team/data.json')).toBe(true));
     const rootFetchesBefore = fetchUrls.filter((url) => url === SHOW_ALL_DEPTH1_URL).length;
 
-    mergedConfig = { appearance: { sidebar: { showOnlyMarkdownFiles: true } } };
+    act(() => setTreeView({ showOtherFiles: false }));
     view.rerender(<FileTree />);
 
     await waitFor(() => expect(model.items.has('data.csv')).toBe(false));
@@ -1100,15 +1110,15 @@ describe('FileTree only-markdown visibility', () => {
       rootFetchesBefore + 1,
     );
 
-    mergedConfig = { appearance: { sidebar: { showOnlyMarkdownFiles: false } } };
+    act(() => setTreeView({ showOtherFiles: true }));
     view.rerender(<FileTree />);
     await waitFor(() => expect(model.items.has('data.csv')).toBe(true));
     await waitFor(() => expect(model.items.has('team/data.json')).toBe(true));
     expect(model.getItem('team/')?.isExpanded()).toBe(true);
   });
 
-  test('only-markdown filters the streamed NDJSON seed — batches and the completion splice alike', async () => {
-    mergedConfig = { appearance: { sidebar: { showOnlyMarkdownFiles: true } } };
+  test('the default view filters the streamed NDJSON seed — batches and the completion splice alike', async () => {
+    act(() => setTreeView({ showOtherFiles: false }));
     const lines = [
       JSON.stringify(assetEntry('data.csv')),
       JSON.stringify(docEntry('README')),
@@ -1125,8 +1135,8 @@ describe('FileTree only-markdown visibility', () => {
     await waitFor(() => expect([...model.items.keys()].sort()).toEqual(['README.md', 'team/']));
   });
 
-  test('only-markdown filters lazy folder children; a markdown-empty folder expands to empty and stays open', async () => {
-    mergedConfig = { appearance: { sidebar: { showOnlyMarkdownFiles: true } } };
+  test('the default view filters lazy folder children; a markdown-empty folder expands to empty and stays open', async () => {
+    act(() => setTreeView({ showOtherFiles: false }));
     showAllResponseFactory = () =>
       jsonResponse({
         documents: [folderEntry('team', true), folderEntry('assets-only', true)],
@@ -1155,10 +1165,8 @@ describe('FileTree only-markdown visibility', () => {
     expect(model.getItem('assets-only/')?.isExpanded()).toBe(true);
   });
 
-  test('hidden-files and only-markdown compose per axis: a dot-path doc needs H on and passes M', async () => {
-    mergedConfig = {
-      appearance: { sidebar: { showHiddenFiles: false, showOnlyMarkdownFiles: true } },
-    };
+  test('hidden files on their own bring back every dot-path entry', async () => {
+    act(() => setTreeView({ showOtherFiles: false, showHiddenFiles: false }));
     showAllResponseFactory = () =>
       jsonResponse({
         documents: [docEntry('.hidden-note'), assetEntry('.hidden-data.csv'), docEntry('README')],
@@ -1170,22 +1178,21 @@ describe('FileTree only-markdown visibility', () => {
     expect(model.items.has('.hidden-note.md')).toBe(false);
     expect(model.items.has('.hidden-data.csv')).toBe(false);
 
-    mergedConfig = {
-      appearance: { sidebar: { showHiddenFiles: true, showOnlyMarkdownFiles: true } },
-    };
+    act(() => setTreeView({ showOtherFiles: false, showHiddenFiles: true }));
     view.rerender(<FileTree />);
 
     await waitFor(() => expect(model.items.has('.hidden-note.md')).toBe(true));
     expect(model.items.has('README.md')).toBe(true);
-    expect(model.items.has('.hidden-data.csv')).toBe(false);
+    expect(model.items.has('.hidden-data.csv')).toBe(true);
   });
 });
 
-describe('FileTree filtered-to-zero empty state', () => {
+describe('FileTree empty state', () => {
   let consoleWarnSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
-    mergedConfig = { appearance: { sidebar: {} } };
+    mergedConfig = {};
+    setTreeView({ showOtherFiles: true, showHiddenFiles: false, showOkFolders: false });
     showAllResponseFactory = () => jsonResponse({ documents: [] });
     responseByUrl = new Map();
     fetchUrls.length = 0;
@@ -1202,27 +1209,56 @@ describe('FileTree filtered-to-zero empty state', () => {
     consoleWarnSpy.mockRestore();
   });
 
-  test('only-markdown hiding every row of a non-empty project shows the reset explainer', async () => {
-    mergedConfig = { appearance: { sidebar: { showOnlyMarkdownFiles: true } } };
+  test('a wiki with only other files invites to create a page', async () => {
+    act(() => setTreeView({ showOtherFiles: false }));
     showAllResponseFactory = () =>
-      jsonResponse({
-        documents: [assetEntry('data.csv'), assetEntry('logo.png')],
-        truncated: false,
-      });
+      jsonResponse({ documents: [assetEntry('data.csv')], truncated: false });
     render(<FileTree />);
 
-    await waitFor(() => expect(screen.queryByTestId('file-tree-filtered-to-zero')).toBeTruthy());
-    expect(screen.queryByTestId('reset-view-filters')).toBeTruthy();
-    expect(screen.queryByText('No files yet.')).toBeNull();
+    await waitFor(() => expect(screen.queryByText('No pages yet.')).toBeTruthy());
   });
 
-  test('a truly empty project keeps the existing empty state even while only-markdown is on', async () => {
-    mergedConfig = { appearance: { sidebar: { showOnlyMarkdownFiles: true } } };
-    showAllResponseFactory = () => jsonResponse({ documents: [], truncated: false });
-    render(<FileTree />);
+  test('a created asset folder stays out of the tree', async () => {
+    act(() => setTreeView({ showOtherFiles: false }));
+    responseByUrl.set('/api/create-folder', () =>
+      jsonResponse({ kind: 'folder', path: 'Meeting.assets' }),
+    );
+    const ref = createRef<FileTreeHandle>();
+    render(<FileTree ref={ref} />);
+    await screen.findByText('No pages yet.');
 
-    await waitFor(() => expect(screen.queryByText('No files yet.')).toBeTruthy());
-    expect(screen.queryByTestId('file-tree-filtered-to-zero')).toBeNull();
+    model.startRenaming.mockClear();
+    act(() => ref.current?.startCreating('folder', ''));
+
+    await waitFor(() => expect(model.startRenaming).toHaveBeenCalled());
+    expect(screen.queryByText('No pages yet.')).toBeTruthy();
+  });
+
+  test.each([
+    { path: 'data.csv', label: 'Show other files' },
+    { path: 'opencode.json', label: 'Show hidden files' },
+    { path: 'notes.md', label: undefined },
+  ])('the upload message for $path offers: $label', async ({ path, label }) => {
+    act(() => setTreeView({ showOtherFiles: false }));
+    responseByUrl.set('/api/upload', () => jsonResponse({ src: path, path }));
+    render(<FileTree />);
+    const empty = await screen.findByText('No pages yet.');
+    toastSuccessMock.mockClear();
+
+    fireEvent.drop(empty, {
+      dataTransfer: { types: ['Files'], files: [new File(['x'], path)] },
+    });
+    await waitFor(() => expect(toastSuccessMock).toHaveBeenCalledTimes(1));
+    const action = toastSuccessMock.mock.calls[0]?.[1]?.action;
+    expect(action?.label).toBe(label);
+
+    showAllResponseFactory = () =>
+      jsonResponse({
+        documents: [path === 'notes.md' ? docEntry('notes') : assetEntry(path)],
+        truncated: false,
+      });
+    act(() => action?.onClick());
+    await waitFor(() => expect(model.items.has(path)).toBe(true));
   });
 
   test('a dot-only project at defaults keeps the pre-feature empty state', async () => {
@@ -1233,26 +1269,7 @@ describe('FileTree filtered-to-zero empty state', () => {
       });
     render(<FileTree />);
 
-    await waitFor(() => expect(screen.queryByText('No files yet.')).toBeTruthy());
-    expect(screen.queryByTestId('file-tree-filtered-to-zero')).toBeNull();
-  });
-
-  test('the streamed NDJSON listing classifies filtered-to-zero at completion', async () => {
-    mergedConfig = { appearance: { sidebar: { showOnlyMarkdownFiles: true } } };
-    const lines = [
-      JSON.stringify(assetEntry('data.csv')),
-      JSON.stringify(assetEntry('logo.png')),
-      JSON.stringify({ type: 'complete', truncated: false, count: 2 }),
-    ].join('\n');
-    showAllResponseFactory = () =>
-      new Response(`${lines}\n`, {
-        status: 200,
-        headers: { 'content-type': 'application/x-ndjson' },
-      });
-    render(<FileTree />);
-
-    await waitFor(() => expect(screen.queryByTestId('file-tree-filtered-to-zero')).toBeTruthy());
-    expect(screen.queryByText('No files yet.')).toBeNull();
+    await waitFor(() => expect(screen.queryByText('No pages yet.')).toBeTruthy());
   });
 });
 
@@ -1264,7 +1281,8 @@ describe('FileTree show-ok-folders visibility', () => {
     `/api/documents?showAll=true&showOk=true&dir=${encodeURIComponent(dir)}&depth=1`;
 
   beforeEach(() => {
-    mergedConfig = { appearance: { sidebar: {} } };
+    mergedConfig = {};
+    setTreeView({ showOtherFiles: true, showHiddenFiles: false, showOkFolders: false });
     showAllResponseFactory = () => jsonResponse({ documents: [] });
     responseByUrl = new Map();
     fetchUrls.length = 0;
@@ -1282,7 +1300,7 @@ describe('FileTree show-ok-folders visibility', () => {
   });
 
   test('show-ok ON requests the listing with showOk=true and renders .gitquire rows', async () => {
-    mergedConfig = { appearance: { sidebar: { showOkFolders: true } } };
+    act(() => setTreeView({ showOtherFiles: true, showOkFolders: true }));
     responseByUrl.set(SHOW_OK_DEPTH1_URL, () =>
       jsonResponse({
         documents: [docEntry('README'), folderEntry('.gitquire', true)],
@@ -1310,7 +1328,7 @@ describe('FileTree show-ok-folders visibility', () => {
   });
 
   test('hidden-files on does not reveal .gitquire rows and does not request showOk', async () => {
-    mergedConfig = { appearance: { sidebar: { showHiddenFiles: true } } };
+    act(() => setTreeView({ showOtherFiles: true, showHiddenFiles: true }));
     showAllResponseFactory = () =>
       jsonResponse({
         documents: [
@@ -1328,7 +1346,7 @@ describe('FileTree show-ok-folders visibility', () => {
   });
 
   test('expanding a revealed .gitquire folder lazy-fetches its children with showOk=true', async () => {
-    mergedConfig = { appearance: { sidebar: { showOkFolders: true } } };
+    act(() => setTreeView({ showOtherFiles: true, showOkFolders: true }));
     responseByUrl.set(SHOW_OK_DEPTH1_URL, () =>
       jsonResponse({
         documents: [docEntry('README'), folderEntry('.gitquire', true)],
@@ -1374,13 +1392,13 @@ describe('FileTree show-ok-folders visibility', () => {
     model.getItem('team/')?.expand();
     await waitFor(() => expect(model.items.has('team/notes.md')).toBe(true));
 
-    mergedConfig = { appearance: { sidebar: { showOkFolders: true } } };
+    act(() => setTreeView({ showOtherFiles: true, showOkFolders: true }));
     view.rerender(<FileTree />);
 
     await waitFor(() => expect(model.items.has('.gitquire/')).toBe(true));
     expect(model.getItem('team/')?.isExpanded()).toBe(true);
 
-    mergedConfig = { appearance: { sidebar: { showOkFolders: false } } };
+    act(() => setTreeView({ showOtherFiles: true, showOkFolders: false }));
     view.rerender(<FileTree />);
     await waitFor(() => expect(model.items.has('.gitquire/')).toBe(false));
     expect(model.items.has('README.md')).toBe(true);
@@ -1388,7 +1406,7 @@ describe('FileTree show-ok-folders visibility', () => {
   });
 
   test('an expanded .gitquire folder stays expanded across a refresh cycle', async () => {
-    mergedConfig = { appearance: { sidebar: { showOkFolders: true } } };
+    act(() => setTreeView({ showOtherFiles: true, showOkFolders: true }));
     responseByUrl.set(SHOW_OK_DEPTH1_URL, () =>
       jsonResponse({
         documents: [docEntry('README'), folderEntry('.gitquire', true)],

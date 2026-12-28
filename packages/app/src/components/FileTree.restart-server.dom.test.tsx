@@ -128,7 +128,7 @@ vi.doMock('@/editor/DocumentContext', () => ({
   }),
 }));
 vi.doMock('@/components/PageListContext', () => ({
-  usePageList: () => ({ addPage: vi.fn(() => {}) }),
+  usePageList: () => ({ addPage: vi.fn(() => {}), pages: new Set() }),
 }));
 vi.doMock('./ui/sidebar', () => ({
   useSidebar: () => ({ notifySidebarFileSelected: vi.fn(() => {}) }),

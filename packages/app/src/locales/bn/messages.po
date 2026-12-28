@@ -509,6 +509,9 @@ msgstr "{slot} হেক্স মান"
 msgid "{stale} approved an earlier version."
 msgstr "{stale} আগের একটি সংস্করণ অনুমোদন করেছেন।"
 
+msgid "{status}: {name}. Go to its place on the page"
+msgstr ""
+
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, one {আপনার ১টি পরিবর্তন আছে যা আপনি ভাগ করেননি। এটি এই কম্পিউটারেই থাকবে।} other {আপনার # পরিবর্তন আছে যা আপনি ভাগ করেননি। সেগুলো এই কম্পিউটারেই থাকবে।}}"
 
@@ -947,9 +950,6 @@ msgstr ""
 
 msgid "All files"
 msgstr "সব ফাইল"
-
-msgid "All files are hidden by view filters."
-msgstr "ভিউ ফিল্টার সব ফাইল লুকিয়ে রেখেছে।"
 
 msgid "All mentions of @{login}"
 msgstr ""
@@ -1884,9 +1884,6 @@ msgstr "নতুন নাম দেওয়া শিরোনামের �
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "অন্য পাতাগুলোতে নতুন নাম দেওয়া শিরোনামের লিংক হালনাগাদ করা যায়নি"
 
-msgid "Could not update sidebar settings"
-msgstr "সাইডবারের সেটিং হালনাগাদ করা যায়নি"
-
 msgid "Couldn't accept the suggestion."
 msgstr "প্রস্তাবটি গ্রহণ করা যায়নি।"
 
@@ -2773,12 +2770,6 @@ msgstr "Excalidraw ক্যানভাস"
 msgid "Excluded"
 msgstr "বাদ দেওয়া"
 
-msgid "Excluded file {identity}. Go to reference."
-msgstr "বাদ দেওয়া ফাইল {identity}। রেফারেন্সে যান।"
-
-msgid "Excluded image {identity}. Go to reference."
-msgstr "বাদ দেওয়া ছবি {identity}। রেফারেন্সে যান।"
-
 msgid "Existing pages"
 msgstr "বিদ্যমান পৃষ্ঠা"
 
@@ -2868,9 +2859,6 @@ msgstr "রিপোজিটরি আনা যায়নি"
 
 msgid "Failed to import template"
 msgstr "টেমপ্লেট আমদানি করতে ব্যর্থ"
-
-msgid "Failed to load attachments"
-msgstr ""
 
 msgid "Failed to load backlinks"
 msgstr "ব্যাকলিংক লোড করতে ব্যর্থ"
@@ -3012,9 +3000,6 @@ msgstr "ফিল্ড"
 
 msgid "File"
 msgstr "ফাইল"
-
-msgid "File {identity}. Go to reference."
-msgstr "ফাইল {identity}। রেফারেন্সে যান।"
 
 msgid "File already exists"
 msgstr "ফাইলটি আগে থেকেই আছে"
@@ -3275,6 +3260,12 @@ msgstr "লেখার ফিল্ডের বাইরে বৈশ্বি
 msgid "Go back"
 msgstr "ফিরে যান"
 
+msgid "Go to {name} on the page"
+msgstr ""
+
+msgid "Go to its place on the page"
+msgstr ""
+
 msgid "Go to line"
 msgstr "লাইনে যান"
 
@@ -3481,9 +3472,6 @@ msgstr "উপেক্ষার প্যাটার্ন (কাঁচা �
 
 msgid "Ignored"
 msgstr "উপেক্ষিত"
-
-msgid "Image {identity}. Go to reference."
-msgstr "ছবি {identity}। রেফারেন্সে যান।"
 
 msgid "Image couldn't be displayed"
 msgstr "ছবি দেখানো যায়নি"
@@ -4025,14 +4013,8 @@ msgstr "অনুপস্থিত"
 msgid "Missing {0} slot(s): {1}"
 msgstr "অনুপস্থিত রঙের স্লট ({0}): {1}"
 
-msgid "Missing file {identity}. Go to reference."
-msgstr "অনুপস্থিত ফাইল {identity}। রেফারেন্সে যান।"
-
 msgid "Missing file extension. Accepts: {accepted}."
 msgstr ""
-
-msgid "Missing image {identity}. Go to reference."
-msgstr "অনুপস্থিত ছবি {identity}। রেফারেন্সে যান।"
 
 msgid "Missing page — click to create"
 msgstr "অনুপস্থিত পাতা — তৈরি করতে ক্লিক করুন"
@@ -4385,9 +4367,6 @@ msgstr "কোনো উদ্ধৃতাংশ নেই"
 msgid "No file or folder selected"
 msgstr "কোনো ফাইল বা ফোল্ডার নির্বাচিত নেই"
 
-msgid "No files yet."
-msgstr "এখনও কোনো ফাইল নেই।"
-
 msgid "No folders in this project yet."
 msgstr "এই প্রকল্পে এখনও কোনো ফোল্ডার নেই।"
 
@@ -4500,6 +4479,9 @@ msgid "No pages link here yet."
 msgstr "এখনও কোনো পাতা এখানে লিংক করে না।"
 
 msgid "No pages match this view."
+msgstr ""
+
+msgid "No pages yet."
 msgstr ""
 
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
@@ -4688,6 +4670,9 @@ msgstr "{host}-এ"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
+msgid "On this page"
+msgstr ""
+
 msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
 msgstr "শুধু খসড়ার বর্তমান সংস্করণের অনুমোদন গোনা হয়। কম হলে প্রকাশ প্রত্যাখ্যান হয়, যদি না প্রকাশকারী তবুও প্রকাশ করুন বেছে নেন; সহকারীরা কখনোই পারে না। কোনোটির দরকার না থাকলে প্রকাশের ডায়ালগ শুধু সতর্ক করে।"
 
@@ -4696,9 +4681,6 @@ msgstr ""
 
 msgid "Only maintainers of {repo} can change these settings."
 msgstr ""
-
-msgid "Only markdown files"
-msgstr "কেবল markdown ফাইল"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -4887,6 +4869,9 @@ msgid "Orphans"
 msgstr "অনাথ"
 
 msgid "Other (plain JSON)"
+msgstr ""
+
+msgid "Other files"
 msgstr ""
 
 msgid "Other wikis, {0} unread"
@@ -5627,9 +5612,6 @@ msgstr "ডিফল্টে রিসেট করুন"
 msgid "Reset view"
 msgstr "দৃশ্য রিসেট করুন"
 
-msgid "Reset view filters"
-msgstr "দৃশ্যের ছাঁকনি রিসেট করুন"
-
 msgid "Resize {handleKey}"
 msgstr "{handleKey}-এর আকার বদলান"
 
@@ -6014,9 +5996,6 @@ msgstr "পেস্ট করা ও ফেলে দেওয়া ফাই�
 msgid "Settings"
 msgstr "সেটিং"
 
-msgid "Settings are still loading. Try again in a moment."
-msgstr "সেটিংস এখনও লোড হচ্ছে। একটু পরে আবার চেষ্টা করুন।"
-
 msgid "Settings content"
 msgstr "সেটিং-এর বিষয়বস্তু"
 
@@ -6086,14 +6065,14 @@ msgstr "Files দেখান"
 msgid "Show Files ({sidebarShortcutLabel})"
 msgstr "Files দেখান ({sidebarShortcutLabel})"
 
+msgid "Show hidden and other files"
+msgstr ""
+
 msgid "Show hidden files"
 msgstr "লুকানো ফাইল দেখান"
 
 msgid "Show HTML preview"
 msgstr "HTML প্রাকদর্শন দেখান"
-
-msgid "Show only markdown files"
-msgstr "কেবল markdown ফাইল দেখান"
 
 msgid "Show or hide AI chat"
 msgstr ""
@@ -6106,6 +6085,9 @@ msgstr "Files দেখান বা লুকান"
 
 msgid "Show original"
 msgstr "মূল সংস্করণ দেখান"
+
+msgid "Show other files"
+msgstr ""
 
 msgid "Show panel"
 msgstr "প্যানেল দেখান"
@@ -6337,6 +6319,9 @@ msgstr ""
 
 msgid "Stored at <0>.gitquire/templates/</0> in this project. Available in every folder (folder-scoped templates can override by filename)."
 msgstr "এই প্রকল্পের <0>.gitquire/templates/</0>-এ সংরক্ষিত। প্রতিটি ফোল্ডারে পাওয়া যায় (ফোল্ডার-সীমিত টেমপ্লেট ফাইলের নাম দিয়ে এটিকে ছাপিয়ে যেতে পারে)।"
+
+msgid "Stored but not used"
+msgstr ""
 
 msgid "Strikethrough"
 msgstr "কাটা দাগ"
@@ -7145,9 +7130,6 @@ msgstr ""
 msgid "Turn off auto-sync"
 msgstr "স্বয়ংক্রিয় সিঙ্ক বন্ধ করুন"
 
-msgid "Turn off Only markdown files"
-msgstr "কেবল markdown ফাইল বন্ধ করুন"
-
 msgid "Type"
 msgstr "ধরন"
 
@@ -7237,12 +7219,6 @@ msgstr "অচেনা উইকি লিংক"
 
 msgid "Unresolvable"
 msgstr "সমাধান অযোগ্য"
-
-msgid "Unresolvable file {identity}. Go to reference."
-msgstr "সমাধান করা যায় না এমন ফাইল {identity}। রেফারেন্সে যান।"
-
-msgid "Unresolvable image {identity}. Go to reference."
-msgstr "সমাধান করা যায় না এমন ছবি {identity}। রেফারেন্সে যান।"
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""

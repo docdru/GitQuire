@@ -219,7 +219,7 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
     ]);
   });
 
-  test('project-local-strict fields cover autoSync.mode + autoSync.enabled + appearance.sidebar.* + terminal.*', () => {
+  test('project-local-strict fields cover autoSync.mode + autoSync.enabled + terminal.*', () => {
     const leaves: { path: string[]; schema: unknown }[] = [];
     walkLeaves(ConfigSchema, [], leaves);
     const projectLocalStrict = leaves
@@ -227,9 +227,6 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
       .map((l) => l.path.join('.'))
       .sort();
     expect(projectLocalStrict).toEqual([
-      'appearance.sidebar.showHiddenFiles',
-      'appearance.sidebar.showOkFolders',
-      'appearance.sidebar.showOnlyMarkdownFiles',
       'autoSync.enabled',
       'autoSync.mode',
       'autoSync.pullIntervalSeconds',
@@ -239,18 +236,6 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
       'server.bind',
       'server.idleShutdown',
     ]);
-  });
-
-  test('showOnlyMarkdownFiles description documents the .md/.mdx extension contract', () => {
-    const leaves: { path: string[]; schema: unknown }[] = [];
-    walkLeaves(ConfigSchema, [], leaves);
-    const leaf = leaves.find(
-      (l) => l.path.join('.') === 'appearance.sidebar.showOnlyMarkdownFiles',
-    );
-    expect(leaf).toBeDefined();
-    const description = getFieldMeta(leaf?.schema)?.description ?? '';
-    expect(description).toContain('.md');
-    expect(description).toContain('.mdx');
   });
 
   test('every leaf declares a reload class', () => {

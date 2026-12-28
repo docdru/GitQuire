@@ -117,6 +117,18 @@ describe('applyExtensionBadges — extension badge injection', () => {
     expect(badgeOf(row)).toBeNull();
   });
 
+  test('a page row that takes over the row of its asset folder shows the page name', () => {
+    const root = document.createElement('div');
+    const row = buildPierreRow({ path: 'Meeting.assets/', filename: 'Meeting.assets' });
+    root.appendChild(row);
+    applyExtensionBadges(root);
+    expect(basenameTextOf(row)).toBe('Meeting.assets');
+
+    row.setAttribute('data-item-path', 'Meeting.md');
+    applyExtensionBadges(root);
+    expect(basenameTextOf(row)).toBe('Meeting');
+  });
+
   test('.mdx file: strips trailing dot, injects "MDX" badge (uppercase, no leading dot)', () => {
     const root = document.createElement('div');
     root.appendChild(

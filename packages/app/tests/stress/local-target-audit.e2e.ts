@@ -78,17 +78,17 @@ test.describe('local-target audit composition', () => {
       ].join('\n'),
     );
 
-    await page.locator('#tab-links').click();
-    await expect(page.getByText('Attachments', { exact: true })).toBeVisible();
+    await page.locator('#tab-files').click();
 
     const existingFile = `${folder}/assets/NOTICE`;
     const missingFile = `${folder}/assets/missing.pdf`;
     await expect(
-      page.getByRole('button', { name: `File ${existingFile}. Go to reference.` }),
-    ).toBeVisible({ timeout: 15_000 });
+      page.locator('#panel-files').getByRole('link', { name: 'NOTICE' }),
+    ).toHaveAttribute('title', existingFile, { timeout: 15_000 });
     await expect(
-      page.getByRole('button', { name: `Missing file ${missingFile}. Go to reference.` }),
-    ).toBeVisible();
+      page.getByRole('button', { name: 'Missing: missing.pdf. Go to its place on the page' }),
+    ).toHaveAttribute('title', missingFile);
+    await page.locator('#tab-links').click();
     await expect(page.getByRole('button', { name: /Missing page: existing file/i })).toHaveCount(0);
     await expect(
       page.getByRole('button', {

@@ -44,7 +44,6 @@ import {
   FileTargetMenuItems,
   type FileTargetMenuPrimitives,
 } from '@/components/FileTargetMenuItems';
-import { FileTreeFilteredToZeroNotice } from '@/components/FileTreeFilteredToZeroNotice';
 import {
   EXCALIDRAW_FILE_ICON_VIEWBOX,
   MARKDOWN_FILE_ICON_VIEWBOX,
@@ -134,13 +133,14 @@ import {
 } from '@/components/file-tree-selection';
 import { GQ_FILE_TREE_READONLY_UNSAFE_CSS } from '@/components/file-tree-shared';
 import {
-  classifyEmptyTree,
   type DocumentEntry,
   type FileEntry,
+  filterVisibleEntries,
   hasOkPathSegment,
   isAssetEntry,
   isDocumentEntry,
   isFolderEntry,
+  treeSwitchesToReveal,
 } from '@/components/file-tree-utils';
 import { useDraftTreeBadges } from '@/components/gitquire-drafts/use-draft-tree-badges';
 import { NewItemDialog } from '@/components/NewItemDialog';
@@ -196,6 +196,7 @@ import {
   subscribeToFileTreeMenuActionRename,
 } from '@/lib/file-tree-menu-action-events';
 import { importTemplate } from '@/lib/folder-config-api';
+import { createAssetFolders } from '@/lib/gitquire/asset-folders';
 import { FILE_TREE_DRAFT_BADGE_CSS } from '@/lib/gitquire/draft-tree-badges';
 import { useFolderIcons } from '@/lib/gitquire/folder-icons';
 import { applyFolderTreeIcons, FILE_TREE_FOLDER_ICON_CSS } from '@/lib/gitquire/folder-tree-icons';
@@ -206,6 +207,7 @@ import {
   type PendingCreateSource,
   withTreeExtension,
 } from '@/lib/gitquire/pending-rename';
+import { getTreeView, setTreeView, useTreeView } from '@/lib/gitquire/tree-view-store';
 import { isOverlayLayerOpen } from '@/lib/overlay-layers';
 import { parseServerResponse, parseSuccessOrWarn } from '@/lib/parse-server-response';
 import {
@@ -705,9 +707,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
   const { resolvedTheme } = useTheme();
   const { addPage, pageMeta, pages } = usePageList();
   const { okignoreBinding, merged } = useConfigContext();
-  const showHiddenFiles = merged?.appearance?.sidebar?.showHiddenFiles ?? false;
-  const showOnlyMarkdownFiles = merged?.appearance?.sidebar?.showOnlyMarkdownFiles ?? false;
-  const showOkFolders = merged?.appearance?.sidebar?.showOkFolders ?? false;
+  const { showHiddenFiles, showOkFolders, showOtherFiles } = useTreeView();
   const previewTabsEnabled = merged?.editor?.previewTabs ?? true;
   const previewDisposition = previewOpenDisposition(previewTabsEnabled);
   const previewOpenOptions = {
@@ -723,18 +723,33 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
     error,
     setError,
     truncatedShownCount,
-    unfilteredRootEntryCount,
     observeExpandedFolderPaths,
   } = useFileTreeListing({
     showHiddenFiles,
-    showOnlyMarkdownFiles,
+    showOtherFiles,
     showOkFolders,
+    hiddenAssetFolders: showOtherFiles
+      ? null
+      : createAssetFolders(merged?.content?.attachmentFolderPath, pages),
     messages: {
       fallbackErrorTitle: t`Failed to load documents`,
       schemaMismatchTitle: t`Documents response did not match expected shape.`,
       couldNotReachServerTitle,
     },
   });
+  function visibleInTree(
+    entries: readonly FileEntry[],
+    addedPages: readonly string[] = [],
+  ): FileEntry[] {
+    const view = getTreeView();
+    return filterVisibleEntries(entries, {
+      ...view,
+      hiddenAssetFolders: view.showOtherFiles
+        ? null
+        : createAssetFolders(merged?.content?.attachmentFolderPath, [...pages, ...addedPages]),
+    });
+  }
+
   function navigationTargetForDocument(
     docName: string,
     size: number | null | undefined,
@@ -1561,6 +1576,15 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       );
       nextDocumentsForRename = next;
       reconcileModelAfterExtensionlessRename(current, next, renamed, renamedAssets);
+      const visible = visibleInTree(next, [
+        ...renamed.map((entry) => entry.toDocName),
+        ...assetToDocRenames.values(),
+      ]);
+      if (visible.length < next.length) {
+        resetModelToDocuments(visible);
+        markNextDocumentsAsApplied(visible);
+        return visible;
+      }
       markNextDocumentsAsApplied(next);
       return next;
     });
@@ -1904,7 +1928,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
           const existing = new Set(current.map(fileEntryToTreePath));
           let changed = false;
           const next = [...current];
-          for (const entry of uploadedEntries) {
+          for (const entry of visibleInTree(uploadedEntries)) {
             const treePath = fileEntryToTreePath(entry);
             recordOptimisticAdd(entry);
             if (existing.has(treePath)) continue;
@@ -1921,12 +1945,27 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
 
       if (uploadedCount > 0) {
         emitDocumentsChanged(['files', 'backlinks', 'graph']);
+        const switches = treeSwitchesToReveal(uploadedEntries, getTreeView());
         toast.success(
           plural(uploadedCount, {
             one: 'Uploaded one file',
             other: `Uploaded ${uploadedCount} files`,
           }),
-          { description: parentDir || t`Project root` },
+          {
+            description: parentDir || t`Project root`,
+            action:
+              switches === null
+                ? undefined
+                : {
+                    label:
+                      switches.showHiddenFiles && switches.showOtherFiles
+                        ? t`Show hidden and other files`
+                        : switches.showHiddenFiles
+                          ? t`Show hidden files`
+                          : t`Show other files`,
+                    onClick: () => setTreeView(switches),
+                  },
+          },
         );
       }
 
@@ -2053,7 +2092,9 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
           if (current.some((entry) => isFolderEntry(entry) && entry.path === createdPath)) {
             return current;
           }
-          const next = [...current, newFolderEntry];
+          const added = visibleInTree([newFolderEntry]);
+          if (added.length === 0) return current;
+          const next = [...current, ...added];
           markNextDocumentsAsApplied(next);
           recordOptimisticAdd(newFolderEntry);
           return next;
@@ -2894,15 +2935,6 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
         </div>
       );
     }
-    if (
-      classifyEmptyTree({
-        visibility: { showHiddenFiles, showOnlyMarkdownFiles },
-        unfilteredRootEntryCount,
-        knownPageCount: pages.size,
-      }) === 'filtered-to-zero'
-    ) {
-      return <FileTreeFilteredToZeroNotice />;
-    }
     return (
       <FileTreeEmptyState
         active={emptyExternalFileDropActive}
@@ -3067,7 +3099,7 @@ export function FileTreeEmptyState({
       onDrop={onDrop}
     >
       <span className="file-tree-empty-text select-none text-sidebar-foreground/30 text-sm">
-        <Trans>No files yet.</Trans>
+        <Trans>No pages yet.</Trans>
       </span>
       <Button variant="link" size="sm" className="font-mono uppercase" onClick={onCreate}>
         <Trans>Create your first file</Trans>

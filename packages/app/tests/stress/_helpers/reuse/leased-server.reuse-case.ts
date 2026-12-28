@@ -74,7 +74,7 @@ test('a run leaves settings, content, agent state and browser storage behind', a
   test.info().annotations.push({ type: CASE_SERVER_ANNOTATION, description: workerServer.baseURL });
   const patches = {
     project: { content: { attachmentFolderPath: 'assets' } },
-    'project-local': { appearance: { sidebar: { showHiddenFiles: true } } },
+    'project-local': { autoSync: { pullIntervalSeconds: 60 } },
     user: { appearance: { theme: 'dark' } },
   } as const;
   for (const { docName, scope, file } of SETTING_SCOPES) {

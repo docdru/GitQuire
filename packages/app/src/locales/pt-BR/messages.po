@@ -509,6 +509,9 @@ msgstr "Valor hexadecimal de {slot}"
 msgid "{stale} approved an earlier version."
 msgstr "{stale} aprovou uma versão anterior."
 
+msgid "{status}: {name}. Go to its place on the page"
+msgstr ""
+
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, one {Você tem 1 alteração que não compartilhou. Ela vai ficar neste computador.} many {Você tem # alterações que não compartilhou. Elas vão ficar neste computador.} other {Você tem # alterações que não compartilhou. Elas vão ficar neste computador.}}"
 
@@ -947,9 +950,6 @@ msgstr ""
 
 msgid "All files"
 msgstr "Todos os arquivos"
-
-msgid "All files are hidden by view filters."
-msgstr "Os filtros de visualização ocultam todos os arquivos."
 
 msgid "All mentions of @{login}"
 msgstr ""
@@ -1884,9 +1884,6 @@ msgstr "Não foi possível atualizar os links para o título renomeado"
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "Não foi possível atualizar os links para o título renomeado em outras páginas"
 
-msgid "Could not update sidebar settings"
-msgstr "Não foi possível atualizar as configurações da barra lateral"
-
 msgid "Couldn't accept the suggestion."
 msgstr "Não foi possível aceitar a sugestão."
 
@@ -2773,12 +2770,6 @@ msgstr "Tela do Excalidraw"
 msgid "Excluded"
 msgstr "Ignorado"
 
-msgid "Excluded file {identity}. Go to reference."
-msgstr "O arquivo {identity} está ignorado. Ir para a referência."
-
-msgid "Excluded image {identity}. Go to reference."
-msgstr "A imagem {identity} está ignorada. Ir para a referência."
-
 msgid "Existing pages"
 msgstr "Páginas existentes"
 
@@ -2868,9 +2859,6 @@ msgstr "Falha ao obter os repositórios"
 
 msgid "Failed to import template"
 msgstr "Falha ao importar o modelo"
-
-msgid "Failed to load attachments"
-msgstr ""
 
 msgid "Failed to load backlinks"
 msgstr "Falha ao carregar os retrolinks"
@@ -3012,9 +3000,6 @@ msgstr "Campos"
 
 msgid "File"
 msgstr "Arquivo"
-
-msgid "File {identity}. Go to reference."
-msgstr "Arquivo {identity}. Ir para a referência."
 
 msgid "File already exists"
 msgstr "O arquivo já existe"
@@ -3275,6 +3260,12 @@ msgstr "Global fora dos campos de texto"
 msgid "Go back"
 msgstr "Voltar"
 
+msgid "Go to {name} on the page"
+msgstr ""
+
+msgid "Go to its place on the page"
+msgstr ""
+
 msgid "Go to line"
 msgstr "Ir para a linha"
 
@@ -3481,9 +3472,6 @@ msgstr "Padrões de exclusão (texto puro)"
 
 msgid "Ignored"
 msgstr "Ignorado"
-
-msgid "Image {identity}. Go to reference."
-msgstr "Imagem {identity}. Ir para a referência."
 
 msgid "Image couldn't be displayed"
 msgstr "Não foi possível mostrar a imagem"
@@ -4025,14 +4013,8 @@ msgstr "Ausente"
 msgid "Missing {0} slot(s): {1}"
 msgstr "Espaços de cor ausentes ({0}): {1}"
 
-msgid "Missing file {identity}. Go to reference."
-msgstr "O arquivo {identity} está ausente. Ir para a referência."
-
 msgid "Missing file extension. Accepts: {accepted}."
 msgstr ""
-
-msgid "Missing image {identity}. Go to reference."
-msgstr "A imagem {identity} está ausente. Ir para a referência."
 
 msgid "Missing page — click to create"
 msgstr "Página inexistente — clique para criar"
@@ -4385,9 +4367,6 @@ msgstr "Sem trecho"
 msgid "No file or folder selected"
 msgstr "Nenhum arquivo ou pasta selecionado"
 
-msgid "No files yet."
-msgstr "Ainda não há arquivos."
-
 msgid "No folders in this project yet."
 msgstr "Ainda não há pastas neste projeto."
 
@@ -4500,6 +4479,9 @@ msgid "No pages link here yet."
 msgstr "Ainda não há páginas apontando para cá."
 
 msgid "No pages match this view."
+msgstr ""
+
+msgid "No pages yet."
 msgstr ""
 
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
@@ -4688,6 +4670,9 @@ msgstr "No {host}"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
+msgid "On this page"
+msgstr ""
+
 msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
 msgstr "Só contam as aprovações da versão atual do rascunho. Com menos, a publicação é recusada, a não ser que quem publica escolha Publicar mesmo assim; assistentes nunca podem. Sem nenhuma exigida, a janela de publicação só avisa."
 
@@ -4696,9 +4681,6 @@ msgstr ""
 
 msgid "Only maintainers of {repo} can change these settings."
 msgstr ""
-
-msgid "Only markdown files"
-msgstr "Somente arquivos markdown"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -4887,6 +4869,9 @@ msgid "Orphans"
 msgstr "Órfãs"
 
 msgid "Other (plain JSON)"
+msgstr ""
+
+msgid "Other files"
 msgstr ""
 
 msgid "Other wikis, {0} unread"
@@ -5627,9 +5612,6 @@ msgstr "Redefinir para o padrão"
 msgid "Reset view"
 msgstr "Redefinir a visualização"
 
-msgid "Reset view filters"
-msgstr "Redefinir os filtros de visualização"
-
 msgid "Resize {handleKey}"
 msgstr "Redimensionar {handleKey}"
 
@@ -6014,9 +5996,6 @@ msgstr "Defina onde os arquivos colados e soltos ficam guardados."
 msgid "Settings"
 msgstr "Configurações"
 
-msgid "Settings are still loading. Try again in a moment."
-msgstr "As configurações ainda estão carregando. Tente de novo em instantes."
-
 msgid "Settings content"
 msgstr "Conteúdo das configurações"
 
@@ -6086,14 +6065,14 @@ msgstr "Mostrar Arquivos"
 msgid "Show Files ({sidebarShortcutLabel})"
 msgstr "Mostrar Arquivos ({sidebarShortcutLabel})"
 
+msgid "Show hidden and other files"
+msgstr ""
+
 msgid "Show hidden files"
 msgstr "Mostrar os arquivos ocultos"
 
 msgid "Show HTML preview"
 msgstr "Mostrar a pré-visualização do HTML"
-
-msgid "Show only markdown files"
-msgstr "Mostrar somente arquivos markdown"
 
 msgid "Show or hide AI chat"
 msgstr ""
@@ -6106,6 +6085,9 @@ msgstr "Mostrar ou ocultar Arquivos"
 
 msgid "Show original"
 msgstr "Mostrar original"
+
+msgid "Show other files"
+msgstr ""
 
 msgid "Show panel"
 msgstr "Mostrar o painel"
@@ -6337,6 +6319,9 @@ msgstr ""
 
 msgid "Stored at <0>.gitquire/templates/</0> in this project. Available in every folder (folder-scoped templates can override by filename)."
 msgstr "Guardado em <0>.gitquire/templates/</0> neste projeto. Disponível em todas as pastas (modelos de pasta podem substituí-lo pelo nome do arquivo)."
+
+msgid "Stored but not used"
+msgstr ""
 
 msgid "Strikethrough"
 msgstr "Tachado"
@@ -7145,9 +7130,6 @@ msgstr ""
 msgid "Turn off auto-sync"
 msgstr "Desativar a sincronização automática"
 
-msgid "Turn off Only markdown files"
-msgstr "Desligar Somente arquivos markdown"
-
 msgid "Type"
 msgstr "Tipo"
 
@@ -7237,12 +7219,6 @@ msgstr "Link wiki não reconhecido"
 
 msgid "Unresolvable"
 msgstr "Não resolvido"
-
-msgid "Unresolvable file {identity}. Go to reference."
-msgstr "Não foi possível resolver o arquivo {identity}. Ir para a referência."
-
-msgid "Unresolvable image {identity}. Go to reference."
-msgstr "Não foi possível resolver a imagem {identity}. Ir para a referência."
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""

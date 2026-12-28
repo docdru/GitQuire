@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react';
 import { subscribeToDocumentsChanged } from '@/lib/documents-events';
+import type { AssetFolders } from '@/lib/gitquire/asset-folders';
 import { createRefreshScheduler } from '@/lib/refresh-scheduler';
 import { fileEntryToTreePath, treeDirectoryPathToFolderPath } from './file-tree-adapter';
 import {
@@ -24,8 +25,9 @@ interface ListingMessages {
 
 interface FileTreeListingOptions {
   showHiddenFiles: boolean;
-  showOnlyMarkdownFiles: boolean;
+  showOtherFiles: boolean;
   showOkFolders: boolean;
+  hiddenAssetFolders: AssetFolders | null;
   messages: ListingMessages;
   source?: FileTreeListingSource;
 }
@@ -38,14 +40,14 @@ export interface FileTreeListingHandle {
   error: string | null;
   setError: Dispatch<SetStateAction<string | null>>;
   truncatedShownCount: number | null;
-  unfilteredRootEntryCount: number;
   observeExpandedFolderPaths(paths: readonly string[]): void;
 }
 
 export function useFileTreeListing({
   showHiddenFiles,
-  showOnlyMarkdownFiles,
+  showOtherFiles,
   showOkFolders,
+  hiddenAssetFolders,
   messages,
   source = httpFileTreeListingSource,
 }: FileTreeListingOptions): FileTreeListingHandle {
@@ -53,10 +55,14 @@ export function useFileTreeListing({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [truncatedShownCount, setTruncatedShownCount] = useState<number | null>(null);
-  const [unfilteredRootEntryCount, setUnfilteredRootEntryCount] = useState(0);
 
   const documentsRef = useRef(documents);
-  const visibilityRef = useRef({ showHiddenFiles, showOnlyMarkdownFiles, showOkFolders });
+  const visibilityRef = useRef({
+    showHiddenFiles,
+    showOtherFiles,
+    showOkFolders,
+    hiddenAssetFolders,
+  });
   const messagesRef = useRef(messages);
   const expandedFolderPathsRef = useRef<ReadonlySet<string>>(new Set());
   const optimisticAddsRef = useRef<Map<string, number>>(new Map());
@@ -128,7 +134,12 @@ export function useFileTreeListing({
         const children = filterVisibleEntries(result.entries, visibility());
         loadedFolderPathsRef.current.add(folderTreePath);
         setDocuments((previous) =>
-          spliceLazyFolderChildren(previous, folderTreePath, children, optimisticAddsRef.current),
+          spliceLazyFolderChildren(
+            filterVisibleEntries(previous, visibility()),
+            folderTreePath,
+            children,
+            optimisticAddsRef.current,
+          ),
         );
         setError(null);
         if (result.truncated) setTruncatedShownCount(result.entries.length);
@@ -203,11 +214,15 @@ export function useFileTreeListing({
         const currentVisibility = visibility();
         const serverEntries = filterVisibleEntries(result.entries, currentVisibility);
         setDocuments((previous) =>
-          spliceLazyFolderChildren(previous, '', serverEntries, optimisticAddsRef.current),
+          spliceLazyFolderChildren(
+            filterVisibleEntries(previous, currentVisibility),
+            '',
+            serverEntries,
+            optimisticAddsRef.current,
+          ),
         );
         setError(null);
         setTruncatedShownCount(result.truncated ? result.entries.length : null);
-        setUnfilteredRootEntryCount(result.entries.length);
         revalidateExpandedFolders();
       }
       if (active) setLoading(false);
@@ -237,8 +252,15 @@ export function useFileTreeListing({
   }, [messages.fallbackErrorTitle, messages.schemaMismatchTitle, source]);
 
   useLayoutEffect(() => {
-    visibilityRef.current = { showHiddenFiles, showOnlyMarkdownFiles, showOkFolders };
-  }, [showHiddenFiles, showOnlyMarkdownFiles, showOkFolders]);
+    visibilityRef.current = {
+      showHiddenFiles,
+      showOtherFiles,
+      showOkFolders,
+      hiddenAssetFolders,
+    };
+  }, [showHiddenFiles, showOtherFiles, showOkFolders, hiddenAssetFolders]);
+
+  const hiddenAssetFoldersKey = hiddenAssetFolders?.key ?? null;
 
   const firstVisibilityEffectRunRef = useRef(true);
   // biome-ignore lint/correctness/useExhaustiveDependencies: visibility values are transition triggers; the layout effect owns ref synchronization and this effect schedules through a stable ref.
@@ -248,7 +270,7 @@ export function useFileTreeListing({
       return;
     }
     requestRefreshRef.current?.();
-  }, [showHiddenFiles, showOnlyMarkdownFiles, showOkFolders]);
+  }, [showHiddenFiles, showOtherFiles, showOkFolders, hiddenAssetFoldersKey]);
 
   return {
     documents,
@@ -258,7 +280,6 @@ export function useFileTreeListing({
     error,
     setError,
     truncatedShownCount,
-    unfilteredRootEntryCount,
     observeExpandedFolderPaths,
   };
 }

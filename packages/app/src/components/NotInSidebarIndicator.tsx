@@ -1,9 +1,7 @@
-import { humanFormat } from '@gitquire/core/config/errors';
 import { useLingui } from '@lingui/react/macro';
 import { EyeOff } from 'lucide-react';
-import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { useConfigContext } from '@/lib/config-provider';
+import { setTreeView, useTreeView } from '@/lib/gitquire/tree-view-store';
 import { cn } from '@/lib/utils';
 import { attributeTreeHiddenAxes } from './file-tree-utils';
 
@@ -14,31 +12,8 @@ interface NotInSidebarIndicatorProps {
 
 export function NotInSidebarIndicator({ entry, className }: NotInSidebarIndicatorProps) {
   const { t } = useLingui();
-  const { projectLocalBinding, projectLocalSynced, merged } = useConfigContext();
-  if (merged === null || !projectLocalSynced) return null;
-  const sidebar = merged?.appearance?.sidebar;
-  const axes = attributeTreeHiddenAxes(entry, {
-    showHiddenFiles: sidebar?.showHiddenFiles ?? false,
-    showOnlyMarkdownFiles: sidebar?.showOnlyMarkdownFiles ?? false,
-  });
-  if (!axes.hiddenFiles && !axes.onlyMarkdownFiles) return null;
-
-  const patchSidebarVisibility = (patch: {
-    showHiddenFiles?: boolean;
-    showOnlyMarkdownFiles?: boolean;
-  }) => {
-    if (projectLocalBinding === null) return;
-    const result = projectLocalBinding.patch({ appearance: { sidebar: patch } });
-    if (!result.ok) {
-      console.warn(
-        '[NotInSidebarIndicator] sidebar visibility flip rejected:',
-        humanFormat(result.error),
-      );
-      toast.error(t`Could not update sidebar settings`, {
-        description: humanFormat(result.error),
-      });
-    }
-  };
+  const axes = attributeTreeHiddenAxes(entry, useTreeView());
+  if (!axes.hiddenFiles && !axes.otherFiles) return null;
 
   const flipChipClass =
     'h-5 rounded-sm px-1.5 font-normal text-2xs text-muted-foreground hover:text-foreground';
@@ -55,8 +30,7 @@ export function NotInSidebarIndicator({ entry, className }: NotInSidebarIndicato
           variant="outline"
           size="sm"
           className={flipChipClass}
-          disabled={projectLocalBinding === null}
-          onClick={() => patchSidebarVisibility({ showHiddenFiles: true })}
+          onClick={() => setTreeView({ showHiddenFiles: true })}
           aria-label={t`Show hidden files`}
           title={t`Show hidden files`}
           data-testid="not-in-sidebar-flip-hidden-files"
@@ -64,18 +38,17 @@ export function NotInSidebarIndicator({ entry, className }: NotInSidebarIndicato
           {t`Hidden files`}
         </Button>
       ) : null}
-      {axes.onlyMarkdownFiles ? (
+      {axes.otherFiles ? (
         <Button
           variant="outline"
           size="sm"
           className={flipChipClass}
-          disabled={projectLocalBinding === null}
-          onClick={() => patchSidebarVisibility({ showOnlyMarkdownFiles: false })}
-          aria-label={t`Turn off Only markdown files`}
-          title={t`Turn off Only markdown files`}
-          data-testid="not-in-sidebar-flip-only-markdown"
+          onClick={() => setTreeView({ showOtherFiles: true })}
+          aria-label={t`Show other files`}
+          title={t`Show other files`}
+          data-testid="not-in-sidebar-flip-other-files"
         >
-          {t`Only markdown files`}
+          {t`Other files`}
         </Button>
       ) : null}
     </div>

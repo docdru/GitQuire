@@ -101,7 +101,7 @@ afterEach(() => {
 describe('DocPanel — tab gating', () => {
   test('renders the full tab strip, Comments included', () => {
     renderPanel('outline');
-    expect(screen.getAllByRole('tab')).toHaveLength(6);
+    expect(screen.getAllByRole('tab')).toHaveLength(7);
     expect(screen.getByRole('tab', { name: 'Comments' })).toBeTruthy();
     expect(screen.getByTestId('outline-panel')).toBeTruthy();
   });

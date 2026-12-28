@@ -1,6 +1,5 @@
 // oxlint-disable gq/no-physical-direction-utility -- pre-rule backlog — physical margin/padding/inset utilities predate the rule; drain by swapping ml/mr → ms/me, pl/pr → ps/pe, left/right → start/end, then deleting this line. See https://github.com/inkeep/open-knowledge/blob/main/lint-plugins/gq-rules/README.md#no-physical-direction-utility
 
-import { humanFormat } from '@gitquire/core/config/errors';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
   ChevronLeft,
@@ -11,18 +10,11 @@ import {
   FoldVertical,
   ListCollapse,
   PanelLeftClose,
+  Paperclip,
   SquarePen,
   UnfoldVertical,
 } from 'lucide-react';
-import {
-  type FC,
-  type MouseEventHandler,
-  type ReactElement,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import { type FC, type MouseEventHandler, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { ConflictsSection } from '@/components/ConflictsSection';
 import { FileTree, type FileTreeHandle } from '@/components/FileTree';
@@ -69,8 +61,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useDocumentContext } from '@/editor/DocumentContext';
 import { useFolderConfig } from '@/hooks/use-folder-config';
 import { useIsEmbedded } from '@/hooks/use-is-embedded';
-import { useSettingsLoadingReason } from '@/lib/config-context';
-import { useConfigContext } from '@/lib/config-provider';
 import { subscribeToCreateTopLevelFile } from '@/lib/create-file-events';
 import {
   resolveActiveTargetAbsPath,
@@ -82,6 +72,7 @@ import {
   emitFileTreeMenuActionRename,
 } from '@/lib/file-tree-menu-action-events';
 import { useGitQuireRepository } from '@/lib/gitquire/repository';
+import { setTreeView, useTreeView } from '@/lib/gitquire/tree-view-store';
 import { subscribeLocalMenuAction } from '@/lib/local-menu-action-bus';
 import { isOverlayLayerOpen } from '@/lib/overlay-layers';
 import { ProfilerBoundary } from '@/lib/perf';
@@ -128,26 +119,10 @@ const ToolbarDropdownTrigger: FC<ToolbarButtonProps> = ({ icon: Icon, label, ...
   );
 };
 
-function SettingsLoadingMenuGroupTooltip({
-  children,
-  reason,
-}: {
-  children: ReactElement;
-  reason: string | null;
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>{children}</TooltipTrigger>
-      {reason === null ? null : <TooltipContent>{reason}</TooltipContent>}
-    </Tooltip>
-  );
-}
-
 function FileSidebarInner() {
   const { t } = useLingui();
   const fileSidebarSide = useFileSidebarSide();
   const fileSidebarEdge = physicalSide(fileSidebarSide, useDocumentDirection());
-  const settingsLoadingReasonId = useId();
   const [tree, setTree] = useState<FileTreeHandle | null>(null);
   const suppressTreeMenuFocusRestoreRef = useRef(false);
 
@@ -206,13 +181,7 @@ function FileSidebarInner() {
   const repository = useGitQuireRepository();
   const projectName =
     repository?.name || workspace?.contentDir.split('/').filter(Boolean).pop() || t`Files`;
-  const { projectLocalBinding, projectLocalSynced, merged } = useConfigContext();
-  const projectLocalBindingReady = projectLocalSynced && projectLocalBinding !== null;
-  const settingsLoadingReason = useSettingsLoadingReason();
-  const pendingSettingsReason = projectLocalBindingReady ? null : settingsLoadingReason;
-  const showHiddenFiles = merged?.appearance?.sidebar?.showHiddenFiles ?? false;
-  const showOkFolders = merged?.appearance?.sidebar?.showOkFolders ?? false;
-  const showOnlyMarkdownFiles = merged?.appearance?.sidebar?.showOnlyMarkdownFiles ?? false;
+  const { showHiddenFiles, showOkFolders, showOtherFiles } = useTreeView();
   const [filesOpen, setFilesOpen] = useState(true);
   useEffect(() => subscribeToFilesSectionReveal(() => setFilesOpen(true)), []);
   const showExpandAll = hasFolders && !allExpanded;
@@ -263,26 +232,6 @@ function FileSidebarInner() {
       toast.error(t`Could not copy full path`);
     }
   };
-  const patchSidebarVisibility = (sidebar: {
-    showHiddenFiles?: boolean;
-    showOkFolders?: boolean;
-    showOnlyMarkdownFiles?: boolean;
-  }) => {
-    if (!projectLocalBindingReady) {
-      toast.info(settingsLoadingReason, { id: 'sidebar-settings-not-ready' });
-      return;
-    }
-    const result = projectLocalBinding.patch({ appearance: { sidebar } });
-    if (!result.ok) {
-      console.warn('[FileSidebar] sidebar visibility toggle rejected:', humanFormat(result.error));
-      toast.error(t`Could not update sidebar settings`, {
-        description: humanFormat(result.error),
-      });
-    }
-  };
-  const preventPendingSettingsSelection = (event: Event) => {
-    if (!projectLocalBindingReady) event.preventDefault();
-  };
   const handleEmptySpaceExpandAll = () => {
     tree?.expandAll();
   };
@@ -294,7 +243,7 @@ function FileSidebarInner() {
     const snapshot = {
       showHiddenFiles,
       showOkFolders,
-      showOnlyMarkdownFiles,
+      showOtherFiles,
       canExpandAll: showExpandAll,
       canCollapseAll: showCollapseAll,
       sidebarVisible: sidebarState === 'expanded',
@@ -303,13 +252,12 @@ function FileSidebarInner() {
   }, [
     showHiddenFiles,
     showOkFolders,
-    showOnlyMarkdownFiles,
+    showOtherFiles,
     showExpandAll,
     showCollapseAll,
     sidebarState,
   ]);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: patchSidebarVisibility is behaviorally stable — its binding, readiness, and t inputs are already deps; listing the helper itself would re-create the subscription every render (sibling pattern: CommandPalette's refreshSemanticStatus).
   useEffect(() => {
     return subscribeLocalMenuAction((action) => {
       const isOkManagedTarget =
@@ -383,17 +331,17 @@ function FileSidebarInner() {
         }
         case 'toggle-show-ok-folders': {
           revealEditorBeforeActing();
-          patchSidebarVisibility({ showOkFolders: !showOkFolders });
+          setTreeView({ showOkFolders: !showOkFolders });
           return;
         }
         case 'toggle-show-hidden-files': {
           revealEditorBeforeActing();
-          patchSidebarVisibility({ showHiddenFiles: !showHiddenFiles });
+          setTreeView({ showHiddenFiles: !showHiddenFiles });
           return;
         }
-        case 'toggle-show-only-markdown-files': {
+        case 'toggle-show-other-files': {
           revealEditorBeforeActing();
-          patchSidebarVisibility({ showOnlyMarkdownFiles: !showOnlyMarkdownFiles });
+          setTreeView({ showOtherFiles: !showOtherFiles });
           return;
         }
         case 'expand-all-tree': {
@@ -427,23 +375,15 @@ function FileSidebarInner() {
     workspace,
     activeTarget,
     initialCreateDir,
-    projectLocalBinding,
-    projectLocalBindingReady,
-    settingsLoadingReason,
     showHiddenFiles,
     showOkFolders,
-    showOnlyMarkdownFiles,
+    showOtherFiles,
     toggleSidebar,
     t,
   ]);
 
   return (
     <Sidebar variant="inset" side={fileSidebarEdge} className="pt-0">
-      {pendingSettingsReason ? (
-        <span id={settingsLoadingReasonId} className="sr-only">
-          {pendingSettingsReason}
-        </span>
-      ) : null}
       <ContextMenu>
         <ContextMenuTrigger asChild>
           <div // oxlint-disable-line jsx-a11y/no-static-element-interactions -- ContextMenuTrigger delegation surface — display:contents wrapper for the asChild Slot's single-child requirement. Keyboard equivalents live on the individual interactive controls inside (toolbar buttons, Pierre tree rows, sidebar rail); this wrapper has no perceivable interactive surface of its own. The onContextMenu handler delegates the button-target opt-out for the sidebar-wide context menu — same a11y semantics as a Radix Slot.
@@ -524,55 +464,38 @@ function FileSidebarInner() {
                               </DropdownMenuItem>
                             ) : null}
                             {showTreeStateSection ? <DropdownMenuSeparator /> : null}
-                            <SettingsLoadingMenuGroupTooltip reason={pendingSettingsReason}>
-                              <DropdownMenuGroup aria-label={t`Show`}>
-                                <DropdownMenuLabel>
-                                  <Trans>Show</Trans>
-                                </DropdownMenuLabel>
-                                <DropdownMenuCheckboxItem
-                                  checked={showHiddenFiles}
-                                  onCheckedChange={(checked) =>
-                                    patchSidebarVisibility({ showHiddenFiles: checked })
-                                  }
-                                  aria-disabled={pendingSettingsReason ? true : undefined}
-                                  onSelect={preventPendingSettingsSelection}
-                                  aria-describedby={
-                                    pendingSettingsReason ? settingsLoadingReasonId : undefined
-                                  }
-                                  data-testid="tree-options-show-hidden-files"
-                                >
-                                  <Trans>Hidden files</Trans>
-                                </DropdownMenuCheckboxItem>
-                                <DropdownMenuCheckboxItem
-                                  checked={showOkFolders}
-                                  onCheckedChange={(checked) =>
-                                    patchSidebarVisibility({ showOkFolders: checked })
-                                  }
-                                  aria-disabled={pendingSettingsReason ? true : undefined}
-                                  onSelect={preventPendingSettingsSelection}
-                                  aria-describedby={
-                                    pendingSettingsReason ? settingsLoadingReasonId : undefined
-                                  }
-                                  data-testid="tree-options-show-ok-folders"
-                                >
-                                  <Trans>.gitquire folders</Trans>
-                                </DropdownMenuCheckboxItem>
-                                <DropdownMenuCheckboxItem
-                                  checked={showOnlyMarkdownFiles}
-                                  onCheckedChange={(checked) =>
-                                    patchSidebarVisibility({ showOnlyMarkdownFiles: checked })
-                                  }
-                                  aria-disabled={pendingSettingsReason ? true : undefined}
-                                  onSelect={preventPendingSettingsSelection}
-                                  aria-describedby={
-                                    pendingSettingsReason ? settingsLoadingReasonId : undefined
-                                  }
-                                  data-testid="tree-options-show-only-markdown-files"
-                                >
-                                  <Trans>Only markdown files</Trans>
-                                </DropdownMenuCheckboxItem>
-                              </DropdownMenuGroup>
-                            </SettingsLoadingMenuGroupTooltip>
+                            <DropdownMenuGroup aria-label={t`Show`}>
+                              <DropdownMenuLabel>
+                                <Trans>Show</Trans>
+                              </DropdownMenuLabel>
+                              <DropdownMenuCheckboxItem
+                                checked={showHiddenFiles}
+                                onCheckedChange={(checked) =>
+                                  setTreeView({ showHiddenFiles: checked })
+                                }
+                                data-testid="tree-options-show-hidden-files"
+                              >
+                                <Trans>Hidden files</Trans>
+                              </DropdownMenuCheckboxItem>
+                              <DropdownMenuCheckboxItem
+                                checked={showOkFolders}
+                                onCheckedChange={(checked) =>
+                                  setTreeView({ showOkFolders: checked })
+                                }
+                                data-testid="tree-options-show-ok-folders"
+                              >
+                                <Trans>.gitquire folders</Trans>
+                              </DropdownMenuCheckboxItem>
+                              <DropdownMenuCheckboxItem
+                                checked={showOtherFiles}
+                                onCheckedChange={(checked) =>
+                                  setTreeView({ showOtherFiles: checked })
+                                }
+                                data-testid="tree-options-show-other-files"
+                              >
+                                <Trans>Other files</Trans>
+                              </DropdownMenuCheckboxItem>
+                            </DropdownMenuGroup>
                             <DropdownMenuSeparator />
                             <DropdownMenuGroup>
                               <DropdownMenuItem
@@ -590,6 +513,14 @@ function FileSidebarInner() {
                           </DropdownMenuContent>
                         ) : null}
                       </DropdownMenu>
+                      <ToolbarButton
+                        icon={Paperclip}
+                        label={t`Show other files`}
+                        aria-pressed={showOtherFiles}
+                        className="aria-pressed:bg-sidebar-accent aria-pressed:text-sidebar-accent-foreground"
+                        onClick={() => setTreeView({ showOtherFiles: !showOtherFiles })}
+                        data-testid="toggle-other-files"
+                      />
                       <ToolbarButton
                         icon={SquarePen}
                         label={t`New file`}
@@ -689,42 +620,29 @@ function FileSidebarInner() {
             ) : null}
           </ContextMenuItem>
           <ContextMenuSeparator />
-          <SettingsLoadingMenuGroupTooltip reason={pendingSettingsReason}>
-            <ContextMenuGroup>
-              <ContextMenuCheckboxItem
-                checked={showHiddenFiles}
-                onCheckedChange={(checked) => patchSidebarVisibility({ showHiddenFiles: checked })}
-                aria-disabled={pendingSettingsReason ? true : undefined}
-                onSelect={preventPendingSettingsSelection}
-                aria-describedby={pendingSettingsReason ? settingsLoadingReasonId : undefined}
-                data-testid="empty-space-menu-show-hidden-files"
-              >
-                <Trans>Show hidden files</Trans>
-              </ContextMenuCheckboxItem>
-              <ContextMenuCheckboxItem
-                checked={showOkFolders}
-                onCheckedChange={(checked) => patchSidebarVisibility({ showOkFolders: checked })}
-                aria-disabled={pendingSettingsReason ? true : undefined}
-                onSelect={preventPendingSettingsSelection}
-                aria-describedby={pendingSettingsReason ? settingsLoadingReasonId : undefined}
-                data-testid="empty-space-menu-show-ok-folders"
-              >
-                <Trans>Show .gitquire folders</Trans>
-              </ContextMenuCheckboxItem>
-              <ContextMenuCheckboxItem
-                checked={showOnlyMarkdownFiles}
-                onCheckedChange={(checked) =>
-                  patchSidebarVisibility({ showOnlyMarkdownFiles: checked })
-                }
-                aria-disabled={pendingSettingsReason ? true : undefined}
-                onSelect={preventPendingSettingsSelection}
-                aria-describedby={pendingSettingsReason ? settingsLoadingReasonId : undefined}
-                data-testid="empty-space-menu-show-only-markdown-files"
-              >
-                <Trans>Show only markdown files</Trans>
-              </ContextMenuCheckboxItem>
-            </ContextMenuGroup>
-          </SettingsLoadingMenuGroupTooltip>
+          <ContextMenuGroup>
+            <ContextMenuCheckboxItem
+              checked={showHiddenFiles}
+              onCheckedChange={(checked) => setTreeView({ showHiddenFiles: checked })}
+              data-testid="empty-space-menu-show-hidden-files"
+            >
+              <Trans>Show hidden files</Trans>
+            </ContextMenuCheckboxItem>
+            <ContextMenuCheckboxItem
+              checked={showOkFolders}
+              onCheckedChange={(checked) => setTreeView({ showOkFolders: checked })}
+              data-testid="empty-space-menu-show-ok-folders"
+            >
+              <Trans>Show .gitquire folders</Trans>
+            </ContextMenuCheckboxItem>
+            <ContextMenuCheckboxItem
+              checked={showOtherFiles}
+              onCheckedChange={(checked) => setTreeView({ showOtherFiles: checked })}
+              data-testid="empty-space-menu-show-other-files"
+            >
+              <Trans>Show other files</Trans>
+            </ContextMenuCheckboxItem>
+          </ContextMenuGroup>
           {showTreeStateSection ? <ContextMenuSeparator /> : null}
           {showExpandAll ? (
             <ContextMenuItem

@@ -1,5 +1,6 @@
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import { type AssetFolders, createAssetFolders } from '@/lib/gitquire/asset-folders';
 import type {
   FileTreeListingRequest,
   FileTreeListingSource,
@@ -69,14 +70,16 @@ function createListingSource() {
 
 interface ListingVisibility {
   showHiddenFiles: boolean;
-  showOnlyMarkdownFiles: boolean;
+  showOtherFiles: boolean;
   showOkFolders: boolean;
+  hiddenAssetFolders: AssetFolders | null;
 }
 
 const defaultVisibility: ListingVisibility = {
   showHiddenFiles: false,
-  showOnlyMarkdownFiles: false,
+  showOtherFiles: true,
   showOkFolders: false,
+  hiddenAssetFolders: null,
 };
 
 function renderListing(
@@ -126,26 +129,6 @@ describe('useFileTreeListing', () => {
     await waitFor(() => expect(result.current.documents).toHaveLength(2));
   });
 
-  test('tracks the authoritative unfiltered root count when visibility hides every entry', async () => {
-    const { source, pending } = createListingSource();
-    const { result } = renderListing(source, {
-      ...defaultVisibility,
-      showOnlyMarkdownFiles: true,
-    });
-    await waitFor(() => expect(pending).toHaveLength(1));
-
-    await act(async () => {
-      pending[0]?.resolve({
-        kind: 'entries',
-        entries: [assetEntry('data.csv')],
-        truncated: false,
-      });
-    });
-
-    expect(result.current.documents).toEqual([]);
-    expect(result.current.unfilteredRootEntryCount).toBe(1);
-  });
-
   test('refetches and filters with each latest visibility setting', async () => {
     const { source, pending } = createListingSource();
     const { result, rerender } = renderListing(source);
@@ -175,7 +158,7 @@ describe('useFileTreeListing', () => {
     rerender({
       ...defaultVisibility,
       showHiddenFiles: true,
-      showOnlyMarkdownFiles: true,
+      showOtherFiles: false,
     });
     await waitFor(() => expect(pending).toHaveLength(3));
     await act(async () => {
@@ -184,8 +167,9 @@ describe('useFileTreeListing', () => {
     expect(result.current.documents).toEqual([documentEntry('README'), documentEntry('.hidden')]);
 
     rerender({
+      ...defaultVisibility,
       showHiddenFiles: true,
-      showOnlyMarkdownFiles: true,
+      showOtherFiles: false,
       showOkFolders: true,
     });
     await waitFor(() => expect(pending).toHaveLength(4));
@@ -198,6 +182,35 @@ describe('useFileTreeListing', () => {
       documentEntry('.hidden'),
       folderEntry('.gitquire'),
     ]);
+  });
+
+  test('refetches when asset folders are shown, not when unrelated pages change', async () => {
+    const { source, pending } = createListingSource();
+    const { result, rerender } = renderListing(source, {
+      ...defaultVisibility,
+      showOtherFiles: false,
+      hiddenAssetFolders: createAssetFolders(undefined, ['a']),
+    });
+    const entries = [documentEntry('a'), folderEntry('a.assets')];
+    await waitFor(() => expect(pending).toHaveLength(1));
+    await act(async () => {
+      pending[0]?.resolve({ kind: 'entries', entries, truncated: false });
+    });
+    expect(result.current.documents).toEqual([documentEntry('a')]);
+
+    rerender({
+      ...defaultVisibility,
+      showOtherFiles: false,
+      hiddenAssetFolders: createAssetFolders(undefined, ['a', 'b']),
+    });
+    expect(pending).toHaveLength(1);
+
+    rerender(defaultVisibility);
+    await waitFor(() => expect(pending).toHaveLength(2));
+    await act(async () => {
+      pending[1]?.resolve({ kind: 'entries', entries, truncated: false });
+    });
+    expect(result.current.documents).toEqual(entries);
   });
 
   test('normalizes a rejected root source as a network failure', async () => {
@@ -437,6 +450,40 @@ describe('useFileTreeListing', () => {
       pending[3]?.resolve({ kind: 'entries', entries: [confirmed], truncated: false });
     });
     await waitFor(() => expect(result.current.documents).toEqual([confirmed]));
+  });
+
+  test('drops recent optimistic additions that the latest visibility hides', async () => {
+    const { source, pending } = createListingSource();
+    const { result, rerender } = renderListing(source);
+    const team = folderEntry('team');
+    const page = documentEntry('team/new');
+    await waitFor(() => expect(pending).toHaveLength(1));
+    await act(async () => {
+      pending[0]?.resolve({ kind: 'entries', entries: [team], truncated: false });
+    });
+    act(() => result.current.observeExpandedFolderPaths(['team/']));
+    await waitFor(() => expect(pending).toHaveLength(2));
+    const optimistic = [assetEntry('data.csv'), assetEntry('team/data.csv'), page];
+    act(() => {
+      result.current.setDocuments((current) => [...current, ...optimistic]);
+      for (const entry of optimistic) result.current.recordOptimisticAdd(entry);
+    });
+
+    rerender({ ...defaultVisibility, showOtherFiles: false });
+    await waitFor(() => expect(pending).toHaveLength(3));
+    await act(async () => {
+      pending[2]?.resolve({ kind: 'entries', entries: [team], truncated: false });
+    });
+    await waitFor(() => expect(result.current.documents).toEqual([page, team]));
+
+    await waitFor(() => expect(pending).toHaveLength(4));
+    act(() => {
+      result.current.setDocuments((current) => [...current, assetEntry('team/data.csv')]);
+    });
+    await act(async () => {
+      pending[3]?.resolve({ kind: 'entries', entries: [], truncated: false });
+    });
+    await waitFor(() => expect(result.current.documents).toEqual([team, page]));
   });
 
   test('aborts a pending root request when the hook unmounts', async () => {

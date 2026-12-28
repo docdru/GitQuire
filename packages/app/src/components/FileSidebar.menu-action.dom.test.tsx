@@ -1,8 +1,9 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ReactNode, useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { getTreeView, resetTreeView } from '@/lib/gitquire/tree-view-store';
 import { __resetPaneVisibilityStoreForTests } from '@/lib/pane-visibility-store';
 import type { ResolvedNavigationTarget } from './navigation-targets';
 
@@ -58,12 +59,6 @@ const treeCalls = {
   startCreating: vi.fn((_kind: 'file' | 'folder', _parentDir: string) => {}),
   startCreatingFromTemplate: vi.fn((_parentDir: string) => {}),
 };
-const projectLocalPatch = vi.fn((_patch: unknown) => ({ ok: true as const }));
-const projectLocalBindingStub = { patch: projectLocalPatch };
-const DEFAULT_MERGED_CONFIG = { appearance: { sidebar: { showHiddenFiles: false } } };
-let mergedConfig: { appearance?: { sidebar?: Record<string, boolean> } } = DEFAULT_MERGED_CONFIG;
-let projectLocalSynced = true;
-
 vi.doMock('@/lib/perf', () => ({
   ProfilerBoundary: PassThrough,
 }));
@@ -125,14 +120,6 @@ vi.doMock('@/hooks/use-folder-config', () => ({
   }),
 }));
 
-vi.doMock('@/lib/config-provider', () => ({
-  useConfigContext: () => ({
-    projectLocalBinding: projectLocalBindingStub,
-    projectLocalSynced,
-    merged: mergedConfig,
-  }),
-}));
-
 const workspaceStub = {
   contentDir: '/tmp/open-knowledge',
   pathSeparator: '/',
@@ -160,14 +147,12 @@ function renderSidebar() {
 describe('FileSidebar menu-action runtime routing', () => {
   beforeEach(() => {
     activeTarget = ACTIVE_TARGET;
-    mergedConfig = DEFAULT_MERGED_CONFIG;
-    projectLocalSynced = true;
+    resetTreeView();
     if (typeof localStorage !== 'undefined') localStorage.clear();
     for (const fn of [
       toggleSidebarMock,
       toastInfoMock,
       toastErrorMock,
-      projectLocalPatch,
       treeCalls.collapseAll,
       treeCalls.expandAll,
       treeCalls.startCreating,
@@ -188,81 +173,25 @@ describe('FileSidebar menu-action runtime routing', () => {
     __resetPaneVisibilityStoreForTests();
   });
 
-  test('a real tree-options checkbox stays in roving focus, refuses Enter, and keeps focus when ready', async () => {
+  test('a real tree-options checkbox switches the view with the keyboard', async () => {
     const user = userEvent.setup();
-    projectLocalSynced = false;
-    const rendered = renderSidebar();
+    renderSidebar();
 
     await user.click(screen.getByRole('button', { name: 'Tree view options' }));
     const menu = await screen.findByTestId('tree-options-menu');
-    const pending = within(menu).getByTestId('tree-options-show-hidden-files');
-    expect(pending.getAttribute('aria-disabled')).toBe('true');
-    expect(pending.getAttribute('data-disabled')).toBeNull();
-
     menu.focus();
     await user.keyboard('h');
-    expect(document.activeElement).toBe(pending);
-    expect(
-      await screen.findByRole('tooltip', {
-        name: 'Settings are still loading. Try again in a moment.',
-      }),
-    ).toBeTruthy();
-
+    expect(document.activeElement).toBe(within(menu).getByTestId('tree-options-show-hidden-files'));
     await user.keyboard('{Enter}');
-    expect(projectLocalPatch).not.toHaveBeenCalled();
-    expect(toastInfoMock).toHaveBeenCalledWith(
-      'Settings are still loading. Try again in a moment.',
-      { id: 'sidebar-settings-not-ready' },
-    );
-    expect(screen.getByTestId('tree-options-menu')).toBeTruthy();
-    expect(document.activeElement).toBe(pending);
-
-    await user.keyboard('{Enter}');
-    expect(toastInfoMock).toHaveBeenNthCalledWith(
-      2,
-      'Settings are still loading. Try again in a moment.',
-      { id: 'sidebar-settings-not-ready' },
-    );
-
-    projectLocalSynced = true;
-    rendered.rerender(<FileSidebar />);
-
-    const ready = within(screen.getByTestId('tree-options-menu')).getByTestId(
-      'tree-options-show-hidden-files',
-    );
-    expect(ready).toBe(pending);
-    expect(ready.getAttribute('aria-disabled')).toBeNull();
-    expect(document.activeElement).toBe(ready);
+    expect(getTreeView().showHiddenFiles).toBe(true);
   });
 
-  test('a real empty-space context checkbox refuses repeated Enter with one stable notice id', async () => {
+  test('a real empty-space context checkbox switches the view', async () => {
     const user = userEvent.setup();
-    projectLocalSynced = false;
     renderSidebar();
 
     fireEvent.contextMenu(screen.getByTestId('file-tree-stub'), { clientX: 10, clientY: 10 });
-    const menu = await screen.findByRole('menu');
-    const pending = await screen.findByTestId('empty-space-menu-show-hidden-files');
-    expect(pending.getAttribute('aria-disabled')).toBe('true');
-    expect(pending.getAttribute('data-disabled')).toBeNull();
-
-    menu.focus();
-    await user.keyboard('Show h');
-    await waitFor(() => expect(document.activeElement).toBe(pending));
-
-    await user.keyboard('{Enter}{Enter}');
-    expect(projectLocalPatch).not.toHaveBeenCalled();
-    expect(toastInfoMock).toHaveBeenNthCalledWith(
-      1,
-      'Settings are still loading. Try again in a moment.',
-      { id: 'sidebar-settings-not-ready' },
-    );
-    expect(toastInfoMock).toHaveBeenNthCalledWith(
-      2,
-      'Settings are still loading. Try again in a moment.',
-      { id: 'sidebar-settings-not-ready' },
-    );
-    expect(screen.getByRole('menu')).toBeTruthy();
-    expect(document.activeElement).toBe(pending);
+    await user.click(await screen.findByTestId('empty-space-menu-show-other-files'));
+    expect(getTreeView().showOtherFiles).toBe(true);
   });
 });

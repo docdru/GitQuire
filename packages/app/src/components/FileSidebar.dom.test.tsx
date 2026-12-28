@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { getTreeView, resetTreeView } from '@/lib/gitquire/tree-view-store';
 import { formatShortcut, formatShortcutLabel } from '@/lib/keyboard-shortcuts';
 import { renderLinguiTemplate } from '@/test-utils/lingui-mock';
 import { expectVisualClassTokens } from '@/test-utils/visual-contract';
@@ -90,19 +91,6 @@ let activeTarget: { kind: 'folder'; folderPath: string } | null = {
 };
 let folderState: FolderState = { folderCount: 2, expandedCount: 1 };
 let hasTemplates = true;
-let mergedConfig: {
-  appearance?: {
-    sidebar?: {
-      showHiddenFiles?: boolean;
-      showOnlyMarkdownFiles?: boolean;
-    };
-  };
-} | null = {
-  appearance: { sidebar: { showHiddenFiles: false } },
-};
-let projectLocalBindingNull = false;
-let projectLocalSynced = true;
-let projectPatchResult: { ok: true } | { ok: false; error: unknown } = { ok: true };
 let toastSuccesses: unknown[][] = [];
 let toastErrors: unknown[][] = [];
 let toastInfos: unknown[][] = [];
@@ -115,8 +103,6 @@ const treeCalls = {
   startCreating: vi.fn((_kind: 'file' | 'folder', _parentDir: string) => {}),
   startCreatingFromTemplate: vi.fn((_parentDir: string) => {}),
 };
-const projectLocalPatch = vi.fn((_patch: unknown) => projectPatchResult);
-
 function setFolderState(next: FolderState) {
   folderState = next;
   for (const listener of treeListeners) listener();
@@ -349,18 +335,6 @@ vi.doMock('@/hooks/use-folder-config', () => ({
   }),
 }));
 
-vi.doMock('@/lib/config-provider', () => ({
-  useConfigContext: () => ({
-    merged: mergedConfig,
-    projectLocalSynced,
-    projectLocalBinding: projectLocalBindingNull
-      ? null
-      : {
-          patch: projectLocalPatch,
-        },
-  }),
-}));
-
 vi.doMock('@/lib/use-workspace', () => ({
   useWorkspace: () => workspace,
 }));
@@ -392,10 +366,7 @@ describe('FileSidebar runtime behavior', () => {
     activeTarget = { kind: 'folder', folderPath: 'docs' };
     folderState = { folderCount: 2, expandedCount: 1 };
     hasTemplates = true;
-    mergedConfig = { appearance: { sidebar: { showHiddenFiles: false } } };
-    projectLocalBindingNull = false;
-    projectLocalSynced = true;
-    projectPatchResult = { ok: true };
+    resetTreeView();
     toastSuccesses = [];
     toastErrors = [];
     toastInfos = [];
@@ -406,7 +377,6 @@ describe('FileSidebar runtime behavior', () => {
       treeCalls.expandAll,
       treeCalls.startCreating,
       treeCalls.startCreatingFromTemplate,
-      projectLocalPatch,
     ]) {
       fn.mockClear();
     }
@@ -537,47 +507,26 @@ describe('FileSidebar runtime behavior', () => {
     expect(within(menu).getByRole('button', { name: 'Hide Files' })).toBeTruthy();
   });
 
-  test('Show checkboxes reject input until the project-local binding first syncs', async () => {
-    projectLocalSynced = false;
-    const rendered = await renderSidebar();
-    const checkbox = within(screen.getByTestId('tree-options-menu')).getByTestId(
-      'tree-options-show-hidden-files',
-    ) as HTMLButtonElement;
-
-    expect(checkbox.disabled).toBe(false);
-    expect(checkbox.getAttribute('aria-disabled')).toBe('true');
-    fireEvent.click(checkbox);
-    expect(projectLocalPatch).not.toHaveBeenCalled();
-
-    projectLocalSynced = true;
-    const { FileSidebar } = await import('./FileSidebar');
-    rendered.rerender(<FileSidebar />);
-
-    const readyCheckbox = within(screen.getByTestId('tree-options-menu')).getByTestId(
-      'tree-options-show-hidden-files',
-    ) as HTMLButtonElement;
-    expect(readyCheckbox.disabled).toBe(false);
-    expect(readyCheckbox.getAttribute('aria-disabled')).toBeNull();
-    fireEvent.click(readyCheckbox);
-    expect(projectLocalPatch).toHaveBeenCalledWith({
-      appearance: { sidebar: { showHiddenFiles: true } },
-    });
+  test.each([
+    ['tree-options-show-hidden-files', 'showHiddenFiles'],
+    ['tree-options-show-ok-folders', 'showOkFolders'],
+    ['tree-options-show-other-files', 'showOtherFiles'],
+  ] as const)('%s switches the view for this session', async (testId, field) => {
+    await renderSidebar();
+    expect(getTreeView()[field]).toBe(false);
+    fireEvent.click(within(screen.getByTestId('tree-options-menu')).getByTestId(testId));
+    expect(getTreeView()[field]).toBe(true);
   });
 
-  test('a rejected visibility patch surfaces the settings toast', async () => {
-    projectPatchResult = {
-      ok: false,
-      error: { code: 'TEST_REJECTED', message: 'scope violation' },
-    };
+  test('the paperclip button switches other files on and off', async () => {
     await renderSidebar();
-
-    fireEvent.click(
-      within(screen.getByTestId('tree-options-menu')).getByTestId(
-        'tree-options-show-only-markdown-files',
-      ),
-    );
-    expect(toastErrors[0]?.[0]).toBe('Could not update sidebar settings');
-    expect(toastErrors[0]?.[1]).toEqual({ description: 'scope violation' });
+    const button = () => screen.getByTestId('toggle-other-files');
+    expect(button().getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(button());
+    expect(button().getAttribute('aria-pressed')).toBe('true');
+    expect(getTreeView().showOtherFiles).toBe(true);
+    fireEvent.click(button());
+    expect(getTreeView().showOtherFiles).toBe(false);
   });
 
   test('toolbar and empty-space menu hide "New from template" when no templates exist', async () => {

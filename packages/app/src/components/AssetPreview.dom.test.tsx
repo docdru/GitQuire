@@ -4,6 +4,7 @@ import * as actualLinguiMacro from '@lingui/react/macro';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { resetTreeView, setTreeView } from '@/lib/gitquire/tree-view-store';
 import { renderLinguiTemplate } from '@/test-utils/lingui-mock';
 import {
   expectVisualClassTokens,
@@ -14,15 +15,6 @@ vi.doMock('@lingui/react/macro', () => ({
   ...actualLinguiMacro,
   Trans: ({ children }: { children: ReactNode }) => <>{children}</>,
   useLingui: () => ({ t: renderLinguiTemplate }),
-}));
-
-let mergedConfig: { appearance?: { sidebar?: { showOnlyMarkdownFiles?: boolean } } } | null = null;
-vi.doMock('@/lib/config-provider', () => ({
-  useConfigContext: () => ({
-    merged: mergedConfig,
-    projectLocalSynced: true,
-    projectLocalBinding: null,
-  }),
 }));
 
 vi.doMock('@/gitquire-pdf/PdfViewer', () => ({
@@ -135,13 +127,13 @@ describe('AssetPreview — image loading-state placeholder (PRD-6638)', () => {
 });
 
 describe('AssetPreview — not-in-sidebar indicator', () => {
-  beforeEach(() => {
-    mergedConfig = {};
+  afterEach(() => {
+    cleanup();
+    resetTreeView();
   });
 
-  afterEach(() => cleanup());
-
-  test('a visible asset renders no indicator', () => {
+  test('an asset in the tree renders no indicator', () => {
+    setTreeView({ showOtherFiles: true });
     render(<AssetPreview assetPath="assets/data.csv" mediaKind={null} />);
     expect(screen.queryByTestId('not-in-sidebar-indicator')).toBeNull();
   });
@@ -150,13 +142,12 @@ describe('AssetPreview — not-in-sidebar indicator', () => {
     render(<AssetPreview assetPath=".scratch/data.csv" mediaKind={null} />);
     expect(screen.queryByTestId('not-in-sidebar-indicator')).not.toBeNull();
     expect(screen.queryByTestId('not-in-sidebar-flip-hidden-files')).not.toBeNull();
-    expect(screen.queryByTestId('not-in-sidebar-flip-only-markdown')).toBeNull();
+    expect(screen.queryByTestId('not-in-sidebar-flip-other-files')).toBeNull();
   });
 
-  test('only-markdown mode names its toggle for a visible non-markdown asset', () => {
-    mergedConfig = { appearance: { sidebar: { showOnlyMarkdownFiles: true } } };
+  test('an asset outside the tree names the other-files switch', () => {
     render(<AssetPreview assetPath="assets/data.csv" mediaKind={null} />);
-    expect(screen.queryByTestId('not-in-sidebar-flip-only-markdown')).not.toBeNull();
+    expect(screen.queryByTestId('not-in-sidebar-flip-other-files')).not.toBeNull();
     expect(screen.queryByTestId('not-in-sidebar-flip-hidden-files')).toBeNull();
     expect(screen.queryByTestId('asset-preview-open-as-text')).not.toBeNull();
   });

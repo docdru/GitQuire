@@ -2,6 +2,7 @@ import { isManagedArtifactDocName } from '@gitquire/core/constants/cc1';
 import type { InlineAssetMediaKind } from '@gitquire/core/constants/upload';
 import type { DocumentListEntry } from '@gitquire/core/schemas/api';
 import { isHiddenDocName, isProjectSkillBundlePath } from '@gitquire/core/util/doc-name';
+import type { AssetFolders } from '@/lib/gitquire/asset-folders';
 
 export interface DocumentEntry {
   kind: 'document';
@@ -158,16 +159,23 @@ export function defaultInitialDir(activeDocName: string | null): string {
 
 interface TreeVisibility {
   showHiddenFiles?: boolean;
-  showOnlyMarkdownFiles?: boolean;
+  showOtherFiles?: boolean;
   showOkFolders?: boolean;
+  hiddenAssetFolders?: AssetFolders | null;
 }
 
 export function hasOkPathSegment(ref: string): boolean {
   return ref.split('/').some((segment) => segment.toLowerCase() === '.gitquire');
 }
 
-function failsOnlyMarkdownAxis(kind: unknown, showOnlyMarkdownFiles: boolean): boolean {
-  return showOnlyMarkdownFiles && kind !== 'document' && kind !== 'folder';
+function failsOtherFilesAxis(
+  entry: { kind?: unknown },
+  ref: string,
+  showOtherFiles: boolean,
+  hiddenAssetFolders: AssetFolders | null,
+): boolean {
+  if (showOtherFiles || entry.kind === 'document' || isHiddenDocName(ref)) return false;
+  return entry.kind !== 'folder' || (hiddenAssetFolders?.isWithinAssetFolder(ref) ?? false);
 }
 
 function failsHiddenFilesAxis(ref: string, showHiddenFiles: boolean): boolean {
@@ -180,15 +188,13 @@ export function filterVisibleEntries<T extends { kind?: unknown; docName?: strin
 ): T[] {
   const {
     showHiddenFiles = false,
-    showOnlyMarkdownFiles = false,
+    showOtherFiles = false,
     showOkFolders = false,
+    hiddenAssetFolders = null,
   } = visibility;
   return entries.filter((entry) => {
     const ref = entry.docName ?? entry.path ?? '';
     if (ref === '') return false;
-    if (failsOnlyMarkdownAxis(entry.kind, showOnlyMarkdownFiles)) {
-      return false;
-    }
     const segments = ref.split('/');
     const okIndex = segments.indexOf('.gitquire');
     if (okIndex !== -1) {
@@ -197,6 +203,7 @@ export function filterVisibleEntries<T extends { kind?: unknown; docName?: strin
       return showHiddenFiles || ancestorPath === '' || !isHiddenDocName(ancestorPath);
     }
     if (isProjectSkillBundlePath(ref)) return false;
+    if (failsOtherFilesAxis(entry, ref, showOtherFiles, hiddenAssetFolders)) return false;
     return !failsHiddenFilesAxis(ref, showHiddenFiles);
   });
 }
@@ -204,8 +211,8 @@ export function filterVisibleEntries<T extends { kind?: unknown; docName?: strin
 export function attributeTreeHiddenAxes(
   entry: { kind?: unknown; docName?: string; path?: string },
   visibility: TreeVisibility = {},
-): { hiddenFiles: boolean; onlyMarkdownFiles: boolean } {
-  const { showHiddenFiles = false, showOnlyMarkdownFiles = false } = visibility;
+): { hiddenFiles: boolean; otherFiles: boolean } {
+  const { showHiddenFiles = false, showOtherFiles = false } = visibility;
   const ref = entry.docName ?? entry.path ?? '';
   if (
     ref === '' ||
@@ -213,22 +220,24 @@ export function attributeTreeHiddenAxes(
     isProjectSkillBundlePath(ref) ||
     hasOkPathSegment(ref)
   ) {
-    return { hiddenFiles: false, onlyMarkdownFiles: false };
+    return { hiddenFiles: false, otherFiles: false };
   }
   return {
     hiddenFiles: failsHiddenFilesAxis(ref, showHiddenFiles),
-    onlyMarkdownFiles: failsOnlyMarkdownAxis(entry.kind, showOnlyMarkdownFiles),
+    otherFiles: failsOtherFilesAxis(entry, ref, showOtherFiles, null),
   };
 }
 
-export function classifyEmptyTree(input: {
-  visibility?: TreeVisibility;
-  unfilteredRootEntryCount: number;
-  knownPageCount: number;
-}): 'true-empty' | 'filtered-to-zero' {
-  const { visibility = {}, unfilteredRootEntryCount, knownPageCount } = input;
-  const projectHasEntries = unfilteredRootEntryCount > 0 || knownPageCount > 0;
-  return projectHasEntries && (visibility.showOnlyMarkdownFiles ?? false)
-    ? 'filtered-to-zero'
-    : 'true-empty';
+export function treeSwitchesToReveal(
+  entries: ReadonlyArray<{ kind?: unknown; docName?: string; path?: string }>,
+  visibility: TreeVisibility = {},
+): { showHiddenFiles?: true; showOtherFiles?: true } | null {
+  const axes = entries.map((entry) => attributeTreeHiddenAxes(entry, visibility));
+  const hiddenFiles = axes.some((axis) => axis.hiddenFiles);
+  const otherFiles = axes.some((axis) => axis.otherFiles);
+  if (!hiddenFiles && !otherFiles) return null;
+  return {
+    ...(hiddenFiles ? { showHiddenFiles: true } : {}),
+    ...(otherFiles ? { showOtherFiles: true } : {}),
+  };
 }

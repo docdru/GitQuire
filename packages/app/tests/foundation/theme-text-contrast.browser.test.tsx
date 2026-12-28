@@ -521,7 +521,7 @@ describe('rendered theme text contrast', () => {
           onCreate={() => {}}
         />,
       );
-      await waitFor(() => expect(container.textContent).toContain('No files yet.'));
+      await waitFor(() => expect(container.textContent).toContain('No pages yet.'));
       const empty = container.querySelector('.file-tree-empty-text');
       expect(empty).not.toBeNull();
       if (!empty) throw new Error('Empty file tree did not render');

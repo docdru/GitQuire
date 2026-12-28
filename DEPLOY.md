@@ -596,8 +596,7 @@ notifications beside them, sealed.
 
 A wiki's administrators are the people with the **Admin** or **Maintain** role on its repository
 (on Forgejo, repository administrators). Everyone else sees these pages greyed out and read-only,
-with a note naming who to ask; the server refuses their changes. Each person can still show or hide
-hidden files and folders in their own file tree. Roles are checked with access, so a person who
+with a note naming who to ask; the server refuses their changes. Roles are checked with access, so a person who
 just became a maintainer is an administrator within a few minutes. Templates and skills are files
 in the repository, so anyone who can push to it can still change them there.
 

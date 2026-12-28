@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { subscribeToDocPanelTabRequests } from '@/components/doc-panel-events';
 import { GQ_PROBLEM_BADGE_ATTR } from '@/components/file-tree-problem-indicators';
 import { emitDocumentsChanged } from '@/lib/documents-events';
+import { setTreeView } from '@/lib/gitquire/tree-view-store';
 import { replaceValidationFromCounts } from '@/lib/validation-store';
 import type { FileEntry } from './file-tree-utils';
 
@@ -345,6 +346,7 @@ describe('FileTree problem badge', () => {
   let fetchSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
+    setTreeView({ showOtherFiles: true });
     events = [];
     model = new StubModel();
     mergedConfig = null;

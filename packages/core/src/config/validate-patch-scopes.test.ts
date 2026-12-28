@@ -42,30 +42,16 @@ describe('validatePatchScopes', () => {
     expect(violation?.actualScope).toBe('user');
   });
 
-  test('returns null for the sidebar view toggles written by a project-local writer', () => {
+  test('returns null for server settings written by a project-local writer', () => {
     expect(
-      validatePatchScopes(
-        {
-          appearance: {
-            sidebar: {
-              showOnlyMarkdownFiles: true,
-              showSkillsSection: false,
-              showOkFolders: true,
-            },
-          },
-        },
-        'project-local',
-      ),
+      validatePatchScopes({ autoSync: { mode: 'full', pullIntervalSeconds: 60 } }, 'project-local'),
     ).toBeNull();
   });
 
-  test('returns SCOPE_VIOLATION for a sidebar view toggle written by a project writer', () => {
-    const violation = validatePatchScopes(
-      { appearance: { sidebar: { showOnlyMarkdownFiles: true } } },
-      'project',
-    );
+  test('returns SCOPE_VIOLATION for a server setting written by a project writer', () => {
+    const violation = validatePatchScopes({ autoSync: { mode: 'full' } }, 'project');
     expect(violation?.code).toBe('SCOPE_VIOLATION');
-    expect(violation?.path).toEqual(['appearance', 'sidebar', 'showOnlyMarkdownFiles']);
+    expect(violation?.path).toEqual(['autoSync', 'mode']);
     expect(violation?.expectedScope).toBe('project-local');
     expect(violation?.actualScope).toBe('project');
   });

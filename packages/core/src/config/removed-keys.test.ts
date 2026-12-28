@@ -35,9 +35,12 @@ describe('REMOVED_KEYS registry', () => {
     expect(new Set(dotted).size).toBe(dotted.length);
   });
 
-  test('showAllFiles redirect names the only-markdown view preference as its successor', () => {
-    const entry = REMOVED_KEYS.find((k) => k.path.join('.') === 'appearance.sidebar.showAllFiles');
-    expect(entry?.redirect).toContain('appearance.sidebar.showOnlyMarkdownFiles');
+  test('the saved file tree view keys point to the sidebar', () => {
+    const keys = ['showAllFiles', 'showHiddenFiles', 'showOnlyMarkdownFiles', 'showOkFolders'];
+    for (const key of keys) {
+      const entry = REMOVED_KEYS.find((k) => k.path.join('.') === `appearance.sidebar.${key}`);
+      expect(entry?.redirect).toContain('switched on in the sidebar');
+    }
   });
 });
 
