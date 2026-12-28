@@ -19,7 +19,7 @@ function decorated(markdown: string): [string, string][] {
 
 describe('doneTaskDecorations', () => {
   test('splits a done item at the arrow and leaves the mention unstruck', () => {
-    expect(decorated('- [x] @drueffer Call gardener --> Gardener comes\n')).toEqual([
+    expect(decorated('- [x] @alice Call gardener --> Gardener comes\n')).toEqual([
       ['gq-task-done-text', ' Call gardener'],
       ['gq-task-resolution-arrow', ' -->'],
       ['gq-task-resolution', ' Gardener comes'],

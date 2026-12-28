@@ -37,8 +37,8 @@ describe('resolutionArrow', () => {
 
 describe('doneTaskParts', () => {
   test('strikes the task, keeps mentions and the resolution unstruck', () => {
-    expect(parts('@drueffer Call gardener --> Gardener comes on 2026-01-12 15:00')).toEqual([
-      ['mention', '@drueffer'],
+    expect(parts('@alice Call gardener --> Gardener comes on 2026-01-12 15:00')).toEqual([
+      ['mention', '@alice'],
       ['done', ' Call gardener'],
       ['arrow', ' -->'],
       ['resolution', ' Gardener comes on 2026-01-12 15:00'],
@@ -63,9 +63,9 @@ describe('openTaskParts', () => {
   }
 
   test('marks each mention and keeps the rest as text', () => {
-    expect(open('@drueffer Check about Bausparvertrag with @bob')).toEqual([
-      [true, '@drueffer'],
-      [false, ' Check about Bausparvertrag with '],
+    expect(open('@alice Check about the savings plan with @bob')).toEqual([
+      [true, '@alice'],
+      [false, ' Check about the savings plan with '],
       [true, '@bob'],
     ]);
   });

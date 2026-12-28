@@ -24,8 +24,8 @@ describe('redactSecrets', () => {
       "fatal: unable to access 'https://[redacted]@github.com/a/b.git/': The requested URL returned error: 403",
     ],
     [
-      'remote: Forgejo: push refused for https://daniel:s3cretpass@git.example.org/docdru/family.git',
-      'remote: Forgejo: push refused for https://[redacted]@git.example.org/docdru/family.git',
+      'remote: Forgejo: push refused for https://alice:s3cretpass@git.example.org/docdru/notes.git',
+      'remote: Forgejo: push refused for https://[redacted]@git.example.org/docdru/notes.git',
     ],
     ['Authorization: Bearer abcdef1234567890', 'Authorization: [redacted]'],
     ['token ghp_ABCDEFGHIJKLMNOPQRSTUV', 'token [redacted]'],

@@ -66,7 +66,7 @@ interface Verdict { login: string; verdict: 'approved' | 'changes' | 'comment'; 
 - Paragraph ↔ line: the word diff is built from paragraphs of the Markdown source, so each paragraph has a line range; a selection maps to the lines of its paragraph. A host comment on lines maps to the paragraphs covering them, highlighted by quote where it has none.
 - Comments posted by GitQuire start with `**@login** (via GitQuire):` and carry a hidden `<!-- gq:r-xxxxxx -->` marker so echoes are recognised (V5).
 
-## 5. Work packages (one topic per PR, into a feature branch `pr-review`; Daniel merges it into `main`)
+## 5. Work packages (one topic per PR, into a feature branch `pr-review`; the maintainer merges it into `main`)
 
 | WP | Topic | Area (main files) | Needs | Size |
 | --- | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ Up to three agents at once in each wave, nine PRs in total. Long runs on GitHub 
 - A button that asks an AI to review a draft; the MCP access in WP7 lets any assistant do it on request.
 - Webhooks instead of polling.
 
-## 7. Questions for Daniel (recommendation in bold)
+## 7. Questions for the maintainer (recommendation in bold)
 
 Answered 2026-12-08: **Q9** test repo `test-gitquire` (throwaway branch and PR, closed afterwards). **Q10** full-window review view, as previewed. **Q1–Q8** as recommended (bold options). Plan is final; waiting for the go.
 

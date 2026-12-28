@@ -52,15 +52,15 @@ describe('Forgejo token scope check (F10)', () => {
 
   it('accepts a token that gets not found on a repository of a person that the bot can read', async () => {
     const personRepos = [
-      { id: 5, name: 'alpha', owner: { login: 'drueffer' } },
-      { id: 6, name: 'beta', owner: { login: 'drueffer' } },
+      { id: 5, name: 'alpha', owner: { login: 'alice' } },
+      { id: 6, name: 'beta', owner: { login: 'alice' } },
     ];
     const result = await check((token, path) => {
       if (path === '/user') return token === 'bot' ? [200, {}] : [403, {}];
       if (path.startsWith('/user/repos')) return [200, personRepos];
-      if (path === '/repos/drueffer/beta/contents') return [token === 'bot' ? 200 : 404, {}];
+      if (path === '/repos/alice/beta/contents') return [token === 'bot' ? 200 : 404, {}];
       return [404, {}];
-    })({ ...repo, owner: 'drueffer' }, 'limited');
+    })({ ...repo, owner: 'alice' }, 'limited');
     expect(result).toBe('limited');
   });
 
