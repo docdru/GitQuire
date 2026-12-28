@@ -18,7 +18,7 @@ vi.doMock('@lingui/core/macro', () => linguiMacroMock);
 vi.doMock('@lingui/react/macro', () => linguiMacroMock);
 
 let assetPaths = new Set<string>();
-const LINT_NAV_EVENT = 'open-knowledge:lint-nav';
+const LINT_NAV_EVENT = 'test:lint-nav';
 vi.doMock('@/components/ProblemsPanel', () => ({ LINT_NAV_EVENT }));
 
 const rememberedIntents: { docName: string; detail: LintNavDetail }[] = [];
