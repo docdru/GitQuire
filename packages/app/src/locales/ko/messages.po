@@ -4173,6 +4173,9 @@ msgstr "위로 이동했습니다."
 msgid "Multiple files use this theme name"
 msgstr "여러 파일이 이 테마 이름을 사용함"
 
+msgid "My note"
+msgstr "내 메모"
+
 msgid "name"
 msgstr "이름"
 
@@ -5171,6 +5174,9 @@ msgstr "들어오는 그래프 연결이 없는 프로젝트 수준 페이지입
 
 msgid "Project-level pages with no outgoing graph edges."
 msgstr "나가는 그래프 연결이 없는 프로젝트 수준 페이지입니다."
+
+msgid "Projects"
+msgstr "프로젝트"
 
 msgid "Properties"
 msgstr "속성"

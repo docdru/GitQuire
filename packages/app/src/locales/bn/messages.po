@@ -4169,6 +4169,9 @@ msgstr "উপরে সরানো হয়েছে।"
 msgid "Multiple files use this theme name"
 msgstr "একাধিক ফাইল এই থিমের নাম ব্যবহার করে"
 
+msgid "My note"
+msgstr "আমার নোট"
+
 msgid "name"
 msgstr "নাম"
 
@@ -5167,6 +5170,9 @@ msgstr "যেসব প্রকল্প-স্তরের পাতার �
 
 msgid "Project-level pages with no outgoing graph edges."
 msgstr "যেসব প্রকল্প-স্তরের পাতার কোনো বহির্গামী গ্রাফ প্রান্ত নেই।"
+
+msgid "Projects"
+msgstr "প্রকল্প"
 
 msgid "Properties"
 msgstr "প্রপার্টি"

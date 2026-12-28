@@ -389,7 +389,7 @@ test.describe('deliberate opens show a hidden editor', () => {
     await hideEditor(page);
     await runPaletteCommand(page, 'new file', 'new-file');
     const name = `palette-made-${test.info().workerIndex}`;
-    const nameInput = page.getByPlaceholder('my-note');
+    const nameInput = page.getByPlaceholder('My note');
     await expect(nameInput).toBeVisible();
     await nameInput.fill(name);
     await nameInput.press('Enter');

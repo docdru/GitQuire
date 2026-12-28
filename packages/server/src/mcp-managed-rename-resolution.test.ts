@@ -16,7 +16,7 @@ const cases = [
     from: 'notes/beta',
     to: 'archive/beta-old',
     pages: { 'notes/beta': '# Beta\n', 'zzz/beta': '# Other\n', source: '[[beta#intro]]\n' },
-    expected: { source: '[[archive/beta-old#intro|beta#intro]]\n' },
+    expected: { source: '[[beta-old#intro]]\n' },
     targets: { source: ['archive/beta-old'] },
   },
   {

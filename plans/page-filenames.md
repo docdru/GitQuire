@@ -32,7 +32,7 @@ Case, spaces, accents, emoji and most punctuation stay as typed. The exceptions:
 | D4 | What do existing wikis get on upgrade? | The new style for new names; existing pages keep theirs |
 | D5 | A tool that renames existing pages? | Yes, as the last package |
 
-Values: `natural`, `slug` (lowercase words joined by hyphens) and `off` (exactly as typed, no clash check). Until WP8 the default stays `slug`. After it, an unknown value means `natural` and logs a warning.
+Values: `natural`, `slug` (lowercase words joined by hyphens) and `off` (exactly as typed, no clash check). The default is `natural`. An unknown value of `GITQUIRE_NAMING` means `natural` and logs a warning.
 
 ## Title and filename
 

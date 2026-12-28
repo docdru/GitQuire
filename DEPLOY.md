@@ -603,7 +603,7 @@ in the repository, so anyone who can push to it can still change them there.
 
 | Setting | Meaning |
 | --- | --- |
-| `GITQUIRE_NAMING=off` | Keep page and folder names exactly as typed instead of lowercase-hyphenated, in every wiki. |
+| `GITQUIRE_NAMING` | How new and renamed pages and folders are named as files, in every wiki that has not chosen its own style. `natural` (default) keeps the name as typed and replaces only characters that break Windows or wiki links. `slug` uses lowercase words joined by hyphens. `off` keeps names exactly as typed, without any check. See [Page names](https://github.com/docdru/GitQuire/blob/main/docs/content/gitquire/page-names.mdx). |
 | `validation.links: off` | Hide the broken-links button in the header. |
 
 ### Files changed directly on the server

@@ -18,6 +18,12 @@ export function namingRuleFromEnv(env: Env = process.env): NamingRule {
   return parseNamingRule(env.GITQUIRE_NAMING);
 }
 
+export function unknownNamingValue(env: Env = process.env): string | undefined {
+  const value = env.GITQUIRE_NAMING?.trim();
+  if (value === undefined || value === '') return undefined;
+  return NAMING_RULES.some((rule) => rule === value.toLowerCase()) ? undefined : value;
+}
+
 export function namingStyleIn(source: string): NamingRule | undefined {
   const doc = parseDocument(source);
   if (doc.errors.length > 0) return undefined;

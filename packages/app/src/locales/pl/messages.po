@@ -4173,6 +4173,9 @@ msgstr "Przeniesiono w górę."
 msgid "Multiple files use this theme name"
 msgstr "Wiele plików używa tej nazwy motywu"
 
+msgid "My note"
+msgstr "Moja notatka"
+
 msgid "name"
 msgstr "nazwa"
 
@@ -5171,6 +5174,9 @@ msgstr "Strony projektu bez krawędzi przychodzących w grafie."
 
 msgid "Project-level pages with no outgoing graph edges."
 msgstr "Strony projektu bez krawędzi wychodzących w grafie."
+
+msgid "Projects"
+msgstr "Projekty"
 
 msgid "Properties"
 msgstr "Właściwości"

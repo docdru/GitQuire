@@ -53,8 +53,8 @@ the browser, and edits made during the meeting show up live. See
 ### 🌿 Plain Markdown in Git
 
 Every page is a `.md` file in a Git repository. Pull it, grep it, edit it in your own editor
-or let a script generate it; GitQuire picks up the changes. File names are kept link-friendly:
-*Meeting Notes 2026* is saved as `meeting-notes-2026.md`.
+or let a script generate it; GitQuire picks up the changes. A page's file name is its title:
+*Meeting Notes 2026* is saved as `Meeting Notes 2026.md`.
 
 ### 📝 Drafts
 

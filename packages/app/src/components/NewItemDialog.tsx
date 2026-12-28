@@ -329,7 +329,7 @@ export function NewItemDialog({
                   setFolderName(e.target.value);
                   setError(null);
                 }}
-                placeholder="folder-name"
+                placeholder={t`Projects`}
                 autoFocus
                 aria-describedby={
                   error && (errorField === 'folder' || errorField === 'form')
@@ -369,7 +369,7 @@ export function NewItemDialog({
               id={fileInputId}
               value={fileName}
               onChange={(e) => handleFileNameChange(e.target.value)}
-              placeholder="my-note"
+              placeholder={t`My note`}
               autoFocus={kind === 'file'}
               aria-describedby={
                 error && (errorField === 'file' || errorField === 'form')

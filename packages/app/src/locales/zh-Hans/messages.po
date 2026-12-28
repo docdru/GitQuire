@@ -4173,6 +4173,9 @@ msgstr "已上移。"
 msgid "Multiple files use this theme name"
 msgstr "多个文件使用了此主题名称"
 
+msgid "My note"
+msgstr "我的笔记"
+
 msgid "name"
 msgstr "名称"
 
@@ -5171,6 +5174,9 @@ msgstr "没有入链的项目级页面。"
 
 msgid "Project-level pages with no outgoing graph edges."
 msgstr "没有出链的项目级页面。"
+
+msgid "Projects"
+msgstr "项目"
 
 msgid "Properties"
 msgstr "属性"

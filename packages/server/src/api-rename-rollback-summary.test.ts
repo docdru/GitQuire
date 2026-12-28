@@ -521,7 +521,7 @@ describe('handleRenamePath — actor identity routing', () => {
     });
 
     expect(response.status).toBe(200);
-    expect(readFileSync(join(tmpDir, 'journal.md'), 'utf-8')).toContain('[[renamed-notes|notes]]');
+    expect(readFileSync(join(tmpDir, 'journal.md'), 'utf-8')).toContain('[[renamed-notes]]');
     const parsed = JSON.parse(response.body);
     expect(parsed.rewrittenDocs).toEqual(
       expect.arrayContaining([expect.objectContaining({ docName: 'journal' })]),

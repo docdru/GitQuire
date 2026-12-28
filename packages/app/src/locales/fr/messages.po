@@ -4173,6 +4173,9 @@ msgstr "Déplacé vers le haut."
 msgid "Multiple files use this theme name"
 msgstr "Plusieurs fichiers utilisent ce nom de thème"
 
+msgid "My note"
+msgstr "Ma note"
+
 msgid "name"
 msgstr "nom"
 
@@ -5171,6 +5174,9 @@ msgstr "Pages du projet sans arête entrante dans le graphe."
 
 msgid "Project-level pages with no outgoing graph edges."
 msgstr "Pages du projet sans arête sortante dans le graphe."
+
+msgid "Projects"
+msgstr "Projets"
 
 msgid "Properties"
 msgstr "Propriétés"

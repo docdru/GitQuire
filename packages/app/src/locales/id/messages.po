@@ -4169,6 +4169,9 @@ msgstr "Dipindahkan ke atas."
 msgid "Multiple files use this theme name"
 msgstr "Beberapa berkas menggunakan nama tema ini"
 
+msgid "My note"
+msgstr "Catatan saya"
+
 msgid "name"
 msgstr "nama"
 
@@ -5167,6 +5170,9 @@ msgstr "Halaman tingkat proyek yang tidak punya sisi graf masuk."
 
 msgid "Project-level pages with no outgoing graph edges."
 msgstr "Halaman tingkat proyek yang tidak punya sisi graf keluar."
+
+msgid "Projects"
+msgstr "Proyek"
 
 msgid "Properties"
 msgstr "Properti"

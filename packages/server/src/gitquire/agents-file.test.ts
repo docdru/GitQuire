@@ -55,14 +55,14 @@ describe('AGENTS.md section', () => {
     writeFileSync(join(dir, 'AGENTS.md'), '# Ours\n');
     expect(ensureAgentsFile(dir, { GITQUIRE_AGENTS_FILE: 'off' })).toBe('off');
     expect(readFileSync(join(dir, 'AGENTS.md'), 'utf8')).toBe('# Ours\n');
-    expect(ensureAgentsFile(dir, {})).toBe('updated');
+    expect(ensureAgentsFile(dir, { GITQUIRE_NAMING: 'slug' })).toBe('updated');
     expect(readFileSync(join(dir, 'AGENTS.md'), 'utf8')).toBe(`# Ours\n\n${block}\n`);
   });
 
   test('describes the naming style of the wiki', () => {
     dir = mkdtempSync(join(tmpdir(), 'gq-agents-names-'));
     mkdirSync(join(dir, '.gitquire'));
-    ensureAgentsFile(dir, {});
+    ensureAgentsFile(dir, { GITQUIRE_NAMING: 'slug' });
     expect(readFileSync(join(dir, 'AGENTS.md'), 'utf8')).toContain('joined by hyphens');
     writeFileSync(join(dir, '.gitquire/config.yml'), 'naming:\n  style: natural\n');
     expect(ensureAgentsFile(dir, {})).toBe('updated');
