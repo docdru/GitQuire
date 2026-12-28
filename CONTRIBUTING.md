@@ -147,6 +147,9 @@ posts its own comment with findings from P0 (blocker) to P3 (minor) and updates 
 not part of `ci-ok`. Check each finding before acting on it, and answer in the pull request when
 you leave a P0 or P1 as it is.
 
+- Set the repository variable `AI_REVIEW_AUTO` to `off` to stop automatic reviews; unset means
+  on. While it is off, the label `ai-review` still starts Claude, and **Actions → AI PR Review →
+  Run workflow** starts either reviewer or both.
 - What the reviewers look for is in `.github/ai-review.toml`, and so are the Mistral model
   (`model`) and, under `[reviewers.anthropic]`, the Claude model; without that table Claude uses
   the action's default. Both reviewers get the same prompt. The action reads that file from the

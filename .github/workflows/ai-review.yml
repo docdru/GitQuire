@@ -32,7 +32,7 @@ jobs:
     if: >-
       (github.event_name == 'workflow_dispatch' && inputs.provider != 'anthropic') ||
       (github.event_name == 'pull_request' &&
-       github.event.action != 'labeled' &&
+       github.event.action != 'labeled' && vars.AI_REVIEW_AUTO != 'off' &&
        !github.event.pull_request.draft &&
        github.event.pull_request.head.repo.full_name == github.repository &&
        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) &&
@@ -57,7 +57,8 @@ jobs:
     if: >-
       (github.event_name == 'workflow_dispatch' && inputs.provider != 'mistral') ||
       (github.event_name == 'pull_request' &&
-       (github.event.action == 'opened' || github.event.action == 'ready_for_review' ||
+       (((github.event.action == 'opened' || github.event.action == 'ready_for_review') &&
+         vars.AI_REVIEW_AUTO != 'off') ||
         (github.event.action == 'labeled' && github.event.label.name == 'ai-review')) &&
        !github.event.pull_request.draft &&
        github.event.pull_request.head.repo.full_name == github.repository &&
