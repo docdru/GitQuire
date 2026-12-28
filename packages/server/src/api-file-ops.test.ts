@@ -3172,6 +3172,76 @@ describe('file operation API routes', () => {
   });
 });
 
+describe('names that keep case and spaces', () => {
+  beforeEach(() => {
+    vi.stubEnv('GITQUIRE_NAMING', 'natural');
+  });
+
+  test('creates a page under its cleaned name and keeps the typed title', async () => {
+    const dir = setupTmpDir();
+    const result = await callApi(dir, '/api/create-page', 'POST', { path: 'Q1: Plan?.md' });
+    expect(result.status).toBe(200);
+    expect(JSON.parse(result.body)).toMatchObject({ docName: 'Q1 - Plan' });
+    expect(readFileSync(join(dir, 'Q1 - Plan.md'), 'utf-8')).toBe('# Q1: Plan?\n');
+  });
+
+  test('refuses a page or folder too like an existing one and names it', async () => {
+    const dir = setupTmpDir();
+    writeFileSync(join(dir, 'team-plan.md'), '# Team plan\n');
+    mkdirSync(join(dir, 'Archive'));
+    const page = await callApi(dir, '/api/create-page', 'POST', { path: 'Team Plan.md' });
+    expect(page.status).toBe(409);
+    expect(JSON.parse(page.body)).toMatchObject({
+      type: 'urn:ok:error:doc-already-exists',
+      existingPath: 'team-plan.md',
+    });
+    const folder = await callApi(dir, '/api/create-folder', 'POST', { path: 'archive' });
+    expect(folder.status).toBe(409);
+    expect(JSON.parse(folder.body)).toMatchObject({ existingPath: 'Archive' });
+  });
+
+  test('renames a page to its spaced form but not onto a look-alike', async () => {
+    const dir = setupTmpDir();
+    writeFileSync(join(dir, 'team-plan.md'), '# Team plan\n');
+    writeFileSync(join(dir, 'Notes.md'), '# Notes\n');
+    const renamed = await callApi(dir, '/api/rename-path', 'POST', {
+      kind: 'file',
+      fromPath: 'team-plan',
+      toPath: 'Team Plan',
+    });
+    expect(renamed.status).toBe(200);
+    expect(existsSync(join(dir, 'Team Plan.md'))).toBe(true);
+    const refused = await callApi(dir, '/api/rename-path', 'POST', {
+      kind: 'file',
+      fromPath: 'Team Plan',
+      toPath: 'NOTES',
+    });
+    expect(refused.status).toBe(409);
+    expect(JSON.parse(refused.body)).toMatchObject({ existingPath: 'Notes.md' });
+  });
+
+  test('a move keeps the page name, and a duplicate avoids look-alikes', async () => {
+    vi.stubEnv('GITQUIRE_NAMING', 'slug');
+    const dir = setupTmpDir();
+    mkdirSync(join(dir, 'archive'));
+    writeFileSync(join(dir, 'Team Plan.md'), '# Team plan\n');
+    writeFileSync(join(dir, 'team plan COPY.md'), '# Other\n');
+    const copied = await callApi(dir, '/api/duplicate-path', 'POST', {
+      kind: 'file',
+      path: 'Team Plan',
+    });
+    expect(copied.status).toBe(200);
+    expect(existsSync(join(dir, 'Team Plan copy 2.md'))).toBe(true);
+    const moved = await callApi(dir, '/api/rename-path', 'POST', {
+      kind: 'file',
+      fromPath: 'Team Plan',
+      toPath: 'archive/Team Plan',
+    });
+    expect(moved.status).toBe(200);
+    expect(existsSync(join(dir, 'archive/Team Plan.md'))).toBe(true);
+  });
+});
+
 describe('managed rename discovers JSX-src-only referencing documents', () => {
   const BOARD_JSON = '{"type":"excalidraw","version":2,"elements":[]}\n';
 

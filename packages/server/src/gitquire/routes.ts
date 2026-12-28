@@ -31,7 +31,7 @@ import {
   mentionsInMarkdown,
 } from './mentions.ts';
 import { mergedGoneBranches } from './merged-branches.ts';
-import { namingRuleFromEnv } from './naming.ts';
+import { projectNamingRule } from './naming.ts';
 import { listPageMentions, type PageMentions, pageMentionsIn } from './page-mentions.ts';
 import { createObjectListCache, type PageFacts, pageFacts } from './page-objects.ts';
 import { createPageScan, docNameForPath, type ScanFilter, type ScannedPage } from './page-scan.ts';
@@ -532,7 +532,7 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
       throw new HttpError(403, 'cross-origin', 'Cross-origin requests are not allowed.');
     }
     if (path === '/api/gitquire/naming' && method === 'GET') {
-      sendJson(res, 200, { rule: namingRuleFromEnv(deps.env) });
+      sendJson(res, 200, { rule: projectNamingRule(deps.projectDir, deps.env) });
       return;
     }
     if (path === '/api/gitquire/repository' && method === 'GET') {

@@ -4,6 +4,7 @@ import {
   BESIDE_DOCUMENT_ATTACHMENT_FOLDER_PATH,
   DEFAULT_ATTACHMENT_FOLDER_PATH,
 } from '../constants/upload.ts';
+import { NAMING_RULES } from '../gitquire/naming.ts';
 import { SUPPORTED_LOCALES } from '../i18n/locales.ts';
 import {
   DEFAULT_LINKS_VALIDATION,
@@ -908,6 +909,21 @@ export const ConfigSchema = z.looseObject({
         .default(0),
     })
     .default({ requiredApprovals: 0 }),
+  naming: z
+    .looseObject({
+      style: z
+        .enum(NAMING_RULES)
+        .register(fieldRegistry, {
+          scope: 'project',
+          agentSettable: false,
+          reload: 'live',
+          defaultScope: 'project',
+          description:
+            "How new and renamed pages and folders are named on disk: 'natural' keeps the name as typed and replaces only characters that break Windows clones or wiki links, 'slug' uses lowercase words joined by hyphens, 'off' keeps the name exactly as typed without any check. Unset follows the server's GITQUIRE_NAMING. Shared with collaborators (project scope, `.gitquire/config.yml`); only wiki admins can change it.",
+        })
+        .optional(),
+    })
+    .default({}),
   autolinks: z
     .array(EffectiveAutolinkEntrySchema)
     .register(fieldRegistry, {
