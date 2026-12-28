@@ -31,6 +31,7 @@ import { previewOpenDisposition } from '@/editor/preview-open-disposition';
 import { StaleTabReloadPrompt } from '@/editor/StaleTabReloadPrompt';
 import { TitleFileNames } from '@/gitquire-names/TitleFileNames';
 import { PresentationHost } from '@/gitquire-presentation/PresentationHost';
+import { BrowserTabTitle } from '@/gitquire-tab-title/BrowserTabTitle';
 import { ConflictsProvider } from '@/hooks/use-conflicts';
 import { DocNoticesProvider } from '@/hooks/use-doc-notices';
 import { useFolderConfig } from '@/hooks/use-folder-config';
@@ -441,6 +442,7 @@ function AppBody() {
       <BranchRecycleBanner />
       <PageListProvider>
         <SystemDocSubscriber />
+        <BrowserTabTitle />
         <ValidationFreshness />
         <NavigationHandler />
         <NewItemShortcutHandler />

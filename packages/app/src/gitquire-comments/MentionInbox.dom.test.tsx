@@ -1,8 +1,9 @@
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { PageMentionsView } from '@/components/GitQuirePageMentions';
 import { openMentionPanel } from '@/gitquire-people/mention-events';
+import { useUnreadMentions } from '@/lib/gitquire/unread-mentions-store';
 import { MentionInbox } from './MentionInbox';
 
 const requested: string[] = [];
@@ -55,6 +56,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -84,6 +86,17 @@ describe('the @ panel', () => {
     expect(rows.textContent).not.toContain('@alice');
     expect(screen.getByText('Show where I am mentioned')).toBeTruthy();
   });
+});
+
+test('keeps the unread count for the browser tab current while the tab is in the background', async () => {
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => json({ enabled: true, login: 'alice', unread: 3, mentions: [] })),
+  );
+  const { result } = renderHook(() => useUnreadMentions());
+  render(<MentionInbox />);
+  await waitFor(() => expect(result.current).toBe(3));
 });
 
 describe('the Mentions view', () => {

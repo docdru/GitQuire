@@ -29,6 +29,7 @@ import {
   withMentionsRead,
 } from '@/lib/gitquire/mentions-api';
 import type { PageMention } from '@/lib/gitquire/page-mentions';
+import { setUnreadMentions } from '@/lib/gitquire/unread-mentions-store';
 import { revealEditor } from '@/lib/reveal-editor';
 import { openNotificationSettings } from '@/lib/use-settings-route';
 import { cn } from '@/lib/utils';
@@ -209,6 +210,12 @@ export function MentionInbox() {
   const [tab, setTab] = useState<'inbox' | 'pages'>('inbox');
   const [person, setPerson] = useState<string | null>(null);
   const enabled = inbox?.enabled === true;
+  const unread = enabled ? inbox.unread : 0;
+
+  useEffect(() => {
+    setUnreadMentions(unread);
+    return () => setUnreadMentions(0);
+  }, [unread]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -241,7 +248,7 @@ export function MentionInbox() {
     let live = true;
     let lastLoad = 0;
     function load() {
-      if (!live || document.hidden) return;
+      if (!live) return;
       lastLoad = Date.now();
       fetchMentions().then(
         (next) => {
