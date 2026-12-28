@@ -459,6 +459,20 @@ export class LocalTargetIndex {
     return removed || set;
   }
 
+  renameDocuments(renames: readonly { from: string; to: string }[]): void {
+    const included = renames.filter(
+      ({ from, to }) => !isLinkIndexExcludedDoc(from) && !isLinkIndexExcludedDoc(to),
+    );
+    for (const { from } of included) this.documents.delete(from);
+    for (const { to } of included) this.documents.add(to);
+    this.refreshTolerantDocumentIndexes();
+    let affected = 0;
+    for (const { from, to } of included) {
+      affected += this.reassessDocumentDependents(from) + this.reassessDocumentDependents(to);
+    }
+    if (affected > 0) this.generationValue++;
+  }
+
   setFileTarget(relativePath: string, exists: boolean): number {
     if (this.files.has(relativePath) === exists) return 0;
     const update = instrumentIndexUpdate(

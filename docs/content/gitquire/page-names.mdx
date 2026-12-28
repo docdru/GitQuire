@@ -58,6 +58,19 @@ Page names**. It is stored as `naming.style` in `.gitquire/config.yml`:
 For wikis that have not chosen, the server's `GITQUIRE_NAMING` decides. Changing the style never
 renames existing pages; they get a new name when someone next edits their title or renames them.
 
+## Rename existing pages
+
+Below the style, **Rename pages** lists every page whose file name does not match its title, with
+the old and the new name. Untick the pages that should keep their name. The rest are renamed in one
+step, and links that would stop working are rewritten.
+
+- Publish open drafts first. The dialog names them, because a draft that changes a renamed page can
+  end in a conflict.
+- A page keeps its name if another page in the folder has the same name or one that is too alike.
+  The dialog lists these pages at the end.
+- Folders, pages without a title and the fixed names above are left as they are.
+- There is no Undo for the whole step. The old names stay in the page history.
+
 ## Links keep working
 
 `[[Meeting Notes 2026]]` finds `Meeting Notes 2026.md` and also `meeting-notes-2026.md`, so links

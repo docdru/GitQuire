@@ -199,6 +199,9 @@ msgstr "{0, plural, one {Sin problemas en # documento.} many {Sin problemas en #
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, one {La política del proyecto oculta # hallazgo de enlace roto de esta auditoría.} many {La política del proyecto oculta # hallazgos de enlaces rotos de esta auditoría.} other {La política del proyecto oculta # hallazgos de enlaces rotos de esta auditoría.}}"
 
+msgid "{0, plural, one {Rename # page} other {Rename # pages}}"
+msgstr "{0, plural, one {Renombrar # página} many {Renombrar # páginas} other {Renombrar # páginas}}"
+
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
@@ -216,6 +219,9 @@ msgstr ""
 
 msgid "{0} is over {destination}."
 msgstr "{0} está sobre {destination}."
+
+msgid "{0} of {1} selected"
+msgstr "{0} de {1} seleccionadas"
 
 msgid "{0} pages"
 msgstr ""
@@ -237,6 +243,9 @@ msgstr "{0} ya se eliminó."
 
 msgid "{0} was not moved."
 msgstr "No se movió {0}."
+
+msgid "{0}: “{1}” is taken by {2}"
+msgstr "{0}: «{1}» ya lo usa {2}"
 
 msgid "{0}d ago"
 msgstr "hace {0} d"
@@ -470,6 +479,9 @@ msgstr "{propertyCount, plural, one {# propiedad} many {# propiedades} other {# 
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "Propiedades de {propPanelDescriptorLabel}"
 
+msgid "{renamed, plural, one {Renamed # page} other {Renamed # pages}}"
+msgstr "{renamed, plural, one {# página renombrada} many {# páginas renombradas} other {# páginas renombradas}}"
+
 msgid "{resolvedCount} resolved"
 msgstr "{resolvedCount} resueltos"
 
@@ -484,6 +496,9 @@ msgstr "Propiedades de {settingsDescriptorLabel}"
 
 msgid "{shown, plural, one {# item} other {# items}}"
 msgstr ""
+
+msgid "{skipped, plural, one {# page was skipped because it changed in the meantime} other {# pages were skipped because they changed in the meantime}}"
+msgstr "{skipped, plural, one {Se omitió # página porque cambió mientras tanto} many {Se omitieron # páginas porque cambiaron mientras tanto} other {Se omitieron # páginas porque cambiaron mientras tanto}}"
 
 msgid "{slot} color — {0}"
 msgstr "Color de {slot} — {0}"
@@ -1002,6 +1017,9 @@ msgstr "Y {hidden} más"
 
 msgid "and {moreAttendees} more"
 msgstr ""
+
+msgid "Another page in the folder has the same name or one that is too alike."
+msgstr "Otra página de la carpeta tiene el mismo nombre o uno demasiado parecido."
 
 msgid "Another program is using Git here — wait for it to finish, then sync again (it holds .git/index.lock)"
 msgstr "Otro programa está usando Git aquí: espera a que termine y vuelve a sincronizar (está reteniendo .git/index.lock)"
@@ -1635,6 +1653,9 @@ msgstr "Los commits se hacen automáticamente"
 
 msgid "Community"
 msgstr "Comunidad"
+
+msgid "Comparing names and titles"
+msgstr "Comparando nombres y títulos"
 
 msgid "Competitor research"
 msgstr "Investigación de la competencia"
@@ -2726,6 +2747,9 @@ msgstr "todos los documentos"
 msgid "Every open action item in the wiki, by person."
 msgstr ""
 
+msgid "Every page is already named like its title."
+msgstr "Todas las páginas ya se llaman como su título."
+
 msgid "Everyone"
 msgstr ""
 
@@ -2758,6 +2782,9 @@ msgstr "Archivo {identity} excluido. Ir a la referencia."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Imagen {identity} excluida. Ir a la referencia."
+
+msgid "Existing pages"
+msgstr "Páginas existentes"
 
 msgid "Exit full screen"
 msgstr ""
@@ -3758,6 +3785,9 @@ msgstr "No se admiten archivos de tema vinculados"
 
 msgid "Links"
 msgstr "Enlaces"
+
+msgid "Links are updated and old addresses in the wiki keep working. Links from elsewhere to a file on the Git host stop working. Folders keep their names."
+msgstr "Los enlaces se actualizan y las direcciones antiguas del wiki siguen funcionando. Los enlaces externos a un archivo en el servidor Git dejan de funcionar. Las carpetas conservan sus nombres."
 
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
@@ -5466,6 +5496,15 @@ msgstr "Renombrar {keyName}"
 msgid "Rename draft"
 msgstr ""
 
+msgid "Rename pages"
+msgstr "Renombrar páginas"
+
+msgid "Rename pages to match their titles"
+msgstr "Renombrar las páginas según sus títulos"
+
+msgid "Rename pages whose file name does not match their title. You see every new name first."
+msgstr "Renombra las páginas cuyo nombre de archivo no coincide con su título. Antes verás cada nombre nuevo."
+
 msgid "Rename succeeded but the sidebar may be out of date — refresh to resync"
 msgstr "Se renombró correctamente, pero puede que la barra lateral esté desactualizada; actualízala para resincronizar"
 
@@ -5483,6 +5522,9 @@ msgstr "Renombrado a «{0}»"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "Renombrarlo cambia el archivo en el disco y el id con el que los agentes eligen esta plantilla."
+
+msgid "Renaming…"
+msgstr "Renombrando…"
 
 msgid "render error"
 msgstr "error de renderizado"
@@ -6639,6 +6681,9 @@ msgstr "El idioma en el que habla GitQuire; Sistema sigue el de tu sistema opera
 msgid "The list is cut off."
 msgstr ""
 
+msgid "The list of pages could not be loaded."
+msgstr "No se pudo cargar la lista de páginas."
+
 msgid "The live wiki changed in the same places. Update the draft first."
 msgstr ""
 
@@ -6659,6 +6704,9 @@ msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
+
+msgid "The pages could not be renamed. Try again in a moment."
+msgstr "No se pudieron renombrar las páginas. Inténtalo de nuevo en un momento."
 
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "El pasaje cambió, así que esta sugerencia ya no se puede aplicar."
@@ -6777,8 +6825,14 @@ msgstr ""
 msgid "There is no address waiting for a code."
 msgstr ""
 
+msgid "These drafts are still open. Publish them first: a draft that changes a renamed page can end in a conflict."
+msgstr "Estos borradores siguen abiertos. Publícalos primero: un borrador que cambia una página renombrada puede acabar en un conflicto."
+
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "Estos enlaces siguen visibles en Enlaces y no forman parte de la cola de reparación."
+
+msgid "These pages keep their names"
+msgstr "Estas páginas conservan sus nombres"
 
 msgid "Thinking…"
 msgstr "Pensando…"

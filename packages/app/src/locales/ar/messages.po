@@ -199,6 +199,9 @@ msgstr "{0, plural, zero {لا مشكلات في # مستند.} one {لا مشك
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, zero {لا تخفي سياسة المشروع أي نتائج لروابط معطلة من هذا التدقيق.} one {تخفي سياسة المشروع نتيجة واحدة لرابط معطل من هذا التدقيق.} two {تخفي سياسة المشروع نتيجتين لرابطين معطلين من هذا التدقيق.} few {تخفي سياسة المشروع # نتائج لروابط معطلة من هذا التدقيق.} many {تخفي سياسة المشروع # نتيجة لرابط معطل من هذا التدقيق.} other {تخفي سياسة المشروع # نتيجة لرابط معطل من هذا التدقيق.}}"
 
+msgid "{0, plural, one {Rename # page} other {Rename # pages}}"
+msgstr "{0, plural, zero {إعادة تسمية # صفحة} one {إعادة تسمية صفحة واحدة} two {إعادة تسمية صفحتين} few {إعادة تسمية # صفحات} many {إعادة تسمية # صفحة} other {إعادة تسمية # صفحة}}"
+
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
@@ -216,6 +219,9 @@ msgstr ""
 
 msgid "{0} is over {destination}."
 msgstr "{0} فوق {destination}."
+
+msgid "{0} of {1} selected"
+msgstr "تم تحديد {0} من {1}"
 
 msgid "{0} pages"
 msgstr ""
@@ -237,6 +243,9 @@ msgstr "تم حذف {0} بالفعل."
 
 msgid "{0} was not moved."
 msgstr "لم يتم نقل {0}."
+
+msgid "{0}: “{1}” is taken by {2}"
+msgstr "{0}: الاسم «{1}» مستخدم في {2}"
 
 msgid "{0}d ago"
 msgstr "قبل {0} يوم"
@@ -470,6 +479,9 @@ msgstr "{propertyCount, plural, zero {# خاصية} one {خاصية واحدة} 
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "خصائص {propPanelDescriptorLabel}"
 
+msgid "{renamed, plural, one {Renamed # page} other {Renamed # pages}}"
+msgstr "{renamed, plural, zero {تمت إعادة تسمية # صفحة} one {تمت إعادة تسمية صفحة واحدة} two {تمت إعادة تسمية صفحتين} few {تمت إعادة تسمية # صفحات} many {تمت إعادة تسمية # صفحة} other {تمت إعادة تسمية # صفحة}}"
+
 msgid "{resolvedCount} resolved"
 msgstr "{resolvedCount} محلولة"
 
@@ -484,6 +496,9 @@ msgstr "خصائص {settingsDescriptorLabel}"
 
 msgid "{shown, plural, one {# item} other {# items}}"
 msgstr ""
+
+msgid "{skipped, plural, one {# page was skipped because it changed in the meantime} other {# pages were skipped because they changed in the meantime}}"
+msgstr "{skipped, plural, zero {تم تخطي # صفحة لأنها تغيرت في هذه الأثناء} one {تم تخطي صفحة واحدة لأنها تغيرت في هذه الأثناء} two {تم تخطي صفحتين لأنهما تغيرتا في هذه الأثناء} few {تم تخطي # صفحات لأنها تغيرت في هذه الأثناء} many {تم تخطي # صفحة لأنها تغيرت في هذه الأثناء} other {تم تخطي # صفحة لأنها تغيرت في هذه الأثناء}}"
 
 msgid "{slot} color — {0}"
 msgstr "لون {slot} — {0}"
@@ -1002,6 +1017,9 @@ msgstr "و{hidden} غيرها"
 
 msgid "and {moreAttendees} more"
 msgstr ""
+
+msgid "Another page in the folder has the same name or one that is too alike."
+msgstr "توجد في المجلد صفحة أخرى بالاسم نفسه أو باسم شديد الشبه به."
 
 msgid "Another program is using Git here — wait for it to finish, then sync again (it holds .git/index.lock)"
 msgstr "برنامج آخر يستخدم Git هنا — انتظر حتى ينتهي، ثم أعد المزامنة (يحتجز .git/index.lock)"
@@ -1635,6 +1653,9 @@ msgstr "تتم الإيداعات تلقائيًا"
 
 msgid "Community"
 msgstr "المجتمع"
+
+msgid "Comparing names and titles"
+msgstr "جارٍ مقارنة الأسماء والعناوين"
 
 msgid "Competitor research"
 msgstr "بحث المنافسين"
@@ -2726,6 +2747,9 @@ msgstr "كل مستند"
 msgid "Every open action item in the wiki, by person."
 msgstr ""
 
+msgid "Every page is already named like its title."
+msgstr "كل الصفحات تحمل بالفعل أسماء عناوينها."
+
 msgid "Everyone"
 msgstr ""
 
@@ -2758,6 +2782,9 @@ msgstr "الملف {identity} مستبعد. انتقل إلى المرجع."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "الصورة {identity} مستبعدة. انتقل إلى المرجع."
+
+msgid "Existing pages"
+msgstr "الصفحات الحالية"
 
 msgid "Exit full screen"
 msgstr ""
@@ -3758,6 +3785,9 @@ msgstr "ملفات السمات المرتبطة غير مدعومة"
 
 msgid "Links"
 msgstr "الروابط"
+
+msgid "Links are updated and old addresses in the wiki keep working. Links from elsewhere to a file on the Git host stop working. Folders keep their names."
+msgstr "يتم تحديث الروابط وتبقى العناوين القديمة في الويكي تعمل. أما الروابط الخارجية إلى ملف على مضيف Git فتتوقف عن العمل. وتحتفظ المجلدات بأسمائها."
 
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
@@ -5466,6 +5496,15 @@ msgstr "إعادة تسمية {keyName}"
 msgid "Rename draft"
 msgstr ""
 
+msgid "Rename pages"
+msgstr "إعادة تسمية الصفحات"
+
+msgid "Rename pages to match their titles"
+msgstr "إعادة تسمية الصفحات لتطابق عناوينها"
+
+msgid "Rename pages whose file name does not match their title. You see every new name first."
+msgstr "أعد تسمية الصفحات التي لا يطابق اسم ملفها عنوانها. سترى كل اسم جديد أولًا."
+
 msgid "Rename succeeded but the sidebar may be out of date — refresh to resync"
 msgstr "نجحت إعادة التسمية لكن الشريط الجانبي قد يكون قديمًا — حدّث لإعادة المزامنة"
 
@@ -5483,6 +5522,9 @@ msgstr "أُعيدت التسمية إلى «{0}»"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "تغيّر إعادة التسمية الملف على القرص والمعرّف الذي يستخدمه الوكلاء لاختيار هذا القالب."
+
+msgid "Renaming…"
+msgstr "جارٍ إعادة التسمية…"
 
 msgid "render error"
 msgstr "خطأ في العرض"
@@ -6639,6 +6681,9 @@ msgstr "اللغة التي يتحدث بها GitQuire؛ ويتبع خيار ا�
 msgid "The list is cut off."
 msgstr ""
 
+msgid "The list of pages could not be loaded."
+msgstr "تعذر تحميل قائمة الصفحات."
+
 msgid "The live wiki changed in the same places. Update the draft first."
 msgstr ""
 
@@ -6659,6 +6704,9 @@ msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
+
+msgid "The pages could not be renamed. Try again in a moment."
+msgstr "تعذرت إعادة تسمية الصفحات. حاول مرة أخرى بعد قليل."
 
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "تغيّر المقطع، لذا لم يعد بالإمكان تطبيق هذا الاقتراح."
@@ -6777,8 +6825,14 @@ msgstr ""
 msgid "There is no address waiting for a code."
 msgstr ""
 
+msgid "These drafts are still open. Publish them first: a draft that changes a renamed page can end in a conflict."
+msgstr "لا تزال هذه المسودات مفتوحة. انشرها أولًا: قد تنتهي المسودة التي تغيّر صفحة أعيدت تسميتها بتعارض."
+
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "تظل هذه الروابط ظاهرة في «الروابط» وليست جزءًا من قائمة انتظار الإصلاح."
+
+msgid "These pages keep their names"
+msgstr "تحتفظ هذه الصفحات بأسمائها"
 
 msgid "Thinking…"
 msgstr "يجري التفكير…"

@@ -117,12 +117,13 @@ export function buildRenameMap(
 ): Map<string, string> {
   const map = new Map<string, string>();
   const collisions: Array<{ existing: string; incoming: string; to: string }> = [];
+  const sourcesByTarget = new Map<string, Set<string>>();
   for (const { from, to } of affectedDocs) {
-    for (const [otherFrom, otherTo] of map) {
-      if (otherFrom !== from && otherTo === to) {
-        collisions.push({ existing: otherFrom, incoming: from, to });
-      }
-    }
+    const previousTarget = map.get(from);
+    if (previousTarget !== undefined) sourcesByTarget.get(previousTarget)?.delete(from);
+    const sources = sourcesByTarget.get(to) ?? new Set<string>();
+    for (const existing of sources) collisions.push({ existing, incoming: from, to });
+    sourcesByTarget.set(to, sources.add(from));
     map.set(from, to);
   }
   if (collisions.length > 0) throw new ManagedRenameCollisionError(collisions);
@@ -157,6 +158,21 @@ function rewriteSupportedLinksForRename(
   };
 }
 
+function pagesLinkedByPath(
+  markdown: string,
+  sourceDocName: string,
+  canonical: CanonicalDocName,
+): ReadonlySet<string> {
+  const linked = new Set<string>();
+  const nothing = '';
+  rewriteSupportedLinksForRename(markdown, sourceDocName, nothing, nothing, (docName) => {
+    const page = canonical(docName);
+    linked.add(page);
+    return page;
+  });
+  return linked;
+}
+
 export function applyRenameMap(
   content: string,
   currentDocName: string,
@@ -170,16 +186,8 @@ export function applyRenameMap(
   let markdown = prependFrontmatter(frontmatterRewrite.markdown, wikiRewrite.markdown);
   let rewrites = frontmatterRewrite.rewrites + wikiRewrite.rewrites;
 
-  let selfRenamedTo: string | undefined;
-  const otherRenames: Array<readonly [string, string]> = [];
-  for (const [from, to] of wikiContext.renames) {
-    if (from === to) continue;
-    if (from === currentDocName) {
-      selfRenamedTo = to;
-    } else {
-      otherRenames.push([from, to] as const);
-    }
-  }
+  const ownNewName = wikiContext.renames.get(currentDocName);
+  const selfRenamedTo = ownNewName === currentDocName ? undefined : ownNewName;
 
   if (selfRenamedTo !== undefined) {
     const selfPass = rewriteSupportedLinksForRename(
@@ -204,9 +212,12 @@ export function applyRenameMap(
   }
 
   const resolutionSourceName = selfRenamedTo ?? currentDocName;
+  const linkedPages = pagesLinkedByPath(markdown, resolutionSourceName, canonical);
 
   const placeholderToFinal = new Map<string, string>();
-  for (const [from, to] of otherRenames) {
+  for (const from of linkedPages) {
+    const to = wikiContext.renames.get(from);
+    if (to === undefined || to === from || from === currentDocName) continue;
     const placeholder = `__OK_RENAME_${randomUUID().replaceAll('-', '')}__`;
     const phase1 = rewriteSupportedLinksForRename(
       markdown,

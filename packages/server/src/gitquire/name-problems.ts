@@ -48,16 +48,21 @@ function comparedName(entry: Named): string {
   return entry.folder ? entry.name : (docNameForPath(entry.name) ?? entry.name);
 }
 
+export function nameForms(name: string): string[] {
+  return [
+    ...new Set([
+      name.normalize('NFC').toLowerCase(),
+      slugifySegment(name, false).normalize('NFC').toLowerCase(),
+    ]),
+  ];
+}
+
 function alikeEntries(siblings: readonly Named[]): Map<Named, Named> {
   const found = new Map<Named, Named>();
   const byForm = new Map<string, Named[]>();
   for (const entry of siblings) {
     const name = comparedName(entry);
-    const forms = new Set([
-      name.normalize('NFC').toLowerCase(),
-      slugifySegment(name, false).normalize('NFC').toLowerCase(),
-    ]);
-    for (const form of forms) {
+    for (const form of nameForms(name)) {
       const others = byForm.get(form) ?? [];
       const twin = others.find(
         (other) =>

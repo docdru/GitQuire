@@ -199,6 +199,9 @@ msgstr "{0, plural, one {# دستاویز میں کوئی مسئلہ نہیں۔}
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, one {پروجیکٹ پالیسی اس آڈٹ سے خراب لنک کا # نتیجہ چھپاتی ہے۔} other {پروجیکٹ پالیسی اس آڈٹ سے خراب لنکس کے # نتائج چھپاتی ہے۔}}"
 
+msgid "{0, plural, one {Rename # page} other {Rename # pages}}"
+msgstr "{0, plural, one {# صفحے کا نام بدلیں} other {# صفحات کے نام بدلیں}}"
+
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
@@ -216,6 +219,9 @@ msgstr ""
 
 msgid "{0} is over {destination}."
 msgstr "{0} {destination} کے اوپر ہے۔"
+
+msgid "{0} of {1} selected"
+msgstr "{1} میں سے {0} منتخب"
 
 msgid "{0} pages"
 msgstr ""
@@ -237,6 +243,9 @@ msgstr "{0} پہلے ہی حذف ہو چکا تھا۔"
 
 msgid "{0} was not moved."
 msgstr "{0} منتقل نہیں کیا گیا۔"
+
+msgid "{0}: “{1}” is taken by {2}"
+msgstr "{0}: “{1}” نام {2} کے پاس ہے"
 
 msgid "{0}d ago"
 msgstr "{0} دن پہلے"
@@ -470,6 +479,9 @@ msgstr "{propertyCount, plural, one {# خصوصیت} other {# خصوصیات}}"
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "{propPanelDescriptorLabel} کی خصوصیات"
 
+msgid "{renamed, plural, one {Renamed # page} other {Renamed # pages}}"
+msgstr "{renamed, plural, one {# صفحے کا نام بدل دیا گیا} other {# صفحات کے نام بدل دیے گئے}}"
+
 msgid "{resolvedCount} resolved"
 msgstr "{resolvedCount} حل شدہ"
 
@@ -484,6 +496,9 @@ msgstr "{settingsDescriptorLabel} کی خصوصیات"
 
 msgid "{shown, plural, one {# item} other {# items}}"
 msgstr ""
+
+msgid "{skipped, plural, one {# page was skipped because it changed in the meantime} other {# pages were skipped because they changed in the meantime}}"
+msgstr "{skipped, plural, one {# صفحہ چھوڑ دیا گیا کیونکہ وہ اس دوران بدل گیا} other {# صفحات چھوڑ دیے گئے کیونکہ وہ اس دوران بدل گئے}}"
 
 msgid "{slot} color — {0}"
 msgstr "{slot} رنگ — {0}"
@@ -1002,6 +1017,9 @@ msgstr "اور مزید {hidden}"
 
 msgid "and {moreAttendees} more"
 msgstr ""
+
+msgid "Another page in the folder has the same name or one that is too alike."
+msgstr "فولڈر کے کسی اور صفحے کا نام یہی ہے یا بہت ملتا جلتا ہے۔"
 
 msgid "Another program is using Git here — wait for it to finish, then sync again (it holds .git/index.lock)"
 msgstr "کوئی دوسرا پروگرام یہاں Git استعمال کر رہا ہے — اس کے مکمل ہونے کا انتظار کریں، پھر دوبارہ مطابقت پذیری کریں (وہ .git/index.lock روکے ہوئے ہے)"
@@ -1635,6 +1653,9 @@ msgstr "کمٹس خودکار طور پر ہوتے ہیں"
 
 msgid "Community"
 msgstr "کمیونٹی"
+
+msgid "Comparing names and titles"
+msgstr "ناموں اور عنوانات کا موازنہ ہو رہا ہے"
 
 msgid "Competitor research"
 msgstr "حریفوں کی تحقیق"
@@ -2726,6 +2747,9 @@ msgstr "ہر دستاویز"
 msgid "Every open action item in the wiki, by person."
 msgstr ""
 
+msgid "Every page is already named like its title."
+msgstr "ہر صفحے کا نام پہلے ہی اس کے عنوان جیسا ہے۔"
+
 msgid "Everyone"
 msgstr ""
 
@@ -2758,6 +2782,9 @@ msgstr "خارج شدہ فائل {identity}۔ حوالہ پر جائیں۔"
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "خارج شدہ تصویر {identity}۔ حوالہ پر جائیں۔"
+
+msgid "Existing pages"
+msgstr "موجودہ صفحات"
 
 msgid "Exit full screen"
 msgstr ""
@@ -3758,6 +3785,9 @@ msgstr "منسلک تھیم فائلوں کی معاونت نہیں ہے"
 
 msgid "Links"
 msgstr "لنکس"
+
+msgid "Links are updated and old addresses in the wiki keep working. Links from elsewhere to a file on the Git host stop working. Folders keep their names."
+msgstr "لنک اپ ڈیٹ ہو جاتے ہیں اور ویکی کے پرانے پتے کام کرتے رہتے ہیں۔ Git ہوسٹ کی فائل پر باہر سے آنے والے لنک کام کرنا بند کر دیتے ہیں۔ فولڈروں کے نام وہی رہتے ہیں۔"
 
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
@@ -5466,6 +5496,15 @@ msgstr "{keyName} کا نام بدلیں"
 msgid "Rename draft"
 msgstr ""
 
+msgid "Rename pages"
+msgstr "صفحات کے نام بدلیں"
+
+msgid "Rename pages to match their titles"
+msgstr "صفحات کے نام عنوانات کے مطابق بدلیں"
+
+msgid "Rename pages whose file name does not match their title. You see every new name first."
+msgstr "ان صفحات کے نام بدلیں جن کی فائل کا نام عنوان سے نہیں ملتا۔ آپ پہلے ہر نیا نام دیکھیں گے۔"
+
 msgid "Rename succeeded but the sidebar may be out of date — refresh to resync"
 msgstr "نام بدل گیا مگر سائیڈ بار پرانا ہو سکتا ہے — دوبارہ مطابقت کے لیے تازہ کریں"
 
@@ -5483,6 +5522,9 @@ msgstr "نام بدل کر “{0}” کر دیا گیا"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "نام بدلنے سے ڈسک پر فائل اور وہ شناخت بدل جاتی ہے جو ایجنٹس یہ ٹیمپلیٹ منتخب کرنے کے لیے استعمال کرتے ہیں۔"
+
+msgid "Renaming…"
+msgstr "نام بدلے جا رہے ہیں…"
 
 msgid "render error"
 msgstr "رینڈر کی خرابی"
@@ -6639,6 +6681,9 @@ msgstr "وہ زبان جو GitQuire بولتا ہے؛ سسٹم آپ کے آپر�
 msgid "The list is cut off."
 msgstr ""
 
+msgid "The list of pages could not be loaded."
+msgstr "صفحات کی فہرست لوڈ نہیں ہو سکی۔"
+
 msgid "The live wiki changed in the same places. Update the draft first."
 msgstr ""
 
@@ -6659,6 +6704,9 @@ msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
+
+msgid "The pages could not be renamed. Try again in a moment."
+msgstr "صفحات کے نام نہیں بدلے جا سکے۔ تھوڑی دیر میں دوبارہ کوشش کریں۔"
 
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "حصہ بدل گیا ہے، اس لیے یہ تجویز اب لاگو نہیں ہو سکتی۔"
@@ -6777,8 +6825,14 @@ msgstr ""
 msgid "There is no address waiting for a code."
 msgstr ""
 
+msgid "These drafts are still open. Publish them first: a draft that changes a renamed page can end in a conflict."
+msgstr "یہ مسودے ابھی کھلے ہیں۔ پہلے انہیں شائع کریں: نام بدلے گئے صفحے کو بدلنے والا مسودہ تصادم پر ختم ہو سکتا ہے۔"
+
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "یہ لنکس، لنکس پینل میں نظر آتے رہتے ہیں اور مرمت کی قطار کا حصہ نہیں ہیں۔"
+
+msgid "These pages keep their names"
+msgstr "ان صفحات کے نام وہی رہیں گے"
 
 msgid "Thinking…"
 msgstr "سوچا جا رہا ہے…"

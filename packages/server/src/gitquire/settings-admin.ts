@@ -24,6 +24,10 @@ export function setAdminResolver(next: AdminResolver | undefined): void {
   resolver = next;
 }
 
+export function mayChangeWikiSettings(req: IncomingMessage): boolean {
+  return resolver === undefined || resolver(req);
+}
+
 interface AuthPayloadLike {
   documentName: string;
   context: unknown;

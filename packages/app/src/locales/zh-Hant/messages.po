@@ -199,6 +199,9 @@ msgstr "{0, plural, other {# 份文件都沒有問題。}}"
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, other {專案政策從此次稽核中隱藏了 # 個失效連結問題。}}"
 
+msgid "{0, plural, one {Rename # page} other {Rename # pages}}"
+msgstr "{0, plural, other {重新命名 # 個頁面}}"
+
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
@@ -216,6 +219,9 @@ msgstr ""
 
 msgid "{0} is over {destination}."
 msgstr "{0} 位於 {destination} 上方。"
+
+msgid "{0} of {1} selected"
+msgstr "已選取 {0} 個，共 {1} 個"
 
 msgid "{0} pages"
 msgstr ""
@@ -237,6 +243,9 @@ msgstr "{0} 已經被刪除了。"
 
 msgid "{0} was not moved."
 msgstr "未移動 {0}。"
+
+msgid "{0}: “{1}” is taken by {2}"
+msgstr "{0}：「{1}」已被 {2} 使用"
 
 msgid "{0}d ago"
 msgstr "{0} 天前"
@@ -470,6 +479,9 @@ msgstr "{propertyCount, plural, other {# 項屬性}}"
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "{propPanelDescriptorLabel} 屬性"
 
+msgid "{renamed, plural, one {Renamed # page} other {Renamed # pages}}"
+msgstr "{renamed, plural, other {已重新命名 # 個頁面}}"
+
 msgid "{resolvedCount} resolved"
 msgstr "{resolvedCount} 個已解決"
 
@@ -484,6 +496,9 @@ msgstr "{settingsDescriptorLabel} 屬性"
 
 msgid "{shown, plural, one {# item} other {# items}}"
 msgstr ""
+
+msgid "{skipped, plural, one {# page was skipped because it changed in the meantime} other {# pages were skipped because they changed in the meantime}}"
+msgstr "{skipped, plural, other {已略過 # 個頁面，因為它們在這段期間有變更}}"
 
 msgid "{slot} color — {0}"
 msgstr "{slot} 色彩 — {0}"
@@ -1002,6 +1017,9 @@ msgstr "還有 {hidden} 個"
 
 msgid "and {moreAttendees} more"
 msgstr ""
+
+msgid "Another page in the folder has the same name or one that is too alike."
+msgstr "資料夾中的另一個頁面有相同或過於相似的名稱。"
 
 msgid "Another program is using Git here — wait for it to finish, then sync again (it holds .git/index.lock)"
 msgstr "另一個程式正在這裡使用 Git——等它完成後再同步一次（它佔用著 .git/index.lock）"
@@ -1635,6 +1653,9 @@ msgstr "提交會自動進行"
 
 msgid "Community"
 msgstr "社群"
+
+msgid "Comparing names and titles"
+msgstr "正在比較名稱與標題"
 
 msgid "Competitor research"
 msgstr "競品研究"
@@ -2726,6 +2747,9 @@ msgstr "所有文件"
 msgid "Every open action item in the wiki, by person."
 msgstr ""
 
+msgid "Every page is already named like its title."
+msgstr "每個頁面的名稱都已與標題一致。"
+
 msgid "Everyone"
 msgstr ""
 
@@ -2758,6 +2782,9 @@ msgstr "已排除的檔案 {identity}。前往引用位置。"
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "已排除的圖片 {identity}。前往引用位置。"
+
+msgid "Existing pages"
+msgstr "現有頁面"
 
 msgid "Exit full screen"
 msgstr ""
@@ -3758,6 +3785,9 @@ msgstr "不支援連結的主題檔案"
 
 msgid "Links"
 msgstr "連結"
+
+msgid "Links are updated and old addresses in the wiki keep working. Links from elsewhere to a file on the Git host stop working. Folders keep their names."
+msgstr "連結會更新，維基中的舊位址仍然有效。從別處指向 Git 代管平台上檔案的連結將失效。資料夾保留原名稱。"
 
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
@@ -5466,6 +5496,15 @@ msgstr "重新命名 {keyName}"
 msgid "Rename draft"
 msgstr ""
 
+msgid "Rename pages"
+msgstr "重新命名頁面"
+
+msgid "Rename pages to match their titles"
+msgstr "依標題重新命名頁面"
+
+msgid "Rename pages whose file name does not match their title. You see every new name first."
+msgstr "重新命名檔案名稱與標題不一致的頁面。你會先看到每個新名稱。"
+
 msgid "Rename succeeded but the sidebar may be out of date — refresh to resync"
 msgstr "重新命名成功，但側邊欄可能不是最新的——請重新整理以重新同步"
 
@@ -5483,6 +5522,9 @@ msgstr "已重新命名為「{0}」"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "重新命名會改變磁碟上的檔案，以及代理挑選這個範本時使用的 id。"
+
+msgid "Renaming…"
+msgstr "正在重新命名…"
 
 msgid "render error"
 msgstr "算繪錯誤"
@@ -6639,6 +6681,9 @@ msgstr "GitQuire 使用的語言；「跟隨系統」會跟隨你的作業系統
 msgid "The list is cut off."
 msgstr ""
 
+msgid "The list of pages could not be loaded."
+msgstr "無法載入頁面清單。"
+
 msgid "The live wiki changed in the same places. Update the draft first."
 msgstr ""
 
@@ -6659,6 +6704,9 @@ msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
+
+msgid "The pages could not be renamed. Try again in a moment."
+msgstr "無法重新命名頁面。請稍後再試。"
 
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "該段落已變更，因此無法再套用此建議。"
@@ -6777,8 +6825,14 @@ msgstr ""
 msgid "There is no address waiting for a code."
 msgstr ""
 
+msgid "These drafts are still open. Publish them first: a draft that changes a renamed page can end in a conflict."
+msgstr "這些草稿仍未關閉。請先發布它們：變更了已重新命名頁面的草稿可能會產生衝突。"
+
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "這些連結仍會顯示在「連結」中，但不屬於修復佇列。"
+
+msgid "These pages keep their names"
+msgstr "這些頁面保留原名稱"
 
 msgid "Thinking…"
 msgstr "思考中…"

@@ -199,6 +199,9 @@ msgstr "{0, plural, other {Tidak ada masalah di # dokumen.}}"
 msgid "{0, plural, one {Project policy hides # broken-link finding from this audit.} other {Project policy hides # broken-link findings from this audit.}}"
 msgstr "{0, plural, other {Kebijakan proyek menyembunyikan # temuan tautan rusak dari audit ini.}}"
 
+msgid "{0, plural, one {Rename # page} other {Rename # pages}}"
+msgstr "{0, plural, other {Ganti nama # halaman}}"
+
 msgid "{0, plural, one {The live wiki changed since this draft started (# page updated).} other {The live wiki changed since this draft started (# pages updated).}}"
 msgstr ""
 
@@ -216,6 +219,9 @@ msgstr ""
 
 msgid "{0} is over {destination}."
 msgstr "{0} berada di atas {destination}."
+
+msgid "{0} of {1} selected"
+msgstr "{0} dari {1} dipilih"
 
 msgid "{0} pages"
 msgstr ""
@@ -237,6 +243,9 @@ msgstr "{0} sudah dihapus."
 
 msgid "{0} was not moved."
 msgstr "{0} tidak dipindahkan."
+
+msgid "{0}: “{1}” is taken by {2}"
+msgstr "{0}: “{1}” sudah dipakai oleh {2}"
 
 msgid "{0}d ago"
 msgstr "{0} hr lalu"
@@ -470,6 +479,9 @@ msgstr "{propertyCount, plural, other {# properti}}"
 msgid "{propPanelDescriptorLabel} Properties"
 msgstr "Properti {propPanelDescriptorLabel}"
 
+msgid "{renamed, plural, one {Renamed # page} other {Renamed # pages}}"
+msgstr "{renamed, plural, other {# halaman diganti namanya}}"
+
 msgid "{resolvedCount} resolved"
 msgstr "{resolvedCount} selesai"
 
@@ -484,6 +496,9 @@ msgstr "Properti {settingsDescriptorLabel}"
 
 msgid "{shown, plural, one {# item} other {# items}}"
 msgstr ""
+
+msgid "{skipped, plural, one {# page was skipped because it changed in the meantime} other {# pages were skipped because they changed in the meantime}}"
+msgstr "{skipped, plural, other {# halaman dilewati karena berubah sementara itu}}"
 
 msgid "{slot} color — {0}"
 msgstr "Warna {slot} — {0}"
@@ -998,6 +1013,9 @@ msgstr "Dan {hidden} lagi"
 
 msgid "and {moreAttendees} more"
 msgstr ""
+
+msgid "Another page in the folder has the same name or one that is too alike."
+msgstr "Halaman lain di folder ini memiliki nama yang sama atau terlalu mirip."
 
 msgid "Another program is using Git here — wait for it to finish, then sync again (it holds .git/index.lock)"
 msgstr "Program lain sedang memakai Git di sini — tunggu sampai selesai, lalu sinkronkan lagi (program itu menahan .git/index.lock)"
@@ -1631,6 +1649,9 @@ msgstr "Commit terjadi otomatis"
 
 msgid "Community"
 msgstr "Komunitas"
+
+msgid "Comparing names and titles"
+msgstr "Membandingkan nama dan judul"
 
 msgid "Competitor research"
 msgstr "Riset pesaing"
@@ -2722,6 +2743,9 @@ msgstr "semua dokumen"
 msgid "Every open action item in the wiki, by person."
 msgstr ""
 
+msgid "Every page is already named like its title."
+msgstr "Semua halaman sudah dinamai sesuai judulnya."
+
 msgid "Everyone"
 msgstr ""
 
@@ -2754,6 +2778,9 @@ msgstr "File {identity} dikecualikan. Buka referensi."
 
 msgid "Excluded image {identity}. Go to reference."
 msgstr "Gambar {identity} dikecualikan. Buka referensi."
+
+msgid "Existing pages"
+msgstr "Halaman yang sudah ada"
 
 msgid "Exit full screen"
 msgstr ""
@@ -3754,6 +3781,9 @@ msgstr "Berkas tema tertaut tidak didukung"
 
 msgid "Links"
 msgstr "Tautan"
+
+msgid "Links are updated and old addresses in the wiki keep working. Links from elsewhere to a file on the Git host stop working. Folders keep their names."
+msgstr "Tautan diperbarui dan alamat lama di wiki tetap berfungsi. Tautan dari luar ke file di host Git berhenti berfungsi. Folder tetap memakai namanya."
 
 msgid "Links to pages that do not exist. Choose a page to open it and fix the link there."
 msgstr ""
@@ -5462,6 +5492,15 @@ msgstr "Ganti nama {keyName}"
 msgid "Rename draft"
 msgstr ""
 
+msgid "Rename pages"
+msgstr "Ganti nama halaman"
+
+msgid "Rename pages to match their titles"
+msgstr "Ganti nama halaman agar sesuai judul"
+
+msgid "Rename pages whose file name does not match their title. You see every new name first."
+msgstr "Ganti nama halaman yang nama filenya tidak sesuai dengan judulnya. Anda melihat setiap nama baru terlebih dahulu."
+
 msgid "Rename succeeded but the sidebar may be out of date — refresh to resync"
 msgstr "Penggantian nama berhasil tetapi bilah sisi mungkin tidak mutakhir — segarkan untuk menyinkronkan ulang"
 
@@ -5479,6 +5518,9 @@ msgstr "Nama diganti menjadi “{0}”"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "Mengganti nama mengubah berkas di disk dan id yang dipakai agen untuk memilih templat ini."
+
+msgid "Renaming…"
+msgstr "Mengganti nama…"
 
 msgid "render error"
 msgstr "galat render"
@@ -6635,6 +6677,9 @@ msgstr "Bahasa yang digunakan GitQuire; Sistem mengikuti sistem operasi Anda. Ca
 msgid "The list is cut off."
 msgstr ""
 
+msgid "The list of pages could not be loaded."
+msgstr "Daftar halaman tidak dapat dimuat."
+
 msgid "The live wiki changed in the same places. Update the draft first."
 msgstr ""
 
@@ -6655,6 +6700,9 @@ msgstr ""
 
 msgid "The page was created, but the view couldn't be written into it."
 msgstr ""
+
+msgid "The pages could not be renamed. Try again in a moment."
+msgstr "Nama halaman tidak dapat diganti. Coba lagi sebentar lagi."
 
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "Bagian ini sudah berubah, jadi usulan ini tidak dapat diterapkan lagi."
@@ -6773,8 +6821,14 @@ msgstr ""
 msgid "There is no address waiting for a code."
 msgstr ""
 
+msgid "These drafts are still open. Publish them first: a draft that changes a renamed page can end in a conflict."
+msgstr "Draf ini masih terbuka. Terbitkan dulu: draf yang mengubah halaman yang diganti namanya dapat berakhir dengan konflik."
+
 msgid "These links remain visible in Links and are not part of the repair queue."
 msgstr "Tautan ini tetap terlihat di Tautan dan bukan bagian dari antrean perbaikan."
+
+msgid "These pages keep their names"
+msgstr "Halaman ini tetap memakai namanya"
 
 msgid "Thinking…"
 msgstr "Berpikir…"

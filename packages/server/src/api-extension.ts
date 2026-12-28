@@ -215,6 +215,7 @@ import {
   type MissingHeadingLinks,
 } from './gitquire/agent-heading-links.ts';
 import type { GitMoveLinkRewriter, GitPageRenamesResult } from './gitquire/git-heading-renames.ts';
+import { renameInGitIndex } from './gitquire/git-index-renames.ts';
 import { findNameClash, projectNamingRule } from './gitquire/naming.ts';
 import {
   AGENT_SESSION_CAPACITY_DETAIL,
@@ -252,6 +253,7 @@ import { withValidation } from './http/request-validation.ts';
 import { successResponse } from './http/success-response.ts';
 import { createSyncRoutes } from './http/sync-routes.ts';
 import { createSystemActionsRoutes } from './http/system-actions-routes.ts';
+import { createTitleRenameRoutes } from './http/title-rename-routes.ts';
 import { createWorkspaceToolsRoutes } from './http/workspace-tools-routes.ts';
 import {
   buildIngressPolicy,
@@ -1218,6 +1220,26 @@ export async function renameTrackedPathInGit(
       if (partialStateMutation) throw err;
       log.warn({ err }, '[renameTrackedPathInGit] git mv failed, falling back to fs rename');
       return false;
+    }
+  });
+}
+
+async function renameManyPaths(
+  projectDir: string | undefined,
+  moves: readonly { source: string; destination: string }[],
+): Promise<void> {
+  for (const { source, destination } of moves) renamePathOnDisk(source, destination);
+  if (projectDir === undefined) return;
+  const inIndex = moves.flatMap(({ source, destination }) => {
+    const from = toGitRelativePath(projectDir, source);
+    const to = toGitRelativePath(projectDir, destination);
+    return from && to ? [{ from, to }] : [];
+  });
+  await withParentLock(async () => {
+    try {
+      await renameInGitIndex(projectDir, inIndex);
+    } catch (err) {
+      log.warn({ err }, '[renameManyPaths] index update failed, the files are renamed on disk');
     }
   });
 }
@@ -3309,6 +3331,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     kind: ContentEntryKind,
     options?: {
       retitle?: (content: string) => string;
+      moves?: readonly { fromPath: string; toPath: string }[];
       actor?: {
         writerId: string;
         displayName: string;
@@ -3340,26 +3363,28 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             throw new BacklinkIndexRequiredError();
           }
 
+          const moves = options?.moves ?? [{ fromPath, toPath }];
           const sourcePathRoot = resolveContentEntryPath(contentDir, kind, fromPath);
           const destinationPathRoot = resolveContentEntryPath(contentDir, kind, toPath);
           if (sourcePathRoot === destinationPathRoot) {
             return { renamed: [], renamedAssets: [], rewrittenDocs: [] };
           }
-          if (!existsSync(sourcePathRoot)) {
-            throw new ManagedRenameSourceNotFoundError(kind);
-          }
-          if (
-            existsSync(destinationPathRoot) &&
-            !isCaseOnlySelfCollision(sourcePathRoot, destinationPathRoot)
-          ) {
-            throw new ManagedRenameDestinationExistsError();
-          }
-          const sourceStat = statSync(sourcePathRoot);
-          if (
-            (kind === 'file' && !sourceStat.isFile()) ||
-            (kind === 'folder' && !sourceStat.isDirectory())
-          ) {
-            throw new ManagedRenameSourceTypeMismatchError(kind);
+          for (const move of moves) {
+            const source = resolveContentEntryPath(contentDir, kind, move.fromPath);
+            const destination = resolveContentEntryPath(contentDir, kind, move.toPath);
+            if (!existsSync(source)) {
+              throw new ManagedRenameSourceNotFoundError(kind);
+            }
+            if (existsSync(destination) && !isCaseOnlySelfCollision(source, destination)) {
+              throw new ManagedRenameDestinationExistsError();
+            }
+            const sourceStat = statSync(source);
+            if (
+              (kind === 'file' && !sourceStat.isFile()) ||
+              (kind === 'folder' && !sourceStat.isDirectory())
+            ) {
+              throw new ManagedRenameSourceTypeMismatchError(kind);
+            }
           }
           if (kind === 'folder') {
             assertProjectContentSubtree(sourcePathRoot, contentDir);
@@ -3371,19 +3396,16 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
               : [];
           span.setAttribute('rename.affected_assets', renamedAssets.length);
 
-          const affectedDocNames =
+          const affectedDocs: Array<{ from: string; to: string }> =
             kind === 'file'
-              ? [docNameForFileOperationPath(contentDir, fromPath)]
-              : listManagedDocNamesUnderFolderFromDisk(sourcePathRoot);
-          const affectedDocs: Array<{ from: string; to: string }> = affectedDocNames.map(
-            (docName) => ({
-              from: docName,
-              to:
-                kind === 'file'
-                  ? docNameForFileOperationPath(contentDir, toPath)
-                  : remapDocNameForRename(docName, kind, fromPath, toPath),
-            }),
-          );
+              ? moves.map((move) => ({
+                  from: docNameForFileOperationPath(contentDir, move.fromPath),
+                  to: docNameForFileOperationPath(contentDir, move.toPath),
+                }))
+              : listManagedDocNamesUnderFolderFromDisk(sourcePathRoot).map((docName) => ({
+                  from: docName,
+                  to: remapDocNameForRename(docName, kind, fromPath, toPath),
+                }));
           span.setAttribute('rename.affected_docs', affectedDocs.length);
 
           if (affectedDocs.length === 0) {
@@ -3634,16 +3656,19 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
               }
             }
 
-            const rootSourcePath = resolveContentEntryPath(contentDir, kind, fromPath);
-            const rootDestinationPath = resolveContentEntryPath(contentDir, kind, toPath);
             const acceptedMoves = affectedDocs.map(({ to }) => captureNamespaceMove?.(to));
-            const renamedWithGit = await renameTrackedPathInGit(
-              projectDir,
-              rootSourcePath,
-              rootDestinationPath,
-            );
-            if (!renamedWithGit) {
-              renamePathOnDisk(rootSourcePath, rootDestinationPath);
+            const pathMoves = moves.map((move) => ({
+              source: resolveContentEntryPath(contentDir, kind, move.fromPath),
+              destination: resolveContentEntryPath(contentDir, kind, move.toPath),
+            }));
+            if (pathMoves.length > 1) {
+              await renameManyPaths(projectDir, pathMoves);
+            } else {
+              for (const { source, destination } of pathMoves) {
+                if (!(await renameTrackedPathInGit(projectDir, source, destination))) {
+                  renamePathOnDisk(source, destination);
+                }
+              }
             }
             for (const acceptMove of acceptedMoves) acceptMove?.();
             if (kind === 'folder') {
@@ -3682,9 +3707,12 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
               span.setAttribute('rename.entries_appended', entriesAppended);
             });
 
-            const explicitDestExt: string | null =
-              kind === 'file' && isSupportedDocFile(toPath) ? extname(toPath) : null;
-            for (const { from, to } of affectedDocs) {
+            for (const [index, { from, to }] of affectedDocs.entries()) {
+              const destination = kind === 'file' ? moves[index]?.toPath : undefined;
+              const explicitDestExt =
+                destination !== undefined && isSupportedDocFile(destination)
+                  ? extname(destination)
+                  : null;
               const sourceExt = isSupportedDocFile(from) ? extname(from) : getDocExtension(from);
               forgetDocExtension(from);
               registerDocExtension(to, explicitDestExt ?? sourceExt);
@@ -5104,6 +5132,18 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     _performHeadingRename,
     isValidRelativeContentPath,
   });
+  const titleRenameRoutes = createTitleRenameRoutes({
+    contentDir,
+    projectDir,
+    conflicts,
+    getPrincipal,
+    getFileIndex,
+    isExcluded: isDocNameContentExcluded,
+    commitOkArtifactWrite,
+    toManagedRenamePublicError,
+    attributeRenameWriteToActor,
+    _performManagedRenameForDocs,
+  });
   const systemActionsRoutes = createSystemActionsRoutes({
     checkLocalOpSecurity,
   });
@@ -5230,6 +5270,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     gitRoutes,
     localOpRoutes,
     fileOpsRoutes,
+    titleRenameRoutes,
     systemActionsRoutes,
     folderTemplateRoutes,
   ];

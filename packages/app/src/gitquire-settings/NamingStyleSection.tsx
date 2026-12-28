@@ -1,8 +1,10 @@
 import { humanFormat } from '@gitquire/core/config/errors';
 import { NAMING_RULES, type NamingRule } from '@gitquire/core/gitquire/naming';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { useState } from 'react';
 import { toast } from 'sonner';
 import { SettingsSectionHeader } from '@/components/settings/SettingsSectionHeader';
+import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -11,12 +13,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { RenamePagesDialog } from '@/gitquire-names/RenamePagesDialog';
 import { useConfigContext } from '@/lib/config-provider';
 import { setNamingRule, useNamingRule } from '@/lib/gitquire/naming';
 
 export function NamingStyleSection() {
   const { t } = useLingui();
   const { projectConfig, projectSynced, projectBinding } = useConfigContext();
+  const [renamingPages, setRenamingPages] = useState(false);
   const inUse = useNamingRule();
   const ready = projectSynced && projectBinding !== null;
   const current = projectConfig?.naming?.style ?? inUse;
@@ -92,7 +96,31 @@ export function NamingStyleSection() {
             </SelectContent>
           </Select>
         </div>
+        {current !== 'off' && (
+          <div className="flex items-center justify-between gap-3 border-t px-3 py-3">
+            <div className="min-w-0">
+              <p className="text-sm font-medium">
+                <Trans>Existing pages</Trans>
+              </p>
+              <p className="text-1sm text-muted-foreground">
+                <Trans>
+                  Rename pages whose file name does not match their title. You see every new name
+                  first.
+                </Trans>
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              className="shrink-0"
+              onClick={() => setRenamingPages(true)}
+              data-testid="settings-rename-pages"
+            >
+              <Trans>Rename pages</Trans>
+            </Button>
+          </div>
+        )}
       </div>
+      {renamingPages && <RenamePagesDialog onClose={() => setRenamingPages(false)} />}
     </section>
   );
 }
