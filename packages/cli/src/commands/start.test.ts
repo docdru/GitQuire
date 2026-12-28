@@ -532,6 +532,8 @@ describe('bootStartServer (integration)', () => {
         false,
       );
     } finally {
+      await booted?.destroy();
+      booted = null;
       if (prevHome === undefined) delete process.env.HOME;
       else process.env.HOME = prevHome;
       rmSync(home, { recursive: true, force: true });
