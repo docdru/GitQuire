@@ -465,54 +465,6 @@ export const ConfigSchema = z.looseObject({
             .default(true),
         })
         .default({ autoOpen: true }),
-      sidebar: z
-        .looseObject({
-          showHiddenFiles: z
-            .boolean()
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                'Show dot-prefixed entries (e.g. .gitquire/, .okignore) in the file tree. Per-machine (project-local) — not shared with collaborators.',
-            })
-            .default(false),
-          showOnlyMarkdownFiles: z
-            .boolean()
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                'Show only markdown documents (.md/.mdx) and folders in the file tree, hiding other file types from view. View-only: hidden files stay on disk and remain reachable via links and search. Per-machine (project-local) — not shared with collaborators.',
-            })
-            .default(false),
-          showAssetFolders: z
-            .boolean()
-            .register(fieldRegistry, {
-              scope: 'user',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'user',
-              description:
-                "Show asset folders in the file tree: the folders where uploads are stored, as set by content.attachmentFolderPath, and any folder named like the default '<page>.assets'. Off by default, so the tree shows pages. A folder that contains a page is always shown. View-only: files in hidden folders stay reachable via links and search. A personal preference (user scope).",
-            })
-            .default(false),
-          showOkFolders: z
-            .boolean()
-            .register(fieldRegistry, {
-              scope: 'project-local',
-              agentSettable: false,
-              reload: 'live',
-              defaultScope: 'project-local',
-              description:
-                'Show .gitquire folders (skills, templates, and other GitQuire-managed state) in the file tree as read-only entries. .gitquire/worktrees and .gitquire/local never appear. Per-machine (project-local) — not shared with collaborators.',
-            })
-            .default(false),
-        })
-        .optional(),
     })
     .default({ preview: { autoOpen: true } }),
   editor: z

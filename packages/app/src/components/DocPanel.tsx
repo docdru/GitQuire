@@ -2,7 +2,15 @@
 
 import { t } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { AlertTriangle, Clock, Link2, ListTree, MessagesSquare, Network } from 'lucide-react';
+import {
+  AlertTriangle,
+  Clock,
+  Link2,
+  ListTree,
+  MessagesSquare,
+  Network,
+  Paperclip,
+} from 'lucide-react';
 import { lazy, Suspense, useEffect } from 'react';
 import { LinksPanel } from '@/components/LinksPanel';
 import { OutlinePanel } from '@/components/OutlinePanel';
@@ -17,14 +25,23 @@ import { useDocLintConfig } from '@/editor/lint-config-client';
 import { useDocDiagnostics } from '@/editor/useDocDiagnostics';
 import { useDocLinkFindings } from '@/editor/validation-audit-client';
 import { CommentsPanel, useOpenThreadCount } from '@/gitquire-comments/CommentPanel';
+import { FilesPanel } from '@/gitquire-files/FilesPanel';
 import { cn } from '@/lib/utils';
 import { type DocProblemCounts, patchDocValidationSource } from '@/lib/validation-store';
 
-export type PanelTab = 'outline' | 'links' | 'comments' | 'graph' | 'timeline' | 'problems';
+export type PanelTab =
+  | 'outline'
+  | 'links'
+  | 'files'
+  | 'comments'
+  | 'graph'
+  | 'timeline'
+  | 'problems';
 
 export const TABS: { id: PanelTab; icon: typeof ListTree }[] = [
   { id: 'outline', icon: ListTree },
   { id: 'links', icon: Link2 },
+  { id: 'files', icon: Paperclip },
   { id: 'comments', icon: MessagesSquare },
   { id: 'graph', icon: Network },
   { id: 'timeline', icon: Clock },
@@ -44,6 +61,7 @@ function countsOf(diagnostics: readonly { severity: string }[]): DocProblemCount
 function tabLabel(id: PanelTab): string {
   if (id === 'outline') return t`Outline`;
   if (id === 'links') return t`Links`;
+  if (id === 'files') return t`Files`;
   if (id === 'comments') return t`Comments`;
   if (id === 'graph') return t`Graph`;
   if (id === 'problems') return t`Problems`;
@@ -166,11 +184,10 @@ export function DocPanel({
           />
         )}
         {effectiveTab === 'links' && (
-          <LinksPanel
-            docName={docName}
-            onDestinationRequested={onDestinationRequested}
-            onDestinationComplete={onDestinationComplete}
-          />
+          <LinksPanel docName={docName} onDestinationRequested={onDestinationRequested} />
+        )}
+        {effectiveTab === 'files' && (
+          <FilesPanel docName={docName} onDestinationComplete={onDestinationComplete} />
         )}
         {effectiveTab === 'comments' && (
           <CommentsPanel docName={docName} onNavigated={onDestinationComplete} />

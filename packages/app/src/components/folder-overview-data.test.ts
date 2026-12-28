@@ -124,4 +124,19 @@ describe('buildFolderOverviewData', () => {
       },
     ]);
   });
+
+  test('lists loose files after the pages, without deeper or hidden ones', () => {
+    const data = buildFolderOverviewData('docs', {
+      pages: new Set(['docs/zebra']),
+      pageTitles: new Map(),
+      pageMeta: new Map(),
+      folderPaths: new Set(['docs/sub']),
+      otherFiles: ['docs/plan.pdf', 'docs/.keep', 'docs/sub/deep.pdf', 'root.pdf'],
+    });
+    expect(data.children.map(({ kind, name }) => [kind, name])).toEqual([
+      ['folder', 'sub'],
+      ['file', 'zebra'],
+      ['other-file', 'plan.pdf'],
+    ]);
+  });
 });

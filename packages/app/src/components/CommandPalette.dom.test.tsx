@@ -617,14 +617,9 @@ describe('Cmd+K menu-parity backfill', () => {
       id: 'toggle-show-ok-folders',
     },
     {
-      testid: 'command-palette-toggle-show-asset-folders',
-      query: 'asset folders',
-      id: 'toggle-show-asset-folders',
-    },
-    {
-      testid: 'command-palette-toggle-show-only-markdown-files',
-      query: 'only markdown',
-      id: 'toggle-show-only-markdown-files',
+      testid: 'command-palette-toggle-show-other-files',
+      query: 'other files',
+      id: 'toggle-show-other-files',
     },
     { testid: 'command-palette-expand-all-tree', query: 'expand all', id: 'expand-all-tree' },
     { testid: 'command-palette-collapse-all-tree', query: 'collapse all', id: 'collapse-all-tree' },

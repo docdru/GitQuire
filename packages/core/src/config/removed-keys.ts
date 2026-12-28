@@ -11,6 +11,9 @@ export interface RemovedKey {
 const migrateHint = (): string =>
   `Run \`${currentCliCommandName()} config migrate\` to strip the obsolete key automatically, or remove it by hand.`;
 
+const SESSION_TREE_VIEW =
+  'The file tree shows pages and folders; other files, hidden files and .gitquire folders are switched on in the sidebar and stay on until the page is reloaded.';
+
 export const REMOVED_KEYS: readonly RemovedKey[] = [
   {
     path: ['agents'],
@@ -272,7 +275,37 @@ export const REMOVED_KEYS: readonly RemovedKey[] = [
     get redirect() {
       return [
         'appearance.sidebar.showAllFiles has been removed.',
-        'The sidebar lists every file on disk by default; dot-prefixed entries are gated by appearance.sidebar.showHiddenFiles, and appearance.sidebar.showOnlyMarkdownFiles scopes the tree down to markdown documents as a per-machine view preference.',
+        SESSION_TREE_VIEW,
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
+    path: ['appearance', 'sidebar', 'showHiddenFiles'],
+    get redirect() {
+      return [
+        'appearance.sidebar.showHiddenFiles has been removed.',
+        SESSION_TREE_VIEW,
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
+    path: ['appearance', 'sidebar', 'showOnlyMarkdownFiles'],
+    get redirect() {
+      return [
+        'appearance.sidebar.showOnlyMarkdownFiles has been removed.',
+        SESSION_TREE_VIEW,
+        migrateHint(),
+      ].join(' ');
+    },
+  },
+  {
+    path: ['appearance', 'sidebar', 'showOkFolders'],
+    get redirect() {
+      return [
+        'appearance.sidebar.showOkFolders has been removed.',
+        SESSION_TREE_VIEW,
         migrateHint(),
       ].join(' ');
     },

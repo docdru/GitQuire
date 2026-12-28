@@ -3,6 +3,7 @@ import type { PageMeta } from './PageListContext';
 
 export type FolderOverviewEntry =
   | { kind: 'folder'; path: string; name: string; title: string; fileName?: string }
+  | { kind: 'other-file'; path: string; name: string; title: string; fileName?: string }
   | {
       kind: 'file';
       path: string;
@@ -12,6 +13,8 @@ export type FolderOverviewEntry =
       size: number;
       modified: string;
     };
+
+const KIND_ORDER = { folder: 0, file: 1, 'other-file': 2 } as const;
 
 interface FolderOverviewData {
   title: string;
@@ -69,6 +72,7 @@ export function buildFolderOverviewData(
     pageTitles: ReadonlyMap<string, string>;
     pageMeta: ReadonlyMap<string, PageMeta>;
     folderPaths: ReadonlySet<string>;
+    otherFiles?: Iterable<string>;
   },
 ): FolderOverviewData {
   const prefix = folderPath === '' ? '' : `${folderPath}/`;
@@ -107,8 +111,14 @@ export function buildFolderOverviewData(
       };
     });
 
-  const children = [...folders, ...files].sort((a, b) => {
-    if (a.kind !== b.kind) return a.kind === 'folder' ? -1 : 1;
+  const otherFiles: FolderOverviewEntry[] = [...new Set(options.otherFiles)]
+    .filter((path) => path.startsWith(prefix))
+    .map((path) => ({ path, name: path.slice(prefix.length) }))
+    .filter(({ name }) => !name.includes('/') && !name.startsWith('.'))
+    .map(({ path, name }) => ({ kind: 'other-file', path, name, title: name }));
+
+  const children = [...folders, ...files, ...otherFiles].sort((a, b) => {
+    if (a.kind !== b.kind) return KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
     return a.title.localeCompare(b.title) || a.name.localeCompare(b.name);
   });
 

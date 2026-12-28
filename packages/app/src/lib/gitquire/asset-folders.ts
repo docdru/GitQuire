@@ -1,6 +1,5 @@
 import {
   attachmentFolderSegmentMatcher,
-  type Config,
   isValidAttachmentFolderPath,
   normalizeAttachmentFolderPath,
   parseAttachmentFolderPath,
@@ -10,7 +9,7 @@ import { DEFAULT_ATTACHMENT_FOLDER_PATH } from '@gitquire/core/constants/upload'
 export interface AssetFolders {
   readonly key: string;
   isAssetFolder(folderPath: string): boolean;
-  isInAssetFolder(filePath: string): boolean;
+  isWithinAssetFolder(path: string): boolean;
 }
 
 type FolderPathMatcher = (segments: readonly string[]) => boolean;
@@ -39,15 +38,21 @@ function parentFolders(path: string): string[] {
   return segments.slice(1).map((_, index) => segments.slice(0, index + 1).join('/'));
 }
 
+function attachmentFolderPaths(configured: string | undefined): string[] {
+  return [
+    ...new Set([
+      normalizeAttachmentFolderPath(configured ?? DEFAULT_ATTACHMENT_FOLDER_PATH),
+      DEFAULT_ATTACHMENT_FOLDER_PATH,
+    ]),
+  ];
+}
+
 export function createAssetFolders(
   attachmentFolderPath: string | undefined,
   pages: Iterable<string>,
 ): AssetFolders {
-  const paths = new Set([
-    normalizeAttachmentFolderPath(attachmentFolderPath ?? DEFAULT_ATTACHMENT_FOLDER_PATH),
-    DEFAULT_ATTACHMENT_FOLDER_PATH,
-  ]);
-  const matchers = [...paths].flatMap((path) => folderPathMatcher(path) ?? []);
+  const paths = attachmentFolderPaths(attachmentFolderPath);
+  const matchers = paths.flatMap((path) => folderPathMatcher(path) ?? []);
   const isNamedLikeAssetFolder = (folderPath: string) => {
     const segments = folderPath.split('/');
     return matchers.some((matches) => matches(segments));
@@ -64,27 +69,21 @@ export function createAssetFolders(
   return {
     key: [...paths, ...[...withPages].sort()].join('\n'),
     isAssetFolder,
-    isInAssetFolder: (filePath) => parentFolders(filePath).some(isAssetFolder),
+    isWithinAssetFolder: (path) => isAssetFolder(path) || parentFolders(path).some(isAssetFolder),
   };
 }
 
-interface KnownPaths {
-  folderPaths: Iterable<string>;
-  assetPaths: Iterable<string>;
-  filePaths: Iterable<string>;
-}
-
-export function hasAssetFolders(assetFolders: AssetFolders, known: KnownPaths): boolean {
-  for (const path of known.folderPaths) if (assetFolders.isAssetFolder(path)) return true;
-  for (const path of known.assetPaths) if (assetFolders.isInAssetFolder(path)) return true;
-  for (const path of known.filePaths) if (assetFolders.isInAssetFolder(path)) return true;
-  return false;
-}
-
-export function hiddenAssetFolders(
-  config: Config | null,
-  pages: Iterable<string>,
-): AssetFolders | null {
-  if (config?.appearance?.sidebar?.showAssetFolders ?? false) return null;
-  return createAssetFolders(config?.content?.attachmentFolderPath, pages);
+export function ownAssetFolders(attachmentFolderPath: string | undefined, page: string): string[] {
+  const parent = page.split('/').slice(0, -1);
+  const pageName = page.slice(page.lastIndexOf('/') + 1);
+  const folders = attachmentFolderPaths(attachmentFolderPath).flatMap((path) => {
+    const parts = parseAttachmentFolderPath(path);
+    if (!isValidAttachmentFolderPath(path) || !parts.some((part) => part.kind === 'variable')) {
+      return [];
+    }
+    const named = parts.map((part) => (part.kind === 'variable' ? pageName : part.text)).join('');
+    const segments = named.split('/').filter((segment) => segment !== '' && segment !== '.');
+    return [[...(path.startsWith('./') ? parent : []), ...segments].join('/')];
+  });
+  return [...new Set(folders)];
 }

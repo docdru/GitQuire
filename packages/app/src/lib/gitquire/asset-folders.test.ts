@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { createAssetFolders, hasAssetFolders } from './asset-folders';
+import { createAssetFolders, ownAssetFolders } from './asset-folders';
 
 describe('createAssetFolders', () => {
   test.each<[string | undefined, string, boolean]>([
@@ -28,15 +28,15 @@ describe('createAssetFolders', () => {
   test('a folder that contains a page at any depth is not an asset folder', () => {
     const folders = createAssetFolders(undefined, ['a.assets/deep/page', 'b']);
     expect(folders.isAssetFolder('a.assets')).toBe(false);
-    expect(folders.isInAssetFolder('a.assets/photo.png')).toBe(false);
+    expect(folders.isWithinAssetFolder('a.assets/photo.png')).toBe(false);
     expect(folders.isAssetFolder('b.assets')).toBe(true);
   });
 
   test('files anywhere below an asset folder are in it', () => {
     const folders = createAssetFolders(undefined, []);
-    expect(folders.isInAssetFolder('notes/a.assets/sub/photo.png')).toBe(true);
-    expect(folders.isInAssetFolder('notes/a.assets')).toBe(false);
-    expect(folders.isInAssetFolder('photo.png')).toBe(false);
+    expect(folders.isWithinAssetFolder('notes/a.assets/sub/photo.png')).toBe(true);
+    expect(folders.isWithinAssetFolder('notes/a.assets')).toBe(true);
+    expect(folders.isWithinAssetFolder('photo.png')).toBe(false);
   });
 
   test('the key changes only when the answer can change', () => {
@@ -47,14 +47,13 @@ describe('createAssetFolders', () => {
   });
 });
 
-describe('hasAssetFolders', () => {
-  const none = { folderPaths: [], assetPaths: [], filePaths: [] };
-  const folders = createAssetFolders(undefined, []);
-
-  test('finds one from a folder or from a file inside it', () => {
-    expect(hasAssetFolders(folders, none)).toBe(false);
-    expect(hasAssetFolders(folders, { ...none, folderPaths: ['a.assets'] })).toBe(true);
-    expect(hasAssetFolders(folders, { ...none, assetPaths: ['a.assets/x.png'] })).toBe(true);
-    expect(hasAssetFolders(folders, { ...none, filePaths: ['a.assets/x.bin'] })).toBe(true);
+describe('ownAssetFolders', () => {
+  test.each<[string | undefined, string[]]>([
+    [undefined, ['notes/meeting.assets']],
+    ['./{{filename}}/files', ['notes/meeting/files', 'notes/meeting.assets']],
+    ['/files/{{filename}}', ['files/meeting', 'notes/meeting.assets']],
+    ['/attachments', ['notes/meeting.assets']],
+  ])('with %s the page owns %j', (setting, expected) => {
+    expect(ownAssetFolders(setting, 'notes/meeting')).toEqual(expected);
   });
 });

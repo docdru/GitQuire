@@ -509,6 +509,9 @@ msgstr "{slot} 十六進位值"
 msgid "{stale} approved an earlier version."
 msgstr "{stale} 核准的是較早的版本。"
 
+msgid "{status}: {name}. Go to its place on the page"
+msgstr ""
+
 msgid "{strandedCommitCount, plural, one {You have 1 change you haven't shared. It will stay on this computer.} other {You have # changes you haven't shared. They will stay on this computer.}}"
 msgstr "{strandedCommitCount, plural, other {你有 # 處變更尚未分享，它們只會留在這台電腦上。}}"
 
@@ -952,9 +955,6 @@ msgstr ""
 msgid "All files"
 msgstr "所有檔案"
 
-msgid "All files are hidden by view filters."
-msgstr "所有檔案都被檢視篩選條件隱藏了。"
-
 msgid "All mentions of @{login}"
 msgstr ""
 
@@ -1164,9 +1164,6 @@ msgstr "請你審閱「{draftTitle}」"
 
 msgid "Asset"
 msgstr "資產"
-
-msgid "Asset folders"
-msgstr ""
 
 msgid "Asset reference"
 msgstr "資產參照"
@@ -1890,9 +1887,6 @@ msgstr "無法更新指向重新命名標題的連結"
 
 msgid "Could not update links to the renamed heading in other pages"
 msgstr "無法更新其他頁面中指向重新命名標題的連結"
-
-msgid "Could not update sidebar settings"
-msgstr "無法更新側邊欄設定"
 
 msgid "Couldn't accept the suggestion."
 msgstr "無法接受該建議。"
@@ -2780,12 +2774,6 @@ msgstr "Excalidraw 畫布"
 msgid "Excluded"
 msgstr "已排除"
 
-msgid "Excluded file {identity}. Go to reference."
-msgstr "已排除的檔案 {identity}。前往引用位置。"
-
-msgid "Excluded image {identity}. Go to reference."
-msgstr "已排除的圖片 {identity}。前往引用位置。"
-
 msgid "Existing pages"
 msgstr "現有頁面"
 
@@ -2875,9 +2863,6 @@ msgstr "取得儲存庫清單失敗"
 
 msgid "Failed to import template"
 msgstr "匯入範本失敗"
-
-msgid "Failed to load attachments"
-msgstr ""
 
 msgid "Failed to load backlinks"
 msgstr "載入反向連結失敗"
@@ -3019,9 +3004,6 @@ msgstr "欄位"
 
 msgid "File"
 msgstr "檔案"
-
-msgid "File {identity}. Go to reference."
-msgstr "檔案 {identity}。前往引用位置。"
 
 msgid "File already exists"
 msgstr "檔案已存在"
@@ -3282,6 +3264,12 @@ msgstr "文字欄位之外的全域範圍"
 msgid "Go back"
 msgstr "返回"
 
+msgid "Go to {name} on the page"
+msgstr ""
+
+msgid "Go to its place on the page"
+msgstr ""
+
 msgid "Go to line"
 msgstr "移至行"
 
@@ -3488,9 +3476,6 @@ msgstr "忽略模式（純文字）"
 
 msgid "Ignored"
 msgstr "已忽略"
-
-msgid "Image {identity}. Go to reference."
-msgstr "圖片 {identity}。前往引用位置。"
 
 msgid "Image couldn't be displayed"
 msgstr "無法顯示圖片"
@@ -4032,14 +4017,8 @@ msgstr "缺失"
 msgid "Missing {0} slot(s): {1}"
 msgstr "缺少 {0} 個色彩欄位：{1}"
 
-msgid "Missing file {identity}. Go to reference."
-msgstr "檔案 {identity} 不存在。前往引用位置。"
-
 msgid "Missing file extension. Accepts: {accepted}."
 msgstr ""
-
-msgid "Missing image {identity}. Go to reference."
-msgstr "圖片 {identity} 不存在。前往引用位置。"
 
 msgid "Missing page — click to create"
 msgstr "頁面不存在——點一下可建立"
@@ -4392,9 +4371,6 @@ msgstr "沒有摘錄"
 msgid "No file or folder selected"
 msgstr "沒有選取任何檔案或資料夾"
 
-msgid "No files yet."
-msgstr "還沒有檔案。"
-
 msgid "No folders in this project yet."
 msgstr "此專案中還沒有資料夾。"
 
@@ -4507,6 +4483,9 @@ msgid "No pages link here yet."
 msgstr "還沒有頁面連到這裡。"
 
 msgid "No pages match this view."
+msgstr ""
+
+msgid "No pages yet."
 msgstr ""
 
 msgid "No patterns yet. Type a folder or file name below to start hiding files."
@@ -4695,6 +4674,9 @@ msgstr "在 {host} 上"
 msgid "On a Team or Enterprise plan, an owner adds the connector once under Organization settings → Connectors, then everyone clicks Connect."
 msgstr ""
 
+msgid "On this page"
+msgstr ""
+
 msgid "Only approvals of the draft's current version count. With fewer, publishing is refused unless the person publishing chooses Publish anyway; assistants never can. With none needed, the publish dialog only warns."
 msgstr "只有對草稿目前版本的核准才計入。不足時會拒絕發布，除非發布者選擇「仍要發布」；助理永遠不能這樣做。不需要核准時，發布對話框只會提醒。"
 
@@ -4703,9 +4685,6 @@ msgstr ""
 
 msgid "Only maintainers of {repo} can change these settings."
 msgstr ""
-
-msgid "Only markdown files"
-msgstr "只有 markdown 檔案"
 
 msgid "Only public https:// addresses. The address is kept on the server, never in Git, and is not shown again after saving."
 msgstr ""
@@ -4894,6 +4873,9 @@ msgid "Orphans"
 msgstr "孤立頁"
 
 msgid "Other (plain JSON)"
+msgstr ""
+
+msgid "Other files"
 msgstr ""
 
 msgid "Other wikis, {0} unread"
@@ -5634,9 +5616,6 @@ msgstr "重設為預設值"
 msgid "Reset view"
 msgstr "重設檢視"
 
-msgid "Reset view filters"
-msgstr "重設檢視篩選條件"
-
 msgid "Resize {handleKey}"
 msgstr "調整 {handleKey} 的大小"
 
@@ -6021,9 +6000,6 @@ msgstr "設定貼上和拖入的檔案要存在哪裡。"
 msgid "Settings"
 msgstr "設定"
 
-msgid "Settings are still loading. Try again in a moment."
-msgstr "設定仍在載入中。請稍候再試。"
-
 msgid "Settings content"
 msgstr "設定內容"
 
@@ -6072,9 +6048,6 @@ msgstr ""
 msgid "Show All Files stream failed."
 msgstr ""
 
-msgid "Show asset folders"
-msgstr ""
-
 msgid "Show diagram"
 msgstr "顯示圖表"
 
@@ -6102,9 +6075,6 @@ msgstr "顯示隱藏的檔案"
 msgid "Show HTML preview"
 msgstr "顯示 HTML 預覽"
 
-msgid "Show only markdown files"
-msgstr "只顯示 markdown 檔案"
-
 msgid "Show or hide AI chat"
 msgstr ""
 
@@ -6116,6 +6086,9 @@ msgstr "顯示或隱藏「檔案」"
 
 msgid "Show original"
 msgstr "顯示原始版本"
+
+msgid "Show other files"
+msgstr ""
 
 msgid "Show panel"
 msgstr "顯示面板"
@@ -6347,6 +6320,9 @@ msgstr ""
 
 msgid "Stored at <0>.gitquire/templates/</0> in this project. Available in every folder (folder-scoped templates can override by filename)."
 msgstr "存在這個專案的 <0>.gitquire/templates/</0> 裡。在所有資料夾中都能用（資料夾範圍的範本可以用相同檔名覆蓋它）。"
+
+msgid "Stored but not used"
+msgstr ""
 
 msgid "Strikethrough"
 msgstr "刪除線"
@@ -7155,9 +7131,6 @@ msgstr ""
 msgid "Turn off auto-sync"
 msgstr "關閉自動同步"
 
-msgid "Turn off Only markdown files"
-msgstr "關閉「只顯示 markdown 檔案」"
-
 msgid "Type"
 msgstr "類型"
 
@@ -7247,12 +7220,6 @@ msgstr "無法辨識的維基連結"
 
 msgid "Unresolvable"
 msgstr "無法解析"
-
-msgid "Unresolvable file {identity}. Go to reference."
-msgstr "無法解析檔案 {identity}。前往引用位置。"
-
-msgid "Unresolvable image {identity}. Go to reference."
-msgstr "無法解析圖片 {identity}。前往引用位置。"
 
 msgid "Unsupported extension .{extension}. Accepts: {accepted}."
 msgstr ""

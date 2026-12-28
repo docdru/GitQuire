@@ -3,7 +3,6 @@ import { describe, expect, test } from 'vitest';
 import { createAssetFolders } from '@/lib/gitquire/asset-folders';
 import {
   attributeTreeHiddenAxes,
-  classifyEmptyTree,
   computeAncestors,
   defaultInitialDir,
   filterVisibleEntries,
@@ -111,11 +110,14 @@ describe('filterVisibleEntries', () => {
 
   test('hides asset entries when an ancestor segment is dot-prefixed', () => {
     expect(
-      filterVisibleEntries([
-        { kind: 'asset' as const, path: 'images/logo.png' },
-        { kind: 'asset' as const, path: '.attachments/secret.png' },
-        { kind: 'asset' as const, path: 'brain/.private/diagram.svg' },
-      ]),
+      filterVisibleEntries(
+        [
+          { kind: 'asset' as const, path: 'images/logo.png' },
+          { kind: 'asset' as const, path: '.attachments/secret.png' },
+          { kind: 'asset' as const, path: 'brain/.private/diagram.svg' },
+        ],
+        { showOtherFiles: true },
+      ),
     ).toEqual([{ kind: 'asset', path: 'images/logo.png' }]);
   });
 
@@ -203,7 +205,6 @@ describe('filterVisibleEntries', () => {
 
   test('showHiddenFiles=true recovers asset entries with dot-prefixed ancestor', () => {
     const entries = [
-      { kind: 'asset' as const, path: 'images/logo.png' },
       { kind: 'asset' as const, path: '.attachments/secret.png' },
       { kind: 'asset' as const, path: 'brain/.private/diagram.svg' },
     ];
@@ -262,51 +263,27 @@ describe('filterVisibleEntries — axis composition', () => {
   const visibleFolder = { kind: 'folder' as const, path: 'guides' };
   const dotFolder = { kind: 'folder' as const, path: '.scratch' };
 
-  test('visible markdown doc passes every hidden-files × only-markdown cell', () => {
-    expect(shows(visibleDoc, {})).toBe(true);
-    expect(shows(visibleDoc, { showHiddenFiles: true })).toBe(true);
-    expect(shows(visibleDoc, { showOnlyMarkdownFiles: true })).toBe(true);
-    expect(shows(visibleDoc, { showHiddenFiles: true, showOnlyMarkdownFiles: true })).toBe(true);
-  });
-
-  test('visible non-markdown leaf hides under only-markdown regardless of hidden-files', () => {
-    for (const leaf of [visibleAsset, visibleWireFile]) {
-      expect(shows(leaf, {})).toBe(true);
-      expect(shows(leaf, { showHiddenFiles: true })).toBe(true);
-      expect(shows(leaf, { showOnlyMarkdownFiles: true })).toBe(false);
-      expect(shows(leaf, { showHiddenFiles: true, showOnlyMarkdownFiles: true })).toBe(false);
+  test('pages and folders show without the other-files switch', () => {
+    for (const entry of [visibleDoc, visibleFolder]) {
+      expect(shows(entry)).toBe(true);
+      expect(shows(entry, { showOtherFiles: true, showHiddenFiles: true })).toBe(true);
     }
   });
 
-  test('dot-path markdown doc follows hidden-files; only-markdown keeps it', () => {
-    expect(shows(dotDoc, {})).toBe(false);
-    expect(shows(dotDoc, { showHiddenFiles: true })).toBe(true);
-    expect(shows(dotDoc, { showOnlyMarkdownFiles: true })).toBe(false);
-    expect(shows(dotDoc, { showHiddenFiles: true, showOnlyMarkdownFiles: true })).toBe(true);
+  test('other files show only with the other-files switch', () => {
+    for (const leaf of [visibleAsset, visibleWireFile]) {
+      expect(shows(leaf)).toBe(false);
+      expect(shows(leaf, { showHiddenFiles: true, showOkFolders: true })).toBe(false);
+      expect(shows(leaf, { showOtherFiles: true })).toBe(true);
+    }
   });
 
-  test('dot-path non-markdown leaf shows only when hidden-files is on and only-markdown off', () => {
-    expect(shows(dotAsset, {})).toBe(false);
-    expect(shows(dotAsset, { showHiddenFiles: true })).toBe(true);
-    expect(shows(dotAsset, { showOnlyMarkdownFiles: true })).toBe(false);
-    expect(shows(dotAsset, { showHiddenFiles: true, showOnlyMarkdownFiles: true })).toBe(false);
-  });
-
-  test('folders pass the only-markdown axis unconditionally', () => {
-    expect(shows(visibleFolder, {})).toBe(true);
-    expect(shows(visibleFolder, { showHiddenFiles: true })).toBe(true);
-    expect(shows(visibleFolder, { showOnlyMarkdownFiles: true })).toBe(true);
-    expect(shows(visibleFolder, { showHiddenFiles: true, showOnlyMarkdownFiles: true })).toBe(true);
-  });
-
-  test('dot-folder follows hidden-files; its children are judged per their own axes', () => {
-    expect(shows(dotFolder, {})).toBe(false);
-    expect(shows(dotFolder, { showOnlyMarkdownFiles: true })).toBe(false);
-    expect(shows(dotFolder, { showHiddenFiles: true })).toBe(true);
-    const both = { showHiddenFiles: true, showOnlyMarkdownFiles: true };
-    expect(shows(dotFolder, both)).toBe(true);
-    expect(shows(dotDoc, both)).toBe(true);
-    expect(shows(dotAsset, both)).toBe(false);
+  test('the hidden-files switch alone governs dot paths of every type', () => {
+    for (const entry of [dotDoc, dotAsset, dotFolder]) {
+      expect(shows(entry)).toBe(false);
+      expect(shows(entry, { showOtherFiles: true })).toBe(false);
+      expect(shows(entry, { showHiddenFiles: true })).toBe(true);
+    }
   });
 
   const okRootFolder = { kind: 'folder' as const, path: '.gitquire' };
@@ -330,13 +307,6 @@ describe('filterVisibleEntries — axis composition', () => {
     expect(shows(dotDoc, okOn)).toBe(false);
   });
 
-  test('only-markdown composes inside a revealed .gitquire', () => {
-    const okMd = { showOkFolders: true, showOnlyMarkdownFiles: true };
-    expect(shows(okTemplateDoc, okMd)).toBe(true);
-    expect(shows(okConfigAsset, okMd)).toBe(false);
-    expect(shows(okRootFolder, okMd)).toBe(true);
-  });
-
   test('a dot-segment ancestor above the .gitquire segment still follows hidden-files', () => {
     expect(shows(dotAncestorOkDoc, { showOkFolders: true })).toBe(false);
     expect(shows(dotAncestorOkDoc, { showOkFolders: true, showHiddenFiles: true })).toBe(true);
@@ -350,13 +320,13 @@ describe('filterVisibleEntries — axis composition', () => {
     expect(
       filterVisibleEntries([{ kind: 'document' as const, docName: '' }], {
         showHiddenFiles: true,
-        showOnlyMarkdownFiles: true,
+        showOtherFiles: true,
         showOkFolders: true,
       }),
     ).toEqual([]);
   });
 
-  test('default axes reproduce the pre-axis filter output exactly', () => {
+  test('the default view is pages and folders', () => {
     const entries = [
       visibleDoc,
       visibleAsset,
@@ -368,12 +338,7 @@ describe('filterVisibleEntries — axis composition', () => {
       okTemplateDoc,
       { kind: 'document' as const, docName: '' },
     ];
-    expect(filterVisibleEntries(entries)).toEqual([
-      visibleDoc,
-      visibleAsset,
-      visibleWireFile,
-      visibleFolder,
-    ]);
+    expect(filterVisibleEntries(entries)).toEqual([visibleDoc, visibleFolder]);
   });
 });
 
@@ -387,34 +352,26 @@ describe('hidden asset folders', () => {
     { kind: 'asset' as const, path: 'notes/report.pdf' },
   ];
 
-  test('filters the folder and its files, and nothing else', () => {
+  test('leaves pages and ordinary folders', () => {
     expect(
       filterVisibleEntries(entries, { hiddenAssetFolders }).map((e) => e.docName ?? e.path),
-    ).toEqual(['notes', 'notes/meeting', 'notes/report.pdf']);
+    ).toEqual(['notes', 'notes/meeting']);
   });
 
-  test('keeps everything when asset folders are shown', () => {
-    expect(filterVisibleEntries(entries, { hiddenAssetFolders: null })).toEqual(entries);
-  });
-
-  test('attributes an opened file to the asset-folders axis', () => {
-    const entry = { kind: 'asset' as const, path: 'notes/meeting.assets/photo.png' };
-    expect(attributeTreeHiddenAxes(entry, { hiddenAssetFolders })).toEqual({
-      hiddenFiles: false,
-      onlyMarkdownFiles: false,
-      assetFolders: true,
-    });
+  test('shows everything with the other-files switch', () => {
+    expect(filterVisibleEntries(entries, { showOtherFiles: true, hiddenAssetFolders })).toEqual(
+      entries,
+    );
   });
 });
 
 describe('attributeTreeHiddenAxes', () => {
-  const none = { hiddenFiles: false, onlyMarkdownFiles: false, assetFolders: false };
+  const none = { hiddenFiles: false, otherFiles: false };
 
   test('dot-path markdown doc attributes hidden-files at defaults', () => {
     expect(attributeTreeHiddenAxes({ kind: 'document', docName: '.scratch/note' })).toEqual({
       hiddenFiles: true,
-      onlyMarkdownFiles: false,
-      assetFolders: false,
+      otherFiles: false,
     });
   });
 
@@ -434,45 +391,30 @@ describe('attributeTreeHiddenAxes', () => {
       { kind: 'asset' as const, path: '.codex/skills/ai-sdk/scripts/run.sh' },
     ]) {
       for (const showHiddenFiles of [false, true]) {
-        for (const showOnlyMarkdownFiles of [false, true]) {
-          expect(
-            attributeTreeHiddenAxes(entry, { showHiddenFiles, showOnlyMarkdownFiles }),
-          ).toEqual(none);
+        for (const showOtherFiles of [false, true]) {
+          expect(attributeTreeHiddenAxes(entry, { showHiddenFiles, showOtherFiles })).toEqual(none);
         }
       }
     }
   });
 
-  test('non-markdown file attributes only-markdown when the toggle is on', () => {
-    expect(
-      attributeTreeHiddenAxes({ kind: 'asset', path: 'data.csv' }, { showOnlyMarkdownFiles: true }),
-    ).toEqual({ hiddenFiles: false, onlyMarkdownFiles: true, assetFolders: false });
+  test('a non-page file attributes other-files until the switch is on', () => {
+    const entry = { kind: 'asset' as const, path: 'data.csv' };
+    expect(attributeTreeHiddenAxes(entry)).toEqual({ hiddenFiles: false, otherFiles: true });
+    expect(attributeTreeHiddenAxes(entry, { showOtherFiles: true })).toEqual(none);
   });
 
-  test('non-markdown file attributes nothing at defaults', () => {
-    expect(attributeTreeHiddenAxes({ kind: 'asset', path: 'data.csv' })).toEqual(none);
-  });
-
-  test('dot-path non-markdown file attributes both axes; flipping one leaves the other', () => {
+  test('a dot-path file attributes hidden-files alone', () => {
     const entry = { kind: 'asset' as const, path: '.scratch/data.csv' };
-    expect(attributeTreeHiddenAxes(entry, { showOnlyMarkdownFiles: true })).toEqual({
-      hiddenFiles: true,
-      onlyMarkdownFiles: true,
-      assetFolders: false,
-    });
-    expect(
-      attributeTreeHiddenAxes(entry, { showHiddenFiles: true, showOnlyMarkdownFiles: true }),
-    ).toEqual({ hiddenFiles: false, onlyMarkdownFiles: true, assetFolders: false });
+    expect(attributeTreeHiddenAxes(entry)).toEqual({ hiddenFiles: true, otherFiles: false });
     expect(attributeTreeHiddenAxes(entry, { showHiddenFiles: true })).toEqual(none);
   });
 
   test('visible markdown doc attributes nothing in every axis cell', () => {
     const entry = { kind: 'document' as const, docName: 'notes/todo' };
     for (const showHiddenFiles of [false, true]) {
-      for (const showOnlyMarkdownFiles of [false, true]) {
-        expect(attributeTreeHiddenAxes(entry, { showHiddenFiles, showOnlyMarkdownFiles })).toEqual(
-          none,
-        );
+      for (const showOtherFiles of [false, true]) {
+        expect(attributeTreeHiddenAxes(entry, { showHiddenFiles, showOtherFiles })).toEqual(none);
       }
     }
   });
@@ -487,7 +429,7 @@ describe('attributeTreeHiddenAxes', () => {
       expect(
         attributeTreeHiddenAxes(
           { kind: 'asset', path: ref },
-          { showHiddenFiles: false, showOnlyMarkdownFiles: true },
+          { showHiddenFiles: false, showOtherFiles: false },
         ),
       ).toEqual(none);
     }
@@ -497,10 +439,7 @@ describe('attributeTreeHiddenAxes', () => {
     for (const ref of ['__skill__/global/writer', '__template__/.private/meeting-notes']) {
       expect(attributeTreeHiddenAxes({ kind: 'document', docName: ref })).toEqual(none);
       expect(
-        attributeTreeHiddenAxes(
-          { kind: 'document', docName: ref },
-          { showOnlyMarkdownFiles: true },
-        ),
+        attributeTreeHiddenAxes({ kind: 'document', docName: ref }, { showOtherFiles: false }),
       ).toEqual(none);
     }
   });
@@ -522,11 +461,11 @@ describe('attributeTreeHiddenAxes', () => {
     ];
     for (const entry of entries) {
       for (const showHiddenFiles of [false, true]) {
-        for (const showOnlyMarkdownFiles of [false, true]) {
-          const axes = { showHiddenFiles, showOnlyMarkdownFiles };
+        for (const showOtherFiles of [false, true]) {
+          const axes = { showHiddenFiles, showOtherFiles };
           const attributed = attributeTreeHiddenAxes(entry, axes);
           const dropped = filterVisibleEntries([entry], axes).length === 0;
-          expect(attributed.hiddenFiles || attributed.onlyMarkdownFiles).toBe(dropped);
+          expect(attributed.hiddenFiles || attributed.otherFiles).toBe(dropped);
         }
       }
     }
@@ -674,61 +613,5 @@ describe('toFileEntries', () => {
       },
     ];
     expect(toFileEntries(malformed)).toEqual([]);
-  });
-});
-
-describe('classifyEmptyTree', () => {
-  test('only-markdown hiding a non-empty root listing classifies filtered-to-zero', () => {
-    expect(
-      classifyEmptyTree({
-        visibility: { showOnlyMarkdownFiles: true },
-        unfilteredRootEntryCount: 3,
-        knownPageCount: 0,
-      }),
-    ).toBe('filtered-to-zero');
-  });
-
-  test('the indexed page set alone marks the project non-empty', () => {
-    expect(
-      classifyEmptyTree({
-        visibility: { showOnlyMarkdownFiles: true },
-        unfilteredRootEntryCount: 0,
-        knownPageCount: 2,
-      }),
-    ).toBe('filtered-to-zero');
-  });
-
-  test('no entries from either signal is true-empty regardless of toggles', () => {
-    expect(
-      classifyEmptyTree({
-        visibility: { showHiddenFiles: true, showOnlyMarkdownFiles: true },
-        unfilteredRootEntryCount: 0,
-        knownPageCount: 0,
-      }),
-    ).toBe('true-empty');
-  });
-
-  test('defaults keep the pre-feature empty state: a dot-only project is true-empty', () => {
-    expect(classifyEmptyTree({ unfilteredRootEntryCount: 4, knownPageCount: 4 })).toBe(
-      'true-empty',
-    );
-  });
-
-  test('reveal-only axes never classify filtered-to-zero', () => {
-    for (const visibility of [{ showHiddenFiles: true }, { showOkFolders: true }]) {
-      expect(
-        classifyEmptyTree({ visibility, unfilteredRootEntryCount: 2, knownPageCount: 0 }),
-      ).toBe('true-empty');
-    }
-  });
-
-  test('hidden-files on does not neutralize the only-markdown classification', () => {
-    expect(
-      classifyEmptyTree({
-        visibility: { showHiddenFiles: true, showOnlyMarkdownFiles: true },
-        unfilteredRootEntryCount: 1,
-        knownPageCount: 0,
-      }),
-    ).toBe('filtered-to-zero');
   });
 });

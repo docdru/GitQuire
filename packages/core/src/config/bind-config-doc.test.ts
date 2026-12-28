@@ -196,25 +196,17 @@ describe('bindConfigDoc — patch()', () => {
     binding.dispose();
   });
 
-  test('writes the sidebar view toggles via a project-local binding + returns effective config', () => {
+  test('writes server settings via a project-local binding + returns effective config', () => {
     const binding = bindSyncedConfigDoc('project-local');
     const result = binding.patch({
-      appearance: {
-        sidebar: {
-          showOnlyMarkdownFiles: true,
-          showOkFolders: true,
-        },
-      },
+      autoSync: { mode: 'full', pullIntervalSeconds: 60 },
     });
 
     expect(result.ok).toBe(true);
     if (!result.ok) throw new Error('expected ok');
-    expect(result.appliedPaths).toEqual([
-      'appearance.sidebar.showOnlyMarkdownFiles',
-      'appearance.sidebar.showOkFolders',
-    ]);
-    expect(result.effective.appearance?.sidebar?.showOnlyMarkdownFiles).toBe(true);
-    expect(result.effective.appearance?.sidebar?.showOkFolders).toBe(true);
+    expect(result.appliedPaths).toEqual(['autoSync.mode', 'autoSync.pullIntervalSeconds']);
+    expect(result.effective.autoSync?.mode).toBe('full');
+    expect(result.effective.autoSync?.pullIntervalSeconds).toBe(60);
     binding.dispose();
   });
 

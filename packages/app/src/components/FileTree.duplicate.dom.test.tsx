@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import userEvent from '@testing-library/user-event';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { setTreeView } from '@/lib/gitquire/tree-view-store';
 import type { FileEntry } from './file-tree-utils';
 import type { ResolvedNavigationTarget } from './navigation-targets';
 
@@ -443,6 +444,7 @@ describe('FileTree duplicate action runtime behavior', () => {
   let consoleWarnSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
+    setTreeView({ showOtherFiles: true });
     model = new StubModel();
     menuItem = { kind: 'file', path: 'notes/source.mdx' };
     closeMenuMock = vi.fn(() => {});

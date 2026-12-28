@@ -146,37 +146,6 @@ describe('content.attachmentFolderPath', () => {
   });
 });
 
-describe('appearance.sidebar view toggles', () => {
-  test('sidebar defaults: hidden files off, asset folders off, only-markdown off, .gitquire folders off', () => {
-    const sidebar = ConfigSchema.parse({ appearance: { sidebar: {} } }).appearance.sidebar;
-    expect(sidebar).toEqual({
-      showHiddenFiles: false,
-      showAssetFolders: false,
-      showOnlyMarkdownFiles: false,
-      showOkFolders: false,
-    });
-  });
-
-  test('explicit values override every toggle default', () => {
-    const sidebar = ConfigSchema.parse({
-      appearance: {
-        sidebar: {
-          showHiddenFiles: true,
-          showAssetFolders: true,
-          showOnlyMarkdownFiles: true,
-          showOkFolders: true,
-        },
-      },
-    }).appearance.sidebar;
-    expect(sidebar).toEqual({
-      showHiddenFiles: true,
-      showAssetFolders: true,
-      showOnlyMarkdownFiles: true,
-      showOkFolders: true,
-    });
-  });
-});
-
 describe('appearance.language', () => {
   test('accepts every enumerated locale plus the system sentinel', () => {
     for (const locale of [...SUPPORTED_LOCALES, 'system']) {

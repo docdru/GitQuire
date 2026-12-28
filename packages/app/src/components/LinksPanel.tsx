@@ -5,7 +5,6 @@ import {
   type BacklinkEntry,
   BacklinksSuccessSchema,
   type ForwardLinkEntry,
-  type ForwardLinkLocalTarget,
   type ForwardLinksSuccess,
   ForwardLinksSuccessSchema,
   ProblemDetailsSchema,
@@ -13,24 +12,14 @@ import {
 import { t } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import {
-  ArrowUpRight,
-  ChevronDown,
-  ChevronRight,
-  File,
-  Folder,
-  Image as ImageIcon,
-  TriangleAlert,
-} from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronRight, File, Folder, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { GitQuireRelationChips } from '@/components/GitQuireRelationChips';
 import { resolveLinkTargetIntent } from '@/components/link-target-intent';
 import { usePageList } from '@/components/PageListContext';
-import { LINT_NAV_EVENT, type LintNavDetail } from '@/components/ProblemsPanel';
 import { isKnownPageDocName } from '@/components/page-membership';
-import { Badge } from '@/components/ui/badge';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import {
   Panel,
@@ -43,7 +32,6 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { HttpResponseParseError } from '@/editor/http-client';
-import { rememberPendingSourceNavigation } from '@/editor/source-editor-navigation';
 import { linkRowLocation, snippetAddsContext } from '@/gitquire-links/link-row';
 import { type CreatePageSeed, createPageFromSeedAndUpdate } from '@/lib/create-page';
 import { hashFromDocName } from '@/lib/doc-hash';
@@ -51,7 +39,7 @@ import { useTypedLinks } from '@/lib/gitquire/typed-links';
 import { cn } from '@/lib/utils';
 import { resolveTargetNavigationIntent } from './target-navigation-intent';
 
-const INITIAL_VISIBLE = 5;
+export const INITIAL_VISIBLE = 5;
 
 async function fetchBacklinks(docName: string): Promise<BacklinkEntry[]> {
   const res = await fetch(`/api/backlinks?docName=${encodeURIComponent(docName)}`);
@@ -76,7 +64,7 @@ async function fetchBacklinks(docName: string): Promise<BacklinkEntry[]> {
   return success.data.backlinks;
 }
 
-async function fetchForwardLinks(docName: string): Promise<ForwardLinksSuccess> {
+export async function fetchForwardLinks(docName: string): Promise<ForwardLinksSuccess> {
   const res = await fetch(`/api/forward-links?docName=${encodeURIComponent(docName)}`);
   const body = (await res.json().catch(() => null)) as unknown;
   if (!res.ok) {
@@ -109,7 +97,7 @@ function navigateToDocHash(docName: string): void {
   window.location.hash = hashFromDocName(docName);
 }
 
-function SectionTrigger({
+export function SectionTrigger({
   title,
   count,
   isLoading,
@@ -129,7 +117,7 @@ function SectionTrigger({
   );
 }
 
-function ShowMoreButton({
+export function ShowMoreButton({
   total,
   expanded,
   onToggle,
@@ -172,7 +160,7 @@ interface LinkRowProps {
   relationDirection?: 'outgoing' | 'incoming';
 }
 
-function LinkRow({
+export function LinkRow({
   icon,
   iconColorClass,
   rowTooltip,
@@ -568,165 +556,19 @@ function ForwardLinksSection({
   );
 }
 
-function AttachmentsSection({
-  docName,
-  onDestinationComplete,
-}: {
-  docName: string;
-  onDestinationComplete?: (target?: HTMLElement) => void;
-}) {
-  const { t } = useLingui();
-  const { pages, loading: pagesLoading, error: pageListError } = usePageList();
-  const { data, isLoading, error } = useQuery({
-    queryKey: ['forward-links', docName],
-    queryFn: () => fetchForwardLinks(docName),
-    enabled: !pagesLoading && isKnownPageDocName(pages, docName),
-  });
-  const isUnresolvable =
-    !pagesLoading &&
-    pageListError === null &&
-    !isKnownPageDocName(pages, docName) &&
-    data !== undefined;
-  const [expanded, setExpanded] = useState(false);
-  const [prevDocName, setPrevDocName] = useState(docName);
-  if (prevDocName !== docName) {
-    setPrevDocName(docName);
-    setExpanded(false);
-  }
-  const localTargets = data?.localTargets;
-  const rows = localTargets ?? [];
-  const visible = expanded ? rows : rows.slice(0, INITIAL_VISIBLE);
-
-  function navigateToOccurrence(target: ForwardLinkLocalTarget): void {
-    const detail: LintNavDetail = {
-      docName,
-      line: target.line + 1,
-      column: target.column + 1,
-      source: 'links',
-      onNavigated: onDestinationComplete,
-    };
-    rememberPendingSourceNavigation(docName, { kind: 'lint', detail });
-    window.dispatchEvent(new CustomEvent(LINT_NAV_EVENT, { detail }));
-  }
-
-  function renderLocalTargetRow(target: ForwardLinkLocalTarget) {
-    const isImage = target.role === 'image';
-    const resolved = target.status === 'exact' || target.status === 'fallback';
-    const identity = target.resolvedTarget ?? target.href;
-    const excluded = target.reason === 'excluded';
-    const statusWord = excluded
-      ? t`Excluded`
-      : target.status === 'missing'
-        ? t`Missing`
-        : t`Unresolvable`;
-    const ariaLabel = resolved
-      ? isImage
-        ? t`Image ${identity}. Go to reference.`
-        : t`File ${identity}. Go to reference.`
-      : excluded
-        ? isImage
-          ? t`Excluded image ${identity}. Go to reference.`
-          : t`Excluded file ${identity}. Go to reference.`
-        : target.status === 'missing'
-          ? isImage
-            ? t`Missing image ${identity}. Go to reference.`
-            : t`Missing file ${identity}. Go to reference.`
-          : isImage
-            ? t`Unresolvable image ${identity}. Go to reference.`
-            : t`Unresolvable file ${identity}. Go to reference.`;
-    return (
-      <LinkRow
-        key={`lt:${target.range.start}-${target.range.end}`}
-        icon={isImage ? <ImageIcon className="size-3.5" /> : <File className="size-3.5" />}
-        iconColorClass={resolved ? undefined : 'text-warning'}
-        title={compactDocPath(identity)}
-        titleHover={identity}
-        ariaLabel={ariaLabel}
-        trailing={
-          resolved ? undefined : (
-            <Badge variant="outline" className="font-normal text-muted-foreground">
-              {statusWord}
-            </Badge>
-          )
-        }
-        onClick={() => navigateToOccurrence(target)}
-      />
-    );
-  }
-
-  const confirmedEmpty =
-    !isLoading &&
-    error === null &&
-    !isUnresolvable &&
-    localTargets !== undefined &&
-    rows.length === 0;
-  const settledState = isLoading ? 'loading' : confirmedEmpty ? 'none' : 'shown';
-  return (
-    <Collapsible key={settledState} defaultOpen={settledState !== 'none'}>
-      <SectionTrigger
-        title={t`Attachments`}
-        count={error !== null || isUnresolvable ? null : rows.length}
-        isLoading={isLoading}
-      />
-      <CollapsibleContent>
-        <div className="px-2 pb-3" aria-busy={isLoading}>
-          {isUnresolvable ? (
-            <div className="px-3">
-              <PanelEmpty role="status">
-                <Trans>This page is no longer at this path.</Trans>
-              </PanelEmpty>
-            </div>
-          ) : error ? (
-            <div className="px-3">
-              <PanelError>
-                {error instanceof Error ? error.message : t`Failed to load attachments`}
-              </PanelError>
-            </div>
-          ) : localTargets === undefined && !isLoading ? (
-            <div className="px-3">
-              <PanelEmpty>
-                <Trans>Attachment details aren't available yet.</Trans>
-              </PanelEmpty>
-            </div>
-          ) : rows.length === 0 && !isLoading ? (
-            <div className="px-3">
-              <PanelEmpty>
-                <Trans>This page has no images or attached files.</Trans>
-              </PanelEmpty>
-            </div>
-          ) : (
-            <>
-              <div className="flex flex-col gap-1">{visible.map(renderLocalTargetRow)}</div>
-              <ShowMoreButton
-                total={rows.length}
-                expanded={expanded}
-                onToggle={() => setExpanded((prev) => !prev)}
-              />
-            </>
-          )}
-        </div>
-      </CollapsibleContent>
-    </Collapsible>
-  );
-}
-
 export function LinksPanel({
   docName,
   className = '',
   onDestinationRequested,
-  onDestinationComplete,
 }: {
   docName: string;
   className?: string;
   onDestinationRequested?: (docName: string) => void;
-  onDestinationComplete?: (target?: HTMLElement) => void;
 }) {
   return (
     <Panel className={className}>
       <PanelBody className="px-0 py-0">
         <ForwardLinksSection docName={docName} onDestinationRequested={onDestinationRequested} />
-        <Separator />
-        <AttachmentsSection docName={docName} onDestinationComplete={onDestinationComplete} />
         <Separator />
         <BacklinksSection docName={docName} onDestinationRequested={onDestinationRequested} />
       </PanelBody>

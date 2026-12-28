@@ -70,14 +70,14 @@ function createListingSource() {
 
 interface ListingVisibility {
   showHiddenFiles: boolean;
-  showOnlyMarkdownFiles: boolean;
+  showOtherFiles: boolean;
   showOkFolders: boolean;
   hiddenAssetFolders: AssetFolders | null;
 }
 
 const defaultVisibility: ListingVisibility = {
   showHiddenFiles: false,
-  showOnlyMarkdownFiles: false,
+  showOtherFiles: true,
   showOkFolders: false,
   hiddenAssetFolders: null,
 };
@@ -129,26 +129,6 @@ describe('useFileTreeListing', () => {
     await waitFor(() => expect(result.current.documents).toHaveLength(2));
   });
 
-  test('tracks the authoritative unfiltered root count when visibility hides every entry', async () => {
-    const { source, pending } = createListingSource();
-    const { result } = renderListing(source, {
-      ...defaultVisibility,
-      showOnlyMarkdownFiles: true,
-    });
-    await waitFor(() => expect(pending).toHaveLength(1));
-
-    await act(async () => {
-      pending[0]?.resolve({
-        kind: 'entries',
-        entries: [assetEntry('data.csv')],
-        truncated: false,
-      });
-    });
-
-    expect(result.current.documents).toEqual([]);
-    expect(result.current.unfilteredRootEntryCount).toBe(1);
-  });
-
   test('refetches and filters with each latest visibility setting', async () => {
     const { source, pending } = createListingSource();
     const { result, rerender } = renderListing(source);
@@ -178,7 +158,7 @@ describe('useFileTreeListing', () => {
     rerender({
       ...defaultVisibility,
       showHiddenFiles: true,
-      showOnlyMarkdownFiles: true,
+      showOtherFiles: false,
     });
     await waitFor(() => expect(pending).toHaveLength(3));
     await act(async () => {
@@ -189,7 +169,7 @@ describe('useFileTreeListing', () => {
     rerender({
       ...defaultVisibility,
       showHiddenFiles: true,
-      showOnlyMarkdownFiles: true,
+      showOtherFiles: false,
       showOkFolders: true,
     });
     await waitFor(() => expect(pending).toHaveLength(4));
@@ -208,6 +188,7 @@ describe('useFileTreeListing', () => {
     const { source, pending } = createListingSource();
     const { result, rerender } = renderListing(source, {
       ...defaultVisibility,
+      showOtherFiles: false,
       hiddenAssetFolders: createAssetFolders(undefined, ['a']),
     });
     const entries = [documentEntry('a'), folderEntry('a.assets')];
@@ -219,6 +200,7 @@ describe('useFileTreeListing', () => {
 
     rerender({
       ...defaultVisibility,
+      showOtherFiles: false,
       hiddenAssetFolders: createAssetFolders(undefined, ['a', 'b']),
     });
     expect(pending).toHaveLength(1);

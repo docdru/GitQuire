@@ -25,7 +25,7 @@ interface ListingMessages {
 
 interface FileTreeListingOptions {
   showHiddenFiles: boolean;
-  showOnlyMarkdownFiles: boolean;
+  showOtherFiles: boolean;
   showOkFolders: boolean;
   hiddenAssetFolders: AssetFolders | null;
   messages: ListingMessages;
@@ -40,13 +40,12 @@ export interface FileTreeListingHandle {
   error: string | null;
   setError: Dispatch<SetStateAction<string | null>>;
   truncatedShownCount: number | null;
-  unfilteredRootEntryCount: number;
   observeExpandedFolderPaths(paths: readonly string[]): void;
 }
 
 export function useFileTreeListing({
   showHiddenFiles,
-  showOnlyMarkdownFiles,
+  showOtherFiles,
   showOkFolders,
   hiddenAssetFolders,
   messages,
@@ -56,12 +55,11 @@ export function useFileTreeListing({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [truncatedShownCount, setTruncatedShownCount] = useState<number | null>(null);
-  const [unfilteredRootEntryCount, setUnfilteredRootEntryCount] = useState(0);
 
   const documentsRef = useRef(documents);
   const visibilityRef = useRef({
     showHiddenFiles,
-    showOnlyMarkdownFiles,
+    showOtherFiles,
     showOkFolders,
     hiddenAssetFolders,
   });
@@ -215,7 +213,6 @@ export function useFileTreeListing({
         );
         setError(null);
         setTruncatedShownCount(result.truncated ? result.entries.length : null);
-        setUnfilteredRootEntryCount(result.entries.length);
         revalidateExpandedFolders();
       }
       if (active) setLoading(false);
@@ -247,11 +244,11 @@ export function useFileTreeListing({
   useLayoutEffect(() => {
     visibilityRef.current = {
       showHiddenFiles,
-      showOnlyMarkdownFiles,
+      showOtherFiles,
       showOkFolders,
       hiddenAssetFolders,
     };
-  }, [showHiddenFiles, showOnlyMarkdownFiles, showOkFolders, hiddenAssetFolders]);
+  }, [showHiddenFiles, showOtherFiles, showOkFolders, hiddenAssetFolders]);
 
   const hiddenAssetFoldersKey = hiddenAssetFolders?.key ?? null;
 
@@ -263,7 +260,7 @@ export function useFileTreeListing({
       return;
     }
     requestRefreshRef.current?.();
-  }, [showHiddenFiles, showOnlyMarkdownFiles, showOkFolders, hiddenAssetFoldersKey]);
+  }, [showHiddenFiles, showOtherFiles, showOkFolders, hiddenAssetFoldersKey]);
 
   return {
     documents,
@@ -273,7 +270,6 @@ export function useFileTreeListing({
     error,
     setError,
     truncatedShownCount,
-    unfilteredRootEntryCount,
     observeExpandedFolderPaths,
   };
 }

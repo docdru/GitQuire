@@ -159,7 +159,7 @@ export function defaultInitialDir(activeDocName: string | null): string {
 
 interface TreeVisibility {
   showHiddenFiles?: boolean;
-  showOnlyMarkdownFiles?: boolean;
+  showOtherFiles?: boolean;
   showOkFolders?: boolean;
   hiddenAssetFolders?: AssetFolders | null;
 }
@@ -168,24 +168,18 @@ export function hasOkPathSegment(ref: string): boolean {
   return ref.split('/').some((segment) => segment.toLowerCase() === '.gitquire');
 }
 
-function failsOnlyMarkdownAxis(kind: unknown, showOnlyMarkdownFiles: boolean): boolean {
-  return showOnlyMarkdownFiles && kind !== 'document' && kind !== 'folder';
+function failsOtherFilesAxis(
+  entry: { kind?: unknown },
+  ref: string,
+  showOtherFiles: boolean,
+  hiddenAssetFolders: AssetFolders | null,
+): boolean {
+  if (showOtherFiles || entry.kind === 'document' || isHiddenDocName(ref)) return false;
+  return entry.kind !== 'folder' || (hiddenAssetFolders?.isWithinAssetFolder(ref) ?? false);
 }
 
 function failsHiddenFilesAxis(ref: string, showHiddenFiles: boolean): boolean {
   return !showHiddenFiles && isHiddenDocName(ref);
-}
-
-function failsAssetFoldersAxis(
-  entry: { kind?: unknown },
-  ref: string,
-  hiddenAssetFolders: AssetFolders | null,
-): boolean {
-  if (hiddenAssetFolders === null || entry.kind === 'document') return false;
-  return (
-    hiddenAssetFolders.isInAssetFolder(ref) ||
-    (entry.kind === 'folder' && hiddenAssetFolders.isAssetFolder(ref))
-  );
 }
 
 export function filterVisibleEntries<T extends { kind?: unknown; docName?: string; path?: string }>(
@@ -194,16 +188,13 @@ export function filterVisibleEntries<T extends { kind?: unknown; docName?: strin
 ): T[] {
   const {
     showHiddenFiles = false,
-    showOnlyMarkdownFiles = false,
+    showOtherFiles = false,
     showOkFolders = false,
     hiddenAssetFolders = null,
   } = visibility;
   return entries.filter((entry) => {
     const ref = entry.docName ?? entry.path ?? '';
     if (ref === '') return false;
-    if (failsOnlyMarkdownAxis(entry.kind, showOnlyMarkdownFiles)) {
-      return false;
-    }
     const segments = ref.split('/');
     const okIndex = segments.indexOf('.gitquire');
     if (okIndex !== -1) {
@@ -212,7 +203,7 @@ export function filterVisibleEntries<T extends { kind?: unknown; docName?: strin
       return showHiddenFiles || ancestorPath === '' || !isHiddenDocName(ancestorPath);
     }
     if (isProjectSkillBundlePath(ref)) return false;
-    if (failsAssetFoldersAxis(entry, ref, hiddenAssetFolders)) return false;
+    if (failsOtherFilesAxis(entry, ref, showOtherFiles, hiddenAssetFolders)) return false;
     return !failsHiddenFilesAxis(ref, showHiddenFiles);
   });
 }
@@ -220,12 +211,8 @@ export function filterVisibleEntries<T extends { kind?: unknown; docName?: strin
 export function attributeTreeHiddenAxes(
   entry: { kind?: unknown; docName?: string; path?: string },
   visibility: TreeVisibility = {},
-): { hiddenFiles: boolean; onlyMarkdownFiles: boolean; assetFolders: boolean } {
-  const {
-    showHiddenFiles = false,
-    showOnlyMarkdownFiles = false,
-    hiddenAssetFolders = null,
-  } = visibility;
+): { hiddenFiles: boolean; otherFiles: boolean } {
+  const { showHiddenFiles = false, showOtherFiles = false } = visibility;
   const ref = entry.docName ?? entry.path ?? '';
   if (
     ref === '' ||
@@ -233,23 +220,10 @@ export function attributeTreeHiddenAxes(
     isProjectSkillBundlePath(ref) ||
     hasOkPathSegment(ref)
   ) {
-    return { hiddenFiles: false, onlyMarkdownFiles: false, assetFolders: false };
+    return { hiddenFiles: false, otherFiles: false };
   }
   return {
     hiddenFiles: failsHiddenFilesAxis(ref, showHiddenFiles),
-    onlyMarkdownFiles: failsOnlyMarkdownAxis(entry.kind, showOnlyMarkdownFiles),
-    assetFolders: failsAssetFoldersAxis(entry, ref, hiddenAssetFolders),
+    otherFiles: failsOtherFilesAxis(entry, ref, showOtherFiles, null),
   };
-}
-
-export function classifyEmptyTree(input: {
-  visibility?: TreeVisibility;
-  unfilteredRootEntryCount: number;
-  knownPageCount: number;
-}): 'true-empty' | 'filtered-to-zero' {
-  const { visibility = {}, unfilteredRootEntryCount, knownPageCount } = input;
-  const projectHasEntries = unfilteredRootEntryCount > 0 || knownPageCount > 0;
-  return projectHasEntries && (visibility.showOnlyMarkdownFiles ?? false)
-    ? 'filtered-to-zero'
-    : 'true-empty';
 }

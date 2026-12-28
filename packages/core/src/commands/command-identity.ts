@@ -77,11 +77,7 @@ export interface CommandStateToggle {
   readonly overrideField?: 'hasEditorSelection';
 }
 
-export type CommandCheckField =
-  | 'showHiddenFiles'
-  | 'showOkFolders'
-  | 'showOnlyMarkdownFiles'
-  | 'showAssetFolders';
+export type CommandCheckField = 'showHiddenFiles' | 'showOkFolders' | 'showOtherFiles';
 
 export interface CommandPalettePresence {
   readonly group: CommandGroup;
@@ -365,24 +361,14 @@ export const COMMAND_IDENTITIES: readonly CommandIdentity[] = [
     menu: [{ section: 'view-visibility', order: 1, checkbox: true }],
   },
   {
-    id: 'toggle-show-only-markdown-files',
-    menuActionId: 'toggle-show-only-markdown-files',
-    labelKey: 'showOnlyMarkdownFiles',
-    keywords: ['markdown', 'filter', 'files', 'only'],
-    checkField: 'showOnlyMarkdownFiles',
+    id: 'toggle-show-other-files',
+    menuActionId: 'toggle-show-other-files',
+    labelKey: 'showOtherFiles',
+    keywords: ['assets', 'attachments', 'images', 'pdf', 'uploads', 'markdown', 'only', 'show'],
+    checkField: 'showOtherFiles',
     availability: {},
     palette: { group: 'view', visibility: 'search-only' },
     menu: [{ section: 'view-visibility', order: 2, checkbox: true }],
-  },
-  {
-    id: 'toggle-show-asset-folders',
-    menuActionId: 'toggle-show-asset-folders',
-    labelKey: 'showAssetFolders',
-    keywords: ['assets', 'attachments', 'images', 'uploads', 'folders', 'hidden', 'show'],
-    checkField: 'showAssetFolders',
-    availability: {},
-    palette: { group: 'view', visibility: 'search-only' },
-    menu: [{ section: 'view-visibility', order: 3, checkbox: true }],
   },
   {
     id: 'expand-all-tree',

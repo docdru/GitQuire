@@ -153,7 +153,7 @@ async function saveEverySettingScope(server: IsolatedServer): Promise<void> {
   const local = await bindConfig(server, CONFIG_DOC_NAME_PROJECT_LOCAL, 'project-local');
   const user = await bindConfig(server, CONFIG_DOC_NAME_USER, 'user');
   expect(project.binding.patch({ content: { attachmentFolderPath: 'assets' } }).ok).toBe(true);
-  expect(local.binding.patch({ appearance: { sidebar: { showHiddenFiles: true } } }).ok).toBe(true);
+  expect(local.binding.patch({ autoSync: { pullIntervalSeconds: 60 } }).ok).toBe(true);
   expect(user.binding.patch({ appearance: { theme: 'dark' } }).ok).toBe(true);
   await pollUntil(
     () =>
@@ -192,9 +192,7 @@ describe('test-reset with scope=server returns an isolated server to its booted 
   test('a local setting saved by one run is gone from disk after the reset', async () => {
     const server = await isolatedServer();
     const local = await bindConfig(server, CONFIG_DOC_NAME_PROJECT_LOCAL, 'project-local');
-    expect(local.binding.patch({ appearance: { sidebar: { showHiddenFiles: true } } }).ok).toBe(
-      true,
-    );
+    expect(local.binding.patch({ autoSync: { pullIntervalSeconds: 60 } }).ok).toBe(true);
     await pollUntil(() => existsSync(localConfigPath(server)), 15_000, 100, 'the local config');
     local.close();
 
@@ -308,9 +306,7 @@ describe('test-reset with scope=server returns an isolated server to its booted 
   test('a server-scope reset that asks to keep .okignore is refused and changes nothing, and a plain one clears .okignore', async () => {
     const server = await isolatedServer();
     const local = await bindConfig(server, CONFIG_DOC_NAME_PROJECT_LOCAL, 'project-local');
-    expect(local.binding.patch({ appearance: { sidebar: { showHiddenFiles: true } } }).ok).toBe(
-      true,
-    );
+    expect(local.binding.patch({ autoSync: { pullIntervalSeconds: 60 } }).ok).toBe(true);
     await pollUntil(() => existsSync(localConfigPath(server)), 15_000, 100, 'the local config');
     local.close();
     const okignorePath = join(server.contentDir, '.okignore');
