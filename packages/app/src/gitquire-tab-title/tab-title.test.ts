@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { openItemName, tabTitle } from './tab-title';
+import { openItemName, tabTitle, titleParts } from './tab-title';
 
 const titles = new Map([
   ['notes/meeting', 'Meeting notes'],
@@ -35,27 +35,23 @@ describe('openItemName', () => {
   });
 });
 
-describe('tabTitle', () => {
+describe('titleParts', () => {
   test('puts the page before the wiki', () => {
-    expect(tabTitle({ item: 'Meeting notes', wiki: 'team-wiki', unread: 0 })).toBe(
-      'Meeting notes · team-wiki',
-    );
+    expect(titleParts('Meeting notes', 'team-wiki')).toEqual(['Meeting notes', 'team-wiki']);
   });
 
   test('names the product when the page or the wiki is unknown', () => {
-    expect(tabTitle({ item: null, wiki: 'team-wiki', unread: 0 })).toBe('team-wiki · GitQuire');
-    expect(tabTitle({ item: 'Meeting notes', wiki: null, unread: 0 })).toBe(
-      'Meeting notes · GitQuire',
-    );
-    expect(tabTitle({ item: null, wiki: null, unread: 0 })).toBe('GitQuire');
+    expect(titleParts(null, 'team-wiki')).toEqual(['team-wiki', 'GitQuire']);
+    expect(titleParts('Meeting notes', null)).toEqual(['Meeting notes', 'GitQuire']);
+    expect(titleParts(null, null)).toEqual(['GitQuire']);
   });
+});
 
-  test('starts with the unread count', () => {
-    expect(tabTitle({ item: 'Meeting notes', wiki: 'team-wiki', unread: 2 })).toBe(
-      '(2) Meeting notes · team-wiki',
-    );
-    expect(tabTitle({ item: null, wiki: 'team-wiki', unread: 120 })).toBe(
-      '(99+) team-wiki · GitQuire',
-    );
+describe('tabTitle', () => {
+  test('starts with the unread count, when there is one', () => {
+    const parts = ['Meeting notes', 'team-wiki'];
+    expect(tabTitle(parts, 0)).toBe('Meeting notes · team-wiki');
+    expect(tabTitle(parts, 2)).toBe('(2) Meeting notes · team-wiki');
+    expect(tabTitle(parts, 120)).toBe('(99+) Meeting notes · team-wiki');
   });
 });

@@ -31,16 +31,12 @@ export function openItemName(
   }
 }
 
-export function tabTitle(parts: {
-  item: string | null;
-  wiki: string | null;
-  unread: number;
-}): string {
-  const { item, wiki, unread } = parts;
-  const names =
-    item !== null && wiki !== null
-      ? [item, wiki]
-      : [item ?? wiki, PRODUCT].filter((name) => name !== null);
-  const title = names.join(SEPARATOR);
+export function titleParts(item: string | null, wiki: string | null): [string, ...string[]] {
+  if (item !== null) return [item, wiki ?? PRODUCT];
+  return wiki === null ? [PRODUCT] : [wiki, PRODUCT];
+}
+
+export function tabTitle(parts: readonly string[], unread: number): string {
+  const title = parts.join(SEPARATOR);
   return unread > 0 ? `(${unreadBadge(unread)}) ${title}` : title;
 }

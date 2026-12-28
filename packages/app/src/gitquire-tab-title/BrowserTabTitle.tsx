@@ -8,7 +8,7 @@ import { useUnreadMentions } from '@/lib/gitquire/unread-mentions-store';
 import { wikiPrefix } from '@/lib/gitquire/wiki-prefix';
 import { extractFolderBasename } from '@/lib/path-utils';
 import { useWorkspace } from '@/lib/use-workspace';
-import { openItemName, tabTitle } from './tab-title';
+import { openItemName, tabTitle, titleParts } from './tab-title';
 
 function useWikiName(): string | null {
   const repository = useGitQuireRepository();
@@ -28,12 +28,9 @@ export function BrowserTabTitle() {
   const unread = useUnreadMentions();
   const inDraft = Boolean(useDraftState().current?.viewing);
 
-  const names = { item: openItemName(activeTarget, pageTitles), wiki };
-  const shown = names.item ?? names.wiki;
-  const marked = inDraft && shown !== null ? t`Draft: ${String(shown)}` : shown;
-  const title = tabTitle(
-    names.item === null ? { item: null, wiki: marked, unread } : { item: marked, wiki, unread },
-  );
+  const parts = titleParts(openItemName(activeTarget, pageTitles), wiki);
+  if (inDraft) parts[0] = t`Draft: ${parts[0]}`;
+  const title = tabTitle(parts, unread);
 
   useEffect(() => {
     document.title = title;
