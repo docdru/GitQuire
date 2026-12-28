@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import {
   HIDDEN_CONFIG_BASENAMES,
+  isAgentRulesDoc,
   isHiddenDocName,
   isProjectSkillBundlePath,
   isValidDocName,
@@ -100,4 +101,19 @@ describe('isProjectSkillBundlePath', () => {
   ])
     test(`not a bundle file: ${JSON.stringify(name)}`, () =>
       expect(isProjectSkillBundlePath(name)).toBe(false));
+});
+
+describe('isAgentRulesDoc', () => {
+  test.each(['AGENTS', 'AGENTS.md', 'AGENTS.mdx', 'team/AGENTS'])(
+    'rules for agents: %s',
+    (name) => {
+      expect(isAgentRulesDoc(name)).toBe(true);
+    },
+  );
+  test.each(['Agents', 'agents', 'AGENTS/plan', 'OUR-AGENTS', 'AGENTS.txt', 'AGENTS.md.bak'])(
+    'an ordinary name: %s',
+    (name) => {
+      expect(isAgentRulesDoc(name)).toBe(false);
+    },
+  );
 });

@@ -956,6 +956,15 @@ describe('reserved-log link advisory policy', () => {
     expect(result.ran).toContain('links');
   });
 
+  test('the rules file for agents contributes no link findings', async () => {
+    seedDoc('control', '# Control\n\nSee [[ghost]].\n');
+    seedDoc('AGENTS', '# Rules\n\nSee [[ghost]].\n');
+
+    const result = await runValidationAudit(createProjectValidators(deps()));
+
+    expect(deadLinkFilesIn(result)).toEqual(['control.md']);
+  });
+
   test('a nested log is suppressed at any depth', async () => {
     seedDoc('team/notes/log', '# Log\n\nSee [[ghost]].\n');
     seedDoc('team/notes/journal', '# Journal\n\nSee [[ghost]].\n');

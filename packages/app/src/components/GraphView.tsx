@@ -1,4 +1,5 @@
 import { LinkGraphSuccessSchema, ProblemDetailsSchema } from '@gitquire/core/schemas/api';
+import { isAgentRulesDoc } from '@gitquire/core/util/doc-name';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useTheme } from 'next-themes';
 import { useEffect, useRef, useState } from 'react';
@@ -11,6 +12,7 @@ import { usePageList } from '@/components/PageListContext';
 import { hashFromDocName } from '@/lib/doc-hash';
 import { subscribeToDocumentsChanged } from '@/lib/documents-events';
 import { openExternalUrl } from '@/lib/external-link';
+import { useTreeView } from '@/lib/gitquire/tree-view-store';
 import { useTypedLinks } from '@/lib/gitquire/typed-links';
 import { loadViewGraph } from '@/lib/gitquire/view-graph';
 import { cn } from '@/lib/utils';
@@ -31,6 +33,7 @@ import { type GraphPalette, withAlpha } from './graph-theme';
 import {
   buildGraphLinkSignature,
   buildGraphNodeSignature,
+  dropGraphNodes,
   type GraphData,
   type GraphDocClickBehavior,
   type GraphDocDisplayState,
@@ -38,7 +41,6 @@ import {
   type GraphNode,
   type GraphNodeSelection,
   type GraphNodeVisualState,
-  getGraphLinkEndpointId,
   getGraphNodeCanvasRadius,
   getGraphNodePointerRadius,
   getGraphNodeTooltipLabel,
@@ -548,6 +550,7 @@ export function GraphView({
   const { t } = useLingui();
   const { resolvedTheme } = useTheme();
   const typedLinks = useTypedLinks();
+  const { showHiddenFiles } = useTreeView();
   const {
     folderPaths,
     loading: pageListLoading,
@@ -731,23 +734,15 @@ export function GraphView({
   const maxLabelWidthPx = isExpanded ? 220 : 150;
   const maxVisibleLabels = isExpanded ? 10 : 18;
 
-  const urlFilteredData: GraphData = showUrlNodes
-    ? graphData
-    : (() => {
-        const externalNodeIds = new Set(
-          graphData.nodes.filter((n) => n.kind === 'external').map((n) => n.id),
-        );
-        return {
-          nodes: graphData.nodes.filter((n) => n.kind !== 'external'),
-          links: graphData.links.filter((link) => {
-            const srcId = getGraphLinkEndpointId(link.source);
-            const tgtId = getGraphLinkEndpointId(link.target);
-            return !externalNodeIds.has(srcId) && !externalNodeIds.has(tgtId);
-          }),
-        };
-      })();
-
-  const displayData: GraphData = urlFilteredData;
+  const displayData = dropGraphNodes(
+    graphData,
+    (node) =>
+      (!showUrlNodes && node.kind === 'external') ||
+      (!showHiddenFiles &&
+        node.kind === 'doc' &&
+        node.docName !== activeDocName &&
+        isAgentRulesDoc(node.docName)),
+  );
 
   const layoutNodes = displayData.nodes as GraphLabelLayoutNode[];
   const layoutLinks = displayData.links as GraphLabelLayoutLink[];

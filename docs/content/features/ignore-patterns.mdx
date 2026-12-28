@@ -84,7 +84,7 @@ The negation is a GitQuire behavior; `git` itself only reads `.gitignore`, so an
 
 The sidebar shows pages and folders, including those excluded by `.gitignore` / `.okignore` (listings truncate at 50,000 entries, deepest paths first). To see more without editing `.okignore`, turn on **Hidden files** or **Other files** in the sidebar's **Tree view options**:
 
-- **Hidden files** shows paths that start with `.` (such as `brain/.archived/note.md`). Tooling internals (`.git/`, `.gitquire/`, `node_modules/`), secret-bearing paths (`.env` files, private keys, credential files, `.ssh/`), and OS junk (`.DS_Store`) stay hidden in every mode.
+- **Hidden files** shows paths that start with `.` (such as `brain/.archived/note.md`) and `AGENTS.md`, the rules for AI agents. Tooling internals (`.git/`, `.gitquire/`, `node_modules/`), secret-bearing paths (`.env` files, private keys, credential files, `.ssh/`), and OS junk (`.DS_Store`) stay hidden in every mode.
 - **Other files** shows everything that isn't a page.
 
 Both are off again after you reload the page. See [Editor → Show other files](/docs/features/editor#show-other-files).

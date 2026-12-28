@@ -2,7 +2,9 @@ import { describe, expect, test } from 'vitest';
 
 import {
   buildGraphLinkSignature,
+  dropGraphNodes,
   type GraphDocDisplayState,
+  type GraphNode,
   getGraphNodeCanvasRadius,
   getGraphNodePointerRadius,
   getGraphNodeTooltipLabel,
@@ -658,5 +660,27 @@ describe('reconcileGraphData — instant baseline (pre-build content)', () => {
     expect(bornById.get('new-2')).toBe(NOW + 140);
     expect(merged.links[0]?.bornAt).toBe(0);
     expect(merged.links[1]?.bornAt).toBe(NOW + 140 + 260);
+  });
+});
+
+describe('dropGraphNodes', () => {
+  const doc = (id: string): GraphNode => ({ kind: 'doc', id, docName: id, label: id });
+  const data = {
+    nodes: [doc('a'), doc('b'), doc('c')],
+    links: [
+      { source: 'a', target: 'b' },
+      { source: 'a', target: 'c' },
+    ],
+  };
+
+  test('drops the nodes and every link that touches them', () => {
+    expect(dropGraphNodes(data, (node) => node.id === 'b')).toEqual({
+      nodes: [doc('a'), doc('c')],
+      links: [{ source: 'a', target: 'c' }],
+    });
+  });
+
+  test('returns the same data when nothing is dropped', () => {
+    expect(dropGraphNodes(data, () => false)).toBe(data);
   });
 });

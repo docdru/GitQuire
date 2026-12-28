@@ -1,5 +1,6 @@
 // oxlint-disable gq/no-physical-direction-utility -- pre-rule backlog — physical margin/padding/inset utilities predate the rule; drain by swapping ml/mr → ms/me, pl/pr → ps/pe, left/right → start/end, then deleting this line. See https://github.com/inkeep/open-knowledge/blob/main/lint-plugins/gq-rules/README.md#no-physical-direction-utility
 
+import { isAgentRulesDoc } from '@gitquire/core/util/doc-name';
 import { t } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ArrowDown, ArrowUp, ArrowUpDown, File, Folder, Paperclip, Plus } from 'lucide-react';
@@ -125,7 +126,7 @@ export function FolderOverview({ folderPath }: { folderPath: string }) {
   const { assetPaths, filePaths, folderPaths, loading, pages, pageTitles, pageMeta } =
     usePageList();
   const { merged } = useConfigContext();
-  const { showOtherFiles } = useTreeView();
+  const { showHiddenFiles, showOtherFiles } = useTreeView();
   const folderConfigHandle = useFolderConfig(folderPath);
   const folderIcons = useFolderIcons();
   const { state: folderConfig, refresh: refreshFolderConfig } = folderConfigHandle;
@@ -173,7 +174,9 @@ export function FolderOverview({ folderPath }: { folderPath: string }) {
 
   const assetFolders = createAssetFolders(merged?.content?.attachmentFolderPath, pages);
   const data = buildFolderOverviewData(folderPath, {
-    pages,
+    pages: showHiddenFiles
+      ? pages
+      : new Set([...pages].filter((docName) => !isAgentRulesDoc(docName))),
     pageTitles,
     pageMeta,
     folderPaths: showOtherFiles

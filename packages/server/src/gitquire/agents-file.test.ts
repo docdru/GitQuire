@@ -3,12 +3,20 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'vitest';
 import {
+  computeBrokenOutboundLinks,
+  extractMarkdownLinksFromMarkdown,
+  extractWikiLinksFromMarkdown,
+} from '../backlink-index.ts';
+import {
   AGENTS_SECTION_BEGIN,
   AGENTS_SECTION_END,
   agentsSection,
   ensureAgentsFile,
   withAgentsSection,
 } from './agents-file.ts';
+import { openCommentThreads } from './open-comment-threads.ts';
+import { pageMentionsIn } from './page-mentions.ts';
+import { pageFacts } from './page-objects.ts';
 
 let dir: string | undefined;
 
@@ -39,6 +47,27 @@ describe('AGENTS.md section', () => {
   test('the section describes the comment format GitQuire writes', () => {
     expect(AGENTS_SECTION).toContain('[^c-7f3a]: 💬 on "quarterly numbers"');
     expect(AGENTS_SECTION).toContain('- **@alice** · 2026-11-14 10:32 — Where do these come from?');
+  });
+
+  test('the examples do not count as links, comments, action items or mentions', () => {
+    for (const rule of ['natural', 'slug', 'off'] as const) {
+      const section = agentsSection(rule);
+      expect(computeBrokenOutboundLinks(section, 'AGENTS', ['AGENTS'])).toEqual([]);
+      expect(extractWikiLinksFromMarkdown(section)).toEqual([]);
+      expect(extractMarkdownLinksFromMarkdown(section, 'AGENTS')).toEqual([]);
+      expect(openCommentThreads(section)).toEqual([]);
+      expect(pageFacts('AGENTS.md', section).tasks).toEqual([]);
+      expect(pageMentionsIn('AGENTS.md', section).mentions).toEqual([]);
+    }
+  });
+
+  test('the section covers headings, action items and page names', () => {
+    expect(AGENTS_SECTION).toContain('[[Page title#heading-slug]]');
+    expect(AGENTS_SECTION).toContain('due: 2026-12-01');
+    expect(AGENTS_SECTION).toContain('`git mv`');
+    expect(AGENTS_SECTION).toContain("GitQuire's tools refuse such names");
+    expect(agentsSection('natural')).toContain("GitQuire's tools refuse such names");
+    expect(agentsSection('off')).not.toContain('refuse such names');
   });
 
   test('the section gives the review thread rules', () => {

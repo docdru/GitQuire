@@ -389,6 +389,11 @@ describe('fetchPages', () => {
     expect(folder).toEqual({ kind: 'folder', docName: 'specs/foo', title: 'foo' });
   });
 
+  test('AGENTS is never offered as a link target', async () => {
+    stubFetch({ pages: [pageEntry('AGENTS', 'Rules'), pageEntry('notes', 'Notes')] }, {});
+    expect((await fetchPages()).map((item) => item.docName)).toEqual(['notes']);
+  });
+
   test('folders are excluded by default — the wiki-link pickers must never see them', async () => {
     stubFetch(
       { pages: [pageEntry('notes', 'Notes')] },

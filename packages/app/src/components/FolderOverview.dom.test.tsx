@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
@@ -6,9 +6,9 @@ vi.mock('@/components/PageListContext', () => ({
   usePageList: () => ({
     assetPaths: new Set(['team/alpha.csv', 'team/zeta.pdf']),
     filePaths: new Set<string>(),
-    folderPaths: new Set(['team', 'team/middle']),
+    folderPaths: new Set(['team', 'team/middle', 'rules']),
     loading: false,
-    pages: new Set(['team/beta', 'team/omega']),
+    pages: new Set(['team/beta', 'team/omega', 'rules/AGENTS', 'rules/plan']),
     pageTitles: new Map<string, string>(),
     pageMeta: new Map([
       ['team/beta', { size: 1, modified: '2026-01-02T00:00:00.000Z', docExt: '.md' }],
@@ -28,12 +28,16 @@ vi.mock('@/components/TemplatesCard', () => ({ TemplatesCard: () => null }));
 vi.mock('@/components/NewItemDialog', () => ({ NewItemDialog: () => null }));
 
 const { FolderOverview } = await import('./FolderOverview');
+const { resetTreeView, setTreeView } = await import('@/lib/gitquire/tree-view-store');
 
 function listedNames() {
   return screen.getAllByRole('link').map((link) => link.textContent);
 }
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  resetTreeView();
+});
 
 describe('FolderOverview', () => {
   test('lists folders, then pages, then other files in every sort order', async () => {
@@ -46,5 +50,12 @@ describe('FolderOverview', () => {
 
     await user.click(screen.getByRole('button', { name: 'Modified' }));
     expect(listedNames()).toEqual(['middle', 'omega', 'beta', 'alpha.csv', 'zeta.pdf']);
+  });
+
+  test('lists AGENTS only while hidden files are shown', () => {
+    render(<FolderOverview folderPath="rules" />);
+    expect(listedNames()).toEqual(['plan']);
+    act(() => setTreeView({ showHiddenFiles: true }));
+    expect(listedNames()).toEqual(['AGENTS', 'plan']);
   });
 });

@@ -14,6 +14,7 @@ import {
   CONFIG_DOC_NAMES,
   type ConfigValidationError,
   type DerivedViewChannel,
+  isAgentRulesDoc,
   isEditableTextDocFile,
   isExcalidrawDocFile,
   isManagedArtifactDocName,
@@ -74,7 +75,11 @@ export function isLinkIndexExcludedDoc(documentName: string): boolean {
 }
 
 export function isProblemsPlaneExcludedDoc(documentName: string): boolean {
-  return isProjectSkillBundlePath(documentName) || isManagedArtifactDocName(documentName);
+  return (
+    isProjectSkillBundlePath(documentName) ||
+    isManagedArtifactDocName(documentName) ||
+    isAgentRulesDoc(documentName)
+  );
 }
 
 export function isPersistenceExcludedDoc(documentName: string): boolean {

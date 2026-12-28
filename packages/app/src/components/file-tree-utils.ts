@@ -1,7 +1,11 @@
 import { isManagedArtifactDocName } from '@gitquire/core/constants/cc1';
 import type { InlineAssetMediaKind } from '@gitquire/core/constants/upload';
 import type { DocumentListEntry } from '@gitquire/core/schemas/api';
-import { isHiddenDocName, isProjectSkillBundlePath } from '@gitquire/core/util/doc-name';
+import {
+  isAgentRulesDoc,
+  isHiddenDocName,
+  isProjectSkillBundlePath,
+} from '@gitquire/core/util/doc-name';
 import type { AssetFolders } from '@/lib/gitquire/asset-folders';
 
 export interface DocumentEntry {
@@ -178,8 +182,13 @@ function failsOtherFilesAxis(
   return entry.kind !== 'folder' || (hiddenAssetFolders?.isWithinAssetFolder(ref) ?? false);
 }
 
-function failsHiddenFilesAxis(ref: string, showHiddenFiles: boolean): boolean {
-  return !showHiddenFiles && isHiddenDocName(ref);
+function failsHiddenFilesAxis(
+  entry: { kind?: unknown },
+  ref: string,
+  showHiddenFiles: boolean,
+): boolean {
+  if (showHiddenFiles) return false;
+  return isHiddenDocName(ref) || (entry.kind !== 'folder' && isAgentRulesDoc(ref));
 }
 
 export function filterVisibleEntries<T extends { kind?: unknown; docName?: string; path?: string }>(
@@ -204,7 +213,7 @@ export function filterVisibleEntries<T extends { kind?: unknown; docName?: strin
     }
     if (isProjectSkillBundlePath(ref)) return false;
     if (failsOtherFilesAxis(entry, ref, showOtherFiles, hiddenAssetFolders)) return false;
-    return !failsHiddenFilesAxis(ref, showHiddenFiles);
+    return !failsHiddenFilesAxis(entry, ref, showHiddenFiles);
   });
 }
 
@@ -223,7 +232,7 @@ export function attributeTreeHiddenAxes(
     return { hiddenFiles: false, otherFiles: false };
   }
   return {
-    hiddenFiles: failsHiddenFilesAxis(ref, showHiddenFiles),
+    hiddenFiles: failsHiddenFilesAxis(entry, ref, showHiddenFiles),
     otherFiles: failsOtherFilesAxis(entry, ref, showOtherFiles, null),
   };
 }

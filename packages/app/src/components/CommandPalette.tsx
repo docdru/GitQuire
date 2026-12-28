@@ -2,6 +2,7 @@
 
 // oxlint-disable gq/no-physical-direction-utility -- pre-rule backlog — physical margin/padding/inset utilities predate the rule; drain by swapping ml/mr → ms/me, pl/pr → ps/pe, left/right → start/end, then deleting this line. See https://github.com/inkeep/open-knowledge/blob/main/lint-plugins/gq-rules/README.md#no-physical-direction-utility
 
+import { isAgentRulesDoc } from '@gitquire/core/util/doc-name';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { Check, FileText, Hash } from 'lucide-react';
 import {
@@ -70,6 +71,7 @@ import type { GqMenuAction } from '@/lib/desktop-bridge-types';
 import { hashFromDocName } from '@/lib/doc-hash';
 import { runWithToast as runWithToastBase } from '@/lib/error-state';
 import { openExternalUrl as openExternalUrlViaHost } from '@/lib/external-link';
+import { useTreeView } from '@/lib/gitquire/tree-view-store';
 import {
   formatShortcut,
   formatShortcutLabel,
@@ -270,13 +272,16 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     filePaths,
     loading: pagesLoading,
   } = usePageList();
+  const { showHiddenFiles } = useTreeView();
+  const isListed = (entry: WorkspaceEntry) =>
+    showHiddenFiles || entry.kind === 'folder' || !isAgentRulesDoc(entry.path);
   const workspaceEntries = buildWorkspaceEntries(
     pages,
     folderPaths,
     pageTitles,
     pageMeta,
     filePaths,
-  );
+  ).filter(isListed);
   const validRecentKeys = new Set(
     workspaceEntries.map((entry) => makeOmnibarRecentKey(entry.kind, entry.path)),
   );
@@ -479,7 +484,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const showRecentNavigation =
     !inExclusiveMode && trimmedDeferredQuery === '' && visibleRecents.length > 0;
   const visibleSearchResults = computeVisibleSearchResults({
-    searchResults,
+    searchResults: searchResults.filter(isListed),
     fallbackSearchResults,
     searchStatus,
   });

@@ -1,6 +1,7 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { resetTreeView, setTreeView } from '@/lib/gitquire/tree-view-store';
 import {
   __resetLocalMenuActionBusForTests,
   subscribeLocalMenuAction,
@@ -295,6 +296,20 @@ describe('CommandPalette DOM behavior', () => {
       expect(fetchMock.mock.calls.some((call) => call[0] === '/api/search')).toBe(true);
     });
     expect(screen.queryByTestId('command-palette-search-preparing')).toBeNull();
+  });
+
+  test('search leaves AGENTS out unless hidden files are shown', async () => {
+    const hit = (path: string) => ({ kind: 'page', path, title: path, score: 1 });
+    globalThis.fetch = vi.fn(async () =>
+      Response.json({ results: [hit('AGENTS'), hit('gardenplan')], ready: true }),
+    ) as never;
+    await renderPalette();
+    await setQuery('zebra');
+    await waitFor(() => expect(screen.getAllByText('gardenplan').length).toBeGreaterThan(0));
+    expect(screen.queryAllByText('AGENTS')).toEqual([]);
+    act(() => setTreeView({ showHiddenFiles: true }));
+    expect(screen.getAllByText('AGENTS').length).toBeGreaterThan(0);
+    act(() => resetTreeView());
   });
 
   test('a query typed during cold load auto-fires the body search once the page list loads', async () => {
