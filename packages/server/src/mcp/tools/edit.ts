@@ -15,6 +15,7 @@ import {
   parseBrokenLinkSuppression,
   parseBrokenLinks,
 } from './advisory-warnings.ts';
+import { followTitleWithFileName, type PagePath } from './page-path.ts';
 import { resolveWithinRoot } from './path-safety.ts';
 import { buildPreviewAttachWarning, resolvePreviewUrl, startUiTextHint } from './preview-url.ts';
 import type { ConfigOrResolver, ServerInstance, ServerUrlOrResolver } from './shared.ts';
@@ -64,7 +65,7 @@ import {
 
 const DESCRIPTION = [
   'Edit exactly one `document`, `folder`, or `template`: body find/replace OR metadata, never both in one call. Requires the Hocuspocus server.',
-  '`document: {path, find, replace, occurrence?}` edits body only; frontmatter-intersecting finds are rejected. occurrence selects a match (1 = first); links to a renamed heading update automatically. `{path, frontmatter}` merge-patches metadata; null deletes a key.',
+  '`document: {path, find, replace, occurrence?}` edits body only; frontmatter-intersecting finds are rejected. occurrence selects a match (1 = first); links to a renamed heading update automatically. Changing the page title renames the file; the result gives the new path. `{path, frontmatter}` merge-patches metadata; null deletes a key.',
   "`folder: {path, frontmatter}` patches metadata (no body). `template: {path: '<folder>/<name>', ...}` takes body find/replace/occurrence or frontmatter.",
   'Optional summary: one-line outcome ≤80 chars for any edit, persisted to git history; avoid secrets or PII.',
   'Follow nextStep (retry|re-read|none). merged-first, both-kept and projection-held landed: re-read, never retry. mermaid-parse-error: the edit landed; fix the fence.',
@@ -187,9 +188,16 @@ async function handleDocBody(
   if (refusedDespiteSuccess(outcome)) {
     return refusedWriteResult(`The edit of "${normalized.docName}"`, outcome);
   }
+  const now = await followTitleWithFileName({
+    url,
+    projectDir: cwd,
+    docName: normalized.docName,
+    result,
+    identity,
+  });
   return composeWritePreviewResult(
     result,
-    normalized.docName,
+    now,
     cwd,
     contentDir,
     autoOpen,
@@ -244,9 +252,16 @@ async function handleDocFrontmatter(
   ]
     .filter(Boolean)
     .join(', ');
+  const now = await followTitleWithFileName({
+    url,
+    projectDir: cwd,
+    docName: normalized.docName,
+    result,
+    identity,
+  });
   return composeWritePreviewResult(
     result,
-    normalized.docName,
+    now,
     cwd,
     contentDir,
     autoOpen,
@@ -257,7 +272,7 @@ async function handleDocFrontmatter(
 
 function composeWritePreviewResult(
   result: Awaited<ReturnType<typeof httpPost>>,
-  docName: string,
+  now: PagePath,
   cwd: string,
   _contentDir: string,
   autoOpen: boolean,
@@ -265,7 +280,7 @@ function composeWritePreviewResult(
   outcome: WriteOutcome | undefined,
 ) {
   const lockDir = resolveLockDir(cwd);
-  const preview = resolvePreviewUrl(docName, { lockDir });
+  const preview = resolvePreviewUrl(now.docName, { lockDir });
   const systemSubscriberCount =
     typeof result.systemSubscriberCount === 'number' ? result.systemSubscriberCount : undefined;
   const noPreviewAnywhere = systemSubscriberCount === 0;
@@ -284,6 +299,7 @@ function composeWritePreviewResult(
   if (outcome?.outcome === 'projection-held' && typeof result.detail === 'string') {
     lines.push(result.detail);
   }
+  if (now.note) lines.push(now.note);
   if (noPreviewAnywhere && !preview) lines.push(startUiTextHint());
   if (summaryHint) lines.push(summaryHint);
   if (advisoryWarnings) {
@@ -296,6 +312,7 @@ function composeWritePreviewResult(
   const text = lines.join('\n');
   const document: Record<string, unknown> = {
     brokenLinks,
+    ...(now.note ? { path: now.docName } : {}),
   };
   if (brokenLinkSuppression) document.brokenLinkSuppression = brokenLinkSuppression;
   if (summaryResult) document.summary = summaryResult;

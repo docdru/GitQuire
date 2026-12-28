@@ -23,6 +23,7 @@ import {
   SaveVersionSuccessSchema,
   stripFrontmatter,
 } from '@gitquire/core';
+import { titleChangeBetween } from '@gitquire/core/gitquire/page-title';
 import { formatRollbackSubject } from '@gitquire/core/shadow-repo-layout';
 import type { Hocuspocus } from '@hocuspocus/server';
 import { captureEffect } from '../activity-log.ts';
@@ -146,6 +147,11 @@ function agentPatchFmTouchCounter(): ReturnType<ReturnType<typeof getMeter>['cre
     },
   );
   return _agentPatchFmTouchCounter;
+}
+
+function titleChangeField(before: string, after: string) {
+  const titleChange = titleChangeBetween(before, after);
+  return titleChange === undefined ? {} : { titleChange };
 }
 
 export interface AgentWriteRouteDeps {
@@ -571,6 +577,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           systemSubscriberCount,
           ...(hints ? { hints } : {}),
           ...(summaryResponse ? { summary: summaryResponse } : {}),
+          ...titleChangeField(writeMdBefore, writeMdAfter),
           ...(writeMdAdvisories.length > 0 ? { warnings: writeMdAdvisories } : {}),
           ...linkAdvisory.links,
         };
@@ -669,6 +676,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           let applied = false;
           let bodyMutated = false;
           let fmFlushOutcome: AgentWriteFlushOutcome = null;
+          let fmBefore = '';
           const appliedKeys: string[] = [];
           try {
             const icon = iconFromClientName(clientName);
@@ -693,6 +701,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
                 session.dc.document.transact(() => {
                   const ytext = session.dc.document.getText('source');
                   const currentFull = ytext.toString();
+                  fmBefore = currentFull;
                   const { fenced: currentFenced, body: currentBody } = detectFmRegion(currentFull);
                   const result = applyPatchToFm(currentFenced, patch);
                   if (!result.ok) {
@@ -845,6 +854,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             systemSubscriberCount,
             appliedKeys,
             ...(summaryResponse ? { summary: summaryResponse } : {}),
+            ...titleChangeField(fmBefore, fmWrittenSource),
             ...(fmAdvisories.length > 0 ? { warnings: fmAdvisories } : {}),
             ...linkAdvisory.links,
           };
@@ -1196,6 +1206,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             subscriberCount,
             systemSubscriberCount,
             ...(summaryResponse ? { summary: summaryResponse } : {}),
+            ...titleChangeField(patchBefore, patchAfter),
             ...(patchAdvisories.length > 0 ? { warnings: patchAdvisories } : {}),
             ...linkAdvisory.links,
           };

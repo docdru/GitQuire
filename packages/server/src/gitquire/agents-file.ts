@@ -1,13 +1,28 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { NamingRule } from '@gitquire/core/gitquire/naming';
 import { agentsFileSections } from './authoring-guide.ts';
+import { projectNamingRule } from './naming.ts';
 
 const AGENTS_FILE_NAME = 'AGENTS.md';
 export const AGENTS_SECTION_BEGIN =
   '<!-- gitquire:begin — written by GitQuire; edit outside this section -->';
 export const AGENTS_SECTION_END = '<!-- gitquire:end -->';
 
-export const AGENTS_SECTION = `# Working in this wiki
+const NAME_RULES: Record<NamingRule, string> = {
+  natural: `- A page's file name is its title: the page titled "Meeting Notes 2026" is
+  \`Meeting Notes 2026.md\`. Characters that break Windows or wiki links, such
+  as \`: / ? # [ ]\`, are replaced or left out of the file name. In a shell,
+  put names with spaces in quotes.`,
+  slug: `- File and folder names are lowercase words joined by hyphens:
+  \`meeting-notes-2026.md\`. The readable title is the \`# Title\` in the page.`,
+  off: `- File and folder names are kept exactly as they are given. The readable
+  title is the \`# Title\` in the page. In a shell, put names with spaces in
+  quotes.`,
+};
+
+export function agentsSection(rule: NamingRule): string {
+  return `# Working in this wiki
 
 This repository is a team wiki edited with GitQuire. Every page is a Markdown
 file. People edit the same files live, so keep changes small and targeted.
@@ -21,8 +36,7 @@ file. People edit the same files live, so keep changes small and targeted.
   asked to change them; they are live views and shared content, see below.
 
 ## Names and links
-- File and folder names are lowercase words joined by hyphens:
-  \`meeting-notes-2026.md\`. The readable title is the \`# Title\` in the page.
+${NAME_RULES[rule]}
 - Link pages as \`[[Meeting Notes 2026]]\`. Do not rename or move a page by
   hand; links in other pages would break. Ask for it to be done in GitQuire.
 - A relation to another page is a frontmatter property or a line
@@ -88,31 +102,32 @@ ${agentsFileSections()}
 - One commit per request, with a message saying what changed and why.
 - Pull before you start and before you push; do not force-push.
 - Never touch hidden folders such as \`.gitquire/\`.`;
-
-function block(): string {
-  return `${AGENTS_SECTION_BEGIN}\n${AGENTS_SECTION}\n${AGENTS_SECTION_END}`;
 }
 
-export function withAgentsSection(existing: string | undefined): string {
-  if (existing === undefined || existing.trim() === '') return `${block()}\n`;
+function block(rule: NamingRule): string {
+  return `${AGENTS_SECTION_BEGIN}\n${agentsSection(rule)}\n${AGENTS_SECTION_END}`;
+}
+
+export function withAgentsSection(existing: string | undefined, rule: NamingRule): string {
+  if (existing === undefined || existing.trim() === '') return `${block(rule)}\n`;
   const begin = existing.indexOf(AGENTS_SECTION_BEGIN);
   const end = begin === -1 ? -1 : existing.indexOf(AGENTS_SECTION_END, begin);
   if (begin !== -1 && end !== -1) {
-    return `${existing.slice(0, begin)}${block()}${existing.slice(end + AGENTS_SECTION_END.length)}`;
+    return `${existing.slice(0, begin)}${block(rule)}${existing.slice(end + AGENTS_SECTION_END.length)}`;
   }
-  return `${existing.trimEnd()}\n\n${block()}\n`;
+  return `${existing.trimEnd()}\n\n${block(rule)}\n`;
 }
 
 export type AgentsFileOutcome = 'created' | 'updated' | 'unchanged' | 'off';
 
 export function ensureAgentsFile(
   dir: string,
-  env: { GITQUIRE_AGENTS_FILE?: string },
+  env: { GITQUIRE_AGENTS_FILE?: string; GITQUIRE_NAMING?: string },
 ): AgentsFileOutcome {
   if ((env.GITQUIRE_AGENTS_FILE ?? '').trim().toLowerCase() === 'off') return 'off';
   const path = join(dir, AGENTS_FILE_NAME);
   const existing = existsSync(path) ? readFileSync(path, 'utf8') : undefined;
-  const next = withAgentsSection(existing);
+  const next = withAgentsSection(existing, projectNamingRule(dir, { ...env }));
   if (next === existing) return 'unchanged';
   writeFileSync(path, next);
   return existing === undefined ? 'created' : 'updated';
