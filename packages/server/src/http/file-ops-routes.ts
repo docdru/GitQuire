@@ -388,6 +388,7 @@ export interface FileOpsRouteDeps {
     toPath: string,
     kind: 'file' | 'folder',
     options?: {
+      title?: string;
       actor?: {
         writerId: string;
         displayName: string;
@@ -1041,9 +1042,10 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           return;
         }
         const { kind, fromPath } = body;
+        const keepsName = leafStem(fromPath) === leafStem(body.toPath);
         const toPath = nameRequestedPath(contentDir, body.toPath, kind !== 'folder', namingRule(), {
+          keepLeaf: keepsName,
           isIgnored,
-          keepLeaf: leafStem(fromPath) === leafStem(body.toPath),
         });
         if (
           !isValidRelativeContentPath(fromPath) ||
@@ -1243,12 +1245,12 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           rewrittenDocs: ManagedRenameRewrittenDoc[];
         };
         try {
-          result = await _performManagedRenameForDocs(
-            fromPath,
-            toPath,
-            operationKind,
-            renameActor ? { actor: renameActor } : {},
-          );
+          result = await _performManagedRenameForDocs(fromPath, toPath, operationKind, {
+            ...(renameActor ? { actor: renameActor } : {}),
+            ...(operationKind === 'file' && !keepsName && namingRule() !== 'off'
+              ? { title: leafStem(body.toPath).trim() }
+              : {}),
+          });
         } catch (err) {
           if (err instanceof DocInConflictError) {
             respondDocInConflict(res, err, 'rename-path', conflicts.findByFile(err.file));

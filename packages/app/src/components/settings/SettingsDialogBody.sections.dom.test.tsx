@@ -341,7 +341,7 @@ describe('SettingsDialogBody section runtime dispatch', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  test('project preferences stacks attachments, content rules and publishing under one page title', async () => {
+  test('project preferences stacks attachments, content rules, page names and publishing under one page title', async () => {
     await renderBody({ activeId: 'project-preferences' });
 
     const page = screen.getByTestId('settings-project-preferences');
@@ -354,7 +354,9 @@ describe('SettingsDialogBody section runtime dispatch', () => {
     expect(screen.getByTestId('settings-content-rules')).not.toBeNull();
     expect(screen.getByTestId('settings-publish-rule')).not.toBeNull();
 
-    expect(screen.getAllByTestId('settings-scope-badge-project').length).toBe(4);
+    expect(screen.getByTestId('settings-naming-style')).not.toBeNull();
+
+    expect(screen.getAllByTestId('settings-scope-badge-project').length).toBe(5);
 
     const pageTitles = screen.getAllByRole('heading', { level: 3 });
     expect(pageTitles.length).toBe(1);

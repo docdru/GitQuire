@@ -176,6 +176,7 @@ import { type OpenTargetOptions, useDocumentContext } from '@/editor/DocumentCon
 import { assetTabId, docTabId, folderTabId, remapPathForFolderRenames } from '@/editor/editor-tabs';
 import { previewOpenDisposition } from '@/editor/preview-open-disposition';
 import { requestPreviewTabPromotionForTab } from '@/editor/preview-tab-promotion';
+import { TreeRenameHint } from '@/gitquire-names/SavedAsHint';
 import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import { useConflicts } from '@/hooks/use-conflicts';
 import { useFolderConfig } from '@/hooks/use-folder-config';
@@ -198,7 +199,8 @@ import { importTemplate } from '@/lib/folder-config-api';
 import { FILE_TREE_DRAFT_BADGE_CSS } from '@/lib/gitquire/draft-tree-badges';
 import { useFolderIcons } from '@/lib/gitquire/folder-icons';
 import { applyFolderTreeIcons, FILE_TREE_FOLDER_ICON_CSS } from '@/lib/gitquire/folder-tree-icons';
-import { loadNamingRule, nameLastSegment } from '@/lib/gitquire/naming';
+import { toastFailedRequest } from '@/lib/gitquire/name-clash';
+import { nameLastSegment } from '@/lib/gitquire/naming';
 import {
   createdRenameSource,
   type PendingCreateSource,
@@ -686,9 +688,6 @@ export interface FileTreeHandle {
 }
 
 export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
-  useEffect(() => {
-    void loadNamingRule();
-  }, []);
   const { t, i18n } = useLingui();
   const folderIcons = useFolderIcons();
   const {
@@ -1231,7 +1230,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       const parsed = await parseServerResponse(res, t`Failed to duplicate path`);
 
       if (!parsed.ok) {
-        toast.error(parsed.title);
+        toastFailedRequest(parsed);
         resetModelToDocuments();
         clearBusyState();
         return;
@@ -1644,7 +1643,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
               fromPath:
                 createdSource ??
                 treeFilePathToDocumentDocName(sourceTreePath, documentsRef.current),
-              toPath: destinationTreePath,
+              toPath: normalizeTreePathForKind(coerced.destinationPath, false),
             };
       const activeBeforeRename = {
         docName: activeDocNameRef.current,
@@ -1662,7 +1661,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       const parsed = await parseServerResponse(res, t`Failed to rename path`);
 
       if (!parsed.ok) {
-        toast.error(parsed.title);
+        toastFailedRequest(parsed);
         resetModelToDocuments();
         const pending = pendingCreateRef.current;
         if (pending && pending.renamePath === sourceTreePath) {
@@ -1790,7 +1789,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
         const parsed = await parseServerResponse(res, t`Failed to move`);
 
         if (!parsed.ok) {
-          toast.error(parsed.title);
+          toastFailedRequest(parsed);
           resetModelToDocuments();
           setBusyPath(null);
           return;
@@ -1989,7 +1988,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
         const parsed = await parseServerResponse(res, t`Failed to create file`);
 
         if (!parsed.ok) {
-          toast.error(parsed.title);
+          toastFailedRequest(parsed);
           setBusyPath(null);
           busyPathRef.current = null;
           return;
@@ -2031,7 +2030,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
         const parsed = await parseServerResponse(res, t`Failed to create folder`);
 
         if (!parsed.ok) {
-          toast.error(parsed.title);
+          toastFailedRequest(parsed);
           setBusyPath(null);
           busyPathRef.current = null;
           return;
@@ -2928,6 +2927,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
   return (
     <>
       <div ref={fileTreeHostRef} className="flex min-h-0 flex-1 flex-col">
+        <TreeRenameHint host={fileTreeHostRef} />
         <PierreFileTree
           header={
             (error || truncationNotice !== null) && (

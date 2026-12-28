@@ -2,25 +2,29 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createPageRequest, nextUntitledDocName, openCreatedPage } from './create-page-request';
 
 describe('nextUntitledDocName', () => {
-  it('starts at bare "untitled" at the content root', () => {
-    expect(nextUntitledDocName('', new Set())).toBe('untitled');
+  it('starts at bare "Untitled" at the content root', () => {
+    expect(nextUntitledDocName('', new Set())).toBe('Untitled');
   });
 
   it('prefixes the directory', () => {
-    expect(nextUntitledDocName('notes/daily', new Set())).toBe('notes/daily/untitled');
+    expect(nextUntitledDocName('notes/daily', new Set())).toBe('notes/daily/Untitled');
   });
 
   it('skips taken names, numbering from 2', () => {
-    expect(nextUntitledDocName('', new Set(['untitled']))).toBe('untitled-2');
-    expect(nextUntitledDocName('', new Set(['untitled', 'untitled-2']))).toBe('untitled-3');
+    expect(nextUntitledDocName('', new Set(['untitled']))).toBe('Untitled 2');
+    expect(nextUntitledDocName('', new Set(['untitled', 'untitled-2']))).toBe('Untitled 3');
   });
 
   it('fills the first gap rather than appending past the highest', () => {
-    expect(nextUntitledDocName('', new Set(['untitled', 'untitled-3']))).toBe('untitled-2');
+    expect(nextUntitledDocName('', new Set(['untitled', 'untitled-3']))).toBe('Untitled 2');
+  });
+
+  it('counts names in the other style as taken', () => {
+    expect(nextUntitledDocName('', new Set(['untitled', 'Untitled 2']))).toBe('Untitled 3');
   });
 
   it('scopes taken-ness to the directory', () => {
-    expect(nextUntitledDocName('notes', new Set(['untitled']))).toBe('notes/untitled');
+    expect(nextUntitledDocName('notes', new Set(['untitled']))).toBe('notes/Untitled');
   });
 });
 

@@ -1,7 +1,5 @@
-// oxlint-disable gq/no-raw-error-toast -- pre-rule backlog: toasts here show raw error text; delete this line once the file maps each failure to written copy. See https://github.com/inkeep/open-knowledge/blob/main/lint-plugins/gq-rules/README.md#no-raw-error-toast
 import { mediaKindForSidebarAssetExtension } from '@gitquire/core/constants/upload';
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import { APP_HEADER_HEIGHT, AppHeader } from '@/components/AppHeader';
 import { BranchRecycleBanner } from '@/components/BranchRecycleBanner';
 import { CommandPalette } from '@/components/CommandPalette';
@@ -47,6 +45,7 @@ import {
   markCurrentHashHistoryEntry,
   readManagedHashHistoryEntry,
 } from '@/lib/doc-hash';
+import { toastFailedRequest } from '@/lib/gitquire/name-clash';
 import { isExplicitInitialDocumentNavigation } from '@/lib/narrow-workspace-session';
 import { isOverlayLayerOpen } from '@/lib/overlay-layers';
 import { mark, ProfilerBoundary } from '@/lib/perf';
@@ -358,7 +357,7 @@ function NewItemShortcutHandler() {
       void createPageRequest({ path: `${docName}.md`, kind: 'file' })
         .then((result) => {
           if (!result.ok) {
-            toast.error(result.error);
+            toastFailedRequest({ title: result.error, existingPath: result.existingPath });
             setDialogOpen(true);
             return;
           }

@@ -5,6 +5,7 @@ import {
   namesClash,
   naturalSegment,
   parseNamingRule,
+  retitleNewPage,
   slugifySegment,
   titleSeed,
 } from './naming.ts';
@@ -124,5 +125,26 @@ describe('name clashes', () => {
     expect(
       applyNamingRule('Archive/Team Plan.md', { rule: 'slug', lastIsFile: true, keepLeaf: true }),
     ).toBe('archive/Team Plan.md');
+  });
+});
+
+describe('renaming a page that has no content yet', () => {
+  test('its heading becomes the typed title', () => {
+    expect(retitleNewPage('# Untitled 2\n', 'untitled-2', 'Q1: Plan?', 'Q1 - Plan')).toBe(
+      '# Q1: Plan?\n',
+    );
+    expect(retitleNewPage('# Untitled\n', 'Untitled', 'Kick Off', 'Kick Off')).toBe('# Kick Off\n');
+  });
+
+  test('an empty page gets a heading only when the name lost characters', () => {
+    expect(retitleNewPage('', 'Untitled', 'Q1: Plan?', 'Q1 - Plan')).toBe('# Q1: Plan?\n');
+    expect(retitleNewPage('', 'Untitled', 'Kick Off', 'Kick Off')).toBe('');
+  });
+
+  test('a page with content or another heading is left alone', () => {
+    expect(retitleNewPage('# Untitled\n\nText\n', 'Untitled', 'Plan', 'Plan')).toBe(
+      '# Untitled\n\nText\n',
+    );
+    expect(retitleNewPage('# Agenda\n', 'Untitled', 'Plan', 'Plan')).toBe('# Agenda\n');
   });
 });

@@ -3220,6 +3220,22 @@ describe('names that keep case and spaces', () => {
     expect(JSON.parse(refused.body)).toMatchObject({ existingPath: 'Notes.md' });
   });
 
+  test.each([
+    ['natural', 'Untitled', '', 'Q1 - Plan'],
+    ['slug', 'untitled', '# Untitled\n', 'q1-plan'],
+  ])('naming a new page gives it the typed title (%s)', async (rule, created, content, saved) => {
+    vi.stubEnv('GITQUIRE_NAMING', rule);
+    const dir = setupTmpDir();
+    writeFileSync(join(dir, `${created}.md`), content);
+    const result = await callApi(dir, '/api/rename-path', 'POST', {
+      kind: 'file',
+      fromPath: created,
+      toPath: 'Q1: Plan?.md',
+    });
+    expect(result.status).toBe(200);
+    expect(readFileSync(join(dir, `${saved}.md`), 'utf-8')).toBe('# Q1: Plan?\n');
+  });
+
   test('a move keeps the page name, and a duplicate avoids look-alikes', async () => {
     vi.stubEnv('GITQUIRE_NAMING', 'slug');
     const dir = setupTmpDir();

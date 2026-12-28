@@ -283,6 +283,7 @@ function SettingsDialogFrame({
           subsections: [
             { id: 'attachments', label: t`Attachments`, anchor: 'content.attachmentFolderPath' },
             { id: 'content-rules', label: t`Content rules`, anchor: 'section:content-rules' },
+            { id: 'page-names', label: t`Page names`, anchor: 'naming.style' },
             { id: 'publishing', label: t`Publishing`, anchor: 'drafts.requiredApprovals' },
           ] satisfies SidebarSubsection[],
         },

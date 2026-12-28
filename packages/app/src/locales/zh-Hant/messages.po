@@ -61,6 +61,9 @@ msgstr "「{docName}」不存在。"
 msgid "\"{docName}\" took too long. Check your connection."
 msgstr "「{docName}」耗時過久。請檢查你的網路連線。"
 
+msgid "“{existingName}” already exists, and the names are too alike to keep both."
+msgstr "「{existingName}」已存在，兩個名稱過於相似，無法同時保留。"
+
 msgid "\"{name}\""
 msgstr "「{name}」"
 
@@ -69,6 +72,9 @@ msgstr "「{quote}」"
 
 msgid "\"{trimmed}\" already exists here"
 msgstr "「{trimmed}」在這裡已存在"
+
+msgid "“As typed” keeps capitals and spaces and replaces only characters that break Windows or wiki links. Existing pages keep their names."
+msgstr "「依輸入內容」會保留大寫字母和空格，只取代在 Windows 或維基連結中會出問題的字元。現有頁面的名稱維持不變。"
 
 msgid "\"frontmatter\" is a reserved property name"
 msgstr "「frontmatter」是保留的屬性名稱"
@@ -1053,6 +1059,12 @@ msgstr "確定要刪除 {itemName} 嗎？這個動作無法復原。"
 
 msgid "Are you sure you want to delete {targetCount} selected items? Folders and all files inside them will be deleted. This action cannot be undone."
 msgstr "確定要刪除選取的 {targetCount} 個項目嗎？資料夾以及裡面的所有檔案都會被刪除。這個動作無法復原。"
+
+msgid "As typed"
+msgstr "依輸入內容"
+
+msgid "As typed, no checks"
+msgstr "依輸入內容，不做檢查"
 
 msgid "Ascending"
 msgstr ""
@@ -2903,6 +2915,9 @@ msgstr "重新排序失敗"
 msgid "Failed to save content rules — {0}"
 msgstr "儲存內容規則失敗——{0}"
 
+msgid "Failed to save the page name settings: {0}"
+msgstr "無法儲存頁面名稱設定：{0}"
+
 msgid "Failed to save the publishing settings: {0}"
 msgstr "無法儲存發布設定：{0}"
 
@@ -2980,6 +2995,9 @@ msgstr "檔案名稱"
 
 msgid "File name (created in .gitquire/schemas/)"
 msgstr "檔案名稱（建立在 .gitquire/schemas/ 中）"
+
+msgid "File name style"
+msgstr "檔案名稱樣式"
 
 msgid "File sidebar"
 msgstr "檔案側邊欄"
@@ -3380,6 +3398,9 @@ msgstr "快速鍵"
 
 msgid "How missing project-local documents, files, and images are reported in Problems, editor diagnostics, audits, and agent tools."
 msgstr "如何在「問題」、編輯器診斷、稽核和代理工具中報告缺少的專案本機文件、檔案和影像。"
+
+msgid "How new and renamed pages and folders are named as files."
+msgstr "新建與重新命名的頁面和資料夾如何命名檔案。"
 
 msgid "How often the server pulls changes from GitHub."
 msgstr ""
@@ -3833,6 +3854,9 @@ msgstr ""
 
 msgid "Lost connection to \"{docName}\"."
 msgstr "與「{docName}」的連線已中斷。"
+
+msgid "Lowercase with hyphens"
+msgstr "小寫並以連字號連接"
 
 msgid "lucide:Lightbulb or 📘"
 msgstr ""
@@ -4731,6 +4755,9 @@ msgstr ""
 msgid "Open or close visual-editor find."
 msgstr "開啟或關閉視覺化編輯器的尋找。"
 
+msgid "Open page"
+msgstr "開啟頁面"
+
 msgid "Open preview when agent edits"
 msgstr "代理編輯時開啟預覽"
 
@@ -4868,6 +4895,12 @@ msgstr "頁面連結"
 
 msgid "Page name"
 msgstr ""
+
+msgid "Page name settings not yet loaded. Try again in a moment."
+msgstr "頁面名稱設定尚未載入。請稍後再試。"
+
+msgid "Page names"
+msgstr "頁面名稱"
 
 msgid "Page not found"
 msgstr "找不到頁面"
@@ -5675,6 +5708,9 @@ msgstr ""
 
 msgid "Saved as {saved}."
 msgstr ""
+
+msgid "Saved as <0>{name}</0>"
+msgstr "儲存為 <0>{name}</0>"
 
 msgid "Saved as <0>{slug}.md</0>"
 msgstr "已儲存為 <0>{slug}.md</0>"
