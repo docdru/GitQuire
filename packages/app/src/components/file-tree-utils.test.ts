@@ -8,6 +8,7 @@ import {
   filterVisibleEntries,
   hasOkPathSegment,
   toFileEntries,
+  treeSwitchesToReveal,
 } from './file-tree-utils';
 
 describe('hasOkPathSegment', () => {
@@ -362,6 +363,28 @@ describe('hidden asset folders', () => {
     expect(filterVisibleEntries(entries, { showOtherFiles: true, hiddenAssetFolders })).toEqual(
       entries,
     );
+  });
+});
+
+describe('treeSwitchesToReveal', () => {
+  const page = { kind: 'document' as const, docName: 'notes/todo' };
+  const table = { kind: 'asset' as const, path: 'data.csv' };
+  const hidden = { kind: 'asset' as const, path: 'opencode.json' };
+
+  test('names no switch when every entry is already visible', () => {
+    expect(treeSwitchesToReveal([page])).toBeNull();
+    expect(treeSwitchesToReveal([page, table], { showOtherFiles: true })).toBeNull();
+  });
+
+  test('names exactly the switches that make every entry visible', () => {
+    expect(treeSwitchesToReveal([page, table])).toEqual({ showOtherFiles: true });
+    expect(treeSwitchesToReveal([hidden])).toEqual({ showHiddenFiles: true });
+    expect(treeSwitchesToReveal([hidden], { showOtherFiles: true })).toEqual({
+      showHiddenFiles: true,
+    });
+    const both = treeSwitchesToReveal([table, hidden]);
+    expect(both).toEqual({ showHiddenFiles: true, showOtherFiles: true });
+    expect(filterVisibleEntries([table, hidden], both ?? {})).toEqual([table, hidden]);
   });
 });
 

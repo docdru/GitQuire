@@ -452,6 +452,40 @@ describe('useFileTreeListing', () => {
     await waitFor(() => expect(result.current.documents).toEqual([confirmed]));
   });
 
+  test('drops recent optimistic additions that the latest visibility hides', async () => {
+    const { source, pending } = createListingSource();
+    const { result, rerender } = renderListing(source);
+    const team = folderEntry('team');
+    const page = documentEntry('team/new');
+    await waitFor(() => expect(pending).toHaveLength(1));
+    await act(async () => {
+      pending[0]?.resolve({ kind: 'entries', entries: [team], truncated: false });
+    });
+    act(() => result.current.observeExpandedFolderPaths(['team/']));
+    await waitFor(() => expect(pending).toHaveLength(2));
+    const optimistic = [assetEntry('data.csv'), assetEntry('team/data.csv'), page];
+    act(() => {
+      result.current.setDocuments((current) => [...current, ...optimistic]);
+      for (const entry of optimistic) result.current.recordOptimisticAdd(entry);
+    });
+
+    rerender({ ...defaultVisibility, showOtherFiles: false });
+    await waitFor(() => expect(pending).toHaveLength(3));
+    await act(async () => {
+      pending[2]?.resolve({ kind: 'entries', entries: [team], truncated: false });
+    });
+    await waitFor(() => expect(result.current.documents).toEqual([page, team]));
+
+    await waitFor(() => expect(pending).toHaveLength(4));
+    act(() => {
+      result.current.setDocuments((current) => [...current, assetEntry('team/data.csv')]);
+    });
+    await act(async () => {
+      pending[3]?.resolve({ kind: 'entries', entries: [], truncated: false });
+    });
+    await waitFor(() => expect(result.current.documents).toEqual([team, page]));
+  });
+
   test('aborts a pending root request when the hook unmounts', async () => {
     const { source, pending } = createListingSource();
     const { unmount } = renderListing(source);

@@ -9,6 +9,7 @@ import { FolderPropertiesCard } from '@/components/FolderPropertiesCard';
 import { FolderTimelineCard } from '@/components/FolderTimelineCard';
 import {
   buildFolderOverviewData,
+  compareEntryKinds,
   type FolderOverviewEntry,
 } from '@/components/folder-overview-data';
 import { NewItemDialog } from '@/components/NewItemDialog';
@@ -55,7 +56,7 @@ function sortEntries(
   dir: SortDir,
 ): FolderOverviewEntry[] {
   return [...entries].sort((a, b) => {
-    if (a.kind !== b.kind) return a.kind === 'folder' ? -1 : 1;
+    if (a.kind !== b.kind) return compareEntryKinds(a, b);
     let cmp = 0;
     switch (key) {
       case 'name':

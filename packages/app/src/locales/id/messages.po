@@ -6065,6 +6065,9 @@ msgstr "Tampilkan Berkas"
 msgid "Show Files ({sidebarShortcutLabel})"
 msgstr "Tampilkan Berkas ({sidebarShortcutLabel})"
 
+msgid "Show hidden and other files"
+msgstr ""
+
 msgid "Show hidden files"
 msgstr "Tampilkan berkas tersembunyi"
 

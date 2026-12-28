@@ -1,9 +1,10 @@
 import { i18n } from '@lingui/core';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { MouseEventHandler, ReactNode } from 'react';
+import { createRef, type MouseEventHandler, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { emitDocumentsChanged } from '@/lib/documents-events';
 import { setTreeView } from '@/lib/gitquire/tree-view-store';
+import type { FileTreeHandle } from './FileTree';
 
 i18n.load('en', {});
 i18n.activate('en');
@@ -171,7 +172,11 @@ class StubModel {
 const model = new StubModel();
 const openTargetMock = vi.fn(() => {});
 
-vi.doMock('sonner', () => ({ toast: { success: vi.fn(() => {}), error: vi.fn(() => {}) } }));
+const toastSuccessMock = vi.fn(
+  (_title: string, _options?: { action?: { label: string; onClick: () => void } }) => {},
+);
+
+vi.doMock('sonner', () => ({ toast: { success: toastSuccessMock, error: vi.fn(() => {}) } }));
 vi.doMock('next-themes', () => ({ useTheme: () => ({ resolvedTheme: 'light' }) }));
 vi.doMock('@/editor/DocumentContext', () => ({
   useDocumentContext: () => ({
@@ -1211,6 +1216,49 @@ describe('FileTree empty state', () => {
     render(<FileTree />);
 
     await waitFor(() => expect(screen.queryByText('No pages yet.')).toBeTruthy());
+  });
+
+  test('a created asset folder stays out of the tree', async () => {
+    act(() => setTreeView({ showOtherFiles: false }));
+    responseByUrl.set('/api/create-folder', () =>
+      jsonResponse({ kind: 'folder', path: 'Meeting.assets' }),
+    );
+    const ref = createRef<FileTreeHandle>();
+    render(<FileTree ref={ref} />);
+    await screen.findByText('No pages yet.');
+
+    model.startRenaming.mockClear();
+    act(() => ref.current?.startCreating('folder', ''));
+
+    await waitFor(() => expect(model.startRenaming).toHaveBeenCalled());
+    expect(screen.queryByText('No pages yet.')).toBeTruthy();
+  });
+
+  test.each([
+    { path: 'data.csv', label: 'Show other files' },
+    { path: 'opencode.json', label: 'Show hidden files' },
+    { path: 'notes.md', label: undefined },
+  ])('the upload message for $path offers: $label', async ({ path, label }) => {
+    act(() => setTreeView({ showOtherFiles: false }));
+    responseByUrl.set('/api/upload', () => jsonResponse({ src: path, path }));
+    render(<FileTree />);
+    const empty = await screen.findByText('No pages yet.');
+    toastSuccessMock.mockClear();
+
+    fireEvent.drop(empty, {
+      dataTransfer: { types: ['Files'], files: [new File(['x'], path)] },
+    });
+    await waitFor(() => expect(toastSuccessMock).toHaveBeenCalledTimes(1));
+    const action = toastSuccessMock.mock.calls[0]?.[1]?.action;
+    expect(action?.label).toBe(label);
+
+    showAllResponseFactory = () =>
+      jsonResponse({
+        documents: [path === 'notes.md' ? docEntry('notes') : assetEntry(path)],
+        truncated: false,
+      });
+    act(() => action?.onClick());
+    await waitFor(() => expect(model.items.has(path)).toBe(true));
   });
 
   test('a dot-only project at defaults keeps the pre-feature empty state', async () => {

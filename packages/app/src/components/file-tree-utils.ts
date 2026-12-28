@@ -227,3 +227,17 @@ export function attributeTreeHiddenAxes(
     otherFiles: failsOtherFilesAxis(entry, ref, showOtherFiles, null),
   };
 }
+
+export function treeSwitchesToReveal(
+  entries: ReadonlyArray<{ kind?: unknown; docName?: string; path?: string }>,
+  visibility: TreeVisibility = {},
+): { showHiddenFiles?: true; showOtherFiles?: true } | null {
+  const axes = entries.map((entry) => attributeTreeHiddenAxes(entry, visibility));
+  const hiddenFiles = axes.some((axis) => axis.hiddenFiles);
+  const otherFiles = axes.some((axis) => axis.otherFiles);
+  if (!hiddenFiles && !otherFiles) return null;
+  return {
+    ...(hiddenFiles ? { showHiddenFiles: true } : {}),
+    ...(otherFiles ? { showOtherFiles: true } : {}),
+  };
+}

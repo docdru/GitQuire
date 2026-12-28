@@ -6069,6 +6069,9 @@ msgstr "显示「文件」"
 msgid "Show Files ({sidebarShortcutLabel})"
 msgstr "显示「文件」（{sidebarShortcutLabel}）"
 
+msgid "Show hidden and other files"
+msgstr ""
+
 msgid "Show hidden files"
 msgstr "显示隐藏文件"
 

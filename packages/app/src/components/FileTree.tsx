@@ -140,6 +140,7 @@ import {
   isAssetEntry,
   isDocumentEntry,
   isFolderEntry,
+  treeSwitchesToReveal,
 } from '@/components/file-tree-utils';
 import { useDraftTreeBadges } from '@/components/gitquire-drafts/use-draft-tree-badges';
 import { NewItemDialog } from '@/components/NewItemDialog';
@@ -736,6 +737,19 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       couldNotReachServerTitle,
     },
   });
+  function visibleInTree(
+    entries: readonly FileEntry[],
+    addedPages: readonly string[] = [],
+  ): FileEntry[] {
+    const view = getTreeView();
+    return filterVisibleEntries(entries, {
+      ...view,
+      hiddenAssetFolders: view.showOtherFiles
+        ? null
+        : createAssetFolders(merged?.content?.attachmentFolderPath, [...pages, ...addedPages]),
+    });
+  }
+
   function navigationTargetForDocument(
     docName: string,
     size: number | null | undefined,
@@ -1562,6 +1576,15 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       );
       nextDocumentsForRename = next;
       reconcileModelAfterExtensionlessRename(current, next, renamed, renamedAssets);
+      const visible = visibleInTree(next, [
+        ...renamed.map((entry) => entry.toDocName),
+        ...assetToDocRenames.values(),
+      ]);
+      if (visible.length < next.length) {
+        resetModelToDocuments(visible);
+        markNextDocumentsAsApplied(visible);
+        return visible;
+      }
       markNextDocumentsAsApplied(next);
       return next;
     });
@@ -1905,7 +1928,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
           const existing = new Set(current.map(fileEntryToTreePath));
           let changed = false;
           const next = [...current];
-          for (const entry of filterVisibleEntries(uploadedEntries, getTreeView())) {
+          for (const entry of visibleInTree(uploadedEntries)) {
             const treePath = fileEntryToTreePath(entry);
             recordOptimisticAdd(entry);
             if (existing.has(treePath)) continue;
@@ -1922,6 +1945,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
 
       if (uploadedCount > 0) {
         emitDocumentsChanged(['files', 'backlinks', 'graph']);
+        const switches = treeSwitchesToReveal(uploadedEntries, getTreeView());
         toast.success(
           plural(uploadedCount, {
             one: 'Uploaded one file',
@@ -1930,11 +1954,16 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
           {
             description: parentDir || t`Project root`,
             action:
-              getTreeView().showOtherFiles || uploadedEntries.every(isDocumentEntry)
+              switches === null
                 ? undefined
                 : {
-                    label: t`Show other files`,
-                    onClick: () => setTreeView({ showOtherFiles: true }),
+                    label:
+                      switches.showHiddenFiles && switches.showOtherFiles
+                        ? t`Show hidden and other files`
+                        : switches.showHiddenFiles
+                          ? t`Show hidden files`
+                          : t`Show other files`,
+                    onClick: () => setTreeView(switches),
                   },
           },
         );
@@ -2063,7 +2092,9 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
           if (current.some((entry) => isFolderEntry(entry) && entry.path === createdPath)) {
             return current;
           }
-          const next = [...current, newFolderEntry];
+          const added = visibleInTree([newFolderEntry]);
+          if (added.length === 0) return current;
+          const next = [...current, ...added];
           markNextDocumentsAsApplied(next);
           recordOptimisticAdd(newFolderEntry);
           return next;

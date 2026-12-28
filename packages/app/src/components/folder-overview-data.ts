@@ -16,6 +16,10 @@ export type FolderOverviewEntry =
 
 const KIND_ORDER = { folder: 0, file: 1, 'other-file': 2 } as const;
 
+export function compareEntryKinds(a: FolderOverviewEntry, b: FolderOverviewEntry): number {
+  return KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
+}
+
 interface FolderOverviewData {
   title: string;
   children: FolderOverviewEntry[];
@@ -118,7 +122,7 @@ export function buildFolderOverviewData(
     .map(({ path, name }) => ({ kind: 'other-file', path, name, title: name }));
 
   const children = [...folders, ...files, ...otherFiles].sort((a, b) => {
-    if (a.kind !== b.kind) return KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
+    if (a.kind !== b.kind) return compareEntryKinds(a, b);
     return a.title.localeCompare(b.title) || a.name.localeCompare(b.name);
   });
 

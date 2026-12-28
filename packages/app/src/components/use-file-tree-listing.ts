@@ -134,7 +134,12 @@ export function useFileTreeListing({
         const children = filterVisibleEntries(result.entries, visibility());
         loadedFolderPathsRef.current.add(folderTreePath);
         setDocuments((previous) =>
-          spliceLazyFolderChildren(previous, folderTreePath, children, optimisticAddsRef.current),
+          spliceLazyFolderChildren(
+            filterVisibleEntries(previous, visibility()),
+            folderTreePath,
+            children,
+            optimisticAddsRef.current,
+          ),
         );
         setError(null);
         if (result.truncated) setTruncatedShownCount(result.entries.length);
@@ -209,7 +214,12 @@ export function useFileTreeListing({
         const currentVisibility = visibility();
         const serverEntries = filterVisibleEntries(result.entries, currentVisibility);
         setDocuments((previous) =>
-          spliceLazyFolderChildren(previous, '', serverEntries, optimisticAddsRef.current),
+          spliceLazyFolderChildren(
+            filterVisibleEntries(previous, currentVisibility),
+            '',
+            serverEntries,
+            optimisticAddsRef.current,
+          ),
         );
         setError(null);
         setTruncatedShownCount(result.truncated ? result.entries.length : null);

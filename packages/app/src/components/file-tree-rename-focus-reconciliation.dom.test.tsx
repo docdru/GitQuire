@@ -462,6 +462,37 @@ describe('FileTree post-rename Pierre/React store reconciliation', () => {
     expect(model.getFocusedIndex()).toBe(1);
   });
 
+  test.each([
+    { renamed: [], leaves: true, name: 'without pages leaves the tree' },
+    {
+      renamed: [{ fromDocName: 'drafts/plan', toDocName: 'Meeting.assets/plan' }],
+      leaves: false,
+      name: 'with pages stays in the tree',
+    },
+  ])('a folder renamed to an asset folder $name before the next refresh', async (scenario) => {
+    documentsFetchResult = [
+      ...INITIAL_DOCUMENTS,
+      { kind: 'folder', path: 'drafts', size: 0, modified: '2026-05-22T00:00:00.000Z' },
+    ];
+    renameResponseBody = { renamed: scenario.renamed, renamedAssets: [], rewrittenDocs: [] };
+    render(<FileTree />);
+    await waitFor(() => expect(model.getItem('drafts/')).not.toBeNull());
+    const answer = globalThis.fetch;
+    globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) =>
+      String(input).startsWith('/api/documents')
+        ? new Promise<Response>(() => {})
+        : answer(input, init)) as typeof fetch;
+
+    simulatePierreCommitRename('drafts/', 'Meeting.assets/', true);
+    await waitFor(() =>
+      expect(openTargetMock.mock.calls.length + addPageMock.mock.calls.length).toBe(
+        scenario.renamed.length,
+      ),
+    );
+    await waitFor(() => expect(model.getItem('Meeting.assets/') === null).toBe(scenario.leaves));
+    expect(model.getItem('aaa.md')).not.toBeNull();
+  });
+
   test('waits for local rename reconciliation before adding the destination page or resetting the tree', async () => {
     const reconciliation = Promise.withResolvers<void>();
     reconcileLocalRenameMock.mockImplementation(() => reconciliation.promise);
