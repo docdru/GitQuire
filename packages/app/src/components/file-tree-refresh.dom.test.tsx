@@ -129,7 +129,7 @@ vi.doMock('@/editor/DocumentContext', () => ({
 }));
 
 vi.doMock('@/components/PageListContext', () => ({
-  usePageList: () => ({ addPage: () => {} }),
+  usePageList: () => ({ pages: new Set(), addPage: () => {} }),
 }));
 
 vi.doMock('./ui/sidebar', () => ({
