@@ -26,6 +26,14 @@ export function leafKey(kind: TargetKind, segment: string): string {
   return rule.case === 'insensitive' ? normalized.toLowerCase() : normalized;
 }
 
+export function caseFoldedKey(path: string): string {
+  return path.normalize('NFC').toLowerCase();
+}
+
+export function leafName(path: string): string {
+  return path.slice(path.lastIndexOf('/') + 1);
+}
+
 export function wikiAssetPathKey(path: string): string {
   return leafKey('file', path);
 }

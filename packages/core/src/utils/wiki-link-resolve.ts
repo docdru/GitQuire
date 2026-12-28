@@ -6,7 +6,12 @@ import {
 } from './link-targets.ts';
 import { toWikiLinkSlug } from './slug.ts';
 import { compareSpellings, leafKey, wikiAssetPathKey } from './target-identity.ts';
-import { asTargetNamespace, resolveName } from './target-namespace.ts';
+import {
+  asTargetNamespace,
+  resolveLeafIgnoringCase,
+  resolveName,
+  resolveNameIgnoringCase,
+} from './target-namespace.ts';
 
 export interface WikiLinkLookupIndex {
   readonly pages: ReadonlySet<string>;
@@ -79,6 +84,12 @@ function slugLookup(target: string, input: WikiLinkPagesInput): string | undefin
   return bestMatch;
 }
 
+function closeBasenameLookup(target: string, input: WikiLinkPagesInput): string | undefined {
+  if (target.includes('/')) return undefined;
+  if (isLookupIndex(input) && input.pagesByBasename === undefined) return undefined;
+  return resolveLeafIgnoringCase(getPagesSet(input), target);
+}
+
 function basenameLookup(target: string, input: WikiLinkPagesInput): string | undefined {
   if (target.includes('/')) return undefined;
   const targetSlug = toWikiLinkSlug(target);
@@ -129,15 +140,19 @@ function resolveWikiLinkDocNameWithoutSuffixFallback(
   const pages = getPagesSet(input);
   const viaIdentity = resolveName(pages, trimmed);
   if (viaIdentity !== undefined) return viaIdentity;
-  const viaSlug = slugLookup(trimmed, input);
-  if (viaSlug) return viaSlug;
+  const ignoringCase = resolveNameIgnoringCase(pages, trimmed);
+  if (ignoringCase !== undefined) return ignoringCase;
   for (const candidate of getWikiLinkResolutionCandidates(trimmed)) {
     const viaCandidate = resolveName(pages, candidate);
     if (viaCandidate !== undefined) return viaCandidate;
   }
   const folderIndexDocName = resolveFolderIndexDocName(trimmed, pages);
   if (folderIndexDocName) return folderIndexDocName;
-  return basenameLookup(trimmed, input);
+  return (
+    closeBasenameLookup(trimmed, input) ??
+    slugLookup(trimmed, input) ??
+    basenameLookup(trimmed, input)
+  );
 }
 
 function resolveFolderIndexDocName(target: string, pages: ReadonlySet<string>): string | undefined {

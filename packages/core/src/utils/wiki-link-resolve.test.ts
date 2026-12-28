@@ -607,3 +607,32 @@ describe('canonically equivalent spellings', () => {
     }
   });
 });
+
+describe('closest name first', () => {
+  test.each([
+    ['C++', ['Languages/C', 'Languages/C++', 'Languages/C#'], 'Languages/C++'],
+    ['C++', ['C', 'Languages/C++'], 'Languages/C++'],
+    ['c++', ['C', 'C++'], 'C++'],
+    ['Café', ['Notes/Cafe', 'Notes/Café'], 'Notes/Café'],
+    ['languages/c++', ['Languages/C', 'Languages/C++'], 'Languages/C++'],
+    ['🚀', ['Notes/🚀'], 'Notes/🚀'],
+    ['Meeting Notes', ['meeting-notes', 'team/Meeting Notes'], 'meeting-notes'],
+    ['Q1: Plan?', ['Q1 - Plan'], 'Q1 - Plan'],
+    ['meeting-notes-2026', ['Meeting Notes 2026'], 'Meeting Notes 2026'],
+    ['C++', ['Languages/C'], 'Languages/C'],
+  ] satisfies Array<[string, string[], string]>)(
+    '%s in %j resolves to %s',
+    (target, docNames, expected) => {
+      const plain = new Set(docNames);
+      const names = createTargetNamespace('document', docNames);
+      const index: WikiLinkLookupIndex = {
+        pages: names,
+        pagesBySlug: buildPagesBySlugIndex(names, toWikiLinkSlug),
+        pagesByBasename: buildPagesByBasenameIndex(names, toWikiLinkSlug),
+      };
+      for (const input of [plain, names, index]) {
+        expect(resolveWikiLinkTargetDocName(target, input)).toBe(expected);
+      }
+    },
+  );
+});
