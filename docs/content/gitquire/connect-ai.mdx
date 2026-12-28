@@ -55,6 +55,17 @@ Turn on **Put my AI assistant's edits into a draft** in **Settings → Connect A
 assistant changes before it goes live. When you are on the live wiki, it then works in its own draft
 instead. See [Drafts](./drafts.mdx).
 
+## AGENTS.md
+
+Agents that work in the repository itself, for example on GitHub, do not see GitQuire's tools. For
+them GitQuire keeps a section in the wiki's `AGENTS.md` with the rules and formats: page names, links,
+views, action items, comments and files. It is brought up to date whenever the wiki starts, and the
+rest of the file belongs to your team. The setting `GITQUIRE_AGENTS_FILE=off` stops it.
+
+The file is not meant for readers, so the page tree, folder pages, search, link suggestions, the
+graph and the broken-links list leave it out. Turn on **Hidden files** in the sidebar's **Tree view
+options** to see it in the tree, folder pages, search and the graph.
+
 ## Managing access
 
 Every connected app appears on the agents page, where you can revoke it. An access token lasts an

@@ -85,6 +85,7 @@ describe('broken links', () => {
     const rules = { skipLogPages: true };
     expect(isTeamPage('notes/report', rules)).toBe(true);
     expect(isTeamPage('.claude/skills/review/SKILL', rules)).toBe(false);
+    expect(isTeamPage('AGENTS', rules)).toBe(false);
     expect(isTeamPage('notes/log', rules)).toBe(false);
     expect(isTeamPage('notes/log', { skipLogPages: false })).toBe(true);
     expect(isTeamPage('notes/catalog', rules)).toBe(true);

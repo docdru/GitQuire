@@ -146,7 +146,7 @@ const LINK_FORM: AuthoringForm = {
     '**Links** — `[[Page title]]`; a typed link is a frontmatter property `supersedes: "[[Decision 9]]"` or a field `blocks:: [[Task B]]` in the text.',
 };
 
-const COMMENT_THREAD_FORM: AuthoringForm = {
+export const COMMENT_THREAD_FORM: AuthoringForm = {
   id: 'CommentThread',
   fallbackDisplayName: 'Comment thread',
   description: 'A GitQuire comment: a mark in the text and a thread at the end of the page.',
@@ -199,8 +199,11 @@ export const PAGE_FEATURE_FORMS: readonly AuthoringForm[] = [
 ];
 
 export const AGENTS_FILE_FORMS: readonly AuthoringForm[] = [
+  LINK_FORM,
   PROPERTIES_FORM,
   VIEW_FORM,
+  ACTION_ITEM_FORM,
+  MENTION_FORM,
   MIRROR_FORM,
 ];
 
@@ -215,15 +218,14 @@ export function authoringSummary(): string {
   ].join('\n');
 }
 
-function indented(text: string): string {
-  return text
-    .split('\n')
-    .map((line) => (line === '' ? '' : `    ${line}`))
-    .join('\n');
+const EXAMPLE_FENCE = '````';
+
+export function fencedExample(text: string): string {
+  return `${EXAMPLE_FENCE}markdown\n${text}\n${EXAMPLE_FENCE}`;
 }
 
 export function agentsFileSections(): string {
   return AGENTS_FILE_FORMS.map((form) =>
-    [`## ${form.fallbackDisplayName}`, form.guidance, '', indented(form.example)].join('\n'),
+    [`## ${form.fallbackDisplayName}`, form.guidance, '', fencedExample(form.example)].join('\n'),
   ).join('\n\n');
 }

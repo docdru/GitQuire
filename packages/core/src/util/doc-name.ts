@@ -47,6 +47,12 @@ export function isProjectSkillBundlePath(name: string): boolean {
   return PROJECT_SKILL_BUNDLE_PATH_RE.test(name);
 }
 
+const AGENT_RULES_DOC_RE = /(?:^|\/)AGENTS(?:\.mdx?)?$/;
+
+export function isAgentRulesDoc(name: string): boolean {
+  return AGENT_RULES_DOC_RE.test(name);
+}
+
 export function isHiddenDocName(name: string): boolean {
   if (isProjectSkillBundlePath(name)) return false;
   if (name.split('/').some((segment) => segment.startsWith('.'))) return true;

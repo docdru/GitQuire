@@ -164,6 +164,15 @@ describe('filterVisibleEntries', () => {
     ).toEqual([]);
   });
 
+  test('the rules file for agents shows only with hidden files on', () => {
+    const page = { kind: 'document' as const, docName: 'README' };
+    const rules = { kind: 'document' as const, docName: 'AGENTS' };
+    const folder = { kind: 'folder' as const, path: 'AGENTS' };
+    expect(filterVisibleEntries([page, rules, folder])).toEqual([page, folder]);
+    expect(filterVisibleEntries([page, rules], { showHiddenFiles: true })).toEqual([page, rules]);
+    expect(attributeTreeHiddenAxes(rules).hiddenFiles).toBe(true);
+  });
+
   test('default (showHiddenFiles unset) preserves today behavior — dot-segments dropped', () => {
     expect(
       filterVisibleEntries([

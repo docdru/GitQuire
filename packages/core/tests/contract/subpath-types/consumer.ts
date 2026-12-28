@@ -478,6 +478,7 @@ export type {
   atomicWriteFileSync,
 } from '@gitquire/core/util/atomic-yaml-write';
 export type {
+  isAgentRulesDoc,
   isHiddenDocName,
   isProjectSkillBundlePath,
 } from '@gitquire/core/util/doc-name';

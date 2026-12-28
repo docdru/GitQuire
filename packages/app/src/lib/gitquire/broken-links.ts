@@ -1,4 +1,5 @@
 import { isManagedArtifactDocName } from '@gitquire/core/constants/cc1';
+import { isAgentRulesDoc } from '@gitquire/core/util/doc-name';
 import type { ApiDeps } from './branch-api';
 
 const AGENT_FOLDERS = new Set(['.agents', '.claude', '.cursor']);
@@ -70,7 +71,7 @@ export interface TeamPageRules {
 }
 
 export function isTeamPage(docName: string, rules: TeamPageRules): boolean {
-  if (isManagedArtifactDocName(docName)) return false;
+  if (isManagedArtifactDocName(docName) || isAgentRulesDoc(docName)) return false;
   const segments = docName.split('/');
   if (segments.some((segment) => AGENT_FOLDERS.has(segment))) return false;
   const last = segments.at(-1)?.toLowerCase();

@@ -13,7 +13,7 @@ import {
   type WorkspaceSearchCorpus,
   type WorkspaceSearchKind,
 } from '@gitquire/core/search/workspace-search';
-import { isHiddenDocName } from '@gitquire/core/util/doc-name';
+import { isAgentRulesDoc, isHiddenDocName } from '@gitquire/core/util/doc-name';
 import { getHeadingSlug, type HeadingEntry } from '@gitquire/core/utils/slug';
 import { t } from '@lingui/core/macro';
 import type { Editor } from '@tiptap/core';
@@ -332,11 +332,9 @@ export async function fetchPages(options: FetchPagesOptions = {}): Promise<PageI
     console.warn('[wiki-link-suggestion] /api/pages response schema drift:', success.error);
     return [];
   }
-  const pages: PageItem[] = success.data.pages.map((page) => ({
-    kind: 'page',
-    docName: page.docName,
-    title: page.title,
-  }));
+  const pages: PageItem[] = success.data.pages
+    .filter((page) => !isAgentRulesDoc(page.docName))
+    .map((page) => ({ kind: 'page', docName: page.docName, title: page.title }));
 
   let docData: { documents?: Array<{ kind?: string; path?: string }> };
   try {

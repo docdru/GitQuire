@@ -357,3 +357,19 @@ export function resolveGraphNodeClickAction(
     }),
   };
 }
+
+export function dropGraphNodes(
+  data: GraphData,
+  isDropped: (node: GraphNode) => boolean,
+): GraphData {
+  const dropped = new Set(data.nodes.filter(isDropped).map((node) => node.id));
+  if (dropped.size === 0) return data;
+  return {
+    nodes: data.nodes.filter((node) => !dropped.has(node.id)),
+    links: data.links.filter(
+      (link) =>
+        !dropped.has(getGraphLinkEndpointId(link.source)) &&
+        !dropped.has(getGraphLinkEndpointId(link.target)),
+    ),
+  };
+}

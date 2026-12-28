@@ -60,7 +60,7 @@ describe('authoring guide', () => {
     expect(agentsSection('slug')).toContain(agentsFileSections());
     expect(agentsSection('slug')).toContain('## View');
     expect(agentsSection('slug')).toContain('## Mirror');
-    expect(agentsSection('slug')).toContain('    ```gitquire-view');
+    expect(agentsSection('slug')).toContain('````markdown\n# Open tasks\n\n```gitquire-view');
     expect(agentsSection('slug')).not.toContain('blocks unchanged; they are saved views, not text');
   });
 });

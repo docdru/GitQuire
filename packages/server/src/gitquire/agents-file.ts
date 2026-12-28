@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { NamingRule } from '@gitquire/core/gitquire/naming';
-import { agentsFileSections } from './authoring-guide.ts';
+import { agentsFileSections, COMMENT_THREAD_FORM, fencedExample } from './authoring-guide.ts';
 import { projectNamingRule } from './naming.ts';
 
 const AGENTS_FILE_NAME = 'AGENTS.md';
@@ -9,13 +9,22 @@ export const AGENTS_SECTION_BEGIN =
   '<!-- gitquire:begin — written by GitQuire; edit outside this section -->';
 export const AGENTS_SECTION_END = '<!-- gitquire:end -->';
 
+const CHECKED_NAME_RULES = `- Do not add a page whose name differs from another in the same folder only by
+  capitals, accents, or hyphens instead of spaces: links could open the wrong
+  page. GitQuire's tools refuse such names; Git does not.
+- When you change a page's title with GitQuire's tools, its file is renamed too.
+  In Git, rename the file yourself. \`README\`, \`index\`, \`AGENTS\`, \`CLAUDE\`
+  and \`log\` keep their names.`;
+
 const NAME_RULES: Record<NamingRule, string> = {
   natural: `- A page's file name is its title: the page titled "Meeting Notes 2026" is
   \`Meeting Notes 2026.md\`. Characters that break Windows or wiki links, such
   as \`: / ? # [ ]\`, are replaced or left out of the file name. In a shell,
-  put names with spaces in quotes.`,
+  put names with spaces in quotes.
+${CHECKED_NAME_RULES}`,
   slug: `- File and folder names are lowercase words joined by hyphens:
-  \`meeting-notes-2026.md\`. The readable title is the \`# Title\` in the page.`,
+  \`meeting-notes-2026.md\`. The readable title is the \`# Title\` in the page.
+${CHECKED_NAME_RULES}`,
   off: `- File and folder names are kept exactly as they are given. The readable
   title is the \`# Title\` in the page. In a shell, put names with spaces in
   quotes.`,
@@ -35,12 +44,12 @@ file. People edit the same files live, so keep changes small and targeted.
 - Leave \`gitquire-view\` blocks and \`<Mirror>\` tags as they are unless
   asked to change them; they are live views and shared content, see below.
 
-## Names and links
+## Page names
 ${NAME_RULES[rule]}
-- Link pages as \`[[Meeting Notes 2026]]\`. Do not rename or move a page by
-  hand; links in other pages would break. Ask for it to be done in GitQuire.
-- A relation to another page is a frontmatter property or a line
-  \`relation:: [[Page]]\`.
+- Rename or move a page with GitQuire's \`move\` tool, which updates every link
+  to it. In Git, use \`git mv\` and change little else in that page: GitQuire
+  updates the links when it pulls the change, unless the wiki is set to only
+  pull. The same goes for links to a heading you rename.
 
 ## PDFs and other files
 - A PDF shown in a page is a link alone in its paragraph whose title is
@@ -48,24 +57,18 @@ ${NAME_RULES[rule]}
   \`[Quarterly report](notes.assets/report.pdf "pdf")\`. \`#page=3\` after the
   file name opens it at page 3. The same link inside a sentence stays a link.
 - To switch a PDF between thumbnail and shown, change only that title.
-- Read a PDF with \`exec cat file.pdf\`: you get its text page by page. A
-  scanned PDF has no text.
+- Read a PDF with GitQuire's \`exec\` tool (\`cat file.pdf\`): you get its text
+  page by page. A scanned PDF has no text.
+- Put a new image or file for \`notes/meeting.md\` into
+  \`notes/meeting.assets/\`, unless \`content.attachmentFolderPath\` in
+  \`.gitquire/config.yml\` names another folder.
 - Files are committed to the repository; do not add large files. GitQuire
   refuses uploads above its limit (25 MB unless the server says otherwise).
-
-## Action items
-- \`- [ ] Send draft to Anna 📅 2026-11-20\`. Tick with \`- [x]\`.
-- \`@login\` in an action item or comment notifies that person. Only mention
-  someone when they need to act.
 
 ## Comments
 Comments are footnotes whose label starts with \`c-\`.
 
-    The quarterly numbers[^c-7f3a] look good.
-
-    [^c-7f3a]: 💬 on "quarterly numbers"
-
-        - **@alice** · 2026-11-14 10:32 — Where do these come from?
+${fencedExample(COMMENT_THREAD_FORM.example)}
 
 - **Read them first.** A comment on a passage you are about to change may
   be an instruction or an open question about it.
@@ -92,6 +95,9 @@ footnotes and are never written into pages. Read and write them with the
 - **Reply** in the thread saying what you changed.
 - **Do not resolve** threads, approve, accept suggestions or publish; people
   do that.
+- **In Git,** propose a change that people should check first as a pull
+  request. People can review it in GitQuire too, and the review threads are the
+  comments on the pull request.
 
 ${agentsFileSections()}
 
