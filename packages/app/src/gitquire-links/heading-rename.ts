@@ -97,11 +97,11 @@ function syncMeta(tr: Transaction): { isChangeOrigin?: boolean; isUndoRedoOperat
   );
 }
 
-function isLocalEdit(tr: Transaction): boolean {
+export function isLocalEdit(tr: Transaction): boolean {
   return syncMeta(tr).isChangeOrigin !== true;
 }
 
-function isUndoRedo(tr: Transaction): boolean {
+export function isUndoRedo(tr: Transaction): boolean {
   const meta = syncMeta(tr);
   return meta.isChangeOrigin === true && meta.isUndoRedoOperation === true;
 }

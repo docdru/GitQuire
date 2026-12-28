@@ -128,6 +128,8 @@ export const RenamePathRequestSchema = z
     kind: z.enum(['file', 'folder', 'asset']),
     fromPath: z.string().min(1),
     toPath: z.string().min(1),
+    title: z.string().max(1000).optional(),
+    keepTitle: z.boolean().optional(),
     ...agentIdentityFields,
     summary: summaryField,
   })

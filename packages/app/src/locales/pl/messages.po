@@ -64,6 +64,9 @@ msgstr "\"{docName}\" zajął zbyt dużo czasu. Sprawdź połączenie."
 msgid "“{existingName}” already exists, and the names are too alike to keep both."
 msgstr "„{existingName}” już istnieje, a nazwy są zbyt podobne, aby zachować obie."
 
+msgid "“{existingName}” already exists."
+msgstr "„{existingName}” już istnieje."
+
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
@@ -1836,6 +1839,9 @@ msgstr "Nie udało się wczytać szablonów. Spróbuj ponownie później."
 
 msgid "Could not reach server"
 msgstr "Nie udało się połączyć z serwerem"
+
+msgid "Could not rename the file to match the title"
+msgstr "Nie udało się zmienić nazwy pliku, aby pasowała do tytułu"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "Nie udało się zapisać ustawienia synchronizacji: {detail}"
@@ -5453,6 +5459,9 @@ msgstr "Zmieniono nazwę"
 
 msgid "Renamed {0} → {1}"
 msgstr "Zmieniono nazwę {0} → {1}"
+
+msgid "Renamed to “{0}”"
+msgstr "Zmieniono nazwę na „{0}”"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "Zmiana nazwy zmienia plik na dysku oraz identyfikator, którego agenci używają do wyboru tego szablonu."

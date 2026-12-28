@@ -29,6 +29,7 @@ import {
   settleSourceHeadingRenames,
   sourceHeadingRename,
 } from '@/gitquire-links/heading-rename-source';
+import { sourceTitleEdits } from '@/gitquire-names/title-edits-source';
 import { useConfigContext } from '@/lib/config-provider';
 import { emitDiagnosticBreadcrumb } from '@/lib/diagnostic-breadcrumb';
 import { EDITOR_TOOLBAR_HEIGHT } from '@/lib/editor-toolbar-overlap';
@@ -235,6 +236,7 @@ export function SourceEditor({
                 keymap.of(yUndoManagerKeymap),
                 createSourceUndoFlipExtension({ docName: resolvedDocName, ytext, undoManager }),
                 sourceHeadingRename({ docName: resolvedDocName, ytext, undoManager }),
+                sourceTitleEdits({ docName: resolvedDocName, ytext, undoManager }),
                 ...createNestedCMExtensions({
                   themeCompartment,
                   resolvedTheme,

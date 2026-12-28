@@ -75,12 +75,12 @@ function mapLines(lines: readonly number[], tr: Transaction): number[] {
   return lines.map((from) => tr.newDoc.lineAt(tr.changes.mapPos(from, -1)).from);
 }
 
-interface YReplay {
+export interface YReplay {
   active: boolean;
   origin: unknown;
 }
 
-function watchYReplay(ytext: Y.Text, replay: YReplay): () => void {
+export function watchYReplay(ytext: Y.Text, replay: YReplay): () => void {
   const doc = ytext.doc;
   if (!doc) return () => {};
   const start = (transaction: Y.Transaction) => {
@@ -100,7 +100,7 @@ function watchYReplay(ytext: Y.Text, replay: YReplay): () => void {
   };
 }
 
-function isLocalChange(replay: YReplay, undoManager: Y.UndoManager | null): boolean {
+export function isLocalChange(replay: YReplay, undoManager: Y.UndoManager | null): boolean {
   return !replay.active || (undoManager !== null && replay.origin === undoManager);
 }
 

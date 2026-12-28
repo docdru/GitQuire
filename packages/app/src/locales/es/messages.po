@@ -64,6 +64,9 @@ msgstr "\"{docName}\" tardó demasiado. Revisa tu conexión."
 msgid "“{existingName}” already exists, and the names are too alike to keep both."
 msgstr "«{existingName}» ya existe, y los nombres se parecen demasiado para conservar ambos."
 
+msgid "“{existingName}” already exists."
+msgstr "«{existingName}» ya existe."
+
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
@@ -1836,6 +1839,9 @@ msgstr "No se pudieron cargar las plantillas. Inténtalo más tarde."
 
 msgid "Could not reach server"
 msgstr "No se pudo contactar con el servidor"
+
+msgid "Could not rename the file to match the title"
+msgstr "No se pudo renombrar el archivo para que coincida con el título"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "No se pudo guardar la preferencia de sincronización: {detail}"
@@ -5453,6 +5459,9 @@ msgstr "Renombrado"
 
 msgid "Renamed {0} → {1}"
 msgstr "Se renombró {0} → {1}"
+
+msgid "Renamed to “{0}”"
+msgstr "Renombrado a «{0}»"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "Renombrarlo cambia el archivo en el disco y el id con el que los agentes eligen esta plantilla."

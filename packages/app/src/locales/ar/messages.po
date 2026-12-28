@@ -64,6 +64,9 @@ msgstr "استغرق «{docName}» وقتًا طويلًا. تحقق من اتص
 msgid "“{existingName}” already exists, and the names are too alike to keep both."
 msgstr "«{existingName}» موجودة بالفعل، والاسمان متشابهان إلى حد لا يسمح بالاحتفاظ بهما معًا."
 
+msgid "“{existingName}” already exists."
+msgstr "«{existingName}» موجودة بالفعل."
+
 msgid "\"{name}\""
 msgstr "«{name}»"
 
@@ -1836,6 +1839,9 @@ msgstr "تعذّر تحميل القوالب. أعد المحاولة لاحقً
 
 msgid "Could not reach server"
 msgstr "تعذّر الوصول إلى الخادم"
+
+msgid "Could not rename the file to match the title"
+msgstr "تعذّرت إعادة تسمية الملف ليطابق العنوان"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "تعذّر حفظ تفضيل المزامنة: {detail}"
@@ -5453,6 +5459,9 @@ msgstr "معاد التسمية"
 
 msgid "Renamed {0} → {1}"
 msgstr "أُعيدت تسمية {0} ← {1}"
+
+msgid "Renamed to “{0}”"
+msgstr "أُعيدت التسمية إلى «{0}»"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "تغيّر إعادة التسمية الملف على القرص والمعرّف الذي يستخدمه الوكلاء لاختيار هذا القالب."

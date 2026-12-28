@@ -54,6 +54,7 @@ import * as gitWorktreeSelectorModelSubpath from '@gitquire/core/git/worktree-se
 import * as gitquireCommentThreadsSubpath from '@gitquire/core/gitquire/comment-threads';
 import * as gitquireHeadingRenamesSubpath from '@gitquire/core/gitquire/heading-renames';
 import * as gitquireNamingSubpath from '@gitquire/core/gitquire/naming';
+import * as gitquirePageTitleSubpath from '@gitquire/core/gitquire/page-title';
 import * as gitquirePdfEmbedSubpath from '@gitquire/core/gitquire/pdf-embed';
 import * as gitquireTypedLinksSubpath from '@gitquire/core/gitquire/typed-links';
 import * as gitquireViewBlockSubpath from '@gitquire/core/gitquire/view-block';
@@ -173,6 +174,7 @@ const MODULE_SUBPATHS: Record<string, object> = {
   './gitquire/comment-threads': gitquireCommentThreadsSubpath,
   './gitquire/heading-renames': gitquireHeadingRenamesSubpath,
   './gitquire/naming': gitquireNamingSubpath,
+  './gitquire/page-title': gitquirePageTitleSubpath,
   './gitquire/pdf-embed': gitquirePdfEmbedSubpath,
   './gitquire/typed-links': gitquireTypedLinksSubpath,
   './gitquire/view-block': gitquireViewBlockSubpath,

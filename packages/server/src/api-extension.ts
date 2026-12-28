@@ -108,7 +108,6 @@ import type { RecentlyRemovedDocs } from './recently-removed-docs.ts';
 
 export { extractPageTitle } from './page-identity.ts';
 
-import { retitleNewPage } from '@gitquire/core/gitquire/naming';
 import {
   parseAgentBodyFields,
   type RawWriterId,
@@ -216,7 +215,7 @@ import {
   type MissingHeadingLinks,
 } from './gitquire/agent-heading-links.ts';
 import type { GitMoveLinkRewriter, GitPageRenamesResult } from './gitquire/git-heading-renames.ts';
-import { findNameClash } from './gitquire/naming.ts';
+import { findNameClash, projectNamingRule } from './gitquire/naming.ts';
 import {
   AGENT_SESSION_CAPACITY_DETAIL,
   AGENT_SESSION_CAPACITY_EXTENSIONS,
@@ -3309,7 +3308,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     toPath: string,
     kind: ContentEntryKind,
     options?: {
-      title?: string;
+      retitle?: (content: string) => string;
       actor?: {
         writerId: string;
         displayName: string;
@@ -3420,6 +3419,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
               ...renameMap.keys(),
             ]),
             renameMap,
+            projectNamingRule(projectDir) === 'natural',
           );
           const renamed: RenamedDocMapping[] = affectedDocs.map(({ from, to }) => ({
             fromDocName: from,
@@ -3700,14 +3700,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
                 snapshotContents.get(fromDocName) ??
                 readFileSync(destinationPath, 'utf-8');
               const renamedSource = applyRenameAndAssetReferenceRewrites(
-                options?.title === undefined
-                  ? sourceCurrentContent
-                  : retitleNewPage(
-                      sourceCurrentContent,
-                      stripDocExtension(splitContentPath(fromDocName).basename),
-                      options.title,
-                      stripDocExtension(splitContentPath(toDocName).basename),
-                    ),
+                options?.retitle?.(sourceCurrentContent) ?? sourceCurrentContent,
                 fromDocName,
                 toDocName,
                 renamedAssets,

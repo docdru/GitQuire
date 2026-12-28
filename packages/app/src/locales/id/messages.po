@@ -64,6 +64,9 @@ msgstr "\"{docName}\" terlalu lama. Periksa koneksi Anda."
 msgid "“{existingName}” already exists, and the names are too alike to keep both."
 msgstr "“{existingName}” sudah ada, dan kedua nama terlalu mirip untuk disimpan bersama."
 
+msgid "“{existingName}” already exists."
+msgstr "“{existingName}” sudah ada."
+
 msgid "\"{name}\""
 msgstr "\"{name}\""
 
@@ -1832,6 +1835,9 @@ msgstr "Templat tidak dapat dimuat. Coba lagi nanti."
 
 msgid "Could not reach server"
 msgstr "Server tidak dapat dihubungi"
+
+msgid "Could not rename the file to match the title"
+msgstr "Tidak dapat mengganti nama file agar sesuai dengan judul"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "Preferensi sinkronisasi tidak dapat disimpan: {detail}"
@@ -5449,6 +5455,9 @@ msgstr "Diganti nama"
 
 msgid "Renamed {0} → {1}"
 msgstr "{0} diganti nama → {1}"
+
+msgid "Renamed to “{0}”"
+msgstr "Nama diganti menjadi “{0}”"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "Mengganti nama mengubah berkas di disk dan id yang dipakai agen untuk memilih templat ini."

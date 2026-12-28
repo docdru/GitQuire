@@ -14,8 +14,13 @@ export function existingPathIn(body: unknown): string | undefined {
   return typeof body.existingPath === 'string' ? body.existingPath : undefined;
 }
 
-export function nameClashMessage(existingPath: string): string {
+export function hasSameName(body: unknown): boolean {
+  return body !== null && typeof body === 'object' && 'sameName' in body && body.sameName === true;
+}
+
+export function nameClashMessage(existingPath: string, sameName: boolean): string {
   const existingName = existingPath.replace(PAGE_EXTENSION_RE, '');
+  if (sameName) return t`“${existingName}” already exists.`;
   return t`“${existingName}” already exists, and the names are too alike to keep both.`;
 }
 

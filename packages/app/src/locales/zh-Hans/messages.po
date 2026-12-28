@@ -64,6 +64,9 @@ msgstr "“{docName}”耗时过长。请检查你的网络连接。"
 msgid "“{existingName}” already exists, and the names are too alike to keep both."
 msgstr "“{existingName}”已存在，两个名称过于相似，无法同时保留。"
 
+msgid "“{existingName}” already exists."
+msgstr "“{existingName}”已存在。"
+
 msgid "\"{name}\""
 msgstr "“{name}”"
 
@@ -1836,6 +1839,9 @@ msgstr "无法加载模板。请稍后再试。"
 
 msgid "Could not reach server"
 msgstr "无法连接到服务器"
+
+msgid "Could not rename the file to match the title"
+msgstr "无法将文件重命名为与标题一致"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "无法保存同步偏好：{detail}"
@@ -5453,6 +5459,9 @@ msgstr "已重命名"
 
 msgid "Renamed {0} → {1}"
 msgstr "已重命名 {0} → {1}"
+
+msgid "Renamed to “{0}”"
+msgstr "已重命名为“{0}”"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "重命名会改变磁盘上的文件，以及智能体选择这个模板时使用的 id。"

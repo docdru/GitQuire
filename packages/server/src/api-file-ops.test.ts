@@ -3236,6 +3236,30 @@ describe('names that keep case and spaces', () => {
     expect(readFileSync(join(dir, `${saved}.md`), 'utf-8')).toBe('# Q1: Plan?\n');
   });
 
+  test('renaming a page changes its title and the links to that heading', async () => {
+    const dir = setupTmpDir();
+    writeFileSync(join(dir, 'Old Plan.md'), '# Old Plan\n\nSee [[#Old Plan]].\n');
+    writeFileSync(
+      join(dir, 'Notes.md'),
+      '[[Old Plan]] [[Old Plan#Old Plan]] [[Old Plan|the plan]]\n',
+    );
+    const rename = (body: Record<string, unknown>) =>
+      callApi(dir, '/api/rename-path', 'POST', { kind: 'file', ...body });
+    const result = await rename({ fromPath: 'Old Plan', toPath: 'New: Plan.md' });
+    expect(result.status).toBe(200);
+    expect(readFileSync(join(dir, 'New - Plan.md'), 'utf-8')).toBe(
+      '# New: Plan\n\nSee [[#New: Plan]].\n',
+    );
+    expect(readFileSync(join(dir, 'Notes.md'), 'utf-8')).toBe(
+      '[[New - Plan]] [[New - Plan#New: Plan]] [[New - Plan|the plan]]\n',
+    );
+
+    await rename({ fromPath: 'New - Plan', toPath: 'Kept.md', keepTitle: true });
+    expect(readFileSync(join(dir, 'Kept.md'), 'utf-8')).toContain('# New: Plan\n');
+    await rename({ fromPath: 'Kept', toPath: 'old-plan.md', title: 'Old Plan' });
+    expect(readFileSync(join(dir, 'old-plan.md'), 'utf-8')).toContain('# Old Plan\n');
+  });
+
   test('a move keeps the page name, and a duplicate avoids look-alikes', async () => {
     vi.stubEnv('GITQUIRE_NAMING', 'slug');
     const dir = setupTmpDir();

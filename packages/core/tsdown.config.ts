@@ -6,6 +6,7 @@ const entry = {
   'gitquire-comment-threads': 'src/gitquire/comment-threads.ts',
   'gitquire-heading-renames': 'src/gitquire/heading-renames.ts',
   'gitquire-naming': 'src/gitquire/naming.ts',
+  'gitquire-page-title': 'src/gitquire/page-title.ts',
   'gitquire-pdf-embed': 'src/gitquire/pdf-embed.ts',
   'gitquire-typed-links': 'src/gitquire/typed-links.ts',
   'gitquire-view-block': 'src/gitquire/view-block.ts',

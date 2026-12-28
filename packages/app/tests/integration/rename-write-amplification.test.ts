@@ -65,6 +65,7 @@ async function renamePath(server: TestServer, fromPath: string, toPath: string):
       kind: 'file',
       fromPath,
       toPath,
+      keepTitle: true,
       agentId: 'agent-rename-amp',
       agentName: 'RenameAmp',
     }),

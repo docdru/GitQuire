@@ -39,9 +39,14 @@ import {
   UploadAssetSuccessSchema,
   UploadRequestSchema,
 } from '@gitquire/core';
+import { detectHeadingRenames } from '@gitquire/core/gitquire/heading-renames';
+import { retitleForName, withPageTitle } from '@gitquire/core/gitquire/page-title';
 import { formatRenameSubject } from '@gitquire/core/shadow-repo-layout';
 import type { SummaryResponse } from '../agent-write-summary.ts';
-import { ManagedRenameCollisionError } from '../apply-managed-rename.ts';
+import {
+  ManagedRenameCollisionError,
+  ManagedRenameDestinationExistsError,
+} from '../apply-managed-rename.ts';
 import { isConfigDoc, isSystemDoc } from '../cc1-broadcast.ts';
 import type { ConflictAuthority } from '../conflict-authority.ts';
 import { DocInConflictError, respondDocInConflict } from '../conflict-errors.ts';
@@ -388,7 +393,7 @@ export interface FileOpsRouteDeps {
     toPath: string,
     kind: 'file' | 'folder',
     options?: {
-      title?: string;
+      retitle?: (content: string) => string;
       actor?: {
         writerId: string;
         displayName: string;
@@ -512,6 +517,19 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
       { handler, extensions: { existingPath } },
     );
     return true;
+  }
+
+  async function followTitleLinks(
+    docName: string | undefined,
+    change: { before: string; after: string },
+  ): Promise<void> {
+    const renames = detectHeadingRenames(change.before, change.after);
+    if (docName === undefined || renames.length === 0) return;
+    try {
+      await _performHeadingRename({ docName, renames }, { includeSourcePage: true });
+    } catch (err) {
+      log.warn({ err }, '[rename-path] could not update links to the changed title');
+    }
   }
 
   const handleCreatePage = withValidation(
@@ -1239,6 +1257,22 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
               }
             : undefined;
 
+        const changedTitles: { before: string; after: string }[] = [];
+        const retitle = (content: string): string => {
+          let after = content;
+          if (body.title !== undefined) after = withPageTitle(content, body.title.trim());
+          else if (!keepsName) {
+            const names = {
+              from: leafStem(fromPath),
+              to: leafStem(toPath),
+              typed: leafStem(body.toPath),
+            };
+            after = retitleForName(content, names, namingRule());
+          }
+          if (after !== content) changedTitles.push({ before: content, after });
+          return after;
+        };
+
         let result: {
           renamed: RenamedDocMapping[];
           renamedAssets: RenamedAssetMapping[];
@@ -1247,13 +1281,19 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
         try {
           result = await _performManagedRenameForDocs(fromPath, toPath, operationKind, {
             ...(renameActor ? { actor: renameActor } : {}),
-            ...(operationKind === 'file' && !keepsName && namingRule() !== 'off'
-              ? { title: leafStem(body.toPath).trim() }
-              : {}),
+            ...(operationKind === 'file' && !body.keepTitle ? { retitle } : {}),
           });
         } catch (err) {
           if (err instanceof DocInConflictError) {
             respondDocInConflict(res, err, 'rename-path', conflicts.findByFile(err.file));
+            return;
+          }
+          if (err instanceof ManagedRenameDestinationExistsError) {
+            errorResponse(res, 409, 'urn:ok:error:doc-already-exists', withPeriod(err.message), {
+              handler: 'rename-path',
+              extensions: { existingPath: onDisk(toPath), sameName: true },
+              cause: err,
+            });
             return;
           }
           if (err instanceof ManagedRenameCollisionError) {
@@ -1280,6 +1320,9 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
 
         if (result.renamedAssets.length > 0) {
           invalidateReferencedAssetsCache();
+        }
+        for (const change of changedTitles) {
+          await followTitleLinks(result.renamed[0]?.toDocName, change);
         }
 
         let summaryResponse: SummaryResponse | undefined;

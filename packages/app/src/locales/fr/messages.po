@@ -64,6 +64,9 @@ msgstr "« {docName} » a pris trop de temps. Vérifiez votre connexion."
 msgid "“{existingName}” already exists, and the names are too alike to keep both."
 msgstr "« {existingName} » existe déjà, et les noms se ressemblent trop pour garder les deux."
 
+msgid "“{existingName}” already exists."
+msgstr "« {existingName} » existe déjà."
+
 msgid "\"{name}\""
 msgstr "« {name} »"
 
@@ -1836,6 +1839,9 @@ msgstr "Impossible de charger les modèles. Réessayez plus tard."
 
 msgid "Could not reach server"
 msgstr "Impossible de joindre le serveur"
+
+msgid "Could not rename the file to match the title"
+msgstr "Impossible de renommer le fichier pour qu'il corresponde au titre"
 
 msgid "Could not save sync preference: {detail}"
 msgstr "Impossible d'enregistrer la préférence de synchronisation : {detail}"
@@ -5453,6 +5459,9 @@ msgstr "Renommé"
 
 msgid "Renamed {0} → {1}"
 msgstr "{0} renommé en {1}"
+
+msgid "Renamed to “{0}”"
+msgstr "Renommé en « {0} »"
 
 msgid "Renaming changes the file on disk and the id agents use to pick this template."
 msgstr "Renommer modifie le fichier sur le disque ainsi que l'id que les agents utilisent pour choisir ce modèle."
