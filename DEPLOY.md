@@ -796,13 +796,13 @@ The image is published under these tags:
 | `latest` | The newest commit on `main`, released or not | A test server |
 | `sha-<commit>` | One commit on `main` | Going back to an exact build |
 
-Released versions after 1.10.0 are signed with [cosign](https://docs.sigstore.dev/); `latest` and
+Released versions from 1.10.1 on are signed with [cosign](https://docs.sigstore.dev/); `latest` and
 `sha-<commit>` are not. This checks that the release workflow of this repository signed exactly
-version `1.11.0`:
+version `1.10.1`:
 
 ```bash
-cosign verify ghcr.io/docdru/gitquire:1.11.0 \
-  --certificate-identity https://github.com/docdru/GitQuire/.github/workflows/release.yml@refs/tags/v1.11.0 \
+cosign verify ghcr.io/docdru/gitquire:1.10.1 \
+  --certificate-identity https://github.com/docdru/GitQuire/.github/workflows/release.yml@refs/tags/v1.10.1 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-github-workflow-repository docdru/GitQuire \
   --certificate-github-workflow-trigger push
