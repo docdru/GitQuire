@@ -61,9 +61,9 @@ describe('release versions', () => {
     expect(compareReleaseVersions('1.0.0', '1.0.0')).toBe(0);
   });
 
-  test('a release gets its own image tag and the minor one; a pre-release only its own', () => {
+  test('a release gets its own image tag and the minor one; a pre-release gets none', () => {
     expect(imageTags('0.3.1')).toEqual(['0.3.1', '0.3']);
-    expect(imageTags('0.3.1-rc.2')).toEqual(['0.3.1-rc.2']);
+    expect(imageTags('0.3.1-rc.2')).toEqual([]);
     expect(imageTags(UNRELEASED_VERSION)).toEqual([]);
   });
 });

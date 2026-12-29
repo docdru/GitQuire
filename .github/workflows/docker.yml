@@ -2,6 +2,10 @@ name: Docker image
 
 on:
   workflow_call:
+    outputs:
+      digest:
+        description: Digest of the tested multi-platform image, empty when nothing was published
+        value: ${{ jobs.publish.outputs.digest }}
   workflow_dispatch:
 
 permissions:
@@ -9,6 +13,7 @@ permissions:
 
 env:
   IMAGE: ghcr.io/${{ github.repository_owner }}/gitquire
+  BUILD_TAG: ${{ startsWith(github.ref, 'refs/tags/') && format('release-{0}', github.ref_name) || format('sha-{0}', github.sha) }}
   PLAYWRIGHT_VERSION: 1.63.0
 
 jobs:
@@ -18,13 +23,17 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
-      - uses: docker/setup-buildx-action@v4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
 
       - name: Build image
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
         with:
           context: .
           load: true
@@ -32,6 +41,13 @@ jobs:
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.licenses=GPL-3.0-or-later
+
+      - name: The image reports the version of the packages
+        run: |
+          set -eu
+          reported=$(docker run --rm --entrypoint gitquire gitquire:ci --version)
+          echo "$reported"
+          test "$(printf '%s\n' "$reported" | head -n 1)" = "$(node scripts/release-version.mjs --print)"
 
       - name: PDF tools in the image
         run: .github/scripts/smoke-pdf-tools.sh gitquire:ci
@@ -107,7 +123,7 @@ jobs:
           echo "::endgroup::"
 
       - name: Upload image content
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: image-content
           path: /tmp/image-content.txt
@@ -148,7 +164,7 @@ jobs:
 
       - name: Restore Playwright browsers
         id: playwright-cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium
@@ -168,7 +184,7 @@ jobs:
       - name: Upload layout screenshots
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: layout-screenshots
           path: /tmp/pw/shots
@@ -184,7 +200,7 @@ jobs:
 
       - name: Upload browser test report
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: browser-test-report
           path: |
@@ -226,19 +242,17 @@ jobs:
           test "$before" = "$after"
 
       - name: Log in to GitHub Container Registry
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: docker/login-action@v4
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push the tested amd64 image
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          set -eu
-          docker tag gitquire:ci "$IMAGE:sha-$GITHUB_SHA-amd64"
-          docker push "$IMAGE:sha-$GITHUB_SHA-amd64"
+        id: push
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        run: .github/scripts/push-tested-image.sh gitquire:ci "$IMAGE:$BUILD_TAG-amd64"
 
       - name: Container logs
         if: always()
@@ -261,13 +275,17 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
-      - uses: docker/setup-buildx-action@v4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
 
       - name: Build image
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
         with:
           context: .
           platforms: linux/arm64
@@ -285,6 +303,13 @@ jobs:
           test "$arch" = arm64
           test "$(docker run --rm --entrypoint uname gitquire:ci -m)" = aarch64
 
+      - name: The image reports the version of the packages
+        run: |
+          set -eu
+          reported=$(docker run --rm --entrypoint gitquire gitquire:ci --version)
+          echo "$reported"
+          test "$(printf '%s\n' "$reported" | head -n 1)" = "$(node scripts/release-version.mjs --print)"
+
       - name: PDF tools in the image
         run: .github/scripts/smoke-pdf-tools.sh gitquire:ci
 
@@ -298,19 +323,17 @@ jobs:
         run: .github/scripts/smoke-sign-in.sh gitquire:ci gq-auth 8081
 
       - name: Log in to GitHub Container Registry
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: docker/login-action@v4
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push the tested arm64 image
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          set -eu
-          docker tag gitquire:ci "$IMAGE:sha-$GITHUB_SHA-arm64"
-          docker push "$IMAGE:sha-$GITHUB_SHA-arm64"
+        id: push
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        run: .github/scripts/push-tested-image.sh gitquire:ci "$IMAGE:$BUILD_TAG-arm64"
 
       - name: Container logs
         if: always()
@@ -324,113 +347,62 @@ jobs:
 
   publish:
     needs: [build, build-arm64]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
       packages: write
+    outputs:
+      digest: ${{ steps.publish.outputs.digest }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: docker/setup-buildx-action@v4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
 
       - name: Publish the tested images as one multi-platform image
-        run: |
-          set -eu
-          docker buildx imagetools create -t "$IMAGE:sha-$GITHUB_SHA" -t "$IMAGE:latest" \
-            "$IMAGE:sha-$GITHUB_SHA-amd64" "$IMAGE:sha-$GITHUB_SHA-arm64"
-          docker buildx imagetools inspect "$IMAGE:sha-$GITHUB_SHA"
-          platforms=$(docker buildx imagetools inspect --raw "$IMAGE:sha-$GITHUB_SHA" \
-            | jq -r '[.manifests[].platform | select(.) | "\(.os)/\(.architecture)"] | join(" ")')
-          echo "platforms: $platforms"
-          case "$platforms" in *linux/amd64*) ;; *) exit 1 ;; esac
-          case "$platforms" in *linux/arm64*) ;; *) exit 1 ;; esac
+        id: publish
+        env:
+          AMD64: ${{ needs.build.outputs.digest }}
+          ARM64: ${{ needs.build-arm64.outputs.digest }}
+          LATEST: ${{ github.ref == 'refs/heads/main' && 'latest' || '' }}
+        run: .github/scripts/publish-multi-platform.sh "$IMAGE" "$AMD64" "$ARM64" "$BUILD_TAG" $LATEST
 
-  release:
+  release-ready:
     needs: publish
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     permissions:
-      contents: write
-      packages: write
-    env:
-      GH_TOKEN: ${{ github.token }}
+      contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
-      - name: Decide whether this commit is a new release
-        id: version
+      - name: Say whether this version can be released
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           version=$(node scripts/release-version.mjs --print)
           tags=$(node scripts/release-version.mjs --image-tags)
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$version" --jq '.[].ref')
           if [ -z "$tags" ]; then
-            echo "The packages carry no release version ($version). Nothing to release."
-            echo "release=false" >> "$GITHUB_OUTPUT"
-          elif gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$version" --silent 2>/dev/null; then
-            echo "v$version is already released."
-            echo "release=false" >> "$GITHUB_OUTPUT"
+            message="$version is not a final version, so there is nothing to release. This build is $IMAGE:$BUILD_TAG."
+          elif printf '%s\n' "$existing" | grep -qxF "refs/tags/v$version"; then
+            message="v$version is already tagged."
           else
-            echo "Releasing v$version from $GITHUB_SHA."
-            echo "release=true" >> "$GITHUB_OUTPUT"
+            message="Version $version is ready to release. Publish it here: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/new?tag=v$version&target=main&title=v$version"
+            echo "::notice title=Version $version is ready to release::$message"
           fi
-
-      - name: Log in to GitHub Container Registry
-        if: steps.version.outputs.release == 'true'
-        uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Check that the tested image reports this version
-        if: steps.version.outputs.release == 'true'
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          set -eu
-          reported=$(docker run --rm --entrypoint gitquire "$IMAGE:sha-$GITHUB_SHA" --version)
-          echo "$reported"
-          test "$(printf '%s\n' "$reported" | head -n 1)" = "$VERSION"
-
-      - uses: docker/setup-buildx-action@v4
-        if: steps.version.outputs.release == 'true'
-
-      - name: Tag the tested image with the version
-        if: steps.version.outputs.release == 'true'
-        env:
-          TAGS: ${{ steps.version.outputs.tags }}
-        run: |
-          set -eu
-          for tag in $TAGS; do
-            docker buildx imagetools create -t "$IMAGE:$tag" "$IMAGE:sha-$GITHUB_SHA"
-          done
-
-      - name: Create the tag and the GitHub release
-        if: steps.version.outputs.release == 'true'
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          set -eu
-          prerelease=""
-          case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
-          notes=$(mktemp)
-          node scripts/release-version.mjs --summary > "$notes"
-          if [ -s "$notes" ]; then
-            echo "Release summary from docs/releases/$VERSION.md."
-            printf '\n' >> "$notes"
-          else
-            echo "No release summary in docs/releases/$VERSION.md; the notes are generated only."
-          fi
-          printf '%s\n' "Image: \`$IMAGE:$VERSION\`. Upgrade notes: see \"Versions and upgrades\" in DEPLOY.md." >> "$notes"
-          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "GitQuire $VERSION" \
-            --generate-notes $prerelease --notes-file "$notes"
+          echo "$message" | tee -a "$GITHUB_STEP_SUMMARY"

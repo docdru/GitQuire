@@ -218,34 +218,50 @@ queued, set up, installed, built and tested.
 
 ## Making a release
 
-A release is one merged pull request that changes the version.
+A release is a merged pull request that changes the version, and then a version tag on `main`. The
+tag starts `.github/workflows/release.yml`, which builds, tests and signs the image.
 
 1. On a branch from `main`, run `node scripts/release-version.mjs 1.3.0`. It writes the version to the
    four packages, the docs package and `THIRD_PARTY_NOTICES.md`, and refuses a version that is not
-   newer than the current one. A pre-release is written as `1.3.0-rc.1`. It also creates
-   `docs/releases/1.3.0.md` with a comment explaining what goes there, unless that file exists.
+   newer than the current one. It also creates `docs/releases/1.3.0.md` with a comment explaining
+   what goes there, unless that file exists.
 2. Write the release summary in `docs/releases/1.3.0.md`: upgrade steps first when the upgrade
-   needs any, then the highlights. It is Markdown for GitHub, so use full `https://` links. HTML
-   comments are left out of the notes, and a file that holds only comments counts as no summary.
+   needs any, then the highlights. **When the release changes files on the volume, say so in the
+   first line**, because an updater that goes back to the old image does not bring the old files
+   back. It is Markdown for GitHub, so use full `https://` links. HTML comments are left out of the
+   notes, and a file that holds only comments counts as no summary.
 3. In the same pull request, add the same summary as a new section at the top of
    `docs/content/gitquire/changelog.mdx`: version, the day you plan to merge, the summary, and a
    link to `releases/tag/v1.3.0`, which works once the release exists. If the release happens on
    another day, correct the date afterwards.
 4. Commit as `Release 1.3.0`, open a pull request and merge it when `ci-ok` is green.
-5. The run on `main` builds and smoke-tests the amd64 and arm64 images as for every commit. Its `release` job then
-   sees a version without a tag and
-   - tags the tested image as `1.3.0` and `1.3` (a pre-release gets only its own tag),
-   - creates the Git tag `v1.3.0` and a GitHub release whose notes are the summary from
-     `docs/releases/1.3.0.md`, the image line, and the pull requests GitHub lists since the last
-     release. Without a summary file, or with only the stub, the notes are the image line and the
-     generated list.
+5. The run on `main` builds and tests the images as for every commit. Its `release-ready` job then
+   says "Version 1.3.0 is ready to release", with a link to GitHub's release form filled in.
+6. A maintainer publishes the release with that link, which creates the tag `v1.3.0`. The tag must
+   come from a person: one that a workflow creates with its `GITHUB_TOKEN` starts no other workflow.
+   The text can stay empty.
+7. The tag starts `release.yml`, which
+   - fails if the tagged commit is not on `main` or its packages carry another version,
+   - builds and tests both images again from the tagged commit, with `docker.yml`,
+   - signs the digest of the multi-platform image with [cosign](https://docs.sigstore.dev/), without
+     a key: the signature names `release.yml` at exactly this tag,
+   - sets the image tags `1.3.0` and `1.3` on the signed digest,
+   - puts the summary from `docs/releases/1.3.0.md` and the image line above the text of the GitHub
+     release, or above GitHub's list of pull requests when there is no text. It creates the release
+     if only the tag was pushed.
 
-To change the summary after the release, edit the GitHub release; the file is only read when the
-release is created.
+The version is only installable when that run is green, some minutes after the release is published.
+If it stops halfway, re-run its failed jobs, not all jobs: a new build has another digest, and a
+published version never moves. If the tagged commit itself is wrong, release the next number.
 
-Nothing is released while the packages carry `0.0.0-unknown`, or when the version's tag already
-exists. If the run on `main` is cancelled by a later push, the next run makes the release from its
-own commit.
+To change the summary after the release, edit the GitHub release. A re-run leaves notes that it has
+already completed alone.
+
+A pre-release such as `1.3.0-rc.1` can be set as the version, but gets no image tag, no signature and
+no release. Test it with the `sha-<commit>` tag that every commit on `main` gets.
+
+Keep the jobs that sign and set tags in `release.yml` itself, and do not add other triggers to it.
+Updaters accept only a signature that names this file at a version tag, started by a push.
 
 Choosing the number: raise the middle number for new features and when an upgrade needs a manual
 step (a renamed setting, a changed file format), and say so at the top of the release notes when it

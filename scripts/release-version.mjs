@@ -20,8 +20,8 @@ export const SUMMARIES_DIR = 'docs/releases';
 
 export const SUMMARY_STUB = `<!--
 Release summary: Markdown that goes at the top of the GitHub release notes, above the list of pull
-requests that GitHub generates. Start with upgrade steps when the upgrade needs any, then the
-highlights. Use full https:// links: the notes are not part of the docs site.
+requests that GitHub generates. When the release changes files on the volume, say so first: going
+back to the old image does not undo that. Then the upgrade steps, if any, then the highlights. Use full https:// links: the notes are not part of the docs site.
 Delete this comment. A file that holds nothing but comments adds nothing to the notes.
 -->
 `;
@@ -96,7 +96,7 @@ export function imageTags(version) {
   if (version === UNRELEASED_VERSION) return [];
   const parsed = parseReleaseVersion(version);
   if (!parsed) throw new Error(`"${version}" is not a release version.`);
-  if (parsed.prerelease !== null) return [version];
+  if (parsed.prerelease !== null) return [];
   return [version, `${parsed.major}.${parsed.minor}`];
 }
 
