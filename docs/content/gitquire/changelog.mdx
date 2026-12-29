@@ -9,6 +9,24 @@ upgrade needs a manual step, the release says so first. The image tags and how t
 [Versions and upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades)
 in `DEPLOY.md`.
 
+## 1.10.1
+
+29 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.10.1)
+
+**Released images are now signed.** No upgrade steps, and the app itself is the same as in 1.10.0.
+
+- **You can check where an image comes from.** From this version on, every release is signed with
+  [cosign](https://docs.sigstore.dev/). The signature shows that this repository's release workflow
+  built the image for exactly that version. The command to check it is in [Versions and
+  upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades). `latest`
+  and `sha-<commit>` are not signed.
+- **Updaters that insist on a signature can install GitQuire**, for example
+  [tap-deploy](https://github.com/docdru/tap-deploy).
+- **An image can arrive some minutes after its release notes.** Each release is now built and tested
+  again from its version tag before it gets its version number.
+- **Pre-releases get no image of their own.** To try a build before a release, use its
+  `sha-<commit>` tag.
+
 ## 1.10.0
 
 28 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.10.0)
