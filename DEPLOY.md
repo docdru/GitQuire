@@ -780,7 +780,10 @@ CI builds and smoke-tests the image on every pull request, for amd64 and for arm
 runner, the browser tests on amd64 only), and publishes both from `main` as one multi-platform image
 to `ghcr.io/docdru/gitquire` (see [`.github/workflows/docker.yml`](./.github/workflows/docker.yml)).
 Each published commit also has the single-platform tags `sha-<commit>-amd64` and
-`sha-<commit>-arm64`, which the multi-platform tags are made from.
+`sha-<commit>-arm64`, which the multi-platform tags are made from. A release is built and tested again
+from its version tag, then signed (see
+[`.github/workflows/release.yml`](./.github/workflows/release.yml)); the `release-v<version>` tags
+are the builds it was made from, so do not run those.
 
 ## Versions and upgrades
 
@@ -793,10 +796,23 @@ The image is published under these tags:
 | `latest` | The newest commit on `main`, released or not | A test server |
 | `sha-<commit>` | One commit on `main` | Going back to an exact build |
 
+Released versions after 1.10.0 are signed with [cosign](https://docs.sigstore.dev/); `latest` and
+`sha-<commit>` are not. This checks that the release workflow of this repository signed exactly
+version `1.11.0`:
+
+```bash
+cosign verify ghcr.io/docdru/gitquire:1.11.0 \
+  --certificate-identity https://github.com/docdru/GitQuire/.github/workflows/release.yml@refs/tags/v1.11.0 \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-github-workflow-repository docdru/GitQuire \
+  --certificate-github-workflow-trigger push
+```
+
 Each release is listed with its changes on the
 [releases page](https://github.com/docdru/GitQuire/releases). When an upgrade needs a manual step
-(as from 1.0 to 1.1), it is named at the top of the release notes; a new last number never needs
-one.
+(as from 1.0 to 1.1) or changes files on the volume, the top of the release notes says so; a new last
+number never needs a manual step. The image follows some minutes after the release is published, when
+it is tested and signed.
 
 To upgrade a server that is pinned to a version:
 

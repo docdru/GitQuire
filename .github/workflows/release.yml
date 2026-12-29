@@ -1,0 +1,153 @@
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/gitquire
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tags: ${{ steps.version.outputs.tags }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: The tagged commit is on main
+        run: |
+          set -eu
+          commit=$(git rev-parse "$GITHUB_REF^{commit}")
+          test "$commit" = "$(git rev-parse HEAD)"
+          if ! git merge-base --is-ancestor "$commit" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_REF_NAME points to $commit, which is not on main."
+            exit 1
+          fi
+
+      - name: The tag is the version of the packages
+        id: version
+        run: |
+          set -eu
+          version=$(node scripts/release-version.mjs --print)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but the packages carry $version."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tags=$(node scripts/release-version.mjs --image-tags)" >> "$GITHUB_OUTPUT"
+
+  image:
+    needs: check
+    uses: ./.github/workflows/docker.yml
+    permissions:
+      contents: read
+      packages: write
+
+  sign:
+    needs: [check, image]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      packages: write
+      id-token: write
+    env:
+      DIGEST: ${{ needs.image.outputs.digest }}
+      VERSION: ${{ needs.check.outputs.version }}
+      TAGS: ${{ needs.check.outputs.tags }}
+    steps:
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+        with:
+          cosign-release: v3.1.7
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: The version is not published with another digest
+        run: |
+          set -euo pipefail
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          if published=$(docker buildx imagetools inspect "$IMAGE:$VERSION" --format '{{.Manifest.Digest}}' 2>/tmp/inspect.log); then
+            if [ "$published" != "$DIGEST" ]; then
+              echo "::error::$IMAGE:$VERSION is already published as $published. A version never moves; release a new one. To finish an interrupted release, re-run only its failed jobs."
+              exit 1
+            fi
+          elif ! grep -q 'not found' /tmp/inspect.log; then
+            cat /tmp/inspect.log
+            exit 1
+          fi
+
+      - name: Sign the tested image
+        run: cosign sign --yes "$IMAGE@$DIGEST"
+
+      - name: The signature names this workflow at this tag
+        run: |
+          set -euo pipefail
+          cosign verify "$IMAGE@$DIGEST" \
+            --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --certificate-github-workflow-repository "$GITHUB_REPOSITORY" \
+            --certificate-github-workflow-trigger push > /dev/null
+
+      - name: Set the version tags on the signed digest
+        run: |
+          set -euo pipefail
+          for tag in $TAGS; do
+            docker buildx imagetools create -t "$IMAGE:$tag" "$IMAGE@$DIGEST"
+            test "$(docker buildx imagetools inspect "$IMAGE:$tag" --format '{{.Manifest.Digest}}')" = "$DIGEST"
+            echo "$IMAGE:$tag leads to $DIGEST" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+
+  notes:
+    needs: [check, sign]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Create the GitHub release, or complete the one published by hand
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          action=edit
+          if ! gh release view "$TAG" --json body --jq .body > existing.md 2> view.log; then
+            grep -q 'release not found' view.log || { cat view.log; exit 1; }
+            action=create
+            : > existing.md
+          fi
+          gh api "repos/$GH_REPO/releases/generate-notes" -f tag_name="$TAG" --jq .body > generated.md
+          node "$GITHUB_WORKSPACE/scripts/release-notes.mjs" "$IMAGE:$VERSION" "$GITHUB_REPOSITORY_OWNER" \
+            existing.md generated.md > notes.md
+          if [ "$action" = create ]; then
+            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file notes.md
+          else
+            gh release edit "$TAG" --notes-file notes.md
+          fi

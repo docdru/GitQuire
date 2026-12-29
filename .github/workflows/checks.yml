@@ -108,7 +108,7 @@ jobs:
         run: pnpm exec turbo run typecheck --filter=@gitquire/app
 
       - name: CI script tests
-        run: pnpm exec vitest run --config vitest.scripts.config.ts scripts/ci-plan.test.mjs scripts/ci-timings.test.mjs scripts/ci-integration-durations.test.mjs
+        run: pnpm exec vitest run --config vitest.scripts.config.ts scripts/ci-plan.test.mjs scripts/ci-timings.test.mjs scripts/ci-integration-durations.test.mjs scripts/release-version.test.mjs scripts/release-notes.test.mjs
 
   tests:
     name: tests (${{ matrix.suite }})
@@ -144,7 +144,7 @@ jobs:
     if: needs.plan.outputs.docker == 'true'
     uses: ./.github/workflows/docker.yml
     permissions:
-      contents: write
+      contents: read
       packages: write
 
   ci-ok:
