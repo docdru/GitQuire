@@ -65,6 +65,13 @@ function writeFolderFiles(dir: string): void {
   write(dir, 'Books/.gitquire/config.yml', '');
   write(dir, 'Books/.gitquire/.gitignore', '');
   write(dir, 'Books/.gitquire/local/state.json', '{}');
+  for (const folder of ['', 'Books/']) {
+    write(dir, `${folder}.gitquire/templates/server.pem`, '');
+    write(dir, `${folder}.gitquire/templates/.hidden.md`, '');
+    write(dir, `${folder}.gitquire/templates/.ssh/id_rsa`, '');
+    write(dir, `${folder}.gitquire/templates/sub/nested.md`, '');
+    write(dir, `${folder}.gitquire/templates/folder.md/nested.md`, '');
+  }
   write(dir, TEMPLATE, '# Book\n');
   write(dir, PROPERTIES, 'icon: book\n');
   write(dir, ROOT_TEMPLATE, '# Note\n');
@@ -81,6 +88,8 @@ describe('templates and folder properties made in a draft', () => {
     await instances.prepareDir(draft);
     const dir = instances.dir(draft.slug);
     writeFolderFiles(dir);
+    write(dir, 'dist/.gitquire/frontmatter.yml', 'icon: x\n');
+    write(dir, 'node_modules/pkg/.gitquire/templates/x.md', 'x\n');
     rmSync(join(dir, 'Books/old.md'));
 
     expect(service.changes(draft.slug).map(({ path, change }) => `${change} ${path}`)).toEqual(

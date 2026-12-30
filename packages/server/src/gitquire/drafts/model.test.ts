@@ -84,6 +84,8 @@ describe('changed pages', () => {
     expect(isPagePath('../.gitquire/templates/x.md')).toBe(false);
     expect(isPagePath('/.gitquire/frontmatter.yml')).toBe(false);
     expect(isPagePath('.hidden/.gitquire/frontmatter.yml')).toBe(false);
+    expect(isPagePath('dist/.gitquire/frontmatter.yml')).toBe(false);
+    expect(isPagePath('node_modules/pkg/.gitquire/templates/x.md')).toBe(false);
     expect(isPagePath('.claude/skills/x.md')).toBe(false);
     expect(isPagePath('notes/.draft.md')).toBe(false);
     expect(isPagePath('../etc/passwd')).toBe(false);

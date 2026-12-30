@@ -31,7 +31,6 @@ const LEAF_REFERRERS: Record<string, 'guarded' | 'path-match'> = {
   'mcp/tools/edit.ts': 'path-match',
   'mcp/tools/write.ts': 'path-match',
   'fs-safety.ts': 'path-match',
-  'gitquire/drafts/model.ts': 'path-match',
 };
 
 const LEAF_TOKEN = /frontmatter\.yml/;

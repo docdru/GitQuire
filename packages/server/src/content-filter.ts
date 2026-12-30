@@ -71,7 +71,7 @@ const ALWAYS_SKIP_DIRS = new Set<string>([
 
 const GQ_ALWAYS_SKIP_CHILDREN = new Set(['worktrees', 'local']);
 
-function isBuiltinSkipDirName(name: string): boolean {
+export function isBuiltinSkipDirName(name: string): boolean {
   return BUILTIN_SKIP_DIRS.has(name) || ALWAYS_SKIP_DIRS.has(name.toLowerCase());
 }
 

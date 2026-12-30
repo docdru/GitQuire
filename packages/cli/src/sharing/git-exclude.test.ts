@@ -526,8 +526,9 @@ describe('shared -> local-only transition with tracked shareable .gitquire artif
     const result = addOkPathsToGitExclude(dir, getOkArtifactPaths(dir));
     expect(result.kind).toBe('refused-tracked');
     if (result.kind !== 'refused-tracked') throw new Error('unreachable');
-    expect(result.tracked).toEqual(['.gitquire/']);
-    expect(result.remediation).toContain('git rm --cached -r -- .gitquire');
+    expect(result.tracked).toEqual(['.gitquire/config.yml', '.gitquire/schemas/lint.json']);
+    expect(result.remediation).toContain('git rm --cached -- .gitquire/config.yml');
+    expect(result.remediation).not.toContain('templates');
     expect(result.remediation).toContain('your teammates will see a deletion on their next pull');
     expect(readExclude(dir)).toBe('');
     expect(readSharingMode(dir)).toBe('shared');
@@ -623,5 +624,29 @@ describe('rules that keep server files out of git and share folder files', () =>
     expect(readExclude(dir)).toBe(rules);
     expect(ignored('docs/.gitquire/templates/a.md')).toBe(false);
     expect(ignored('docs/.gitquire/config.yml')).toBe(true);
+  });
+
+  function track(...paths: string[]): void {
+    for (const path of paths) {
+      mkdirSync(join(dir, path, '..'), { recursive: true });
+      writeFileSync(join(dir, path), 'x');
+    }
+    execFileSync('git', ['add', '-f', '--', ...paths], { cwd: dir });
+  }
+
+  it('are kept by unshare when a template is already committed', () => {
+    writeExclude(dir, rules);
+    track('.gitquire/templates/book.md', '.gitquire/frontmatter.yml');
+    expect(addOkPathsToGitExclude(dir, getOkArtifactPaths(dir)).kind).toBe('updated');
+    expect(readExclude(dir)).toBe(rules);
+  });
+
+  it('name only the server files to untrack, not the shared templates', () => {
+    writeExclude(dir, '');
+    track('.gitquire/templates/book.md', '.gitquire/config.yml');
+    const result = addOkPathsToGitExclude(dir, getOkArtifactPaths(dir));
+    if (result.kind !== 'refused-tracked') throw new Error(result.kind);
+    expect(result.tracked).toEqual(['.gitquire/config.yml']);
+    expect(result.remediation).toContain('git rm --cached -- .gitquire/config.yml');
   });
 });

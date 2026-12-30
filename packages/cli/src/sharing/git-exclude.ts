@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   GQ_DIR,
+  isSharedFolderFile,
   LEGACY_SKILL_STORE_ROOT,
   pathspecArgs,
   SERVER_FILE_EXCLUDE_RULES,
@@ -184,6 +185,10 @@ export function probeTrackedOkPaths(
   for (const p of paths) {
     const abs = resolve(projectRoot, p);
     if (!existsSync(abs)) continue;
+    if (p === `${GQ_DIR}/`) {
+      tracked.push(...trackedServerFiles(projectRoot));
+      continue;
+    }
     try {
       execFileSync('git', ['ls-files', '--error-unmatch', ...pathspecArgs([p])], {
         cwd: projectRoot,
@@ -193,6 +198,25 @@ export function probeTrackedOkPaths(
     } catch {}
   }
   return { tracked };
+}
+
+function trackedServerFiles(projectRoot: string): string[] {
+  const dir = `${GQ_DIR}/`;
+  let files: string[];
+  try {
+    files = execFileSync('git', ['ls-files', '-z', ...pathspecArgs([dir])], {
+      cwd: projectRoot,
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+      .split('\0')
+      .filter((file) => file !== '');
+  } catch {
+    return [];
+  }
+  const serverFiles = files.filter((file) => !isSharedFolderFile(file.slice(dir.length)));
+  if (serverFiles.length === 0) return [];
+  return serverFiles.length === files.length ? [dir] : serverFiles;
 }
 
 const SHELL_AND_PATHSPEC_SAFE = /^[\w.\-/]+$/;
