@@ -77,7 +77,7 @@ async function closeAndLeave(
   const closed = await close();
   const withCleanup = (notice: string) =>
     closed.folderLeft === true
-      ? `${notice} ${t`The draft's folder could not be removed. GitQuire tries again the next time it starts.`}`
+      ? `${notice} ${t`The draft's folder could not be removed. GitQuire will try again shortly.`}`
       : notice;
   if (isViewing(draft)) {
     leaveDraft(withCleanup(notices.leave));

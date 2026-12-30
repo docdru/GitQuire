@@ -51,7 +51,7 @@ describe('publishing a draft', () => {
     publishDraft.mockResolvedValue({ ...draft, status: 'published', folderLeft: true });
     expect(await publishAndLeave(draft)).toEqual({ kind: 'closed' });
     expect(success).toHaveBeenCalledWith(
-      '"Plan" is live. The draft\'s folder could not be removed. GitQuire tries again the next time it starts.',
+      '"Plan" is live. The draft\'s folder could not be removed. GitQuire will try again shortly.',
     );
   });
 });

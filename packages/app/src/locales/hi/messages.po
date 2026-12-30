@@ -6635,8 +6635,8 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
-msgid "The draft's folder could not be removed. GitQuire tries again the next time it starts."
-msgstr "ड्राफ़्ट का फ़ोल्डर हटाया नहीं जा सका। GitQuire अगली बार शुरू होने पर फिर से कोशिश करेगा।"
+msgid "The draft's folder could not be removed. GitQuire will try again shortly."
+msgstr "ड्राफ़्ट का फ़ोल्डर हटाया नहीं जा सका। GitQuire थोड़ी देर में फिर से कोशिश करेगा।"
 
 msgid "The file on disk, and the id agents use."
 msgstr "डिस्क की फ़ाइल, और वह id जो एजेंट उपयोग करते हैं।"

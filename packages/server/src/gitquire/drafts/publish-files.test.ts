@@ -209,6 +209,23 @@ describe('cleaning up after publishing', () => {
     expect(serviceWith().get(left.slug)?.folderLeft).toBeUndefined();
   });
 
+  it('tries again to remove the folder on the next regular check', async () => {
+    const service = serviceWith();
+    const { slug, dir } = await openDraft(service);
+    writeFileSync(join(dir, 'hello.md'), 'published\n');
+    const { erase } = instances;
+    brokenErase();
+    await service.publish(slug, ALICE);
+    await service.followRemote();
+    expect(service.get(slug)?.folderLeft).toBe(true);
+
+    instances.erase = erase;
+    await service.followRemote();
+
+    expect(existsSync(dir)).toBe(false);
+    expect(service.get(slug)?.folderLeft).toBeUndefined();
+  });
+
   it('reports success when the host refuses to delete the merged branch', async () => {
     const service = serviceWith({
       runGit: runGitSync,

@@ -825,6 +825,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
         );
       }
     }
+    await removeLeftFolders();
   }
 
   return {
