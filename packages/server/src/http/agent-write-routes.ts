@@ -11,7 +11,7 @@ import {
   colorFromSeed,
   composeWithDerivedFrontmatter,
   type DiskEditReconciledWarning,
-  detectFmRegion,
+  detectFmRegionForEdit,
   FrontmatterPatchRequestSchema,
   FrontmatterPatchSuccessSchema,
   type LintViolationWarning,
@@ -702,7 +702,8 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
                   const ytext = session.dc.document.getText('source');
                   const currentFull = ytext.toString();
                   fmBefore = currentFull;
-                  const { fenced: currentFenced, body: currentBody } = detectFmRegion(currentFull);
+                  const { fenced: currentFenced, body: currentBody } =
+                    detectFmRegionForEdit(currentFull);
                   const result = applyPatchToFm(currentFenced, patch);
                   if (!result.ok) {
                     editError = result.error;
