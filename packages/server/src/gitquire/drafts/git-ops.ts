@@ -1,5 +1,13 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  readlinkSync,
+  rmSync,
+  type Stats,
+  writeFileSync,
+} from 'node:fs';
+import { dirname, join } from 'node:path';
 import { pathspecArgs } from '@gitquire/core';
 import { parsePorcelainPaths, splitNulSeparatedPaths } from '../../git-paths.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
@@ -56,8 +64,35 @@ export function fileAt(runGit: RunGit, dir: string, ref: string, path: string): 
 }
 
 export function workingFile(dir: string, path: string): string | null {
+  if (isUnderLink(dir, path)) return null;
   const full = join(dir, path);
-  return existsSync(full) ? readFileSync(full, 'utf8') : null;
+  const stats = statsOf(full);
+  if (stats?.isSymbolicLink()) return readlinkSync(full);
+  return stats?.isFile() ? readFileSync(full, 'utf8') : null;
+}
+
+function statsOf(full: string): Stats | undefined {
+  return lstatSync(full, { throwIfNoEntry: false });
+}
+
+function isUnderLink(dir: string, path: string): boolean {
+  const folders = path.split('/').slice(0, -1);
+  return folders.some((_, index) =>
+    statsOf(join(dir, ...folders.slice(0, index + 1)))?.isSymbolicLink(),
+  );
+}
+
+export function isLinked(dir: string, path: string): boolean {
+  return isUnderLink(dir, path) || statsOf(join(dir, path))?.isSymbolicLink() === true;
+}
+
+export function writeWorkingFile(dir: string, path: string, text: string | null): void {
+  if (isUnderLink(dir, path)) throw new Error('The file is in a linked folder.');
+  const full = join(dir, path);
+  if (text === null || statsOf(full)?.isSymbolicLink()) rmSync(full, { force: true });
+  if (text === null) return;
+  mkdirSync(dirname(full), { recursive: true });
+  writeFileSync(full, text);
 }
 
 export function commitPending(
@@ -230,7 +265,7 @@ export function mergeBase(
   }
   if (resolved !== undefined && paths.every((path) => resolved[path] !== undefined)) {
     for (const path of paths) {
-      writeFileSync(join(dir, path), resolved[path] as string);
+      writeWorkingFile(dir, path, resolved[path] as string);
       runGit(['add', ...pathspecArgs([path])], dir);
     }
     runGit([...identityArgs(who), 'commit', '--no-edit', '--quiet'], dir);

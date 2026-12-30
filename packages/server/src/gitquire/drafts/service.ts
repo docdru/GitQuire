@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { pathspecArgs } from '@gitquire/core';
 import { splitNulSeparatedPaths } from '../../git-paths.ts';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
@@ -19,9 +19,11 @@ import {
   fileAt,
   type GitIdentity,
   headSha,
+  isLinked,
   mergeBase,
   pushBranch,
   workingFile,
+  writeWorkingFile,
 } from './git-ops.ts';
 import type { DraftInstances } from './instances.ts';
 import {
@@ -562,7 +564,9 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     path: string,
     title: string,
   ): Promise<DraftRecord> {
-    if (!isPagePath(path)) throw new DraftError(400, 'invalid-path', 'Choose a page.');
+    if (!isPagePath(path) || isLinked(deps.projectDir, path)) {
+      throw new DraftError(400, 'invalid-path', 'Choose a page.');
+    }
     await deps.beforeRemote?.();
     const live = deps.projectDir;
     const mine = noreplyEmail(user).toLowerCase();
@@ -591,23 +595,11 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
       const dir = instances.dir(draft.slug);
       await instances.halt(draft.slug);
       await instances.prepareDir(draft);
-      const target = join(dir, path);
-      if (after === null) {
-        if (existsSync(target)) unlinkSync(target);
-      } else {
-        mkdirSync(dirname(target), { recursive: true });
-        writeFileSync(target, after);
-      }
+      writeWorkingFile(dir, path, after);
       commitPending(runGit, dir, `Move recent edits of ${path} into this draft`, identityOf(user));
       pushBranch(runGit, dir, draft.branch, deps.authEnv());
     });
-    const liveFile = join(live, path);
-    if (before === null) {
-      if (existsSync(liveFile)) rmSync(liveFile);
-    } else {
-      mkdirSync(dirname(liveFile), { recursive: true });
-      writeFileSync(liveFile, before);
-    }
+    writeWorkingFile(live, path, before);
     deps.onLiveFilesChanged?.();
     deps.log.info(
       { draft: draft.slug, path, by: user.login },
@@ -618,10 +610,10 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
 
   function replaceInFile(draft: DraftRecord, edit: PageReplacement): PageEditOutcome {
     const dir = instances.dir(draft.slug);
-    const text = workingFile(dir, edit.path);
+    const text = isLinked(dir, edit.path) ? null : workingFile(dir, edit.path);
     const span = text === null ? undefined : edit.locate(text);
     if (text === null || span === undefined) return { kind: 'outdated' };
-    writeFileSync(join(dir, edit.path), applySpan(text, span, edit.replace));
+    writeWorkingFile(dir, edit.path, applySpan(text, span, edit.replace));
     const message =
       edit.coAuthor === undefined
         ? edit.summary

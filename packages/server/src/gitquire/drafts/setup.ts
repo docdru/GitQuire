@@ -20,7 +20,7 @@ import { createReviewStore, reviewsStatePath } from '../reviews/store.ts';
 import { createSummaryStore, publishSummariesPath } from '../reviews/summary-store.ts';
 import { createReviewSync, type ReviewSync } from '../reviews/sync.ts';
 import { createReviewSyncStore, reviewSyncStatePath } from '../reviews/sync-store.ts';
-import { fileAt, headSha, lastAuthorLogin } from './git-ops.ts';
+import { fileAt, headSha, isLinked, lastAuthorLogin } from './git-ops.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { createDraftInstances, DRAFT_INSTANCE_ENV, type DraftInstances } from './instances.ts';
 import { type DraftRecord, isOpen } from './model.ts';
@@ -226,6 +226,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     for (const file of PROJECT_FILES) {
       const source = join(deps.projectDir, file);
       const target = join(dir, file);
+      if (isLinked(dir, file) || isLinked(deps.projectDir, file)) continue;
       if (existsSync(target) || !existsSync(source)) continue;
       mkdirSync(dirname(target), { recursive: true });
       copyFileSync(source, target);
