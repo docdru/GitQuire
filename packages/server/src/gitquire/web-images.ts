@@ -1,4 +1,9 @@
-import { encodeHrefPath, stripFrontmatter } from '@gitquire/core';
+import {
+  decodeEntityRefs,
+  encodeHrefPath,
+  restoreEntityRefs,
+  stripFrontmatter,
+} from '@gitquire/core';
 import type { Nodes as MdastNodes } from 'mdast';
 import { sanitizeFilename } from '../filename-sanitize.ts';
 import { mdManager } from '../md-manager.ts';
@@ -7,6 +12,7 @@ interface WebImage {
   url: string;
   start: number;
   end: number;
+  inlineTitle?: string;
 }
 
 interface Span {
@@ -26,7 +32,7 @@ const MARKDOWN_IMAGE_ELEMENT = 'CommonMarkImage';
 const MAX_FILE_STEM_LENGTH = 80;
 
 export function webImageAddress(raw: string): string | undefined {
-  const text = raw.trim().replaceAll('&amp;', '&');
+  const text = decodeEntityRefs(restoreEntityRefs(raw)).trim();
   if (!/^(?:https?:)?\/\//i.test(text)) return undefined;
   try {
     return new URL(text.startsWith('//') ? `https:${text}` : text).href;
@@ -79,6 +85,13 @@ function imageDestination(source: string, node: MdastNodes): Span | undefined {
   return destinationSpan(source, close + 2, span.end);
 }
 
+function referenceSpan(source: string, node: MdastNodes): Span | undefined {
+  const span = nodeSpan(node);
+  if (!span || !source.startsWith('![', span.start)) return undefined;
+  const close = labelEnd(source, span.start + 1, span.end);
+  return close === undefined ? undefined : { start: close + 1, end: span.end };
+}
+
 function definitionDestination(source: string, node: MdastNodes): Span | undefined {
   const span = nodeSpan(node);
   if (!span) return undefined;
@@ -104,15 +117,23 @@ export function webImagesIn(markdown: string): WebImage[] {
 
   const found = new Map<number, WebImage>();
   const definitions: Array<{ identifier: string; node: MdastNodes; url: string }> = [];
-  const usedReferences = new Set<string>();
-  const add = (raw: string, span: Span | undefined): void => {
+  const imageReferences: Array<{ identifier: string; node: MdastNodes }> = [];
+  const linkedIdentifiers = new Set<string>();
+  const add = (raw: string, span: Span | undefined, inlineTitle?: string): void => {
     const url = webImageAddress(raw);
     if (url === undefined || span === undefined) return;
-    found.set(span.start, { url, start: offset + span.start, end: offset + span.end });
+    found.set(span.start, {
+      url,
+      start: offset + span.start,
+      end: offset + span.end,
+      ...(inlineTitle === undefined ? {} : { inlineTitle }),
+    });
   };
   const visit = (node: MdastNodes): void => {
     if (node.type === 'image') add(node.url, imageDestination(body, node));
-    else if (node.type === 'imageReference') usedReferences.add(node.identifier);
+    else if (node.type === 'imageReference') {
+      imageReferences.push({ identifier: node.identifier, node });
+    } else if (node.type === 'linkReference') linkedIdentifiers.add(node.identifier);
     else if (node.type === 'definition') {
       definitions.push({ identifier: node.identifier, node, url: node.url });
     } else if ('name' in node && 'attributes' in node && Array.isArray(node.attributes)) {
@@ -126,8 +147,14 @@ export function webImagesIn(markdown: string): WebImage[] {
     if ('children' in node) for (const child of node.children) visit(child);
   };
   visit(mdManager.parseToMdast(body));
-  for (const { identifier, node, url } of definitions) {
-    if (usedReferences.has(identifier)) add(url, definitionDestination(body, node));
+  for (const { identifier, node: image } of imageReferences) {
+    const definition = definitions.find((candidate) => candidate.identifier === identifier);
+    if (!definition) continue;
+    const destination = definitionDestination(body, definition.node);
+    if (linkedIdentifiers.has(identifier)) {
+      const title = body.slice(destination?.end, nodeSpan(definition.node)?.end).trim();
+      add(definition.url, destination && referenceSpan(body, image), title);
+    } else add(definition.url, destination);
   }
   return [...found.values()].sort((a, b) => a.start - b.start);
 }
@@ -142,7 +169,13 @@ export function rewriteWebImages(
   for (const image of webImagesIn(markdown)) {
     const path = paths.get(image.url);
     if (path === undefined) continue;
-    rewritten += `${markdown.slice(cursor, image.start)}/${encodeHrefPath(path)}`;
+    const address = `/${encodeHrefPath(path)}`;
+    const { inlineTitle } = image;
+    const replacement =
+      inlineTitle === undefined
+        ? address
+        : `(${[address, inlineTitle].filter((part) => part !== '').join(' ')})`;
+    rewritten += markdown.slice(cursor, image.start) + replacement;
     cursor = image.end;
     rewrites++;
   }

@@ -346,6 +346,7 @@ export {
   scrubSecrets,
 } from './logging/secret-scrub.ts';
 export { MIN_CARRIED_TRAILING_EMPTIES } from './markdown/doc-edge-blank-runs.ts';
+export { decodeEntityRefs, restoreEntityRefs } from './markdown/entity-ref-guard.ts';
 export { HtmlPayloadTooLargeError } from './markdown/html-to-mdast.ts';
 export {
   MarkdownManager,

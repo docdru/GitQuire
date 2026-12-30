@@ -11,7 +11,10 @@ import { ChunkedInsertError, chunkedYTextInsert } from '@gitquire/core/utils/chu
 import { t } from '@lingui/core/macro';
 import { toast } from 'sonner';
 import * as Y from 'yjs';
-import { offerPastedImages } from '../../gitquire-files/pasted-images.ts';
+import {
+  offerPastedImages,
+  offerPastedMarkdownImages,
+} from '../../gitquire-files/pasted-images.ts';
 import { requestPreviewTabPromotion } from '../preview-tab-promotion.ts';
 import { type ClipboardSource, detectSource } from './detect-source.ts';
 import {
@@ -24,6 +27,7 @@ import {
 } from './instrument.ts';
 import { isMarkdown } from './is-markdown.ts';
 import { installShiftTracker, pasteShiftHeld } from './shift-tracker.ts';
+import { isCopiedFromWiki, isSourceModeHtmlWrapper } from './wiki-copy.ts';
 
 const SOURCE_PASTE_ORIGIN = Object.freeze({
   source: 'local' as const,
@@ -130,7 +134,10 @@ export function handlePaste(
     return false;
   }
 
+  const fromWiki = isCopiedFromWiki(dt);
+
   if (plain && html && isMarkdown(plain)) {
+    if (!fromWiki) offerPastedMarkdownImages(plain, deps.docName);
     logSourceDetected({ view: 'source', branch: 'B', source });
     logIfSlow(start, { op: 'paste', view: 'source', branch: 'B', source });
     return false;
@@ -147,7 +154,7 @@ export function handlePaste(
   }
 
   if (html) {
-    const handled = tryBranchDHtml(view, html, deps, source);
+    const handled = tryBranchDHtml(view, html, deps, source, !fromWiki);
     if (handled) {
       event.preventDefault();
       logSourceDetected({
@@ -166,16 +173,10 @@ export function handlePaste(
     }
   }
 
+  if (plain && !fromWiki) offerPastedMarkdownImages(plain, deps.docName);
   logSourceDetected({ view: 'source', branch: 'E', source });
   logIfSlow(start, { op: 'paste', view: 'source', branch: 'E', source });
   return false;
-}
-
-const SOURCE_MODE_HTML_WRAPPER_RE =
-  /<pre\b(?=[^>]*\bclass\s*=\s*["'][^"']*\bmdx-component\b[^"']*["'])[^>]*>\s*<code\b/i;
-
-function isSourceModeHtmlWrapper(html: string): boolean {
-  return SOURCE_MODE_HTML_WRAPPER_RE.test(html);
 }
 
 function tryBranchDHtml(
@@ -183,6 +184,7 @@ function tryBranchDHtml(
   html: string,
   deps: SourceClipboardDeps,
   source: ClipboardSource,
+  offersImages: boolean,
 ): boolean {
   let mdast: ReturnType<typeof htmlToMdast>;
   try {
@@ -222,7 +224,7 @@ function tryBranchDHtml(
       selection: { anchor: from + markdown.length },
       userEvent: 'input.paste',
     });
-    offerPastedImages(mdast, deps.docName);
+    if (offersImages) offerPastedImages(mdast, deps.docName);
     return true;
   }
 
@@ -244,7 +246,9 @@ function tryBranchDHtml(
     resolveOffset,
     origin: SOURCE_PASTE_ORIGIN,
   }).then(
-    () => offerPastedImages(mdast, deps.docName),
+    () => {
+      if (offersImages) offerPastedImages(mdast, deps.docName);
+    },
     (err) => {
       handleChunkedInsertFailure({
         view,

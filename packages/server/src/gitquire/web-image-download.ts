@@ -53,6 +53,15 @@ const requestPinned: WebImageRequest = (url, pinned, signal) => {
   });
 };
 
+function untilAborted<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason);
+    signal.addEventListener('abort', abort, { once: true });
+    work.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
+    if (signal.aborted) abort();
+  });
+}
+
 async function readBody(res: IncomingMessage, maxBytes: number): Promise<Buffer | undefined> {
   if (Number(res.headers['content-length'] ?? 0) > maxBytes) {
     res.destroy();
@@ -83,10 +92,13 @@ export async function downloadWebImage(
       if (url.protocol !== 'https:' && url.protocol !== 'http:') {
         return { ok: false, reason: 'not-allowed' };
       }
-      const admitted = await admitChatWebhook(url, {
-        hosts: NO_LISTED_HOSTS,
-        ...(options.resolve ? { resolve: options.resolve } : {}),
-      });
+      const admitted = await untilAborted(
+        admitChatWebhook(url, {
+          hosts: NO_LISTED_HOSTS,
+          ...(options.resolve ? { resolve: options.resolve } : {}),
+        }),
+        options.signal,
+      );
       if (!admitted.ok) {
         return {
           ok: false,

@@ -86,6 +86,15 @@ describe('downloadWebImage', () => {
     },
   );
 
+  test('stops waiting for a name lookup that never answers', async () => {
+    const result = await downloadWebImage('https://example.org/a.png', {
+      maxBytes: 1000,
+      signal: AbortSignal.timeout(50),
+      resolve: () => new Promise(() => {}),
+    });
+    expect(result).toMatchObject({ ok: false, reason: 'failed' });
+  }, 2000);
+
   test('gives up on a redirect loop', async () => {
     const url = 'https://example.org/a';
     const { result, asked } = await run(url, {

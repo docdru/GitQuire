@@ -23,10 +23,15 @@ import { isMarkdown } from './is-markdown.ts';
 import { detectLoneGfmUrl, detectLoneTrustedUrl } from './lone-url.ts';
 import { notifyPasteDegraded } from './paste-failure-toast.ts';
 import { pasteShiftHeld } from './shift-tracker.ts';
+import { isCopiedFromWiki } from './wiki-copy.ts';
 
 interface PasteDispatcherDeps {
   mdManager: MarkdownManager;
   getDocName?: () => string | null;
+}
+
+interface DispatchDeps extends PasteDispatcherDeps {
+  offersImages: boolean;
 }
 
 type DispatchSurface = 'paste' | 'drop';
@@ -49,13 +54,14 @@ function handleDropOrPaste(
   view: EditorView,
   event: ClipboardEvent | DragEvent,
   surface: DispatchSurface,
-  deps: PasteDispatcherDeps,
+  dispatcherDeps: PasteDispatcherDeps,
 ): boolean {
   const dt =
     surface === 'paste'
       ? (event as ClipboardEvent).clipboardData
       : (event as DragEvent).dataTransfer;
   if (!dt || dt.types.length === 0) return false;
+  const deps: DispatchDeps = { ...dispatcherDeps, offersImages: !isCopiedFromWiki(dt) };
 
   if (surface === 'paste') adoptVisibleCaret(view);
 
@@ -311,7 +317,7 @@ function tryBranchA(
 function tryBranchMarkdown(
   view: EditorView,
   markdown: string,
-  deps: PasteDispatcherDeps,
+  deps: DispatchDeps,
   branchLabel: 'B' | 'E' | 'url' | 'internal',
   source: ClipboardSource,
 ): boolean {
@@ -331,14 +337,14 @@ function tryBranchMarkdown(
     return false;
   }
   const applied = applyJsonSlice(view, json, source, branchLabel);
-  if (applied && branchLabel !== 'internal') offerPastedImages(json, deps.getDocName?.());
+  if (applied && deps.offersImages) offerPastedImages(json, deps.getDocName?.());
   return applied;
 }
 
 function tryBranchHtml(
   view: EditorView,
   html: string,
-  deps: PasteDispatcherDeps,
+  deps: DispatchDeps,
   source: ClipboardSource,
 ): boolean {
   let mdast: ReturnType<typeof htmlToMdast>;
@@ -390,7 +396,7 @@ function tryBranchHtml(
     return false;
   }
   const applied = applyJsonSlice(view, json, source, 'D', html.length);
-  if (applied) offerPastedImages(json, deps.getDocName?.());
+  if (applied && deps.offersImages) offerPastedImages(json, deps.getDocName?.());
   return applied;
 }
 

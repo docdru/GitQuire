@@ -78,30 +78,49 @@ describe('pasting into the editor', () => {
 
   test('does not ask without web images or when copying inside the wiki', () => {
     paste({ 'text/html': '<p>Hi</p>', 'text/plain': 'Hi' });
+    paste({
+      'text/html': sourceClipboard.buildSourceModeHtml('x'),
+      'text/plain': `# Trip\n\n![a](${B})`,
+    });
     paste({ [GQ_INTERNAL_CLIPBOARD_MIME]: `![a](${B})`, 'text/plain': 'Hi' });
     expect(toast).not.toHaveBeenCalled();
   });
 });
 
 describe('pasting into the source editor', () => {
-  test('asks about the images of a website', () => {
+  function pasteSource(data: Record<string, string>): void {
     const view = new EditorView();
     const ydoc = new Y.Doc();
     const event = {
-      clipboardData: {
-        types: ['text/html'],
-        getData: (type: string) => (type === 'text/html' ? HTML : ''),
-      },
+      clipboardData: { types: Object.keys(data), getData: (type: string) => data[type] ?? '' },
       preventDefault: () => {},
     } as unknown as ClipboardEvent;
-    sourceClipboard.handlePaste(event, view, {
-      ydoc,
-      ytext: ydoc.getText('source'),
-      docName: 'notes/Trip',
-    });
+    const deps = { ydoc, ytext: ydoc.getText('source'), docName: 'notes/Trip' };
+    sourceClipboard.handlePaste(event, view, deps);
     view.destroy();
+  }
+
+  test('asks about the images of a website', () => {
+    pasteSource({ 'text/html': HTML });
     lastOffer().action.onClick();
     expect(downloadPageImages).toHaveBeenCalledWith('notes/Trip', [A, B]);
+  });
+
+  test.each<[string, Record<string, string>]>([
+    ['alone', {}],
+    ['beside HTML', { 'text/html': '<h1>Trip</h1>' }],
+  ])('asks about pasted Markdown %s', (_name, html) => {
+    pasteSource({ 'text/plain': `# Trip\n\n![a](${B})\n\n\`![c](${A})\``, ...html });
+    lastOffer().action.onClick();
+    expect(downloadPageImages).toHaveBeenCalledWith('notes/Trip', [B]);
+  });
+
+  test('does not ask when copying inside the wiki', () => {
+    const plain = { 'text/plain': `# Trip\n\n![a](${B})` };
+    pasteSource({ ...plain, 'text/html': sourceClipboard.buildSourceModeHtml('x') });
+    pasteSource({ ...plain, 'text/html': HTML, [GQ_INTERNAL_CLIPBOARD_MIME]: 'x' });
+    pasteSource({ 'text/plain': 'Hi', 'text/html': HTML, [GQ_INTERNAL_CLIPBOARD_MIME]: 'x' });
+    expect(toast).not.toHaveBeenCalled();
   });
 });
 

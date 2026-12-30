@@ -20,6 +20,16 @@ describe('rewriteWebImages', () => {
     ['callout', `> [!NOTE]\n> ![a](${PNG})`, '> [!NOTE]\n> ![a](/assets/a.png)'],
     ['reference', `![a][r]\n\n[r]: ${PNG} "T"`, '![a][r]\n\n[r]: /assets/a.png "T"'],
     [
+      'reference shared with a link',
+      `![a][r] ![r] ![r][] and [link][r]\n\n[r]: ${PNG} "T"`,
+      `![a](/assets/a.png "T") ![r](/assets/a.png "T") ![r](/assets/a.png "T") and [link][r]\n\n[r]: ${PNG} "T"`,
+    ],
+    [
+      'untitled reference shared with a link',
+      `![a][r]\n\n[r]\n\n[r]: ${PNG}`,
+      `![a](/assets/a.png)\n\n[r]\n\n[r]: ${PNG}`,
+    ],
+    [
       'frontmatter',
       `---\ncover: ${PNG}\n---\n\n![a](${PNG})`,
       `---\ncover: ${PNG}\n---\n\n![a](/assets/a.png)`,
@@ -56,6 +66,14 @@ describe('rewriteWebImages', () => {
       'Hi [![A](https://example.org/a_\\(1\\).png?x=1\\&y=2)](https://example.org/p)';
     expect(webImagesIn(markdown).map((image) => image.url)).toEqual([url]);
     expect(rewrite(markdown, { [url]: 'a.png' })).toBe('Hi [![A](/a.png)](https://example.org/p)');
+  });
+
+  test.each([
+    '<img src="https://example.org/i?a=1&amp;b=2" />',
+    'text <img src="https://example.org/i?a=1&#38;b=2" /> text',
+    '![a](https://example.org/i?a=1&amp;b=2)',
+  ])('decodes the address of %s', (markdown) => {
+    expect(webImagesIn(markdown).map(({ url }) => url)).toEqual(['https://example.org/i?a=1&b=2']);
   });
 
   test('replaces every use and leaves images without a file', () => {
