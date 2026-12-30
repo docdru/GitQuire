@@ -1,3 +1,7 @@
+export function hasParentSegment(path: string): boolean {
+  return path.split('/').includes('..');
+}
+
 export function validateDocName(name: string): { ok: true } | { ok: false; reason: string } {
   if (name.length === 0) {
     return { ok: false, reason: 'docName must not be empty' };
@@ -14,8 +18,11 @@ export function validateDocName(name: string): { ok: true } | { ok: false; reaso
       return { ok: false, reason: 'docName must not contain control characters' };
     }
   }
-  if (name.includes('..') || name.startsWith('/') || name.includes('\\')) {
-    return { ok: false, reason: 'docName must not contain "..", a leading "/", or a backslash' };
+  if (hasParentSegment(name) || name.startsWith('/') || name.includes('\\')) {
+    return {
+      ok: false,
+      reason: 'docName must not contain a ".." path segment, a leading "/", or a backslash',
+    };
   }
   for (const segment of name.split('/')) {
     if (segment.length === 0) {
