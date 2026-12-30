@@ -544,6 +544,7 @@ interface ContentFilterCommonReadOpts {
 type ContentFilterOrdinaryReadOpts = ContentFilterCommonReadOpts & {
   bypassFilters?: boolean;
   syncScope?: never;
+  renamedPaths?: never;
 };
 
 type ContentFilterSyncReadOpts = ContentFilterCommonReadOpts & {
@@ -553,7 +554,8 @@ type ContentFilterSyncReadOpts = ContentFilterCommonReadOpts & {
    * `git add` must agree on every path (precedent #55), and a local-only project's blanket `.gitquire/`
    * exclude covers exactly this set.
    */
-  syncScope: { pathBase: 'content' | 'project'; renamedPaths?: ReadonlySet<string> };
+  syncScope: { pathBase: 'content' | 'project' };
+  renamedPaths?: ReadonlySet<string>;
 };
 
 type ContentFilterReadOpts = ContentFilterOrdinaryReadOpts | ContentFilterSyncReadOpts;
@@ -724,11 +726,9 @@ export function createContentFilter(opts: ContentFilterOptions): ContentFilter {
       : `${contentRelPrefix}/${relativePath}`;
   }
 
-  function isRenamedInGit(
-    relativePath: string,
-    syncScope: ContentFilterReadOpts['syncScope'],
-  ): boolean {
-    return syncScope?.renamedPaths?.has(syncProjectRelPath(relativePath, syncScope)) === true;
+  function isRenamedInGit(relativePath: string, opts: ContentFilterReadOpts | undefined): boolean {
+    if (opts?.syncScope === undefined || opts.renamedPaths === undefined) return false;
+    return opts.renamedPaths.has(syncProjectRelPath(relativePath, opts.syncScope));
   }
 
   function isOkIgnored(relativePath: string): boolean {
@@ -829,7 +829,7 @@ export function createContentFilter(opts: ContentFilterOptions): ContentFilter {
         if ((dirCount.get(normalizedDir) ?? 0) > 0) return false;
       }
 
-      return !isRenamedInGit(relativePath, opts?.syncScope);
+      return !isRenamedInGit(relativePath, opts);
     },
 
     isDirExcluded(relativePath: string, opts?: ContentFilterReadOpts): boolean {
@@ -1296,11 +1296,9 @@ export async function createContentFilterAsync(opts: ContentFilterOptions): Prom
       : `${contentRelPrefix}/${relativePath}`;
   }
 
-  function isRenamedInGit(
-    relativePath: string,
-    syncScope: ContentFilterReadOpts['syncScope'],
-  ): boolean {
-    return syncScope?.renamedPaths?.has(syncProjectRelPath(relativePath, syncScope)) === true;
+  function isRenamedInGit(relativePath: string, opts: ContentFilterReadOpts | undefined): boolean {
+    if (opts?.syncScope === undefined || opts.renamedPaths === undefined) return false;
+    return opts.renamedPaths.has(syncProjectRelPath(relativePath, opts.syncScope));
   }
 
   function isOkIgnored(relativePath: string): boolean {
@@ -1443,7 +1441,7 @@ export async function createContentFilterAsync(opts: ContentFilterOptions): Prom
         const normalizedDir = dir === '.' ? '' : dir;
         if ((dirCount.get(normalizedDir) ?? 0) > 0) return false;
       }
-      return !isRenamedInGit(relativePath, opts?.syncScope);
+      return !isRenamedInGit(relativePath, opts);
     },
 
     isDirExcluded(relativePath: string, opts?: ContentFilterReadOpts): boolean {

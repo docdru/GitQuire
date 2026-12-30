@@ -257,7 +257,8 @@ interface MergePreparation {
  */
 const PROJECT_SYNC_STAGING_SCOPE = { syncScope: { pathBase: 'project' } } as const;
 interface SyncStagingScope {
-  syncScope: { pathBase: 'content' | 'project'; renamedPaths?: ReadonlySet<string> };
+  syncScope: { pathBase: 'content' | 'project' };
+  renamedPaths?: ReadonlySet<string>;
 }
 
 type PullInvocation = 'explicit' | 'sync';
@@ -3032,7 +3033,7 @@ export class SyncEngine {
   }
 
   private contentStagingScope(): SyncStagingScope {
-    return { syncScope: { pathBase: 'content', renamedPaths: this.renamedPaths } };
+    return { syncScope: { pathBase: 'content' }, renamedPaths: this.renamedPaths };
   }
 
   private async readRenamedPaths(): Promise<ReadonlySet<string>> {
