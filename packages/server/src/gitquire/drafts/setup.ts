@@ -271,6 +271,9 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     onPublished: () => pullLiveSoon(deps.env, deps.liveServer),
     onLiveFilesChanged: () => rereadLiveSoon(deps.env, deps.liveServer),
   });
+  void service.removeLeftFolders().catch((err: unknown) => {
+    deps.log.warn({ err }, '[gitquire-drafts] could not remove the folders of closed drafts');
+  });
   const proposals: Proposals | undefined =
     deps.client?.openPulls !== undefined && hostRemote.kind !== 'git'
       ? createProposals({

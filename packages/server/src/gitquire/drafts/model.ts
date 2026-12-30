@@ -49,6 +49,7 @@ export interface DraftRecord {
   adopted?: boolean;
   closedAt?: string;
   closedBy?: DraftPerson;
+  folderLeft?: boolean;
 }
 
 export function isOpen(draft: DraftRecord): boolean {

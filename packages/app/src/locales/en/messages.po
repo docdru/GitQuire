@@ -6639,6 +6639,9 @@ msgstr "The draft now includes the latest live wiki."
 msgid "The draft was already up to date."
 msgstr "The draft was already up to date."
 
+msgid "The draft's folder could not be removed. GitQuire tries again the next time it starts."
+msgstr "The draft's folder could not be removed. GitQuire tries again the next time it starts."
+
 msgid "The file on disk, and the id agents use."
 msgstr "The file on disk, and the id agents use."
 

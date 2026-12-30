@@ -3188,6 +3188,37 @@ describe('SyncEngine push cycle stages shareable .gitquire artifacts (sync scope
     }
   });
 
+  test('commits an image renamed in a folder without pages, and nothing else there', async () => {
+    const { git } = await initSharedRepoWithBareRemote();
+    mkdirSync(join(projectDir, 'media'), { recursive: true });
+    writeFileSync(join(projectDir, 'media', 'old%3A1.jpg'), 'image');
+    writeFileSync(join(projectDir, 'media', 'other.jpg'), 'other-v1');
+    await git.raw(['add', '-A']);
+    await git.commit('add images');
+    await git.push(['origin', 'main']);
+
+    const engine = makeShareableEngine();
+    try {
+      await engine.start();
+      await git.raw(['mv', '--', 'media/old%3A1.jpg', 'media/new-1.jpg']);
+      writeFileSync(join(projectDir, 'media', 'other.jpg'), 'other-local');
+      writeFileSync(join(projectDir, 'media', 'untracked.jpg'), 'untracked');
+      writeFileSync(join(projectDir, 'README.md'), '![](media/new-1.jpg)\n');
+      await engine.trigger('push');
+
+      expect(engine.getStatus().pushError).toBeUndefined();
+      const pushed = await listNames(git, ['ls-tree', '-r', '--name-only', 'origin/main']);
+      expect(pushed).toContain('media/new-1.jpg');
+      expect(pushed).not.toContain('media/old%3A1.jpg');
+      expect(pushed).not.toContain('media/untracked.jpg');
+      expect(await git.raw(['show', 'origin/main:media/other.jpg'])).toBe('other-v1');
+      expect(await git.raw(['show', 'origin/main:README.md'])).toBe('![](media/new-1.jpg)\n');
+      expect(await listNames(git, ['diff', '--cached', '--name-only'])).toEqual([]);
+    } finally {
+      await engine.destroy();
+    }
+  });
+
   test('a live attachment-folder change freezes the old tracked folder and syncs the new one', async () => {
     const { git } = await initSharedRepoWithBareRemote();
     mkdirSync(join(projectDir, 'assets'), { recursive: true });

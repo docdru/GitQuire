@@ -6639,6 +6639,9 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
+msgid "The draft's folder could not be removed. GitQuire tries again the next time it starts."
+msgstr "無法移除草稿的資料夾。GitQuire 會在下次啟動時重試。"
+
 msgid "The file on disk, and the id agents use."
 msgstr "磁碟上的檔案，以及代理使用的 id。"
 

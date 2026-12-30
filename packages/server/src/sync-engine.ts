@@ -255,9 +255,10 @@ interface MergePreparation {
  * artifact allow-list. Both must consult the identical predicate (precedent #55): a HEAD path the
  * listing admits but the gather walk refuses commits as a spurious deletion on every push.
  */
-const CONTENT_SYNC_STAGING_SCOPE = { syncScope: { pathBase: 'content' } } as const;
 const PROJECT_SYNC_STAGING_SCOPE = { syncScope: { pathBase: 'project' } } as const;
-type SyncStagingScope = typeof CONTENT_SYNC_STAGING_SCOPE | typeof PROJECT_SYNC_STAGING_SCOPE;
+interface SyncStagingScope {
+  syncScope: { pathBase: 'content' | 'project'; renamedPaths?: ReadonlySet<string> };
+}
 
 type PullInvocation = 'explicit' | 'sync';
 
@@ -449,6 +450,7 @@ export class SyncEngine {
   }
   private lastPullOkUtc: string | null = null;
   private lastPushOkUtc: string | null = null;
+  private renamedPaths: ReadonlySet<string> = new Set();
   private pushCycleLanded = false;
   private fetchOnlyInFlight = false;
   private lastFetchUtc: string | null = null;
@@ -2138,6 +2140,7 @@ export class SyncEngine {
     let commitSha: string | null = null;
 
     try {
+      this.renamedPaths = await this.readRenamedPaths();
       const contentFiles = this.gatherContentFilesSync();
       const promisedPaths = await this.snapshotPromisedPaths();
       const committedPaths = new Set<string>();
@@ -2446,6 +2449,7 @@ export class SyncEngine {
     if (status.files.length === 0) return null;
 
     const headSha = (await handle.git.revparse('HEAD')).trim();
+    this.renamedPaths = await this.readRenamedPaths();
     const contentFiles = this.gatherContentFilesSync();
     const headContentSet = await this.listHeadContentPaths(handle, headSha);
     if (contentFiles.length === 0 && headContentSet.size === 0) return null;
@@ -3027,6 +3031,28 @@ export class SyncEngine {
     return stageable;
   }
 
+  private contentStagingScope(): SyncStagingScope {
+    return { syncScope: { pathBase: 'content', renamedPaths: this.renamedPaths } };
+  }
+
+  private async readRenamedPaths(): Promise<ReadonlySet<string>> {
+    try {
+      const staged = await listNameStatus(this.gitHandle().git, [
+        'diff-index',
+        '--cached',
+        '--name-status',
+        '--no-renames',
+        'HEAD',
+      ]);
+      return new Set(
+        staged.filter(({ status }) => status === 'A' || status === 'D').map(({ to }) => to),
+      );
+    } catch (err) {
+      log.warn({ err }, '[sync] could not read the renames recorded in Git');
+      return new Set();
+    }
+  }
+
   private gatherContentFilesSync(): ContentFileEntry[] {
     const results: ContentFileEntry[] = [];
     const failUnreadableOkSubtree = (err: unknown, dir: string) => {
@@ -3080,7 +3106,7 @@ export class SyncEngine {
     };
 
     if (existsSync(this.contentDir)) {
-      walk(this.contentDir, this.contentDir, CONTENT_SYNC_STAGING_SCOPE);
+      walk(this.contentDir, this.contentDir, this.contentStagingScope());
     }
     if (this.rootOkOutsideContentWalk) {
       const rootOkDir = join(this.projectDir, GQ_DIR);
@@ -3104,7 +3130,7 @@ export class SyncEngine {
     const contentRelPath = toPosix(relative(this.contentDir, absPath));
     const inContentWalk =
       !contentRelPath.startsWith('..') &&
-      !this.contentFilter.isExcluded(contentRelPath, CONTENT_SYNC_STAGING_SCOPE);
+      !this.contentFilter.isExcluded(contentRelPath, this.contentStagingScope());
     const inRootOkWalk =
       this.rootOkOutsideContentWalk &&
       projRelPath.startsWith(`${GQ_DIR}/`) &&

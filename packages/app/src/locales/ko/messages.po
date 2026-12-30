@@ -6639,6 +6639,9 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
+msgid "The draft's folder could not be removed. GitQuire tries again the next time it starts."
+msgstr "초안 폴더를 제거할 수 없습니다. GitQuire가 다음에 시작할 때 다시 시도합니다."
+
 msgid "The file on disk, and the id agents use."
 msgstr "디스크의 파일과 에이전트가 사용하는 ID입니다."
 
