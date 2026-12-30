@@ -190,6 +190,9 @@ msgstr "{0, plural, other {템플릿 최소 #개 찾음}}"
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, other {#개 항목 삭제}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr ""
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, other {현재 {3}/{4}개 문서가 일치합니다.}}"
 
@@ -6711,6 +6714,9 @@ msgstr "페이지 이름을 바꿀 수 없습니다. 잠시 후 다시 시도하
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "구절이 바뀌어 이 제안을 더 이상 적용할 수 없습니다."
 
+msgid "The pasted images are no longer on this page."
+msgstr ""
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "미리보기는 보안 규칙을 충족하지 않는 리소스를 차단합니다. 예를 들어 일반 http:// URL이나 eval을 사용하는 코드가 차단됩니다. 위 콘텐츠가 완전히 렌더링되지 않을 수 있습니다."
 
@@ -6833,6 +6839,9 @@ msgstr "이 링크는 링크 패널에 계속 표시되며 수정 대기열에�
 
 msgid "These pages keep their names"
 msgstr "이 페이지들은 이름을 유지합니다"
+
+msgid "They stay on the original website until you save them in this wiki."
+msgstr ""
 
 msgid "Thinking…"
 msgstr "생각 중…"

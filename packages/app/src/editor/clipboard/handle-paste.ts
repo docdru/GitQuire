@@ -7,6 +7,7 @@ import type { JSONContent } from '@tiptap/core';
 import { Fragment, type Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { type EditorState, NodeSelection, TextSelection, type Transaction } from '@tiptap/pm/state';
 import type { EditorView } from '@tiptap/pm/view';
+import { offerPastedImages } from '../../gitquire-files/pasted-images.ts';
 import { headingLinkFromPastedUrl } from '../../gitquire-links/heading-link-paste.ts';
 import { PREVENT_AUTOLINK_META } from '../gfm-autolink-plugin.ts';
 import { GQ_INTERNAL_CLIPBOARD_MIME } from './comment-scrub.ts';
@@ -329,7 +330,9 @@ function tryBranchMarkdown(
     notifyPasteDegraded('wysiwyg');
     return false;
   }
-  return applyJsonSlice(view, json, source, branchLabel);
+  const applied = applyJsonSlice(view, json, source, branchLabel);
+  if (applied && branchLabel !== 'internal') offerPastedImages(json, deps.getDocName?.());
+  return applied;
 }
 
 function tryBranchHtml(
@@ -386,7 +389,9 @@ function tryBranchHtml(
     notifyPasteDegraded('wysiwyg');
     return false;
   }
-  return applyJsonSlice(view, json, source, 'D', html.length);
+  const applied = applyJsonSlice(view, json, source, 'D', html.length);
+  if (applied) offerPastedImages(json, deps.getDocName?.());
+  return applied;
 }
 
 function isBlankListItem(item: ProseMirrorNode): boolean {

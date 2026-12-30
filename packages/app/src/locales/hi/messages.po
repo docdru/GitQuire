@@ -190,6 +190,9 @@ msgstr "{0, plural, one {कम से कम # टेम्पलेट मि�
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, one {मिटाएँ} other {# आइटम मिटाएँ}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr ""
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, one {अभी {2} में से {1} दस्तावेज़ से मेल खाता है।} other {अभी {4} में से {3} दस्तावेज़ों से मेल खाता है।}}"
 
@@ -6707,6 +6710,9 @@ msgstr "पेजों के नाम नहीं बदले जा सक
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "अंश बदल गया है, इसलिए यह सुझाव अब लागू नहीं हो सकता।"
 
+msgid "The pasted images are no longer on this page."
+msgstr ""
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "पूर्वावलोकन उन संसाधनों को रोकता है जो उसके सुरक्षा नियमों पर खरे नहीं उतरते (उदाहरण के लिए सादे http:// URL, या eval का उपयोग करने वाला कोड)। ऊपर की सामग्री अधूरी रेंडर हो सकती है।"
 
@@ -6829,6 +6835,9 @@ msgstr "ये लिंक लिंक पैनल में दिखाई 
 
 msgid "These pages keep their names"
 msgstr "इन पेजों के नाम वही रहेंगे"
+
+msgid "They stay on the original website until you save them in this wiki."
+msgstr ""
 
 msgid "Thinking…"
 msgstr "सोचा जा रहा है…"

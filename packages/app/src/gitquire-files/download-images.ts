@@ -17,16 +17,17 @@ function hostsOf(urls: readonly string[]): string {
   return hosts.size > MAX_HOSTS_SHOWN ? `${shown}, …` : shown;
 }
 
-export async function downloadPageImages(docName: string): Promise<void> {
-  if (running.has(docName)) return;
-  running.add(docName);
+export async function downloadPageImages(docName: string, urls?: readonly string[]): Promise<void> {
+  const run = JSON.stringify({ docName, urls });
+  if (running.has(run)) return;
+  running.add(run);
   const id = toast.loading(t`Downloading web images…`);
   try {
     const res = await fetch('/api/download-images', {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ docName }),
+      body: run,
     });
     if (res.status === 409) {
       toast.error(t`This page has a conflict. Resolve it first, then download the images.`, { id });
@@ -35,7 +36,10 @@ export async function downloadPageImages(docName: string): Promise<void> {
     if (!res.ok) throw new Error(`download-images responded ${res.status}`);
     const { found, downloaded, failed } = ResultSchema.parse(await res.json());
     if (found === 0) {
-      toast.info(t`This page has no web images.`, { id });
+      toast.info(
+        urls ? t`The pasted images are no longer on this page.` : t`This page has no web images.`,
+        { id },
+      );
       return;
     }
     const saved = plural(downloaded, {
@@ -58,6 +62,6 @@ export async function downloadPageImages(docName: string): Promise<void> {
     console.warn('[download-images] failed:', err);
     toast.error(t`Could not download the images.`, { id });
   } finally {
-    running.delete(docName);
+    running.delete(run);
   }
 }

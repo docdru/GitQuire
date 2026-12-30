@@ -11,6 +11,7 @@ import { ChunkedInsertError, chunkedYTextInsert } from '@gitquire/core/utils/chu
 import { t } from '@lingui/core/macro';
 import { toast } from 'sonner';
 import * as Y from 'yjs';
+import { offerPastedImages } from '../../gitquire-files/pasted-images.ts';
 import { requestPreviewTabPromotion } from '../preview-tab-promotion.ts';
 import { type ClipboardSource, detectSource } from './detect-source.ts';
 import {
@@ -221,6 +222,7 @@ function tryBranchDHtml(
       selection: { anchor: from + markdown.length },
       userEvent: 'input.paste',
     });
+    offerPastedImages(mdast, deps.docName);
     return true;
   }
 
@@ -241,18 +243,21 @@ function tryBranchDHtml(
   void chunkedYTextInsert(deps.ydoc, deps.ytext, anchorIndex, markdown, {
     resolveOffset,
     origin: SOURCE_PASTE_ORIGIN,
-  }).catch((err) => {
-    handleChunkedInsertFailure({
-      view,
-      source,
-      html,
-      restoreText,
-      anchorIndex,
-      anchorRelPos: relPos,
-      ydoc: deps.ydoc,
-      err,
-    });
-  });
+  }).then(
+    () => offerPastedImages(mdast, deps.docName),
+    (err) => {
+      handleChunkedInsertFailure({
+        view,
+        source,
+        html,
+        restoreText,
+        anchorIndex,
+        anchorRelPos: relPos,
+        ydoc: deps.ydoc,
+        err,
+      });
+    },
+  );
   return true;
 }
 

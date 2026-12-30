@@ -13,7 +13,7 @@ import {
   type WebImageFailure,
   type WebImageResult,
 } from '../gitquire/web-image-download.ts';
-import { webImageFileName, webImagesIn } from '../gitquire/web-images.ts';
+import { webImageAddress, webImageFileName, webImagesIn } from '../gitquire/web-images.ts';
 import { mintTempUploadPath } from '../upload-streaming.ts';
 import { type ApiRouteGroup, createApiRouteGroup } from './api-pipeline.ts';
 import { errorResponse } from './error-response.ts';
@@ -26,7 +26,14 @@ const DOWNLOADS_AT_ONCE = 4;
 const IMAGE_TIMEOUT_MS = 20_000;
 const RUN_TIMEOUT_MS = 90_000;
 
-const RequestSchema = z.object({ docName: z.string().min(1) }).loose();
+const MAX_REQUESTED_IMAGES = 5000;
+
+const RequestSchema = z
+  .object({
+    docName: z.string().min(1),
+    urls: z.array(z.string()).max(MAX_REQUESTED_IMAGES).optional(),
+  })
+  .loose();
 const ResponseSchema = z.object({
   found: z.number().int().min(0),
   downloaded: z.number().int().min(0),
@@ -132,7 +139,10 @@ export function createWebImageRoutes(deps: WebImageRouteDeps): ApiRouteGroup {
         return;
       }
 
-      const urls = [...new Set(webImagesIn(markdown).map(({ url }) => url))];
+      const wanted = body.urls && new Set(body.urls.map(webImageAddress));
+      const urls = [...new Set(webImagesIn(markdown).map(({ url }) => url))].filter(
+        (url) => wanted === undefined || wanted.has(url),
+      );
       const parentDocName = `${docName}${getDocExtension(docName)}`;
       const run = AbortSignal.timeout(RUN_TIMEOUT_MS);
       const paths = new Map<string, string>();

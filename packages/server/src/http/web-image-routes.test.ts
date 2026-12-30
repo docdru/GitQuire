@@ -38,6 +38,7 @@ async function downloadImages(
   docName: string,
   results: Record<string, WebImageResult>,
   overrides: Partial<WebImageRouteDeps> = {},
+  urls?: string[],
 ) {
   const pagePath = join(dir, `${PAGE}.md`);
   const download = vi.fn(
@@ -74,7 +75,9 @@ async function downloadImages(
     download,
     ...overrides,
   } as unknown as WebImageRouteDeps);
-  const req = Readable.from(Buffer.from(JSON.stringify({ docName }))) as unknown as IncomingMessage;
+  const req = Readable.from(
+    Buffer.from(JSON.stringify({ docName, urls })),
+  ) as unknown as IncomingMessage;
   req.method = 'POST';
   req.url = '/api/download-images';
   req.headers = { host: 'localhost', 'content-type': 'application/json' };
@@ -110,6 +113,18 @@ describe('/api/download-images', () => {
     );
     expect(readFileSync(join(dir, reference), 'utf8')).toBe('<svg>a</svg>');
     expect(attribute.mock.calls[0]?.[1]).toBe(`Downloaded 1 image in ${PAGE}`);
+  });
+
+  test('downloads only the requested images that are on the page', async () => {
+    const a = 'https://example.org/a.svg?x=1&y=2';
+    const b = 'https://example.org/b.svg';
+    writePage(`![a](https://example.org/a.svg?x=1\\&y=2)\n\n![b](${b})\n`);
+    const { body, download } = await downloadImages(PAGE, { [a]: picture('a') }, {}, [
+      a,
+      'https://example.org/elsewhere.svg',
+    ]);
+    expect(body).toEqual({ found: 1, downloaded: 1, failed: [] });
+    expect(download.mock.calls.map(([url]) => url)).toEqual([a]);
   });
 
   test('changes nothing on a page without web images', async () => {

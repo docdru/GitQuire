@@ -190,6 +190,9 @@ msgstr "{0, plural, one {Au moins # modèle trouvé} many {Au moins # modèles t
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, one {Supprimer} many {Supprimer # éléments} other {Supprimer # éléments}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr ""
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, one {Correspond actuellement à {1} document sur {2}.} many {Correspond actuellement à {3} documents sur {4}.} other {Correspond actuellement à {3} documents sur {4}.}}"
 
@@ -6711,6 +6714,9 @@ msgstr "Les pages n'ont pas pu être renommées. Réessayez dans un instant."
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "Le passage a changé, cette suggestion ne peut donc plus être appliquée."
 
+msgid "The pasted images are no longer on this page."
+msgstr ""
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "L'aperçu bloque les ressources qui ne respectent pas ses règles de sécurité (par exemple les URL http:// simples, ou le code qui utilise eval). Le contenu ci-dessus peut s'afficher de façon incomplète."
 
@@ -6833,6 +6839,9 @@ msgstr "Ces liens restent visibles dans Liens et ne font pas partie de la file d
 
 msgid "These pages keep their names"
 msgstr "Ces pages gardent leur nom"
+
+msgid "They stay on the original website until you save them in this wiki."
+msgstr ""
 
 msgid "Thinking…"
 msgstr "Réflexion…"

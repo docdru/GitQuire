@@ -190,6 +190,9 @@ msgstr "{0, plural, one {Znaleziono co najmniej # szablon} few {Znaleziono co na
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, one {Usuń} few {Usuń # elementy} many {Usuń # elementów} other {Usuń # elementu}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr ""
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, one {Teraz dopasowuje {1} z {2} dokumentu.} few {Teraz dopasowuje {3} z {4} dokumentów.} many {Teraz dopasowuje {3} z {4} dokumentów.} other {Teraz dopasowuje {3} z {4} dokumentu.}}"
 
@@ -6711,6 +6714,9 @@ msgstr "Nie udało się zmienić nazw stron. Spróbuj ponownie za chwilę."
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "Fragment się zmienił, więc tej sugestii nie można już zastosować."
 
+msgid "The pasted images are no longer on this page."
+msgstr ""
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "Podgląd blokuje zasoby niezgodne z jego zasadami bezpieczeństwa (na przykład zwykłe adresy http:// lub kod używający eval). Powyższa zawartość może renderować się niekompletnie."
 
@@ -6833,6 +6839,9 @@ msgstr "Te łącza pozostają widoczne w panelu Linki i nie wchodzą w kolejkę 
 
 msgid "These pages keep their names"
 msgstr "Te strony zachowają swoje nazwy"
+
+msgid "They stay on the original website until you save them in this wiki."
+msgstr ""
 
 msgid "Thinking…"
 msgstr "Myślenie…"

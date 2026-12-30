@@ -190,6 +190,9 @@ msgstr "{0, plural, one {Pelo menos # modelo encontrado} many {Pelo menos # mode
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, one {Excluir} many {Excluir # itens} other {Excluir # itens}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr ""
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, one {No momento, corresponde a {1} de {2} documento.} many {No momento, corresponde a {3} de {4} documentos.} other {No momento, corresponde a {3} de {4} documentos.}}"
 
@@ -6707,6 +6710,9 @@ msgstr "Não foi possível renomear as páginas. Tente novamente em instantes."
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "O trecho mudou, então esta sugestão não pode mais ser aplicada."
 
+msgid "The pasted images are no longer on this page."
+msgstr ""
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "A pré-visualização bloqueia recursos que não atendem às regras de segurança dela (por exemplo, URLs http:// sem criptografia ou código que usa eval). O conteúdo acima pode ser renderizado de forma incompleta."
 
@@ -6829,6 +6835,9 @@ msgstr "Esses links continuam visíveis em Links e não fazem parte da fila de r
 
 msgid "These pages keep their names"
 msgstr "Estas páginas mantêm seus nomes"
+
+msgid "They stay on the original website until you save them in this wiki."
+msgstr ""
 
 msgid "Thinking…"
 msgstr "Pensando…"

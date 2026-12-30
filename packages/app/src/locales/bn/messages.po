@@ -190,6 +190,9 @@ msgstr "{0, plural, one {অন্তত #টি টেমপ্লেট পা
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, one {মুছুন} other {# আইটেম মুছুন}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr ""
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, one {এখন {2} টির মধ্যে {1} টি নথির সাথে মিলছে।} other {এখন {4} টির মধ্যে {3} টি নথির সাথে মিলছে।}}"
 
@@ -6707,6 +6710,9 @@ msgstr "পৃষ্ঠাগুলির নাম বদলানো যায
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "অংশটি বদলেছে, তাই এই প্রস্তাব আর প্রয়োগ করা যাবে না।"
 
+msgid "The pasted images are no longer on this page."
+msgstr ""
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "প্রাকদর্শন সেসব সম্পদ আটকে দেয় যেগুলো তার নিরাপত্তা নিয়ম মানে না (উদাহরণস্বরূপ সাধারণ http:// URL, বা eval ব্যবহার করা কোড)। উপরের বিষয়বস্তু অসম্পূর্ণভাবে রেন্ডার হতে পারে।"
 
@@ -6829,6 +6835,9 @@ msgstr "এই লিংকগুলো লিংক প্যানেলে �
 
 msgid "These pages keep their names"
 msgstr "এই পৃষ্ঠাগুলির নাম একই থাকবে"
+
+msgid "They stay on the original website until you save them in this wiki."
+msgstr ""
 
 msgid "Thinking…"
 msgstr "ভাবা হচ্ছে…"

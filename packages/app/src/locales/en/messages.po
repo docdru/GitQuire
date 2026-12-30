@@ -190,6 +190,9 @@ msgstr "{0, plural, one {At least # template found} other {At least # templates 
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, one {Delete} other {Delete # items}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 
@@ -6711,6 +6714,9 @@ msgstr "The pages could not be renamed. Try again in a moment."
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "The passage changed, so this suggestion can no longer be applied."
 
+msgid "The pasted images are no longer on this page."
+msgstr "The pasted images are no longer on this page."
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 
@@ -6833,6 +6839,9 @@ msgstr "These links remain visible in Links and are not part of the repair queue
 
 msgid "These pages keep their names"
 msgstr "These pages keep their names"
+
+msgid "They stay on the original website until you save them in this wiki."
+msgstr "They stay on the original website until you save them in this wiki."
 
 msgid "Thinking…"
 msgstr "Thinking…"
