@@ -145,9 +145,14 @@ export function parseNameStatus(output: string): ChangedPage[] {
   return pages;
 }
 
+const FOLDER_FILE = /(?:^|\/)\.gitquire\/(?:frontmatter\.yml|templates\/[^/.][^/]*\.md)$/;
+
 export function isPagePath(path: string): boolean {
-  if (path === '' || path.includes('\\') || path.includes('\0')) return false;
-  return !path.split('/').some((segment) => segment === '' || segment.startsWith('.'));
+  if (path === '' || path.startsWith('/') || path.includes('\\') || path.includes('\0'))
+    return false;
+  const owner = path.replace(FOLDER_FILE, '');
+  if (owner === '') return true;
+  return !owner.split('/').some((segment) => segment === '' || segment.startsWith('.'));
 }
 
 export type EditTarget = 'live' | 'draft';

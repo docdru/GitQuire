@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import type { DraftInstances } from './instances.ts';
 import type { DraftRecord } from './model.ts';
 
@@ -33,7 +33,10 @@ export function createTestRepos(files: Record<string, string>): TestRepos {
   const drafts = join(root, 'drafts');
   git(['init', '--quiet', '--bare', '--initial-branch=main', origin], root);
   git(['clone', '--quiet', origin, live], root);
-  for (const [path, content] of Object.entries(files)) writeFileSync(join(live, path), content);
+  for (const [path, content] of Object.entries(files)) {
+    mkdirSync(dirname(join(live, path)), { recursive: true });
+    writeFileSync(join(live, path), content);
+  }
   git(['add', '-A'], live);
   git([...IDENTITY, 'commit', '--quiet', '-m', 'init'], live);
   git(['push', '--quiet', 'origin', 'HEAD:refs/heads/main'], live);

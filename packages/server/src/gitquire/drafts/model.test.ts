@@ -76,6 +76,14 @@ describe('changed pages', () => {
   it('ignores hidden and tool files', () => {
     expect(isPagePath('notes/a.md')).toBe(true);
     expect(isPagePath('.gitquire/config.yml')).toBe(false);
+    expect(isPagePath('.gitquire/local/state.json')).toBe(false);
+    expect(isPagePath('.gitquire/templates/note.md')).toBe(true);
+    expect(isPagePath('Books/.gitquire/templates/book.md')).toBe(true);
+    expect(isPagePath('Books/.gitquire/frontmatter.yml')).toBe(true);
+    expect(isPagePath('Books/.gitquire/templates/../../x.md')).toBe(false);
+    expect(isPagePath('../.gitquire/templates/x.md')).toBe(false);
+    expect(isPagePath('/.gitquire/frontmatter.yml')).toBe(false);
+    expect(isPagePath('.hidden/.gitquire/frontmatter.yml')).toBe(false);
     expect(isPagePath('.claude/skills/x.md')).toBe(false);
     expect(isPagePath('notes/.draft.md')).toBe(false);
     expect(isPagePath('../etc/passwd')).toBe(false);

@@ -85,6 +85,28 @@ export async function bootstrapRepository(
   return { action: 'cloned', branch };
 }
 
+const HIDDEN_FOLDER_RULES = new Set(['.gitquire', '.gitquire/', '/.gitquire', '/.gitquire/']);
+const SERVER_FILE_RULES = [
+  '/.gitquire/*',
+  '!/.gitquire/templates/',
+  '!/.gitquire/frontmatter.yml',
+] as const;
+
+export function shareFolderFiles(dir: string): void {
+  const file = join(dir, '.git', 'info', 'exclude');
+  const current = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  const kept = current.split('\n').filter((line) => !HIDDEN_FOLDER_RULES.has(line.trim()));
+  const missing = SERVER_FILE_RULES.filter((rule) => !kept.includes(rule));
+  if (missing.length === 0 && kept.join('\n') === current) return;
+  if (kept.at(-1) === '') kept.pop();
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${[...kept, ...missing].join('\n')}\n`);
+}
+
+export function isWikiSetUp(dir: string): boolean {
+  return existsSync(join(dir, '.gitquire', 'config.yml'));
+}
+
 export function ensureAutoSyncMode(dir: string): 'written' | 'kept' {
   const file = join(dir, '.gitquire', 'local', 'config.yml');
   if (existsSync(file)) {
@@ -110,13 +132,14 @@ export async function resumeCheckout(
   dir: string,
   door: Pick<DoorSyncConfig, 'host' | 'repo' | 'webUrl' | 'gitHost'>,
 ): Promise<boolean> {
-  if (!existsSync(join(dir, '.git')) || !existsSync(join(dir, '.gitquire'))) return false;
+  if (!existsSync(join(dir, '.git')) || !isWikiSetUp(dir)) return false;
   const git = (...args: string[]) =>
     execFileAsync('git', args, { cwd: dir, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
   try {
     await git('rev-parse', '--verify', '--quiet', 'HEAD');
     await git('remote', 'set-url', 'origin', cloneUrlOf(door));
     await git('config', 'fetch.prune', 'true');
+    shareFolderFiles(dir);
     ensureAutoSyncMode(dir);
     return true;
   } catch {
