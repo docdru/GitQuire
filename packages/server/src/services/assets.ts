@@ -149,6 +149,28 @@ function readTempFileHead(path: string, n: number): Buffer {
   }
 }
 
+export const SNIFF_HEAD_BYTES = 4100;
+
+export async function detectFileType(
+  head: Buffer,
+): Promise<{ mime: string; ext: string } | undefined> {
+  const detected = await fileTypeFromBuffer(head);
+  /*
+   * STOP: this fallback is LOAD-BEARING — SVG must render via
+   * <img>, never inline DOM. Do not remove without a compensating guard.
+   */
+  if (!detected || detected.mime === 'application/xml') {
+    const headText = head
+      .toString('utf-8')
+      .replace(/^\uFEFF/, '')
+      .trimStart();
+    if (/^(?:<\?xml|<!--|<!doctype svg|<svg)/i.test(headText) && /<svg[\s>]/i.test(headText)) {
+      return { mime: 'image/svg+xml', ext: 'svg' };
+    }
+  }
+  return detected;
+}
+
 const MAX_DEDUP_SCAN_CANDIDATES = 1000;
 
 async function streamingHashFile(path: string): Promise<string> {
@@ -347,25 +369,9 @@ export function createAssetService(deps: AssetServiceDeps): AssetService {
       }
     }
 
-    const SNIFF_HEAD_BYTES = 4100;
-    const head = readTempFileHead(tempPath, SNIFF_HEAD_BYTES);
-    const fileTypeResult = await fileTypeFromBuffer(head);
-    let detectedMime: string | undefined = fileTypeResult?.mime;
-    let detectedExt: string | undefined = fileTypeResult?.ext;
-    /*
-     * STOP: this fallback is LOAD-BEARING — SVG must render via
-     * <img>, never inline DOM. Do not remove without a compensating guard.
-     */
-    if (!detectedMime) {
-      const headText = head.subarray(0, 256).toString('utf-8').replace(/^﻿/, '').trimStart();
-      if (
-        headText.startsWith('<svg') ||
-        (headText.startsWith('<?xml') && headText.includes('<svg'))
-      ) {
-        detectedMime = 'image/svg+xml';
-        detectedExt = 'svg';
-      }
-    }
+    const detected = await detectFileType(readTempFileHead(tempPath, SNIFF_HEAD_BYTES));
+    const detectedMime = detected?.mime;
+    const detectedExt = detected?.ext;
 
     if (DEFAULT_DEDUP_MODE === 'same-dir') {
       const existing = await findDuplicateAsset(destDir, sha, byteLength);

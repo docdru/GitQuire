@@ -217,6 +217,7 @@ import {
 import type { GitMoveLinkRewriter, GitPageRenamesResult } from './gitquire/git-heading-renames.ts';
 import { renameInGitIndex } from './gitquire/git-index-renames.ts';
 import { findNameClash, projectNamingRule } from './gitquire/naming.ts';
+import { rewriteWebImages } from './gitquire/web-images.ts';
 import {
   AGENT_SESSION_CAPACITY_DETAIL,
   AGENT_SESSION_CAPACITY_EXTENSIONS,
@@ -254,6 +255,7 @@ import { successResponse } from './http/success-response.ts';
 import { createSyncRoutes } from './http/sync-routes.ts';
 import { createSystemActionsRoutes } from './http/system-actions-routes.ts';
 import { createTitleRenameRoutes } from './http/title-rename-routes.ts';
+import { createWebImageRoutes } from './http/web-image-routes.ts';
 import { createWorkspaceToolsRoutes } from './http/workspace-tools-routes.ts';
 import {
   buildIngressPolicy,
@@ -2940,6 +2942,44 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     );
   }
 
+  async function _replaceImageUrls(
+    docName: string,
+    paths: ReadonlyMap<string, string>,
+  ): Promise<ManagedRenameRewrittenDoc[]> {
+    return runSerialized(async () => {
+      await reconcileDiskBeforeAgentWrite(
+        durabilityState,
+        hocuspocus,
+        docName,
+        contentDir,
+        undefined,
+        getBridgeLossReporter?.(),
+        conflicts,
+        mergeHistory,
+      );
+      assertRewriteTargetsNotConflicted([docName]);
+      const document = hocuspocus.documents.get(docName);
+      let result: ManagedRenameRewriteSummary = { markdown: '', rewrites: 0 };
+      if (document) {
+        document.transact(() => {
+          result = rewriteWebImages(document.getText('source').toString(), paths);
+          if (result.rewrites === 0) return;
+          composeAndWriteRawBody(document, result.markdown, 'managed-rename', false);
+        }, MANAGED_RENAME_ORIGIN);
+      } else {
+        const latest = readCurrentDocumentContent(docName);
+        if (typeof latest === 'string') result = rewriteWebImages(latest, paths);
+      }
+      if (result.rewrites === 0) return [];
+      writeManagedRenameDocumentToDisk(docName, result.markdown, document);
+      await recordDerivedMutationsBestEffort(
+        [{ kind: 'link-rewrite', documentName: docName, markdown: result.markdown }],
+        'download-images',
+      );
+      return [{ docName, rewrites: result.rewrites }];
+    });
+  }
+
   function contentAssetExists(assetPath: string): boolean {
     try {
       return existsSync(resolveContentEntryPath(contentDir, 'folder', assetPath));
@@ -5132,6 +5172,22 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     _performHeadingRename,
     isValidRelativeContentPath,
   });
+  const webImageRoutes = createWebImageRoutes({
+    contentDir,
+    projectDir,
+    log,
+    conflicts,
+    getPrincipal,
+    getFileIndex,
+    assetService,
+    takeInPaths,
+    commitOkArtifactWrite,
+    invalidateReferencedAssetsCache,
+    toManagedRenamePublicError,
+    attributeRenameWriteToActor,
+    readCurrentDocumentContent,
+    _replaceImageUrls,
+  });
   const titleRenameRoutes = createTitleRenameRoutes({
     contentDir,
     projectDir,
@@ -5271,6 +5327,7 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
     localOpRoutes,
     fileOpsRoutes,
     titleRenameRoutes,
+    webImageRoutes,
     systemActionsRoutes,
     folderTemplateRoutes,
   ];

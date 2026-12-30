@@ -349,12 +349,18 @@ msgstr "hace {diffMin} min"
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName} ocupa {0}. Por ahora GitQuire abre archivos de hasta {1}."
 
+msgid "{downloaded, plural, one {# image saved as an attachment} other {# images saved as attachments}}"
+msgstr ""
+
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, one {# error} many {# errores} other {# errores}}"
 
 #. Joins the two counts in a file-tree problem tooltip. Reaches a translator as two placeholders and a conjunction, so: errorText is already pluralized ("2 errors"), warningText likewise ("1 warning"), and the result is the subject of the sentence that follows it.
 msgid "{errorText} and {warningText}"
 msgstr "{errorText} y {warningText}"
+
+msgid "{failedCount, plural, one {# image could not be downloaded and keeps its web address} other {# images could not be downloaded and keep their web addresses}}"
+msgstr ""
 
 msgid "{failedCount, plural, one {1 file failed to upload} other {{failedCount} files failed to upload}}"
 msgstr "{failedCount, plural, one {No se pudo subir 1 archivo} many {No se pudieron subir {failedCount} archivos} other {No se pudieron subir {failedCount} archivos}}"
@@ -1855,6 +1861,9 @@ msgstr ""
 msgid "Could not copy to the clipboard."
 msgstr ""
 
+msgid "Could not download the images."
+msgstr ""
+
 msgid "Could not duplicate item"
 msgstr "No se pudo duplicar el elemento"
 
@@ -2424,6 +2433,12 @@ msgstr ""
 
 msgid "Download file"
 msgstr "Descargar archivo"
+
+msgid "Download web images"
+msgstr ""
+
+msgid "Downloading web images…"
+msgstr ""
 
 msgid "Draft"
 msgstr ""
@@ -6927,10 +6942,16 @@ msgstr "Esta página todavía no existe. Ábrela para crearla en el editor y con
 msgid "This page doesn't link to anything yet."
 msgstr "Esta página todavía no enlaza a nada."
 
+msgid "This page has a conflict. Resolve it first, then download the images."
+msgstr ""
+
 msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page has no web images."
 msgstr ""
 
 msgid "This page is empty."
