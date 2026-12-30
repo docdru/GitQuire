@@ -8,7 +8,7 @@ test('a property edit merges into a block that starts below an empty line', () =
   source.insert(0, '\n---\naliases: []\n---\nText\n');
   const binding = bindFrontmatterDoc({ document: doc, on: () => {}, off: () => {} } as never);
 
-  expect(binding.patch({ type: 'book' }).ok).toBe(true);
+  expect(binding.patch({ type: 'book' })).toMatchObject({ ok: true });
 
   expect(source.toString()).toBe('---\naliases: []\ntype: book\n---\nText\n');
   binding.dispose();
