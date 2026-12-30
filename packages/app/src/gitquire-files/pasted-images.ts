@@ -1,4 +1,4 @@
-import { isManagedArtifactDocName } from '@gitquire/core';
+import { isManagedArtifactDocName } from '@gitquire/core/constants/cc1';
 import { plural, t } from '@lingui/core/macro';
 import { toast } from 'sonner';
 import { downloadPageImages } from './download-images';
