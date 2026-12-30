@@ -205,8 +205,9 @@ export async function runGitQuireBootstrap(
   });
   const outcome = await bootstrapRepository(dir, door, client);
   runGitSync(['config', 'fetch.prune', 'true'], dir);
-  if (!isWikiSetUp(dir)) initProject(dir);
-  shareFolderFiles(dir);
+  const newCopy = !isWikiSetUp(dir);
+  if (newCopy) initProject(dir);
+  shareFolderFiles(dir, { newCopy });
   configureHostFromEnv(env);
   ensureAutoSyncMode(dir);
   const repo = `${door.repo.owner}/${door.repo.name}`;

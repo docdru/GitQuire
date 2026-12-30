@@ -2,6 +2,7 @@ import { execFile, execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
+import { GQ_DIR, SERVER_FILE_EXCLUDE_RULES } from '@gitquire/core';
 import type { DoorSyncConfig } from './door-token.ts';
 import type { GitHubAppClient, GitHubAppConfig } from './github-app.ts';
 
@@ -85,22 +86,22 @@ export async function bootstrapRepository(
   return { action: 'cloned', branch };
 }
 
-const HIDDEN_FOLDER_RULES = new Set(['.gitquire', '.gitquire/', '/.gitquire', '/.gitquire/']);
-const SERVER_FILE_RULES = [
-  '/.gitquire/*',
-  '!/.gitquire/templates/',
-  '!/.gitquire/frontmatter.yml',
-] as const;
+const HIDDEN_FOLDER_RULES = new Set([GQ_DIR, `${GQ_DIR}/`].flatMap((rule) => [rule, `/${rule}`]));
 
-export function shareFolderFiles(dir: string): void {
+export function shareFolderFiles(dir: string, options: { newCopy?: boolean } = {}): void {
   const file = join(dir, '.git', 'info', 'exclude');
   const current = existsSync(file) ? readFileSync(file, 'utf8') : '';
-  const kept = current.split('\n').filter((line) => !HIDDEN_FOLDER_RULES.has(line.trim()));
-  const missing = SERVER_FILE_RULES.filter((rule) => !kept.includes(rule));
-  if (missing.length === 0 && kept.join('\n') === current) return;
+  const lines = current.split('\n');
+  const present = new Set(lines.map((line) => line.trim()));
+  const hidesFolders = [...HIDDEN_FOLDER_RULES].some((rule) => present.has(rule));
+  const hidesChildren = present.has(SERVER_FILE_EXCLUDE_RULES[0]);
+  if (!hidesFolders && !hidesChildren && options.newCopy !== true) return;
+  if (!hidesFolders && SERVER_FILE_EXCLUDE_RULES.every((rule) => present.has(rule))) return;
+  const own = new Set<string>([...HIDDEN_FOLDER_RULES, ...SERVER_FILE_EXCLUDE_RULES]);
+  const kept = lines.filter((line) => !own.has(line.trim()));
   if (kept.at(-1) === '') kept.pop();
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, `${[...kept, ...missing].join('\n')}\n`);
+  writeFileSync(file, `${[...kept, ...SERVER_FILE_EXCLUDE_RULES].join('\n')}\n`);
 }
 
 export function isWikiSetUp(dir: string): boolean {

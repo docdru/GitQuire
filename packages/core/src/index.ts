@@ -214,6 +214,7 @@ export {
   LOCAL_DIR,
   okUserHomeDisplayPath,
   SAVED_THEMES_DIRNAME,
+  SERVER_FILE_EXCLUDE_RULES,
   WORKTREES_DIRNAME,
 } from './constants/ok-dir.ts';
 export {

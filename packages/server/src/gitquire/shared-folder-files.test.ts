@@ -62,6 +62,9 @@ function draftsOf(): Drafts {
 }
 
 function writeFolderFiles(dir: string): void {
+  write(dir, 'Books/.gitquire/config.yml', '');
+  write(dir, 'Books/.gitquire/.gitignore', '');
+  write(dir, 'Books/.gitquire/local/state.json', '{}');
   write(dir, TEMPLATE, '# Book\n');
   write(dir, PROPERTIES, 'icon: book\n');
   write(dir, ROOT_TEMPLATE, '# Note\n');
@@ -133,6 +136,13 @@ describe('the live copy of a wiki', () => {
     expect(untracked(repos.live).sort()).toEqual([ROOT_TEMPLATE, PROPERTIES, TEMPLATE].sort());
     expect(readFileSync(join(repos.live, '.git/info/exclude'), 'utf8')).toBe(exclude);
     expect(exclude).toContain('# local\n');
+  });
+
+  it('keeps sharing its settings when they were shared on purpose', async () => {
+    initLocalOnly(repos.live);
+    write(repos.live, '.git/info/exclude', '# local\n');
+    expect(await resumeCheckout(repos.live, DOOR)).toBe(true);
+    expect(readFileSync(join(repos.live, '.git/info/exclude'), 'utf8')).toBe('# local\n');
   });
 
   it('is set up again when the clone brought templates but no settings', async () => {

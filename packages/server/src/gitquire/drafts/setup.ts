@@ -239,7 +239,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       appendFileSync(join(dir, '.git', 'info', 'exclude'), `\n/${file}\n`);
     }
     deps.initProject(dir);
-    shareFolderFiles(dir);
+    shareFolderFiles(dir, { newCopy: true });
     ensureAutoSyncMode(dir);
   }
 
