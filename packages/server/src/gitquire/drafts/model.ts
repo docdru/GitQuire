@@ -145,14 +145,16 @@ export function parseNameStatus(output: string): ChangedPage[] {
   return pages;
 }
 
-const FOLDER_FILE = /(?:^|\/)\.gitquire\/(?:frontmatter\.yml|templates\/[^/.][^/]*\.md)$/;
+const TEMPLATE_FILE = /^templates\/[^/.][^/]*\.md$/;
 
 export function isPagePath(path: string): boolean {
-  if (path === '' || path.startsWith('/') || path.includes('\\') || path.includes('\0'))
-    return false;
-  const owner = path.replace(FOLDER_FILE, '');
-  if (owner === '') return true;
-  return !owner.split('/').some((segment) => segment === '' || segment.startsWith('.'));
+  if (path === '' || path.includes('\\') || path.includes('\0')) return false;
+  const segments = path.split('/');
+  const at = segments.lastIndexOf('.gitquire');
+  const inFolder = at === -1 ? '' : segments.slice(at + 1).join('/');
+  const isFolderFile = inFolder === 'frontmatter.yml' || TEMPLATE_FILE.test(inFolder);
+  const visible = isFolderFile ? segments.slice(0, at) : segments;
+  return !visible.some((segment) => segment === '' || segment.startsWith('.'));
 }
 
 export type EditTarget = 'live' | 'draft';
