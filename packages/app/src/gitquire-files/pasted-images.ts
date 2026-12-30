@@ -1,4 +1,5 @@
 import { isManagedArtifactDocName } from '@gitquire/core/constants/cc1';
+import { normalizeReferenceLabel } from '@gitquire/core/markdown/reference-label';
 import { plural, t } from '@lingui/core/macro';
 import { toast } from 'sonner';
 import { getSharedMarkdownManager } from '@/editor/utils/md-singleton';
@@ -12,6 +13,7 @@ const offered = new Map<string, Set<string>>();
 interface ContentNode {
   type?: unknown;
   url?: unknown;
+  label?: unknown;
   name?: unknown;
   attributes?: ReadonlyArray<{ name?: unknown; value?: unknown }>;
   attrs?: Record<string, unknown> | null;
@@ -28,21 +30,37 @@ function imageAddress({ type, url, name, attributes, attrs }: ContentNode): unkn
   return (attrs?.props as Record<string, unknown> | undefined)?.src;
 }
 
+function referenceKey({ label, attrs }: ContentNode): string {
+  return normalizeReferenceLabel(String(label ?? attrs?.label ?? ''));
+}
+
 export function webImagesInContent(content: unknown): string[] {
-  const urls = new Set<string>();
+  const addresses: Array<() => unknown> = [];
+  const definitions = new Map<string, unknown>();
   const visit = (value: unknown): void => {
     if (value === null || typeof value !== 'object') return;
     const node = value as ContentNode;
-    const address = imageAddress(node);
-    if (typeof address === 'string' && /^(?:https?:)?\/\//i.test(address)) urls.add(address);
+    if (node.type === 'definition' || node.type === 'linkRefDef') {
+      const key = referenceKey(node);
+      if (!definitions.has(key)) definitions.set(key, node.url ?? node.attrs?.href);
+    } else if (node.type === 'imageReference') {
+      addresses.push(() => definitions.get(referenceKey(node)));
+    } else {
+      addresses.push(() => imageAddress(node));
+    }
     for (const child of node.children ?? node.content ?? []) visit(child);
   };
   visit(content);
+  const urls = new Set<string>();
+  for (const resolve of addresses) {
+    const address = resolve();
+    if (typeof address === 'string' && /^(?:https?:)?\/\//i.test(address)) urls.add(address);
+  }
   return [...urls];
 }
 
 export function offerPastedMarkdownImages(markdown: string, docName: string): void {
-  if (!/!\[|<img\b/i.test(markdown)) return;
+  if (!markdown.includes('//')) return;
   let content: unknown;
   try {
     content = getSharedMarkdownManager().parseToMdast(markdown);

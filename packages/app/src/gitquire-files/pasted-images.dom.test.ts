@@ -25,6 +25,14 @@ const sourceClipboard = await import('../editor/clipboard/source-clipboard');
 const mdManager = new MarkdownManager({ extensions: sharedExtensions });
 const A = 'https://example.org/a_(1).png?x=1&y=2';
 const B = 'https://example.org/b.png';
+const MARKDOWN_FORMS: Array<[string, string]> = [
+  ['a full reference', `![a][Pic One]\n\n[pic  one]: ${B}\n[pic one]: ${A}`],
+  ['a collapsed reference', `[Pic]: ${B}\n\n![pic][]`],
+  ['a shortcut reference', `![pic]\n\n[pic]: ${B}\n[other]: ${A}`],
+  ['an <img>', `<img src="${B}" />`],
+  ['an <Image>', `<Image src="${B}" />`],
+  ['a <CommonMarkImage>', `<CommonMarkImage src="${B}" />`],
+];
 const HTML = `<p>Hi <a href="https://example.org/p"><img src="${A.replace('&', '&amp;')}"></a></p><img src="${B}">`;
 
 interface Offer {
@@ -76,6 +84,12 @@ describe('pasting into the editor', () => {
     expect(toast.mock.calls[0]?.[0]).toBe('Download the pasted image?');
   });
 
+  test.each(MARKDOWN_FORMS)('asks about %s in pasted Markdown', (_name, markdown) => {
+    paste({ 'text/plain': `# Trip\n\n${markdown}` });
+    lastOffer().action.onClick();
+    expect(downloadPageImages).toHaveBeenCalledWith('notes/Trip', [B]);
+  });
+
   test('does not ask without web images or when copying inside the wiki', () => {
     paste({ 'text/html': '<p>Hi</p>', 'text/plain': 'Hi' });
     paste({
@@ -111,6 +125,12 @@ describe('pasting into the source editor', () => {
     ['beside HTML', { 'text/html': '<h1>Trip</h1>' }],
   ])('asks about pasted Markdown %s', (_name, html) => {
     pasteSource({ 'text/plain': `# Trip\n\n![a](${B})\n\n\`![c](${A})\``, ...html });
+    lastOffer().action.onClick();
+    expect(downloadPageImages).toHaveBeenCalledWith('notes/Trip', [B]);
+  });
+
+  test.each(MARKDOWN_FORMS)('asks about %s in pasted Markdown', (_name, markdown) => {
+    pasteSource({ 'text/plain': `# Trip\n\n${markdown}` });
     lastOffer().action.onClick();
     expect(downloadPageImages).toHaveBeenCalledWith('notes/Trip', [B]);
   });
