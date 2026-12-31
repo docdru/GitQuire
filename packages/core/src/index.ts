@@ -21,6 +21,7 @@ export {
   defaultScheduler,
   detectAppliedToleranceClasses,
   detectFmRegion,
+  detectFmRegionForEdit,
   diffLinesFast,
   docEdgeRunsDiffer,
   documentBodyLineEnding,

@@ -2,7 +2,7 @@
 
 import {
   applyPatchToFm,
-  detectFmRegion,
+  detectFmRegionForEdit,
   parseFrontmatterYaml,
   prependFrontmatter,
   stripFrontmatter,
@@ -94,7 +94,7 @@ export async function prepareFrontmatterPatchParse(
   patch: Parameters<typeof applyPatchToFm>[1],
 ): Promise<PrecomputedParse | undefined> {
   const snapshot = document.getText('source').toString();
-  const { fenced, body } = detectFmRegion(snapshot);
+  const { fenced, body } = detectFmRegionForEdit(snapshot);
   const result = applyPatchToFm(fenced, patch);
   if (!result.ok || result.nextFenced === fenced) return undefined;
   const needsFenceSeparator = fenced === '' && body !== '' && !body.startsWith('\n');

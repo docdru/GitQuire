@@ -20,6 +20,7 @@ import {
   applyRenameToFm,
   applyReorderToFm,
   detectFmRegion,
+  detectFmRegionForEdit,
   type FmEditError,
   type FmEditResult,
   MAX_FM_REGION_BYTES,
@@ -289,15 +290,12 @@ export function bindFrontmatterDoc(provider: FrontmatterDocProvider): Frontmatte
     let outcome: FmEditResult | undefined;
     ydoc.transact(() => {
       const currentFull = ytext.toString();
-      const { fenced: currentFenced } = detectFmRegion(currentFull);
+      const { fenced: currentFenced, body } = detectFmRegionForEdit(currentFull);
       outcome = op(currentFenced);
       if (!outcome.ok) return;
       if (outcome.nextFenced === currentFenced) return;
-      const nextFenced = composeWithDerivedFrontmatter(
-        outcome.nextFenced,
-        currentFull.slice(currentFenced.length),
-      ).frontmatter;
-      ytext.delete(0, currentFenced.length);
+      const nextFenced = composeWithDerivedFrontmatter(outcome.nextFenced, body).frontmatter;
+      ytext.delete(0, currentFull.length - body.length);
       if (nextFenced !== '') {
         ytext.insert(0, nextFenced);
       }
