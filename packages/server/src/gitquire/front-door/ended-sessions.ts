@@ -4,7 +4,7 @@ import type { GateLogger } from '../access-gate.ts';
 import type { DoorAccount } from './door-session.ts';
 
 export interface EndedSessions {
-  end: (hostKey: string, account: DoorAccount) => void;
+  end: (hostKey: string, account: DoorAccount) => boolean;
   has: (hostKey: string, account: DoorAccount) => boolean;
 }
 
@@ -12,14 +12,17 @@ export interface EndedSessionsDeps {
   file?: string;
   log: GateLogger;
   now?: () => number;
+  retryMs?: number;
 }
+
+const RETRY_MS = 30_000;
 
 export function endedSessionsFile(dataDir: string): string {
   return join(dataDir, 'server', 'ended-sessions.json');
 }
 
 function nameOf(hostKey: string, account: DoorAccount): string {
-  return `${hostKey}:${account.person.id}:${account.exp}`;
+  return `${hostKey}:${account.person.id}:${account.signIn ?? account.exp}`;
 }
 
 function load(file: string): Map<string, number> {
@@ -38,6 +41,8 @@ function load(file: string): Map<string, number> {
 export function openEndedSessions(deps: EndedSessionsDeps): EndedSessions {
   const { file } = deps;
   const now = deps.now ?? Date.now;
+  const retryMs = deps.retryMs ?? RETRY_MS;
+  let retry: NodeJS.Timeout | undefined;
   const ended = file === undefined ? new Map<string, number>() : load(file);
 
   function save(): void {
@@ -49,15 +54,25 @@ export function openEndedSessions(deps: EndedSessionsDeps): EndedSessions {
     renameSync(temporary, file);
   }
 
+  function trySave(): boolean {
+    clearTimeout(retry);
+    retry = undefined;
+    try {
+      save();
+      return true;
+    } catch (err) {
+      deps.log.error({ err }, '[gitquire-door] could not save that a sign-in ended, trying again');
+      retry = setTimeout(trySave, retryMs);
+      retry.unref();
+      return false;
+    }
+  }
+
   return {
     end: (hostKey, account) => {
       for (const [name, exp] of ended) if (exp * 1000 <= now()) ended.delete(name);
       ended.set(nameOf(hostKey, account), account.exp);
-      try {
-        save();
-      } catch (err) {
-        deps.log.error({ err }, '[gitquire-door] could not save that a session ended');
-      }
+      return trySave();
     },
     has: (hostKey, account) => ended.has(nameOf(hostKey, account)),
   };

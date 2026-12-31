@@ -49,6 +49,7 @@ import { type DoorHostEntry, type DoorHosts, personIdOn } from './door-hosts.ts'
 import {
   type DoorAccount,
   hostFingerprint,
+  newSignInId,
   readDoorSession,
   writeDoorSession,
 } from './door-session.ts';
@@ -217,6 +218,7 @@ type Accounts = ReadonlyMap<string, DoorAccount>;
 interface OpenConnection {
   seat: Seat;
   exp: number;
+  signIn: string | undefined;
   key: string;
   socket: Duplex;
 }
@@ -573,6 +575,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     accounts.set(entry.key, {
       person,
       exp: Math.floor(now() / 1000) + settings.sessionMaxAgeSeconds,
+      signIn: newSignInId(),
     });
     deps.log.info(
       {
@@ -599,7 +602,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     for (const connection of connections) {
       const { seat } = connection;
       if (seat.entry !== entry || seat.person.id !== account.person.id) continue;
-      if (connection.exp !== account.exp) continue;
+      if (connection.exp !== account.exp || connection.signIn !== account.signIn) continue;
       connections.delete(connection);
       connection.socket.destroy();
     }
@@ -678,15 +681,26 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     const accounts = sessionAccounts(req);
     const only = severalHosts ? ((await readForm(req)).get('host') ?? '') : '';
     const leaving = only === '' ? [...accounts.keys()] : accounts.has(only) ? [only] : [];
+    let saved = true;
     for (const key of leaving) {
       const entry = hosts.byKey(key);
       const account = accounts.get(key);
       if (entry !== undefined && account !== undefined) {
         forgetAccount(entry, account.person);
-        endedSessions.end(key, account);
+        saved = endedSessions.end(key, account) && saved;
         closeConnectionsOf(entry, account);
       }
       accounts.delete(key);
+    }
+    if (!saved) {
+      sendHtml(
+        res,
+        503,
+        'Signed out, but not saved',
+        '<p>You are signed out here, but the server could not save it and keeps trying. Please tell your administrator, because the old sign-in may work again if the server restarts first.</p>',
+        { 'Set-Cookie': sessionCookie(accounts) },
+      );
+      return;
     }
     const signInLink = `<p><a href="${severalHosts ? chooserPath : loginPath}">Sign in${severalHosts ? '' : ` with ${escapeHtml(label)}`}</a></p>`;
     const left = [...accounts.keys()].map((key) => hosts.byKey(key)?.names.label ?? key);
@@ -1909,6 +1923,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       const connection: OpenConnection = {
         seat,
         exp: account.exp,
+        signIn: account.signIn,
         key: wiki.key,
         socket,
       };
