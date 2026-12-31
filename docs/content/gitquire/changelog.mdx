@@ -9,6 +9,73 @@ upgrade needs a manual step, the release says so first. The image tags and how t
 [Versions and upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades)
 in `DEPLOY.md`.
 
+## 1.11.0
+
+31 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.11.0)
+
+**This release changes files on the volume: every file in `/data` now belongs to the image's `node`
+user (uid 1000) instead of root.** Upgrading needs no step, but the first start takes longer on a
+big volume. To go back to an older image, first stop the container and run `docker run --rm -v
+gitquire-data:/data alpine chown -R root:root /data`. If `/data` is a folder of the machine, see
+[Versions and
+upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades) for the
+command and for who can then read the files.
+
+**This release has important security fixes; upgrade soon.** Check these when you upgrade:
+
+- **`content.dir` must name a folder inside the wiki.** A wiki with another value in
+  `.gitquire/config.yml` does not start, and the message names the setting.
+- **Behind nginx,** compare your configuration with [the
+  example](https://github.com/docdru/GitQuire/blob/main/deploy/nginx/sites-available/gitquire.conf),
+  which now also sends HSTS, `nosniff` and a referrer policy.
+- **Use `docker compose exec -u node`** for `gitquire` commands in the container.
+- **Your own scripts** that change something on the server's own pages with a session cookie must
+  send an `Origin` header with the server's address.
+
+**Check your page titles.** On wikis with natural page names, the default, the file name is now the
+title: a page whose heading says something else than its file name is shown by its file name.
+**Rename pages** in the page name settings lists these pages, unticked, so you can take over the
+headings you prefer. See [Page
+names](./page-names.mdx).
+
+New:
+
+- **Favorites.** Star pages and folders and open them from the new **Favorites** tab in the left
+  panel. Each person has their own list and order in each wiki, on every device. Favorites follow
+  renames and moves, and are never written to Git. See
+  [Favorites](../features/editor.mdx#favorites).
+- **Download web images.** Text pasted from a website keeps its images as links to that site.
+  **Download web images** in a page's right-click menu saves them with the page's attachments and
+  points the page at the saved files. After such a paste, GitQuire also asks whether to download the
+  pasted images.
+- **One rule for page titles.** A `title` property comes first, then the file name. A heading
+  further down a page no longer names the page or renames its file, and a `title` property never
+  renames the file. Wikis with the `slug` or `off` style use a heading on the first line, as
+  described in [Page
+  names](./page-names.mdx).
+- **A title line above pages without a title heading.** Edit it to rename the page: links are
+  updated, and **Undo** brings the old name back.
+- **One + menu above the file tree** for a new file, a file from a template and a new folder. The
+  paperclip button is gone; use **Other files** in **Tree view options**.
+
+Security and fixes:
+
+- **The server no longer runs as root in the container.** The container starts as root only to hand
+  over the files and key files, then drops it.
+- **A wiki's settings apply only to that wiki,** and project settings come only from its own
+  settings file. While its content folder is not usable, the wiki answers 503 with a message and
+  recovers by itself once the folder is back.
+- **Switching the live wiki to another branch is for wiki admins only.** Members work with drafts as
+  before. The file viewer no longer opens GitQuire's local files or Git's own files.
+- **Signing out ends the sign-in on the server** and closes its open editing connections. Other
+  devices stay signed in. Access checks now also compare the account's id at the Git host, not only
+  its login name.
+- **Connecting an AI app:** GitQuire reads the app's details only for signed-in people and only from
+  public `https://` addresses, with a limit per person.
+- **The server's own pages** (sign-in, consent, agent tokens, wiki list, server status) send
+  security headers, such as a content security policy.
+- **Updated packages with security fixes:** `ws`, `js-yaml` and `minimatch`.
+
 ## 1.10.2
 
 31 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.10.2)
