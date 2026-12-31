@@ -826,6 +826,12 @@ To go back, put the old version in the `image:` line and repeat step 4. When the
 an upgrade changes files on the volume, restore the backup as well. Edits that were already pushed
 stay on the host.
 
+The server runs as the image's `node` user (uid 1000). The container starts as root only to give
+the files in `/data` to that user, and to hand it a copy of key files it could not read, then drops
+root. Images before this change ran as root, and Git refuses folders of another user: to go back to
+one, first stop the container and give the files back with
+`docker run --rm -v gitquire-data:/data alpine chown -R root:root /data`.
+
 The Resources menu in a wiki (the question mark at the top right) shows the version, and
 `docker compose exec gitquire gitquire --version` prints it on the server. An
 image built from `main` between two releases reports the version of the last release.

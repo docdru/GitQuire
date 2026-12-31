@@ -6,11 +6,11 @@ const dataDir = process.env.GITQUIRE_DATA_DIR ?? '/data';
 const state = process.env.GITQUIRE_STATE;
 
 function inContainer(...args) {
-  return execFileSync('docker', ['exec', container, ...args], { encoding: 'utf8' });
+  return execFileSync('docker', ['exec', '-u', 'node', container, ...args], { encoding: 'utf8' });
 }
 
 function writeOnDisk(path, text) {
-  execFileSync('docker', ['exec', '-i', container, 'sh', '-c', `cat > ${dataDir}/${path}`], {
+  execFileSync('docker', ['exec', '-i', '-u', 'node', container, 'sh', '-c', `cat > ${dataDir}/${path}`], {
     input: text,
   });
 }
