@@ -109,6 +109,8 @@ A few situations stop sync from completing successfully. Most of them change the
 
 If a teammate's update adds, retargets, or removes symlinks in a way that leaves an unsafe link, GitQuire refuses the whole update. Nothing from it lands, and your local commits wait to be pushed.
 
+The same check runs when a repository is connected as a new wiki. There, only an unsafe link inside `.gitquire` stops the setup. Remove the link from the repository and connect it again.
+
 - **Which links are refused.** Before writing anything, GitQuire works out the tree the pull would land: the incoming tree for a fast-forward, or for a three-way merge the tree Git's merge would produce, including any move caused by a local folder rename. It follows each link the update adds, retargets, or turns a file into, through any other links on the way, the same way your operating system does. The link is refused when it:
   - points outside the repository, or at the repository root. The boundary is the Git repository, not the GitQuire project, so a project in a subfolder can still link to other files in the same repository.
   - points into any `.git` folder, at a GitQuire config folder itself (such as `.gitquire` or `.gitquire-beta`), or into its machine-local state (such as `.gitquire/local`, or the `auth.yml` and `secrets.yml` credential files in a repository rooted at your home folder)
