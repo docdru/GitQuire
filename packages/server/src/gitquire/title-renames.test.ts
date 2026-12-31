@@ -179,6 +179,19 @@ describe('renaming existing pages to match their titles', () => {
     expect(existsSync(join(dir, 'a-page.md'))).toBe(true);
   });
 
+  test('proposes nothing for a heading further down and marks a heading that differs', async () => {
+    const url = await openWiki({
+      'Books/Some Book.md':
+        '---\nTitle: Some Book\n---\n[[Another Page]]\n\nnotes\n\n# [[Quotes]]\n',
+      'Daily/2026-12-30.md': '# Tasks\n',
+      'meeting-notes.md': '---\ntitle: Shown\n---\n\n# Meeting Notes\n',
+    });
+    expect(await preview(url)).toEqual([
+      { from: 'Daily/2026-12-30.md', to: 'Daily/Tasks.md', differs: true },
+      { from: 'meeting-notes.md', to: 'Meeting Notes.md' },
+    ]);
+  });
+
   test('renames 1,000 pages that link to each other', { timeout: 120_000 }, async () => {
     const count = 1000;
     const pages: Record<string, string> = {};

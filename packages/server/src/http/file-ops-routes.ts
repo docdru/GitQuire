@@ -41,7 +41,7 @@ import {
   UploadRequestSchema,
 } from '@gitquire/core';
 import { detectHeadingRenames } from '@gitquire/core/gitquire/heading-renames';
-import { retitleForName, withPageTitle } from '@gitquire/core/gitquire/page-title';
+import { retitleForName, withLeadingHeading } from '@gitquire/core/gitquire/page-title';
 import { formatRenameSubject } from '@gitquire/core/shadow-repo-layout';
 import type { SummaryResponse } from '../agent-write-summary.ts';
 import {
@@ -1258,7 +1258,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
         const changedTitles: { before: string; after: string }[] = [];
         const retitle = (content: string): string => {
           let after = content;
-          if (body.title !== undefined) after = withPageTitle(content, body.title.trim());
+          if (body.title !== undefined) after = withLeadingHeading(content, body.title.trim());
           else if (!keepsName) {
             const names = {
               from: leafStem(fromPath),

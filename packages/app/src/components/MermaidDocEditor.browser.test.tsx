@@ -57,6 +57,7 @@ vi.mock('@/editor/DocumentContext', () => ({
 }));
 vi.mock('./PageListContext', () => ({
   usePageList: () => ({ pages: new Map(), loading: false }),
+  useOptionalPageList: () => null,
 }));
 vi.mock('@/hooks/use-conflicts', () => ({
   useDocConflict: () => null,

@@ -3,13 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-  createObjectListCache,
-  fieldValue,
-  headingText,
-  listObjects,
-  pageFacts,
-} from './page-objects.ts';
+import { createObjectListCache, fieldValue, listObjects, pageFacts } from './page-objects.ts';
 import { createPageScan } from './page-scan.ts';
 import { createGitQuireRoutes } from './routes.ts';
 
@@ -37,28 +31,26 @@ estimate: 3
 -->
 `;
 
-describe('headings', () => {
-  it('reads a first-level heading and drops closing marks', () => {
-    expect(headingText('# Title')).toBe('Title');
-    expect(headingText('# Title ##')).toBe('Title');
-    expect(headingText('# C#')).toBe('C#');
-    expect(headingText('## Second level')).toBeUndefined();
-    expect(headingText('#NoSpace')).toBeUndefined();
-    expect(headingText('# ###')).toBeUndefined();
-  });
-
+describe('titles', () => {
   it('stays fast on a hostile line', () => {
     const line = `# a${' '.repeat(200_000)}b`;
     const started = Date.now();
-    expect(headingText(line)).toBe(line.slice(2));
-    expect(pageFacts('slow.md', `${line}\n\n# Real title\n`).title).toBe('Real title');
+    expect(pageFacts('slow.md', `${line}\n\n# Real title\n`, 'slug').title).toMatch(/^a +…$/);
     expect(Date.now() - started).toBeLessThan(1000);
+  });
+
+  it('never takes a heading further down the page', () => {
+    const page = '---\nTitle: Some Book\n---\n[[Another Page]]\n\nnotes\n\n# [[Quotes]]\n';
+    expect(pageFacts('Books/Some Book.md', page, 'natural').title).toBe('Some Book');
+    const untitled = page.replace('Title: Some Book\n', 'type: book\n');
+    expect(pageFacts('Books/Some Book.md', untitled, 'natural').title).toBe('Some Book');
+    expect(pageFacts('books/some-book.md', untitled, 'slug').title).toBe('Some book');
   });
 });
 
 describe('page facts', () => {
   it('reads fields, the title and action items of a page', () => {
-    const facts = pageFacts('tasks/landing-page.md', TASK_PAGE);
+    const facts = pageFacts('tasks/landing-page.md', TASK_PAGE, 'slug');
     expect(facts.docName).toBe('tasks/landing-page');
     expect(facts.title).toBe('Rework the landing page');
     expect(facts.fields).toEqual({
@@ -88,7 +80,7 @@ describe('page facts', () => {
       clipped: false,
     });
     expect(pageFacts('a.md', '---\ntitle: 2026\n---\n').title).toBe('2026');
-    const withBom = pageFacts('a.md', '\uFEFF---\ntype: task\n---\n\n# Bom\n');
+    const withBom = pageFacts('bom.md', '\uFEFF---\ntype: task\n---\n\n# Bom\n');
     expect(withBom.fields).toEqual({ type: 'task' });
     expect(withBom.title).toBe('Bom');
     expect(pageFacts('broken.md', '---\n: : :\n  - [\n---\n\nText\n').fields).toEqual({});

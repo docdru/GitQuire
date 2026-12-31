@@ -17,6 +17,7 @@ vi.doMock('@/editor/DocumentContext', () => ({
 }));
 vi.doMock('./PageListContext', () => ({
   usePageList: () => ({ pages: new Map(), loading: false }),
+  useOptionalPageList: () => null,
 }));
 vi.doMock('@/editor/TiptapEditor', () => ({
   TiptapEditor: () => <div data-testid="live-editor" />,

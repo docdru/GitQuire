@@ -21,15 +21,36 @@ the title and are replaced in the file name. While you type, GitQuire shows the 
 
 Names starting with `.` or `_` are left alone.
 
-## Title and file name stay equal
+## Where the title comes from
 
-When you change a page's title, its file is renamed once you leave the title, and links to it are
-updated. A short message says so and offers **Undo**. Renaming the page in the sidebar changes its
-title too. The title is the `title` property, or else the first `# Heading`.
+The file name is the title. Lists, search, boards and links all show it.
 
-- `README`, `index`, `AGENTS.md`, `CLAUDE.md` and `log.md` keep their names.
-- If the name is taken, the title stays as typed and the file keeps its name.
-- When an AI agent changes a title, the file is renamed as well, and the agent is told the new name.
+- A `title` property changes how the page is shown, for example `title: "Q1: Plan?"` on
+  `Q1 - Plan.md`. `Title` and `TITLE` work too. It never renames the file.
+- A `# Heading` as the first line of the page counts as the title when it says the same as the file
+  name, apart from capitals, hyphens and replaced characters. It then gives the exact spelling.
+- Every other heading is a section. A heading further down the page never names it, and neither does
+  a first heading that says something else.
+- `README`, `index`, `AGENTS.md`, `CLAUDE.md` and `log.md` keep their names. They are shown with their
+  first-line heading, and `README` and `index` otherwise with the name of their folder.
+
+With the `slug` and `off` styles, file names are not meant to be read. There a `# Heading` as the
+first line is the title whatever it says, and without one the file name is shown.
+
+## Renaming a page
+
+A page that has no heading for a title shows its title in a line above the text. Edit that line to
+rename the page. The text of the page stays as it is, and Undo brings the old name back. On a page
+with a `title` property, the line changes the property and the file keeps its name. You can also
+rename a page in the sidebar, where a first-line heading that repeated the old name is changed with
+it. Either way, links to the page are updated.
+
+- Editing a first-line heading that repeats the file name renames the file once you leave the
+  heading. A short message says so and offers **Undo**. With the `slug` style this goes for any
+  first-line heading, unless the page has a `title` property.
+- If the name is taken, the heading stays as typed and the file keeps its name.
+- When an AI agent edits such a heading, the file is renamed as well, and the agent is told the new
+  name.
 - Changes that come in through Git never rename a page.
 - The old address of a page in GitQuire opens the renamed page. Links from elsewhere to the file on
   your Git host stop working when a file is renamed.
@@ -53,22 +74,24 @@ Page names**. It is stored as `naming.style` in `.gitquire/config.yml`:
 | --- | --- |
 | `natural` | As typed, with the replacements above (default) |
 | `slug` | Lowercase words joined by hyphens: `meeting-notes-2026.md` |
-| `off` | Exactly as typed, without any check; editing a title does not rename the file |
+| `off` | Exactly as typed, without any check; editing a heading does not rename the file |
 
 For wikis that have not chosen, the server's `GITQUIRE_NAMING` decides. Changing the style never
 renames existing pages; they get a new name when someone next edits their title or renames them.
 
 ## Rename existing pages
 
-Below the style, **Rename pages** lists every page whose file name does not match its title, with
-the old and the new name. Untick the pages that should keep their name. The rest are renamed in one
+Below the style, **Rename pages** lists every page whose first-line heading is not its file name,
+with the old and the new name. Pages whose heading only spells the name differently, such as
+`meeting-notes.md` with `# Meeting Notes`, are ticked. Pages whose heading says something else start
+unticked: tick the ones where the heading is the better name. The rest are renamed in one
 step, and links that would stop working are rewritten.
 
 - Publish open drafts first. The dialog names them, because a draft that changes a renamed page can
   end in a conflict.
 - A page keeps its name if another page in the folder has the same name or one that is too alike.
   The dialog lists these pages at the end.
-- Folders, pages without a title and the fixed names above are left as they are.
+- Folders, pages without a first-line heading and the fixed names above are left as they are.
 - There is no Undo for the whole step. The old names stay in the page history.
 
 ## Links keep working

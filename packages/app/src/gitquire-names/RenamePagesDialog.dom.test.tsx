@@ -64,6 +64,19 @@ describe('RenamePagesDialog', () => {
     expect(toast.info).toHaveBeenCalledTimes(1);
   });
 
+  test('a page whose heading says something else than its name starts unticked', async () => {
+    renames = [
+      { from: 'notes/plan-b.md', to: 'notes/Plan B.md' },
+      { from: 'Daily/2026-12-30.md', to: 'Daily/Tasks.md', differs: true },
+    ];
+    render(<RenamePagesDialog onClose={() => {}} />);
+    const differing = await screen.findByRole('checkbox', { name: /Tasks\.md/ });
+    expect(differing.getAttribute('aria-checked')).toBe('false');
+    expect(screen.getByRole('button', { name: 'Rename 1 page' })).toBeTruthy();
+    fireEvent.click(differing);
+    expect(screen.getByRole('button', { name: 'Rename 2 pages' })).toBeTruthy();
+  });
+
   test('the box at the top unticks and ticks every page', async () => {
     render(<RenamePagesDialog onClose={() => {}} />);
     const all = await screen.findByRole('checkbox', { name: /selected/ });

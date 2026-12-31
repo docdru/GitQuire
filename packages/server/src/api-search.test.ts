@@ -109,10 +109,14 @@ describe('GET /api/search', () => {
   test('ranking param orders the same full_text candidate set: navigation by name, relevance by body', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'ok-search-ranking-'));
     try {
-      writeFileSync(join(dir, 'STORY.md'), '# Collaboration\n\nNotes about teamwork.\n', 'utf-8');
+      writeFileSync(
+        join(dir, 'STORY.md'),
+        '---\ntitle: Collaboration\n---\n\nNotes about teamwork.\n',
+        'utf-8',
+      );
       writeFileSync(
         join(dir, 'storybook-notes.md'),
-        '# Storyboard\n\nstory story story story story story story story\n',
+        '---\ntitle: Storyboard\n---\n\nstory story story story story story story story\n',
         'utf-8',
       );
       const index = new Map<string, FileIndexEntry>([

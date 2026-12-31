@@ -161,8 +161,30 @@ describe('a title changed by an agent', () => {
     const titled = await call('edit', {
       document: { path: 'notes/Plan C', frontmatter: { title: 'Plan D' } },
     });
-    expect(titled.path).toBe('notes/Plan D');
-    expect(exists('notes/Plan D.md')).toBe(true);
+    expect(titled.text).not.toContain('is now');
+    expect(exists('notes/Plan C.md')).toBe(true);
+  });
+
+  test('leaves the file alone when a heading that is not its name changes', async () => {
+    const call = await openWiki('natural', {
+      'Books/Some Book.md': '---\nTitle: Some Book\n---\nnotes\n\n# [[Quotes]]\n',
+      'Daily.md': '# Tasks\n\ntext\n',
+      'Empty.md': 'text\n',
+    });
+    const quotes = await call('edit', {
+      document: { path: 'Books/Some Book', find: '# [[Quotes]]', replace: '# Citations' },
+    });
+    expect(quotes.text).not.toContain('is now');
+    const tasks = await call('edit', {
+      document: { path: 'Daily', find: '# Tasks', replace: '# Chores' },
+    });
+    expect(tasks.text).not.toContain('is now');
+    const added = await call('write', {
+      document: { path: 'Empty', content: '# Agenda\n\ntext\n', position: 'replace' },
+    });
+    expect(added.text).not.toContain('is now');
+    expect(read('Daily.md')).toBe('# Chores\n\ntext\n');
+    expect(exists('Books/Some Book.md') && exists('Daily.md') && exists('Empty.md')).toBe(true);
   });
 
   test('keeps the file name when it is taken, fixed, or the title stays', async () => {

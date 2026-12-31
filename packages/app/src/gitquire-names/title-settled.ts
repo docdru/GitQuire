@@ -2,6 +2,7 @@ export interface SettledTitle {
   docName: string;
   title: string;
   previousTitle: string | undefined;
+  hasTitleProperty: boolean;
 }
 
 type Listener = (settled: SettledTitle) => void;

@@ -79,7 +79,7 @@ describe('editing the title in source mode', () => {
     moveToEnd(v);
     await settle();
     expect(settledTitles).toEqual([
-      { docName: 'notes/plan', title: 'Plan B', previousTitle: 'Plan' },
+      { docName: 'notes/plan', title: 'Plan B', previousTitle: 'Plan', hasTitleProperty: false },
     ]);
   });
 
@@ -122,13 +122,23 @@ describe('editing the title in source mode', () => {
     moveToEnd(v);
     await settle();
     expect(settledTitles).toEqual([
-      { docName: 'notes/plan', title: 'Plan', previousTitle: 'Plan B' },
+      { docName: 'notes/plan', title: 'Plan', previousTitle: 'Plan B', hasTitleProperty: false },
     ]);
   });
 
-  test('a page with a title property is not renamed by its heading', async () => {
-    const v = mount('---\ntitle: Fixed\n---\n\n# Plan\n\ntext\n');
+  test('says when the page has a title property', async () => {
+    const v = mount('---\nTitle: Fixed\n---\n\n# Plan\n\ntext\n');
     typeAfter(v, '# Plan', ' B');
+    moveToEnd(v);
+    await settle();
+    expect(settledTitles).toEqual([
+      { docName: 'notes/plan', title: 'Plan B', previousTitle: 'Plan', hasTitleProperty: true },
+    ]);
+  });
+
+  test('a heading further down is not the title', async () => {
+    const v = mount('---\ntype: book\n---\n[[Another Page]]\n\nnotes\n\n# Quotes\n\ntext\n');
+    typeAfter(v, '# Quotes', ' B');
     moveToEnd(v);
     await settle();
     expect(settledTitles).toEqual([]);

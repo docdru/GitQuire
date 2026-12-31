@@ -1,6 +1,9 @@
 import { parseFrontmatterRecord, stripFrontmatter } from '@gitquire/core';
 import { pageTextWithoutComments } from '@gitquire/core/gitquire/comment-threads';
+import type { NamingRule } from '@gitquire/core/gitquire/naming';
+import { pageTitle } from '@gitquire/core/gitquire/page-title';
 import { docNameForPath, type ScannedPage } from './page-scan.ts';
+import { titleRule } from './title-rule.ts';
 
 const MAX_KEYS = 50;
 const MAX_LIST_ITEMS = 50;
@@ -169,19 +172,7 @@ function taskId(text: string, ordinal: number): string {
   return `${hash.toString(36)}-${ordinal}`;
 }
 
-export function headingText(line: string): string | undefined {
-  if (!line.startsWith('# ') && !line.startsWith('#\t')) return undefined;
-  let text = line.slice(1).trim();
-  let end = text.length;
-  while (end > 0 && text[end - 1] === '#') end -= 1;
-  if (end === 0) return undefined;
-  const before = text[end - 1];
-  if (end < text.length && (before === ' ' || before === '\t')) text = text.slice(0, end).trimEnd();
-  return text === '' ? undefined : text;
-}
-
 interface BodyFacts {
-  heading: string | undefined;
   tasks: PageTask[];
   decisions: string[];
   clipped: boolean;
@@ -218,7 +209,6 @@ function readBody(body: string, firstLine: number, bodyStart: number): BodyFacts
   const decisions: string[] = [];
   let decisionsLevel = 0;
   const seen = new Map<string, number>();
-  let heading: string | undefined;
   let fence: string | undefined;
   let inComment = false;
   let clipped = false;
@@ -249,7 +239,6 @@ function readBody(body: string, firstLine: number, bodyStart: number): BodyFacts
       inComment = !line.includes('-->');
       continue;
     }
-    heading ??= headingText(line);
     const section = ANY_HEADING_RE.exec(line);
     if (section !== null) {
       const level = (section[1] as string).length;
@@ -280,17 +269,10 @@ function readBody(body: string, firstLine: number, bodyStart: number): BodyFacts
       ...(due === undefined ? {} : { due }),
     });
   }
-  return { heading, tasks, decisions, clipped };
+  return { tasks, decisions, clipped };
 }
 
-function titleOf(fields: Record<string, FieldValue>, heading: string | undefined): string {
-  const given = Object.hasOwn(fields, 'title') ? fields.title : undefined;
-  if (typeof given === 'number') return String(given);
-  if (typeof given === 'string' && given.trim() !== '') return given.trim();
-  return heading ?? '';
-}
-
-export function pageFacts(path: string, source: string): PageFacts {
+export function pageFacts(path: string, source: string, rule: NamingRule = titleRule()): PageFacts {
   const bom = source.startsWith('\uFEFF') ? 1 : 0;
   const markdown = source.slice(bom);
   const docName = docNameForPath(path) ?? path;
@@ -304,7 +286,7 @@ export function pageFacts(path: string, source: string): PageFacts {
       ? { ...task, offset: offset + bom }
       : task,
   );
-  const title = titleOf(read.fields, body.heading) || docName.slice(docName.lastIndexOf('/') + 1);
+  const { title } = pageTitle(markdown, docName, rule);
   return {
     docName,
     title: clipText(title),

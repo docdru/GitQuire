@@ -25,12 +25,12 @@ describe('extractPageTitle', () => {
 
   test('falls through to first heading when frontmatter has no title', () => {
     const content = '---\nauthor: Bob\n---\n\n# First Heading\n\nBody.';
-    expect(extractPageTitle(content, 'filename')).toBe('First Heading');
+    expect(extractPageTitle(content, 'filename', 'slug')).toBe('First Heading');
   });
 
   test('falls through to heading when no frontmatter', () => {
     const content = '# Just a Heading\n\nBody text here.';
-    expect(extractPageTitle(content, 'filename')).toBe('Just a Heading');
+    expect(extractPageTitle(content, 'filename', 'slug')).toBe('Just a Heading');
   });
 
   test('falls through to filename when no frontmatter title and no heading', () => {
@@ -42,14 +42,15 @@ describe('extractPageTitle', () => {
     expect(extractPageTitle('', 'empty-doc')).toBe('empty-doc');
   });
 
-  test('does not pick up title: in the body (outside frontmatter)', () => {
-    const content = 'No frontmatter here.\n\ntitle: This is in the body.\n\n# Real Heading\n';
-    expect(extractPageTitle(content, 'filename')).toBe('Real Heading');
+  test('does not pick up title: in the body or a heading further down', () => {
+    const content = 'No frontmatter here.\n\ntitle: This is in the body.\n\n# Later Heading\n';
+    expect(extractPageTitle(content, 'filename')).toBe('filename');
+    expect(extractPageTitle(content, 'file-name', 'slug')).toBe('File name');
   });
 
-  test('handles frontmatter with no closing delimiter gracefully — falls to heading', () => {
+  test('handles frontmatter with no closing delimiter gracefully — falls to the file name', () => {
     const content = '---\ntitle: Orphaned\n\n# Heading\n\nBody.';
-    expect(extractPageTitle(content, 'filename')).toBe('Heading');
+    expect(extractPageTitle(content, 'filename')).toBe('filename');
   });
 
   test('trims ## and deeper headings — only # heading used', () => {
@@ -59,7 +60,7 @@ describe('extractPageTitle', () => {
 
   test('picks up # heading that follows frontmatter', () => {
     const content = '---\ndate: 2026-01-01\n---\n\n# Actual Title\n\nContent.';
-    expect(extractPageTitle(content, 'filename')).toBe('Actual Title');
+    expect(extractPageTitle(content, 'filename', 'slug')).toBe('Actual Title');
   });
 
   test('strips double quotes from frontmatter title', () => {
@@ -267,7 +268,7 @@ describe('GET /api/pages', () => {
     try {
       writeFileSync(join(dir, 'root.md'), '# Root\n', 'utf-8');
       mkdirSync(join(dir, 'nested/deeper'), { recursive: true });
-      writeFileSync(join(dir, 'nested/deeper/page.md'), '# Nested Page\n', 'utf-8');
+      writeFileSync(join(dir, 'nested/deeper/page.md'), '# Page\n', 'utf-8');
 
       const result = await callPages(dir);
 
@@ -279,7 +280,7 @@ describe('GET /api/pages', () => {
       expect(body.ok).toBeUndefined();
       expect(body.pages).toEqual(
         expect.arrayContaining([
-          expect.objectContaining({ docName: 'nested/deeper/page', title: 'Nested Page' }),
+          expect.objectContaining({ docName: 'nested/deeper/page', title: 'Page' }),
           expect.objectContaining({ docName: 'root', title: 'Root' }),
         ]),
       );
