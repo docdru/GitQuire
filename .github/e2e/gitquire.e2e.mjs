@@ -6,11 +6,11 @@ const dataDir = process.env.GITQUIRE_DATA_DIR ?? '/data';
 const state = process.env.GITQUIRE_STATE;
 
 function inContainer(...args) {
-  return execFileSync('docker', ['exec', container, ...args], { encoding: 'utf8' });
+  return execFileSync('docker', ['exec', '-u', 'node', container, ...args], { encoding: 'utf8' });
 }
 
 function writeOnDisk(path, text) {
-  execFileSync('docker', ['exec', '-i', container, 'sh', '-c', `cat > ${dataDir}/${path}`], {
+  execFileSync('docker', ['exec', '-i', '-u', 'node', container, 'sh', '-c', `cat > ${dataDir}/${path}`], {
     input: text,
   });
 }
@@ -76,9 +76,20 @@ async function renameNewItem(page, placeholder, name) {
   return response;
 }
 
+async function pickFromNewMenu(page, item) {
+  await page
+    .getByTestId('sidebar-toolbar')
+    .getByRole('button', { name: 'New', exact: true })
+    .click();
+  await page
+    .getByTestId('new-item-menu')
+    .getByRole('menuitem', { name: new RegExp(`^${item}`) })
+    .click();
+}
+
 test('a new page can be named right away', async ({ page }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'New file', exact: true }).click();
+  await pickFromNewMenu(page, 'New file');
   const response = await renameNewItem(page, 'Untitled', 'Meeting Notes');
   const body = await response.text();
   console.log(`rename page: ${response.request().postData()} -> ${response.status()} ${body}`);
@@ -93,7 +104,7 @@ test('a new page can be named right away', async ({ page }) => {
 
 test('a new folder can be named right away', async ({ page }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'New folder', exact: true }).click();
+  await pickFromNewMenu(page, 'New folder');
   const response = await renameNewItem(page, 'New Folder', 'Project Plans');
   const body = await response.text();
   console.log(`rename folder: ${response.request().postData()} -> ${response.status()} ${body}`);

@@ -2,6 +2,7 @@ import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { hasParentSegment } from '@gitquire/core';
 import { z } from 'zod';
+import { resolveContentDir } from '../../config/paths.ts';
 import { SUPPORTED_DOC_EXTENSIONS } from '../../doc-extensions.ts';
 import type { AgentIdentity } from '../agent-identity.ts';
 import { resolveWithinRoot } from './path-safety.ts';
@@ -251,7 +252,7 @@ export function register(server: ServerInstance, deps: MoveDeps): void {
         );
       }
 
-      const contentDir = join(cwd, config.content.dir);
+      const contentDir = resolveContentDir(config, cwd);
       const kind = resolveMoveKind(contentDir, args.from);
       if (kind === null) {
         const split = resolveTemplatePath(args.from);

@@ -271,18 +271,18 @@ describe('an editor process behind the front door', () => {
     expect(out.headers['set-cookie']).toBeUndefined();
   });
 
-  it('keeps admin-only calls for the wiki admins the front door names', async () => {
-    const alice = await fetch(`http://127.0.0.1:${frontDoorPort}${PREFIX}/api/local-op/sync`, {
-      method: 'POST',
-      headers: { cookie: 'front=alice' },
-    });
-    expect(alice.status).toBe(403);
-    const boss = await fetch(`http://127.0.0.1:${frontDoorPort}${PREFIX}/api/local-op/sync`, {
-      method: 'POST',
-      headers: { cookie: 'front=boss' },
-    });
-    expect(boss.status).toBe(200);
-  });
+  it.each(['/api/local-op/sync', '/api/git/checkout'])(
+    'keeps %s for the wiki admins the front door names',
+    async (path) => {
+      const call = (person: string) =>
+        fetch(`http://127.0.0.1:${frontDoorPort}${PREFIX}${path}`, {
+          method: 'POST',
+          headers: { cookie: `front=${person}` },
+        });
+      expect((await call('alice')).status).toBe(403);
+      expect((await call('boss')).status).toBe(200);
+    },
+  );
 
   it('admits live editing only with a person', async () => {
     expect(await upgrade(frontDoorPort, `${PREFIX}/collab`, { cookie: 'front=alice' })).toContain(

@@ -79,7 +79,7 @@ const STATUS_STYLE = `${PAGE_BASE_STYLE}${[
   '@media (max-width:720px){.tile,.tile.wide,.tile.third{grid-column:span 6}}',
 ].join('')}`;
 
-const RELOAD_SCRIPT = `<script>(function(){var since=Date.now();setInterval(function(){if(document.visibilityState==='visible'&&Date.now()-since>=${STATUS_RELOAD_MS})location.replace(location.pathname)},1000)})()</script>`;
+export const RELOAD_SCRIPT = `(function(){var since=Date.now();setInterval(function(){if(document.visibilityState==='visible'&&Date.now()-since>=${STATUS_RELOAD_MS})location.replace(location.pathname)},1000)})()`;
 
 function plural(count: number, one: string, many = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`;
@@ -400,7 +400,7 @@ export function renderStatusPage(
   const header = `<header><div><h1>Server status</h1><p>${subtitle}</p></div></header>`;
   const server = `<section aria-labelledby="server-label"><p class="label" id="server-label">Server</p><div class="tiles">${memoryTile(report)}${wikisTile(report.wikis)}${draftsTile(report.wikis)}${busyTile(report)}${volumeTile(report)}${assistantsTile(report)}</div></section>`;
   const footer = `<footer><p>${escapeHtml(adminsSentence(viewer))}</p><p><a href="${ALL_WIKIS_PAGE}">Your wikis</a> · <a href="${ADMIN_STATUS_API}">As JSON</a></p></footer>`;
-  const body = `<main>${header}${actionNotice(done)}${notices(report.attention, report.wikis)}${server}${wikisSection(report.wikis, now)}${eventsSection(report, now)}${footer}</main>${RELOAD_SCRIPT}`;
+  const body = `<main>${header}${actionNotice(done)}${notices(report.attention, report.wikis)}${server}${wikisSection(report.wikis, now)}${eventsSection(report, now)}${footer}</main><script>${RELOAD_SCRIPT}</script>`;
   return htmlDocument('Server status', STATUS_STYLE, body);
 }
 

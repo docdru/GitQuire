@@ -210,7 +210,7 @@ def run_tests():
     pulled = False
     for _ in range(60):
         gq("GET", f"{WIKI}/api/config", alice)
-        proc = docker("exec", CONTAINER, "cat", f"{folder}/pulled.md", check_ok=False)
+        proc = docker("exec", "-u", "node", CONTAINER, "cat", f"{folder}/pulled.md", check_ok=False)
         if marker in proc.stdout:
             pulled = True
             break
@@ -218,7 +218,7 @@ def run_tests():
     check("H5 sync", pulled, f"a commit made on Forgejo reaches {folder} (pull)")
 
     message = f"Pushed from GitQuire {int(time.time())}"
-    docker("exec", CONTAINER, "sh", "-c",
+    docker("exec", "-u", "node", CONTAINER, "sh", "-c",
            f"cd {folder} && echo '{message}' >> pushed.md && git add pushed.md && git commit -q -m '{message}'")
     pushed = False
     for _ in range(30):
@@ -294,7 +294,7 @@ def run_tests():
             break
         time.sleep(2)
 
-    seen = docker("exec", CONTAINER, "sh", "-c",
+    seen = docker("exec", "-u", "node", CONTAINER, "sh", "-c",
                   "for p in /proc/[0-9]*; do e=$(tr '\\0' '\\n' < $p/environ 2>/dev/null) || continue; "
                   "echo \"$e\" | grep -q '^GITQUIRE_WIKI_NAME=' || continue; "
                   "echo \"$e\" | grep -Eq '^(GITQUIRE_HOST_FORGEJO_[A-Z_]*|GITQUIRE_SESSION_SECRET)=' && echo leak; "
@@ -687,7 +687,7 @@ def wikis_mcp(alice, dave):
     check("Wikis MCP", isinstance(alone, dict) and not alone.get("isError")
           and "# alpha" in result_text(alone),
           f"dave (one wiki) leaves the wiki out and reaches alpha -> {result_text(alone)[:160]}")
-    stores = docker("exec", WIKIS_CONTAINER, "sh", "-c",
+    stores = docker("exec", "-u", "node", WIKIS_CONTAINER, "sh", "-c",
                     "find /data -name 'agent-tokens*.json'", check_ok=False).stdout.split()
     check("Wikis R13", stores == ["/data/server/agent-tokens-forgejo.json"],
           f"the agent-token store exists only at the front door -> {stores}")
@@ -785,7 +785,7 @@ def wikis_test():
                '    - **@carol** \u00b7 2026-11-20 09:00 \u2014 Please look, @alice @dave\n')
     encoded = base64.b64encode(mention.encode()).decode()
     for key in keys.values():
-        docker("exec", WIKIS_CONTAINER, "sh", "-c",
+        docker("exec", "-u", "node", WIKIS_CONTAINER, "sh", "-c",
                f"echo {encoded} | base64 -d > /data/wikis/{key}/h5-mentions.md")
     time.sleep(6)
     status, listed, _ = door_call("GET", "/api/front-door/wikis", alice)
@@ -797,9 +797,9 @@ def wikis_test():
     check("Wikis badge", status == 200 and counts == {"alpha": 1} and listed.get("unread") == 1,
           f"dave counts only alpha's mention, nothing of beta -> {status} {counts}")
     for name, key in keys.items():
-        proc = docker("exec", WIKIS_CONTAINER, "test", "-d", f"/data/wikis/{key}/.git", check_ok=False)
+        proc = docker("exec", "-u", "node", WIKIS_CONTAINER, "test", "-d", f"/data/wikis/{key}/.git", check_ok=False)
         check("Wikis R10", proc.returncode == 0, f"team/{name} is checked out in /data/wikis/{key}/")
-    leaks = docker("exec", WIKIS_CONTAINER, "sh", "-c",
+    leaks = docker("exec", "-u", "node", WIKIS_CONTAINER, "sh", "-c",
                    "for p in /proc/[0-9]*; do e=$(tr '\\0' '\\n' < $p/environ 2>/dev/null) || continue; "
                    "echo \"$e\" | grep -q '^GITQUIRE_WIKI_NAME=' || continue; "
                    "echo \"$e\" | grep -Eq '^(GITQUIRE_HOST_TOKEN|GITQUIRE_HOST_CLIENT_SECRET|GITQUIRE_HOST_FORGEJO_[A-Z_]*|GITQUIRE_SESSION_SECRET)=' && echo leak; "

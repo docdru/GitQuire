@@ -155,7 +155,7 @@ async function rig(
     exchangeCode: async ({ code }) => `token-${code}`,
     person: async (token) => people[token.slice(6) as keyof typeof people],
     access: async (token, repo) => levels[token.slice(6)]?.[repo.name] ?? 'none',
-    accessByBot: async (login, repo) => bot.answer ?? levels[login]?.[repo.name] ?? 'none',
+    accessByBot: async ({ login }, repo) => bot.answer ?? levels[login]?.[repo.name] ?? 'none',
     addableRepos: async () => ({ state: 'listed', repos: [] }),
     repoById: async (id) => {
       const found = [repoA, repoB].find((r) => r.id === id);

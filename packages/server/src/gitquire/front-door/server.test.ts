@@ -10,7 +10,7 @@ import {
 import { createServer, request, type Server } from 'node:http';
 import { connect } from 'node:net';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import {
   normalizeCommentTimes,
   writeCommentThreads,
@@ -28,6 +28,7 @@ import {
   hostSettingsForTest,
   hostsForTest,
 } from './door-hosts.test-helper.ts';
+import { openEndedSessions } from './ended-sessions.ts';
 import { createMentionCounts } from './mention-counts.ts';
 import type { ForgejoTokenChecks, FrontDoorDeps } from './server.ts';
 import { createFrontDoor, type FrontDoor } from './server.ts';
@@ -132,6 +133,7 @@ async function rig(
     seen?: FrontDoorDeps['seen'];
     personRoutes?: FrontDoorDeps['personRoutes'];
     appFiles?: FrontDoorDeps['appFiles'];
+    endedSessions?: FrontDoorDeps['endedSessions'];
   } = {},
 ): Promise<Rig> {
   const data = tempDir();
@@ -154,7 +156,7 @@ async function rig(
     exchangeCode: async ({ code }) => `token-${code}`,
     person: async (token) => people[token],
     access: async (token, repo) => levels[people[token]?.login ?? '']?.[repo.name] ?? 'none',
-    accessByBot: async (login, repo) => bot.answer ?? levels[login]?.[repo.name] ?? 'none',
+    accessByBot: async ({ login }, repo) => bot.answer ?? levels[login]?.[repo.name] ?? 'none',
     addableRepos: async () => ({
       state: 'listed',
       repos: [repoA, repoC, repoD] as AddableRepo[],
@@ -260,6 +262,7 @@ async function rig(
       : { readAccountAddress: options.readAccountAddress }),
     ...(options.seen === undefined ? {} : { seen: options.seen }),
     ...(options.appFiles === undefined ? {} : { appFiles: options.appFiles }),
+    ...(options.endedSessions === undefined ? {} : { endedSessions: options.endedSessions }),
     wikiRemoved: (key) => forgotten.push(key),
     events,
     log: silentLog,
@@ -744,6 +747,44 @@ describe('front door', () => {
     r.advance(ACCESS_TTL_MS + 1);
     await r.door.recheckConnections();
     await closed;
+  });
+
+  it('ends one sign-in at sign-out, with its live-editing connections, and keeps the others', async () => {
+    const session = await signIn(r, 'alice');
+    const elsewhere = await signIn(r, 'alice');
+    const socket = connect(Number(new URL(r.base).port), '127.0.0.1');
+    const closed = new Promise<void>((resolve) => socket.once('close', () => resolve()));
+    const opened = new Promise<string>((resolve) =>
+      socket.once('data', (chunk) => resolve(String(chunk))),
+    );
+    socket.write(
+      `GET /w/github/team/a/collab HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nCookie: ${session}\r\n\r\n`,
+    );
+    expect(await opened).toContain('101 Switching Protocols');
+    const out = await httpFetch(`${r.base}/auth/logout`, {
+      method: 'POST',
+      headers: { cookie: session, origin: r.base },
+    });
+    expect(out.status).toBe(200);
+    await closed;
+    expect((await get(r, '/auth/me', session)).status).toBe(401);
+    expect((await get(r, '/auth/me', elsewhere)).status).toBe(200);
+    expect((await get(r, '/auth/me', await signIn(r, 'alice'))).status).toBe(200);
+  });
+
+  it('says so when it could not save a sign-out, and still refuses the old sign-in', async () => {
+    const file = join(tempDir(), 'not-a-folder', 'ended.json');
+    writeFileSync(dirname(file), '');
+    const own = await rig({ endedSessions: openEndedSessions({ file, log: silentLog }) });
+    const session = await signIn(own, 'alice');
+    const out = await httpFetch(`${own.base}/auth/logout`, {
+      method: 'POST',
+      headers: { cookie: session, origin: own.base },
+    });
+    expect(out.status).toBe(503);
+    expect(await out.text()).toContain('could not save');
+    expect(out.headers.get('set-cookie')).toContain('Max-Age=0');
+    expect((await get(own, '/auth/me', session)).status).toBe(401);
   });
 
   it('refuses a websocket without a session or access', async () => {

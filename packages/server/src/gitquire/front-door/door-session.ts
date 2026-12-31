@@ -1,15 +1,16 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import type { HostPerson } from '../host/types.ts';
 import { decodeSigned, encodeSigned } from '../signed-cookie.ts';
 
 export interface DoorAccount {
   person: HostPerson;
   exp: number;
+  signIn?: string;
 }
 
 export type DoorAccounts = ReadonlyMap<string, DoorAccount>;
 
-type CompactAccount = [number, string, string, string, number, string];
+type CompactAccount = [number, string, string, string, number, string, string?];
 
 interface SessionV2 {
   v: 2;
@@ -17,6 +18,10 @@ interface SessionV2 {
 }
 
 export const MAX_SESSION_COOKIE_BYTES = 3800;
+
+export function newSignInId(): string {
+  return randomBytes(12).toString('base64url');
+}
 
 export function hostFingerprint(host: { kind: string; webUrl: string }): string {
   return createHash('sha256')
@@ -32,7 +37,7 @@ export interface SessionHosts {
 function isCompact(value: unknown): value is CompactAccount {
   return (
     Array.isArray(value) &&
-    value.length === 6 &&
+    (value.length === 6 || (value.length === 7 && typeof value[6] === 'string')) &&
     typeof value[0] === 'number' &&
     typeof value[1] === 'string' &&
     typeof value[2] === 'string' &&
@@ -56,8 +61,9 @@ export function readDoorSession(
     const expected = options.fingerprints.get(key);
     if (expected === undefined || !isCompact(entry) || entry[4] <= options.nowSeconds) continue;
     if (entry[5] !== expected) continue;
-    const [id, login, name, avatarUrl, exp] = entry;
-    accounts.set(key, { person: { id, login, name, avatarUrl }, exp });
+    const [id, login, name, avatarUrl, exp, , signIn] = entry;
+    const person = { id, login, name, avatarUrl };
+    accounts.set(key, signIn === undefined ? { person, exp } : { person, exp, signIn });
   }
   return accounts;
 }
@@ -69,9 +75,11 @@ function encodeV2(
   keep: (person: HostPerson) => HostPerson,
 ): string {
   const a: Record<string, CompactAccount> = {};
-  for (const [key, { person, exp }] of accounts) {
+  for (const [key, { person, exp, signIn }] of accounts) {
     const kept = keep(person);
-    a[key] = [kept.id, kept.login, kept.name, kept.avatarUrl, exp, fingerprints.get(key) ?? ''];
+    const fingerprint = fingerprints.get(key) ?? '';
+    a[key] = [kept.id, kept.login, kept.name, kept.avatarUrl, exp, fingerprint];
+    if (signIn !== undefined) a[key].push(signIn);
   }
   const payload: SessionV2 = { v: 2, a };
   return encodeSigned(secret, payload);

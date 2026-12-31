@@ -498,7 +498,7 @@ describe('loadConfig — scope-aware layering (project-local)', () => {
     expect(config.server.idleShutdown).toBeUndefined();
   });
 
-  test('an explicit user-global value survives an empty project file (precedence, not clobber)', () => {
+  test('a user-global value for a project setting is ignored', () => {
     const okDir = resolve(fakeHome, GQ_DIR);
     mkdirSync(okDir, { recursive: true });
     writeFileSync(
@@ -507,7 +507,7 @@ describe('loadConfig — scope-aware layering (project-local)', () => {
       'utf-8',
     );
     const { config } = loadConfig(testDir);
-    expect(config.telemetry.localSink.enabled).toBe(false);
+    expect(config.telemetry.localSink.enabled).toBe(true);
   });
 
   test('project-local wins over project for a project-local leaf it sets', () => {
@@ -580,5 +580,29 @@ describe('loadConfig — scope-aware layering (project-local)', () => {
     const { config, diagnostics } = loadConfig(testDir);
     expect(config.server.idleShutdown).toBe('off');
     expect(removedKeys(diagnostics).some((k) => k.dotted === 'server.host')).toBe(true);
+  });
+});
+
+describe('loadConfig user layer', () => {
+  test('is left out when a wiki runs behind the front door', () => {
+    mkdirSync(resolve(fakeHome, GQ_DIR), { recursive: true });
+    writeFileSync(resolve(fakeHome, GQ_DIR, 'global.yml'), 'editor:\n  wordWrap: false\n');
+    writeWorkspaceConfig('content:\n  dir: docs\n');
+    expect(loadConfig(testDir, { userLayer: true }).config.editor.wordWrap).toBe(false);
+    const served = loadConfig(testDir, { userLayer: false });
+    expect(served.config.editor.wordWrap).toBe(true);
+    expect(served.config.content.dir).toBe('docs');
+    expect(served.sources).toEqual([resolve(testDir, GQ_DIR, 'config.yml')]);
+  });
+
+  test('never supplies the content folder', () => {
+    mkdirSync(resolve(fakeHome, GQ_DIR), { recursive: true });
+    writeFileSync(resolve(fakeHome, GQ_DIR, 'global.yml'), 'content:\n  dir: elsewhere\n');
+    expect(loadConfig(testDir, { userLayer: true }).config.content.dir).toBe('.');
+  });
+
+  test('refuses a wiki whose content folder is outside it', () => {
+    writeWorkspaceConfig('content:\n  dir: ../other\n');
+    expect(() => loadConfig(testDir)).toThrow('inside the wiki');
   });
 });

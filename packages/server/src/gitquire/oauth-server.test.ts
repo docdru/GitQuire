@@ -6,6 +6,7 @@ import { Readable } from 'node:stream';
 import { describe, expect, it } from 'vitest';
 import type { AccessVerdict } from './agent-access.ts';
 import { type AgentTokenStore, createAgentTokenStore } from './agent-tokens.ts';
+import type { ReadClientMetadata } from './client-metadata.ts';
 import {
   createOAuthServer,
   isAllowedRedirectUri,
@@ -23,6 +24,7 @@ const VERIFIER = 'v'.repeat(50);
 const HOST = { label: 'GitHub', signInPath: '/auth/github/login' };
 const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
 const ALICE = { id: 42, login: 'alice', name: 'Alice A', avatarUrl: 'https://a/42' };
+const BOB = { id: 43, login: 'bob', name: 'Bob B', avatarUrl: 'https://a/43' };
 
 interface FakeResponse {
   status: number | undefined;
@@ -68,22 +70,22 @@ function fakeRequest(
 }
 
 const cookie = 'gq_session=alice';
+const bobCookie = 'gq_session=bob';
+const PEOPLE = new Map([
+  [cookie, ALICE],
+  [bobCookie, BOB],
+]);
 
-function metadataFetch(): typeof fetch {
-  return (async (input: string | URL | Request) => {
-    if (String(input) !== CIMD) return new Response('{}', { status: 404 });
-    return new Response(
-      JSON.stringify({ client_id: CIMD, client_name: 'Claude', redirect_uris: [CALLBACK] }),
-      { status: 200 },
-    );
-  }) as typeof fetch;
-}
+const readClientMetadata: ReadClientMetadata = async (url) => {
+  if (String(url) !== CIMD) throw new Error('not found');
+  return JSON.stringify({ client_id: CIMD, client_name: 'Claude', redirect_uris: [CALLBACK] });
+};
 
 interface Gate {
   handleRequest: (req: IncomingMessage, res: ServerResponse) => boolean;
 }
 
-function setup(options: { access?: AccessVerdict } = {}): {
+function setup(options: { access?: AccessVerdict; readClientMetadata?: ReadClientMetadata } = {}): {
   store: AgentTokenStore;
   gate: Gate;
   oauth: OAuthServer;
@@ -98,9 +100,9 @@ function setup(options: { access?: AccessVerdict } = {}): {
     secret: SECRET,
     store,
     log: silentLog,
-    sessionUser: (req) => (req.headers.cookie === cookie ? ALICE : undefined),
+    sessionUser: (req) => PEOPLE.get(req.headers.cookie ?? ''),
     checkAccess: async () => options.access ?? 'allowed',
-    fetch: metadataFetch(),
+    readClientMetadata: options.readClientMetadata ?? readClientMetadata,
     now: () => NOW,
   });
   const gate: Gate = {
@@ -368,7 +370,7 @@ describe('OAuth sign-in for connectors', () => {
       log: silentLog,
       sessionUser: (req) => (req.headers.cookie === cookie ? ALICE : undefined),
       checkAccess: async () => verdict,
-      fetch: metadataFetch(),
+      readClientMetadata,
       now: () => NOW,
     });
     const gate: Gate = {
@@ -411,6 +413,35 @@ describe('OAuth sign-in for connectors', () => {
     expect(res.status).toBe(302);
     const location = String(res.headers.Location);
     expect(location.startsWith('/auth/github/login?next=%2Foauth%2Fgithub%2Fauthorize')).toBe(true);
+  });
+
+  it('reads client metadata only for signed-in people, and only so often', async () => {
+    let reads = 0;
+    const { gate } = setup({
+      readClientMetadata: async () => {
+        reads += 1;
+        throw new Error('unreachable');
+      },
+    });
+    const open = (n: number, headers: Record<string, string>) =>
+      send(
+        gate,
+        `/oauth/github/authorize?${authorizeQuery(`https://app${n}.example/client.json`)}`,
+        { headers },
+      );
+    expect((await open(0, {})).status).toBe(302);
+    const renewed = await exchange(gate, {
+      grant_type: 'refresh_token',
+      refresh_token: 'unknown',
+      client_id: CIMD,
+    });
+    expect(renewed.status).toBe(400);
+    expect(reads).toBe(0);
+    for (let n = 0; n < 10; n += 1) expect((await open(n, { cookie })).status).toBe(400);
+    expect((await open(10, { cookie })).status).toBe(429);
+    expect(reads).toBe(10);
+    expect((await open(10, { cookie: bobCookie })).status).toBe(400);
+    expect(reads).toBe(11);
   });
 
   it('refuses an unregistered redirect URI without redirecting', async () => {

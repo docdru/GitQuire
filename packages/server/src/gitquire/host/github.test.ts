@@ -22,6 +22,8 @@ function answering(status: number, body: unknown, calls: string[] = []): typeof 
   }) as typeof fetch;
 }
 
+const BOB = { id: 2, login: 'bob' };
+
 describe('GitHub door host', () => {
   it('builds the authorize address as before', () => {
     const url = new URL(
@@ -70,26 +72,26 @@ describe('GitHub door host', () => {
     const calls: string[] = [];
     expect(
       await host(answering(200, { permission: 'write', role_name: 'maintain' }, calls)).accessByBot(
-        'bob',
+        BOB,
         repo,
       ),
     ).toBe('admin');
     expect(calls).toEqual([
       'GET https://api.github.com/repos/acme/notes/collaborators/bob/permission Bearer bot',
     ]);
-    expect(await host(answering(200, { permission: 'write' })).accessByBot('bob', repo)).toBe(
+    expect(await host(answering(200, { permission: 'write' })).accessByBot(BOB, repo)).toBe(
       'write',
     );
-    expect(await host(answering(200, { role_name: 'triage' })).accessByBot('bob', repo)).toBe(
-      'none',
-    );
-    expect(await host(answering(404, {})).accessByBot('bob', repo)).toBe('none');
-    expect(await host(answering(401, {})).accessByBot('bob', repo)).toBe('refused:token');
-    expect(await host(answering(403, {})).accessByBot('bob', repo)).toBe('refused:not-admin');
-    expect(await host(answering(502, {})).accessByBot('bob', repo)).toBe('unreachable');
+    expect(await host(answering(200, { role_name: 'triage' })).accessByBot(BOB, repo)).toBe('none');
+    const renewed = { permission: 'admin', user: { id: 9, login: 'bob' } };
+    expect(await host(answering(200, renewed)).accessByBot(BOB, repo)).toBe('none');
+    expect(await host(answering(404, {})).accessByBot(BOB, repo)).toBe('none');
+    expect(await host(answering(401, {})).accessByBot(BOB, repo)).toBe('refused:token');
+    expect(await host(answering(403, {})).accessByBot(BOB, repo)).toBe('refused:not-admin');
+    expect(await host(answering(502, {})).accessByBot(BOB, repo)).toBe('unreachable');
     const offline = (() => Promise.reject(new Error('offline'))) as typeof fetch;
-    expect(await host(offline).accessByBot('bob', repo)).toBe('unreachable');
-    expect(await host(answering(200, {}), () => undefined).accessByBot('bob', repo)).toBe(
+    expect(await host(offline).accessByBot(BOB, repo)).toBe('unreachable');
+    expect(await host(answering(200, {}), () => undefined).accessByBot(BOB, repo)).toBe(
       'unreachable',
     );
   });
@@ -134,16 +136,18 @@ describe('GitHub door host: rate limits and repo ids', () => {
         if (method === 'POST') return json(201, { token: 't', expires_at: '2999-01-01T00:00:00Z' });
         return limited.clone();
       });
-      expect(await door.accessByBot('alice', { owner: 'acme', name: 'notes' })).toBe('unreachable');
+      expect(
+        await door.accessByBot({ id: 1, login: 'alice' }, { owner: 'acme', name: 'notes' }),
+      ).toBe('unreachable');
     }
     const { door } = host((method, path) => {
       if (path.endsWith('/installation')) return json(200, { id: 11 });
       if (method === 'POST') return json(201, { token: 't', expires_at: '2999-01-01T00:00:00Z' });
       return json(403, { message: 'Must have push access to view collaborator permission.' });
     });
-    expect(await door.accessByBot('alice', { owner: 'acme', name: 'notes' })).toBe(
-      'refused:not-admin',
-    );
+    expect(
+      await door.accessByBot({ id: 1, login: 'alice' }, { owner: 'acme', name: 'notes' }),
+    ).toBe('refused:not-admin');
     const { door: health } = host(() => json(429, {}));
     expect(await health.health({ owner: 'acme', name: 'notes' })).toBe('unreachable');
   });
@@ -158,7 +162,7 @@ describe('GitHub door host: rate limits and repo ids', () => {
     expect(door.contentsOf?.(record)).toBeUndefined();
     expect(await door.tokenFor(record)).toBe('t');
     expect(door.contentsOf?.(record)).toBeUndefined();
-    expect(await door.accessByBot('alice', record)).toBe('write');
+    expect(await door.accessByBot({ id: 1, login: 'alice' }, record)).toBe('write');
     expect(seen).toEqual([
       'GET /repositories/41/installation',
       'POST /app/installations/11/access_tokens {"repository_ids":[41]}',

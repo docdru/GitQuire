@@ -1,10 +1,12 @@
 import { primaryVerifiedAddress } from './account-address.ts';
+import { accountIdIn } from './account-id.ts';
 import type {
   AccountAddress,
   AddableRepo,
   AddableRepos,
   BotAccess,
   DoorHost,
+  HostAccount,
   HostHealth,
   HostPerson,
   HostRepo,
@@ -181,13 +183,13 @@ export function createForgejoDoorHost(
     return found === undefined ? 'unreachable' : { owner: found.owner, name: found.name };
   }
 
-  async function accessByBot(login: string, repo: HostRepoRef): Promise<BotAccess> {
+  async function accessByBot(person: HostAccount, repo: HostRepoRef): Promise<BotAccess> {
     const token = deps.botToken?.();
     if (token === undefined) return 'unreachable';
     const named = await currentName(repo, token);
     if (typeof named === 'string') return named;
     const answer = await call(
-      `${repoPath(named)}/collaborators/${encodeURIComponent(login)}/permission`,
+      `${repoPath(named)}/collaborators/${encodeURIComponent(person.login)}/permission`,
       token,
     );
     if (answer.status === 'unreachable') return 'unreachable';
@@ -195,6 +197,9 @@ export function createForgejoDoorHost(
     if (answer.status === 401) return 'refused:token';
     if (answer.status === 403) return 'refused:not-admin';
     if (answer.status !== 200) return 'unreachable';
+    const holder = accountIdIn(answer.body);
+    if (holder === undefined) return 'unreachable';
+    if (holder !== person.id) return 'none';
     const permission = (answer.body as { permission?: unknown } | undefined)?.permission;
     if (typeof permission !== 'string' || !WRITE_PERMISSIONS.has(permission)) return 'none';
     return ADMIN_PERMISSIONS.has(permission) ? 'admin' : 'write';

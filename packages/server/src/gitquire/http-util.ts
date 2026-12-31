@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
 export function pathOf(req: IncomingMessage): { path: string; search: string } {
@@ -21,6 +22,25 @@ export function htmlDocument(title: string, style: string, body: string): string
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/gitquire-180.png"><meta name="theme-color" content="#0f766e"><title>${escapeHtml(title)} · GitQuire</title><style>${style}</style></head><body>${body}</body></html>`;
 }
 
+export function pageSecurityHeaders(inlineScripts: readonly string[] = []): Record<string, string> {
+  const scripts = inlineScripts.map(
+    (script) => ` 'sha256-${createHash('sha256').update(script).digest('base64')}'`,
+  );
+  return {
+    'Content-Security-Policy': [
+      "default-src 'self'",
+      `script-src 'self'${scripts.join('')}`,
+      "style-src 'self' 'unsafe-inline'",
+      "object-src 'none'",
+      "base-uri 'none'",
+      "frame-ancestors 'none'",
+    ].join('; '),
+    'X-Frame-Options': 'DENY',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'same-origin',
+  };
+}
+
 export function sendHtmlDocument(
   res: ServerResponse,
   status: number,
@@ -30,6 +50,7 @@ export function sendHtmlDocument(
   res.writeHead(status, {
     'Content-Type': 'text/html; charset=utf-8',
     'Cache-Control': 'no-store',
+    ...pageSecurityHeaders(),
     ...headers,
   });
   res.end(document);
@@ -103,7 +124,7 @@ export function isSameOriginRequest(req: IncomingMessage, externalUrl: URL): boo
   const origin = req.headers.origin;
   if (origin === undefined || origin === 'null') {
     const referer = req.headers.referer;
-    if (referer === undefined) return origin === undefined;
+    if (referer === undefined) return false;
     try {
       return new URL(referer).origin === externalUrl.origin;
     } catch {

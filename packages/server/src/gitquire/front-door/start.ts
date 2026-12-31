@@ -41,6 +41,7 @@ import {
   doorHosts,
   trialKey,
 } from './door-hosts.ts';
+import { endedSessionsFile, openEndedSessions } from './ended-sessions.ts';
 import { createForgejoTokenScopeCheck } from './forgejo-token-check.ts';
 import { checkHosts, hostSummary, warnUnknownNames } from './host-checks.ts';
 import { type HostSettings, hostKeyOf } from './hosts.ts';
@@ -569,6 +570,7 @@ export async function startFrontDoor(
     processes,
     agents,
     mentionCounts,
+    endedSessions: openEndedSessions({ file: endedSessionsFile(settings.dataDir), log }),
     tickets,
     readAccountAddress: accountAddressReader({ store: people, log }),
     seen: (person, login) => email.seen({ person, login }),

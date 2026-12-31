@@ -11,6 +11,29 @@ import {
 } from './schema.ts';
 import { getLeafFieldMeta } from './schema-leaf.ts';
 
+describe('content.dir', () => {
+  test('accepts folders inside the wiki', () => {
+    for (const dir of ['.', './', 'docs', './docs/pages', 'v1..2', '.notes']) {
+      expect(ConfigSchema.safeParse({ content: { dir } }).success).toBe(true);
+    }
+  });
+
+  test('refuses everything else', () => {
+    for (const dir of [
+      '..',
+      '../x',
+      'docs/../..',
+      '/x',
+      'a\\b',
+      '.git',
+      'x/.GIT',
+      '.gitquire/local',
+    ]) {
+      expect(ConfigSchema.safeParse({ content: { dir } }).success).toBe(false);
+    }
+  });
+});
+
 describe('content.attachmentFolderPath', () => {
   test('accepts brace values, so a bad variable never invalidates the rest of the config', () => {
     for (const value of ['./{{filename', 'a}}b', './{{filename}}{{filename}}']) {

@@ -184,9 +184,9 @@ def main():
     claude = next((p for p in overview.get("providers", []) if p.get("id") == "claude"), {}) if isinstance(overview, dict) else {}
     check("PP P8", status == 200 and claude.get("key", {}).get("configured") is True,
           f"the key works in beta too -> {status} {claude.get('key')}")
-    env = h.docker("exec", NAME, "sh", "-c", "cat /proc/[0-9]*/environ 2>/dev/null | tr '\\0' '\\n'", check_ok=False).stdout
+    env = h.docker("exec", "-u", "node", NAME, "sh", "-c", "cat /proc/[0-9]*/environ 2>/dev/null | tr '\\0' '\\n'", check_ok=False).stdout
     check("PP P8", key not in env and "GITQUIRE_CHAT_KEY_SECRET" not in env, "no process environment holds the key or a chat key secret")
-    disk = h.docker("exec", NAME, "sh", "-c", f"grep -rl '{key}' /data || true", check_ok=False).stdout.strip()
+    disk = h.docker("exec", "-u", "node", NAME, "sh", "-c", f"grep -rl '{key}' /data || true", check_ok=False).stdout.strip()
     check("PP P8", disk == "", f"the key is nowhere on the volume unsealed: {disk or 'none'}")
 
     logs = h.docker("logs", NAME, check_ok=False)

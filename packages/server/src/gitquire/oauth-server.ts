@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { GateLogger, SessionUser } from './access-gate.ts';
 import type { AccessVerdict } from './agent-access.ts';
 import { type AgentTokenStore, cleanLabel, type IssuedConnectorTokens } from './agent-tokens.ts';
+import { createClientMetadataReader, type ReadClientMetadata } from './client-metadata.ts';
 import { escapeHtml, isSameOriginRequest, readForm, redirect, sendHtml } from './http-util.ts';
 import { decodeSigned, encodeSigned, safeEqual } from './signed-cookie.ts';
 
@@ -11,7 +12,8 @@ const AUTHORIZATION_SERVER_PATH = '/.well-known/oauth-authorization-server';
 const CODE_SECONDS = 120;
 const CONSENT_SECONDS = 600;
 const CLIENT_CACHE_MS = 10 * 60 * 1000;
-const MAX_METADATA_BYTES = 64 * 1024;
+const MAX_CACHED_CLIENTS = 200;
+const MAX_CLIENT_READS_PER_MINUTE = 10;
 const MAX_REDIRECT_URIS = 10;
 const MAX_BODY_BYTES = 16 * 1024;
 const TOKEN_AUTH_METHODS = ['none', 'client_secret_basic', 'client_secret_post'] as const;
@@ -33,7 +35,7 @@ export interface OAuthServerDeps {
   sessionUser: (req: IncomingMessage) => SessionUser | undefined;
   checkAccess?: (login: string, id: number) => Promise<AccessVerdict>;
   agentsPagePath: string;
-  fetch?: typeof fetch;
+  readClientMetadata?: ReadClientMetadata;
   now?: () => number;
   randomId?: () => string;
 }
@@ -190,7 +192,7 @@ function basicClientCredentials(
 }
 
 export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
-  const doFetch = deps.fetch ?? fetch;
+  const readClientMetadata = deps.readClientMetadata ?? createClientMetadataReader();
   const now = deps.now ?? Date.now;
   const randomId = deps.randomId ?? (() => randomBytes(16).toString('base64url'));
   const keyed = deps.hostKey;
@@ -213,6 +215,7 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     `${AUTHORIZATION_SERVER_PATH}${mcpPath}`,
   ];
   const usedCodes = new Map<string, number>();
+  const clientReads = new Map<number, number[]>();
   const clientCache = new Map<string, { client: OAuthClient; until: number }>();
 
   const protectedResource = {
@@ -243,21 +246,32 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     return `gqs_${mac.digest('base64url')}`;
   }
 
-  async function fetchClientMetadata(clientId: string): Promise<OAuthClient> {
+  function admitClientRead(personId: number): void {
+    const minuteAgo = now() - 60_000;
+    for (const [person, times] of clientReads) {
+      const recent = times.filter((time) => time > minuteAgo);
+      if (recent.length === 0) clientReads.delete(person);
+      else clientReads.set(person, recent);
+    }
+    const own = clientReads.get(personId) ?? [];
+    if (own.length >= MAX_CLIENT_READS_PER_MINUTE) {
+      throw new OAuthError(
+        429,
+        'temporarily_unavailable',
+        'You are connecting too many apps at once. Try again in a minute.',
+      );
+    }
+    clientReads.set(personId, [...own, now()]);
+  }
+
+  async function fetchClientMetadata(clientId: string, personId: number): Promise<OAuthClient> {
     const cached = clientCache.get(clientId);
     if (cached !== undefined && cached.until > now()) return cached.client;
-    let response: Response;
+    admitClientRead(personId);
+    let text: string;
     try {
-      response = await doFetch(clientId, {
-        headers: { Accept: 'application/json', 'User-Agent': 'GitQuire' },
-        redirect: 'error',
-        signal: AbortSignal.timeout(5000),
-      });
+      text = await readClientMetadata(new URL(clientId));
     } catch {
-      throw new OAuthError(400, 'invalid_client', 'Could not fetch the client metadata.');
-    }
-    const text = await response.text();
-    if (response.status !== 200 || text.length > MAX_METADATA_BYTES) {
       throw new OAuthError(400, 'invalid_client', 'Could not fetch the client metadata.');
     }
     const doc = parseJsonObject(text);
@@ -272,15 +286,22 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
       name: cleanClientName(doc.client_name, new URL(clientId).hostname),
       redirectUris: redirectUrisFrom(doc.redirect_uris),
     };
+    const oldest = clientCache.keys().next().value;
+    if (clientCache.size >= MAX_CACHED_CLIENTS && oldest !== undefined) clientCache.delete(oldest);
     clientCache.set(clientId, { client, until: now() + CLIENT_CACHE_MS });
     return client;
   }
 
-  async function resolveClient(clientId: string | undefined): Promise<OAuthClient> {
+  async function resolveClient(
+    clientId: string | undefined,
+    personId?: number,
+  ): Promise<OAuthClient> {
     if (clientId === undefined) {
       throw new OAuthError(400, 'invalid_client', 'client_id is required.');
     }
-    if (isMetadataDocumentClientId(clientId)) return fetchClientMetadata(clientId);
+    if (personId !== undefined && isMetadataDocumentClientId(clientId)) {
+      return fetchClientMetadata(clientId, personId);
+    }
     if (!clientId.startsWith('gqc_')) {
       throw new OAuthError(400, 'invalid_client', 'Unknown client.');
     }
@@ -298,8 +319,12 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     };
   }
 
-  async function authenticateClient(clientId: string, presentedSecret: string | undefined) {
-    const client = await resolveClient(clientId);
+  async function authenticateClient(
+    clientId: string,
+    presentedSecret: string | undefined,
+    personId?: number,
+  ) {
+    const client = await resolveClient(clientId, personId);
     if (client.confidential !== true) return client;
     if (
       presentedSecret === undefined ||
@@ -349,8 +374,11 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     state: string | undefined;
   }
 
-  async function parseAuthorize(params: URLSearchParams): Promise<AuthorizeRequest> {
-    const client = await resolveClient(params.get('client_id') ?? undefined);
+  async function parseAuthorize(
+    params: URLSearchParams,
+    personId: number,
+  ): Promise<AuthorizeRequest> {
+    const client = await resolveClient(params.get('client_id') ?? undefined, personId);
     const redirectUri = params.get('redirect_uri') ?? client.redirectUris[0];
     if (redirectUri === undefined || !client.redirectUris.includes(redirectUri)) {
       throw new OAuthError(400, 'invalid_request', 'The redirect URI is not registered.');
@@ -425,14 +453,13 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     res: ServerResponse,
     search: string,
   ): Promise<void> {
-    const params = new URLSearchParams(search);
-    const request = await parseAuthorize(params);
     const user = deps.sessionUser(req);
     if (user === undefined) {
       redirect(res, `${deps.host.signInPath}?next=${encodeURIComponent(authorizePath + search)}`);
       return;
     }
-    consentPage(res, user, request, params);
+    const params = new URLSearchParams(search);
+    consentPage(res, user, await parseAuthorize(params, user.id), params);
   }
 
   async function authorizePost(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -453,7 +480,7 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     const decision = form.get('decision');
     form.delete('csrf');
     form.delete('decision');
-    const request = await parseAuthorize(form);
+    const request = await parseAuthorize(form, user.id);
     if (decision !== 'allow') {
       redirect(res, returnTo(request, { error: 'access_denied' }));
       return;
@@ -528,7 +555,9 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
       if (refreshToken === undefined || clientId === undefined) {
         throw new OAuthError(400, 'invalid_request', 'refresh_token and client_id are required.');
       }
-      await authenticateClient(clientId, presentedSecret);
+      if (!isMetadataDocumentClientId(clientId)) {
+        await authenticateClient(clientId, presentedSecret);
+      }
       const issued = deps.store.refreshConnector(refreshToken, clientId);
       if (issued === undefined) {
         throw new OAuthError(400, 'invalid_grant', 'The refresh token is not valid.');
@@ -571,7 +600,7 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     if (verifier === undefined || !safeEqual(pkceChallenge(verifier), code.ch)) {
       throw new OAuthError(400, 'invalid_grant', 'The code verifier does not match.');
     }
-    const client = await authenticateClient(code.c, presentedSecret);
+    const client = await authenticateClient(code.c, presentedSecret, code.u.id);
     if (!rememberCode(code.j, code.exp)) {
       throw new OAuthError(400, 'invalid_grant', 'The code was already used.');
     }
