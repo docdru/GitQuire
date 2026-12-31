@@ -11,6 +11,8 @@ import {
   Pencil,
   Presentation,
   SquarePen,
+  Star,
+  StarOff,
   Trash2,
   UnfoldVertical,
 } from 'lucide-react';
@@ -78,6 +80,7 @@ export interface FileTargetMenuItemsProps {
   primitives: FileTargetMenuPrimitives;
   reveal?: RevealAction;
   present?: { onSelect: () => void };
+  favorite?: { active: boolean; onSelect: () => void };
   onCopyFullPath: () => void;
   onCopyRelativePath: () => void;
   onDelete?: () => void;
@@ -97,6 +100,7 @@ export function FileTargetMenuItems({
   primitives,
   reveal,
   present,
+  favorite,
   onCopyFullPath,
   onCopyRelativePath,
   onDelete,
@@ -161,6 +165,16 @@ export function FileTargetMenuItems({
           <Item data-testid="file-tree-menu-present" onSelect={present.onSelect}>
             <Presentation aria-hidden="true" />
             <Trans>Present</Trans>
+          </Item>
+        ) : null}
+        {favorite ? (
+          <Item data-testid="file-tree-menu-favorite" onSelect={favorite.onSelect}>
+            {favorite.active ? <StarOff aria-hidden="true" /> : <Star aria-hidden="true" />}
+            {favorite.active ? (
+              <Trans>Remove from favorites</Trans>
+            ) : (
+              <Trans>Add to favorites</Trans>
+            )}
           </Item>
         ) : null}
         <Sub>

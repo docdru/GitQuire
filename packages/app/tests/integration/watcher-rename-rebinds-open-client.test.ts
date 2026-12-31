@@ -2,6 +2,7 @@ import { renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { getMetrics } from '@gitquire/server';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { type ContentMove, onContentMoved } from '../../../server/src/gitquire/content-moves.ts';
 import {
   BODY,
   BODY_HEADING_COUNT,
@@ -72,11 +73,15 @@ describe('an external (git-sync/watcher) move rebinds the open tab (PRD-8486)', 
     expect(oldClient.provider.isSynced).toBe(true);
     expect(oldClient.provider.isAuthenticated).toBe(true);
 
+    const reported: ContentMove[] = [];
+    const stopListening = onContentMoved((moves) => reported.push(...moves));
     renameSync(join(server.contentDir, `${OLD_DOC}.md`), join(server.contentDir, `${NEW_DOC}.md`));
     await rereadFromDisk(server);
 
     await pollUntil(async () => (await getHeadings(server.port, NEW_DOC)).status === 200, 30_000);
     await pollUntil(async () => closeEvents.length > 0, 20_000, 100, 'a server-driven close');
+    stopListening();
+    expect(reported).toEqual([{ kind: 'page', from: OLD_DOC, to: NEW_DOC }]);
 
     const first = closeEvents[0];
     expect(first.event?.reason).toBeTruthy();

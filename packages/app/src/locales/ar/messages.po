@@ -886,6 +886,9 @@ msgstr "إضافة وسم"
 msgid "Add the next matching source selection."
 msgstr "أضف تحديد المصدر المطابق التالي."
 
+msgid "Add to favorites"
+msgstr "إضافة إلى المفضلة"
+
 msgid "Add value"
 msgstr "إضافة قيمة"
 
@@ -894,6 +897,9 @@ msgstr ""
 
 msgid "Added"
 msgstr "أُضيف"
+
+msgid "Added to favorites"
+msgstr "تمت الإضافة إلى المفضلة"
 
 msgid "Admiral"
 msgstr ""
@@ -1878,6 +1884,9 @@ msgstr "تعذّر حفظ تفضيل المزامنة: {detail}"
 
 msgid "Could not save the folder icon. Try again."
 msgstr "تعذّر حفظ أيقونة المجلد. حاول مرة أخرى."
+
+msgid "Could not save your favorites"
+msgstr "تعذّر حفظ مفضلتك"
 
 msgid "Could not start creating a new item"
 msgstr "تعذّر بدء إنشاء عنصر جديد"
@@ -2984,6 +2993,9 @@ msgstr "فشل رفع الملف"
 msgid "Fastest, cheapest"
 msgstr ""
 
+msgid "Favorites"
+msgstr "المفضلة"
+
 msgid "Fenced code block with monospace text."
 msgstr "كتلة كود محصورة بنص أحادي التباعد."
 
@@ -3043,6 +3055,9 @@ msgstr "اسم الملف"
 
 msgid "Files"
 msgstr "الملفات"
+
+msgid "Files and favorites"
+msgstr "الملفات والمفضلة"
 
 msgid "Files sidebar"
 msgstr "الشريط الجانبي للملفات"
@@ -4368,6 +4383,9 @@ msgstr "لم تتم إضافة أي مضيف Enterprise. يُعامَل github.c
 msgid "No excerpt"
 msgstr "لا يوجد مقتطف"
 
+msgid "No favorites yet"
+msgstr "لا توجد عناصر مفضلة بعد"
+
 msgid "No file or folder selected"
 msgstr "لم يُحدَّد ملف أو مجلد"
 
@@ -4722,6 +4740,9 @@ msgstr ""
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "افتح <0><1>{verificationUri}</1><2/></0> وأدخل هذا الرمز:"
 
+msgid "Open a page or folder and click its star to keep it here."
+msgstr "افتح صفحة أو مجلدًا وانقر على نجمته للاحتفاظ به هنا."
+
 msgid "Open a project to edit."
 msgstr "افتح مشروعًا للتحرير."
 
@@ -4850,6 +4871,9 @@ msgstr ""
 
 msgid "Opens in a new tab"
 msgstr "يفتح في تبويب جديد"
+
+msgid "Options for {name}"
+msgstr "خيارات {name}"
 
 msgid "or create a new file <0/>"
 msgstr "أو أنشئ ملفًا جديدًا <0/>"
@@ -5442,6 +5466,9 @@ msgstr "فشلت الإزالة: {error}"
 msgid "Remove field {field}"
 msgstr "إزالة الحقل {field}"
 
+msgid "Remove from favorites"
+msgstr "إزالة من المفضلة"
+
 msgid "Remove from recent projects"
 msgstr "الإزالة من المشاريع الحديثة"
 
@@ -5471,6 +5498,9 @@ msgstr ""
 
 msgid "Removed"
 msgstr "أُزيل"
+
+msgid "Removed from favorites"
+msgstr "تمت الإزالة من المفضلة"
 
 msgid "Rename"
 msgstr "إعادة تسمية"
@@ -6227,6 +6257,9 @@ msgstr ""
 
 msgid "Sort ({count})"
 msgstr ""
+
+msgid "Sort all A to Z"
+msgstr "ترتيب الكل أبجديًا"
 
 msgid "Sort by"
 msgstr ""
@@ -7596,6 +7629,9 @@ msgstr "ليست لديك صلاحية الدفع إلى هذا المستودع
 
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
+
+msgid "You have too many favorites. Remove one first."
+msgstr "لديك عدد كبير جدًا من العناصر المفضلة. أزل عنصرًا أولًا."
 
 msgid "You left {comments} and {suggestions}. They are already visible to {author}."
 msgstr "تركت {comments} و{suggestions}. ويمكن لـ {author} رؤيتها بالفعل."

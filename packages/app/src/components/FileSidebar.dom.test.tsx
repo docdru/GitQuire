@@ -10,8 +10,10 @@ import {
 } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { resetFavorites } from '@/lib/gitquire/favorites';
 import { getTreeView, resetTreeView } from '@/lib/gitquire/tree-view-store';
 import { formatShortcut } from '@/lib/keyboard-shortcuts';
+import { emitLocalMenuAction } from '@/lib/local-menu-action-bus';
 import { renderLinguiTemplate } from '@/test-utils/lingui-mock';
 import { expectVisualClassTokens } from '@/test-utils/visual-contract';
 
@@ -168,6 +170,10 @@ vi.doMock('@/components/FileTree', () => ({
     }, [ref]);
     return <div data-testid="file-tree-stub" />;
   },
+}));
+
+vi.doMock('@/gitquire-favorites/FavoritesList', () => ({
+  FavoritesList: () => <div data-testid="favorites-stub" />,
 }));
 
 vi.doMock('@/components/ConflictsSection', () => ({
@@ -392,6 +398,7 @@ describe('FileSidebar runtime behavior', () => {
     folderState = { folderCount: 2, expandedCount: 1 };
     hasTemplates = true;
     resetTreeView();
+    resetFavorites();
     toastSuccesses = [];
     toastErrors = [];
     toastInfos = [];
@@ -441,6 +448,36 @@ describe('FileSidebar runtime behavior', () => {
       expect(screen.queryByText('Project switcher')).toBeNull();
     });
   }
+
+  test('has no tabs while favorites are off', async () => {
+    await renderSidebar();
+    expect(screen.queryByRole('tab')).toBeNull();
+    expect(screen.queryByRole('tabpanel')).toBeNull();
+  });
+
+  test('switches to favorites, remembers it, and returns to the tree to create a file', async () => {
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(
+      async () => new Response(JSON.stringify({ enabled: true, favorites: [] })),
+    ) as typeof fetch;
+    try {
+      const user = userEvent.setup();
+      await renderSidebar();
+      const tree = screen.getByTestId('file-tree-stub');
+      await user.click(await screen.findByRole('tab', { name: 'Favorites' }));
+      expect(screen.getByTestId('favorites-stub')).toBeTruthy();
+      expect(screen.getByTestId('file-tree-stub')).toBe(tree);
+      resetFavorites();
+      expect(screen.getByRole('tab', { name: 'Favorites' }).ariaSelected).toBe('true');
+
+      act(() => emitLocalMenuAction('new-doc'));
+      expect(screen.getByRole('tab', { name: 'Files' }).ariaSelected).toBe('true');
+      expect(treeCalls.startCreating).toHaveBeenCalledWith('file', 'docs');
+      expect(screen.queryByTestId('favorites-stub')).toBeNull();
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
 
   test('the toolbar holds the tree options and one menu for everything new', async () => {
     const user = userEvent.setup();

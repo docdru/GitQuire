@@ -118,6 +118,7 @@ const LIVE_ONLY_PATHS = new Set([
   '/api/gitquire/mentions/email',
   '/api/gitquire/mentions/email/confirm',
   '/api/gitquire/me/settings',
+  '/api/gitquire/favorites',
   '/api/gitquire/repository',
   '/api/gitquire/branches',
   '/api/gitquire/pulls',

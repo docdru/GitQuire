@@ -18,6 +18,7 @@ import {
   GIT_LINK_REWRITES_COMBINED_SUBJECT,
   GIT_PAGE_RENAMES_COMBINED_SUBJECT,
   type GitMoveLinkRewriter,
+  listGitContentMoves,
   parseRawDiff,
 } from './git-heading-renames.ts';
 
@@ -273,6 +274,32 @@ describe('parseRawDiff', () => {
         { fromDocName: 'b', toDocName: 'c' },
       ],
     });
+  });
+});
+
+describe('listGitContentMoves', () => {
+  test('lists moved pages by name and other files by path, inside the content folder', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'gq-git-content-moves-'));
+    roots.push(dir);
+    git(['init', '--quiet', '--initial-branch=main'], dir);
+    write(dir, 'docs/notes/a.md', GUIDE);
+    write(dir, 'docs/photos/one.png', 'pixels of the first picture\n');
+    write(dir, 'docs/kept.md', '# Kept\n');
+    git(['add', '-A'], dir);
+    git(['commit', '--quiet', '-m', 'one'], dir);
+    const oldHead = git(['rev-parse', 'HEAD'], dir);
+    git(['mv', 'docs/notes', 'docs/archive'], dir);
+    git(['mv', 'docs/photos', 'docs/pictures'], dir);
+    write(dir, 'docs/kept.md', '# Kept and edited\n');
+    git(['add', '-A'], dir);
+    git(['commit', '--quiet', '-m', 'two'], dir);
+    const newHead = git(['rev-parse', 'HEAD'], dir);
+
+    expect(await listGitContentMoves(join(dir, 'docs'), oldHead, newHead)).toEqual([
+      { kind: 'page', from: 'notes/a', to: 'archive/a' },
+      { kind: 'file', from: 'photos/one.png', to: 'pictures/one.png' },
+    ]);
+    expect(await listGitContentMoves(dir, newHead, newHead)).toEqual([]);
   });
 });
 

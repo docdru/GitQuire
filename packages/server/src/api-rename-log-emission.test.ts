@@ -19,6 +19,7 @@ import { BacklinkIndex } from './backlink-index.ts';
 import { recordContributor, swapContributors } from './contributor-tracker.ts';
 import { _resetDocExtensionsForTests } from './doc-extensions.ts';
 import type { FileIndexEntry } from './file-watcher.ts';
+import { type ContentMove, onContentMoved } from './gitquire/content-moves.ts';
 import { loadRenameLogIndex, type RenameLogEntry, resetRenameLogIndexCache } from './rename-log.ts';
 import { initShadowRepo, type ShadowRef } from './shadow-repo.ts';
 import { simpleGit } from './simple-git-client.ts';
@@ -281,5 +282,26 @@ describe('rename log emission inside withManagedRenameRecovery (US-006)', () => 
     const raw = readFileSync(path, 'utf-8');
     expect(raw.endsWith('\n')).toBe(true);
     expect(raw.split('\n').filter((l) => l.length > 0)).toHaveLength(1);
+  });
+});
+
+describe('POST /api/rename-path — reported moves', () => {
+  test('reports a renamed page by name and a renamed folder as one move', async () => {
+    mkdirSync(resolve(contentDir, 'team'), { recursive: true });
+    writeFileSync(resolve(contentDir, 'plan.md'), '# plan\n');
+    writeFileSync(resolve(contentDir, 'team/one.md'), '# one\n');
+    writeFileSync(resolve(contentDir, 'team/two.md'), '# two\n');
+    const reported: ContentMove[] = [];
+    const stop = onContentMoved((moves) => reported.push(...moves));
+    try {
+      await callRename({ kind: 'file', fromPath: 'plan', toPath: 'roadmap' });
+      await callRename({ kind: 'folder', fromPath: 'team', toPath: 'people' });
+    } finally {
+      stop();
+    }
+    expect(reported).toEqual([
+      { kind: 'page', from: 'plan', to: 'roadmap' },
+      { kind: 'folder', from: 'team', to: 'people' },
+    ]);
   });
 });

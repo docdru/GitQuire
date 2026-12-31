@@ -103,6 +103,7 @@ function buildFolderIndex(contentDir: string): ReadonlyMap<string, FolderIndexEn
         modified: stat.mtime.toISOString(),
         canonicalPath: fullPath,
         inode: statIdentity,
+        born: '1',
       });
       walk(fullPath);
     }
@@ -3063,6 +3064,7 @@ describe('file operation API routes', () => {
           modified: '2026-01-01T00:00:00.000Z',
           canonicalPath: join(dir, 'empty'),
           inode: '0:1',
+          born: '1',
         },
       ],
     ]);

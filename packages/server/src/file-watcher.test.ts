@@ -8,7 +8,7 @@ import {
   unlinkSync,
   writeFileSync,
 } from 'node:fs';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rename, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { statMtime } from '@gitquire/core/server';
@@ -1502,6 +1502,54 @@ describe('file-watcher ContentFilter refcount hooks', () => {
     expect(collected).toContainEqual(
       expect.objectContaining({ kind: 'folder-delete', relativePath: 'notes' }),
     );
+  });
+
+  test('a folder created in place of a moved one names where it came from', async () => {
+    const folderIndex = new Map();
+    let collected: DiskEvent[] = [];
+    const handle = (events: Array<{ type: 'create' | 'delete'; path: string }>) => {
+      collected = [];
+      return handleRawEvents(
+        events,
+        contentDir,
+        undefined,
+        new Map(),
+        folderIndex,
+        async (event) => {
+          collected.push(event);
+        },
+      );
+    };
+    const oldDir = resolve(contentDir, 'old');
+    const newDir = resolve(contentDir, 'new');
+    const otherDir = resolve(contentDir, 'other');
+    mkdirSync(oldDir);
+    await handle([{ type: 'create', path: oldDir }]);
+    expect(collected).toEqual([{ kind: 'folder-create', path: oldDir, relativePath: 'old' }]);
+
+    await rename(oldDir, newDir);
+    await handle([
+      { type: 'create', path: newDir },
+      { type: 'delete', path: oldDir },
+    ]);
+    expect(collected).toContainEqual({
+      kind: 'folder-create',
+      path: newDir,
+      relativePath: 'new',
+      movedFrom: 'old',
+    });
+
+    await rm(newDir, { recursive: true });
+    mkdirSync(otherDir);
+    await handle([
+      { type: 'delete', path: newDir },
+      { type: 'create', path: otherDir },
+    ]);
+    expect(collected).toContainEqual({
+      kind: 'folder-create',
+      path: otherDir,
+      relativePath: 'other',
+    });
   });
 
   test('a collapsed folder delete synthesizes deletes for indexed descendants', async () => {
