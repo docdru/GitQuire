@@ -142,8 +142,23 @@ export async function expectActiveEditorTab(
   }
 }
 
+export async function openNewMenu(page: Page): Promise<Locator> {
+  await page
+    .getByTestId('sidebar-toolbar')
+    .getByRole('button', { name: 'New', exact: true })
+    .click();
+  const menu = page.getByTestId('new-item-menu');
+  await expect(menu).toBeVisible();
+  return menu;
+}
+
+export async function pickFromNewMenu(page: Page, item: 'New file' | 'New folder'): Promise<void> {
+  const menu = await openNewMenu(page);
+  await menu.getByRole('menuitem', { name: new RegExp(`^${item}`) }).click();
+}
+
 export async function createFolderViaSidebar(page: Page, name: string): Promise<void> {
-  await page.getByRole('button', { name: 'New folder', exact: true }).click();
+  await pickFromNewMenu(page, 'New folder');
   const input = page.getByRole('textbox', { name: /rename New Folder/i });
   await expect(input).toBeVisible({ timeout: CREATE_CONVERGED_TIMEOUT });
   await input.fill(name);
@@ -157,7 +172,7 @@ export async function createFolderViaSidebar(page: Page, name: string): Promise<
 }
 
 export async function createFileViaSidebar(page: Page, name: string): Promise<void> {
-  await page.getByRole('button', { name: 'New file', exact: true }).click();
+  await pickFromNewMenu(page, 'New file');
   const input = page.getByRole('textbox', { name: /rename Untitled\.md/i });
   await expect(input).toBeVisible({ timeout: CREATE_CONVERGED_TIMEOUT });
   await input.fill(name);

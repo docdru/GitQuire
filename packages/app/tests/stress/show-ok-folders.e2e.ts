@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { expect, test } from './_helpers';
+import { expect, pickFromNewMenu, test } from './_helpers';
 
 function uniqueStamp(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -165,7 +165,7 @@ test('an activated .gitquire folder row never becomes a mutation target — crea
   await folderRow(page, '.gitquire').click();
   await fileRow(page, `${probeDocBase}.md`).waitFor({ state: 'visible', timeout: 15_000 });
 
-  await page.getByRole('button', { name: 'New file', exact: true }).click();
+  await pickFromNewMenu(page, 'New file');
   const renameInput = page.getByRole('textbox', { name: /rename Untitled/i });
   await expect(renameInput).toBeVisible({ timeout: 10_000 });
   await renameInput.fill(createdDoc);
