@@ -1,12 +1,19 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { GQ_DIR, LEGACY_SKILL_STORE_ROOT, pathspecArgs, toPathspec } from '@gitquire/core';
+import {
+  GQ_DIR,
+  isSharedFolderFile,
+  LEGACY_SKILL_STORE_ROOT,
+  pathspecArgs,
+  SERVER_FILE_EXCLUDE_RULES,
+  toPathspec,
+} from '@gitquire/core';
 import { discoverGitRepository } from '@gitquire/core/git-repository';
 
 const GQ_IGNORE_FILENAME = '.okignore';
 
-const GQ_CARVE_CHILDREN = `**/${GQ_DIR}/*`;
+const [GQ_CARVE_CHILDREN, ...GQ_CARVE_FOLDER_FILES] = SERVER_FILE_EXCLUDE_RULES;
 const GQ_CARVE_SKILLS_REINCLUDE = `!**/${LEGACY_SKILL_STORE_ROOT}/`;
 
 export type ExcludeWriteResult =
@@ -50,7 +57,7 @@ export function addOkPathsToGitExclude(
   const appended: string[] = [];
   const alreadyPresent: string[] = [];
   for (const p of paths) {
-    if (hasAnyVariant(presentVariants, p)) {
+    if (hasAnyVariant(presentVariants, p) || isCarvedOut(presentVariants, p)) {
       alreadyPresent.push(p);
     } else {
       appended.push(p);
@@ -88,7 +95,7 @@ export function removeOkPathsFromGitExclude(
   for (const set of variantsByPath) {
     for (const v of set) allVariants.add(v);
   }
-  allVariants.add(GQ_CARVE_CHILDREN);
+  for (const rule of SERVER_FILE_EXCLUDE_RULES) allVariants.add(rule);
   allVariants.add(GQ_CARVE_SKILLS_REINCLUDE);
 
   let before: string;
@@ -164,7 +171,8 @@ export function getExcludedOkPaths(projectRoot: string): readonly string[] {
   const present = collectPresentVariants(content);
   const reported = getOkArtifactPaths(projectRoot).filter((p) => hasAnyVariant(present, p));
   const orphans = [...present].filter(
-    (line) => line === GQ_CARVE_CHILDREN || line === GQ_CARVE_SKILLS_REINCLUDE,
+    (line) =>
+      line === GQ_CARVE_SKILLS_REINCLUDE || SERVER_FILE_EXCLUDE_RULES.some((rule) => rule === line),
   );
   return [...reported, ...orphans];
 }
@@ -177,6 +185,10 @@ export function probeTrackedOkPaths(
   for (const p of paths) {
     const abs = resolve(projectRoot, p);
     if (!existsSync(abs)) continue;
+    if (p === `${GQ_DIR}/`) {
+      tracked.push(...trackedServerFiles(projectRoot));
+      continue;
+    }
     try {
       execFileSync('git', ['ls-files', '--error-unmatch', ...pathspecArgs([p])], {
         cwd: projectRoot,
@@ -186,6 +198,25 @@ export function probeTrackedOkPaths(
     } catch {}
   }
   return { tracked };
+}
+
+function trackedServerFiles(projectRoot: string): string[] {
+  const dir = `${GQ_DIR}/`;
+  let files: string[];
+  try {
+    files = execFileSync('git', ['ls-files', '-z', ...pathspecArgs([dir])], {
+      cwd: projectRoot,
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+      .split('\0')
+      .filter((file) => file !== '');
+  } catch {
+    return [];
+  }
+  const serverFiles = files.filter((file) => !isSharedFolderFile(file.slice(dir.length)));
+  if (serverFiles.length === 0) return [];
+  return serverFiles.length === files.length ? [dir] : serverFiles;
 }
 
 const SHELL_AND_PATHSPEC_SAFE = /^[\w.\-/]+$/;
@@ -260,6 +291,14 @@ function hasAnyVariant(presentVariants: Set<string>, path: string): boolean {
     if (presentVariants.has(v)) return true;
   }
   return false;
+}
+
+function isCarvedOut(present: Set<string>, path: string): boolean {
+  return (
+    path === `${GQ_DIR}/` &&
+    present.has(GQ_CARVE_CHILDREN) &&
+    GQ_CARVE_FOLDER_FILES.every((rule) => present.has(rule))
+  );
 }
 
 function collectPresentVariants(excludeFileContent: string): Set<string> {

@@ -32,6 +32,17 @@ export function detectFmRegion(ytextSnapshot: string): FmRegion {
   return { fenced: match[0], body: ytextSnapshot.slice(match[0].length) };
 }
 
+const LEADING_BLANK_RE = /^\uFEFF?(?:[ \t]*\r?\n)*/;
+
+export function detectFmRegionForEdit(ytextSnapshot: string): FmRegion {
+  const region = detectFmRegion(ytextSnapshot);
+  if (region.fenced !== '') return region;
+  const displaced = detectFmRegion(ytextSnapshot.replace(LEADING_BLANK_RE, ''));
+  if (displaced.fenced === '') return region;
+  const { map } = parseFencedFmRegion(displaced.fenced);
+  return map !== null && Object.keys(map).length > 0 ? displaced : region;
+}
+
 export type ParsedFmRegion =
   | { doc: Document; map: FrontmatterMap; parseError?: never }
   | { doc: Document; map: null; parseError: string };

@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -35,6 +35,7 @@ describe('resumeCheckout', () => {
       runGitSync(['commit', '--allow-empty', '--no-gpg-sign', '-m', 'first'], dir, IDENTITY);
     }
     mkdirSync(join(dir, '.gitquire'));
+    writeFileSync(join(dir, '.gitquire', 'config.yml'), '');
   }
 
   const originUrl = () => runGitSync(['config', '--get', 'remote.origin.url'], dir).trim();

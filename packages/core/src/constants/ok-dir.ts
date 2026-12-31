@@ -59,3 +59,19 @@ export function posixOkManagedBinDir(
 export function okUserHomeDisplayPath(...segments: string[]): string {
   return userHomeDisplayPath(currentDesktopProduct(), ...segments);
 }
+
+export const SERVER_FILE_EXCLUDE_RULES = [
+  `**/${GQ_DIR}/*`,
+  `!**/${GQ_DIR}/frontmatter.yml`,
+  `!**/${GQ_DIR}/templates/`,
+  `**/${GQ_DIR}/templates/*`,
+  `!**/${GQ_DIR}/templates/*.md`,
+  `**/${GQ_DIR}/templates/.*`,
+  `**/${GQ_DIR}/templates/*/`,
+] as const;
+
+const TEMPLATE_FILE = /^templates\/[^/.][^/]*\.md$/;
+
+export function isSharedFolderFile(pathInGqDir: string): boolean {
+  return pathInGqDir === 'frontmatter.yml' || TEMPLATE_FILE.test(pathInGqDir);
+}

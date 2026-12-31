@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { type EntryType, pathspecArgs, type TimelineEntry } from '@gitquire/core';
+import { type EntryType, hasParentSegment, pathspecArgs, type TimelineEntry } from '@gitquire/core';
 import {
   isSurfacedCheckpointKind,
   parseCheckpoint,
@@ -289,7 +289,7 @@ export async function getDocumentHistory(
     return EMPTY;
   }
 
-  if (query.docName && (query.docName.includes('..') || query.docName.includes('\0'))) {
+  if (query.docName && (hasParentSegment(query.docName) || query.docName.includes('\0'))) {
     return EMPTY;
   }
 
@@ -667,7 +667,7 @@ export async function getFolderTimeline(
   options?: { branch?: string; limit?: number; offset?: number },
 ): Promise<HistoryResult> {
   if (!existsSync(shadow.workTree) || !existsSync(shadow.gitDir)) return EMPTY;
-  if (folderRel.includes('..') || folderRel.includes('\0')) return EMPTY;
+  if (hasParentSegment(folderRel) || folderRel.includes('\0')) return EMPTY;
 
   const branch = options?.branch ?? 'main';
   const limit = Math.max(1, options?.limit ?? 50);

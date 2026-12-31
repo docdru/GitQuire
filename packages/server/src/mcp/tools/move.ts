@@ -1,5 +1,6 @@
 import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { hasParentSegment } from '@gitquire/core';
 import { z } from 'zod';
 import { SUPPORTED_DOC_EXTENSIONS } from '../../doc-extensions.ts';
 import type { AgentIdentity } from '../agent-identity.ts';
@@ -97,7 +98,7 @@ function parseRenamedAssets(value: unknown): RenamedAsset[] {
 function isValidFolderPath(path: string): boolean {
   if (typeof path !== 'string' || path.length === 0) return false;
   if (path.startsWith('/') || path.endsWith('/')) return false;
-  if (path.includes('..')) return false;
+  if (hasParentSegment(path)) return false;
   return true;
 }
 

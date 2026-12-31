@@ -1716,3 +1716,44 @@ describe('POST /api/frontmatter-patch — nested value acceptance (PRD-6947)', (
     }
   });
 });
+
+describe('POST /api/frontmatter-patch — a block below blank lines', () => {
+  async function patched(source: string, patch: Record<string, unknown>): Promise<string> {
+    const { contentDir, hocuspocus, sessionManager, cleanup } = setup();
+    try {
+      const session = await sessionManager.getSession('test-doc');
+      session.dc.document.transact(() => {
+        session.dc.document.getText('source').insert(0, source);
+      }, AGENT_WRITE_ORIGIN);
+      const response = await callApi(
+        hocuspocus,
+        sessionManager,
+        contentDir,
+        '/api/frontmatter-patch',
+        { docName: 'test-doc', patch },
+      );
+      expect(response.status).toBe(200);
+      return session.dc.document.getText('source').toString();
+    } finally {
+      await cleanup();
+    }
+  }
+
+  test.each([
+    ['an empty line', '\n'],
+    ['several blank lines', ' \n\n'],
+    ['a byte order mark', '\uFEFF'],
+  ])('merges into the block after %s', async (_label, lead) => {
+    expect(
+      await patched(`${lead}---\naliases: []\n---\nText of the page\n`, {
+        type: 'book',
+        status: 'Done',
+      }),
+    ).toBe('---\naliases: []\ntype: book\nstatus: Done\n---\nText of the page\n');
+  });
+
+  test('keeps thematic breaks that hold no properties', async () => {
+    const body = '\n---\nJust a sentence\n---\n';
+    expect(await patched(body, { type: 'book' })).toBe(`---\ntype: book\n---\n${body}`);
+  });
+});

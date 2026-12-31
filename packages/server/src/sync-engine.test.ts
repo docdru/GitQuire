@@ -28,6 +28,7 @@ import type {
   DetectGhFn,
   PushPermission,
 } from './github-permissions.ts';
+import { shareFolderFiles } from './gitquire/repo-bootstrap.ts';
 import { getLogger } from './logger.ts';
 import { createSyncCredentialConfigResolver } from './share/git-context.ts';
 import { declareGitHubHosts, useIsolatedHome } from './share/git-host-declarations.test-helper.ts';
@@ -3118,6 +3119,35 @@ describe('SyncEngine push cycle stages shareable .gitquire artifacts (sync scope
     }
   });
 
+  test('pushes templates and folder properties of a wiki that keeps its settings on the server', async () => {
+    const { git } = await initSharedRepoWithBareRemote();
+    writeFileSync(join(projectDir, '.git', 'info', 'exclude'), '.gitquire/\n.okignore\n');
+    mkdirSync(join(projectDir, '.gitquire', 'templates'), { recursive: true });
+    mkdirSync(join(projectDir, '.gitquire', 'local'), { recursive: true });
+    mkdirSync(join(projectDir, 'docs', '.gitquire', 'templates'), { recursive: true });
+    writeFileSync(join(projectDir, '.gitquire', 'config.yml'), 'content:\n  dir: .\n');
+    writeFileSync(join(projectDir, '.gitquire', 'local', 'state.json'), '{}');
+    writeFileSync(join(projectDir, '.gitquire', 'templates', 'meeting.md'), '# Meeting\n');
+    writeFileSync(join(projectDir, 'docs', '.gitquire', 'templates', 'article.md'), '# Article\n');
+    writeFileSync(join(projectDir, 'docs', '.gitquire', 'frontmatter.yml'), 'icon: book\n');
+    shareFolderFiles(projectDir);
+
+    const engine = makeShareableEngine();
+    try {
+      await engine.start();
+      await engine.trigger('push');
+
+      const pushed = await listNames(git, ['ls-tree', '-r', '--name-only', 'origin/main']);
+      expect(pushed.filter((path) => path.includes('.gitquire/')).sort()).toEqual([
+        '.gitquire/templates/meeting.md',
+        'docs/.gitquire/frontmatter.yml',
+        'docs/.gitquire/templates/article.md',
+      ]);
+    } finally {
+      await engine.destroy();
+    }
+  });
+
   test('stages, updates, and deletes files in a doc-relative attachment folder without a sibling doc', async () => {
     const { git } = await initSharedRepoWithBareRemote();
     mkdirSync(join(projectDir, 'assets'), { recursive: true });
@@ -3183,6 +3213,37 @@ describe('SyncEngine push cycle stages shareable .gitquire artifacts (sync scope
       expect((await git.revparse(['origin/main'])).trim()).toBe(
         (await git.revparse(['HEAD'])).trim(),
       );
+    } finally {
+      await engine.destroy();
+    }
+  });
+
+  test('commits an image renamed in a folder without pages, and nothing else there', async () => {
+    const { git } = await initSharedRepoWithBareRemote();
+    mkdirSync(join(projectDir, 'media'), { recursive: true });
+    writeFileSync(join(projectDir, 'media', 'old%3A1.jpg'), 'image');
+    writeFileSync(join(projectDir, 'media', 'other.jpg'), 'other-v1');
+    await git.raw(['add', '-A']);
+    await git.commit('add images');
+    await git.push(['origin', 'main']);
+
+    const engine = makeShareableEngine();
+    try {
+      await engine.start();
+      await git.raw(['mv', '--', 'media/old%3A1.jpg', 'media/new-1.jpg']);
+      writeFileSync(join(projectDir, 'media', 'other.jpg'), 'other-local');
+      writeFileSync(join(projectDir, 'media', 'untracked.jpg'), 'untracked');
+      writeFileSync(join(projectDir, 'README.md'), '![](media/new-1.jpg)\n');
+      await engine.trigger('push');
+
+      expect(engine.getStatus().pushError).toBeUndefined();
+      const pushed = await listNames(git, ['ls-tree', '-r', '--name-only', 'origin/main']);
+      expect(pushed).toContain('media/new-1.jpg');
+      expect(pushed).not.toContain('media/old%3A1.jpg');
+      expect(pushed).not.toContain('media/untracked.jpg');
+      expect(await git.raw(['show', 'origin/main:media/other.jpg'])).toBe('other-v1');
+      expect(await git.raw(['show', 'origin/main:README.md'])).toBe('![](media/new-1.jpg)\n');
+      expect(await listNames(git, ['diff', '--cached', '--name-only'])).toEqual([]);
     } finally {
       await engine.destroy();
     }

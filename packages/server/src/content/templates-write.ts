@@ -10,6 +10,7 @@ import {
 import { isAbsolute, join, normalize, resolve, sep } from 'node:path';
 import {
   composeTemplateFile,
+  hasParentSegment,
   stripFrontmatter,
   TEMPLATE_IDENTITY_KEY,
   TEMPLATE_NAME_REGEX,
@@ -345,12 +346,12 @@ function validateInputs(
     .replace(/^\/+/, '')
     .replace(/\/+$/, '')
     .replace(/^\.$/, '');
-  if (folderNormalized.includes('..')) {
+  if (hasParentSegment(folderNormalized)) {
     return {
       ok: false,
       error: {
         code: 'PATH_TRAVERSAL',
-        message: `Folder path may not contain "..": ${JSON.stringify(folder)}`,
+        message: `Folder path may not contain a ".." segment: ${JSON.stringify(folder)}`,
       },
     };
   }

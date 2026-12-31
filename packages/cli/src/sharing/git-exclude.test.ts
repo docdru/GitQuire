@@ -1,13 +1,14 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { GQ_DIR } from '@gitquire/core';
+import { GQ_DIR, SERVER_FILE_EXCLUDE_RULES } from '@gitquire/core';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { configureTestGitRepository } from '../../../../test-support/configure-git-fixture.test-helper.ts';
 import {
   addOkPathsToGitExclude,
   formatTrackedRemediation,
+  getExcludedOkPaths,
   getOkArtifactPaths,
   probeTrackedOkPaths,
   readSharingMode,
@@ -525,8 +526,9 @@ describe('shared -> local-only transition with tracked shareable .gitquire artif
     const result = addOkPathsToGitExclude(dir, getOkArtifactPaths(dir));
     expect(result.kind).toBe('refused-tracked');
     if (result.kind !== 'refused-tracked') throw new Error('unreachable');
-    expect(result.tracked).toEqual(['.gitquire/']);
-    expect(result.remediation).toContain('git rm --cached -r -- .gitquire');
+    expect(result.tracked).toEqual(['.gitquire/config.yml', '.gitquire/schemas/lint.json']);
+    expect(result.remediation).toContain('git rm --cached -- .gitquire/config.yml');
+    expect(result.remediation).not.toContain('templates');
     expect(result.remediation).toContain('your teammates will see a deletion on their next pull');
     expect(readExclude(dir)).toBe('');
     expect(readSharingMode(dir)).toBe('shared');
@@ -579,5 +581,72 @@ describe('legacy skills carve-out spelling (recognition only)', () => {
     expect(content).not.toContain('**/.gitquire/*');
     expect(content).not.toContain('!**/.gitquire/skills/');
     expect(readSharingMode(dir)).toBe('shared');
+  });
+});
+
+describe('rules that keep server files out of git and share folder files', () => {
+  const rules = `${SERVER_FILE_EXCLUDE_RULES.join('\n')}\n.okignore\n`;
+  let dir: string;
+  beforeEach(() => {
+    dir = uniqueDir('folder-files-test');
+    initGitRepo(dir);
+    mkdirSync(join(dir, GQ_DIR), { recursive: true });
+    writeFileSync(join(dir, GQ_DIR, 'config.yml'), '');
+  });
+  afterEach(() => {
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  function ignored(path: string): boolean {
+    return spawnSync('git', ['check-ignore', '-q', '--', path], { cwd: dir }).status === 0;
+  }
+
+  it('are reported as local-only and removed completely by share', () => {
+    writeExclude(dir, `# mine\n${rules}`);
+    expect(readSharingMode(dir)).toBe('local-only');
+    expect(getExcludedOkPaths(dir)).toEqual(['.okignore', ...SERVER_FILE_EXCLUDE_RULES]);
+    expect(ignored('.gitquire/config.yml')).toBe(true);
+
+    removeOkPathsFromGitExclude(dir, getOkArtifactPaths(dir));
+
+    expect(readExclude(dir)).toBe('# mine\n');
+    expect(readSharingMode(dir)).toBe('shared');
+    expect(ignored('.gitquire/config.yml')).toBe(false);
+
+    addOkPathsToGitExclude(dir, getOkArtifactPaths(dir));
+    expect(readSharingMode(dir)).toBe('local-only');
+    expect(ignored('.gitquire/config.yml')).toBe(true);
+  });
+
+  it('are kept by unshare', () => {
+    writeExclude(dir, rules);
+    addOkPathsToGitExclude(dir, getOkArtifactPaths(dir));
+    expect(readExclude(dir)).toBe(rules);
+    expect(ignored('docs/.gitquire/templates/a.md')).toBe(false);
+    expect(ignored('docs/.gitquire/config.yml')).toBe(true);
+  });
+
+  function track(...paths: string[]): void {
+    for (const path of paths) {
+      mkdirSync(join(dir, path, '..'), { recursive: true });
+      writeFileSync(join(dir, path), 'x');
+    }
+    execFileSync('git', ['add', '-f', '--', ...paths], { cwd: dir });
+  }
+
+  it('are kept by unshare when a template is already committed', () => {
+    writeExclude(dir, rules);
+    track('.gitquire/templates/book.md', '.gitquire/frontmatter.yml');
+    expect(addOkPathsToGitExclude(dir, getOkArtifactPaths(dir)).kind).toBe('updated');
+    expect(readExclude(dir)).toBe(rules);
+  });
+
+  it('name only the server files to untrack, not the shared templates', () => {
+    writeExclude(dir, '');
+    track('.gitquire/templates/book.md', '.gitquire/config.yml');
+    const result = addOkPathsToGitExclude(dir, getOkArtifactPaths(dir));
+    if (result.kind !== 'refused-tracked') throw new Error(result.kind);
+    expect(result.tracked).toEqual(['.gitquire/config.yml']);
+    expect(result.remediation).toContain('git rm --cached -- .gitquire/config.yml');
   });
 });

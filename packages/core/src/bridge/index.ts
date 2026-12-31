@@ -55,6 +55,7 @@ export {
   applyRenameToFm,
   applyReorderToFm,
   detectFmRegion,
+  detectFmRegionForEdit,
   type FmEditError,
   type FmEditResult,
   MAX_FM_REGION_BYTES,

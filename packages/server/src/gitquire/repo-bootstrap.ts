@@ -9,6 +9,7 @@ import {
 } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
+import { GQ_DIR, SERVER_FILE_EXCLUDE_RULES } from '@gitquire/core';
 import type { DoorSyncConfig } from './door-token.ts';
 import type { GitHubAppClient, GitHubAppConfig } from './github-app.ts';
 import { assertNoCommittedLocalLink, refuseServerFileLinks } from './server-file-links.ts';
@@ -100,6 +101,28 @@ export async function bootstrapRepository(
   return { action: 'cloned', branch };
 }
 
+const HIDDEN_FOLDER_RULES = new Set([GQ_DIR, `${GQ_DIR}/`].flatMap((rule) => [rule, `/${rule}`]));
+
+export function shareFolderFiles(dir: string, options: { newCopy?: boolean } = {}): void {
+  const file = join(dir, '.git', 'info', 'exclude');
+  const current = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  const lines = current.split('\n');
+  const present = new Set(lines.map((line) => line.trim()));
+  const hidesFolders = [...HIDDEN_FOLDER_RULES].some((rule) => present.has(rule));
+  const hidesChildren = present.has(SERVER_FILE_EXCLUDE_RULES[0]);
+  if (!hidesFolders && !hidesChildren && options.newCopy !== true) return;
+  if (!hidesFolders && SERVER_FILE_EXCLUDE_RULES.every((rule) => present.has(rule))) return;
+  const own = new Set<string>([...HIDDEN_FOLDER_RULES, ...SERVER_FILE_EXCLUDE_RULES]);
+  const kept = lines.filter((line) => !own.has(line.trim()));
+  if (kept.at(-1) === '') kept.pop();
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${[...kept, ...SERVER_FILE_EXCLUDE_RULES].join('\n')}\n`);
+}
+
+export function isWikiSetUp(dir: string): boolean {
+  return existsSync(join(dir, '.gitquire', 'config.yml'));
+}
+
 export function ensureAutoSyncMode(dir: string): 'written' | 'kept' {
   assertNoCommittedLocalLink(dir);
   const file = join(dir, '.gitquire', 'local', 'config.yml');
@@ -126,13 +149,14 @@ export async function resumeCheckout(
   dir: string,
   door: Pick<DoorSyncConfig, 'host' | 'repo' | 'webUrl' | 'gitHost'>,
 ): Promise<boolean> {
-  if (!existsSync(join(dir, '.git')) || !existsSync(join(dir, '.gitquire'))) return false;
+  if (!existsSync(join(dir, '.git')) || !isWikiSetUp(dir)) return false;
   const git = (...args: string[]) =>
     execFileAsync('git', args, { cwd: dir, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
   try {
     await git('rev-parse', '--verify', '--quiet', 'HEAD');
     await git('remote', 'set-url', 'origin', cloneUrlOf(door));
     await git('config', 'fetch.prune', 'true');
+    shareFolderFiles(dir);
     ensureAutoSyncMode(dir);
     return true;
   } catch {

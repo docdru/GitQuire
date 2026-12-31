@@ -12,7 +12,13 @@ import {
   ProcessHeapSettingError,
   processHeapMb,
 } from '../process-pool/pool.ts';
-import { authHeaderEnv, ensureAutoSyncMode, type RunGit, runGitSync } from '../repo-bootstrap.ts';
+import {
+  authHeaderEnv,
+  ensureAutoSyncMode,
+  type RunGit,
+  runGitSync,
+  shareFolderFiles,
+} from '../repo-bootstrap.ts';
 import { type RepoPin, withGitConfig } from '../repo-pin.ts';
 import { createPublishing, projectRequiredApprovals } from '../reviews/publish.ts';
 import { createReviewService, type ReviewService } from '../reviews/service.ts';
@@ -20,7 +26,7 @@ import { createReviewStore, reviewsStatePath } from '../reviews/store.ts';
 import { createSummaryStore, publishSummariesPath } from '../reviews/summary-store.ts';
 import { createReviewSync, type ReviewSync } from '../reviews/sync.ts';
 import { createReviewSyncStore, reviewSyncStatePath } from '../reviews/sync-store.ts';
-import { fileAt, headSha, lastAuthorLogin } from './git-ops.ts';
+import { fileAt, headSha, isLinked, lastAuthorLogin, linkedServerFile } from './git-ops.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { createDraftInstances, DRAFT_INSTANCE_ENV, type DraftInstances } from './instances.ts';
 import { type DraftRecord, isOpen } from './model.ts';
@@ -33,7 +39,7 @@ import {
   withProposals,
 } from './proposals.ts';
 import { type DraftRemote, forgejoRemote, gitHubRemote, plainGitRemote } from './remote.ts';
-import { createDraftService, type DraftService } from './service.ts';
+import { createDraftService, DraftError, type DraftService } from './service.ts';
 import { createDraftStore, type DraftStore, draftsDir, draftsStatePath } from './store.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -223,9 +229,18 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       authEnv(),
     );
     runGit(['config', 'fetch.prune', 'true'], dir);
+    const linked = linkedServerFile(dir, runGit);
+    if (linked !== undefined) {
+      throw new DraftError(
+        409,
+        'linked-settings',
+        `The draft cannot be opened because ${linked} is a symbolic link in the repository. Replace it with a real file or folder, or delete it.`,
+      );
+    }
     for (const file of PROJECT_FILES) {
       const source = join(deps.projectDir, file);
       const target = join(dir, file);
+      if (isLinked(deps.projectDir, file)) continue;
       if (existsSync(target) || !existsSync(source)) continue;
       mkdirSync(dirname(target), { recursive: true });
       copyFileSync(source, target);
@@ -233,6 +248,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       appendFileSync(join(dir, '.git', 'info', 'exclude'), `\n/${file}\n`);
     }
     deps.initProject(dir);
+    shareFolderFiles(dir, { newCopy: true });
     ensureAutoSyncMode(dir);
   }
 
@@ -258,6 +274,15 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       return draft !== undefined && isOpen(draft);
     },
   });
+  for (const draft of store.all().filter(isOpen)) {
+    const dir = instances.dir(draft.slug);
+    if (!existsSync(join(dir, '.git'))) continue;
+    try {
+      shareFolderFiles(dir);
+    } catch (err) {
+      deps.log.warn({ err, draft: draft.slug }, '[gitquire-drafts] could not share folder files');
+    }
+  }
   const service = createDraftService({
     projectDir: deps.projectDir,
     store,
@@ -270,6 +295,9 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
     log: deps.log,
     onPublished: () => pullLiveSoon(deps.env, deps.liveServer),
     onLiveFilesChanged: () => rereadLiveSoon(deps.env, deps.liveServer),
+  });
+  void service.removeLeftFolders().catch((err: unknown) => {
+    deps.log.warn({ err }, '[gitquire-drafts] could not remove the folders of closed drafts');
   });
   const proposals: Proposals | undefined =
     deps.client?.openPulls !== undefined && hostRemote.kind !== 'git'

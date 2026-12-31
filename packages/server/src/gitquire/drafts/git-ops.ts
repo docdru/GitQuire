@@ -1,7 +1,20 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  readlinkSync,
+  rmSync,
+  type Stats,
+  writeFileSync,
+} from 'node:fs';
+import { dirname, join } from 'node:path';
 import { pathspecArgs } from '@gitquire/core';
-import { parsePorcelainPaths, splitNulSeparatedPaths } from '../../git-paths.ts';
+import { isSystemFile } from '../../content-filter.ts';
+import {
+  type PorcelainEntry,
+  parsePorcelainEntries,
+  splitNulSeparatedPaths,
+} from '../../git-paths.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
 import { type ChangedPage, isPagePath, parseNameStatus } from './model.ts';
 
@@ -56,8 +69,54 @@ export function fileAt(runGit: RunGit, dir: string, ref: string, path: string): 
 }
 
 export function workingFile(dir: string, path: string): string | null {
+  if (isUnderLink(dir, path)) return null;
   const full = join(dir, path);
-  return existsSync(full) ? readFileSync(full, 'utf8') : null;
+  const stats = statsOf(full);
+  if (stats?.isSymbolicLink()) return readlinkSync(full);
+  return stats?.isFile() ? readFileSync(full, 'utf8') : null;
+}
+
+function statsOf(full: string): Stats | undefined {
+  return lstatSync(full, { throwIfNoEntry: false });
+}
+
+function isUnderLink(dir: string, path: string): boolean {
+  const folders = path.split('/').slice(0, -1);
+  return folders.some((_, index) =>
+    statsOf(join(dir, ...folders.slice(0, index + 1)))?.isSymbolicLink(),
+  );
+}
+
+export function isLinked(dir: string, path: string): boolean {
+  return isUnderLink(dir, path) || statsOf(join(dir, path))?.isSymbolicLink() === true;
+}
+
+const LINK_MODE = '120000 ';
+const FOLDER_FILE = /^\.gitquire\/(?:frontmatter\.yml$|templates(?:\/|$))/;
+
+export function linkedServerFile(dir: string, runGit: RunGit): string | undefined {
+  return runGit(['ls-files', '--stage', '-z', ...pathspecArgs(['.gitquire', '.okignore'])], dir)
+    .split('\0')
+    .filter((entry) => entry.startsWith(LINK_MODE))
+    .map((entry) => entry.slice(entry.indexOf('\t') + 1))
+    .find((path) => !FOLDER_FILE.test(path));
+}
+
+export function writeWorkingFile(dir: string, path: string, text: string | null): void {
+  if (isUnderLink(dir, path)) throw new Error('The file is in a linked folder.');
+  const full = join(dir, path);
+  if (text === null || statsOf(full)?.isSymbolicLink()) rmSync(full, { force: true });
+  if (text === null) return;
+  mkdirSync(dirname(full), { recursive: true });
+  writeFileSync(full, text);
+}
+
+function isPublishable({ x, y, path }: PorcelainEntry): boolean {
+  return isPagePath(path) || (isSystemFile(path) && (x === 'D' || y === 'D'));
+}
+
+function isDeletionStaged({ x, y }: PorcelainEntry): boolean {
+  return x === 'D' && y === ' ';
 }
 
 export function commitPending(
@@ -66,11 +125,12 @@ export function commitPending(
   message: string,
   who?: GitIdentity,
 ): boolean {
-  const paths = parsePorcelainPaths(
+  const pending = parsePorcelainEntries(
     runGit(['status', '--porcelain', '-z', '--untracked-files=all', '--no-renames'], dir),
-  ).filter(isPagePath);
-  if (paths.length === 0) return false;
-  runGit(['add', '-A', ...pathspecArgs(paths)], dir);
+  ).filter(isPublishable);
+  if (pending.length === 0) return false;
+  const unstaged = pending.filter((entry) => !isDeletionStaged(entry)).map(({ path }) => path);
+  if (unstaged.length > 0) runGit(['add', '-A', ...pathspecArgs(unstaged)], dir);
   if (tryGit(runGit, ['diff', '--cached', '--quiet'], dir) !== undefined) return false;
   runGit([...identityArgs(who), 'commit', '--quiet', '-m', message], dir);
   return true;
@@ -230,7 +290,7 @@ export function mergeBase(
   }
   if (resolved !== undefined && paths.every((path) => resolved[path] !== undefined)) {
     for (const path of paths) {
-      writeFileSync(join(dir, path), resolved[path] as string);
+      writeWorkingFile(dir, path, resolved[path] as string);
       runGit(['add', ...pathspecArgs([path])], dir);
     }
     runGit([...identityArgs(who), 'commit', '--no-edit', '--quiet'], dir);

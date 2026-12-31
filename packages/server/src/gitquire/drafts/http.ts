@@ -18,6 +18,7 @@ import { isVerdictKind, type ReviewOverview } from '../reviews/model.ts';
 import type { PublishDecision, Publishing } from '../reviews/publish.ts';
 import type { ReviewService } from '../reviews/service.ts';
 import { isSameOrigin } from '../routes.ts';
+import { redactSecrets } from '../status/report.ts';
 import type { DraftInstances } from './instances.ts';
 import {
   cleanTitle,
@@ -120,6 +121,20 @@ function resolutions(value: unknown): Record<string, string> | undefined {
     out[path] = content;
   }
   return out;
+}
+
+const MAX_FAILURE_LINES = 3;
+
+export function failureMessage(err: Error): string {
+  const stderr = (err as { stderr?: unknown }).stderr;
+  const lines = (typeof stderr === 'string' ? stderr : '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line !== '' && !line.startsWith('hint:'));
+  const reasons = lines.filter((line) => /^(?:fatal|error):/.test(line));
+  const shown = (reasons.length > 0 ? reasons : lines).slice(0, MAX_FAILURE_LINES);
+  if (shown.length > 0) return redactSecrets(`Git reported: ${shown.join(' ')}`);
+  return redactSecrets(err.message.split('\n')[0] ?? '');
 }
 
 export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
@@ -423,7 +438,7 @@ export function createDraftsHttp(deps: DraftsHttpDeps): DraftsHttp {
       return;
     }
     deps.log.error({ err }, '[gitquire-drafts] request failed');
-    const message = err instanceof Error ? err.message.split('\n')[0] : 'Something went wrong.';
+    const message = err instanceof Error ? failureMessage(err) : 'Something went wrong.';
     sendJson(res, 500, { error: 'draft-failed', message });
   }
 

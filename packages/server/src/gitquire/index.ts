@@ -1,7 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import type { IncomingMessage } from 'node:http';
-import { join } from 'node:path';
 import type { Duplex } from 'node:stream';
 import { DEFAULT_NAMING_RULE, NAMING_RULES } from '@gitquire/core/gitquire/naming';
 import { checkPushPermission, type DetectGhFn } from '../github-permissions.ts';
@@ -41,7 +39,13 @@ import { unknownNamingValue } from './naming.ts';
 import type { ScanFilter } from './page-scan.ts';
 import { setSessionPrincipalResolver } from './principal-directory.ts';
 import { createStopStateRoute, projectStopState } from './process-pool/stop-state.ts';
-import { bootstrapRepository, ensureAutoSyncMode, runGitSync } from './repo-bootstrap.ts';
+import {
+  bootstrapRepository,
+  ensureAutoSyncMode,
+  isWikiSetUp,
+  runGitSync,
+  shareFolderFiles,
+} from './repo-bootstrap.ts';
 import { createRepoPin, type RepoPin } from './repo-pin.ts';
 import type { RequestPerson } from './request-person.ts';
 import { createGitQuireRoutes } from './routes.ts';
@@ -201,7 +205,9 @@ export async function runGitQuireBootstrap(
   });
   const outcome = await bootstrapRepository(dir, door, client);
   runGitSync(['config', 'fetch.prune', 'true'], dir);
-  if (!existsSync(join(dir, '.gitquire'))) initProject(dir);
+  const newCopy = !isWikiSetUp(dir);
+  if (newCopy) initProject(dir);
+  shareFolderFiles(dir, { newCopy });
   configureHostFromEnv(env);
   ensureAutoSyncMode(dir);
   const repo = `${door.repo.owner}/${door.repo.name}`;

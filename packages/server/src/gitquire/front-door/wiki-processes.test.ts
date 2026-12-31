@@ -261,6 +261,7 @@ describe('wiki processes', () => {
     const { data, wiki, processes, bootstrapped } = setup();
     const dir = join(data, 'wikis', 'github-5');
     mkdirSync(join(dir, '.gitquire'), { recursive: true });
+    writeFileSync(join(dir, '.gitquire', 'config.yml'), '');
     runGitSync(['init', '--initial-branch', 'main'], dir);
     runGitSync(['remote', 'add', 'origin', 'https://github.com/team/before.git'], dir);
     runGitSync(['commit', '--allow-empty', '--no-gpg-sign', '-m', 'first'], dir, {
