@@ -895,6 +895,9 @@ msgstr "Añadir etiqueta"
 msgid "Add the next matching source selection."
 msgstr "Añade la siguiente coincidencia de la selección de origen."
 
+msgid "Add to favorites"
+msgstr "Añadir a favoritos"
+
 msgid "Add value"
 msgstr "Añadir valor"
 
@@ -903,6 +906,9 @@ msgstr ""
 
 msgid "Added"
 msgstr "Añadido"
+
+msgid "Added to favorites"
+msgstr "Añadido a favoritos"
 
 msgid "Admiral"
 msgstr ""
@@ -1890,6 +1896,9 @@ msgstr "No se pudo guardar la preferencia de sincronización: {detail}"
 
 msgid "Could not save the folder icon. Try again."
 msgstr "No se pudo guardar el icono de la carpeta. Inténtalo de nuevo."
+
+msgid "Could not save your favorites"
+msgstr "No se pudieron guardar tus favoritos"
 
 msgid "Could not start creating a new item"
 msgstr "No se pudo empezar a crear un elemento nuevo"
@@ -3002,6 +3011,9 @@ msgstr "No se pudo subir el archivo"
 msgid "Fastest, cheapest"
 msgstr ""
 
+msgid "Favorites"
+msgstr "Favoritos"
+
 msgid "Fenced code block with monospace text."
 msgstr "Bloque de código delimitado con texto monoespaciado."
 
@@ -3061,6 +3073,9 @@ msgstr "Nombre del archivo"
 
 msgid "Files"
 msgstr "Archivos"
+
+msgid "Files and favorites"
+msgstr "Archivos y favoritos"
 
 msgid "Files sidebar"
 msgstr "Barra lateral Archivos"
@@ -4386,6 +4401,9 @@ msgstr "No se agregaron hosts de Enterprise. Solo github.com se trata como GitHu
 msgid "No excerpt"
 msgstr "Sin extracto"
 
+msgid "No favorites yet"
+msgstr "Aún no hay favoritos"
+
 msgid "No file or folder selected"
 msgstr "No hay ningún archivo ni carpeta seleccionados"
 
@@ -4740,6 +4758,9 @@ msgstr ""
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "Abre <0><1>{verificationUri}</1><2/></0> e introduce este código:"
 
+msgid "Open a page or folder and click its star to keep it here."
+msgstr "Abre una página o carpeta y haz clic en su estrella para tenerla aquí."
+
 msgid "Open a project to edit."
 msgstr "Abre un proyecto para editarlo."
 
@@ -4868,6 +4889,9 @@ msgstr ""
 
 msgid "Opens in a new tab"
 msgstr "Se abre en una pestaña nueva"
+
+msgid "Options for {name}"
+msgstr "Opciones de {name}"
 
 msgid "or create a new file <0/>"
 msgstr "o crea un archivo nuevo <0/>"
@@ -5460,6 +5484,9 @@ msgstr "Falló al quitarlo: {error}"
 msgid "Remove field {field}"
 msgstr "Quitar el campo {field}"
 
+msgid "Remove from favorites"
+msgstr "Quitar de favoritos"
+
 msgid "Remove from recent projects"
 msgstr "Quitar de los proyectos recientes"
 
@@ -5489,6 +5516,9 @@ msgstr ""
 
 msgid "Removed"
 msgstr "Eliminado"
+
+msgid "Removed from favorites"
+msgstr "Quitado de favoritos"
 
 msgid "Rename"
 msgstr "Renombrar"
@@ -6245,6 +6275,9 @@ msgstr ""
 
 msgid "Sort ({count})"
 msgstr ""
+
+msgid "Sort all A to Z"
+msgstr "Ordenar todo de la A a la Z"
 
 msgid "Sort by"
 msgstr ""
@@ -7626,6 +7659,9 @@ msgstr "No tienes permiso para hacer push en este repositorio. Automático (solo
 
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
+
+msgid "You have too many favorites. Remove one first."
+msgstr "Tienes demasiados favoritos. Quita uno primero."
 
 msgid "You left {comments} and {suggestions}. They are already visible to {author}."
 msgstr "Dejaste {comments} y {suggestions}. {author} ya puede verlos."

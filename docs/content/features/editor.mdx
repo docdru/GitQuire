@@ -130,6 +130,7 @@ Right-click anywhere in the sidebar to get a context-aware menu. Three shapes sh
 | Copy full path / Copy Path ▸ | yes (full path of project root) | yes (Full / Relative) | yes (Full / Relative) |
 | Show Hidden Files / Show Other Files | yes | no | no |
 | Expand all / Collapse all | yes (tree-scoped) | yes (subtree-scoped) | no |
+| Add to favorites / Remove from favorites | no | yes | yes |
 | Duplicate | no | yes | yes |
 | Rename | no | yes | yes |
 | Hide folder / Hide this file | no | yes | yes |
@@ -138,6 +139,14 @@ Right-click anywhere in the sidebar to get a context-aware menu. Three shapes sh
 Rows of other files (images, PDFs, other non-markdown files) suppress Duplicate and Hide; they keep Copy Path, Rename, and Delete.
 
 Expand all and Collapse all only appear when they have work to do: Expand all is hidden when no folder is collapsed; Collapse all is hidden when no folder is expanded. New from template appears when templates are available for the target folder, and also whenever its folder config has not loaded — if the load failed, the item opens to a disabled "Couldn't load templates" row. A symlink, a plain file, or an unreadable directory under `.gitquire/` can drop a folder's templates (hiding the item); a symlink at the folder's own `.gitquire` fails its config load (the disabled row) — see [where templates are stored](../advanced/folders-and-templates.mdx#where-its-stored).
+
+### Favorites
+
+The **Files** and **Favorites** tabs at the top of the sidebar switch between the whole wiki and the pages and folders you starred. To add one, open it and click the star next to the page's mode buttons or the folder's name, or right-click it in the sidebar and choose **Add to favorites**.
+
+New favorites go to the bottom. Drag a row to reorder it, or use **Move up**, **Move down** and **Sort all A to Z** in the row's **⋯** menu, which is also how you reorder on a touch screen. The sidebar remembers which tab you had open in this browser.
+
+Favorites are yours alone: each person has their own list in each wiki. They are kept on the server, so you see them on every device, and are never written to Git. A favorite follows its page or folder when that is renamed or moved, in GitQuire or in Git, and is not listed while the page or folder does not exist. The limit is 200 for each person and wiki.
 
 ### Creating files and folders
 

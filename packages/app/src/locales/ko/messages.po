@@ -895,6 +895,9 @@ msgstr "태그 추가"
 msgid "Add the next matching source selection."
 msgstr "다음으로 일치하는 소스 선택 영역 추가"
 
+msgid "Add to favorites"
+msgstr "즐겨찾기에 추가"
+
 msgid "Add value"
 msgstr "값 추가"
 
@@ -903,6 +906,9 @@ msgstr ""
 
 msgid "Added"
 msgstr "추가됨"
+
+msgid "Added to favorites"
+msgstr "즐겨찾기에 추가됨"
 
 msgid "Admiral"
 msgstr ""
@@ -1890,6 +1896,9 @@ msgstr "동기화 환경설정을 저장할 수 없습니다: {detail}"
 
 msgid "Could not save the folder icon. Try again."
 msgstr "폴더 아이콘을 저장할 수 없습니다. 다시 시도하세요."
+
+msgid "Could not save your favorites"
+msgstr "즐겨찾기를 저장할 수 없습니다"
 
 msgid "Could not start creating a new item"
 msgstr "새 항목 만들기를 시작하지 못했습니다"
@@ -3002,6 +3011,9 @@ msgstr "파일을 업로드하지 못했습니다"
 msgid "Fastest, cheapest"
 msgstr ""
 
+msgid "Favorites"
+msgstr "즐겨찾기"
+
 msgid "Fenced code block with monospace text."
 msgstr "고정폭 텍스트가 있는 펜스 코드 블록입니다."
 
@@ -3061,6 +3073,9 @@ msgstr "파일 이름"
 
 msgid "Files"
 msgstr "파일"
+
+msgid "Files and favorites"
+msgstr "파일 및 즐겨찾기"
 
 msgid "Files sidebar"
 msgstr "파일 사이드바"
@@ -4386,6 +4401,9 @@ msgstr "추가된 Enterprise 호스트가 없습니다. github.com만 GitHub로 
 msgid "No excerpt"
 msgstr "발췌문 없음"
 
+msgid "No favorites yet"
+msgstr "아직 즐겨찾기가 없습니다"
+
 msgid "No file or folder selected"
 msgstr "선택한 파일 또는 폴더가 없습니다"
 
@@ -4740,6 +4758,9 @@ msgstr ""
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "다음 주소를 열어 이 코드를 입력하세요: <0><1>{verificationUri}</1><2/></0>"
 
+msgid "Open a page or folder and click its star to keep it here."
+msgstr "페이지나 폴더를 열고 별표를 클릭하면 여기에 보관됩니다."
+
 msgid "Open a project to edit."
 msgstr "편집할 프로젝트를 엽니다."
 
@@ -4868,6 +4889,9 @@ msgstr ""
 
 msgid "Opens in a new tab"
 msgstr "새 탭에서 열림"
+
+msgid "Options for {name}"
+msgstr "{name} 옵션"
 
 msgid "or create a new file <0/>"
 msgstr "또는 새 파일 <0/> 만들기"
@@ -5460,6 +5484,9 @@ msgstr "제거 실패: {error}"
 msgid "Remove field {field}"
 msgstr "필드 {field} 제거"
 
+msgid "Remove from favorites"
+msgstr "즐겨찾기에서 제거"
+
 msgid "Remove from recent projects"
 msgstr "최근 프로젝트에서 제거"
 
@@ -5489,6 +5516,9 @@ msgstr ""
 
 msgid "Removed"
 msgstr "제거됨"
+
+msgid "Removed from favorites"
+msgstr "즐겨찾기에서 제거됨"
 
 msgid "Rename"
 msgstr "이름 변경"
@@ -6245,6 +6275,9 @@ msgstr ""
 
 msgid "Sort ({count})"
 msgstr ""
+
+msgid "Sort all A to Z"
+msgstr "모두 가나다순으로 정렬"
 
 msgid "Sort by"
 msgstr ""
@@ -7626,6 +7659,9 @@ msgstr "이 저장소에 푸시할 권한이 없습니다. 자동(풀만)으로�
 
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
+
+msgid "You have too many favorites. Remove one first."
+msgstr "즐겨찾기가 너무 많습니다. 먼저 하나를 제거하세요."
 
 msgid "You left {comments} and {suggestions}. They are already visible to {author}."
 msgstr "{comments}와(과) {suggestions}을(를) 남겼습니다. {author}님이 이미 볼 수 있습니다."

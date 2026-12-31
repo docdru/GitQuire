@@ -895,6 +895,9 @@ msgstr "Add tag"
 msgid "Add the next matching source selection."
 msgstr "Add the next matching source selection."
 
+msgid "Add to favorites"
+msgstr "Add to favorites"
+
 msgid "Add value"
 msgstr "Add value"
 
@@ -903,6 +906,9 @@ msgstr "Add your API key in Settings → AI chat first."
 
 msgid "Added"
 msgstr "Added"
+
+msgid "Added to favorites"
+msgstr "Added to favorites"
 
 msgid "Admiral"
 msgstr "Admiral"
@@ -1890,6 +1896,9 @@ msgstr "Could not save sync preference: {detail}"
 
 msgid "Could not save the folder icon. Try again."
 msgstr "Could not save the folder icon. Try again."
+
+msgid "Could not save your favorites"
+msgstr "Could not save your favorites"
 
 msgid "Could not start creating a new item"
 msgstr "Could not start creating a new item"
@@ -3002,6 +3011,9 @@ msgstr "Failed to upload file"
 msgid "Fastest, cheapest"
 msgstr "Fastest, cheapest"
 
+msgid "Favorites"
+msgstr "Favorites"
+
 msgid "Fenced code block with monospace text."
 msgstr "Fenced code block with monospace text."
 
@@ -3061,6 +3073,9 @@ msgstr "Filename"
 
 msgid "Files"
 msgstr "Files"
+
+msgid "Files and favorites"
+msgstr "Files and favorites"
 
 msgid "Files sidebar"
 msgstr "Files sidebar"
@@ -4386,6 +4401,9 @@ msgstr "No Enterprise hosts added. Only github.com is treated as GitHub."
 msgid "No excerpt"
 msgstr "No excerpt"
 
+msgid "No favorites yet"
+msgstr "No favorites yet"
+
 msgid "No file or folder selected"
 msgstr "No file or folder selected"
 
@@ -4740,6 +4758,9 @@ msgstr "Open {repoName} on {host}"
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 
+msgid "Open a page or folder and click its star to keep it here."
+msgstr "Open a page or folder and click its star to keep it here."
+
 msgid "Open a project to edit."
 msgstr "Open a project to edit."
 
@@ -4868,6 +4889,9 @@ msgstr "Opening the live wiki…"
 
 msgid "Opens in a new tab"
 msgstr "Opens in a new tab"
+
+msgid "Options for {name}"
+msgstr "Options for {name}"
 
 msgid "or create a new file <0/>"
 msgstr "or create a new file <0/>"
@@ -5460,6 +5484,9 @@ msgstr "Remove failed: {error}"
 msgid "Remove field {field}"
 msgstr "Remove field {field}"
 
+msgid "Remove from favorites"
+msgstr "Remove from favorites"
+
 msgid "Remove from recent projects"
 msgstr "Remove from recent projects"
 
@@ -5489,6 +5516,9 @@ msgstr "Remove this wiki's chat address?"
 
 msgid "Removed"
 msgstr "Removed"
+
+msgid "Removed from favorites"
+msgstr "Removed from favorites"
 
 msgid "Rename"
 msgstr "Rename"
@@ -6245,6 +6275,9 @@ msgstr "Sort"
 
 msgid "Sort ({count})"
 msgstr "Sort ({count})"
+
+msgid "Sort all A to Z"
+msgstr "Sort all A to Z"
 
 msgid "Sort by"
 msgstr "Sort by"
@@ -7626,6 +7659,9 @@ msgstr "You don't have permission to push to this repo. Auto (Pull only) can sti
 
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr "You have no recent edits on this page, or someone else edited it after you."
+
+msgid "You have too many favorites. Remove one first."
+msgstr "You have too many favorites. Remove one first."
 
 msgid "You left {comments} and {suggestions}. They are already visible to {author}."
 msgstr "You left {comments} and {suggestions}. They are already visible to {author}."

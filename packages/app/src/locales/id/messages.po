@@ -891,6 +891,9 @@ msgstr "Tambahkan tag"
 msgid "Add the next matching source selection."
 msgstr "Menambahkan pilihan sumber berikutnya yang cocok."
 
+msgid "Add to favorites"
+msgstr "Tambahkan ke favorit"
+
 msgid "Add value"
 msgstr "Tambahkan nilai"
 
@@ -899,6 +902,9 @@ msgstr ""
 
 msgid "Added"
 msgstr "Ditambahkan"
+
+msgid "Added to favorites"
+msgstr "Ditambahkan ke favorit"
 
 msgid "Admiral"
 msgstr ""
@@ -1886,6 +1892,9 @@ msgstr "Preferensi sinkronisasi tidak dapat disimpan: {detail}"
 
 msgid "Could not save the folder icon. Try again."
 msgstr "Tidak dapat menyimpan ikon folder. Coba lagi."
+
+msgid "Could not save your favorites"
+msgstr "Tidak dapat menyimpan favorit Anda"
 
 msgid "Could not start creating a new item"
 msgstr "Pembuatan item baru tidak dapat dimulai"
@@ -2998,6 +3007,9 @@ msgstr "Gagal mengunggah berkas"
 msgid "Fastest, cheapest"
 msgstr ""
 
+msgid "Favorites"
+msgstr "Favorit"
+
 msgid "Fenced code block with monospace text."
 msgstr "Blok kode berpagar dengan teks monospasi."
 
@@ -3057,6 +3069,9 @@ msgstr "Nama berkas"
 
 msgid "Files"
 msgstr "Berkas"
+
+msgid "Files and favorites"
+msgstr "File dan favorit"
 
 msgid "Files sidebar"
 msgstr "Bilah sisi Berkas"
@@ -4382,6 +4397,9 @@ msgstr "Belum ada host Enterprise yang ditambahkan. Hanya github.com yang diperl
 msgid "No excerpt"
 msgstr "Tanpa cuplikan"
 
+msgid "No favorites yet"
+msgstr "Belum ada favorit"
+
 msgid "No file or folder selected"
 msgstr "Tidak ada berkas atau folder yang dipilih"
 
@@ -4736,6 +4754,9 @@ msgstr ""
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "Buka <0><1>{verificationUri}</1><2/></0> lalu masukkan kode ini:"
 
+msgid "Open a page or folder and click its star to keep it here."
+msgstr "Buka halaman atau folder dan klik bintangnya untuk menyimpannya di sini."
+
 msgid "Open a project to edit."
 msgstr "Buka sebuah proyek untuk menyunting."
 
@@ -4864,6 +4885,9 @@ msgstr ""
 
 msgid "Opens in a new tab"
 msgstr "Terbuka di tab baru"
+
+msgid "Options for {name}"
+msgstr "Opsi untuk {name}"
 
 msgid "or create a new file <0/>"
 msgstr "atau buat berkas baru <0/>"
@@ -5456,6 +5480,9 @@ msgstr "Gagal menghapus: {error}"
 msgid "Remove field {field}"
 msgstr "Hapus bidang {field}"
 
+msgid "Remove from favorites"
+msgstr "Hapus dari favorit"
+
 msgid "Remove from recent projects"
 msgstr "Hapus dari proyek terbaru"
 
@@ -5485,6 +5512,9 @@ msgstr ""
 
 msgid "Removed"
 msgstr "Dihapus"
+
+msgid "Removed from favorites"
+msgstr "Dihapus dari favorit"
 
 msgid "Rename"
 msgstr "Ganti nama"
@@ -6241,6 +6271,9 @@ msgstr ""
 
 msgid "Sort ({count})"
 msgstr ""
+
+msgid "Sort all A to Z"
+msgstr "Urutkan semua dari A ke Z"
 
 msgid "Sort by"
 msgstr ""
@@ -7622,6 +7655,9 @@ msgstr "Anda tidak punya izin push ke repositori ini. Otomatis (hanya Pull) teta
 
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
+
+msgid "You have too many favorites. Remove one first."
+msgstr "Favorit Anda terlalu banyak. Hapus satu terlebih dahulu."
 
 msgid "You left {comments} and {suggestions}. They are already visible to {author}."
 msgstr "Anda meninggalkan {comments} dan {suggestions}. {author} sudah dapat melihatnya."

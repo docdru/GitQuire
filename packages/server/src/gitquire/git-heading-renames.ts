@@ -11,6 +11,7 @@ import { getLogger } from '../logger.ts';
 import type { HeadingRename, HeadingRenameOptions } from '../managed-rename-rewrite.ts';
 import { headingRenameCommitSubject } from '../managed-rename-rewrite.ts';
 import { parseGitTimeoutMs } from '../rename-log.ts';
+import type { ContentMove } from './content-moves.ts';
 
 const log = getLogger('git-heading-renames');
 
@@ -152,6 +153,35 @@ export function parseRawDiff(raw: string): GitMoveChanges {
     });
   }
   return { changedPages: pages, pageRenames };
+}
+
+export async function listGitContentMoves(
+  contentDir: string,
+  oldHead: string,
+  newHead: string,
+): Promise<ContentMove[]> {
+  const raw = await runGit(contentDir, [
+    'diff',
+    '--name-status',
+    '-z',
+    `-M${GIT_PAGE_MOVE_MIN_SIMILARITY}%`,
+    '--diff-filter=R',
+    '--relative',
+    oldHead,
+    newHead,
+  ]);
+  const fields = raw.toString('utf-8').split('\0');
+  const moves: ContentMove[] = [];
+  for (let i = 0; i + 2 < fields.length; i += 3) {
+    const from = fields[i + 1] ?? '';
+    const to = fields[i + 2] ?? '';
+    moves.push(
+      isComparablePage(from) && isComparablePage(to)
+        ? { kind: 'page', from: stripDocExtension(from), to: stripDocExtension(to) }
+        : { kind: 'file', from, to },
+    );
+  }
+  return moves;
 }
 
 async function listChangedPages(

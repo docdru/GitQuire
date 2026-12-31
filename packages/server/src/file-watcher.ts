@@ -72,7 +72,7 @@ type AssetDiskEvent =
   | { kind: 'asset-delete'; path: string; relativePath: string };
 
 type FolderDiskEvent =
-  | { kind: 'folder-create'; path: string; relativePath: string }
+  | { kind: 'folder-create'; path: string; relativePath: string; movedFrom?: string }
   | { kind: 'folder-delete'; path: string; relativePath: string };
 
 type FileDiskEvent =
@@ -183,6 +183,7 @@ export interface FolderIndexEntry {
   modified: string;
   canonicalPath: string;
   inode: string;
+  born: string;
 }
 
 class WatcherFolderIndex extends Map<string, FolderIndexEntry> {
@@ -612,7 +613,7 @@ export function upsertFolderIndexEntry(
   folderIndex: Map<string, FolderIndexEntry>,
   contentDir: string,
   folderPath: string,
-  stat: Pick<BigIntStats, 'dev' | 'ino' | 'mtimeNs'>,
+  stat: Pick<BigIntStats, 'dev' | 'ino' | 'mtimeNs' | 'birthtimeNs'>,
   canonicalPath = folderPath,
 ): string | null {
   const relativePath = contentRelativePath(contentDir, folderPath);
@@ -622,6 +623,7 @@ export function upsertFolderIndexEntry(
     modified: statMtime(stat).toISOString(),
     canonicalPath,
     inode: filesystemIdentity(stat),
+    born: String(stat.birthtimeNs),
   });
   return relativePath;
 }
@@ -2632,6 +2634,28 @@ export function updateFileIndex(event: DiskEvent, fileIndex: Map<string, FileInd
   }
 }
 
+function folderIdentity({ inode, born }: FolderIndexEntry): string {
+  return `${inode}@${born}`;
+}
+
+function markMovedFolders(
+  events: readonly FolderDiskEvent[],
+  before: ReadonlyMap<string, FolderIndexEntry>,
+  after: ReadonlyMap<string, FolderIndexEntry>,
+): FolderDiskEvent[] {
+  if (!events.some((event) => event.kind === 'folder-create')) return [...events];
+  const gone = new Map<string, string>();
+  for (const [path, entry] of before) {
+    if (!after.has(path)) gone.set(folderIdentity(entry), path);
+  }
+  return events.map((event) => {
+    if (event.kind !== 'folder-create') return event;
+    const entry = after.get(event.relativePath);
+    const movedFrom = entry && gone.get(folderIdentity(entry));
+    return movedFrom === undefined ? event : { ...event, movedFrom };
+  });
+}
+
 function updateFolderIndexFromRawEvents(
   rawEvents: Array<{ type: 'create' | 'update' | 'delete'; path: string }>,
   contentDir: string,
@@ -2640,6 +2664,7 @@ function updateFolderIndexFromRawEvents(
 ): { events: FolderDiskEvent[]; untrackedFiles: string[] } {
   const events: FolderDiskEvent[] = [];
   const untrackedFiles: string[] = [];
+  const before = new Map(rawEvents.some((event) => event.type === 'delete') ? folderIndex : []);
 
   for (const raw of rawEvents) {
     const relativePath = contentRelativePath(contentDir, raw.path);
@@ -2702,7 +2727,7 @@ function updateFolderIndexFromRawEvents(
     }
   }
 
-  return { events, untrackedFiles };
+  return { events: markMovedFolders(events, before, folderIndex), untrackedFiles };
 }
 
 function scanForUntrackedSubfolders(

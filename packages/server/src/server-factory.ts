@@ -179,10 +179,12 @@ import type {
   ProbeTokenStore,
   PushPermission,
 } from './github-permissions.ts';
+import { reportContentMoves } from './gitquire/content-moves.ts';
 import {
   applyGitMoveLinkWork,
   collectGitMoveLinkWork,
   type GitMoveLinkRewriter,
+  listGitContentMoves,
 } from './gitquire/git-heading-renames.ts';
 import { sessionPrincipalForAuthPayload } from './gitquire/principal-directory.ts';
 import { projectStopState } from './gitquire/process-pool/stop-state.ts';
@@ -851,12 +853,12 @@ export function createServer(options: ServerOptions): ServerInstance {
     if (start.holders > 0) return;
     handedGitMoves.delete(owner);
     const { holdId } = start;
-    let linkRange: { from: string; to: string } | null = null;
+    let movedRange: { from: string; to: string } | null = null;
     try {
       const head = readProjectHeadState(projectDir);
       const batchKind = gitMoveKind(start.oldBranch, head.branch);
       if (batchKind === 'within-branch') {
-        linkRange = linkRangeOfGitMove(start.compareFrom, head.oid);
+        movedRange = rangeOfGitMove(start.compareFrom, head.oid);
         let paths: string[] | 'all' = 'all';
         if (start.top !== null) {
           try {
@@ -901,7 +903,7 @@ export function createServer(options: ServerOptions): ServerInstance {
         });
       }
     }
-    if (linkRange !== null) queueLinksAfterGitMove(owner, linkRange);
+    if (movedRange !== null) queueFollowUpOfGitMove(owner, movedRange);
   }
 
   function noteLocalCommitInGitMove(owner: string, commit: string): void {
@@ -909,18 +911,33 @@ export function createServer(options: ServerOptions): ServerInstance {
     if (move !== undefined) move.compareFrom = commit;
   }
 
-  function linkRangeOfGitMove(
+  function rangeOfGitMove(
     from: string | null,
     to: string | null,
   ): { from: string; to: string } | null {
     if (from === null || to === null || from === to) return null;
-    if (syncEngine?.getMode() === 'follow') return null;
     return { from, to };
   }
 
-  function queueLinksAfterGitMove(owner: string, range: { from: string; to: string }): void {
+  function queueFollowUpOfGitMove(owner: string, range: { from: string; to: string }): void {
     if (gitMoveLinksClosed) return;
-    gitMoveLinkQueue = gitMoveLinkQueue.then(() => updateLinksAfterGitMove(owner, range));
+    const rewritesLinks = syncEngine?.getMode() !== 'follow';
+    gitMoveLinkQueue = gitMoveLinkQueue.then(async () => {
+      await reportMovesInGit(owner, range);
+      if (rewritesLinks) await updateLinksAfterGitMove(owner, range);
+    });
+  }
+
+  async function reportMovesInGit(
+    owner: string,
+    range: { from: string; to: string },
+  ): Promise<void> {
+    if (gitMoveLinksClosed) return;
+    try {
+      reportContentMoves(await listGitContentMoves(resolve(contentDir), range.from, range.to));
+    } catch (err) {
+      log.warn({ err, owner }, '[batch] could not list what moved across a Git move');
+    }
   }
 
   async function updateLinksAfterGitMove(
@@ -3241,6 +3258,7 @@ export function createServer(options: ServerOptions): ServerInstance {
     newDocName: string,
     newPath: string,
   ): void {
+    reportContentMoves([{ kind: 'page', from: oldDocName, to: newDocName }]);
     const branch = getStorageBranch() ?? 'main';
     const move = { from: oldDocName, to: newDocName, toFile: `${newDocName}${extname(newPath)}` };
     const writer = {
@@ -4067,7 +4085,13 @@ export function createServer(options: ServerOptions): ServerInstance {
           scheduleAssetRerender(basename(event.relativePath));
           break;
         }
-        case 'folder-create':
+        case 'folder-create': {
+          if (event.movedFrom !== undefined) {
+            reportContentMoves([{ kind: 'folder', from: event.movedFrom, to: event.relativePath }]);
+          }
+          signalChannel('files');
+          break;
+        }
         case 'folder-delete': {
           signalChannel('files');
           break;

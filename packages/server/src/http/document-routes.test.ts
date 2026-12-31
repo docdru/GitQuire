@@ -298,6 +298,7 @@ test.each(['repeatable', 'single-pass'] as const)(
           modified: '2026-01-01T00:00:00.000Z',
           canonicalPath: join(projectDir, 'canonical'),
           inode: '0:42',
+          born: '1',
         },
       ],
     ]);
@@ -397,6 +398,7 @@ test('a folder alias lists a contained legacy file alias', async () => {
         modified: folderStat.mtime.toISOString(),
         canonicalPath: canonicalDir,
         inode: folderStatIdentity,
+        born: '1',
       },
     ],
   ]);

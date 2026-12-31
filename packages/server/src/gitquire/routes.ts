@@ -1,4 +1,6 @@
+import { existsSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { join } from 'node:path';
 import { type RelationLink, relationLinks } from '@gitquire/core/gitquire/typed-links';
 import type { GateLogger, SessionUser } from './access-gate.ts';
 import {
@@ -18,6 +20,14 @@ import {
   type ChatWebhooks,
   createChatWebhooks,
 } from './chat-webhook-config.ts';
+import { onContentMoved } from './content-moves.ts';
+import {
+  createFavoriteStore,
+  FAVORITES_API,
+  favoritesPath,
+  MAX_FAVORITES,
+  parseFavoriteChange,
+} from './favorites.ts';
 import { GitHubUnavailableError } from './github-app.ts';
 import { type GitHubPullsClient, GitHubRequestError } from './github-pulls.ts';
 import { parseHostKind } from './host/names.ts';
@@ -521,6 +531,46 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
     sendJson(res, 200, { unread: inbox.unread });
   }
 
+  const favorites = createFavoriteStore(favoritesPath(deps.projectDir), (folder) =>
+    existsSync(join(deps.contentDir ?? deps.projectDir, folder)),
+  );
+  const stopFollowingMoves = onContentMoved(favorites.follow);
+
+  function listFavorites(req: IncomingMessage, res: ServerResponse): void {
+    const user = deps.sessionUser?.(req);
+    sendJson(
+      res,
+      200,
+      user === undefined
+        ? { enabled: false, favorites: [] }
+        : { enabled: true, favorites: favorites.list(user.id) },
+    );
+  }
+
+  async function changeFavorites(req: IncomingMessage, res: ServerResponse): Promise<void> {
+    const user = deps.sessionUser?.(req);
+    if (user === undefined) {
+      throw new HttpError(401, 'sign-in-required', 'Sign in to keep favorites.');
+    }
+    const change = parseFavoriteChange(await readJson(req));
+    if (change === undefined) {
+      throw new HttpError(
+        400,
+        'invalid-favorite',
+        'Send "add" or "remove" with a "favorite", or "order" with "favorites".',
+      );
+    }
+    const result = favorites.change(user.id, change);
+    if (result === 'too-many') {
+      throw new HttpError(
+        409,
+        'too-many-favorites',
+        `A wiki holds up to ${MAX_FAVORITES} favorites for each person.`,
+      );
+    }
+    sendJson(res, 200, { enabled: true, favorites: result });
+  }
+
   const pdfRoutes = createPdfRoutes({
     contentDir: deps.contentDir ?? deps.projectDir,
     derived: () => pdfDerivedFor(deps.projectDir),
@@ -558,6 +608,8 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
     if (path === '/api/gitquire/objects' && method === 'GET') return listPageObjects(res);
     if (path === '/api/gitquire/typed-links' && method === 'GET') return listTypedLinks(res);
     if (path === '/api/gitquire/mentions' && method === 'GET') return listMentions(req, res);
+    if (path === FAVORITES_API && method === 'GET') return listFavorites(req, res);
+    if (path === FAVORITES_API && method === 'POST') return changeFavorites(req, res);
     if (path === '/api/gitquire/page-mentions' && method === 'GET') {
       return listPageMentionsOf(req, res);
     }
@@ -607,6 +659,9 @@ export function createGitQuireRoutes(deps: GitQuireRoutesDeps): GitQuireRoutes {
     handle,
     chatRound: () => chatNotifier.round(),
     chatWebhooks,
-    stop: () => clearInterval(chatTimer),
+    stop: () => {
+      clearInterval(chatTimer);
+      stopFollowingMoves();
+    },
   };
 }

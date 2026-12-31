@@ -314,7 +314,13 @@ describe('write-time advisories for links to folders that hold no document', () 
         new Map(
           folders.map((folder) => [
             folder,
-            { size: 0 as const, modified: '', canonicalPath: join(contentDir, folder), inode: '' },
+            {
+              size: 0 as const,
+              modified: '',
+              canonicalPath: join(contentDir, folder),
+              inode: '',
+              born: '1',
+            },
           ]),
         ),
     });
