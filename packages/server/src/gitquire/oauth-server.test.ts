@@ -24,6 +24,7 @@ const VERIFIER = 'v'.repeat(50);
 const HOST = { label: 'GitHub', signInPath: '/auth/github/login' };
 const silentLog = { info: () => {}, warn: () => {}, error: () => {} };
 const ALICE = { id: 42, login: 'alice', name: 'Alice A', avatarUrl: 'https://a/42' };
+const BOB = { id: 43, login: 'bob', name: 'Bob B', avatarUrl: 'https://a/43' };
 
 interface FakeResponse {
   status: number | undefined;
@@ -69,6 +70,11 @@ function fakeRequest(
 }
 
 const cookie = 'gq_session=alice';
+const bobCookie = 'gq_session=bob';
+const PEOPLE = new Map([
+  [cookie, ALICE],
+  [bobCookie, BOB],
+]);
 
 const readClientMetadata: ReadClientMetadata = async (url) => {
   if (String(url) !== CIMD) throw new Error('not found');
@@ -94,7 +100,7 @@ function setup(options: { access?: AccessVerdict; readClientMetadata?: ReadClien
     secret: SECRET,
     store,
     log: silentLog,
-    sessionUser: (req) => (req.headers.cookie === cookie ? ALICE : undefined),
+    sessionUser: (req) => PEOPLE.get(req.headers.cookie ?? ''),
     checkAccess: async () => options.access ?? 'allowed',
     readClientMetadata: options.readClientMetadata ?? readClientMetadata,
     now: () => NOW,
@@ -431,9 +437,11 @@ describe('OAuth sign-in for connectors', () => {
     });
     expect(renewed.status).toBe(400);
     expect(reads).toBe(0);
-    for (let n = 0; n < 30; n += 1) expect((await open(n, { cookie })).status).toBe(400);
-    expect((await open(30, { cookie })).status).toBe(429);
-    expect(reads).toBe(30);
+    for (let n = 0; n < 10; n += 1) expect((await open(n, { cookie })).status).toBe(400);
+    expect((await open(10, { cookie })).status).toBe(429);
+    expect(reads).toBe(10);
+    expect((await open(10, { cookie: bobCookie })).status).toBe(400);
+    expect(reads).toBe(11);
   });
 
   it('refuses an unregistered redirect URI without redirecting', async () => {
