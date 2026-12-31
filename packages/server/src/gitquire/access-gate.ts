@@ -63,6 +63,12 @@ export function isInAppAgentPath(path: string): boolean {
   );
 }
 
+export function isAdminOnlyRequest(path: string, method: string | undefined): boolean {
+  if (path === '/api/git/checkout') return true;
+  if (!path.startsWith('/api/local-op/')) return false;
+  return path !== '/api/local-op/auth/status' || method !== 'GET';
+}
+
 export function refuseForPerson(
   req: IncomingMessage,
   res: ServerResponse,
@@ -86,12 +92,9 @@ export function refuseForPerson(
     sendJson(res, 403, { error: 'in-app-agents-removed' });
     return true;
   }
-  if (path.startsWith('/api/local-op/')) {
-    const readOnlyStatus = path === '/api/local-op/auth/status' && req.method === 'GET';
-    if (!readOnlyStatus && !admin) {
-      sendJson(res, 403, { error: 'admin-only' });
-      return true;
-    }
+  if (isAdminOnlyRequest(path, req.method) && !admin) {
+    sendJson(res, 403, { error: 'admin-only' });
+    return true;
   }
   return false;
 }
