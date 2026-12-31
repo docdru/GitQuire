@@ -2972,13 +2972,6 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
           if (pairs.length === 0) {
             return { appliedRenames: [], rewrittenDocs: [], skippedInConflict: [] };
           }
-          reportContentMoves(
-            pairs.map(({ fromDocName, toDocName }) => ({
-              kind: 'page',
-              from: fromDocName,
-              to: toDocName,
-            })),
-          );
           const movedFrom = new Map(
             pairs.map(({ fromDocName, toDocName }) => [toDocName, fromDocName]),
           );

@@ -147,7 +147,16 @@ describe('FavoritesList', () => {
 });
 
 describe('FavoriteButton', () => {
-  const star = () => render(<FavoriteButton {...page('New')} />, { wrapper: TooltipProvider });
+  const star = (path = 'New') =>
+    render(<FavoriteButton {...page(path)} />, { wrapper: TooltipProvider });
+
+  test('is not offered for documents the list does not show', async () => {
+    star('New');
+    await screen.findByRole('button', { name: 'Add to favorites' });
+    cleanup();
+    for (const path of ['team/flow.mmd', 'team/board.excalidraw', 'team/data.json']) star(path);
+    expect(screen.queryByRole('button')).toBeNull();
+  });
 
   test('stars and unstars a page', async () => {
     const user = userEvent.setup();

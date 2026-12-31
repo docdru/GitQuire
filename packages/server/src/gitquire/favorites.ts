@@ -80,11 +80,11 @@ function movedWithin(path: string, folder: ContentMove): string | undefined {
     : undefined;
 }
 
-function folderAfterPageMove(folder: string, page: ContentMove): string | undefined {
-  if (!page.from.startsWith(`${folder}/`)) return undefined;
-  const inside = page.from.slice(folder.length);
-  if (!page.to.endsWith(inside)) return undefined;
-  const target = page.to.slice(0, -inside.length);
+function folderAfterFileMove(folder: string, file: ContentMove): string | undefined {
+  if (!file.from.startsWith(`${folder}/`)) return undefined;
+  const inside = file.from.slice(folder.length);
+  if (!file.to.endsWith(inside)) return undefined;
+  const target = file.to.slice(0, -inside.length);
   return target === '' ? undefined : target;
 }
 
@@ -98,9 +98,10 @@ function followed(
       const path = movedWithin(favorite.path, move);
       if (path !== undefined) return { ...favorite, path };
     } else if (favorite.kind === 'page') {
-      if (favorite.path === move.from) return { ...favorite, path: move.to };
+      if (move.kind === 'page' && favorite.path === move.from)
+        return { ...favorite, path: move.to };
     } else {
-      const path = folderAfterPageMove(favorite.path, move);
+      const path = folderAfterFileMove(favorite.path, move);
       if (path !== undefined && !folderExists(favorite.path)) return { ...favorite, path };
     }
   }

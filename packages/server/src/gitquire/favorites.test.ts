@@ -108,6 +108,12 @@ describe('following moves', () => {
     expect(favorites.list(1)).toEqual([folder('people')]);
   });
 
+  it('follows a folder without pages by the files in it', () => {
+    const favorites = storeWith(folder('photos'), page('photos/one.png'));
+    favorites.follow([{ kind: 'file', from: 'photos/one.png', to: 'art/photos/one.png' }]);
+    expect(favorites.list(1)).toEqual([folder('art/photos'), page('photos/one.png')]);
+  });
+
   it('merges a favorite that lands on another one', () => {
     const favorites = storeWith(page('a'), page('b'));
     favorites.follow([{ kind: 'page', from: 'b', to: 'a' }]);

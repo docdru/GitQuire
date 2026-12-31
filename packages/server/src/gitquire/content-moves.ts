@@ -1,7 +1,7 @@
 import { getLogger } from '../logger.ts';
 
 export interface ContentMove {
-  readonly kind: 'page' | 'folder';
+  readonly kind: 'page' | 'file' | 'folder';
   readonly from: string;
   readonly to: string;
 }

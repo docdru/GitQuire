@@ -1,3 +1,4 @@
+import { isMarkdownDocFile } from '@gitquire/core/constants/upload';
 import { useLingui } from '@lingui/react/macro';
 import { Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,6 +10,7 @@ import { saveFavorites } from './favorite-actions';
 export function useIsFavorite(favorite: Favorite | null): boolean | undefined {
   const { enabled, loaded, favorites } = useFavorites();
   if (!enabled || !loaded || favorite === null) return undefined;
+  if (favorite.kind === 'page' && !isMarkdownDocFile(favorite.path)) return undefined;
   const key = favoriteKey(favorite);
   return favorites.some((entry) => favoriteKey(entry) === key);
 }
