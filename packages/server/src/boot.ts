@@ -72,6 +72,7 @@ import {
   type ServerOptions,
 } from './server-factory.ts';
 import { installServerMemoryGauge, installServerRuntimeGauges } from './server-memory-telemetry.ts';
+import { contentFolderIsUsable } from './symlink-guard.ts';
 import { initTelemetry, shutdownTelemetry, withSpan } from './telemetry.ts';
 import {
   initToleranceTelemetryWriter,
@@ -515,6 +516,7 @@ async function bootServerInner(
     opts.serveContentAssets !== false
       ? createAssetServeMiddleware({
           contentDir: opts.contentDir,
+          projectDir,
           contentFilter: serverInstance.contentFilter,
           contentSirv: sirv(opts.contentDir, { dev: true, dotfiles: false }),
           inlineExtensions: INLINE_RENDERABLE_EXTENSIONS,
@@ -552,6 +554,7 @@ async function bootServerInner(
     mcpHttpHandler,
     ingressPolicy,
     accessGate: gitquireHttp,
+    contentFolderIsUsable: () => contentFolderIsUsable(opts.contentDir, projectDir),
     health: {
       readiness: () => readinessState,
       degraded: () => degraded,

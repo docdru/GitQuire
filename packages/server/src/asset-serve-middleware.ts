@@ -13,6 +13,7 @@ import {
 } from './ingress-policy.ts';
 import { isValidRelativeContentPath } from './relative-content-path.ts';
 import { classifyAssetDisposition } from './services/asset-classification.ts';
+import { contentFolderIsUsable } from './symlink-guard.ts';
 
 export interface AssetServeFilter {
   isPathIgnored(relativePath: string): boolean;
@@ -26,6 +27,7 @@ export type SirvLikeMiddleware = (
 
 interface AssetServeMiddlewareDeps {
   contentDir: string;
+  projectDir?: string;
   contentFilter: AssetServeFilter;
   contentSirv: SirvLikeMiddleware;
   inlineExtensions: ReadonlySet<string>;
@@ -63,7 +65,8 @@ function urlLookingUpExactly(relativePath: string, requestUrl: string): string |
   return sirvLookupPath(url) === `/${relativePath}` ? url : null;
 }
 
-function isServableContentFile(contentDir: string, url: string): boolean {
+function isServableContentFile(contentDir: string, projectDir: string, url: string): boolean {
+  if (!contentFolderIsUsable(contentDir, projectDir)) return false;
   const root = resolve(contentDir);
   const requested = normalize(join(`${root}${sep}`, sirvLookupPath(url)));
   if (!requested.startsWith(`${root}${sep}`)) return false;
@@ -89,6 +92,7 @@ export function createAssetServeMiddleware(
 ): (req: IncomingMessage, res: ServerResponse, next: () => void) => void {
   const {
     contentDir,
+    projectDir = contentDir,
     contentFilter,
     contentSirv,
     inlineExtensions,
@@ -110,7 +114,7 @@ export function createAssetServeMiddleware(
     const ext = extensionOf(tracked);
     if (contentFilter.isPathIgnored(tracked) || !assetExtensions.has(ext)) return null;
     const url = urlLookingUpExactly(tracked, requestUrl);
-    return url !== null && isServableContentFile(contentDir, url) ? { url, ext } : null;
+    return url !== null && isServableContentFile(contentDir, projectDir, url) ? { url, ext } : null;
   };
 
   return (req, res, next) => {
@@ -145,7 +149,8 @@ export function createAssetServeMiddleware(
       });
       return;
     }
-    const exactServable = sirvLooksUpRel && isServableContentFile(contentDir, requestUrl);
+    const exactServable =
+      sirvLooksUpRel && isServableContentFile(contentDir, projectDir, requestUrl);
     const tracked =
       !sirvLooksUpRel || exactServable || isDocExt ? null : servableTrackedFile(rel, requestUrl);
     const ext = tracked?.ext ?? requestedExt;
