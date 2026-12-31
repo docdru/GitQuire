@@ -1,6 +1,6 @@
 import { type Extension, StateEffect, StateField, type Text } from '@codemirror/state';
 import { EditorView, ViewPlugin } from '@codemirror/view';
-import { firstTitleLine, titleProperty } from '@gitquire/core/gitquire/page-title';
+import { leadingHeading, titleProperty } from '@gitquire/core/gitquire/page-title';
 import type * as Y from 'yjs';
 import { isLocalChange, watchYReplay, type YReplay } from '../gitquire-links/heading-rename-source';
 import { announceTitle } from './title-settled';
@@ -35,7 +35,7 @@ function titleIn(doc: Text): TitleAt | undefined {
     }
   }
   if (first > last) return undefined;
-  const found = firstTitleLine(doc.sliceString(doc.line(first).from, doc.line(last).to));
+  const found = leadingHeading(doc.sliceString(doc.line(first).from, doc.line(last).to));
   return found === undefined ? undefined : { line: first + found.line, text: found.text };
 }
 
@@ -64,12 +64,12 @@ export function sourceTitleEdits(options: SourceTitleEditsOptions): Extension {
     if (!edited) return;
     const title = titleIn(view.state.doc)?.text ?? '';
     if (clear) view.dispatch({ effects: clearEdit.of(null) });
-    if (titleProperty(view.state.doc.toString()) !== undefined) return;
     if (options.docName === '' || title === '' || title === edited.previous) return;
     announceTitle({
       docName: options.docName,
       title,
       previousTitle: edited.previous,
+      hasTitleProperty: titleProperty(view.state.doc.toString()) !== undefined,
     });
   };
 

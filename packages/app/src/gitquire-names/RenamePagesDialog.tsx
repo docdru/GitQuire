@@ -125,7 +125,9 @@ export function RenamePagesDialog({ onClose }: { onClose: () => void }) {
     const controller = new AbortController();
     Promise.all([fetchTitleRenames(controller.signal), openDrafts().catch(() => [])])
       .then(([renames, drafts]) => {
-        if (!controller.signal.aborted) setLoaded({ kind: 'loaded', renames, drafts });
+        if (controller.signal.aborted) return;
+        setLeft(new Set(renames.filter(({ differs }) => differs === true).map(({ from }) => from)));
+        setLoaded({ kind: 'loaded', renames, drafts });
       })
       .catch(() => {
         if (!controller.signal.aborted) setLoaded({ kind: 'failed' });

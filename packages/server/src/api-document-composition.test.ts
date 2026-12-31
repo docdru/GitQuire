@@ -111,7 +111,7 @@ describe('document/pages group over the composed listener — served natively', 
     const pages = (await (await fetch(`http://127.0.0.1:${server.port}/api/pages`)).json()) as {
       pages: Array<{ docName: string; title: string }>;
     };
-    expect(pages.pages.find((p) => p.docName === 'alpha')?.title).toBe('Alpha Title');
+    expect(pages.pages.find((p) => p.docName === 'alpha')?.title).toBe('alpha');
 
     const headings = (await (
       await fetch(`http://127.0.0.1:${server.port}/api/page-headings?docName=alpha`)

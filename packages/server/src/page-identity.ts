@@ -1,4 +1,7 @@
 import { stripFrontmatter, toWikiLinkSlug, unwrapFrontmatterFences } from '@gitquire/core';
+import type { NamingRule } from '@gitquire/core/gitquire/naming';
+import { pageTitle } from '@gitquire/core/gitquire/page-title';
+import { titleRule } from './gitquire/title-rule.ts';
 
 export interface PageIdentity {
   docName: string;
@@ -114,17 +117,12 @@ export function extractPageAliases(content: string): string[] {
   return [];
 }
 
-export function extractPageTitle(content: string, filename: string): string {
-  const { frontmatter, body } = stripFrontmatter(content);
-  const title = extractFrontmatterScalar(frontmatter, 'title');
-  if (title) return title;
-
-  return extractFirstHeading(body) ?? filename;
-}
-
-export function extractFirstHeading(body: string): string | undefined {
-  const headingMatch = body.match(/^# (.+)$/m);
-  return headingMatch ? headingMatch[1].trim() : undefined;
+export function extractPageTitle(
+  content: string,
+  docName: string,
+  rule: NamingRule = titleRule(),
+): string {
+  return pageTitle(content, docName, rule).title;
 }
 
 const ICON_VALUE_LENGTH_CAP = 2048;
@@ -207,8 +205,12 @@ function extractFrontmatterArray(frontmatter: string, key: string): string[] | u
   return undefined;
 }
 
-export function extractPageIdentity(content: string, docName: string): PageIdentity {
-  const title = extractPageTitle(content, docName);
+export function extractPageIdentity(
+  content: string,
+  docName: string,
+  rule: NamingRule = titleRule(),
+): PageIdentity {
+  const title = extractPageTitle(content, docName, rule);
   const aliases = extractPageAliases(content);
   const matchLabels = dedupeExact([title, ...aliases]);
 

@@ -14,7 +14,7 @@ import { toastFailedRequest } from '@/lib/gitquire/name-clash';
 import { useNamingRule } from '@/lib/gitquire/naming';
 import { parseServerResponse } from '@/lib/parse-server-response';
 import { followSettledTitles } from './follow-settled-titles';
-import { SettledTitles } from './title-file-name';
+import { editedTitleNamesFile, SettledTitles } from './title-file-name';
 import type { SettledTitle } from './title-settled';
 
 const POLL_MS = 100;
@@ -111,6 +111,7 @@ export function TitleFileNames() {
   });
 
   const follow = useEffectEvent(async (settled: SettledTitle): Promise<void> => {
+    if (!editedTitleNamesFile(settled, rule)) return;
     const wanted = renameForTitle(settled.docName, settled.title, rule);
     if (wanted === undefined) return;
     await untilSynced(activeDocName === settled.docName ? activeProvider : null);

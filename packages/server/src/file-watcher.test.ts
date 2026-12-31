@@ -809,7 +809,7 @@ describe('startWatcher file index', () => {
       resolve(contentDir, 'with-meta.md'),
       '---\ntitle: Meta Title\nicon: 📝\n---\n\n# Heading Ignored\n',
     );
-    writeFileSync(resolve(contentDir, 'heading-only.md'), '# Heading Title\n');
+    writeFileSync(resolve(contentDir, 'heading-only.md'), '# Heading Only\n');
     writeFileSync(resolve(contentDir, 'plain.md'), 'just body text, no heading\n');
 
     const handle = await startWatcher(contentDir, async () => {});
@@ -817,7 +817,7 @@ describe('startWatcher file index', () => {
       const index = handle.getFileIndex();
       expect(index.get('with-meta')?.title).toBe('Meta Title');
       expect(index.get('with-meta')?.icon).toBe('📝');
-      expect(index.get('heading-only')?.title).toBe('Heading Title');
+      expect(index.get('heading-only')?.title).toBe('Heading Only');
       expect(index.get('heading-only')?.icon).toBeUndefined();
       expect(index.get('plain')?.title).toBe('plain');
     } finally {
@@ -969,7 +969,7 @@ describe('startWatcher file index', () => {
         kind: 'update' as const,
         path: resolve(contentDir, 'doc.md'),
         docName: 'doc',
-        content: '# Edited Title\n',
+        content: '---\ntitle: Edited Title\n---\n',
       },
       index,
     );

@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'vitest';
 import {
-  extractFirstHeading,
   extractPageAliases,
   extractPageIcon,
   extractPageIdentity,
@@ -81,7 +80,7 @@ describe('extractPageIdentity — fence trailing whitespace (fm-delimiter hazard
 
   test('a leading space before the opening fence still disqualifies the block', () => {
     const content = ' ---\ntitle: Not FM\n---\n\n# Heading\n';
-    expect(extractPageTitle(content, 'fallback-name')).toBe('Heading');
+    expect(extractPageTitle(content, 'fallback-name')).toBe('fallback-name');
   });
 });
 
@@ -204,7 +203,9 @@ describe('extractPageTitle', () => {
   test('falls through to the first body heading when frontmatter has no title', () => {
     const content = '---\nauthor: Alice\n---\n\n# First Heading\n\nBody.';
 
-    expect(extractPageTitle(content, 'project-alpha')).toBe('First Heading');
+    expect(extractPageTitle(content, 'project-alpha', 'slug')).toBe('First Heading');
+    expect(extractPageTitle(content, 'project-alpha', 'natural')).toBe('project-alpha');
+    expect(extractPageTitle(content, 'notes/First Heading', 'natural')).toBe('First Heading');
   });
 
   test('falls through to the filename when there is no title or heading', () => {
@@ -262,31 +263,5 @@ describe('extractPageIcon', () => {
   test('returns undefined when icon holds a nested map (graceful degradation)', () => {
     const content = '---\nicon:\n  url: https://example.com/img.png\n  alt: example\n---\n';
     expect(extractPageIcon(content)).toBeUndefined();
-  });
-});
-
-describe('extractFirstHeading', () => {
-  test('returns the H1 text', () => {
-    expect(extractFirstHeading('# Someday / Open Loops\n\nBody\n')).toBe('Someday / Open Loops');
-  });
-
-  test('returns undefined with no heading, so callers can pick their own last rung', () => {
-    expect(extractFirstHeading('just a body\n')).toBeUndefined();
-  });
-
-  test('an H2 is not a title', () => {
-    expect(extractFirstHeading('## Section\n\nBody\n')).toBeUndefined();
-  });
-
-  test('trims, matching the frontmatter scalar reader', () => {
-    expect(extractFirstHeading('#   Padded Title   \n')).toBe('Padded Title');
-  });
-
-  test('finds an H1 that is not the first line', () => {
-    expect(extractFirstHeading('intro paragraph\n\n# Real Title\n')).toBe('Real Title');
-  });
-
-  test('takes the FIRST H1 when several exist', () => {
-    expect(extractFirstHeading('# One\n\n# Two\n')).toBe('One');
   });
 });

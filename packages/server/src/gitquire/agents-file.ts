@@ -9,11 +9,11 @@ export const AGENTS_SECTION_BEGIN =
   '<!-- gitquire:begin — written by GitQuire; edit outside this section -->';
 export const AGENTS_SECTION_END = '<!-- gitquire:end -->';
 
-const CHECKED_NAME_RULES = `- Do not add a page whose name differs from another in the same folder only by
+const CLASH_RULE = `- Do not add a page whose name differs from another in the same folder only by
   capitals, accents, or hyphens instead of spaces: links could open the wrong
-  page. GitQuire's tools refuse such names; Git does not.
-- When you change a page's title with GitQuire's tools, its file is renamed too.
-  In Git, rename the file yourself. \`README\`, \`index\`, \`AGENTS\`, \`CLAUDE\`
+  page. GitQuire's tools refuse such names; Git does not.`;
+
+const FIXED_NAMES = `\`README\`, \`index\`, \`AGENTS\`, \`CLAUDE\`
   and \`log\` keep their names.`;
 
 const NAME_RULES: Record<NamingRule, string> = {
@@ -21,13 +21,21 @@ const NAME_RULES: Record<NamingRule, string> = {
   \`Meeting Notes 2026.md\`. Characters that break Windows or wiki links, such
   as \`: / ? # [ ]\`, are replaced or left out of the file name. In a shell,
   put names with spaces in quotes.
-${CHECKED_NAME_RULES}`,
+- Headings are sections and never name a page: do not start a page with a
+  \`# Heading\` that repeats its file name. A \`title\` property changes only
+  how the page is shown.
+${CLASH_RULE}
+- To change a page's title, rename the page with GitQuire's tools, or rename
+  the file in Git. ${FIXED_NAMES}`,
   slug: `- File and folder names are lowercase words joined by hyphens:
-  \`meeting-notes-2026.md\`. The readable title is the \`# Title\` in the page.
-${CHECKED_NAME_RULES}`,
+  \`meeting-notes-2026.md\`. The readable title is a \`# Title\` as the first
+  line of the page, or a \`title\` property.
+${CLASH_RULE}
+- When you change that \`# Title\` with GitQuire's tools, the file is renamed
+  too. In Git, rename the file yourself. ${FIXED_NAMES}`,
   off: `- File and folder names are kept exactly as they are given. The readable
-  title is the \`# Title\` in the page. In a shell, put names with spaces in
-  quotes.`,
+  title is a \`# Title\` as the first line of the page, or a \`title\`
+  property. In a shell, put names with spaces in quotes.`,
 };
 
 export function agentsSection(rule: NamingRule): string {

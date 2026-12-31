@@ -1,22 +1,22 @@
 import type { Dirent } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
-import { basename, relative, resolve } from 'node:path';
+import { basename, dirname, relative, resolve } from 'node:path';
 import {
   compileAppliesTo,
   type FrontmatterSchemaMapping,
   GQ_DIR,
   parseFrontmatterRecord,
-  stripFrontmatter,
 } from '@gitquire/core';
+import { pageTitle } from '@gitquire/core/gitquire/page-title';
 import {
   countOpenCommentThreadsUnder,
   type OpenCommentSummary,
   readOpenCommentThreads,
 } from '../gitquire/open-comment-threads.ts';
+import { titleRule } from '../gitquire/title-rule.ts';
 import { getLogger } from '../logger.ts';
 import { resolveWithinRoot } from '../mcp/tools/path-safety.ts';
 import { httpGet } from '../mcp/tools/shared.ts';
-import { extractFirstHeading } from '../page-identity.ts';
 import { readFolderFrontmatter } from './nested-folder-rules.ts';
 import { type GitCommit, type ProjectHistorySource, readProjectGitLog } from './project-log.ts';
 import { type HistorySource, readShadowLog, type ShadowCommit } from './shadow-log.ts';
@@ -169,9 +169,15 @@ export function pathToDocName(relPath: string): string {
 
 const fmReadWarnedPaths = new Set<string>();
 
+function ownTitleOf(content: string, absPath: string): string | undefined {
+  const docName = `${basename(dirname(absPath))}/${basename(absPath)}`;
+  const { title, source } = pageTitle(content, docName, titleRule());
+  return source === 'name' ? undefined : title;
+}
+
 interface FileHead {
   frontmatter: Record<string, unknown>;
-  firstHeading: string | undefined;
+  title: string | undefined;
 }
 
 async function readFrontmatter(absPath: string): Promise<FileHead | null> {
@@ -180,7 +186,7 @@ async function readFrontmatter(absPath: string): Promise<FileHead | null> {
     const fm = parseFrontmatterRecord(content);
     return {
       frontmatter: fm ?? {},
-      firstHeading: extractFirstHeading(stripFrontmatter(content).body),
+      title: ownTitleOf(content, absPath),
     };
   } catch (err) {
     const code = (err as NodeJS.ErrnoException | undefined)?.code;
@@ -296,19 +302,9 @@ async function fetchForwardLinks(
   return entries;
 }
 
-function ownTitle(
-  fm: Record<string, unknown> | null | undefined,
-  firstHeading: string | undefined,
-): string | undefined {
-  const raw = fm?.title;
-  if (typeof raw !== 'string') return firstHeading;
-  const trimmed = raw.trim();
-  return trimmed === '' ? firstHeading : trimmed;
-}
-
 function liftOwnFrontmatter(
   fileFm: Record<string, unknown> | null,
-  firstHeading?: string,
+  title?: string,
 ): {
   title?: string;
   description?: string;
@@ -316,7 +312,6 @@ function liftOwnFrontmatter(
   frontmatter: Record<string, unknown>;
 } {
   const fm = fileFm ?? {};
-  const title = ownTitle(fm, firstHeading);
   const description = typeof fm.description === 'string' ? fm.description : undefined;
   const tags = Array.isArray(fm.tags)
     ? (fm.tags as unknown[]).filter((t): t is string => typeof t === 'string')
@@ -345,7 +340,7 @@ export async function enrichPath(
 
   if (!rich) {
     const head = await fmPromise;
-    const lifted = liftOwnFrontmatter(head?.frontmatter ?? null, head?.firstHeading);
+    const lifted = liftOwnFrontmatter(head?.frontmatter ?? null, head?.title);
     return {
       path: relPath,
       title: lifted.title,
@@ -382,7 +377,7 @@ export async function enrichPath(
     readOpenCommentThreads(absPath).catch(() => null),
   ]);
 
-  const lifted = liftOwnFrontmatter(head?.frontmatter ?? null, head?.firstHeading);
+  const lifted = liftOwnFrontmatter(head?.frontmatter ?? null, head?.title);
   return {
     path: relPath,
     title: lifted.title,
@@ -489,7 +484,7 @@ export async function enrichDirectory(
     const head = await readFrontmatter(scan.mostRecent.absPath);
     mostRecentMd = {
       path: scan.mostRecent.relPath,
-      title: ownTitle(head?.frontmatter, head?.firstHeading) ?? basename(scan.mostRecent.relPath),
+      title: head?.title ?? basename(scan.mostRecent.relPath),
       updatedAt: new Date(scan.mostRecent.mtimeMs).toISOString(),
     };
   }

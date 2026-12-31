@@ -6,12 +6,14 @@ import { nameForms } from './name-problems.ts';
 export interface TitledPage {
   path: string;
   title: string;
+  differs?: boolean;
 }
 
 export interface TitleRenameProposal {
   from: string;
   to: string;
   taken?: string;
+  differs?: true;
 }
 
 interface NamedPage {
@@ -65,13 +67,18 @@ export function titleRenamesIn(
   for (const path of allPaths) register.add(path, path);
   const proposals: TitleRenameProposal[] = [];
   const inOrder = [...pages].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
-  for (const { path, title } of inOrder) {
+  for (const { path, title, differs } of inOrder) {
     const rename = renameForTitle(path, title, rule);
     if (rename === undefined) continue;
     const { toPath } = rename;
     const taken = register.holderOf(toPath, path);
     if (taken === undefined) register.add(toPath, path);
-    proposals.push({ from: path, to: toPath, ...(taken === undefined ? {} : { taken }) });
+    proposals.push({
+      from: path,
+      to: toPath,
+      ...(taken === undefined ? {} : { taken }),
+      ...(differs === true ? { differs } : {}),
+    });
   }
   return proposals;
 }
