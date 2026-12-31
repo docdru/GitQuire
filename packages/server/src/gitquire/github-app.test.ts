@@ -289,6 +289,7 @@ describe('bootstrapRepository', () => {
     const calls: Array<{ args: string[]; env: unknown }> = [];
     const outcome = await bootstrapRepository('/data', CONFIG, client, {
       exists: () => false,
+      checkLinks: async () => {},
       runGit: (args, _cwd, env) => {
         calls.push({ args: [...args], env });
         return args.includes('ls-remote') ? 'abc123\trefs/heads/main\n' : '';
@@ -313,6 +314,7 @@ describe('bootstrapRepository', () => {
     const calls: string[][] = [];
     await bootstrapRepository('/data', { ...CONFIG, branch: 'wiki' }, client, {
       exists: () => false,
+      checkLinks: async () => {},
       runGit: (args) => {
         calls.push([...args]);
         return args.includes('ls-remote') ? 'abc\trefs/heads/wiki\n' : '';
@@ -324,6 +326,7 @@ describe('bootstrapRepository', () => {
   it('starts the branch locally when the repo is empty', async () => {
     const outcome = await bootstrapRepository('/data', CONFIG, client, {
       exists: () => false,
+      checkLinks: async () => {},
       runGit: () => '',
     });
     expect(outcome).toEqual({ action: 'initialized-empty', branch: 'main' });
