@@ -15,6 +15,7 @@ import {
   UnfoldVertical,
 } from 'lucide-react';
 import { type FC, type MouseEventHandler, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { toast } from 'sonner';
 import { ConflictsSection } from '@/components/ConflictsSection';
 import { FileTree, type FileTreeHandle } from '@/components/FileTree';
@@ -57,11 +58,14 @@ import {
   SidebarRail,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useDocumentContext } from '@/editor/DocumentContext';
+import { FavoritesList } from '@/gitquire-favorites/FavoritesList';
 import { useFolderConfig } from '@/hooks/use-folder-config';
 import { useIsEmbedded } from '@/hooks/use-is-embedded';
 import { subscribeToCreateTopLevelFile } from '@/lib/create-file-events';
+import type { GqMenuAction } from '@/lib/desktop-bridge-types';
 import {
   resolveActiveTargetAbsPath,
   resolveActiveTargetRelativePath,
@@ -71,6 +75,7 @@ import {
   emitFileTreeMenuActionDuplicate,
   emitFileTreeMenuActionRename,
 } from '@/lib/file-tree-menu-action-events';
+import { setSidebarTab, useFavorites } from '@/lib/gitquire/favorites';
 import { useGitQuireRepository } from '@/lib/gitquire/repository';
 import { setTreeView, useTreeView } from '@/lib/gitquire/tree-view-store';
 import { subscribeLocalMenuAction } from '@/lib/local-menu-action-bus';
@@ -119,6 +124,22 @@ const ToolbarDropdownTrigger: FC<ToolbarButtonProps> = ({ icon: Icon, label, ...
   );
 };
 
+function showFilesTab(): void {
+  flushSync(() => setSidebarTab('files'));
+}
+
+const FILES_TAB_ACTIONS: ReadonlySet<GqMenuAction> = new Set([
+  'new-doc',
+  'new-folder',
+  'new-from-template',
+  'rename',
+  'toggle-show-hidden-files',
+  'toggle-show-ok-folders',
+  'toggle-show-other-files',
+  'expand-all-tree',
+  'collapse-all-tree',
+]);
+
 function FileSidebarInner() {
   const { t } = useLingui();
   const fileSidebarSide = useFileSidebarSide();
@@ -138,6 +159,8 @@ function FileSidebarInner() {
   const { state: sidebarState, toggleSidebar, setOpen, cover, dismissCover } = useSidebar();
   const isEmbedded = useIsEmbedded();
 
+  const { enabled: favoritesEnabled, tab: sidebarTab } = useFavorites();
+
   const [folderState, setFolderState] = useState(EMPTY_FOLDER_STATE);
 
   useEffect(() => {
@@ -153,6 +176,7 @@ function FileSidebarInner() {
   useEffect(() => {
     if (tree === null) return;
     return subscribeToCreateTopLevelFile((request) => {
+      showFilesTab();
       const dir = request.initialDir ?? '';
       if (request.template) {
         tree.createFromTemplate(request.template.folder, request.template.name);
@@ -260,6 +284,7 @@ function FileSidebarInner() {
 
   useEffect(() => {
     return subscribeLocalMenuAction((action) => {
+      if (FILES_TAB_ACTIONS.has(action)) showFilesTab();
       const isOkManagedTarget =
         activeTarget !== null && hasOkPathSegment(resolveActiveTargetRelativePath(activeTarget));
       switch (action) {
@@ -382,6 +407,24 @@ function FileSidebarInner() {
     t,
   ]);
 
+  const backButton = (
+    <Button
+      data-files-back=""
+      variant="ghost"
+      size="icon-sm"
+      aria-label={t`Back to editor`}
+      title={t`Back to editor`}
+      onClick={() => dismissCover()}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || isOverlayLayerOpen()) return;
+        event.preventDefault();
+        dismissCover();
+      }}
+    >
+      <ChevronLeft aria-hidden="true" />
+    </Button>
+  );
+
   return (
     <Sidebar variant="inset" side={fileSidebarEdge} className="pt-0">
       <ContextMenu>
@@ -392,172 +435,209 @@ function FileSidebarInner() {
           >
             <SidebarContent>
               {cover ? null : <ConflictsSection />}
-              <Collapsible
-                open={filesOpen}
-                onOpenChange={setFilesOpen}
-                className="group/files flex min-h-0 flex-col data-[state=open]:min-h-48 data-[state=open]:flex-1"
+              <Tabs
+                value={sidebarTab}
+                onValueChange={(value) => setSidebarTab(value === 'favorites' ? value : 'files')}
+                className="min-h-0 flex-1 gap-0"
               >
-                <SidebarGroup className="min-h-0 flex-1 px-0 pt-0">
-                  <SidebarGroupLabel
-                    data-sidebar-project-row=""
+                {favoritesEnabled ? (
+                  <div
                     className={cn(
-                      'h-11 shrink-0 gap-1 rounded-none',
+                      'flex shrink-0 items-center gap-1 px-2 pt-2',
                       cover && 'sticky top-0 z-10 bg-sidebar',
                     )}
                   >
-                    {cover ? (
-                      <Button
-                        data-files-back=""
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={t`Back to editor`}
-                        title={t`Back to editor`}
-                        onClick={() => dismissCover()}
-                        onKeyDown={(event) => {
-                          if (event.key !== 'Escape' || isOverlayLayerOpen()) return;
-                          event.preventDefault();
-                          dismissCover();
-                        }}
-                      >
-                        <ChevronLeft aria-hidden="true" />
-                      </Button>
-                    ) : null}
-                    <CollapsibleTrigger
-                      data-sidebar-root-context
-                      className="flex min-w-0 flex-1 items-center gap-1.5"
+                    {cover ? backButton : null}
+                    <TabsList className="w-full" aria-label={t`Files and favorites`}>
+                      <TabsTrigger value="files">
+                        <Trans>Files</Trans>
+                      </TabsTrigger>
+                      <TabsTrigger value="favorites">
+                        <Trans>Favorites</Trans>
+                      </TabsTrigger>
+                    </TabsList>
+                  </div>
+                ) : null}
+                <div className="relative flex min-h-0 flex-1 flex-col">
+                  <TabsContent
+                    value="files"
+                    forceMount
+                    tabIndex={-1}
+                    className="flex min-h-0 flex-1 flex-col data-[state=inactive]:invisible data-[state=inactive]:absolute data-[state=inactive]:inset-0"
+                    {...(favoritesEnabled ? {} : { role: undefined, 'aria-labelledby': undefined })}
+                  >
+                    <Collapsible
+                      open={filesOpen}
+                      onOpenChange={setFilesOpen}
+                      className="group/files flex min-h-0 flex-col data-[state=open]:min-h-48 data-[state=open]:flex-1"
                     >
-                      <ChevronRight className="size-4 shrink-0 text-tree-muted transition-transform group-data-[state=open]/files:rotate-90" />
-                      <span className="truncate text-sm font-normal text-muted-foreground">
-                        {projectName}
-                      </span>
-                    </CollapsibleTrigger>
-                    {/* biome-ignore lint/a11y/useSemanticElements: a toolbar cluster is not a form-control set, so the semantic alternative would impose form-field semantics and chrome. */}
-                    <div
-                      role="group"
-                      aria-label={t`Files toolbar`}
-                      data-testid="sidebar-toolbar"
-                      className={cn('flex items-center gap-0.5')}
-                    >
-                      <DropdownMenu>
-                        <ToolbarDropdownTrigger icon={ListCollapse} label={t`Tree view options`} />
-                        {sidebarState === 'expanded' ? (
-                          <DropdownMenuContent
-                            align="end"
-                            className="min-w-52"
-                            data-testid="tree-options-menu"
-                            onCloseAutoFocus={(event) => {
-                              if (!suppressTreeMenuFocusRestoreRef.current) return;
-                              suppressTreeMenuFocusRestoreRef.current = false;
-                              event.preventDefault();
-                            }}
+                      <SidebarGroup className="min-h-0 flex-1 px-0 pt-0">
+                        <SidebarGroupLabel
+                          data-sidebar-project-row=""
+                          className={cn(
+                            'h-11 shrink-0 gap-1 rounded-none',
+                            cover && 'sticky top-0 z-10 bg-sidebar',
+                          )}
+                        >
+                          {cover && !favoritesEnabled ? backButton : null}
+                          <CollapsibleTrigger
+                            data-sidebar-root-context
+                            className="flex min-w-0 flex-1 items-center gap-1.5"
                           >
-                            {showExpandAll ? (
-                              <DropdownMenuItem onSelect={() => tree?.expandAll()}>
-                                <UnfoldVertical aria-hidden="true" />
-                                <Trans>Expand all</Trans>
-                              </DropdownMenuItem>
-                            ) : null}
-                            {showCollapseAll ? (
-                              <DropdownMenuItem onSelect={() => tree?.collapseAll()}>
-                                <FoldVertical aria-hidden="true" />
-                                <Trans>Collapse all</Trans>
-                              </DropdownMenuItem>
-                            ) : null}
-                            {showTreeStateSection ? <DropdownMenuSeparator /> : null}
-                            <DropdownMenuGroup aria-label={t`Show`}>
-                              <DropdownMenuLabel>
-                                <Trans>Show</Trans>
-                              </DropdownMenuLabel>
-                              <DropdownMenuCheckboxItem
-                                checked={showHiddenFiles}
-                                onCheckedChange={(checked) =>
-                                  setTreeView({ showHiddenFiles: checked })
-                                }
-                                data-testid="tree-options-show-hidden-files"
-                              >
-                                <Trans>Hidden files</Trans>
-                              </DropdownMenuCheckboxItem>
-                              <DropdownMenuCheckboxItem
-                                checked={showOkFolders}
-                                onCheckedChange={(checked) =>
-                                  setTreeView({ showOkFolders: checked })
-                                }
-                                data-testid="tree-options-show-ok-folders"
-                              >
-                                <Trans>.gitquire folders</Trans>
-                              </DropdownMenuCheckboxItem>
-                              <DropdownMenuCheckboxItem
-                                checked={showOtherFiles}
-                                onCheckedChange={(checked) =>
-                                  setTreeView({ showOtherFiles: checked })
-                                }
-                                data-testid="tree-options-show-other-files"
-                              >
-                                <Trans>Other files</Trans>
-                              </DropdownMenuCheckboxItem>
-                            </DropdownMenuGroup>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuGroup>
-                              <DropdownMenuItem
-                                data-files-hide=""
-                                onSelect={() => {
-                                  suppressTreeMenuFocusRestoreRef.current = true;
-                                  setOpen(false);
-                                  dismissCover();
-                                }}
-                              >
-                                <PanelLeftClose aria-hidden="true" />
-                                <Trans>Hide Files</Trans>
-                              </DropdownMenuItem>
-                            </DropdownMenuGroup>
-                          </DropdownMenuContent>
-                        ) : null}
-                      </DropdownMenu>
-                      <ToolbarButton
-                        icon={Paperclip}
-                        label={t`Show other files`}
-                        aria-pressed={showOtherFiles}
-                        className="aria-pressed:bg-sidebar-accent aria-pressed:text-sidebar-accent-foreground"
-                        onClick={() => setTreeView({ showOtherFiles: !showOtherFiles })}
-                        data-testid="toggle-other-files"
-                      />
-                      <ToolbarButton
-                        icon={SquarePen}
-                        label={t`New file`}
-                        onClick={() => tree?.startCreating('file', initialCreateDir)}
-                        shortcutId="new-item"
-                      />
-                      {activeFolderHasTemplates ? (
-                        <DropdownMenu>
-                          <ToolbarDropdownTrigger icon={FilePlus} label={t`New from template`} />
-                          <DropdownMenuContent
-                            align="end"
-                            className="min-w-52"
-                            onCloseAutoFocus={handleCreateMenuCloseAutoFocus}
+                            <ChevronRight className="size-4 shrink-0 text-tree-muted transition-transform group-data-[state=open]/files:rotate-90" />
+                            <span className="truncate text-sm font-normal text-muted-foreground">
+                              {projectName}
+                            </span>
+                          </CollapsibleTrigger>
+                          {/* biome-ignore lint/a11y/useSemanticElements: a toolbar cluster is not a form-control set, so the semantic alternative would impose form-field semantics and chrome. */}
+                          <div
+                            role="group"
+                            aria-label={t`Files toolbar`}
+                            data-testid="sidebar-toolbar"
+                            className={cn('flex items-center gap-0.5')}
                           >
-                            <TemplateMenuRows
-                              parentDir={initialCreateDir}
-                              onSelectTemplate={(templateName) => {
-                                suppressCreateMenuFocusRestoreRef.current = true;
-                                tree?.createFromTemplate(initialCreateDir, templateName);
-                              }}
-                              ItemComponent={DropdownMenuItem}
+                            <DropdownMenu>
+                              <ToolbarDropdownTrigger
+                                icon={ListCollapse}
+                                label={t`Tree view options`}
+                              />
+                              {sidebarState === 'expanded' ? (
+                                <DropdownMenuContent
+                                  align="end"
+                                  className="min-w-52"
+                                  data-testid="tree-options-menu"
+                                  onCloseAutoFocus={(event) => {
+                                    if (!suppressTreeMenuFocusRestoreRef.current) return;
+                                    suppressTreeMenuFocusRestoreRef.current = false;
+                                    event.preventDefault();
+                                  }}
+                                >
+                                  {showExpandAll ? (
+                                    <DropdownMenuItem onSelect={() => tree?.expandAll()}>
+                                      <UnfoldVertical aria-hidden="true" />
+                                      <Trans>Expand all</Trans>
+                                    </DropdownMenuItem>
+                                  ) : null}
+                                  {showCollapseAll ? (
+                                    <DropdownMenuItem onSelect={() => tree?.collapseAll()}>
+                                      <FoldVertical aria-hidden="true" />
+                                      <Trans>Collapse all</Trans>
+                                    </DropdownMenuItem>
+                                  ) : null}
+                                  {showTreeStateSection ? <DropdownMenuSeparator /> : null}
+                                  <DropdownMenuGroup aria-label={t`Show`}>
+                                    <DropdownMenuLabel>
+                                      <Trans>Show</Trans>
+                                    </DropdownMenuLabel>
+                                    <DropdownMenuCheckboxItem
+                                      checked={showHiddenFiles}
+                                      onCheckedChange={(checked) =>
+                                        setTreeView({ showHiddenFiles: checked })
+                                      }
+                                      data-testid="tree-options-show-hidden-files"
+                                    >
+                                      <Trans>Hidden files</Trans>
+                                    </DropdownMenuCheckboxItem>
+                                    <DropdownMenuCheckboxItem
+                                      checked={showOkFolders}
+                                      onCheckedChange={(checked) =>
+                                        setTreeView({ showOkFolders: checked })
+                                      }
+                                      data-testid="tree-options-show-ok-folders"
+                                    >
+                                      <Trans>.gitquire folders</Trans>
+                                    </DropdownMenuCheckboxItem>
+                                    <DropdownMenuCheckboxItem
+                                      checked={showOtherFiles}
+                                      onCheckedChange={(checked) =>
+                                        setTreeView({ showOtherFiles: checked })
+                                      }
+                                      data-testid="tree-options-show-other-files"
+                                    >
+                                      <Trans>Other files</Trans>
+                                    </DropdownMenuCheckboxItem>
+                                  </DropdownMenuGroup>
+                                  <DropdownMenuSeparator />
+                                  <DropdownMenuGroup>
+                                    <DropdownMenuItem
+                                      data-files-hide=""
+                                      onSelect={() => {
+                                        suppressTreeMenuFocusRestoreRef.current = true;
+                                        setOpen(false);
+                                        dismissCover();
+                                      }}
+                                    >
+                                      <PanelLeftClose aria-hidden="true" />
+                                      <Trans>Hide Files</Trans>
+                                    </DropdownMenuItem>
+                                  </DropdownMenuGroup>
+                                </DropdownMenuContent>
+                              ) : null}
+                            </DropdownMenu>
+                            <ToolbarButton
+                              icon={Paperclip}
+                              label={t`Show other files`}
+                              aria-pressed={showOtherFiles}
+                              className="aria-pressed:bg-sidebar-accent aria-pressed:text-sidebar-accent-foreground"
+                              onClick={() => setTreeView({ showOtherFiles: !showOtherFiles })}
+                              data-testid="toggle-other-files"
                             />
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      ) : null}
-                      <ToolbarButton
-                        icon={FolderPlus}
-                        label={t`New folder`}
-                        onClick={() => tree?.startCreating('folder', initialCreateDir)}
-                      />
-                    </div>
-                  </SidebarGroupLabel>
-                  <CollapsibleContent className="flex min-h-0 flex-1 flex-col overflow-hidden">
-                    <FileTree ref={setTree} />
-                  </CollapsibleContent>
-                </SidebarGroup>
-              </Collapsible>
+                            <ToolbarButton
+                              icon={SquarePen}
+                              label={t`New file`}
+                              onClick={() => tree?.startCreating('file', initialCreateDir)}
+                              shortcutId="new-item"
+                            />
+                            {activeFolderHasTemplates ? (
+                              <DropdownMenu>
+                                <ToolbarDropdownTrigger
+                                  icon={FilePlus}
+                                  label={t`New from template`}
+                                />
+                                <DropdownMenuContent
+                                  align="end"
+                                  className="min-w-52"
+                                  onCloseAutoFocus={handleCreateMenuCloseAutoFocus}
+                                >
+                                  <TemplateMenuRows
+                                    parentDir={initialCreateDir}
+                                    onSelectTemplate={(templateName) => {
+                                      suppressCreateMenuFocusRestoreRef.current = true;
+                                      tree?.createFromTemplate(initialCreateDir, templateName);
+                                    }}
+                                    ItemComponent={DropdownMenuItem}
+                                  />
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                            ) : null}
+                            <ToolbarButton
+                              icon={FolderPlus}
+                              label={t`New folder`}
+                              onClick={() => tree?.startCreating('folder', initialCreateDir)}
+                            />
+                          </div>
+                        </SidebarGroupLabel>
+                        <CollapsibleContent className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                          <FileTree ref={setTree} />
+                        </CollapsibleContent>
+                      </SidebarGroup>
+                    </Collapsible>
+                  </TabsContent>
+                  {favoritesEnabled ? (
+                    <TabsContent
+                      value="favorites"
+                      tabIndex={-1}
+                      className="subtle-scrollbar min-h-0 overflow-y-auto pt-1"
+                      onContextMenu={(event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                      }}
+                    >
+                      <FavoritesList />
+                    </TabsContent>
+                  ) : null}
+                </div>
+              </Tabs>
               {cover ? <ConflictsSection /> : null}
             </SidebarContent>
             <SidebarRail

@@ -215,6 +215,7 @@ import {
   createAgentHeadingLinkFollower,
   type MissingHeadingLinks,
 } from './gitquire/agent-heading-links.ts';
+import { reportContentMoves } from './gitquire/content-moves.ts';
 import type { GitMoveLinkRewriter, GitPageRenamesResult } from './gitquire/git-heading-renames.ts';
 import { renameInGitIndex } from './gitquire/git-index-renames.ts';
 import { findNameClash, projectNamingRule } from './gitquire/naming.ts';
@@ -2971,6 +2972,13 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
           if (pairs.length === 0) {
             return { appliedRenames: [], rewrittenDocs: [], skippedInConflict: [] };
           }
+          reportContentMoves(
+            pairs.map(({ fromDocName, toDocName }) => ({
+              kind: 'page',
+              from: fromDocName,
+              to: toDocName,
+            })),
+          );
           const movedFrom = new Map(
             pairs.map(({ fromDocName, toDocName }) => [toDocName, fromDocName]),
           );
@@ -3771,6 +3779,15 @@ export function createApiExtension(options: ApiExtensionOptions): Extension & {
             }
           });
 
+          reportContentMoves(
+            kind === 'folder'
+              ? moves.map(({ fromPath, toPath }) => ({
+                  kind: 'folder',
+                  from: fromPath,
+                  to: toPath,
+                }))
+              : affectedDocs.map(({ from, to }) => ({ kind: 'page', from, to })),
+          );
           if (kind === 'folder') await takeInFolder?.();
           signalChannel?.('files');
 

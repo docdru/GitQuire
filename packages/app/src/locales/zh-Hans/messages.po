@@ -886,6 +886,9 @@ msgstr "添加标签"
 msgid "Add the next matching source selection."
 msgstr "添加下一处与所选来源匹配的内容。"
 
+msgid "Add to favorites"
+msgstr "添加到收藏"
+
 msgid "Add value"
 msgstr "添加值"
 
@@ -894,6 +897,9 @@ msgstr ""
 
 msgid "Added"
 msgstr "已添加"
+
+msgid "Added to favorites"
+msgstr "已添加到收藏"
 
 msgid "Admiral"
 msgstr ""
@@ -1878,6 +1884,9 @@ msgstr "无法保存同步偏好：{detail}"
 
 msgid "Could not save the folder icon. Try again."
 msgstr "无法保存文件夹图标，请重试。"
+
+msgid "Could not save your favorites"
+msgstr "无法保存你的收藏"
 
 msgid "Could not start creating a new item"
 msgstr "无法开始创建新项目"
@@ -2984,6 +2993,9 @@ msgstr "上传文件失败"
 msgid "Fastest, cheapest"
 msgstr ""
 
+msgid "Favorites"
+msgstr "收藏"
+
 msgid "Fenced code block with monospace text."
 msgstr "使用等宽字体的围栏代码块。"
 
@@ -3043,6 +3055,9 @@ msgstr "文件名"
 
 msgid "Files"
 msgstr "文件"
+
+msgid "Files and favorites"
+msgstr "文件和收藏"
 
 msgid "Files sidebar"
 msgstr "「文件」侧边栏"
@@ -4368,6 +4383,9 @@ msgstr "尚未添加 Enterprise 主机。只有 github.com 会被视为 GitHub�
 msgid "No excerpt"
 msgstr "没有摘要"
 
+msgid "No favorites yet"
+msgstr "还没有收藏"
+
 msgid "No file or folder selected"
 msgstr "未选择任何文件或文件夹"
 
@@ -4722,6 +4740,9 @@ msgstr ""
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "打开 <0><1>{verificationUri}</1><2/></0>，并输入这个验证码："
 
+msgid "Open a page or folder and click its star to keep it here."
+msgstr "打开页面或文件夹，点击星标即可将其保留在此处。"
+
 msgid "Open a project to edit."
 msgstr "请打开一个项目以进行编辑。"
 
@@ -4850,6 +4871,9 @@ msgstr ""
 
 msgid "Opens in a new tab"
 msgstr "在新标签页中打开"
+
+msgid "Options for {name}"
+msgstr "{name} 的选项"
 
 msgid "or create a new file <0/>"
 msgstr "或者新建一个文件 <0/>"
@@ -5442,6 +5466,9 @@ msgstr "移除失败：{error}"
 msgid "Remove field {field}"
 msgstr "移除字段 {field}"
 
+msgid "Remove from favorites"
+msgstr "从收藏中移除"
+
 msgid "Remove from recent projects"
 msgstr "从最近的项目中移除"
 
@@ -5471,6 +5498,9 @@ msgstr ""
 
 msgid "Removed"
 msgstr "已移除"
+
+msgid "Removed from favorites"
+msgstr "已从收藏中移除"
 
 msgid "Rename"
 msgstr "重命名"
@@ -6227,6 +6257,9 @@ msgstr ""
 
 msgid "Sort ({count})"
 msgstr ""
+
+msgid "Sort all A to Z"
+msgstr "全部按 A 到 Z 排序"
 
 msgid "Sort by"
 msgstr ""
@@ -7596,6 +7629,9 @@ msgstr "你没有向此仓库推送的权限。自动（仅拉取）仍可让你
 
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
+
+msgid "You have too many favorites. Remove one first."
+msgstr "收藏过多。请先移除一项。"
 
 msgid "You left {comments} and {suggestions}. They are already visible to {author}."
 msgstr "你留下了{comments}和{suggestions}。{author} 已经可以看到。"

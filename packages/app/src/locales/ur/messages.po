@@ -886,6 +886,9 @@ msgstr "ٹیگ شامل کریں"
 msgid "Add the next matching source selection."
 msgstr "اگلا مماثل سورس انتخاب شامل کریں۔"
 
+msgid "Add to favorites"
+msgstr "پسندیدہ میں شامل کریں"
+
 msgid "Add value"
 msgstr "قدر شامل کریں"
 
@@ -894,6 +897,9 @@ msgstr ""
 
 msgid "Added"
 msgstr "شامل کر دیا گیا"
+
+msgid "Added to favorites"
+msgstr "پسندیدہ میں شامل کر دیا گیا"
 
 msgid "Admiral"
 msgstr ""
@@ -1878,6 +1884,9 @@ msgstr "مطابقت پذیری کی ترجیح محفوظ نہیں ہو سکی:
 
 msgid "Could not save the folder icon. Try again."
 msgstr "فولڈر آئیکن محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"
+
+msgid "Could not save your favorites"
+msgstr "آپ کے پسندیدہ محفوظ نہیں ہو سکے"
 
 msgid "Could not start creating a new item"
 msgstr "نیا آئٹم بنانا شروع نہیں ہو سکا"
@@ -2984,6 +2993,9 @@ msgstr "فائل اپ لوڈ نہیں ہو سکی"
 msgid "Fastest, cheapest"
 msgstr ""
 
+msgid "Favorites"
+msgstr "پسندیدہ"
+
 msgid "Fenced code block with monospace text."
 msgstr "یکساں چوڑائی والے متن کے ساتھ باڑ والا کوڈ بلاک۔"
 
@@ -3043,6 +3055,9 @@ msgstr "فائل کا نام"
 
 msgid "Files"
 msgstr "فائلیں"
+
+msgid "Files and favorites"
+msgstr "فائلیں اور پسندیدہ"
 
 msgid "Files sidebar"
 msgstr "فائلوں کا سائیڈ بار"
@@ -4368,6 +4383,9 @@ msgstr "کوئی Enterprise ہوسٹ شامل نہیں کیا گیا۔ صرف gi
 msgid "No excerpt"
 msgstr "کوئی اقتباس نہیں"
 
+msgid "No favorites yet"
+msgstr "ابھی تک کوئی پسندیدہ نہیں"
+
 msgid "No file or folder selected"
 msgstr "کوئی فائل یا فولڈر منتخب نہیں"
 
@@ -4722,6 +4740,9 @@ msgstr ""
 msgid "Open <0><1>{verificationUri}</1><2/></0> and enter this code:"
 msgstr "<0><1>{verificationUri}</1><2/></0> کھولیں اور یہ کوڈ درج کریں:"
 
+msgid "Open a page or folder and click its star to keep it here."
+msgstr "کوئی صفحہ یا فولڈر کھولیں اور اسے یہاں رکھنے کے لیے اس کے ستارے پر کلک کریں۔"
+
 msgid "Open a project to edit."
 msgstr "ترمیم کے لیے کوئی پروجیکٹ کھولیں۔"
 
@@ -4850,6 +4871,9 @@ msgstr ""
 
 msgid "Opens in a new tab"
 msgstr "نئے ٹیب میں کھلتا ہے"
+
+msgid "Options for {name}"
+msgstr "{name} کے اختیارات"
 
 msgid "or create a new file <0/>"
 msgstr "یا نئی فائل بنائیں <0/>"
@@ -5442,6 +5466,9 @@ msgstr "ہٹانا ناکام: {error}"
 msgid "Remove field {field}"
 msgstr "فیلڈ {field} ہٹائیں"
 
+msgid "Remove from favorites"
+msgstr "پسندیدہ سے ہٹائیں"
+
 msgid "Remove from recent projects"
 msgstr "حالیہ پروجیکٹس سے ہٹائیں"
 
@@ -5471,6 +5498,9 @@ msgstr ""
 
 msgid "Removed"
 msgstr "ہٹا دیا گیا"
+
+msgid "Removed from favorites"
+msgstr "پسندیدہ سے ہٹا دیا گیا"
 
 msgid "Rename"
 msgstr "نام بدلیں"
@@ -6227,6 +6257,9 @@ msgstr ""
 
 msgid "Sort ({count})"
 msgstr ""
+
+msgid "Sort all A to Z"
+msgstr "سب کو A سے Z ترتیب دیں"
 
 msgid "Sort by"
 msgstr ""
@@ -7596,6 +7629,9 @@ msgstr "آپ کو اس ریپازٹری میں پُش کرنے کی اجازت �
 
 msgid "You have no recent edits on this page, or someone else edited it after you."
 msgstr ""
+
+msgid "You have too many favorites. Remove one first."
+msgstr "آپ کے پسندیدہ بہت زیادہ ہیں۔ پہلے ایک ہٹائیں۔"
 
 msgid "You left {comments} and {suggestions}. They are already visible to {author}."
 msgstr "آپ نے {comments} اور {suggestions} چھوڑے۔ {author} انہیں پہلے ہی دیکھ سکتے ہیں۔"

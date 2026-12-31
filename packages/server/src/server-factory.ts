@@ -179,6 +179,7 @@ import type {
   ProbeTokenStore,
   PushPermission,
 } from './github-permissions.ts';
+import { reportContentMoves } from './gitquire/content-moves.ts';
 import {
   applyGitMoveLinkWork,
   collectGitMoveLinkWork,
@@ -3233,6 +3234,7 @@ export function createServer(options: ServerOptions): ServerInstance {
     newDocName: string,
     newPath: string,
   ): void {
+    reportContentMoves([{ kind: 'page', from: oldDocName, to: newDocName }]);
     const branch = getStorageBranch() ?? 'main';
     const move = { from: oldDocName, to: newDocName, toFile: `${newDocName}${extname(newPath)}` };
     const writer = {

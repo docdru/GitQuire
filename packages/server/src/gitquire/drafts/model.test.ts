@@ -42,6 +42,7 @@ describe('servedByLive', () => {
       '/api/gitquire/view',
       '/api/gitquire/mentions',
       '/api/gitquire/me/settings',
+      '/api/gitquire/favorites',
       '/healthz',
     ]) {
       expect(servedByLive(path), path).toBe(true);

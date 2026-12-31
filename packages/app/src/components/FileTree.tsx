@@ -176,6 +176,8 @@ import { type OpenTargetOptions, useDocumentContext } from '@/editor/DocumentCon
 import { assetTabId, docTabId, folderTabId, remapPathForFolderRenames } from '@/editor/editor-tabs';
 import { previewOpenDisposition } from '@/editor/preview-open-disposition';
 import { requestPreviewTabPromotionForTab } from '@/editor/preview-tab-promotion';
+import { useIsFavorite } from '@/gitquire-favorites/FavoriteButton';
+import { saveFavorites } from '@/gitquire-favorites/favorite-actions';
 import { TreeRenameHint } from '@/gitquire-names/SavedAsHint';
 import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import { useConflicts } from '@/hooks/use-conflicts';
@@ -198,6 +200,7 @@ import {
 import { importTemplate } from '@/lib/folder-config-api';
 import { createAssetFolders } from '@/lib/gitquire/asset-folders';
 import { FILE_TREE_DRAFT_BADGE_CSS } from '@/lib/gitquire/draft-tree-badges';
+import type { Favorite } from '@/lib/gitquire/favorites';
 import { useFolderIcons } from '@/lib/gitquire/folder-icons';
 import { applyFolderTreeIcons, FILE_TREE_FOLDER_ICON_CSS } from '@/lib/gitquire/folder-tree-icons';
 import { toastFailedRequest } from '@/lib/gitquire/name-clash';
@@ -509,6 +512,11 @@ function FileTreeMenu({
   const deleteTargets = selectedDeleteTargets.length > 1 ? selectedDeleteTargets : [target];
   const deleteLabel = plural(deleteTargets.length, { one: 'Delete', other: 'Delete # items' });
   const relativePath = relativePathForTreeItem(item);
+  const favorite: Favorite | null =
+    isOkRow || target.kind === 'asset'
+      ? null
+      : { kind: isFolder ? 'folder' : 'page', path: folderPath ?? target.path };
+  const isFavorite = useIsFavorite(favorite);
   const closeForInlineSurface = () => context.close({ restoreFocus: false });
   const close = () => context.close();
 
@@ -527,6 +535,11 @@ function FileTreeMenu({
   }
   const showSubtreeExpandAll = isFolder && subtreeExpandedCount < subtreeFolderCount;
   const showSubtreeCollapseAll = isFolder && subtreeExpandedCount > 0;
+
+  async function toggleFavorite(toggled: Favorite, active: boolean) {
+    const saved = await saveFavorites({ action: active ? 'remove' : 'add', favorite: toggled });
+    if (saved) toast.success(active ? t`Removed from favorites` : t`Added to favorites`);
+  }
 
   function hideTarget() {
     if (!okignoreBinding || !okignoreTarget) return;
@@ -600,6 +613,17 @@ function FileTreeMenu({
                   onSelect: () => {
                     close();
                     openPresentation(target.path);
+                  },
+                }
+              : undefined
+          }
+          favorite={
+            favorite !== null && isFavorite !== undefined
+              ? {
+                  active: isFavorite,
+                  onSelect: () => {
+                    close();
+                    void toggleFavorite(favorite, isFavorite);
                   },
                 }
               : undefined

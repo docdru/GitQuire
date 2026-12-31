@@ -5,7 +5,9 @@ import { isExcalidrawDocFile, isMarkdownDocFile } from '@gitquire/core/constants
 import type { LintDiagnostic } from '@gitquire/core/markdown/lint';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import { AddPropertiesButton } from '@/components/AddPropertiesButton';
+import { hasOkPathSegment } from '@/components/file-tree-utils';
 import type { EditorModeValue } from '@/editor/use-editor-mode.ts';
+import { FavoriteButton } from '@/gitquire-favorites/FavoriteButton';
 import { PresentButton } from '@/gitquire-presentation/PresentButton';
 import { NO_RESERVED_KEYS, withoutReservedProperties } from '@/lib/reserved-property-keys';
 import { EditorBreadcrumb } from './EditorBreadcrumb';
@@ -68,6 +70,13 @@ export function EditorToolbar({
             {activeDocName !== null && isMarkdownDocFile(activeDocName) ? (
               <PresentButton docName={activeDocName} />
             ) : null}
+            {activeDocName === null || hasOkPathSegment(activeDocName) ? null : (
+              <FavoriteButton
+                kind="page"
+                path={activeDocName}
+                className="rounded-[10px] bg-muted p-0.5"
+              />
+            )}
           </div>
         </div>
       </div>

@@ -26,6 +26,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { FavoriteButton } from '@/gitquire-favorites/FavoriteButton';
 import { useFolderConfig } from '@/hooks/use-folder-config';
 import { useConfigContext } from '@/lib/config-provider';
 import { hashFromAssetPath, hashFromDocName } from '@/lib/doc-hash';
@@ -205,6 +206,7 @@ export function FolderOverview({ folderPath }: { folderPath: string }) {
               <div className="flex items-center gap-2">
                 <FolderIconButton folderPath={folderPath} onChange={refreshFolderConfig} />
                 <h1 className="text-2xl font-light tracking-tight">{heading}</h1>
+                {folderPath === '' ? null : <FavoriteButton kind="folder" path={folderPath} />}
               </div>
               <Button onClick={() => setCreateDialogOpen(true)}>
                 <Plus className="size-4" />
