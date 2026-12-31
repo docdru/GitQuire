@@ -1,8 +1,8 @@
 import { formatRelativeAge } from '@gitquire/core/utils/relative-time';
 import { plural } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
-import { LayoutList, Pencil } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, ChevronUp, LayoutList, Pencil } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { ActionItemText } from '@/components/ActionItemText';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ import { hashFromDocName } from '@/lib/doc-hash';
 import {
   type ActionItem,
   actionItems,
+  type BoardColumn,
   buildBoard,
   dueBucket,
   filterActionItems,
@@ -128,6 +129,44 @@ function TableEmbed({ pages, spec }: { pages: PageObject[]; spec: ViewSpec }) {
   );
 }
 
+function BoardEmbedColumn({ column }: { column: BoardColumn }) {
+  const { t } = useLingui();
+  const [unfolded, setUnfolded] = useState(false);
+  const cardsId = useId();
+  const hidden = column.pages.length - MAX_CARDS;
+  const shown = unfolded ? column.pages : column.pages.slice(0, MAX_CARDS);
+  return (
+    <section className="flex w-52 shrink-0 flex-col gap-2">
+      <h4 className="font-medium text-muted-foreground text-xs">
+        {column.value === '' ? t`No value` : column.value} · {column.pages.length}
+      </h4>
+      <div id={cardsId} className="flex flex-col gap-2">
+        {shown.map((page) => (
+          <PageLink
+            key={page.docName}
+            page={page}
+            className="rounded-md border bg-background px-2.5 py-2 text-sm"
+          />
+        ))}
+      </div>
+      {hidden > 0 && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="justify-start text-muted-foreground text-xs"
+          aria-expanded={unfolded}
+          aria-controls={cardsId}
+          onClick={() => setUnfolded(!unfolded)}
+        >
+          {unfolded ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}
+          {unfolded ? t`Show fewer` : plural(hidden, { one: '# more', other: '# more' })}
+        </Button>
+      )}
+    </section>
+  );
+}
+
 function BoardEmbed({ pages, spec }: { pages: PageObject[]; spec: ViewSpec }) {
   const { t } = useLingui();
   const view = boardViewOf(spec);
@@ -144,23 +183,7 @@ function BoardEmbed({ pages, spec }: { pages: PageObject[]; spec: ViewSpec }) {
   return (
     <div className="flex gap-3 overflow-x-auto pb-1">
       {board.columns.map((column) => (
-        <section key={column.value} className="flex w-52 shrink-0 flex-col gap-2">
-          <h4 className="font-medium text-muted-foreground text-xs">
-            {column.value === '' ? t`No value` : column.value} · {column.pages.length}
-          </h4>
-          {column.pages.slice(0, MAX_CARDS).map((page) => (
-            <PageLink
-              key={page.docName}
-              page={page}
-              className="rounded-md border bg-background px-2.5 py-2 text-sm"
-            />
-          ))}
-          {column.pages.length > MAX_CARDS && (
-            <p className="text-muted-foreground text-xs">
-              {plural(column.pages.length - MAX_CARDS, { one: '# more', other: '# more' })}
-            </p>
-          )}
-        </section>
+        <BoardEmbedColumn key={column.value} column={column} />
       ))}
     </div>
   );
