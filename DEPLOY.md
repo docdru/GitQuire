@@ -832,6 +832,14 @@ root. Images before this change ran as root, and Git refuses folders of another 
 one, first stop the container and give the files back with
 `docker run --rm -v gitquire-data:/data alpine chown -R root:root /data`.
 
+If you mount a folder of the machine as `/data` instead of the `gitquire-data` volume, put its
+absolute path in that command, and in the backup command above:
+`docker run --rm -v /srv/gitquire:/data alpine chown -R root:root /data`. On the machine, the files
+in that folder then belong to whichever account has uid 1000 there, often the first one created, so
+that account can read the wiki files and the token files. If it should not, use
+the named volume, or keep the folder inside a parent folder that only root can open; the container
+does not need access to the parent.
+
 The Resources menu in a wiki (the question mark at the top right) shows the version, and
 `docker compose exec gitquire gitquire --version` prints it on the server. An
 image built from `main` between two releases reports the version of the last release.
