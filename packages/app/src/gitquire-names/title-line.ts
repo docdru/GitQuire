@@ -1,8 +1,14 @@
 import type { NamingRule } from '@gitquire/core/gitquire/naming';
-import { keepsFixedName, pageTitle, titlePropertyKey } from '@gitquire/core/gitquire/page-title';
+import { stripFrontmatter } from '@gitquire/core/extensions/frontmatter';
+import {
+  keepsFixedName,
+  leadingHeading,
+  pageTitle,
+  titlePropertyKey,
+} from '@gitquire/core/gitquire/page-title';
 
 export type TitleLineEdit =
-  | { kind: 'name'; folder: string; extension: string }
+  | { kind: 'name'; folder: string; extension: string; hasHeading: boolean }
   | { kind: 'property'; key: string }
   | { kind: 'none' };
 
@@ -35,7 +41,12 @@ export function titleLineOf(
   if (keepsFixedName(name)) return { title: shown.title, edit: { kind: 'none' } };
   return {
     title: shown.title,
-    edit: { kind: 'name', folder: docName.slice(0, slash + 1), extension },
+    edit: {
+      kind: 'name',
+      folder: docName.slice(0, slash + 1),
+      extension,
+      hasHeading: leadingHeading(stripFrontmatter(source).body) !== undefined,
+    },
   };
 }
 

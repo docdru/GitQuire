@@ -3260,6 +3260,23 @@ describe('names that keep case and spaces', () => {
     expect(readFileSync(join(dir, 'old-plan.md'), 'utf-8')).toContain('# Old Plan\n');
   });
 
+  test('undoing a rename from the title line keeps a top heading that did not name the page', async () => {
+    const dir = setupTmpDir();
+    const page = '# Quotes\n\nnotes\n';
+    writeFileSync(join(dir, 'Some Book.md'), page);
+    const rename = (body: Record<string, unknown>) =>
+      callApi(dir, '/api/rename-path', 'POST', { kind: 'file', ...body });
+    expect((await rename({ fromPath: 'Some Book', toPath: 'Quotes' })).status).toBe(200);
+    expect(readFileSync(join(dir, 'Quotes.md'), 'utf-8')).toBe(page);
+
+    await rename({ fromPath: 'Quotes', toPath: 'Some Book', keepTitle: true });
+    expect(readFileSync(join(dir, 'Some Book.md'), 'utf-8')).toBe(page);
+
+    await rename({ fromPath: 'Some Book', toPath: 'Quotes' });
+    await rename({ fromPath: 'Quotes', toPath: 'Some Book' });
+    expect(readFileSync(join(dir, 'Some Book.md'), 'utf-8')).toBe('# Some Book\n\nnotes\n');
+  });
+
   test('a move keeps the page name, and a duplicate avoids look-alikes', async () => {
     vi.stubEnv('GITQUIRE_NAMING', 'slug');
     const dir = setupTmpDir();

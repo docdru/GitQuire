@@ -51,6 +51,18 @@ describe('PageTitleLine', () => {
     });
   });
 
+  test('Undo keeps a heading that was at the top before the rename', async () => {
+    render(<PageTitleLine provider={providerFor('Some Book', '# Quotes\n\nnotes\n')} />);
+    fireEvent.change(titleInput(), { target: { value: 'Quotes' } });
+    fireEvent.blur(titleInput());
+    await waitFor(() => expect(offerUndo).toHaveBeenCalled());
+    expect(offerUndo).toHaveBeenCalledWith('Quotes', {
+      fromPath: 'Quotes',
+      toPath: 'Some Book',
+      keepTitle: true,
+    });
+  });
+
   test('Escape and an unchanged name rename nothing', () => {
     render(<PageTitleLine provider={providerFor('Plan', 'text\n')} />);
     fireEvent.change(titleInput(), { target: { value: 'Other' } });

@@ -93,7 +93,9 @@ export function PageTitleLine({ provider }: { provider: HocuspocusProvider }) {
     const wanted = renameForTypedTitle(docName, edit, typed);
     if (wanted === undefined) return;
     const now = await rename(wanted);
-    if (now !== undefined) offerUndo(now, { fromPath: now, toPath: wanted.fromPath });
+    if (now === undefined) return;
+    const back = { fromPath: now, toPath: wanted.fromPath };
+    offerUndo(now, edit.hasHeading ? { ...back, keepTitle: true } : back);
   }
 
   return (
