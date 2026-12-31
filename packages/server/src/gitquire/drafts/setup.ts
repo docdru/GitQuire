@@ -20,7 +20,7 @@ import { createReviewStore, reviewsStatePath } from '../reviews/store.ts';
 import { createSummaryStore, publishSummariesPath } from '../reviews/summary-store.ts';
 import { createReviewSync, type ReviewSync } from '../reviews/sync.ts';
 import { createReviewSyncStore, reviewSyncStatePath } from '../reviews/sync-store.ts';
-import { fileAt, headSha, isLinked, lastAuthorLogin } from './git-ops.ts';
+import { fileAt, headSha, isLinked, lastAuthorLogin, linkedServerFile } from './git-ops.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { createDraftInstances, DRAFT_INSTANCE_ENV, type DraftInstances } from './instances.ts';
 import { type DraftRecord, isOpen } from './model.ts';
@@ -223,12 +223,12 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       authEnv(),
     );
     runGit(['config', 'fetch.prune', 'true'], dir);
-    const linked = PROJECT_FILES.find((file) => isLinked(dir, file));
+    const linked = linkedServerFile(dir, runGit);
     if (linked !== undefined) {
       throw new DraftError(
         409,
         'linked-settings',
-        `The draft cannot be opened because ${linked} is a symbolic link or is in a linked folder. Replace the link in the repository with a real file.`,
+        `The draft cannot be opened because ${linked} is a symbolic link in the repository. Replace it with a real file or folder, or delete it.`,
       );
     }
     for (const file of PROJECT_FILES) {

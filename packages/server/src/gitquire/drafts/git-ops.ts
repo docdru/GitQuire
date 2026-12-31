@@ -86,6 +86,17 @@ export function isLinked(dir: string, path: string): boolean {
   return isUnderLink(dir, path) || statsOf(join(dir, path))?.isSymbolicLink() === true;
 }
 
+const LINK_MODE = '120000 ';
+const FOLDER_FILE = /^\.gitquire\/(?:frontmatter\.yml$|templates(?:\/|$))/;
+
+export function linkedServerFile(dir: string, runGit: RunGit): string | undefined {
+  return runGit(['ls-files', '--stage', '-z', ...pathspecArgs(['.gitquire', '.okignore'])], dir)
+    .split('\0')
+    .filter((entry) => entry.startsWith(LINK_MODE))
+    .map((entry) => entry.slice(entry.indexOf('\t') + 1))
+    .find((path) => !FOLDER_FILE.test(path));
+}
+
 export function writeWorkingFile(dir: string, path: string, text: string | null): void {
   if (isUnderLink(dir, path)) throw new Error('The file is in a linked folder.');
   const full = join(dir, path);

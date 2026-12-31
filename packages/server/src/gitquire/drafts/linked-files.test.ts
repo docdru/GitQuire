@@ -187,11 +187,12 @@ describe('setting up a draft', () => {
     mkdirSync(join(outside, 'settings'), { recursive: true });
     writeFileSync(join(outside, 'settings', 'config.yml'), OUTSIDE);
     mkdirSync(dirname(join(dir, path)), { recursive: true });
-    const target = path === '.gitquire' ? 'settings' : join('settings', 'config.yml');
+    const isFolder = path === '.gitquire' || path === '.gitquire/local';
+    const target = isFolder ? 'settings' : join('settings', 'config.yml');
     symlinkSync(join(outside, target), join(dir, path));
   }
 
-  it.each(['.gitquire', ...SETTINGS])(
+  it.each(['.gitquire', '.gitquire/local', '.gitquire/local/config.yml', ...SETTINGS])(
     'stops before the settings are read when the repository has a linked %s',
     async (path) => {
       linkOutside(repos.live, path);
@@ -205,6 +206,7 @@ describe('setting up a draft', () => {
         code: 'linked-settings',
       });
       expect(initialised).toEqual([]);
+      expect(readFileSync(join(outside, 'settings', 'config.yml'), 'utf8')).toBe(OUTSIDE);
     },
   );
 
