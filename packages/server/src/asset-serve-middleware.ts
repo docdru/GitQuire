@@ -13,7 +13,7 @@ import {
 } from './ingress-policy.ts';
 import { isValidRelativeContentPath } from './relative-content-path.ts';
 import { classifyAssetDisposition } from './services/asset-classification.ts';
-import { contentFolderHasNotLeftWiki } from './symlink-guard.ts';
+import { contentFolderIsUsable } from './symlink-guard.ts';
 
 export interface AssetServeFilter {
   isPathIgnored(relativePath: string): boolean;
@@ -66,7 +66,7 @@ function urlLookingUpExactly(relativePath: string, requestUrl: string): string |
 }
 
 function isServableContentFile(contentDir: string, projectDir: string, url: string): boolean {
-  if (!contentFolderHasNotLeftWiki(contentDir, projectDir)) return false;
+  if (!contentFolderIsUsable(contentDir, projectDir)) return false;
   const root = resolve(contentDir);
   const requested = normalize(join(`${root}${sep}`, sirvLookupPath(url)));
   if (!requested.startsWith(`${root}${sep}`)) return false;

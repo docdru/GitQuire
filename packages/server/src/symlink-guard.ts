@@ -1,4 +1,4 @@
-import { lstatSync, readlinkSync, realpathSync } from 'node:fs';
+import { lstatSync, readlinkSync, realpathSync, statSync } from 'node:fs';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { SymlinkEscapeError } from './apply-managed-rename.ts';
 import { isWithinDir, toPosix } from './path-utils.ts';
@@ -70,13 +70,12 @@ export function assertRealpathWithinDir(
   }
 }
 
-export function contentFolderHasNotLeftWiki(contentDir: string, projectDir: string): boolean {
+export function contentFolderIsUsable(contentDir: string, projectDir: string): boolean {
   const content = resolve(contentDir);
   const project = resolve(projectDir);
   if (content === project || !isWithinDir(content, project)) return true;
   try {
-    assertRealpathWithinDir(contentDir, projectDir);
-    return true;
+    return statSync(assertRealpathWithinDir(content, project)).isDirectory();
   } catch {
     return false;
   }

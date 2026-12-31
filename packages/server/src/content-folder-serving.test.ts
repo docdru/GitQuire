@@ -41,8 +41,14 @@ test('files are served while the content folder lies inside the wiki', async () 
   expect(await (await get('/data.json')).json()).toBe('inside');
 });
 
-test('nothing is served once the content folder leads out of the wiki, until it is back', async () => {
+test('nothing is served while the content folder is missing, a file or outside the wiki', async () => {
   renameSync(docs, join(wiki, 'docs-before'));
+  expect((await get('/page.md')).status).toBe(503);
+  expect((await get('/api/documents')).status).toBe(503);
+  writeFileSync(docs, 'a file');
+  expect((await get('/page.md')).status).toBe(503);
+  expect((await get('/api/documents')).status).toBe(503);
+  rmSync(docs);
   for (const target of [join(root, 'elsewhere'), join(wiki, '.gitquire')]) {
     symlinkSync(target, docs);
     for (const path of ['/page.md', '/data.json', '/config.yml', '/api/documents', '/']) {

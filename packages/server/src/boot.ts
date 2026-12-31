@@ -72,7 +72,7 @@ import {
   type ServerOptions,
 } from './server-factory.ts';
 import { installServerMemoryGauge, installServerRuntimeGauges } from './server-memory-telemetry.ts';
-import { contentFolderHasNotLeftWiki } from './symlink-guard.ts';
+import { contentFolderIsUsable } from './symlink-guard.ts';
 import { initTelemetry, shutdownTelemetry, withSpan } from './telemetry.ts';
 import {
   initToleranceTelemetryWriter,
@@ -554,7 +554,7 @@ async function bootServerInner(
     mcpHttpHandler,
     ingressPolicy,
     accessGate: gitquireHttp,
-    contentFolderIsUsable: () => contentFolderHasNotLeftWiki(opts.contentDir, projectDir),
+    contentFolderIsUsable: () => contentFolderIsUsable(opts.contentDir, projectDir),
     health: {
       readiness: () => readinessState,
       degraded: () => degraded,
