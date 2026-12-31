@@ -9,6 +9,47 @@ upgrade needs a manual step, the release says so first. The image tags and how t
 [Versions and upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades)
 in `DEPLOY.md`.
 
+## 1.10.3
+
+31 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.10.3)
+
+**This release changes files on the volume: every file in `/data` now belongs to the image's `node`
+user (uid 1000) instead of root.** Upgrading needs no step, but the first start takes longer on a
+big volume. To go back to an older image, first stop the container and run `docker run --rm -v
+gitquire-data:/data alpine chown -R root:root /data`. If `/data` is a folder of the machine, see
+[Versions and
+upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades) for the
+command and for who can then read the files.
+
+**This is a security release; upgrade soon.** Check these when you upgrade:
+
+- **`content.dir` must name a folder inside the wiki.** A wiki with another value in
+  `.gitquire/config.yml` does not start, and the message names the setting.
+- **Behind nginx,** compare your configuration with [the
+  example](https://github.com/docdru/GitQuire/blob/main/deploy/nginx/sites-available/gitquire.conf),
+  which now also sends HSTS, `nosniff` and a referrer policy.
+- **Use `docker compose exec -u node`** for `gitquire` commands in the container.
+- **Your own scripts** that change something on the server's own pages with a session cookie must
+  send an `Origin` header with the server's address.
+
+What changed:
+
+- **The server no longer runs as root in the container.** The container starts as root only to hand
+  over the files and key files, then drops it.
+- **A wiki's settings apply only to that wiki,** and project settings come only from its own
+  settings file. While its content folder is not usable, the wiki answers 503 with a message and
+  recovers by itself once the folder is back.
+- **Switching the live wiki to another branch is for wiki admins only.** Members work with drafts as
+  before. The file viewer no longer opens GitQuire's local files or Git's own files.
+- **Signing out ends the sign-in on the server** and closes its open editing connections. Other
+  devices stay signed in. Access checks now also compare the account's id at the Git host, not only
+  its login name.
+- **Connecting an AI app:** GitQuire reads the app's details only for signed-in people and only from
+  public `https://` addresses, with a limit per person.
+- **The server's own pages** (sign-in, consent, agent tokens, wiki list, server status) send
+  security headers, such as a content security policy.
+- **Updated packages with security fixes:** `ws`, `js-yaml` and `minimatch`.
+
 ## 1.10.2
 
 31 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.10.2)
