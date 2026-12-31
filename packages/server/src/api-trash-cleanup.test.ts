@@ -88,6 +88,7 @@ function buildFolderIndex(contentDir: string): Map<string, FolderIndexEntry> {
         modified: stat.mtime.toISOString(),
         canonicalPath: fullPath,
         inode: statIdentity,
+        born: '1',
       });
       walk(fullPath);
     }

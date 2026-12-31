@@ -35,7 +35,13 @@ function makeRes(): { res: ServerResponse; captured: CapturedResponse } {
 }
 
 function folderEntry(path: string): FolderIndexEntry {
-  return { size: 0, modified: '2026-12-15T00:00:00.000Z', canonicalPath: path, inode: '1' };
+  return {
+    size: 0,
+    modified: '2026-12-15T00:00:00.000Z',
+    canonicalPath: path,
+    inode: '1',
+    born: '1',
+  };
 }
 
 describe('GET /api/folder-icons', () => {
