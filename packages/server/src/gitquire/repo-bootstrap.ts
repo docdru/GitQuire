@@ -1,9 +1,17 @@
 import { execFile, execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import type { DoorSyncConfig } from './door-token.ts';
 import type { GitHubAppClient, GitHubAppConfig } from './github-app.ts';
+import { assertNoCommittedLocalLink, refuseServerFileLinks } from './server-file-links.ts';
 
 export type RunGit = (
   args: readonly string[],
@@ -40,6 +48,7 @@ export type BootstrapOutcome =
 export interface BootstrapDeps {
   runGit?: RunGit;
   exists?: (path: string) => boolean;
+  checkLinks?: (dir: string, ref: string) => Promise<void>;
 }
 
 export async function bootstrapRepository(
@@ -81,11 +90,18 @@ export async function bootstrapRepository(
   }
   const refspec = `+refs/heads/${branch}:refs/remotes/origin/${branch}`;
   runGit(['fetch', '--no-tags', 'origin', refspec], dir, authEnv);
+  try {
+    await (deps.checkLinks ?? refuseServerFileLinks)(dir, `refs/remotes/origin/${branch}`);
+  } catch (err) {
+    rmSync(join(dir, '.git'), { recursive: true, force: true });
+    throw err;
+  }
   runGit(['checkout', '-B', branch, '--track', `origin/${branch}`], dir);
   return { action: 'cloned', branch };
 }
 
 export function ensureAutoSyncMode(dir: string): 'written' | 'kept' {
+  assertNoCommittedLocalLink(dir);
   const file = join(dir, '.gitquire', 'local', 'config.yml');
   if (existsSync(file)) {
     const current = readFileSync(file, 'utf8');
