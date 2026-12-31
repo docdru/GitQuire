@@ -16,7 +16,7 @@ function mergeDeep(layers: readonly unknown[], path: (string | number)[]): unkno
   if (path.length > 0) {
     const meta = getLeafFieldMeta(ConfigSchema, path);
     if (meta?.scope === 'user') return layers[0];
-    if (meta?.scope === 'project') return layers[1] ?? layers[0];
+    if (meta?.scope === 'project') return layers[1];
     if (meta?.scope === 'project-local') return layers[2] ?? layers[0];
   }
 

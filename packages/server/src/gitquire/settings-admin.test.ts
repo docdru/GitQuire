@@ -2,9 +2,14 @@ import {
   CONFIG_DOC_NAME_OKIGNORE,
   CONFIG_DOC_NAME_PROJECT,
   CONFIG_DOC_NAME_PROJECT_LOCAL,
+  CONFIG_DOC_NAME_USER,
 } from '@gitquire/core';
 import { afterEach, describe, expect, test } from 'vitest';
-import { applySettingsAccess, setAdminResolver } from './settings-admin.ts';
+import {
+  applySettingsAccess,
+  isServerOnlySettingsDoc,
+  setAdminResolver,
+} from './settings-admin.ts';
 
 afterEach(() => setAdminResolver(undefined));
 
@@ -50,5 +55,15 @@ describe('applySettingsAccess', () => {
     applySettingsAccess(payload);
     expect(payload.connectionConfig.readOnly).toBe(false);
     expect(payload.context).toEqual({});
+  });
+});
+
+describe('isServerOnlySettingsDoc', () => {
+  test('closes the user settings document to everyone once people sign in', () => {
+    expect(isServerOnlySettingsDoc(CONFIG_DOC_NAME_USER)).toBe(false);
+    useAdmins('admin');
+    expect(isServerOnlySettingsDoc(CONFIG_DOC_NAME_USER)).toBe(true);
+    expect(isServerOnlySettingsDoc(CONFIG_DOC_NAME_PROJECT)).toBe(false);
+    expect(isServerOnlySettingsDoc('notes/plan')).toBe(false);
   });
 });
