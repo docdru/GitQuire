@@ -1,5 +1,5 @@
-import type { NamingRule } from '@gitquire/core/gitquire/naming';
 import { stripFrontmatter } from '@gitquire/core/extensions/frontmatter';
+import type { NamingRule } from '@gitquire/core/gitquire/naming';
 import {
   keepsFixedName,
   leadingHeading,
