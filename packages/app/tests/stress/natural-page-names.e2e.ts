@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { expect, test, waitForActiveProviderSynced } from './_helpers';
+import { expect, pickFromNewMenu, test, waitForActiveProviderSynced } from './_helpers';
 
 const pageText = '.ProseMirror:not(.composer-prosemirror)';
 
@@ -37,9 +37,8 @@ test.describe('page names that follow the title', () => {
     await page.goto('/');
     await expect(sidebarItem(page, 'test-doc.md')).toBeVisible();
 
-    const newFile = page.getByRole('button', { name: 'New file', exact: true });
     const renameInput = page.getByRole('textbox', { name: /rename Untitled/i });
-    await newFile.click();
+    await pickFromNewMenu(page, 'New file');
     await renameInput.fill('Q1: Plan?.md');
     const hint = page.getByTestId('tree-rename-hint');
     await expect(hint).toHaveText('Saved as Q1 - Plan.md');
@@ -49,7 +48,7 @@ test.describe('page names that follow the title', () => {
     await expect(page.locator('.ProseMirror h1').first()).toHaveText('Q1: Plan?');
     await expect(page).toHaveURL(/#\/Q1%20-%20Plan$/);
 
-    await newFile.click();
+    await pickFromNewMenu(page, 'New file');
     await renameInput.fill('q1 - plan.md');
     await renameInput.press('Enter');
     const toast = page.locator('[data-sonner-toast]', { hasText: 'too alike to keep both' });

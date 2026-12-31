@@ -210,7 +210,7 @@ test('a late open row is revealed while editor focus remains and becomes the ent
   await expect(row).toBeInViewport();
   expect(await scroller.evaluate((element) => element.scrollTop)).toBeGreaterThan(scrollBefore);
 
-  await page.getByRole('button', { name: 'New folder', exact: true }).focus();
+  await page.getByRole('button', { name: 'New', exact: true }).focus();
   await page.keyboard.press('Tab');
   await expect(row).toBeFocused();
   await editor.focus();
