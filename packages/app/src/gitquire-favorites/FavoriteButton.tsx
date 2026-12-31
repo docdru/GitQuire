@@ -34,7 +34,7 @@ export function FavoriteButton({ kind, path, className }: Favorite & { className
           >
             <Star
               aria-hidden="true"
-              className={cn('size-4', active && 'fill-warning text-warning')}
+              className={cn('size-4', active && 'fill-primary text-primary')}
             />
           </Button>
         </TooltipTrigger>
