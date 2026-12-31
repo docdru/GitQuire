@@ -1,7 +1,7 @@
 import { RenamePathSuccessSchema } from '@gitquire/core/schemas/api';
 import { useLingui } from '@lingui/react/macro';
 import { toast } from 'sonner';
-import { usePageList } from '@/components/PageListContext';
+import { useOptionalPageList } from '@/components/PageListContext';
 import { getEditorForDoc } from '@/editor/active-editor';
 import { useDocumentContext } from '@/editor/DocumentContext';
 import { getMarkdownSourceViewForDoc } from '@/editor/full-page-cm-views';
@@ -58,7 +58,7 @@ async function restoreFocus(
 export function usePageRename(onRenamed?: (fromDocName: string, toDocName: string) => void) {
   const { t } = useLingui();
   const { activeDocName, reconcileLocalRename } = useDocumentContext();
-  const { addPage } = usePageList();
+  const pageList = useOptionalPageList();
 
   async function rename(body: RenameBody): Promise<string | undefined> {
     try {
@@ -82,7 +82,7 @@ export function usePageRename(onRenamed?: (fromDocName: string, toDocName: strin
       const wasActive = activeDocName === moved.fromDocName;
       onRenamed?.(moved.fromDocName, moved.toDocName);
       await reconcileLocalRename({ renamed });
-      addPage(moved.toDocName);
+      pageList?.addPage(moved.toDocName);
       if (wasActive) window.location.replace(hashFromDocName(moved.toDocName));
       emitDocumentsChanged(['files', 'backlinks', 'graph']);
       if (cursor !== undefined) void restoreFocus(moved.toDocName, cursor);
