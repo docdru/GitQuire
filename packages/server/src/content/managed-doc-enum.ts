@@ -1,6 +1,6 @@
 import { readdirSync, statSync } from 'node:fs';
 import { extname, relative, resolve, sep } from 'node:path';
-import { GQ_DIR } from '@gitquire/core';
+import { GQ_DIR, LOCAL_DIR } from '@gitquire/core';
 import { isSupportedDocFile, registerDocExtension, stripDocExtension } from '../doc-extensions.ts';
 import { errnoCode } from '../http/handler-utils.ts';
 
@@ -9,6 +9,14 @@ export function isReservedProjectStatePath(path: string): boolean {
     const normalized = segment.toLowerCase();
     return normalized === GQ_DIR || normalized === '.git';
   });
+}
+
+export function isPrivateStatePath(path: string): boolean {
+  const segments = path.toLowerCase().split('/');
+  return segments.some(
+    (segment, index) =>
+      segment === '.git' || (segment === GQ_DIR && segments[index + 1] === LOCAL_DIR),
+  );
 }
 
 export interface ManagedDocEnumDeps {

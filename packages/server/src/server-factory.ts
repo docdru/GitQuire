@@ -189,7 +189,7 @@ import {
 import { sessionPrincipalForAuthPayload } from './gitquire/principal-directory.ts';
 import { projectStopState } from './gitquire/process-pool/stop-state.ts';
 import { runGitSync } from './gitquire/repo-bootstrap.ts';
-import { applySettingsAccess } from './gitquire/settings-admin.ts';
+import { applySettingsAccess, isServerOnlySettingsDoc } from './gitquire/settings-admin.ts';
 import { errnoCode } from './http/handler-utils.ts';
 import type { NativeApiHandle } from './http/http-app.ts';
 import type { LocalApiDispatch } from './http/local-api-dispatch.ts';
@@ -2339,6 +2339,12 @@ export function createServer(options: ServerOptions): ServerInstance {
       async onAuthenticate(payload) {
         if (!isConfigDoc(payload.documentName) && !isManagedArtifactDoc(payload.documentName)) {
           return;
+        }
+        if (isServerOnlySettingsDoc(payload.documentName)) {
+          logAuthRejection('config-doc-admission-denied', payload.documentName, {
+            check: 'server-only',
+          });
+          throw new Error(`${payload.documentName} is not open to signed-in people`);
         }
         const req = payload.request as unknown as {
           socket?: { remoteAddress?: string };

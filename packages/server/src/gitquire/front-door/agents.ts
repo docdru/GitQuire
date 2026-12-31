@@ -31,7 +31,6 @@ export interface DoorAgentsDeps {
   log: GateLogger;
   stores?: ReadonlyMap<string, AgentTokenStore>;
   sweepMs?: number;
-  fetch?: typeof fetch;
   now?: () => number;
 }
 
@@ -160,7 +159,6 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
           host: hostLabel,
           hostKey: entry.key,
           agentsPagePath: paths.agents,
-          fetch: deps.fetch,
           now: deps.now,
         })
       : undefined;

@@ -10,21 +10,24 @@ import {
   FoldVertical,
   ListCollapse,
   PanelLeftClose,
-  Paperclip,
+  Plus,
   SquarePen,
   UnfoldVertical,
 } from 'lucide-react';
-import { type FC, type MouseEventHandler, useEffect, useRef, useState } from 'react';
+import {
+  type ComponentProps,
+  type FC,
+  type MouseEventHandler,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { flushSync } from 'react-dom';
 import { toast } from 'sonner';
 import { ConflictsSection } from '@/components/ConflictsSection';
 import { FileTree, type FileTreeHandle } from '@/components/FileTree';
 import { defaultInitialDir, hasOkPathSegment } from '@/components/file-tree-utils';
 import { subscribeToFilesSectionReveal } from '@/components/files-section-reveal-store';
-import {
-  SidebarToolbarButton as ToolbarButton,
-  type SidebarToolbarButtonProps as ToolbarButtonProps,
-} from '@/components/SidebarToolbarButton';
 import { TemplateMenuRows } from '@/components/template-menu-rows';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -48,6 +51,10 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
@@ -78,6 +85,7 @@ import {
 import { setSidebarTab, useFavorites } from '@/lib/gitquire/favorites';
 import { useGitQuireRepository } from '@/lib/gitquire/repository';
 import { setTreeView, useTreeView } from '@/lib/gitquire/tree-view-store';
+import { formatShortcut, formatShortcutLabel } from '@/lib/keyboard-shortcuts';
 import { subscribeLocalMenuAction } from '@/lib/local-menu-action-bus';
 import { isOverlayLayerOpen } from '@/lib/overlay-layers';
 import { ProfilerBoundary } from '@/lib/perf';
@@ -109,7 +117,16 @@ export function FileSidebar() {
   );
 }
 
-const ToolbarDropdownTrigger: FC<ToolbarButtonProps> = ({ icon: Icon, label, ...props }) => {
+interface ToolbarDropdownTriggerProps extends ComponentProps<typeof Button> {
+  icon: FC<ComponentProps<'svg'>>;
+  label: string;
+}
+
+const ToolbarDropdownTrigger: FC<ToolbarDropdownTriggerProps> = ({
+  icon: Icon,
+  label,
+  ...props
+}) => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -211,11 +228,13 @@ function FileSidebarInner() {
   const showExpandAll = hasFolders && !allExpanded;
   const showCollapseAll = hasFolders && !noneExpanded;
   const showTreeStateSection = showExpandAll || showCollapseAll;
-  const suppressCreateMenuFocusRestoreRef = useRef(false);
+  const createAfterMenuCloseRef = useRef<(() => void) | null>(null);
   const handleCreateMenuCloseAutoFocus = (event: Event) => {
-    if (!suppressCreateMenuFocusRestoreRef.current) return;
-    suppressCreateMenuFocusRestoreRef.current = false;
+    const create = createAfterMenuCloseRef.current;
+    if (!create) return;
+    createAfterMenuCloseRef.current = null;
     event.preventDefault();
+    create();
   };
 
   const handleSidebarSurfaceContextMenu: MouseEventHandler<HTMLDivElement> = (event) => {
@@ -231,20 +250,25 @@ function FileSidebarInner() {
     }
   };
 
+  const handleToolbarCreate = (kind: 'file' | 'folder') => {
+    createAfterMenuCloseRef.current = () => tree?.startCreating(kind, initialCreateDir);
+  };
+  const handleToolbarSelectTemplate = (templateName: string) => {
+    createAfterMenuCloseRef.current = () =>
+      tree?.createFromTemplate(initialCreateDir, templateName);
+  };
+
   const handleEmptySpaceCreateFile = () => {
     if (!workspace) return;
-    suppressCreateMenuFocusRestoreRef.current = true;
-    tree?.startCreating('file', '');
+    createAfterMenuCloseRef.current = () => tree?.startCreating('file', '');
   };
   const handleEmptySpaceSelectTemplate = (templateName: string) => {
     if (!workspace) return;
-    suppressCreateMenuFocusRestoreRef.current = true;
-    tree?.createFromTemplate('', templateName);
+    createAfterMenuCloseRef.current = () => tree?.createFromTemplate('', templateName);
   };
   const handleEmptySpaceCreateFolder = () => {
     if (!workspace) return;
-    suppressCreateMenuFocusRestoreRef.current = true;
-    tree?.startCreating('folder', '');
+    createAfterMenuCloseRef.current = () => tree?.startCreating('folder', '');
   };
   const handleEmptySpaceCopyFullPath = async () => {
     if (!workspace) return;
@@ -574,47 +598,44 @@ function FileSidebarInner() {
                                 </DropdownMenuContent>
                               ) : null}
                             </DropdownMenu>
-                            <ToolbarButton
-                              icon={Paperclip}
-                              label={t`Show other files`}
-                              aria-pressed={showOtherFiles}
-                              className="aria-pressed:bg-sidebar-accent aria-pressed:text-sidebar-accent-foreground"
-                              onClick={() => setTreeView({ showOtherFiles: !showOtherFiles })}
-                              data-testid="toggle-other-files"
-                            />
-                            <ToolbarButton
-                              icon={SquarePen}
-                              label={t`New file`}
-                              onClick={() => tree?.startCreating('file', initialCreateDir)}
-                              shortcutId="new-item"
-                            />
-                            {activeFolderHasTemplates ? (
-                              <DropdownMenu>
-                                <ToolbarDropdownTrigger
-                                  icon={FilePlus}
-                                  label={t`New from template`}
-                                />
-                                <DropdownMenuContent
-                                  align="end"
-                                  className="min-w-52"
-                                  onCloseAutoFocus={handleCreateMenuCloseAutoFocus}
-                                >
-                                  <TemplateMenuRows
-                                    parentDir={initialCreateDir}
-                                    onSelectTemplate={(templateName) => {
-                                      suppressCreateMenuFocusRestoreRef.current = true;
-                                      tree?.createFromTemplate(initialCreateDir, templateName);
-                                    }}
-                                    ItemComponent={DropdownMenuItem}
-                                  />
-                                </DropdownMenuContent>
-                              </DropdownMenu>
-                            ) : null}
-                            <ToolbarButton
-                              icon={FolderPlus}
-                              label={t`New folder`}
-                              onClick={() => tree?.startCreating('folder', initialCreateDir)}
-                            />
+                            <DropdownMenu>
+                              <ToolbarDropdownTrigger icon={Plus} label={t`New`} />
+                              <DropdownMenuContent
+                                align="end"
+                                className="min-w-52"
+                                data-testid="new-item-menu"
+                                onCloseAutoFocus={handleCreateMenuCloseAutoFocus}
+                              >
+                                <DropdownMenuItem onSelect={() => handleToolbarCreate('file')}>
+                                  <SquarePen aria-hidden="true" />
+                                  <Trans>New file</Trans>
+                                  <DropdownMenuShortcut
+                                    aria-label={formatShortcutLabel('new-item')}
+                                  >
+                                    {formatShortcut('new-item')}
+                                  </DropdownMenuShortcut>
+                                </DropdownMenuItem>
+                                {activeFolderHasTemplates ? (
+                                  <DropdownMenuSub>
+                                    <DropdownMenuSubTrigger>
+                                      <FilePlus aria-hidden="true" />
+                                      <Trans>New from template</Trans>
+                                    </DropdownMenuSubTrigger>
+                                    <DropdownMenuSubContent>
+                                      <TemplateMenuRows
+                                        parentDir={initialCreateDir}
+                                        onSelectTemplate={handleToolbarSelectTemplate}
+                                        ItemComponent={DropdownMenuItem}
+                                      />
+                                    </DropdownMenuSubContent>
+                                  </DropdownMenuSub>
+                                ) : null}
+                                <DropdownMenuItem onSelect={() => handleToolbarCreate('folder')}>
+                                  <FolderPlus aria-hidden="true" />
+                                  <Trans>New folder</Trans>
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
                           </div>
                         </SidebarGroupLabel>
                         <CollapsibleContent className="flex min-h-0 flex-1 flex-col overflow-hidden">

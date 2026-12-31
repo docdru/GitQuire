@@ -3,6 +3,7 @@ import {
   CONFIG_DOC_NAME_OKIGNORE,
   CONFIG_DOC_NAME_PROJECT,
   CONFIG_DOC_NAME_PROJECT_LOCAL,
+  CONFIG_DOC_NAME_USER,
 } from '@gitquire/core';
 import { requestFromAuthPayload } from './principal-directory.ts';
 
@@ -22,6 +23,10 @@ export function setAdminResolver(next: AdminResolver | undefined): void {
 
 export function mayChangeWikiSettings(req: IncomingMessage): boolean {
   return resolver === undefined || resolver(req);
+}
+
+export function isServerOnlySettingsDoc(documentName: string): boolean {
+  return resolver !== undefined && documentName === CONFIG_DOC_NAME_USER;
 }
 
 interface AuthPayloadLike {

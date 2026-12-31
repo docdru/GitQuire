@@ -1,5 +1,13 @@
-import { describe, expect, test } from 'vitest';
-import { getLocalDir, resolveContentDir, resolveLockDir } from './paths.ts';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import {
+  ContentDirOutsideWikiError,
+  getLocalDir,
+  resolveContentDir,
+  resolveLockDir,
+} from './paths.ts';
 import type { Config } from './schema.ts';
 
 function makeConfig(dir: string): Config {
@@ -7,15 +15,42 @@ function makeConfig(dir: string): Config {
 }
 
 describe('resolveContentDir', () => {
-  test('returns absolute path under cwd for relative dir', () => {
-    const cwd = '/tmp/project';
-    expect(resolveContentDir(makeConfig('.'), cwd)).toBe('/tmp/project');
-    expect(resolveContentDir(makeConfig('docs'), cwd)).toBe('/tmp/project/docs');
-    expect(resolveContentDir(makeConfig('./content'), cwd)).toBe('/tmp/project/content');
+  let base: string;
+  let wiki: string;
+
+  beforeEach(() => {
+    base = mkdtempSync(join(tmpdir(), 'gq-content-dir-'));
+    wiki = join(base, 'wiki');
+    mkdirSync(join(wiki, 'docs'), { recursive: true });
+    mkdirSync(join(base, 'other'));
+  });
+  afterEach(() => rmSync(base, { recursive: true, force: true }));
+
+  test('resolves folders inside the wiki, whether or not they exist yet', () => {
+    expect(resolveContentDir(makeConfig('.'), wiki)).toBe(wiki);
+    expect(resolveContentDir(makeConfig('docs'), wiki)).toBe(join(wiki, 'docs'));
+    expect(resolveContentDir(makeConfig('./new/pages'), wiki)).toBe(join(wiki, 'new', 'pages'));
   });
 
-  test('returns absolute path unchanged when dir is absolute', () => {
-    expect(resolveContentDir(makeConfig('/var/vault'), '/tmp/cwd')).toBe('/var/vault');
+  test('refuses folders outside the wiki', () => {
+    for (const dir of ['..', '../other', join(base, 'other'), 'docs/../../other']) {
+      expect(() => resolveContentDir(makeConfig(dir), wiki)).toThrow(ContentDirOutsideWikiError);
+    }
+  });
+
+  test('refuses a link that leads outside the wiki', () => {
+    symlinkSync(join(base, 'other'), join(wiki, 'linked'));
+    for (const dir of ['linked', 'linked/new']) {
+      expect(() => resolveContentDir(makeConfig(dir), wiki)).toThrow(ContentDirOutsideWikiError);
+    }
+  });
+
+  test("refuses the wiki's own state folders", () => {
+    mkdirSync(join(wiki, '.git', 'info'), { recursive: true });
+    symlinkSync('.git/info', join(wiki, 'state'));
+    for (const dir of ['.git', '.gitquire/local', 'state']) {
+      expect(() => resolveContentDir(makeConfig(dir), wiki)).toThrow(ContentDirOutsideWikiError);
+    }
   });
 });
 

@@ -26,7 +26,7 @@ import {
 } from '@gitquire/core';
 import { fileTypeFromBuffer } from 'file-type';
 import { toContentRelativePath } from '../asset-references.ts';
-import { isReservedProjectStatePath } from '../content/managed-doc-enum.ts';
+import { isPrivateStatePath, isReservedProjectStatePath } from '../content/managed-doc-enum.ts';
 import { isWithinContentDir } from '../content-path.ts';
 import { sanitizeFilename } from '../filename-sanitize.ts';
 import {
@@ -240,6 +240,7 @@ export function createAssetService(deps: AssetServiceDeps): AssetService {
     if (relativePath !== assetPath.split('\\').join('/')) {
       return { ok: false, reason: 'invalid-path' };
     }
+    if (isPrivateStatePath(relativePath)) return { ok: false, reason: 'not-found' };
     return { ok: true, canonicalPath, relativePath, size: stat.size };
   }
 

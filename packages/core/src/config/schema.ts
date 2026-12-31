@@ -221,6 +221,16 @@ export function isValidAttachmentFolderPath(value: string): boolean {
   return true;
 }
 
+const CONTENT_DIR_RULE =
+  "must be a folder inside the wiki: a relative path without '..' segments, backslashes, or the .git and .gitquire folders";
+
+export function isValidContentDir(value: string): boolean {
+  if (value.startsWith('/') || value.includes('\\') || value.includes('\0')) return false;
+  return !value
+    .split('/')
+    .some((segment) => ['..', '.git', '.gitquire'].includes(segment.trim().toLowerCase()));
+}
+
 const RESERVED_FOLDER_NAME_CHARACTERS = /[<>:"\\|?*]/;
 
 export type AttachmentFolderPathInputIssue =
@@ -315,6 +325,7 @@ export const ConfigSchema = z.looseObject({
           description:
             'Folder GitQuire reads and writes documents under, relative to the project root (the folder that contains .gitquire/). Defaults to the project root. Exclude paths with .okignore. Read at server start; changing it requires a restart.',
         })
+        .refine(isValidContentDir, { message: `Invalid content folder: ${CONTENT_DIR_RULE}.` })
         .default('.'),
       attachmentFolderPath: z
         .string()

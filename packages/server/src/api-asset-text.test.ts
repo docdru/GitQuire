@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { createApiExtension } from './api-extension.test-helper.ts';
 import type { ContentFilter } from './content-filter.ts';
@@ -98,6 +98,18 @@ describe('GET /api/asset-text', () => {
     const res = await fetch(assetTextUrl(harness.baseURL, 'docs/ignored.txt'));
     expect(res.status).toBe(200);
     expect(await res.text()).toBe('hidden but readable');
+  });
+
+  test("the wiki's private state is not served, its shared settings are", async () => {
+    for (const path of ['.git/config', '.gitquire/local/users.yml', '.gitquire/config.yml']) {
+      mkdirSync(dirname(join(contentDir, path)), { recursive: true });
+      writeFileSync(join(contentDir, path), 'state');
+    }
+    const status = async (path: string) =>
+      (await fetch(assetTextUrl(harness.baseURL, path))).status;
+    expect(await status('.git/config')).toBe(404);
+    expect(await status('.gitquire/local/users.yml')).toBe(404);
+    expect(await status('.gitquire/config.yml')).toBe(200);
   });
 
   test('missing path is a 400 invalid-request', async () => {

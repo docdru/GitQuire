@@ -11,7 +11,7 @@ const workspace = process.env.GITHUB_WORKSPACE ?? process.cwd();
 const run = Date.now().toString(36);
 
 function inContainer(...args) {
-  return execFileSync('docker', ['exec', container, ...args], { encoding: 'utf8' });
+  return execFileSync('docker', ['exec', '-u', 'node', container, ...args], { encoding: 'utf8' });
 }
 
 function readOnDisk(path) {

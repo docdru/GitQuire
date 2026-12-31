@@ -230,9 +230,7 @@ test.describe('header-search-pill — discovery, click, keyboard, semantics', ()
     await expect(toolbar).toBeVisible();
 
     await expect(toolbar.getByRole('button', { name: 'Tree view options' })).toBeVisible();
-    await expect(toolbar.getByRole('button', { name: 'New file' })).toBeVisible();
-    await expect(toolbar.getByRole('button', { name: 'New from template' })).toBeVisible();
-    await expect(toolbar.getByRole('button', { name: 'New folder' })).toBeVisible();
+    await expect(toolbar.getByRole('button', { name: 'New', exact: true })).toBeVisible();
   });
 
   test('icon button has accessible name "Search" via aria-label; icon is aria-hidden; no visible label', async ({
@@ -585,7 +583,7 @@ test.describe('header-search-pill — Electron host & sidebar-state', () => {
       .toBe('expanded');
   });
 
-  test('empty workspace — pill and the 4-button project-actions toolbar remain available', async ({
+  test('empty workspace — pill and the project-actions toolbar remain available', async ({
     page,
     api,
     workerServer,
@@ -614,9 +612,7 @@ test.describe('header-search-pill — Electron host & sidebar-state', () => {
       const toolbar = projectActionsToolbar(page);
       await expect(toolbar).toBeVisible({ timeout: 15_000 });
 
-      await expect(toolbar.getByRole('button', { name: 'New file' })).toBeVisible();
-      await expect(toolbar.getByRole('button', { name: 'New from template' })).toBeVisible();
-      await expect(toolbar.getByRole('button', { name: 'New folder' })).toBeVisible();
+      await expect(toolbar.getByRole('button', { name: 'New', exact: true })).toBeVisible();
 
       await expect(toolbar.getByRole('button', { name: 'Tree view options' })).toBeVisible();
 

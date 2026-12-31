@@ -1,12 +1,11 @@
 import type { ServerResponse } from 'node:http';
-import { sendHtmlDocument, sendJson } from '../http-util.ts';
-import { renderStatusPage, reportForViewer, type StatusViewer } from './page.ts';
+import { pageSecurityHeaders, sendHtmlDocument, sendJson } from '../http-util.ts';
+import { RELOAD_SCRIPT, renderStatusPage, reportForViewer, type StatusViewer } from './page.ts';
 import { ADMIN_STATUS_API, ADMIN_STATUS_PAGE, type StatusReport } from './report.ts';
 
 export const STATUS_HEADERS: Readonly<Record<string, string>> = {
   'Cache-Control': 'no-store',
-  'Content-Security-Policy': "frame-ancestors 'none'",
-  'X-Frame-Options': 'DENY',
+  ...pageSecurityHeaders([RELOAD_SCRIPT]),
 };
 
 export interface StatusAnswer {
