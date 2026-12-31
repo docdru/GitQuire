@@ -28,6 +28,8 @@ import type { McpHttpHandler } from './mcp-http.ts';
 
 export type { ReadinessState } from './http/http-app.ts';
 
+const HEALTH_PATHS: ReadonlySet<string | undefined> = new Set(['/healthz', '/readyz']);
+
 export interface MountMcpAndApiOptions {
   httpServer: HttpServer;
   hocuspocus: Hocuspocus;
@@ -43,6 +45,7 @@ export interface MountMcpAndApiOptions {
   health?: HealthProvider;
   nativeApi: NativeApiHandle | undefined;
   ingressPolicy?: IngressPolicy;
+  contentFolderIsUsable?: () => boolean;
   accessGate?: Pick<GitQuireHttp, 'handleRequest' | 'admitUpgrade' | 'routeUpgrade'>;
 }
 
@@ -133,21 +136,32 @@ export function mountMcpAndApi(opts: MountMcpAndApiOptions): MountMcpAndApiHandl
     log,
   });
   const accessGate = opts.accessGate;
-  const gatedRequestListener =
-    accessGate === undefined
-      ? requestListener
-      : (req: IncomingMessage, res: ServerResponse): void => {
-          if (accessGate.handleRequest(req, res)) return;
-          requestListener(req, res);
-        };
-  const gatedUpgrade =
-    accessGate === undefined
-      ? onUpgrade
-      : (req: IncomingMessage, socket: Duplex, head: Buffer): void => {
-          if (!accessGate.admitUpgrade(req, socket)) return;
-          if (accessGate.routeUpgrade(req, socket, head)) return;
-          onUpgrade(req, socket, head);
-        };
+  const contentFolderIsUsable = opts.contentFolderIsUsable ?? (() => true);
+  const gatedRequestListener = (req: IncomingMessage, res: ServerResponse): void => {
+    if (!HEALTH_PATHS.has(req.url?.split('?')[0]) && !contentFolderIsUsable()) {
+      errorResponse(
+        res,
+        503,
+        'urn:ok:error:path-escape',
+        'The content folder of this wiki must be a folder inside the wiki.',
+        { handler: 'content-folder' },
+      );
+      return;
+    }
+    if (accessGate?.handleRequest(req, res)) return;
+    requestListener(req, res);
+  };
+  const gatedUpgrade = (req: IncomingMessage, socket: Duplex, head: Buffer): void => {
+    if (!contentFolderIsUsable()) {
+      socket.destroy();
+      return;
+    }
+    if (accessGate !== undefined) {
+      if (!accessGate.admitUpgrade(req, socket)) return;
+      if (accessGate.routeUpgrade(req, socket, head)) return;
+    }
+    onUpgrade(req, socket, head);
+  };
   httpServer.on('request', gatedRequestListener);
   httpServer.on('upgrade', gatedUpgrade);
 

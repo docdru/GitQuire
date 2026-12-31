@@ -70,6 +70,16 @@ export function assertRealpathWithinDir(
   }
 }
 
+export function contentFolderIsInsideWiki(contentDir: string, projectDir: string): boolean {
+  if (resolve(contentDir) === resolve(projectDir)) return true;
+  try {
+    assertRealpathWithinDir(contentDir, projectDir);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function resolvesIntoInternalStateDir(effectiveRel: string): boolean {
   if (effectiveRel === '' || effectiveRel.startsWith('..')) return false;
   const first = (effectiveRel.split('/')[0] ?? '').toLowerCase();
