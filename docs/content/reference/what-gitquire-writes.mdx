@@ -46,6 +46,7 @@ Never committed, and out of reach of every wiki's tools.
 | `/data/server/wikis.json` | The wikis on this server, with their host, repository and state |
 | `/data/server/agent-tokens-<host key>.json` | Personal agent tokens and connector approvals of that host, stored hashed |
 | `/data/server/repo-tokens.json` | The limited token of each Forgejo wiki (mode 0600) |
+| `/data/server/ended-sessions.json` | Sign-ins that were ended by signing out, until they would have expired (at most 7 days) |
 | `/data/server/people/<host key>-<account id>/` | Each person's data: mail setting and addresses, what was mailed, personal settings, AI chat keys (sealed with a key derived from `GITQUIRE_SESSION_SECRET`) and AI token counts |
 
 ## Each wiki's server files (`.gitquire/local/`)

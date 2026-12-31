@@ -29,6 +29,8 @@ function door(route: Route, calls: string[] = []) {
   );
 }
 
+const BOB = { id: 2, login: 'bob' };
+
 describe('Forgejo door host', () => {
   it('signs in with the code flow and the read-only scopes found in stage 0', async () => {
     const calls: string[] = [];
@@ -101,15 +103,40 @@ describe('Forgejo door host', () => {
         if (path === '/repos/team/wiki') return { status: repoStatus, body: {} };
         return { status: 404 };
       }, calls);
-    expect(await permission(200, { permission: 'admin' }).accessByBot('bob', repo)).toBe('admin');
-    expect(await permission(200, { permission: 'owner' }).accessByBot('bob', repo)).toBe('admin');
-    expect(await permission(200, { permission: 'write' }).accessByBot('bob', repo)).toBe('write');
-    expect(await permission(200, { permission: 'read' }).accessByBot('bob', repo)).toBe('none');
-    expect(await permission(404).accessByBot('nobody', repo)).toBe('none');
-    expect(await permission(404, undefined, 404).accessByBot('bob', repo)).toBe('refused:removed');
-    expect(await permission(403).accessByBot('bob', repo)).toBe('refused:not-admin');
-    expect(await permission(401).accessByBot('bob', repo)).toBe('refused:token');
-    expect(await permission(502).accessByBot('bob', repo)).toBe('unreachable');
+    expect(
+      await permission(200, { permission: 'admin', user: { id: 2, login: 'bob' } }).accessByBot(
+        BOB,
+        repo,
+      ),
+    ).toBe('admin');
+    expect(
+      await permission(200, { permission: 'owner', user: { id: 2, login: 'bob' } }).accessByBot(
+        BOB,
+        repo,
+      ),
+    ).toBe('admin');
+    expect(
+      await permission(200, { permission: 'write', user: { id: 2, login: 'bob' } }).accessByBot(
+        BOB,
+        repo,
+      ),
+    ).toBe('write');
+    expect(
+      await permission(200, { permission: 'read', user: { id: 2, login: 'bob' } }).accessByBot(
+        BOB,
+        repo,
+      ),
+    ).toBe('none');
+    const renewed = { permission: 'admin', user: { id: 9, login: 'bob' } };
+    expect(await permission(200, renewed).accessByBot(BOB, repo)).toBe('none');
+    expect(await permission(200, { permission: 'admin' }).accessByBot(BOB, repo)).toBe(
+      'unreachable',
+    );
+    expect(await permission(404).accessByBot({ id: 3, login: 'nobody' }, repo)).toBe('none');
+    expect(await permission(404, undefined, 404).accessByBot(BOB, repo)).toBe('refused:removed');
+    expect(await permission(403).accessByBot(BOB, repo)).toBe('refused:not-admin');
+    expect(await permission(401).accessByBot(BOB, repo)).toBe('refused:token');
+    expect(await permission(502).accessByBot(BOB, repo)).toBe('unreachable');
     expect(calls.every((call) => call.endsWith(' bot'))).toBe(true);
   });
 
@@ -134,7 +161,7 @@ describe('Forgejo door host', () => {
             };
           }
           if (path === '/repos/team/new/collaborators/bob/permission') {
-            return { status: 200, body: { permission: 'write' } };
+            return { status: 200, body: { permission: 'write', user: { id: 2, login: 'bob' } } };
           }
           if (path.startsWith('/repos/team/old')) {
             return { status: 200, body: { permissions: { admin: true, push: true } } };
@@ -144,16 +171,16 @@ describe('Forgejo door host', () => {
       },
     );
     expect(await host.access('person', renamed)).toBe('admin');
-    expect(await host.accessByBot('bob', renamed)).toBe('write');
+    expect(await host.accessByBot(BOB, renamed)).toBe('write');
     expect(await host.health(renamed)).toBe('ok');
     expect(calls.some((call) => call.includes('/repos/team/old'))).toBe(false);
 
     const byId = (status: number) =>
       door((path) => (path === '/repositories/7' ? { status } : { status: 200 }));
-    expect(await byId(404).accessByBot('bob', renamed)).toBe('refused:removed');
-    expect(await byId(403).accessByBot('bob', renamed)).toBe('refused:not-admin');
-    expect(await byId(401).accessByBot('bob', renamed)).toBe('refused:token');
-    expect(await byId(502).accessByBot('bob', renamed)).toBe('unreachable');
+    expect(await byId(404).accessByBot(BOB, renamed)).toBe('refused:removed');
+    expect(await byId(403).accessByBot(BOB, renamed)).toBe('refused:not-admin');
+    expect(await byId(401).accessByBot(BOB, renamed)).toBe('refused:token');
+    expect(await byId(502).accessByBot(BOB, renamed)).toBe('unreachable');
   });
 
   it('hands out only the limited token, and only for its repository', async () => {

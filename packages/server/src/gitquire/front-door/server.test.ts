@@ -154,7 +154,7 @@ async function rig(
     exchangeCode: async ({ code }) => `token-${code}`,
     person: async (token) => people[token],
     access: async (token, repo) => levels[people[token]?.login ?? '']?.[repo.name] ?? 'none',
-    accessByBot: async (login, repo) => bot.answer ?? levels[login]?.[repo.name] ?? 'none',
+    accessByBot: async ({ login }, repo) => bot.answer ?? levels[login]?.[repo.name] ?? 'none',
     addableRepos: async () => ({
       state: 'listed',
       repos: [repoA, repoC, repoD] as AddableRepo[],
@@ -744,6 +744,29 @@ describe('front door', () => {
     r.advance(ACCESS_TTL_MS + 1);
     await r.door.recheckConnections();
     await closed;
+  });
+
+  it('ends one sign-in at sign-out, with its live-editing connections, and keeps the others', async () => {
+    const session = await signIn(r, 'alice');
+    r.advance(1000);
+    const elsewhere = await signIn(r, 'alice');
+    const socket = connect(Number(new URL(r.base).port), '127.0.0.1');
+    const closed = new Promise<void>((resolve) => socket.once('close', () => resolve()));
+    const opened = new Promise<string>((resolve) =>
+      socket.once('data', (chunk) => resolve(String(chunk))),
+    );
+    socket.write(
+      `GET /w/github/team/a/collab HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nCookie: ${session}\r\n\r\n`,
+    );
+    expect(await opened).toContain('101 Switching Protocols');
+    const out = await httpFetch(`${r.base}/auth/logout`, {
+      method: 'POST',
+      headers: { cookie: session, origin: r.base },
+    });
+    expect(out.status).toBe(200);
+    await closed;
+    expect((await get(r, '/auth/me', session)).status).toBe(401);
+    expect((await get(r, '/auth/me', elsewhere)).status).toBe(200);
   });
 
   it('refuses a websocket without a session or access', async () => {
