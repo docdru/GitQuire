@@ -151,9 +151,6 @@ msgstr "{0, plural, one {# link} other {# links}}"
 msgid "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
 msgstr "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
 
-msgid "{0, plural, one {# more} other {# more}}"
-msgstr "{0, plural, one {# more} other {# more}}"
-
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr "{0, plural, one {# open item} other {# open items}}"
 
@@ -385,6 +382,9 @@ msgstr "{fileCount, plural, one {# file} other {# files}}"
 
 msgid "{formatted} GitHub stars"
 msgstr "{formatted} GitHub stars"
+
+msgid "{hidden, plural, one {# more} other {# more}}"
+msgstr "{hidden, plural, one {# more} other {# more}}"
 
 msgid "{hidden} more are not listed. Use the filter to narrow the list."
 msgstr "{hidden} more are not listed. Use the filter to narrow the list."

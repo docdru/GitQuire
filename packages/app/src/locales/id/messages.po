@@ -151,9 +151,6 @@ msgstr ""
 msgid "{0, plural, one {# more thread is on a passage that has changed since.} other {# more threads are on passages that have changed since.}}"
 msgstr "{0, plural, other {# utas lain ada pada bagian yang sudah berubah sejak itu.}}"
 
-msgid "{0, plural, one {# more} other {# more}}"
-msgstr ""
-
 msgid "{0, plural, one {# open item} other {# open items}}"
 msgstr ""
 
@@ -385,6 +382,9 @@ msgstr "{fileCount, plural, other {# berkas}}"
 
 msgid "{formatted} GitHub stars"
 msgstr "{formatted} bintang GitHub"
+
+msgid "{hidden, plural, one {# more} other {# more}}"
+msgstr "{hidden, plural, other {# lagi}}"
 
 msgid "{hidden} more are not listed. Use the filter to narrow the list."
 msgstr ""
