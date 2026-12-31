@@ -636,6 +636,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
       const draft = requireOpen(slug);
       if (instances.isRunning(slug)) {
         const socket = await instances.ensure(draft);
+        if (isLinked(instances.dir(slug), edit.path)) return { kind: 'outdated' };
         const release = instances.hold(slug);
         try {
           const outcome = await replaceThroughInstance(socket, edit, deps.instanceRequest);

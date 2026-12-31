@@ -33,7 +33,7 @@ import {
   withProposals,
 } from './proposals.ts';
 import { type DraftRemote, forgejoRemote, gitHubRemote, plainGitRemote } from './remote.ts';
-import { createDraftService, type DraftService } from './service.ts';
+import { createDraftService, DraftError, type DraftService } from './service.ts';
 import { createDraftStore, type DraftStore, draftsDir, draftsStatePath } from './store.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -223,10 +223,18 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       authEnv(),
     );
     runGit(['config', 'fetch.prune', 'true'], dir);
+    const linked = PROJECT_FILES.find((file) => isLinked(dir, file));
+    if (linked !== undefined) {
+      throw new DraftError(
+        409,
+        'linked-settings',
+        `The draft cannot be opened because ${linked} is a symbolic link or is in a linked folder. Replace the link in the repository with a real file.`,
+      );
+    }
     for (const file of PROJECT_FILES) {
       const source = join(deps.projectDir, file);
       const target = join(dir, file);
-      if (isLinked(dir, file) || isLinked(deps.projectDir, file)) continue;
+      if (isLinked(deps.projectDir, file)) continue;
       if (existsSync(target) || !existsSync(source)) continue;
       mkdirSync(dirname(target), { recursive: true });
       copyFileSync(source, target);

@@ -1,11 +1,20 @@
-import { lstatSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { SessionUser } from '../access-gate.ts';
 import { runGitSync } from '../repo-bootstrap.ts';
 import { mergeBase, workingFile } from './git-ops.ts';
 import { plainGitRemote } from './remote.ts';
 import { createDraftService, type DraftService } from './service.ts';
+import { createDrafts, type Drafts } from './setup.ts';
 import { createDraftStore } from './store.ts';
 import { createTestRepos, fakeInstances, git, type TestRepos } from './test-repo.test-helper.ts';
 
@@ -17,10 +26,14 @@ let repos: TestRepos;
 let instances: ReturnType<typeof fakeInstances>;
 let service: DraftService;
 let outside: string;
+let requests: string[];
+let prepared: Drafts[];
 
 beforeEach(() => {
   repos = createTestRepos({ 'hello.md': 'hello\n', 'notes/a.md': 'a\n' });
   instances = fakeInstances(repos);
+  requests = [];
+  prepared = [];
   outside = join(repos.root, 'elsewhere');
   mkdirSync(outside);
   writeFileSync(join(outside, 'a.md'), OUTSIDE);
@@ -32,11 +45,18 @@ beforeEach(() => {
     runGit: runGitSync,
     authEnv: () => ({}),
     baseBranch: async () => 'main',
+    instanceRequest: async (_socket, method, path) => {
+      requests.push(`${method} ${path}`);
+      return { status: 200, body: JSON.stringify({ content: 'text' }) };
+    },
     log: { info: () => {}, warn: () => {}, error: () => {} },
   });
 });
 
-afterEach(() => repos.cleanup());
+afterEach(async () => {
+  for (const drafts of prepared) await drafts.stop();
+  repos.cleanup();
+});
 
 function outsideText(): string {
   return readFileSync(join(outside, 'a.md'), 'utf8');
@@ -97,6 +117,22 @@ describe('symbolic links in a draft', () => {
     expect(outsideText()).toBe(OUTSIDE);
   });
 
+  it.each(['link.md', 'inside.md', 'folder/a.md', 'inside/a.md'])(
+    'does not send a suggestion for %s to a running draft',
+    async (path) => {
+      const slug = await draftWithPushed((dir) => {
+        symlinkSync(join(outside, 'a.md'), join(dir, 'link.md'));
+        symlinkSync('hello.md', join(dir, 'inside.md'));
+        symlinkSync(outside, join(dir, 'folder'));
+        symlinkSync('notes', join(dir, 'inside'));
+      });
+      instances.isRunning = () => true;
+      expect(await service.replaceInPage(slug, replaceAll(path))).toEqual({ kind: 'outdated' });
+      expect(requests).toEqual([]);
+      expect((await service.replaceInPage(slug, replaceAll('hello.md'))).kind).toBe('applied');
+    },
+  );
+
   it('replaces the link, not the file behind it, when a conflict is resolved', async () => {
     const slug = await draftWithPushed((dir) => {
       rmSync(join(dir, 'hello.md'));
@@ -124,4 +160,65 @@ describe('moving recent edits of a link on the live wiki', () => {
     expect(service.list()).toEqual([]);
     expect(outsideText()).toBe(OUTSIDE);
   });
+});
+
+describe('setting up a draft', () => {
+  const SETTINGS = ['.gitquire/config.yml', '.okignore'];
+
+  function realDrafts(initialised: string[]): Drafts {
+    const drafts = createDrafts({
+      env: {},
+      projectDir: repos.live,
+      cli: [],
+      initProject: (dir) => initialised.push(dir),
+      appConfig: undefined,
+      client: undefined,
+      token: () => undefined,
+      sessionUser: () => undefined,
+      agentOwner: () => undefined,
+      log: { info: () => {}, warn: () => {}, error: () => {} },
+    });
+    if (drafts === undefined) throw new Error('drafts are off');
+    prepared.push(drafts);
+    return drafts;
+  }
+
+  function linkOutside(dir: string, path: string): void {
+    mkdirSync(join(outside, 'settings'), { recursive: true });
+    writeFileSync(join(outside, 'settings', 'config.yml'), OUTSIDE);
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    const target = path === '.gitquire' ? 'settings' : join('settings', 'config.yml');
+    symlinkSync(join(outside, target), join(dir, path));
+  }
+
+  it.each(['.gitquire', ...SETTINGS])(
+    'stops before the settings are read when the repository has a linked %s',
+    async (path) => {
+      linkOutside(repos.live, path);
+      git(['add', '-A'], repos.live);
+      git([...BOB, 'commit', '--quiet', '-m', 'add a link'], repos.live);
+      git(['push', '--quiet', 'origin', 'HEAD:refs/heads/main'], repos.live);
+      const initialised: string[] = [];
+      const drafts = realDrafts(initialised);
+      const draft = await drafts.service.create(ALICE, 'My draft');
+      await expect(drafts.instances.prepareDir(draft)).rejects.toMatchObject({
+        code: 'linked-settings',
+      });
+      expect(initialised).toEqual([]);
+    },
+  );
+
+  it.each(['.gitquire', ...SETTINGS])(
+    'does not copy settings of the live wiki through a linked %s',
+    async (path) => {
+      linkOutside(repos.live, path);
+      const initialised: string[] = [];
+      const drafts = realDrafts(initialised);
+      const draft = await drafts.service.create(ALICE, 'My draft');
+      await drafts.instances.prepareDir(draft);
+      const dir = drafts.instances.dir(draft.slug);
+      expect(initialised).toEqual([dir]);
+      for (const file of SETTINGS) expect(existsSync(join(dir, file))).toBe(false);
+    },
+  );
 });

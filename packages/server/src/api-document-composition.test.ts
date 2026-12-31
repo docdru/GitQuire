@@ -66,6 +66,25 @@ describe('document/pages group over the composed listener — served natively', 
     expect(((await missing.json()) as { type?: string }).type).toBe('urn:ok:error:doc-not-found');
   });
 
+  test.each([
+    ['a linked page', 'linked-out'],
+    ['a page in a linked folder', 'folder-out/note'],
+  ])('document read refuses %s that leaves the wiki', async (_name, docName) => {
+    const outside = mkdtempSync(resolve(tmpRoot, 'outside-'));
+    writeFileSync(resolve(outside, 'note.md'), 'text outside the wiki', 'utf-8');
+    const [first = ''] = docName.split('/');
+    const link = docName.includes('/') ? first : `${docName}.md`;
+    symlinkSync(
+      docName.includes('/') ? outside : resolve(outside, 'note.md'),
+      resolve(contentDir, link),
+    );
+    const res = await fetch(
+      `http://127.0.0.1:${server.port}/api/document?docName=${encodeURIComponent(docName)}`,
+    );
+    expect(res.ok).toBe(false);
+    expect(await res.text()).not.toContain('text outside the wiki');
+  });
+
   test('document read refuses a doc linked into machine-local OpenKnowledge state', async () => {
     mkdirSync(resolve(contentDir, '.gitquire', 'local'), { recursive: true });
     writeFileSync(
