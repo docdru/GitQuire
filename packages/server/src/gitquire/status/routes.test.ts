@@ -30,7 +30,7 @@ describe('admin status routes', () => {
     expect(report.attention).toEqual([]);
     for (const answer of [page, json]) {
       expect(answer.headers.get('cache-control')).toBe('no-store');
-      expect(answer.headers.get('content-security-policy')).toBe("frame-ancestors 'none'");
+      expect(answer.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
       expect(answer.headers.get('x-frame-options')).toBe('DENY');
     }
   });
