@@ -9,9 +9,9 @@ upgrade needs a manual step, the release says so first. The image tags and how t
 [Versions and upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades)
 in `DEPLOY.md`.
 
-## 1.10.3
+## 1.11.0
 
-31 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.10.3)
+31 December 2026 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.11.0)
 
 **This release changes files on the volume: every file in `/data` now belongs to the image's `node`
 user (uid 1000) instead of root.** Upgrading needs no step, but the first start takes longer on a
@@ -21,7 +21,7 @@ gitquire-data:/data alpine chown -R root:root /data`. If `/data` is a folder of 
 upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades) for the
 command and for who can then read the files.
 
-**This is a security release; upgrade soon.** Check these when you upgrade:
+**This release has important security fixes; upgrade soon.** Check these when you upgrade:
 
 - **`content.dir` must name a folder inside the wiki.** A wiki with another value in
   `.gitquire/config.yml` does not start, and the message names the setting.
@@ -32,7 +32,29 @@ command and for who can then read the files.
 - **Your own scripts** that change something on the server's own pages with a session cookie must
   send an `Origin` header with the server's address.
 
-What changed:
+**Check your page titles.** On wikis with natural page names, the default, the file name is now the
+title: a page whose heading says something else than its file name is shown by its file name.
+**Rename pages** in the page name settings lists these pages, unticked, so you can take over the
+headings you prefer. See [Page
+names](https://github.com/docdru/GitQuire/blob/main/docs/content/gitquire/page-names.mdx).
+
+New:
+
+- **Favorites.** Star pages and folders and open them from the new **Favorites** tab in the left
+  panel. Each person has their own list and order in each wiki, on every device. Favorites follow
+  renames and moves, and are never written to Git. See
+  [Favorites](https://github.com/docdru/GitQuire/blob/main/docs/content/features/editor.mdx#favorites).
+- **One rule for page titles.** A `title` property comes first, then the file name. A heading
+  further down a page no longer names the page or renames its file, and a `title` property never
+  renames the file. Wikis with the `slug` or `off` style use a heading on the first line, as
+  described in [Page
+  names](https://github.com/docdru/GitQuire/blob/main/docs/content/gitquire/page-names.mdx).
+- **A title line above pages without a title heading.** Edit it to rename the page: links are
+  updated, and **Undo** brings the old name back.
+- **One + menu above the file tree** for a new file, a file from a template and a new folder. The
+  paperclip button is gone; use **Other files** in **Tree view options**.
+
+Security and fixes:
 
 - **The server no longer runs as root in the container.** The container starts as root only to hand
   over the files and key files, then drops it.
