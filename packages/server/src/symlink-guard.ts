@@ -70,8 +70,10 @@ export function assertRealpathWithinDir(
   }
 }
 
-export function contentFolderIsInsideWiki(contentDir: string, projectDir: string): boolean {
-  if (resolve(contentDir) === resolve(projectDir)) return true;
+export function contentFolderHasNotLeftWiki(contentDir: string, projectDir: string): boolean {
+  const content = resolve(contentDir);
+  const project = resolve(projectDir);
+  if (content === project || !isWithinDir(content, project)) return true;
   try {
     assertRealpathWithinDir(contentDir, projectDir);
     return true;
