@@ -28,13 +28,13 @@ beforeAll(async () => {
   const contentDir = realpathSync(mkdtempSync(join(tmpdir(), 'ok-showok-reveal-')));
   writeFileSync(
     join(contentDir, `${VISIBLE_TOKEN}.md`),
-    `# ${SHARED_TOKEN}\n\n${VISIBLE_TOKEN} body\n`,
+    `---\ntitle: ${SHARED_TOKEN}\n---\n\n${VISIBLE_TOKEN} body\n`,
   );
   mkdirSync(join(contentDir, '.gitquire', 'templates'), { recursive: true });
   writeFileSync(join(contentDir, '.gitquire', 'config.yml'), 'content:\n  dir: .\n');
   writeFileSync(
     join(contentDir, '.gitquire', 'templates', `${GQ_TOKEN}.md`),
-    `# ${SHARED_TOKEN}\n\n${GQ_TOKEN} body\n`,
+    `---\ntitle: ${SHARED_TOKEN}\n---\n\n${GQ_TOKEN} body\n`,
   );
   mkdirSync(join(contentDir, '.gitquire', 'worktrees', 'checkout'), { recursive: true });
   writeFileSync(
