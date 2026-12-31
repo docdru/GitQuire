@@ -9,7 +9,7 @@ The CLI is not published to npm and there is no install outside the image. It sh
 image as `gitquire`, with the short name `gq`, and runs there:
 
 ```bash
-docker compose exec gitquire gq --version
+docker compose exec -u node gitquire gq --version
 ```
 
 The image starts `gitquire front-door`, which starts `gitquire start` for each wiki and each draft
@@ -17,12 +17,15 @@ in use. `gitquire start` refuses to run on its own (exit code 78), so neither is
 
 ## Run a command for one wiki
 
+The server runs as the `node` user, so run commands as that user too (`-u node`). Files that root
+leaves in `/data` are given back to it at the next start.
+
 Most commands work on one wiki. Each wiki's folder is `/data/wikis/<host key>-<repository id>/`
 (see [What GitQuire writes](/docs/reference/what-gitquire-writes)); name it with `--cwd`:
 
 ```bash
-docker compose exec gitquire ls /data/wikis
-docker compose exec gitquire gq reread --cwd /data/wikis/github-123456789
+docker compose exec -u node gitquire ls /data/wikis
+docker compose exec -u node gitquire gq reread --cwd /data/wikis/github-123456789
 ```
 
 | Command | What it does |

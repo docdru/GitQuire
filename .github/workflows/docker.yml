@@ -109,6 +109,7 @@ jobs:
             sleep 2
           done
           curl -fsS http://127.0.0.1:8082/readyz
+          test "$(docker exec gq-e2e ps -o user= -p 1)" = node
           node .github/e2e/sign-in.mjs
 
       - name: Image content
@@ -132,12 +133,12 @@ jobs:
       - name: Seed the browser tests' page and a sample page
         run: |
           set -eu
-          docker exec -i gq-e2e sh -c "cat > $GITQUIRE_DATA_DIR/welcome.md" <<'MD'
+          docker exec -i -u node gq-e2e sh -c "cat > $GITQUIRE_DATA_DIR/welcome.md" <<'MD'
           # Welcome
 
           A page for the browser tests.
           MD
-          docker exec -i gq-e2e sh -c "cat > $GITQUIRE_DATA_DIR/sample.md" <<'MD'
+          docker exec -i -u node gq-e2e sh -c "cat > $GITQUIRE_DATA_DIR/sample.md" <<'MD'
           # Welcome to GitQuire
 
           This page is a **sample** used for layout screenshots. It links to [[Meeting notes]] and has a list:

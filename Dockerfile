@@ -50,7 +50,10 @@ RUN npm install -g /tmp/gitquire.tgz && rm /tmp/gitquire.tgz
 
 # This first run fills Node's compile cache, so every wiki process starts faster.
 ENV NODE_COMPILE_CACHE=/var/cache/gitquire/node-compile
-RUN gitquire --version && test -n "$(ls -A "$NODE_COMPILE_CACHE")"
+# Node keeps that cache per user, so it is filled as the user the server runs as.
+RUN install -d -o node -g node /var/cache/gitquire /data \
+ && HOME=/home/node setpriv --reuid=node --regid=node --init-groups gitquire --version \
+ && test -n "$(ls -A "$NODE_COMPILE_CACHE")"
 
 ENV PORT=8080 \
     GITQUIRE_BIND=0.0.0.0
@@ -61,6 +64,7 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \
   CMD curl -fsS "http://127.0.0.1:${PORT}/healthz" || exit 1
 
+# The entrypoint starts as root, gives /data to the "node" user and drops to it.
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

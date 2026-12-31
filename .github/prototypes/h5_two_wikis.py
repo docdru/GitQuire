@@ -131,7 +131,7 @@ def key_of(name):
 
 
 def editors():
-    out = h.docker("exec", NAME, "sh", "-c",
+    out = h.docker("exec", "-u", "node", NAME, "sh", "-c",
                    "for p in /proc/[0-9]*; do e=$(tr '\\0' '\\n' < $p/environ 2>/dev/null) || continue; "
                    "echo \"$e\" | grep -q '^GITQUIRE_WIKI_NAME=' || continue; "
                    "echo \"$e\" | grep -q '^GITQUIRE_DRAFT' && continue; "
@@ -170,7 +170,7 @@ def isolation(alice, dave, alpha, beta):
     check("Two wikis list", status == 200 and "/w/forgejo/team/alpha/" in str(page) and "team/beta" not in str(page),
           f"dave's list page at /?all names alpha only -> {status}")
 
-    h.docker("exec", NAME, "sh", "-c", f"printf 'beta-image' > /data/wikis/{beta}/dot.png")
+    h.docker("exec", "-u", "node", NAME, "sh", "-c", f"printf 'beta-image' > /data/wikis/{beta}/dot.png")
     rows = [
         ("page", "/w/forgejo/team/beta/", "text/html", {}),
         ("API", "/w/forgejo/team/beta/api/config", "application/json", {}),
@@ -222,7 +222,7 @@ def drafts(alice, alpha):
     made = False
     for _ in range(45):
         call(alice, "GET", "/w/forgejo/team/alpha/api/config")
-        if h.docker("exec", NAME, "test", "-d", f"{folder}/.git", check_ok=False).returncode == 0:
+        if h.docker("exec", "-u", "node", NAME, "test", "-d", f"{folder}/.git", check_ok=False).returncode == 0:
             made = True
             break
         time.sleep(2)
@@ -289,7 +289,7 @@ def rename(alice, beta):
     check("Two wikis R10", moved and headers.get("Location") == "/w/forgejo/team/beta2/api/config",
           f"the old address redirects -> {status} {headers.get('Location')}")
     status, me, _ = call(alice, "GET", "/w/forgejo/team/beta2/auth/me")
-    proc = h.docker("exec", NAME, "test", "-f", f"/data/wikis/{beta}/dot.png", check_ok=False)
+    proc = h.docker("exec", "-u", "node", NAME, "test", "-f", f"/data/wikis/{beta}/dot.png", check_ok=False)
     check("Two wikis R10", status == 200 and proc.returncode == 0, f"the new address opens the same folder /data/wikis/{beta}/ -> {status}")
 
 
@@ -305,7 +305,7 @@ def bot_removed(alice, dave, beta):
           f"her list says why -> {entry.get('state')} {entry.get('reason')} {entry.get('why')}")
     status, _, _ = call(dave, "GET", "/w/forgejo/team/beta2/api/config")
     check("Two wikis R11", status == 404, f"for dave it is no wiki at all -> {status}")
-    proc = h.docker("exec", NAME, "test", "-d", f"/data/wikis/{beta}/.git", check_ok=False)
+    proc = h.docker("exec", "-u", "node", NAME, "test", "-d", f"/data/wikis/{beta}/.git", check_ok=False)
     check("Two wikis R11", proc.returncode == 0, "nothing was deleted")
     f.call("PUT", "/repos/team/beta2/collaborators/gitquire-bot", {"permission": "admin"}, auth=f.ADMIN)
     check("Two wikis R11", restart(), "the front door restarts with the bot back")
@@ -353,7 +353,7 @@ def owners():
     reasons = sorted((w.get("name"), w.get("state"), w.get("reason")) for w in listed.get("wikis", [])) if isinstance(listed, dict) else []
     check("Two wikis R18", out and all(state == "disconnected" and reason == "owner-not-allowed" for _, state, reason in reasons) and len(reasons) == 2,
           f"with team removed from the allowed owners, team's wikis are disconnected -> {reasons}")
-    proc = h.docker("exec", NAME, "sh", "-c", "ls /data/wikis | grep -c forgejo-", check_ok=False)
+    proc = h.docker("exec", "-u", "node", NAME, "sh", "-c", "ls /data/wikis | grep -c forgejo-", check_ok=False)
     check("Two wikis R18", proc.stdout.strip() == "2", f"and kept: {proc.stdout.strip()} folders")
     check("Two wikis R18", start("team"), "the front door restarts with team allowed again")
     back = wait_for(lambda: call(alice, "GET", "/w/forgejo/team/alpha/api/config")[0] == 200, 90)
