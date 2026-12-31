@@ -53,17 +53,31 @@ function titleLineIn(yaml: string): string {
   return '';
 }
 
-function titleIn(yaml: string): string {
-  let map: Record<string, unknown> | null;
+function parsedMap(yaml: string): Record<string, unknown> | null {
   try {
-    map = parseFrontmatterYaml(yaml).map;
+    return parseFrontmatterYaml(yaml).map;
   } catch {
-    map = null;
+    return null;
   }
-  if (map === null) return titleLineIn(yaml);
+}
+
+function titleKeyIn(map: Record<string, unknown>): string | undefined {
   const keys = Object.keys(map).filter((key) => key.toLowerCase() === 'title');
-  const raw = map[keys.includes('title') ? 'title' : (keys[0] ?? '')];
+  return keys.includes('title') ? 'title' : keys[0];
+}
+
+function titleIn(yaml: string): string {
+  const map = parsedMap(yaml);
+  if (map === null) return titleLineIn(yaml);
+  const raw = map[titleKeyIn(map) ?? ''];
   return typeof raw === 'number' ? String(raw) : typeof raw === 'string' ? raw.trim() : '';
+}
+
+export function titlePropertyKey(content: string): string | undefined {
+  const { frontmatter } = stripFrontmatter(content);
+  if (frontmatter === '' || titleProperty(content) === undefined) return undefined;
+  const map = parsedMap(unwrapFrontmatterFences(frontmatter));
+  return map === null ? undefined : titleKeyIn(map);
 }
 
 export function titleProperty(content: string): string | undefined {

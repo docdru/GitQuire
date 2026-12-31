@@ -38,6 +38,7 @@ import {
 } from '@/editor/scroll-restore-coordination';
 import { TiptapEditor } from '@/editor/TiptapEditor';
 import type { EditorModeValue } from '@/editor/use-editor-mode';
+import { PageTitleLine } from '@/gitquire-names/PageTitleLine';
 import { useDocConflict } from '@/hooks/use-conflicts';
 import { ParkingActivity } from '@/lib/activity-park';
 import { useDraftHandover } from '@/lib/gitquire/draft-handover';
@@ -911,6 +912,7 @@ function ActivityEntry({
                         ) : (
                           <>
                             <PageHeader provider={entry.provider} />
+                            <PageTitleLine provider={entry.provider} />
                             <PropertyPanel provider={entry.provider} />
                           </>
                         ))}
