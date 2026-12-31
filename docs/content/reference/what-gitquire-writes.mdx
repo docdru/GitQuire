@@ -13,8 +13,9 @@ page lists them: what each one is, whether it is committed to Git, and what it h
 
 <Callout type="info" title="The short version">
   Everything GitQuire writes stays in the data volume, except the server log inside the container.
-  Draft copies are kept beside the wikis, in `/data/wikis/.gitquire-drafts/`. Committed are your pages, the project
-  settings in `.gitquire/`, `.okignore`, and the GitQuire section of `AGENTS.md`. Personal data (keys, chats,
+  Draft copies are kept beside the wikis, in `/data/wikis/.gitquire-drafts/`. Committed are your pages, page
+  templates, folder properties, and the GitQuire section of `AGENTS.md`. The project settings (`.gitquire/config.yml`
+  and `.okignore`) stay on the server unless the repository already contains them. Personal data (keys, chats,
   mentions, personal settings) stays in `/data/server/` and each wiki's `.gitquire/local/`,
   and is never committed.
 </Callout>
@@ -26,10 +27,11 @@ These are part of the wiki and travel with the repository.
 | Path | What it is |
 | --- | --- |
 | Your pages (`*.md`, `*.mdx`), Mermaid (`*.mmd`), Excalidraw and other files | The content, including [comment threads](../gitquire/comment-format.mdx) as footnotes inside each page |
-| `.gitquire/config.yml` | Project settings, changed in **Wiki administration** ([Configuration](./configuration.mdx)) |
-| `.gitquire/.gitignore` | Keeps `.gitquire/local/` and other server state out of Git |
+| `.gitquire/config.yml`, if the repository already contains it | Project settings, changed in **Wiki administration** ([Configuration](./configuration.mdx)) |
+| `.gitquire/.gitignore`, if the repository already contains it | Keeps `.gitquire/local/` and other server state out of Git |
 | `.gitquire/templates/` and `<folder>/.gitquire/templates/` | Page templates ([Folders and templates](../advanced/folders-and-templates.mdx)) |
-| `.okignore` | Paths hidden from the editor, search and agents ([Ignore patterns](../features/ignore-patterns.mdx)) |
+| `<folder>/.gitquire/frontmatter.yml` | Folder properties ([Folders and templates](../advanced/folders-and-templates.mdx)) |
+| `.okignore`, if the repository already contains it | Paths hidden from the editor, search and agents ([Ignore patterns](../features/ignore-patterns.mdx)) |
 | `AGENTS.md` | A marked GitQuire section written on server start; the rest of the file is left alone |
 
 Commits made for a signed-in person carry that person as author. Commits not made for anyone use
@@ -78,6 +80,7 @@ can read it through `exec` or the document tools.
 
 | Path | What it is |
 | --- | --- |
+| `.git/info/exclude` | Lines that keep the project settings and `.gitquire/local/` out of Git, while templates and folder properties are committed |
 | `.git/ok/` | A second Git repository used for the page timeline and recovery: work-in-progress versions and the versions GitQuire set aside when an outside change could not be merged. It is never pushed |
 
 ## Outside the data volume

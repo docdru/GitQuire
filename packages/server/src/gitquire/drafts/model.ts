@@ -1,3 +1,5 @@
+import { isSharedFolderFile } from '@gitquire/core';
+import { isBuiltinSkipDirName } from '../../content-filter.ts';
 import { parseNameStatusZ } from '../../git-paths.ts';
 
 export const DRAFT_BRANCH_PREFIX = 'draft/';
@@ -148,7 +150,13 @@ export function parseNameStatus(output: string): ChangedPage[] {
 
 export function isPagePath(path: string): boolean {
   if (path === '' || path.includes('\\') || path.includes('\0')) return false;
-  return !path.split('/').some((segment) => segment === '' || segment.startsWith('.'));
+  const segments = path.split('/');
+  const at = segments.lastIndexOf('.gitquire');
+  const inFolder = at === -1 ? '' : segments.slice(at + 1).join('/');
+  const isFolderFile = isSharedFolderFile(inFolder);
+  const visible = isFolderFile ? segments.slice(0, at) : segments;
+  if (isFolderFile && visible.some(isBuiltinSkipDirName)) return false;
+  return !visible.some((segment) => segment === '' || segment.startsWith('.'));
 }
 
 export type EditTarget = 'live' | 'draft';

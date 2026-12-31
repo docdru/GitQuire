@@ -12,7 +12,13 @@ import {
   ProcessHeapSettingError,
   processHeapMb,
 } from '../process-pool/pool.ts';
-import { authHeaderEnv, ensureAutoSyncMode, type RunGit, runGitSync } from '../repo-bootstrap.ts';
+import {
+  authHeaderEnv,
+  ensureAutoSyncMode,
+  type RunGit,
+  runGitSync,
+  shareFolderFiles,
+} from '../repo-bootstrap.ts';
 import { type RepoPin, withGitConfig } from '../repo-pin.ts';
 import { createPublishing, projectRequiredApprovals } from '../reviews/publish.ts';
 import { createReviewService, type ReviewService } from '../reviews/service.ts';
@@ -233,6 +239,7 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       appendFileSync(join(dir, '.git', 'info', 'exclude'), `\n/${file}\n`);
     }
     deps.initProject(dir);
+    shareFolderFiles(dir, { newCopy: true });
     ensureAutoSyncMode(dir);
   }
 
@@ -258,6 +265,15 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       return draft !== undefined && isOpen(draft);
     },
   });
+  for (const draft of store.all().filter(isOpen)) {
+    const dir = instances.dir(draft.slug);
+    if (!existsSync(join(dir, '.git'))) continue;
+    try {
+      shareFolderFiles(dir);
+    } catch (err) {
+      deps.log.warn({ err, draft: draft.slug }, '[gitquire-drafts] could not share folder files');
+    }
+  }
   const service = createDraftService({
     projectDir: deps.projectDir,
     store,
