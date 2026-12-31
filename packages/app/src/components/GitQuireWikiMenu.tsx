@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { usePhoneWidth } from '@/gitquire-mobile/viewport';
 import { unreadBadge } from '@/lib/gitquire/mentions-api';
 import { useGitQuireRepository } from '@/lib/gitquire/repository';
 import { type DoorWikis, fetchDoorWikis, unreadElsewhere } from '@/lib/gitquire/wikis';
@@ -27,6 +28,7 @@ export function nameFromPrefix(prefix: string): string {
 
 export function GitQuireWikiMenu({ prefix }: { prefix: string }) {
   const { t } = useLingui();
+  const phone = usePhoneWidth();
   const repository = useGitQuireRepository();
   const [door, setDoor] = useState<DoorWikis | null>(null);
 
@@ -58,6 +60,7 @@ export function GitQuireWikiMenu({ prefix }: { prefix: string }) {
   const elsewhere = unreadElsewhere(door, here);
   const current = door?.wikis.find((wiki) => wiki.address === here);
   const fullName = current === undefined ? nameFromPrefix(prefix) : current.fullName;
+  const shortName = current?.name ?? prefix.slice(prefix.lastIndexOf('/') + 1);
   const repoName = repository === null ? fullName : `${repository.owner}/${repository.name}`;
 
   return (
@@ -77,7 +80,7 @@ export function GitQuireWikiMenu({ prefix }: { prefix: string }) {
           <Folder aria-hidden="true" className="size-4 shrink-0" />
           <span className="sr-only">{t`Repository`}</span>
           <LeftTruncatedName
-            name={fullName}
+            name={phone ? shortName : fullName}
             data-app-header-center-label=""
             data-testid="web-project-name-label"
           />

@@ -16,11 +16,8 @@ async function openFiles(page: Page): Promise<void> {
   await expect(cover(page)).toBeVisible();
 }
 
-async function tapRowMenu(page: Page, name: string): Promise<void> {
-  const box = await treeRow(page, name).boundingBox();
-  if (box === null) throw new Error(`no row for ${name}`);
-  await page.touchscreen.tap(box.x + box.width - 24, box.y + box.height / 2);
-}
+const rowMenuButton = (page: Page, name: string) =>
+  cover(page).getByRole('button', { name: `Options for ${name}`, exact: true });
 
 test('tapping folders unfolds them and the file list stays open until a page is picked', async ({
   page,
@@ -78,11 +75,39 @@ test('the menu button on a row opens the folder page', async ({ page, api }) => 
   await waitForActiveProviderSynced(page);
   await openFiles(page);
 
-  await tapRowMenu(page, 'phone-menu');
+  await rowMenuButton(page, 'phone-menu').tap();
   await expect(treeRow(page, 'phone-menu')).toHaveAttribute('aria-expanded', 'false');
   await page.getByRole('menuitem', { name: 'Open', exact: true }).tap();
   await expect(cover(page)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'phone-menu' })).toBeVisible();
+});
+
+test('the menu button on a row works without touch coordinates, as screen readers press it', async ({
+  page,
+  api,
+}) => {
+  await api.seedDocs([
+    { name: 'phone-reader-start', markdown: '# Start\n' },
+    { name: 'phone-reader/Bread', markdown: '# Bread\n' },
+  ]);
+  await page.goto('/#/phone-reader-start');
+  await waitForActiveProviderSynced(page);
+  await openFiles(page);
+
+  const button = rowMenuButton(page, 'phone-reader');
+  const box = await button.boundingBox();
+  await button.dispatchEvent('click');
+  const open = page.getByRole('menuitem', { name: 'Open', exact: true });
+  await expect(open).toBeVisible();
+  const menuTop = (await page.getByRole('menu').boundingBox())?.y ?? 0;
+  expect(Math.abs(menuTop - (box?.y ?? 0))).toBeLessThan(80);
+  await page.keyboard.press('Escape');
+  await expect(open).toHaveCount(0);
+
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(open).toBeVisible();
+  await expect(treeRow(page, 'phone-reader')).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('a new file goes into the folder unfolded last and can be named before the list closes', async ({
@@ -154,4 +179,48 @@ test('the top bar keeps its buttons large and apart and lists the rest by name',
   await menu.getByText('Settings').tap();
   await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
   await expect(menu).toHaveCount(0);
+});
+
+test('with several wikis the top bar shows only the name of the wiki on a phone', async ({
+  page,
+}) => {
+  const prefix = '/w/github/a-rather-long-organisation/team-handbook';
+  await page.route(`**${prefix}/**`, async (route) => {
+    const url = route.request().url().replace(prefix, '');
+    await route.fulfill({ response: await route.fetch({ url }) });
+  });
+  await page.route('**/api/front-door/wikis', (route) =>
+    route.fulfill({
+      json: {
+        wikis: [
+          {
+            key: 'github-1',
+            hostKey: 'github',
+            hostLabel: 'GitHub',
+            fullName: 'a-rather-long-organisation/team-handbook',
+            owner: 'a-rather-long-organisation',
+            name: 'team-handbook',
+            address: `${prefix}/`,
+            admin: true,
+            state: 'on',
+            why: null,
+            unread: 0,
+          },
+        ],
+        hosts: '',
+        addWikiPage: '/add-wiki',
+        signInWith: [],
+        severalHosts: false,
+      },
+    }),
+  );
+  await page.goto(`${prefix}/`);
+  const label = page.getByTestId('web-project-name-label');
+  await expect(label).toHaveText('team-handbook');
+  const clipped = await label.evaluate((element) => element.scrollWidth > element.clientWidth);
+  expect(clipped).toBe(false);
+  await page.getByTestId('web-project-name').tap();
+  await expect(page.getByTestId('wiki-menu-current')).toHaveText(
+    'a-rather-long-organisation/team-handbook',
+  );
 });

@@ -119,6 +119,21 @@ describe('the wiki menu', () => {
     expect(screen.queryByText('Sign out…')).toBeNull();
   });
 
+  test('shows only the wiki name on a phone and keeps the full name in the menu', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(width < 40rem)',
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    window.history.replaceState(null, '', '/w/github/team/a/');
+    render(<WebProjectName />, { wrapper: TooltipProvider });
+    expect(screen.getByTestId('web-project-name-label').textContent).toBe('a');
+    await screen.findByTestId('wiki-menu-badge');
+    expect(screen.getByTestId('web-project-name-label').textContent).toBe('a');
+    await userEvent.click(screen.getByTestId('web-project-name'));
+    expect((await screen.findByTestId('wiki-menu-current')).textContent).toBe('github/team/a');
+  });
+
   test('offers the other host and shows the full name, shortened from the left where tight', async () => {
     vi.stubGlobal(
       'fetch',

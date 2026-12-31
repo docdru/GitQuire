@@ -183,6 +183,11 @@ import { requestPreviewTabPromotionForTab } from '@/editor/preview-tab-promotion
 import { useIsFavorite } from '@/gitquire-favorites/FavoriteButton';
 import { saveFavorites } from '@/gitquire-favorites/favorite-actions';
 import { downloadPageImages } from '@/gitquire-files/download-images';
+import {
+  applyRowMenuButtons,
+  openRowMenu,
+  rowMenuButtonFromEvent,
+} from '@/gitquire-mobile/row-menu-buttons';
 import { isCoarsePointer } from '@/gitquire-mobile/viewport';
 import { TreeRenameHint } from '@/gitquire-names/SavedAsHint';
 import { openPresentation } from '@/gitquire-presentation/presentation-route';
@@ -2474,6 +2479,23 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
     return () => observer.disconnect();
   }, [loading, documents.length]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: i18n.locale re-runs the effect so the button names written by applyRowMenuButtons follow the language.
+  useEffect(() => {
+    if (!touch || loading || documents.length === 0) return;
+    const shadow = fileTreeHostRef.current?.querySelector(FILE_TREE_TAG_NAME)?.shadowRoot;
+    if (!shadow) return;
+    const apply = () => applyRowMenuButtons(shadow);
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(shadow, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['data-item-path'],
+    });
+    return () => observer.disconnect();
+  }, [touch, loading, documents.length, i18n.locale]);
+
   const problemIndicatorsEnabled = merged?.validation?.fileTreeIndicators !== false;
   const openProblemsForTreePath = useEffectEvent(
     (treePath: string, source: 'pointer' | 'keyboard') => {
@@ -2923,18 +2945,11 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       }
       return;
     }
-    if (touch && eventPathHasRowMenuButton(event.nativeEvent)) {
+    const menuButton = touch ? rowMenuButtonFromEvent(event.nativeEvent) : null;
+    if (menuButton !== null) {
       event.preventDefault();
       event.stopPropagation();
-      item.dispatchEvent(
-        new MouseEvent('contextmenu', {
-          bubbles: true,
-          cancelable: true,
-          composed: true,
-          clientX: event.clientX,
-          clientY: event.clientY,
-        }),
-      );
+      openRowMenu(item, menuButton);
       return;
     }
 
@@ -3235,12 +3250,6 @@ function findTreeItemElement(event: MouseEvent): HTMLElement | null {
     }
   }
   return null;
-}
-
-function eventPathHasRowMenuButton(event: MouseEvent): boolean {
-  return event
-    .composedPath()
-    .some((entry) => entry instanceof HTMLElement && entry.dataset.itemSection === 'action');
 }
 
 function eventPathHasProblemBadge(event: MouseEvent): boolean {
