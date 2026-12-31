@@ -124,6 +124,8 @@ export {
   createFileViaSidebar,
   createFolderViaSidebar,
   expectActiveEditorTab,
+  openNewMenu,
+  pickFromNewMenu,
 } from './sidebar.ts';
 export {
   getSelectedItemSnapshot,

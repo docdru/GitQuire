@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, resetContentToFixtureBaseline, test } from './_helpers';
+import { expect, pickFromNewMenu, resetContentToFixtureBaseline, test } from './_helpers';
 
 const SIDEBAR = '[data-slot="sidebar-container"]';
 const TREE_SCROLL = '[data-slot="collapsible-content"] [data-file-tree-virtualized-scroll]';
@@ -33,7 +33,7 @@ async function createFileAndGetDocName(
   baseURL: string,
   name: string,
 ): Promise<string[]> {
-  await page.getByRole('button', { name: 'New file', exact: true }).click();
+  await pickFromNewMenu(page, 'New file');
   const input = page.getByRole('textbox', { name: /rename Untitled\.md/i });
   await expect(input).toBeVisible({ timeout: 10_000 });
   await input.fill(name);
