@@ -38,12 +38,11 @@ function TitleInput({
       return;
     }
     setSaving(true);
-    try {
-      await onCommit(typed);
-    } finally {
-      setSaving(false);
-      setDraft(null);
-    }
+    await onCommit(typed).catch((err: unknown) => {
+      console.warn('[page-title-line] title change failed:', err);
+    });
+    setSaving(false);
+    setDraft(null);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>): void {
