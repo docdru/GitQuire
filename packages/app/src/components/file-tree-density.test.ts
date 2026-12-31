@@ -4,6 +4,7 @@ import {
   FILE_TREE_DENSITY_OPTIONS,
   FILE_TREE_INDENT_GUIDE_CSS,
   FILE_TREE_STICKY_HEADER_CSS,
+  FILE_TREE_TOUCH_DENSITY_OPTIONS,
 } from './file-tree-density';
 
 describe('FileTree density configuration', () => {
@@ -47,6 +48,12 @@ describe('FileTree density configuration', () => {
       const style = createFileTreeStyle(theme) as Record<string, string>;
       expect(style['--trees-item-height']).toBe(`${FILE_TREE_DENSITY_OPTIONS.itemHeight}px`);
     }
+  });
+
+  test('touch rows are tall enough to tap and stay in step with the virtualizer', () => {
+    const style = createFileTreeStyle('light', true) as Record<string, string>;
+    expect(FILE_TREE_TOUCH_DENSITY_OPTIONS.itemHeight).toBeGreaterThanOrEqual(40);
+    expect(style['--trees-item-height']).toBe(`${FILE_TREE_TOUCH_DENSITY_OPTIONS.itemHeight}px`);
   });
 
   test('preserves existing typography + padding overrides alongside density', () => {

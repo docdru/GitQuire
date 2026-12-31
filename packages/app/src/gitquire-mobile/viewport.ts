@@ -2,22 +2,36 @@ import { useSyncExternalStore } from 'react';
 
 const COARSE_POINTER_QUERY = '(pointer: coarse)';
 
-function coarseList(): MediaQueryList | null {
+const PHONE_WIDTH_QUERY = '(width < 40rem)';
+
+function mediaList(query: string): MediaQueryList | null {
   return typeof window === 'undefined' || typeof window.matchMedia !== 'function'
     ? null
-    : window.matchMedia(COARSE_POINTER_QUERY);
+    : (window.matchMedia(query) ?? null);
 }
 
-export function useCoarsePointer(): boolean {
+function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
     (onChange) => {
-      const list = coarseList();
+      const list = mediaList(query);
       list?.addEventListener('change', onChange);
       return () => list?.removeEventListener('change', onChange);
     },
-    () => coarseList()?.matches ?? false,
+    () => mediaList(query)?.matches ?? false,
     () => false,
   );
+}
+
+export function isCoarsePointer(): boolean {
+  return mediaList(COARSE_POINTER_QUERY)?.matches ?? false;
+}
+
+export function useCoarsePointer(): boolean {
+  return useMediaQuery(COARSE_POINTER_QUERY);
+}
+
+export function usePhoneWidth(): boolean {
+  return useMediaQuery(PHONE_WIDTH_QUERY);
 }
 
 export function keyboardInset(

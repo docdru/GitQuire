@@ -29,6 +29,7 @@ import {
 import { useEffect, useState } from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Spinner } from '@/components/ui/spinner';
+import { HEADER_MENU_ROW_CLASS, useHeaderMenuRow } from '@/gitquire-mobile/header-menu-row';
 import { useConflicts } from '@/hooks/use-conflicts';
 import { useBadgeSyncControls } from '@/hooks/use-enable-sync-with-confirm';
 import type { GitSyncStatus } from '@/hooks/use-git-sync-status';
@@ -41,6 +42,7 @@ import { engineSyncMode } from '@/lib/engine-sync-mode';
 import { revealEditor } from '@/lib/reveal-editor';
 import { triggerSync } from '@/lib/trigger-sync';
 import { openSyncSettings } from '@/lib/use-settings-route';
+import { cn } from '@/lib/utils';
 import { EnableSyncConfirmDialog } from './EnableSyncConfirmDialog';
 import { SyncBlockingChanges } from './SyncBlockingChanges';
 import {
@@ -1393,6 +1395,7 @@ interface SyncStatusBadgeProps {
 export function SyncStatusBadge({ onSignIn, onSetIdentity }: SyncStatusBadgeProps = {}) {
   const { t } = useLingui();
   const { status, fetchError } = useGitSyncStatusDetailed();
+  const row = useHeaderMenuRow();
 
   if (!status) {
     if (fetchError) {
@@ -1436,7 +1439,7 @@ export function SyncStatusBadge({ onSignIn, onSetIdentity }: SyncStatusBadgeProp
             <Button
               variant="ghost"
               size="icon-sm"
-              className="text-muted-foreground relative"
+              className={cn('text-muted-foreground relative', row && HEADER_MENU_ROW_CLASS)}
               aria-label={
                 showIdentityDot
                   ? t`Sync status: ${syncStateLabel} — git identity unset`
@@ -1444,14 +1447,23 @@ export function SyncStatusBadge({ onSignIn, onSetIdentity }: SyncStatusBadgeProp
               }
             >
               <BadgeIcon status={status} size="size-4" />
+              {row ? <span>{syncStateLabel}</span> : null}
               {label && (
-                <span className="absolute -top-0.5 -right-0.5 text-[9px] leading-none font-medium bg-background border rounded-full px-0.5">
+                <span
+                  className={cn(
+                    'text-[9px] leading-none font-medium bg-background border rounded-full px-0.5',
+                    row ? 'ms-auto' : 'absolute -top-0.5 -right-0.5',
+                  )}
+                >
                   {label}
                 </span>
               )}
               {!label && showIdentityDot && (
                 <span
-                  className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-warning ring-2 ring-background"
+                  className={cn(
+                    'size-1.5 rounded-full bg-warning ring-2 ring-background',
+                    row ? 'ms-auto' : 'absolute -top-0.5 -right-0.5',
+                  )}
                   aria-hidden
                 />
               )}

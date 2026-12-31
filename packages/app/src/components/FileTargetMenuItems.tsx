@@ -83,6 +83,7 @@ export interface FileTargetMenuItemsProps {
   present?: { onSelect: () => void };
   favorite?: { active: boolean; onSelect: () => void };
   downloadImages?: { onSelect: () => void };
+  onOpen?: () => void;
   onCopyFullPath: () => void;
   onCopyRelativePath: () => void;
   onDelete?: () => void;
@@ -104,6 +105,7 @@ export function FileTargetMenuItems({
   present,
   favorite,
   downloadImages,
+  onOpen,
   onCopyFullPath,
   onCopyRelativePath,
   onDelete,
@@ -124,6 +126,17 @@ export function FileTargetMenuItems({
 
   return (
     <>
+      {onOpen ? (
+        <>
+          <Group>
+            <Item onSelect={onOpen}>
+              <FolderOpen aria-hidden="true" />
+              <Trans>Open</Trans>
+            </Item>
+          </Group>
+          <Separator />
+        </>
+      ) : null}
       {folderCreate ? (
         <>
           <Group>

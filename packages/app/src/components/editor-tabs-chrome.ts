@@ -53,6 +53,7 @@ export interface TabReorderBounds {
 export function getTabCloseButtonClass(isActive: boolean): string {
   return cn(
     TAB_CLOSE_BUTTON_CLASS,
+    'pointer-coarse:size-7',
     isActive
       ? 'mr-1 opacity-100'
       : 'pointer-events-none absolute right-1 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100',

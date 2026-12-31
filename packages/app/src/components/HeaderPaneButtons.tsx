@@ -126,7 +126,8 @@ export function HeaderPaneButtons() {
   const { t } = useLingui();
   const switcher = useOnePaneAtATime();
   const buttons = useHeaderPaneButtonStates().filter(({ pane }) => switcher || pane !== 'editor');
-  if (buttons.length === 0) return null;
+  const onlyShownPane = switcher && buttons.length === 1 && buttons[0]?.pressed === true;
+  if (buttons.length === 0 || onlyShownPane) return null;
 
   return (
     <div className="flex shrink-0 items-center gap-1" data-testid="header-pane-buttons">

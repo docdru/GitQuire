@@ -2,6 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { Folder } from 'lucide-react';
 import { GitQuireWikiMenu } from '@/components/GitQuireWikiMenu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { usePhoneWidth } from '@/gitquire-mobile/viewport';
 import { useGitQuireRepository } from '@/lib/gitquire/repository';
 import { wikiPrefix } from '@/lib/gitquire/wiki-prefix';
 import { extractFolderBasename } from '@/lib/path-utils';
@@ -17,6 +18,7 @@ export function WebProjectName() {
 
 function SingleWikiProjectName() {
   const { t } = useLingui();
+  const phone = usePhoneWidth();
   const workspace = useWorkspace();
   const repository = useGitQuireRepository();
 
@@ -40,7 +42,7 @@ function SingleWikiProjectName() {
               data-app-header-center-label=""
               data-testid="web-project-name-label"
             >
-              {fullName}
+              {phone ? repository.name : fullName}
             </span>
           </a>
         </TooltipTrigger>

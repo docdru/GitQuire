@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { HEADER_MENU_ROW_CLASS, useHeaderMenuRow } from '@/gitquire-mobile/header-menu-row';
 import { useConfigContextOptional } from '@/lib/config-context';
 import { hashFromDocName } from '@/lib/doc-hash';
 import {
@@ -30,6 +31,7 @@ import {
   teamBrokenLinks,
 } from '@/lib/gitquire/broken-links';
 import { revealEditor } from '@/lib/reveal-editor';
+import { cn } from '@/lib/utils';
 
 const REFRESH_MS = 5 * 60_000;
 const CHANGE_SETTLE_MS = 10_000;
@@ -127,6 +129,7 @@ function useBrokenLinkReport(enabled: boolean): {
 
 export function GitQuireBrokenLinks() {
   const { t } = useLingui();
+  const row = useHeaderMenuRow();
   const validation = useConfigContextOptional()?.merged?.validation;
   const enabled = validation?.links !== 'off';
   const skipLogPages = validation?.suppressLogLinkAdvisories !== false;
@@ -149,6 +152,7 @@ export function GitQuireBrokenLinks() {
 
   function openPage(docName: string) {
     changeOpen(false);
+    row?.closeMenu();
     revealEditor();
     window.location.assign(hashFromDocName(docName));
   }
@@ -159,16 +163,20 @@ export function GitQuireBrokenLinks() {
         type="button"
         variant="ghost"
         size="icon-sm"
-        className="relative"
+        className={cn('relative', row && HEADER_MENU_ROW_CLASS)}
         aria-label={total === 0 ? t`Broken links` : t`Broken links: ${total}`}
         onClick={() => changeOpen(true)}
         data-testid="broken-links-toggle"
       >
         <Unlink aria-hidden="true" className={total === 0 ? 'opacity-60' : undefined} />
+        {row ? <span>{t`Broken links`}</span> : null}
         {total > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -end-1 -top-1 min-w-4 rounded-full bg-warning/30 px-1 text-center text-[10px] text-foreground leading-4 tabular-nums"
+            className={cn(
+              'min-w-4 rounded-full bg-warning/30 px-1 text-center text-[10px] text-foreground leading-4 tabular-nums',
+              row ? 'ms-auto' : 'absolute -end-1 -top-1',
+            )}
           >
             {badgeCount(total)}
           </span>

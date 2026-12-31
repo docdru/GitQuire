@@ -74,7 +74,11 @@ import {
   treePathToAppPath,
   uploadedPathForSidebarDrop,
 } from '@/components/file-tree-adapter';
-import { createFileTreeStyle, FILE_TREE_DENSITY_OPTIONS } from '@/components/file-tree-density';
+import {
+  createFileTreeStyle,
+  FILE_TREE_DENSITY_OPTIONS,
+  FILE_TREE_TOUCH_DENSITY_OPTIONS,
+} from '@/components/file-tree-density';
 import { applyExtensionBadges } from '@/components/file-tree-extension-badge';
 import {
   AGENT_DECORATION_ICON_ID,
@@ -179,6 +183,12 @@ import { requestPreviewTabPromotionForTab } from '@/editor/preview-tab-promotion
 import { useIsFavorite } from '@/gitquire-favorites/FavoriteButton';
 import { saveFavorites } from '@/gitquire-favorites/favorite-actions';
 import { downloadPageImages } from '@/gitquire-files/download-images';
+import {
+  applyRowMenuButtons,
+  openRowMenu,
+  rowMenuButtonFromEvent,
+} from '@/gitquire-mobile/row-menu-buttons';
+import { isCoarsePointer } from '@/gitquire-mobile/viewport';
 import { TreeRenameHint } from '@/gitquire-names/SavedAsHint';
 import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import { useConflicts } from '@/hooks/use-conflicts';
@@ -395,6 +405,21 @@ const FILE_TREE_CREATION_CLEARED_CSS = `
   }
 `;
 
+const FILE_TREE_ROW_MENU_BUTTON_CSS = `
+  @media (pointer: coarse) {
+    [data-item-section="action"] {
+      align-self: stretch;
+      pointer-events: auto;
+    }
+    [data-type="context-menu-anchor"] {
+      pointer-events: none;
+    }
+    [data-type="context-menu-trigger"] {
+      visibility: hidden;
+    }
+  }
+`;
+
 const FILE_TREE_NAME_FOREGROUND_CSS = `
   [data-type="item"]:not([data-item-selected="true"]):not([data-item-git-status]):not([${GQ_PROBLEM_ROW_ATTR}]) > [data-item-section="content"] {
     color: var(--file-tree-foreground, var(--trees-fg));
@@ -411,6 +436,7 @@ const FILE_TREE_UNSAFE_CSS = [
   FILE_TREE_ROOT_DROP_CSS,
   FILE_TREE_EXTERNAL_FILE_DROP_CSS,
   FILE_TREE_CREATION_CLEARED_CSS,
+  FILE_TREE_ROW_MENU_BUTTON_CSS,
 ].join('\n');
 
 interface PendingCreate {
@@ -463,6 +489,7 @@ interface FileTreeMenuProps {
   workspace: WorkspaceInfo | null;
   model: PierreFileTreeModel;
   okignoreBinding: OkignoreBinding | null;
+  onOpenFolder?: (folderPath: string) => void;
   onStartCreating: (kind: 'file' | 'folder', parentDir: string) => void;
   onCreateFromTemplate: (parentDir: string, templateName: string) => void;
   onDuplicate: (target: FileTreeTarget) => void;
@@ -482,6 +509,7 @@ function FileTreeMenu({
   workspace,
   model,
   okignoreBinding,
+  onOpenFolder,
   onStartCreating,
   onCreateFromTemplate,
   onDuplicate,
@@ -584,6 +612,14 @@ function FileTreeMenu({
           deleteLabel={deleteLabel}
           primitives={DROPDOWN_FILE_TARGET_MENU_PRIMITIVES}
           workspaceReady={workspace != null}
+          onOpen={
+            onOpenFolder && folderPath !== null
+              ? () => {
+                  closeForInlineSurface();
+                  onOpenFolder(folderPath);
+                }
+              : undefined
+          }
           folderCreate={
             isFolder && !isOkRow && folderPath != null
               ? {
@@ -721,6 +757,7 @@ export interface FileTreeHandle {
   collapseAll(): void;
   getFolderState(): { folderCount: number; expandedCount: number };
   isCreationTargetCleared(): boolean;
+  getUnfoldedFolder(): string | null;
   subscribe(listener: () => void): () => void;
 }
 
@@ -805,6 +842,8 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
   const [workspace, setWorkspace] = useState<WorkspaceInfo | null>(null);
   const [creationDirCleared, setCreationDirCleared] = useState(false);
   const creationDirClearedRef = useRef(creationDirCleared);
+  const [unfoldedFolder, setUnfoldedFolder] = useState<string | null>(null);
+  const unfoldedFolderRef = useRef(unfoldedFolder);
   const handleListenersRef = useRef<Set<() => void>>(new Set());
 
   const documentsRef = useRef(documents);
@@ -815,6 +854,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       | { kind: 'doc'; docName: string; size?: number; registerPage?: boolean }
       | { kind: 'folder'; folderPath: string }
       | { kind: 'asset'; assetPath: string; entries?: readonly FileEntry[] },
+    options: { keepFilesCover?: boolean } = {},
   ) {
     let editorDocName: string | null = null;
     if (target.kind === 'doc') {
@@ -846,6 +886,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       );
       pushHashWithoutNavigation(hashFromAssetPath(target.assetPath), previewDisposition);
     }
+    if (filesCover && options.keepFilesCover) return;
     notifySidebarFileSelected(editorDocName);
   }
   function activateTreePath(
@@ -1078,13 +1119,14 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
 
   const isAvailable = () => busyPathRef.current === null;
 
+  const [touch] = useState(isCoarsePointer);
   const { model } = useFileTree({
     paths: [],
     initialExpansion: 'closed',
     fileTreeSearchMode: 'hide-non-matches',
     initialVisibleRowCount: 18,
     stickyFolders: true,
-    ...FILE_TREE_DENSITY_OPTIONS,
+    ...(touch ? FILE_TREE_TOUCH_DENSITY_OPTIONS : FILE_TREE_DENSITY_OPTIONS),
     icons: {
       set: 'complete',
       spriteSheet: FILE_TREE_DECORATION_SPRITE_SHEET,
@@ -1102,7 +1144,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       contextMenu: {
         enabled: true,
         triggerMode: 'both',
-        buttonVisibility: 'when-needed',
+        buttonVisibility: touch ? 'always' : 'when-needed',
       },
     },
     dragAndDrop: {
@@ -1496,10 +1538,20 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
     setCreationDirCleared(false);
   }, [baseActiveTreePath]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: opening something or leaving the covering file list ends the choice of folder.
+  useEffect(() => {
+    setUnfoldedFolder(null);
+  }, [baseActiveTreePath, filesCover]);
+
   useEffect(() => {
     creationDirClearedRef.current = creationDirCleared;
     for (const listener of handleListenersRef.current) listener();
   }, [creationDirCleared]);
+
+  useEffect(() => {
+    unfoldedFolderRef.current = unfoldedFolder;
+    for (const listener of handleListenersRef.current) listener();
+  }, [unfoldedFolder]);
 
   useEffect(() => {
     return model.subscribe(() => {
@@ -2093,7 +2145,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
           return next;
         });
         emitDocumentsChanged(['files', 'backlinks', 'graph']);
-        navigateWithPulse({ kind: 'doc', docName });
+        navigateWithPulse({ kind: 'doc', docName }, { keepFilesCover: true });
       } else {
         const folderPath = treeDirectoryPathToFolderPath(placeholder.addPath);
         const res = await fetch('/api/create-folder', {
@@ -2135,7 +2187,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
           return next;
         });
         emitDocumentsChanged(['files']);
-        navigateWithPulse({ kind: 'folder', folderPath: createdPath });
+        navigateWithPulse({ kind: 'folder', folderPath: createdPath }, { keepFilesCover: true });
       }
 
       let disposed = false;
@@ -2247,6 +2299,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       if (selected) {
         setCreationDirCleared(false);
         const selectedTreePath = normalizeSelectionPath(selected);
+        if (filesCover && selectedTreePath.endsWith('/')) return;
         const pendingExactFileSelection = pendingExactFileSelectionRef.current;
         const hasPendingExactFileSelection =
           pendingExactFileSelection !== null &&
@@ -2426,6 +2479,23 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
     return () => observer.disconnect();
   }, [loading, documents.length]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: i18n.locale re-runs the effect so the button names written by applyRowMenuButtons follow the language.
+  useEffect(() => {
+    if (!touch || loading || documents.length === 0) return;
+    const shadow = fileTreeHostRef.current?.querySelector(FILE_TREE_TAG_NAME)?.shadowRoot;
+    if (!shadow) return;
+    const apply = () => applyRowMenuButtons(shadow);
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(shadow, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['data-item-path'],
+    });
+    return () => observer.disconnect();
+  }, [touch, loading, documents.length, i18n.locale]);
+
   const problemIndicatorsEnabled = merged?.validation?.fileTreeIndicators !== false;
   const openProblemsForTreePath = useEffectEvent(
     (treePath: string, source: 'pointer' | 'keyboard') => {
@@ -2538,6 +2608,9 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
         const next = { folderCount, expandedCount };
         folderStateCacheRef.current = next;
         return next;
+      },
+      getUnfoldedFolder() {
+        return unfoldedFolderRef.current;
       },
       isCreationTargetCleared() {
         return creationDirClearedRef.current;
@@ -2872,6 +2945,14 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
       }
       return;
     }
+    const menuButton = touch ? rowMenuButtonFromEvent(event.nativeEvent) : null;
+    if (menuButton !== null) {
+      event.preventDefault();
+      event.stopPropagation();
+      openRowMenu(item, menuButton);
+      return;
+    }
+
     if (item.dataset.fileTreeStickyRow === 'true') return;
 
     const wasSelected = item.getAttribute('aria-selected') === 'true';
@@ -2884,10 +2965,14 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
 
     if (item.dataset.itemType === 'folder') {
       const folderPath = treeDirectoryPathToFolderPath(path);
+      if (filesCover) {
+        setUnfoldedFolder(folderPath);
+        setCreationDirCleared(false);
+        return;
+      }
       if (wasSelected) {
         if (model.getSelectedPaths().length !== 1) return;
         if (isSameHash(window.location.hash, hashFromFolderPath(folderPath))) {
-          if (filesCover) queueMicrotask(() => notifySidebarFileSelected());
           return;
         }
       }
@@ -3007,7 +3092,7 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
             )
           }
           model={model}
-          style={createFileTreeStyle(resolvedTheme)}
+          style={createFileTreeStyle(resolvedTheme, touch)}
           {...{ [FILE_TREE_CREATION_CLEARED_ATTR]: creationDirCleared ? '' : undefined }}
           data-state={anyActionBusy ? 'busy' : 'idle'}
           onClickCapture={handleTreeClickCapture}
@@ -3022,6 +3107,11 @@ export function FileTree({ ref }: { ref?: Ref<FileTreeHandle | null> }) {
               workspace={workspace}
               model={model}
               okignoreBinding={okignoreBinding}
+              onOpenFolder={
+                filesCover
+                  ? (folderPath) => navigateWithPulse({ kind: 'folder', folderPath })
+                  : undefined
+              }
               onStartCreating={startCreating}
               onCreateFromTemplate={(parentDir, templateName) =>
                 startCreating('file', parentDir, { template: templateName })
