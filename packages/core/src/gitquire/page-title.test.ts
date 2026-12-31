@@ -10,6 +10,7 @@ import {
   titleChangeBetween,
   titleForTypedName,
   titleProperty,
+  titlePropertyKey,
   withLeadingHeading,
 } from './page-title.ts';
 
@@ -59,6 +60,8 @@ describe('pageTitle', () => {
       });
     }
     expect(titleProperty('---\nTITLE: Loud\n---\n')).toBe('Loud');
+    expect(titlePropertyKey('---\nTITLE: Loud\n---\n')).toBe('TITLE');
+    expect(titlePropertyKey('---\ntype: book\n---\n')).toBeUndefined();
     expect(titleProperty('---\nTitle: Upper\ntitle: lower\n---\n')).toBe('lower');
     expect(titleProperty('---\ntitle: 1984\n---\n')).toBe('1984');
     expect(titleProperty('---\ntitle: ""\n---\n')).toBeUndefined();
