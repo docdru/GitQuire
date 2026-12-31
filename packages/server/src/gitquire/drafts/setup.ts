@@ -26,7 +26,7 @@ import { createReviewStore, reviewsStatePath } from '../reviews/store.ts';
 import { createSummaryStore, publishSummariesPath } from '../reviews/summary-store.ts';
 import { createReviewSync, type ReviewSync } from '../reviews/sync.ts';
 import { createReviewSyncStore, reviewSyncStatePath } from '../reviews/sync-store.ts';
-import { fileAt, headSha, lastAuthorLogin } from './git-ops.ts';
+import { fileAt, headSha, isLinked, lastAuthorLogin, linkedServerFile } from './git-ops.ts';
 import { createDraftsHttp, type DraftsHttp } from './http.ts';
 import { createDraftInstances, DRAFT_INSTANCE_ENV, type DraftInstances } from './instances.ts';
 import { type DraftRecord, isOpen } from './model.ts';
@@ -39,7 +39,7 @@ import {
   withProposals,
 } from './proposals.ts';
 import { type DraftRemote, forgejoRemote, gitHubRemote, plainGitRemote } from './remote.ts';
-import { createDraftService, type DraftService } from './service.ts';
+import { createDraftService, DraftError, type DraftService } from './service.ts';
 import { createDraftStore, type DraftStore, draftsDir, draftsStatePath } from './store.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -229,9 +229,18 @@ export function createDrafts(deps: DraftsSetupDeps): Drafts | undefined {
       authEnv(),
     );
     runGit(['config', 'fetch.prune', 'true'], dir);
+    const linked = linkedServerFile(dir, runGit);
+    if (linked !== undefined) {
+      throw new DraftError(
+        409,
+        'linked-settings',
+        `The draft cannot be opened because ${linked} is a symbolic link in the repository. Replace it with a real file or folder, or delete it.`,
+      );
+    }
     for (const file of PROJECT_FILES) {
       const source = join(deps.projectDir, file);
       const target = join(dir, file);
+      if (isLinked(deps.projectDir, file)) continue;
       if (existsSync(target) || !existsSync(source)) continue;
       mkdirSync(dirname(target), { recursive: true });
       copyFileSync(source, target);
