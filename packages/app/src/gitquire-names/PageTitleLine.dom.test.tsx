@@ -44,21 +44,28 @@ describe('PageTitleLine', () => {
     expect(rename).toHaveBeenCalledWith({
       fromPath: 'Books/Some Book',
       toPath: 'Books/Another Book',
+      keepTitle: true,
     });
     expect(offerUndo).toHaveBeenCalledWith('Books/Another Book', {
       fromPath: 'Books/Another Book',
       toPath: 'Books/Some Book',
+      keepTitle: true,
     });
   });
 
-  test('Undo keeps a heading that was at the top before the rename', async () => {
-    render(<PageTitleLine provider={providerFor('Some Book', '# Quotes\n\nnotes\n')} />);
-    fireEvent.change(titleInput(), { target: { value: 'Quotes' } });
+  test('an empty page is renamed and undone without touching its text', async () => {
+    render(<PageTitleLine provider={providerFor('Untitled', '')} />);
+    fireEvent.change(titleInput(), { target: { value: 'Q1: Plan?' } });
     fireEvent.blur(titleInput());
     await waitFor(() => expect(offerUndo).toHaveBeenCalled());
-    expect(offerUndo).toHaveBeenCalledWith('Quotes', {
-      fromPath: 'Quotes',
-      toPath: 'Some Book',
+    expect(rename).toHaveBeenCalledWith({
+      fromPath: 'Untitled',
+      toPath: 'Q1: Plan?',
+      keepTitle: true,
+    });
+    expect(offerUndo).toHaveBeenCalledWith('Q1: Plan?', {
+      fromPath: 'Q1: Plan?',
+      toPath: 'Untitled',
       keepTitle: true,
     });
   });

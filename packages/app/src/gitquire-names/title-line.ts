@@ -1,14 +1,8 @@
-import { stripFrontmatter } from '@gitquire/core/extensions/frontmatter';
 import type { NamingRule } from '@gitquire/core/gitquire/naming';
-import {
-  keepsFixedName,
-  leadingHeading,
-  pageTitle,
-  titlePropertyKey,
-} from '@gitquire/core/gitquire/page-title';
+import { keepsFixedName, pageTitle, titlePropertyKey } from '@gitquire/core/gitquire/page-title';
 
 export type TitleLineEdit =
-  | { kind: 'name'; folder: string; extension: string; hasHeading: boolean }
+  | { kind: 'name'; folder: string; extension: string }
   | { kind: 'property'; key: string }
   | { kind: 'none' };
 
@@ -41,12 +35,7 @@ export function titleLineOf(
   if (keepsFixedName(name)) return { title: shown.title, edit: { kind: 'none' } };
   return {
     title: shown.title,
-    edit: {
-      kind: 'name',
-      folder: docName.slice(0, slash + 1),
-      extension,
-      hasHeading: leadingHeading(stripFrontmatter(source).body) !== undefined,
-    },
+    edit: { kind: 'name', folder: docName.slice(0, slash + 1), extension },
   };
 }
 
@@ -54,9 +43,9 @@ export function renameForTypedTitle(
   docName: string,
   edit: { folder: string; extension: string },
   typed: string,
-): { fromPath: string; toPath: string } | undefined {
+): { fromPath: string; toPath: string; keepTitle: true } | undefined {
   const name = typed.replace(/[/\\]/g, '-').replace(/\s+/g, ' ').trim();
   if (name === '') return undefined;
   const toPath = `${edit.folder}${name}${edit.extension}`;
-  return toPath === docName ? undefined : { fromPath: docName, toPath };
+  return toPath === docName ? undefined : { fromPath: docName, toPath, keepTitle: true };
 }

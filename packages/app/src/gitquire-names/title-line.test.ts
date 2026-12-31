@@ -5,13 +5,12 @@ describe('titleLineOf', () => {
   test('shows the file name of a page without a title heading', () => {
     expect(titleLineOf('notes\n\n# Quotes\n', 'Books/Some Book', 'natural')).toEqual({
       title: 'Some Book',
-      edit: { kind: 'name', folder: 'Books/', extension: '', hasHeading: false },
+      edit: { kind: 'name', folder: 'Books/', extension: '' },
     });
     expect(titleLineOf('# Tasks\n', 'Daily/2026-12-30.mdx', 'natural')?.edit).toEqual({
       kind: 'name',
       folder: 'Daily/',
       extension: '.mdx',
-      hasHeading: true,
     });
     expect(titleLineOf('text\n', 'meeting-notes', 'slug')?.title).toBe('Meeting notes');
   });
@@ -44,6 +43,7 @@ describe('renameForTypedTitle', () => {
     expect(renameForTypedTitle('Books/Some Book', inBooks, '  Another  Book ')).toEqual({
       fromPath: 'Books/Some Book',
       toPath: 'Books/Another Book',
+      keepTitle: true,
     });
     expect(renameForTypedTitle('a.mdx', { folder: '', extension: '.mdx' }, 'A/B')?.toPath).toBe(
       'A-B.mdx',
