@@ -110,6 +110,10 @@ describe('pageTitle', () => {
     expect(pageTitle('text\n', 'docs/index', 'natural').title).toBe('docs');
     expect(pageTitle('text\n', 'index', 'natural').title).toBe('index');
     expect(pageTitle('text\n', 'team/log', 'natural').title).toBe('log');
+    expect(pageTitle('# My Skill\n', '.gitquire/skills/my-skill/SKILL', 'natural').title).toBe(
+      'My Skill',
+    );
+    expect(namingHeading('# My Skill\n', 'skills/my-skill/SKILL', 'natural')).toBeUndefined();
   });
 
   test('link syntax, formatting and closing marks are not part of the title', () => {
