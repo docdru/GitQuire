@@ -169,7 +169,7 @@ function pathHasAlwaysSkipSegment(relativePath: string, showOk?: boolean): boole
 }
 
 export function isSkillBundlePathWithheld(below: string): boolean {
-  return pathHasAlwaysSkipSegment(below) || isAlwaysSkipFile(below);
+  return pathHasAlwaysSkipSegment(below) || isSystemFile(below);
 }
 
 function skillDescendantIsSkipped(relativePath: string, root: string): boolean {
@@ -289,7 +289,7 @@ const BUILTIN_SKIP_FILES = new Set<string>([
   '.directory',
 ]);
 
-function isAlwaysSkipFile(relativePath: string): boolean {
+export function isSystemFile(relativePath: string): boolean {
   return BUILTIN_SKIP_FILES.has(
     relativePath.slice(relativePath.lastIndexOf('/') + 1).toLowerCase(),
   );
@@ -544,6 +544,7 @@ interface ContentFilterCommonReadOpts {
 type ContentFilterOrdinaryReadOpts = ContentFilterCommonReadOpts & {
   bypassFilters?: boolean;
   syncScope?: never;
+  renamedPaths?: never;
 };
 
 type ContentFilterSyncReadOpts = ContentFilterCommonReadOpts & {
@@ -554,6 +555,7 @@ type ContentFilterSyncReadOpts = ContentFilterCommonReadOpts & {
    * exclude covers exactly this set.
    */
   syncScope: { pathBase: 'content' | 'project' };
+  renamedPaths?: ReadonlySet<string>;
 };
 
 type ContentFilterReadOpts = ContentFilterOrdinaryReadOpts | ContentFilterSyncReadOpts;
@@ -724,6 +726,11 @@ export function createContentFilter(opts: ContentFilterOptions): ContentFilter {
       : `${contentRelPrefix}/${relativePath}`;
   }
 
+  function isRenamedInGit(relativePath: string, opts: ContentFilterReadOpts | undefined): boolean {
+    if (opts?.syncScope === undefined || opts.renamedPaths === undefined) return false;
+    return opts.renamedPaths.has(syncProjectRelPath(relativePath, opts.syncScope));
+  }
+
   function isOkIgnored(relativePath: string): boolean {
     if (contentOutsideProject) return false;
     const projectRelPath = contentRelPrefix ? `${contentRelPrefix}/${relativePath}` : relativePath;
@@ -796,7 +803,7 @@ export function createContentFilter(opts: ContentFilterOptions): ContentFilter {
 
       if (pathHasAlwaysSkipSegment(relativePath, opts?.showOk)) return true;
 
-      if (isAlwaysSkipFile(relativePath)) return true;
+      if (isSystemFile(relativePath)) return true;
 
       if (opts?.bypassFilters) {
         return opts.respectOkignore === true && isOkIgnored(relativePath);
@@ -822,7 +829,7 @@ export function createContentFilter(opts: ContentFilterOptions): ContentFilter {
         if ((dirCount.get(normalizedDir) ?? 0) > 0) return false;
       }
 
-      return true;
+      return !isRenamedInGit(relativePath, opts);
     },
 
     isDirExcluded(relativePath: string, opts?: ContentFilterReadOpts): boolean {
@@ -864,7 +871,7 @@ export function createContentFilter(opts: ContentFilterOptions): ContentFilter {
         return false;
       if (isTemplateContentFile(relativePath)) return false;
       if (pathHasAlwaysSkipSegment(relativePath)) return true;
-      if (isAlwaysSkipFile(relativePath)) return true;
+      if (isSystemFile(relativePath)) return true;
       if (opts?.bypassFilters) return false;
       return isRejectedByConfigurableRules(relativePath);
     },
@@ -1289,6 +1296,11 @@ export async function createContentFilterAsync(opts: ContentFilterOptions): Prom
       : `${contentRelPrefix}/${relativePath}`;
   }
 
+  function isRenamedInGit(relativePath: string, opts: ContentFilterReadOpts | undefined): boolean {
+    if (opts?.syncScope === undefined || opts.renamedPaths === undefined) return false;
+    return opts.renamedPaths.has(syncProjectRelPath(relativePath, opts.syncScope));
+  }
+
   function isOkIgnored(relativePath: string): boolean {
     if (contentOutsideProject) return false;
     const projectRelPath = contentRelPrefix ? `${contentRelPrefix}/${relativePath}` : relativePath;
@@ -1409,7 +1421,7 @@ export async function createContentFilterAsync(opts: ContentFilterOptions): Prom
         return false;
       }
       if (pathHasAlwaysSkipSegment(relativePath, opts?.showOk)) return true;
-      if (isAlwaysSkipFile(relativePath)) return true;
+      if (isSystemFile(relativePath)) return true;
       if (opts?.bypassFilters) {
         return opts.respectOkignore === true && isOkIgnored(relativePath);
       }
@@ -1429,7 +1441,7 @@ export async function createContentFilterAsync(opts: ContentFilterOptions): Prom
         const normalizedDir = dir === '.' ? '' : dir;
         if ((dirCount.get(normalizedDir) ?? 0) > 0) return false;
       }
-      return true;
+      return !isRenamedInGit(relativePath, opts);
     },
 
     isDirExcluded(relativePath: string, opts?: ContentFilterReadOpts): boolean {
@@ -1471,7 +1483,7 @@ export async function createContentFilterAsync(opts: ContentFilterOptions): Prom
         return false;
       if (isTemplateContentFile(relativePath)) return false;
       if (pathHasAlwaysSkipSegment(relativePath)) return true;
-      if (isAlwaysSkipFile(relativePath)) return true;
+      if (isSystemFile(relativePath)) return true;
       if (opts?.bypassFilters) return false;
       return isRejectedByConfigurableRules(relativePath);
     },

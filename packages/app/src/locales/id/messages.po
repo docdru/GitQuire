@@ -6635,6 +6635,9 @@ msgstr ""
 msgid "The draft was already up to date."
 msgstr ""
 
+msgid "The draft's folder could not be removed. GitQuire will try again shortly."
+msgstr "Folder draf tidak dapat dihapus. GitQuire akan segera mencoba lagi."
+
 msgid "The file on disk, and the id agents use."
 msgstr "Berkas di disk, dan id yang dipakai agen."
 

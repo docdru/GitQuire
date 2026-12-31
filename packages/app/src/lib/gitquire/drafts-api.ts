@@ -56,6 +56,7 @@ export interface DraftSummary {
   agent: boolean;
   closedAt: string | null;
   closedBy: DraftPerson | null;
+  folderLeft?: boolean;
 }
 
 export interface DraftList {

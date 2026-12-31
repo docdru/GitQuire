@@ -89,6 +89,7 @@ export interface DraftSummary {
   agent: boolean;
   closedAt: string | null;
   closedBy: DraftPerson | null;
+  folderLeft?: boolean;
 }
 
 export interface PageChange extends ChangedPage {
@@ -183,6 +184,7 @@ export interface DraftService {
   setAgentMode: (userId: number, mode: AgentMode) => void;
   reviewMentions: () => Mention[];
   followRemote: () => Promise<void>;
+  removeLeftFolders: () => Promise<void>;
   ensurePull: (slug: string) => Promise<number | undefined>;
   pushDraft: (slug: string) => Promise<void>;
   adopt: (input: AdoptInput) => Promise<DraftRecord>;
@@ -241,6 +243,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
       agent: draft.agentFor !== undefined,
       closedAt: draft.closedAt ?? null,
       closedBy: draft.closedBy ?? null,
+      ...(draft.folderLeft === true ? { folderLeft: true } : {}),
     };
   }
 
@@ -467,11 +470,38 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     status: 'published' | 'discarded',
     by: DraftPerson | undefined,
   ): Promise<DraftRecord> {
-    await instances.erase(draft.slug);
     draft.status = status;
     draft.closedAt = stamp();
     if (by !== undefined) draft.closedBy = by;
-    return save(draft);
+    draft.folderLeft = true;
+    save(draft);
+    await removeFolder(draft);
+    return draft;
+  }
+
+  async function removeFolder(draft: DraftRecord): Promise<void> {
+    try {
+      await instances.erase(draft.slug);
+    } catch (err) {
+      deps.log.warn(
+        { err, draft: draft.slug },
+        '[gitquire-drafts] could not remove the folder of a closed draft',
+      );
+      return;
+    }
+    delete draft.folderLeft;
+    store.put(draft);
+  }
+
+  async function removeLeftFolders(): Promise<void> {
+    for (const { slug } of store.all().filter((draft) => draft.folderLeft === true)) {
+      await instances.exclusive(slug, async () => {
+        const draft = store.get(slug);
+        if (draft !== undefined && !isOpen(draft) && draft.folderLeft === true) {
+          await removeFolder(draft);
+        }
+      });
+    }
   }
 
   async function publish(
@@ -509,6 +539,12 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
       );
     }
     deps.log.info({ draft: slug, by: user.login, sha: result.sha }, '[gitquire-drafts] published');
+    for (const err of result.cleanupErrors ?? []) {
+      deps.log.warn(
+        { err, draft: slug },
+        '[gitquire-drafts] published, but could not clean up on the Git server',
+      );
+    }
     const closed = await close(draft, 'published', personOf(user));
     deps.onPublished?.();
     return closed;
@@ -738,6 +774,16 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     if ((await remote.headSha(input.branch)) === undefined) {
       throw new DraftError(409, 'branch-gone', `The branch ${input.branch} no longer exists.`);
     }
+    if (store.get(input.slug)?.folderLeft === true) {
+      await removeLeftFolders();
+      if (store.get(input.slug)?.folderLeft === true) {
+        throw new DraftError(
+          409,
+          'draft-folder-left',
+          'The folder of an earlier draft of this pull request could not be removed.',
+        );
+      }
+    }
     const at = stamp();
     const draft: DraftRecord = {
       slug: input.slug,
@@ -779,6 +825,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
         );
       }
     }
+    await removeLeftFolders();
   }
 
   return {
@@ -805,6 +852,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     setAgentMode: (userId, mode) => store.setAgentMode(userId, mode),
     reviewMentions,
     followRemote,
+    removeLeftFolders,
     ensurePull,
     pushDraft,
     adopt,

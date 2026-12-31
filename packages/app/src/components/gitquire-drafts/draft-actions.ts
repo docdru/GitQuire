@@ -71,15 +71,19 @@ function isViewing(draft: Pick<DraftSummary, 'slug'>): boolean {
 
 async function closeAndLeave(
   draft: DraftSummary,
-  close: () => Promise<unknown>,
+  close: () => Promise<DraftSummary>,
   notices: { leave: string; stay: string },
 ): Promise<void> {
-  await close();
+  const closed = await close();
+  const withCleanup = (notice: string) =>
+    closed.folderLeft === true
+      ? `${notice} ${t`The draft's folder could not be removed. GitQuire will try again shortly.`}`
+      : notice;
   if (isViewing(draft)) {
-    leaveDraft(notices.leave);
+    leaveDraft(withCleanup(notices.leave));
     return;
   }
-  toast.success(notices.stay);
+  toast.success(withCleanup(notices.stay));
   void refreshDrafts();
 }
 

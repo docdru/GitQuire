@@ -10,7 +10,9 @@ import type { DraftRecord } from './model.ts';
 
 type Env = Readonly<Record<string, string>>;
 
-type PublishResult = { ok: true; sha: string } | { ok: false; reason: 'conflict'; message: string };
+type PublishResult =
+  | { ok: true; sha: string; cleanupErrors?: unknown[] }
+  | { ok: false; reason: 'conflict'; message: string };
 
 export interface DraftRemote {
   readonly kind: 'github' | 'forgejo' | 'git';
@@ -23,6 +25,18 @@ export interface DraftRemote {
   closedElsewhere: (draft: DraftRecord) => Promise<'merged' | 'closed' | undefined>;
   pullUrl: (draft: DraftRecord) => string | undefined;
   reviews?: HostReviewApi;
+}
+
+async function errorsOf(steps: ReadonlyArray<() => unknown>): Promise<unknown[]> {
+  const errors: unknown[] = [];
+  for (const step of steps) {
+    try {
+      await step();
+    } catch (err) {
+      errors.push(err);
+    }
+  }
+  return errors;
 }
 
 export function gitHubRemote(
@@ -79,9 +93,11 @@ export function gitHubRemote(
       draft.pull = number;
       const result = squashPublish(git, draft, `${title} (#${number})`, who);
       if (!result.ok) return result;
-      await client.closePull(number);
-      await client.deleteBranch(draft.branch);
-      return result;
+      const cleanupErrors = await errorsOf([
+        () => client.closePull(number),
+        () => client.deleteBranch(draft.branch),
+      ]);
+      return { ...result, cleanupErrors };
     },
     close: async (draft) => {
       if (draft.adopted === true) return;
@@ -236,10 +252,16 @@ export function plainGitRemote(
     openReview: async () => undefined,
     publish: async (draft, title, who) => {
       const result = squashPublish({ projectDir, runGit, authEnv }, draft, title, who);
-      if (result.ok) {
-        runGit(['push', '--quiet', 'origin', `:refs/heads/${draft.branch}`], projectDir, authEnv());
-      }
-      return result;
+      if (!result.ok) return result;
+      const cleanupErrors = await errorsOf([
+        () =>
+          runGit(
+            ['push', '--quiet', 'origin', `:refs/heads/${draft.branch}`],
+            projectDir,
+            authEnv(),
+          ),
+      ]);
+      return { ...result, cleanupErrors };
     },
     close: async (draft) => {
       if ((await headSha(draft.branch)) === undefined) return;
