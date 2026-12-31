@@ -76,6 +76,8 @@ function door(
   );
 }
 
+const BOB = { id: 2, login: 'bob' };
+
 describe('GitHub door host for several repositories', () => {
   it('lists the repos of the installations the person sees, where the person is admin', async () => {
     const calls: string[] = [];
@@ -194,7 +196,7 @@ describe('GitHub door host for several repositories', () => {
     const uninstalled = door(() => ({ status: 404, body: { message: 'Not Found' } }));
     expect(await uninstalled.tokenFor({ owner: 'acme', name: 'notes' })).toBeUndefined();
     expect(await uninstalled.health({ owner: 'acme', name: 'notes' })).toBe('refused:removed');
-    expect(await uninstalled.accessByBot('bob', { owner: 'acme', name: 'notes' })).toBe(
+    expect(await uninstalled.accessByBot(BOB, { owner: 'acme', name: 'notes' })).toBe(
       'refused:removed',
     );
 
@@ -276,10 +278,10 @@ describe('GitHub door host for several repositories', () => {
     });
     const notes = { owner: 'acme', name: 'notes' };
     expect(await host.tokenFor(notes)).toBe('ghs_1');
-    expect(await host.accessByBot('bob', notes)).toBe('refused:token');
+    expect(await host.accessByBot(BOB, notes)).toBe('refused:token');
     revoked = false;
     expect(await host.tokenFor(notes)).toBe('ghs_2');
-    expect(await host.accessByBot('bob', notes)).toBe('write');
+    expect(await host.accessByBot(BOB, notes)).toBe('write');
   });
 
   it('re-checks people with the token of their own repo', async () => {
@@ -293,7 +295,7 @@ describe('GitHub door host for several repositories', () => {
       }
       return { status: 404 };
     }, calls);
-    expect(await host.accessByBot('bob', { owner: 'acme', name: 'notes' })).toBe('write');
+    expect(await host.accessByBot(BOB, { owner: 'acme', name: 'notes' })).toBe('write');
     expect(calls.at(-1)).toBe('GET /repos/acme/notes/collaborators/bob/permission ghs_notes');
   });
 
