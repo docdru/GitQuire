@@ -7,6 +7,7 @@ import type { JSONContent } from '@tiptap/core';
 import { Fragment, type Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { type EditorState, NodeSelection, TextSelection, type Transaction } from '@tiptap/pm/state';
 import type { EditorView } from '@tiptap/pm/view';
+import { offerPastedImages } from '../../gitquire-files/pasted-images.ts';
 import { headingLinkFromPastedUrl } from '../../gitquire-links/heading-link-paste.ts';
 import { PREVENT_AUTOLINK_META } from '../gfm-autolink-plugin.ts';
 import { GQ_INTERNAL_CLIPBOARD_MIME } from './comment-scrub.ts';
@@ -22,10 +23,15 @@ import { isMarkdown } from './is-markdown.ts';
 import { detectLoneGfmUrl, detectLoneTrustedUrl } from './lone-url.ts';
 import { notifyPasteDegraded } from './paste-failure-toast.ts';
 import { pasteShiftHeld } from './shift-tracker.ts';
+import { isCopiedFromWiki } from './wiki-copy.ts';
 
 interface PasteDispatcherDeps {
   mdManager: MarkdownManager;
   getDocName?: () => string | null;
+}
+
+interface DispatchDeps extends PasteDispatcherDeps {
+  offersImages: boolean;
 }
 
 type DispatchSurface = 'paste' | 'drop';
@@ -48,13 +54,14 @@ function handleDropOrPaste(
   view: EditorView,
   event: ClipboardEvent | DragEvent,
   surface: DispatchSurface,
-  deps: PasteDispatcherDeps,
+  dispatcherDeps: PasteDispatcherDeps,
 ): boolean {
   const dt =
     surface === 'paste'
       ? (event as ClipboardEvent).clipboardData
       : (event as DragEvent).dataTransfer;
   if (!dt || dt.types.length === 0) return false;
+  const deps: DispatchDeps = { ...dispatcherDeps, offersImages: !isCopiedFromWiki(dt) };
 
   if (surface === 'paste') adoptVisibleCaret(view);
 
@@ -310,7 +317,7 @@ function tryBranchA(
 function tryBranchMarkdown(
   view: EditorView,
   markdown: string,
-  deps: PasteDispatcherDeps,
+  deps: DispatchDeps,
   branchLabel: 'B' | 'E' | 'url' | 'internal',
   source: ClipboardSource,
 ): boolean {
@@ -329,13 +336,15 @@ function tryBranchMarkdown(
     notifyPasteDegraded('wysiwyg');
     return false;
   }
-  return applyJsonSlice(view, json, source, branchLabel);
+  const applied = applyJsonSlice(view, json, source, branchLabel);
+  if (applied && deps.offersImages) offerPastedImages(json, deps.getDocName?.());
+  return applied;
 }
 
 function tryBranchHtml(
   view: EditorView,
   html: string,
-  deps: PasteDispatcherDeps,
+  deps: DispatchDeps,
   source: ClipboardSource,
 ): boolean {
   let mdast: ReturnType<typeof htmlToMdast>;
@@ -386,7 +395,9 @@ function tryBranchHtml(
     notifyPasteDegraded('wysiwyg');
     return false;
   }
-  return applyJsonSlice(view, json, source, 'D', html.length);
+  const applied = applyJsonSlice(view, json, source, 'D', html.length);
+  if (applied && deps.offersImages) offerPastedImages(json, deps.getDocName?.());
+  return applied;
 }
 
 function isBlankListItem(item: ProseMirrorNode): boolean {

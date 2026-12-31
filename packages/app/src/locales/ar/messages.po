@@ -190,6 +190,9 @@ msgstr "{0, plural, zero {تم العثور على # قالب على الأقل}
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, zero {حذف} one {حذف} two {حذف عنصرين} few {حذف # عناصر} many {حذف # عنصرًا} other {حذف # عنصر}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr ""
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, zero {لا يطابق أي مستند حاليًا.} one {يطابق حاليًا {1} من مستند واحد.} two {يطابق حاليًا {3} من مستندين.} few {يطابق حاليًا {3} من {4} مستندات.} many {يطابق حاليًا {3} من {4} مستندًا.} other {يطابق حاليًا {3} من {4} مستند.}}"
 
@@ -349,12 +352,18 @@ msgstr "قبل {diffMin} دقيقة"
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "حجم {docName} هو {0}. يفتح GitQuire حاليًا ملفات حتى {1}."
 
+msgid "{downloaded, plural, one {# image saved as an attachment} other {# images saved as attachments}}"
+msgstr ""
+
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, zero {# خطأ} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}"
 
 #. Joins the two counts in a file-tree problem tooltip. Reaches a translator as two placeholders and a conjunction, so: errorText is already pluralized ("2 errors"), warningText likewise ("1 warning"), and the result is the subject of the sentence that follows it.
 msgid "{errorText} and {warningText}"
 msgstr "{errorText} و{warningText}"
+
+msgid "{failedCount, plural, one {# image could not be downloaded and keeps its web address} other {# images could not be downloaded and keep their web addresses}}"
+msgstr ""
 
 msgid "{failedCount, plural, one {1 file failed to upload} other {{failedCount} files failed to upload}}"
 msgstr "{failedCount, plural, zero {فشل رفع {failedCount} ملف} one {فشل رفع ملف واحد} two {فشل رفع ملفين} few {فشل رفع {failedCount} ملفات} many {فشل رفع {failedCount} ملفًا} other {فشل رفع {failedCount} ملف}}"
@@ -1855,6 +1864,9 @@ msgstr ""
 msgid "Could not copy to the clipboard."
 msgstr ""
 
+msgid "Could not download the images."
+msgstr ""
+
 msgid "Could not duplicate item"
 msgstr "تعذّر تكرار العنصر"
 
@@ -2424,6 +2436,12 @@ msgstr ""
 
 msgid "Download file"
 msgstr "تنزيل الملف"
+
+msgid "Download web images"
+msgstr ""
+
+msgid "Downloading web images…"
+msgstr ""
 
 msgid "Draft"
 msgstr ""
@@ -6699,6 +6717,9 @@ msgstr "تعذرت إعادة تسمية الصفحات. حاول مرة أخر�
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "تغيّر المقطع، لذا لم يعد بالإمكان تطبيق هذا الاقتراح."
 
+msgid "The pasted images are no longer on this page."
+msgstr ""
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "تحظر المعاينة الموارد التي لا تستوفي قواعد أمانها (مثل روابط http:// العادية، أو الكود الذي يستخدم eval). قد يُعرض المحتوى أعلاه على نحو ناقص."
 
@@ -6822,6 +6843,9 @@ msgstr "تظل هذه الروابط ظاهرة في «الروابط» وليس
 msgid "These pages keep their names"
 msgstr "تحتفظ هذه الصفحات بأسمائها"
 
+msgid "They stay on the original website until you save them in this wiki."
+msgstr ""
+
 msgid "Thinking…"
 msgstr "يجري التفكير…"
 
@@ -6930,10 +6954,16 @@ msgstr "هذه الصفحة غير موجودة بعد. افتحها لإنشا�
 msgid "This page doesn't link to anything yet."
 msgstr "هذه الصفحة لا ترتبط بشيء بعد."
 
+msgid "This page has a conflict. Resolve it first, then download the images."
+msgstr ""
+
 msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page has no web images."
 msgstr ""
 
 msgid "This page is empty."

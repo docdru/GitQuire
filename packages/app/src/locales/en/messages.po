@@ -190,6 +190,9 @@ msgstr "{0, plural, one {At least # template found} other {At least # templates 
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, one {Delete} other {Delete # items}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 
@@ -349,12 +352,18 @@ msgstr "{diffMin}m ago"
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName} is {0}. GitQuire currently opens files up to {1}."
 
+msgid "{downloaded, plural, one {# image saved as an attachment} other {# images saved as attachments}}"
+msgstr "{downloaded, plural, one {# image saved as an attachment} other {# images saved as attachments}}"
+
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, one {# error} other {# errors}}"
 
 #. Joins the two counts in a file-tree problem tooltip. Reaches a translator as two placeholders and a conjunction, so: errorText is already pluralized ("2 errors"), warningText likewise ("1 warning"), and the result is the subject of the sentence that follows it.
 msgid "{errorText} and {warningText}"
 msgstr "{errorText} and {warningText}"
+
+msgid "{failedCount, plural, one {# image could not be downloaded and keeps its web address} other {# images could not be downloaded and keep their web addresses}}"
+msgstr "{failedCount, plural, one {# image could not be downloaded and keeps its web address} other {# images could not be downloaded and keep their web addresses}}"
 
 msgid "{failedCount, plural, one {1 file failed to upload} other {{failedCount} files failed to upload}}"
 msgstr "{failedCount, plural, one {1 file failed to upload} other {{failedCount} files failed to upload}}"
@@ -1855,6 +1864,9 @@ msgstr "Could not copy the link"
 msgid "Could not copy to the clipboard."
 msgstr "Could not copy to the clipboard."
 
+msgid "Could not download the images."
+msgstr "Could not download the images."
+
 msgid "Could not duplicate item"
 msgstr "Could not duplicate item"
 
@@ -2424,6 +2436,12 @@ msgstr "Download"
 
 msgid "Download file"
 msgstr "Download file"
+
+msgid "Download web images"
+msgstr "Download web images"
+
+msgid "Downloading web images…"
+msgstr "Downloading web images…"
 
 msgid "Draft"
 msgstr "Draft"
@@ -6699,6 +6717,9 @@ msgstr "The pages could not be renamed. Try again in a moment."
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "The passage changed, so this suggestion can no longer be applied."
 
+msgid "The pasted images are no longer on this page."
+msgstr "The pasted images are no longer on this page."
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 
@@ -6822,6 +6843,9 @@ msgstr "These links remain visible in Links and are not part of the repair queue
 msgid "These pages keep their names"
 msgstr "These pages keep their names"
 
+msgid "They stay on the original website until you save them in this wiki."
+msgstr "They stay on the original website until you save them in this wiki."
+
 msgid "Thinking…"
 msgstr "Thinking…"
 
@@ -6930,11 +6954,17 @@ msgstr "This page doesn't exist yet. Open it to create the page in the editor an
 msgid "This page doesn't link to anything yet."
 msgstr "This page doesn't link to anything yet."
 
+msgid "This page has a conflict. Resolve it first, then download the images."
+msgstr "This page has a conflict. Resolve it first, then download the images."
+
 msgid "This page has changes in a draft"
 msgstr "This page has changes in a draft"
 
 msgid "This page has no images or attached files."
 msgstr "This page has no images or attached files."
+
+msgid "This page has no web images."
+msgstr "This page has no web images."
 
 msgid "This page is empty."
 msgstr "This page is empty."

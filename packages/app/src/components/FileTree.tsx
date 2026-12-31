@@ -176,6 +176,7 @@ import { type OpenTargetOptions, useDocumentContext } from '@/editor/DocumentCon
 import { assetTabId, docTabId, folderTabId, remapPathForFolderRenames } from '@/editor/editor-tabs';
 import { previewOpenDisposition } from '@/editor/preview-open-disposition';
 import { requestPreviewTabPromotionForTab } from '@/editor/preview-tab-promotion';
+import { downloadPageImages } from '@/gitquire-files/download-images';
 import { TreeRenameHint } from '@/gitquire-names/SavedAsHint';
 import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import { useConflicts } from '@/hooks/use-conflicts';
@@ -600,6 +601,16 @@ function FileTreeMenu({
                   onSelect: () => {
                     close();
                     openPresentation(target.path);
+                  },
+                }
+              : undefined
+          }
+          downloadImages={
+            target.kind === 'file' && !isOkRow
+              ? {
+                  onSelect: () => {
+                    close();
+                    void downloadPageImages(target.path);
                   },
                 }
               : undefined

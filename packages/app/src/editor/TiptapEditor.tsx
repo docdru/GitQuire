@@ -211,7 +211,7 @@ function buildClipboardState(getDocName: () => string | null) {
     html: createClipboardHtmlSerializer({ mdManager }),
     paste: createHandlePaste({ mdManager, getDocName }),
     copy: createCopyCutHandler({ mdManager }),
-    drop: createHandleDrop({ mdManager }),
+    drop: createHandleDrop({ mdManager, getDocName }),
   };
 }
 
