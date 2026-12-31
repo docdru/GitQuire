@@ -11,7 +11,7 @@ import {
 
 const FIXED_NAME_RE = /^(?:readme|index|agents|claude|log)$/i;
 const PAGE_EXTENSION_RE = /\.mdx?$/i;
-const FOLDER_PAGE_RE = /^(?:readme|index)$/i;
+const FOLDER_PAGE_RE = /^(?:readme|index|skill)$/i;
 const FENCE_RE = /^ {0,3}(`{3,}|~{3,})/;
 
 export function keepsFixedName(name: string): boolean {
@@ -192,10 +192,10 @@ export function pageTitle(content: string, docName: string, rule: NamingRule): P
   if (property !== undefined) return { title: property, source: 'property' };
   const { folder, name } = pageNameOf(docName);
   const heading = leadingHeading(stripFrontmatter(content).body)?.text ?? '';
-  if (keepsFixedName(name)) {
+  const standsForFolder = FOLDER_PAGE_RE.test(name);
+  if (standsForFolder || keepsFixedName(name)) {
     if (heading !== '') return { title: heading, source: 'heading' };
-    const standsForFolder = FOLDER_PAGE_RE.test(name) && folder !== '';
-    return { title: standsForFolder ? folder : name, source: 'name' };
+    return { title: standsForFolder && folder !== '' ? folder : name, source: 'name' };
   }
   if (heading !== '' && (rule !== 'natural' || sameName(heading, name))) {
     return { title: heading, source: 'heading' };
