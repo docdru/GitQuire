@@ -1006,6 +1006,7 @@ export function EditorTabs({
               variant="ghost"
               aria-label={t`New tab`}
               data-testid="editor-new-tab-button"
+              data-editor-new-tab=""
               className="shrink-0"
               onClick={openNewTab}
             >

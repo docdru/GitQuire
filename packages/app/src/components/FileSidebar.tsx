@@ -171,7 +171,8 @@ function FileSidebarInner() {
       : defaultInitialDir(activeDocName);
   const baseCreateDir = hasOkPathSegment(activeCreateDir) ? '' : activeCreateDir;
   const [treeCreationCleared, setTreeCreationCleared] = useState(false);
-  const initialCreateDir = treeCreationCleared ? '' : baseCreateDir;
+  const [unfoldedFolder, setUnfoldedFolder] = useState<string | null>(null);
+  const initialCreateDir = treeCreationCleared ? '' : (unfoldedFolder ?? baseCreateDir);
 
   const { state: sidebarState, toggleSidebar, setOpen, cover, dismissCover } = useSidebar();
   const isEmbedded = useIsEmbedded();
@@ -185,6 +186,7 @@ function FileSidebarInner() {
     const sync = () => {
       setFolderState(tree.getFolderState());
       setTreeCreationCleared(tree.isCreationTargetCleared());
+      setUnfoldedFolder(tree.getUnfoldedFolder());
     };
     sync();
     return tree.subscribe(sync);

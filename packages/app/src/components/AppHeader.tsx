@@ -17,6 +17,8 @@ import { displayState, SyncStatusBadge } from '@/components/SyncStatusBadge';
 import { WebProjectName } from '@/components/WebProjectName';
 import { useDocumentContext } from '@/editor/DocumentContext';
 import { MentionInbox } from '@/gitquire-comments/MentionInbox';
+import { HeaderMenuRows } from '@/gitquire-mobile/header-menu-row';
+import { usePhoneWidth } from '@/gitquire-mobile/viewport';
 import { useGitSyncStatusDetailed } from '@/hooks/use-git-sync-status';
 import { useTrailingOverflow } from '@/hooks/use-trailing-overflow';
 import { authPromptStore } from '@/lib/auth-prompt-store';
@@ -80,6 +82,7 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
   const { t } = useLingui();
   const { activeDocName, activeProvider, systemProvider } = useDocumentContext();
   const presence = usePresence(activeProvider, systemProvider, activeDocName);
+  const phone = usePhoneWidth();
   const [overflowOpen, setOverflowOpen] = useState(false);
   const badgeCompactRef = useRef(false);
   const leadingBadgesRef = useRef({ width: 0, labelWidth: 0, hasLabel: false });
@@ -99,7 +102,7 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
     presence.crossDoc.length,
   ].join('|');
 
-  const { overflowed: actionsOverflowed, remeasuring: actionsRemeasuring } = useTrailingOverflow({
+  const { overflowed: trailingOverflowed, remeasuring: actionsRemeasuring } = useTrailingOverflow({
     header,
     leading,
     trailing,
@@ -139,6 +142,7 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
       return headerWidth - leadingSettledWidth - (centre != null ? centreFloorWidth(centre) : 0);
     },
   });
+  const actionsOverflowed = phone || trailingOverflowed;
   useLayoutEffect(() => {
     if (!actionsOverflowed) setOverflowOpen(false);
   }, [actionsOverflowed]);
@@ -165,6 +169,7 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
   const renderTrailingActions = () => (
     <>
       <PresenceBar {...presence} />
+      {phone ? <DraftMenu /> : null}
       <SyncStatusBadge
         onSignIn={
           PERSONAL_GIT_CREDENTIALS_ENABLED ? () => authPromptStore.request('auth') : undefined
@@ -173,6 +178,7 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
           PERSONAL_GIT_CREDENTIALS_ENABLED ? () => authPromptStore.request('identity') : undefined
         }
       />
+      {phone ? <GitQuireBrokenLinks /> : null}
       <SettingsButton />
       <HelpPopover />
     </>
@@ -186,7 +192,10 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
       data-app-header=""
       className={cn(
         'grid h-[var(--gq-app-header-height,2.75rem)] w-full shrink-0 items-center',
-        'grid-cols-[minmax(max-content,1fr)_minmax(0,auto)_minmax(max-content,1fr)] grid-rows-1',
+        phone
+          ? 'grid-cols-[max-content_minmax(0,1fr)_max-content]'
+          : 'grid-cols-[minmax(max-content,1fr)_minmax(0,auto)_minmax(max-content,1fr)]',
+        'grid-rows-1',
         'bg-desk',
       )}
     >
@@ -206,12 +215,12 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
       <div
         ref={setCentre}
         data-app-header-center=""
-        className="flex min-w-0 items-center justify-center"
+        className={cn('flex min-w-0 items-center', phone ? 'justify-start' : 'justify-center')}
       >
         <WebProjectName />
-        <DraftMenu />
-        <MentionInbox />
-        <GitQuireBrokenLinks />
+        {phone ? null : <DraftMenu />}
+        {phone ? null : <MentionInbox />}
+        {phone ? null : <GitQuireBrokenLinks />}
         <GitQuireViews />
       </div>
       <div
@@ -222,6 +231,7 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
           '[&_[data-slot=presence-bar]]:px-0',
         )}
       >
+        {phone ? <MentionInbox /> : null}
         {actionsOverflowed ? (
           <HeaderOverflowActions
             syncStatus={gitSyncStatus}
@@ -230,7 +240,13 @@ export function AppHeader({ onOpenSearch }: AppHeaderProps) {
             onOpenChange={setOverflowOpen}
             unmountedWhileFocusedRef={overflowFocusRemovedRef}
           >
-            {renderTrailingActions()}
+            {phone ? (
+              <HeaderMenuRows closeMenu={() => setOverflowOpen(false)}>
+                {renderTrailingActions()}
+              </HeaderMenuRows>
+            ) : (
+              renderTrailingActions()
+            )}
           </HeaderOverflowActions>
         ) : (
           renderTrailingActions()

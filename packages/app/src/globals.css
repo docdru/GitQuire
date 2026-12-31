@@ -951,6 +951,33 @@ section[data-editor-pane-id] {
 }
 
 @media (width < 40rem) and (pointer: coarse) {
+  :is([data-app-header], [data-files-cover]) button[data-size^="icon"],
+  [data-editor-header]
+    :is([data-sidebar="trigger"], [data-doc-panel-toggle], [data-editor-new-tab]) {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
+
+  [data-app-header] [data-pane-switcher] button[data-size^="icon"] {
+    min-height: 2.25rem;
+  }
+
+  [data-app-header-center] > :is(button, a) {
+    min-height: 2.5rem;
+  }
+
+  [data-editor-header-tabs]:has(+ [data-editor-header-trailing]) {
+    --editor-header-trailing-width: 2.5rem;
+  }
+
+  :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {
+    min-height: 2.5rem;
+  }
+
+  [data-slot="tooltip-content"] {
+    display: none;
+  }
+
   .tiptap-editor,
   .editor-content-aligned {
     --margin-width: 1rem;

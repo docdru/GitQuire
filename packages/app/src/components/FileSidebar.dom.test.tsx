@@ -158,6 +158,7 @@ vi.doMock('@/components/FileTree', () => ({
         expandAll: treeCalls.expandAll,
         getFolderState: () => folderState,
         isCreationTargetCleared: () => false,
+        getUnfoldedFolder: () => null,
         startCreating: treeCalls.startCreating,
         startCreatingFromTemplate: treeCalls.startCreatingFromTemplate,
         subscribe: (listener: () => void) => {

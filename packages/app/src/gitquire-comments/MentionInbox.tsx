@@ -333,14 +333,17 @@ export function MentionInbox() {
           {current.unread > 0 && (
             <span
               aria-hidden="true"
-              className="absolute -end-1 -top-1 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] text-primary-foreground leading-4 tabular-nums"
+              className="absolute -end-1 -top-1 min-w-4 pointer-coarse:max-sm:end-0 pointer-coarse:max-sm:top-0.5 rounded-full bg-primary px-1 text-center text-[10px] text-primary-foreground leading-4 tabular-nums"
             >
               {unreadBadge(current.unread)}
             </span>
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="flex max-h-[70vh] w-80 flex-col gap-2 p-2">
+      <PopoverContent
+        align="end"
+        className="flex max-h-[70vh] w-80 max-w-[calc(100vw-1rem)] flex-col gap-2 p-2"
+      >
         <Tabs
           value={tab}
           onValueChange={(value) => setTab(value === 'pages' ? 'pages' : 'inbox')}

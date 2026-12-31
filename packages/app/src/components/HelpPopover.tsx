@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { HEADER_MENU_ROW_CLASS, useHeaderMenuRow } from '@/gitquire-mobile/header-menu-row';
 import { BROWSER_RUNTIME_VERSION } from '@/lib/client-version';
 import { DOCS_URL, GITHUB_REPO_URL, ISSUES_URL } from '@/lib/social-links';
 import { cn } from '@/lib/utils';
@@ -89,6 +90,7 @@ const SectionHeading: FC<{ children: ReactNode }> = ({ children }) => (
 
 export const HelpPopover: FC = () => {
   const { t } = useLingui();
+  const row = useHeaderMenuRow();
   const appVersion = BROWSER_RUNTIME_VERSION;
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [starCount, setStarCount] = useState<number | null>(null);
@@ -115,10 +117,13 @@ export const HelpPopover: FC = () => {
             <Button
               variant="ghost"
               size="icon"
-              className="size-7 hover:bg-accent text-muted-foreground"
+              className={cn(
+                'size-7 hover:bg-accent text-muted-foreground',
+                row && HEADER_MENU_ROW_CLASS,
+              )}
             >
               <CircleHelp className="size-4" />
-              <span className="sr-only">
+              <span className={row ? undefined : 'sr-only'}>
                 <Trans>Resources</Trans>
               </span>
             </Button>

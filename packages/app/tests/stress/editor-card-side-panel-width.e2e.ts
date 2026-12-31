@@ -1046,13 +1046,16 @@ test('Files cover folder and asset picks leave focus on a usable control', async
         active.getClientRects().length > 0
       );
     });
-  for (const name of [folder, asset]) {
-    await trigger.click();
-    await expect(cover).toBeVisible();
-    await cover.getByRole('treeitem', { name, exact: true }).click();
-    await expect(cover).not.toBeVisible();
-    await expect.poll(focusIsUsable).toBe(true);
-  }
+  await trigger.click();
+  await cover.getByRole('treeitem', { name: folder, exact: true }).click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Open', exact: true }).click();
+  await expect(cover).not.toBeVisible();
+  await expect.poll(focusIsUsable).toBe(true);
+
+  await trigger.click();
+  await cover.getByRole('treeitem', { name: asset, exact: true }).click();
+  await expect(cover).not.toBeVisible();
+  await expect.poll(focusIsUsable).toBe(true);
 });
 
 test('Escape during text composition does not dismiss either cover', async ({ page, api }) => {

@@ -11,19 +11,21 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { HEADER_MENU_ROW_CLASS, useHeaderMenuRow } from '@/gitquire-mobile/header-menu-row';
 import { pathMatchesDoc } from '@/lib/gitquire/draft-diff';
 import { type DraftSummary, isOpenDraft } from '@/lib/gitquire/drafts-api';
 import { refreshDrafts, useDraftState } from '@/lib/gitquire/drafts-store';
 import { useCurrentDocName } from '@/lib/gitquire/use-current-doc';
 import { cn } from '@/lib/utils';
 import { switchView } from './draft-actions';
-import { openDraftDialog } from './draft-dialogs-store';
+import { type DraftDialog, openDraftDialog } from './draft-dialogs-store';
 import { StatusPill } from './StatusPill';
 
 const LIVE = '__live__';
 
 export function DraftMenu() {
   const { t } = useLingui();
+  const row = useHeaderMenuRow();
   const { list, current } = useDraftState();
   const docName = useCurrentDocName();
   if (list === null || !list.enabled) return null;
@@ -43,6 +45,11 @@ export function DraftMenu() {
     void switchView(slug);
   };
 
+  const openDialog = (dialog: DraftDialog) => {
+    row?.closeMenu();
+    openDraftDialog(dialog);
+  };
+
   return (
     <DropdownMenu onOpenChange={(isOpen) => isOpen && void refreshDrafts()}>
       <DropdownMenuTrigger asChild>
@@ -54,6 +61,7 @@ export function DraftMenu() {
             viewing === null
               ? 'text-muted-foreground'
               : 'bg-warning/15 text-foreground hover:bg-warning/25',
+            row && HEADER_MENU_ROW_CLASS,
           )}
           data-testid="gitquire-draft-menu"
         >
@@ -69,7 +77,7 @@ export function DraftMenu() {
               {forPage.length}
             </span>
           ) : null}
-          <ChevronDown aria-hidden="true" />
+          <ChevronDown aria-hidden="true" className={cn(row && 'ms-auto')} />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="center" className="max-h-[28rem] min-w-72 overflow-y-auto">
@@ -83,21 +91,21 @@ export function DraftMenu() {
           ))}
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => openDraftDialog({ kind: 'new', title: '' })}>
+        <DropdownMenuItem onSelect={() => openDialog({ kind: 'new', title: '' })}>
           <Plus aria-hidden="true" />
           {t`New draft…`}
         </DropdownMenuItem>
         {viewing === null && pageName !== null && pagePath !== null ? (
           <>
             <DropdownMenuItem
-              onSelect={() => openDraftDialog({ kind: 'new', title: t`Changes to ${pageName}` })}
+              onSelect={() => openDialog({ kind: 'new', title: t`Changes to ${pageName}` })}
             >
               <FilePen aria-hidden="true" />
               <span className="truncate">{t`Propose changes to this page…`}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={() =>
-                openDraftDialog({ kind: 'move', path: pagePath, title: t`Changes to ${pageName}` })
+                openDialog({ kind: 'move', path: pagePath, title: t`Changes to ${pageName}` })
               }
             >
               <History aria-hidden="true" />
@@ -105,7 +113,7 @@ export function DraftMenu() {
             </DropdownMenuItem>
           </>
         ) : null}
-        <DropdownMenuItem onSelect={() => openDraftDialog({ kind: 'overview' })}>
+        <DropdownMenuItem onSelect={() => openDialog({ kind: 'overview' })}>
           <LayoutList aria-hidden="true" />
           {t`All drafts…`}
         </DropdownMenuItem>

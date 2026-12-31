@@ -4,11 +4,14 @@ import { type FC, useEffect, useRef } from 'react';
 import { preloadSettingsOnIntent } from '@/components/settings/SettingsDialogBodyLazy';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { HEADER_MENU_ROW_CLASS, useHeaderMenuRow } from '@/gitquire-mobile/header-menu-row';
 import { openSettings } from '@/lib/use-settings-route';
+import { cn } from '@/lib/utils';
 
 const PREFETCH_INTENT_DELAY_MS = 50;
 
 export const SettingsButton: FC = () => {
+  const row = useHeaderMenuRow();
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const schedulePreload = () => {
@@ -28,6 +31,7 @@ export const SettingsButton: FC = () => {
 
   const handleClick = () => {
     cancelPreload();
+    row?.closeMenu();
     openSettings();
   };
 
@@ -46,7 +50,10 @@ export const SettingsButton: FC = () => {
         <Button
           variant="ghost"
           size="icon"
-          className="size-7 hover:bg-accent text-muted-foreground"
+          className={cn(
+            'size-7 hover:bg-accent text-muted-foreground',
+            row && HEADER_MENU_ROW_CLASS,
+          )}
           data-testid="header-settings-button"
           onMouseEnter={schedulePreload}
           onMouseLeave={cancelPreload}
@@ -55,7 +62,7 @@ export const SettingsButton: FC = () => {
           onClick={handleClick}
         >
           <Settings className="size-4" />
-          <span className="sr-only">
+          <span className={row ? undefined : 'sr-only'}>
             <Trans>Settings</Trans>
           </span>
         </Button>

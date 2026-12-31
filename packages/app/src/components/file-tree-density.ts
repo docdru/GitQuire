@@ -7,6 +7,20 @@ export const FILE_TREE_DENSITY_OPTIONS = {
   flattenEmptyDirectories: false,
 } as const;
 
+export const FILE_TREE_TOUCH_DENSITY_OPTIONS = {
+  ...FILE_TREE_DENSITY_OPTIONS,
+  itemHeight: 40,
+} as const;
+
+const FILE_TREE_TOUCH_STYLE = {
+  '--trees-font-size-override': '1rem',
+  '--trees-level-gap-override': '8px',
+  '--trees-item-row-gap-override': '8px',
+  '--trees-icon-width-override': '18px',
+  '--trees-action-lane-width-override': '40px',
+  '--trees-item-height': `${FILE_TREE_TOUCH_DENSITY_OPTIONS.itemHeight}px`,
+} as const;
+
 const FILE_TREE_DENSITY_STYLE = {
   '--trees-level-gap-override': '4px',
   '--trees-item-row-gap-override': '4px',
@@ -40,7 +54,10 @@ export const FILE_TREE_STICKY_HEADER_CSS = `
   }
 `;
 
-export function createFileTreeStyle(resolvedTheme: string | undefined): CSSProperties {
+export function createFileTreeStyle(
+  resolvedTheme: string | undefined,
+  touch = false,
+): CSSProperties {
   return {
     ...themeToTreeStyles({
       type: resolvedTheme === 'dark' ? 'dark' : 'light',
@@ -66,5 +83,6 @@ export function createFileTreeStyle(resolvedTheme: string | undefined): CSSPrope
     '--trees-file-icon-color-markdown': 'var(--color-tree-muted)',
     '--trees-fg-muted': 'var(--color-tree-muted)',
     ...FILE_TREE_DENSITY_STYLE,
+    ...(touch ? FILE_TREE_TOUCH_STYLE : {}),
   } as CSSProperties;
 }

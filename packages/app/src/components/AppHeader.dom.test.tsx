@@ -1,5 +1,5 @@
 import { resetParseHealth } from '@gitquire/core';
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps, ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -393,6 +393,27 @@ describe('AppHeader', () => {
         restoreMetrics();
       }
     });
+  });
+
+  test('on a phone the secondary controls are listed by name behind "More actions"', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(width < 40rem)',
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    try {
+      renderHeader();
+      expect(within(trailingGroup()).queryByText('Settings')).toBeNull();
+      await userEvent.click(screen.getByRole('button', { name: 'More actions' }));
+      const panel = screen.getByRole('dialog', { name: 'More actions' });
+      expect(within(panel).getByText('Settings').classList.contains('sr-only')).toBe(false);
+      await userEvent.click(within(panel).getByText('Settings'));
+      await waitFor(() =>
+        expect(screen.queryByRole('dialog', { name: 'More actions' })).toBeNull(),
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   describe('collapse', () => {
