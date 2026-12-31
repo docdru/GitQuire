@@ -30,7 +30,10 @@ describe('editedTitleNamesFile', () => {
     expect(editedTitleNamesFile(edit('Q1 - Plan', 'Q1: Plan?'), 'natural')).toBe(true);
     expect(editedTitleNamesFile(edit('meeting-notes', 'Meeting Notes'), 'natural')).toBe(true);
     expect(editedTitleNamesFile(edit('Plan', 'Plan', true), 'natural')).toBe(true);
+    expect(editedTitleNamesFile(edit('notes/foo.md', 'Foo'), 'natural')).toBe(true);
+    expect(editedTitleNamesFile(edit('notes/Foo.mdx', 'Foo'), 'natural')).toBe(true);
     expect(editedTitleNamesFile(edit('Books/Some Book', 'Quotes'), 'natural')).toBe(false);
+    expect(editedTitleNamesFile(edit('notes/foo.md', 'Quotes'), 'natural')).toBe(false);
     expect(editedTitleNamesFile(edit('Meeting Notes', undefined), 'natural')).toBe(false);
   });
 
