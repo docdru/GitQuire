@@ -11,7 +11,7 @@ import {
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { getTreeView, resetTreeView } from '@/lib/gitquire/tree-view-store';
-import { formatShortcut, formatShortcutLabel } from '@/lib/keyboard-shortcuts';
+import { formatShortcut } from '@/lib/keyboard-shortcuts';
 import { renderLinguiTemplate } from '@/test-utils/lingui-mock';
 import { expectVisualClassTokens } from '@/test-utils/visual-contract';
 
@@ -77,6 +77,28 @@ function Button({
   );
 }
 
+function MenuContent({
+  children,
+  onCloseAutoFocus,
+  ...props
+}: {
+  children?: ReactNode;
+  onCloseAutoFocus?: (event: Event) => void;
+  [key: string]: unknown;
+}) {
+  return (
+    <div
+      role="menu"
+      tabIndex={-1}
+      onClick={() => onCloseAutoFocus?.(new Event('closeAutoFocus', { cancelable: true }))}
+      onKeyDown={() => {}}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
+
 type FolderState = { folderCount: number; expandedCount: number };
 
 let sidebarState: 'expanded' | 'collapsed' = 'expanded';
@@ -103,6 +125,11 @@ const treeCalls = {
   startCreating: vi.fn((_kind: 'file' | 'folder', _parentDir: string) => {}),
   startCreatingFromTemplate: vi.fn((_parentDir: string) => {}),
 };
+function newMenuItem(name: string): HTMLElement {
+  return within(screen.getByTestId('new-item-menu')).getByRole('button', {
+    name: new RegExp(`^${name}`),
+  });
+}
 function setFolderState(next: FolderState) {
   folderState = next;
   for (const listener of treeListeners) listener();
@@ -153,7 +180,7 @@ vi.doMock('@/components/ui/button', () => ({
 
 vi.doMock('@/components/ui/context-menu', () => ({
   ContextMenu: PassThrough,
-  ContextMenuContent: ({ children }: { children?: ReactNode }) => <div role="menu">{children}</div>,
+  ContextMenuContent: MenuContent,
   ContextMenuGroup: ElementPassThrough,
   ContextMenuItem: ({
     children,
@@ -247,19 +274,17 @@ vi.doMock('@/components/ui/dropdown-menu', () => ({
       {children}
     </button>
   ),
-  DropdownMenuContent: ({
-    children,
-    ...props
-  }: {
-    children?: ReactNode;
-    [key: string]: unknown;
-  }) => <div {...props}>{children}</div>,
+  DropdownMenuContent: MenuContent,
   DropdownMenuGroup: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => (
     <fieldset {...props}>{children}</fieldset>
   ),
   DropdownMenuItem: Button,
   DropdownMenuLabel: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
   DropdownMenuSeparator: () => <hr data-testid="dropdown-menu-separator" />,
+  DropdownMenuShortcut: ({ children }: { children?: ReactNode }) => <kbd>{children}</kbd>,
+  DropdownMenuSub: PassThrough,
+  DropdownMenuSubContent: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  DropdownMenuSubTrigger: Button,
   DropdownMenuTrigger: TriggerPassThrough,
 }));
 
@@ -417,37 +442,37 @@ describe('FileSidebar runtime behavior', () => {
     });
   }
 
-  test('toolbar buttons name their shortcut as a keycap in the tooltip', async () => {
+  test('the toolbar holds the tree options and one menu for everything new', async () => {
     const user = userEvent.setup();
     await renderSidebar();
     const toolbar = screen.getByTestId('sidebar-toolbar');
-
-    await user.hover(within(toolbar).getByRole('button', { name: 'New file' }));
-    const newFileTooltip = await screen.findByRole('tooltip', {
-      name: `New file ${formatShortcutLabel('new-item')}`,
-    });
-    expect(newFileTooltip.querySelector('[data-slot="kbd"]')?.textContent).toBe(
+    const menus = [
+      within(toolbar).getByTestId('tree-options-menu'),
+      within(toolbar).getByTestId('new-item-menu'),
+    ];
+    const toolbarButtons = within(toolbar)
+      .getAllByRole('button')
+      .filter((button) => !menus.some((menu) => menu.contains(button)));
+    expect(toolbarButtons.map((button) => button.getAttribute('aria-label'))).toEqual([
+      'Tree view options',
+      'New',
+    ]);
+    expect(newMenuItem('New file').querySelector('kbd')?.textContent).toBe(
       formatShortcut('new-item'),
     );
 
-    cleanup();
-    await renderSidebar();
-    await user.hover(screen.getByRole('button', { name: 'Tree view options' }));
-    expect(
-      (await screen.findByRole('tooltip', { name: 'Tree view options' })).querySelector(
-        '[data-slot="kbd"]',
-      ),
-    ).toBeNull();
+    await user.hover(within(toolbar).getByRole('button', { name: 'New' }));
+    expect(await screen.findByRole('tooltip', { name: 'New' })).toBeTruthy();
   });
 
   test('toolbar actions use the active folder while tree-state actions smart-hide no-op menu items', async () => {
     await renderSidebar();
     await waitFor(() => expect(treeListeners.size).toBe(1));
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'New file' })[0]);
-    fireEvent.click(screen.getAllByRole('button', { name: 'New from template' })[0]);
+    fireEvent.click(newMenuItem('New file'));
+    fireEvent.click(newMenuItem('New from template'));
     fireEvent.click(screen.getByRole('button', { name: 'Daily' }));
-    fireEvent.click(screen.getAllByRole('button', { name: 'New folder' })[0]);
+    fireEvent.click(newMenuItem('New folder'));
     expect(treeCalls.startCreating).toHaveBeenCalledWith('file', 'docs');
     expect(treeCalls.createFromTemplate).toHaveBeenCalledWith('docs', 'daily');
     expect(treeCalls.startCreating).toHaveBeenCalledWith('folder', 'docs');
@@ -473,10 +498,10 @@ describe('FileSidebar runtime behavior', () => {
     await renderSidebar();
     await waitFor(() => expect(treeListeners.size).toBe(1));
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'New file' })[0]);
-    fireEvent.click(screen.getAllByRole('button', { name: 'New from template' })[0]);
+    fireEvent.click(newMenuItem('New file'));
+    fireEvent.click(newMenuItem('New from template'));
     fireEvent.click(screen.getByRole('button', { name: 'Root daily' }));
-    fireEvent.click(screen.getAllByRole('button', { name: 'New folder' })[0]);
+    fireEvent.click(newMenuItem('New folder'));
 
     expect(treeCalls.startCreating).toHaveBeenCalledWith('file', '');
     expect(treeCalls.createFromTemplate).toHaveBeenCalledWith('', 'root-daily');
@@ -488,7 +513,7 @@ describe('FileSidebar runtime behavior', () => {
     await renderSidebar();
     await waitFor(() => expect(treeListeners.size).toBe(1));
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'New file' })[0]);
+    fireEvent.click(newMenuItem('New file'));
 
     expect(treeCalls.startCreating).toHaveBeenCalledWith('file', 'notes/.obsidian');
   });
@@ -516,17 +541,6 @@ describe('FileSidebar runtime behavior', () => {
     expect(getTreeView()[field]).toBe(false);
     fireEvent.click(within(screen.getByTestId('tree-options-menu')).getByTestId(testId));
     expect(getTreeView()[field]).toBe(true);
-  });
-
-  test('the paperclip button switches other files on and off', async () => {
-    await renderSidebar();
-    const button = () => screen.getByTestId('toggle-other-files');
-    expect(button().getAttribute('aria-pressed')).toBe('false');
-    fireEvent.click(button());
-    expect(button().getAttribute('aria-pressed')).toBe('true');
-    expect(getTreeView().showOtherFiles).toBe(true);
-    fireEvent.click(button());
-    expect(getTreeView().showOtherFiles).toBe(false);
   });
 
   test('toolbar and empty-space menu hide "New from template" when no templates exist', async () => {

@@ -1,10 +1,12 @@
 import { primaryVerifiedAddress } from './account-address.ts';
+import { accountIdIn } from './account-id.ts';
 import type {
   AccountAddress,
   AddableRepo,
   AddableRepos,
   BotAccess,
   DoorHost,
+  HostAccount,
   HostHealth,
   HostPerson,
   HostRepo,
@@ -406,12 +408,12 @@ export function createGitHubDoorHost(
     return permissions?.push === true ? 'write' : 'none';
   }
 
-  async function accessByBot(login: string, repo: HostRepoRef): Promise<BotAccess> {
+  async function accessByBot(person: HostAccount, repo: HostRepoRef): Promise<BotAccess> {
     const minted = await botToken(repo);
     if (minted.state === 'unreachable') return 'unreachable';
     if (minted.state === 'refused') return `refused:${minted.refusal}`;
     const token = minted.token;
-    const url = `${config.apiUrl}${repoAddress(repo)}/collaborators/${encodeURIComponent(login)}/permission`;
+    const url = `${config.apiUrl}${repoAddress(repo)}/collaborators/${encodeURIComponent(person.login)}/permission`;
     let response: Response;
     let text: string;
     try {
@@ -434,6 +436,7 @@ export function createGitHubDoorHost(
     } catch {
       body = undefined;
     }
+    if ((accountIdIn(body) ?? person.id) !== person.id) return 'none';
     const role = typeof body?.role_name === 'string' ? body.role_name : body?.permission;
     if (typeof role !== 'string' || !WRITE_ROLES.has(role)) return 'none';
     return ADMIN_ROLES.has(role) ? 'admin' : 'write';

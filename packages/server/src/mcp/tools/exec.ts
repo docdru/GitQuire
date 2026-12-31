@@ -30,6 +30,7 @@ import {
   type Stage,
   serializeStages,
 } from '../../bash/parse-command.ts';
+import { resolveContentDir } from '../../config/paths.ts';
 import {
   type DirectoryMeta,
   type EnrichedEntry,
@@ -439,7 +440,7 @@ export async function buildExecResult(
   const enrichSchemaDeps =
     advertisedSchemas.length > 0
       ? {
-          contentDir: resolve(cwd, config.content.dir),
+          contentDir: resolveContentDir(config, cwd),
           frontmatterSchemas: advertisedSchemas,
         }
       : {};

@@ -13,7 +13,7 @@ import {
   stripRemovedKeys,
 } from '@gitquire/core';
 import { readConfigSafely, resolveConfigPath } from '@gitquire/core/server';
-import { type Config, ConfigSchema } from '@gitquire/server';
+import { type Config, ConfigSchema, startedByFrontDoor } from '@gitquire/server';
 import { type Document, parseDocument } from 'yaml';
 import { CONFIG_FILENAME, GQ_DIR } from '../constants.ts';
 import { isObject } from '../utils/is-object.ts';
@@ -102,21 +102,29 @@ function annotateIssuesWithSource(
   });
 }
 
-export function loadConfig(cwd?: string): LoadConfigResult {
+export interface LoadConfigOptions {
+  userLayer?: boolean;
+}
+
+export function loadConfig(cwd?: string, options: LoadConfigOptions = {}): LoadConfigResult {
   const workingDir = cwd ?? process.cwd();
   const sources: string[] = [];
   const diagnostics: ConfigDiagnostic[] = [];
   const sidelined: Array<{ from: string; to: string }> = [];
   const ignoredCommittedKeys: IgnoredCommittedKey[] = [];
 
-  const userConfigPath = resolveConfigPath('user', workingDir);
-  const userResult = readConfigSafely({ absPath: userConfigPath });
-  diagnostics.push(...userResult.diagnostics);
-  if (!userResult.valid && userResult.sidelinedTo !== undefined) {
-    sidelined.push({ from: userConfigPath, to: userResult.sidelinedTo });
-  }
-  if (userResult.valid && userResult.source !== undefined) {
-    sources.push(userConfigPath);
+  let userLayer: Record<string, unknown> = {};
+  if (options.userLayer ?? !startedByFrontDoor()) {
+    const userConfigPath = resolveConfigPath('user', workingDir);
+    const userResult = readConfigSafely({ absPath: userConfigPath });
+    diagnostics.push(...userResult.diagnostics);
+    if (!userResult.valid && userResult.sidelinedTo !== undefined) {
+      sidelined.push({ from: userConfigPath, to: userResult.sidelinedTo });
+    }
+    if (userResult.valid && userResult.source !== undefined) {
+      sources.push(userConfigPath);
+    }
+    userLayer = userResult.value as Record<string, unknown>;
   }
 
   const loadRawLayer = (filePath: string, isCommittedLayer = false): Record<string, unknown> => {
@@ -151,7 +159,7 @@ export function loadConfig(cwd?: string): LoadConfigResult {
   const projectRaw = loadRawLayer(projectPath, true);
   const localRaw = loadRawLayer(resolveConfigPath('project-local', workingDir));
 
-  const merged = mergeLayered(userResult.value as Record<string, unknown>, projectRaw, localRaw);
+  const merged = mergeLayered(userLayer, projectRaw, localRaw);
   const result = ConfigSchema.safeParse(merged);
   if (!result.success) {
     const projectFile = loadYamlFile(projectPath);

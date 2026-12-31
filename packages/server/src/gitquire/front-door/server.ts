@@ -49,9 +49,11 @@ import { type DoorHostEntry, type DoorHosts, personIdOn } from './door-hosts.ts'
 import {
   type DoorAccount,
   hostFingerprint,
+  newSignInId,
   readDoorSession,
   writeDoorSession,
 } from './door-session.ts';
+import { type EndedSessions, openEndedSessions } from './ended-sessions.ts';
 import { hostKeyOf } from './hosts.ts';
 import type { MentionCounts } from './mention-counts.ts';
 import {
@@ -174,6 +176,7 @@ export interface FrontDoorDeps {
   table: WikiTable;
   processes: WikiProcesses;
   agents?: Pick<DoorAgents, 'handle' | 'features' | 'pathsFor'>;
+  endedSessions?: EndedSessions;
   mentionCounts?: MentionCounts;
   tickets?: PersonTickets;
   seen?: (person: string, login: string) => void;
@@ -214,6 +217,8 @@ type Accounts = ReadonlyMap<string, DoorAccount>;
 
 interface OpenConnection {
   seat: Seat;
+  exp: number;
+  signIn: string | undefined;
   key: string;
   socket: Duplex;
 }
@@ -293,6 +298,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
   const primary = hosts.primary;
   const { owners } = primary;
   const now = deps.now ?? Date.now;
+  const endedSessions = deps.endedSessions ?? openEndedSessions({ log: deps.log, now });
   const randomState = deps.randomState ?? (() => randomBytes(24).toString('base64url'));
   const secure = settings.externalUrl.protocol === 'https:';
   const label = primary.names.label;
@@ -324,10 +330,14 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
   }
 
   function sessionAccounts(req: IncomingMessage): Map<string, DoorAccount> {
-    return readDoorSession(settings.sessionSecret, readCookie(req, DOOR_SESSION_COOKIE), {
+    const accounts = readDoorSession(settings.sessionSecret, readCookie(req, DOOR_SESSION_COOKIE), {
       ...sessionHosts,
       nowSeconds: now() / 1000,
     });
+    for (const [key, account] of accounts) {
+      if (endedSessions.has(key, account)) accounts.delete(key);
+    }
+    return accounts;
   }
 
   function sessionUser(req: IncomingMessage, hostKey?: string): DoorSessionUser | undefined {
@@ -565,6 +575,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     accounts.set(entry.key, {
       person,
       exp: Math.floor(now() / 1000) + settings.sessionMaxAgeSeconds,
+      signIn: newSignInId(),
     });
     deps.log.info(
       {
@@ -585,6 +596,16 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     addable.delete(key);
     pendingAdds.delete(key);
     renewed.delete(key);
+  }
+
+  function closeConnectionsOf(entry: DoorHostEntry, account: DoorAccount): void {
+    for (const connection of connections) {
+      const { seat } = connection;
+      if (seat.entry !== entry || seat.person.id !== account.person.id) continue;
+      if (connection.exp !== account.exp || connection.signIn !== account.signIn) continue;
+      connections.delete(connection);
+      connection.socket.destroy();
+    }
   }
 
   function signInChooser(req: IncomingMessage, res: ServerResponse, search: string): void {
@@ -660,11 +681,26 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     const accounts = sessionAccounts(req);
     const only = severalHosts ? ((await readForm(req)).get('host') ?? '') : '';
     const leaving = only === '' ? [...accounts.keys()] : accounts.has(only) ? [only] : [];
+    let saved = true;
     for (const key of leaving) {
       const entry = hosts.byKey(key);
       const account = accounts.get(key);
-      if (entry !== undefined && account !== undefined) forgetAccount(entry, account.person);
+      if (entry !== undefined && account !== undefined) {
+        forgetAccount(entry, account.person);
+        saved = endedSessions.end(key, account) && saved;
+        closeConnectionsOf(entry, account);
+      }
       accounts.delete(key);
+    }
+    if (!saved) {
+      sendHtml(
+        res,
+        503,
+        'Signed out, but not saved',
+        '<p>You are signed out here, but the server could not save it and keeps trying. Please tell your administrator, because the old sign-in may work again if the server restarts first.</p>',
+        { 'Set-Cookie': sessionCookie(accounts) },
+      );
+      return;
     }
     const signInLink = `<p><a href="${severalHosts ? chooserPath : loginPath}">Sign in${severalHosts ? '' : ` with ${escapeHtml(label)}`}</a></p>`;
     const left = [...accounts.keys()].map((key) => hosts.byKey(key)?.names.label ?? key);
@@ -1869,6 +1905,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     }
     const wiki = match.wiki;
     const user = seat.person;
+    const account = accounts.get(seat.entry.key);
     const cookieView = readCookie(cookies, viewCookieName(wiki.key));
     const viewSlug = isSlug(cookieView) ? cookieView : undefined;
     void (async () => {
@@ -1878,8 +1915,18 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
         return;
       }
       const target = await processes.ensure(wiki);
+      if (account === undefined || endedSessions.has(seat.entry.key, account)) {
+        refuseUpgrade(socket, '401 Unauthorized');
+        return;
+      }
       const release = processes.hold(wiki.key);
-      const connection: OpenConnection = { seat, key: wiki.key, socket };
+      const connection: OpenConnection = {
+        seat,
+        exp: account.exp,
+        signIn: account.signIn,
+        key: wiki.key,
+        socket,
+      };
       connections.add(connection);
       req.url = `${match.rest}${match.search}`;
       proxyUpgrade(

@@ -183,7 +183,7 @@ export async function stopServer() {
 
 export function inServer(script) {
   if (settings.target === 'docker') {
-    return execFileSync('docker', ['exec', settings.container, 'sh', '-c', script], {
+    return execFileSync('docker', ['exec', '-u', 'node', settings.container, 'sh', '-c', script], {
       encoding: 'utf8',
       maxBuffer: 1 << 26,
     });

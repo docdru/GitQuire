@@ -117,7 +117,7 @@ function fakeHost(kind: HostKeyName, state: FakeHostState): DoorHost {
       state.asked.push(`access:${login}:${repo.id}`);
       return state.levels[login]?.[name(repo)] ?? 'none';
     },
-    accessByBot: async (login, repo) => {
+    accessByBot: async ({ login }, repo) => {
       if (state.bot.hang === true) return new Promise<BotAccess>(() => {});
       if (state.bot.down) return 'unreachable';
       state.asked.push(`bot:${login}:${repo.id}`);

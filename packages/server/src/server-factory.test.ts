@@ -15,7 +15,13 @@ import {
 import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { BridgeMergeContentLossError, LOCAL_DIR, REMOVED_KEYS } from '@gitquire/core';
+import {
+  BridgeMergeContentLossError,
+  CONFIG_DOC_NAME_PROJECT,
+  CONFIG_DOC_NAME_USER,
+  LOCAL_DIR,
+  REMOVED_KEYS,
+} from '@gitquire/core';
 import { readConfigSafely, resolveConfigPath, writeConfigPatch } from '@gitquire/core/server';
 import { parseCheckpoint } from '@gitquire/core/shadow-repo-layout';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -38,6 +44,7 @@ import type {
   ProbeTokenStore,
   PushPermission,
 } from './github-permissions.ts';
+import { setAdminResolver } from './gitquire/settings-admin.ts';
 import { buildIngressPolicy } from './ingress-policy.ts';
 import { getLogger, loggerFactory, type PinoLogger } from './logger.ts';
 import {
@@ -5851,4 +5858,32 @@ describe('createServer() — disk-event reconcile insert-group dedup reporting',
       await server.destroy();
     }
   }, 90_000);
+});
+
+describe('createServer() user settings document behind sign-in', () => {
+  afterEach(() => setAdminResolver(undefined));
+
+  test('is refused to everyone, admins included, while the project settings stay open', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'ok-user-settings-'));
+    const server = createServer({ contentDir: dir, projectDir: dir, quiet: true });
+    try {
+      await server.ready;
+      const guard = server.hocuspocus.configuration.extensions.find(
+        (e) => (e as { __kind?: string }).__kind === 'config-doc-admission-guard',
+      ) as { onAuthenticate: (payload: unknown) => Promise<void> } | undefined;
+      if (guard === undefined) throw new Error('expected the settings admission guard');
+      const open = (documentName: string) =>
+        guard.onAuthenticate({
+          documentName,
+          request: { socket: { remoteAddress: '127.0.0.1' }, headers: { host: 'localhost' } },
+        });
+      await expect(open(CONFIG_DOC_NAME_USER)).resolves.toBeUndefined();
+      setAdminResolver(() => true);
+      await expect(open(CONFIG_DOC_NAME_USER)).rejects.toThrow('not open to signed-in people');
+      await expect(open(CONFIG_DOC_NAME_PROJECT)).resolves.toBeUndefined();
+    } finally {
+      await server.destroy();
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
 });

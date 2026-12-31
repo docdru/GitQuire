@@ -22,7 +22,7 @@ function markedForm(english: string): string {
   return marked;
 }
 
-const WRAPPED = 'New file';
+const WRAPPED = 'New';
 
 const UNWRAPPED_TITLE = /GitQuire$/;
 

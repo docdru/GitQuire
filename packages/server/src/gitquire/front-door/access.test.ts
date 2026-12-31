@@ -66,7 +66,7 @@ describe('front door access check', () => {
     await access.signIn(alice, 't', [a]);
     advance(ACCESS_TTL_MS + 1);
     expect(await access.decide(alice, a)).toEqual({ open: false, why: 'no-access' });
-    expect(botCall).toHaveBeenCalledWith('alice', a);
+    expect(botCall).toHaveBeenCalledWith(alice, a);
     answer = 'admin';
     advance(ACCESS_TTL_MS + 1);
     expect(await access.decide(alice, a)).toEqual({ open: true, admin: true });

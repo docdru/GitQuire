@@ -79,7 +79,7 @@ export function createWikiAccess(deps: WikiAccessDeps): WikiAccess {
     const running = asking.get(id);
     if (running !== undefined) return running;
     const next = deps.host
-      .accessByBot(person.login, wiki)
+      .accessByBot(person, wiki)
       .catch((): BotAccess => 'unreachable')
       .finally(() => asking.delete(id));
     asking.set(id, next);

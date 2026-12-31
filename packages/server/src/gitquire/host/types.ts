@@ -7,6 +7,11 @@ export interface HostRepo {
 
 export type HostRepoRef = HostRepo & { readonly id?: number };
 
+export interface HostAccount {
+  id: number;
+  login: string;
+}
+
 export interface HostPerson {
   id: number;
   login: string;
@@ -81,7 +86,7 @@ export interface DoorHost {
   person: (personToken: string) => Promise<HostPerson | undefined>;
   accountAddress?: (personToken: string) => Promise<AccountAddress>;
   access: (personToken: string, repo: HostRepoRef) => Promise<RepoAccess>;
-  accessByBot: (login: string, repo: HostRepoRef) => Promise<BotAccess>;
+  accessByBot: (person: HostAccount, repo: HostRepoRef) => Promise<BotAccess>;
   addableRepos: (personToken: string) => Promise<AddableRepos>;
   repoById: (id: number) => Promise<RepoLookup>;
   health: (repo: HostRepoRef) => Promise<HostHealth>;
