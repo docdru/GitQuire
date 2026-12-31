@@ -2,7 +2,8 @@ import { readFile, stat } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join } from 'node:path';
 import { isManagedArtifactDocName } from '@gitquire/core';
-import { titleOf } from '@gitquire/core/gitquire/page-title';
+import type { NamingRule } from '@gitquire/core/gitquire/naming';
+import { headingNameOf } from '@gitquire/core/gitquire/page-title';
 import { formatRenameSubject } from '@gitquire/core/shadow-repo-layout';
 import { z } from 'zod';
 import { isConfigDoc, isSystemDoc } from '../cc1-broadcast.ts';
@@ -31,7 +32,9 @@ const RenameSchema = z.object({ from: z.string().min(1), to: z.string().min(1) }
 const EmptySchema = z.object({}).loose();
 const ApplySchema = z.object({ renames: z.array(RenameSchema).min(1).max(MAX_RENAMES) }).loose();
 const PreviewResponseSchema = z.object({
-  renames: z.array(RenameSchema.extend({ taken: z.string().optional() })),
+  renames: z.array(
+    RenameSchema.extend({ taken: z.string().optional(), differs: z.boolean().optional() }),
+  ),
 });
 const ApplyResponseSchema = z.object({
   renamed: z.array(RenameSchema),
@@ -84,10 +87,11 @@ export function createTitleRenameRoutes(deps: TitleRenameRouteDeps): ApiRouteGro
       .map(([docName]) => `${docName}${getDocExtension(docName)}`);
   }
 
-  async function readTitle(path: string): Promise<TitledPage | undefined> {
+  async function readTitle(path: string, rule: NamingRule): Promise<TitledPage | undefined> {
     try {
-      const title = titleOf(await readFile(join(contentDir, path), 'utf8'));
-      return title === undefined || title === '' ? undefined : { path, title };
+      const content = await readFile(join(contentDir, path), 'utf8');
+      const named = headingNameOf(content, path, rule);
+      return named === undefined ? undefined : { path, ...named };
     } catch {
       return undefined;
     }
@@ -103,12 +107,15 @@ export function createTitleRenameRoutes(deps: TitleRenameRouteDeps): ApiRouteGro
 
   async function proposals(): Promise<TitleRenameProposal[]> {
     const paths = listPages();
+    const rule = projectNamingRule(projectDir);
     const titled: TitledPage[] = [];
     for (let offset = 0; offset < paths.length; offset += READ_AT_ONCE) {
-      const read = await Promise.all(paths.slice(offset, offset + READ_AT_ONCE).map(readTitle));
+      const read = await Promise.all(
+        paths.slice(offset, offset + READ_AT_ONCE).map((path) => readTitle(path, rule)),
+      );
       for (const page of read) if (page !== undefined) titled.push(page);
     }
-    const found = titleRenamesIn(titled, paths, projectNamingRule(projectDir));
+    const found = titleRenamesIn(titled, paths, rule);
     const checked: TitleRenameProposal[] = [];
     for (const proposal of found) {
       const occupied = proposal.taken === undefined && (await isOccupied(proposal));

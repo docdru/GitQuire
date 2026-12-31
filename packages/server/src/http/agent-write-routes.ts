@@ -91,6 +91,7 @@ import type {
 } from '../gitquire/agent-heading-links.ts';
 import { boardCoAuthor, boardWriterIdentity } from '../gitquire/board-identity.ts';
 import { noteCoAuthor } from '../gitquire/principal-directory.ts';
+import { titleRule } from '../gitquire/title-rule.ts';
 import { viewBlockWarnings } from '../gitquire/view-block-warnings.ts';
 import type { LinkAdvisoryPolicy, PrepareWriteLinkAdvisory } from '../link-advisory-policy.ts';
 import { getLogger } from '../logger.ts';
@@ -149,8 +150,8 @@ function agentPatchFmTouchCounter(): ReturnType<ReturnType<typeof getMeter>['cre
   return _agentPatchFmTouchCounter;
 }
 
-function titleChangeField(before: string, after: string) {
-  const titleChange = titleChangeBetween(before, after);
+function titleChangeField(docName: string, before: string, after: string) {
+  const titleChange = titleChangeBetween(before, after, docName, titleRule());
   return titleChange === undefined ? {} : { titleChange };
 }
 
@@ -577,7 +578,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           systemSubscriberCount,
           ...(hints ? { hints } : {}),
           ...(summaryResponse ? { summary: summaryResponse } : {}),
-          ...titleChangeField(writeMdBefore, writeMdAfter),
+          ...titleChangeField(resolvedDocName, writeMdBefore, writeMdAfter),
           ...(writeMdAdvisories.length > 0 ? { warnings: writeMdAdvisories } : {}),
           ...linkAdvisory.links,
         };
@@ -676,7 +677,6 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
           let applied = false;
           let bodyMutated = false;
           let fmFlushOutcome: AgentWriteFlushOutcome = null;
-          let fmBefore = '';
           const appliedKeys: string[] = [];
           try {
             const icon = iconFromClientName(clientName);
@@ -701,7 +701,6 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
                 session.dc.document.transact(() => {
                   const ytext = session.dc.document.getText('source');
                   const currentFull = ytext.toString();
-                  fmBefore = currentFull;
                   const { fenced: currentFenced, body: currentBody } =
                     detectFmRegionForEdit(currentFull);
                   const result = applyPatchToFm(currentFenced, patch);
@@ -855,7 +854,6 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             systemSubscriberCount,
             appliedKeys,
             ...(summaryResponse ? { summary: summaryResponse } : {}),
-            ...titleChangeField(fmBefore, fmWrittenSource),
             ...(fmAdvisories.length > 0 ? { warnings: fmAdvisories } : {}),
             ...linkAdvisory.links,
           };
@@ -1207,7 +1205,7 @@ export function createAgentWriteRoutes(deps: AgentWriteRouteDeps): ApiRouteGroup
             subscriberCount,
             systemSubscriberCount,
             ...(summaryResponse ? { summary: summaryResponse } : {}),
-            ...titleChangeField(patchBefore, patchAfter),
+            ...titleChangeField(docName, patchBefore, patchAfter),
             ...(patchAdvisories.length > 0 ? { warnings: patchAdvisories } : {}),
             ...linkAdvisory.links,
           };

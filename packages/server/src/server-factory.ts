@@ -188,6 +188,7 @@ import { sessionPrincipalForAuthPayload } from './gitquire/principal-directory.t
 import { projectStopState } from './gitquire/process-pool/stop-state.ts';
 import { runGitSync } from './gitquire/repo-bootstrap.ts';
 import { applySettingsAccess } from './gitquire/settings-admin.ts';
+import { followTitleRuleOf } from './gitquire/title-rule.ts';
 import { errnoCode } from './http/handler-utils.ts';
 import type { NativeApiHandle } from './http/http-app.ts';
 import type { LocalApiDispatch } from './http/local-api-dispatch.ts';
@@ -594,6 +595,7 @@ export function createServer(options: ServerOptions): ServerInstance {
     authStreamHeartbeatMs,
     skipStateManifestCheck = false,
   } = options;
+  followTitleRuleOf(projectDir);
   const canonicalContentDir = resolveDirectoryRoot(contentDir, {
     root: 'content',
     component: 'server-factory',

@@ -70,12 +70,15 @@ describe('enrichPath — slim (multi-path) shape', () => {
     const project = await bootstrapProject();
     const contentDir = resolve(project, 'content');
     mkdirSync(contentDir, { recursive: true });
-    writeFileSync(resolve(contentDir, 'someday.md'), '# Someday / Open Loops\n\nBody\n');
-    writeFileSync(resolve(contentDir, 'loops.md'), '---\ntags:\n  - inbox\n---\n\n# Open Loops\n');
+    writeFileSync(resolve(contentDir, 'someday-open-loops.md'), '# Someday / Open Loops\n\nBody\n');
+    writeFileSync(
+      resolve(contentDir, 'open-loops.md'),
+      '---\ntags:\n  - inbox\n---\n\n# Open Loops\n',
+    );
     writeFileSync(resolve(contentDir, 'auth.md'), '---\ntitle: Auth\n---\n\n# Ignore me\n');
 
-    const someday = await enrichPath('content/someday.md', { projectDir: project });
-    const loops = await enrichPath('content/loops.md', { projectDir: project });
+    const someday = await enrichPath('content/someday-open-loops.md', { projectDir: project });
+    const loops = await enrichPath('content/open-loops.md', { projectDir: project });
     const auth = await enrichPath('content/auth.md', { projectDir: project });
 
     expect(someday.title).toBe('Someday / Open Loops');
@@ -390,14 +393,14 @@ describe('the title ladder reads the same on every surface', () => {
     const project = await bootstrapProject();
     const contentDir = resolve(project, 'content');
     mkdirSync(contentDir, { recursive: true });
-    writeFileSync(resolve(contentDir, 'empty.md'), '---\ntitle: ""\n---\n\n# Real Title\n');
-    writeFileSync(resolve(contentDir, 'spaces.md'), '---\ntitle: "   "\n---\n\n# Also Real\n');
+    writeFileSync(resolve(contentDir, 'real-title.md'), '---\ntitle: ""\n---\n\n# Real Title\n');
+    writeFileSync(resolve(contentDir, 'also-real.md'), '---\ntitle: "   "\n---\n\n# Also Real\n');
     writeFileSync(resolve(contentDir, 'bare.md'), '---\ntitle: ""\n---\n\nBody only\n');
 
-    expect((await enrichPath('content/empty.md', { projectDir: project })).title).toBe(
+    expect((await enrichPath('content/real-title.md', { projectDir: project })).title).toBe(
       'Real Title',
     );
-    expect((await enrichPath('content/spaces.md', { projectDir: project })).title).toBe(
+    expect((await enrichPath('content/also-real.md', { projectDir: project })).title).toBe(
       'Also Real',
     );
     expect((await enrichPath('content/bare.md', { projectDir: project })).title).toBeUndefined();
@@ -426,7 +429,7 @@ describe('the title ladder reads the same on every surface', () => {
       utimesSync(p, t, t);
     };
 
-    writeNewest('a.md', '# From The Heading\n');
+    writeNewest('from-the-heading.md', '# From The Heading\n');
     const headingOnly = await enrichDirectory('notes', { projectDir: project });
     expect(headingOnly.mostRecentMd?.title).toBe('From The Heading');
 
@@ -434,7 +437,7 @@ describe('the title ladder reads the same on every surface', () => {
     const titled = await enrichDirectory('notes', { projectDir: project });
     expect(titled.mostRecentMd?.title).toBe('Explicit');
 
-    writeNewest('c.md', '---\ntitle: "  "\n---\n\n# Blank Falls Through\n');
+    writeNewest('blank-falls-through.md', '---\ntitle: "  "\n---\n\n# Blank Falls Through\n');
     const blank = await enrichDirectory('notes', { projectDir: project });
     expect(blank.mostRecentMd?.title).toBe('Blank Falls Through');
 

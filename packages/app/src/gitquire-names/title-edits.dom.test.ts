@@ -94,7 +94,7 @@ describe('editing the title in the visual editor', () => {
     leaveTitle(editor);
     await settle();
     expect(settledTitles).toEqual([
-      { docName: 'notes/plan', title: 'Plan B', previousTitle: 'Plan' },
+      { docName: 'notes/plan', title: 'Plan B', previousTitle: 'Plan', hasTitleProperty: false },
     ]);
 
     typeAt(editor, editor.state.doc.content.size - 1, ' more');
@@ -116,7 +116,12 @@ describe('editing the title in the visual editor', () => {
     leaveTitle(editor);
     await settle();
     expect(settledTitles).toEqual([
-      { docName: 'notes/plan', title: 'Kick Off', previousTitle: undefined },
+      {
+        docName: 'notes/plan',
+        title: 'Kick Off',
+        previousTitle: undefined,
+        hasTitleProperty: false,
+      },
     ]);
   });
 
@@ -173,15 +178,25 @@ describe('editing the title in the visual editor', () => {
     leaveTitle(editor);
     await settle();
     expect(settledTitles).toEqual([
-      { docName: 'notes/plan', title: 'Plan', previousTitle: 'Plan B' },
+      { docName: 'notes/plan', title: 'Plan', previousTitle: 'Plan B', hasTitleProperty: false },
     ]);
   });
 
-  test('a page with a title property is not renamed by its heading', async () => {
+  test('says when the page has a title property', async () => {
     const ydoc = new Y.Doc();
-    ydoc.getText('source').insert(0, '---\ntitle: Fixed\n---\n\n# Plan\n\ntext\n');
+    ydoc.getText('source').insert(0, '---\nTitle: Fixed\n---\n\n# Plan\n\ntext\n');
     const editor = await mount('# Plan\n\ntext\n', ydoc);
     typeAt(editor, headingRange(editor, 'Plan').to, ' B');
+    leaveTitle(editor);
+    await settle();
+    expect(settledTitles).toEqual([
+      { docName: 'notes/plan', title: 'Plan B', previousTitle: 'Plan', hasTitleProperty: true },
+    ]);
+  });
+
+  test('a heading further down is not the title', async () => {
+    const editor = await mount('[[Another Page]]\n\nnotes\n\n# Quotes\n\ntext\n');
+    typeAt(editor, headingRange(editor, 'Quotes').to, ' B');
     leaveTitle(editor);
     await settle();
     expect(settledTitles).toEqual([]);

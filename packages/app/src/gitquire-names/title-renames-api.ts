@@ -2,6 +2,7 @@ export interface TitleRename {
   from: string;
   to: string;
   taken?: string;
+  differs?: boolean;
 }
 
 export interface TitleRenameResult {

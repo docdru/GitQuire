@@ -20,16 +20,16 @@ export interface EditedTitle {
 export const titleEditsKey = new PluginKey<EditedTitle | null>('gqTitleEdits');
 
 function titleHeadingOf(doc: PmNode): TitleHeading | undefined {
-  let found: TitleHeading | undefined;
-  doc.descendants((node, pos) => {
-    if (found !== undefined) return false;
-    if (node.type.name !== 'heading') return true;
-    if (node.attrs.level === 1) {
-      found = { pos, end: pos + node.nodeSize, text: node.textContent.trim() };
+  let pos = 0;
+  for (let index = 0; index < doc.childCount; index += 1) {
+    const node = doc.child(index);
+    if (node.type.name !== 'commentBlock') {
+      if (node.type.name !== 'heading' || node.attrs.level !== 1) return undefined;
+      return { pos, end: pos + node.nodeSize, text: node.textContent.trim() };
     }
-    return false;
-  });
-  return found;
+    pos += node.nodeSize;
+  }
+  return undefined;
 }
 
 export function trackTitleEdit(tr: Transaction, edited: EditedTitle | null): EditedTitle | null {
@@ -60,9 +60,13 @@ function settle(editor: Editor): void {
   );
   const docName = getEditorDocName(editor);
   const source = ySyncPluginKey.getState(editor.state)?.doc?.getText('source').toString() ?? '';
-  if (titleProperty(source) !== undefined) return;
   if (!docName || title === '' || title === edited.previous) return;
-  announceTitle({ docName, title, previousTitle: edited.previous });
+  announceTitle({
+    docName,
+    title,
+    previousTitle: edited.previous,
+    hasTitleProperty: titleProperty(source) !== undefined,
+  });
 }
 
 export const TitleEdits = Extension.create({
