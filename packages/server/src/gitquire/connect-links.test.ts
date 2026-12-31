@@ -102,7 +102,7 @@ describe('a wiki that already has such a link', () => {
   function checkout(tracked: boolean, path: string): void {
     runGitSync(['clone', '--quiet', author, wiki], root);
     link(wiki, path);
-    if (path !== '.gitquire') mkdirSync(join(wiki, '.gitquire'), { recursive: true });
+    if (path !== '.gitquire') writeFileSync(join(wiki, '.gitquire', 'config.yml'), '');
     if (!tracked) return;
     runGitSync(['add', '-f', path], wiki);
     runGitSync([...IDENTITY, 'commit', '--quiet', '-m', 'link'], wiki);
