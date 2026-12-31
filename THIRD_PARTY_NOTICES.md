@@ -2740,7 +2740,7 @@ Homepage: https://github.com/expressjs/body-parser
 
 Copyright (c) 2014 Jonathan Ong <me@jongleberry.com> Copyright (c) 2014-2015 Douglas Christopher Wilson <doug@somethingdoug.com>
 
-### `brace-expansion@5.0.12`
+### `brace-expansion@5.1.6`
 Homepage: https://github.com/juliangruber/brace-expansion
 
 Copyright Julian Gruber <julian@juliangruber.com>
@@ -6315,9 +6315,9 @@ Copyright (c) 2015, Yeoman team
 The following packages are under licenses that do not require attribution (BlueOak-1.0.0, 0BSD, WTFPL, Unlicense, CC0-1.0). Listed for completeness and traceability.
 
 - `@excalidraw/fractional-indexing@0.18.0-abeeaeb` — CC0-1.0
-- `@isaacs/nonrecursive-glob-match@1.1.0` — BlueOak-1.0.0
+- `@isaacs/nonrecursive-glob-match@1.1.13` — BlueOak-1.0.0
 - `isexe@3.1.5` — BlueOak-1.0.0
-- `minimatch@11.0.10` — BlueOak-1.0.0
+- `minimatch@11.0.28` — BlueOak-1.0.0
 - `robust-predicates@3.0.3` — Unlicense
 - `tslib@2.8.1` — 0BSD
 
