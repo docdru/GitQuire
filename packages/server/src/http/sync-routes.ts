@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import type { Principal } from '@gitquire/core';
 import {
   type ConflictEntryWire,
+  hasParentSegment,
   SyncConflictContentSuccessSchema,
   SyncConflictsSuccessSchema,
   SyncResolveBlockingRequestSchema,
@@ -406,7 +407,7 @@ export function createSyncRoutes(deps: SyncRouteDeps): ApiRouteGroup {
       );
       return;
     }
-    if (file.includes('..') || file.startsWith('/')) {
+    if (hasParentSegment(file) || file.startsWith('/')) {
       errorResponse(res, 400, 'urn:ok:error:invalid-request', 'Invalid file path.', {
         handler: 'sync-conflict-content',
       });

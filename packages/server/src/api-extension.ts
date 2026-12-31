@@ -29,6 +29,7 @@ import {
   type DocumentRereadSuccess,
   encodeHrefPathSegment,
   type HeadingEntry,
+  hasParentSegment,
   type InlineAssetMediaKind,
   type LinterConfig,
   type LintViolationWarning,
@@ -395,7 +396,7 @@ const log = getLogger('api');
 const RENAME_SLICE_MS = 50;
 
 function safeDocPath(docName: string, contentRoot: string): { path: string } | { error: string } {
-  if (!docName || docName.includes('..') || docName.includes('\0')) {
+  if (!docName || hasParentSegment(docName) || docName.includes('\0')) {
     return { error: 'Invalid document name.' };
   }
   const normalized = contentRoot === '.' ? '' : contentRoot.replace(/^\.\//, '');
@@ -1343,7 +1344,7 @@ export function extractHeadings(content: string): HeadingEntry[] {
 
 export function isSafeDocName(docName: string): boolean {
   return !(
-    docName.includes('..') ||
+    hasParentSegment(docName) ||
     docName.startsWith('/') ||
     docName.includes('\x00') ||
     docName.includes('\\')

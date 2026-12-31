@@ -753,6 +753,7 @@ export type {
   TimelineEntry,
 } from './types/timeline.ts';
 export {
+  hasParentSegment,
   isAgentRulesDoc,
   isHiddenDocName,
   isProjectSkillBundlePath,

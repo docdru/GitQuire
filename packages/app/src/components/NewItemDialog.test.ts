@@ -35,6 +35,7 @@ describe('validatePath', () => {
     expect(validatePath('notes.md')).toBeNull();
     expect(validatePath('docs/nested.md')).toBeNull();
     expect(validatePath('my-page')).toBeNull();
+    expect(validatePath('notes/To be continued....md')).toBeNull();
   });
 });
 

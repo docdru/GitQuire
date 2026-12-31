@@ -22,6 +22,7 @@ import {
   DuplicatePathSuccessSchema,
   describeAttachmentFolderPathVariableIssue,
   findTemplateByName,
+  hasParentSegment,
   instantiateDoc,
   isManagedArtifactDocName,
   LINKABLE_ASSET_EXTENSIONS,
@@ -559,14 +560,10 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           );
           return;
         }
-        if (
-          [body.path, filePath].some(
-            (candidate) => candidate.includes('..') || !isCanonicalRelativePath(candidate),
-          )
-        ) {
+        if ([body.path, filePath].some((candidate) => !isCanonicalRelativePath(candidate))) {
           errorResponse(res, 400, 'urn:ok:error:path-escape', 'Invalid path.', {
             handler: 'create-page',
-            detail: 'path must not contain .. or start with /',
+            detail: 'path must not contain a .. segment or start with /',
           });
           return;
         }
@@ -1650,7 +1647,7 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
 
     if (
       parentDocName.includes('\x00') ||
-      parentDocName.includes('..') ||
+      hasParentSegment(parentDocName) ||
       parentDocName.startsWith('/')
     ) {
       cleanupTempfile();

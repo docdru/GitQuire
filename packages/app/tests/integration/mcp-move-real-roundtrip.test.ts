@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ConfigSchema } from '@gitquire/server';
 import { afterEach, describe, expect, test } from 'vitest';
+import { register as registerEdit } from '../../../server/src/mcp/tools/edit';
 import { register as registerMove } from '../../../server/src/mcp/tools/move';
 import type { ServerInstance } from '../../../server/src/mcp/tools/shared';
 import { awaitFileWatcherIndexed, createInspectableServer } from './test-harness';
@@ -105,6 +106,44 @@ describe('MCP move tool — real roundtrip against live OK server (QA-004 / QA-0
     expect(existsSync(join(server.contentDir, 'articles'))).toBe(false);
     const indexBody = readFileSync(join(server.contentDir, 'index.md'), 'utf-8');
     expect(indexBody).toBe('# Index\n\nLink: [[essays/a|articles/a]]\n');
+  }, 60_000);
+
+  test('a page whose name ends in dots can be edited and renamed, and paths stay inside the wiki', async () => {
+    const server = await createInspectableServer();
+    cleanups.push(() => server.shutdown());
+    writeFileSync(join(server.contentDir, 'Some Title....md'), '# Some Title\n', 'utf-8');
+    writeFileSync(join(server.contentDir, 'index.md'), 'Link: [[Some Title...]]\n', 'utf-8');
+    await Promise.all([
+      awaitFileWatcherIndexed(server, 'Some Title...'),
+      awaitFileWatcherIndexed(server, 'index'),
+    ]);
+    const { server: mcp, registrations } = createCapturingServer();
+    const deps = {
+      serverUrl: `http://127.0.0.1:${server.port}`,
+      config: BASE_CONFIG,
+      resolveCwd: async () => server.contentDir,
+    };
+    registerMove(mcp, deps);
+    registerEdit(mcp, deps);
+
+    const edited = await getTool(registrations, 'edit').handler({
+      document: { path: 'Some Title....md', frontmatter: { type: 'book' } },
+    });
+    expect(edited.isError, edited.content[0]?.text).toBeUndefined();
+
+    const move = getTool(registrations, 'move');
+    for (const to of ['../outside', 'notes/../../outside']) {
+      expect((await move.handler({ from: 'Some Title...', to })).isError).toBe(true);
+    }
+    expect(existsSync(join(server.contentDir, '..', 'outside.md'))).toBe(false);
+
+    const moved = await move.handler({ from: 'Some Title....md', to: 'Renamed.md' });
+    expect(moved.isError, moved.content[0]?.text).toBeUndefined();
+    expect(existsSync(join(server.contentDir, 'Some Title....md'))).toBe(false);
+    expect(readFileSync(join(server.contentDir, 'Renamed.md'), 'utf-8')).toBe(
+      '---\ntype: book\n---\n\n# Renamed\n',
+    );
+    expect(readFileSync(join(server.contentDir, 'index.md'), 'utf-8')).toBe('Link: [[Renamed]]\n');
   }, 60_000);
 
   test('QA-005: move (document) posts to live /api/rename-path with kind:file → backlinks rewrite', async () => {

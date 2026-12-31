@@ -1,5 +1,6 @@
 // oxlint-disable gq/no-physical-direction-utility -- pre-rule backlog — physical margin/padding/inset utilities predate the rule; drain by swapping ml/mr → ms/me, pl/pr → ps/pe, left/right → start/end, then deleting this line. See https://github.com/inkeep/open-knowledge/blob/main/lint-plugins/gq-rules/README.md#no-physical-direction-utility
 
+import { hasParentSegment } from '@gitquire/core/util/doc-name';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -65,7 +66,7 @@ type PathValidationError = 'empty' | 'dotdot' | 'leading-slash' | 'backslash' | 
 
 export function validatePath(value: string): PathValidationError | null {
   if (!value.trim()) return 'empty';
-  if (value.includes('..')) return 'dotdot';
+  if (hasParentSegment(value)) return 'dotdot';
   if (value.startsWith('/')) return 'leading-slash';
   if (value.includes('\\')) return 'backslash';
   if (value.includes('\0')) return 'null-byte';
