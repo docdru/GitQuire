@@ -31,6 +31,7 @@ const REQUIRED_HANDLERS = [
   'handleRenamePath',
   'handleRenameHeading',
   'handleTitleRenamesApply',
+  'handleDownloadImages',
   'handleDeletePath',
   'handleDuplicatePath',
   'handleTemplate',
