@@ -190,6 +190,9 @@ msgstr "{0, plural, other {至少找到 # 個範本}}"
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, other {刪除 # 個項目}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr ""
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, other {目前符合 {4} 個文件中的 {3} 個。}}"
 
@@ -349,12 +352,18 @@ msgstr "{diffMin} 分鐘前"
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName} 有 {0}。GitQuire 目前最多可開啟 {1} 的檔案。"
 
+msgid "{downloaded, plural, one {# image saved as an attachment} other {# images saved as attachments}}"
+msgstr ""
+
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, other {# 個錯誤}}"
 
 #. Joins the two counts in a file-tree problem tooltip. Reaches a translator as two placeholders and a conjunction, so: errorText is already pluralized ("2 errors"), warningText likewise ("1 warning"), and the result is the subject of the sentence that follows it.
 msgid "{errorText} and {warningText}"
 msgstr "{errorText}和{warningText}"
+
+msgid "{failedCount, plural, one {# image could not be downloaded and keeps its web address} other {# images could not be downloaded and keep their web addresses}}"
+msgstr ""
 
 msgid "{failedCount, plural, one {1 file failed to upload} other {{failedCount} files failed to upload}}"
 msgstr "{failedCount, plural, other {{failedCount} 個檔案上傳失敗}}"
@@ -1861,6 +1870,9 @@ msgstr ""
 msgid "Could not copy to the clipboard."
 msgstr ""
 
+msgid "Could not download the images."
+msgstr ""
+
 msgid "Could not duplicate item"
 msgstr "無法複製這個項目"
 
@@ -2433,6 +2445,12 @@ msgstr ""
 
 msgid "Download file"
 msgstr "下載檔案"
+
+msgid "Download web images"
+msgstr ""
+
+msgid "Downloading web images…"
+msgstr ""
 
 msgid "Draft"
 msgstr ""
@@ -6732,6 +6750,9 @@ msgstr "無法重新命名頁面。請稍後再試。"
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "該段落已變更，因此無法再套用此建議。"
 
+msgid "The pasted images are no longer on this page."
+msgstr ""
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "預覽會擋掉不符合它安全性規則的資源（例如純 http:// 的 URL，或用了 eval 的程式碼）。上面的內容可能顯示不完整。"
 
@@ -6855,6 +6876,9 @@ msgstr "這些連結仍會顯示在「連結」中，但不屬於修復佇列。
 msgid "These pages keep their names"
 msgstr "這些頁面保留原名稱"
 
+msgid "They stay on the original website until you save them in this wiki."
+msgstr ""
+
 msgid "Thinking…"
 msgstr "思考中…"
 
@@ -6963,10 +6987,16 @@ msgstr "這個頁面還不存在。開啟它就能在編輯器中建立這個頁
 msgid "This page doesn't link to anything yet."
 msgstr "這個頁面還沒有連到任何地方。"
 
+msgid "This page has a conflict. Resolve it first, then download the images."
+msgstr ""
+
 msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page has no web images."
 msgstr ""
 
 msgid "This page is empty."

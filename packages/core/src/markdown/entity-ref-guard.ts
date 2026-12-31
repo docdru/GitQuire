@@ -91,6 +91,10 @@ function restoreEntityRefsInString(s: string): {
   return { value: result, spans };
 }
 
+export function restoreEntityRefs(value: string): string {
+  return restoreEntityRefsInString(value).value;
+}
+
 export function restoreEntityRefsPlugin(): ReturnType<Plugin<[], Root>> {
   return (tree: Root) => {
     visit(tree, (node: Nodes) => {

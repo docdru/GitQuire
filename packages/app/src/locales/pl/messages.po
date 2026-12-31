@@ -190,6 +190,9 @@ msgstr "{0, plural, one {Znaleziono co najmniej # szablon} few {Znaleziono co na
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, one {Usuń} few {Usuń # elementy} many {Usuń # elementów} other {Usuń # elementu}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr ""
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, one {Teraz dopasowuje {1} z {2} dokumentu.} few {Teraz dopasowuje {3} z {4} dokumentów.} many {Teraz dopasowuje {3} z {4} dokumentów.} other {Teraz dopasowuje {3} z {4} dokumentu.}}"
 
@@ -349,12 +352,18 @@ msgstr "{diffMin} min temu"
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName} ma {0}. GitQuire obecnie otwiera pliki do {1}."
 
+msgid "{downloaded, plural, one {# image saved as an attachment} other {# images saved as attachments}}"
+msgstr ""
+
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}}"
 
 #. Joins the two counts in a file-tree problem tooltip. Reaches a translator as two placeholders and a conjunction, so: errorText is already pluralized ("2 errors"), warningText likewise ("1 warning"), and the result is the subject of the sentence that follows it.
 msgid "{errorText} and {warningText}"
 msgstr "{errorText} i {warningText}"
+
+msgid "{failedCount, plural, one {# image could not be downloaded and keeps its web address} other {# images could not be downloaded and keep their web addresses}}"
+msgstr ""
 
 msgid "{failedCount, plural, one {1 file failed to upload} other {{failedCount} files failed to upload}}"
 msgstr "{failedCount, plural, one {Nie udało się wgrać 1 pliku} few {Nie udało się wgrać {failedCount} plików} many {Nie udało się wgrać {failedCount} plików} other {Nie udało się wgrać {failedCount} pliku}}"
@@ -1861,6 +1870,9 @@ msgstr ""
 msgid "Could not copy to the clipboard."
 msgstr ""
 
+msgid "Could not download the images."
+msgstr ""
+
 msgid "Could not duplicate item"
 msgstr "Nie udało się zduplikować elementu"
 
@@ -2433,6 +2445,12 @@ msgstr ""
 
 msgid "Download file"
 msgstr "Pobierz plik"
+
+msgid "Download web images"
+msgstr ""
+
+msgid "Downloading web images…"
+msgstr ""
 
 msgid "Draft"
 msgstr ""
@@ -6732,6 +6750,9 @@ msgstr "Nie udało się zmienić nazw stron. Spróbuj ponownie za chwilę."
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "Fragment się zmienił, więc tej sugestii nie można już zastosować."
 
+msgid "The pasted images are no longer on this page."
+msgstr ""
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "Podgląd blokuje zasoby niezgodne z jego zasadami bezpieczeństwa (na przykład zwykłe adresy http:// lub kod używający eval). Powyższa zawartość może renderować się niekompletnie."
 
@@ -6855,6 +6876,9 @@ msgstr "Te łącza pozostają widoczne w panelu Linki i nie wchodzą w kolejkę 
 msgid "These pages keep their names"
 msgstr "Te strony zachowają swoje nazwy"
 
+msgid "They stay on the original website until you save them in this wiki."
+msgstr ""
+
 msgid "Thinking…"
 msgstr "Myślenie…"
 
@@ -6963,10 +6987,16 @@ msgstr "Ta strona jeszcze nie istnieje. Otwórz ją, aby utworzyć stronę w edy
 msgid "This page doesn't link to anything yet."
 msgstr "Ta strona jeszcze nie linkuje do niczego."
 
+msgid "This page has a conflict. Resolve it first, then download the images."
+msgstr ""
+
 msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page has no web images."
 msgstr ""
 
 msgid "This page is empty."

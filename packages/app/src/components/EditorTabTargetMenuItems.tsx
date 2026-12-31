@@ -21,6 +21,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
 } from '@/components/ui/context-menu';
+import { downloadPageImages } from '@/gitquire-files/download-images';
 import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import { useConfigContext } from '@/lib/config-provider';
 import { emitCreateTopLevelFile } from '@/lib/create-file-events';
@@ -136,6 +137,11 @@ export function EditorTabTargetMenuItems({
       }
       present={
         target.kind === 'doc' ? { onSelect: () => openPresentation(target.docName) } : undefined
+      }
+      downloadImages={
+        target.kind === 'doc' && !isManaged
+          ? { onSelect: () => void downloadPageImages(target.docName) }
+          : undefined
       }
       onCopyFullPath={() => {
         if (!workspace) return;

@@ -43,6 +43,26 @@ const primitives = {
 afterEach(cleanup);
 
 describe('FileTargetMenuItems', () => {
+  test('offers to download web images only where it is given', () => {
+    const onSelect = vi.fn();
+    const menu = (downloadImages?: { onSelect: () => void }) => (
+      <div role="menu">
+        <FileTargetMenuItems
+          primitives={primitives}
+          workspaceReady
+          downloadImages={downloadImages}
+          onCopyFullPath={() => {}}
+          onCopyRelativePath={() => {}}
+        />
+      </div>
+    );
+    const { rerender } = render(menu());
+    expect(screen.queryByRole('menuitem', { name: 'Download web images' })).toBeNull();
+    rerender(menu({ onSelect }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Download web images' }));
+    expect(onSelect).toHaveBeenCalledOnce();
+  });
+
   test('keeps the shared target action catalog and callbacks together', () => {
     const onDuplicate = vi.fn();
     const onRename = vi.fn();

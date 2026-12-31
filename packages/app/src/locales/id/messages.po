@@ -190,6 +190,9 @@ msgstr "{0, plural, other {Setidaknya # templat ditemukan}}"
 msgid "{0, plural, one {Delete} other {Delete # items}}"
 msgstr "{0, plural, other {Hapus # item}}"
 
+msgid "{0, plural, one {Download the pasted image?} other {Download the # pasted images?}}"
+msgstr ""
+
 msgid "{0, plural, one {Matches {1} of {2} doc right now.} other {Matches {3} of {4} docs right now.}}"
 msgstr "{0, plural, other {Saat ini cocok dengan {3} dari {4} dokumen.}}"
 
@@ -349,12 +352,18 @@ msgstr "{diffMin} mnt lalu"
 msgid "{docName} is {0}. GitQuire currently opens files up to {1}."
 msgstr "{docName} berukuran {0}. Saat ini GitQuire membuka berkas hingga {1}."
 
+msgid "{downloaded, plural, one {# image saved as an attachment} other {# images saved as attachments}}"
+msgstr ""
+
 msgid "{errorCount, plural, one {# error} other {# errors}}"
 msgstr "{errorCount, plural, other {# galat}}"
 
 #. Joins the two counts in a file-tree problem tooltip. Reaches a translator as two placeholders and a conjunction, so: errorText is already pluralized ("2 errors"), warningText likewise ("1 warning"), and the result is the subject of the sentence that follows it.
 msgid "{errorText} and {warningText}"
 msgstr "{errorText} dan {warningText}"
+
+msgid "{failedCount, plural, one {# image could not be downloaded and keeps its web address} other {# images could not be downloaded and keep their web addresses}}"
+msgstr ""
 
 msgid "{failedCount, plural, one {1 file failed to upload} other {{failedCount} files failed to upload}}"
 msgstr "{failedCount, plural, other {{failedCount} berkas gagal diunggah}}"
@@ -1857,6 +1866,9 @@ msgstr ""
 msgid "Could not copy to the clipboard."
 msgstr ""
 
+msgid "Could not download the images."
+msgstr ""
+
 msgid "Could not duplicate item"
 msgstr "Item tidak dapat digandakan"
 
@@ -2429,6 +2441,12 @@ msgstr ""
 
 msgid "Download file"
 msgstr "Unduh berkas"
+
+msgid "Download web images"
+msgstr ""
+
+msgid "Downloading web images…"
+msgstr ""
 
 msgid "Draft"
 msgstr ""
@@ -6728,6 +6746,9 @@ msgstr "Nama halaman tidak dapat diganti. Coba lagi sebentar lagi."
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "Bagian ini sudah berubah, jadi usulan ini tidak dapat diterapkan lagi."
 
+msgid "The pasted images are no longer on this page."
+msgstr ""
+
 msgid "The preview blocks resources that don't meet its security rules (for example plain http:// URLs, or code that uses eval). The content above may render incompletely."
 msgstr "Pratinjau memblokir sumber daya yang tidak memenuhi aturan keamanannya (misalnya URL http:// polos, atau kode yang memakai eval). Konten di atas mungkin dirender tidak lengkap."
 
@@ -6851,6 +6872,9 @@ msgstr "Tautan ini tetap terlihat di Tautan dan bukan bagian dari antrean perbai
 msgid "These pages keep their names"
 msgstr "Halaman ini tetap memakai namanya"
 
+msgid "They stay on the original website until you save them in this wiki."
+msgstr ""
+
 msgid "Thinking…"
 msgstr "Berpikir…"
 
@@ -6959,10 +6983,16 @@ msgstr "Halaman ini belum ada. Buka untuk membuat halamannya di penyunting dan m
 msgid "This page doesn't link to anything yet."
 msgstr "Halaman ini belum menaut ke apa pun."
 
+msgid "This page has a conflict. Resolve it first, then download the images."
+msgstr ""
+
 msgid "This page has changes in a draft"
 msgstr ""
 
 msgid "This page has no images or attached files."
+msgstr ""
+
+msgid "This page has no web images."
 msgstr ""
 
 msgid "This page is empty."

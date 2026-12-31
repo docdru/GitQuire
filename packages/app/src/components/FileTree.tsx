@@ -178,6 +178,7 @@ import { previewOpenDisposition } from '@/editor/preview-open-disposition';
 import { requestPreviewTabPromotionForTab } from '@/editor/preview-tab-promotion';
 import { useIsFavorite } from '@/gitquire-favorites/FavoriteButton';
 import { saveFavorites } from '@/gitquire-favorites/favorite-actions';
+import { downloadPageImages } from '@/gitquire-files/download-images';
 import { TreeRenameHint } from '@/gitquire-names/SavedAsHint';
 import { openPresentation } from '@/gitquire-presentation/presentation-route';
 import { useConflicts } from '@/hooks/use-conflicts';
@@ -624,6 +625,16 @@ function FileTreeMenu({
                   onSelect: () => {
                     close();
                     void toggleFavorite(favorite, isFavorite);
+                  },
+                }
+              : undefined
+          }
+          downloadImages={
+            target.kind === 'file' && !isOkRow
+              ? {
+                  onSelect: () => {
+                    close();
+                    void downloadPageImages(target.path);
                   },
                 }
               : undefined

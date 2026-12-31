@@ -37,6 +37,17 @@ The path must start with `./`, relative to the document, or `/`, relative to the
 
 The sidebar leaves attachment folders out; **Other files** in **Tree view options** at the top of the file list [shows them](./editor.mdx#show-other-files).
 
+### Download web images
+
+Text pasted from a website keeps its images as links to that site, so they disappear when the site removes them. After such a paste, GitQuire asks whether to download the pasted images. The question goes away by itself, and nothing is downloaded unless you choose **Download**.
+
+To store all web images of a page at any time, right-click the page in the file list or on its tab and choose **Download web images**. GitQuire saves every image the page loads from the web in the page's attachment folder and points the page at the saved files.
+
+- An image that can't be downloaded keeps its web address, and a message names its site. Choose the command again to retry only those.
+- Links around an image, web addresses in the text and code blocks stay as they are.
+- The GitQuire server downloads the images. It only connects to public addresses, and the upload limit applies to each image.
+- Images behind a sign-in can't be downloaded this way. Copy the image itself and paste it into the page instead.
+
 ### Find a page's files
 
 The **Files** tab in the document panel lists the images and files used on the open page, each with the folder it is stored in. Click one to open it, or use the button beside it to go to its place on the page. A file the page refers to but that doesn't exist is marked **Missing**.

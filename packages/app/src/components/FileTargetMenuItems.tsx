@@ -8,6 +8,7 @@ import {
   FolderOpen,
   FolderPlus,
   FoldVertical,
+  ImageDown,
   Pencil,
   Presentation,
   SquarePen,
@@ -81,6 +82,7 @@ export interface FileTargetMenuItemsProps {
   reveal?: RevealAction;
   present?: { onSelect: () => void };
   favorite?: { active: boolean; onSelect: () => void };
+  downloadImages?: { onSelect: () => void };
   onCopyFullPath: () => void;
   onCopyRelativePath: () => void;
   onDelete?: () => void;
@@ -101,6 +103,7 @@ export function FileTargetMenuItems({
   reveal,
   present,
   favorite,
+  downloadImages,
   onCopyFullPath,
   onCopyRelativePath,
   onDelete,
@@ -175,6 +178,16 @@ export function FileTargetMenuItems({
             ) : (
               <Trans>Add to favorites</Trans>
             )}
+          </Item>
+        ) : null}
+        {downloadImages ? (
+          <Item
+            data-testid="file-tree-menu-download-images"
+            disabled={busy}
+            onSelect={downloadImages.onSelect}
+          >
+            <ImageDown aria-hidden="true" />
+            <Trans>Download web images</Trans>
           </Item>
         ) : null}
         <Sub>
