@@ -139,7 +139,7 @@ WIKI = "/w/forgejo/team/wiki"
 
 def gq_agent_token(op, label):
     req = urllib.request.Request(GQ + "/auth/forgejo/agents", method="POST",
-                                 data=urllib.parse.urlencode({"label": label}).encode(),
+                                 data=urllib.parse.urlencode({"label": label, "wikis": "all"}).encode(),
                                  headers={"Content-Type": "application/x-www-form-urlencoded",
                                           "Accept": "text/html", "Origin": GQ})
     try:
@@ -552,7 +552,7 @@ def door_round(op, start):
 
 def agent_token(op, label, path="/auth/forgejo/agents"):
     req = urllib.request.Request(WIKIS + path, method="POST",
-                                 data=urllib.parse.urlencode({"label": label}).encode(),
+                                 data=urllib.parse.urlencode({"label": label, "wikis": "all"}).encode(),
                                  headers={"Content-Type": "application/x-www-form-urlencoded",
                                           "Accept": "text/html", "Origin": WIKIS})
     try:

@@ -524,10 +524,15 @@ client metadata documents and dynamic registration; Le Chat registers with a cli
 `client_secret_basic`). Add a custom connector with the address `https://wiki.example.org/mcp/github`;
 a popup opens, the person signs in with the host and approves. The connection comes from the
 provider's servers, so the server must be reachable on the public internet over HTTPS. Each
-connected app shows up on `/auth/<host key>/agents`, where it can be revoked. Its access token lasts
+connected app shows up on `/auth/<host key>/agents`, where its wikis can
+be changed and it can be revoked. Its access token lasts
 an hour and is renewed with a refresh token for up to 90 days of inactivity.
 
-The agent sees a tool `list_wikis`, which lists the wikis the person can open, and the usual wiki
+When approving an app or creating a token, the person chooses which wikis it can use: all they can
+open, or only some. Image versions before this choice existed ignore it, so after going back to one,
+every connection reaches all wikis of its person again.
+
+The agent sees a tool `list_wikis`, which lists the wikis the person can open and allowed it, and the usual wiki
 tools, each with a `wiki` argument naming the wiki with its host (`github/team/handbook`); a person
 with exactly one wiki may leave it out. On every call the front door checks that the person may
 open the named wiki, the same check as for the browser, and passes the call to that wiki's process
