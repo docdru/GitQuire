@@ -553,6 +553,12 @@ describe('the chat loop', () => {
     expect(text).not.toContain('You are working in');
   });
 
+  it('tells the assistant it may delete pages, but only when asked', () => {
+    const text = systemPrompt({ user: USER, wikiName: 'acme/wiki', today: '2026-11-14' });
+    expect(text).not.toContain('cannot delete pages');
+    expect(text).toContain('only change, move, create or delete pages when the person asked');
+  });
+
   it('tells the assistant which draft it works in', () => {
     const text = systemPrompt({
       user: USER,
@@ -575,6 +581,26 @@ describe('wiki tool guards', () => {
       refusedArguments('move', { skill: { from: 'a', to: 'b', toScope: 'global' } }),
     ).toContain('skill');
     expect(refusedArguments('search', { anything: 1 })).toBeUndefined();
+  });
+
+  it('lets delete work on pages outside hidden folders only', () => {
+    for (const document of ['notes/a', 'notes/v1.2', ['a', 'b.md'], { path: ['a', 'b'] }]) {
+      expect(refusedArguments('delete', { document })).toBeUndefined();
+    }
+    for (const target of ['folder', 'template', 'asset', 'cwd']) {
+      expect(refusedArguments('delete', { [target]: 'notes' })).toContain(
+        `only works on pages (not ${target})`,
+      );
+    }
+    for (const document of [
+      '.gitquire/templates/a',
+      'notes/.gitquire/templates/a',
+      { path: '.secret/a' },
+      ['notes/a', './.git/a'],
+      { path: ['notes/a', 'notes\\.hidden'] },
+    ]) {
+      expect(refusedArguments('delete', { document })).toContain('hidden folders');
+    }
   });
 
   it('keeps exec out of hidden folders such as .gitquire', () => {
@@ -628,6 +654,13 @@ describe('saving a chat as a page', () => {
     expect(text).toContain('**@alice:**\n\n> Fix the typo');
     expect(text).toContain('**Claude Sonnet 5.5:**\n\nFixed the typo in [[notes/plan]].');
     expect(text).toContain('- *Used edit: `notes/plan`*');
+    chat.messages.push({
+      role: 'assistant',
+      text: '',
+      toolCalls: [{ id: 'y', name: 'delete', input: { document: ['notes/a', 'notes/b'] } }],
+      at: AT,
+    });
+    expect(chatTranscript(chat, USER)).toContain('- *Used delete: `notes/a, notes/b`*');
   });
 
   it('suggests and checks page paths', () => {

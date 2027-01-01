@@ -1420,6 +1420,21 @@ export function createFileOpsRoutes(deps: FileOpsRouteDeps): ApiRouteGroup {
           return;
         }
 
+        if (
+          body.pagesOnly === true &&
+          (operationKind !== 'file' ||
+            !isSupportedDocFile(resolveContentEntryPath(contentDir, 'file', operationPath)))
+        ) {
+          errorResponse(
+            res,
+            400,
+            'urn:ok:error:invalid-request',
+            'Not a page. Only pages can be deleted here, not attachments or other files.',
+            { handler: 'delete-path' },
+          );
+          return;
+        }
+
         const outcome = await fileOpsService.deletePath(operationKind, operationPath);
         if (!outcome.ok) {
           if (outcome.kind === 'not-found') {

@@ -2283,10 +2283,16 @@ msgstr "মোছা হয়েছে"
 msgid "Deleted {0}."
 msgstr "{0} মুছে ফেলা হয়েছে।"
 
+msgid "Deleted {detail}"
+msgstr ""
+
 msgid "Deleted {file}"
 msgstr "{file} মুছে ফেলা হয়েছে"
 
 msgid "Deleted in this draft"
+msgstr ""
+
+msgid "Deleted pages"
 msgstr ""
 
 msgid "deleted template"

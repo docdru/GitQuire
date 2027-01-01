@@ -555,10 +555,11 @@ cannot be reached, nothing is revoked. One person can keep at most 10 connection
 ## AI chat
 
 People can chat with Claude, Mistral or a model of [your own AI server](#your-own-ai-server) in the ✨ pane (⌥⌘., Alt+Shift+. on Windows and Linux) and from the box under each page. The
-assistant searches, reads and, when asked, edits pages through the same tools as `/mcp`, so its
+assistant searches, reads and, when asked, edits or deletes pages through the same tools as `/mcp`, so its
 changes appear live, are credited to the person chatting, and follow their **Put my AI assistant's
-edits into a draft** setting. It cannot delete pages, change settings, read hidden folders such as
-`.gitquire` (where keys and chats are kept) or run commands.
+edits into a draft** setting or the chat's own **Edits go to** switch. It cannot delete whole folders
+or attachments, change settings, read hidden folders such as `.gitquire` (where keys and chats are
+kept) or run commands.
 
 Claude and Mistral run only for people who add a key. You can also offer models from
 [your own AI server](#your-own-ai-server).

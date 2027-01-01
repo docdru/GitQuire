@@ -14,6 +14,7 @@ const WIKI_TOOL_NAMES = [
   'write',
   'edit',
   'move',
+  'delete',
   'palette',
 ] as const;
 
@@ -23,7 +24,13 @@ const ALLOWED_ARGUMENTS: Readonly<Record<string, ReadonlySet<string>>> = {
   write: new Set(['document', 'documents', 'folder', 'summary']),
   edit: new Set(['document', 'folder', 'summary']),
   move: new Set(['from', 'to', 'summary']),
+  delete: new Set(['document']),
   exec: new Set(['command']),
+};
+const PAGES_ONLY_TOOLS: ReadonlySet<string> = new Set(['delete']);
+const CHAT_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  delete:
+    "Delete one page, or several with an array of paths. Links to a deleted page stay behind and point nowhere, so call links({kind:'backlinks',document}) before deleting.",
 };
 const HIDDEN_PATH_RE = /(^|[\s/'"=(|:])\.(?!\.?(?:[\s/'"|)]|$))/;
 const MAX_TOOL_OUTPUT_CHARS = 20_000;
@@ -47,16 +54,34 @@ export type OpenWikiTools = (
   edits?: EditTarget,
 ) => Promise<WikiTools>;
 
+export function pagePaths(document: unknown): string[] {
+  const value =
+    typeof document === 'object' && document !== null && !Array.isArray(document)
+      ? (document as { path?: unknown }).path
+      : document;
+  return (Array.isArray(value) ? value : [value]).filter(
+    (path): path is string => typeof path === 'string',
+  );
+}
+
+function isHiddenPath(path: string): boolean {
+  return path.split(/[\\/]/).some((segment) => segment.trim().startsWith('.'));
+}
+
 export function refusedArguments(name: string, input: Record<string, unknown>): string | undefined {
   const allowed = ALLOWED_ARGUMENTS[name];
   if (allowed !== undefined) {
     const refused = Object.keys(input).filter((key) => !allowed.has(key));
     if (refused.length > 0) {
-      return `In this chat, ${name} only works on pages and folders (not ${refused.join(', ')}).`;
+      const targets = PAGES_ONLY_TOOLS.has(name) ? 'pages' : 'pages and folders';
+      return `In this chat, ${name} only works on ${targets} (not ${refused.join(', ')}).`;
     }
   }
   if (name === 'exec' && typeof input.command === 'string' && HIDDEN_PATH_RE.test(input.command)) {
     return 'In this chat, exec cannot look into hidden folders such as .gitquire or .git.';
+  }
+  if (name === 'delete' && pagePaths(input.document).some(isHiddenPath)) {
+    return 'In this chat, delete cannot touch hidden folders such as .gitquire or .git. Nothing was deleted.';
   }
   return undefined;
 }
@@ -86,9 +111,11 @@ function restrictedSchema(name: string, schema: Record<string, unknown>): Record
   const kept = Object.entries(properties).filter(([key]) =>
     allowed === undefined ? key !== 'cwd' : allowed.has(key),
   );
-  const required = Array.isArray(schema.required)
-    ? (schema.required as unknown[]).filter((key) => kept.some(([name]) => name === key))
-    : undefined;
+  const required = PAGES_ONLY_TOOLS.has(name)
+    ? ['document']
+    : Array.isArray(schema.required)
+      ? (schema.required as unknown[]).filter((key) => kept.some(([name]) => name === key))
+      : undefined;
   return {
     ...schema,
     properties: Object.fromEntries(kept),
@@ -119,7 +146,7 @@ export function createLoopbackWikiTools(options: {
         .filter((tool) => allowed.has(tool.name))
         .map((tool) => ({
           name: tool.name,
-          description: tool.description ?? tool.name,
+          description: CHAT_DESCRIPTIONS[tool.name] ?? tool.description ?? tool.name,
           inputSchema: restrictedSchema(tool.name, tool.inputSchema as Record<string, unknown>),
         }));
       const workspace = listed.tools.some((tool) => tool.name === WORKSPACE_TOOL)
@@ -140,7 +167,8 @@ export function createLoopbackWikiTools(options: {
           const refused = refusedArguments(name, input);
           if (refused !== undefined) return { output: refused, isError: true };
           try {
-            const result = await client.callTool({ name, arguments: input }, undefined, { signal });
+            const args = PAGES_ONLY_TOOLS.has(name) ? { ...input, pagesOnly: true } : input;
+            const result = await client.callTool({ name, arguments: args }, undefined, { signal });
             return {
               output: truncateOutput(resultText(result)),
               isError: (result as { isError?: unknown }).isError === true,
