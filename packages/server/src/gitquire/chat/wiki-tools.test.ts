@@ -15,7 +15,17 @@ import type { SessionUser } from '../access-gate.ts';
 import { createLoopbackWikiTools, type WikiTools } from './wiki-tools.ts';
 
 const USER: SessionUser = { id: 7, login: 'alice', name: 'Alice', avatarUrl: '' };
-const PAGES = ['Keep.md', 'Old.md', 'notes/a.md', 'notes/b.md', '.gitquire/templates/t.md'];
+const PAGES = ['Keep.md', 'Old.md', 'Node.js.md', 'notes/a.md', 'notes/b.md'];
+const OTHER_FILES = [
+  'notes/todo.txt',
+  'notes/data.csv',
+  'notes/logo.svg',
+  'notes/flow.mmd',
+  'notes/sketch.excalidraw',
+  'notes/photo.png',
+  '.gitquire/templates/t.md',
+];
+const FILES = [...PAGES, ...OTHER_FILES];
 
 const log = {
   error: () => {},
@@ -36,7 +46,7 @@ afterEach(async () => {
 async function openWiki(): Promise<{ tools: WikiTools; exists: (path: string) => boolean }> {
   const dir = mkdtempSync(join(tmpdir(), 'gq-chat-tools-'));
   cleanups.push(async () => rmSync(dir, { recursive: true, force: true }));
-  for (const path of PAGES) {
+  for (const path of FILES) {
     mkdirSync(dirname(join(dir, path)), { recursive: true });
     writeFileSync(join(dir, path), `# ${path}\n`);
   }
@@ -87,13 +97,15 @@ it('deletes pages through the wiki tools, and nothing but pages', async () => {
   expect(spec?.description).not.toMatch(/folder|template|asset/);
 
   expect(await tools.call('delete', { document: 'Old' })).toMatchObject({ isError: false });
+  expect(await tools.call('delete', { document: 'Node.js' })).toMatchObject({ isError: false });
   expect(await tools.call('delete', { document: ['notes/a', 'notes/b.md'] })).toMatchObject({
     isError: false,
   });
-  expect(PAGES.filter(exists)).toEqual(['Keep.md', '.gitquire/templates/t.md']);
+  expect(FILES.filter(exists)).toEqual(['Keep.md', ...OTHER_FILES]);
 
   for (const input of [
-    { document: '.gitquire/templates/t' },
+    ...OTHER_FILES.flatMap((path) => [{ document: path }, { document: `${path}.md` }]),
+    { document: 'Keep', pagesOnly: false },
     { document: ['Keep', '.gitquire/templates/t'] },
     { folder: '.gitquire' },
     { template: { path: 't' } },
@@ -104,5 +116,5 @@ it('deletes pages through the wiki tools, and nothing but pages', async () => {
       isError: true,
     });
   }
-  expect(PAGES.filter(exists)).toEqual(['Keep.md', '.gitquire/templates/t.md']);
+  expect(FILES.filter(exists)).toEqual(['Keep.md', ...OTHER_FILES]);
 });

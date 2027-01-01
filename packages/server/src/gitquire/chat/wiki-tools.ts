@@ -167,7 +167,8 @@ export function createLoopbackWikiTools(options: {
           const refused = refusedArguments(name, input);
           if (refused !== undefined) return { output: refused, isError: true };
           try {
-            const result = await client.callTool({ name, arguments: input }, undefined, { signal });
+            const args = PAGES_ONLY_TOOLS.has(name) ? { ...input, pagesOnly: true } : input;
+            const result = await client.callTool({ name, arguments: args }, undefined, { signal });
             return {
               output: truncateOutput(resultText(result)),
               isError: (result as { isError?: unknown }).isError === true,

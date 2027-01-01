@@ -53,6 +53,7 @@ async function deleteOneDoc(
   url: string,
   cwd: string,
   deps: DeleteDeps,
+  pagesOnly: boolean,
 ): Promise<DeleteOneResult> {
   const normalized = normalizeDocName(rawDocName);
   if (!normalized.ok)
@@ -60,6 +61,7 @@ async function deleteOneDoc(
   const result = await httpPost(apiTarget(url, deps.localApi), '/api/delete-path', {
     kind: 'file',
     path: normalized.docName,
+    ...(pagesOnly ? { pagesOnly } : {}),
     ...agentIdentityFields(deps.identityRef?.current),
   });
   if (!result.ok) return { docName: normalized.docName, ok: false, error: result.error as string };
@@ -111,6 +113,12 @@ export function register(server: ServerInstance, deps: DeleteDeps): void {
           })
           .optional()
           .describe('A binary asset to delete.'),
+        pagesOnly: z
+          .boolean()
+          .optional()
+          .describe(
+            'With `document`: refuse paths that are not Markdown pages, such as "data.csv" or "diagram.excalidraw".',
+          ),
         cwd: z.string().optional().describe(ROUTED_CWD_DESCRIPTION),
       },
       outputSchema: outputSchemaWithText({
@@ -150,6 +158,7 @@ export function register(server: ServerInstance, deps: DeleteDeps): void {
       folder?: string | { path: string };
       template?: { path: string };
       asset?: { path: string };
+      pagesOnly?: boolean;
       cwd?: string;
     }) => {
       const context = await resolveProjectServerContext(
@@ -224,7 +233,9 @@ export function register(server: ServerInstance, deps: DeleteDeps): void {
 
       const doc = documentArg as string | string[];
       if (Array.isArray(doc)) {
-        const results = await Promise.all(doc.map((d) => deleteOneDoc(d, url, cwd, deps)));
+        const results = await Promise.all(
+          doc.map((d) => deleteOneDoc(d, url, cwd, deps, args.pagesOnly === true)),
+        );
         const okCount = results.filter((r) => r.ok).length;
         const allOk = okCount === results.length;
         const lines = results.map((r) =>
@@ -236,7 +247,7 @@ export function register(server: ServerInstance, deps: DeleteDeps): void {
           !allOk,
         );
       }
-      const r = await deleteOneDoc(doc, url, cwd, deps);
+      const r = await deleteOneDoc(doc, url, cwd, deps, args.pagesOnly === true);
       if (!r.ok) {
         return textPlusStructured(
           `Error: ${r.error ?? 'unknown error'}`,

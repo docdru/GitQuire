@@ -184,6 +184,7 @@ export const DeletePathRequestSchema = z
   .object({
     kind: z.enum(['file', 'folder', 'asset']),
     path: z.string().min(1),
+    pagesOnly: z.boolean().optional(),
     ...agentIdentityFields,
   })
   .loose() satisfies StandardSchemaV1;
