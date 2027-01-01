@@ -2287,11 +2287,17 @@ msgstr "Deleted"
 msgid "Deleted {0}."
 msgstr "Deleted {0}."
 
+msgid "Deleted {detail}"
+msgstr "Deleted {detail}"
+
 msgid "Deleted {file}"
 msgstr "Deleted {file}"
 
 msgid "Deleted in this draft"
 msgstr "Deleted in this draft"
+
+msgid "Deleted pages"
+msgstr "Deleted pages"
 
 msgid "deleted template"
 msgstr "deleted template"

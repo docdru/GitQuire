@@ -1,6 +1,7 @@
 import type { SessionUser } from '../access-gate.ts';
 import type { ChatRecord } from './history.ts';
 import { PROVIDER_INFO } from './models.ts';
+import { pagePaths } from './wiki-tools.ts';
 
 const SEGMENT_RE = /^[\p{L}\p{N} _.,()'&+-]+$/u;
 const MAX_PATH_LENGTH = 200;
@@ -52,10 +53,10 @@ function quoteBlock(text: string): string {
 }
 
 function toolLine(name: string, input: Record<string, unknown>): string {
-  const document = input.document as Record<string, unknown> | undefined;
+  const pages = pagePaths(input.document);
   const target =
-    typeof document?.path === 'string'
-      ? document.path
+    pages.length > 0
+      ? pages.join(', ')
       : typeof input.query === 'string'
         ? input.query
         : typeof input.command === 'string'

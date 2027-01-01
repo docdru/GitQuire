@@ -168,7 +168,7 @@ A formatting toolbar above the on-screen keyboard, and installable as a home-scr
 ### ✨ AI chat with your own key
 
 Chat with Claude or Mistral in a side pane: it searches and reads the wiki and, when you ask,
-writes or edits pages as you. Each person adds their own API key and pays the provider directly;
+writes, edits or deletes pages as you. Each person adds their own API key and pays the provider directly;
 chats stay private to them for 90 days and can be saved as a page. It knows GitQuire's page
 features, so it can add a view, a mirror or typed links when you ask.
 

@@ -246,6 +246,7 @@ type ToolActivityKind =
   | 'write'
   | 'edit'
   | 'move'
+  | 'delete'
   | 'links'
   | 'history'
   | 'other';
@@ -267,6 +268,13 @@ export function toolActivity(name: string, input: Record<string, unknown>): Tool
       return { kind: 'write', detail: path };
     case 'edit':
       return { kind: 'edit', detail: path };
+    case 'delete': {
+      const target = path ?? document?.path ?? input.document;
+      const pages = (Array.isArray(target) ? target : [target]).filter(
+        (page) => typeof page === 'string',
+      );
+      return { kind: 'delete', detail: pages.length === 0 ? null : pages.join(', ') };
+    }
     case 'move':
     case 'links':
     case 'history':
