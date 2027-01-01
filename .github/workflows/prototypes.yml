@@ -199,7 +199,7 @@ jobs:
       - name: A repository the bot only writes to cannot become a wiki until the bot is its administrator (R17)
         run: python3 -I .github/prototypes/h5_forgejo.py admin
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
 
