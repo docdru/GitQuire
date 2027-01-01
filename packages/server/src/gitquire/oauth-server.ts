@@ -2,6 +2,12 @@ import { createHash, createHmac, randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { GateLogger, SessionUser } from './access-gate.ts';
 import type { AccessVerdict } from './agent-access.ts';
+import {
+  ADDRESS_NAME_RULE,
+  type AddressName,
+  addressNameIn,
+  addressPath,
+} from './agent-address.ts';
 import { type AgentTokenStore, cleanLabel, type IssuedConnectorTokens } from './agent-tokens.ts';
 import {
   type AgentWikis,
@@ -52,7 +58,7 @@ export interface OAuthServerDeps {
 
 export interface OAuthServer {
   handle: (req: IncomingMessage, res: ServerResponse, path: string, search: string) => boolean;
-  wwwAuthenticate: () => string;
+  wwwAuthenticate: (address?: AddressName) => string;
 }
 
 interface CodePayload {
@@ -60,6 +66,7 @@ interface CodePayload {
   r: string;
   ch: string;
   u: SessionUser;
+  a?: string;
   exp: number;
   j: string;
 }
@@ -213,28 +220,26 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
   const mcpPath = `/mcp/${keyed}`;
   const origin = deps.externalUrl.origin;
   const issuer = `${origin}${oauthBase}`;
-  const resource = new URL(mcpPath, deps.externalUrl).toString();
+  const resourceOf = (address: AddressName) => `${origin}${addressPath(mcpPath, address)}`;
   const secretFor = (purpose: string): string => `${deps.secret}:${purpose}:${keyed}`;
   const clientSecret = secretFor('oauth-client');
   const codeSecret = secretFor('oauth-code');
   const consentSecret = secretFor('oauth-consent');
-  const resourceMetadataPaths = [`${PROTECTED_RESOURCE_PATH}${mcpPath}`];
   const serverMetadataPaths = [
     `${AUTHORIZATION_SERVER_PATH}${oauthBase}`,
     `${oauthBase}${AUTHORIZATION_SERVER_PATH}`,
-    `${AUTHORIZATION_SERVER_PATH}${mcpPath}`,
   ];
   const usedCodes = new Map<string, number>();
   const codeWikis = new Map<string, { wikis: WikiChoice; exp: number }>();
   const clientReads = new Map<number, number[]>();
   const clientCache = new Map<string, { client: OAuthClient; until: number }>();
 
-  const protectedResource = {
-    resource,
+  const protectedResource = (address: AddressName) => ({
+    resource: resourceOf(address),
     authorization_servers: [issuer],
     bearer_methods_supported: ['header'],
-    resource_name: 'GitQuire',
-  };
+    resource_name: address === undefined ? 'GitQuire' : `GitQuire (${address})`,
+  });
   const authorizationServer = {
     issuer,
     authorization_endpoint: `${origin}${authorizePath}`,
@@ -381,8 +386,21 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
   interface AuthorizeRequest {
     client: OAuthClient;
     redirectUri: string;
+    address: AddressName;
     codeChallenge: string;
     state: string | undefined;
+  }
+
+  function addressOf(resource: string | null): AddressName {
+    if (resource === null || resource === issuer || resource === `${issuer}/`) return undefined;
+    const found = resource.startsWith(`${origin}/`)
+      ? addressNameIn(resource.slice(origin.length), mcpPath)
+      : undefined;
+    if (found === undefined) {
+      throw new OAuthError(400, 'invalid_target', 'This server only grants access to its /mcp.');
+    }
+    if (found === 'invalid') throw new OAuthError(400, 'invalid_target', ADDRESS_NAME_RULE);
+    return found.name;
   }
 
   async function parseAuthorize(
@@ -394,15 +412,7 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     if (redirectUri === undefined || !client.redirectUris.includes(redirectUri)) {
       throw new OAuthError(400, 'invalid_request', 'The redirect URI is not registered.');
     }
-    const resourceParam = params.get('resource');
-    if (
-      resourceParam !== null &&
-      resourceParam !== resource &&
-      resourceParam !== issuer &&
-      resourceParam !== `${issuer}/`
-    ) {
-      throw new OAuthError(400, 'invalid_target', 'This server only grants access to its /mcp.');
-    }
+    const address = addressOf(params.get('resource'));
     if (params.get('response_type') !== 'code') {
       throw new OAuthError(400, 'unsupported_response_type', 'Only response_type=code works.');
     }
@@ -413,6 +423,7 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     return {
       client,
       redirectUri,
+      address,
       codeChallenge,
       state: params.get('state') ?? undefined,
     };
@@ -426,10 +437,8 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     return url.toString();
   }
 
-  function connectedWikis(user: SessionUser, clientId: string): WikiChoice {
-    return deps.store
-      .list(user.id)
-      .find((record) => record.kind === 'connector' && record.clientId === clientId)?.wikis;
+  function connectedBefore(user: SessionUser, request: AuthorizeRequest) {
+    return deps.store.connectorOf(user.id, request.client.clientId, request.address);
   }
 
   async function consentPage(
@@ -440,7 +449,16 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     problem?: string,
   ): Promise<void> {
     const wikis = await deps.wikis.openTo(user);
-    const chosen = connectedWikis(user, request.client.clientId);
+    const before = connectedBefore(user, request);
+    const chosen = before?.wikis;
+    const limits =
+      problem !== undefined ||
+      chosen !== undefined ||
+      (before === undefined && request.address !== undefined);
+    const through =
+      request.address === undefined
+        ? ''
+        : ` This is your connection named <strong>${escapeHtml(request.address)}</strong>, with its own choice of wikis.`;
     const csrf = encodeSigned(consentSecret, {
       u: user.id,
       exp: nowSeconds() + CONSENT_SECONDS,
@@ -457,10 +475,10 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
       res,
       problem === undefined ? 200 : 400,
       'Connect an AI app',
-      `${problem === undefined ? '' : `<p><strong>${escapeHtml(problem)}</strong></p>`}<p><strong>${escapeHtml(request.client.name)}</strong> wants to read and edit your wikis from ${escapeHtml(deps.host.label)} on this server as <strong>@${escapeHtml(user.login)}</strong>. Its edits will be credited to you.</p>
+      `${problem === undefined ? '' : `<p><strong>${escapeHtml(problem)}</strong></p>`}<p><strong>${escapeHtml(request.client.name)}</strong> wants to read and edit your wikis from ${escapeHtml(deps.host.label)} on this server as <strong>@${escapeHtml(user.login)}</strong>. Its edits will be credited to you.${through}</p>
 <p class="muted">After you allow it, you go back to <code>${escapeHtml(host)}</code>. You can change its wikis or revoke access any time at <a href="${escapeHtml(deps.agentsPagePath)}">AI agent access</a>.</p>
 <form method="post" action="${authorizePath}">${hidden}<input type="hidden" name="csrf" value="${escapeHtml(csrf)}">
-${wikiChoiceFields(wikis, chosen, problem !== undefined || chosen !== undefined)}
+${wikiChoiceFields(wikis, chosen, limits)}
 <p><button type="submit" name="decision" value="allow">Allow</button> <button type="submit" name="decision" value="deny">Cancel</button></p>
 </form>`,
     );
@@ -507,11 +525,7 @@ ${wikiChoiceFields(wikis, chosen, problem !== undefined || chosen !== undefined)
       redirect(res, returnTo(request, { error: 'access_denied' }));
       return;
     }
-    const read = readWikiChoice(
-      choice,
-      connectedWikis(user, request.client.clientId),
-      deps.wikis.exists,
-    );
+    const read = readWikiChoice(choice, connectedBefore(user, request)?.wikis, deps.wikis.exists);
     if (read === 'none-chosen') {
       await consentPage(res, user, request, form, NO_WIKI_CHOSEN);
       return;
@@ -521,6 +535,7 @@ ${wikiChoiceFields(wikis, chosen, problem !== undefined || chosen !== undefined)
       r: request.redirectUri,
       ch: request.codeChallenge,
       u: user,
+      ...(request.address === undefined ? {} : { a: request.address }),
       exp: nowSeconds() + CODE_SECONDS,
       j: randomId(),
     };
@@ -656,6 +671,7 @@ ${wikiChoiceFields(wikis, chosen, problem !== undefined || chosen !== undefined)
         client.name,
         client.clientId,
         approved.wikis,
+        code.a,
       ),
     );
   }
@@ -690,11 +706,20 @@ ${wikiChoiceFields(wikis, chosen, problem !== undefined || chosen !== undefined)
     path: string,
     search: string,
   ): boolean {
-    if (resourceMetadataPaths.includes(path)) {
-      sendOAuthJson(res, 200, protectedResource);
+    const describedResource = path.startsWith(PROTECTED_RESOURCE_PATH)
+      ? addressNameIn(path.slice(PROTECTED_RESOURCE_PATH.length), mcpPath)
+      : undefined;
+    if (describedResource !== undefined && describedResource !== 'invalid') {
+      sendOAuthJson(res, 200, protectedResource(describedResource.name));
       return true;
     }
-    if (serverMetadataPaths.includes(path)) {
+    const describedServer = path.startsWith(AUTHORIZATION_SERVER_PATH)
+      ? addressNameIn(path.slice(AUTHORIZATION_SERVER_PATH.length), mcpPath)
+      : undefined;
+    if (
+      serverMetadataPaths.includes(path) ||
+      (describedServer !== undefined && describedServer !== 'invalid')
+    ) {
       sendOAuthJson(res, 200, authorizationServer);
       return true;
     }
@@ -730,7 +755,7 @@ ${wikiChoiceFields(wikis, chosen, problem !== undefined || chosen !== undefined)
 
   return {
     handle,
-    wwwAuthenticate: () =>
-      `Bearer resource_metadata="${origin}${PROTECTED_RESOURCE_PATH}${mcpPath}"`,
+    wwwAuthenticate: (address) =>
+      `Bearer resource_metadata="${origin}${PROTECTED_RESOURCE_PATH}${addressPath(mcpPath, address)}"`,
   };
 }

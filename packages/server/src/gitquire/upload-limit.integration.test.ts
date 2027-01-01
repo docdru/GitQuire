@@ -41,7 +41,7 @@ afterAll(async () => {
   if (previousLimit === undefined) delete process.env[UPLOAD_MAX_ENV];
   else process.env[UPLOAD_MAX_ENV] = previousLimit;
   await server?.destroy();
-  await rm(tmpRoot, { recursive: true, force: true });
+  await rm(tmpRoot, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 });
 
 describe('upload limit and PDF check (F8)', () => {

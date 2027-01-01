@@ -45,7 +45,7 @@ const MAX_SESSIONS = 80;
 const MAX_SESSIONS_PER_PERSON = 10;
 
 type AgentPerson = AgentTokenRecord['owner'];
-export type DoorAgent = Pick<AgentTokenRecord, 'id' | 'owner' | 'wikis'>;
+export type DoorAgent = Pick<AgentTokenRecord, 'id' | 'owner' | 'wikis' | 'address'>;
 
 interface DoorMcpDeps {
   externalUrl: URL;
@@ -244,6 +244,10 @@ export function withWikiArgument(tool: Tool, required: boolean): Tool {
 
 function refusal(text: string): CallToolResult {
   return { content: [{ type: 'text', text }], isError: true };
+}
+
+function serverNameFor(agent: DoorAgent): string {
+  return agent.address === undefined ? MCP_SERVER_NAME : `${MCP_SERVER_NAME}-${agent.address}`;
 }
 
 function noWikiText(agent: DoorAgent): string {
@@ -491,7 +495,7 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
 
   function createSessionServer(session: Omit<DoorSession, 'server'>): McpServer {
     const server = new McpServer(
-      { name: MCP_SERVER_NAME, version: RUNTIME_VERSION },
+      { name: serverNameFor(session.agent), version: RUNTIME_VERSION },
       { capabilities: { tools: {} }, instructions: INSTRUCTIONS },
     );
     const full = session as DoorSession;

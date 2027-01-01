@@ -259,8 +259,8 @@ async function rig(
   };
 }
 
-async function connect(r: Rig, token: string, name = 'test-agent'): Promise<Client> {
-  const transport = new StreamableHTTPClientTransport(new URL(`${r.base}/mcp/github`), {
+async function connect(r: Rig, token: string, name = 'test-agent', address = ''): Promise<Client> {
+  const transport = new StreamableHTTPClientTransport(new URL(`${r.base}/mcp/github${address}`), {
     requestInit: { headers: { Authorization: `Bearer ${token}` } },
   });
   const client = new Client({ name, version: '1' });
@@ -851,5 +851,44 @@ describe('an agent limited to some wikis', () => {
     const answer = await post(r, '/auth/github/agents/wikis', cookie, `id=${id}&wikis=all`);
     expect(answer.status).toBe(404);
     expect(r.agents.store.list()[0]?.wikis).toEqual(['github-1']);
+  });
+});
+
+describe('named MCP addresses', () => {
+  it('serves each address with its own connection, wikis and server name', async () => {
+    const r = await rig();
+    const { store } = r.agents;
+    const all = store.createConnector(people.alice, 'Claude', 'c').accessToken;
+    const work = store.createConnector(people.alice, 'Claude', 'c', ['github-2'], 'work');
+    const plain = await connect(r, all);
+    const named = await connect(r, work.accessToken, 'Claude', '/work');
+    expect(textOf(await plain.callTool({ name: 'list_wikis', arguments: {} }))).toContain('team/a');
+    const listed = textOf(await named.callTool({ name: 'list_wikis', arguments: {} }));
+    expect(listed).toContain('team/b');
+    expect(listed).not.toContain('team/a');
+    expect(named.getServerVersion()?.name).toBe(`${plain.getServerVersion()?.name}-work`);
+  });
+
+  it('accepts a token only at its own address', async () => {
+    const r = await rig();
+    const { store } = r.agents;
+    const work = store.createConnector(people.alice, 'Claude', 'c', undefined, 'work').accessToken;
+    const status = async (address: string, token: string) =>
+      fetch(`${r.base}/mcp/github${address}`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${token}` },
+      });
+    for (const [address, token] of [
+      ['', work],
+      ['/private', work],
+      ['/work', r.token('alice')],
+    ] as const) {
+      const answer = await status(address, token);
+      expect(answer.status).toBe(401);
+      expect(answer.headers.get('www-authenticate')).toContain(
+        `oauth-protected-resource/mcp/github${address}"`,
+      );
+    }
+    expect((await status('/Not_A_Name', work)).status).toBe(404);
   });
 });
