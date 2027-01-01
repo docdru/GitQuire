@@ -3,6 +3,14 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { GateLogger, SessionUser } from './access-gate.ts';
 import type { AccessVerdict } from './agent-access.ts';
 import { type AgentTokenStore, cleanLabel, type IssuedConnectorTokens } from './agent-tokens.ts';
+import {
+  type AgentWikis,
+  NO_WIKI_CHOSEN,
+  readWikiChoice,
+  WIKI_CHOICE_FIELDS,
+  type WikiChoice,
+  wikiChoiceFields,
+} from './agent-wikis.ts';
 import { createClientMetadataReader, type ReadClientMetadata } from './client-metadata.ts';
 import { escapeHtml, isSameOriginRequest, readForm, redirect, sendHtml } from './http-util.ts';
 import { decodeSigned, encodeSigned, safeEqual } from './signed-cookie.ts';
@@ -15,6 +23,7 @@ const CLIENT_CACHE_MS = 10 * 60 * 1000;
 const MAX_CACHED_CLIENTS = 200;
 const MAX_CLIENT_READS_PER_MINUTE = 10;
 const MAX_REDIRECT_URIS = 10;
+const CONSENT_FIELDS = ['csrf', 'decision', ...WIKI_CHOICE_FIELDS];
 const MAX_BODY_BYTES = 16 * 1024;
 const TOKEN_AUTH_METHODS = ['none', 'client_secret_basic', 'client_secret_post'] as const;
 
@@ -31,6 +40,7 @@ export interface OAuthServerDeps {
   externalUrl: URL;
   secret: string;
   store: AgentTokenStore;
+  wikis: AgentWikis;
   log: GateLogger;
   sessionUser: (req: IncomingMessage) => SessionUser | undefined;
   checkAccess?: (login: string, id: number) => Promise<AccessVerdict>;
@@ -215,6 +225,7 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     `${AUTHORIZATION_SERVER_PATH}${mcpPath}`,
   ];
   const usedCodes = new Map<string, number>();
+  const codeWikis = new Map<string, { wikis: WikiChoice; exp: number }>();
   const clientReads = new Map<number, number[]>();
   const clientCache = new Map<string, { client: OAuthClient; until: number }>();
 
@@ -415,17 +426,27 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     return url.toString();
   }
 
-  function consentPage(
+  function connectedWikis(user: SessionUser, clientId: string): WikiChoice {
+    return deps.store
+      .list(user.id)
+      .find((record) => record.kind === 'connector' && record.clientId === clientId)?.wikis;
+  }
+
+  async function consentPage(
     res: ServerResponse,
     user: SessionUser,
     request: AuthorizeRequest,
     params: URLSearchParams,
-  ): void {
+    problem?: string,
+  ): Promise<void> {
+    const wikis = await deps.wikis.openTo(user);
+    const chosen = connectedWikis(user, request.client.clientId);
     const csrf = encodeSigned(consentSecret, {
       u: user.id,
       exp: nowSeconds() + CONSENT_SECONDS,
     });
     const hidden = [...params.entries()]
+      .filter(([key]) => !CONSENT_FIELDS.includes(key))
       .map(
         ([key, value]) =>
           `<input type="hidden" name="${escapeHtml(key)}" value="${escapeHtml(value)}">`,
@@ -434,11 +455,12 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     const host = new URL(request.redirectUri).host;
     sendHtml(
       res,
-      200,
+      problem === undefined ? 200 : 400,
       'Connect an AI app',
-      `<p><strong>${escapeHtml(request.client.name)}</strong> wants to read and edit your wikis from ${escapeHtml(deps.host.label)} on this server as <strong>@${escapeHtml(user.login)}</strong>. Its edits will be credited to you.</p>
-<p class="muted">After you allow it, you go back to <code>${escapeHtml(host)}</code>. You can revoke access any time at <a href="${escapeHtml(deps.agentsPagePath)}">AI agent access</a>.</p>
+      `${problem === undefined ? '' : `<p><strong>${escapeHtml(problem)}</strong></p>`}<p><strong>${escapeHtml(request.client.name)}</strong> wants to read and edit your wikis from ${escapeHtml(deps.host.label)} on this server as <strong>@${escapeHtml(user.login)}</strong>. Its edits will be credited to you.</p>
+<p class="muted">After you allow it, you go back to <code>${escapeHtml(host)}</code>. You can change its wikis or revoke access any time at <a href="${escapeHtml(deps.agentsPagePath)}">AI agent access</a>.</p>
 <form method="post" action="${authorizePath}">${hidden}<input type="hidden" name="csrf" value="${escapeHtml(csrf)}">
+${wikiChoiceFields(wikis, chosen, problem !== undefined || chosen !== undefined)}
 <p><button type="submit" name="decision" value="allow">Allow</button> <button type="submit" name="decision" value="deny">Cancel</button></p>
 </form>`,
     );
@@ -459,7 +481,7 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
       return;
     }
     const params = new URLSearchParams(search);
-    consentPage(res, user, await parseAuthorize(params, user.id), params);
+    await consentPage(res, user, await parseAuthorize(params, user.id), params);
   }
 
   async function authorizePost(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -478,11 +500,20 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
       throw new OAuthError(400, 'access_denied', 'This page expired. Start again from the app.');
     }
     const decision = form.get('decision');
-    form.delete('csrf');
-    form.delete('decision');
+    const choice = new URLSearchParams(form);
+    for (const name of CONSENT_FIELDS) form.delete(name);
     const request = await parseAuthorize(form, user.id);
     if (decision !== 'allow') {
       redirect(res, returnTo(request, { error: 'access_denied' }));
+      return;
+    }
+    const read = readWikiChoice(
+      choice,
+      connectedWikis(user, request.client.clientId),
+      deps.wikis.exists,
+    );
+    if (read === 'none-chosen') {
+      await consentPage(res, user, request, form, NO_WIKI_CHOSEN);
       return;
     }
     const payload: CodePayload = {
@@ -493,11 +524,18 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
       exp: nowSeconds() + CODE_SECONDS,
       j: randomId(),
     };
+    rememberWikis(payload.j, read.choice, payload.exp);
     deps.log.info(
       { login: user.login, client: request.client.name },
       '[gitquire-oauth] access approved',
     );
     redirect(res, returnTo(request, { code: encodeSigned(codeSecret, payload) }));
+  }
+
+  function rememberWikis(jti: string, wikis: WikiChoice, exp: number): void {
+    const t = nowSeconds();
+    for (const [key, entry] of codeWikis) if (entry.exp <= t) codeWikis.delete(key);
+    codeWikis.set(jti, { wikis, exp });
   }
 
   function rememberCode(jti: string, exp: number): boolean {
@@ -604,6 +642,11 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
     if (!rememberCode(code.j, code.exp)) {
       throw new OAuthError(400, 'invalid_grant', 'The code was already used.');
     }
+    const approved = codeWikis.get(code.j);
+    codeWikis.delete(code.j);
+    if (approved === undefined) {
+      throw new OAuthError(400, 'invalid_grant', 'The code is not valid or has expired.');
+    }
     await ensureStillAllowed(code.u, true);
     const owner = code.u;
     tokenResponse(
@@ -612,6 +655,7 @@ export function createOAuthServer(deps: OAuthServerDeps): OAuthServer {
         { id: owner.id, login: owner.login, name: owner.name, avatarUrl: owner.avatarUrl },
         client.name,
         client.clientId,
+        approved.wikis,
       ),
     );
   }

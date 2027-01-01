@@ -66,6 +66,27 @@ The file is not meant for readers, so the page tree, folder pages, search, link 
 graph and the broken-links list leave it out. Turn on **Hidden files** in the sidebar's **Tree view
 options** to see it in the tree, folder pages, search and the graph.
 
+## Choose which wikis an assistant can use
+
+The page where you approve an app, and the form for a new token, ask **Which wikis can it use?**
+
+- **All wikis I can open, including future ones** is how earlier versions worked, and what existing
+  connections keep.
+- **Only these** limits the connection to the wikis you tick. The assistant does not see the others:
+  they are missing from its list, and asking for one by name answers as if it did not exist. A wiki
+  you add later stays out until you tick it.
+
+To change the choice later, open the agents page and click **Change** next to the connection. It
+applies from the assistant's next call; you do not need to reconnect. When the same app connects
+again, the page starts with your earlier choice.
+
+The choice belongs to one connection. Each token has its own, so two computers with Claude Code can
+see different wikis. An app that signs in on its own, such as Claude on the web, has one connection
+per Git host and account, so all its chats and projects share one choice.
+
+The choice only narrows what you can open yourself. It applies to whole wikis, not to folders or
+pages.
+
 ## Managing access
 
 Every connected app appears on the agents page, where you can revoke it. An access token lasts an

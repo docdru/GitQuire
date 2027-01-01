@@ -98,7 +98,7 @@ describe('the front door in front of a real editor /mcp', () => {
     });
     cleanup.push(() => door.close());
     const http = createServer((req, res) => {
-      door.handle(req, res, alice).catch(() => {
+      door.handle(req, res, { id: 'agent-1', owner: alice }).catch(() => {
         if (!res.writableEnded) res.end();
       });
     });
@@ -157,7 +157,7 @@ describe('the front door in front of a real editor /mcp', () => {
     });
     cleanup.push(() => door.close());
     const http = createServer((req, res) => {
-      door.handle(req, res, alice).catch(() => {
+      door.handle(req, res, { id: 'agent-1', owner: alice }).catch(() => {
         if (!res.writableEnded) res.end();
       });
     });

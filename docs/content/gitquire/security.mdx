@@ -16,7 +16,8 @@ description: What GitQuire protects, what it trusts, and how to report a vulnera
   comment threads. GitQuire's in-app rules are conveniences on top of that.
 - **Exposure:** sign-in is always on. Every wiki address, live-editing connection and AI agent
   call goes through the front door's access check against the Git host; a wiki's own editor
-  process answers only the front door.
+  process answers only the front door. A person can limit each of their AI connections to chosen
+  wikis; the front door checks that on every call too.
 
 Please report vulnerabilities privately through
 [GitHub's private vulnerability reporting](https://github.com/docdru/GitQuire/security/advisories/new),

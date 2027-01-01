@@ -44,7 +44,7 @@ async function rig(maxSessions: number) {
     maxSessions,
   });
   server.on('request', (req, res) => {
-    void mcp.handle(req, res, alice);
+    void mcp.handle(req, res, { id: 'agent-1', owner: alice });
   });
   cleanup.push(
     () =>

@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, statSync } from 'node:fs';
+import { mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -76,7 +76,7 @@ describe('agent token store', () => {
 
   it('rotates connector tokens on refresh and keeps one grant per client', () => {
     const { store, clock } = makeStore();
-    const first = store.createConnector(ALICE, 'Claude', 'https://claude.ai/client.json');
+    const first = store.createConnector(ALICE, 'Claude', 'https://claude.ai/client.json', ['w-1']);
     expect(store.verify(first.accessToken)?.kind).toBe('connector');
     expect(store.verify(first.refreshToken)).toBeUndefined();
 
@@ -91,6 +91,29 @@ describe('agent token store', () => {
 
     store.createConnector(ALICE, 'Claude', client);
     expect(store.list(ALICE.id).filter((r) => r.kind === 'connector')).toHaveLength(1);
+  });
+
+  it('keeps the wikis of an agent, lets only its owner change them, and survives a restart', () => {
+    const { store, file } = makeStore();
+    const reopen = () => makeStore(file).store;
+    const { record, token } = store.createPersonal(ALICE, 'x', 30, ['w-1']);
+    expect(store.verify(token)?.wikis).toEqual(['w-1']);
+    expect(store.setWikis(record.id, BOB.id, undefined)).toBe(false);
+    expect(store.setWikis(record.id, ALICE.id, ['w-2'])).toBe(true);
+    expect(reopen().verify(token)?.wikis).toEqual(['w-2']);
+    expect(store.setWikis(record.id, ALICE.id, undefined)).toBe(true);
+    expect(reopen().verify(token)).toBeDefined();
+    expect(reopen().verify(token)?.wikis).toBeUndefined();
+  });
+
+  it('drops a stored agent whose wikis cannot be read instead of opening all wikis to it', () => {
+    const { store, file } = makeStore();
+    const { token } = store.createPersonal(ALICE, 'x', 30, ['w-1']);
+    writeFileSync(
+      file,
+      readFileSync(file, 'utf8').replace(/"wikis": \[[^\]]*\]/, '"wikis": "w-1"'),
+    );
+    expect(makeStore(file).store.verify(token)).toBeUndefined();
   });
 
   it('revokes everything a person holds', () => {

@@ -19,6 +19,7 @@ import {
 import { RUNTIME_VERSION } from '../../version-constants.ts';
 import type { GateLogger } from '../access-gate.ts';
 import type { AgentTokenRecord } from '../agent-tokens.ts';
+import { choiceAllows } from '../agent-wikis.ts';
 import { authoringSummary } from '../authoring-guide.ts';
 import { EDITS_DRAFT_HEADER, EDITS_HEADER } from '../drafts/model.ts';
 import { INTERNAL_REQUEST_HEADER } from '../internal-request.ts';
@@ -44,6 +45,7 @@ const MAX_SESSIONS = 80;
 const MAX_SESSIONS_PER_PERSON = 10;
 
 type AgentPerson = AgentTokenRecord['owner'];
+export type DoorAgent = Pick<AgentTokenRecord, 'id' | 'owner' | 'wikis'>;
 
 interface DoorMcpDeps {
   externalUrl: URL;
@@ -62,7 +64,7 @@ interface DoorMcpDeps {
 }
 
 export interface DoorMcp {
-  handle: (req: IncomingMessage, res: ServerResponse, person: AgentPerson) => Promise<void>;
+  handle: (req: IncomingMessage, res: ServerResponse, agent: DoorAgent) => Promise<void>;
   close: () => Promise<void>;
   sessionCount: () => { open: number; max: number };
 }
@@ -82,7 +84,7 @@ interface DoorSession {
   id?: string;
   transport: StreamableHTTPServerTransport;
   server: McpServer;
-  person: AgentPerson;
+  agent: DoorAgent;
   wikis: Map<string, Promise<WikiConnection>>;
   ttlTimer?: ReturnType<typeof setTimeout>;
 }
@@ -244,6 +246,12 @@ function refusal(text: string): CallToolResult {
   return { content: [{ type: 'text', text }], isError: true };
 }
 
+function noWikiText(agent: DoorAgent): string {
+  return agent.wikis === undefined
+    ? 'You cannot open any wiki on this server.'
+    : 'None of the wikis chosen for this connection can be opened. The person can change them on the "AI agent access" page of this server.';
+}
+
 function unknownWikiText(asked: unknown): string {
   return `There is no wiki called ${JSON.stringify(asked)} on this server. Call ${LIST_WIKIS_TOOL} for the names.`;
 }
@@ -267,10 +275,12 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
   const sessions = new Map<string, DoorSession>();
   let toolList: { at: number; tools: Tool[] } | undefined;
 
-  async function openWikis(person: AgentPerson): Promise<WikiRecord[]> {
-    const wikis = deps.table.list().filter((wiki) => wiki.state === 'on');
+  async function openWikis(agent: DoorAgent): Promise<WikiRecord[]> {
+    const wikis = deps.table
+      .list()
+      .filter((wiki) => wiki.state === 'on' && choiceAllows(agent.wikis, wiki.key));
     const decisions = await Promise.all(
-      wikis.map(async (wiki) => ({ wiki, decision: await deps.access.decide(person, wiki) })),
+      wikis.map(async (wiki) => ({ wiki, decision: await deps.access.decide(agent.owner, wiki) })),
     );
     return decisions.filter(({ decision }) => decision.open).map(({ wiki }) => wiki);
   }
@@ -285,20 +295,20 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
       ...(choice === undefined
         ? deps.defaultEdits === undefined
           ? {}
-          : { [EDITS_HEADER]: deps.defaultEdits(session.person) }
+          : { [EDITS_HEADER]: deps.defaultEdits(session.agent.owner) }
         : { [EDITS_HEADER]: choice.edits }),
       ...(choice?.edits === 'draft' && choice.draft !== undefined
         ? { [EDITS_DRAFT_HEADER]: choice.draft }
         : {}),
       [INTERNAL_REQUEST_HEADER]: deps.processes.secretOf(wiki.key) ?? '',
       [PROXIED_PRINCIPAL_HEADER]: encodeProxiedUser({
-        ...session.person,
+        ...session.agent.owner,
         ...(target.admin ? { repoAdmin: true } : {}),
       }),
       [FORWARDED_PREFIX_HEADER]: wikiPrefix(wiki),
       ...(deps.ticketFor === undefined
         ? {}
-        : { [PERSON_TICKET_HEADER]: deps.ticketFor(wiki, session.person) }),
+        : { [PERSON_TICKET_HEADER]: deps.ticketFor(wiki, session.agent.owner) }),
     };
   }
 
@@ -389,9 +399,9 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
     wiki: WikiRecord,
     asked: unknown = wikiName(wiki),
   ): Promise<{ target: WikiTarget } | { refused: string }> {
-    const decision = await deps.access.decide(session.person, wiki);
+    const decision = await deps.access.decide(session.agent.owner, wiki);
     if (!decision.open) {
-      const seesWhy = deps.seesWhy?.(session.person, wiki) ?? false;
+      const seesWhy = deps.seesWhy?.(session.agent.owner, wiki) ?? false;
       return { refused: closedText(wiki, decision, asked, seesWhy) };
     }
     let socket: string;
@@ -402,7 +412,7 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
       if (err instanceof ServerBusyError) {
         deps.events?.record(
           'busy',
-          `Answered "server busy" to an AI assistant of ${session.person.login} calling ${wikiLabel(wiki)}.`,
+          `Answered "server busy" to an AI assistant of ${session.agent.owner.login} calling ${wikiLabel(wiki)}.`,
           wiki.key,
         );
       }
@@ -437,11 +447,11 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
     }
   }
 
-  async function listWikisResult(person: AgentPerson): Promise<CallToolResult> {
-    const wikis = await openWikis(person);
+  async function listWikisResult(agent: DoorAgent): Promise<CallToolResult> {
+    const wikis = await openWikis(agent);
     const items = await Promise.all(
       wikis.map(async (wiki) => {
-        const decision = await deps.access.decide(person, wiki);
+        const decision = await deps.access.decide(agent.owner, wiki);
         return {
           wiki: wikiName(wiki),
           address: `${deps.externalUrl.origin}${wikiPrefix(wiki)}/`,
@@ -451,7 +461,7 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
     );
     const text =
       items.length === 0
-        ? 'You cannot open any wiki on this server.'
+        ? noWikiText(agent)
         : items
             .map((item) => `${item.wiki} — ${item.address}${item.admin ? ' (admin)' : ''}`)
             .join('\n');
@@ -459,13 +469,13 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
   }
 
   async function chooseWiki(
-    person: AgentPerson,
+    agent: DoorAgent,
     named: unknown,
   ): Promise<{ wiki: WikiRecord } | { refused: string }> {
     if (named === undefined || named === null || named === '') {
-      const wikis = await openWikis(person);
+      const wikis = await openWikis(agent);
       if (wikis.length === 1) return { wiki: wikis[0] };
-      if (wikis.length === 0) return { refused: 'You cannot open any wiki on this server.' };
+      if (wikis.length === 0) return { refused: noWikiText(agent) };
       const names = wikis.map((wiki) => wikiName(wiki)).join(', ');
       return {
         refused: `Name the wiki in the "${WIKI_ARGUMENT}" argument. You can open: ${names}.`,
@@ -474,7 +484,9 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
     const parsed = typeof named === 'string' ? wikiNameOf(named, deps.externalUrl) : null;
     if (parsed === null) return { refused: unknownWikiText(named) };
     const match = deps.table.byAddress(parsed.hostKey, parsed.owner, parsed.name);
-    return match === undefined ? { refused: unknownWikiText(named) } : { wiki: match.wiki };
+    return match === undefined || !choiceAllows(agent.wikis, match.wiki.key)
+      ? { refused: unknownWikiText(named) }
+      : { wiki: match.wiki };
   }
 
   function createSessionServer(session: Omit<DoorSession, 'server'>): McpServer {
@@ -484,7 +496,7 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
     );
     const full = session as DoorSession;
     server.server.setRequestHandler(ListToolsRequestSchema, async () => {
-      const wikis = await openWikis(full.person);
+      const wikis = await openWikis(full.agent);
       const tools = await wikiTools(full, wikis[0]);
       return {
         tools: [LIST_WIKIS, ...tools.map((tool) => withWikiArgument(tool, wikis.length !== 1))],
@@ -492,7 +504,7 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
     });
     server.server.setRequestHandler(CallToolRequestSchema, async (call, extra) => {
       const name = call.params.name;
-      if (name === LIST_WIKIS_TOOL) return listWikisResult(full.person);
+      if (name === LIST_WIKIS_TOOL) return listWikisResult(full.agent);
       const {
         [WIKI_ARGUMENT]: named,
         [WORKSPACE_ARGUMENT]: place,
@@ -504,7 +516,7 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
           `"${WORKSPACE_ARGUMENT}" takes "live", "draft" or "draft:<name>"; got ${JSON.stringify(place)}.`,
         );
       }
-      const chosen = await chooseWiki(full.person, named);
+      const chosen = await chooseWiki(full.agent, named);
       if ('refused' in chosen) return refusal(chosen.refused);
       const wiki = chosen.wiki;
       const open = await opened(
@@ -514,7 +526,12 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
       );
       if ('refused' in open) return refusal(open.refused);
       deps.log.info(
-        { wiki: wiki.key, login: full.person.login, tool: name, workspace: workspaceKey(choice) },
+        {
+          wiki: wiki.key,
+          login: full.agent.owner.login,
+          tool: name,
+          workspace: workspaceKey(choice),
+        },
         '[gitquire-door] agent call',
       );
       try {
@@ -568,12 +585,13 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
 
   function sessionsOf(person: AgentPerson): number {
     let count = 0;
-    for (const session of sessions.values()) if (session.person.id === person.id) count += 1;
+    for (const session of sessions.values()) if (session.agent.owner.id === person.id) count += 1;
     return count;
   }
 
   return {
-    async handle(req, res, person) {
+    async handle(req, res, agent) {
+      const person = agent.owner;
       if (req.method === 'GET') {
         writePlain(res, 405, 'This server sends no event stream; use POST.', {
           Allow: 'POST, DELETE',
@@ -588,11 +606,15 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
           writePlain(res, 404, 'MCP session not found');
           return;
         }
-        if (session.person.id !== person.id) {
+        if (session.agent.owner.id !== person.id) {
           writePlain(res, 403, 'This MCP session belongs to another user');
           return;
         }
-        session.person = person;
+        if (session.agent.id !== agent.id) {
+          writePlain(res, 404, 'MCP session not found');
+          return;
+        }
+        session.agent = agent;
         touch(sessionId, session);
         await session.transport.handleRequest(req, res);
         return;
@@ -617,13 +639,13 @@ export function createDoorMcp(deps: DoorMcpDeps): DoorMcp {
         );
         return;
       }
-      if ((await openWikis(person)).length === 0) {
-        writePlain(res, 403, 'You cannot open any wiki on this server.');
+      if ((await openWikis(agent)).length === 0) {
+        writePlain(res, 403, noWikiText(agent));
         return;
       }
       const partial: Omit<DoorSession, 'server' | 'transport'> & {
         transport?: StreamableHTTPServerTransport;
-      } = { person, wikis: new Map() };
+      } = { agent, wikis: new Map() };
       const transport = new StreamableHTTPServerTransport({
         maxRequestBodySize: MAX_BODY_BYTES,
         sessionIdGenerator: () => randomUUID(),

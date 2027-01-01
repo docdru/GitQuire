@@ -4,6 +4,7 @@ import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { type AccessSweep, type AccessVerdict, startAccessSweep } from '../agent-access.ts';
 import { AGENTS_PAGE_PATH, createAgentPages } from '../agent-pages.ts';
 import { type AgentTokenStore, createAgentTokenStore } from '../agent-tokens.ts';
+import type { AgentWikis } from '../agent-wikis.ts';
 import { bearerToken, sendJson } from '../http-util.ts';
 import { createOAuthServer, type OAuthServer } from '../oauth-server.ts';
 import type { PersonTickets } from '../people/ticket.ts';
@@ -14,7 +15,7 @@ import { type DoorHostEntry, type DoorHosts, personIdOn } from './door-hosts.ts'
 import { createDoorMcp, type DoorMcp } from './mcp.ts';
 import type { FrontDoorSettings } from './settings.ts';
 import type { WikiProcesses } from './wiki-processes.ts';
-import type { WikiRecord, WikiTable } from './wiki-table.ts';
+import { type WikiRecord, type WikiTable, wikiName } from './wiki-table.ts';
 
 export interface DoorAgentsDeps {
   settings: Pick<
@@ -122,6 +123,19 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
       reason: `[gitquire-agents] revoked agent access: the person has no wiki left on ${entry.names.label} on this server`,
     });
 
+    const wikis: AgentWikis = {
+      async openTo(person) {
+        const decided = await Promise.all(
+          table.list().map(async (wiki) => ({ wiki, decision: await access.decide(person, wiki) })),
+        );
+        return decided
+          .filter(({ decision }) => decision.open)
+          .map(({ wiki }) => ({ key: wiki.key, name: wikiName(wiki) }))
+          .sort((a, b) => a.name.localeCompare(b.name));
+      },
+      exists: (key) => table.list().some((wiki) => wiki.key === key),
+    };
+
     const hostLabel = { label: entry.names.label, signInPath: entry.paths.login };
     const pages = createAgentPages({
       config: {
@@ -131,6 +145,7 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
       },
       host: hostLabel,
       store,
+      wikis,
       log,
       sessionUser,
       connectorsEnabled: settings.mcpConnectors,
@@ -153,6 +168,7 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
           externalUrl: settings.externalUrl,
           secret: settings.sessionSecret,
           store,
+          wikis,
           log,
           sessionUser,
           checkAccess: (login, id) => verdict({ id, login }),
@@ -208,7 +224,7 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
       );
       return;
     }
-    part.mcp.handle(req, res, record.owner).catch((err: unknown) => {
+    part.mcp.handle(req, res, record).catch((err: unknown) => {
       log.error({ err }, '[gitquire-door] agent request failed');
       if (!res.headersSent) sendJson(res, 500, { error: 'mcp-failed' });
       else if (!res.writableEnded) res.end();
