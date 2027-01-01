@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { GateLogger } from './access-gate.ts';
+import { type AddressName, isAddressName } from './agent-address.ts';
 import type { WikiChoice } from './agent-wikis.ts';
 import { safeEqual } from './signed-cookie.ts';
 
@@ -27,6 +28,7 @@ export interface AgentTokenRecord {
   accessExpiresAt: number;
   refreshHash?: string;
   wikis?: string[];
+  address?: string;
 }
 
 export interface IssuedConnectorTokens {
@@ -49,7 +51,13 @@ export interface AgentTokenStore {
     label: string,
     clientId: string,
     wikis?: WikiChoice,
+    address?: AddressName,
   ) => IssuedConnectorTokens;
+  connectorOf: (
+    ownerId: number,
+    clientId: string,
+    address: AddressName,
+  ) => AgentTokenRecord | undefined;
   setWikis: (id: string, ownerId: number, wikis: WikiChoice) => boolean;
   refreshConnector: (refreshToken: string, clientId: string) => IssuedConnectorTokens | undefined;
   verify: (accessToken: string) => AgentTokenRecord | undefined;
@@ -132,6 +140,7 @@ function isRecord(value: unknown): value is AgentTokenRecord {
     (v.refreshHash === undefined || typeof v.refreshHash === 'string') &&
     (v.clientId === undefined || typeof v.clientId === 'string') &&
     (v.lastUsedAt === undefined || typeof v.lastUsedAt === 'number') &&
+    (v.address === undefined || isAddressName(v.address)) &&
     (v.wikis === undefined ||
       (Array.isArray(v.wikis) && v.wikis.every((key) => typeof key === 'string')))
   );
@@ -263,10 +272,10 @@ export function createAgentTokenStore(deps: AgentTokenStoreDeps): AgentTokenStor
       return { record, token: `gqa_${record.id}_${secret}` };
     },
 
-    createConnector(owner, label, clientId, wikis) {
+    createConnector(owner, label, clientId, wikis, address) {
       dropExpired();
       for (const old of ownedBy(owner.id, 'connector')) {
-        if (old.clientId === clientId) tokens.delete(old.id);
+        if (old.clientId === clientId && old.address === address) tokens.delete(old.id);
       }
       const existing = ownedBy(owner.id, 'connector');
       const excess = Math.max(0, existing.length - MAX_CONNECTORS_PER_USER + 1);
@@ -282,6 +291,7 @@ export function createAgentTokenStore(deps: AgentTokenStoreDeps): AgentTokenStor
         expiresAt: t + connectorLifetimeMs,
         accessHash: '',
         accessExpiresAt: t,
+        ...(address === undefined ? {} : { address }),
         ...(wikis === undefined ? {} : { wikis: [...wikis] }),
       };
       tokens.set(record.id, record);
@@ -292,6 +302,13 @@ export function createAgentTokenStore(deps: AgentTokenStoreDeps): AgentTokenStor
         '[gitquire-agents] connector authorized',
       );
       return issued;
+    },
+
+    connectorOf(ownerId, clientId, address) {
+      return ownedBy(ownerId, 'connector').find(
+        (record) =>
+          record.clientId === clientId && record.address === address && record.expiresAt > now(),
+      );
     },
 
     setWikis(id, ownerId, wikis) {

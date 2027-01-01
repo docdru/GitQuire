@@ -222,7 +222,8 @@ The draft UI is in `packages/app/src/components/gitquire-drafts`, its API client
 AI assistants connect to the front door at `/mcp/<host>` (`front-door/agents.ts`), with an agent
 token made on the agents page (`packages/server/src/gitquire/agent-tokens.ts`) or through OAuth for
 connector clients (`oauth-server.ts`). The token acts as the person who made it,
-in all their wikis or only in those they chose for it (`agent-wikis.ts`).
+in all their wikis or only in those they chose for it (`agent-wikis.ts`). A connector can have its own
+named address, `/mcp/<host>/<name>` (`agent-address.ts`); its token works only there.
 
 `front-door/mcp.ts` is one MCP server for all wikis of that host: it adds `list_wikis` and a `wiki`
 argument to every tool, checks access, makes sure the wiki process runs, and forwards the call to
