@@ -316,7 +316,7 @@ export async function startFrontDoor(
   const tickets = createPersonTickets();
   const people = createPeopleStore(frontDoorPeopleRoot(settings.dataDir));
   const personKeys = personKeyStore(people, derivePeopleKeySecret(settings.sessionSecret));
-  const chatData = personChatData(people, personKeys);
+  const chatData = personChatData(people, personKeys, { sharedKey: settings.sharedAiKey });
   const usagePurge = setInterval(
     () => {
       try {

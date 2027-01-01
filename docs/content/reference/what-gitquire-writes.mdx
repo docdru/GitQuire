@@ -97,7 +97,7 @@ can read it through `exec` or the document tools.
 | --- | --- | --- |
 | Git pushes and pulls, pull requests | Sync and drafts, with the wiki's limited token | The wiki's Git host (GitHub or Forgejo) |
 | Sign-in and access checks | When someone signs in, and every few minutes while they use a wiki | The Git host |
-| AI chat messages, with the page text the assistant reads | Only when a person who added their own key chats | `api.anthropic.com` or `api.mistral.ai`, or the gateway set in `GITQUIRE_ANTHROPIC_BASE_URL` / `GITQUIRE_MISTRAL_BASE_URL` |
+| AI chat messages, with the page text the assistant reads | Only when a person chats, with their own key or the server's shared one | `api.anthropic.com` or `api.mistral.ai`, or the gateway set in `GITQUIRE_ANTHROPIC_BASE_URL` / `GITQUIRE_MISTRAL_BASE_URL`; for its models, the AI server in `GITQUIRE_AI_SERVER_URL` |
 | Mention emails and team chat messages | Only when mail or a chat webhook is configured | Your mail server, your team chat |
 
 GitQuire sends no telemetry, update checks or bug reports anywhere.

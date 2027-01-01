@@ -164,6 +164,50 @@ describe('ChatPanel', () => {
     });
   });
 
+  test('with the key of the server, a key problem is for whoever runs it', async () => {
+    const shared: ChatOverview = {
+      ...overview({}),
+      providers: [
+        {
+          id: 'custom',
+          label: 'Team AI',
+          models: [{ id: 'org/small:4b', label: 'Small' }],
+          defaultModel: 'org/small:4b',
+          key: { configured: true, hint: null, savedAt: null, shared: true },
+        },
+      ],
+    };
+    const events = (code: string) =>
+      [
+        { type: 'error', code, message: 'Details.' },
+        { type: 'done', stopped: 'error' },
+      ]
+        .map((event) => JSON.stringify(event))
+        .join('\n');
+    const codes = ['invalid-key', 'no-tool-calls'];
+    stubFetch((url) => {
+      if (url === '/api/gitquire/chat') return json(shared);
+      if (url === '/api/gitquire/chat/chats') return json({ chats: [] });
+      if (url.endsWith('/messages')) return new Response(`${events(codes.shift() ?? '')}\n`);
+      return undefined;
+    });
+    render(<ChatPanel />);
+    const input = await screen.findByRole('textbox', { name: 'Message' });
+    expect(screen.getByTestId('ai-chat-usage').textContent).toBe('Team AI');
+    fireEvent.change(input, { target: { value: 'Hi' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(await screen.findByText(/Tell whoever runs the server/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Open settings' })).toBeNull();
+    fireEvent.change(input, { target: { value: 'Again' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(await screen.findByText(/cannot use the wiki tools/)).toBeTruthy();
+    const sent = requests.find((request) => request.url.endsWith('/messages'));
+    expect(JSON.parse(String(sent?.init?.body))).toMatchObject({
+      provider: 'custom',
+      model: 'org/small:4b',
+    });
+  });
+
   test('sends where the edits of this chat go when drafts are on', async () => {
     const stream = [
       { type: 'chat', id: 'abcdefghijklmnop', title: 'Fix', provider: 'claude', model: 'm' },

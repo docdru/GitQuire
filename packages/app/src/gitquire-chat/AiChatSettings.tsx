@@ -21,6 +21,24 @@ import {
 } from '@/lib/gitquire/chat-api';
 import { notifyChatKeysChanged } from './chat-keys-events';
 
+function SharedProvider({ provider }: { provider: ChatProviderInfo }) {
+  const { t } = useLingui();
+  return (
+    <div className="space-y-3 rounded-lg border p-4" data-testid={`ai-chat-key-${provider.id}`}>
+      <div className="flex flex-wrap items-center gap-2">
+        <KeyRound aria-hidden="true" className="size-4 text-muted-foreground" />
+        <span className="font-medium text-sm">{provider.label}</span>
+        <Badge variant="secondary">{t`Ready to use`}</Badge>
+      </div>
+      <p className="text-muted-foreground text-sm">
+        <Trans>
+          Set up by whoever runs this server, for everyone here. You need no key of your own.
+        </Trans>
+      </p>
+    </div>
+  );
+}
+
 function ProviderKey({
   provider,
   onChange,
@@ -128,20 +146,26 @@ function ProviderKey({
           {error}
         </p>
       ) : null}
-      <div className="flex flex-wrap gap-2">
-        <Button asChild variant="outline" size="sm" className="gap-1">
-          <a href={provider.keyUrl} target="_blank" rel="noreferrer">
-            {t`Get an API key`}
-            <ExternalLink aria-hidden="true" className="size-3.5" />
-          </a>
-        </Button>
-        <Button asChild variant="outline" size="sm" className="gap-1">
-          <a href={provider.limitsUrl} target="_blank" rel="noreferrer">
-            {t`Set a spending limit`}
-            <ExternalLink aria-hidden="true" className="size-3.5" />
-          </a>
-        </Button>
-      </div>
+      {provider.keyUrl === undefined || provider.limitsUrl === undefined ? (
+        <p className="text-muted-foreground text-sm">
+          <Trans>This AI server was set up by whoever runs the wiki. Ask them for a key.</Trans>
+        </p>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline" size="sm" className="gap-1">
+            <a href={provider.keyUrl} target="_blank" rel="noreferrer">
+              {t`Get an API key`}
+              <ExternalLink aria-hidden="true" className="size-3.5" />
+            </a>
+          </Button>
+          <Button asChild variant="outline" size="sm" className="gap-1">
+            <a href={provider.limitsUrl} target="_blank" rel="noreferrer">
+              {t`Set a spending limit`}
+              <ExternalLink aria-hidden="true" className="size-3.5" />
+            </a>
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
@@ -317,24 +341,28 @@ export function AiChatSettings() {
       ) : (
         <>
           <div className="space-y-4">
-            {overview.providers.map((provider) => (
-              <ProviderKey
-                key={provider.id}
-                provider={provider}
-                onChange={(key) =>
-                  setOverview((current) =>
-                    current === null
-                      ? current
-                      : {
-                          ...current,
-                          providers: current.providers.map((entry) =>
-                            entry.id === provider.id ? { ...entry, key } : entry,
-                          ),
-                        },
-                  )
-                }
-              />
-            ))}
+            {overview.providers.map((provider) =>
+              provider.key.shared ? (
+                <SharedProvider key={provider.id} provider={provider} />
+              ) : (
+                <ProviderKey
+                  key={provider.id}
+                  provider={provider}
+                  onChange={(key) =>
+                    setOverview((current) =>
+                      current === null
+                        ? current
+                        : {
+                            ...current,
+                            providers: current.providers.map((entry) =>
+                              entry.id === provider.id ? { ...entry, key } : entry,
+                            ),
+                          },
+                    )
+                  }
+                />
+              ),
+            )}
           </div>
           <UsageHistory />
           <p className="text-muted-foreground text-sm">

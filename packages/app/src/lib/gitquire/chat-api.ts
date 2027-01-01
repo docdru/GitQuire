@@ -1,11 +1,16 @@
-export type ChatProvider = 'claude' | 'mistral';
+const CHAT_PROVIDERS = ['claude', 'mistral', 'custom'] as const;
+export type ChatProvider = (typeof CHAT_PROVIDERS)[number];
+
+export function isChatProvider(value: unknown): value is ChatProvider {
+  return (CHAT_PROVIDERS as readonly unknown[]).includes(value);
+}
 
 type ModelTier = 'balanced' | 'capable' | 'fast';
 
 interface ChatModel {
   id: string;
   label: string;
-  tier: ModelTier;
+  tier?: ModelTier;
 }
 
 export interface ChatKeyInfo {
@@ -13,6 +18,7 @@ export interface ChatKeyInfo {
   hint: string | null;
   savedAt: string | null;
   unreadable?: boolean;
+  shared?: boolean;
 }
 
 export interface ChatProviderInfo {
@@ -20,8 +26,8 @@ export interface ChatProviderInfo {
   label: string;
   models: ChatModel[];
   defaultModel: string;
-  keyUrl: string;
-  limitsUrl: string;
+  keyUrl?: string;
+  limitsUrl?: string;
   key: ChatKeyInfo;
 }
 

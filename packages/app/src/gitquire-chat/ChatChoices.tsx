@@ -10,7 +10,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import type { ChatOverview } from '@/lib/gitquire/chat-api';
+import { type ChatOverview, isChatProvider } from '@/lib/gitquire/chat-api';
 import { useChatEdits } from '@/lib/gitquire/chat-edit-target';
 import { chooseChatModel, pickSelection, useChosenChatModel } from '@/lib/gitquire/chat-model';
 import { cn } from '@/lib/utils';
@@ -67,7 +67,7 @@ export function ChatModelSelect({
       value={`${selection.provider}:${selection.model}`}
       onValueChange={(value) => {
         const [provider, ...rest] = value.split(':');
-        if (provider !== 'claude' && provider !== 'mistral') return;
+        if (!isChatProvider(provider)) return;
         chooseChatModel({ provider, model: rest.join(':') });
       }}
       disabled={disabled}
@@ -86,14 +86,16 @@ export function ChatModelSelect({
             {provider.models.map((model) => (
               <SelectItem key={model.id} value={`${provider.id}:${model.id}`}>
                 {model.label}
-                <span className="ms-1 text-muted-foreground">
-                  ·{' '}
-                  {model.tier === 'capable'
-                    ? t`Most capable, costs more`
-                    : model.tier === 'fast'
-                      ? t`Fastest, cheapest`
-                      : t`Balanced`}
-                </span>
+                {model.tier === undefined ? null : (
+                  <span className="ms-1 text-muted-foreground">
+                    ·{' '}
+                    {model.tier === 'capable'
+                      ? t`Most capable, costs more`
+                      : model.tier === 'fast'
+                        ? t`Fastest, cheapest`
+                        : t`Balanced`}
+                  </span>
+                )}
               </SelectItem>
             ))}
           </SelectGroup>

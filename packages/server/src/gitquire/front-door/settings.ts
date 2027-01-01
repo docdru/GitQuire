@@ -1,5 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import {
+  AiServerConfigError,
+  aiServerFromEnv,
+  type SharedAiKey,
+  sharedAiKeyFromEnv,
+} from '../chat/ai-server.ts';
 import { ChatWebhookHostsError, chatWebhookHosts } from '../chat-webhook-hosts.ts';
 import { HostListError, type HostSettings, hostKeys, hostList } from './hosts.ts';
 import { refuseOldSettings, refuseTrailingComments } from './old-settings.ts';
@@ -42,6 +48,7 @@ export interface FrontDoorSettings {
   wikiIdleMs: number;
   wikisKeptAwake: number;
   hosts: readonly HostSettings[];
+  sharedAiKey?: SharedAiKey;
 }
 
 const MIN_SESSION_SECRET_LENGTH = 32;
@@ -76,6 +83,7 @@ const SECRETS_ALSO_AS_FILES = [
   'GITQUIRE_SESSION_SECRET',
   'GITQUIRE_SMTP_URL',
   'GITQUIRE_CHAT_WEBHOOK_URL',
+  'GITQUIRE_AI_SERVER_KEY',
 ] as const;
 
 export function withSecretFiles(
@@ -134,6 +142,14 @@ export function resolveFrontDoorSettings(
     chatWebhookHosts(env);
   } catch (err) {
     if (err instanceof ChatWebhookHostsError) throw new FrontDoorConfigError(err.message);
+    throw err;
+  }
+  let sharedAiKey: SharedAiKey | undefined;
+  try {
+    aiServerFromEnv(env);
+    sharedAiKey = sharedAiKeyFromEnv(env);
+  } catch (err) {
+    if (err instanceof AiServerConfigError) throw new FrontDoorConfigError(err.message);
     throw err;
   }
   let externalUrl: URL | undefined;
@@ -205,5 +221,6 @@ export function resolveFrontDoorSettings(
     wikiIdleMs: Math.round(wikiIdleMinutes * 60 * 1000),
     wikisKeptAwake,
     hosts: listed.hosts,
+    ...(sharedAiKey === undefined ? {} : { sharedAiKey }),
   };
 }

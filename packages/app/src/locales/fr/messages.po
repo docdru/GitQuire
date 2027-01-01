@@ -5394,6 +5394,9 @@ msgstr "Lecture de l'arbre de travail"
 msgid "Ready for review"
 msgstr ""
 
+msgid "Ready to use"
+msgstr ""
+
 msgid "Ready?"
 msgstr ""
 
@@ -6041,6 +6044,9 @@ msgstr ""
 
 msgid "Set it up on its own page under Plugins."
 msgstr "Configurez-le sur sa propre page sous Plugins."
+
+msgid "Set up by whoever runs this server, for everyone here. You need no key of your own."
+msgstr ""
 
 msgid "Set where pasted and dropped files are stored."
 msgstr "Définissez où sont stockés les fichiers collés et déposés."
@@ -6714,6 +6720,9 @@ msgstr ""
 msgid "The key could not be saved."
 msgstr ""
 
+msgid "The key this server provides does not work. Tell whoever runs the server."
+msgstr ""
+
 msgid "The language GitQuire speaks; System follows your operating system. Your own notes stay in the language you wrote them in."
 msgstr "La langue que parle GitQuire ; Système suit celle de votre système d’exploitation. Vos notes restent dans la langue dans laquelle vous les avez écrites."
 
@@ -6894,6 +6903,9 @@ msgstr "Cet agent ne propose pas de commandes slash"
 msgid "This agent hasn't announced its commands yet"
 msgstr "Cet agent n'a pas encore annoncé ses commandes"
 
+msgid "This AI server was set up by whoever runs the wiki. Ask them for a key."
+msgstr ""
+
 msgid "This chat is too long for the model. Start a new chat (+) to go on."
 msgstr ""
 
@@ -6970,6 +6982,9 @@ msgid "This list may be out of date."
 msgstr "Cette liste n'est peut-être pas à jour."
 
 msgid "This mode comes from the project's Shared default below. Pick a mode to set one for this server."
+msgstr ""
+
+msgid "This model cannot use the wiki tools. Choose another one."
 msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
@@ -7162,6 +7177,9 @@ msgid "Toggles the pattern {0}/**"
 msgstr "Active ou désactive le motif {0}/**"
 
 msgid "Tokens and connected apps"
+msgstr ""
+
+msgid "Tokens sent and received in this chat"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"

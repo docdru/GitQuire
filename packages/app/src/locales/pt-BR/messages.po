@@ -5390,6 +5390,9 @@ msgstr "Lendo a árvore de trabalho"
 msgid "Ready for review"
 msgstr ""
 
+msgid "Ready to use"
+msgstr ""
+
 msgid "Ready?"
 msgstr ""
 
@@ -6037,6 +6040,9 @@ msgstr ""
 
 msgid "Set it up on its own page under Plugins."
 msgstr "Configure na página própria dele, em Plugins."
+
+msgid "Set up by whoever runs this server, for everyone here. You need no key of your own."
+msgstr ""
 
 msgid "Set where pasted and dropped files are stored."
 msgstr "Defina onde os arquivos colados e soltos ficam guardados."
@@ -6710,6 +6716,9 @@ msgstr ""
 msgid "The key could not be saved."
 msgstr ""
 
+msgid "The key this server provides does not work. Tell whoever runs the server."
+msgstr ""
+
 msgid "The language GitQuire speaks; System follows your operating system. Your own notes stay in the language you wrote them in."
 msgstr "O idioma que o GitQuire fala; Sistema acompanha o do seu sistema operacional. Suas anotações continuam no idioma em que você as escreveu."
 
@@ -6890,6 +6899,9 @@ msgstr "Este agente não oferece comandos de barra"
 msgid "This agent hasn't announced its commands yet"
 msgstr "Este agente ainda não anunciou seus comandos"
 
+msgid "This AI server was set up by whoever runs the wiki. Ask them for a key."
+msgstr ""
+
 msgid "This chat is too long for the model. Start a new chat (+) to go on."
 msgstr ""
 
@@ -6966,6 +6978,9 @@ msgid "This list may be out of date."
 msgstr "Esta lista pode estar desatualizada."
 
 msgid "This mode comes from the project's Shared default below. Pick a mode to set one for this server."
+msgstr ""
+
+msgid "This model cannot use the wiki tools. Choose another one."
 msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
@@ -7158,6 +7173,9 @@ msgid "Toggles the pattern {0}/**"
 msgstr "Alterna o padrão {0}/**"
 
 msgid "Tokens and connected apps"
+msgstr ""
+
+msgid "Tokens sent and received in this chat"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"

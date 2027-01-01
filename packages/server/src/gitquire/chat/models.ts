@@ -1,4 +1,6 @@
-export const CHAT_PROVIDERS = ['claude', 'mistral'] as const;
+import type { AiServer } from './ai-server.ts';
+
+export const CHAT_PROVIDERS = ['claude', 'mistral', 'custom'] as const;
 export type ChatProvider = (typeof CHAT_PROVIDERS)[number];
 
 type ModelTier = 'balanced' | 'capable' | 'fast';
@@ -6,18 +8,18 @@ type ModelTier = 'balanced' | 'capable' | 'fast';
 interface ChatModel {
   id: string;
   label: string;
-  tier: ModelTier;
+  tier?: ModelTier;
 }
 
 export interface ProviderInfo {
   label: string;
   models: readonly ChatModel[];
   defaultModel: string;
-  keyUrl: string;
-  limitsUrl: string;
+  keyUrl?: string;
+  limitsUrl?: string;
 }
 
-export const PROVIDER_INFO: Record<ChatProvider, ProviderInfo> = {
+const BUILT_IN: Record<Exclude<ChatProvider, 'custom'>, ProviderInfo> = {
   claude: {
     label: 'Claude (Anthropic)',
     models: [
@@ -46,8 +48,17 @@ export function isChatProvider(value: unknown): value is ChatProvider {
   return typeof value === 'string' && (CHAT_PROVIDERS as readonly string[]).includes(value);
 }
 
-export function resolveModel(provider: ChatProvider, requested: unknown): string {
-  const info = PROVIDER_INFO[provider];
+export function providerInfo(
+  provider: ChatProvider,
+  aiServer: AiServer | undefined,
+): ProviderInfo | undefined {
+  if (provider !== 'custom') return BUILT_IN[provider];
+  const first = aiServer?.models[0];
+  if (aiServer === undefined || first === undefined) return undefined;
+  return { label: aiServer.label, models: aiServer.models, defaultModel: first.id };
+}
+
+export function resolveModel(info: ProviderInfo, requested: unknown): string {
   if (typeof requested === 'string' && info.models.some((model) => model.id === requested)) {
     return requested;
   }

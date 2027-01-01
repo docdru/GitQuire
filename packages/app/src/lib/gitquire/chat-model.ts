@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import type { ChatOverview, ChatProvider } from './chat-api';
+import { type ChatOverview, type ChatProvider, isChatProvider } from './chat-api';
 
 const MODEL_STORAGE_KEY = 'gitquire.aiChat.model';
 
@@ -12,7 +12,7 @@ function parse(raw: string | null): ChatModelChoice | null {
   if (raw === null) return null;
   try {
     const parsed = JSON.parse(raw) as ChatModelChoice;
-    return parsed.provider === 'claude' || parsed.provider === 'mistral' ? parsed : null;
+    return isChatProvider(parsed.provider) ? parsed : null;
   } catch {
     return null;
   }

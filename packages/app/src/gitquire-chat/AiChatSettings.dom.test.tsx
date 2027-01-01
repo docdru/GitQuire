@@ -23,11 +23,11 @@ function json(body: unknown): Response {
   return new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } });
 }
 
-function stub(usage: ChatUsageReport) {
+function stub(usage: ChatUsageReport, shown: ChatOverview = overview) {
   vi.stubGlobal(
     'fetch',
     vi.fn(async (url: string) => {
-      if (url === '/api/gitquire/chat') return json(overview);
+      if (url === '/api/gitquire/chat') return json(shown);
       if (url === '/api/gitquire/chat/usage') return json(usage);
       return new Response('{}', { status: 404 });
     }),
@@ -37,6 +37,43 @@ function stub(usage: ChatUsageReport) {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+});
+
+describe('the AI server of this wiki server', () => {
+  const noUsage = {
+    retentionDays: 90,
+    total: { inputTokens: 0, outputTokens: 0 },
+    days: [],
+    chats: [],
+  };
+  const custom = (key: ChatOverview['providers'][number]['key']): ChatOverview => ({
+    ...overview,
+    providers: [
+      {
+        id: 'custom',
+        label: 'Team AI',
+        models: [{ id: 'small', label: 'Small' }],
+        defaultModel: 'small',
+        key,
+      },
+    ],
+  });
+
+  test('asks for no key when the server provides it', async () => {
+    stub(noUsage, custom({ configured: true, hint: null, savedAt: null, shared: true }));
+    render(<AiChatSettings />);
+    expect(await screen.findByText('Ready to use')).toBeTruthy();
+    expect(screen.queryByLabelText('API key')).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Get an API key' })).toBeNull();
+  });
+
+  test('takes a key otherwise, and says who to ask for it', async () => {
+    stub(noUsage, custom({ configured: false, hint: null, savedAt: null }));
+    render(<AiChatSettings />);
+    expect(await screen.findByLabelText('API key')).toBeTruthy();
+    expect(screen.getByText(/Ask them for a key/)).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Get an API key' })).toBeNull();
+  });
 });
 
 describe('token usage in Settings → AI chat', () => {

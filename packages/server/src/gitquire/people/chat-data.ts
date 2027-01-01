@@ -1,10 +1,12 @@
 import { join } from 'node:path';
+import type { SharedAiKey } from '../chat/ai-server.ts';
 import { CHAT_RETENTION_DAYS } from '../chat/history.ts';
 import {
   createSealedKeyStore,
   InvalidApiKeyError,
   normalizeApiKey,
   type SealedKeyStore,
+  type StoredKeyInfo,
 } from '../chat/key-store.ts';
 import { isChatProvider } from '../chat/models.ts';
 import { cutoffDay, type UsageEntry, usageEntryOf, usageReport, withUsage } from '../chat/usage.ts';
@@ -28,6 +30,13 @@ function parseUsage(raw: unknown): PersonUsageEntry[] {
   return out;
 }
 
+const SHARED_KEY_INFO: StoredKeyInfo = {
+  configured: true,
+  hint: null,
+  savedAt: null,
+  shared: true,
+};
+
 const MAX_USAGE_ENTRIES = 5000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -47,9 +56,10 @@ export interface PersonChatData {
 export function personChatData(
   store: PeopleStore,
   keys: SealedKeyStore,
-  options: { retentionDays?: number; now?: () => Date } = {},
+  options: { retentionDays?: number; now?: () => Date; sharedKey?: SharedAiKey } = {},
 ): PersonChatData {
   const retention = options.retentionDays ?? CHAT_RETENTION_DAYS;
+  const { sharedKey } = options;
   const now = options.now ?? (() => new Date());
 
   function addUsage(person: string, wiki: string, entry: UsageEntry, at: Date): void {
@@ -73,12 +83,21 @@ export function personChatData(
   function answer(question: PersonQuestion): PersonAnswer {
     const { person, wikiKey, method, path, body } = question;
     if (path === 'ai-keys' && method === 'GET') {
-      return { status: 200, body: keys.info(person) };
+      const own = keys.info(person);
+      return {
+        status: 200,
+        body: sharedKey === undefined ? own : { ...own, custom: SHARED_KEY_INFO },
+      };
     }
     const keyPath = /^ai-keys\/([a-z]+)$/.exec(path);
     if (keyPath !== null) {
       const provider = keyPath[1];
       if (!isChatProvider(provider)) return { status: 400, body: { error: 'invalid-provider' } };
+      if (provider === 'custom' && sharedKey !== undefined) {
+        return method === 'GET'
+          ? { status: 200, body: { key: sharedKey.kind === 'key' ? sharedKey.key : '' } }
+          : { status: 409, body: { error: 'key-shared' } };
+      }
       if (method === 'GET')
         return { status: 200, body: { key: keys.get(person, provider) ?? null } };
       if (method === 'DELETE') {
