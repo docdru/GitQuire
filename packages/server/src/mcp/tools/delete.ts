@@ -18,6 +18,7 @@ import {
   textPlusStructured,
   textResult,
 } from './shared.ts';
+import { targetPaths } from './target-paths.ts';
 import { exactlyOneTargetError, resolveTemplatePath } from './verb-schemas.ts';
 
 const BASE_DESCRIPTION = [
@@ -171,10 +172,7 @@ export function register(server: ServerInstance, deps: DeleteDeps): void {
       const { cwd, url } = context;
 
       const folderPath = typeof args.folder === 'object' ? args.folder.path : args.folder;
-      const documentArg =
-        args.document && typeof args.document === 'object' && !Array.isArray(args.document)
-          ? args.document.path
-          : args.document;
+      const documentArg = args.document === undefined ? undefined : targetPaths(args.document);
 
       const teaching = exactlyOneTargetError(args as Record<string, unknown>, [
         'document',
