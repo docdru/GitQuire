@@ -108,7 +108,7 @@ export function bearerToken(req: IncomingMessage): string | undefined {
 
 const MAX_FORM_BYTES = 16 * 1024;
 
-export async function readForm(req: IncomingMessage): Promise<URLSearchParams> {
+async function readSmallBody(req: IncomingMessage): Promise<string> {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of req) {
@@ -117,7 +117,25 @@ export async function readForm(req: IncomingMessage): Promise<URLSearchParams> {
     if (size > MAX_FORM_BYTES) throw new Error('form-too-large');
     chunks.push(buffer);
   }
-  return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+export async function readForm(req: IncomingMessage): Promise<URLSearchParams> {
+  return new URLSearchParams(await readSmallBody(req));
+}
+
+export async function readJsonObject(
+  req: IncomingMessage,
+): Promise<Record<string, unknown> | undefined> {
+  const text = await readSmallBody(req);
+  try {
+    const parsed: unknown = JSON.parse(text);
+    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export function isSameOriginRequest(req: IncomingMessage, externalUrl: URL): boolean {

@@ -443,6 +443,12 @@ msgstr "{mins, plural, one {# মিনিট আগে} other {# মিনি�
 msgid "{minutes}m ago"
 msgstr "{minutes} মিনিট আগে"
 
+msgid "{missing, plural, one {# more wiki is chosen but not available now. It stays chosen.} other {# more wikis are chosen but not available now. They stay chosen.}}"
+msgstr ""
+
+msgid "{missing, plural, one {# not available now} other {# not available now}}"
+msgstr ""
+
 msgid "{moreDecisions, plural, one {# more decision} other {# more decisions}}"
 msgstr ""
 
@@ -990,6 +996,12 @@ msgstr "সব ট্যাগ"
 msgid "All wikis"
 msgstr "সব উইকি"
 
+msgid "All wikis I can open, including future ones"
+msgstr ""
+
+msgid "All wikis, including future ones"
+msgstr ""
+
 msgid "Allowed element values (empty = any)"
 msgstr "অনুমোদিত উপাদান মান (খালি = যেকোনো)"
 
@@ -1401,6 +1413,12 @@ msgstr "পরিবর্তন করুন"
 msgid "Change folder icon"
 msgstr "ফোল্ডারের আইকন পরিবর্তন করুন"
 
+msgid "Change the wikis of {label}"
+msgstr ""
+
+msgid "Change wikis"
+msgstr ""
+
 msgid "Changed"
 msgstr "পরিবর্তিত"
 
@@ -1737,6 +1755,9 @@ msgstr "GitHub যুক্ত করুন"
 msgid "Connect to GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server-এর সঙ্গে যুক্ত করুন"
 
+msgid "Connected app"
+msgstr ""
+
 msgid "Connected as @{login}"
 msgstr "@{login} হিসেবে যুক্ত"
 
@@ -1766,6 +1787,9 @@ msgstr "সংযোগ ত্রুটি — আবার চেষ্টা �
 
 msgid "Connection lost — keep this tab open, your edits will sync when reconnected"
 msgstr "সংযোগ হারিয়েছে — এই ট্যাব খোলা রাখুন, পুনরায় যুক্ত হলে আপনার সম্পাদনা সিঙ্ক হবে"
+
+msgid "Connection name (optional)"
+msgstr ""
 
 msgid "Connector"
 msgstr ""
@@ -1935,6 +1959,9 @@ msgstr ""
 msgid "Couldn't change the thread."
 msgstr "থ্রেডটি বদলানো যায়নি।"
 
+msgid "Couldn't change the wikis. Try again."
+msgstr ""
+
 msgid "Couldn't confirm the address."
 msgstr ""
 
@@ -2061,6 +2088,9 @@ msgstr "{0} পুনরুদ্ধার করা যায়নি। ও�
 msgid "Couldn’t restore {0}. Try again."
 msgstr "{0} পুনরুদ্ধার করা যায়নি। আবার চেষ্টা করুন।"
 
+msgid "Couldn't revoke the connection. Try again."
+msgstr ""
+
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "পরিবর্তনগুলি সংরক্ষণ করা যায়নি। একটি রং আবার সম্পাদনা করে দেখুন।"
 
@@ -2150,6 +2180,9 @@ msgstr "বর্তমান নথি বা ফোল্ডারের প�
 
 msgid "Create a new list item from the current list item."
 msgstr "বর্তমান তালিকা আইটেম থেকে একটি নতুন তালিকা আইটেম তৈরি করুন।"
+
+msgid "Create a token"
+msgstr ""
 
 msgid "Create and open"
 msgstr ""
@@ -2534,6 +2567,9 @@ msgstr "যেমন server.ts"
 
 msgid "Each {open} needs a matching {close}."
 msgstr "প্রতিটি {open}-এর জন্য একটি মিলে যাওয়া {close} দরকার।"
+
+msgid "Each connection uses only the wikis you allow. You choose them when you approve it, and a change here applies right away."
+msgstr ""
 
 msgid "Each push is one commit to your remote."
 msgstr "প্রতিটি পুশ আপনার রিমোটে একটি কমিট।"
@@ -3187,6 +3223,9 @@ msgstr "পাদটীকা"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "for example: work"
+msgstr ""
+
 msgid "Format"
 msgstr ""
 
@@ -3671,6 +3710,9 @@ msgstr "অবৈধ প্যাচ পেলোড"
 msgid "Invalid YAML"
 msgstr "অবৈধ YAML"
 
+msgid "It can no longer reach your wikis. To use it again, connect it again."
+msgstr ""
+
 msgid "Italic"
 msgstr "তির্যক"
 
@@ -3741,6 +3783,9 @@ msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill i
 msgstr ""
 
 msgid "Last post on {0}: {1}"
+msgstr ""
+
+msgid "last used {lastUsed}"
 msgstr ""
 
 msgid "Later"
@@ -4292,6 +4337,9 @@ msgstr "নেটওয়ার্ক ত্রুটি — অনুগ্র
 msgid "network error (is `{cliCommand} start` running?)"
 msgstr "নেটওয়ার্ক ত্রুটি (`{cliCommand} start` কি চলছে?)"
 
+msgid "never used"
+msgstr ""
+
 msgid "New"
 msgstr "নতুন"
 
@@ -4688,6 +4736,9 @@ msgstr ""
 msgid "Nothing here."
 msgstr ""
 
+msgid "Nothing is connected yet."
+msgstr ""
+
 msgid "Nothing matches the filter."
 msgstr ""
 
@@ -4759,6 +4810,9 @@ msgstr ""
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "কেবল বর্তমান নথিটিই <0>#{tag}</0> ব্যবহার করে।"
+
+msgid "Only these"
+msgstr ""
 
 msgid "Only wiki admins can change these settings."
 msgstr ""
@@ -5785,6 +5839,15 @@ msgstr "পর্যালোচনা থ্রেড · {openCount}টি খ�
 
 msgid "Reviewers"
 msgstr "পর্যালোচক"
+
+msgid "Revoke"
+msgstr ""
+
+msgid "Revoke {label}"
+msgstr ""
+
+msgid "Revoke access"
+msgstr ""
 
 msgid "Role"
 msgstr "ভূমিকা"
@@ -7175,6 +7238,9 @@ msgstr "শিরোনামের শৈলী"
 msgid "To do"
 msgstr "করণীয়"
 
+msgid "To use different wikis in different chats, add one connector per name, each with its own wikis. The name becomes the end of the address."
+msgstr ""
+
 msgid "Today"
 msgstr "আজ"
 
@@ -7241,7 +7307,7 @@ msgstr "নিম্নরেখার বিন্যাস চালু বা
 msgid "Toggles the pattern {0}/**"
 msgstr "প্যাটার্ন {0}/** টগল করুন"
 
-msgid "Tokens and connected apps"
+msgid "Token"
 msgstr ""
 
 msgid "Tokens sent and received in this chat"
@@ -7653,6 +7719,9 @@ msgstr ""
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
 
+msgid "Which wikis can it use?"
+msgstr ""
+
 msgid "Who should review?"
 msgstr ""
 
@@ -7781,6 +7850,12 @@ msgstr ""
 
 msgid "Your comments are already sent."
 msgstr "আপনার মন্তব্যগুলো আগেই পাঠানো হয়েছে।"
+
+msgid "Your connections"
+msgstr ""
+
+msgid "Your connections could not be loaded."
+msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
 msgstr "আপনার বর্তমান সংস্করণটি আগে সংরক্ষণ করা হয়, তাই এটি ফেরানো যায়।"

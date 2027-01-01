@@ -443,6 +443,12 @@ msgstr "{mins, plural, other {# 分鐘前}}"
 msgid "{minutes}m ago"
 msgstr "{minutes} 分鐘前"
 
+msgid "{missing, plural, one {# more wiki is chosen but not available now. It stays chosen.} other {# more wikis are chosen but not available now. They stay chosen.}}"
+msgstr ""
+
+msgid "{missing, plural, one {# not available now} other {# not available now}}"
+msgstr ""
+
 msgid "{moreDecisions, plural, one {# more decision} other {# more decisions}}"
 msgstr ""
 
@@ -994,6 +1000,12 @@ msgstr "所有標籤"
 msgid "All wikis"
 msgstr "所有 wiki"
 
+msgid "All wikis I can open, including future ones"
+msgstr ""
+
+msgid "All wikis, including future ones"
+msgstr ""
+
 msgid "Allowed element values (empty = any)"
 msgstr "允許的元素值（留空 = 任意）"
 
@@ -1405,6 +1417,12 @@ msgstr "變更"
 msgid "Change folder icon"
 msgstr "變更資料夾圖示"
 
+msgid "Change the wikis of {label}"
+msgstr ""
+
+msgid "Change wikis"
+msgstr ""
+
 msgid "Changed"
 msgstr "已修改"
 
@@ -1741,6 +1759,9 @@ msgstr "連接 GitHub"
 msgid "Connect to GitHub Enterprise Server"
 msgstr "連接到 GitHub Enterprise Server"
 
+msgid "Connected app"
+msgstr ""
+
 msgid "Connected as @{login}"
 msgstr "已以 @{login} 的身分連接"
 
@@ -1770,6 +1791,9 @@ msgstr "連線出錯——請再試一次"
 
 msgid "Connection lost — keep this tab open, your edits will sync when reconnected"
 msgstr "連線中斷——請讓這個分頁保持開啟，重新連上後你的編輯就會同步"
+
+msgid "Connection name (optional)"
+msgstr ""
 
 msgid "Connector"
 msgstr ""
@@ -1939,6 +1963,9 @@ msgstr ""
 msgid "Couldn't change the thread."
 msgstr "無法變更討論串。"
 
+msgid "Couldn't change the wikis. Try again."
+msgstr ""
+
 msgid "Couldn't confirm the address."
 msgstr ""
 
@@ -2065,6 +2092,9 @@ msgstr "無法還原 {0}。這個名稱已在使用中。"
 msgid "Couldn’t restore {0}. Try again."
 msgstr "無法還原 {0}。請再試一次。"
 
+msgid "Couldn't revoke the connection. Try again."
+msgstr ""
+
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "無法儲存變更。請再編輯一次色彩。"
 
@@ -2154,6 +2184,9 @@ msgstr "依目前的文件或資料夾情境建立一個檔案。"
 
 msgid "Create a new list item from the current list item."
 msgstr "從目前的清單項目建立一個新的清單項目。"
+
+msgid "Create a token"
+msgstr ""
 
 msgid "Create and open"
 msgstr ""
@@ -2538,6 +2571,9 @@ msgstr "例如 server.ts"
 
 msgid "Each {open} needs a matching {close}."
 msgstr "每個 {open} 都需要一個對應的 {close}。"
+
+msgid "Each connection uses only the wikis you allow. You choose them when you approve it, and a change here applies right away."
+msgstr ""
 
 msgid "Each push is one commit to your remote."
 msgstr "每次推送就是向你的遠端儲存庫提交一次。"
@@ -3191,6 +3227,9 @@ msgstr "註腳"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "for example: work"
+msgstr ""
+
 msgid "Format"
 msgstr ""
 
@@ -3675,6 +3714,9 @@ msgstr "修補內容無效"
 msgid "Invalid YAML"
 msgstr "無效的 YAML"
 
+msgid "It can no longer reach your wikis. To use it again, connect it again."
+msgstr ""
+
 msgid "Italic"
 msgstr "斜體"
 
@@ -3745,6 +3787,9 @@ msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill i
 msgstr ""
 
 msgid "Last post on {0}: {1}"
+msgstr ""
+
+msgid "last used {lastUsed}"
 msgstr ""
 
 msgid "Later"
@@ -4296,6 +4341,9 @@ msgstr "網路錯誤——請再試一次"
 msgid "network error (is `{cliCommand} start` running?)"
 msgstr "網路錯誤（`{cliCommand} start` 有在執行嗎？）"
 
+msgid "never used"
+msgstr ""
+
 msgid "New"
 msgstr "新增"
 
@@ -4692,6 +4740,9 @@ msgstr ""
 msgid "Nothing here."
 msgstr ""
 
+msgid "Nothing is connected yet."
+msgstr ""
+
 msgid "Nothing matches the filter."
 msgstr ""
 
@@ -4763,6 +4814,9 @@ msgstr ""
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "只有目前這份文件用到 <0>#{tag}</0>。"
+
+msgid "Only these"
+msgstr ""
 
 msgid "Only wiki admins can change these settings."
 msgstr ""
@@ -5789,6 +5843,15 @@ msgstr "審閱討論串 · {openCount} 個未解決"
 
 msgid "Reviewers"
 msgstr "審閱者"
+
+msgid "Revoke"
+msgstr ""
+
+msgid "Revoke {label}"
+msgstr ""
+
+msgid "Revoke access"
+msgstr ""
 
 msgid "Role"
 msgstr "角色"
@@ -7179,6 +7242,9 @@ msgstr "標題樣式"
 msgid "To do"
 msgstr "待辦"
 
+msgid "To use different wikis in different chats, add one connector per name, each with its own wikis. The name becomes the end of the address."
+msgstr ""
+
 msgid "Today"
 msgstr "今天"
 
@@ -7245,7 +7311,7 @@ msgstr "切換底線格式。"
 msgid "Toggles the pattern {0}/**"
 msgstr "切換模式 {0}/**"
 
-msgid "Tokens and connected apps"
+msgid "Token"
 msgstr ""
 
 msgid "Tokens sent and received in this chat"
@@ -7657,6 +7723,9 @@ msgstr ""
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
 
+msgid "Which wikis can it use?"
+msgstr ""
+
 msgid "Who should review?"
 msgstr ""
 
@@ -7785,6 +7854,12 @@ msgstr ""
 
 msgid "Your comments are already sent."
 msgstr "你的留言已經送出。"
+
+msgid "Your connections"
+msgstr ""
+
+msgid "Your connections could not be loaded."
+msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
 msgstr "你目前的版本會先存起來，所以這一步可以回復。"
