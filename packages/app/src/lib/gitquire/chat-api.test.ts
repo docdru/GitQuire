@@ -38,6 +38,11 @@ describe('chat helpers', () => {
       detail: 'notes/a',
     });
     expect(toolActivity('move', {})).toEqual({ kind: 'move', detail: null });
+    for (const document of ['notes/a', { path: 'notes/a' }, ['notes/a']]) {
+      expect(toolActivity('delete', { document })).toEqual({ kind: 'delete', detail: 'notes/a' });
+    }
+    expect(toolActivity('delete', { document: { path: ['a', 'b'] } }).detail).toBe('a, b');
+    expect(toolActivity('delete', {})).toEqual({ kind: 'delete', detail: null });
     expect(toolActivity('mystery', {})).toEqual({ kind: 'other', detail: 'mystery' });
   });
 });

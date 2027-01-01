@@ -130,6 +130,8 @@ function ToolLine({ item }: { item: Item & { kind: 'tool' } }) {
         return detail === null ? t`Edited a page` : t`Edited ${detail}`;
       case 'move':
         return t`Moved a page`;
+      case 'delete':
+        return detail === null ? t`Deleted pages` : t`Deleted ${detail}`;
       case 'links':
         return t`Looked at links`;
       case 'history':

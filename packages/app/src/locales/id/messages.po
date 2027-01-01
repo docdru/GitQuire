@@ -2283,10 +2283,16 @@ msgstr "Dihapus"
 msgid "Deleted {0}."
 msgstr "{0} dihapus."
 
+msgid "Deleted {detail}"
+msgstr ""
+
 msgid "Deleted {file}"
 msgstr "{file} dihapus"
 
 msgid "Deleted in this draft"
+msgstr ""
+
+msgid "Deleted pages"
 msgstr ""
 
 msgid "deleted template"
