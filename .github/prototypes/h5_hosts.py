@@ -118,7 +118,7 @@ def github_round(op, login, start_path):
 
 def agents_token(op, path, label):
     req = urllib.request.Request(HOSTS + path, method="POST",
-                                 data=urllib.parse.urlencode({"label": label}).encode(),
+                                 data=urllib.parse.urlencode({"label": label, "wikis": "all"}).encode(),
                                  headers={"Content-Type": "application/x-www-form-urlencoded",
                                           "Accept": "text/html", "Origin": HOSTS})
     try:

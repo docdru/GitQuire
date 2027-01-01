@@ -6,6 +6,7 @@ import { Readable } from 'node:stream';
 import { describe, expect, it } from 'vitest';
 import type { AccessVerdict } from './agent-access.ts';
 import { type AgentTokenStore, createAgentTokenStore } from './agent-tokens.ts';
+import type { AgentWikis } from './agent-wikis.ts';
 import type { ReadClientMetadata } from './client-metadata.ts';
 import {
   createOAuthServer,
@@ -69,6 +70,14 @@ function fakeRequest(
   }) as unknown as IncomingMessage;
 }
 
+const WIKIS: AgentWikis = {
+  openTo: async () => [
+    { key: 'github-1', name: 'github/team/a' },
+    { key: 'github-2', name: 'github/team/b' },
+  ],
+  exists: (key) => ['github-1', 'github-2', 'github-3'].includes(key),
+};
+
 const cookie = 'gq_session=alice';
 const bobCookie = 'gq_session=bob';
 const PEOPLE = new Map([
@@ -100,6 +109,7 @@ function setup(options: { access?: AccessVerdict; readClientMetadata?: ReadClien
     secret: SECRET,
     store,
     log: silentLog,
+    wikis: WIKIS,
     sessionUser: (req) => PEOPLE.get(req.headers.cookie ?? ''),
     checkAccess: async () => options.access ?? 'allowed',
     readClientMetadata: options.readClientMetadata ?? readClientMetadata,
@@ -138,7 +148,19 @@ function authorizeQuery(clientId: string): string {
   }).toString();
 }
 
-async function approve(gate: Gate, clientId: string) {
+const ALL_WIKIS = [['wikis', 'all']];
+const ONLY_FIRST = [
+  ['wikis', 'only'],
+  ['shown', 'github-1,github-2'],
+  ['wiki', 'github-1'],
+];
+
+async function decide(
+  gate: Gate,
+  clientId: string,
+  choice: string[][],
+  decision: 'allow' | 'deny' = 'allow',
+): Promise<FakeResponse> {
   const consent = await send(gate, `/oauth/github/authorize?${authorizeQuery(clientId)}`, {
     headers: { cookie },
   });
@@ -146,12 +168,17 @@ async function approve(gate: Gate, clientId: string) {
   const csrf = /name="csrf" value="([^"]+)"/.exec(consent.body)?.[1] ?? '';
   const form = new URLSearchParams(authorizeQuery(clientId));
   form.set('csrf', csrf);
-  form.set('decision', 'allow');
-  const approved = await send(gate, '/oauth/github/authorize', {
+  form.set('decision', decision);
+  for (const [name, value] of choice) form.append(name ?? '', value ?? '');
+  return send(gate, '/oauth/github/authorize', {
     method: 'POST',
     headers: { cookie, origin: EXTERNAL, 'content-type': 'application/x-www-form-urlencoded' },
     body: form.toString(),
   });
+}
+
+async function approve(gate: Gate, clientId: string, choice = ALL_WIKIS) {
+  const approved = await decide(gate, clientId, choice);
   expect(approved.status).toBe(302);
   return new URL(String(approved.headers.Location));
 }
@@ -243,6 +270,76 @@ describe('OAuth sign-in for connectors', () => {
     const next = JSON.parse(refreshed.body) as Record<string, string>;
     expect(store.verify(next.access_token ?? '')?.owner.login).toBe('alice');
     expect(store.verify(body.access_token ?? '')).toBeUndefined();
+  });
+
+  async function connected(gate: Gate, choice: string[][]): Promise<Record<string, string>> {
+    const code = (await approve(gate, CIMD, choice)).searchParams.get('code') ?? '';
+    const tokens = await exchange(gate, {
+      grant_type: 'authorization_code',
+      code,
+      client_id: CIMD,
+      code_verifier: VERIFIER,
+    });
+    expect(tokens.status).toBe(200);
+    return JSON.parse(tokens.body) as Record<string, string>;
+  }
+
+  it('keeps the wikis chosen on the consent page on the connector, also when it renews', async () => {
+    const { store, gate } = setup();
+    const first = await connected(gate, ONLY_FIRST);
+    expect(store.verify(first.access_token ?? '')?.wikis).toEqual(['github-1']);
+    const renewed = await exchange(gate, {
+      grant_type: 'refresh_token',
+      refresh_token: first.refresh_token ?? '',
+      client_id: CIMD,
+    });
+    const next = JSON.parse(renewed.body) as Record<string, string>;
+    expect(store.verify(next.access_token ?? '')?.wikis).toEqual(['github-1']);
+  });
+
+  it('offers the earlier choice again when the same app reconnects', async () => {
+    const { gate } = setup();
+    const url = `/oauth/github/authorize?${authorizeQuery(CIMD)}`;
+    const before = (await send(gate, url, { headers: { cookie } })).body;
+    expect(before).toMatch(/value="all" checked/);
+    await connected(gate, ONLY_FIRST);
+    const after = (await send(gate, url, { headers: { cookie } })).body;
+    expect(after).toMatch(/value="only" checked/);
+    expect(after).toMatch(/value="github-1" checked/);
+    expect(after).not.toMatch(/value="github-2" checked/);
+  });
+
+  it('asks again when no wiki is chosen and when the choice is missing', async () => {
+    const { store, gate } = setup();
+    for (const choice of [[], [['wikis', 'only']]]) {
+      const answer = await decide(gate, CIMD, choice);
+      expect(answer.status).toBe(400);
+      expect(answer.body).toContain('Choose at least one wiki');
+      expect(answer.body).toContain('name="csrf"');
+    }
+    expect(store.list()).toEqual([]);
+  });
+
+  it('lets Cancel through without a choice', async () => {
+    const { gate } = setup();
+    const answer = await decide(gate, CIMD, [], 'deny');
+    expect(answer.status).toBe(302);
+    expect(String(answer.headers.Location)).toContain('error=access_denied');
+  });
+
+  it('does not take the answers of the form from the address of the request', async () => {
+    const { gate } = setup();
+    const page = await send(
+      gate,
+      `/oauth/github/authorize?${authorizeQuery(CIMD)}&wikis=all&shown=x&wiki=y&decision=allow&csrf=z`,
+      { headers: { cookie } },
+    );
+    expect(page.status).toBe(200);
+    for (const name of ['wikis', 'wiki', 'decision']) {
+      expect(page.body).not.toContain(`type="hidden" name="${name}"`);
+    }
+    expect(page.body.match(/name="csrf"/g)).toHaveLength(1);
+    expect(page.body.match(/name="shown"/g)).toHaveLength(1);
   });
 
   it('registers a client dynamically and accepts it', async () => {
@@ -368,6 +465,7 @@ describe('OAuth sign-in for connectors', () => {
       secret: SECRET,
       store,
       log: silentLog,
+      wikis: WIKIS,
       sessionUser: (req) => (req.headers.cookie === cookie ? ALICE : undefined),
       checkAccess: async () => verdict,
       readClientMetadata,

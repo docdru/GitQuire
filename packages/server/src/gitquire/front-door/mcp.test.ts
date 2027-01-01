@@ -122,7 +122,7 @@ interface Rig {
   levels: Record<string, Record<string, RepoAccess>>;
   bot: { answer: BotAccess | undefined };
   advance: (ms: number) => void;
-  token: (who: keyof typeof people) => string;
+  token: (who: keyof typeof people, wikis?: string[]) => string;
 }
 
 async function rig(
@@ -255,7 +255,7 @@ async function rig(
     advance: (ms) => {
       time += ms;
     },
-    token: (who) => store.createPersonal(people[who], 'test', 30).token,
+    token: (who, wikis) => store.createPersonal(people[who], 'test', 30, wikis).token,
   };
 }
 
@@ -722,5 +722,134 @@ describe('agent tokens at the front door (R9)', () => {
     expect(await r.agents.verdict(people.carol)).toBe('denied');
     r.bot.answer = 'unreachable';
     expect(await r.agents.verdict({ id: 99, login: 'nobody' })).toBe('unknown');
+  });
+});
+
+describe('an agent limited to some wikis', () => {
+  async function signIn(r: Rig, who: keyof typeof people): Promise<string> {
+    const start = await httpGet(`${r.base}/auth/github/login?next=%2F`);
+    const back = await httpGet(`${r.base}/auth/github/callback?code=${who}&state=state-1`, {
+      cookie: start.cookies.find((c) => c.startsWith('gq_oauth_state=')) ?? '',
+    });
+    return back.cookies.find((c) => c.startsWith('gq_session=')) ?? '';
+  }
+
+  function post(r: Rig, path: string, cookie: string, body: string): Promise<Response> {
+    return fetch(`${r.base}${path}`, {
+      method: 'POST',
+      redirect: 'manual',
+      headers: {
+        cookie,
+        origin: r.base,
+        'content-type': 'application/x-www-form-urlencoded',
+      },
+      body,
+    });
+  }
+
+  it('sees only the chosen wikis and answers for the others like for an unknown name', async () => {
+    const r = await rig();
+    const client = await connect(r, r.token('alice', ['github-2']));
+    const listed = await client.callTool({ name: 'list_wikis', arguments: {} });
+    expect(textOf(listed)).toContain('github/team/b');
+    expect(textOf(listed)).not.toContain('team/a');
+    expect(
+      (await client.listTools()).tools.find((tool) => tool.name === 'read')?.inputSchema.required,
+    ).toEqual(['path']);
+    expect(echoOf(await client.callTool({ name: 'read', arguments: {} })).repo).toBe('team/b');
+
+    for (const wiki of ['github/team/a', '/w/github/team/a/']) {
+      const hidden = await client.callTool({ name: 'read', arguments: { wiki } });
+      const unknown = await client.callTool({
+        name: 'read',
+        arguments: { wiki: wiki.replace('team/a', 'team/zz') },
+      });
+      expect(hidden.isError).toBe(true);
+      expect(textOf(hidden)).toBe(textOf(unknown).replace('team/zz', 'team/a'));
+    }
+  });
+
+  it('does not say that a wiki it may not see is disconnected', async () => {
+    const r = await rig();
+    const client = await connect(r, r.token('alice', ['github-2']));
+    r.table.disconnect('github-1', 'removed');
+    const answer = await client.callTool({ name: 'read', arguments: { wiki: 'github/team/a' } });
+    expect(textOf(answer)).toContain('There is no wiki called');
+  });
+
+  it('never opens a chosen wiki the person cannot open', async () => {
+    const r = await rig();
+    await expect(connect(r, r.token('bob', ['github-2']))).rejects.toThrow('chosen');
+  });
+
+  it('applies a change from the next call of an open session', async () => {
+    const r = await rig();
+    const client = await connect(r, r.token('alice'));
+    const call = () => client.callTool({ name: 'read', arguments: { wiki: 'github/team/a' } });
+    expect((await call()).isError).toBeUndefined();
+    const id = r.agents.store.list()[0]?.id ?? '';
+    r.agents.store.setWikis(id, people.alice.id, ['github-2']);
+    expect((await call()).isError).toBe(true);
+    r.agents.store.setWikis(id, people.alice.id, undefined);
+    expect((await call()).isError).toBeUndefined();
+  });
+
+  it('does not let one token use the session of another token of the same person', async () => {
+    const r = await rig();
+    const client = await connect(r, r.token('alice'));
+    const sessionId = (client.transport as StreamableHTTPClientTransport).sessionId ?? '';
+    const answer = await fetch(`${r.base}/mcp/github`, {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${r.token('alice', ['github-2'])}`,
+        'mcp-session-id': sessionId,
+        'content-type': 'application/json',
+        accept: 'application/json, text/event-stream',
+      },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'tools/list' }),
+    });
+    expect(answer.status).toBe(404);
+  });
+
+  it('chooses the wikis when a token is made and changes them on the agents page', async () => {
+    const r = await rig();
+    const cookie = await signIn(r, 'alice');
+    const pages = '/auth/github/agents';
+    const refused = await post(r, pages, cookie, 'label=Laptop&wikis=only&shown=github-1,github-2');
+    expect(refused.status).toBe(400);
+    const again = await refused.text();
+    expect(again).toContain('Choose at least one wiki');
+    expect(again).toContain('value="Laptop"');
+    expect(r.agents.store.list()).toEqual([]);
+
+    await post(r, pages, cookie, 'label=Laptop&wikis=only&shown=github-1,github-2&wiki=github-1');
+    const record = r.agents.store.list()[0];
+    expect(record?.wikis).toEqual(['github-1']);
+    const listed = (await httpGet(`${r.base}${pages}`, { cookie })).body;
+    expect(listed).toContain(`<td>github/team/a<br><a href="${pages}/wikis?id=${record?.id}"`);
+
+    const form = await httpGet(`${r.base}${pages}/wikis?id=${record?.id}`, { cookie });
+    expect(form.body).toContain('value="github-1" checked');
+    const saved = await post(
+      r,
+      `${pages}/wikis`,
+      cookie,
+      `id=${record?.id}&wikis=only&shown=github-1,github-2&wiki=github-2`,
+    );
+    expect(saved.status).toBe(302);
+    expect(r.agents.store.list()[0]?.wikis).toEqual(['github-2']);
+  });
+
+  it('lets nobody else open or change the wikis of an agent', async () => {
+    const r = await rig();
+    r.token('alice', ['github-1']);
+    const id = r.agents.store.list()[0]?.id ?? '';
+    const cookie = await signIn(r, 'bob');
+    expect((await httpGet(`${r.base}/auth/github/agents/wikis?id=${id}`, { cookie })).status).toBe(
+      302,
+    );
+    const answer = await post(r, '/auth/github/agents/wikis', cookie, `id=${id}&wikis=all`);
+    expect(answer.status).toBe(404);
+    expect(r.agents.store.list()[0]?.wikis).toEqual(['github-1']);
   });
 });
