@@ -5400,6 +5400,9 @@ msgstr "Reading working tree"
 msgid "Ready for review"
 msgstr "Ready for review"
 
+msgid "Ready to use"
+msgstr "Ready to use"
+
 msgid "Ready?"
 msgstr "Ready?"
 
@@ -6047,6 +6050,9 @@ msgstr "Set it up in Settings"
 
 msgid "Set it up on its own page under Plugins."
 msgstr "Set it up on its own page under Plugins."
+
+msgid "Set up by whoever runs this server, for everyone here. You need no key of your own."
+msgstr "Set up by whoever runs this server, for everyone here. You need no key of your own."
 
 msgid "Set where pasted and dropped files are stored."
 msgstr "Set where pasted and dropped files are stored."
@@ -6720,6 +6726,9 @@ msgstr "The key could not be removed. Try again."
 msgid "The key could not be saved."
 msgstr "The key could not be saved."
 
+msgid "The key this server provides does not work. Tell whoever runs the server."
+msgstr "The key this server provides does not work. Tell whoever runs the server."
+
 msgid "The language GitQuire speaks; System follows your operating system. Your own notes stay in the language you wrote them in."
 msgstr "The language GitQuire speaks; System follows your operating system. Your own notes stay in the language you wrote them in."
 
@@ -6900,6 +6909,9 @@ msgstr "This agent doesn't offer slash commands"
 msgid "This agent hasn't announced its commands yet"
 msgstr "This agent hasn't announced its commands yet"
 
+msgid "This AI server was set up by whoever runs the wiki. Ask them for a key."
+msgstr "This AI server was set up by whoever runs the wiki. Ask them for a key."
+
 msgid "This chat is too long for the model. Start a new chat (+) to go on."
 msgstr "This chat is too long for the model. Start a new chat (+) to go on."
 
@@ -6977,6 +6989,9 @@ msgstr "This list may be out of date."
 
 msgid "This mode comes from the project's Shared default below. Pick a mode to set one for this server."
 msgstr "This mode comes from the project's Shared default below. Pick a mode to set one for this server."
+
+msgid "This model cannot use the wiki tools. Choose another one."
+msgstr "This model cannot use the wiki tools. Choose another one."
 
 msgid "This model is not available for your key. Choose another one."
 msgstr "This model is not available for your key. Choose another one."
@@ -7169,6 +7184,9 @@ msgstr "Toggles the pattern {0}/**"
 
 msgid "Tokens and connected apps"
 msgstr "Tokens and connected apps"
+
+msgid "Tokens sent and received in this chat"
+msgstr "Tokens sent and received in this chat"
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
 msgstr "Tokens sent and received in this chat, billed to your {providerLabel} key"

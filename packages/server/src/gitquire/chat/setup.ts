@@ -4,6 +4,7 @@ import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { DOOR_TOKEN_SOCKET_ENV } from '../door-token.ts';
 import { doorAsker } from '../people/door-client.ts';
 import { parseGitHubRepo } from '../repo-ref.ts';
+import { aiServerFromEnv } from './ai-server.ts';
 import { createChatHistoryStore } from './history.ts';
 import { type ChatKeys, type ChatUsage, doorChatKeys, doorChatUsage } from './person-data.ts';
 import { createChatProviders } from './providers.ts';
@@ -56,6 +57,7 @@ export function createChatFromEnv(
   const wikiName = wikiNameFrom(env, options.projectDir);
   const anthropic = baseUrl(env.GITQUIRE_ANTHROPIC_BASE_URL);
   const mistral = baseUrl(env.GITQUIRE_MISTRAL_BASE_URL);
+  const aiServer = aiServerFromEnv(env);
   const endpoints = {
     ...(anthropic === undefined ? {} : { anthropic }),
     ...(mistral === undefined ? {} : { mistral }),
@@ -64,7 +66,8 @@ export function createChatFromEnv(
     keys: stores.keys,
     history: createChatHistoryStore(options.projectDir),
     usage: stores.usage,
-    providers: createChatProviders({ endpoints }),
+    aiServer,
+    providers: createChatProviders({ endpoints, aiServer }),
     openTools: createLoopbackWikiTools({ clientName: 'GitQuire AI chat', version: '1' }),
     sessionUser: options.sessionUser,
     wikiName: () => wikiName,

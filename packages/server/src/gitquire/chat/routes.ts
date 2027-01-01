@@ -3,6 +3,7 @@ import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { isEditTarget } from '../drafts/model.ts';
 import { DoorUnavailableError } from '../people/door-client.ts';
 import { type ChatEvent, runChatTurn, systemPrompt } from './agent.ts';
+import type { AiServer } from './ai-server.ts';
 import {
   CHAT_RETENTION_DAYS,
   type ChatHistoryStore,
@@ -15,8 +16,8 @@ import { InvalidApiKeyError, normalizeApiKey } from './key-store.ts';
 import {
   CHAT_PROVIDERS,
   type ChatProvider,
-  isChatProvider,
-  PROVIDER_INFO,
+  type ProviderInfo,
+  providerInfo,
   resolveModel,
 } from './models.ts';
 import type { ChatKeys, ChatUsage } from './person-data.ts';
@@ -84,6 +85,7 @@ export interface ChatRoutesDeps {
   history: ChatHistoryStore;
   usage: ChatUsage;
   providers: ChatProviders;
+  aiServer?: AiServer;
   openTools: OpenWikiTools;
   ownPort?: () => number | undefined;
   sessionUser: (req: IncomingMessage) => SessionUser | undefined;
@@ -124,11 +126,25 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
     return user;
   }
 
-  function providerFrom(value: unknown): ChatProvider {
-    if (!isChatProvider(value)) {
-      throw new ChatHttpError(400, 'invalid-provider', `Choose ${CHAT_PROVIDERS.join(' or ')}.`);
+  const offered = CHAT_PROVIDERS.flatMap((id) => {
+    const info = providerInfo(id, deps.aiServer);
+    return info === undefined ? [] : [{ id, info }];
+  });
+
+  function providerFrom(value: unknown): { id: ChatProvider; info: ProviderInfo } {
+    const found = offered.find((provider) => provider.id === value);
+    if (found === undefined) {
+      const choices = offered.map((provider) => provider.id).join(' or ');
+      throw new ChatHttpError(400, 'invalid-provider', `Choose ${choices}.`);
     }
-    return value;
+    return found;
+  }
+
+  async function refuseSharedKey(req: IncomingMessage, user: SessionUser, provider: ChatProvider) {
+    if (provider !== 'custom') return;
+    if ((await deps.keys.info(req, user))[provider].shared === true) {
+      throw new ChatHttpError(409, 'key-shared', 'This server already provides the key.');
+    }
   }
 
   async function overview(req: IncomingMessage, user: SessionUser) {
@@ -136,20 +152,17 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
     return {
       available: true,
       retentionDays: CHAT_RETENTION_DAYS,
-      providers: CHAT_PROVIDERS.map((id) => ({
-        id,
-        label: PROVIDER_INFO[id].label,
-        models: PROVIDER_INFO[id].models,
-        defaultModel: PROVIDER_INFO[id].defaultModel,
-        keyUrl: PROVIDER_INFO[id].keyUrl,
-        limitsUrl: PROVIDER_INFO[id].limitsUrl,
-        key: keys[id],
-      })),
+      providers: offered.map(({ id, info }) => ({ id, ...info, key: keys[id] })),
     };
   }
 
-  async function saveKey(req: IncomingMessage, res: ServerResponse, provider: ChatProvider) {
+  async function saveKey(
+    req: IncomingMessage,
+    res: ServerResponse,
+    { id: provider, info: { label } }: { id: ChatProvider; info: ProviderInfo },
+  ) {
     const user = requireUser(req);
+    await refuseSharedKey(req, user, provider);
     const body = await readJson(req);
     let key: string;
     try {
@@ -164,11 +177,7 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
     } catch (err) {
       if (err instanceof ProviderError) {
         if (err.code === 'invalid-key') {
-          throw new ChatHttpError(
-            400,
-            'key-rejected',
-            `${PROVIDER_INFO[provider].label} did not accept this key.`,
-          );
+          throw new ChatHttpError(400, 'key-rejected', `${label} did not accept this key.`);
         }
         if (err.code !== 'rate-limited' && err.code !== 'no-credit' && err.code !== 'spend-limit') {
           throw new ChatHttpError(
@@ -216,14 +225,14 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
       throw new ChatHttpError(400, 'invalid-edits', 'Choose "live" or "draft".');
     }
     const edits = body.edits;
-    const provider = providerFrom(body.provider);
-    const model = resolveModel(provider, body.model);
+    const { id: provider, info } = providerFrom(body.provider);
+    const model = resolveModel(info, body.model);
     const apiKey = await deps.keys.get(req, user, provider);
     if (apiKey === undefined) {
       throw new ChatHttpError(
         409,
         'no-key',
-        `Add your ${PROVIDER_INFO[provider].label} API key in Settings → AI chat first.`,
+        `Add your ${info.label} API key in Settings → AI chat first.`,
       );
     }
     let chat: ChatRecord;
@@ -364,7 +373,7 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
     const tools = await deps.openTools(user, port, undefined, chat.edits);
     try {
       const written = await tools.call('write', {
-        document: { path, content: chatTranscript(chat, user) },
+        document: { path, content: chatTranscript(chat, user, deps.aiServer) },
         summary: 'Saved an AI chat as a page',
       });
       if (written.isError) {
@@ -391,10 +400,12 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
     }
     const keyMatch = /^\/api\/gitquire\/chat\/keys\/([a-z]+)$/.exec(path);
     if (keyMatch !== null) {
-      const provider = providerFrom(keyMatch[1]);
-      if (method === 'PUT') return saveKey(req, res, provider);
+      const offer = providerFrom(keyMatch[1]);
+      const provider = offer.id;
+      if (method === 'PUT') return saveKey(req, res, offer);
       if (method === 'DELETE') {
         const user = requireUser(req);
+        await refuseSharedKey(req, user, provider);
         await deps.keys.remove(req, user, provider);
         deps.log.info({ login: user.login, provider }, '[gitquire-chat] removed an API key');
         sendJson(res, 200, { provider, key: (await deps.keys.info(req, user))[provider] });

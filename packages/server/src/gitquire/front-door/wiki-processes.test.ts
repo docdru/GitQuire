@@ -145,6 +145,24 @@ describe('wiki settings the operator sets once for all wikis', () => {
     expect(env.GITQUIRE_CHAT_WEBHOOK_HOSTS).toBe('mattermost.internal, chat.example.org');
   });
 
+  it('passes the AI server on, but keeps its key in the front door', () => {
+    const env = wikiEnv(
+      {
+        PATH: '/bin',
+        GITQUIRE_AI_SERVER_URL: 'https://ai.example.org/v1',
+        GITQUIRE_AI_SERVER_MODELS: 'small',
+        GITQUIRE_AI_SERVER_KEY: 'shared-1234',
+        GITQUIRE_AI_SERVER_KEY_FILE: '/run/secrets/ai',
+      },
+      record(),
+      { externalUrl: new URL('https://wiki.example.org'), tokenSocket: '/tmp/d/door.sock' },
+    );
+    expect(env.GITQUIRE_AI_SERVER_URL).toBe('https://ai.example.org/v1');
+    expect(env.GITQUIRE_AI_SERVER_MODELS).toBe('small');
+    expect(env.GITQUIRE_AI_SERVER_KEY).toBeUndefined();
+    expect(env.GITQUIRE_AI_SERVER_KEY_FILE).toBeUndefined();
+  });
+
   it("tells each wiki GitQuire's own account, so people cannot mention it", () => {
     const options = {
       externalUrl: new URL('https://wiki.example.org'),

@@ -12,6 +12,9 @@ import { createMcpHttpHandler } from '../../mcp-http.ts';
 import { mountMcpAndApi } from '../../mcp-mount.ts';
 import { createServer } from '../../server-factory.ts';
 import type { SessionUser } from '../access-gate.ts';
+import { runChatTurn } from './agent.ts';
+import type { ChatRecord } from './history.ts';
+import { createChatProviders, type Fetch } from './providers.ts';
 import { createLoopbackWikiTools, type WikiTools } from './wiki-tools.ts';
 
 const USER: SessionUser = { id: 7, login: 'alice', name: 'Alice', avatarUrl: '' };
@@ -117,4 +120,74 @@ it('deletes pages through the wiki tools, and nothing but pages', async () => {
     });
   }
   expect(FILES.filter(exists)).toEqual(['Keep.md', ...OTHER_FILES]);
+});
+
+function streamed(...chunks: unknown[]): Response {
+  const text = [...chunks.map((chunk) => JSON.stringify(chunk)), '[DONE]']
+    .map((data) => `data: ${data}\n\n`)
+    .join('');
+  return new Response(text, { headers: { 'content-type': 'text/event-stream' } });
+}
+
+const delta = (value: unknown, finish: string | null = null) => ({
+  choices: [{ index: 0, delta: value, finish_reason: finish }],
+});
+
+it('deletes a page when the server’s own AI streams the call, and nothing when the call is cut off', async () => {
+  const { tools, exists } = await openWiki();
+  const callPart = (args: string, name?: string) => ({
+    tool_calls: [
+      { index: 0, function: { ...(name === undefined ? {} : { name }), arguments: args } },
+    ],
+  });
+  const answers = [
+    streamed(delta(callPart('{"document":["no', 'delete')), delta({}, 'length')),
+    streamed(
+      delta(callPart('{"document":["Old",', 'delete')),
+      delta(callPart('"notes/a"]}')),
+      delta({}, 'tool_calls'),
+    ),
+    streamed(delta({ content: 'Deleted Old and a.' }, 'stop')),
+  ];
+  const sent: { messages: { role: string; content: string }[] }[] = [];
+  const doFetch = (async (_url: string, init: RequestInit) => {
+    sent.push(JSON.parse(String(init.body)));
+    return answers.shift();
+  }) as unknown as Fetch;
+  const at = '2027-01-01T09:00:00.000Z';
+  const chat: ChatRecord = {
+    id: 'abcdefghijklmnop',
+    title: 'Clean up',
+    provider: 'custom',
+    model: 'small',
+    createdAt: at,
+    updatedAt: at,
+    messages: [{ role: 'user', text: 'Delete Old and notes/a', at }],
+    usage: { inputTokens: 0, outputTokens: 0 },
+  };
+  const existing: string[][] = [];
+  const done = await runChatTurn({
+    chat,
+    apiKey: '',
+    providers: createChatProviders({
+      fetch: doFetch,
+      aiServer: {
+        baseUrl: 'http://ollama:11434/v1',
+        label: 'AI',
+        models: [{ id: 'small', label: 'Small' }],
+      },
+    }),
+    tools,
+    system: 'sys',
+    persist: () => {},
+    emit: (event) => {
+      if (event.type === 'tool-result') existing.push(PAGES.filter(exists));
+    },
+  });
+  expect(done.stopped).toBe('end');
+  expect(existing).toEqual([PAGES, ['Keep.md', 'Node.js.md', 'notes/b.md']]);
+  expect(sent[1]?.messages.at(-1)).toMatchObject({
+    role: 'tool',
+    content: expect.stringMatching(/^Error: /),
+  });
 });

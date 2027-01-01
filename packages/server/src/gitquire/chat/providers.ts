@@ -1,4 +1,5 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
+import type { AiServer } from './ai-server.ts';
 import type { ChatMessage, ChatUsage, ToolCall } from './history.ts';
 import type { ChatProvider } from './models.ts';
 
@@ -39,6 +40,7 @@ export type ProviderErrorCode =
   | 'rate-limited'
   | 'overloaded'
   | 'model-unavailable'
+  | 'no-tool-calls'
   | 'bad-request'
   | 'network'
   | 'unexpected';
@@ -89,8 +91,10 @@ function errorDetail(body: unknown): string {
   if (typeof nested === 'object' && nested !== null) {
     const message = (nested as Record<string, unknown>).message;
     if (typeof message === 'string') return message.slice(0, MAX_ERROR_DETAIL);
+    const description = (nested as Record<string, unknown>).description;
+    if (typeof description === 'string') return description.slice(0, MAX_ERROR_DETAIL);
   }
-  for (const key of ['message', 'detail']) {
+  for (const key of ['message', 'detail', 'error']) {
     const value = record[key];
     if (typeof value === 'string') return value.slice(0, MAX_ERROR_DETAIL);
   }
@@ -101,7 +105,7 @@ export function classifyProviderFailure(status: number, detail: string): Provide
   const text = detail.toLowerCase();
   if (status === 401) return 'invalid-key';
   if (
-    /prompt is too long|context (length|window)|too many tokens|maximum context/.test(text) &&
+    /prompt is too long|context (length|window|size)|too many tokens|maximum context/.test(text) &&
     status >= 400 &&
     status < 500
   ) {
@@ -136,6 +140,7 @@ async function post(
   headers: Record<string, string>,
   body: unknown,
   signal: AbortSignal | undefined,
+  redirect: RequestRedirect = 'follow',
 ): Promise<Response> {
   let response: Response;
   try {
@@ -144,6 +149,7 @@ async function post(
       headers: { 'content-type': 'application/json', ...headers },
       body: JSON.stringify(body),
       signal,
+      redirect,
     });
   } catch (err) {
     if (signal?.aborted) throw err;
@@ -354,7 +360,11 @@ export function mistralToolId(id: string): string {
   return /^[A-Za-z0-9]{9}$/.test(id) ? id : shortHash(id, 9);
 }
 
-export function toMistralMessages(system: string, messages: readonly ChatMessage[]): unknown[] {
+export function toMistralMessages(
+  system: string,
+  messages: readonly ChatMessage[],
+  toolId: (id: string) => string = mistralToolId,
+): unknown[] {
   const out: { role: string }[] = [{ role: 'system', content: system } as { role: string }];
   for (const message of messages) {
     if (message.role === 'user') {
@@ -371,7 +381,7 @@ export function toMistralMessages(system: string, messages: readonly ChatMessage
         ...(message.toolCalls.length > 0
           ? {
               tool_calls: message.toolCalls.map((call) => ({
-                id: mistralToolId(call.id),
+                id: toolId(call.id),
                 type: 'function',
                 function: { name: call.name, arguments: JSON.stringify(call.input) },
               })),
@@ -382,7 +392,7 @@ export function toMistralMessages(system: string, messages: readonly ChatMessage
       for (const result of message.results) {
         out.push({
           role: 'tool',
-          tool_call_id: mistralToolId(result.id),
+          tool_call_id: toolId(result.id),
           name: result.name,
           content: result.isError ? `Error: ${result.output}` : result.output,
         } as { role: string });
@@ -390,6 +400,10 @@ export function toMistralMessages(system: string, messages: readonly ChatMessage
     }
   }
   return out;
+}
+
+function newToolId(): string {
+  return shortHash(randomUUID(), 9);
 }
 
 function parseInput(raw: unknown): Record<string, unknown> {
@@ -707,8 +721,8 @@ async function mistralFromStream(
   const toolCalls: ToolCall[] = [...calls.entries()]
     .sort(([a], [b]) => a - b)
     .map(([, call]) => call)
-    .filter((call) => call.id !== '' && call.name !== '')
-    .map((call) => ({ id: call.id, name: call.name, input: parseInput(call.args) }));
+    .filter((call) => call.name !== '')
+    .map((call) => ({ id: call.id || newToolId(), name: call.name, input: parseInput(call.args) }));
   return {
     text,
     toolCalls,
@@ -717,21 +731,29 @@ async function mistralFromStream(
   };
 }
 
-async function mistralTurn(
+interface CompletionsDialect {
+  redirect?: RequestRedirect;
+  streamOptions?: { include_usage: boolean };
+  toolId?: (id: string) => string;
+}
+
+async function completionsTurn(
   doFetch: Fetch,
-  base: string,
-  apiKey: string,
+  url: string,
+  headers: Record<string, string>,
   request: ProviderTurnRequest,
+  dialect: CompletionsDialect = {},
 ): Promise<ProviderTurn> {
   const response = await post(
     doFetch,
-    `${base}/v1/chat/completions`,
-    { authorization: `Bearer ${apiKey}` },
+    url,
+    headers,
     {
       model: request.model,
       max_tokens: request.maxTokens,
       stream: true,
-      messages: toMistralMessages(request.system, request.messages),
+      ...(dialect.streamOptions === undefined ? {} : { stream_options: dialect.streamOptions }),
+      messages: toMistralMessages(request.system, request.messages, dialect.toolId),
       ...(request.tools.length > 0
         ? {
             tools: request.tools.map((tool) => ({
@@ -747,6 +769,7 @@ async function mistralTurn(
         : {}),
     },
     request.signal,
+    dialect.redirect,
   );
   if (isEventStream(response)) return mistralFromStream(response, request);
   const record = ((await response.json().catch(() => undefined)) ?? {}) as Record<string, unknown>;
@@ -759,8 +782,9 @@ async function mistralTurn(
   if (Array.isArray(message.tool_calls)) {
     for (const call of message.tool_calls as Record<string, unknown>[]) {
       const fn = (call.function ?? {}) as Record<string, unknown>;
-      if (typeof call.id !== 'string' || typeof fn.name !== 'string') continue;
-      toolCalls.push({ id: call.id, name: fn.name, input: parseInput(fn.arguments) });
+      if (typeof fn.name !== 'string') continue;
+      const id = typeof call.id === 'string' && call.id !== '' ? call.id : newToolId();
+      toolCalls.push({ id, name: fn.name, input: parseInput(fn.arguments) });
     }
   }
   if (text !== '') request.onText?.(text);
@@ -772,38 +796,110 @@ async function mistralTurn(
   };
 }
 
+function bearer(apiKey: string): Record<string, string> {
+  return apiKey === '' ? {} : { authorization: `Bearer ${apiKey}` };
+}
+
+const TOOLS_REFUSED_RE =
+  /does not support (tools|tool|function)|tools? (calls?|calling|use|choice)?\s*(is|are) not supported|support tool use|enable-auto-tool-choice|tool-call-parser|requires --jinja/i;
+const WRITTEN_TOOL_CALL_RE =
+  /^\s*(<\|?tool_calls?(_begin|_start|s_section_begin)?\|?>|<function=|\[TOOL_CALLS\]|<\|python_tag\|>)/m;
+const MISTRAL_MODEL_RE = /mistral|ministral|magistral|codestral|devstral|mixtral/i;
+
+function noToolCalls(model: string, detail: string): ProviderError {
+  return new ProviderError(
+    'no-tool-calls',
+    `"${model}" cannot use the wiki tools on this AI server: ${detail}`,
+  );
+}
+
+function writesToolCallAsText(text: string): boolean {
+  return WRITTEN_TOOL_CALL_RE.test(text.replace(/```[\s\S]*?(```|$)/g, ''));
+}
+
+async function aiServerTurn(
+  doFetch: Fetch,
+  server: AiServer,
+  apiKey: string,
+  request: ProviderTurnRequest,
+): Promise<ProviderTurn> {
+  const withTools = request.tools.length > 0;
+  let turn: ProviderTurn;
+  try {
+    turn = await completionsTurn(
+      doFetch,
+      `${server.baseUrl}/chat/completions`,
+      bearer(apiKey),
+      { ...request, maxTokens: server.maxTokens ?? request.maxTokens },
+      {
+        redirect: 'error',
+        streamOptions: { include_usage: true },
+        toolId: MISTRAL_MODEL_RE.test(request.model) ? mistralToolId : (id) => id,
+      },
+    );
+  } catch (err) {
+    if (withTools && err instanceof ProviderError && TOOLS_REFUSED_RE.test(err.message)) {
+      throw noToolCalls(request.model, err.message);
+    }
+    throw err;
+  }
+  if (withTools && turn.toolCalls.length === 0 && writesToolCallAsText(turn.text)) {
+    request.onUnfinishedUsage?.(turn.usage);
+    throw noToolCalls(request.model, 'it wrote a tool call as text instead of making it.');
+  }
+  return turn;
+}
+
 export interface ChatProviders {
   turn(provider: ChatProvider, apiKey: string, request: ProviderTurnRequest): Promise<ProviderTurn>;
   checkKey(provider: ChatProvider, apiKey: string): Promise<void>;
 }
 
 export function createChatProviders(
-  options: { fetch?: Fetch; endpoints?: Partial<ProviderEndpoints> } = {},
+  options: { fetch?: Fetch; endpoints?: Partial<ProviderEndpoints>; aiServer?: AiServer } = {},
 ): ChatProviders {
   const doFetch = options.fetch ?? fetch;
   const endpoints = { ...DEFAULT_ENDPOINTS, ...options.endpoints };
+  const aiServer = (): AiServer => {
+    if (options.aiServer === undefined) {
+      throw new ProviderError('model-unavailable', 'This server has no AI server of its own.');
+    }
+    return options.aiServer;
+  };
   return {
-    turn(provider, apiKey, request) {
+    async turn(provider, apiKey, request) {
+      if (provider === 'custom') return aiServerTurn(doFetch, aiServer(), apiKey, request);
       return provider === 'claude'
         ? anthropicTurn(doFetch, endpoints.anthropic, apiKey, request)
-        : mistralTurn(doFetch, endpoints.mistral, apiKey, request);
+        : completionsTurn(
+            doFetch,
+            `${endpoints.mistral}/v1/chat/completions`,
+            bearer(apiKey),
+            request,
+          );
     },
     async checkKey(provider, apiKey) {
       const url =
-        provider === 'claude'
-          ? `${endpoints.anthropic}/v1/models`
-          : `${endpoints.mistral}/v1/models`;
+        provider === 'custom'
+          ? `${aiServer().baseUrl}/models`
+          : provider === 'claude'
+            ? `${endpoints.anthropic}/v1/models`
+            : `${endpoints.mistral}/v1/models`;
       const headers: Record<string, string> =
         provider === 'claude'
           ? { 'x-api-key': apiKey, 'anthropic-version': ANTHROPIC_VERSION }
-          : { authorization: `Bearer ${apiKey}` };
+          : bearer(apiKey);
       let response: Response;
       try {
-        response = await doFetch(url, { headers });
+        response = await doFetch(url, {
+          headers,
+          ...(provider === 'custom' ? { redirect: 'error' as const } : {}),
+        });
       } catch {
         throw new ProviderError('network', 'The AI provider could not be reached.');
       }
       if (response.ok) return;
+      if (provider === 'custom' && (response.status === 404 || response.status === 405)) return;
       const detail = errorDetail(await response.json().catch(() => undefined));
       throw new ProviderError(
         classifyProviderFailure(response.status, detail),

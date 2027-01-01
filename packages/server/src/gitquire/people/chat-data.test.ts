@@ -3,6 +3,7 @@ import type { IncomingMessage } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import type { SharedAiKey } from '../chat/ai-server.ts';
 import { doorChatKeys, doorChatUsage } from '../chat/person-data.ts';
 import { createPersonSocketHandler } from '../front-door/person-socket.ts';
 import { listenTokenSocket } from '../front-door/token-socket.ts';
@@ -21,7 +22,7 @@ afterEach(async () => {
 
 const KEY = 'sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123456789';
 
-async function door(options: { open?: () => boolean } = {}) {
+async function door(options: { open?: () => boolean; sharedKey?: SharedAiKey } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'gq-chat-data-'));
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   const store = createPeopleStore(join(dir, 'people'));
@@ -30,6 +31,7 @@ async function door(options: { open?: () => boolean } = {}) {
   const state = { wiki: 'github-1' };
   const data = personChatData(store, personKeyStore(store, 'p'.repeat(64)), {
     now: () => new Date('2026-11-25T10:00:00Z'),
+    sharedKey: options.sharedKey,
   });
   const socket = await listenTokenSocket({
     person: createPersonSocketHandler({
@@ -99,6 +101,23 @@ describe('AI keys and token usage per person', () => {
     );
     await keys.remove(request('github-2', 'github-5'), anna, 'claude');
     expect(await keys.get(request('github-1', 'github-5'), anna, 'claude')).toBeUndefined();
+  });
+
+  it('hands out the key the server provides, never shows it and lets nobody change it', async () => {
+    const { keys, request, store } = await door({ sharedKey: { kind: 'key', key: 'shared-1234' } });
+    const req = request('github-1', 'github-5');
+    expect(await keys.get(req, anna, 'custom')).toBe('shared-1234');
+    const info = await keys.info(req, anna);
+    expect(info.custom).toEqual({ configured: true, hint: null, savedAt: null, shared: true });
+    expect(info.claude.configured).toBe(false);
+    await expect(keys.set(req, anna, 'custom', 'mine', new Date())).rejects.toThrow('409');
+    await expect(keys.remove(req, anna, 'custom')).rejects.toThrow('409');
+    expect(store.people()).toEqual([]);
+  });
+
+  it('says that no key is needed when the AI server takes none', async () => {
+    const { keys, request } = await door({ sharedKey: { kind: 'not-needed' } });
+    expect(await keys.get(request('github-1', 'github-5'), anna, 'custom')).toBe('');
   });
 
   it('counts usage over all wikis but lists chats only of the wiki it is asked in (P9)', async () => {

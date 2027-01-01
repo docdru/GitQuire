@@ -79,8 +79,8 @@ Put comments in `gitquire.env` on lines of their own: `docker run --env-file` an
 trailing `# …` as part of the value, and GitQuire refuses such a value.
 
 Every secret can also be given as a file, by adding `_FILE` to its name: a host's `_CLIENT_SECRET`,
-`_TOKEN` and `_APP_PRIVATE_KEY`, `GITQUIRE_SESSION_SECRET_FILE`, `GITQUIRE_SMTP_URL_FILE`
-and `GITQUIRE_CHAT_WEBHOOK_URL_FILE` (for
+`_TOKEN` and `_APP_PRIVATE_KEY`, `GITQUIRE_SESSION_SECRET_FILE`, `GITQUIRE_SMTP_URL_FILE`,
+`GITQUIRE_CHAT_WEBHOOK_URL_FILE` and `GITQUIRE_AI_SERVER_KEY_FILE` (for
 example `GITQUIRE_HOST_FORGEJO_TOKEN_FILE=/run/secrets/forgejo-bot`). Setting both forms of one
 setting, or naming an empty file, stops the start.
 
@@ -554,14 +554,15 @@ cannot be reached, nothing is revoked. One person can keep at most 10 connection
 
 ## AI chat
 
-People can chat with Claude or Mistral in the ✨ pane (⌥⌘., Alt+Shift+. on Windows and Linux) and from the box under each page. The
+People can chat with Claude, Mistral or a model of [your own AI server](#your-own-ai-server) in the ✨ pane (⌥⌘., Alt+Shift+. on Windows and Linux) and from the box under each page. The
 assistant searches, reads and, when asked, edits or deletes pages through the same tools as `/mcp`, so its
 changes appear live, are credited to the person chatting, and follow their **Put my AI assistant's
 edits into a draft** setting or the chat's own **Edits go to** switch. It cannot delete whole folders
 or attachments, change settings, read hidden folders such as `.gitquire` (where keys and chats are
 kept) or run commands.
 
-Nothing runs until someone adds a key:
+Claude and Mistral run only for people who add a key. You can also offer models from
+[your own AI server](#your-own-ai-server).
 
 - **Each person uses their own API key** from the [Claude Console](https://platform.claude.com) or
   [Mistral La Plateforme](https://console.mistral.ai), entered under **Settings → AI chat**. GitQuire
@@ -584,12 +585,68 @@ Nothing runs until someone adds a key:
 - Answers are **streamed** from the provider. Behind nginx, the chat response already sends
   `X-Accel-Buffering: no`.
 - The server calls `api.anthropic.com` and `api.mistral.ai` directly, so the container needs
-  outbound HTTPS to them.
+  outbound HTTPS to them. With your own AI server, it also calls that address.
 
 | Variable | Meaning |
 | --- | --- |
 | `GITQUIRE_AI_CHAT` | `off` hides the AI chat for everyone. On by default. |
 | `GITQUIRE_ANTHROPIC_BASE_URL`, `GITQUIRE_MISTRAL_BASE_URL` | Send provider calls through a gateway or proxy instead, e.g. `https://ai-gateway.example.com/anthropic`. A gateway may not stream, which still works, only without the gradual display. |
+
+### Your own AI server
+
+The chat can also use any server that speaks the OpenAI chat format (`/chat/completions`): Ollama,
+vLLM or llama.cpp on your own hardware, or a hosted service such as Infomaniak. Its models then
+appear in the model list beside Claude and Mistral.
+
+| Variable | Meaning |
+| --- | --- |
+| `GITQUIRE_AI_SERVER_URL` | The address before `/chat/completions`, for example `http://ollama:11434/v1`. Turns this on. |
+| `GITQUIRE_AI_SERVER_MODELS` | Required with the address: the models people can choose, separated by commas, each optionally with a label: `google/gemma-4-31B-it=Gemma 4, other-model`. The first is the default. |
+| `GITQUIRE_AI_SERVER_NAME` | The name people see. Default `Self-hosted AI`. |
+| `GITQUIRE_AI_SERVER_KEY` | A key makes the server usable **for everyone who can open a wiki here, at your cost**. `none` does the same for a server that needs no key. Unset, each person enters their own key under **Settings → AI chat**. Or `GITQUIRE_AI_SERVER_KEY_FILE`. |
+| `GITQUIRE_AI_SERVER_MAX_TOKENS` | The longest answer to ask for, thinking included. Default 16000. Lower it if the server refuses that many. |
+
+Ollama in the same compose project (people need no key):
+
+```bash
+GITQUIRE_AI_SERVER_URL=http://ollama:11434/v1
+GITQUIRE_AI_SERVER_MODELS=<model name>=<label>
+GITQUIRE_AI_SERVER_KEY=none
+```
+
+Infomaniak, with the product id of your AI service in the address:
+
+```bash
+GITQUIRE_AI_SERVER_URL=https://api.infomaniak.com/2/ai/<product id>/openai/v1
+GITQUIRE_AI_SERVER_MODELS=google/gemma-4-31B-it=Gemma 4 31B
+GITQUIRE_AI_SERVER_NAME=Infomaniak
+GITQUIRE_AI_SERVER_KEY_FILE=/run/secrets/ai-server-key
+```
+
+- **The model must support tool calls**; the assistant reads and edits the wiki through them. On
+  vLLM this needs `--enable-auto-tool-choice` and a matching `--tool-call-parser`, on llama.cpp
+  `--jinja`. If the server refuses tools, or the model writes a tool call as plain text, the chat
+  says that the model cannot use the wiki tools. A model that ignores the tools answers without
+  looking anything up, which the chat cannot detect, so try a question about a page first.
+- **Give the model enough context.** The instructions and tool descriptions alone take about 6,000
+  tokens, so use 32,000 or more. Ollama's default can be much smaller, and it then silently cuts the
+  start of the chat; set `OLLAMA_CONTEXT_LENGTH`.
+- **Only these settings decide the address**, never a person or a wiki administrator, so private
+  addresses and `http://` are accepted. Use `https://` for anything outside your own network: page
+  text and the key travel over this connection. GitQuire follows no redirects from this server. A
+  wrong setting stops the start with a message.
+- The shared key stays in the front door, which hands it to a wiki's process only while that serves
+  a signed-in person. It is never shown in the app, and there is no spending limit in GitQuire: set
+  one at the provider.
+
+To check a model before offering it, from a shell with the address, model and key set (leave out the
+`Authorization` line when there is no key). The answer must contain `"tool_calls"`:
+
+```bash
+curl -N "$AI_URL/chat/completions" \
+  -H "Authorization: Bearer $AI_KEY" -H 'Content-Type: application/json' \
+  -d '{"model":"'"$AI_MODEL"'","stream":true,"stream_options":{"include_usage":true},"messages":[{"role":"user","content":"Search the wiki for budget"}],"tools":[{"type":"function","function":{"name":"search","description":"Search the wiki","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"]}}}],"tool_choice":"auto"}'
+```
 
 ## Wiki administration
 
@@ -928,6 +985,7 @@ read, and an `OK_*` environment variable stops the start like the other old sett
 | `GITQUIRE_CHAT_WEBHOOK_URL`, `GITQUIRE_CHAT_FORMAT`, `GITQUIRE_CHAT_WEBHOOK_HOSTS` | [Chat notifications](#chat-notifications) |
 | `GITQUIRE_AGENT_TOKEN_DAYS`, `GITQUIRE_MCP_CONNECTORS` | [AI agents](#ai-agents) |
 | `GITQUIRE_AI_CHAT`, `GITQUIRE_ANTHROPIC_BASE_URL`, `GITQUIRE_MISTRAL_BASE_URL` | [AI chat](#ai-chat) |
+| `GITQUIRE_AI_SERVER_URL`, `GITQUIRE_AI_SERVER_MODELS`, `GITQUIRE_AI_SERVER_NAME`, `GITQUIRE_AI_SERVER_KEY`, `GITQUIRE_AI_SERVER_MAX_TOKENS` | [Your own AI server](#your-own-ai-server) |
 | `GITQUIRE_NAMING` | [Wiki administration](#wiki-administration) |
 | `GITQUIRE_ACCESS_CHECK_SECONDS`, `GITQUIRE_WIKI_IDLE_MINUTES`, `GITQUIRE_WIKIS_KEPT_AWAKE`, `GITQUIRE_BRANCH_WATCH_SECONDS`, `GITQUIRE_PROCESS_HEAP_MB` | [Known limits](#known-limits) |
 | `GITQUIRE_DRAFT_IDLE_MINUTES` | [Drafts](#drafts) |

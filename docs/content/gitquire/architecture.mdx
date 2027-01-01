@@ -251,8 +251,9 @@ A write takes this path:
 
 The chat panel is `packages/app/src/gitquire-chat/ChatPanel.tsx`, talking to
 `/api/gitquire/chat` in the wiki process (`packages/server/src/gitquire/chat/routes.ts`).
-`chat/agent.ts` runs the conversation loop and `chat/providers.ts` streams from Anthropic or Mistral
-with the person's own API key. The key is stored encrypted by the front door
+`chat/agent.ts` runs the conversation loop and `chat/providers.ts` streams from Anthropic, Mistral or
+the AI server set in `GITQUIRE_AI_SERVER_URL`, with the person's own API key or the one the server
+shares. The key is stored encrypted by the front door
 (`chat/key-store.ts`) and fetched per turn over the person socket.
 
 The chat has no tools of its own: `chat/wiki-tools.ts` connects to the wiki process's own MCP

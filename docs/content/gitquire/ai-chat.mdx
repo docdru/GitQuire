@@ -1,11 +1,11 @@
 ---
 title: AI chat
 icon: LuSparkles
-description: Chat with Claude or Mistral inside the wiki, using your own API key.
+description: Chat with Claude, Mistral or your team's own AI server inside the wiki.
 ---
 
-The ✨ button in the top bar (or ⌥⌘., Alt+Shift+. on Windows and Linux) opens the **AI chat**: a conversation with Claude or Mistral
-that knows the wiki. Ask about the page you are looking at, have it find things across the wiki,
+The ✨ button in the top bar (or ⌥⌘., Alt+Shift+. on Windows and Linux) opens the **AI chat**: a conversation with Claude, Mistral or
+a model [your server offers](#models-your-server-offers) that knows the wiki. Ask about the page you are looking at, have it find things across the wiki,
 or ask it to write, change or delete pages. You can also type a question into the box under a page and
 choose **AI chat here in GitQuire**.
 
@@ -38,7 +38,8 @@ default again. The assistant is told where it works, so it does not ask you.
 
 ## Add your API key
 
-The chat uses **your own** API key, so you pay the provider directly for what you use.
+With Claude and Mistral the chat uses **your own** API key, so you pay the provider directly for
+what you use.
 
 1. Get a key from the [Claude Console](https://platform.claude.com/settings/keys) or from
    [Mistral La Plateforme](https://console.mistral.ai/api-keys).
@@ -50,6 +51,17 @@ You can save a key for both providers and switch between them, even within one c
 belongs to your account: entered in one wiki, it works in every wiki you open with that account.
 The usage page in Settings counts the tokens of all those wikis and lists the chats of the wiki
 you are in; the chats themselves stay in their wiki.
+
+## Models your server offers
+
+Whoever runs the server can add an AI server of their own, for example Ollama on their hardware or
+a hosted service. Its models appear in the same list below the message box. **Settings → AI chat**
+shows whether it is **Ready to use**, with no key of your own, or asks you for a key, which you get
+from whoever runs the server.
+
+If the chat says that a model cannot use the wiki tools, it cannot read or change pages here. Choose
+another model. Smaller models also follow instructions less reliably, so check their edits, or send
+them to a [draft](#where-the-edits-go).
 
 ## Keep the cost under control
 
@@ -82,4 +94,6 @@ saved page goes into that draft too. It never replaces an existing page.
 
 The AI chat is on unless `GITQUIRE_AI_CHAT=off`. See
 [AI chat in DEPLOY.md](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#ai-chat) for where
-keys and chats are stored and how to turn it off.
+keys and chats are stored and how to turn it off, and
+[Your own AI server](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#your-own-ai-server) for
+offering self-hosted or other OpenAI-compatible models.

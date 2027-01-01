@@ -5396,6 +5396,9 @@ msgstr "ওয়ার্কিং ট্রি পড়া হচ্ছে"
 msgid "Ready for review"
 msgstr ""
 
+msgid "Ready to use"
+msgstr ""
+
 msgid "Ready?"
 msgstr ""
 
@@ -6043,6 +6046,9 @@ msgstr ""
 
 msgid "Set it up on its own page under Plugins."
 msgstr "Plugins-এর নিচে এর নিজের পাতায় এটি সাজান।"
+
+msgid "Set up by whoever runs this server, for everyone here. You need no key of your own."
+msgstr ""
 
 msgid "Set where pasted and dropped files are stored."
 msgstr "পেস্ট করা ও ফেলে দেওয়া ফাইল কোথায় রাখা হবে তা নির্ধারণ করুন।"
@@ -6716,6 +6722,9 @@ msgstr ""
 msgid "The key could not be saved."
 msgstr ""
 
+msgid "The key this server provides does not work. Tell whoever runs the server."
+msgstr ""
+
 msgid "The language GitQuire speaks; System follows your operating system. Your own notes stay in the language you wrote them in."
 msgstr "GitQuire যে ভাষায় কথা বলে; সিস্টেম আপনার অপারেটিং সিস্টেমকে অনুসরণ করে। আপনার নিজের নোট যে ভাষায় লিখেছেন সেই ভাষাতেই থাকবে।"
 
@@ -6896,6 +6905,9 @@ msgstr "এই এজেন্ট স্ল্যাশ কমান্ড দ�
 msgid "This agent hasn't announced its commands yet"
 msgstr "এই এজেন্ট এখনও তার কমান্ড ঘোষণা করেনি"
 
+msgid "This AI server was set up by whoever runs the wiki. Ask them for a key."
+msgstr ""
+
 msgid "This chat is too long for the model. Start a new chat (+) to go on."
 msgstr ""
 
@@ -6972,6 +6984,9 @@ msgid "This list may be out of date."
 msgstr "এই তালিকা পুরোনো হতে পারে।"
 
 msgid "This mode comes from the project's Shared default below. Pick a mode to set one for this server."
+msgstr ""
+
+msgid "This model cannot use the wiki tools. Choose another one."
 msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
@@ -7164,6 +7179,9 @@ msgid "Toggles the pattern {0}/**"
 msgstr "প্যাটার্ন {0}/** টগল করুন"
 
 msgid "Tokens and connected apps"
+msgstr ""
+
+msgid "Tokens sent and received in this chat"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"

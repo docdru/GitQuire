@@ -12,6 +12,7 @@ export interface StoredKeyInfo {
   hint: string | null;
   savedAt: string | null;
   unreadable?: boolean;
+  shared?: boolean;
 }
 
 interface SealedKey extends SealedText {

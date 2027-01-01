@@ -367,6 +367,12 @@ describe('the session secret and the mail server URL as files', () => {
     );
   });
 
+  it('reads the key of the AI server from a file, and refuses it without an address', () => {
+    const env = withSecretFiles({ GITQUIRE_AI_SERVER_KEY_FILE: '/run/s' }, read);
+    expect(env.GITQUIRE_AI_SERVER_KEY).toBe('s3cret-from-a-file');
+    expect(() => resolveFrontDoorSettings(env, '/data', read)).toThrow(FrontDoorConfigError);
+  });
+
   it('does not read a value from a file as a trailing comment', () => {
     const env = withSecretFiles({ GITQUIRE_CHAT_WEBHOOK_URL_FILE: '/run/hash' }, read);
     expect(() => refuseTrailingComments(env)).not.toThrow();

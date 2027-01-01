@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { SessionUser } from '../access-gate.ts';
 import { listenOnUnixSocket } from '../process-pool/socket-listener.ts';
+import type { AiServer } from './ai-server.ts';
 import { createChatHistoryStore } from './history.ts';
 import { createChatKeyStore } from './key-store.ts';
 import type { ChatKeys, ChatUsage } from './person-data.ts';
@@ -44,6 +45,7 @@ interface Harness {
   routes: ChatRoutes;
   toolCalls: { user: string; name: string; input: Record<string, unknown> }[];
   checkedKeys: string[];
+  asked: { provider: string; apiKey: string; model: string }[];
   opened: (string | undefined)[];
   ports: number[];
   server: Server;
@@ -60,14 +62,18 @@ async function harness(options: {
   checkKey?: (key: string) => void;
   writeResult?: { output: string; isError: boolean };
   ownPort?: number;
+  aiServer?: AiServer;
+  sharedKey?: string;
 }): Promise<Harness> {
   const dir = mkdtempSync(join(tmpdir(), 'gq-chat-routes-'));
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   const turns = [...(options.turns ?? [])];
   const toolCalls: Harness['toolCalls'] = [];
   const checkedKeys: string[] = [];
+  const asked: Harness['asked'] = [];
   const providers: ChatProviders = {
-    async turn() {
+    async turn(provider, apiKey, request) {
+      asked.push({ provider, apiKey, model: request.model });
       const next = turns.shift();
       if (next === undefined) throw new ProviderError('overloaded', 'Overloaded.', 529);
       return next;
@@ -93,8 +99,23 @@ async function harness(options: {
     },
     async close() {},
   });
+  const ownKeys = memoryKeys(createChatKeyStore(dir, 's'.repeat(40)));
+  const { sharedKey } = options;
+  const keys: ChatKeys =
+    sharedKey === undefined
+      ? ownKeys
+      : {
+          ...ownKeys,
+          info: async (req, user) => ({
+            ...(await ownKeys.info(req, user)),
+            custom: { configured: true, hint: null, savedAt: null, shared: true },
+          }),
+          get: async (req, user, provider) =>
+            provider === 'custom' ? sharedKey : ownKeys.get(req, user, provider),
+        };
   const routes = createChatRoutes({
-    keys: memoryKeys(createChatKeyStore(dir, 's'.repeat(40))),
+    keys,
+    aiServer: options.aiServer,
     history: createChatHistoryStore(dir),
     usage: memoryUsage(),
     providers,
@@ -123,7 +144,16 @@ async function harness(options: {
       }),
   );
   const { port } = server.address() as AddressInfo;
-  return { url: `http://127.0.0.1:${port}`, routes, toolCalls, checkedKeys, opened, ports, server };
+  return {
+    url: `http://127.0.0.1:${port}`,
+    routes,
+    toolCalls,
+    checkedKeys,
+    asked,
+    opened,
+    ports,
+    server,
+  };
 }
 
 function call(h: Harness, path: string, init: RequestInit & { user?: string } = {}) {
@@ -199,6 +229,82 @@ describe('AI chat routes', () => {
     );
     expect(text).toContain('Done.');
     expect(h.ports).toEqual([4321]);
+  });
+
+  const aiServer: AiServer = {
+    baseUrl: 'http://ollama:11434/v1',
+    label: 'Team AI',
+    models: [
+      { id: 'small:4b', label: 'Small' },
+      { id: 'org/big', label: 'Big' },
+    ],
+  };
+  const answer: ProviderTurn = {
+    text: 'Done.',
+    toolCalls: [],
+    usage: { inputTokens: 1, outputTokens: 1 },
+    stopReason: 'end',
+  };
+
+  it('offers the server’s own AI without its address, and chats without a key', async () => {
+    const h = await harness({ aiServer, sharedKey: '', turns: [answer] });
+    const overview = await (await call(h, '/api/gitquire/chat', { user: 'alice' })).json();
+    expect(overview.providers[2]).toEqual({
+      id: 'custom',
+      label: 'Team AI',
+      models: aiServer.models,
+      defaultModel: 'small:4b',
+      key: { configured: true, hint: null, savedAt: null, shared: true },
+    });
+    expect(JSON.stringify(overview)).not.toContain('11434');
+    const reply = await call(h, '/api/gitquire/chat/chats/new/messages', {
+      method: 'POST',
+      user: 'alice',
+      body: JSON.stringify({ text: 'Hello', provider: 'custom', model: 'org/big' }),
+    });
+    expect(await events(reply)).toContainEqual({ type: 'done', stopped: 'end' });
+    expect(h.asked).toEqual([{ provider: 'custom', apiKey: '', model: 'org/big' }]);
+  });
+
+  it('does not let a person replace or remove the key the server provides', async () => {
+    const h = await harness({ aiServer, sharedKey: 'shared-key-1234' });
+    for (const method of ['PUT', 'DELETE']) {
+      const response = await call(h, '/api/gitquire/chat/keys/custom', {
+        method,
+        user: 'alice',
+        ...(method === 'PUT' ? { body: JSON.stringify({ key: 'mine' }) } : {}),
+      });
+      expect(response.status).toBe(409);
+    }
+    expect(h.checkedKeys).toEqual([]);
+  });
+
+  it('takes each person’s own key for the server’s AI when it provides none', async () => {
+    const h = await harness({ aiServer, turns: [answer] });
+    const send = () =>
+      call(h, '/api/gitquire/chat/chats/new/messages', {
+        method: 'POST',
+        user: 'alice',
+        body: JSON.stringify({ text: 'Hello', provider: 'custom' }),
+      });
+    expect((await send()).status).toBe(409);
+    await call(h, '/api/gitquire/chat/keys/custom', {
+      method: 'PUT',
+      user: 'alice',
+      body: JSON.stringify({ key: 'my-own-key' }),
+    });
+    await (await send()).text();
+    expect(h.asked).toEqual([{ provider: 'custom', apiKey: 'my-own-key', model: 'small:4b' }]);
+  });
+
+  it('refuses the server’s AI when none is set up', async () => {
+    const h = await harness({});
+    const response = await call(h, '/api/gitquire/chat/chats/new/messages', {
+      method: 'POST',
+      user: 'alice',
+      body: JSON.stringify({ text: 'Hello', provider: 'custom' }),
+    });
+    expect(response.status).toBe(400);
   });
 
   it('needs a signed-in person', async () => {

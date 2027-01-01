@@ -72,6 +72,7 @@ import { ChatMarkdown, ChatPlainText } from './ChatMarkdown';
 import { onChatKeysChanged } from './chat-keys-events';
 
 const MAX_INPUT_HEIGHT_PX = 200;
+const KEY_PROBLEMS = new Set(['invalid-key', 'no-credit', 'spend-limit']);
 
 type Item =
   | { kind: 'user'; key: string; text: string; page?: string }
@@ -175,6 +176,10 @@ function ErrorLine({ item }: { item: Item & { kind: 'error' } }) {
     switch (item.code) {
       case 'invalid-key':
         return t`Check your API key in Settings → AI chat.`;
+      case 'shared-key':
+        return t`The key this server provides does not work. Tell whoever runs the server.`;
+      case 'no-tool-calls':
+        return t`This model cannot use the wiki tools. Choose another one.`;
       case 'context-too-long':
         return t`This chat is too long for the model. Start a new chat (+) to go on.`;
       case 'no-key':
@@ -311,6 +316,9 @@ export function ChatPanel() {
   const streamingKey = useRef<string | null>(null);
 
   const selection = overview === null ? null : pickSelection(overview, chosenModel);
+  const selectedProvider = overview?.providers.find((entry) => entry.id === selection?.provider);
+  const providerLabel = selectedProvider?.label ?? '';
+  const keyIsShared = selectedProvider?.key.shared === true;
 
   const loadOverview = useEffectEvent(() => {
     fetchChatOverview().then(
@@ -455,7 +463,12 @@ export function ChatPanel() {
       case 'error':
         setItems((current) => [
           ...current,
-          { kind: 'error', key: nextKey(), code: event.code, message: event.message },
+          {
+            kind: 'error',
+            key: nextKey(),
+            code: keyIsShared && KEY_PROBLEMS.has(event.code) ? 'shared-key' : event.code,
+            message: event.message,
+          },
         ]);
         return;
       case 'done': {
@@ -553,8 +566,6 @@ export function ChatPanel() {
   }, [overview, selection, sending]);
 
   const usableProviders = overview?.providers.filter((provider) => provider.key.configured) ?? [];
-  const providerLabel =
-    overview?.providers.find((provider) => provider.id === selection?.provider)?.label ?? '';
 
   if (overview === null) {
     return (
@@ -766,11 +777,17 @@ export function ChatPanel() {
           <ChatEditsToggle compact />
           <p
             className="min-w-0 flex-1 truncate text-end text-muted-foreground text-xs"
-            title={t`Tokens sent and received in this chat, billed to your ${providerLabel} key`}
+            title={
+              keyIsShared
+                ? t`Tokens sent and received in this chat`
+                : t`Tokens sent and received in this chat, billed to your ${providerLabel} key`
+            }
             data-testid="ai-chat-usage"
           >
             {usage.input + usage.output === 0
-              ? t`Your ${providerLabel} key`
+              ? keyIsShared
+                ? providerLabel
+                : t`Your ${providerLabel} key`
               : t`${formatTokens(usage.input)} in · ${formatTokens(usage.output)} out`}
           </p>
         </div>

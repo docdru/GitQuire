@@ -5400,6 +5400,9 @@ msgstr "작업 트리를 읽는 중"
 msgid "Ready for review"
 msgstr ""
 
+msgid "Ready to use"
+msgstr ""
+
 msgid "Ready?"
 msgstr ""
 
@@ -6047,6 +6050,9 @@ msgstr ""
 
 msgid "Set it up on its own page under Plugins."
 msgstr "플러그인 아래의 자체 페이지에서 설정합니다."
+
+msgid "Set up by whoever runs this server, for everyone here. You need no key of your own."
+msgstr ""
 
 msgid "Set where pasted and dropped files are stored."
 msgstr "붙여넣거나 드롭한 파일의 저장 위치를 설정합니다."
@@ -6720,6 +6726,9 @@ msgstr ""
 msgid "The key could not be saved."
 msgstr ""
 
+msgid "The key this server provides does not work. Tell whoever runs the server."
+msgstr ""
+
 msgid "The language GitQuire speaks; System follows your operating system. Your own notes stay in the language you wrote them in."
 msgstr "GitQuire가 사용하는 언어입니다. 시스템은 운영 체제를 따릅니다. 작성한 노트는 작성한 언어로 유지됩니다."
 
@@ -6900,6 +6909,9 @@ msgstr "이 에이전트는 슬래시 명령을 제공하지 않습니다"
 msgid "This agent hasn't announced its commands yet"
 msgstr "이 에이전트는 아직 명령을 알리지 않았습니다"
 
+msgid "This AI server was set up by whoever runs the wiki. Ask them for a key."
+msgstr ""
+
 msgid "This chat is too long for the model. Start a new chat (+) to go on."
 msgstr ""
 
@@ -6976,6 +6988,9 @@ msgid "This list may be out of date."
 msgstr "이 목록은 최신 상태가 아닐 수 있습니다."
 
 msgid "This mode comes from the project's Shared default below. Pick a mode to set one for this server."
+msgstr ""
+
+msgid "This model cannot use the wiki tools. Choose another one."
 msgstr ""
 
 msgid "This model is not available for your key. Choose another one."
@@ -7168,6 +7183,9 @@ msgid "Toggles the pattern {0}/**"
 msgstr "패턴 {0}/** 사용 설정 전환"
 
 msgid "Tokens and connected apps"
+msgstr ""
+
+msgid "Tokens sent and received in this chat"
 msgstr ""
 
 msgid "Tokens sent and received in this chat, billed to your {providerLabel} key"
