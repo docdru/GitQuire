@@ -136,7 +136,7 @@ async function send(
   return res;
 }
 
-function authorizeQuery(clientId: string): string {
+function authorizeQuery(clientId: string, address = ''): string {
   return new URLSearchParams({
     response_type: 'code',
     client_id: clientId,
@@ -144,7 +144,7 @@ function authorizeQuery(clientId: string): string {
     code_challenge: pkceChallenge(VERIFIER),
     code_challenge_method: 'S256',
     state: 'xyz',
-    resource: `${EXTERNAL}/mcp/github`,
+    resource: `${EXTERNAL}/mcp/github${address}`,
   }).toString();
 }
 
@@ -160,13 +160,14 @@ async function decide(
   clientId: string,
   choice: string[][],
   decision: 'allow' | 'deny' = 'allow',
+  address = '',
 ): Promise<FakeResponse> {
-  const consent = await send(gate, `/oauth/github/authorize?${authorizeQuery(clientId)}`, {
+  const consent = await send(gate, `/oauth/github/authorize?${authorizeQuery(clientId, address)}`, {
     headers: { cookie },
   });
   expect(consent.status).toBe(200);
   const csrf = /name="csrf" value="([^"]+)"/.exec(consent.body)?.[1] ?? '';
-  const form = new URLSearchParams(authorizeQuery(clientId));
+  const form = new URLSearchParams(authorizeQuery(clientId, address));
   form.set('csrf', csrf);
   form.set('decision', decision);
   for (const [name, value] of choice) form.append(name ?? '', value ?? '');
@@ -177,8 +178,8 @@ async function decide(
   });
 }
 
-async function approve(gate: Gate, clientId: string, choice = ALL_WIKIS) {
-  const approved = await decide(gate, clientId, choice);
+async function approve(gate: Gate, clientId: string, choice = ALL_WIKIS, address = '') {
+  const approved = await decide(gate, clientId, choice, 'allow', address);
   expect(approved.status).toBe(302);
   return new URL(String(approved.headers.Location));
 }
@@ -272,8 +273,12 @@ describe('OAuth sign-in for connectors', () => {
     expect(store.verify(body.access_token ?? '')).toBeUndefined();
   });
 
-  async function connected(gate: Gate, choice: string[][]): Promise<Record<string, string>> {
-    const code = (await approve(gate, CIMD, choice)).searchParams.get('code') ?? '';
+  async function connected(
+    gate: Gate,
+    choice: string[][],
+    address = '',
+  ): Promise<Record<string, string>> {
+    const code = (await approve(gate, CIMD, choice, address)).searchParams.get('code') ?? '';
     const tokens = await exchange(gate, {
       grant_type: 'authorization_code',
       code,
@@ -307,6 +312,53 @@ describe('OAuth sign-in for connectors', () => {
     expect(after).toMatch(/value="only" checked/);
     expect(after).toMatch(/value="github-1" checked/);
     expect(after).not.toMatch(/value="github-2" checked/);
+  });
+
+  it('keeps one connection per named address, each with its own wikis', async () => {
+    const { store, gate } = setup();
+    const plain = await connected(gate, ALL_WIKIS);
+    const work = await connected(gate, ONLY_FIRST, '/work');
+    expect(store.verify(plain.access_token ?? '')?.address).toBeUndefined();
+    expect(store.verify(plain.access_token ?? '')?.wikis).toBeUndefined();
+    expect(store.verify(work.access_token ?? '')).toMatchObject({
+      address: 'work',
+      wikis: ['github-1'],
+    });
+    await connected(gate, ONLY_FIRST, '/work');
+    expect(store.verify(work.access_token ?? '')).toBeUndefined();
+    expect(store.verify(plain.access_token ?? '')).toBeDefined();
+    expect(store.list()).toHaveLength(2);
+  });
+
+  it('starts a new named address with "Only these", and says which one it is', async () => {
+    const { gate } = setup();
+    const page = async () =>
+      (
+        await send(gate, `/oauth/github/authorize?${authorizeQuery(CIMD, '/work')}`, {
+          headers: { cookie },
+        })
+      ).body;
+    expect(await page()).toMatch(/value="only" checked/);
+    expect(await page()).toContain('<strong>work</strong>');
+    await connected(gate, ALL_WIKIS, '/work');
+    expect(await page()).toMatch(/value="all" checked/);
+  });
+
+  it('describes each named address and refuses an invalid one', async () => {
+    const { gate, oauth } = setup();
+    const metadata = '/.well-known/oauth-protected-resource/mcp/github';
+    expect(JSON.parse((await send(gate, `${metadata}/work`)).body)).toMatchObject({
+      resource: `${EXTERNAL}/mcp/github/work`,
+      authorization_servers: [`${EXTERNAL}/oauth/github`],
+    });
+    expect(oauth.wwwAuthenticate('work')).toContain(`${metadata}/work"`);
+    expect(gate.handleRequest(fakeRequest(`${metadata}/Work`), fakeResponse().res)).toBe(false);
+    for (const address of ['/Work', '/a/b', '/-a', 'x']) {
+      const answer = await send(gate, `/oauth/github/authorize?${authorizeQuery(CIMD, address)}`, {
+        headers: { cookie },
+      });
+      expect(answer.status).toBe(400);
+    }
   });
 
   it('asks again when no wiki is chosen and when the choice is missing', async () => {

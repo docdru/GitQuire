@@ -82,7 +82,23 @@ again, the page starts with your earlier choice.
 
 The choice belongs to one connection. Each token has its own, so two computers with Claude Code can
 see different wikis. An app that signs in on its own, such as Claude on the web, has one connection
-per Git host and account, so all its chats and projects share one choice.
+per address, so all chats that use it share one choice.
+
+### Different wikis for different chats
+
+To give an app several connections, add a name of your choice to the end of the connector address:
+
+- `https://wiki.example.com/mcp/github/work`
+- `https://wiki.example.com/mcp/github/private`
+
+Add each address as its own connector and approve it with its own wikis. Then turn on the connector
+you need in each chat. You do not set the names up first; a name takes up to 32 lower-case letters,
+digits and dashes. The address without a name keeps working next to them. The names separate your own
+connections; they do not protect anything by themselves, since each one still asks you to sign in
+and approve.
+
+Agent tokens work only at the address without a name. They do not need one, because each token
+already has its own choice.
 
 The choice only narrows what you can open yourself. It applies to whole wikis, not to folders or
 pages.

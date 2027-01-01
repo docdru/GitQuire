@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join } from 'node:path';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { type AccessSweep, type AccessVerdict, startAccessSweep } from '../agent-access.ts';
+import { ADDRESS_NAME_RULE, type AddressName, addressNameIn } from '../agent-address.ts';
 import { AGENTS_PAGE_PATH, createAgentPages } from '../agent-pages.ts';
 import { type AgentTokenStore, createAgentTokenStore } from '../agent-tokens.ts';
 import type { AgentWikis } from '../agent-wikis.ts';
@@ -212,15 +213,20 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
   const primaryPart = parts.find((part) => part.entry === primary) as HostAgents;
   const partOf = (hostKey: string) => parts.find((part) => part.entry.key === hostKey);
 
-  function serveMcp(part: HostAgents, req: IncomingMessage, res: ServerResponse): void {
+  function serveMcp(
+    part: HostAgents,
+    address: AddressName,
+    req: IncomingMessage,
+    res: ServerResponse,
+  ): void {
     const token = bearerToken(req);
     const record = token === undefined ? undefined : part.store.verify(token);
-    if (record === undefined) {
+    if (record === undefined || record.address !== address) {
       sendJson(
         res,
         401,
         { error: 'mcp-token-required', tokens: part.paths.agents },
-        { 'WWW-Authenticate': part.oauth?.wwwAuthenticate() ?? 'Bearer' },
+        { 'WWW-Authenticate': part.oauth?.wwwAuthenticate(address) ?? 'Bearer' },
       );
       return;
     }
@@ -239,9 +245,13 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
     search: string,
   ): boolean {
     if (part.oauth?.handle(req, res, path, search) === true) return true;
-    const mcpPath = part.paths.mcp;
-    if (path === mcpPath || path.startsWith(`${mcpPath}/`)) {
-      serveMcp(part, req, res);
+    const address = addressNameIn(path, part.paths.mcp);
+    if (address === 'invalid') {
+      sendJson(res, 404, { error: 'invalid-address', message: ADDRESS_NAME_RULE });
+      return true;
+    }
+    if (address !== undefined) {
+      serveMcp(part, address.name, req, res);
       return true;
     }
     return part.pages.handle(req, res, path);

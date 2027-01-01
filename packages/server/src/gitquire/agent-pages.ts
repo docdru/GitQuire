@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { GateLogger, SessionUser } from './access-gate.ts';
+import { addressPath } from './agent-address.ts';
 import {
   AgentTokenLimitError,
   type AgentTokenRecord,
@@ -90,7 +91,8 @@ export function createAgentPages(deps: AgentPagesDeps) {
   }
 
   function row(record: AgentTokenRecord, mine: readonly ChoosableWiki[] | undefined): string {
-    const kind = record.kind === 'connector' ? 'Connector' : 'Token';
+    const address = record.address === undefined ? '' : ` · ${escapeHtml(record.address)}`;
+    const kind = record.kind === 'connector' ? `Connector${address}` : 'Token';
     const lastUsed = record.lastUsedAt === undefined ? 'never' : day(record.lastUsedAt);
     const owner = mine === undefined ? `<td>@${escapeHtml(record.owner.login)}</td>` : '';
     return `<tr>${owner}<td>${escapeHtml(record.label)}<br><span class="muted">${kind}</span></td><td>${wikisCell(record, mine)}</td><td>${day(record.createdAt)}</td><td>${lastUsed}</td><td>${day(record.expiresAt)}</td><td><form method="post" action="${pagePath}/revoke"><input type="hidden" name="id" value="${escapeHtml(record.id)}"><button type="submit">Revoke</button></form></td></tr>`;
@@ -121,7 +123,7 @@ export function createAgentPages(deps: AgentPagesDeps) {
       ? deps.store.list().filter((record) => record.owner.id !== user.id)
       : [];
     const connectorHelp = deps.connectorsEnabled
-      ? `<h2>Claude on the web and on your phone</h2><p>In Claude's settings, add a custom connector with this address, then sign in with ${hostLabel} when asked:</p><pre>${escapeHtml(mcpUrl(deps.config.externalUrl, mcpPath))}</pre><p class="muted">No token is needed there: leave the request headers empty. You choose its wikis when you approve it. Connectors you authorize show up in the list above, where you can change their wikis or revoke them.</p>`
+      ? `<h2>Claude on the web and on your phone</h2><p>In Claude's settings, add a custom connector with this address, then sign in with ${hostLabel} when asked:</p><pre>${escapeHtml(mcpUrl(deps.config.externalUrl, mcpPath))}</pre><p class="muted">No token is needed there: leave the request headers empty. You choose its wikis when you approve it. Connectors you authorize show up in the list above, where you can change their wikis or revoke them.</p><p><strong>Different wikis for different chats:</strong> add another connector with a name of your choice at the end of the address, then turn on the one you need in each chat:</p><pre>${escapeHtml(mcpUrl(deps.config.externalUrl, addressPath(mcpPath, 'work')))}</pre>`
       : `<h2>Claude on the web and on your phone</h2><p class="muted">Not turned on for this server, and an agent token does not work there: Claude's connectors sign in on their own. ${isAdmin(user) ? 'To turn them on, set <code>GITQUIRE_MCP_CONNECTORS=on</code> and restart GitQuire.' : 'An administrator of this server can turn them on.'}</p>`;
     const otherHosts = deps.otherHosts ?? [];
     const onHost = otherHosts.length > 0 ? ` on ${escapeHtml(hostLabel)}` : '';
