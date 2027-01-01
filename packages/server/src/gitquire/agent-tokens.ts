@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { GateLogger } from './access-gate.ts';
+import type { WikiChoice } from './agent-wikis.ts';
 import { safeEqual } from './signed-cookie.ts';
 
 interface AgentTokenOwner {
@@ -25,6 +26,7 @@ export interface AgentTokenRecord {
   accessHash: string;
   accessExpiresAt: number;
   refreshHash?: string;
+  wikis?: string[];
 }
 
 export interface IssuedConnectorTokens {
@@ -40,12 +42,15 @@ export interface AgentTokenStore {
     owner: AgentTokenOwner,
     label: string,
     days: number,
+    wikis?: WikiChoice,
   ) => { record: AgentTokenRecord; token: string };
   createConnector: (
     owner: AgentTokenOwner,
     label: string,
     clientId: string,
+    wikis?: WikiChoice,
   ) => IssuedConnectorTokens;
+  setWikis: (id: string, ownerId: number, wikis: WikiChoice) => boolean;
   refreshConnector: (refreshToken: string, clientId: string) => IssuedConnectorTokens | undefined;
   verify: (accessToken: string) => AgentTokenRecord | undefined;
   revoke: (id: string, by: { ownerId: number } | 'admin') => boolean;
@@ -126,7 +131,9 @@ function isRecord(value: unknown): value is AgentTokenRecord {
     typeof v.accessExpiresAt === 'number' &&
     (v.refreshHash === undefined || typeof v.refreshHash === 'string') &&
     (v.clientId === undefined || typeof v.clientId === 'string') &&
-    (v.lastUsedAt === undefined || typeof v.lastUsedAt === 'number')
+    (v.lastUsedAt === undefined || typeof v.lastUsedAt === 'number') &&
+    (v.wikis === undefined ||
+      (Array.isArray(v.wikis) && v.wikis.every((key) => typeof key === 'string')))
   );
 }
 
@@ -226,7 +233,7 @@ export function createAgentTokenStore(deps: AgentTokenStoreDeps): AgentTokenStor
         .sort((a, b) => b.createdAt - a.createdAt);
     },
 
-    createPersonal(owner, label, days) {
+    createPersonal(owner, label, days, wikis) {
       dropExpired();
       if (ownedBy(owner.id, 'personal').length >= MAX_PERSONAL_TOKENS_PER_USER) {
         throw new AgentTokenLimitError(
@@ -245,6 +252,7 @@ export function createAgentTokenStore(deps: AgentTokenStoreDeps): AgentTokenStor
         expiresAt,
         accessHash: hashSecret(secret),
         accessExpiresAt: expiresAt,
+        ...(wikis === undefined ? {} : { wikis: [...wikis] }),
       };
       tokens.set(record.id, record);
       persist();
@@ -255,7 +263,7 @@ export function createAgentTokenStore(deps: AgentTokenStoreDeps): AgentTokenStor
       return { record, token: `gqa_${record.id}_${secret}` };
     },
 
-    createConnector(owner, label, clientId) {
+    createConnector(owner, label, clientId, wikis) {
       dropExpired();
       for (const old of ownedBy(owner.id, 'connector')) {
         if (old.clientId === clientId) tokens.delete(old.id);
@@ -274,6 +282,7 @@ export function createAgentTokenStore(deps: AgentTokenStoreDeps): AgentTokenStor
         expiresAt: t + connectorLifetimeMs,
         accessHash: '',
         accessExpiresAt: t,
+        ...(wikis === undefined ? {} : { wikis: [...wikis] }),
       };
       tokens.set(record.id, record);
       const issued = issueConnector(record);
@@ -283,6 +292,19 @@ export function createAgentTokenStore(deps: AgentTokenStoreDeps): AgentTokenStor
         '[gitquire-agents] connector authorized',
       );
       return issued;
+    },
+
+    setWikis(id, ownerId, wikis) {
+      const record = tokens.get(id);
+      if (record === undefined || record.owner.id !== ownerId) return false;
+      if (wikis === undefined) delete record.wikis;
+      else record.wikis = [...wikis];
+      persist();
+      deps.log.info(
+        { login: record.owner.login, tokenId: id, wikis: wikis?.length ?? 'all' },
+        '[gitquire-agents] wikis of an agent changed',
+      );
+      return true;
     },
 
     refreshConnector(refreshToken, clientId) {
