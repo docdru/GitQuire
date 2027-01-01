@@ -172,7 +172,7 @@ function DraftCard({ draft, viewing }: { draft: DraftSummary; viewing: boolean }
   const host = useHostLabel();
   const open = draft.status === 'draft' || draft.status === 'review';
   const who = draft.agent
-    ? t`Claude, for ${draft.author.name ?? draft.author.login}`
+    ? t`AI assistant, for ${draft.author.name ?? draft.author.login}`
     : (draft.author.name ?? draft.author.login);
   const waitingFor = [...new Set(draft.requests.flatMap((request) => request.logins))]
     .map((login) => `@${login}`)

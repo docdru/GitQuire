@@ -943,6 +943,9 @@ msgstr ""
 msgid "Agents"
 msgstr "代理"
 
+msgid "AI assistant, for {0}"
+msgstr ""
+
 msgid "AI chat"
 msgstr ""
 
@@ -1517,9 +1520,6 @@ msgid "Claude on the web or phone"
 msgstr ""
 
 msgid "Claude opened with your request. Check it there and press send."
-msgstr ""
-
-msgid "Claude, for {0}"
 msgstr ""
 
 msgid "Clear"
