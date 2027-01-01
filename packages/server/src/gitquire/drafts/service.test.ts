@@ -273,6 +273,52 @@ describe('drafts', () => {
     expect(service.agentMode(43)).toBe('live');
   });
 
+  it('names the assistant draft after its changes until a person names it', async () => {
+    const { titleFrom: _, ...draft } = await service.agentDraft(ALICE);
+    const title = () => service.summary(service.requireOpen(draft.slug)).title;
+    expect(title()).toBe('AI changes for Alice A');
+    await instances.ensure(draft);
+    writeFileSync(join(instances.dir(draft.slug), 'hello.md'), '# Hello\n\nNew.\n');
+    await service.markReady(draft.slug, ALICE, [], '');
+    expect(service.get(draft.slug)?.title).toBe('Edit hello');
+    writeFileSync(join(instances.dir(draft.slug), 'agenda.md'), '# Agenda\n');
+    await service.markReady(draft.slug, ALICE, [], '');
+    expect(title()).toBe('Change agenda and hello');
+
+    service.rename(draft.slug, 'Greeting');
+    expect(title()).toBe('Greeting');
+    await service.publish(draft.slug, ALICE);
+    expect(git(['log', '-1', '--format=%s', 'main'], repos.origin).trim()).toBe('Greeting');
+  });
+
+  it('publishes an assistant draft nobody named under the name of its changes', async () => {
+    const draft = await service.agentDraft(ALICE);
+    await instances.ensure(draft);
+    writeFileSync(join(instances.dir(draft.slug), 'hello.md'), '# Hello\n\nNew.\n');
+    const published = await service.publish(draft.slug, ALICE);
+    expect(published.title).toBe('Edit hello');
+    expect(git(['log', '-1', '--format=%s', 'main'], repos.origin).trim()).toBe('Edit hello');
+  });
+
+  it('names assistant drafts from before titles followed the changes', async () => {
+    const { titleFrom: _, ...earlier } = await service.agentDraft(ALICE);
+    const store = createDraftStore(join(repos.root, 'earlier-drafts.json'));
+    store.put({ ...earlier, title: "Claude's changes for Alice A" });
+    await instances.ensure(earlier);
+    writeFileSync(join(instances.dir(earlier.slug), 'agenda.md'), '# Agenda\n');
+    const later = createDraftService({
+      projectDir: repos.live,
+      store,
+      instances,
+      remote: plainGitRemote(repos.live, runGitSync, () => ({})),
+      runGit: runGitSync,
+      authEnv: () => ({}),
+      baseBranch: async () => 'main',
+      log: silentLog,
+    });
+    expect(later.list().map((draft) => draft.title)).toEqual(['Add agenda']);
+  });
+
   it('takes the name of one assistant off open assistant drafts, and off nothing else', async () => {
     const formerTitle = "Claude's changes for Alice A";
     const store = createDraftStore(join(repos.root, 'former-drafts.json'));

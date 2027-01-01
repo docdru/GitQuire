@@ -1,5 +1,10 @@
 import type { ServerInstance } from '../mcp/tools/shared.ts';
-import { DRAFT_SLUG_ENV, DRAFT_TITLE_ENV } from './workspace.ts';
+import {
+  ASSISTANT_DRAFT,
+  DRAFT_NAMED_BY_CHANGES_ENV,
+  DRAFT_SLUG_ENV,
+  DRAFT_TITLE_ENV,
+} from './workspace.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
 type AnyHandler = (...args: unknown[]) => unknown;
@@ -26,8 +31,11 @@ function text(value: string | undefined): string | undefined {
 export function editDestinationNote(env: Env, draftsAvailable = liveHasDrafts): string | undefined {
   const slug = text(env[DRAFT_SLUG_ENV]);
   if (slug !== undefined) {
-    const title = text(env[DRAFT_TITLE_ENV]) ?? slug;
-    return `This change is in the draft "${title}", not in the live wiki. It goes live when someone publishes the draft.`;
+    const where =
+      text(env[DRAFT_NAMED_BY_CHANGES_ENV]) === undefined
+        ? `the draft "${text(env[DRAFT_TITLE_ENV]) ?? slug}"`
+        : ASSISTANT_DRAFT;
+    return `This change is in ${where}, not in the live wiki. It goes live when someone publishes the draft.`;
   }
   return draftsAvailable ? 'This change is in the live wiki, which everyone sees.' : undefined;
 }

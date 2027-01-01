@@ -80,6 +80,10 @@ const OutputSchema = outputSchemaWithText({
       slug: z.string(),
       title: z.string(),
       base: z.string().nullable().describe('Branch the draft started from.'),
+      namedByChanges: z
+        .literal(true)
+        .optional()
+        .describe('The title follows the changed pages, so `title` may be out of date.'),
     })
     .nullable()
     .describe('The draft this session works in; null in the live wiki.'),
