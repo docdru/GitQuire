@@ -20,6 +20,7 @@ import {
   saveChatKey,
 } from '@/lib/gitquire/chat-api';
 import { notifyChatKeysChanged } from './chat-keys-events';
+import { OwnAiServer } from './OwnAiServer';
 
 function SharedProvider({ provider }: { provider: ChatProviderInfo }) {
   const { t } = useLingui();
@@ -307,9 +308,9 @@ export function AiChatSettings() {
     <section aria-labelledby={titleId} className="space-y-6" data-testid="ai-chat-settings">
       <SettingsSectionHeader titleId={titleId} title={<Trans>AI chat</Trans>}>
         <Trans>
-          Chat with Claude or Mistral right inside the wiki. The assistant can search and read pages
-          and, when you ask, change them; its changes are saved as your edits. It uses your own API
-          key, so you pay the provider for what you use.
+          Chat with Claude, Mistral or your own AI server right inside the wiki. The assistant can
+          search and read pages and, when you ask, change them; its changes are saved as your edits.
+          It uses your own API key, so you pay the provider for what you use.
         </Trans>
       </SettingsSectionHeader>
       <div className="space-y-2 rounded-lg bg-muted/50 p-4 text-sm">
@@ -342,7 +343,7 @@ export function AiChatSettings() {
         <>
           <div className="space-y-4">
             {overview.providers.map((provider) =>
-              provider.key.shared ? (
+              provider.id === 'own' ? null : provider.key.shared ? (
                 <SharedProvider key={provider.id} provider={provider} />
               ) : (
                 <ProviderKey
@@ -363,6 +364,12 @@ export function AiChatSettings() {
                 />
               ),
             )}
+            <OwnAiServer
+              server={overview.ownServer}
+              onChange={(ownServer) =>
+                setOverview((current) => (current === null ? current : { ...current, ownServer }))
+              }
+            />
           </div>
           <UsageHistory />
           <p className="text-muted-foreground text-sm">

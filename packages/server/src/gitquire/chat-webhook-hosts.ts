@@ -24,6 +24,15 @@ function isLocalhost(host: string): boolean {
   return name === 'localhost' || name.endsWith('.localhost');
 }
 
+export function isListableHostName(host: string): boolean {
+  return (
+    host.length <= MAX_HOST_NAME_LENGTH &&
+    HOST_NAME_RE.test(host) &&
+    !looksLikeIp(host) &&
+    !isLocalhost(host)
+  );
+}
+
 function whatIsWrong(entry: string): string {
   if (entry.includes('://')) return 'leave out the scheme (https://)';
   if (entry.includes('@')) return 'leave out the user name and password';
@@ -52,12 +61,7 @@ export function chatWebhookHosts(env: Env): ReadonlySet<string> {
     const entry = item.trim();
     if (entry === '') continue;
     const host = entry.toLowerCase().replace(/\.$/, '');
-    if (
-      host.length > MAX_HOST_NAME_LENGTH ||
-      !HOST_NAME_RE.test(host) ||
-      looksLikeIp(host) ||
-      isLocalhost(host)
-    ) {
+    if (!isListableHostName(host)) {
       throw new ChatWebhookHostsError(
         `${CHAT_WEBHOOK_HOSTS_ENV} lists ${nameEntry(entry, index + 1)}, which is not a host name: ${whatIsWrong(host)}. List host names only, separated by commas.`,
       );

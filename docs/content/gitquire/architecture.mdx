@@ -254,7 +254,9 @@ The chat panel is `packages/app/src/gitquire-chat/ChatPanel.tsx`, talking to
 `chat/agent.ts` runs the conversation loop and `chat/providers.ts` streams from Anthropic, Mistral or
 the AI server set in `GITQUIRE_AI_SERVER_URL`, with the person's own API key or the one the server
 shares. The key is stored encrypted by the front door
-(`chat/key-store.ts`) and fetched per turn over the person socket.
+(`chat/key-store.ts`) and fetched per turn over the person socket. So is the AI server a person adds
+for themselves (`people/own-ai-server.ts`); calls to it go through `chat/guarded-ai-fetch.ts`, which
+refuses private addresses.
 
 The chat has no tools of its own: `chat/wiki-tools.ts` connects to the wiki process's own MCP
 endpoint as the signed-in person and offers a restricted set of the same tools. Chat edits therefore

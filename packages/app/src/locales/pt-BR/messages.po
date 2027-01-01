@@ -238,6 +238,9 @@ msgstr ""
 msgid "{0} Properties"
 msgstr "Propriedades de {0}"
 
+msgid "{0} saved."
+msgstr ""
+
 msgid "{0} unchanged paragraphs"
 msgstr ""
 
@@ -648,6 +651,9 @@ msgstr ""
 msgid "15 minutes"
 msgstr "15 minutos"
 
+msgid "16000 if empty. Lower it if the server refuses that many."
+msgstr ""
+
 msgid "30 seconds"
 msgstr "30 segundos"
 
@@ -825,9 +831,6 @@ msgstr ""
 msgid "Add a wiki"
 msgstr "Adicionar uma wiki"
 
-msgid "Add an API key"
-msgstr ""
-
 msgid "Add another pattern"
 msgstr "Adicionar outro padrão"
 
@@ -906,6 +909,9 @@ msgstr "Adicionado"
 msgid "Added to favorites"
 msgstr "Adicionado aos favoritos"
 
+msgid "Address"
+msgstr ""
+
 msgid "Admiral"
 msgstr ""
 
@@ -937,6 +943,9 @@ msgid "AI chat"
 msgstr ""
 
 msgid "AI chat here in GitQuire"
+msgstr ""
+
+msgid "AI server removed."
 msgstr ""
 
 msgid "AI tools"
@@ -1051,6 +1060,9 @@ msgid "Anyone"
 msgstr ""
 
 msgid "API key"
+msgstr ""
+
+msgid "API key (if the server needs one)"
 msgstr ""
 
 msgid "Application"
@@ -1437,10 +1449,13 @@ msgstr ""
 msgid "Chat notifications"
 msgstr ""
 
-msgid "Chat with Claude or Mistral about the wiki"
+msgid "Chat with an AI about the wiki"
 msgstr ""
 
-msgid "Chat with Claude or Mistral right inside the wiki. The assistant can search and read pages and, when you ask, change them; its changes are saved as your edits. It uses your own API key, so you pay the provider for what you use."
+msgid "Chat with Claude, Mistral or your own AI server right inside the wiki. The assistant can search and read pages and, when you ask, change them; its changes are saved as your edits. It uses your own API key, so you pay the provider for what you use."
+msgstr ""
+
+msgid "Check and save"
 msgstr ""
 
 msgid "Check for updates every"
@@ -2757,6 +2772,9 @@ msgstr "Insira um nome de tema válido."
 msgid "Enter it again"
 msgstr ""
 
+msgid "Enter the key again"
+msgstr ""
+
 msgctxt "settings search keyword"
 msgid "enterprise"
 msgstr "empresa"
@@ -3911,6 +3929,9 @@ msgstr "Commits locais estão impedindo esta cópia de atualizar"
 msgid "Lone ! — negation needs a pattern after it."
 msgstr ""
 
+msgid "Longest answer in tokens (optional)"
+msgstr ""
+
 msgid "Looked at links"
 msgstr ""
 
@@ -4076,6 +4097,9 @@ msgstr ""
 msgid "Model"
 msgstr "Modelo"
 
+msgid "Models"
+msgstr ""
+
 msgid "Modified"
 msgstr "Modificado"
 
@@ -4231,6 +4255,9 @@ msgstr "Nome"
 
 msgid "Name (e.g. {login})"
 msgstr "Nome (ex.: {login})"
+
+msgid "Name (optional)"
+msgstr ""
 
 msgid "Name cannot be empty"
 msgstr "O nome não pode ficar vazio"
@@ -4636,6 +4663,9 @@ msgstr "Não mesclado"
 
 msgid "Not now"
 msgstr "Agora não"
+
+msgid "Not set up"
+msgstr ""
 
 msgid "Not yet on {host}"
 msgstr "Ainda não está no {host}"
@@ -5825,6 +5855,15 @@ msgstr "Não foi possível carregar os temas salvos. A última lista de temas di
 msgid "Saved view: {0}"
 msgstr ""
 
+msgid "Saved, but the check could not finish, for example because the server is busy or the account has no credit. Try a question about a page."
+msgstr ""
+
+msgid "Saved, but the first model did not use a tool in the check. It may not be able to read or change pages. Try a question about a page, or choose another model."
+msgstr ""
+
+msgid "Saved: {hint}. Leave this empty to keep it. A new address needs the key again."
+msgstr ""
+
 msgid "Saved. Restart GitQuire to apply the change."
 msgstr "Salvo. Reinicie o GitQuire para aplicar a alteração."
 
@@ -6002,6 +6041,9 @@ msgstr ""
 msgid "Send feedback"
 msgstr "Enviar comentários"
 
+msgid "Separate several with commas. The first one is the default. Add a label with =, as in org/model-4b=Small."
+msgstr ""
+
 msgid "Server can't open documents"
 msgstr "O servidor não consegue abrir documentos"
 
@@ -6048,6 +6090,9 @@ msgid "Set it up on its own page under Plugins."
 msgstr "Configure na página própria dele, em Plugins."
 
 msgid "Set up by whoever runs this server, for everyone here. You need no key of your own."
+msgstr ""
+
+msgid "Set up the AI chat"
 msgstr ""
 
 msgid "Set where pasted and dropped files are stored."
@@ -6623,10 +6668,16 @@ msgstr ""
 msgid "The AI chat settings could not be loaded."
 msgstr ""
 
+msgid "The AI server could not be removed. Try again."
+msgstr ""
+
+msgid "The AI server could not be saved."
+msgstr ""
+
 msgid "The answer was cut off because it got too long. Say “continue” for the rest."
 msgstr ""
 
-msgid "The assistant can search and read pages and change them when you ask. Add your own API key to start; you pay the provider for what you use."
+msgid "The assistant can search and read pages and change them when you ask. Add your own API key for Claude or Mistral, or your own AI server; you pay the provider for what you use."
 msgstr ""
 
 msgid "The assistant stopped after many steps. Say “continue” to let it go on."
@@ -6710,6 +6761,9 @@ msgstr "O arquivo foi restaurado para uma versão mais antiga. Atual é a versã
 msgid "The file was restored to an older version. Open it to choose which version to keep."
 msgstr "O arquivo foi restaurado para uma versão mais antiga. Abra-o para escolher qual versão manter."
 
+msgid "The first model answered and can use the wiki tools."
+msgstr ""
+
 msgid "The formula <0>c = √(a² + b²)</0> renders inline."
 msgstr "A fórmula <0>c = √(a² + b²)</0> é renderizada em linha."
 
@@ -6758,6 +6812,9 @@ msgstr ""
 msgid "The pages could not be renamed. Try again in a moment."
 msgstr "Não foi possível renomear as páginas. Tente novamente em instantes."
 
+msgid "The part before /chat/completions. It must start with https://."
+msgstr ""
+
 msgid "The passage changed, so this suggestion can no longer be applied."
 msgstr "O trecho mudou, então esta sugestão não pode mais ser aplicada."
 
@@ -6803,6 +6860,9 @@ msgstr ""
 msgid "The saved key can no longer be read, usually because the server's session secret changed. Paste it again."
 msgstr ""
 
+msgid "The saved key can no longer be read. Paste it again."
+msgstr ""
+
 msgid "The schema file does not exist or failed to load — adding a field creates it."
 msgstr "O arquivo de esquema não existe ou falhou ao carregar — adicionar um campo o cria."
 
@@ -6837,6 +6897,9 @@ msgid "The wiki goes back to the server's channel. To use this address again, pa
 msgstr ""
 
 msgid "The wiki posts nothing to chat until someone sets a channel. To use this address again, paste it again."
+msgstr ""
+
+msgid "The wiki server may not call this address. Check your AI server in Settings → AI chat."
 msgstr ""
 
 msgid "The workspace opened without it so the app could start."
@@ -7415,6 +7478,9 @@ msgstr "Use uma extensão .yaml ou .yml em letras minúsculas"
 msgid "Use another address"
 msgstr ""
 
+msgid "Use any service that speaks the OpenAI chat format, such as Infomaniak, vLLM or Ollama. Only you see and use it, in every wiki you open with this account. The wiki server calls the address, not your browser, so a model that runs only on your own computer cannot be reached."
+msgstr ""
+
 msgid "Use letters, digits, <0>_</0> and <1>-</1> only."
 msgstr "Use apenas letras, dígitos, <0>_</0> e <1>-</1>."
 
@@ -7742,6 +7808,9 @@ msgstr "Faltam escopos obrigatórios no seu token do GitHub. Tente entrar de nov
 
 msgid "Your last open document couldn't be restored."
 msgstr "Não foi possível restaurar seu último documento aberto."
+
+msgid "Your own AI server"
+msgstr ""
 
 msgid "Your recent edits are now in the draft \"{trimmed}\"."
 msgstr ""

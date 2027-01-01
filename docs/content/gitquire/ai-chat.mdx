@@ -1,11 +1,11 @@
 ---
 title: AI chat
 icon: LuSparkles
-description: Chat with Claude, Mistral or your team's own AI server inside the wiki.
+description: Chat with Claude, Mistral or your own AI server inside the wiki.
 ---
 
 The ✨ button in the top bar (or ⌥⌘., Alt+Shift+. on Windows and Linux) opens the **AI chat**: a conversation with Claude, Mistral or
-a model [your server offers](#models-your-server-offers) that knows the wiki. Ask about the page you are looking at, have it find things across the wiki,
+a model from [your own AI server](#use-your-own-ai-server) that knows the wiki. Ask about the page you are looking at, have it find things across the wiki,
 or ask it to write, change or delete pages. You can also type a question into the box under a page and
 choose **AI chat here in GitQuire**.
 
@@ -51,6 +51,26 @@ You can save a key for both providers and switch between them, even within one c
 belongs to your account: entered in one wiki, it works in every wiki you open with that account.
 The usage page in Settings counts the tokens of all those wikis and lists the chats of the wiki
 you are in; the chats themselves stay in their wiki.
+
+## Use your own AI server
+
+You can bring any service that speaks the OpenAI chat format, for example Infomaniak, vLLM or
+Ollama. It is yours alone: nobody else sees or uses it, and it works in every wiki you open with
+that account.
+
+1. Open **Settings → AI chat** and go to **Your own AI server**.
+2. Enter the **address** (the part before `/chat/completions`, such as `https://ai.example.org/v1`)
+   and the **models**, separated by commas. The first is the default. Write `org/model-4b=Small` to
+   show a shorter name.
+3. Add the **API key** if the server needs one. A **name** and the **longest answer** are optional.
+4. Click **Check and save**. GitQuire asks the first model a small question, and tells you if it
+   cannot be reached or does not use tools.
+5. Pick the model below the message box.
+
+The wiki server calls the address, not your browser. So the address must be public and start with
+`https://`; a model on your own computer or home network cannot be reached, unless whoever runs the
+wiki server [allows its address](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#ai-servers-people-add-themselves).
+The key is not shown again. If you change the address, enter the key again.
 
 ## Models your server offers
 

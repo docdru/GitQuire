@@ -4,9 +4,17 @@ import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { DOOR_TOKEN_SOCKET_ENV } from '../door-token.ts';
 import { doorAsker } from '../people/door-client.ts';
 import { parseGitHubRepo } from '../repo-ref.ts';
-import { aiServerFromEnv } from './ai-server.ts';
+import { aiServerFromEnv, privateAiHosts } from './ai-server.ts';
+import { createGuardedAiFetch } from './guarded-ai-fetch.ts';
 import { createChatHistoryStore } from './history.ts';
-import { type ChatKeys, type ChatUsage, doorChatKeys, doorChatUsage } from './person-data.ts';
+import {
+  type ChatKeys,
+  type ChatUsage,
+  doorChatKeys,
+  doorChatUsage,
+  doorOwnAiServers,
+  type OwnAiServers,
+} from './person-data.ts';
 import { createChatProviders } from './providers.ts';
 import { type ChatRoutes, createChatRoutes } from './routes.ts';
 import { createLoopbackWikiTools } from './wiki-tools.ts';
@@ -35,11 +43,13 @@ function wikiNameFrom(env: Env, projectDir: string): string {
   return basename(projectDir) || 'wiki';
 }
 
-export function chatStoresFromEnv(env: Env): { keys: ChatKeys; usage: ChatUsage } | undefined {
+export function chatStoresFromEnv(
+  env: Env,
+): { keys: ChatKeys; usage: ChatUsage; ownServers: OwnAiServers } | undefined {
   const socket = env[DOOR_TOKEN_SOCKET_ENV]?.trim() ?? '';
   if (socket === '') return undefined;
   const ask = doorAsker(socket);
-  return { keys: doorChatKeys(ask), usage: doorChatUsage(ask) };
+  return { keys: doorChatKeys(ask), usage: doorChatUsage(ask), ownServers: doorOwnAiServers(ask) };
 }
 
 export function createChatFromEnv(
@@ -67,6 +77,10 @@ export function createChatFromEnv(
     history: createChatHistoryStore(options.projectDir),
     usage: stores.usage,
     aiServer,
+    own: {
+      servers: stores.ownServers,
+      fetch: createGuardedAiFetch({ hosts: privateAiHosts(env) }),
+    },
     providers: createChatProviders({ endpoints, aiServer }),
     openTools: createLoopbackWikiTools({ clientName: 'GitQuire AI chat', version: '1' }),
     sessionUser: options.sessionUser,

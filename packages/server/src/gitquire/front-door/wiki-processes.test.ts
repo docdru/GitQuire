@@ -151,6 +151,7 @@ describe('wiki settings the operator sets once for all wikis', () => {
         PATH: '/bin',
         GITQUIRE_AI_SERVER_URL: 'https://ai.example.org/v1',
         GITQUIRE_AI_SERVER_MODELS: 'small',
+        GITQUIRE_AI_SERVER_HOSTS: 'ollama:11434',
         GITQUIRE_AI_SERVER_KEY: 'shared-1234',
         GITQUIRE_AI_SERVER_KEY_FILE: '/run/secrets/ai',
       },
@@ -159,6 +160,7 @@ describe('wiki settings the operator sets once for all wikis', () => {
     );
     expect(env.GITQUIRE_AI_SERVER_URL).toBe('https://ai.example.org/v1');
     expect(env.GITQUIRE_AI_SERVER_MODELS).toBe('small');
+    expect(env.GITQUIRE_AI_SERVER_HOSTS).toBe('ollama:11434');
     expect(env.GITQUIRE_AI_SERVER_KEY).toBeUndefined();
     expect(env.GITQUIRE_AI_SERVER_KEY_FILE).toBeUndefined();
   });

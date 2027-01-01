@@ -17,6 +17,7 @@ import { personChatData, personKeyStore } from '../people/chat-data.ts';
 import { createEmailService } from '../people/email-service.ts';
 import { createPeopleMailer, forgetWikiMailed, openWithin } from '../people/mailer.ts';
 import { movePeopleData } from '../people/move-over.ts';
+import { ownAiServerAnswers } from '../people/own-ai-server.ts';
 import { createPersonRoutes, emailRoutes, settingsRoutes } from '../people/person-routes.ts';
 import { personSettings } from '../people/settings.ts';
 import { createPeopleStore, frontDoorPeopleRoot } from '../people/store.ts';
@@ -315,7 +316,8 @@ export async function startFrontDoor(
 
   const tickets = createPersonTickets();
   const people = createPeopleStore(frontDoorPeopleRoot(settings.dataDir));
-  const personKeys = personKeyStore(people, derivePeopleKeySecret(settings.sessionSecret));
+  const peopleSecret = derivePeopleKeySecret(settings.sessionSecret);
+  const personKeys = personKeyStore(people, peopleSecret);
   const chatData = personChatData(people, personKeys, { sharedKey: settings.sharedAiKey });
   const usagePurge = setInterval(
     () => {
@@ -331,7 +333,7 @@ export async function startFrontDoor(
   chatData.purgeUsage(new Date());
   const personSocket = createPersonSocketHandler({
     tickets,
-    handlers: [chatData.answer],
+    handlers: [chatData.answer, ownAiServerAnswers(people, peopleSecret)],
     mayAsk: async (wikiKey, person, login) => {
       const wiki = table.byKey(wikiKey);
       const entry = wiki === undefined ? undefined : hosts.of(wiki);

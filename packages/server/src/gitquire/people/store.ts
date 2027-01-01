@@ -15,7 +15,13 @@ import { dirname, join } from 'node:path';
 
 const PERSON_ID_RE = /^[a-z](?:[a-z0-9-]{0,30}[a-z0-9])?-[1-9][0-9]{0,15}$/;
 
-export type PersonFile = 'mail.json' | 'mailed.json' | 'prefs.json' | 'ai-keys.json' | 'usage.json';
+export type PersonFile =
+  | 'mail.json'
+  | 'mailed.json'
+  | 'prefs.json'
+  | 'ai-keys.json'
+  | 'ai-server.json'
+  | 'usage.json';
 
 export const SETTINGS_FILE = 'settings.yml';
 

@@ -3,7 +3,12 @@ import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { isEditTarget } from '../drafts/model.ts';
 import { DoorUnavailableError } from '../people/door-client.ts';
 import { type ChatEvent, runChatTurn, systemPrompt } from './agent.ts';
-import type { AiServer } from './ai-server.ts';
+import {
+  type AiServer,
+  AiServerConfigError,
+  ownAiServerFields,
+  ownAiServerFrom,
+} from './ai-server.ts';
 import {
   CHAT_RETENTION_DAYS,
   type ChatHistoryStore,
@@ -14,14 +19,21 @@ import {
 } from './history.ts';
 import { InvalidApiKeyError, normalizeApiKey } from './key-store.ts';
 import {
+  type AiServers,
   CHAT_PROVIDERS,
   type ChatProvider,
   type ProviderInfo,
   providerInfo,
   resolveModel,
 } from './models.ts';
-import type { ChatKeys, ChatUsage } from './person-data.ts';
-import { type ChatProviders, ProviderError } from './providers.ts';
+import type { ChatKeys, ChatUsage, OwnAiServers, StoredOwnAiServer } from './person-data.ts';
+import {
+  type ChatProviders,
+  checkAiServer,
+  createChatProviders,
+  type Fetch,
+  ProviderError,
+} from './providers.ts';
 import {
   chatTranscript,
   InvalidPagePathError,
@@ -86,6 +98,7 @@ export interface ChatRoutesDeps {
   usage: ChatUsage;
   providers: ChatProviders;
   aiServer?: AiServer;
+  own: { servers: OwnAiServers; fetch: Fetch };
   openTools: OpenWikiTools;
   ownPort?: () => number | undefined;
   sessionUser: (req: IncomingMessage) => SessionUser | undefined;
@@ -126,12 +139,22 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
     return user;
   }
 
-  const offered = CHAT_PROVIDERS.flatMap((id) => {
-    const info = providerInfo(id, deps.aiServer);
-    return info === undefined ? [] : [{ id, info }];
-  });
+  const checking = new Set<number>();
 
-  function providerFrom(value: unknown): { id: ChatProvider; info: ProviderInfo } {
+  function serversWith(own: AiServer | undefined): AiServers {
+    return { custom: deps.aiServer, own };
+  }
+
+  function offeredWith(own: AiServer | undefined) {
+    const servers = serversWith(own);
+    return CHAT_PROVIDERS.flatMap((id) => {
+      const info = providerInfo(id, servers);
+      return info === undefined ? [] : [{ id, info }];
+    });
+  }
+
+  function providerFrom(value: unknown, own?: AiServer): { id: ChatProvider; info: ProviderInfo } {
+    const offered = offeredWith(own);
     const found = offered.find((provider) => provider.id === value);
     if (found === undefined) {
       const choices = offered.map((provider) => provider.id).join(' or ');
@@ -148,12 +171,83 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
   }
 
   async function overview(req: IncomingMessage, user: SessionUser) {
-    const keys = await deps.keys.info(req, user);
+    const [keys, own] = await Promise.all([
+      deps.keys.info(req, user),
+      deps.own.servers.info(req, user),
+    ]);
     return {
       available: true,
       retentionDays: CHAT_RETENTION_DAYS,
-      providers: offered.map(({ id, info }) => ({ id, ...info, key: keys[id] })),
+      providers: offeredWith(own?.server).map(({ id, info }) => ({
+        id,
+        ...info,
+        key: id === 'own' && own !== undefined ? own.key : keys[id],
+      })),
+      ownServer: own === undefined ? null : ownServerView(own),
     };
+  }
+
+  function ownServerView({ server, key }: StoredOwnAiServer) {
+    return { ...ownAiServerFields(server), key };
+  }
+
+  async function ownKeyFor(
+    req: IncomingMessage,
+    user: SessionUser,
+    server: AiServer,
+    given: unknown,
+  ): Promise<string> {
+    if (typeof given === 'string' && given.trim() !== '') return normalizeApiKey(given);
+    const saved = await deps.own.servers.info(req, user);
+    if (saved === undefined || saved.key.hint === null) return '';
+    const secret =
+      saved.server.baseUrl === server.baseUrl
+        ? await deps.own.servers.secret(req, user)
+        : undefined;
+    if (secret === undefined) {
+      throw new ChatHttpError(
+        400,
+        'key-needed',
+        'Enter the API key again: the address changed, or the saved key can no longer be read. If the server needs no key, remove it first and add it again.',
+      );
+    }
+    return secret.key;
+  }
+
+  async function saveOwnServer(req: IncomingMessage, res: ServerResponse) {
+    const user = requireUser(req);
+    const body = await readJson(req);
+    if (checking.has(user.id)) {
+      throw new ChatHttpError(409, 'busy', 'Wait until the last check has finished.');
+    }
+    checking.add(user.id);
+    try {
+      const server = ownAiServerFrom(body);
+      const key = await ownKeyFor(req, user, server, body.key);
+      const check = await checkAiServer(deps.own.fetch, server, key);
+      const saved = await deps.own.servers.save(req, user, server, key);
+      deps.log.info({ login: user.login, check }, '[gitquire-chat] saved an own AI server');
+      sendJson(res, 200, { ownServer: ownServerView(saved), check });
+    } catch (err) {
+      if (err instanceof AiServerConfigError) {
+        throw new ChatHttpError(400, 'invalid-server', err.message);
+      }
+      if (err instanceof InvalidApiKeyError) {
+        throw new ChatHttpError(400, 'invalid-key', err.message);
+      }
+      if (err instanceof ProviderError) {
+        throw new ChatHttpError(
+          400,
+          err.code,
+          err.code === 'invalid-key'
+            ? `The AI server did not accept the key: ${err.message}`
+            : `Not saved, because the check failed: ${err.message}`,
+        );
+      }
+      throw err;
+    } finally {
+      checking.delete(user.id);
+    }
   }
 
   async function saveKey(
@@ -225,9 +319,21 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
       throw new ChatHttpError(400, 'invalid-edits', 'Choose "live" or "draft".');
     }
     const edits = body.edits;
-    const { id: provider, info } = providerFrom(body.provider);
+    const own = body.provider === 'own' ? await deps.own.servers.secret(req, user) : undefined;
+    if (body.provider === 'own' && own === undefined) {
+      throw new ChatHttpError(
+        409,
+        'no-key',
+        'Set up your own AI server in Settings → AI chat first.',
+      );
+    }
+    const { id: provider, info } = providerFrom(body.provider, own?.server);
     const model = resolveModel(info, body.model);
-    const apiKey = await deps.keys.get(req, user, provider);
+    const apiKey = own === undefined ? await deps.keys.get(req, user, provider) : own.key;
+    const providers =
+      own === undefined
+        ? deps.providers
+        : createChatProviders({ fetch: deps.own.fetch, aiServer: own.server });
     if (apiKey === undefined) {
       throw new ChatHttpError(
         409,
@@ -309,7 +415,7 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
         const done = await runChatTurn({
           chat,
           apiKey,
-          providers: deps.providers,
+          providers,
           tools,
           system: systemPrompt({
             user,
@@ -370,10 +476,11 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
     }
     const port = req.socket.localPort ?? deps.ownPort?.();
     if (port === undefined) throw new ChatHttpError(503, 'tools-unavailable', 'Try again.');
+    const own = chat.provider === 'own' ? await deps.own.servers.info(req, user) : undefined;
     const tools = await deps.openTools(user, port, undefined, chat.edits);
     try {
       const written = await tools.call('write', {
-        document: { path, content: chatTranscript(chat, user, deps.aiServer) },
+        document: { path, content: chatTranscript(chat, user, serversWith(own?.server)) },
         summary: 'Saved an AI chat as a page',
       });
       if (written.isError) {
@@ -409,6 +516,16 @@ export function createChatRoutes(deps: ChatRoutesDeps): ChatRoutes {
         await deps.keys.remove(req, user, provider);
         deps.log.info({ login: user.login, provider }, '[gitquire-chat] removed an API key');
         sendJson(res, 200, { provider, key: (await deps.keys.info(req, user))[provider] });
+        return;
+      }
+    }
+    if (path === `${CHAT_API_PREFIX}/server`) {
+      if (method === 'PUT') return saveOwnServer(req, res);
+      if (method === 'DELETE') {
+        const user = requireUser(req);
+        await deps.own.servers.remove(req, user);
+        deps.log.info({ login: user.login }, '[gitquire-chat] removed an own AI server');
+        sendJson(res, 200, { ownServer: null });
         return;
       }
     }

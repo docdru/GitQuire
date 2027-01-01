@@ -1,4 +1,4 @@
-const CHAT_PROVIDERS = ['claude', 'mistral', 'custom'] as const;
+const CHAT_PROVIDERS = ['claude', 'mistral', 'custom', 'own'] as const;
 export type ChatProvider = (typeof CHAT_PROVIDERS)[number];
 
 export function isChatProvider(value: unknown): value is ChatProvider {
@@ -31,10 +31,21 @@ export interface ChatProviderInfo {
   key: ChatKeyInfo;
 }
 
+export interface OwnAiServer {
+  url: string;
+  models: string;
+  name: string;
+  maxTokens: number | null;
+  key: ChatKeyInfo;
+}
+
+export type OwnAiServerCheck = 'ok' | 'no-tool-calls' | 'unchecked';
+
 export interface ChatOverview {
   available: boolean;
   retentionDays: number;
   providers: ChatProviderInfo[];
+  ownServer: OwnAiServer | null;
 }
 
 export interface ChatSummary {
@@ -130,6 +141,20 @@ export async function saveChatKey(provider: ChatProvider, key: string): Promise<
 export async function removeChatKey(provider: ChatProvider): Promise<ChatKeyInfo> {
   const body = await request<{ key: ChatKeyInfo }>(`/keys/${provider}`, { method: 'DELETE' });
   return body.key;
+}
+
+export function saveOwnAiServer(fields: {
+  url: string;
+  models: string;
+  name: string;
+  maxTokens: string;
+  key: string;
+}): Promise<{ ownServer: OwnAiServer; check: OwnAiServerCheck }> {
+  return request('/server', { method: 'PUT', body: JSON.stringify(fields) });
+}
+
+export async function removeOwnAiServer(): Promise<void> {
+  await request('/server', { method: 'DELETE' });
 }
 
 interface ChatUsageDay {
