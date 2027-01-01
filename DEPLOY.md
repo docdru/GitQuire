@@ -561,8 +561,9 @@ edits into a draft** setting or the chat's own **Edits go to** switch. It cannot
 or attachments, change settings, read hidden folders such as `.gitquire` (where keys and chats are
 kept) or run commands.
 
-Claude and Mistral run only for people who add a key. You can also offer models from
-[your own AI server](#your-own-ai-server).
+Claude and Mistral run only for people who add a key. Each person can also add
+[an AI server of their own](#ai-servers-people-add-themselves), and you can offer models from
+[your own AI server](#your-own-ai-server) to everyone.
 
 - **Each person uses their own API key** from the [Claude Console](https://platform.claude.com) or
   [Mistral La Plateforme](https://console.mistral.ai), entered under **Settings → AI chat**. GitQuire
@@ -585,7 +586,7 @@ Claude and Mistral run only for people who add a key. You can also offer models 
 - Answers are **streamed** from the provider. Behind nginx, the chat response already sends
   `X-Accel-Buffering: no`.
 - The server calls `api.anthropic.com` and `api.mistral.ai` directly, so the container needs
-  outbound HTTPS to them. With your own AI server, it also calls that address.
+  outbound HTTPS to them. It also calls your own AI server and the ones people add themselves.
 
 | Variable | Meaning |
 | --- | --- |
@@ -631,7 +632,7 @@ GITQUIRE_AI_SERVER_KEY_FILE=/run/secrets/ai-server-key
 - **Give the model enough context.** The instructions and tool descriptions alone take about 6,000
   tokens, so use 32,000 or more. Ollama's default can be much smaller, and it then silently cuts the
   start of the chat; set `OLLAMA_CONTEXT_LENGTH`.
-- **Only these settings decide the address**, never a person or a wiki administrator, so private
+- **Only these settings decide this address**, never a person or a wiki administrator, so private
   addresses and `http://` are accepted. Use `https://` for anything outside your own network: page
   text and the key travel over this connection. GitQuire follows no redirects from this server. A
   wrong setting stops the start with a message.
@@ -639,7 +640,8 @@ GITQUIRE_AI_SERVER_KEY_FILE=/run/secrets/ai-server-key
   a signed-in person. It is never shown in the app, and there is no spending limit in GitQuire: set
   one at the provider.
 
-To check a model before offering it, from a shell with the address, model and key set (leave out the
+To check a model before offering it, either add it for yourself under **Settings → AI chat**, which
+runs the same check, or use a shell with the address, model and key set (leave out the
 `Authorization` line when there is no key). The answer must contain `"tool_calls"`:
 
 ```bash
@@ -647,6 +649,27 @@ curl -N "$AI_URL/chat/completions" \
   -H "Authorization: Bearer $AI_KEY" -H 'Content-Type: application/json' \
   -d '{"model":"'"$AI_MODEL"'","stream":true,"stream_options":{"include_usage":true},"messages":[{"role":"user","content":"Search the wiki for budget"}],"tools":[{"type":"function","function":{"name":"search","description":"Search the wiki","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"]}}}],"tool_choice":"auto"}'
 ```
+
+### AI servers people add themselves
+
+Under **Settings → AI chat → Your own AI server**, each person can enter the address, models and key
+of a service that speaks the OpenAI chat format. Only that person sees and uses it, in all their
+wikis, and needs nothing from you.
+
+- **GitQuire calls only public `https://` addresses for them.** Anyone who can sign in can enter an
+  address, and the call comes from your server, so private, loopback and link-local addresses are
+  refused, when it is saved and again for every message. The connection goes to the address that was
+  checked, and redirects are not followed.
+- **To allow a server on your own network**, list its host in `GITQUIRE_AI_SERVER_HOSTS`. Everyone
+  who can sign in can then let GitQuire call it, also over `http://`, so list only AI servers.
+- The key is sealed like the other keys and tied to its address: a changed address needs the key
+  again. The record is `people/<person>/ai-server.json` in the server's data folder.
+- Saving sends one small question with a tool to the first model. An unreachable server, a refused
+  key or an unknown model stops the saving.
+
+| Variable | Meaning |
+| --- | --- |
+| `GITQUIRE_AI_SERVER_HOSTS` | Host names on your network that people may use, separated by commas, each optionally with a port: `ollama:11434, ai.internal.example`. Without a port, 443 and 80 are allowed. No IP addresses and no `localhost`. Empty by default. Not needed for `GITQUIRE_AI_SERVER_URL`. |
 
 ## Wiki administration
 
@@ -986,6 +1009,7 @@ read, and an `OK_*` environment variable stops the start like the other old sett
 | `GITQUIRE_AGENT_TOKEN_DAYS`, `GITQUIRE_MCP_CONNECTORS` | [AI agents](#ai-agents) |
 | `GITQUIRE_AI_CHAT`, `GITQUIRE_ANTHROPIC_BASE_URL`, `GITQUIRE_MISTRAL_BASE_URL` | [AI chat](#ai-chat) |
 | `GITQUIRE_AI_SERVER_URL`, `GITQUIRE_AI_SERVER_MODELS`, `GITQUIRE_AI_SERVER_NAME`, `GITQUIRE_AI_SERVER_KEY`, `GITQUIRE_AI_SERVER_MAX_TOKENS` | [Your own AI server](#your-own-ai-server) |
+| `GITQUIRE_AI_SERVER_HOSTS` | [AI servers people add themselves](#ai-servers-people-add-themselves) |
 | `GITQUIRE_NAMING` | [Wiki administration](#wiki-administration) |
 | `GITQUIRE_ACCESS_CHECK_SECONDS`, `GITQUIRE_WIKI_IDLE_MINUTES`, `GITQUIRE_WIKIS_KEPT_AWAKE`, `GITQUIRE_BRANCH_WATCH_SECONDS`, `GITQUIRE_PROCESS_HEAP_MB` | [Known limits](#known-limits) |
 | `GITQUIRE_DRAFT_IDLE_MINUTES` | [Drafts](#drafts) |

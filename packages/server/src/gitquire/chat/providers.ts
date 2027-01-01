@@ -42,6 +42,7 @@ export type ProviderErrorCode =
   | 'model-unavailable'
   | 'no-tool-calls'
   | 'bad-request'
+  | 'address-not-allowed'
   | 'network'
   | 'unexpected';
 
@@ -152,7 +153,7 @@ async function post(
       redirect,
     });
   } catch (err) {
-    if (signal?.aborted) throw err;
+    if (signal?.aborted || err instanceof ProviderError) throw err;
     throw new ProviderError('network', 'The AI provider could not be reached.');
   }
   if (!response.ok) {
@@ -850,6 +851,69 @@ async function aiServerTurn(
   return turn;
 }
 
+const CHECK_TIMEOUT_MS = 45_000;
+const CHECK_MAX_TOKENS = 1024;
+const CHECK_TOOL: ToolSpec = {
+  name: 'search',
+  description: 'Search the wiki',
+  inputSchema: {
+    type: 'object',
+    properties: { query: { type: 'string' } },
+    required: ['query'],
+  },
+};
+const PASSING_TROUBLE: ReadonlySet<ProviderErrorCode> = new Set([
+  'rate-limited',
+  'no-credit',
+  'spend-limit',
+  'overloaded',
+]);
+
+export type AiServerCheck = 'ok' | 'no-tool-calls' | 'unchecked';
+
+export async function checkAiServer(
+  doFetch: Fetch,
+  server: AiServer,
+  apiKey: string,
+  timeoutMs = CHECK_TIMEOUT_MS,
+): Promise<AiServerCheck> {
+  const signal = AbortSignal.timeout(timeoutMs);
+  let turn: ProviderTurn;
+  try {
+    turn = await aiServerTurn(
+      doFetch,
+      { ...server, maxTokens: Math.min(server.maxTokens ?? CHECK_MAX_TOKENS, CHECK_MAX_TOKENS) },
+      apiKey,
+      {
+        model: server.models[0]?.id ?? '',
+        system: 'You look things up in a wiki. Always use the tools.',
+        messages: [{ role: 'user', text: 'Search the wiki for budget.', at: '' }],
+        tools: [CHECK_TOOL],
+        maxTokens: CHECK_MAX_TOKENS,
+        signal,
+      },
+    );
+  } catch (err) {
+    if (signal.aborted) {
+      throw new ProviderError('network', 'The AI server did not answer in time.');
+    }
+    if (err instanceof ProviderError) {
+      if (err.code === 'no-tool-calls') return 'no-tool-calls';
+      if (PASSING_TROUBLE.has(err.code)) return 'unchecked';
+    }
+    throw err;
+  }
+  if (turn.toolCalls.length > 0) return 'ok';
+  if (turn.stopReason === 'max_tokens') return 'unchecked';
+  if (turn.text === '' && turn.stopReason === 'other') {
+    throw new ProviderError(
+      'unexpected',
+      'The address did not answer like an OpenAI-compatible server. It usually ends in /v1.',
+    );
+  }
+  return 'no-tool-calls';
+}
+
 export interface ChatProviders {
   turn(provider: ChatProvider, apiKey: string, request: ProviderTurnRequest): Promise<ProviderTurn>;
   checkKey(provider: ChatProvider, apiKey: string): Promise<void>;
@@ -868,7 +932,8 @@ export function createChatProviders(
   };
   return {
     async turn(provider, apiKey, request) {
-      if (provider === 'custom') return aiServerTurn(doFetch, aiServer(), apiKey, request);
+      if (provider === 'custom' || provider === 'own')
+        return aiServerTurn(doFetch, aiServer(), apiKey, request);
       return provider === 'claude'
         ? anthropicTurn(doFetch, endpoints.anthropic, apiKey, request)
         : completionsTurn(

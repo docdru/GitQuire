@@ -169,8 +169,8 @@ A formatting toolbar above the on-screen keyboard, and installable as a home-scr
 
 Chat with Claude or Mistral in a side pane: it searches and reads the wiki and, when you ask,
 writes, edits or deletes pages as you. Each person adds their own API key and pays the provider
-directly, or you offer models from your own AI server, such as Ollama. Chats stay private to each
-person for 90 days and can be saved as a page. It knows GitQuire's page features, so it can add a
+directly, or brings their own AI server; you can also offer one, such as Ollama, to everyone. Chats
+stay private to each person for 90 days and can be saved as a page. It knows GitQuire's page features, so it can add a
 view, a mirror or typed links when you ask.
 
 ### 🤖 Bring your own AI agent

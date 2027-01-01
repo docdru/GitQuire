@@ -19,6 +19,7 @@ function overview(configured: { claude?: boolean; mistral?: boolean }): ChatOver
   return {
     available: true,
     retentionDays: 90,
+    ownServer: null,
     providers: [
       {
         id: 'claude',
@@ -103,7 +104,7 @@ describe('ChatPanel', () => {
       return undefined;
     });
     render(<ChatPanel />);
-    fireEvent.click(await screen.findByRole('button', { name: 'Add an API key' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Set up the AI chat' }));
     expect(openAiChatSettings).toHaveBeenCalled();
   });
 

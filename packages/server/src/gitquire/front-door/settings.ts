@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import {
   AiServerConfigError,
   aiServerFromEnv,
+  privateAiHosts,
   type SharedAiKey,
   sharedAiKeyFromEnv,
 } from '../chat/ai-server.ts';
@@ -147,6 +148,7 @@ export function resolveFrontDoorSettings(
   let sharedAiKey: SharedAiKey | undefined;
   try {
     aiServerFromEnv(env);
+    privateAiHosts(env);
     sharedAiKey = sharedAiKeyFromEnv(env);
   } catch (err) {
     if (err instanceof AiServerConfigError) throw new FrontDoorConfigError(err.message);

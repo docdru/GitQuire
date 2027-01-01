@@ -373,6 +373,11 @@ describe('the session secret and the mail server URL as files', () => {
     expect(() => resolveFrontDoorSettings(env, '/data', read)).toThrow(FrontDoorConfigError);
   });
 
+  it('stops on a wrong host for AI servers people add themselves', () => {
+    const env = { ...github, GITQUIRE_AI_SERVER_HOSTS: 'http://ollama' };
+    expect(() => resolveFrontDoorSettings(env, '/data')).toThrow(FrontDoorConfigError);
+  });
+
   it('does not read a value from a file as a trailing comment', () => {
     const env = withSecretFiles({ GITQUIRE_CHAT_WEBHOOK_URL_FILE: '/run/hash' }, read);
     expect(() => refuseTrailingComments(env)).not.toThrow();

@@ -1,6 +1,6 @@
 import type { AiServer } from './ai-server.ts';
 
-export const CHAT_PROVIDERS = ['claude', 'mistral', 'custom'] as const;
+export const CHAT_PROVIDERS = ['claude', 'mistral', 'custom', 'own'] as const;
 export type ChatProvider = (typeof CHAT_PROVIDERS)[number];
 
 type ModelTier = 'balanced' | 'capable' | 'fast';
@@ -19,7 +19,7 @@ export interface ProviderInfo {
   limitsUrl?: string;
 }
 
-const BUILT_IN: Record<Exclude<ChatProvider, 'custom'>, ProviderInfo> = {
+const BUILT_IN: Record<Exclude<ChatProvider, 'custom' | 'own'>, ProviderInfo> = {
   claude: {
     label: 'Claude (Anthropic)',
     models: [
@@ -48,11 +48,11 @@ export function isChatProvider(value: unknown): value is ChatProvider {
   return typeof value === 'string' && (CHAT_PROVIDERS as readonly string[]).includes(value);
 }
 
-export function providerInfo(
-  provider: ChatProvider,
-  aiServer: AiServer | undefined,
-): ProviderInfo | undefined {
-  if (provider !== 'custom') return BUILT_IN[provider];
+export type AiServers = Partial<Record<'custom' | 'own', AiServer>>;
+
+export function providerInfo(provider: ChatProvider, servers: AiServers): ProviderInfo | undefined {
+  if (provider !== 'custom' && provider !== 'own') return BUILT_IN[provider];
+  const aiServer = servers[provider];
   const first = aiServer?.models[0];
   if (aiServer === undefined || first === undefined) return undefined;
   return { label: aiServer.label, models: aiServer.models, defaultModel: first.id };

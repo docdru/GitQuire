@@ -8,9 +8,9 @@ import type { SessionUser } from '../access-gate.ts';
 import { listenOnUnixSocket } from '../process-pool/socket-listener.ts';
 import type { AiServer } from './ai-server.ts';
 import { createChatHistoryStore } from './history.ts';
-import { createChatKeyStore } from './key-store.ts';
-import type { ChatKeys, ChatUsage } from './person-data.ts';
-import { type ChatProviders, ProviderError, type ProviderTurn } from './providers.ts';
+import { createChatKeyStore, keyHint } from './key-store.ts';
+import type { ChatKeys, ChatUsage, OwnAiServers, StoredOwnAiServer } from './person-data.ts';
+import { type ChatProviders, type Fetch, ProviderError, type ProviderTurn } from './providers.ts';
 import { type ChatRoutes, createChatRoutes } from './routes.ts';
 import { type UsageEntry, usageReport, withUsage } from './usage.ts';
 import type { OpenWikiTools } from './wiki-tools.ts';
@@ -35,6 +35,24 @@ function memoryUsage(): ChatUsage {
     },
     report: async (_req, user, now) => usageReport(byPerson.get(user.id) ?? [], now, 90),
     purgeExpired: () => 0,
+  };
+}
+
+function memoryOwnServers(): OwnAiServers {
+  const byPerson = new Map<number, { stored: StoredOwnAiServer; key: string }>();
+  return {
+    info: async (_req, user) => byPerson.get(user.id)?.stored,
+    secret: async (_req, user) => {
+      const found = byPerson.get(user.id);
+      return found === undefined ? undefined : { server: found.stored.server, key: found.key };
+    },
+    save: async (_req, user, server, key) => {
+      const hint = key === '' ? null : keyHint(key);
+      const stored = { server, key: { configured: true, hint, savedAt: '' } };
+      byPerson.set(user.id, { stored, key });
+      return stored;
+    },
+    remove: async (_req, user) => void byPerson.delete(user.id),
   };
 }
 
@@ -64,6 +82,7 @@ async function harness(options: {
   ownPort?: number;
   aiServer?: AiServer;
   sharedKey?: string;
+  ownFetch?: Fetch;
 }): Promise<Harness> {
   const dir = mkdtempSync(join(tmpdir(), 'gq-chat-routes-'));
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
@@ -116,6 +135,10 @@ async function harness(options: {
   const routes = createChatRoutes({
     keys,
     aiServer: options.aiServer,
+    own: {
+      servers: memoryOwnServers(),
+      fetch: options.ownFetch ?? (() => Promise.reject(new Error('no network'))),
+    },
     history: createChatHistoryStore(dir),
     usage: memoryUsage(),
     providers,
@@ -305,6 +328,106 @@ describe('AI chat routes', () => {
       body: JSON.stringify({ text: 'Hello', provider: 'custom' }),
     });
     expect(response.status).toBe(400);
+  });
+
+  describe('an AI server a person adds', () => {
+    const fields = {
+      url: 'https://ai.example.org/v1',
+      models: 'small=Small, big',
+      key: 'own-key-1234',
+    };
+    const own = '/api/gitquire/chat/server';
+    function answering(reply: () => Response) {
+      const sent: { url: string; authorization: string | undefined; model: string }[] = [];
+      const ownFetch = (async (url: string, init: RequestInit) => {
+        const headers = init.headers as Record<string, string>;
+        const { model } = JSON.parse(String(init.body)) as { model: string };
+        sent.push({ url, authorization: headers.authorization, model });
+        return reply();
+      }) as unknown as Fetch;
+      return { sent, ownFetch };
+    }
+    const completion = () =>
+      Response.json({ choices: [{ message: { content: 'Done.' }, finish_reason: 'stop' }] });
+    const put = (h: Harness, body: unknown, user = 'alice') =>
+      call(h, own, { method: 'PUT', user, body: JSON.stringify(body) });
+    const ask = (h: Harness, user: string) =>
+      call(h, '/api/gitquire/chat/chats/new/messages', {
+        method: 'POST',
+        user,
+        body: JSON.stringify({ text: 'Hello', provider: 'own', model: 'big' }),
+      });
+
+    it('is checked, saved, offered and used only for that person', async () => {
+      const { sent, ownFetch } = answering(completion);
+      const h = await harness({ ownFetch });
+      expect((await call(h, own, { method: 'PUT', body: '{}' })).status).toBe(401);
+      const saved = await put(h, fields);
+      expect(saved.status).toBe(200);
+      const body = await saved.json();
+      expect(body).toMatchObject({
+        check: 'no-tool-calls',
+        ownServer: {
+          url: fields.url,
+          models: fields.models,
+          maxTokens: null,
+          key: { hint: '…1234' },
+        },
+      });
+      expect(JSON.stringify(body)).not.toContain(fields.key);
+
+      const alices = await (await call(h, '/api/gitquire/chat', { user: 'alice' })).json();
+      expect(alices.providers.at(-1)).toMatchObject({
+        id: 'own',
+        defaultModel: 'small',
+        key: { configured: true },
+      });
+      const bobs = await (await call(h, '/api/gitquire/chat', { user: 'bob' })).json();
+      expect(bobs.ownServer).toBeNull();
+      expect(bobs.providers).toHaveLength(2);
+
+      expect(await events(await ask(h, 'alice'))).toContainEqual({ type: 'done', stopped: 'end' });
+      expect(sent.at(-1)).toEqual({
+        url: 'https://ai.example.org/v1/chat/completions',
+        authorization: 'Bearer own-key-1234',
+        model: 'big',
+      });
+      expect(h.asked).toEqual([]);
+      expect((await ask(h, 'bob')).status).toBe(409);
+
+      await call(h, own, { method: 'DELETE', user: 'alice' });
+      expect((await ask(h, 'alice')).status).toBe(409);
+    });
+
+    it('keeps the saved key for the same address, and never sends it to another', async () => {
+      const { sent, ownFetch } = answering(completion);
+      const h = await harness({ ownFetch });
+      await put(h, fields);
+      expect((await put(h, { ...fields, models: 'big', key: '' })).status).toBe(200);
+      expect(sent).toHaveLength(2);
+      expect(sent[1]?.authorization).toBe('Bearer own-key-1234');
+      const moved = await put(h, { ...fields, url: 'https://other.example.org/v1', key: '' });
+      expect(moved.status).toBe(400);
+      expect(await moved.json()).toMatchObject({ error: 'key-needed' });
+      expect(sent).toHaveLength(2);
+    });
+
+    it('is not saved when the check fails or a field is wrong', async () => {
+      const { ownFetch } = answering(() => new Response('{}', { status: 401 }));
+      const h = await harness({ ownFetch });
+      expect(await (await put(h, fields)).json()).toMatchObject({ error: 'invalid-key' });
+      expect(await (await put(h, { ...fields, models: '' })).json()).toMatchObject({
+        error: 'invalid-server',
+      });
+      const overview = await (await call(h, '/api/gitquire/chat', { user: 'alice' })).json();
+      expect(overview.ownServer).toBeNull();
+      const key = await call(h, '/api/gitquire/chat/keys/own', {
+        method: 'PUT',
+        user: 'alice',
+        body: JSON.stringify({ key: 'x' }),
+      });
+      expect(key.status).toBe(400);
+    });
   });
 
   it('needs a signed-in person', async () => {

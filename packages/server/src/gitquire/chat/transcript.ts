@@ -1,7 +1,6 @@
 import type { SessionUser } from '../access-gate.ts';
-import type { AiServer } from './ai-server.ts';
 import type { ChatRecord } from './history.ts';
-import { providerInfo } from './models.ts';
+import { type AiServers, providerInfo } from './models.ts';
 import { pagePaths } from './wiki-tools.ts';
 
 const SEGMENT_RE = /^[\p{L}\p{N} _.,()'&+-]+$/u;
@@ -68,9 +67,13 @@ function toolLine(name: string, input: Record<string, unknown>): string {
     : `*Used ${name}: \`${target.replace(/`/g, "'")}\`*`;
 }
 
-export function chatTranscript(chat: ChatRecord, user: SessionUser, aiServer?: AiServer): string {
+export function chatTranscript(
+  chat: ChatRecord,
+  user: SessionUser,
+  servers: AiServers = {},
+): string {
   const assistant =
-    providerInfo(chat.provider, aiServer)?.models.find((model) => model.id === chat.model)?.label ??
+    providerInfo(chat.provider, servers)?.models.find((model) => model.id === chat.model)?.label ??
     chat.model;
   const lines: string[] = [
     `# ${chat.title}`,

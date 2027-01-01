@@ -92,7 +92,9 @@ export function personChatData(
     const keyPath = /^ai-keys\/([a-z]+)$/.exec(path);
     if (keyPath !== null) {
       const provider = keyPath[1];
-      if (!isChatProvider(provider)) return { status: 400, body: { error: 'invalid-provider' } };
+      if (!isChatProvider(provider) || provider === 'own') {
+        return { status: 400, body: { error: 'invalid-provider' } };
+      }
       if (provider === 'custom' && sharedKey !== undefined) {
         return method === 'GET'
           ? { status: 200, body: { key: sharedKey.kind === 'key' ? sharedKey.key : '' } }

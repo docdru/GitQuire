@@ -35,11 +35,15 @@ New:
 - **The AI chat can delete pages** when you ask for it, in the live wiki or in a draft. It does so
   without asking again, and names the pages that still link to a deleted one. It cannot delete whole
   folders or attachments.
-- **Your own AI server in the AI chat.** Whoever runs GitQuire can offer models from Ollama, vLLM,
-  llama.cpp or a hosted service that speaks the OpenAI chat format, beside Claude and Mistral.
-  Nothing changes until you set `GITQUIRE_AI_SERVER_URL` and `GITQUIRE_AI_SERVER_MODELS`. A shared
-  key is used by everyone who can open a wiki, at your cost. The chat was tried with a small Gemma 4
-  on llama.cpp, not with a hosted service, so check your model first as described in [Your own AI
+- **Your own AI server in the AI chat.** Everyone can add a service that speaks the OpenAI chat
+  format, such as vLLM, Ollama or a hosted one, under **Settings → AI chat**: address, models, name,
+  key and longest answer. Only they see and use it. GitQuire checks it when you save, and calls only
+  public `https://` addresses unless whoever runs the server allows others with
+  `GITQUIRE_AI_SERVER_HOSTS`. Whoever runs GitQuire can also offer one to everyone with
+  `GITQUIRE_AI_SERVER_URL` and `GITQUIRE_AI_SERVER_MODELS`; a shared key is then used by everyone
+  who can open a wiki, at your cost. The chat was tried with a small Gemma 4 on llama.cpp, not with
+  a hosted service. See [Use your own AI server](./ai-chat.mdx#use-your-own-ai-server) and, for the
+  server settings, [Your own AI
   server](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#your-own-ai-server).
 
 Security:

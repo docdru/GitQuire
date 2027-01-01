@@ -2,6 +2,7 @@ import type { IncomingMessage } from 'node:http';
 import type { SessionUser } from '../access-gate.ts';
 import { type AskDoor, DoorUnavailableError } from '../people/door-client.ts';
 import { ticketOfRequest } from '../people/ticket.ts';
+import type { AiServer } from './ai-server.ts';
 import type { StoredKeyInfo } from './key-store.ts';
 import type { ChatProvider } from './models.ts';
 import type { UsageEntry, UsageReport } from './usage.ts';
@@ -23,6 +24,26 @@ export interface ChatUsage {
   add(req: IncomingMessage, user: SessionUser, entry: UsageEntry): Promise<void>;
   report(req: IncomingMessage, user: SessionUser, now: Date): Promise<UsageReport>;
   purgeExpired(now: Date): number;
+}
+
+export interface StoredOwnAiServer {
+  server: AiServer;
+  key: StoredKeyInfo;
+}
+
+export interface OwnAiServers {
+  info(req: IncomingMessage, user: SessionUser): Promise<StoredOwnAiServer | undefined>;
+  secret(
+    req: IncomingMessage,
+    user: SessionUser,
+  ): Promise<{ server: AiServer; key: string } | undefined>;
+  save(
+    req: IncomingMessage,
+    user: SessionUser,
+    server: AiServer,
+    key: string,
+  ): Promise<StoredOwnAiServer>;
+  remove(req: IncomingMessage, user: SessionUser): Promise<void>;
 }
 
 function ticket(req: IncomingMessage): string {
@@ -60,5 +81,21 @@ export function doorChatUsage(ask: AskDoor): ChatUsage {
     },
     report: (req) => answered(ask('GET', 'ai-usage', ticket(req))),
     purgeExpired: () => 0,
+  };
+}
+
+export function doorOwnAiServers(ask: AskDoor): OwnAiServers {
+  return {
+    info: async (req) =>
+      (await answered<StoredOwnAiServer | null>(ask('GET', 'ai-server', ticket(req)))) ?? undefined,
+    secret: async (req) =>
+      (await answered<{ server: AiServer; key: string } | null>(
+        ask('GET', 'ai-server/key', ticket(req)),
+      )) ?? undefined,
+    save: (req, _user, server, key) =>
+      answered(ask('PUT', 'ai-server', ticket(req), { server, key })),
+    remove: async (req) => {
+      await answered(ask('DELETE', 'ai-server', ticket(req)));
+    },
   };
 }

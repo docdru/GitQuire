@@ -1,15 +1,16 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { SharedAiKey } from '../chat/ai-server.ts';
-import { doorChatKeys, doorChatUsage } from '../chat/person-data.ts';
+import { doorChatKeys, doorChatUsage, doorOwnAiServers } from '../chat/person-data.ts';
 import { createPersonSocketHandler } from '../front-door/person-socket.ts';
 import { listenTokenSocket } from '../front-door/token-socket.ts';
 import { INTERNAL_REQUEST_HEADER, internalSecret } from '../internal-request.ts';
 import { personChatData, personKeyStore } from './chat-data.ts';
 import { doorAsker } from './door-client.ts';
+import { ownAiServerAnswers } from './own-ai-server.ts';
 import { personSettings } from './settings.ts';
 import { createPeopleStore } from './store.ts';
 import { createPersonTickets, PERSON_TICKET_HEADER } from './ticket.ts';
@@ -38,7 +39,7 @@ async function door(options: { open?: () => boolean; sharedKey?: SharedAiKey } =
       tickets,
       mayAsk: async () => options.open?.() ?? true,
       settings: personSettings(store),
-      handlers: [data.answer],
+      handlers: [data.answer, ownAiServerAnswers(store, 'p'.repeat(64))],
       log: silentLog,
     }),
     wikiOfSecret: (secret) => (secret === internalSecret() ? state.wiki : undefined),
@@ -64,6 +65,7 @@ async function door(options: { open?: () => boolean; sharedKey?: SharedAiKey } =
     clock,
     keys: doorChatKeys(ask),
     usage: doorChatUsage(ask),
+    own: doorOwnAiServers(ask),
     request,
     state,
   };
@@ -198,5 +200,64 @@ describe('AI keys and token usage per person', () => {
       new Date('2026-01-01T10:00:00Z'),
     );
     expect(data.purgeUsage(new Date('2026-11-25T10:00:00Z'))).toBe(1);
+  });
+});
+
+describe('the AI server a person adds for themselves', () => {
+  const server = {
+    baseUrl: 'https://ai.example.org/v1',
+    label: 'Mine',
+    models: [
+      { id: 'org/small:4b', label: 'Small' },
+      { id: 'big', label: 'big' },
+    ],
+    maxTokens: 4000,
+  };
+
+  it('works in every wiki of that person, and is invisible to everyone else', async () => {
+    const { own, request } = await door();
+    const alice = (wiki = 'github-1') => request(wiki, 'github-5');
+    expect(await own.info(alice(), anna)).toBeUndefined();
+    const saved = await own.save(alice(), anna, server, KEY);
+    expect(saved).toMatchObject({ server, key: { configured: true, hint: `…${KEY.slice(-4)}` } });
+    expect(await own.secret(alice('github-2'), anna)).toEqual({ server, key: KEY });
+    expect(JSON.stringify(await own.info(alice(), anna))).not.toContain(KEY);
+    expect(await own.info(request('github-1', 'github-6'), anna)).toBeUndefined();
+    expect(await own.secret(request('github-1', 'github-6'), anna)).toBeUndefined();
+    await own.remove(alice(), anna);
+    expect(await own.secret(alice(), anna)).toBeUndefined();
+  });
+
+  it('works without a key', async () => {
+    const { own, request } = await door();
+    await own.save(request('github-1', 'github-5'), anna, server, '');
+    expect(await own.secret(request('github-1', 'github-5'), anna)).toEqual({ server, key: '' });
+    expect((await own.info(request('github-1', 'github-5'), anna))?.key).toMatchObject({
+      configured: true,
+      hint: null,
+    });
+  });
+
+  it('seals the key to its person and address', async () => {
+    const { dir, own, request } = await door();
+    await own.save(request('github-1', 'github-5'), anna, server, KEY);
+    const file = join(dir, 'people', 'github-5', 'ai-server.json');
+    const text = readFileSync(file, 'utf8');
+    expect(text).not.toContain(KEY);
+    writeFileSync(file, text.replace('ai.example.org', 'evil.example.org'));
+    const answer = ownAiServerAnswers(createPeopleStore(join(dir, 'people')), 'p'.repeat(64));
+    const ask = (path: string) =>
+      answer({ person: 'github-5', login: 'anna', wikiKey: 'w', method: 'GET', path, body: {} });
+    expect(ask('ai-server/key')).toEqual({ status: 200, body: null });
+    expect(ask('ai-server')).toMatchObject({
+      body: { key: { configured: false, unreadable: true } },
+    });
+  });
+
+  it('keeps its key out of the keys of the other providers', async () => {
+    const { keys, request } = await door();
+    await expect(
+      keys.set(request('github-1', 'github-5'), anna, 'own', KEY, new Date()),
+    ).rejects.toThrow('400');
   });
 });

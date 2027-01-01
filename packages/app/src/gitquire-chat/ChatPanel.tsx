@@ -180,6 +180,8 @@ function ErrorLine({ item }: { item: Item & { kind: 'error' } }) {
         return t`The key this server provides does not work. Tell whoever runs the server.`;
       case 'no-tool-calls':
         return t`This model cannot use the wiki tools. Choose another one.`;
+      case 'address-not-allowed':
+        return t`The wiki server may not call this address. Check your AI server in Settings → AI chat.`;
       case 'context-too-long':
         return t`This chat is too long for the model. Start a new chat (+) to go on.`;
       case 'no-key':
@@ -205,7 +207,7 @@ function ErrorLine({ item }: { item: Item & { kind: 'error' } }) {
     >
       <p className="font-medium text-destructive">{hint ?? t`Something went wrong.`}</p>
       <p className="break-words text-muted-foreground text-xs">{item.message}</p>
-      {item.code === 'invalid-key' || item.code === 'no-key' ? (
+      {['invalid-key', 'no-key', 'address-not-allowed'].includes(item.code) ? (
         <Button variant="outline" size="sm" onClick={() => openAiChatSettings()}>
           {t`Open settings`}
         </Button>
@@ -581,15 +583,15 @@ export function ChatPanel() {
         className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center"
         data-testid="ai-chat-setup"
       >
-        <p className="font-medium text-sm">{t`Chat with Claude or Mistral about the wiki`}</p>
+        <p className="font-medium text-sm">{t`Chat with an AI about the wiki`}</p>
         <p className="max-w-xs text-muted-foreground text-sm">
           <Trans>
             The assistant can search and read pages and change them when you ask. Add your own API
-            key to start; you pay the provider for what you use.
+            key for Claude or Mistral, or your own AI server; you pay the provider for what you use.
           </Trans>
         </p>
         <Button size="sm" onClick={() => openAiChatSettings()}>
-          {t`Add an API key`}
+          {t`Set up the AI chat`}
         </Button>
       </div>
     );

@@ -19,6 +19,7 @@ vi.mock('@/lib/gitquire/drafts-api', async (importOriginal) => ({
 const overview: ChatOverview = {
   available: true,
   retentionDays: 90,
+  ownServer: null,
   providers: [
     {
       id: 'claude',

@@ -107,6 +107,7 @@ describe('the model for the AI chat', () => {
               JSON.stringify({
                 available: true,
                 retentionDays: 90,
+                ownServer: null,
                 providers: [
                   {
                     id: 'claude',
