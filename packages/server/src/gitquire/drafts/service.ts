@@ -130,6 +130,14 @@ function personOf(user: SessionUser): DraftPerson {
   return { id: user.id, login: user.login, ...(user.name ? { name: user.name } : {}) };
 }
 
+function assistantDraftTitle(person: Pick<SessionUser, 'login'> & { name?: string }): string {
+  return `AI changes for ${person.name || person.login}`;
+}
+
+function formerAssistantDraftTitle(person: DraftPerson): string {
+  return `Claude's changes for ${person.name || person.login}`;
+}
+
 function identityOf(user: SessionUser): GitIdentity {
   return { name: user.name || user.login, email: noreplyEmail(user) };
 }
@@ -197,6 +205,12 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
   const { store, instances, remote, runGit } = deps;
   const pageCache = new Map<string, { at: number; pages: ChangedPage[] }>();
   const closing = new Set<string>();
+
+  for (const draft of store.all()) {
+    const formerTitle = formerAssistantDraftTitle(draft.author);
+    if (draft.agentFor === undefined || !isOpen(draft) || draft.title !== formerTitle) continue;
+    store.put({ ...draft, title: assistantDraftTitle(draft.author) });
+  }
 
   async function whileClosing<T>(slug: string, work: () => Promise<T>): Promise<T> {
     closing.add(slug);
@@ -697,7 +711,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
   async function agentDraft(user: SessionUser): Promise<DraftRecord> {
     const existing = store.all().find((draft) => draft.agentFor === user.id && isOpen(draft));
     if (existing !== undefined) return existing;
-    return create(user, `Claude's changes for ${user.name || user.login}`, { agentFor: user.id });
+    return create(user, assistantDraftTitle(user), { agentFor: user.id });
   }
 
   function reviewMentions(): Mention[] {

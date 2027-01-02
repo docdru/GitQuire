@@ -133,7 +133,7 @@ function DraftRadioItem({ draft, highlight }: { draft: DraftSummary; highlight: 
         </span>
         <span className="truncate text-xs text-muted-foreground">
           {draft.agent
-            ? t`Claude, for ${draft.author.name ?? draft.author.login}`
+            ? t`AI assistant, for ${draft.author.name ?? draft.author.login}`
             : (draft.author.name ?? draft.author.login)}
           {highlight ? ` · ${t`changes this page`}` : ''}
         </span>

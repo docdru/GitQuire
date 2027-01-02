@@ -943,6 +943,9 @@ msgstr "Agent token"
 msgid "Agents"
 msgstr "Agents"
 
+msgid "AI assistant, for {0}"
+msgstr "AI assistant, for {0}"
+
 msgid "AI chat"
 msgstr "AI chat"
 
@@ -1518,9 +1521,6 @@ msgstr "Claude on the web or phone"
 
 msgid "Claude opened with your request. Check it there and press send."
 msgstr "Claude opened with your request. Check it there and press send."
-
-msgid "Claude, for {0}"
-msgstr "Claude, for {0}"
 
 msgid "Clear"
 msgstr "Clear"

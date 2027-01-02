@@ -265,12 +265,39 @@ describe('drafts', () => {
 
   it('gives each person one standing draft for their AI assistant', async () => {
     const first = await service.agentDraft(ALICE);
-    expect(first).toMatchObject({ agentFor: 42, title: "Claude's changes for Alice A" });
+    expect(first).toMatchObject({ agentFor: 42, title: 'AI changes for Alice A' });
     expect((await service.agentDraft(ALICE)).slug).toBe(first.slug);
     expect((await service.agentDraft(BOB)).slug).not.toBe(first.slug);
     service.setAgentMode(42, 'draft');
     expect(service.agentMode(42)).toBe('draft');
     expect(service.agentMode(43)).toBe('live');
+  });
+
+  it('takes the name of one assistant off open assistant drafts, and off nothing else', async () => {
+    const formerTitle = "Claude's changes for Alice A";
+    const store = createDraftStore(join(repos.root, 'former-drafts.json'));
+    const open = { ...(await service.agentDraft(ALICE)), title: formerTitle };
+    const { agentFor: _, ...byPerson } = { ...open, slug: 'by-person' };
+    store.put(open);
+    store.put({ ...open, slug: 'renamed', title: 'Greeting' });
+    store.put({ ...open, slug: 'closed', status: 'published' });
+    store.put(byPerson);
+    createDraftService({
+      projectDir: repos.live,
+      store,
+      instances,
+      remote: plainGitRemote(repos.live, runGitSync, () => ({})),
+      runGit: runGitSync,
+      authEnv: () => ({}),
+      baseBranch: async () => 'main',
+      log: silentLog,
+    });
+    expect(store.all().map((draft) => draft.title)).toEqual([
+      'AI changes for Alice A',
+      'Greeting',
+      formerTitle,
+      formerTitle,
+    ]);
   });
 
   it('closes drafts whose branch was deleted elsewhere', async () => {
