@@ -10,6 +10,17 @@ describe('where an edit went', () => {
     );
   });
 
+  it('does not quote a name that changes with the draft', () => {
+    const note = editDestinationNote({
+      GITQUIRE_DRAFT: 'ai-changes-for-alice',
+      GITQUIRE_DRAFT_TITLE: 'AI changes for Alice',
+      GITQUIRE_DRAFT_NAMED_BY_CHANGES: '1',
+    });
+    expect(note).toBe(
+      "This change is in the AI assistant's own draft, which is named after the pages it changes, not in the live wiki. It goes live when someone publishes the draft.",
+    );
+  });
+
   it('says an edit went to the live wiki when drafts are on', () => {
     expect(editDestinationNote({}, true)).toBe(
       'This change is in the live wiki, which everyone sees.',

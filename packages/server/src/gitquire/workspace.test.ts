@@ -39,6 +39,22 @@ describe('workspace', () => {
     );
   });
 
+  it('does not quote a name that changes with the draft', () => {
+    const workspace = resolveWorkspace(
+      {
+        GITQUIRE_DRAFT: 'ai-changes-for-alice',
+        GITQUIRE_DRAFT_TITLE: 'AI changes for Alice',
+        GITQUIRE_DRAFT_NAMED_BY_CHANGES: '1',
+      },
+      '/drafts/ai-changes-for-alice',
+      onBranch('draft/ai-changes-for-alice'),
+    );
+    expect(workspace.draft).toMatchObject({ namedByChanges: true });
+    expect(describeWorkspace(workspace)).toContain(
+      "You are working in the AI assistant's own draft, which is named after the pages it changes (branch draft/ai-changes-for-alice)",
+    );
+  });
+
   it('falls back to the configured branch and the slug when git and the title are missing', () => {
     const workspace = resolveWorkspace(
       { GITQUIRE_DRAFT: 'pricing-page', GITQUIRE_BRANCH: 'draft/pricing-page' },

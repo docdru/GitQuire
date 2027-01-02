@@ -10,7 +10,13 @@ import {
   type SpawnFn,
   type StopState,
 } from '../process-pool/pool.ts';
-import { DRAFT_BASE_ENV, DRAFT_SLUG_ENV, DRAFT_TITLE_ENV } from '../workspace.ts';
+import {
+  DRAFT_BASE_ENV,
+  DRAFT_NAMED_BY_CHANGES_ENV,
+  DRAFT_SLUG_ENV,
+  DRAFT_TITLE_ENV,
+} from '../workspace.ts';
+import { isNamedByChanges } from './draft-title.ts';
 import type { DraftRecord } from './model.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -118,6 +124,7 @@ export function createDraftInstances(deps: DraftInstancesDeps): DraftInstances {
           GITQUIRE_BRANCH: draft.branch,
           [DRAFT_INSTANCE_ENV]: draft.slug,
           [DRAFT_TITLE_ENV]: draft.title,
+          [DRAFT_NAMED_BY_CHANGES_ENV]: isNamedByChanges(draft) ? '1' : undefined,
           [DRAFT_BASE_ENV]: draft.base,
           [STOP_DEADLINE_ENV]: String(DRAFT_STOP_DEADLINE_MS),
           [LIVE_SOCKET_ENV]: deps.env[SOCKET_ENV],

@@ -38,6 +38,7 @@ export interface DraftRecord {
   slug: string;
   branch: string;
   title: string;
+  titleFrom?: 'changes' | 'person';
   base: string;
   baseSha: string;
   author: DraftPerson;

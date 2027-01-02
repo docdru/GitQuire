@@ -9,6 +9,7 @@ import { hostNames } from '../host/names.ts';
 import type { Mention } from '../mentions.ts';
 import { withCoAuthorTrailers } from '../principal-directory.ts';
 import type { RunGit } from '../repo-bootstrap.ts';
+import { assistantDraftTitle, isNamedByChanges, titleFromChanges } from './draft-title.ts';
 import {
   changedPages,
   commitPage,
@@ -130,10 +131,6 @@ function personOf(user: SessionUser): DraftPerson {
   return { id: user.id, login: user.login, ...(user.name ? { name: user.name } : {}) };
 }
 
-function assistantDraftTitle(person: Pick<SessionUser, 'login'> & { name?: string }): string {
-  return `AI changes for ${person.name || person.login}`;
-}
-
 function formerAssistantDraftTitle(person: DraftPerson): string {
   return `Claude's changes for ${person.name || person.login}`;
 }
@@ -243,6 +240,7 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
   }
 
   function summary(draft: DraftRecord): DraftSummary {
+    nameAfterChanges(draft);
     return {
       slug: draft.slug,
       branch: draft.branch,
@@ -327,7 +325,9 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
       status: 'draft',
       reviews: [],
       requests: [],
-      ...(options.agentFor === undefined ? {} : { agentFor: options.agentFor }),
+      ...(options.agentFor === undefined
+        ? {}
+        : { agentFor: options.agentFor, titleFrom: 'changes' as const }),
     };
     store.put(draft);
     deps.log.info({ draft: slug, by: user.login }, '[gitquire-drafts] created a draft');
@@ -337,7 +337,18 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
   function rename(slug: string, title: string): DraftRecord {
     const draft = requireOpen(slug);
     draft.title = title;
+    draft.titleFrom = 'person';
     return save(draft);
+  }
+
+  function nameAfterChanges(draft: DraftRecord): void {
+    if (!isOpen(draft) || !isNamedByChanges(draft)) return;
+    const title = titleFromChanges(pagesOf(draft));
+    if (title === undefined || title === draft.title) return;
+    draft.title = title;
+    draft.titleFrom = 'changes';
+    const stored = store.get(draft.slug);
+    if (stored !== undefined) store.put({ ...stored, title, titleFrom: 'changes' });
   }
 
   function changes(slug: string): PageChange[] {
@@ -377,6 +388,8 @@ export function createDraftService(deps: DraftServiceDeps): DraftService {
     await instances.halt(draft.slug);
     commitPending(runGit, dir, 'Save draft edits', who);
     pushBranch(runGit, dir, draft.branch, deps.authEnv());
+    pageCache.delete(draft.slug);
+    nameAfterChanges(draft);
   }
 
   async function markReady(
