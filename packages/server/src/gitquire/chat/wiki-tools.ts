@@ -1,5 +1,6 @@
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { targetPaths } from '../../mcp/tools/target-paths.ts';
 import type { SessionUser } from '../access-gate.ts';
 import { EDITS_HEADER, type EditTarget } from '../drafts/model.ts';
 import { internalRequestHeaders } from '../internal-request.ts';
@@ -59,7 +60,8 @@ export function pagePaths(document: unknown): string[] {
     typeof document === 'object' && document !== null && !Array.isArray(document)
       ? (document as { path?: unknown }).path
       : document;
-  return (Array.isArray(value) ? value : [value]).filter(
+  const paths = typeof value === 'string' ? targetPaths(value) : value;
+  return (Array.isArray(paths) ? paths : [paths]).filter(
     (path): path is string => typeof path === 'string',
   );
 }

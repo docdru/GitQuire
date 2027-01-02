@@ -5,7 +5,14 @@ import { SettingsSectionHeader } from '@/components/settings/SettingsSectionHead
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { AgentConnectionsSetting } from '@/gitquire-settings/AgentConnectionsSetting';
 import { AgentDraftSetting } from '@/gitquire-settings/AgentDraftSetting';
+import {
+  connectionsApi,
+  namedConnectorUrl,
+  typedAddressName,
+} from '@/lib/gitquire/agent-connections';
 import { type GitQuireFeatures, useGitQuireFeatures } from '@/lib/gitquire/features';
 import { useHostLabel } from '@/lib/gitquire/repository';
 
@@ -54,6 +61,44 @@ function CopyField({ value, label }: { value: string; label: string }) {
         {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
         {copied ? t`Copied` : t`Copy`}
       </Button>
+    </div>
+  );
+}
+
+function ConnectorAddress({ url }: { url: string }) {
+  const { t } = useLingui();
+  const nameId = useId();
+  const hintId = useId();
+  const [name, setName] = useState('');
+  return (
+    <div className="space-y-3 text-sm">
+      <p>
+        <Trans>Copy this connector address, then follow the steps for your assistant:</Trans>
+      </p>
+      <CopyField value={namedConnectorUrl(url, name)} label={t`GitQuire connector address`} />
+      <div className="space-y-2">
+        <Label htmlFor={nameId}>
+          <Trans>Connection name (optional)</Trans>
+        </Label>
+        <Input
+          id={nameId}
+          value={name}
+          onChange={(event) => setName(typedAddressName(event.target.value))}
+          placeholder={t`for example: work`}
+          aria-describedby={hintId}
+          autoCapitalize="none"
+          autoComplete="off"
+          spellCheck={false}
+          className="max-w-60"
+          data-testid="connect-ai-name"
+        />
+        <p id={hintId} className="text-muted-foreground">
+          <Trans>
+            To use different wikis in different chats, add one connector per name, each with its own
+            wikis. The name becomes the end of the address.
+          </Trans>
+        </p>
+      </div>
     </div>
   );
 }
@@ -171,10 +216,10 @@ function pageOrigin(): string {
 }
 
 export function ConnectAiSection({ origin }: { origin?: string }) {
-  const { t } = useLingui();
   const features = useGitQuireFeatures();
   const mode = connectAiMode(features);
   const titleId = useId();
+  const api = connectionsApi(features.agentsPath);
   const url = connectorUrl(origin ?? pageOrigin(), features.mcpPath);
 
   return (
@@ -188,18 +233,11 @@ export function ConnectAiSection({ origin }: { origin?: string }) {
 
       {mode === 'connector' ? (
         <div className="space-y-4" data-testid="connect-ai-steps">
-          <div className="space-y-2 text-sm">
-            <p>
-              <Trans>Copy this connector address, then follow the steps for your assistant:</Trans>
-            </p>
-            <CopyField value={url} label={t`GitQuire connector address`} />
-          </div>
+          <ConnectorAddress url={url} />
           <ClaudeSteps />
           <MistralSteps />
         </div>
       ) : null}
-
-      {mode !== 'unavailable' ? <AgentDraftSetting /> : null}
 
       {mode === 'token-only' ? (
         <p className="text-sm text-muted-foreground" data-testid="connect-ai-token-only">
@@ -220,6 +258,10 @@ export function ConnectAiSection({ origin }: { origin?: string }) {
         </p>
       ) : null}
 
+      {mode !== 'unavailable' && api !== null ? <AgentConnectionsSetting api={api} /> : null}
+
+      {mode !== 'unavailable' ? <AgentDraftSetting /> : null}
+
       {mode !== 'unavailable' ? (
         <div className="space-y-2 border-t pt-4 text-sm">
           <p className="text-muted-foreground">
@@ -227,7 +269,7 @@ export function ConnectAiSection({ origin }: { origin?: string }) {
           </p>
           <Button asChild variant="outline" size="sm">
             <a href={features.agentsPath} target="_blank" rel="noreferrer">
-              <Trans>Tokens and connected apps</Trans>
+              <Trans>Create a token</Trans>
             </a>
           </Button>
         </div>

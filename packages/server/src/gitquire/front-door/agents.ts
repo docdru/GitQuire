@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { GateLogger, SessionUser } from '../access-gate.ts';
 import { type AccessSweep, type AccessVerdict, startAccessSweep } from '../agent-access.ts';
 import { ADDRESS_NAME_RULE, type AddressName, addressNameIn } from '../agent-address.ts';
+import { createAgentConnectionsApi } from '../agent-connections-api.ts';
 import { AGENTS_PAGE_PATH, createAgentPages } from '../agent-pages.ts';
 import { type AgentTokenStore, createAgentTokenStore } from '../agent-tokens.ts';
 import type { AgentWikis } from '../agent-wikis.ts';
@@ -60,6 +61,7 @@ interface HostAgents {
   sweep: AccessSweep;
   verdict: (person: DoorPerson) => Promise<AccessVerdict>;
   pages: ReturnType<typeof createAgentPages>;
+  api: ReturnType<typeof createAgentConnectionsApi>;
   oauth: OAuthServer | undefined;
   mcp: DoorMcp;
 }
@@ -164,6 +166,15 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
       now: deps.now,
     });
 
+    const api = createAgentConnectionsApi({
+      apiPath: `/api/front-door/agents/${entry.key}`,
+      externalUrl: settings.externalUrl,
+      store,
+      wikis,
+      sessionUser,
+      log,
+    });
+
     const oauth: OAuthServer | undefined = settings.mcpConnectors
       ? createOAuthServer({
           externalUrl: settings.externalUrl,
@@ -206,7 +217,7 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
       now: deps.now,
     });
 
-    return { entry, paths, store, sweep, verdict, pages, oauth, mcp };
+    return { entry, paths, store, sweep, verdict, pages, api, oauth, mcp };
   }
 
   const parts = hosts.list().map(partFor);
@@ -254,7 +265,7 @@ export function createDoorAgents(deps: DoorAgentsDeps): DoorAgents {
       serveMcp(part, address.name, req, res);
       return true;
     }
-    return part.pages.handle(req, res, path);
+    return part.api.handle(req, res, path) || part.pages.handle(req, res, path);
   }
 
   const combinedSweep: AccessSweep = {

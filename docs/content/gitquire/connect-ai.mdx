@@ -76,8 +76,8 @@ The page where you approve an app, and the form for a new token, ask **Which wik
   they are missing from its list, and asking for one by name answers as if it did not exist. A wiki
   you add later stays out until you tick it.
 
-To change the choice later, open the agents page and click **Change** next to the connection. It
-applies from the assistant's next call; you do not need to reconnect. When the same app connects
+To change the choice later, open **Settings → Connect AI** and click **Change wikis** next to the
+connection under **Your connections**. The agents page has the same under **Change**. It applies from the assistant's next call; you do not need to reconnect. When the same app connects
 again, the page starts with your earlier choice.
 
 The choice belongs to one connection. Each token has its own, so two computers with Claude Code can
@@ -86,7 +86,8 @@ per address, so all chats that use it share one choice.
 
 ### Different wikis for different chats
 
-To give an app several connections, add a name of your choice to the end of the connector address:
+To give an app several connections, type a name under **Connection name** in **Settings → Connect AI**.
+The name becomes the end of the connector address you copy:
 
 - `https://wiki.example.com/mcp/github/work`
 - `https://wiki.example.com/mcp/github/private`
@@ -105,6 +106,7 @@ pages.
 
 ## Managing access
 
-Every connected app appears on the agents page, where you can revoke it. An access token lasts an
+Every connected app appears in **Settings → Connect AI** under **Your connections** and on the agents
+page. You can revoke it in either place. An access token lasts an
 hour and is renewed for up to 90 days of inactivity. Who gets in is still decided by the Git host:
 only people who can write to a wiki's repository reach it. See [Security](./security.mdx).
