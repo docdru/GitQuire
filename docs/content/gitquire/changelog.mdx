@@ -9,6 +9,36 @@ upgrade needs a manual step, the release says so first. The image tags and how t
 [Versions and upgrades](https://github.com/docdru/GitQuire/blob/main/DEPLOY.md#versions-and-upgrades)
 in `DEPLOY.md`.
 
+## 1.13.0
+
+2 January 2027 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.13.0)
+
+**This release changes one file on the volume, the list of drafts: open AI drafts that nobody
+renamed get new names.** An older image still reads that list, but the drafts keep the new names.
+Upgrading from 1.12.0 needs no step. When you come from a version before 1.11.0, read the [notes for
+1.11.0](https://github.com/docdru/GitQuire/releases/tag/v1.11.0) first: that release changes the
+owner of all files in `/data`.
+
+New:
+
+- **See and change your AI connections in the settings.** **Settings → Connect AI** now lists your
+  connected apps and tokens under **Your connections**, with the wikis each one can use. **Change
+  wikis** and **Revoke** work right there. Creating a token stays on the agents page, which **Create
+  a token** opens.
+- **Named connector addresses are easier to set up.** To use different wikis in different chats,
+  type a **Connection name** in **Settings → Connect AI** and copy the address with the name already
+  in it. Two named connectors in Claude on the web have still not been tried. See [Different wikis
+  for different chats](./connect-ai.mdx#different-wikis-for-different-chats).
+- **AI drafts are named after what they change,** such as "Edit Roadmap" or "Delete 12 pages in
+  Archive", instead of "Claude's changes for …". The name follows the draft until a person renames
+  it, and becomes the title of the pull request and of the commit on the live wiki. Names a person
+  chose stay, and a pull request that is already open keeps its title.
+
+Fixed:
+
+- **AI assistants can delete several pages in one call** when their app sends the list of
+  pages as text. Before, the call failed with "file does not exist".
+
 ## 1.12.0
 
 1 January 2027 · [Full release notes](https://github.com/docdru/GitQuire/releases/tag/v1.12.0)
