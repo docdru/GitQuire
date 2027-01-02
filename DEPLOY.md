@@ -524,9 +524,8 @@ client metadata documents and dynamic registration; Le Chat registers with a cli
 `client_secret_basic`). Add a custom connector with the address `https://wiki.example.org/mcp/github`;
 a popup opens, the person signs in with the host and approves. The connection comes from the
 provider's servers, so the server must be reachable on the public internet over HTTPS. Each
-connected app shows up on `/auth/<host key>/agents`, where its wikis can
-be changed and it can be revoked. Its access token lasts
-an hour and is renewed with a refresh token for up to 90 days of inactivity.
+connected app shows up on `/auth/<host key>/agents` and inside a wiki in **Settings → Connect AI**,
+where its wikis can be changed and it can be revoked. Its access token lasts an hour and is renewed with a refresh token for up to 90 days of inactivity.
 
 When approving an app or creating a token, the person chooses which wikis it can use: all they can
 open, or only some. Image versions before this choice existed ignore it, so after going back to one,
