@@ -46,10 +46,12 @@ afterEach(async () => {
   _resetDocExtensionsForTests();
 });
 
-async function openWiki(): Promise<{ tools: WikiTools; exists: (path: string) => boolean }> {
+async function openWiki(
+  files: readonly string[] = FILES,
+): Promise<{ tools: WikiTools; exists: (path: string) => boolean }> {
   const dir = mkdtempSync(join(tmpdir(), 'gq-chat-tools-'));
   cleanups.push(async () => rmSync(dir, { recursive: true, force: true }));
-  for (const path of FILES) {
+  for (const path of files) {
     mkdirSync(dirname(join(dir, path)), { recursive: true });
     writeFileSync(join(dir, path), `# ${path}\n`);
   }
@@ -120,6 +122,32 @@ it('deletes pages through the wiki tools, and nothing but pages', async () => {
     });
   }
   expect(FILES.filter(exists)).toEqual(['Keep.md', ...OTHER_FILES]);
+});
+
+it.each([
+  ['an array', (paths: string[]) => paths],
+  ['{ path }', (paths: string[]) => ({ path: paths })],
+  ['an array sent as JSON text', (paths: string[]) => JSON.stringify(paths)],
+  ['{ path } sent as JSON text', (paths: string[]) => JSON.stringify({ path: paths })],
+  ['{ path } holding JSON text', (paths: string[]) => ({ path: JSON.stringify(paths) })],
+])('deletes many pages in one call given %s', async (_form, documentFor) => {
+  const paths = Array.from({ length: 71 }, (_, day) => `Journal/Day ${day} Fri`);
+  const { tools, exists } = await openWiki(['Keep.md', ...paths.map((path) => `${path}.md`)]);
+
+  const result = await tools.call('delete', { document: documentFor(paths) });
+
+  expect(result.output).toContain('71/71 deleted.');
+  expect(result.isError).toBe(false);
+  expect(paths.filter((path) => exists(`${path}.md`))).toEqual([]);
+  expect(exists('Keep.md')).toBe(true);
+});
+
+it('deletes a page whose name only looks like JSON text', async () => {
+  const { tools, exists } = await openWiki(['[draft] plan.md', '[1].md']);
+  for (const document of ['[draft] plan', '[1]']) {
+    expect(await tools.call('delete', { document })).toMatchObject({ isError: false });
+    expect(exists(`${document}.md`)).toBe(false);
+  }
 });
 
 function streamed(...chunks: unknown[]): Response {

@@ -598,6 +598,9 @@ describe('wiki tool guards', () => {
       { path: '.secret/a' },
       ['notes/a', './.git/a'],
       { path: ['notes/a', 'notes\\.hidden'] },
+      '["notes/a", ".secret/a"]',
+      '{"path": ".secret/a"}',
+      { path: '[".secret/a"]' },
     ]) {
       expect(refusedArguments('delete', { document })).toContain('hidden folders');
     }
