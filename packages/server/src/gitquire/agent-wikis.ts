@@ -23,6 +23,18 @@ export function choiceAllows(choice: WikiChoice, key: string): boolean {
   return choice === undefined || choice.includes(key);
 }
 
+export function chooseWikis(
+  form: { ticked: readonly string[]; shown: readonly string[] },
+  previous: WikiChoice,
+  exists: AgentWikis['exists'],
+): { choice: readonly string[] } | 'none-chosen' {
+  const shown = new Set(form.shown);
+  const ticked = form.ticked.filter((key) => shown.has(key) && exists(key));
+  const unseen = (previous ?? []).filter((key) => !shown.has(key));
+  const keys = [...new Set([...ticked, ...unseen])];
+  return keys.length === 0 ? 'none-chosen' : { choice: keys };
+}
+
 export function readWikiChoice(
   form: URLSearchParams,
   previous: WikiChoice,
@@ -31,11 +43,8 @@ export function readWikiChoice(
   const mode = form.get(MODE_FIELD);
   if (mode === 'all') return { choice: undefined };
   if (mode !== 'only') return 'none-chosen';
-  const shown = new Set((form.get(SHOWN_FIELD) ?? '').split(','));
-  const ticked = form.getAll(WIKI_FIELD).filter((key) => shown.has(key) && exists(key));
-  const unseen = (previous ?? []).filter((key) => !shown.has(key));
-  const keys = [...new Set([...ticked, ...unseen])];
-  return keys.length === 0 ? 'none-chosen' : { choice: keys };
+  const shown = (form.get(SHOWN_FIELD) ?? '').split(',');
+  return chooseWikis({ ticked: form.getAll(WIKI_FIELD), shown }, previous, exists);
 }
 
 function unavailableCount(wikis: readonly ChoosableWiki[], choice: readonly string[]): number {

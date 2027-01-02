@@ -443,6 +443,12 @@ msgstr "{mins, plural, one {# منٹ پہلے} other {# منٹ پہلے}}"
 msgid "{minutes}m ago"
 msgstr "{minutes} منٹ پہلے"
 
+msgid "{missing, plural, one {# more wiki is chosen but not available now. It stays chosen.} other {# more wikis are chosen but not available now. They stay chosen.}}"
+msgstr ""
+
+msgid "{missing, plural, one {# not available now} other {# not available now}}"
+msgstr ""
+
 msgid "{moreDecisions, plural, one {# more decision} other {# more decisions}}"
 msgstr ""
 
@@ -997,6 +1003,12 @@ msgstr "تمام ٹیگز"
 msgid "All wikis"
 msgstr "تمام وکی"
 
+msgid "All wikis I can open, including future ones"
+msgstr ""
+
+msgid "All wikis, including future ones"
+msgstr ""
+
 msgid "Allowed element values (empty = any)"
 msgstr "اجازت شدہ عنصری اقدار (خالی = کوئی بھی)"
 
@@ -1408,6 +1420,12 @@ msgstr "تبدیل کریں"
 msgid "Change folder icon"
 msgstr "فولڈر آئیکن تبدیل کریں"
 
+msgid "Change the wikis of {label}"
+msgstr ""
+
+msgid "Change wikis"
+msgstr ""
+
 msgid "Changed"
 msgstr "تبدیل شدہ"
 
@@ -1741,6 +1759,9 @@ msgstr "GitHub منسلک کریں"
 msgid "Connect to GitHub Enterprise Server"
 msgstr "GitHub Enterprise Server سے منسلک ہوں"
 
+msgid "Connected app"
+msgstr ""
+
 msgid "Connected as @{login}"
 msgstr "@{login} کے طور پر منسلک"
 
@@ -1770,6 +1791,9 @@ msgstr "کنکشن کی خرابی — دوبارہ کوشش کریں"
 
 msgid "Connection lost — keep this tab open, your edits will sync when reconnected"
 msgstr "کنکشن ختم ہو گیا — یہ ٹیب کھلا رکھیں، دوبارہ منسلک ہونے پر آپ کی ترامیم مطابق ہو جائیں گی"
+
+msgid "Connection name (optional)"
+msgstr ""
 
 msgid "Connector"
 msgstr ""
@@ -1939,6 +1963,9 @@ msgstr ""
 msgid "Couldn't change the thread."
 msgstr "تھریڈ بدلا نہیں جا سکا۔"
 
+msgid "Couldn't change the wikis. Try again."
+msgstr ""
+
 msgid "Couldn't confirm the address."
 msgstr ""
 
@@ -2065,6 +2092,9 @@ msgstr "{0} بحال نہیں کیا جا سکا۔ یہ نام پہلے سے ا�
 msgid "Couldn’t restore {0}. Try again."
 msgstr "{0} بحال نہیں کیا جا سکا۔ دوبارہ کوشش کریں۔"
 
+msgid "Couldn't revoke the connection. Try again."
+msgstr ""
+
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "تبدیلیاں محفوظ نہیں ہو سکیں۔ کسی رنگ میں دوبارہ ترمیم کر کے دیکھیں۔"
 
@@ -2154,6 +2184,9 @@ msgstr "موجودہ دستاویز یا فولڈر کے سیاق سے فائل 
 
 msgid "Create a new list item from the current list item."
 msgstr "موجودہ فہرست آئٹم سے نیا فہرست آئٹم بنائیں۔"
+
+msgid "Create a token"
+msgstr ""
 
 msgid "Create and open"
 msgstr ""
@@ -2538,6 +2571,9 @@ msgstr "مثلاً server.ts"
 
 msgid "Each {open} needs a matching {close}."
 msgstr "ہر {open} کے لیے مماثل {close} ضروری ہے۔"
+
+msgid "Each connection uses only the wikis you allow. You choose them when you approve it, and a change here applies right away."
+msgstr ""
 
 msgid "Each push is one commit to your remote."
 msgstr "ہر پُش آپ کے ریموٹ پر ایک کمٹ ہے۔"
@@ -3191,6 +3227,9 @@ msgstr "فٹ نوٹ"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "for example: work"
+msgstr ""
+
 msgid "Format"
 msgstr ""
 
@@ -3675,6 +3714,9 @@ msgstr "غلط پیچ پے لوڈ"
 msgid "Invalid YAML"
 msgstr "YAML درست نہیں"
 
+msgid "It can no longer reach your wikis. To use it again, connect it again."
+msgstr ""
+
 msgid "Italic"
 msgstr "ترچھا"
 
@@ -3745,6 +3787,9 @@ msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill i
 msgstr ""
 
 msgid "Last post on {0}: {1}"
+msgstr ""
+
+msgid "last used {lastUsed}"
 msgstr ""
 
 msgid "Later"
@@ -4296,6 +4341,9 @@ msgstr "نیٹ ورک کی خرابی — براہِ کرم دوبارہ کوش�
 msgid "network error (is `{cliCommand} start` running?)"
 msgstr "نیٹ ورک کی خرابی (کیا `{cliCommand} start` چل رہا ہے؟)"
 
+msgid "never used"
+msgstr ""
+
 msgid "New"
 msgstr "نیا"
 
@@ -4692,6 +4740,9 @@ msgstr ""
 msgid "Nothing here."
 msgstr ""
 
+msgid "Nothing is connected yet."
+msgstr ""
+
 msgid "Nothing matches the filter."
 msgstr ""
 
@@ -4763,6 +4814,9 @@ msgstr ""
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "صرف موجودہ دستاویز <0>#{tag}</0> استعمال کرتی ہے۔"
+
+msgid "Only these"
+msgstr ""
 
 msgid "Only wiki admins can change these settings."
 msgstr ""
@@ -5789,6 +5843,15 @@ msgstr "جائزہ تھریڈ · {openCount} کھلے"
 
 msgid "Reviewers"
 msgstr "جائزہ لینے والے"
+
+msgid "Revoke"
+msgstr ""
+
+msgid "Revoke {label}"
+msgstr ""
+
+msgid "Revoke access"
+msgstr ""
 
 msgid "Role"
 msgstr "کردار"
@@ -7179,6 +7242,9 @@ msgstr "عنوان کا انداز"
 msgid "To do"
 msgstr "کرنا ہے"
 
+msgid "To use different wikis in different chats, add one connector per name, each with its own wikis. The name becomes the end of the address."
+msgstr ""
+
 msgid "Today"
 msgstr "آج"
 
@@ -7245,7 +7311,7 @@ msgstr "خطِ تحت کی فارمیٹنگ بدلیں۔"
 msgid "Toggles the pattern {0}/**"
 msgstr "پیٹرن {0}/** ٹوگل کریں"
 
-msgid "Tokens and connected apps"
+msgid "Token"
 msgstr ""
 
 msgid "Tokens sent and received in this chat"
@@ -7657,6 +7723,9 @@ msgstr ""
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
 
+msgid "Which wikis can it use?"
+msgstr ""
+
 msgid "Who should review?"
 msgstr ""
 
@@ -7785,6 +7854,12 @@ msgstr ""
 
 msgid "Your comments are already sent."
 msgstr "آپ کے تبصرے پہلے ہی بھیجے جا چکے ہیں۔"
+
+msgid "Your connections"
+msgstr ""
+
+msgid "Your connections could not be loaded."
+msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
 msgstr "آپ کا موجودہ ورژن پہلے محفوظ ہو جاتا ہے، اس لیے یہ واپس لیا جا سکتا ہے۔"

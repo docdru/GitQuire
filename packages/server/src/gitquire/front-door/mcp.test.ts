@@ -840,6 +840,72 @@ describe('an agent limited to some wikis', () => {
     expect(r.agents.store.list()[0]?.wikis).toEqual(['github-2']);
   });
 
+  async function api(
+    r: Rig,
+    cookie: string,
+    method = 'GET',
+    id = '',
+    body?: unknown,
+    origin = r.base,
+  ): Promise<{ status: number; body: Record<string, unknown> }> {
+    const answer = await fetch(`${r.base}/api/front-door/agents/github${id && `/${id}`}`, {
+      method,
+      headers: { cookie, origin },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+    return { status: answer.status, body: (await answer.json()) as Record<string, unknown> };
+  }
+
+  it('lists, changes and revokes the connections of a person for the settings', async () => {
+    const r = await rig();
+    const cookie = await signIn(r, 'alice');
+    r.token('bob');
+    r.agents.store.createConnector(people.alice, 'Claude', 'c', ['github-1'], 'work');
+    const listed = await api(r, cookie);
+    expect(listed.body).toMatchObject({
+      wikis: [
+        { key: 'github-1', name: 'github/team/a' },
+        { key: 'github-2', name: 'github/team/b' },
+      ],
+      connections: [{ label: 'Claude', kind: 'connector', address: 'work', wikis: ['github-1'] }],
+    });
+    expect(listed.body.connections).toHaveLength(1);
+    expect(JSON.stringify(listed.body)).not.toMatch(/Hash|bob/);
+
+    const id = r.agents.store.list(people.alice.id)[0]?.id ?? '';
+    const shown = ['github-1', 'github-2'];
+    const none = await api(r, cookie, 'PUT', id, { wikis: [], shown });
+    expect([none.status, none.body.error]).toEqual([400, 'none-chosen']);
+    for (const bad of [{}, { wikis: ['github-2'] }, { wikis: 'all' }, [], 'x']) {
+      expect((await api(r, cookie, 'PUT', id, bad)).status).toBe(400);
+    }
+    expect(r.agents.store.list(people.alice.id)[0]?.wikis).toEqual(['github-1']);
+    const changed = await api(r, cookie, 'PUT', id, { wikis: ['github-2'], shown });
+    expect(changed.body).toMatchObject({ connections: [{ wikis: ['github-2'] }] });
+    expect((await api(r, cookie, 'PUT', id, { wikis: null })).body).toMatchObject({
+      connections: [{ wikis: null }],
+    });
+    expect((await api(r, cookie, 'DELETE', id)).body).toMatchObject({ connections: [] });
+    expect((await api(r, cookie, 'DELETE', id)).status).toBe(404);
+    expect(r.agents.store.list()).toHaveLength(1);
+  });
+
+  it('keeps the connections from everybody else and from other sites', async () => {
+    const r = await rig();
+    r.token('alice');
+    const id = r.agents.store.list()[0]?.id ?? '';
+    const alice = await signIn(r, 'alice');
+    expect((await api(r, '')).status).toBe(401);
+    expect((await api(r, alice, 'DELETE', id, undefined, 'https://other.example')).status).toBe(
+      403,
+    );
+    const bob = await signIn(r, 'bob');
+    expect((await api(r, bob)).body).toMatchObject({ connections: [] });
+    expect((await api(r, bob, 'PUT', id, { wikis: null })).status).toBe(404);
+    expect((await api(r, bob, 'DELETE', id)).status).toBe(404);
+    expect(r.agents.store.list()).toHaveLength(1);
+  });
+
   it('lets nobody else open or change the wikis of an agent', async () => {
     const r = await rig();
     r.token('alice', ['github-1']);

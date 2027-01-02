@@ -443,6 +443,12 @@ msgstr "{mins, plural, other {# mnt lalu}}"
 msgid "{minutes}m ago"
 msgstr "{minutes} mnt lalu"
 
+msgid "{missing, plural, one {# more wiki is chosen but not available now. It stays chosen.} other {# more wikis are chosen but not available now. They stay chosen.}}"
+msgstr ""
+
+msgid "{missing, plural, one {# not available now} other {# not available now}}"
+msgstr ""
+
 msgid "{moreDecisions, plural, one {# more decision} other {# more decisions}}"
 msgstr ""
 
@@ -993,6 +999,12 @@ msgstr "Semua tag"
 msgid "All wikis"
 msgstr "Semua wiki"
 
+msgid "All wikis I can open, including future ones"
+msgstr ""
+
+msgid "All wikis, including future ones"
+msgstr ""
+
 msgid "Allowed element values (empty = any)"
 msgstr "Nilai elemen yang diizinkan (kosong = apa saja)"
 
@@ -1404,6 +1416,12 @@ msgstr "Ubah"
 msgid "Change folder icon"
 msgstr "Ubah ikon folder"
 
+msgid "Change the wikis of {label}"
+msgstr ""
+
+msgid "Change wikis"
+msgstr ""
+
 msgid "Changed"
 msgstr "Diubah"
 
@@ -1737,6 +1755,9 @@ msgstr "Hubungkan GitHub"
 msgid "Connect to GitHub Enterprise Server"
 msgstr "Hubungkan ke GitHub Enterprise Server"
 
+msgid "Connected app"
+msgstr ""
+
 msgid "Connected as @{login}"
 msgstr "Terhubung sebagai @{login}"
 
@@ -1766,6 +1787,9 @@ msgstr "Galat koneksi — coba lagi"
 
 msgid "Connection lost — keep this tab open, your edits will sync when reconnected"
 msgstr "Koneksi hilang — biarkan tab ini terbuka, suntingan Anda akan tersinkron saat tersambung kembali"
+
+msgid "Connection name (optional)"
+msgstr ""
 
 msgid "Connector"
 msgstr ""
@@ -1935,6 +1959,9 @@ msgstr ""
 msgid "Couldn't change the thread."
 msgstr "Tidak dapat mengubah utas."
 
+msgid "Couldn't change the wikis. Try again."
+msgstr ""
+
 msgid "Couldn't confirm the address."
 msgstr ""
 
@@ -2061,6 +2088,9 @@ msgstr "{0} tidak dapat dipulihkan. Nama itu sudah digunakan."
 msgid "Couldn’t restore {0}. Try again."
 msgstr "{0} tidak dapat dipulihkan. Coba lagi."
 
+msgid "Couldn't revoke the connection. Try again."
+msgstr ""
+
 msgid "Couldn’t save changes. Try editing a color again."
 msgstr "Perubahan tidak dapat disimpan. Coba sunting warna lagi."
 
@@ -2150,6 +2180,9 @@ msgstr "Membuat berkas dari konteks dokumen atau folder saat ini."
 
 msgid "Create a new list item from the current list item."
 msgstr "Membuat item daftar baru dari item daftar saat ini."
+
+msgid "Create a token"
+msgstr ""
 
 msgid "Create and open"
 msgstr ""
@@ -2534,6 +2567,9 @@ msgstr "mis. server.ts"
 
 msgid "Each {open} needs a matching {close}."
 msgstr "Setiap {open} perlu {close} pasangannya."
+
+msgid "Each connection uses only the wikis you allow. You choose them when you approve it, and a change here applies right away."
+msgstr ""
 
 msgid "Each push is one commit to your remote."
 msgstr "Setiap push adalah satu commit ke remote Anda."
@@ -3187,6 +3223,9 @@ msgstr "Catatan kaki"
 msgid "For Claude Code and other command-line agents, create a personal token."
 msgstr ""
 
+msgid "for example: work"
+msgstr ""
+
 msgid "Format"
 msgstr ""
 
@@ -3671,6 +3710,9 @@ msgstr "Muatan patch tidak valid"
 msgid "Invalid YAML"
 msgstr "YAML tidak valid"
 
+msgid "It can no longer reach your wikis. To use it again, connect it again."
+msgstr ""
+
 msgid "Italic"
 msgstr "Miring"
 
@@ -3741,6 +3783,9 @@ msgid "Last {days} days: {input} tokens in, {output} out. Your provider's bill i
 msgstr ""
 
 msgid "Last post on {0}: {1}"
+msgstr ""
+
+msgid "last used {lastUsed}"
 msgstr ""
 
 msgid "Later"
@@ -4292,6 +4337,9 @@ msgstr "Galat jaringan — silakan coba lagi"
 msgid "network error (is `{cliCommand} start` running?)"
 msgstr "kesalahan jaringan (apakah `{cliCommand} start` sedang berjalan?)"
 
+msgid "never used"
+msgstr ""
+
 msgid "New"
 msgstr "Baru"
 
@@ -4688,6 +4736,9 @@ msgstr ""
 msgid "Nothing here."
 msgstr ""
 
+msgid "Nothing is connected yet."
+msgstr ""
+
 msgid "Nothing matches the filter."
 msgstr ""
 
@@ -4759,6 +4810,9 @@ msgstr ""
 
 msgid "Only the current document uses <0>#{tag}</0>."
 msgstr "Hanya dokumen saat ini yang memakai <0>#{tag}</0>."
+
+msgid "Only these"
+msgstr ""
 
 msgid "Only wiki admins can change these settings."
 msgstr ""
@@ -5785,6 +5839,15 @@ msgstr "Utas tinjauan · {openCount} terbuka"
 
 msgid "Reviewers"
 msgstr "Peninjau"
+
+msgid "Revoke"
+msgstr ""
+
+msgid "Revoke {label}"
+msgstr ""
+
+msgid "Revoke access"
+msgstr ""
 
 msgid "Role"
 msgstr "Peran"
@@ -7175,6 +7238,9 @@ msgstr "Gaya judul"
 msgid "To do"
 msgstr "Akan dikerjakan"
 
+msgid "To use different wikis in different chats, add one connector per name, each with its own wikis. The name becomes the end of the address."
+msgstr ""
+
 msgid "Today"
 msgstr "Hari ini"
 
@@ -7241,7 +7307,7 @@ msgstr "Menyalakan atau mematikan format garis bawah."
 msgid "Toggles the pattern {0}/**"
 msgstr "Mengaktifkan atau menonaktifkan pola {0}/**"
 
-msgid "Tokens and connected apps"
+msgid "Token"
 msgstr ""
 
 msgid "Tokens sent and received in this chat"
@@ -7653,6 +7719,9 @@ msgstr ""
 msgid "Where you are mentioned in the text of a page. These do not notify you."
 msgstr ""
 
+msgid "Which wikis can it use?"
+msgstr ""
+
 msgid "Who should review?"
 msgstr ""
 
@@ -7781,6 +7850,12 @@ msgstr ""
 
 msgid "Your comments are already sent."
 msgstr "Komentar Anda sudah terkirim."
+
+msgid "Your connections"
+msgstr ""
+
+msgid "Your connections could not be loaded."
+msgstr ""
 
 msgid "Your current version is saved first, so this is reversible."
 msgstr "Versi Anda saat ini disimpan lebih dulu, jadi ini bisa dikembalikan."
